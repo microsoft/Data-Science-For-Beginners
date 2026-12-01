@@ -118,24 +118,27 @@ print("=" * 70)
 print()
 
 if 'state' in data.columns and 'totalprod' in data.columns:
-    # Get total production for top 5 states
-    top5_states = data.groupby('state')['totalprod'].sum().sort_values(ascending=False).head(5)
+    # Keep the five largest producers separate and combine the remaining states.
+    production_by_state = data.groupby('state')['totalprod'].sum().sort_values(ascending=False)
+    pie_data = production_by_state.head(5).copy()
+    if len(production_by_state) > 5:
+        pie_data.loc['Other states'] = production_by_state.iloc[5:].sum()
     
-    print("Creating a pie chart of production share (top 5 states)...")
+    print("Creating a pie chart of shares of total honey production...")
     print()
     
     plt.figure(figsize=(10, 8))
     
     # Create the pie chart
-    colors = ['gold', 'orange', 'lightsalmon', 'lightcoral', 'peachpuff']
-    plt.pie(top5_states.values, 
-            labels=top5_states.index,     # State names
+    colors = ['gold', 'orange', 'lightsalmon', 'lightcoral', 'peachpuff', 'lightgray']
+    plt.pie(pie_data.values,
+            labels=pie_data.index,        # State names and the remaining states
             autopct='%1.1f%%',            # Show percentages
             startangle=90,                # Start from top
             colors=colors,
-            explode=(0.1, 0, 0, 0, 0))   # Slightly separate the first slice
+            explode=[0.1] + [0] * (len(pie_data) - 1))  # Slightly separate the first slice
     
-    plt.title('Top 5 States Share of Total Honey Production', 
+    plt.title('Share of Total Honey Production',
               fontsize=14, fontweight='bold', pad=20)
     
     plt.savefig('pie_chart_example.png', dpi=300, bbox_inches='tight')
