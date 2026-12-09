@@ -1,6 +1,6 @@
 # Життєвий цикл Data Science: Аналіз
 
-|![ Скетчнот від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Скетчнот від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/uk/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Життєвий цикл Data Science: Аналіз - _Скетчнот від [@nitya](https://twitter.com/nitya)_ |
 

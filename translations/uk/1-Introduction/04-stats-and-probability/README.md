@@ -1,6 +1,6 @@
 # Короткий вступ до статистики та теорії ймовірностей
 
-|![ Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/uk/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Статистика та ймовірності - _Скетчноут від [@nitya](https://twitter.com/nitya)_ |
 

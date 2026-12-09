@@ -1,6 +1,6 @@
 # ဒေတာ သတ်မှတ်ခြင်း
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |ဒေတာ သတ်မှတ်ခြင်း - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

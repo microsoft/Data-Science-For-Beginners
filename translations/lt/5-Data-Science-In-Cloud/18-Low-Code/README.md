@@ -1,6 +1,6 @@
 # Duomenų mokslas debesyje: „Mažai kodo / Be kodo“ būdas
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Duomenų mokslas debesyje: Mažai kodo - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

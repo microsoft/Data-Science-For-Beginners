@@ -1,6 +1,6 @@
 # Duomenų mokslas debesyje: „Azure ML SDK“ būdas
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Duomenų mokslas debesyje: Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

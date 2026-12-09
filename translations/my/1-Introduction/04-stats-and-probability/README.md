@@ -1,6 +1,6 @@
 # အချက်အလက်နှင့် ဖြစ်နိုင်မှုအတွက် အနှစ်ချုပ်မိတ်ဆက်ခြင်း
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | အချက်အလက်နှင့် ဖြစ်နိုင်မှု - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

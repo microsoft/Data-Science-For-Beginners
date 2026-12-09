@@ -1,6 +1,6 @@
 # Робота з даними: Реляційні бази даних
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/uk/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Робота з даними: Реляційні бази даних - _Sketchnote від [@nitya](https://twitter.com/nitya)_ |
 

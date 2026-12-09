@@ -1,6 +1,6 @@
 # အရေအတွက်များကို ရှင်းလင်းဖော်ပြခြင်း
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | အရေအတွက်များကို ရှင်းလင်းဖော်ပြခြင်း - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

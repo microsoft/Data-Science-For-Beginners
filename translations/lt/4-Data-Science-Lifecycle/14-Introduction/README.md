@@ -1,6 +1,6 @@
 # Duomenų mokslo gyvavimo ciklo įvadas
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Duomenų mokslo gyvavimo ciklo įvadas - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

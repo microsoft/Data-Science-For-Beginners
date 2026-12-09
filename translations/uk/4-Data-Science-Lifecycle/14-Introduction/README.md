@@ -1,6 +1,6 @@
 # Вступ до життєвого циклу науки про дані
 
-|![Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/uk/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Вступ до життєвого циклу науки про дані - _Скетчноут від [@nitya](https://twitter.com/nitya)_ |
 

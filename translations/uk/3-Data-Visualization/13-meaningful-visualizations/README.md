@@ -1,6 +1,6 @@
 # Створення змістовних візуалізацій
 
-|![Скетчнот від [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/13-MeaningfulViz.png)|
+|![Скетчнот від [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/uk/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Змістовні візуалізації - _Скетчнот від [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Вступ до науки про дані в хмарі
 
-|![ Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/uk/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | Наука про дані в хмарі: Вступ - _Скетчноут від [@nitya](https://twitter.com/nitya)_ |
 

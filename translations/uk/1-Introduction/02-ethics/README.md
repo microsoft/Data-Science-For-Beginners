@@ -1,6 +1,6 @@
 # Вступ до етики даних
 
-|![ Sketchnote від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/uk/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Етика науки про дані - _Sketchnote від [@nitya](https://twitter.com/nitya)_ |
 

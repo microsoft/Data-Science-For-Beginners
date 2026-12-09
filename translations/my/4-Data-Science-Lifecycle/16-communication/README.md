@@ -1,6 +1,6 @@
 # The Data Science Lifecycle: ဆက်သွယ်ရေး
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/my/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Data Science Lifecycle: ဆက်သွယ်ရေး - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

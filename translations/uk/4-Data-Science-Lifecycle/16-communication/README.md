@@ -1,6 +1,6 @@
 # Життєвий цикл науки про дані: Комунікація
 
-|![Скетчнот від [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![Скетчнот від [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/uk/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Життєвий цикл науки про дані: Комунікація - _Скетчнот від [@nitya](https://twitter.com/nitya)_ |
 
