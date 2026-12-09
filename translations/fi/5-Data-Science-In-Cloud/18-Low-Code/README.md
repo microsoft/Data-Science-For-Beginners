@@ -1,6 +1,6 @@
 # Data Science pilvessä: "Low code/No code" -lähestymistapa
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Data Science pilvessä: Low Code - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

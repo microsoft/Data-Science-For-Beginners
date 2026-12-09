@@ -1,6 +1,6 @@
 # Visualisoi jakaumat
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Jakaumien visualisointi - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

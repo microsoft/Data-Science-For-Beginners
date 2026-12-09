@@ -1,6 +1,6 @@
 # Työskentely datan kanssa: Datan valmistelu
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Datan valmistelu - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

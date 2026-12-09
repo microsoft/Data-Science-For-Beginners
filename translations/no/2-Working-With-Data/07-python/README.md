@@ -1,6 +1,6 @@
 # Arbeide med data: Python og Pandas-biblioteket
 
-| ![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/no/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |              Arbeide med Python - _Sketchnote av [@nitya](https://twitter.com/nitya)_               |
 

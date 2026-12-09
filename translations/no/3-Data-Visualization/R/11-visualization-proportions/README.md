@@ -1,6 +1,6 @@
 # Visualisering av proporsjoner
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/no/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |Visualisering av proporsjoner - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Visualisering av Mengder
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/no/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Visualisering av Mengder - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

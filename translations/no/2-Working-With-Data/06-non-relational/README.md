@@ -1,6 +1,6 @@
 # Arbeide med data: Ikke-relasjonelle data
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/no/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |Arbeide med NoSQL-data - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

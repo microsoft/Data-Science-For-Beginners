@@ -1,6 +1,6 @@
 # Lage Meningsfulle Visualiseringer
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/no/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Meningsfulle Visualiseringer - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

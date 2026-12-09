@@ -1,6 +1,6 @@
 # Arbeide med data: Relasjonsdatabaser
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/no/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Arbeide med data: Relasjonsdatabaser - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

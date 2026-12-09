@@ -1,6 +1,6 @@
 # En Kort Introduktion til Statistik og Sandsynlighed
 
-|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Statistik og Sandsynlighed - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 

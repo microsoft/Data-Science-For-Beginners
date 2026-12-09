@@ -1,6 +1,6 @@
 # Työskentely datan kanssa: Ei-relationaalinen data
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |Työskentely NoSQL-datan kanssa - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
