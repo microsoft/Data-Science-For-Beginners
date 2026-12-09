@@ -1,6 +1,6 @@
 # Adattudomány a felhőben: Az "Azure ML SDK" módszer
 
-|![ Sketchnote készítette: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote készítette: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Adattudomány a felhőben: Azure ML SDK - _Sketchnote készítette: [@nitya](https://twitter.com/nitya)_ |
 

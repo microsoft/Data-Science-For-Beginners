@@ -1,6 +1,6 @@
 # Úvod do datové vědy v cloudu
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | Datová věda v cloudu: Úvod - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

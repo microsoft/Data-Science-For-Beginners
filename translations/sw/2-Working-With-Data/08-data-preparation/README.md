@@ -1,6 +1,6 @@
 # Kufanya Kazi na Data: Maandalizi ya Data
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Maandalizi ya Data - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 

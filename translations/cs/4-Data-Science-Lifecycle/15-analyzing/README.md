@@ -1,6 +1,6 @@
 # Životní cyklus datové vědy: Analýza
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Životní cyklus datové vědy: Analýza - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

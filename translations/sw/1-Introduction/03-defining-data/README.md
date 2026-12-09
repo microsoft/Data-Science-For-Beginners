@@ -1,6 +1,6 @@
 # Kufafanua Data
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Kufafanua Data - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Mzunguko wa Maisha wa Sayansi ya Takwimu: Mawasiliano
 
-|![Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/sw/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Mzunguko wa Maisha wa Sayansi ya Takwimu: Mawasiliano - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 

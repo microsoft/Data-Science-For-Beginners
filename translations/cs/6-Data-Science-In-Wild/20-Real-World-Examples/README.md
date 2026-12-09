@@ -1,6 +1,6 @@
 # Data Science v reálném světě
 
-| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               Data Science v reálném světě - _Sketchnote od [@nitya](https://twitter.com/nitya)_               |
 
@@ -38,7 +38,7 @@ Obrázek ukazuje další oblasti a příklady aplikace technik datové vědy. Ch
 
 ## Data Science + Výzkum
 
-| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Data Science & Výzkum - _Sketchnote od [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@ Výsledky ukázaly, že přestože celková přesnost klasifikace byla dobrá, e
 
 ## Data Science + Humanitní vědy
 
-| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Data Science & Digitální humanitní vědy - _Sketchnote od [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@ Pomocí tohoto pracovního postupu můžeme prozkoumat sezónní vlivy na sentim
 
 ## Data Science + Udržitelnost
 
-| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Data Science & Udržitelnost - _Sketchnote od [@nitya](https://twitter.com/nitya)_              |
 

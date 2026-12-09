@@ -1,6 +1,6 @@
 # Kuonyesha Usambazaji
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Kuonyesha Usambazaji - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 

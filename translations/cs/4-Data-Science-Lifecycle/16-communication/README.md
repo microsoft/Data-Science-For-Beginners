@@ -1,6 +1,6 @@
 # Životní cyklus datové vědy: Komunikace
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/cs/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Životní cyklus datové vědy: Komunikace - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

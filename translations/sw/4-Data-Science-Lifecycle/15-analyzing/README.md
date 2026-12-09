@@ -1,6 +1,6 @@
 # Mzunguko wa Sayansi ya Takwimu: Kuchambua
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Mzunguko wa Sayansi ya Takwimu: Kuchambua - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 

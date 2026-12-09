@@ -1,6 +1,6 @@
 # Utangulizi Mfupi wa Takwimu na Uwezekano
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Takwimu na Uwezekano - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 

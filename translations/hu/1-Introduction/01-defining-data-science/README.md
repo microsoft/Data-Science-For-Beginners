@@ -1,6 +1,6 @@
 # Az adattudomány meghatározása
 
-| ![ Sketchnote készítette: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ Sketchnote készítette: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              Az adattudomány meghatározása - _Sketchnote készítette: [@nitya](https://twitter.com/nitya)_               |
 

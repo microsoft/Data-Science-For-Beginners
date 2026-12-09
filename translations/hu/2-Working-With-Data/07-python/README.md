@@ -1,6 +1,6 @@
 # Adatok kezelése: Python és a Pandas könyvtár
 
-| ![ Sketchnote készítette [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote készítette [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Python használata - _Sketchnote készítette [@nitya](https://twitter.com/nitya)_                |
 

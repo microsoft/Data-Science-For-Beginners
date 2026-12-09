@@ -1,6 +1,6 @@
 # Data Science v cloudu: Cesta "Azure ML SDK"
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Data Science v cloudu: Azure ML SDK - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

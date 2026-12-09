@@ -1,6 +1,6 @@
 # Sayansi ya Takwimu Katika Ulimwengu Halisi
 
-| ![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               Sayansi ya Takwimu Katika Ulimwengu Halisi - _Sketchnote na [@nitya](https://twitter.com/nitya)_               |
 
@@ -38,7 +38,7 @@ Mchoro unaonyesha maeneo mengine na mifano ya kutumia mbinu za sayansi ya takwim
 
 ## Sayansi ya Takwimu + Utafiti
 
-| ![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Sayansi ya Takwimu & Utafiti - _Sketchnote na [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@ Matokeo yalionyesha kuwa ingawa usahihi wa jumla wa uainishaji ulikuwa mzuri, ku
 
 ## Sayansi ya Takwimu + Masuala ya Kidigitali ya Kibinadamu
 
-| ![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Sayansi ya Takwimu & Masuala ya Kidigitali ya Kibinadamu - _Sketchnote na [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@ Kwa kutumia mchakato huu, tunaweza kuchunguza athari za msimu kwenye hisia za ma
 
 ## Sayansi ya Takwimu + Uendelevu
 
-| ![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Sayansi ya Takwimu & Uendelevu - _Sketchnote na [@nitya](https://twitter.com/nitya)_              |
 

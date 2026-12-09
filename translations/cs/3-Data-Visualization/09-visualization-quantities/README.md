@@ -1,6 +1,6 @@
 # Vizualizace množství
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Vizualizace množství - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

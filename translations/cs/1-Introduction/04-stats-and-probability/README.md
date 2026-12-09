@@ -1,6 +1,6 @@
 # Stručný úvod do statistiky a pravděpodobnosti
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Statistika a pravděpodobnost - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

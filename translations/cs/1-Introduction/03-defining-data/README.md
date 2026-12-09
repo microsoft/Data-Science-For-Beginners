@@ -1,6 +1,6 @@
 # Definování dat
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Definování dat - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 
