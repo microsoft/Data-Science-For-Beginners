@@ -13,11 +13,11 @@
 		"vue-d3-network": "0.1.28"
 	},
 	"devDependencies": {
+		"@babel/eslint-parser": "^7.29.17",
 		"@vue/cli-plugin-babel": "~5.0.8",
 		"@vue/cli-plugin-eslint": "~5.0.8",
 		"@vue/cli-service": "~5.0.8",
-		"babel-eslint": "^10.1.0",
-		"eslint": "^9.34.0",
+		"eslint": "^8.57.1",
 		"eslint-plugin-vue": "^10.4.0",
 		"vue-template-compiler": "^2.6.11"
 	},
@@ -31,7 +31,7 @@
 			"eslint:recommended"
 		],
 		"parserOptions": {
-			"parser": "babel-eslint"
+			"parser": "@babel/eslint-parser"
 		},
 		"rules": {}
 	},

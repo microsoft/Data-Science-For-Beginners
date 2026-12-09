@@ -9,7 +9,7 @@ import D3Network from "vue-d3-network";
 import letters from "../assets/letters.json";
 
 export default {
-  name: "Nodes",
+  name: "NetworkNodes",
   components: {
     D3Network,
   },
@@ -25,6 +25,8 @@ export default {
     };
   },
   methods: {
+    // The exercise completes this method using the characters parameter.
+    // eslint-disable-next-line no-unused-vars
     createLinks(characters) {
       //complete this code
     },
