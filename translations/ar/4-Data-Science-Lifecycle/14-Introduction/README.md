@@ -1,6 +1,6 @@
 # مقدمة في دورة حياة علم البيانات
 
-|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ar/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | مقدمة في دورة حياة علم البيانات - _رسم توضيحي بواسطة [@nitya](https://twitter.com/nitya)_ |
 

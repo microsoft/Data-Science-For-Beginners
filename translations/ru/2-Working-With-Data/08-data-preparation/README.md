@@ -1,6 +1,6 @@
 # Работа с данными: Подготовка данных
 
-|![ Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ru/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Подготовка данных - _Скетчноут от [@nitya](https://twitter.com/nitya)_ |
 

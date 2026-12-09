@@ -1,6 +1,6 @@
 # Data Science в облаке: подход "Low code/No code"
 
-|![Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/18-DataScience-Cloud.png)|
+|![Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ru/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Data Science в облаке: Low Code - _Скетчноут от [@nitya](https://twitter.com/nitya)_ |
 

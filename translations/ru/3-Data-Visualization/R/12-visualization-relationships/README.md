@@ -1,6 +1,6 @@
 # Визуализация связей: всё о мёде 🍯
 
-|![ Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ru/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Визуализация связей - _Скетчноут от [@nitya](https://twitter.com/nitya)_ |
 

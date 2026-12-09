@@ -1,6 +1,6 @@
 # Работа с данными: Нереляционные данные
 
-|![ Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ru/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |Работа с NoSQL данными - _Скетчноут от [@nitya](https://twitter.com/nitya)_ |
 

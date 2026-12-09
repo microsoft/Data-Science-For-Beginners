@@ -1,6 +1,6 @@
 # العمل مع البيانات: قواعد البيانات العلائقية
 
-|![ ملاحظة مرسومة بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ ملاحظة مرسومة بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ar/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | العمل مع البيانات: قواعد البيانات العلائقية - _ملاحظة مرسومة بواسطة [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Einführung in den Lebenszyklus der Datenwissenschaft
 
-|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/de/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Einführung in den Lebenszyklus der Datenwissenschaft - _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
 

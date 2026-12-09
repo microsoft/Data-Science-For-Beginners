@@ -1,6 +1,6 @@
 # Visualisierung von Verteilungen
 
-|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/de/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Visualisierung von Verteilungen - _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # العمل مع البيانات: إعداد البيانات
 
-|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ar/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |إعداد البيانات - _رسم توضيحي بواسطة [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Жизненный цикл Data Science: Коммуникация
 
-|![Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ru/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Жизненный цикл Data Science: Коммуникация - _Скетчноут от [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # تعريف البيانات
 
-|![مذكرة مرسومة بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![مذكرة مرسومة بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ar/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |تعريف البيانات - _مذكرة مرسومة بواسطة [@nitya](https://twitter.com/nitya)_ |
 

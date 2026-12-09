@@ -1,6 +1,6 @@
 # Datenwissenschaft in der Cloud: Der "Azure ML SDK"-Ansatz
 
-|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/de/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Datenwissenschaft in der Cloud: Azure ML SDK - _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
 

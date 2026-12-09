@@ -1,6 +1,6 @@
 # علم البيانات في العالم الحقيقي
 
-| ![رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ar/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               علم البيانات في العالم الحقيقي - _رسم توضيحي من [@nitya](https://twitter.com/nitya)_               |
 
@@ -38,7 +38,7 @@
 
 ## علم البيانات + البحث
 
-| ![رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/20-DataScience-Research.png) |
+| ![رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ar/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              علم البيانات والبحث - _رسم توضيحي من [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@
 
 ## علم البيانات + العلوم الإنسانية
 
-| ![رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ar/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              علم البيانات والعلوم الإنسانية الرقمية - _رسم توضيحي من [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@
 
 ## علم البيانات + الاستدامة
 
-| ![رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ar/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              علم البيانات والاستدامة - _رسم توضيحي من [@nitya](https://twitter.com/nitya)_              |
 
