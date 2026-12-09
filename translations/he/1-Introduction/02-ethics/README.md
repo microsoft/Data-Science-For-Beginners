@@ -1,6 +1,6 @@
 # مقدمة באתיקה של נתונים
 
-|![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | אתיקה במדעי הנתונים - _סקצ'נוט מאת [@nitya](https://twitter.com/nitya)_ |
 

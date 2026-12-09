@@ -1,6 +1,6 @@
 # Introductie tot Data Science in de Cloud
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | Data Science In The Cloud: Introductie - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # ויזואליזציה של התפלגויות
 
-|![סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/he/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | ויזואליזציה של התפלגויות - _סקיצה מאת [@nitya](https://twitter.com/nitya)_ |
 

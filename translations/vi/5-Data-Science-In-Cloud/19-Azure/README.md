@@ -1,6 +1,6 @@
 # Khoa học Dữ liệu trên Đám mây: Cách sử dụng "Azure ML SDK"
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Khoa học Dữ liệu trên Đám mây: Azure ML SDK - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
 

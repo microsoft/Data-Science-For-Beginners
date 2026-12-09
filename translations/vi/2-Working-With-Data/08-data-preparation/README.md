@@ -1,6 +1,6 @@
 # Làm việc với Dữ liệu: Chuẩn bị Dữ liệu
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Chuẩn bị Dữ liệu - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
 

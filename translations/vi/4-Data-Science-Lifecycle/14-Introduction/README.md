@@ -1,6 +1,6 @@
 # Giới thiệu về Vòng đời Khoa học Dữ liệu
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Giới thiệu về Vòng đời Khoa học Dữ liệu - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
 

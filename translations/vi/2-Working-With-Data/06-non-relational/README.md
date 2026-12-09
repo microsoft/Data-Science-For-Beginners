@@ -1,6 +1,6 @@
 # Làm việc với Dữ liệu: Dữ liệu Phi Quan Hệ
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |Làm việc với Dữ liệu NoSQL - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
 

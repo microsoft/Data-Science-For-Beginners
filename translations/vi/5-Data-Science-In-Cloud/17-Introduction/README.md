@@ -1,6 +1,6 @@
 # Giới thiệu về Khoa học Dữ liệu trên Đám mây
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | Khoa học Dữ liệu trên Đám mây: Giới thiệu - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
 

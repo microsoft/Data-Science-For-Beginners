@@ -1,6 +1,6 @@
 # הגדרת מדע הנתונים
 
-| ![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              הגדרת מדע הנתונים - _סקיצה מאת [@nitya](https://twitter.com/nitya)_               |
 

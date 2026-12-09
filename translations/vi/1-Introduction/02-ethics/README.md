@@ -1,6 +1,6 @@
 # Giới thiệu về Đạo đức Dữ liệu
 
-|![ Sketchnote bởi [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote bởi [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Đạo đức Khoa học Dữ liệu - _Sketchnote bởi [@nitya](https://twitter.com/nitya)_ |
 

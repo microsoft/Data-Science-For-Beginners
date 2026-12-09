@@ -1,6 +1,6 @@
 # Een Korte Introductie tot Statistiek en Kansberekening
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Statistiek en Kansberekening - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 

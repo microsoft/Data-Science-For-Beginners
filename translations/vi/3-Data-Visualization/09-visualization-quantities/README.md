@@ -1,6 +1,6 @@
 # Hình dung Số lượng
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Hình dung Số lượng - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
 

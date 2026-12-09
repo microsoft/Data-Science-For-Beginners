@@ -1,6 +1,6 @@
 # Tạo Các Biểu Đồ Trực Quan Có Ý Nghĩa
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/vi/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Biểu Đồ Trực Quan Có Ý Nghĩa - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
 

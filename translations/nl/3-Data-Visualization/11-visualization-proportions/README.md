@@ -1,6 +1,6 @@
 # Visualiseren van Verhoudingen
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |Visualiseren van Verhoudingen - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 

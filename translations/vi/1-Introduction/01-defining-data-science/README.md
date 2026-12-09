@@ -1,6 +1,6 @@
 # Định nghĩa Khoa học Dữ liệu
 
-| ![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              Định nghĩa Khoa học Dữ liệu - _Sketchnote của [@nitya](https://twitter.com/nitya)_               |
 

@@ -1,6 +1,6 @@
 # Hình dung Phân phối
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Hình dung Phân phối - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
 

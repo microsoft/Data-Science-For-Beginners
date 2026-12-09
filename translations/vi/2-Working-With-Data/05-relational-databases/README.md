@@ -1,6 +1,6 @@
 # Làm việc với Dữ liệu: Cơ sở dữ liệu Quan hệ
 
-|![ Sketchnote bởi [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote bởi [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Làm việc với Dữ liệu: Cơ sở dữ liệu Quan hệ - _Sketchnote bởi [@nitya](https://twitter.com/nitya)_ |
 

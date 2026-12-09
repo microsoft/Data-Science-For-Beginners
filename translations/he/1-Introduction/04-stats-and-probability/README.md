@@ -1,6 +1,6 @@
 # מבוא קצר לסטטיסטיקה ותורת ההסתברות
 
-|![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | סטטיסטיקה והסתברות - _סקיצה מאת [@nitya](https://twitter.com/nitya)_ |
 
