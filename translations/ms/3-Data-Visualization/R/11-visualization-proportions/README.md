@@ -1,6 +1,6 @@
 # Memvisualkan Peratusan
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ms/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |Memvisualkan Peratusan - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

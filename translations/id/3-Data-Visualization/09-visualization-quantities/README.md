@@ -1,6 +1,6 @@
 # Memvisualisasikan Kuantitas
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Memvisualisasikan Kuantitas - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Pengenalan kepada Sains Data di Awan
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | Sains Data di Awan: Pengenalan - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

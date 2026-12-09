@@ -1,6 +1,6 @@
 # Pengantar Singkat tentang Statistik dan Probabilitas
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Statistik dan Probabilitas - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

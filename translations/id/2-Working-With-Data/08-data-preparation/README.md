@@ -1,6 +1,6 @@
 # Bekerja dengan Data: Persiapan Data
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Persiapan Data - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

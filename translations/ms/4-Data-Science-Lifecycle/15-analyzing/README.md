@@ -1,6 +1,6 @@
 # Kitaran Hayat Sains Data: Menganalisis
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Kitaran Hayat Sains Data: Menganalisis - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

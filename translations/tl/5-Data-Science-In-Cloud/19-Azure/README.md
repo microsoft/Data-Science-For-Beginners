@@ -1,6 +1,6 @@
 # Data Science sa Cloud: Ang "Azure ML SDK" na Paraan
 
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Data Science sa Cloud: Azure ML SDK - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 

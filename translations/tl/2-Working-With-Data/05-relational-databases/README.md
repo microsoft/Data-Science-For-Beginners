@@ -1,6 +1,6 @@
 # Paggamit ng Data: Relational Databases
 
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Paggamit ng Data: Relational Databases - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 

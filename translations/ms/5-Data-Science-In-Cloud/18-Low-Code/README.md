@@ -1,6 +1,6 @@
 # Sains Data di Awan: Cara "Kod Rendah/Tiada Kod"
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Sains Data di Awan: Kod Rendah - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 
