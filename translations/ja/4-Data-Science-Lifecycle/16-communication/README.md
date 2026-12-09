@@ -1,6 +1,6 @@
 # データサイエンスライフサイクル: コミュニケーション
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ja/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | データサイエンスライフサイクル: コミュニケーション - _スケッチノート by [@nitya](https://twitter.com/nitya)_ |
 

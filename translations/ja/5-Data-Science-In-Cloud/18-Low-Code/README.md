@@ -1,6 +1,6 @@
 # クラウドでのデータサイエンス: 「ローコード/ノーコード」アプローチ
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ja/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | クラウドでのデータサイエンス: ローコード - _スケッチノート by [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # डेटा साइंस जीवनचक्र: विश्लेषण
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hi/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | डेटा साइंस जीवनचक्र: विश्लेषण - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

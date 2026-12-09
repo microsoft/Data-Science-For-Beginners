@@ -1,6 +1,6 @@
 # データの操作: 非リレーショナルデータ
 
-|![ スケッチノート by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ スケッチノート by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ja/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |NoSQLデータの操作 - _スケッチノート by [@nitya](https://twitter.com/nitya)_ |
 

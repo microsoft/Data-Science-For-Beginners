@@ -1,6 +1,6 @@
 # 클라우드에서의 데이터 과학: "Azure ML SDK" 방식
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | 클라우드에서의 데이터 과학: Azure ML SDK - _스케치노트 by [@nitya](https://twitter.com/nitya)_ |
 

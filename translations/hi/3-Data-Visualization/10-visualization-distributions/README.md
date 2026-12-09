@@ -1,6 +1,6 @@
 # वितरणों का विज़ुअलाइज़ेशन
 
-|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../../../translated_images/hi/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | वितरणों का विज़ुअलाइज़ेशन - _[@nitya](https://twitter.com/nitya) द्वारा स्केच नोट_ |
 

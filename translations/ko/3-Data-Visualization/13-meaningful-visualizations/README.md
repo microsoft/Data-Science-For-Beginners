@@ -1,6 +1,6 @@
 # 의미 있는 데이터 시각화 만들기
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | 의미 있는 데이터 시각화 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

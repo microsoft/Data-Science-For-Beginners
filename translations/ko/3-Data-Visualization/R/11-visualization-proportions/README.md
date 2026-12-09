@@ -1,6 +1,6 @@
 # 비율 시각화
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ko/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |비율 시각화 - _스케치노트 by [@nitya](https://twitter.com/nitya)_ |
 

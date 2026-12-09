@@ -1,6 +1,6 @@
 # データ倫理入門
 
-|![ スケッチノート by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ スケッチノート by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ja/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | データサイエンス倫理 - _スケッチノート by [@nitya](https://twitter.com/nitya)_ |
 

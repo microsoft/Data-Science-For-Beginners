@@ -1,6 +1,6 @@
 # 데이터 과학 생명주기: 커뮤니케이션
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ko/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | 데이터 과학 생명주기: 커뮤니케이션 - _스케치노트 by [@nitya](https://twitter.com/nitya)_ |
 

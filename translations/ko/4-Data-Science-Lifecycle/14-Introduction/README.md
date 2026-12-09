@@ -1,6 +1,6 @@
 # 데이터 과학 생애 주기 소개
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | 데이터 과학 생애 주기 소개 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

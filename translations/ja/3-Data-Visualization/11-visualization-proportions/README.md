@@ -1,6 +1,6 @@
 # 比率の可視化
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) によるスケッチノート ](../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) によるスケッチノート ](../../../../translated_images/ja/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |比率の可視化 - _[@nitya](https://twitter.com/nitya) によるスケッチノート_ |
 

@@ -1,6 +1,6 @@
 # 関係の可視化: ハチミツについて 🍯
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) によるスケッチノート ](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) によるスケッチノート ](../../../../translated_images/ja/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |関係の可視化 - _[@nitya](https://twitter.com/nitya) によるスケッチノート_ |
 

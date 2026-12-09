@@ -1,6 +1,6 @@
 # 데이터 과학 생명주기: 분석하기
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | 데이터 과학 생명주기: 분석하기 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

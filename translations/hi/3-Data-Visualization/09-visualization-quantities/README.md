@@ -1,6 +1,6 @@
 # मात्राओं का विज़ुअलाइज़ेशन
 
-|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../../../translated_images/hi/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | मात्राओं का विज़ुअलाइज़ेशन - _[@nitya](https://twitter.com/nitya) द्वारा स्केच नोट_ |
 

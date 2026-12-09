@@ -1,6 +1,6 @@
 # 클라우드에서의 데이터 과학: "로우 코드/노 코드" 방식
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | 클라우드에서의 데이터 과학: 로우 코드 - _스케치노트 by [@nitya](https://twitter.com/nitya)_ |
 

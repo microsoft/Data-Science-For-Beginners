@@ -1,6 +1,6 @@
 # 클라우드에서의 데이터 과학 소개
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | 클라우드에서의 데이터 과학: 소개 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # 현실 세계의 데이터 과학
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               현실 세계의 데이터 과학 - _스케치노트 by [@nitya](https://twitter.com/nitya)_               |
 
@@ -38,7 +38,7 @@ AI의 민주화 덕분에 개발자들은 이제 AI 기반 의사결정과 데�
 
 ## 데이터 과학 + 연구
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              데이터 과학 & 연구 - _스케치노트 by [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@ AI의 민주화 덕분에 개발자들은 이제 AI 기반 의사결정과 데�
 
 ## 데이터 과학 + 인문학
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              데이터 과학 & 디지털 인문학 - _스케치노트 by [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@ AI의 민주화 덕분에 개발자들은 이제 AI 기반 의사결정과 데�
 
 ## 데이터 과학 + 지속 가능성
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              데이터 과학 & 지속 가능성 - _스케치노트 by [@nitya](https://twitter.com/nitya)_              |
 
