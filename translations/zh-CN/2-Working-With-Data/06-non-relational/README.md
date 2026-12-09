@@ -1,6 +1,6 @@
 # 使用数据：非关系型数据
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 绘制的草图笔记](../../sketchnotes/06-NoSQL.png)|
+|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 绘制的草图笔记](../../../../translated_images/zh-CN/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |使用 NoSQL 数据 - _草图笔记由 [@nitya](https://twitter.com/nitya) 绘制_ |
 

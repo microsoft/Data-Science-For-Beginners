@@ -1,6 +1,6 @@
 # ڈیٹا اخلاقیات کا تعارف
 
-|![ اسکیچ نوٹ [(@sketchthedocs)](https://sketchthedocs.dev) کی طرف سے ](../../sketchnotes/02-Ethics.png)|
+|![ اسکیچ نوٹ [(@sketchthedocs)](https://sketchthedocs.dev) کی طرف سے ](../../../../translated_images/ur/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | ڈیٹا سائنس اخلاقیات - _اسکیچ نوٹ [@nitya](https://twitter.com/nitya) کی طرف سے_ |
 

@@ -1,6 +1,6 @@
 # کلاؤڈ میں ڈیٹا سائنس کا تعارف
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../../../translated_images/ur/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | کلاؤڈ میں ڈیٹا سائنس: تعارف - _[@nitya](https://twitter.com/nitya) کی اسکیچ نوٹ_ |
 

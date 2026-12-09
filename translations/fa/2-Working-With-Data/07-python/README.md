@@ -1,6 +1,6 @@
 # کار با داده‌ها: پایتون و کتابخانهٔ پاندا
 
-| ![نقاشی اسکچ توسط [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![نقاشی اسکچ توسط [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fa/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                  کار با پایتون - _نقاشی اسکچ توسط [@nitya](https://twitter.com/nitya)_                   |
 

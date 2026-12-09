@@ -1,6 +1,6 @@
 # 数据科学生命周期：分析
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-CN/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | 数据科学生命周期：分析 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

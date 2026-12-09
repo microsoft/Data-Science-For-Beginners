@@ -1,6 +1,6 @@
 # تعریف داده‌ها
 
-|![ اسکچ‌نوت توسط [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ اسکچ‌نوت توسط [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fa/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |تعریف داده‌ها - _اسکچ‌نوت توسط [@nitya](https://twitter.com/nitya)_ |
 

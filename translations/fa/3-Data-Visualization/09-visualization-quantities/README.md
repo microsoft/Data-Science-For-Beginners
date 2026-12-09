@@ -1,6 +1,6 @@
 # تجسم مقادیر
 
-|![طرح دستی توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![طرح دستی توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/fa/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | تجسم مقادیر - _طرح دستی توسط [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # بامعنی بصری نمائیاں بنانا
 
-|![ اسکیچ نوٹ از [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ اسکیچ نوٹ از [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ur/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | بامعنی بصری نمائیاں - _اسکیچ نوٹ از [@nitya](https://twitter.com/nitya)_ |
 

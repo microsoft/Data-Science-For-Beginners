@@ -1,6 +1,6 @@
 # چرخه زندگی علم داده: تحلیل
 
-|![طرح دستی توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/15-Analyzing.png)|
+|![طرح دستی توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/fa/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | چرخه زندگی علم داده: تحلیل - _طرح دستی توسط [@nitya](https://twitter.com/nitya)_ |
 

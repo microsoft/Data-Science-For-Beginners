@@ -1,6 +1,6 @@
 # 制作有意义的数据可视化
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-CN/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | 有意义的数据可视化 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

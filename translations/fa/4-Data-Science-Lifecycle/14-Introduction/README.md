@@ -1,6 +1,6 @@
 # معرفی چرخه عمر علم داده
 
-|![طرح توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![طرح توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/fa/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | معرفی چرخه عمر علم داده - _طرح توسط [@nitya](https://twitter.com/nitya)_ |
 

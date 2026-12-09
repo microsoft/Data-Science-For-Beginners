@@ -1,6 +1,6 @@
 # کار با داده‌ها: داده‌های غیررابطه‌ای
 
-|![طرح دستی توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/06-NoSQL.png)|
+|![طرح دستی توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/fa/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |کار با داده‌های NoSQL - _طرح دستی توسط [@nitya](https://twitter.com/nitya)_ |
 

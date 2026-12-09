@@ -1,6 +1,6 @@
 # 使用数据：关系型数据库
 
-|![ 由 [(@sketchthedocs)](https://sketchthedocs.dev) 绘制的草图笔记 ](../../sketchnotes/05-RelationalData.png)|
+|![ 由 [(@sketchthedocs)](https://sketchthedocs.dev) 绘制的草图笔记 ](../../../../translated_images/zh-CN/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | 使用数据：关系型数据库 - _由 [@nitya](https://twitter.com/nitya) 绘制的草图笔记_ |
 

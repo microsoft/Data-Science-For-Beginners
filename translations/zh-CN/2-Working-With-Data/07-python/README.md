@@ -1,6 +1,6 @@
 # 数据处理：Python 与 Pandas 库
 
-| ![ 由 [(@sketchthedocs)](https://sketchthedocs.dev) 制作的速写笔记 ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ 由 [(@sketchthedocs)](https://sketchthedocs.dev) 制作的速写笔记 ](../../../../translated_images/zh-CN/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                     使用 Python - _由 [@nitya](https://twitter.com/nitya) 制作的速写笔记_                    |
 

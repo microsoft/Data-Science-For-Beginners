@@ -1,6 +1,6 @@
 # 数据科学生命周期简介
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-CN/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | 数据科学生命周期简介 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

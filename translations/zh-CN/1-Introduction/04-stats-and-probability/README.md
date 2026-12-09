@@ -1,6 +1,6 @@
 # 统计与概率简要介绍
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-CN/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | 统计与概率 - _由 [@nitya](https://twitter.com/nitya) 绘制的速记图_ |
 

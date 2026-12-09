@@ -1,6 +1,6 @@
 # 数据科学定义
 
-| ![由 [(@sketchthedocs)](https://sketchthedocs.dev) 绘制的速写笔记](../../sketchnotes/01-Definitions.png) |
+| ![由 [(@sketchthedocs)](https://sketchthedocs.dev) 绘制的速写笔记](../../../../translated_images/zh-CN/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              数据科学定义 - _由 [@nitya](https://twitter.com/nitya) 绘制的速写笔记_                     |
 

@@ -1,6 +1,6 @@
 # چرخه حیات علم داده: ارتباطات
 
-|![طرح دستی از [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![طرح دستی از [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/fa/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | چرخه حیات علم داده: ارتباطات - _طرح دستی از [@nitya](https://twitter.com/nitya)_ |
 
