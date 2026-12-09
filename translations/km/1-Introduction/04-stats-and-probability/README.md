@@ -1,6 +1,6 @@
 # ការណែនាំខ្លីៗអំពីស្ថិតិ និងប្រភេទ
 
-|![ Sketchnote ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/km/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | ស្ថិតិ និងប្រភេទ - _Sketchnote ដោយ [@nitya](https://twitter.com/nitya)_ |
 

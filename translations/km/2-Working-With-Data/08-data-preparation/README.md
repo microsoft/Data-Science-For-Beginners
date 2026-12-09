@@ -1,6 +1,6 @@
 # ការបំពេញទិន្នន័យ: ការរៀបចំទិន្នន័យ
 
-|![ Sketchnote ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/km/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |ការរៀបចំទិន្នន័យ - _Sketchnote ដោយ [@nitya](https://twitter.com/nitya)_ |
 

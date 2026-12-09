@@ -1,6 +1,6 @@
 # ការមើលឃើញចំនួន
 
-|![ Sketchnote ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/km/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | ការមើលឃើញចំនួន - _Sketchnote ដោយ [@nitya](https://twitter.com/nitya)_ |
 

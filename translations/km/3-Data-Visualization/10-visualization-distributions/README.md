@@ -1,6 +1,6 @@
 # ការបង្ហាញចែកចាយទិន្នន័យ
 
-|![ ស្កេតឈូកដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ ស្កេតឈូកដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/km/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | ការបង្ហាញចែកចាយទិន្នន័យ - _ស្កេតឈូកដោយ [@nitya](https://twitter.com/nitya)_ |
 

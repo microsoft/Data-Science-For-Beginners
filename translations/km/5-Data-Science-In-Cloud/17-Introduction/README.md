@@ -1,6 +1,6 @@
 # អធិប្បាយអំពីវិទ្យាសាស្រ្តទិន្នន័យនៅក្នុងពពក
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/km/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | វិទ្យាសាស្រ្តទិន្នន័យនៅក្នុងពពក៖ អធិប្បាយ - _Sketchnote ដោយ [@nitya](https://twitter.com/nitya)_ |
 
