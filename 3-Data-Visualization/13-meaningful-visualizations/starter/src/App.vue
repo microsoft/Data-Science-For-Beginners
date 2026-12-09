@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import Nodes from "./components/Nodes";
+import Nodes from "./components/Nodes.vue";
 
 export default {
   name: "App",

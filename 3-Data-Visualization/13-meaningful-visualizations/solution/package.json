@@ -3,49 +3,24 @@
 	"version": "0.1.0",
 	"private": true,
 	"scripts": {
-		"serve": "vue-cli-service serve",
-		"build": "vue-cli-service build",
-		"lint": "vue-cli-service lint"
+		"serve": "vite --host 127.0.0.1",
+		"build": "vite build",
+		"lint": "eslint src"
 	},
 	"dependencies": {
-		"core-js": "^3.6.5",
-		"vue": "^3.5.19",
+		"@vue/compat": "3.5.46",
+		"vue": "3.5.46",
 		"vue-d3-network": "0.1.28"
 	},
 	"devDependencies": {
-		"@vue/cli-plugin-babel": "~5.0.8",
-		"@vue/cli-plugin-eslint": "~5.0.8",
-		"@vue/cli-service": "~5.0.8",
-		"eslint": "^8.57.1",
-		"eslint-plugin-vue": "^10.4.0",
-		"vue-template-compiler": "^2.6.11"
+		"@eslint/js": "^9.39.5",
+		"@vitejs/plugin-vue": "^6.1.1",
+		"eslint": "^9.39.5",
+		"eslint-plugin-vue": "^10.13.0",
+		"globals": "^17.0.0",
+		"vite": "^8.4.1"
 	},
-	"eslintConfig": {
-		"root": true,
-		"env": {
-			"node": true
-		},
-		"extends": [
-			"plugin:vue/essential",
-			"eslint:recommended"
-		],
-		"parserOptions": {
-			"ecmaVersion": 2020,
-			"sourceType": "module"
-		},
-		"rules": {}
-	},
-	"browserslist": [
-		"> 1%",
-		"last 2 versions",
-		"not dead"
-	],
 	"engines": {
-		"node": ">=20.0.0"
-	},
-	"overrides": {
-		"qs": "6.14.2",
-		"braces": ">=3.0.3",
-		"serialize-javascript": "7.0.5"
+		"node": "^20.19.0 || >=22.12.0"
 	}
 }

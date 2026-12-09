@@ -4,7 +4,8 @@
 	"description": "Data Science for Beginners - A Curriculum",
 	"main": "index.js",
 	"scripts": {
-		"convert": "node_modules/.bin/docsify-to-pdf"
+		"convert": "node scripts/convert-pdf.js",
+		"test:pdf": "node --test scripts/convert-pdf.test.js"
 	},
 	"repository": {
 		"type": "git",
@@ -24,14 +25,12 @@
 	},
 	"homepage": "https://github.com/microsoft/Data-Science-For-Beginners#readme",
 	"devDependencies": {
-		"docsify-to-pdf": "0.0.5"
+		"cheerio": "^1.2.0",
+		"marked": "^18.4.0",
+		"md-to-pdf": "^5.2.5",
+		"puppeteer": "^26.0.0"
 	},
-	"overrides": {
-		"package-json": {
-			"got": "11.8.5"
-		},
-		"rcfile": {
-			"json5": "1.0.2"
-		}
+	"engines": {
+		"node": ">=22.12.0"
 	}
 }

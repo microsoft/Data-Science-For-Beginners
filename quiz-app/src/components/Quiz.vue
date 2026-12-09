@@ -44,8 +44,6 @@ export default {
       currentQuestion: 0,
       complete: false,
       error: false,
-      route: "",
-      locale: "",
     };
   },
   computed: {
@@ -53,12 +51,11 @@ export default {
       return messages;
     },
     currLocale() {
-      return this.$root.$i18n.locale;
+      return this.$i18n.locale;
+    },
+    route() {
+      return this.$route.params.id;
     }
-  },
-
-  i18n: {
-    messages,
   },
 
   methods: {
@@ -76,14 +73,6 @@ export default {
         this.error = true;
       }
     },
-  },
-  created() {
-    this.route = this.$route.params.id;
-    if (this.$route.query.loc) {
-      this.locale = this.$route.query.loc;
-    } else {
-      this.locale = "en";
-    }
   },
 };
 </script>

@@ -3,13 +3,13 @@
     <nav>
       <ul>
         <li>
-          <router-link class="navlink" to="/">Home</router-link>
+          <router-link class="navlink" :to="{ name: 'home', query: { loc: locale } }">Home</router-link>
         </li>
         <li>
           <label for="locale">locale</label>
         </li>
         <li>
-          <select v-model="locale">
+          <select id="locale" v-model="locale">
             <option>en</option>
             <option>es</option>
           </select>
@@ -17,18 +17,15 @@
         <li class="title">{{ questions[locale][0].title }}</li>
       </ul>
     </nav>
-    <div id="app">
-      
-      <router-view>
-        <Quiz />
-      </router-view>
+    <div>
+      <router-view :key="`${$route.path}:${locale}`" />
     </div>
   </div>
 </template>
 
 <script>
-import Quiz from "@/components/Quiz.vue";
 import messages from "@/assets/translations";
+import { resolveLocale } from "@/i18n";
 
 export default {
   name: "App",
@@ -36,29 +33,25 @@ export default {
     questions() {
       return messages;
     },
-    
-  },
-  i18n: { messages },
-  components: {
-    Quiz,
-  },
-  data() {
-    return {
-      locale: "",
-    };
-  },
-  watch: {
-    locale(val) {
-      this.$root.$i18n.locale = val;
+    locale: {
+      get() {
+        return this.$i18n.locale;
+      },
+      set(value) {
+        this.$i18n.locale = resolveLocale(value);
+        this.$router.replace({
+          query: { ...this.$route.query, loc: this.$i18n.locale },
+        });
+      },
     },
   },
-  created() {
-    this.route = this.$route.params.id;
-    if (this.$route.query.loc) {
-      this.locale = this.$route.query.loc;
-    } else {
-      this.locale = "en";
-    }
+  watch: {
+    "$route.query.loc": {
+      immediate: true,
+      handler(value) {
+        this.$i18n.locale = resolveLocale(value);
+      },
+    },
   },
 };
 </script>

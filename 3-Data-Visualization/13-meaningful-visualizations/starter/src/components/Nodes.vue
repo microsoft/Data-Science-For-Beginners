@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import D3Network from "vue-d3-network";
+import D3Network from "./D3Network";
 import letters from "../assets/letters.json";
 
 export default {

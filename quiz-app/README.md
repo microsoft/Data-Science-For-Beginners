@@ -17,8 +17,11 @@ Finally, edit all the quiz links in the translated lessons, if they exist, to in
 
 ## Project setup
 
-```
-npm install
+Use Node.js 22.13.0+ (22.x), 24+ (24.x), or 26+ and npm.
+Run these commands from `quiz-app`:
+
+```sh
+npm ci
 ```
 
 ### Compiles and hot-reloads for development
@@ -33,15 +36,42 @@ npm run serve
 npm run build
 ```
 
-### Lints and fixes files
+### Lints files
 
-```
+```sh
 npm run lint
 ```
 
+For automatic fixes, run `npm run lint -- --fix`.
+
+### Runs regression tests
+
+```sh
+npm test
+npm audit
+```
+
+Tests cover quiz routing, locale selection, answer feedback, and completion.
+
 ### Customize configuration
 
-See [Configuration Reference](https://cli.vuejs.org/config/).
+The app uses Vue 3, Vue Router 4, vue-i18n 11, and Vite. See the
+[Vite configuration reference](https://vite.dev/config/). Vue CLI and Babel are
+no longer required. Quiz data remains in `src/assets/translations`; it is rendered
+as plain text, not compiled as vue-i18n message templates.
+
+The default public base is `/`. For a subpath deployment, run
+`npm run build -- --base=/quizzes/` (or `npm run serve -- --base=/quizzes/`
+for local development). Router history and asset URLs use that same base.
+Configure the host to serve `index.html` for history routes such as `/quiz/0`;
+for a subpath deployment, scope that fallback to the subpath as well.
+The existing `public/routes.json` and favicon are copied to `dist` unchanged.
+Deploy `dist`, not the source folder. The tracked `dist` files are regenerated
+with `npm run build`; rebuild after dependency or source changes.
+
+`?loc=en`, `?loc=es`, and the existing partial `?loc=fr` translation remain
+supported. Unknown or repeated locale parameters fall back to English.
+Home and quiz links preserve the selected locale.
 
 Credits: Thanks to the original version of this quiz app: https://github.com/arpan45/simple-quiz-vue
 
