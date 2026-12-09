@@ -1,6 +1,6 @@
 # क्लाउडमा डेटा साइन्स: "लो कोड/नो कोड" तरिका
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ne/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | क्लाउडमा डेटा साइन्स: लो कोड - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

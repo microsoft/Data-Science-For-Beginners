@@ -1,6 +1,6 @@
 # डाटा साइन्स जीवनचक्रको परिचय
 
-|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../../../translated_images/ne/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | डाटा साइन्स जीवनचक्रको परिचय - _[@nitya](https://twitter.com/nitya) द्वारा स्केच नोट_ |
 

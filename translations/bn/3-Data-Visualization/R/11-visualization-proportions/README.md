@@ -1,6 +1,6 @@
 # অনুপাতের ভিজ্যুয়ালাইজেশন
 
-|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../../../../translated_images/bn/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |অনুপাতের ভিজ্যুয়ালাইজেশন - _[@nitya](https://twitter.com/nitya) দ্বারা স্কেচনোট_ |
 

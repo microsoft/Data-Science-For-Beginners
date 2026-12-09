@@ -1,6 +1,6 @@
 # সম্পর্কের ভিজ্যুয়ালাইজেশন: মধুর গল্প 🍯
 
-|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../../../translated_images/bn/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |সম্পর্কের ভিজ্যুয়ালাইজেশন - _[@nitya](https://twitter.com/nitya) দ্বারা স্কেচনোট_ |
 

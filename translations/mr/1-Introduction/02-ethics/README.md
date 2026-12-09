@@ -1,6 +1,6 @@
 # डेटा एथिक्स परिचय
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) कडून स्केचनोट ](../../sketchnotes/02-Ethics.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) कडून स्केचनोट ](../../../../translated_images/mr/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | डेटा सायन्स एथिक्स - _[@nitya](https://twitter.com/nitya) कडून स्केचनोट_ |
 

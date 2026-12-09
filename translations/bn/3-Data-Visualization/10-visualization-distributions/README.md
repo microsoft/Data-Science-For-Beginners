@@ -1,6 +1,6 @@
 # ডিস্ট্রিবিউশন ভিজুয়ালাইজেশন
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/bn/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | ডিস্ট্রিবিউশন ভিজুয়ালাইজেশন - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

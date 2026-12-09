@@ -1,6 +1,6 @@
 # डाटा साइन्सको परिभाषा
 
-| ![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../sketchnotes/01-Definitions.png) |
+| ![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../../../translated_images/ne/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              डाटा साइन्सको परिभाषा - _[@nitya](https://twitter.com/nitya) द्वारा स्केच नोट_               |
 

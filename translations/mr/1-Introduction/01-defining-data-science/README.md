@@ -1,6 +1,6 @@
 # डेटासायन्सची व्याख्या
 
-| ![ [(@sketchthedocs)](https://sketchthedocs.dev) कडून स्केचनोट ](../../sketchnotes/01-Definitions.png) |
+| ![ [(@sketchthedocs)](https://sketchthedocs.dev) कडून स्केचनोट ](../../../../translated_images/mr/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :--------------------------------------------------------------------------------------------------: |
 |               डेटासायन्सची व्याख्या - _[@nitya](https://twitter.com/nitya) कडून स्केचनोट_                |
 

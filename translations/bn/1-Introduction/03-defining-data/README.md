@@ -1,6 +1,6 @@
 # ডেটা সংজ্ঞায়িত করা
 
-|![ স্কেচনোট by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ স্কেচনোট by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/bn/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |ডেটা সংজ্ঞায়িত করা - _স্কেচনোট by [@nitya](https://twitter.com/nitya)_ |
 

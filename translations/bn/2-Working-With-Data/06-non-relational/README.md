@@ -1,6 +1,6 @@
 # ডেটা নিয়ে কাজ করা: নন-রিলেশনাল ডেটা
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) এর স্কেচনোট ](../../sketchnotes/06-NoSQL.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) এর স্কেচনোট ](../../../../translated_images/bn/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |নোএসকিউএল ডেটা নিয়ে কাজ করা - _[@nitya](https://twitter.com/nitya) এর স্কেচনোট_ |
 

@@ -1,6 +1,6 @@
 # ডেটার সাথে কাজ করা: পাইথন এবং প্যান্ডাস লাইব্রেরি
 
-| ![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../../../translated_images/bn/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 পাইথনের সাথে কাজ করা - _স্কেচনোট [@nitya](https://twitter.com/nitya) দ্বারা_                 |
 

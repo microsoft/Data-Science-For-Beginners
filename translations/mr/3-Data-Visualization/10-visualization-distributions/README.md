@@ -1,6 +1,6 @@
 # वितरणांचे दृश्यांकन
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/mr/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | वितरणांचे दृश्यांकन - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

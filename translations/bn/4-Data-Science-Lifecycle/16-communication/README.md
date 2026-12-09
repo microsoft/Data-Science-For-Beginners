@@ -1,6 +1,6 @@
 # ডেটা সায়েন্স লাইফসাইকেল: যোগাযোগ
 
-|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা](../../sketchnotes/16-Communicating.png)|
+|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা](../../../../translated_images/bn/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | ডেটা সায়েন্স লাইফসাইকেল: যোগাযোগ - _[@nitya](https://twitter.com/nitya) দ্বারা স্কেচনোট_ |
 

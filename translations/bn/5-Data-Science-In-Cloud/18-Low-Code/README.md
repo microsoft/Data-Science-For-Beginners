@@ -1,6 +1,6 @@
 # ক্লাউডে ডেটা সায়েন্স: "লো কোড/নো কোড" পদ্ধতি
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা স্কেচনোট ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা স্কেচনোট ](../../../../translated_images/bn/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | ক্লাউডে ডেটা সায়েন্স: লো কোড - [@nitya](https://twitter.com/nitya) দ্বারা স্কেচনোট |
 
