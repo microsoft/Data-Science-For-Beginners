@@ -1,6 +1,6 @@
 # ಡೇಟಾ ಜೊತೆ ಕೆಲಸ ಮಾಡುವುದು: ಪೈಥಾನ್ ಮತ್ತು ಪಾಂಡಾಸ್ ಗ್ರಂಥಾಲಯ
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/kn/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 ಪೈಥಾನ್ ಜೊತೆಗೆ ಕೆಲಸ - _ಸ್ಕೆಚ್ ನೋಟ್ [@nitya](https://twitter.com/nitya) ರಿಂದ_                 |
 

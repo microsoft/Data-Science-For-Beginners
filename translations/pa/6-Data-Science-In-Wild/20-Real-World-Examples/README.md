@@ -1,6 +1,6 @@
 # Data Science in the Real World
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pa/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               ਡਾਟਾ ਸਾਇੰਸ ਇਨ ਦਿ ਰੀਅਲ ਵਰਲਡ - _ਸਕੈਚਨੋਟ ਬਾਈ [@nitya](https://twitter.com/nitya)_               |
 
@@ -37,7 +37,7 @@
 
 ## ਡਾਟਾ ਸਾਇੰਸ + ਖੋਜ
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pa/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              ਡਾਟਾ ਸਾਇੰਸ & ਖੋਜ - _ਸਕੈਚਨੋਟ ਬਾਈ [@nitya](https://twitter.com/nitya)_              |
 
@@ -66,7 +66,7 @@
 
 ## ਡਾਟਾ ਸਾਇੰਸ + ਹਿਊਮੈਨਿਟੀਜ਼
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pa/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              ਡਾਟਾ ਸਾਇੰਸ & ਡਿਜੀਟਲ ਹਿਊਮੈਨਿਟੀਜ਼ - _ਸਕੈਚਨੋਟ ਬਾਈ [@nitya](https://twitter.com/nitya)_              |
 
@@ -88,7 +88,7 @@
 
 ## ਡਾਟਾ ਸਾਇੰਸ + ਸਥਿਰਤਾ
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pa/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              ਡਾਟਾ ਸਾਇੰਸ & ਸਥਿਰਤਾ - _ਸਕੈਚਨੋਟ ਬਾਈ [@nitya](https://twitter.com/nitya)_              |
 

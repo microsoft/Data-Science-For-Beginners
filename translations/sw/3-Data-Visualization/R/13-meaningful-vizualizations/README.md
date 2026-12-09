@@ -1,6 +1,6 @@
 # Kutengeneza Uwasilishaji wa Takwimu Wenye Maana
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/sw/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Uwasilishaji wa Takwimu Wenye Maana - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 

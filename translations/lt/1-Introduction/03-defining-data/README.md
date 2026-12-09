@@ -1,6 +1,6 @@
 # Duomenų apibrėžimas
 
-|![ Sketchnote autorius [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote autorius [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Duomenų apibrėžimas - _Sketchnote autorius [@nitya](https://twitter.com/nitya)_ |
 

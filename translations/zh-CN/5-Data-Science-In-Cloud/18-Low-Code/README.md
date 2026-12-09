@@ -1,6 +1,6 @@
 # 云端数据科学：低代码/无代码方式
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-CN/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | 云端数据科学：低代码 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

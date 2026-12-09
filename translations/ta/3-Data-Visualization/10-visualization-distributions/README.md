@@ -1,6 +1,6 @@
 # விநியோகங்களை காட்சிப்படுத்துதல்
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ta/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | விநியோகங்களை காட்சிப்படுத்துதல் - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

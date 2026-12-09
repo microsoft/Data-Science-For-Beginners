@@ -1,6 +1,6 @@
 # Einführung in Datenethik
 
-|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/de/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Datenethik - _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
 

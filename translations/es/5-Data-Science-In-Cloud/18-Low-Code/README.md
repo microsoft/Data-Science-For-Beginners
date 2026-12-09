@@ -1,6 +1,6 @@
 # Ciencia de Datos en la Nube: El enfoque "Low code/No code"
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Ciencia de Datos en la Nube: Low Code - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
 

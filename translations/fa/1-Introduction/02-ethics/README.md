@@ -1,6 +1,6 @@
 # مقدمه‌ای بر اخلاق داده‌ها
 
-|![ اسکتچ‌نوت توسط [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ اسکتچ‌نوت توسط [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fa/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | اخلاق علم داده - _اسکتچ‌نوت توسط [@nitya](https://twitter.com/nitya)_ |
 

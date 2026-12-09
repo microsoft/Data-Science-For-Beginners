@@ -1,6 +1,6 @@
 # Andmeteaduse elutsükkel: Analüüsimine
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Andmeteaduse elutsükkel: Analüüsimine - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

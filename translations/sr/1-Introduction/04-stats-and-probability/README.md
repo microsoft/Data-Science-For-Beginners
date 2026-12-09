@@ -1,6 +1,6 @@
 # Кратак увод у статистику и вероватноћу
 
-|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sr/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Статистика и вероватноћа - _Скетч од [@nitya](https://twitter.com/nitya)_ |
 

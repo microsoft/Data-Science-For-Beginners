@@ -1,6 +1,6 @@
 # உண்மையான உலகில் தரவியல் அறிவியல்
 
-| ![ [(@sketchthedocs)](https://sketchthedocs.dev) மூலம் உருவாக்கப்பட்ட ஸ்கெட்ச் ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ [(@sketchthedocs)](https://sketchthedocs.dev) மூலம் உருவாக்கப்பட்ட ஸ்கெட்ச் ](../../../../translated_images/ta/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               உண்மையான உலகில் தரவியல் அறிவியல் - _[@nitya](https://twitter.com/nitya) மூலம் உருவாக்கப்பட்ட ஸ்கெட்ச்_               |
 
@@ -38,7 +38,7 @@ AI-யின் ஜனநாயகமயமாக்கலுக்கு நன
 
 ## தரவியல் அறிவியல் + ஆராய்ச்சி
 
-| ![ [(@sketchthedocs)](https://sketchthedocs.dev) மூலம் உருவாக்கப்பட்ட ஸ்கெட்ச் ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ [(@sketchthedocs)](https://sketchthedocs.dev) மூலம் உருவாக்கப்பட்ட ஸ்கெட்ச் ](../../../../translated_images/ta/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              தரவியல் அறிவியல் & ஆராய்ச்சி - _[@nitya](https://twitter.com/nitya) மூலம் உருவாக்கப்பட்ட ஸ்கெட்ச்_              |
 
@@ -67,7 +67,7 @@ AI-யின் ஜனநாயகமயமாக்கலுக்கு நன
 
 ## தரவியல் அறிவியல் + மனிதநேயங்கள்
 
-| ![ [(@sketchthedocs)](https://sketchthedocs.dev) மூலம் உருவாக்கப்பட்ட ஸ்கெட்ச் ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ [(@sketchthedocs)](https://sketchthedocs.dev) மூலம் உருவாக்கப்பட்ட ஸ்கெட்ச் ](../../../../translated_images/ta/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              தரவியல் அறிவியல் & டிஜிட்டல் மனிதநேயங்கள் - _[@nitya](https://twitter.com/nitya) மூலம் உருவாக்கப்பட்ட ஸ்கெட்ச்_              |
 
@@ -89,7 +89,7 @@ AI-யின் ஜனநாயகமயமாக்கலுக்கு நன
 
 ## தரவியல் அறிவியல் + நிலைத்தன்மை
 
-| ![ [(@sketchthedocs)](https://sketchthedocs.dev) மூலம் உருவாக்கப்பட்ட ஸ்கெட்ச் ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ [(@sketchthedocs)](https://sketchthedocs.dev) மூலம் உருவாக்கப்பட்ட ஸ்கெட்ச் ](../../../../translated_images/ta/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              தரவியல் அறிவியல் & நிலைத்தன்மை - _[@nitya](https://twitter.com/nitya) மூலம் உருவாக்கப்பட்ட ஸ்கெட்ச்_              |
 

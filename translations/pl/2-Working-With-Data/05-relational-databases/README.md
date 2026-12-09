@@ -1,6 +1,6 @@
 # Praca z danymi: bazy danych relacyjne
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Praca z danymi: bazy danych relacyjne - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
 

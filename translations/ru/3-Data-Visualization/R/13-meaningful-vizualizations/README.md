@@ -1,6 +1,6 @@
 # Создание значимых визуализаций
 
-|![Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev)](../../../sketchnotes/13-MeaningfulViz.png)|
+|![Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../../translated_images/ru/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Значимые визуализации - _Скетчноут от [@nitya](https://twitter.com/nitya)_ |
 

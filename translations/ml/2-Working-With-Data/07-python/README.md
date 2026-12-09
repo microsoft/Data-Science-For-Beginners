@@ -1,6 +1,6 @@
 # ഡാറ്റയിൽ ജോലി ചെയ്യൽ: പൈഥൺ এবং പാൻഡാസ് ലൈബ്രറി
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ml/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Python-ൽ ജോലി ചെയ്യൽ - _Sketchnote by [@nitya](https://twitter.com/nitya)_                 |
 

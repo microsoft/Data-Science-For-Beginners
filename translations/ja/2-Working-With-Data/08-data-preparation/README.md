@@ -1,6 +1,6 @@
 # データの取り扱い: データ準備
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ja/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |データ準備 - _スケッチノート by [@nitya](https://twitter.com/nitya)_ |
 

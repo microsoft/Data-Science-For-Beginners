@@ -1,6 +1,6 @@
 # Definirea Datelor
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Definirea Datelor - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 

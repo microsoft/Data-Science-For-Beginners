@@ -1,6 +1,6 @@
 # Lühike sissejuhatus statistikasse ja tõenäosusteooriasse
 
-|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Statistika ja tõenäosusteooria - _Sketchnote autorilt [@nitya](https://twitter.com/nitya)_ |
 

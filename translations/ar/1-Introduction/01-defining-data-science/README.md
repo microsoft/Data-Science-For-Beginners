@@ -1,6 +1,6 @@
 # تعريف علم البيانات
 
-| ![رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ar/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              تعريف علم البيانات - _رسم توضيحي بواسطة [@nitya](https://twitter.com/nitya)_               |
 

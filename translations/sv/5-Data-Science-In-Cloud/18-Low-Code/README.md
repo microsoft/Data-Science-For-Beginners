@@ -1,6 +1,6 @@
 # Data Science i molnet: "Low code/No code"-metoden
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Data Science i molnet: Low Code - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

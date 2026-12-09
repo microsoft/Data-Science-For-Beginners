@@ -1,6 +1,6 @@
 # Data Science Livscyklus: Analyse
 
-|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Data Science Livscyklus: Analyse - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 

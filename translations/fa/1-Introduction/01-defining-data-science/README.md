@@ -1,6 +1,6 @@
 # تعریف علم داده
 
-| ![طرح دستی توسط [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![طرح دستی توسط [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fa/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              تعریف علم داده - _طرح دستی توسط [@nitya](https://twitter.com/nitya)_                      |
 

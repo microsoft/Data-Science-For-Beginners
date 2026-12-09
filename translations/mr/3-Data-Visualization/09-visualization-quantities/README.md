@@ -1,6 +1,6 @@
 # प्रमाणांचे दृश्यांकन
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/mr/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | प्रमाणांचे दृश्यांकन - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

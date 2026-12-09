@@ -1,6 +1,6 @@
 # Lavorare con i dati: database relazionali
 
-|![ Sketchnote di [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote di [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/it/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Lavorare con i dati: database relazionali - _Sketchnote di [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # کار با داده‌ها: آماده‌سازی داده‌ها
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fa/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |آماده‌سازی داده‌ها - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Data Science sa Cloud: Ang "Low code/No code" na Paraan
 
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Data Science sa Cloud: Low Code - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 

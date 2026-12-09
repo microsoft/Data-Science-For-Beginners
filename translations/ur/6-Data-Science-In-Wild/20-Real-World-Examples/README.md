@@ -1,6 +1,6 @@
 # ڈیٹا سائنس حقیقی دنیا میں
 
-| ![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../../../translated_images/ur/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               حقیقی دنیا میں ڈیٹا سائنس - _اسکیچ نوٹ از [@nitya](https://twitter.com/nitya)_               |
 
@@ -38,7 +38,7 @@ AI کی جمہوریت کی بدولت، ڈویلپرز کے لیے AI سے چل
 
 ## ڈیٹا سائنس + تحقیق
 
-| ![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../../../translated_images/ur/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              ڈیٹا سائنس اور تحقیق - _اسکیچ نوٹ از [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@ AI کی جمہوریت کی بدولت، ڈویلپرز کے لیے AI سے چل
 
 ## ڈیٹا سائنس + ہیومینٹیز
 
-| ![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../../../translated_images/ur/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              ڈیٹا سائنس اور ڈیجیٹل ہیومینٹیز - _اسکیچ نوٹ از [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@ AI کی جمہوریت کی بدولت، ڈویلپرز کے لیے AI سے چل
 
 ## ڈیٹا سائنس + پائیداری
 
-| ![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../../../translated_images/ur/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              ڈیٹا سائنس اور پائیداری - _اسکیچ نوٹ از [@nitya](https://twitter.com/nitya)_              |
 

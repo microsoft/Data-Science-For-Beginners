@@ -1,6 +1,6 @@
 # 雲端中的數據科學：「低代碼/無代碼」方式
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記](../../sketchnotes/18-DataScience-Cloud.png)|
+|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記](../../../../translated_images/zh-TW/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | 雲端中的數據科學：低代碼 - _手繪筆記由 [@nitya](https://twitter.com/nitya) 提供_ |
 

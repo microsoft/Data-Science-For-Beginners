@@ -1,6 +1,6 @@
 # Introduktion til Data Science i Skyen
 
-|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | Data Science i Skyen: Introduktion - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Arbejde med data: Dataklargøring
 
-|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Dataklargøring - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 

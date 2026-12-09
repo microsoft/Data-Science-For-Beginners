@@ -1,6 +1,6 @@
 # விகிதங்களை காட்சிப்படுத்துதல்
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ta/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |விகிதங்களை காட்சிப்படுத்துதல் - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

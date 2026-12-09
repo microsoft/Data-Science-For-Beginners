@@ -1,6 +1,6 @@
 # Úvod do životného cyklu dátovej vedy
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sk/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Úvod do životného cyklu dátovej vedy - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

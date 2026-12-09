@@ -1,6 +1,6 @@
 # Paggawa ng Makabuluhang Visualisasyon
 
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Makabuluhang Visualisasyon - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 

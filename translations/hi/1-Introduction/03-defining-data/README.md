@@ -1,6 +1,6 @@
 # डेटा परिभाषित करना
 
-|![ स्केचनोट द्वारा [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ स्केचनोट द्वारा [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hi/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |डेटा परिभाषित करना - _स्केचनोट द्वारा [@nitya](https://twitter.com/nitya)_ |
 

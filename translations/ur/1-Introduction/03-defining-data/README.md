@@ -1,6 +1,6 @@
 # ڈیٹا کی تعریف
 
-|![ اسکیچ نوٹ بذریعہ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ اسکیچ نوٹ بذریعہ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ur/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |ڈیٹا کی تعریف - _اسکیچ نوٹ بذریعہ [@nitya](https://twitter.com/nitya)_ |
 

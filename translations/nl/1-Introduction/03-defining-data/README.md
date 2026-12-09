@@ -1,6 +1,6 @@
 # Data Definiëren
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Data Definiëren - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 

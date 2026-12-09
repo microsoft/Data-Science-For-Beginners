@@ -1,6 +1,6 @@
 # Visualisera relationer: Allt om honung 🍯
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Visualisera relationer - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

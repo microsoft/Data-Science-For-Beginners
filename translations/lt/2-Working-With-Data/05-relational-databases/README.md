@@ -1,6 +1,6 @@
 # Darbas su duomenimis: reliacinės duomenų bazės
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Darbas su duomenimis: reliacinės duomenų bazės - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

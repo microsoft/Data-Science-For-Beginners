@@ -1,6 +1,6 @@
 # Visualizando Relações: Tudo Sobre o Mel 🍯
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/pt-BR/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Visualizando Relações - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Vizualizarea Cantităților
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Vizualizarea Cantităților - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 

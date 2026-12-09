@@ -1,6 +1,6 @@
 # अनुपातहरूलाई दृश्यात्मक बनाउने
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ne/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |अनुपातहरूलाई दृश्यात्मक बनाउने - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

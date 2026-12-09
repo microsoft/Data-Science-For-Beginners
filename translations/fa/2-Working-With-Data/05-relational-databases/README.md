@@ -1,6 +1,6 @@
 # کار با داده‌ها: پایگاه‌های داده رابطه‌ای
 
-|![ یادداشت تصویری توسط [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ یادداشت تصویری توسط [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fa/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | کار با داده‌ها: پایگاه‌های داده رابطه‌ای - _یادداشت تصویری توسط [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Rad s podacima: Priprema podataka
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hr/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Priprema podataka - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

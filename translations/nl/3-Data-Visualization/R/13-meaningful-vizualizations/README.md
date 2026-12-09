@@ -1,6 +1,6 @@
 # Betekenisvolle Visualisaties Maken
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/nl/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Betekenisvolle Visualisaties - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 

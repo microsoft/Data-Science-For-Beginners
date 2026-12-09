@@ -1,6 +1,6 @@
 # 데이터 윤리 소개
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | 데이터 과학 윤리 - _스케치노트 by [@nitya](https://twitter.com/nitya)_ |
 

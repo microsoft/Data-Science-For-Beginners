@@ -1,6 +1,6 @@
 # Pengantar Siklus Hidup Data Science
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Pengantar Siklus Hidup Data Science - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

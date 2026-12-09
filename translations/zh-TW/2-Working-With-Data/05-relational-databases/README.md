@@ -1,6 +1,6 @@
 # 使用資料：關聯式資料庫
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-TW/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | 使用資料：關聯式資料庫 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

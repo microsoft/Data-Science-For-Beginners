@@ -1,6 +1,6 @@
 # Vòng đời Khoa học Dữ liệu: Giao tiếp
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/vi/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Vòng đời Khoa học Dữ liệu: Giao tiếp - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
 

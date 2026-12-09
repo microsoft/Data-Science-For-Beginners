@@ -1,6 +1,6 @@
 # డేటా సైన్స్ లైఫ్‌సైకిల్: కమ్యూనికేషన్
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/te/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | డేటా సైన్స్ లైఫ్‌సైకిల్: కమ్యూనికేషన్ - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # הגדרת נתונים
 
-|![ סקטנוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ סקטנוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |הגדרת נתונים - _סקטנוט מאת [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Visualizzare le Relazioni: Tutto sul Miele 🍯
 
-|![ Sketchnote di [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote di [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/it/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Visualizzare le Relazioni - _Sketchnote di [@nitya](https://twitter.com/nitya)_ |
 

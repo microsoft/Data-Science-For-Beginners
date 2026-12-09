@@ -1,6 +1,6 @@
 # ڈیٹا سائنس کے لائف سائیکل کا تعارف
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../../../translated_images/ur/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | ڈیٹا سائنس کے لائف سائیکل کا تعارف - _[@nitya](https://twitter.com/nitya) کی اسکیچ نوٹ_ |
 

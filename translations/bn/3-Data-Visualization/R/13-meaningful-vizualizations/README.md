@@ -1,6 +1,6 @@
 # অর্থবহ ভিজ্যুয়ালাইজেশন তৈরি করা
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/bn/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | অর্থবহ ভিজ্যুয়ালাইজেশন - _স্কেচনোট [@nitya](https://twitter.com/nitya)_ |
 

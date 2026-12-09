@@ -1,6 +1,6 @@
 # מבוא למדעי הנתונים בענן
 
-|![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | מדעי הנתונים בענן: מבוא - _סקצ'נוט מאת [@nitya](https://twitter.com/nitya)_ |
 

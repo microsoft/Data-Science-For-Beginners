@@ -1,6 +1,6 @@
 # Práca s dátami: Nerelačné dáta
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sk/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |Práca s NoSQL dátami - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

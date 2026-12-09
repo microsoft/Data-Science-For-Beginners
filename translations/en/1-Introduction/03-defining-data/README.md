@@ -1,6 +1,6 @@
 # Defining Data
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/en/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Defining Data - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

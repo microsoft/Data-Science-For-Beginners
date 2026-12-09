@@ -1,6 +1,6 @@
 # Data Science i skyen: Den "Azure ML SDK" måde
 
-|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Data Science i skyen: Azure ML SDK - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 

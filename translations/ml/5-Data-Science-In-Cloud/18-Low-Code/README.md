@@ -1,6 +1,6 @@
 # ക്ലൗഡിലെ ഡാറ്റാ സയൻസ്: "ലോ കോഡ്/നോ കോഡ്" വഴി
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ml/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | ക്ലൗഡിലെ ഡാറ്റാ സയൻസ്: ലോ കോഡ് - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

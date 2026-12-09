@@ -1,6 +1,6 @@
 # क्लाउडमधील डेटा सायन्स: "लो कोड/नो कोड" पद्धत
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/mr/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | क्लाउडमधील डेटा सायन्स: लो कोड - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

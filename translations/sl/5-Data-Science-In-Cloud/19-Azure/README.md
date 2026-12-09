@@ -1,6 +1,6 @@
 # Podatkovna znanost v oblaku: Način "Azure ML SDK"
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Podatkovna znanost v oblaku: Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

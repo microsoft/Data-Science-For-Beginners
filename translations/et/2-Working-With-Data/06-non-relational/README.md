@@ -1,6 +1,6 @@
 # Töötamine andmetega: Mitte-relatsioonilised andmed
 
-|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |Töötamine NoSQL andmetega - _Sketchnote autorilt [@nitya](https://twitter.com/nitya)_ |
 

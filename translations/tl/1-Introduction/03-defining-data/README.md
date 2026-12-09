@@ -1,6 +1,6 @@
 # Pagbibigay Kahulugan sa Datos
 
-|![ Sketchnote mula kay [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote mula kay [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Pagbibigay Kahulugan sa Datos - _Sketchnote mula kay [@nitya](https://twitter.com/nitya)_ |
 

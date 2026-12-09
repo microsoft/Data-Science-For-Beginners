@@ -1,6 +1,6 @@
 # 處理數據：Python 與 Pandas 函式庫
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-MO/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 使用 Python - _由 [@nitya](https://twitter.com/nitya) 製作的 Sketchnote_                 |
 

@@ -1,6 +1,6 @@
 # العمل مع البيانات: البيانات غير العلائقية
 
-|![رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ar/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |العمل مع بيانات NoSQL - _رسم توضيحي من [@nitya](https://twitter.com/nitya)_ |
 

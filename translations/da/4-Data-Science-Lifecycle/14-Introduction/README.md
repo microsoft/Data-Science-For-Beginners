@@ -1,6 +1,6 @@
 # Introduktion til Data Science Livscyklus
 
-|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Introduktion til Data Science Livscyklus - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 

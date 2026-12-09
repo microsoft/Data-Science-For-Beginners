@@ -1,6 +1,6 @@
 # Data Science u oblaku: "Low code/No code" pristup
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hr/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Data Science u oblaku: Low Code - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

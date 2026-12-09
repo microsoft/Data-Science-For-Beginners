@@ -1,6 +1,6 @@
 # עבודה עם נתונים: פייתון וספריית פנדס
 
-| ![ רשום סקיצה על ידי [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ רשום סקיצה על ידי [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 עבודה עם פייתון - _רשום סקיצה על ידי [@nitya](https://twitter.com/nitya)_                  |
 

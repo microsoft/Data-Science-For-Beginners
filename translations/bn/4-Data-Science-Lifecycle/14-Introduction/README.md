@@ -1,6 +1,6 @@
 # ডেটা সায়েন্স লাইফসাইকেলের পরিচিতি
 
-|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../../../translated_images/bn/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | ডেটা সায়েন্স লাইফসাইকেলের পরিচিতি - _[@nitya](https://twitter.com/nitya) দ্বারা স্কেচনোট_ |
 

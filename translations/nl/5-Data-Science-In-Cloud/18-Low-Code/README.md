@@ -1,6 +1,6 @@
 # Datawetenschap in de Cloud: De "Low code/No code" aanpak
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Datawetenschap in de Cloud: Low Code - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 

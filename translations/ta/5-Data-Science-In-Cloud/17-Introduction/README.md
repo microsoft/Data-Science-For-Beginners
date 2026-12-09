@@ -1,6 +1,6 @@
 # மேகத்தில் தரவியல் அறிவியல் அறிமுகம்
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ta/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | மேகத்தில் தரவியல் அறிவியல்: அறிமுகம் - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

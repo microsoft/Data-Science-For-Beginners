@@ -1,6 +1,6 @@
 # Introducción a la Ciencia de Datos en la Nube
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | Ciencia de Datos en la Nube: Introducción - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
 

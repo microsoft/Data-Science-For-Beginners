@@ -1,6 +1,6 @@
 # การแสดงสัดส่วนข้อมูล
 
-|![ภาพสเก็ตช์โดย [(@sketchthedocs)](https://sketchthedocs.dev)](../../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ภาพสเก็ตช์โดย [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../../translated_images/th/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |การแสดงสัดส่วนข้อมูล - _ภาพสเก็ตช์โดย [@nitya](https://twitter.com/nitya)_ |
 

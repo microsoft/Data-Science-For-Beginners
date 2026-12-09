@@ -1,6 +1,6 @@
 # Наука про дані в хмарі: шлях "Azure ML SDK"
 
-|![Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/19-DataScience-Cloud.png)|
+|![Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/uk/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Наука про дані в хмарі: Azure ML SDK - _Скетчноут від [@nitya](https://twitter.com/nitya)_ |
 

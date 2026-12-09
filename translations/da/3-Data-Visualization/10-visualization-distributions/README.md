@@ -1,6 +1,6 @@
 # Visualisering af fordelinger
 
-|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Visualisering af fordelinger - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 

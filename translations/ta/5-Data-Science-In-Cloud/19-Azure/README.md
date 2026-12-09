@@ -1,6 +1,6 @@
 # கிளவுடில் தரவியல் அறிவியல்: "Azure ML SDK" முறையில் 
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) உருவாக்கிய ஸ்கெட்ச் நோட் ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) உருவாக்கிய ஸ்கெட்ச் நோட் ](../../../../translated_images/ta/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | கிளவுடில் தரவியல் அறிவியல்: Azure ML SDK - _[@nitya](https://twitter.com/nitya) உருவாக்கிய ஸ்கெட்ச் நோட்_ |
 

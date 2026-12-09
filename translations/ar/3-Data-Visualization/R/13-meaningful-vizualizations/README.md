@@ -1,6 +1,6 @@
 # إنشاء تصورات ذات معنى
 
-|![رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev)](../../../sketchnotes/13-MeaningfulViz.png)|
+|![رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../../translated_images/ar/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | تصورات ذات معنى - _رسم توضيحي من [@nitya](https://twitter.com/nitya)_ |
 

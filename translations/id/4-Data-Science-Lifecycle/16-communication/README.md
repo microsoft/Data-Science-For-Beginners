@@ -1,6 +1,6 @@
 # Siklus Hidup Data Science: Komunikasi
 
-|![Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/id/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Siklus Hidup Data Science: Komunikasi - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

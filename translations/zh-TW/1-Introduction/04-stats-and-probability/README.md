@@ -1,6 +1,6 @@
 # 統計與機率簡介
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記](../../sketchnotes/04-Statistics-Probability.png)|
+|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記](../../../../translated_images/zh-TW/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | 統計與機率 - _手繪筆記由 [@nitya](https://twitter.com/nitya) 提供_ |
 

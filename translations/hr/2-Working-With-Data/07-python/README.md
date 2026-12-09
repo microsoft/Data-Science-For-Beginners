@@ -1,6 +1,6 @@
 # Rad s podacima: Python i knjižnica Pandas
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hr/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Rad s Pythonom - _Sketchnote od [@nitya](https://twitter.com/nitya)_                 |
 

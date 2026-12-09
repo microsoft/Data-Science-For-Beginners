@@ -1,6 +1,6 @@
 # 데이터 작업: 데이터 준비
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |데이터 준비 - _스케치노트 by [@nitya](https://twitter.com/nitya)_ |
 

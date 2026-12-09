@@ -1,6 +1,6 @@
 # Visualizando Relaciones: Todo Sobre la Miel 🍯
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Visualizando Relaciones - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Pagpapakita ng Dami
 
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Pagpapakita ng Dami - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 

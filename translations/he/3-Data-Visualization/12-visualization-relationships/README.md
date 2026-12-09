@@ -1,6 +1,6 @@
 # ויזואליזציה של קשרים: הכל על דבש 🍯
 
-|![סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/he/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |ויזואליזציה של קשרים - _סקצ'נוט מאת [@nitya](https://twitter.com/nitya)_|
 

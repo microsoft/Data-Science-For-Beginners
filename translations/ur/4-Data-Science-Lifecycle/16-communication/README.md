@@ -1,6 +1,6 @@
 # ڈیٹا سائنس لائف سائیکل: مواصلات
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ur/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | ڈیٹا سائنس لائف سائیکل: مواصلات - _اسکیچ نوٹ بذریعہ [@nitya](https://twitter.com/nitya)_ |
 

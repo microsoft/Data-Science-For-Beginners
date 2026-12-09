@@ -1,6 +1,6 @@
 # חזות קשרים: הכל על דבש 🍯
 
-|![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/he/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |חזות קשרים - _סקיצה מאת [@nitya](https://twitter.com/nitya)_ |
 

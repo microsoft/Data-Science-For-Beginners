@@ -1,6 +1,6 @@
 # క్లౌడ్‌లో డేటా సైన్స్: "Azure ML SDK" విధానం
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/te/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | క్లౌడ్‌లో డేటా సైన్స్: Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

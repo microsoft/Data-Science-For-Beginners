@@ -1,6 +1,6 @@
 # 雲端中的數據科學：Azure ML SDK 的方法
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-HK/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | 雲端中的數據科學：Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

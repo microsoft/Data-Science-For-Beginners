@@ -1,6 +1,6 @@
 # Le cycle de vie de la science des données : Communication
 
-|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/fr/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Cycle de vie de la science des données : Communication - _Sketchnote par [@nitya](https://twitter.com/nitya)_ |
 

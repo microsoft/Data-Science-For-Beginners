@@ -1,6 +1,6 @@
 # Andmeteadus pilves: "Vähe koodi/Ilma koodita" lähenemine
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Andmeteadus pilves: Vähe koodi - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

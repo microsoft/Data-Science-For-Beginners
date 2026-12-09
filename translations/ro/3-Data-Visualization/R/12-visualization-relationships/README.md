@@ -1,6 +1,6 @@
 # Vizualizarea Relațiilor: Totul Despre Miere 🍯
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ro/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Vizualizarea Relațiilor - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 

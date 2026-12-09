@@ -1,6 +1,6 @@
 # Vytváření smysluplných vizualizací
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Smysluplné vizualizace - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

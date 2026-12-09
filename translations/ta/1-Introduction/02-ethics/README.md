@@ -1,6 +1,6 @@
 # தரவு நெறிமுறைகளுக்கு அறிமுகம்
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ta/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | தரவு அறிவியல் நெறிமுறைகள் - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

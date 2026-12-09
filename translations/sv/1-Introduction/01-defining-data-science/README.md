@@ -1,6 +1,6 @@
 # Definition av Data Science
 
-| ![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              Definition av Data Science - _Sketchnote av [@nitya](https://twitter.com/nitya)_          |
 

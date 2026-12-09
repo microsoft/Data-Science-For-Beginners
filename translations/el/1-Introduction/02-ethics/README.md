@@ -1,6 +1,6 @@
 # Εισαγωγή στην Ηθική των Δεδομένων
 
-|![ Σχεδίαση από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Σχεδίαση από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Ηθική στην Επιστήμη Δεδομένων - _Σχεδίαση από [@nitya](https://twitter.com/nitya)_ |
 

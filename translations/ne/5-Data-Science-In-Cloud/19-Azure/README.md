@@ -1,6 +1,6 @@
 # क्लाउडमा डेटा साइन्स: "Azure ML SDK" बाट 
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ne/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | क्लाउडमा डेटा साइन्स: Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

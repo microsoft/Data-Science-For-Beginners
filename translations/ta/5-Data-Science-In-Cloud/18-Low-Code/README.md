@@ -1,6 +1,6 @@
 # மேகவணிகியில் தரவுத் அறிவியல்: "குறைந்த குறியீடு/குறியீடு இல்லை" வழி
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ta/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | மேகவணிகியில் தரவுத் அறிவியல்: குறைந்த குறியீடு - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Arbejde med data: Relationelle databaser
 
-|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Arbejde med data: Relationelle databaser - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 

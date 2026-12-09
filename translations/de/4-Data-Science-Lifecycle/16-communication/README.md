@@ -1,6 +1,6 @@
 # Der Lebenszyklus der Datenwissenschaft: Kommunikation
 
-|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/de/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Lebenszyklus der Datenwissenschaft: Kommunikation - _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
 

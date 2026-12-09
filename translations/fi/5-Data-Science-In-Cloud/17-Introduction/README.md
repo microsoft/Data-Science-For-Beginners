@@ -1,6 +1,6 @@
 # Johdanto pilvipohjaiseen data-analytiikkaan
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | Data-analytiikka pilvessä: Johdanto - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

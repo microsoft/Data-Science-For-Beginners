@@ -1,6 +1,6 @@
 # 數據科學在現實世界中的應用
 
-| ![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速寫筆記](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速寫筆記](../../../../translated_images/zh-MO/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               數據科學在現實世界中的應用 - _由 [@nitya](https://twitter.com/nitya) 繪製的速寫筆記_               |
 
@@ -38,7 +38,7 @@
 
 ## 數據科學 + 研究
 
-| ![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速寫筆記](../../sketchnotes/20-DataScience-Research.png) |
+| ![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速寫筆記](../../../../translated_images/zh-MO/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              數據科學與研究 - _由 [@nitya](https://twitter.com/nitya) 繪製的速寫筆記_              |
 
@@ -67,7 +67,7 @@
 
 ## 數據科學 + 人文
 
-| ![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速寫筆記](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速寫筆記](../../../../translated_images/zh-MO/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              數據科學與數字人文 - _由 [@nitya](https://twitter.com/nitya) 繪製的速寫筆記_              |
 
@@ -89,7 +89,7 @@
 
 ## 數據科學 + 可持續性
 
-| ![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速寫筆記](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速寫筆記](../../../../translated_images/zh-MO/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              數據科學與可持續性 - _由 [@nitya](https://twitter.com/nitya) 繪製的速寫筆記_              |
 

@@ -1,6 +1,6 @@
 # Definiranje podataka
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hr/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Definiranje podataka - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

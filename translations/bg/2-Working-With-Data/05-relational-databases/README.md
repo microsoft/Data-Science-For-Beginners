@@ -1,6 +1,6 @@
 # Работа с данни: Релационни бази данни
 
-|![ Скетчно изображение от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Скетчно изображение от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/bg/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Работа с данни: Релационни бази данни - _Скетчно изображение от [@nitya](https://twitter.com/nitya)_ |
 

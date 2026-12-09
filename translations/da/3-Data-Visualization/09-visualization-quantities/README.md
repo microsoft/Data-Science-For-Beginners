@@ -1,6 +1,6 @@
 # Visualisering af mængder
 
-|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Visualisering af mængder - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 

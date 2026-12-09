@@ -1,6 +1,6 @@
 # Наука за данни в облака: Методът "Малко код/Без код"
 
-|![ Скица от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Скица от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/bg/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Наука за данни в облака: Малко код - _Скица от [@nitya](https://twitter.com/nitya)_ |
 

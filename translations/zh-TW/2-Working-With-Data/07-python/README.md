@@ -1,6 +1,6 @@
 # 與資料共舞：Python 與 Pandas 函式庫
 
-| ![ 速記筆記由 [(@sketchthedocs)](https://sketchthedocs.dev) 製作 ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ 速記筆記由 [(@sketchthedocs)](https://sketchthedocs.dev) 製作 ](../../../../translated_images/zh-TW/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 與 Python 共舞 - _速記筆記作者 [@nitya](https://twitter.com/nitya)_                 |
 

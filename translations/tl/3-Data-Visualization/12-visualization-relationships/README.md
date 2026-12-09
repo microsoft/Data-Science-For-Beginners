@@ -1,6 +1,6 @@
 # Pagpapakita ng Relasyon: Lahat Tungkol sa Pulot 🍯
 
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Pagpapakita ng Relasyon - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 

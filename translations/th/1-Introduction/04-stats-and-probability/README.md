@@ -1,6 +1,6 @@
 # บทนำสั้น ๆ เกี่ยวกับสถิติและความน่าจะเป็น
 
-|![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | สถิติและความน่าจะเป็น - _Sketchnote โดย [@nitya](https://twitter.com/nitya)_ |
 

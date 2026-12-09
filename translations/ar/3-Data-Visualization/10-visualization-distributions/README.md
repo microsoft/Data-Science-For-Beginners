@@ -1,6 +1,6 @@
 # تصور التوزيعات
 
-|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ar/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | تصور التوزيعات - _رسم توضيحي بواسطة [@nitya](https://twitter.com/nitya)_ |
 

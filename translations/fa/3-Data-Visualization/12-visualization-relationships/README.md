@@ -1,6 +1,6 @@
 # تجسم روابط: همه چیز درباره عسل 🍯
 
-|![ اسکتچ‌نوت توسط [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ اسکتچ‌نوت توسط [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fa/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |تجسم روابط - _اسکتچ‌نوت توسط [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # مقدمه‌ای بر علم داده در فضای ابری
 
-|![طرح‌نگاری توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/17-DataScience-Cloud.png)|
+|![طرح‌نگاری توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/fa/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | علم داده در فضای ابری: مقدمه - _طرح‌نگاری توسط [@nitya](https://twitter.com/nitya)_ |
 

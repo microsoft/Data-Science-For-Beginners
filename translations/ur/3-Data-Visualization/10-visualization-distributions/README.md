@@ -1,6 +1,6 @@
 # تقسیمات کو بصری بنانا
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) کی طرف سے اسکیچ نوٹ ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) کی طرف سے اسکیچ نوٹ ](../../../../translated_images/ur/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | تقسیمات کو بصری بنانا - _[@nitya](https://twitter.com/nitya) کی طرف سے اسکیچ نوٹ_ |
 

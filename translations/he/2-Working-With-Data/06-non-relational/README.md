@@ -1,6 +1,6 @@
 # עבודה עם נתונים: נתונים לא-רלציוניים
 
-|![סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/06-NoSQL.png)|
+|![סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/he/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |עבודה עם נתוני NoSQL - _סקיצה מאת [@nitya](https://twitter.com/nitya)_|
 

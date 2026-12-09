@@ -1,6 +1,6 @@
 # מחזור החיים של מדעי הנתונים: תקשורת
 
-|![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/he/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | מחזור החיים של מדעי הנתונים: תקשורת - _סקיצה מאת [@nitya](https://twitter.com/nitya)_ |
 

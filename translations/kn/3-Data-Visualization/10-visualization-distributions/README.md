@@ -1,6 +1,6 @@
 # ವಿತರಣೆಯನ್ನು ದೃಶ್ಯೀಕರಿಸುವುದು
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) ಅವರಿಂದ ಸ್ಕೆಚ್ ನೋಟ್ ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) ಅವರಿಂದ ಸ್ಕೆಚ್ ನೋಟ್ ](../../../../translated_images/kn/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | ವಿತರಣೆಯನ್ನು ದೃಶ್ಯೀಕರಿಸುವುದು - _[@nitya](https://twitter.com/nitya) ಅವರಿಂದ ಸ್ಕೆಚ್ ನೋಟ್_ |
 

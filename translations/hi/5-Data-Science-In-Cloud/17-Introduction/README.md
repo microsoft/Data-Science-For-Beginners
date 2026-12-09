@@ -1,6 +1,6 @@
 # क्लाउड में डेटा साइंस का परिचय
 
-|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../../../translated_images/hi/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | क्लाउड में डेटा साइंस: परिचय - _[@nitya](https://twitter.com/nitya) द्वारा स्केच नोट_ |
 

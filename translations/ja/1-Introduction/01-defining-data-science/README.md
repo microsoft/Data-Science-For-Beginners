@@ -1,6 +1,6 @@
 # データサイエンスの定義
 
-| ![ スケッチノート by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ スケッチノート by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ja/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              データサイエンスの定義 - _スケッチノート by [@nitya](https://twitter.com/nitya)_               |
 

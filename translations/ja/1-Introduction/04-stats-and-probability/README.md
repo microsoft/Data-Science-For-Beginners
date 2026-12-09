@@ -1,6 +1,6 @@
 # 統計学と確率論の簡単な紹介
 
-|![ スケッチノート by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ スケッチノート by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ja/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | 統計学と確率論 - _スケッチノート by [@nitya](https://twitter.com/nitya)_ |
 

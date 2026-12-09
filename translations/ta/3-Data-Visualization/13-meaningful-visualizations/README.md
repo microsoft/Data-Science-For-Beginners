@@ -1,6 +1,6 @@
 # அர்த்தமுள்ள காட்சிப்படுத்தல்கள்
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ta/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | அர்த்தமுள்ள காட்சிப்படுத்தல்கள் - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

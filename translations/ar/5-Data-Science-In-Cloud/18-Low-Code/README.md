@@ -1,6 +1,6 @@
 # علم البيانات في السحابة: الطريقة "قليلة الكود/بدون كود"
 
-|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ar/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | علم البيانات في السحابة: قليلة الكود - _رسم توضيحي بواسطة [@nitya](https://twitter.com/nitya)_ |
 

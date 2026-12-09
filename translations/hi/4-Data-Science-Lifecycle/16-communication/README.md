@@ -1,6 +1,6 @@
 # डेटा साइंस जीवनचक्र: संचार
 
-|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा](../../sketchnotes/16-Communicating.png)|
+|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा](../../../../translated_images/hi/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | डेटा साइंस जीवनचक्र: संचार - _[@nitya](https://twitter.com/nitya) द्वारा स्केच नोट_ |
 

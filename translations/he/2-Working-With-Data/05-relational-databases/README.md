@@ -1,6 +1,6 @@
 # עבודה עם נתונים: מסדי נתונים יחסיים
 
-|![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | עבודה עם נתונים: מסדי נתונים יחסיים - _סקצ'נוט מאת [@nitya](https://twitter.com/nitya)_ |
 

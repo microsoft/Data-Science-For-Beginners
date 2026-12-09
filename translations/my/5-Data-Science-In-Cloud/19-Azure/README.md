@@ -1,6 +1,6 @@
 # Cloud တွင် Data Science: "Azure ML SDK" နည်းလမ်း
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Cloud တွင် Data Science: Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Bekerja dengan Data: Basis Data Relasional
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Bekerja Dengan Data: Basis Data Relasional - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

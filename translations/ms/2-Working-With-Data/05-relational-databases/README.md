@@ -1,6 +1,6 @@
 # Bekerja dengan Data: Pangkalan Data Relasi
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Bekerja Dengan Data: Pangkalan Data Relasi - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

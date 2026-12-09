@@ -1,6 +1,6 @@
 # Adatok meghatározása
 
-|![ Sketchnote készítette: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote készítette: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Adatok meghatározása - _Sketchnote készítette: [@nitya](https://twitter.com/nitya)_ |
 

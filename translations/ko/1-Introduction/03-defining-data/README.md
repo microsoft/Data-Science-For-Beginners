@@ -1,6 +1,6 @@
 # 데이터 정의하기
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) 의 스케치노트 ](../../sketchnotes/03-DefiningData.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) 의 스케치노트 ](../../../../translated_images/ko/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |데이터 정의하기 - _[@nitya](https://twitter.com/nitya) 의 스케치노트_ |
 

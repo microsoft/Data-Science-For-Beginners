@@ -1,6 +1,6 @@
 # డేటా సైన్స్ లైఫ్‌సైకిల్: విశ్లేషణ
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/te/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | డేటా సైన్స్ లైఫ్‌సైకిల్: విశ్లేషణ - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

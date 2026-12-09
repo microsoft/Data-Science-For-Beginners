@@ -1,6 +1,6 @@
 # Adatokkal való munka: Adatelőkészítés
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Adatelőkészítés - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # अर्थपूर्ण दृश्यांकन तयार करणे
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/mr/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | अर्थपूर्ण दृश्यांकन - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

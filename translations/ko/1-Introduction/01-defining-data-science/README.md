@@ -1,6 +1,6 @@
 # 데이터 과학 정의
 
-| ![ [(@sketchthedocs)](https://sketchthedocs.dev) 의 스케치노트 ](../../sketchnotes/01-Definitions.png) |
+| ![ [(@sketchthedocs)](https://sketchthedocs.dev) 의 스케치노트 ](../../../../translated_images/ko/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              데이터 과학 정의 - _[@nitya](https://twitter.com/nitya) 의 스케치노트_                     |
 

@@ -1,6 +1,6 @@
 # 視覺化關係：蜂蜜的故事 🍯
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/zh-MO/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |視覺化關係 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

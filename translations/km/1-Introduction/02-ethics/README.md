@@ -1,6 +1,6 @@
 # ការណែនាំអំពី គោរពទិន្នន័យ
 
-|![ Sketchnote ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/km/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | គោរពទិន្នន័យវិទ្យា - _Sketchnote ដោយ [@nitya](https://twitter.com/nitya)_ |
 

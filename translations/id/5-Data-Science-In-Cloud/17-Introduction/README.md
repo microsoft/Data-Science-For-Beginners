@@ -1,6 +1,6 @@
 # Pengantar Data Science di Cloud
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | Data Science di Cloud: Pengantar - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Az adat-tudomány életciklusa: Kommunikáció
 
-|![ Vázlat @sketchthedocs-tól [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Vázlat @sketchthedocs-tól [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/hu/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Adat-tudomány életciklusa: Kommunikáció - _Vázlat [@nitya](https://twitter.com/nitya) által_ |
 

@@ -1,6 +1,6 @@
 # വിതരണങ്ങൾ ദൃശ്യവൽക്കരിക്കൽ
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ml/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | വിതരണങ്ങൾ ദൃശ്യവൽക്കരിക്കൽ - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

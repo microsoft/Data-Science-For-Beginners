@@ -1,6 +1,6 @@
 # Εργασία με Δεδομένα: Σχεσιακές Βάσεις Δεδομένων
 
-|![ Σχεδιαστικό από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Σχεδιαστικό από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Εργασία με Δεδομένα: Σχεσιακές Βάσεις Δεδομένων - _Σχεδιαστικό από [@nitya](https://twitter.com/nitya)_ |
 

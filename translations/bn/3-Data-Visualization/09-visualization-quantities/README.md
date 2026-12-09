@@ -1,6 +1,6 @@
 # পরিমাণের ভিজ্যুয়ালাইজেশন
 
-|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../../../translated_images/bn/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | পরিমাণের ভিজ্যুয়ালাইজেশন - _[@nitya](https://twitter.com/nitya) দ্বারা স্কেচনোট_ |
 

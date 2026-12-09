@@ -1,6 +1,6 @@
 # 데이터 다루기: 파이썬과 Pandas 라이브러리
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 파이썬과 함께하기 - _[@nitya](https://twitter.com/nitya)의 스케치노트_                 |
 

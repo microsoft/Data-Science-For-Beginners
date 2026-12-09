@@ -1,6 +1,6 @@
 # Livssyklusen for datavitenskap: Analysering
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/no/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Livssyklusen for datavitenskap: Analysering - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

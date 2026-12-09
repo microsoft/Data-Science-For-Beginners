@@ -1,6 +1,6 @@
 # ڈیٹا سائنس کی تعریف
 
-| ![ [(@sketchthedocs)](https://sketchthedocs.dev) کی طرف سے اسکیچ نوٹ ](../../sketchnotes/01-Definitions.png) |
+| ![ [(@sketchthedocs)](https://sketchthedocs.dev) کی طرف سے اسکیچ نوٹ ](../../../../translated_images/ur/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              ڈیٹا سائنس کی تعریف - _[@nitya](https://twitter.com/nitya) کی طرف سے اسکیچ نوٹ_               |
 

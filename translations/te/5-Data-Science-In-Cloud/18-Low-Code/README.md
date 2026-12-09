@@ -1,6 +1,6 @@
 # క్లౌడ్‌లో డేటా సైన్స్: "లో కోడ్/నో కోడ్" విధానం
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/te/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | క్లౌడ్‌లో డేటా సైన్స్: లో కోడ్ - _స్కెచ్ నోట్ [@nitya](https://twitter.com/nitya) ద్వారా_ |
 

@@ -1,6 +1,6 @@
 # Наука за данни в облака: Пътят на "Azure ML SDK"
 
-|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/bg/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Наука за данни в облака: Azure ML SDK - _Скетч от [@nitya](https://twitter.com/nitya)_ |
 

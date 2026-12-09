@@ -1,6 +1,6 @@
 # Visualisasi Hubungan: Semua Tentang Madu 🍯
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Visualisasi Hubungan - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

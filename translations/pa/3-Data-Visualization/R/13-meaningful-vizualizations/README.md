@@ -1,6 +1,6 @@
 # ਮਾਨਹੀਣ ਵਿਜੁਅਲਾਈਜ਼ੇਸ਼ਨ ਬਣਾਉਣਾ
 
-|![ ਸਕੈਚਨੋਟ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ ਸਕੈਚਨੋਟ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/pa/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | ਮਾਨਹੀਣ ਵਿਜੁਅਲਾਈਜ਼ੇਸ਼ਨ - _ਸਕੈਚਨੋਟ [@nitya](https://twitter.com/nitya)_ |
 

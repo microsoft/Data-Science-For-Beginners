@@ -1,6 +1,6 @@
 # การแสดงความสัมพันธ์: เรื่องราวของน้ำผึ้ง 🍯
 
-|![ สเก็ตโน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ สเก็ตโน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/th/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |การแสดงความสัมพันธ์ - _สเก็ตโน้ตโดย [@nitya](https://twitter.com/nitya)_ |
 

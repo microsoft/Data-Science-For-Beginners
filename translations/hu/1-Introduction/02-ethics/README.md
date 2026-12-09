@@ -1,6 +1,6 @@
 # Bevezetés az Adatetikába
 
-|![ Vázlatkép [(@sketchthedocs)](https://sketchthedocs.dev) készítésében ](../../sketchnotes/02-Ethics.png)|
+|![ Vázlatkép [(@sketchthedocs)](https://sketchthedocs.dev) készítésében ](../../../../translated_images/hu/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Adattudomány etikája - _Vázlatkép készítette [@nitya](https://twitter.com/nitya)_ |
 

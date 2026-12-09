@@ -1,6 +1,6 @@
 # Увод у науку о подацима у облаку
 
-|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sr/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | Наука о подацима у облаку: Увод - _Скетч од [@nitya](https://twitter.com/nitya)_ |
 

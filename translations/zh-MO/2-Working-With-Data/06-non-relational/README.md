@@ -1,6 +1,6 @@
 # 使用資料：非關聯式資料
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速記筆記](../../sketchnotes/06-NoSQL.png)|
+|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速記筆記](../../../../translated_images/zh-MO/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |使用 NoSQL 資料 - _速記筆記由 [@nitya](https://twitter.com/nitya) 提供_ |
 

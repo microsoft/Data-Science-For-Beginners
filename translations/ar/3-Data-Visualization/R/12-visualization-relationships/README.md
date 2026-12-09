@@ -1,6 +1,6 @@
 # تصور العلاقات: كل شيء عن العسل 🍯
 
-|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ar/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |تصور العلاقات - _رسم توضيحي بواسطة [@nitya](https://twitter.com/nitya)_ |
 

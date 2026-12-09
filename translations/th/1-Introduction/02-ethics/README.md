@@ -1,6 +1,6 @@
 # แนะนำเกี่ยวกับจริยธรรมข้อมูล
 
-|![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | จริยธรรมวิทยาศาสตร์ข้อมูล - _Sketchnote โดย [@nitya](https://twitter.com/nitya)_ |
 

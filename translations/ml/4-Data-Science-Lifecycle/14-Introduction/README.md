@@ -1,6 +1,6 @@
 # ഡാറ്റാ സയൻസ് ലൈഫ്‌സൈക്കിൾ പരിചയം
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ml/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | ഡാറ്റാ സയൻസ് ലൈഫ്‌സൈക്കിൾ പരിചയം - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

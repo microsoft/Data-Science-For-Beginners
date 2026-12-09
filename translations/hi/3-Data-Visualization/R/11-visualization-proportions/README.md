@@ -1,6 +1,6 @@
 # अनुपातों का विज़ुअलाइज़ेशन
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/hi/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |अनुपातों का विज़ुअलाइज़ेशन - _स्केच नोट [@nitya](https://twitter.com/nitya) द्वारा_ |
 

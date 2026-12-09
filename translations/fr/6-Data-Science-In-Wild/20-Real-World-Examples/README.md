@@ -1,6 +1,6 @@
 # La science des données dans le monde réel
 
-| ![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fr/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               La science des données dans le monde réel - _Sketchnote par [@nitya](https://twitter.com/nitya)_               |
 
@@ -38,7 +38,7 @@ La figure montre d'autres domaines et exemples d'application des techniques de s
 
 ## Science des données + Recherche
 
-| ![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fr/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Science des données & Recherche - _Sketchnote par [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@ Les résultats ont montré que bien que la précision globale de la classificati
 
 ## Science des données + Humanités
 
-| ![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fr/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Science des données & Humanités numériques - _Sketchnote par [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@ En utilisant ce flux de travail, nous pouvons explorer les impacts saisonniers s
 
 ## Science des données + Durabilité
 
-| ![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fr/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Science des données & Durabilité - _Sketchnote par [@nitya](https://twitter.com/nitya)_              |
 

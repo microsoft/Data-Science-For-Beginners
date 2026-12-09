@@ -1,6 +1,6 @@
 # தரவியல் அறிவியல் வாழ்நாள் சுழற்சி: தொடர்பு
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ta/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | தரவியல் அறிவியல் வாழ்நாள் சுழற்சி: தொடர்பு - _ஸ்கெட்ச்னோட் [@nitya](https://twitter.com/nitya) மூலம்_ |
 

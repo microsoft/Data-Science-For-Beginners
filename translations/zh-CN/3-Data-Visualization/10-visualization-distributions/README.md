@@ -1,6 +1,6 @@
 # 可视化分布
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 绘制的速记图](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 绘制的速记图](../../../../translated_images/zh-CN/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | 可视化分布 - _速记图由 [@nitya](https://twitter.com/nitya) 绘制_ |
 

@@ -1,6 +1,6 @@
 # सांख्यिकी आणि संभाव्यतेचा संक्षिप्त परिचय
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/mr/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | सांख्यिकी आणि संभाव्यता - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

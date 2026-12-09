@@ -1,6 +1,6 @@
 # Bekerja dengan Data: Python dan Perpustakaan Pandas
 
-| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Bekerja Dengan Python - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_                 |
 

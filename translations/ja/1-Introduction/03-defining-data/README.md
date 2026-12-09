@@ -1,6 +1,6 @@
 # データの定義
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) によるスケッチノート](../../sketchnotes/03-DefiningData.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) によるスケッチノート](../../../../translated_images/ja/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |データの定義 - _[@nitya](https://twitter.com/nitya) によるスケッチノート_ |
 

@@ -1,6 +1,6 @@
 # Наука про дані в хмарі: Шлях "Low code/No code"
 
-|![Скетчнот від [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/18-DataScience-Cloud.png)|
+|![Скетчнот від [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/uk/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Наука про дані в хмарі: Low Code - _Скетчнот від [@nitya](https://twitter.com/nitya)_ |
 

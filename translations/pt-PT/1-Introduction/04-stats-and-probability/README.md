@@ -1,6 +1,6 @@
 # Uma Breve Introdução à Estatística e Probabilidade
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pt-PT/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Estatística e Probabilidade - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
 

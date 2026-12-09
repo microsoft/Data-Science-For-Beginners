@@ -1,6 +1,6 @@
 # तथ्यांक र सम्भाव्यता: एक संक्षिप्त परिचय
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ne/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | तथ्यांक र सम्भाव्यता - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

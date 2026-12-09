@@ -1,6 +1,6 @@
 # Въведение в етиката на данните
 
-|![ Скетч нот от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Скетч нот от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/bg/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Етика на науката за данни - _Скетч нот от [@nitya](https://twitter.com/nitya)_ |
 

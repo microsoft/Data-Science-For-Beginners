@@ -1,6 +1,6 @@
 # ডেটা সায়েন্স লাইফসাইকেল: বিশ্লেষণ
 
-|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../sketchnotes/15-Analyzing.png)|
+|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../../../translated_images/bn/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | ডেটা সায়েন্স লাইফসাইকেল: বিশ্লেষণ - _[@nitya](https://twitter.com/nitya) দ্বারা স্কেচনোট_ |
 

@@ -1,6 +1,6 @@
 # Kufanya kazi na Data: Hifadhidata za Uhusiano
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Kufanya kazi na Data: Hifadhidata za Uhusiano - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 

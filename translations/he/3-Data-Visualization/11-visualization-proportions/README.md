@@ -1,6 +1,6 @@
 # הצגת פרופורציות
 
-|![סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/11-Visualizing-Proportions.png)|
+|![סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/he/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |הצגת פרופורציות - _סקצ'נוט מאת [@nitya](https://twitter.com/nitya)_ |
 

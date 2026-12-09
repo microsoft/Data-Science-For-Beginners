@@ -1,6 +1,6 @@
 # डेटा साइंस की परिभाषा
 
-| ![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../sketchnotes/01-Definitions.png) |
+| ![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../../../translated_images/hi/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              डेटा साइंस की परिभाषा - _[@nitya](https://twitter.com/nitya) द्वारा स्केच नोट_               |
 

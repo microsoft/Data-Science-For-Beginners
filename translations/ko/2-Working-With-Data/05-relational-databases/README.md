@@ -1,6 +1,6 @@
 # 데이터 작업: 관계형 데이터베이스
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | 데이터 작업: 관계형 데이터베이스 - _스케치노트 by [@nitya](https://twitter.com/nitya)_ |
 

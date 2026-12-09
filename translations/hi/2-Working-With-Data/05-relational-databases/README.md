@@ -1,6 +1,6 @@
 # डेटा के साथ काम करना: रिलेशनल डेटाबेस
 
-|![ स्केचनोट द्वारा [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ स्केचनोट द्वारा [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hi/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | डेटा के साथ काम करना: रिलेशनल डेटाबेस - _स्केचनोट द्वारा [@nitya](https://twitter.com/nitya)_ |
 

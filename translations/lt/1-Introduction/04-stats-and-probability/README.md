@@ -1,6 +1,6 @@
 # Trumpas įvadas į statistiką ir tikimybių teoriją
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Statistika ir tikimybių teorija - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

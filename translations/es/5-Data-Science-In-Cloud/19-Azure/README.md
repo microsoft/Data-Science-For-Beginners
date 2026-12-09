@@ -1,6 +1,6 @@
 # Ciencia de Datos en la Nube: El camino del "Azure ML SDK"
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Ciencia de Datos en la Nube: Azure ML SDK - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
 

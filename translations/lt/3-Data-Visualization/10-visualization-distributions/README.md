@@ -1,6 +1,6 @@
 # Vizualizuojame pasiskirstymus
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Vizualizuojame pasiskirstymus - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

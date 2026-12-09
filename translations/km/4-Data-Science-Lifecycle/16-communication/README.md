@@ -1,6 +1,6 @@
 # ជីវចលវដ្តវិទ្យា​ទិន្នន័យ៖ ការទំនាក់ទំនង
 
-|![ សំនេររូបភាពដោយ [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ សំនេររូបភាពដោយ [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/km/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | ជីវចលវដ្តវិទ្យា​ទិន្នន័យ៖ ការទំនាក់ទំនង - _សំនេររូបភាពដោយ [@nitya](https://twitter.com/nitya)_ |
 

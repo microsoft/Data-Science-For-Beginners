@@ -1,6 +1,6 @@
 # ڈیٹا کے ساتھ کام کرنا: ڈیٹا کی تیاری
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) کی طرف سے اسکیچ نوٹ ](../../sketchnotes/08-DataPreparation.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) کی طرف سے اسکیچ نوٹ ](../../../../translated_images/ur/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |ڈیٹا کی تیاری - _[@nitya](https://twitter.com/nitya) کی طرف سے اسکیچ نوٹ_ |
 

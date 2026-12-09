@@ -1,6 +1,6 @@
 # Дефиниране на Данни
 
-|![ Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/bg/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Дефиниране на Данни - _Скетчноут от [@nitya](https://twitter.com/nitya)_ |
 

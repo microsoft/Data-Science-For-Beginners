@@ -1,6 +1,6 @@
 # تجسم نسبت‌ها
 
-|![طرح دستی توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/11-Visualizing-Proportions.png)|
+|![طرح دستی توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/fa/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |تجسم نسبت‌ها - _طرح دستی توسط [@nitya](https://twitter.com/nitya)_ |
 

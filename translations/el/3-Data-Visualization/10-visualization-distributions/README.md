@@ -1,6 +1,6 @@
 # Οπτικοποίηση Κατανομών
 
-|![ Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Οπτικοποίηση Κατανομών - _Σκίτσο από [@nitya](https://twitter.com/nitya)_ |
 

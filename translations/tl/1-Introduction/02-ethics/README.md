@@ -1,6 +1,6 @@
 # Panimula sa Etika ng Data
 
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Etika ng Data Science - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 

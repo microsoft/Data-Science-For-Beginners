@@ -1,6 +1,6 @@
 # Skabe Meningsfulde Visualiseringer
 
-|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Meningsfulde Visualiseringer - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 

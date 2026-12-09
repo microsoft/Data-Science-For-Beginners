@@ -1,6 +1,6 @@
 # ക്ലൗഡിലെ ഡാറ്റാ സയൻസിലേക്ക് പരിചയം
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ml/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | ക്ലൗഡിലെ ഡാറ്റാ സയൻസ്: പരിചയം - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

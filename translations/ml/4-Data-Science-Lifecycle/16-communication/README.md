@@ -1,6 +1,6 @@
 # ഡാറ്റ സയൻസ് ലൈഫ്‌സൈക്കിൾ: കമ്മ്യൂണിക്കേഷൻ
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ml/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | ഡാറ്റ സയൻസ് ലൈഫ്‌സൈക്കിൾ: കമ്മ്യൂണിക്കേഷൻ - _സ്കെച്ച്നോട്ട് [@nitya](https://twitter.com/nitya) എന്നവരാൽ_ |
 

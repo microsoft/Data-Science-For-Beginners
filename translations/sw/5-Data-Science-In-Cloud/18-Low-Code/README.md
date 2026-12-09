@@ -1,6 +1,6 @@
 # Sayansi ya Takwimu katika Wingu: Njia ya "Low code/No code"
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Sayansi ya Takwimu Katika Wingu: Low Code - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 

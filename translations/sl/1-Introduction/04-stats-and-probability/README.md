@@ -1,6 +1,6 @@
 # Kratek uvod v statistiko in verjetnost
 
-|![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Statistika in verjetnost - _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_ |
 

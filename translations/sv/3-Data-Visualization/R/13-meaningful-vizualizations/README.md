@@ -1,6 +1,6 @@
 # Skapa Meningsfulla Visualiseringar
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/sv/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Meningsfulla Visualiseringar - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Wizualizacja Zależności: Wszystko o Miodzie 🍯
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/pl/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Wizualizacja Zależności - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
 

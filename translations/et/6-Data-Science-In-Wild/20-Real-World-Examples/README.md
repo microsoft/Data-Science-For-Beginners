@@ -1,6 +1,6 @@
 # Andmeteadus päriselus
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               Andmeteadus päriselus - _Sketchnote by [@nitya](https://twitter.com/nitya)_                        |
 
@@ -38,7 +38,7 @@ Joonis näitab teisi valdkondi ja näiteid andmeteaduse tehnikate rakendamiseks.
 
 ## Andmeteadus + Teadusuuringud
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Andmeteadus ja teadusuuringud - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@ Tulemused näitasid, et kuigi üldine klassifikatsiooni täpsus oli hea, oli mä
 
 ## Andmeteadus + Humanitaarteadused
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Andmeteadus ja digitaalsed humanitaarteadused - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@ Selle töövoo abil saame uurida hooajalisi mõjusid luuletuste sentimentidele j
 
 ## Andmeteadus + Jätkusuutlikkus
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Andmeteadus ja jätkusuutlikkus - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
 

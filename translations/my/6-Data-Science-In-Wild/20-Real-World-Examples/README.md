@@ -1,6 +1,6 @@
 # ဒေတာ သိပ္ပံကို အမှန်တကယ်ကမ္ဘာပေါ်မှာ
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               ဒေတာ သိပ္ပံကို အမှန်တကယ်ကမ္ဘာပေါ်မှာ - _Sketchnote by [@nitya](https://twitter.com/nitya)_               |
 
@@ -37,7 +37,7 @@ AI ကို လူသုံးတန်းမြှင့်တင်ခြင�
 
 ## ဒေတာ သိပ္ပံ + သုတေသန
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              ဒေတာ သိပ္ပံနဲ့ သုတေသန - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@ AI ကို လူသုံးတန်းမြှင့်တင်ခြင�
 
 ## ဒေတာ သိပ္ပံ + လူမှုဗေဒ
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              ဒေတာ သိပ္ပံနဲ့ ဒစ်ဂျစ်တယ် လူမှုဗေဒ - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
 
@@ -91,7 +91,7 @@ AI ကို လူသုံးတန်းမြှင့်တင်ခြင�
 
 ## ဒေတာ သိပ္ပံ + တာဝန်ခံတည်ဆောက်မှု
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              ဒေတာ သိပ္ပံနဲ့ တာဝန်ခံတည်ဆောက်မှု - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
 

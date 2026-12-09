@@ -1,6 +1,6 @@
 # 可视化关系：关于蜂蜜的一切 🍯
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/zh-CN/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |可视化关系 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Definindo Ciência de Dados
 
-| ![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pt-BR/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              Definindo Ciência de Dados - _Sketchnote por [@nitya](https://twitter.com/nitya)_         |
 

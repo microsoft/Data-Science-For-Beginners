@@ -1,6 +1,6 @@
 # Животни циклус наука о подацима: Комуникација
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/sr/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Животни циклус наука о подацима: Комуникација - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

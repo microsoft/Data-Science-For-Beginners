@@ -1,6 +1,6 @@
 # علم داده در فضای ابری: روش "Azure ML SDK"
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fa/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | علم داده در فضای ابری: Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # डेटासह काम करणे: नॉन-रिलेशनल डेटा
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/mr/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |नॉन-रिलेशनल डेटासह काम करणे - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # יצירת ויזואליזציות משמעותיות
 
-|![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/he/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | ויזואליזציות משמעותיות - _סקצ'נוט מאת [@nitya](https://twitter.com/nitya)_ |
 

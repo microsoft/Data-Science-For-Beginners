@@ -1,6 +1,6 @@
 # Визуелизација количина
 
-|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sr/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Визуелизација количина - _Скетч од [@nitya](https://twitter.com/nitya)_ |
 

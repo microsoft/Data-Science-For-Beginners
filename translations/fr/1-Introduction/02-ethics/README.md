@@ -1,6 +1,6 @@
 # Introduction à l'éthique des données
 
-|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fr/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Éthique des données - _Sketchnote par [@nitya](https://twitter.com/nitya)_ |
 

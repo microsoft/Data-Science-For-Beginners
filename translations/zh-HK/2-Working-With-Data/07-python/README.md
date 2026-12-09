@@ -1,6 +1,6 @@
 # 處理數據：Python 與 Pandas 庫
 
-| ![ 筆記手稿由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製 ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ 筆記手稿由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製 ](../../../../translated_images/zh-HK/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 使用 Python - _筆記手稿由 [@nitya](https://twitter.com/nitya) 繪製_                 |
 

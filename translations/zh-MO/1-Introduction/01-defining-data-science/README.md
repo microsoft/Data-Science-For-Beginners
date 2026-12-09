@@ -1,6 +1,6 @@
 # 定義數據科學
 
-| ![ 由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記 ](../../sketchnotes/01-Definitions.png) |
+| ![ 由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記 ](../../../../translated_images/zh-MO/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              定義數據科學 - _由 [@nitya](https://twitter.com/nitya) 繪製的手繪筆記_                     |
 

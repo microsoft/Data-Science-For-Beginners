@@ -1,6 +1,6 @@
 # Introduktion til Dataetik
 
-|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Data Science Ethics - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 

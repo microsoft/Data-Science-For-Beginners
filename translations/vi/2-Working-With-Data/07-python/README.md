@@ -1,6 +1,6 @@
 # Làm việc với Dữ liệu: Python và Thư viện Pandas
 
-| ![ Sketchnote bởi [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote bởi [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Làm việc Với Python - _Sketchnote bởi [@nitya](https://twitter.com/nitya)_                 |
 

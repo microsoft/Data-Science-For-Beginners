@@ -1,6 +1,6 @@
 # Data Science di Cloud: Cara "Azure ML SDK"
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Data Science di Cloud: Azure ML SDK - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

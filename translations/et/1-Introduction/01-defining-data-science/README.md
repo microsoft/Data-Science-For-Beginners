@@ -1,6 +1,6 @@
 # Andmeteaduse määratlemine
 
-| ![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------------: |
 |              Andmeteaduse määratlemine - _Sketchnote autorilt [@nitya](https://twitter.com/nitya)_           |
 

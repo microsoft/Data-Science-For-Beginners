@@ -1,6 +1,6 @@
 # Data Science di Cloud: Cara "Low code/No code"
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Data Science di Cloud: Low Code - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

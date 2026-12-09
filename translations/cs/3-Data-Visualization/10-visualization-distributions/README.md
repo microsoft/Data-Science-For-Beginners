@@ -1,6 +1,6 @@
 # Vizualizace distribucí
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Vizualizace distribucí - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

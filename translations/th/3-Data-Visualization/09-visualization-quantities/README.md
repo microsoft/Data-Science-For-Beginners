@@ -1,6 +1,6 @@
 # การแสดงผลข้อมูลเชิงปริมาณ
 
-|![ สเก็ตโน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ สเก็ตโน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | การแสดงผลข้อมูลเชิงปริมาณ - _สเก็ตโน้ตโดย [@nitya](https://twitter.com/nitya)_ |
 

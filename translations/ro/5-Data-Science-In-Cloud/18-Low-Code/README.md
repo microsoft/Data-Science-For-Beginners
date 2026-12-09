@@ -1,6 +1,6 @@
 # Știința Datelor în Cloud: Metoda "Low code/No code"
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Știința Datelor în Cloud: Low Code - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 
