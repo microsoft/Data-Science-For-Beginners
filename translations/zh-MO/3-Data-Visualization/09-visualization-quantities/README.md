@@ -1,6 +1,6 @@
 # 視覺化數量
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記](../../../../translated_images/zh-MO/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | 視覺化數量 - _手繪筆記由 [@nitya](https://twitter.com/nitya) 繪製_ |
 

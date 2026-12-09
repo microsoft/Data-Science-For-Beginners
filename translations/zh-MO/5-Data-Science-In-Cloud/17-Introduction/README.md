@@ -1,6 +1,6 @@
 # 雲端中的資料科學入門
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-MO/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | 雲端中的資料科學：入門 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

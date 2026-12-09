@@ -1,6 +1,6 @@
 # 數據科學生命周期：分析
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記](../../sketchnotes/15-Analyzing.png)|
+|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記](../../../../translated_images/zh-HK/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | 數據科學生命周期：分析 - _手繪筆記由 [@nitya](https://twitter.com/nitya) 繪製_ |
 

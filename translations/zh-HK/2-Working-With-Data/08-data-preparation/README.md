@@ -1,6 +1,6 @@
 # 處理數據：數據準備
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-HK/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |數據準備 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

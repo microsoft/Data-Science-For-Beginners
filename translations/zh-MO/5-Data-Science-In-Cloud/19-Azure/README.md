@@ -1,6 +1,6 @@
 # 雲端中的數據科學：使用 "Azure ML SDK"
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的示意圖](../../sketchnotes/19-DataScience-Cloud.png)|
+|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的示意圖](../../../../translated_images/zh-MO/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | 雲端中的數據科學：Azure ML SDK - _由 [@nitya](https://twitter.com/nitya) 繪製的示意圖_ |
 

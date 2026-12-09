@@ -1,6 +1,6 @@
 # 資料處理：資料準備
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速記筆記](../../sketchnotes/08-DataPreparation.png)|
+|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速記筆記](../../../../translated_images/zh-MO/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |資料準備 - _由 [@nitya](https://twitter.com/nitya) 繪製的速記筆記_ |
 

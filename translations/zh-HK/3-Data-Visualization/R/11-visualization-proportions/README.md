@@ -1,6 +1,6 @@
 # 視覺化比例
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速記筆記](../../../sketchnotes/11-Visualizing-Proportions.png)|
+|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速記筆記](../../../../../translated_images/zh-HK/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |視覺化比例 - _速記筆記由 [@nitya](https://twitter.com/nitya) 繪製_ |
 
