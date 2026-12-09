@@ -1,6 +1,6 @@
 # Trabajando con Datos: Python y la Biblioteca Pandas
 
-| ![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Trabajando Con Python - _Sketchnote por [@nitya](https://twitter.com/nitya)_                 |
 

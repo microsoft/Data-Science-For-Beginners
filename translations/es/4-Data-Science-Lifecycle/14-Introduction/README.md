@@ -1,6 +1,6 @@
 # Introducción al Ciclo de Vida de la Ciencia de Datos
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Introducción al Ciclo de Vida de la Ciencia de Datos - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
 

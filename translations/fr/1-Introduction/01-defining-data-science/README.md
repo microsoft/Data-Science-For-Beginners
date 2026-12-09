@@ -1,6 +1,6 @@
 # Définir la Science des Données
 
-| ![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fr/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              Définir la Science des Données - _Sketchnote par [@nitya](https://twitter.com/nitya)_     |
 

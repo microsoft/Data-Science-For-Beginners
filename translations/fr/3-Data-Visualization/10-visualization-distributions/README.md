@@ -1,6 +1,6 @@
 # Visualiser les distributions
 
-|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fr/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Visualiser les distributions - _Sketchnote par [@nitya](https://twitter.com/nitya)_ |
 
