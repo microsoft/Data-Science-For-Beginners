@@ -1,6 +1,6 @@
 # Οπτικοποίηση Ποσοτήτων
 
-|![ Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Οπτικοποίηση Ποσοτήτων - _Σκίτσο από [@nitya](https://twitter.com/nitya)_ |
 

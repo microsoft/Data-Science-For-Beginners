@@ -1,6 +1,6 @@
 # Μια Σύντομη Εισαγωγή στη Στατιστική και την Πιθανότητα
 
-|![ Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Στατιστική και Θεωρία Πιθανοτήτων - _Σκίτσο από [@nitya](https://twitter.com/nitya)_ |
 

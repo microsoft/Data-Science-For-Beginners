@@ -1,6 +1,6 @@
 # การแสดงภาพการกระจายตัวของข้อมูล
 
-|![ภาพสเก็ตช์โดย [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ภาพสเก็ตช์โดย [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/th/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | การแสดงภาพการกระจายตัวของข้อมูล - _ภาพสเก็ตช์โดย [@nitya](https://twitter.com/nitya)_ |
 

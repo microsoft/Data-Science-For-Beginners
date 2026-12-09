@@ -1,6 +1,6 @@
 # Εργασία με Δεδομένα: Προετοιμασία Δεδομένων
 
-|![ Σημειώσεις από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Σημειώσεις από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Προετοιμασία Δεδομένων - _Σημειώσεις από [@nitya](https://twitter.com/nitya)_ |
 

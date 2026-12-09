@@ -1,6 +1,6 @@
 # Επιστήμη Δεδομένων στο Cloud: Η μέθοδος "Low code/No code"
 
-|![ Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Επιστήμη Δεδομένων στο Cloud: Low Code - _Σκίτσο από [@nitya](https://twitter.com/nitya)_ |
 

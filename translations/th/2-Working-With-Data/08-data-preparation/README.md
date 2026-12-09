@@ -1,6 +1,6 @@
 # การทำงานกับข้อมูล: การเตรียมข้อมูล
 
-|![ สเก็ตโน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ สเก็ตโน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |การเตรียมข้อมูล - _สเก็ตโน้ตโดย [@nitya](https://twitter.com/nitya)_ |
 

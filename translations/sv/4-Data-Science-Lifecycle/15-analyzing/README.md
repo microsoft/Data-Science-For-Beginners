@@ -1,6 +1,6 @@
 # Livscykeln för datavetenskap: Analysera
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Livscykeln för datavetenskap: Analysera - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

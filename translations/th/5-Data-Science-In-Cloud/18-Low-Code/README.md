@@ -1,6 +1,6 @@
 # วิทยาศาสตร์ข้อมูลบนคลาวด์: วิธี "Low code/No code"
 
-|![ภาพสเก็ตช์โดย [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ภาพสเก็ตช์โดย [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/th/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | วิทยาศาสตร์ข้อมูลบนคลาวด์: Low Code - _ภาพสเก็ตช์โดย [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Introduktion till livscykeln för dataanalys
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Introduktion till livscykeln för dataanalys - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

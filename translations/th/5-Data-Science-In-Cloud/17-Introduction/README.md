@@ -1,6 +1,6 @@
 # การแนะนำวิทยาศาสตร์ข้อมูลในระบบคลาวด์
 
-|![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | วิทยาศาสตร์ข้อมูลในระบบคลาวด์: การแนะนำ - _Sketchnote โดย [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Οπτικοποίηση Αναλογιών
 
-|![ Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |Οπτικοποίηση Αναλογιών - _Σκίτσο από [@nitya](https://twitter.com/nitya)_ |
 

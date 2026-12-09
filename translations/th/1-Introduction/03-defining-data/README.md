@@ -1,6 +1,6 @@
 # การกำหนดข้อมูล
 
-|![ สเก็ตช์โน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ สเก็ตช์โน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |การกำหนดข้อมูล - _สเก็ตช์โน้ตโดย [@nitya](https://twitter.com/nitya)_ |
 

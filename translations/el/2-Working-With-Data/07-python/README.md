@@ -1,6 +1,6 @@
 # Εργασία με Δεδομένα: Python και η Βιβλιοθήκη Pandas
 
-| ![ Σχεδιάγραμμα από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Σχεδιάγραμμα από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Εργασία με Python - _Σχεδιάγραμμα από [@nitya](https://twitter.com/nitya)_                 |
 

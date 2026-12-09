@@ -1,6 +1,6 @@
 # การทำงานกับข้อมูล: ข้อมูลแบบไม่สัมพันธ์กัน
 
-|![ สเก็ตโน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ สเก็ตโน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |การทำงานกับข้อมูล NoSQL - _สเก็ตโน้ตโดย [@nitya](https://twitter.com/nitya)_ |
 

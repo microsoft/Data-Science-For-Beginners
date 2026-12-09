@@ -1,6 +1,6 @@
 # Arbeta med data: Icke-relationell data
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |Arbeta med NoSQL-data - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

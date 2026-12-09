@@ -1,6 +1,6 @@
 # Data Science i molnet: "Azure ML SDK"-metoden
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Data Science i molnet: Azure ML SDK - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

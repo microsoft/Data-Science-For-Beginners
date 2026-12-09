@@ -1,6 +1,6 @@
 # Arbeta med data: Relationsdatabaser
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Arbeta med data: Relationsdatabaser - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

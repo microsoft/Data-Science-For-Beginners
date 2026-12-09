@@ -1,6 +1,6 @@
 # Ορισμός της Επιστήμης των Δεδομένων
 
-| ![ Σχεδίαση από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ Σχεδίαση από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :--------------------------------------------------------------------------------------------------: |
 |          Ορισμός της Επιστήμης των Δεδομένων - _Σχεδίαση από [@nitya](https://twitter.com/nitya)_         |
 

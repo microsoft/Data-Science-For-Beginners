@@ -1,6 +1,6 @@
 # Arbeta med data: Databeredning
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Databeredning - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

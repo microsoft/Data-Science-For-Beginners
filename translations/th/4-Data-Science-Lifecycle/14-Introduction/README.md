@@ -1,6 +1,6 @@
 # บทนำสู่วงจรชีวิตของวิทยาศาสตร์ข้อมูล
 
-|![ สเก็ตช์โน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ สเก็ตช์โน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | บทนำสู่วงจรชีวิตของวิทยาศาสตร์ข้อมูล - _สเก็ตช์โน้ตโดย [@nitya](https://twitter.com/nitya)_ |
 

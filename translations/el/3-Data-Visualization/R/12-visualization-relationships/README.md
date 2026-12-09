@@ -1,6 +1,6 @@
 # Οπτικοποίηση Σχέσεων: Όλα για το Μέλι 🍯
 
-|![ Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/el/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Οπτικοποίηση Σχέσεων - _Σκίτσο από [@nitya](https://twitter.com/nitya)_ |
 

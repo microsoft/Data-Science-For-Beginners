@@ -1,6 +1,6 @@
 # การสร้างภาพข้อมูลที่มีความหมาย
 
-|![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | การสร้างภาพข้อมูลที่มีความหมาย - _Sketchnote โดย [@nitya](https://twitter.com/nitya)_ |
 
