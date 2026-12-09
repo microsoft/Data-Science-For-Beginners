@@ -1,6 +1,6 @@
 # 통계와 확률에 대한 간단한 소개
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | 통계와 확률 - _스케치노트 by [@nitya](https://twitter.com/nitya)_ |
 

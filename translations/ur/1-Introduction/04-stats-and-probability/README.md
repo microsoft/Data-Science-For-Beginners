@@ -1,6 +1,6 @@
 # شماریات اور احتمال کا مختصر تعارف
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ur/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | شماریات اور احتمال - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

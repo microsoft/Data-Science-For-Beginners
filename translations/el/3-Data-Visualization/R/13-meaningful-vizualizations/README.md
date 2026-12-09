@@ -1,6 +1,6 @@
 # Δημιουργία Σημαντικών Οπτικοποιήσεων
 
-|![ Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/el/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Σημαντικές Οπτικοποιήσεις - _Σκίτσο από [@nitya](https://twitter.com/nitya)_ |
 

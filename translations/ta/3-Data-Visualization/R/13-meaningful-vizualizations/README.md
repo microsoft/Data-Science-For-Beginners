@@ -1,6 +1,6 @@
 # அர்த்தமுள்ள காட்சிப்படுத்தல்கள் உருவாக்குதல்
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) என்பவரின் ஸ்கெட்ச் நோட்](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) என்பவரின் ஸ்கெட்ச் நோட்](../../../../../translated_images/ta/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | அர்த்தமுள்ள காட்சிப்படுத்தல்கள் - _[@nitya](https://twitter.com/nitya) என்பவரின் ஸ்கெட்ச் நோட்_ |
 

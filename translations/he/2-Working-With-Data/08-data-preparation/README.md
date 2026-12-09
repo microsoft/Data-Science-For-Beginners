@@ -1,6 +1,6 @@
 # עבודה עם נתונים: הכנת נתונים
 
-|![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |הכנת נתונים - _סקצ'נוט מאת [@nitya](https://twitter.com/nitya)_ |
 

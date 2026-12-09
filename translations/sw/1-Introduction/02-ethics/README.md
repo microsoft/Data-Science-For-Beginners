@@ -1,6 +1,6 @@
 # Utangulizi wa Maadili ya Takwimu
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Maadili ya Sayansi ya Takwimu - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 

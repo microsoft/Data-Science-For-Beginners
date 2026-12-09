@@ -1,6 +1,6 @@
 # Definice datové vědy
 
-| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              Definice datové vědy - _Sketchnote od [@nitya](https://twitter.com/nitya)_               |
 

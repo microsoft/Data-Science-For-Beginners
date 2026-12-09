@@ -1,6 +1,6 @@
 # Știința Datelor în Lumea Reală
 
-| ![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               Știința Datelor în Lumea Reală - _Sketchnote de [@nitya](https://twitter.com/nitya)_               |
 
@@ -38,7 +38,7 @@ Figura arată alte domenii și exemple de aplicare a tehnicilor de știința dat
 
 ## Știința Datelor + Cercetare
 
-| ![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Știința Datelor & Cercetare - _Sketchnote de [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@ Rezultatele au arătat că, deși acuratețea generală a clasificării era bun�
 
 ## Știința Datelor + Umanistică
 
-| ![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Știința Datelor & Umanistică Digitală - _Sketchnote de [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@ Folosind acest flux de lucru, putem explora impactul sezonier asupra sentimentul
 
 ## Știința Datelor + Sustenabilitate
 
-| ![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Știința Datelor & Sustenabilitate - _Sketchnote de [@nitya](https://twitter.com/nitya)_              |
 

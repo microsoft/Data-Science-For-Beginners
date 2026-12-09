@@ -1,6 +1,6 @@
 # అర్థవంతమైన విజువలైజేషన్లు చేయడం
 
-|![ స్కెచ్ నోట్ [(@sketchthedocs)](https://sketchthedocs.dev) ద్వారా ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ స్కెచ్ నోట్ [(@sketchthedocs)](https://sketchthedocs.dev) ద్వారా ](../../../../translated_images/te/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | అర్థవంతమైన విజువలైజేషన్లు - _స్కెచ్ నోట్ [@nitya](https://twitter.com/nitya) ద్వారా_ |
 

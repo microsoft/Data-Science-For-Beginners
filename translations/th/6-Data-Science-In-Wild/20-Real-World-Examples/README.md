@@ -1,6 +1,6 @@
 # วิทยาศาสตร์ข้อมูลในโลกแห่งความจริง
 
-| ![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               วิทยาศาสตร์ข้อมูลในโลกแห่งความจริง - _Sketchnote โดย [@nitya](https://twitter.com/nitya)_               |
 
@@ -38,7 +38,7 @@
 
 ## วิทยาศาสตร์ข้อมูล + การวิจัย
 
-| ![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              วิทยาศาสตร์ข้อมูล & การวิจัย - _Sketchnote โดย [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@
 
 ## วิทยาศาสตร์ข้อมูล + มนุษยศาสตร์
 
-| ![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              วิทยาศาสตร์ข้อมูล & มนุษยศาสตร์ดิจิทัล - _Sketchnote โดย [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@
 
 ## วิทยาศาสตร์ข้อมูล + ความยั่งยืน
 
-| ![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              วิทยาศาสตร์ข้อมูล & ความยั่งยืน - _Sketchnote โดย [@nitya](https://twitter.com/nitya)_              |
 

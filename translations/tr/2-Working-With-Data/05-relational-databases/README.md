@@ -1,6 +1,6 @@
 # Veri ile Çalışmak: İlişkisel Veritabanları
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Veri ile Çalışmak: İlişkisel Veritabanları - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

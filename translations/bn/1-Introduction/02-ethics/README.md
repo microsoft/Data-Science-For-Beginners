@@ -1,6 +1,6 @@
 # ডেটা এথিক্সের পরিচিতি
 
-|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../sketchnotes/02-Ethics.png)|
+|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../../../translated_images/bn/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | ডেটা সায়েন্স এথিক্স - _স্কেচনোট [@nitya](https://twitter.com/nitya) দ্বারা_ |
 

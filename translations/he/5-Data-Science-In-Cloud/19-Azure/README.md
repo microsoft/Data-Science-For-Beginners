@@ -1,6 +1,6 @@
 # מדע הנתונים בענן: הדרך של "Azure ML SDK"
 
-|![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | מדע הנתונים בענן: Azure ML SDK - _סקיצה מאת [@nitya](https://twitter.com/nitya)_ |
 

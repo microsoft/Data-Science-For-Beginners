@@ -1,6 +1,6 @@
 # Andmetega töötamine: relatsioonandmebaasid
 
-|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Andmetega töötamine: relatsioonandmebaasid - _Sketchnote autorilt [@nitya](https://twitter.com/nitya)_ |
 

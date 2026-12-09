@@ -1,6 +1,6 @@
 # உறவுகளை காட்சிப்படுத்துதல்: தேனின் அழகிய உலகம் 🍯
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ta/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |உறவுகளை காட்சிப்படுத்துதல் - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

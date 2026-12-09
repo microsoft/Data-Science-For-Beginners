@@ -1,6 +1,6 @@
 # Werken met Gegevens: Python en de Pandas Bibliotheek
 
-| ![ Sketchnote van [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote van [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Werken met Python - _Sketchnote door [@nitya](https://twitter.com/nitya)_                 |
 

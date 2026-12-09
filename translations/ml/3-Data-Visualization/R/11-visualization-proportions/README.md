@@ -1,6 +1,6 @@
 # അനുപാതങ്ങൾ ദൃശ്യവൽക്കരിക്കൽ
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ml/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |അനുപാതങ്ങൾ ദൃശ്യവൽക്കരിക്കൽ - _സ്കെച്ച്നോട്ട് [@nitya](https://twitter.com/nitya) യിൽ നിന്നുള്ളത്_ |
 

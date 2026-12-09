@@ -1,6 +1,6 @@
 # Il Ciclo di Vita della Data Science: Comunicazione
 
-|![ Sketchnote di [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote di [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/it/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Ciclo di Vita della Data Science: Comunicazione - _Sketchnote di [@nitya](https://twitter.com/nitya)_ |
 

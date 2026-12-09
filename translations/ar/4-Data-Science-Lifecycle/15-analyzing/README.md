@@ -1,6 +1,6 @@
 # دورة حياة علم البيانات: التحليل
 
-|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ar/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | دورة حياة علم البيانات: التحليل - _رسم توضيحي بواسطة [@nitya](https://twitter.com/nitya)_ |
 

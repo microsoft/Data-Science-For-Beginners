@@ -1,6 +1,6 @@
 # Жизнен цикъл на науката за данни: Анализиране
 
-|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/bg/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Жизнен цикъл на науката за данни: Анализиране - _Скетч от [@nitya](https://twitter.com/nitya)_ |
 

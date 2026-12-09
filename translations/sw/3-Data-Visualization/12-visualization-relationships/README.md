@@ -1,6 +1,6 @@
 # Kuonyesha Mahusiano: Yote Kuhusu Asali 🍯
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Kuonyesha Mahusiano - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 

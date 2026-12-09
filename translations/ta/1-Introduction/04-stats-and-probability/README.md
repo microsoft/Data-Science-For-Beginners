@@ -1,6 +1,6 @@
 # 통계학 மற்றும் சாத்தியக்கூறு குறித்த சுருக்கமான அறிமுகம்
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) வழங்கிய ஸ்கெட்ச் நோட்டு ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) வழங்கிய ஸ்கெட்ச் நோட்டு ](../../../../translated_images/ta/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | ஸ்டாட்டிஸ்டிக்ஸ் மற்றும் சாத்தியக்கூறு - _[@nitya](https://twitter.com/nitya) வழங்கிய ஸ்கெட்ச் நோட்டு_ |
 

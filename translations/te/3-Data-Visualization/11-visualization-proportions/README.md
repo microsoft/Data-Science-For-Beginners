@@ -1,6 +1,6 @@
 # భాగాలను దృశ్యీకరించడం
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/te/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |భాగాలను దృశ్యీకరించడం - _స్కెచ్ నోట్ [@nitya](https://twitter.com/nitya) ద్వారా_ |
 

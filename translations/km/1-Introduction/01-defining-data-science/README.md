@@ -1,6 +1,6 @@
 # ការកំណត់វិទ្យាសាស្ត្រទិន្នន័យ
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/km/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              ការកំណត់វិទ្យាសាស្ត្រទិន្នន័យ - _Sketchnote ដោយ [@nitya](https://twitter.com/nitya)_               |
 

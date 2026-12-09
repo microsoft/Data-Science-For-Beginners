@@ -1,6 +1,6 @@
 # အချိုးအစားများကိုမြင်နိုင်စေခြင်း
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | အချိုးအစားများကိုမြင်နိုင်စေခြင်း - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

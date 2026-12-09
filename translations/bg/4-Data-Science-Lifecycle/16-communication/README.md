@@ -1,6 +1,6 @@
 # Жизнен цикъл на науката за данни: Комуникация
 
-|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/bg/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Жизнен цикъл на науката за данни: Комуникация - _Скетч от [@nitya](https://twitter.com/nitya)_ |
 

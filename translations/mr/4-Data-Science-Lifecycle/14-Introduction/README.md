@@ -1,6 +1,6 @@
 # डेटा सायन्स जीवनचक्राची ओळख
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/mr/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | डेटा सायन्स जीवनचक्राची ओळख - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

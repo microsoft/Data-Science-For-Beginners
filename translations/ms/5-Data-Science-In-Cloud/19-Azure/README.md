@@ -1,6 +1,6 @@
 # Sains Data di Awan: Cara "Azure ML SDK"
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Sains Data di Awan: Azure ML SDK - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Datawetenschap in de Cloud: De "Azure ML SDK"-aanpak
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Datawetenschap in de Cloud: Azure ML SDK - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 

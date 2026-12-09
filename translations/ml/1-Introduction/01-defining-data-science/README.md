@@ -1,6 +1,6 @@
 # ഡാറ്റാ സയൻസ് നിർവചിക്കൽ
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ml/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              ഡാറ്റാ സയൻസ് നിർവചിക്കൽ - _Sketchnote by [@nitya](https://twitter.com/nitya)_               |
 

@@ -1,6 +1,6 @@
 # 定义数据
 
-|![ 草图笔记由 [(@sketchthedocs)](https://sketchthedocs.dev) 提供 ](../../sketchnotes/03-DefiningData.png)|
+|![ 草图笔记由 [(@sketchthedocs)](https://sketchthedocs.dev) 提供 ](../../../../translated_images/zh-CN/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |定义数据 - _草图笔记作者 [@nitya](https://twitter.com/nitya)_ |
 

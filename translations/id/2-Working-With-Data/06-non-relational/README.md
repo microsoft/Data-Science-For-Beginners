@@ -1,6 +1,6 @@
 # Bekerja dengan Data: Data Non-Relasional
 
-|![Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/06-NoSQL.png)|
+|![Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/id/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |Bekerja dengan Data NoSQL - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_|
 

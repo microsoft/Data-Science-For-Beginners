@@ -1,6 +1,6 @@
 # Введение в этику данных
 
-|![Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/02-Ethics.png)|
+|![Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ru/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Этика данных - _Скетчноут от [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # नातेसंबंधांचे दृश्यांकन: मधाबद्दल सर्व काही 🍯
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/mr/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |नातेसंबंधांचे दृश्यांकन - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

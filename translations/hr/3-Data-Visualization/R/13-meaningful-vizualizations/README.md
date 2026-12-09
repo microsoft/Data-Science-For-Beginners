@@ -1,6 +1,6 @@
 # Izrada Smislenih Vizualizacija
 
-|![ Sketchnote autor [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote autor [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/hr/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Smislene Vizualizacije - _Sketchnote autor [@nitya](https://twitter.com/nitya)_ |
 

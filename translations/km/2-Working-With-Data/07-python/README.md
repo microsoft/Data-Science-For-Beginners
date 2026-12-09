@@ -1,6 +1,6 @@
 # ការដំណើរការជាមួយទិន្នន័យ៖ Python និងបណ្ណាល័យ Pandas
 
-| ![ Sketchnote ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/km/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 ការដំណើរការជាមួយ Python - _Sketchnote ដោយ [@nitya](https://twitter.com/nitya)_             |
 

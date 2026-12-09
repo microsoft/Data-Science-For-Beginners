@@ -1,6 +1,6 @@
 # ਡਾਟਾ ਨਾਲ ਕੰਮ ਕਰਨਾ: ਗੈਰ-ਰਿਲੇਸ਼ਨਲ ਡਾਟਾ
 
-|![ ਸਕੈਚਨੋਟ [(@sketchthedocs)](https://sketchthedocs.dev) ਵੱਲੋਂ ](../../sketchnotes/06-NoSQL.png)|
+|![ ਸਕੈਚਨੋਟ [(@sketchthedocs)](https://sketchthedocs.dev) ਵੱਲੋਂ ](../../../../translated_images/pa/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |ਨੋSQL ਡਾਟਾ ਨਾਲ ਕੰਮ ਕਰਨਾ - _ਸਕੈਚਨੋਟ [@nitya](https://twitter.com/nitya) ਵੱਲੋਂ_ |
 

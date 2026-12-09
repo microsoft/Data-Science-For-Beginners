@@ -1,6 +1,6 @@
 # Khoa học Dữ liệu trên Đám mây: Phương pháp "Ít mã/Không mã"
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Khoa học Dữ liệu trên Đám mây: Ít mã - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
 

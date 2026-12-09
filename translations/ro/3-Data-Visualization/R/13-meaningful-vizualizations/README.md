@@ -1,6 +1,6 @@
 # Crearea Vizualizărilor Semnificative
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ro/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Vizualizări Semnificative - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 

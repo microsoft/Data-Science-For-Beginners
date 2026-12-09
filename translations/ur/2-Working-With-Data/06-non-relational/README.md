@@ -1,6 +1,6 @@
 # غیر تعلقاتی ڈیٹا کے ساتھ کام کرنا
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) کی طرف سے اسکیچ نوٹ ](../../sketchnotes/06-NoSQL.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) کی طرف سے اسکیچ نوٹ ](../../../../translated_images/ur/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |NoSQL ڈیٹا کے ساتھ کام کرنا - _[@nitya](https://twitter.com/nitya) کی طرف سے اسکیچ نوٹ_ |
 

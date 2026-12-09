@@ -1,6 +1,6 @@
 # データ操作：リレーショナルデータベース
 
-|![ スケッチノート by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ スケッチノート by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ja/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | データ操作：リレーショナルデータベース - _スケッチノート by [@nitya](https://twitter.com/nitya)_ |
 

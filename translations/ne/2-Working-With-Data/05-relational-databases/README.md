@@ -1,6 +1,6 @@
 # डाटासँग काम गर्ने: सम्बन्धित डाटाबेसहरू
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ne/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | डाटासँग काम गर्ने: सम्बन्धित डाटाबेसहरू - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

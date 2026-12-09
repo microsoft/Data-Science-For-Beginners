@@ -1,6 +1,6 @@
 # Paggawa gamit ang Data: Paghahanda ng Data
 
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Paghahanda ng Data - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 

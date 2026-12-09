@@ -1,6 +1,6 @@
 # Isang Maikling Panimula sa Estadistika at Probabilidad
 
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Estadistika at Probabilidad - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 

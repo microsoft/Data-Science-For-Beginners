@@ -1,6 +1,6 @@
 # Introducere în Etica Datelor
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Etica în Știința Datelor - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 

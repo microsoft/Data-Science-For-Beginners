@@ -1,6 +1,6 @@
 # Ο Κύκλος Ζωής της Επιστήμης Δεδομένων: Ανάλυση
 
-|![Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/15-Analyzing.png)|
+|![Σκίτσο από [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/el/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Κύκλος Ζωής της Επιστήμης Δεδομένων: Ανάλυση - _Σκίτσο από [@nitya](https://twitter.com/nitya)_ |
 

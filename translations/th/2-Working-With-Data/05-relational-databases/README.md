@@ -1,6 +1,6 @@
 # การทำงานกับข้อมูล: ฐานข้อมูลเชิงสัมพันธ์
 
-|![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | การทำงานกับข้อมูล: ฐานข้อมูลเชิงสัมพันธ์ - _Sketchnote โดย [@nitya](https://twitter.com/nitya)_ |
 

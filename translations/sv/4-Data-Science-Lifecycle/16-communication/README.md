@@ -1,6 +1,6 @@
 # Livscykeln för Data Science: Kommunikation
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/sv/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Livscykeln för Data Science: Kommunikation - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

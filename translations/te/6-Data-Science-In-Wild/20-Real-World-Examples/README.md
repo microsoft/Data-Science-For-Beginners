@@ -1,6 +1,6 @@
 # వాస్తవ ప్రపంచంలో డేటా సైన్స్
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/te/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               వాస్తవ ప్రపంచంలో డేటా సైన్స్ - _స్కెచ్‌నోట్ [@nitya](https://twitter.com/nitya) ద్వారా_               |
 
@@ -37,7 +37,7 @@ AI ప్రజాస్వామ్యీకరణకు కృతజ్ఞత�
 
 ## డేటా సైన్స్ + పరిశోధన
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/te/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              డేటా సైన్స్ & పరిశోధన - _స్కెచ్‌నోట్ [@nitya](https://twitter.com/nitya) ద్వారా_              |
 
@@ -66,7 +66,7 @@ AI ప్రజాస్వామ్యీకరణకు కృతజ్ఞత�
 
 ## డేటా సైన్స్ + హ్యూమానిటీస్
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/te/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              డేటా సైన్స్ & డిజిటల్ హ్యూమానిటీస్ - _స్కెచ్‌నోట్ [@nitya](https://twitter.com/nitya) ద్వారా_              |
 
@@ -88,7 +88,7 @@ AI ప్రజాస్వామ్యీకరణకు కృతజ్ఞత�
 
 ## డేటా సైన్స్ + సస్టెయినబిలిటీ
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/te/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              డేటా సైన్స్ & సస్టెయినబిలిటీ - _స్కెచ్‌నోట్ [@nitya](https://twitter.com/nitya) ద్వారా_              |
 

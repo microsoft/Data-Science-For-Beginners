@@ -1,6 +1,6 @@
 # ডেটা সায়েন্স সংজ্ঞায়িত করা
 
-| ![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../sketchnotes/01-Definitions.png) |
+| ![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../../../translated_images/bn/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              ডেটা সায়েন্স সংজ্ঞায়িত করা - _স্কেচনোট [@nitya](https://twitter.com/nitya) দ্বারা_               |
 

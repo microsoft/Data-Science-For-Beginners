@@ -1,6 +1,6 @@
 # ক্লাউডে ডেটা সায়েন্স: "Azure ML SDK" পদ্ধতি
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/bn/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | ক্লাউডে ডেটা সায়েন্স: Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

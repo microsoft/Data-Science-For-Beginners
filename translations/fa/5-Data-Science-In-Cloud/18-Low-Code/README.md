@@ -1,6 +1,6 @@
 # علم داده در فضای ابری: روش "کدنویسی کم/بدون کدنویسی"
 
-|![طرح‌نگاری توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/18-DataScience-Cloud.png)|
+|![طرح‌نگاری توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/fa/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | علم داده در فضای ابری: کدنویسی کم - _طرح‌نگاری توسط [@nitya](https://twitter.com/nitya)_ |
 

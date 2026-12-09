@@ -1,6 +1,6 @@
 # Визначення науки про дані
 
-| ![Скетчнот від [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/01-Definitions.png) |
+| ![Скетчнот від [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/uk/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              Визначення науки про дані - _Скетчнот від [@nitya](https://twitter.com/nitya)_               |
 

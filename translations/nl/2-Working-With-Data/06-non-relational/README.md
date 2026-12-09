@@ -1,6 +1,6 @@
 # Werken met Gegevens: Niet-relationele Gegevens
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |Werken met NoSQL-gegevens - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Veriyle Çalışmak: Veri Hazırlama
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Veri Hazırlama - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

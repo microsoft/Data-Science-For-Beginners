@@ -1,6 +1,6 @@
 # Pengenalan Ringkas kepada Statistik dan Kebarangkalian
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Statistik dan Kebarangkalian - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

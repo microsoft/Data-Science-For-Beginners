@@ -1,6 +1,6 @@
 # Định nghĩa Dữ liệu
 
-|![ Sketchnote bởi [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote bởi [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Định nghĩa Dữ liệu - _Sketchnote bởi [@nitya](https://twitter.com/nitya)_ |
 

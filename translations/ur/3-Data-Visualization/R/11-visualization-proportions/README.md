@@ -1,6 +1,6 @@
 # تناسبات کی بصری نمائندگی
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../../../../translated_images/ur/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |تناسبات کی بصری نمائندگی - _[@nitya](https://twitter.com/nitya) کی اسکیچ نوٹ_ |
 

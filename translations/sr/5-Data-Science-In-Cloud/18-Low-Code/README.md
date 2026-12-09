@@ -1,6 +1,6 @@
 # Наука о подацима у облаку: "Low code/No code" приступ
 
-|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sr/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Наука о подацима у облаку: Low Code - _Скетч од [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Kufafanua Sayansi ya Takwimu
 
-| ![Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              Kufafanua Sayansi ya Takwimu - _Sketchnote na [@nitya](https://twitter.com/nitya)_               |
 

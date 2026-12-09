@@ -1,6 +1,6 @@
 # Cloud တွင် Data Science: "Low code/No code" နည်းလမ်း
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Cloud တွင် Data Science: Low Code - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

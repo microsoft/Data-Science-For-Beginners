@@ -1,6 +1,6 @@
 # Введение в жизненный цикл Data Science
 
-|![ Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ru/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Введение в жизненный цикл Data Science - _Скетчноут от [@nitya](https://twitter.com/nitya)_ |
 

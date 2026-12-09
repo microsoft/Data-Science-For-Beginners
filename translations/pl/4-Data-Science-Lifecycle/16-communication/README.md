@@ -1,6 +1,6 @@
 # Cykl życia Data Science: Komunikacja
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/pl/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Cykl życia Data Science: Komunikacja - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
 

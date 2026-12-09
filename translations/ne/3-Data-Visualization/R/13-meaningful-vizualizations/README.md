@@ -1,6 +1,6 @@
 # अर्थपूर्ण दृश्यहरू बनाउने
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ne/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | अर्थपूर्ण दृश्यहरू - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

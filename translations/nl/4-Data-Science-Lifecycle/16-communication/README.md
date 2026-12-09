@@ -1,6 +1,6 @@
 # De Data Science Levenscyclus: Communicatie
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/nl/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Data Science Levenscyclus: Communicatie - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 

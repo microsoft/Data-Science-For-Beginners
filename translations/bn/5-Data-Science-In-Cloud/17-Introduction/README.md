@@ -1,6 +1,6 @@
 # ক্লাউডে ডেটা সায়েন্সের পরিচিতি
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) এর স্কেচনোট ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) এর স্কেচনোট ](../../../../translated_images/bn/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | ক্লাউডে ডেটা সায়েন্স: পরিচিতি - _[@nitya](https://twitter.com/nitya) এর স্কেচনোট_ |
 

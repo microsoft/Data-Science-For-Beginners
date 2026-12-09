@@ -1,6 +1,6 @@
 # Werken met Data: Data Voorbereiding
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Data Voorbereiding - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 

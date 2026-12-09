@@ -1,6 +1,6 @@
 # Werken met Data: Relationele Databases
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Werken met Data: Relationele Databases - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 

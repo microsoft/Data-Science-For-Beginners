@@ -1,6 +1,6 @@
 # Darbas su Duomenimis: Python ir Pandas Biblioteka
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Darbas su Python - _Sketchnote by [@nitya](https://twitter.com/nitya)_                 |
 

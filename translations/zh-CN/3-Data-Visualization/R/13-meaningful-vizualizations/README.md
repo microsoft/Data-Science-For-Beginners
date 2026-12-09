@@ -1,6 +1,6 @@
 # 制作有意义的数据可视化
 
-|![ 由 [(@sketchthedocs)](https://sketchthedocs.dev) 绘制的速写笔记 ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ 由 [(@sketchthedocs)](https://sketchthedocs.dev) 绘制的速写笔记 ](../../../../../translated_images/zh-CN/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | 有意义的数据可视化 - _速写笔记由 [@nitya](https://twitter.com/nitya) 提供_ |
 

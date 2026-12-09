@@ -1,6 +1,6 @@
 # مقدمة موجزة في الإحصاء والاحتمالات
 
-|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ar/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | الإحصاء والاحتمالات - _رسم توضيحي بواسطة [@nitya](https://twitter.com/nitya)_ |
 

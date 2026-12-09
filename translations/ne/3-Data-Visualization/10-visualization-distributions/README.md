@@ -1,6 +1,6 @@
 # वितरणहरू दृश्यात्मक बनाउने
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ne/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | वितरणहरू दृश्यात्मक बनाउने - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

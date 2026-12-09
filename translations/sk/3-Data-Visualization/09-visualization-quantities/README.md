@@ -1,6 +1,6 @@
 # Vizualizácia množstiev
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sk/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Vizualizácia množstiev - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

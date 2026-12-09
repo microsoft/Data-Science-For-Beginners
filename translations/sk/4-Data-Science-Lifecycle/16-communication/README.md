@@ -1,6 +1,6 @@
 # The Data Science Lifecycle: Communication
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/sk/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Komunikačný cyklus Data Science: Komunikácia - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

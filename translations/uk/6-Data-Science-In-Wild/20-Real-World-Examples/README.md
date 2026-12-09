@@ -1,6 +1,6 @@
 # Наука про дані у реальному світі
 
-| ![ Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/uk/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               Наука про дані у реальному світі - _Скетчноут від [@nitya](https://twitter.com/nitya)_               |
 
@@ -38,7 +38,7 @@
 
 ## Наука про дані + Дослідження
 
-| ![ Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/uk/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Наука про дані та дослідження - _Скетчноут від [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@
 
 ## Наука про дані + Гуманітарні науки
 
-| ![ Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/uk/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Наука про дані та цифрові гуманітарні науки - _Скетчноут від [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@
 
 ## Наука про дані + Сталий розвиток
 
-| ![ Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/uk/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Наука про дані та сталий розвиток - _Скетчноут від [@nitya](https://twitter.com/nitya)_              |
 

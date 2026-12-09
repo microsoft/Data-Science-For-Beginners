@@ -1,6 +1,6 @@
 # အဓိပ္ပါယ်ရှိသော ဒေတာအမြင်ဖန်တီးခြင်း
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | အဓိပ္ပါယ်ရှိသော ဒေတာအမြင်ဖန်တီးခြင်း - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

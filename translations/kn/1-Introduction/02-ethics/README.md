@@ -1,6 +1,6 @@
 # ಡೇಟಾ ನೈತಿಕತೆಯ ಪರಿಚಯ
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) ಅವರ ಸ್ಖೆಚ್ನೋಟ್ ](../../sketchnotes/02-Ethics.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) ಅವರ ಸ್ಖೆಚ್ನೋಟ್ ](../../../../translated_images/kn/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | ಡೇಟಾ ಸೈನ್ಸ್ ನೈತಿಕತೆ - _[@nitya](https://twitter.com/nitya) ಅವರ ಸ್ಖೆಚ್ನೋಟ್_ |
 

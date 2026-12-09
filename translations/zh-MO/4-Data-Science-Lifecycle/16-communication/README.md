@@ -1,6 +1,6 @@
 # 數據科學生命周期：溝通
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記](../../sketchnotes/16-Communicating.png)|
+|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記](../../../../translated_images/zh-MO/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | 數據科學生命周期：溝通 - _手繪筆記由 [@nitya](https://twitter.com/nitya) 提供_ |
 

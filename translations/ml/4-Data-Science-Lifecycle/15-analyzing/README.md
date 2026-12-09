@@ -1,6 +1,6 @@
 # ഡാറ്റ സയൻസ് ലൈഫ്‌സൈക്കിൾ: വിശകലനം
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ml/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | ഡാറ്റ സയൻസ് ലൈഫ്‌സൈക്കിൾ: വിശകലനം - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

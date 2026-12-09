@@ -1,6 +1,6 @@
 # วงจรชีวิตของวิทยาศาสตร์ข้อมูล: การสื่อสาร
 
-|![ภาพสเก็ตช์โดย [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ภาพสเก็ตช์โดย [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/th/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | วงจรชีวิตของวิทยาศาสตร์ข้อมูล: การสื่อสาร - _ภาพสเก็ตช์โดย [@nitya](https://twitter.com/nitya)_ |
 

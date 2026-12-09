@@ -1,6 +1,6 @@
 # 数据伦理简介
 
-|![ 由 [(@sketchthedocs)](https://sketchthedocs.dev) 绘制的速写笔记 ](../../sketchnotes/02-Ethics.png)|
+|![ 由 [(@sketchthedocs)](https://sketchthedocs.dev) 绘制的速写笔记 ](../../../../translated_images/zh-CN/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | 数据科学伦理 - _由 [@nitya](https://twitter.com/nitya) 绘制的速写笔记_ |
 

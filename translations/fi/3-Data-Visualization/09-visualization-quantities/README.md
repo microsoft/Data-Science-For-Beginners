@@ -1,6 +1,6 @@
 # Määrien visualisointi
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Määrien visualisointi - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

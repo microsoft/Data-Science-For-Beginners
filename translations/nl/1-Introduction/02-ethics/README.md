@@ -1,6 +1,6 @@
 # Introductie tot Data-ethiek
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Data Science Ethiek - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 

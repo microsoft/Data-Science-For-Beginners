@@ -1,6 +1,6 @@
 # Lucrul cu date: baze de date relaționale
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Lucrul cu date: baze de date relaționale - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # 視覺化關係：關於蜂蜜 🍯
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記](../../../../translated_images/zh-TW/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |視覺化關係 - _由 [@nitya](https://twitter.com/nitya) 繪製的手繪筆記_ |
 

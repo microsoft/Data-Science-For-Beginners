@@ -1,6 +1,6 @@
 # Data Science i skyen: Den "Low code/No code" tilgang
 
-|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Data Science i skyen: Low Code - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 

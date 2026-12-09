@@ -1,6 +1,6 @@
 # Travailler avec les données : données non relationnelles
 
-|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fr/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |Travailler avec les données NoSQL - _Sketchnote par [@nitya](https://twitter.com/nitya)_ |
 

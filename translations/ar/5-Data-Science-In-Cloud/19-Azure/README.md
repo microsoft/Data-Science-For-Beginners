@@ -1,6 +1,6 @@
 # علم البيانات في السحابة: طريقة "Azure ML SDK"
 
-|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ رسم توضيحي بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ar/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | علم البيانات في السحابة: Azure ML SDK - _رسم توضيحي بواسطة [@nitya](https://twitter.com/nitya)_ |
 

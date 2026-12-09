@@ -1,6 +1,6 @@
 # Memvisualkan Taburan
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Memvisualkan Taburan - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # کلاؤڈ میں ڈیٹا سائنس: "Azure ML SDK" کا طریقہ
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) کی اسکیچ نوٹ ](../../../../translated_images/ur/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | کلاؤڈ میں ڈیٹا سائنس: Azure ML SDK - _[@nitya](https://twitter.com/nitya) کی اسکیچ نوٹ_ |
 

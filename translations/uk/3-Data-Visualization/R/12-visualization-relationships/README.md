@@ -1,6 +1,6 @@
 # Візуалізація взаємозв'язків: усе про мед 🍯
 
-|![ Скетчнот від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Скетчнот від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/uk/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Візуалізація взаємозв'язків - _Скетчнот від [@nitya](https://twitter.com/nitya)_ |
 

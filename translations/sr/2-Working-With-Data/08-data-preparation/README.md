@@ -1,6 +1,6 @@
 # Рад са подацима: Припрема података
 
-|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sr/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Припрема података - _Скетч од [@nitya](https://twitter.com/nitya)_ |
 

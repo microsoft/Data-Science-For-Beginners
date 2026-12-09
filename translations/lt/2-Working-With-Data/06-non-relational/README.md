@@ -1,6 +1,6 @@
 # Darbas su duomenimis: Nerelaciniai duomenys
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |Darbas su NoSQL duomenimis - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

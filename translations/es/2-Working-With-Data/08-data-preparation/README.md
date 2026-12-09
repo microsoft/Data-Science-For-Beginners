@@ -1,6 +1,6 @@
 # Trabajando con Datos: Preparación de Datos
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Preparación de Datos - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Andmetega töötamine: Python ja Pandase teek
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Töötamine Pythoniga - _Sketchnote autoriks [@nitya](https://twitter.com/nitya)_                 |
 

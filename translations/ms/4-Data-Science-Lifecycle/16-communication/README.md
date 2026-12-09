@@ -1,6 +1,6 @@
 # Kitaran Sains Data: Komunikasi
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ms/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Kitaran Sains Data: Komunikasi - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

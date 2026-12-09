@@ -1,6 +1,6 @@
 # Визуализиране на връзки: Всичко за меда 🍯
 
-|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/bg/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Визуализиране на връзки - _Скетч от [@nitya](https://twitter.com/nitya)_ |
 

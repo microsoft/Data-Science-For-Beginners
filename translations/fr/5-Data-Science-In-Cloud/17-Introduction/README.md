@@ -1,6 +1,6 @@
 # Introduction à la Science des Données dans le Cloud
 
-|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fr/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | Science des Données dans le Cloud : Introduction - _Sketchnote par [@nitya](https://twitter.com/nitya)_ |
 

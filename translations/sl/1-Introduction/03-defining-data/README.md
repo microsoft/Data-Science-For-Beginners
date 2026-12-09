@@ -1,6 +1,6 @@
 # Opredelitev podatkov
 
-|![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Opredelitev podatkov - _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_ |
 

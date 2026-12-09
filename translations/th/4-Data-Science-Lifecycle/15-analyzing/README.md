@@ -1,6 +1,6 @@
 # วงจรชีวิตของวิทยาศาสตร์ข้อมูล: การวิเคราะห์
 
-|![ สเก็ตโน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ สเก็ตโน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | วงจรชีวิตของวิทยาศาสตร์ข้อมูล: การวิเคราะห์ - _สเก็ตโน้ตโดย [@nitya](https://twitter.com/nitya)_ |
 

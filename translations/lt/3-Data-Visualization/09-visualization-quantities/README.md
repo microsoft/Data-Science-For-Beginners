@@ -1,6 +1,6 @@
 # Vizualizuojame kiekius
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Vizualizuojame kiekius - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

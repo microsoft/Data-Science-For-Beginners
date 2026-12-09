@@ -1,6 +1,6 @@
 # डाटा साइन्स जीवनचक्र: सञ्चार
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ne/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | डाटा साइन्स जीवनचक्र: सञ्चार - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

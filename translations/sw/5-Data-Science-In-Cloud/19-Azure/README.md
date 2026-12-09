@@ -1,6 +1,6 @@
 # Sayansi ya Takwimu katika Wingu: Njia ya "Azure ML SDK"
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Sayansi ya Takwimu Katika Wingu: Azure ML SDK - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 

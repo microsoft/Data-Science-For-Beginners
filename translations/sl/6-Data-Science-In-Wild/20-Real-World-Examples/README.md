@@ -1,6 +1,6 @@
 # Podatkovna znanost v resničnem svetu
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               Podatkovna znanost v resničnem svetu - _Sketchnote by [@nitya](https://twitter.com/nitya)_               |
 
@@ -38,7 +38,7 @@ Slika prikazuje druge domene in primere uporabe tehnik podatkovne znanosti. Žel
 
 ## Podatkovna znanost + Raziskave
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Podatkovna znanost in raziskave - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@ Rezultati so pokazali, da je bila skupna natančnost klasifikacije dobra, vendar
 
 ## Podatkovna znanost + Humanistika
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Podatkovna znanost in digitalna humanistika - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@ S pomočjo tega delovnega procesa lahko raziskujemo sezonske vplive na sentiment
 
 ## Podatkovna znanost + Trajnost
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Podatkovna znanost in trajnost - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
 

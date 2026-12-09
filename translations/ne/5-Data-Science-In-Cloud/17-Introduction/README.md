@@ -1,6 +1,6 @@
 # क्लाउडमा डाटा साइन्सको परिचय
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा स्केच नोट ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा स्केच नोट ](../../../../translated_images/ne/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | क्लाउडमा डाटा साइन्स: परिचय - _[@nitya](https://twitter.com/nitya) द्वारा स्केच नोट_ |
 

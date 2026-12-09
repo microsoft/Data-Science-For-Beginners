@@ -1,6 +1,6 @@
 # Візуалізація розподілів
 
-|![ Скетчнот від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Скетчнот від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/uk/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Візуалізація розподілів - _Скетчнот від [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Práca s dátami: Príprava dát
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sk/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Príprava dát - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

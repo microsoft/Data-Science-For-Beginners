@@ -1,6 +1,6 @@
 # ایجاد مصورسازی‌های معنادار
 
-|![اسکچ‌نوت توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/13-MeaningfulViz.png)|
+|![اسکچ‌نوت توسط [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/fa/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | مصورسازی‌های معنادار - _اسکچ‌نوت توسط [@nitya](https://twitter.com/nitya)_ |
 

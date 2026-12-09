@@ -1,6 +1,6 @@
 # Veri Etiğine Giriş
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Veri Bilimi Etiği - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

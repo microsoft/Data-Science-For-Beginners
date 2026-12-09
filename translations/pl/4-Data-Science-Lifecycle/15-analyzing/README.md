@@ -1,6 +1,6 @@
 # Cykl życia danych: Analiza
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Cykl życia danych: Analiza - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
 

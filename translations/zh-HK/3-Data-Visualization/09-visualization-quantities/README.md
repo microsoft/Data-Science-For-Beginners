@@ -1,6 +1,6 @@
 # 視覺化數量
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-HK/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | 視覺化數量 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

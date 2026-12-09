@@ -1,6 +1,6 @@
 # डेटा सह काम करणे: Python आणि Pandas लायब्ररी
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/mr/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Python सह काम करणे - _Sketchnote by [@nitya](https://twitter.com/nitya)_                 |
 

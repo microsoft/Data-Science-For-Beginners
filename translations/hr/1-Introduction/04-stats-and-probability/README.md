@@ -1,6 +1,6 @@
 # Kratki uvod u statistiku i teoriju vjerojatnosti
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hr/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Statistika i teorija vjerojatnosti - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

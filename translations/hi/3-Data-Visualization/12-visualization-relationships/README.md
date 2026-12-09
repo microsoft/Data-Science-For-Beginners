@@ -1,6 +1,6 @@
 # संबंधों का चित्रण: शहद के बारे में सब कुछ 🍯
 
-|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../../../translated_images/hi/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |संबंधों का चित्रण - _[@nitya](https://twitter.com/nitya) द्वारा स्केच नोट_ |
 

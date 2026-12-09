@@ -1,6 +1,6 @@
 # クラウドでのデータサイエンス: "Azure ML SDK" の方法
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) によるスケッチノート](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) によるスケッチノート](../../../../translated_images/ja/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | クラウドでのデータサイエンス: Azure ML SDK - _[@nitya](https://twitter.com/nitya) によるスケッチノート_ |
 

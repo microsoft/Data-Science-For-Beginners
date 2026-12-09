@@ -1,6 +1,6 @@
 # Въведение в жизнения цикъл на науката за данни
 
-|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/bg/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Въведение в жизнения цикъл на науката за данни - _Скетч от [@nitya](https://twitter.com/nitya)_ |
 

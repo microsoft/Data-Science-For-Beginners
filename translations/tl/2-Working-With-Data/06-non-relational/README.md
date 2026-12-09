@@ -1,6 +1,6 @@
 # Paggamit ng Data: Non-Relational Data
 
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |Paggamit ng NoSQL Data - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 

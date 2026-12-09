@@ -1,6 +1,6 @@
 # தரவுடன் வேலை செய்வது: தொடர்பற்ற தரங்கள்
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) இன் ஸ்கெட்ச்நோட்](../../sketchnotes/06-NoSQL.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) இன் ஸ்கெட்ச்நோட்](../../../../translated_images/ta/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |NoSQL தரவுடன் வேலை செய்வது - _[@nitya](https://twitter.com/nitya) இன் ஸ்கெட்ச்நோட்_ |
 

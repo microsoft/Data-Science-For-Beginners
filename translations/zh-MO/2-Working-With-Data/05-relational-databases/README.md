@@ -1,6 +1,6 @@
 # 處理數據：關聯式資料庫
 
-|![ Sketchnote 由 [(@sketchthedocs)](https://sketchthedocs.dev) 製作 ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote 由 [(@sketchthedocs)](https://sketchthedocs.dev) 製作 ](../../../../translated_images/zh-MO/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | 處理數據：關聯式資料庫 - _Sketchnote 由 [@nitya](https://twitter.com/nitya) 製作_ |
 

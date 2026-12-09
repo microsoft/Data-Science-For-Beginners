@@ -1,6 +1,6 @@
 # Vizualizarea Proporțiilor
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |Vizualizarea Proporțiilor - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 

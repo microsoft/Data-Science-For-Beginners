@@ -1,6 +1,6 @@
 # הצגת כמויות
 
-|![סקיצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![סקיצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/he/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | הצגת כמויות - _סקיצ'נוט מאת [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Επιστήμη Δεδομένων στον Πραγματικό Κόσμο
 
-| ![ Σκιαγραφία από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Σκιαγραφία από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |             Επιστήμη Δεδομένων στον Πραγματικό Κόσμο - _Σκιαγραφία από [@nitya](https://twitter.com/nitya)_               |
 
@@ -37,7 +37,7 @@
 
 ## Επιστήμη Δεδομένων + Έρευνα
 
-| ![ Σκιαγραφία από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Σκιαγραφία από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Επιστήμη Δεδομένων & Έρευνα - _Σκιαγραφία από [@nitya](https://twitter.com/nitya)_              |
 
@@ -69,7 +69,7 @@
 
 ## Επιστήμη Δεδομένων + Ανθρωπιστικές Επιστήμες
 
-| ![ Σκιαγραφία από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Σκιαγραφία από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |          Επιστήμη Δεδομένων & Ψηφιακές Ανθρωπιστικές Επιστήμες - _Σκιαγραφία από [@nitya](https://twitter.com/nitya)_              |
 
@@ -93,7 +93,7 @@
 
 ## Επιστήμη Δεδομένων + Βιωσιμότητα
 
-| ![ Σκιαγραφία από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Σκιαγραφία από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Επιστήμη Δεδομένων & Βιωσιμότητα - _Σκιαγραφία από [@nitya](https://twitter.com/nitya)_              |
 

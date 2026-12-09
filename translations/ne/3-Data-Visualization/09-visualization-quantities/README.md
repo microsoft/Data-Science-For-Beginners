@@ -1,6 +1,6 @@
 # परिमाणहरूको दृश्यात्मकता
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ne/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | परिमाणहरूको दृश्यात्मकता - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Visualisering av relasjoner: Alt om honning 🍯
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/no/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Visualisering av relasjoner - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

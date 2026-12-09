@@ -1,6 +1,6 @@
 # Trực quan hóa tỷ lệ
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/vi/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |Trực quan hóa tỷ lệ - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
 

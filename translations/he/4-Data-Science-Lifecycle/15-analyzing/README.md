@@ -1,6 +1,6 @@
 # מחזור החיים של מדעי הנתונים: ניתוח
 
-|![סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/15-Analyzing.png)|
+|![סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/he/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | מחזור החיים של מדעי הנתונים: ניתוח - _סקצ'נוט מאת [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Introduksjon til livssyklusen for datavitenskap
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/no/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Introduksjon til livssyklusen for datavitenskap - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 

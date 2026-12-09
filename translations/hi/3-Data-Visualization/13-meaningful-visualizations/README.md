@@ -1,6 +1,6 @@
 # सार्थक विज़ुअलाइज़ेशन बनाना
 
-|![ स्केचनोट द्वारा [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ स्केचनोट द्वारा [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hi/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | सार्थक विज़ुअलाइज़ेशन - _स्केचनोट द्वारा [@nitya](https://twitter.com/nitya)_ |
 

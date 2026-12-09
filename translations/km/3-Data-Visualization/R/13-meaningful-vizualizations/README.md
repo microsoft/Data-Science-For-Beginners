@@ -1,6 +1,6 @@
 # ការបង្កើតការមើលឃើញដែលមានអត្ថន័យ
 
-|![ Sketchnote ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/km/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | ការមើលឃើញដែលមានអត្ថន័យ - _Sketchnote ដោយ [@nitya](https://twitter.com/nitya)_ |
 

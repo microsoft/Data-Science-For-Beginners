@@ -1,6 +1,6 @@
 # Създаване на смислени визуализации
 
-|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/bg/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Смислени визуализации - _Скетч от [@nitya](https://twitter.com/nitya)_ |
 

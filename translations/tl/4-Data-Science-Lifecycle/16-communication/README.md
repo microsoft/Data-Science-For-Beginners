@@ -1,6 +1,6 @@
 # Ang Lifecycle ng Data Science: Komunikasyon
 
-|![Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/tl/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Lifecycle ng Data Science: Komunikasyon - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 

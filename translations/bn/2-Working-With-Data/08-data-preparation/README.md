@@ -1,6 +1,6 @@
 # ডেটার সাথে কাজ করা: ডেটা প্রস্তুতি
 
-|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../sketchnotes/08-DataPreparation.png)|
+|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../../../translated_images/bn/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |ডেটা প্রস্তুতি - _[@nitya](https://twitter.com/nitya) দ্বারা স্কেচনোট_ |
 

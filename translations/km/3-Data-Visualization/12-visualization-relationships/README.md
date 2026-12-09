@@ -1,6 +1,6 @@
 # ការមើលឃើញទំនាក់ទំនង៖ ទាំងអំពីទឹកឃ្មុំ 🍯
 
-|![ សេចក្ដីសង្ខេបគំនូរសៀង្ការ ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ សេចក្ដីសង្ខេបគំនូរសៀង្ការ ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/km/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |ការមើលឃើញទំនាក់ទំនង - _សេចក្ដីសង្ខេបគំនូរសៀង្ការ ដោយ [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # क्लाउड में डेटा साइंस: "Azure ML SDK" का तरीका
 
-|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../../../translated_images/hi/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | क्लाउड में डेटा साइंस: Azure ML SDK - _[@nitya](https://twitter.com/nitya) द्वारा स्केच नोट_ |
 

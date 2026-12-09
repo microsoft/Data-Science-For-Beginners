@@ -1,6 +1,6 @@
 # Pengenalan kepada Etika Data
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Etika Sains Data - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

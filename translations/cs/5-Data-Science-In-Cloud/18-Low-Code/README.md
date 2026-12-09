@@ -1,6 +1,6 @@
 # Data Science v cloudu: Cesta "Low code/No code"
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Data Science v cloudu: Low Code - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

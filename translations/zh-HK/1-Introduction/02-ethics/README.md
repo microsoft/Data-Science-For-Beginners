@@ -1,6 +1,6 @@
 # 數據倫理簡介
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速寫筆記](../../sketchnotes/02-Ethics.png)|
+|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速寫筆記](../../../../translated_images/zh-HK/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | 數據科學倫理 - _由 [@nitya](https://twitter.com/nitya) 繪製的速寫筆記_ |
 

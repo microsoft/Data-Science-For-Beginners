@@ -1,6 +1,6 @@
 # מדע הנתונים בענן: הדרך של "קוד נמוך/ללא קוד"
 
-|![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | מדע הנתונים בענן: קוד נמוך - _סקיצה מאת [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # El Ciclo de Vida de la Ciencia de Datos: Analizando
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Ciclo de Vida de la Ciencia de Datos: Analizando - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
 

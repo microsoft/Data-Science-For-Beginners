@@ -1,6 +1,6 @@
 # การทำงานกับข้อมูล: Python และไลบรารี Pandas
 
-| ![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 การทำงานกับ Python - _Sketchnote โดย [@nitya](https://twitter.com/nitya)_                   |
 

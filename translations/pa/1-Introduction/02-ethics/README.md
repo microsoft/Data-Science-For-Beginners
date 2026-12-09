@@ -1,6 +1,6 @@
 # ਡਾਟਾ ਐਥਿਕਸ ਦਾ ਪਰਿਚਯ
 
-|![ ਸਕੈਚਨੋਟ ਦੁਆਰਾ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ ਸਕੈਚਨੋਟ ਦੁਆਰਾ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pa/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | ਡਾਟਾ ਸਾਇੰਸ ਐਥਿਕਸ - _ਸਕੈਚਨੋਟ ਦੁਆਰਾ [@nitya](https://twitter.com/nitya)_ |
 

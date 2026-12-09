@@ -1,6 +1,6 @@
 # Определение на науката за данни
 
-| ![Скица от [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/01-Definitions.png) |
+| ![Скица от [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/bg/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              Определение на науката за данни - _Скица от [@nitya](https://twitter.com/nitya)_               |
 

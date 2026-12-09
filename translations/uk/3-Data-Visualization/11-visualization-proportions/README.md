@@ -1,6 +1,6 @@
 # Візуалізація пропорцій
 
-|![ Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/11-Visualizing-Proportions.png)|
+|![ Скетчноут від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/uk/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
 |Візуалізація пропорцій - _Скетчноут від [@nitya](https://twitter.com/nitya)_ |
 

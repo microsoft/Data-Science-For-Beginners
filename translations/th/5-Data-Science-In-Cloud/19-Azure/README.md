@@ -1,6 +1,6 @@
 # วิทยาศาสตร์ข้อมูลในระบบคลาวด์: วิธีการ "Azure ML SDK"
 
-|![ สเก็ตช์โน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ สเก็ตช์โน้ตโดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | วิทยาศาสตร์ข้อมูลในระบบคลาวด์: Azure ML SDK - _สเก็ตช์โน้ตโดย [@nitya](https://twitter.com/nitya)_ |
 

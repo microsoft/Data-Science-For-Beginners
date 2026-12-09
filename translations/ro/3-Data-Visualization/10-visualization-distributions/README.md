@@ -1,6 +1,6 @@
 # Vizualizarea distribuțiilor
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Vizualizarea distribuțiilor - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 

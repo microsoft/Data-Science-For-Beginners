@@ -1,6 +1,6 @@
 # Kurti prasmingas vizualizacijas
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/lt/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Prasmingos vizualizacijos - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

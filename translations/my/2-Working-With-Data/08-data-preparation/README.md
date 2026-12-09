@@ -1,6 +1,6 @@
 # ဒေတာနှင့်အလုပ်လုပ်ခြင်း: ဒေတာပြင်ဆင်ခြင်း
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |ဒေတာပြင်ဆင်ခြင်း - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

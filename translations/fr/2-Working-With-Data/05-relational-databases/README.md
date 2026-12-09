@@ -1,6 +1,6 @@
 # Travailler avec les données : bases de données relationnelles
 
-|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fr/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Travailler avec les données : bases de données relationnelles - _Sketchnote par [@nitya](https://twitter.com/nitya)_ |
 

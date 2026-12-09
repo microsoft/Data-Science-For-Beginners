@@ -1,6 +1,6 @@
 # Определение науки о данных
 
-| ![Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/01-Definitions.png) |
+| ![Скетчноут от [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ru/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :------------------------------------------------------------------------------------------------: |
 |              Определение науки о данных - _Скетчноут от [@nitya](https://twitter.com/nitya)_       |
 

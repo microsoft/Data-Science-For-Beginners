@@ -1,6 +1,6 @@
 # Andmeteaduse elutsükkel: Kommunikatsioon
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/et/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Andmeteaduse elutsükkel: Kommunikatsioon - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

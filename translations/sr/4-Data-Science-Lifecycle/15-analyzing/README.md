@@ -1,6 +1,6 @@
 # Животни циклус науке о подацима: Анализа
 
-|![ Скетчнота од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Скетчнота од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sr/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Животни циклус науке о подацима: Анализа - _Скетчнота од [@nitya](https://twitter.com/nitya)_ |
 

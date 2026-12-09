@@ -1,6 +1,6 @@
 # డేటాతో పని చేయడం: పైన్తన్ మరియు పాండాస్ లైబ్రరీ
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/te/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 పైన్తన్‌తో పని చేయడం - _Sketchnote by [@nitya](https://twitter.com/nitya)_                 |
 

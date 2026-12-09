@@ -1,6 +1,6 @@
 # Визуализиране на количества
 
-|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/bg/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Визуализиране на количества - _Скетч от [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Vizualizácia vzťahov: Všetko o mede 🍯
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sk/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Vizualizácia vzťahov - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

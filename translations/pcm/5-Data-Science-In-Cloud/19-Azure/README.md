@@ -1,6 +1,6 @@
 # Data Science for Cloud: Di "Azure ML SDK" Way
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pcm/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Data Science for Cloud: Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

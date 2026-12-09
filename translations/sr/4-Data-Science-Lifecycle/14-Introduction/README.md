@@ -1,6 +1,6 @@
 # Увод у животни циклус науке о подацима
 
-|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sr/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Увод у животни циклус науке о подацима - _Скетч од [@nitya](https://twitter.com/nitya)_ |
 

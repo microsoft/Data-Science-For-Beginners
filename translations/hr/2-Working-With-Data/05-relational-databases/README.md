@@ -1,6 +1,6 @@
 # Rad s podacima: Relacijske baze podataka
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hr/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Rad s podacima: Relacijske baze podataka - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

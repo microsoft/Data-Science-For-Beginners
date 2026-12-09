@@ -1,6 +1,6 @@
 # Рад са подацима: Нерелациони подаци
 
-|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sr/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |Рад са NoSQL подацима - _Скетч од [@nitya](https://twitter.com/nitya)_ |
 

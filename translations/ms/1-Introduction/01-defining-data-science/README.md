@@ -1,6 +1,6 @@
 # Mendefinisikan Sains Data
 
-| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              Mendefinisikan Sains Data - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_         |
 

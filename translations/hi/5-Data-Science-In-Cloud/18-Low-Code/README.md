@@ -1,6 +1,6 @@
 # क्लाउड में डेटा साइंस: "लो कोड/नो कोड" तरीका
 
-|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../../../translated_images/hi/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | क्लाउड में डेटा साइंस: लो कोड - _[@nitya](https://twitter.com/nitya) द्वारा स्केच नोट_ |
 

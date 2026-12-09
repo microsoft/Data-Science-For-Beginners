@@ -1,6 +1,6 @@
 # Data Science i Verkligheten
 
-| ![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               Data Science i Verkligheten - _Sketchnote av [@nitya](https://twitter.com/nitya)_               |
 
@@ -38,7 +38,7 @@ Figuren visar andra områden och exempel på hur data science-tekniker kan till�
 
 ## Data Science + Forskning
 
-| ![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Data Science & Forskning - _Sketchnote av [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@ Resultaten visade att även om den totala klassificeringsnoggrannheten var bra, 
 
 ## Data Science + Humaniora
 
-| ![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Data Science & Digital Humaniora - _Sketchnote av [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@ Med denna arbetsflöde kan vi utforska årstidernas påverkan på dikternas kän
 
 ## Data Science + Hållbarhet
 
-| ![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Data Science & Hållbarhet - _Sketchnote av [@nitya](https://twitter.com/nitya)_              |
 

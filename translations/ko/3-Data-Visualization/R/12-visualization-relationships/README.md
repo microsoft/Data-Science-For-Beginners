@@ -1,6 +1,6 @@
 # 관계 시각화: 꿀에 대한 모든 것 🍯
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ko/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |관계 시각화 - _스케치노트 by [@nitya](https://twitter.com/nitya)_ |
 

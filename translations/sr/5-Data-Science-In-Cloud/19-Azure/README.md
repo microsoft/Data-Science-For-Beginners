@@ -1,6 +1,6 @@
 # Наука о подацима у облаку: Пут "Azure ML SDK"
 
-|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sr/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Наука о подацима у облаку: Azure ML SDK - _Скетч од [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # دورة حياة علم البيانات: التواصل
 
-|![رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ar/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | دورة حياة علم البيانات: التواصل - _رسم توضيحي من [@nitya](https://twitter.com/nitya)_ |
 

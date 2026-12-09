@@ -1,6 +1,6 @@
 # ਮਾਇਨੇਦਾਰ ਵਿਜ਼ੂਅਲਾਈਜ਼ੇਸ਼ਨ ਬਣਾਉਣਾ
 
-|![ ਸਕੈਚਨੋਟ [(@sketchthedocs)](https://sketchthedocs.dev) ਵੱਲੋਂ ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ ਸਕੈਚਨੋਟ [(@sketchthedocs)](https://sketchthedocs.dev) ਵੱਲੋਂ ](../../../../translated_images/pa/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | ਮਾਇਨੇਦਾਰ ਵਿਜ਼ੂਅਲਾਈਜ਼ੇਸ਼ਨ - _ਸਕੈਚਨੋਟ [@nitya](https://twitter.com/nitya) ਵੱਲੋਂ_ |
 

@@ -1,6 +1,6 @@
 # Sains Data di Dunia Sebenar
 
-| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               Sains Data di Dunia Sebenar - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_               |
 
@@ -38,7 +38,7 @@ Rajah ini menunjukkan domain lain dan contoh untuk menerapkan teknik sains data.
 
 ## Sains Data + Penyelidikan
 
-| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Sains Data & Penyelidikan - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@ Hasil menunjukkan bahawa walaupun ketepatan klasifikasi keseluruhan adalah baik,
 
 ## Sains Data + Kemanusiaan
 
-| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Sains Data & Kemanusiaan Digital - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@ Menggunakan aliran kerja ini, kita boleh meneroka kesan musim terhadap sentimen 
 
 ## Sains Data + Kelestarian
 
-| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Sains Data & Kelestarian - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_              |
 

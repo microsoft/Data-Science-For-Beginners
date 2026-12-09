@@ -1,6 +1,6 @@
 # Panimula sa Lifecycle ng Data Science
 
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Panimula sa Lifecycle ng Data Science - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 

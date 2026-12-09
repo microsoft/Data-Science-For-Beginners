@@ -1,6 +1,6 @@
 # Επιστήμη Δεδομένων στο Cloud: Ο τρόπος "Azure ML SDK"
 
-|![ Σχεδίαση από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Σχεδίαση από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Επιστήμη Δεδομένων στο Cloud: Azure ML SDK - _Σχεδίαση από [@nitya](https://twitter.com/nitya)_ |
 

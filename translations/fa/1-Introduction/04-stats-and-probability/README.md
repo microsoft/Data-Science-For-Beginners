@@ -1,6 +1,6 @@
 # مقدمه‌ای کوتاه بر آمار و احتمال
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fa/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | آمار و احتمال - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

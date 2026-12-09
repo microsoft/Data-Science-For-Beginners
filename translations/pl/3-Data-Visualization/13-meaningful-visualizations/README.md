@@ -1,6 +1,6 @@
 # Tworzenie Znaczących Wizualizacji
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Znaczące Wizualizacje - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
 

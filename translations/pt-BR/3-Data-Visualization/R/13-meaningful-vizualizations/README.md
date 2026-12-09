@@ -1,6 +1,6 @@
 # Criando Visualizações Significativas
 
-|![Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev)](../../../sketchnotes/13-MeaningfulViz.png)|
+|![Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../../translated_images/pt-BR/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Visualizações Significativas - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
 

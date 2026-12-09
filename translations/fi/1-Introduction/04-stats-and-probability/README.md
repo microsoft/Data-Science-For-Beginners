@@ -1,6 +1,6 @@
 # Tilastotiede ja todennäköisyys: Lyhyt johdanto
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Tilastotiede ja todennäköisyys - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

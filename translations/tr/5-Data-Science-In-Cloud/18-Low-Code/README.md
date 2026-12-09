@@ -1,6 +1,6 @@
 # Bulutta Veri Bilimi: "Düşük Kod/Hiç Kod" Yöntemi
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Bulutta Veri Bilimi: Düşük Kod - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

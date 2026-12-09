@@ -1,6 +1,6 @@
 # 資料科學生命週期介紹
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-MO/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | 資料科學生命週期介紹 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

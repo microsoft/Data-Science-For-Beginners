@@ -1,6 +1,6 @@
 # സാംഖ്യശാസ്ത്രത്തെയും സാദ്ധ്യതയെയും കുറിച്ചുള്ള ഒരു സംക്ഷിപ്ത പരിചയം
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ml/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | സാംഖ്യശാസ്ത്രവും സാദ്ധ്യതയും - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

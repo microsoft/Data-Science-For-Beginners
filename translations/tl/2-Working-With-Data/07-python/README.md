@@ -1,6 +1,6 @@
 # Paggawa ng Trabaho sa Data: Python at ang Pandas Library
 
-| ![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Paggawa ng Trabaho sa Python - _Sketchnote ni [@nitya](https://twitter.com/nitya)_                 |
 

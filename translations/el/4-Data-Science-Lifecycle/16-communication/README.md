@@ -1,6 +1,6 @@
 # Ο Κύκλος Ζωής της Επιστήμης Δεδομένων: Επικοινωνία
 
-|![ Σχεδιοσημείωση από [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Σχεδιοσημείωση από [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/el/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Κύκλος Ζωής της Επιστήμης Δεδομένων: Επικοινωνία - _Σχεδιοσημείωση από [@nitya](https://twitter.com/nitya)_ |
 

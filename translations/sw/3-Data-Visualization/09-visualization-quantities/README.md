@@ -1,6 +1,6 @@
 # Kuonyesha Kiasi
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Kuonyesha Kiasi - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # ڈیٹا کے ساتھ کام کرنا: پائتھن اور پانڈاز لائبریری
 
-| ![ اسکیچنوٹ بذریعہ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ اسکیچنوٹ بذریعہ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ur/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 پائتھن کے ساتھ کام کرنا - _اسکیچنوٹ بذریعہ [@nitya](https://twitter.com/nitya)_                 |
 

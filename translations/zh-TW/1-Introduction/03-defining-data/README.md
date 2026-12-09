@@ -1,6 +1,6 @@
 # 定義資料
 
-|![ Sketchnote 由 [(@sketchthedocs)](https://sketchthedocs.dev) 製作 ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote 由 [(@sketchthedocs)](https://sketchthedocs.dev) 製作 ](../../../../translated_images/zh-TW/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |定義資料 - _Sketchnote 由 [@nitya](https://twitter.com/nitya) 製作_ |
 

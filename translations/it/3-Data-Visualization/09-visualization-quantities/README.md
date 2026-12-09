@@ -1,6 +1,6 @@
 # Visualizzare le quantità
 
-|![ Sketchnote di [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote di [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/it/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Visualizzare le quantità - _Sketchnote di [@nitya](https://twitter.com/nitya)_ |
 

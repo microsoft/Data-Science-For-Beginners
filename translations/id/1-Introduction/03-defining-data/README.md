@@ -1,6 +1,6 @@
 # Mendefinisikan Data
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Mendefinisikan Data - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

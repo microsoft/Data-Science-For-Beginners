@@ -1,6 +1,6 @@
 # Pengenalan kepada Kitaran Hayat Sains Data
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Pengenalan kepada Kitaran Hayat Sains Data - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Andmete määratlemine
 
-|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Andmete määratlemine - _Sketchnote autorilt [@nitya](https://twitter.com/nitya)_ |
 

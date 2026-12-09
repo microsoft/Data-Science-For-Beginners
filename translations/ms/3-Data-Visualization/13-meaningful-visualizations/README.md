@@ -1,6 +1,6 @@
 # Membuat Visualisasi yang Bermakna
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Visualisasi Bermakna - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 

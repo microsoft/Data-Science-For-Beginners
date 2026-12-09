@@ -1,6 +1,6 @@
 # מבוא למחזור החיים של מדעי הנתונים
 
-|![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | מבוא למחזור החיים של מדעי הנתונים - _סקצ'נוט מאת [@nitya](https://twitter.com/nitya)_ |
 

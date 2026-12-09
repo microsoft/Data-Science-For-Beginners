@@ -1,6 +1,6 @@
 # Jaotuste visualiseerimine
 
-|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Jaotuste visualiseerimine - _Sketchnote autorilt [@nitya](https://twitter.com/nitya)_ |
 

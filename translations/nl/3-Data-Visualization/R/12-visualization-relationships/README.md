@@ -1,6 +1,6 @@
 # Relaties Visualiseren: Alles Over Honing 🍯
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/nl/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Relaties Visualiseren - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 

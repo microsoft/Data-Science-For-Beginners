@@ -1,6 +1,6 @@
 # مقدمة إلى أخلاقيات البيانات
 
-|![ رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ رسم توضيحي من [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ar/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | أخلاقيات علم البيانات - _رسم توضيحي من [@nitya](https://twitter.com/nitya)_ |
 

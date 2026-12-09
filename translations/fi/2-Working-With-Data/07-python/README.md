@@ -1,6 +1,6 @@
 # Työskentely datan kanssa: Python ja Pandas-kirjasto
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Työskentely Pythonin kanssa - _Sketchnote by [@nitya](https://twitter.com/nitya)_                 |
 

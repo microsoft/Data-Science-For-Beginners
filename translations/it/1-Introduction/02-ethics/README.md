@@ -1,6 +1,6 @@
 # Introduzione all'etica dei dati
 
-|![ Sketchnote di [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote di [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/it/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Etica della scienza dei dati - _Sketchnote di [@nitya](https://twitter.com/nitya)_ |
 

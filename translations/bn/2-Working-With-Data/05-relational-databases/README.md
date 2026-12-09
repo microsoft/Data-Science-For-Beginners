@@ -1,6 +1,6 @@
 # ডেটার সাথে কাজ: রিলেশনাল ডাটাবেস
 
-|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../sketchnotes/05-RelationalData.png)|
+|![ স্কেচনোট [(@sketchthedocs)](https://sketchthedocs.dev) দ্বারা ](../../../../translated_images/bn/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | ডেটার সাথে কাজ: রিলেশনাল ডাটাবেস - _স্কেচনোট [@nitya](https://twitter.com/nitya) দ্বারা_ |
 

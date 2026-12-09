@@ -1,6 +1,6 @@
 # Pagpapakita ng Pamamahagi
 
-|![Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/tl/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Pagpapakita ng Pamamahagi - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 

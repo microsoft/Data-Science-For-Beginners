@@ -1,6 +1,6 @@
 # Úvod do datové etiky
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Etika datové vědy - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

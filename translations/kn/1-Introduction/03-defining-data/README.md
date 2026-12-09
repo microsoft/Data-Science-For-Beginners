@@ -1,6 +1,6 @@
 # ಡೇಟಾನ್ನು ವ್ಯಾಖ್ಯಾನಿಸುವುದು
 
-|![ ಸ್ಕೆಟ್‌ನೋಟ್ [(@sketchthedocs)](https://sketchthedocs.dev) ಮೂಲಕ ](../../sketchnotes/03-DefiningData.png)|
+|![ ಸ್ಕೆಟ್‌ನೋಟ್ [(@sketchthedocs)](https://sketchthedocs.dev) ಮೂಲಕ ](../../../../translated_images/kn/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |ಡೇಟಾನ್ನು ವ್ಯಾಖ್ಯಾನಿಸುವುದು - _ಸ್ಕೆಟ್‌ನೋಟ್ [@nitya](https://twitter.com/nitya) ಮೂಲಕ_ |
 

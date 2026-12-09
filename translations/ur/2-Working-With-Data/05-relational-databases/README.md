@@ -1,6 +1,6 @@
 # ڈیٹا کے ساتھ کام کرنا: رلیشنل ڈیٹا بیسز
 
-|![ اسکیچنوٹ بذریعہ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ اسکیچنوٹ بذریعہ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ur/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | ڈیٹا کے ساتھ کام کرنا: رلیشنل ڈیٹا بیسز - _اسکیچنوٹ بذریعہ [@nitya](https://twitter.com/nitya)_ |
 

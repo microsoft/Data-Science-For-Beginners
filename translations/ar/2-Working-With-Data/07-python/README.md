@@ -1,6 +1,6 @@
 # العمل مع البيانات: بايثون ومكتبة بانداز
 
-| ![ ملاحظة تخطيطية بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ ملاحظة تخطيطية بواسطة [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ar/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 العمل مع بايثون - _ملاحظة تخطيطية بواسطة [@nitya](https://twitter.com/nitya)_                 |
 

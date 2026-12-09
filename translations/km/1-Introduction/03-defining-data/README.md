@@ -1,6 +1,6 @@
 # ការកំណត់ទិន្នន័យ
 
-|![ Sketchnote ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote ដោយ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/km/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |ការកំណត់ទិន្នន័យ - _Sketchnote ដោយ [@nitya](https://twitter.com/nitya)_ |
 

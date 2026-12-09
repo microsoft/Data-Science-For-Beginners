@@ -1,6 +1,6 @@
 # Le cycle de vie de la science des données : Analyse
 
-|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fr/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Cycle de vie de la science des données : Analyse - _Sketchnote par [@nitya](https://twitter.com/nitya)_ |
 

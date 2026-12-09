@@ -1,6 +1,6 @@
 # डेटा के साथ काम करना: पायथन और पांडा लाइब्रेरी
 
-| ![ स्केचनोट द्वारा [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ स्केचनोट द्वारा [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hi/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 पायथन के साथ काम करना - _स्केचनोट द्वारा [@nitya](https://twitter.com/nitya)_                 |
 

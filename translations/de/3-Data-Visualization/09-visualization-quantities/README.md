@@ -1,6 +1,6 @@
 # Visualisierung von Mengen
 
-|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/09-Visualizing-Quantities.png)|
+|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/de/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
 | Visualisierung von Mengen - _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
 

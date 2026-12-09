@@ -1,6 +1,6 @@
 # Beziehungen visualisieren: Alles über Honig 🍯
 
-|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/de/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Beziehungen visualisieren - _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
 

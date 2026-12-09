@@ -1,6 +1,6 @@
 # ਅੰਕੜੇ ਅਤੇ ਸੰਭਾਵਨਾ ਦਾ ਇੱਕ ਸੰਖੇਪ ਪਰਚਿਆ
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) ਵੱਲੋਂ ਸਕੇਚਨੋਟ ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) ਵੱਲੋਂ ਸਕੇਚਨੋਟ ](../../../../translated_images/pa/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | ਅੰਕੜੇ ਅਤੇ ਸੰਭਾਵਨਾ - _[@nitya](https://twitter.com/nitya) ਵੱਲੋਂ ਸਕੇਚਨੋਟ_ |
 

@@ -1,6 +1,6 @@
 # Lucrul cu Date: Date Non-Relationale
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/06-NoSQL.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |Lucrul cu Date NoSQL - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 

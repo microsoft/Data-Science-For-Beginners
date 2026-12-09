@@ -1,6 +1,6 @@
 # Ορισμός Δεδομένων
 
-|![ Σχεδιάγραμμα από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Σχεδιάγραμμα από [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/el/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Ορισμός Δεδομένων - _Σχεδιάγραμμα από [@nitya](https://twitter.com/nitya)_ |
 

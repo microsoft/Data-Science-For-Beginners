@@ -1,6 +1,6 @@
 # Кратко въведение в статистиката и теорията на вероятностите
 
-|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Скетч от [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/bg/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Статистика и вероятности - _Скетч от [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # డేటాను నిర్వచించడం
 
-|![ స్కెచ్ నోట్ by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ స్కెచ్ నోట్ by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/te/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |డేటాను నిర్వచించడం - _స్కెచ్ నోట్ by [@nitya](https://twitter.com/nitya)_ |
 

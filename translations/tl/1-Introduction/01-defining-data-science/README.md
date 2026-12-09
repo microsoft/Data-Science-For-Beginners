@@ -1,6 +1,6 @@
 # Pagpapakilala sa Data Science
 
-| ![Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              Pagpapakilala sa Data Science - _Sketchnote ni [@nitya](https://twitter.com/nitya)_       |
 

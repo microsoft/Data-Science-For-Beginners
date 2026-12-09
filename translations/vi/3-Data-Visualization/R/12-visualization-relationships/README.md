@@ -1,6 +1,6 @@
 # Hình ảnh hóa Mối quan hệ: Tất cả về Mật ong 🍯
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/vi/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Hình ảnh hóa Mối quan hệ - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
 

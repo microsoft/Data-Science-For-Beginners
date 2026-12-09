@@ -1,6 +1,6 @@
 # डेटा के साथ काम करना: गैर-संबंधात्मक डेटा
 
-|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../sketchnotes/06-NoSQL.png)|
+|![ स्केच नोट [(@sketchthedocs)](https://sketchthedocs.dev) द्वारा ](../../../../translated_images/hi/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
 |NoSQL डेटा के साथ काम करना - _[@nitya](https://twitter.com/nitya) द्वारा स्केच नोट_ |
 

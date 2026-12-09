@@ -1,6 +1,6 @@
 # Визначення Даних
 
-|![ Sketchnote від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote від [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/uk/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |Визначення Даних - _Sketchnote від [@nitya](https://twitter.com/nitya)_ |
 

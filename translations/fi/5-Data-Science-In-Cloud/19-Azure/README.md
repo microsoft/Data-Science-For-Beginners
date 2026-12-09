@@ -1,6 +1,6 @@
 # Tiedettä pilvessä: "Azure ML SDK" -lähestymistapa
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Tiedettä pilvessä: Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
