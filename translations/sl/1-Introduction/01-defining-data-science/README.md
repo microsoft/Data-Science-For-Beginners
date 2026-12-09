@@ -1,6 +1,6 @@
 # Definiranje podatkovne znanosti
 
-| ![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |              Definiranje podatkovne znanosti - _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_               |
 

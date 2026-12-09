@@ -1,6 +1,6 @@
 # Podatkovna znanost v oblaku: Način "Low code/No code"
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Podatkovna znanost v oblaku: Low Code - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

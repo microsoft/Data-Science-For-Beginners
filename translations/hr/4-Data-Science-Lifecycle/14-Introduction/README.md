@@ -1,6 +1,6 @@
 # Uvod u životni ciklus podatkovne znanosti
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hr/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Uvod u životni ciklus podatkovne znanosti - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

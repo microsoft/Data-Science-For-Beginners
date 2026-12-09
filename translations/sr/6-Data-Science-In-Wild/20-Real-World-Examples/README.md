@@ -1,6 +1,6 @@
 # Наука о подацима у стварном свету
 
-| ![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sr/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               Наука о подацима у стварном свету - _Скетч од [@nitya](https://twitter.com/nitya)_               |
 
@@ -38,7 +38,7 @@
 
 ## Наука о подацима + Истраживање
 
-| ![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sr/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Наука о подацима и истраживање - _Скетч од [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@
 
 ## Наука о подацима + Хуманистичке науке
 
-| ![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sr/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Наука о подацима и дигиталне хуманистичке науке - _Скетч од [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@
 
 ## Наука о подацима + Одрживост
 
-| ![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sr/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Наука о подацима и одрживост - _Скетч од [@nitya](https://twitter.com/nitya)_              |
 

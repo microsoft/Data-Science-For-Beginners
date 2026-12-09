@@ -1,6 +1,6 @@
 # Uvod u podatkovnu znanost u oblaku
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hr/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | Podatkovna znanost u oblaku: Uvod - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

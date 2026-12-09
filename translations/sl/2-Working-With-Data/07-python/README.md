@@ -1,6 +1,6 @@
 # Delo z podatki: Python in knjižnica Pandas
 
-| ![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Delo s Pythonom - _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_                 |
 

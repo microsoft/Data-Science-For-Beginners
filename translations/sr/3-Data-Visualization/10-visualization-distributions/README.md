@@ -1,6 +1,6 @@
 # Визуализација дистрибуција
 
-|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/10-Visualizing-Distributions.png)|
+|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sr/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Визуализација дистрибуција - _Скетч од [@nitya](https://twitter.com/nitya)_ |
 

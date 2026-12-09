@@ -1,6 +1,6 @@
 # Визуализација односа: Све о меду 🍯
 
-|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/12-Visualizing-Relationships.png)|
+|![ Скетч од [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/sr/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
 |Визуализација односа - _Скетч од [@nitya](https://twitter.com/nitya)_ |
 

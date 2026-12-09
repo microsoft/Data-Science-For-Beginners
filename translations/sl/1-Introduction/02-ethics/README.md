@@ -1,6 +1,6 @@
 # Uvod v podatkovno etiko
 
-|![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Etika podatkovne znanosti - _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_ |
 
