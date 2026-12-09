@@ -1,6 +1,6 @@
 # Ciência de Dados na Nuvem: O caminho "Low code/No code"
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pt-BR/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Ciência de Dados na Nuvem: Low Code - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
 

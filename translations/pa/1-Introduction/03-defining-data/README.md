@@ -1,6 +1,6 @@
 # ਡੇਟਾ ਦੀ ਪਰਿਭਾਸ਼ਾ ਕਰਨਾ
 
-|![ ਸਕੈਚਨੋਟ ਦੁਆਰਾ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ ਸਕੈਚਨੋਟ ਦੁਆਰਾ [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pa/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |ਡੇਟਾ ਦੀ ਪਰਿਭਾਸ਼ਾ - _ਸਕੈਚਨੋਟ ਦੁਆਰਾ [@nitya](https://twitter.com/nitya)_ |
 
