@@ -9,7 +9,7 @@ import D3Network from "vue-d3-network";
 import letters from "../assets/letters.json";
 
 export default {
-  name: "Nodes",
+  name: "NetworkNodes",
   components: {
     D3Network,
   },
