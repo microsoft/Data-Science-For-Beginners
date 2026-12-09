@@ -1,6 +1,6 @@
 # Data Science for Cloud: Di "Low code/No code" Way
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pcm/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Data Science for Cloud: Low Code - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # தரவுடன் வேலை செய்வது: தொடர்புடைய தரவுத்தளங்கள்
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ta/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | தரவுடன் வேலை செய்வது: தொடர்புடைய தரவுத்தளங்கள் - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

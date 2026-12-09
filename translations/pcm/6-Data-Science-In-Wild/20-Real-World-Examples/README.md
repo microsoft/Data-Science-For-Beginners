@@ -1,6 +1,6 @@
 # Data Science for Real World
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-RealWorld.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pcm/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
 |               Data Science for Real World - _Sketchnote by [@nitya](https://twitter.com/nitya)_               |
 
@@ -38,7 +38,7 @@ Di figure dey show other areas and examples of how data science techniques dey w
 
 ## Data Science + Research
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Research.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pcm/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Data Science & Research - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
 
@@ -67,7 +67,7 @@ Results show say even though di overall classification accuracy dey okay, di err
 
 ## Data Science + Humanities
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Humanities.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pcm/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Data Science & Digital Humanities - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
 
@@ -89,7 +89,7 @@ Wit dis workflow, we fit check di seasonal impact on di sentiment of di poems, a
 
 ## Data Science + Sustainability
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pcm/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Data Science & Sustainability - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
 

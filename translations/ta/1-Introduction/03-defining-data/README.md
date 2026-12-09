@@ -1,6 +1,6 @@
 # தரவை வரையறுத்தல்
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) மூலம் வரைவுக் குறிப்பு ](../../sketchnotes/03-DefiningData.png)|
+|![ [(@sketchthedocs)](https://sketchthedocs.dev) மூலம் வரைவுக் குறிப்பு ](../../../../translated_images/ta/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |தரவை வரையறுத்தல் - _[@nitya](https://twitter.com/nitya) அவர்களுடைய வரைவுக் குறிப்பு_ |
 

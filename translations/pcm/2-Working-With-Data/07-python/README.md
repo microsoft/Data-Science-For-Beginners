@@ -1,6 +1,6 @@
 # Wok Wit Data: Python an di Pandas Library
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pcm/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Wok Wit Python - _Sketchnote by [@nitya](https://twitter.com/nitya)_                 |
 

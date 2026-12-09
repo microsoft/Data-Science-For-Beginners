@@ -1,6 +1,6 @@
 # தரவியல் அறிவியல் வரையறை
 
-| ![ [(@sketchthedocs)](https://sketchthedocs.dev) உருவாக்கிய ஸ்கெட்ச் நோட் ](../../sketchnotes/01-Definitions.png) |
+| ![ [(@sketchthedocs)](https://sketchthedocs.dev) உருவாக்கிய ஸ்கெட்ச் நோட் ](../../../../translated_images/ta/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              தரவியல் அறிவியல் வரையறை - _[@nitya](https://twitter.com/nitya) உருவாக்கிய ஸ்கெட்ச் நோட்_               |
 

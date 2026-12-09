@@ -1,6 +1,6 @@
 # Sissejuhatus andmeteaduse elutsüklisse
 
-|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Sissejuhatus andmeteaduse elutsüklisse - _Sketchnote autorilt [@nitya](https://twitter.com/nitya)_ |
 

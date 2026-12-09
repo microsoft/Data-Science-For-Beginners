@@ -1,6 +1,6 @@
 # How to Make Visualizations Wey Get Meaning
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pcm/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Visualizations Wey Get Meaning - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

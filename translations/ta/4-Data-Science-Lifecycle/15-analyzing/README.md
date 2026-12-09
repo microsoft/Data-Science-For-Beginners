@@ -1,6 +1,6 @@
 # தரவியல் அறிவியல் வாழ்க்கைச் சுழற்சி: பகுப்பாய்வு
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ta/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | தரவியல் அறிவியல் வாழ்க்கைச் சுழற்சி: பகுப்பாய்வு - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

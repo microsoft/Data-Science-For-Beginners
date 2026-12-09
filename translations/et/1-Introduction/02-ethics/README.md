@@ -1,6 +1,6 @@
 # Sissejuhatus andme-eetikasse
 
-|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | Andmeteaduse eetika - _Sketchnote autorilt [@nitya](https://twitter.com/nitya)_ |
 

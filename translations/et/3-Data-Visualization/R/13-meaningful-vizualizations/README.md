@@ -1,6 +1,6 @@
 # Tähendusrikaste visualisatsioonide loomine
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/et/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Tähendusrikkad visualisatsioonid - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
