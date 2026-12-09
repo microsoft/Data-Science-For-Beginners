@@ -1,6 +1,6 @@
 # Veri Bilimi Yaşam Döngüsü: İletişim
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/tr/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Veri Bilimi Yaşam Döngüsü: İletişim - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

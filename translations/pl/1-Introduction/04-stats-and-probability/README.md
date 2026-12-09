@@ -1,6 +1,6 @@
 # Krótkie wprowadzenie do statystyki i teorii prawdopodobieństwa
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Statystyka i prawdopodobieństwo - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
 

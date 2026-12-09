@@ -1,6 +1,6 @@
 # Veri Bilimi Yaşam Döngüsüne Giriş
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | Veri Bilimi Yaşam Döngüsüne Giriş - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Anlamlı Görselleştirmeler Yapmak
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../sketchnotes/13-MeaningfulViz.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/tr/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
 | Anlamlı Görselleştirmeler - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

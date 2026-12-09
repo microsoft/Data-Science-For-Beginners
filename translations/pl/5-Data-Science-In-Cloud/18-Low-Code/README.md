@@ -1,6 +1,6 @@
 # Data Science w chmurze: Podejście "Low code/No code"
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
+|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
 |:---:|
 | Data Science w chmurze: Low Code - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
 

@@ -1,6 +1,6 @@
 # Data Science w Chmurze: Podejście "Azure ML SDK"
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Data Science w Chmurze: Azure ML SDK - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
 
