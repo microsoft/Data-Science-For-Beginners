@@ -1,6 +1,6 @@
 # డేటా నైతికతకు పరిచయం
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/te/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | డేటా సైన్స్ నైతికత - _స్కెచ్ నోట్ [@nitya](https://twitter.com/nitya) ద్వారా_ |
 

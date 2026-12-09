@@ -1,6 +1,6 @@
 # గణాంకాలు మరియు సంభావ్యతకు సంక్షిప్త పరిచయం
 
-|![ స్కెచ్ నోట్ [(@sketchthedocs)](https://sketchthedocs.dev) ద్వారా ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ స్కెచ్ నోట్ [(@sketchthedocs)](https://sketchthedocs.dev) ద్వారా ](../../../../translated_images/te/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | గణాంకాలు మరియు సంభావ్యత - _స్కెచ్ నోట్ [@nitya](https://twitter.com/nitya) ద్వారా_ |
 

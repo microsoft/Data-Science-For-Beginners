@@ -1,6 +1,6 @@
 # ഡേറ്റാ എതിക്‌സിലേക്ക് പരിചയം
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/02-Ethics.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ml/02-Ethics.728d166895302ab0.webp)|
 |:---:|
 | ഡേറ്റാ സയൻസ് എതിക്‌സ് - _സ്കെറ്റ്‌നോട്ട് by [@nitya](https://twitter.com/nitya)_ |
 

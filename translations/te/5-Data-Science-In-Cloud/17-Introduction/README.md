@@ -1,6 +1,6 @@
 # క్లౌడ్‌లో డేటా సైన్స్ పరిచయం
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/te/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | క్లౌడ్‌లో డేటా సైన్స్: పరిచయం - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 

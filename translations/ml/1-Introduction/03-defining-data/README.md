@@ -1,6 +1,6 @@
 # ഡാറ്റ വിശകലനം ചെയ്യൽ
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/03-DefiningData.png)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ml/03-DefiningData.f800817186949e07.webp)|
 |:---:|
 |ഡാറ്റ വിശകലനം ചെയ്യൽ - _സ്കെച്ച്നോട്ട് [@nitya](https://twitter.com/nitya) നൽകിയതാണ്_ |
 

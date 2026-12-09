@@ -1,6 +1,6 @@
 # డేటా సైన్స్ లైఫ్‌సైకిల్ పరిచయం
 
-|![ స్కెచ్‌నోట్ [(@sketchthedocs)](https://sketchthedocs.dev) ద్వారా ](../../sketchnotes/14-DataScience-Lifecycle.png)|
+|![ స్కెచ్‌నోట్ [(@sketchthedocs)](https://sketchthedocs.dev) ద్వారా ](../../../../translated_images/te/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
 | డేటా సైన్స్ లైఫ్‌సైకిల్ పరిచయం - _స్కెచ్‌నోట్ [@nitya](https://twitter.com/nitya) ద్వారా_ |
 
