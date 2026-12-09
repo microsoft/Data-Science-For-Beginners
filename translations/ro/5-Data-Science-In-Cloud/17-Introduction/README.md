@@ -1,6 +1,6 @@
 # Introducere în Știința Datelor în Cloud
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/17-DataScience-Cloud.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
 | Știința Datelor în Cloud: Introducere - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 

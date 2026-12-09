@@ -1,6 +1,6 @@
 # Lucrul cu date: Python și biblioteca Pandas
 
-| ![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Lucrul cu Python - _Sketchnote de [@nitya](https://twitter.com/nitya)_                 |
 

@@ -1,6 +1,6 @@
 # Práca s dátami: Python a knižnica Pandas
 
-| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/07-WorkWithPython.png) |
+| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sk/07-WorkWithPython.8bf4a5013718bef9.webp) |
 | :-------------------------------------------------------------------------------------------------------: |
 |                 Práca s Python - _Sketchnote od [@nitya](https://twitter.com/nitya)_                 |
 

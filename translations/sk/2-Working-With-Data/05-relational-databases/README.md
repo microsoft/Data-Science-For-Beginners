@@ -1,6 +1,6 @@
 # Práca s údajmi: Relačné databázy
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/05-RelationalData.png)|
+|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sk/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
 | Práca s údajmi: Relačné databázy - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 

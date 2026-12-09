@@ -1,6 +1,6 @@
 # Definícia dátovej vedy
 
-| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/01-Definitions.png) |
+| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sk/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
 |              Definícia dátovej vedy - _Sketchnote od [@nitya](https://twitter.com/nitya)_               |
 

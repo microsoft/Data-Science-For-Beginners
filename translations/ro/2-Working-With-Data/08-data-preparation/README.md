@@ -1,6 +1,6 @@
 # Lucrul cu Date: Pregătirea Datelor
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/08-DataPreparation.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
 |Pregătirea Datelor - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 

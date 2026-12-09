@@ -1,6 +1,6 @@
 # Ciclu de viață al științei datelor: Analiză
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/15-Analyzing.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
 | Ciclu de viață al științei datelor: Analiză - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 

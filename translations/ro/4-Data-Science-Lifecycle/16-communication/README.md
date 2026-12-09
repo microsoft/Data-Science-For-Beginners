@@ -1,6 +1,6 @@
 # Ciclul de viață al științei datelor: Comunicarea
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev)](../../sketchnotes/16-Communicating.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ro/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
 | Ciclul de viață al științei datelor: Comunicarea - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 

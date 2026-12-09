@@ -1,6 +1,6 @@
 # O scurtă introducere în statistică și probabilitate
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/04-Statistics-Probability.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Statistică și Probabilitate - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 

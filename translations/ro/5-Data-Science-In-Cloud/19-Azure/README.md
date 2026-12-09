@@ -1,6 +1,6 @@
 # Știința Datelor în Cloud: Metoda "Azure ML SDK"
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
+|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/19-DataScience-Cloud.177b38fb86301fc6.webp)|
 |:---:|
 | Știința Datelor în Cloud: Azure ML SDK - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 
