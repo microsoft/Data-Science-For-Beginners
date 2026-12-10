@@ -1,95 +1,126 @@
 # Kuiz
 
-Kuiz-kuiz ini adalah kuiz sebelum dan selepas kuliah untuk kurikulum sains data di https://aka.ms/datascience-beginners
-
+Kuiz ini ialah kuiz sebelum dan selepas kuliah untuk kurikulum sains data di https://aka.ms/datascience-beginners
 ## Menambah set kuiz terjemahan
 
-Tambah terjemahan kuiz dengan mencipta struktur kuiz yang sepadan dalam folder `assets/translations`. Kuiz asal terdapat dalam `assets/translations/en`. Kuiz-kuiz ini dibahagikan kepada beberapa kumpulan. Pastikan nombor kuiz sejajar dengan bahagian kuiz yang betul. Terdapat 40 kuiz keseluruhan dalam kurikulum ini, dengan kiraan bermula dari 0.
+Tambahkan terjemahan kuiz dengan mencipta struktur kuiz yang sepadan dalam folder `assets/translations`. Kuiz kanonik terdapat dalam `assets/translations/en`. Kuiz dibahagikan kepada beberapa kumpulan. Pastikan penomboran sejajar dengan bahagian kuiz yang betul. Terdapat 40 kuiz kesemuanya dalam kurikulum ini, dengan kiraan bermula dari 0.
 
 Selepas mengedit terjemahan, edit fail index.js dalam folder terjemahan untuk mengimport semua fail mengikut konvensyen dalam `en`.
 
-Edit fail `index.js` dalam `assets/translations` untuk mengimport fail terjemahan yang baru.
+Edit fail `index.js` dalam `assets/translations` untuk mengimport fail terjemahan baharu.
 
-Kemudian, edit dropdown dalam `App.vue` dalam aplikasi ini untuk menambah bahasa anda. Padankan singkatan yang telah dilokalkan dengan nama folder untuk bahasa anda.
+Kemudian, edit menu lungsur dalam `App.vue` dalam aplikasi ini untuk menambah bahasa anda. Padankan singkatan setempat dengan nama folder untuk bahasa anda.
 
-Akhir sekali, edit semua pautan kuiz dalam pelajaran yang diterjemahkan, jika ada, untuk memasukkan lokalisasi ini sebagai parameter pertanyaan: `?loc=fr` sebagai contoh.
+Akhir sekali, edit semua pautan kuiz dalam pelajaran terjemahan, jika ada, untuk memasukkan penyetempatan ini sebagai parameter pertanyaan: contohnya `?loc=fr`.
 
-## Persediaan Projek
 
+
+## Persediaan projek
+
+Gunakan Node.js 22.13.0+ (22.x), 24+ (24.x), atau 26+ dan npm.
+Jalankan perintah ini dari `quiz-app`:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Kompil dan muat semula secara langsung untuk pembangunan
+### Kompilasi dan muat semula automatik untuk pembangunan
 
 ```
 npm run serve
 ```
 
-### Kompil dan minimakan untuk pengeluaran
+### Kompilasi dan minifikasi untuk pengeluaran
 
 ```
 npm run build
 ```
 
-### Lint dan betulkan fail
+### Semak fail dengan linter
 
-```
+```sh
 npm run lint
 ```
 
+Untuk pembaikan automatik, jalankan `npm run lint -- --fix`.
+
+### Jalankan ujian regresi
+
+```sh
+npm test
+npm audit
+```
+
+Ujian merangkumi penghalaan kuiz, pemilihan setempat, maklum balas jawapan dan penyiapan.
+
 ### Sesuaikan konfigurasi
 
-Lihat [Rujukan Konfigurasi](https://cli.vuejs.org/config/).
+Aplikasi ini menggunakan Vue 3, Vue Router 4, vue-i18n 11 dan Vite. Lihat
+[rujukan konfigurasi Vite](https://vite.dev/config/). Vue CLI dan Babel
+tidak lagi diperlukan. Data kuiz kekal dalam `src/assets/translations`; data ini dipaparkan
+sebagai teks biasa, bukan dikompil sebagai templat mesej vue-i18n.
 
-Kredit: Terima kasih kepada versi asal aplikasi kuiz ini: https://github.com/arpan45/simple-quiz-vue
+Asas awam lalai ialah `/`. Untuk pelaksanaan sublaluan, jalankan
+`npm run build -- --base=/quizzes/` (atau `npm run serve -- --base=/quizzes/`
+untuk pembangunan setempat). Sejarah penghala dan URL aset menggunakan asas yang sama.
+Konfigurasikan hos untuk menyajikan `index.html` bagi laluan sejarah seperti `/quiz/0`;
+untuk pelaksanaan sublaluan, tetapkan skop sandaran itu kepada sublaluan juga.
+Fail `public/routes.json` dan favicon sedia ada disalin ke `dist` tanpa perubahan.
+Laksanakan `dist`, bukan folder sumber. Fail `dist` yang dijejak dijana semula
+dengan `npm run build`; bina semula selepas perubahan kebergantungan atau sumber.
 
-## Menyebarkan ke Azure
+`?loc=en`, `?loc=es` dan terjemahan `?loc=fr` separa yang sedia ada masih
+disokong. Parameter setempat yang tidak diketahui atau berulang akan kembali kepada bahasa Inggeris.
+Pautan utama dan pautan kuiz mengekalkan setempat yang dipilih.
 
-Berikut adalah panduan langkah demi langkah untuk membantu anda bermula:
+Penghargaan: Terima kasih kepada versi asal aplikasi kuiz ini: https://github.com/arpan45/simple-quiz-vue
+
+## Melaksanakan ke Azure
+
+Berikut ialah panduan langkah demi langkah untuk membantu anda bermula:
 
 1. Fork Repositori GitHub
 Pastikan kod aplikasi web statik anda berada dalam repositori GitHub anda. Fork repositori ini.
 
-2. Cipta Aplikasi Web Statik Azure
-- Cipta akaun [Azure](http://azure.microsoft.com)
+2. Cipta Azure Static Web App
+- Cipta [akaun Azure](http://azure.microsoft.com)
 - Pergi ke [portal Azure](https://portal.azure.com) 
-- Klik “Create a resource” dan cari “Static Web App”.
-- Klik “Create”.
+- Klik “Cipta sumber” dan cari “Static Web App”.
+- Klik “Cipta”.
 
-3. Konfigurasi Aplikasi Web Statik
+3. Konfigurasikan Static Web App
 - Asas: Langganan: Pilih langganan Azure anda.
-- Kumpulan Sumber: Cipta kumpulan sumber baru atau gunakan yang sedia ada.
+- Kumpulan Sumber: Cipta kumpulan sumber baharu atau gunakan yang sedia ada.
 - Nama: Berikan nama untuk aplikasi web statik anda.
-- Wilayah: Pilih wilayah yang paling dekat dengan pengguna anda.
+- Rantau: Pilih rantau yang paling hampir dengan pengguna anda.
 
-- #### Butiran Penyebaran:
+- #### Butiran Pelaksanaan:
 - Sumber: Pilih “GitHub”.
 - Akaun GitHub: Benarkan Azure mengakses akaun GitHub anda.
 - Organisasi: Pilih organisasi GitHub anda.
 - Repositori: Pilih repositori yang mengandungi aplikasi web statik anda.
-- Cawangan: Pilih cawangan yang anda ingin sebarkan.
+- Cawangan: Pilih cawangan yang ingin anda gunakan untuk pelaksanaan.
 
-- #### Butiran Pembinaan:
-- Preset Pembinaan: Pilih kerangka kerja yang digunakan oleh aplikasi anda (contoh: React, Angular, Vue, dll.).
-- Lokasi Aplikasi: Nyatakan folder yang mengandungi kod aplikasi anda (contoh: / jika berada di root).
-- Lokasi API: Jika anda mempunyai API, nyatakan lokasinya (pilihan).
-- Lokasi Output: Nyatakan folder di mana output pembinaan dihasilkan (contoh: build atau dist).
+- #### Butiran Binaan:
+- Praset Binaan: Pilih rangka kerja yang digunakan untuk membina aplikasi anda (cth., React, Angular, Vue, dll.).
+- Lokasi Aplikasi: Tentukan folder yang mengandungi kod aplikasi anda (cth., / jika berada di akar).
+- Lokasi API: Jika anda mempunyai API, tentukan lokasinya (pilihan).
+- Lokasi Output: Tentukan folder tempat output binaan dijana (cth., build atau dist).
 
 4. Semak dan Cipta
-Semak tetapan anda dan klik “Create”. Azure akan menyediakan sumber yang diperlukan dan mencipta fail aliran kerja GitHub Actions dalam repositori anda.
+Semak tetapan anda dan klik “Cipta”. Azure akan menyediakan sumber yang diperlukan dan mencipta aliran kerja GitHub Actions dalam repositori anda.
 
 5. Aliran Kerja GitHub Actions
-Azure akan secara automatik mencipta fail aliran kerja GitHub Actions dalam repositori anda (.github/workflows/azure-static-web-apps-<name>.yml). Aliran kerja ini akan mengendalikan proses pembinaan dan penyebaran.
+Azure akan mencipta fail aliran kerja GitHub Actions secara automatik dalam repositori anda (.github/workflows/azure-static-web-apps-<name>.yml). Aliran kerja ini akan mengendalikan proses binaan dan pelaksanaan.
 
-6. Pantau Penyebaran
+6. Pantau Pelaksanaan
 Pergi ke tab “Actions” dalam repositori GitHub anda.
-Anda sepatutnya melihat aliran kerja sedang berjalan. Aliran kerja ini akan membina dan menyebarkan aplikasi web statik anda ke Azure.
-Setelah aliran kerja selesai, aplikasi anda akan tersedia secara langsung pada URL Azure yang disediakan.
+Anda sepatutnya melihat aliran kerja sedang berjalan. Aliran kerja ini akan membina dan melaksanakan aplikasi web statik anda ke Azure.
+Setelah aliran kerja selesai, aplikasi anda akan tersedia pada URL Azure yang diberikan.
 
 ### Contoh Fail Aliran Kerja
 
-Berikut adalah contoh bagaimana fail aliran kerja GitHub Actions mungkin kelihatan:
+Berikut ialah contoh rupa fail aliran kerja GitHub Actions:
 name: Azure Static Web Apps CI/CD
 ```
 on:
@@ -125,5 +156,7 @@ jobs:
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

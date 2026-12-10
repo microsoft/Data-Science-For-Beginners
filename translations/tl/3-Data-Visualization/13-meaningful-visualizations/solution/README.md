@@ -1,29 +1,32 @@
-# Projekto ng visualisasyon ng datos ng Dangerous Liaisons
+# Proyek visualization ng data ng Dangerous Liaisons
 
-Upang makapagsimula, kailangan mong tiyakin na mayroon kang NPM at Node **>=20.0.0** na tumatakbo sa iyong makina. I-install ang mga dependency (npm install) at pagkatapos ay patakbuhin ang proyekto nang lokal (npm run serve):
+Para makapagsimula, i-install ang npm at Node.js **20.19+ o 22.12+**. I-install ang mga dependency (`npm ci`) at pagkatapos ay patakbuhin ang proyekto nang lokal (`npm run serve`).
 
-## Setup ng proyekto
+## Pag-setup ng proyekto
 ```
-npm install
+npm ci
 ```
 
-### Nagko-compile at nagho-hot-reload para sa pag-develop
+### Nagko-compile at nagre-reload nang mabilis para sa development
 ```
 npm run serve
 ```
 
-### Nagko-compile at nagmi-minify para sa produksyon
+### Nagko-compile at nagpapaliit para sa production
 ```
 npm run build
 ```
 
-### Nagla-lint at nag-aayos ng mga file
+### Sinusuri ang code gamit ang ESLint
 ```
 npm run lint
 ```
 
 ### I-customize ang configuration
-Tingnan ang [Configuration Reference](https://cli.vuejs.org/config/).
+Tingnan ang [sanggunian sa configuration ng Vite](https://vite.dev/config/).
+Nakikinig lamang ang development server sa localhost. Isinusulat ang mga production file sa `dist`.
+Pinananatiling gumagana ng compatibility build ng Vue ang component na `vue-d3-network` ng aralin
+nang hindi isinasama ang lipas na dependency chain ng Vue CLI.
 
 ---
 

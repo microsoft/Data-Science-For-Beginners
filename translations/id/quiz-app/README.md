@@ -1,26 +1,30 @@
 # Kuis
 
-Kuis-kuis ini adalah kuis sebelum dan sesudah pelajaran untuk kurikulum data science di https://aka.ms/datascience-beginners
+Kuis-kuis ini adalah kuis sebelum dan sesudah kuliah untuk kurikulum ilmu data di https://aka.ms/datascience-beginners
+## Menambahkan set kuis terjemahan
 
-## Menambahkan Set Kuis Terjemahan
+Tambahkan terjemahan kuis dengan membuat struktur kuis yang sesuai di folder `assets/translations`. Kuis kanonis berada di `assets/translations/en`. Kuis dibagi menjadi beberapa kelompok. Pastikan penomorannya sesuai dengan bagian kuis yang tepat. Ada 40 kuis dalam kurikulum ini, dengan hitungan dimulai dari 0.
 
-Tambahkan terjemahan kuis dengan membuat struktur kuis yang sesuai di folder `assets/translations`. Kuis asli berada di `assets/translations/en`. Kuis-kuis ini dibagi menjadi beberapa kelompok. Pastikan untuk menyelaraskan penomoran dengan bagian kuis yang sesuai. Total ada 40 kuis dalam kurikulum ini, dengan penomoran dimulai dari 0.
+Setelah mengedit terjemahan, edit file index.js di folder terjemahan untuk mengimpor semua file sesuai konvensi di `en`.
 
-Setelah mengedit terjemahan, edit file `index.js` di folder terjemahan untuk mengimpor semua file sesuai dengan konvensi di `en`.
+Edit file `index.js` di `assets/translations` untuk mengimpor file terjemahan yang baru.
 
-Edit file `index.js` di `assets/translations` untuk mengimpor file terjemahan baru.
+Lalu, edit menu tarik-turun di `App.vue` pada aplikasi ini untuk menambahkan bahasa Anda. Sesuaikan singkatan lokal dengan nama folder untuk bahasa Anda.
 
-Kemudian, edit dropdown di `App.vue` dalam aplikasi ini untuk menambahkan bahasa Anda. Cocokkan singkatan lokal dengan nama folder untuk bahasa Anda.
+Terakhir, edit semua tautan kuis di pelajaran terjemahan, jika ada, untuk menyertakan lokal ini sebagai parameter kueri: misalnya `?loc=fr`.
 
-Terakhir, edit semua tautan kuis di pelajaran yang diterjemahkan, jika ada, untuk menyertakan lokalisasi ini sebagai parameter kueri: `?loc=fr` misalnya.
 
-## Pengaturan Proyek
 
+## Penyiapan proyek
+
+Gunakan Node.js 22.13.0+ (22.x), 24+ (24.x), atau 26+ dan npm.
+Jalankan perintah berikut dari `quiz-app`:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Kompilasi dan pemuatan ulang otomatis untuk pengembangan
+### Kompilasi dan muat ulang otomatis untuk pengembangan
 
 ```
 npm run serve
@@ -32,66 +36,92 @@ npm run serve
 npm run build
 ```
 
-### Linting dan perbaikan file
+### Lint file
 
-```
+```sh
 npm run lint
 ```
 
-### Kustomisasi konfigurasi
+Untuk perbaikan otomatis, jalankan `npm run lint -- --fix`.
 
-Lihat [Referensi Konfigurasi](https://cli.vuejs.org/config/).
+### Menjalankan uji regresi
 
-Kredit: Terima kasih kepada versi asli dari aplikasi kuis ini: https://github.com/arpan45/simple-quiz-vue
+```sh
+npm test
+npm audit
+```
 
-## Mendeploy ke Azure
+Pengujian mencakup perutean kuis, pemilihan lokal, umpan balik jawaban, dan penyelesaian.
 
-Berikut adalah panduan langkah demi langkah untuk membantu Anda memulai:
+### Sesuaikan konfigurasi
 
-1. Fork Repositori GitHub  
-Pastikan kode aplikasi web statis Anda ada di repositori GitHub Anda. Fork repositori ini.
+Aplikasi ini menggunakan Vue 3, Vue Router 4, vue-i18n 11, dan Vite. Lihat
+[referensi konfigurasi Vite](https://vite.dev/config/). Vue CLI dan Babel
+tidak lagi diperlukan. Data kuis tetap berada di `src/assets/translations`; data ini ditampilkan
+sebagai teks biasa, bukan dikompilasi sebagai templat pesan vue-i18n.
 
-2. Buat Azure Static Web App  
-- Buat akun [Azure](http://azure.microsoft.com)  
-- Buka [portal Azure](https://portal.azure.com)  
-- Klik “Create a resource” dan cari “Static Web App”.  
-- Klik “Create”.  
+Basis publik default adalah `/`. Untuk penerapan di subjalur, jalankan
+`npm run build -- --base=/quizzes/` (atau `npm run serve -- --base=/quizzes/`
+untuk pengembangan lokal). Riwayat router dan URL aset menggunakan basis yang sama.
+Konfigurasikan host untuk menyajikan `index.html` bagi rute riwayat seperti `/quiz/0`;
+untuk penerapan di subjalur, cakup fallback tersebut ke subjalur juga.
+`public/routes.json` yang ada dan favicon disalin ke `dist` tanpa perubahan.
+Terapkan `dist`, bukan folder sumber. File `dist` yang dilacak dibuat ulang
+dengan `npm run build`; bangun ulang setelah perubahan dependensi atau sumber.
 
-3. Konfigurasi Static Web App  
-- **Dasar**:  
-  - Subscription: Pilih langganan Azure Anda.  
-  - Resource Group: Buat grup sumber daya baru atau gunakan yang sudah ada.  
-  - Name: Berikan nama untuk aplikasi web statis Anda.  
-  - Region: Pilih wilayah yang paling dekat dengan pengguna Anda.  
+`?loc=en`, `?loc=es`, dan terjemahan `?loc=fr` yang masih parsial tetap
+didukung. Parameter lokal yang tidak dikenal atau berulang akan menggunakan bahasa Inggris sebagai fallback.
+Tautan beranda dan kuis mempertahankan lokal yang dipilih.
 
-- **Detail Deployment**:  
-  - Source: Pilih “GitHub”.  
-  - GitHub Account: Berikan otorisasi kepada Azure untuk mengakses akun GitHub Anda.  
-  - Organization: Pilih organisasi GitHub Anda.  
-  - Repository: Pilih repositori yang berisi aplikasi web statis Anda.  
-  - Branch: Pilih cabang yang ingin Anda deploy.  
+Kredit: Terima kasih kepada versi asli aplikasi kuis ini: https://github.com/arpan45/simple-quiz-vue
 
-- **Detail Build**:  
-  - Build Presets: Pilih framework yang digunakan aplikasi Anda (misalnya, React, Angular, Vue, dll.).  
-  - App Location: Tentukan folder yang berisi kode aplikasi Anda (misalnya, / jika berada di root).  
-  - API Location: Jika Anda memiliki API, tentukan lokasinya (opsional).  
-  - Output Location: Tentukan folder tempat output build dihasilkan (misalnya, build atau dist).  
+## Menerapkan ke Azure
 
-4. Tinjau dan Buat  
-Tinjau pengaturan Anda dan klik “Create”. Azure akan menyiapkan sumber daya yang diperlukan dan membuat workflow GitHub Actions di repositori Anda.
+Berikut panduan langkah demi langkah untuk membantu Anda memulai:
 
-5. Workflow GitHub Actions  
-Azure secara otomatis akan membuat file workflow GitHub Actions di repositori Anda (.github/workflows/azure-static-web-apps-<name>.yml). Workflow ini akan menangani proses build dan deployment.
+1. Fork repositori GitHub
+Pastikan kode aplikasi web statis Anda ada di repositori GitHub. Fork repositori ini.
 
-6. Pantau Deployment  
-Buka tab “Actions” di repositori GitHub Anda.  
-Anda akan melihat workflow yang sedang berjalan. Workflow ini akan membangun dan mendeploy aplikasi web statis Anda ke Azure.  
-Setelah workflow selesai, aplikasi Anda akan aktif di URL Azure yang disediakan.
+2. Buat Azure Static Web App
+- Buat [akun Azure](http://azure.microsoft.com)
+- Buka [portal Azure](https://portal.azure.com) 
+- Klik “Buat sumber daya” dan cari “Static Web App”.
+- Klik “Buat”.
 
-### Contoh File Workflow
+3. Konfigurasikan Static Web App
+- Dasar: Langganan: Pilih langganan Azure Anda.
+- Grup Sumber Daya: Buat grup sumber daya baru atau gunakan grup yang sudah ada.
+- Nama: Berikan nama untuk aplikasi web statis Anda.
+- Wilayah: Pilih wilayah yang paling dekat dengan pengguna Anda.
 
-Berikut adalah contoh file workflow GitHub Actions:  
-name: Azure Static Web Apps CI/CD  
+- #### Detail Penerapan:
+- Sumber: Pilih “GitHub”.
+- Akun GitHub: Berikan otorisasi kepada Azure untuk mengakses akun GitHub Anda.
+- Organisasi: Pilih organisasi GitHub Anda.
+- Repositori: Pilih repositori yang berisi aplikasi web statis Anda.
+- Cabang: Pilih cabang yang ingin Anda gunakan untuk penerapan.
+
+- #### Detail Build:
+- Preset Build: Pilih kerangka kerja yang digunakan untuk membangun aplikasi Anda (misalnya React, Angular, Vue, dll.).
+- Lokasi Aplikasi: Tentukan folder yang berisi kode aplikasi Anda (misalnya / jika berada di root).
+- Lokasi API: Jika Anda memiliki API, tentukan lokasinya (opsional).
+- Lokasi Output: Tentukan folder tempat output build dihasilkan (misalnya build atau dist).
+
+4. Tinjau dan Buat
+Tinjau pengaturan Anda dan klik “Buat”. Azure akan menyiapkan sumber daya yang diperlukan dan membuat alur kerja GitHub Actions di repositori Anda.
+
+5. Alur Kerja GitHub Actions
+Azure akan otomatis membuat file alur kerja GitHub Actions di repositori Anda (.github/workflows/azure-static-web-apps-<name>.yml). Alur kerja ini akan menangani proses build dan penerapan.
+
+6. Pantau Penerapan
+Buka tab “Actions” di repositori GitHub Anda.
+Anda akan melihat alur kerja yang sedang berjalan. Alur kerja ini akan membangun dan menerapkan aplikasi web statis Anda ke Azure.
+Setelah alur kerja selesai, aplikasi Anda akan aktif di URL Azure yang disediakan.
+
+### Contoh File Alur Kerja
+
+Berikut contoh tampilan file alur kerja GitHub Actions:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -120,11 +150,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Sumber Daya Tambahan  
-- [Dokumentasi Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Dokumentasi GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Sumber Daya Tambahan
+- [Dokumentasi Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Dokumentasi GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
