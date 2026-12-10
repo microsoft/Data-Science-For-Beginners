@@ -1,43 +1,43 @@
-# தொடக்கக்கலார்களுக்கான தரவு அறிவியல் - பாடத்திட்டம்
+# தொடக்கநிலையாளர்களுக்கான தரவு அறிவியல் - ஒரு பாடத்திட்டம்
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=344191198)
+[![GitHub Codespaces-இல் திறக்கவும்](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=344191198)
 
-[![GitHub license](https://img.shields.io/github/license/microsoft/Data-Science-For-Beginners.svg)](https://github.com/microsoft/Data-Science-For-Beginners/blob/master/LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/graphs/contributors/)
-[![GitHub issues](https://img.shields.io/github/issues/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/issues/)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/pulls/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![GitHub உரிமம்](https://img.shields.io/github/license/microsoft/Data-Science-For-Beginners.svg)](https://github.com/microsoft/Data-Science-For-Beginners/blob/master/LICENSE)
+[![GitHub பங்களிப்பாளர்கள்](https://img.shields.io/github/contributors/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/graphs/contributors/)
+[![GitHub சிக்கல்கள்](https://img.shields.io/github/issues/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/issues/)
+[![GitHub புல் கோரிக்கைகள்](https://img.shields.io/github/issues-pr/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/pulls/)
+[![புல் கோரிக்கைகள் வரவேற்கப்படுகின்றன](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/Data-Science-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/Data-Science-For-Beginners/watchers/)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/Data-Science-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/Data-Science-For-Beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/Data-Science-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/Data-Science-For-Beginners/stargazers/)
+[![GitHub கண்காணிப்பாளர்கள்](https://img.shields.io/github/watchers/microsoft/Data-Science-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/Data-Science-For-Beginners/watchers/)
+[![GitHub ஃபோர்க்குகள்](https://img.shields.io/github/forks/microsoft/Data-Science-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/Data-Science-For-Beginners/network/)
+[![GitHub நட்சத்திரங்கள்](https://img.shields.io/github/stars/microsoft/Data-Science-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/Data-Science-For-Beginners/stargazers/)
 
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Microsoft Foundry டெவலப்பர் மன்றம்](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
-மைக்ரோசாஃப்ட் Azure க்லவுட் அதிகாரிகள் தரவு அறிவியலைப் பற்றிய 10 வாரங்கள், 20 பாடங்கள் கொண்ட பாடத்திட்டத்தை வழங்குவதில் மகிழ்ச்சி அடைகிறார்கள். ஒவ்வொரு பாடத்திலும் முன்-பாடம் மற்றும் பின்-பாடக் கேள்விப் பட்டியல்கள், பாடத்தை முடிக்க எழுதப்பட்ட வழிமுறைகள், ஒரு தீர்வு மற்றும் ஒரு பணிப்பணி உள்ளடக்கப்பட்டுள்ளது. எங்கள் திட்டத்தில் அடிப்படையாக்கப்பட்ட கற்கை முறையால் நீங்கள் கட்டும் போது கற்றுக் கொள்ள முடியும், இது புதிய திறன்கள் 'தொடரத் தென்றல்' ஏற்படுத்தும் மூலம் என்று நிரூபிக்கப்பட்டது.
+Microsoft-இன் Azure Cloud Advocates, தரவு அறிவியல் பற்றிய 10 வாரங்கள், 20 பாடங்களைக் கொண்ட பாடத்திட்டத்தை வழங்குவதில் மகிழ்ச்சியடைகிறார்கள். ஒவ்வொரு பாடத்திலும் பாடத்திற்கு முந்தைய மற்றும் பிந்தைய வினாடி வினாக்கள், பாடத்தை முடிப்பதற்கான எழுத்துப்பூர்வ வழிமுறைகள், ஒரு தீர்வு மற்றும் ஒரு பணித்திட்டம் ஆகியவை இடம்பெறுகின்றன. எங்கள் திட்டம் சார்ந்த கற்பித்தல் முறை, புதிய திறன்கள் ‘நினைவில் நிலைக்க’ உதவும் என நிரூபிக்கப்பட்ட வழியான, உருவாக்கும்போதே கற்றுக்கொள்ள உங்களை அனுமதிக்கிறது.
 
-**எங்கள் எழுத்தாளர்களுக்கு மனமார்ந்த நன்றிகள்:** [ஜாஸ்மின் கிரின்வே](https://www.twitter.com/paladique), [டிமிட்ரி சோஷ்னிகொவ்](http://soshnikov.com), [நித்யா நரசிமھان](https://twitter.com/nitya), [ஜாலன் மகீ](https://twitter.com/JalenMcG), [ஜென் லூப்பர்](https://twitter.com/jenlooper), [மாட்டு லெவி](https://twitter.com/maudstweets), [டிபானி சௌட்டரேர்](https://twitter.com/TiffanySouterre), [கிரிஸ்டோபர் ஹாரிசன்](https://www.twitter.com/geektrainer).
+**எங்கள் ஆசிரியர்களுக்கு மனமார்ந்த நன்றி:** [Jasmine Greenaway](https://www.twitter.com/paladique), [Dmitry Soshnikov](http://soshnikov.com), [Nitya Narasimhan](https://twitter.com/nitya), [Jalen McGee](https://twitter.com/JalenMcG), [Jen Looper](https://twitter.com/jenlooper), [Maud Levy](https://twitter.com/maudstweets), [Tiffany Souterre](https://twitter.com/TiffanySouterre), [Christopher Harrison](https://www.twitter.com/geektrainer).
 
-**🙏 எங்கள் [மைக்ரோசாஃப்ட் மாணவர் தூதர்கள்](https://studentambassadors.microsoft.com/) எழுத்தாளர்கள், மதிப்பாய்வாளர்கள் மற்றும் உள்ளடக்க பங்களிப்பாளர்களுக்கு சிறப்பு நன்றிகள் 🙏**, குறிப்பாக ஆர்யன் அரோரா, [அதித்ய கார்க்](https://github.com/AdityaGarg00), [அலோந்த்ரா சாஞ்சஸ்](https://www.linkedin.com/in/alondra-sanchez-molina/), [அங்கீதா சிங்](https://www.linkedin.com/in/ankitasingh007), [அனுபம் மிஷ்ரா](https://www.linkedin.com/in/anupam--mishra/), [அர்பிதா தாஸ்](https://www.linkedin.com/in/arpitadas01/), சைல் பிஹாரி துபே, [டிப்ரி ந்ஸோஃபர்](https://www.linkedin.com/in/dibrinsofor), [டிஷிதா பாசின்](https://www.linkedin.com/in/dishita-bhasin-7065281bb), [மாஜித் சাফி](https://www.linkedin.com/in/majd-s/), [மேக்ஸ் பிளம்](https://www.linkedin.com/in/max-blum-6036a1186/), [மிகேல் காரியா](https://www.linkedin.com/in/miguelmque/), [மொஹம்மா இஃப்தேகர் (இஃப்டு) எப்னி ஜலால்](https://twitter.com/iftu119), [நவரின் தபாஸ்சும்](https://www.linkedin.com/in/nawrin-tabassum), [ரெய்மோண்ட் வாயன்சா முதலியோர்](https://www.linkedin.com/in/raymond-wp/), [ரோஹித் யாதவ்](https://www.linkedin.com/in/rty2423), சம்ரிதி சர்மா, [சந்யா சிங்ஹா](https://www.linkedin.com/mwlite/in/sanya-sinha-13aab1200),
-[சீனா நருலா](https://www.linkedin.com/in/sheena-narua-n/), [தௌகீர் அஹ்மத்](https://www.linkedin.com/in/tauqeerahmad5201/), யோகேந்திரசிங் பவர, [விடுஷி குப்தா](https://www.linkedin.com/in/vidushi-gupta07/), [ஜாஸ்லீன் சொந்தி](https://www.linkedin.com/in/jasleen-sondhi/)
+**🙏 எங்கள் [Microsoft Student Ambassador](https://studentambassadors.microsoft.com/) ஆசிரியர்கள், மதிப்பாய்வாளர்கள் மற்றும் உள்ளடக்கப் பங்களிப்பாளர்களுக்கு 🙏 சிறப்பு நன்றி,** குறிப்பாக Aaryan Arora, [Aditya Garg](https://github.com/AdityaGarg00), [Alondra Sanchez](https://www.linkedin.com/in/alondra-sanchez-molina/), [Ankita Singh](https://www.linkedin.com/in/ankitasingh007), [Anupam Mishra](https://www.linkedin.com/in/anupam--mishra/), [Arpita Das](https://www.linkedin.com/in/arpitadas01/), ChhailBihari Dubey, [Dibri Nsofor](https://www.linkedin.com/in/dibrinsofor), [Dishita Bhasin](https://www.linkedin.com/in/dishita-bhasin-7065281bb), [Majd Safi](https://www.linkedin.com/in/majd-s/), [Max Blum](https://www.linkedin.com/in/max-blum-6036a1186/), [Miguel Correa](https://www.linkedin.com/in/miguelmque/), [Mohamma Iftekher (Iftu) Ebne Jalal](https://twitter.com/iftu119), [Nawrin Tabassum](https://www.linkedin.com/in/nawrin-tabassum), [Raymond Wangsa Putra](https://www.linkedin.com/in/raymond-wp/), [Rohit Yadav](https://www.linkedin.com/in/rty2423), Samridhi Sharma, [Sanya Sinha](https://www.linkedin.com/mwlite/in/sanya-sinha-13aab1200),
+[Sheena Narula](https://www.linkedin.com/in/sheena-narua-n/), [Tauqeer Ahmad](https://www.linkedin.com/in/tauqeerahmad5201/), Yogendrasingh Pawar , [Vidushi Gupta](https://www.linkedin.com/in/vidushi-gupta07/), [Jasleen Sondhi](https://www.linkedin.com/in/jasleen-sondhi/)
 
-|![Sketchnote by @sketchthedocs https://sketchthedocs.dev](../../translated_images/ta/00-Title.8af36cd35da1ac55.webp)|
+|![வரைபடக் குறிப்புகள்: @sketchthedocs https://sketchthedocs.dev](./sketchnotes/00-Title.png)|
 |:---:|
-| தொடக்கக்கலார்களுக்கான தரவு அறிவியல் - _ஸ்கெட்ச் நோட்டு [@nitya](https://twitter.com/nitya) tarafından_ |
+| தொடக்கநிலையாளர்களுக்கான தரவு அறிவியல் - _[ @nitya](https://twitter.com/nitya) வழங்கிய வரைபடக் குறிப்பு_ |
 
-### 🌐 பலமொழி ஆதரவு
+### 🌐 பல மொழி ஆதரவு
 
-#### GitHub செயலியால் ஆதரிக்கப்பட்டது (தானியங்கி மற்றும் எப்போதும் புதுப்பிக்கப்படும்)
+#### [Co-op Translator](https://github.com/Azure/co-op-translator) மூலம் பராமரிக்கப்படும் மொழிபெயர்ப்புகள்
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](./README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[அரபு](../ar/README.md) | [பெங்காலி](../bn/README.md) | [பல்கேரியன்](../bg/README.md) | [பர்மியம் (மியான்மர்)](../my/README.md) | [சீனம் (எளிமைப்படுத்தப்பட்டது)](../zh-CN/README.md) | [சீனம் (பாரம்பரியமானது, ஹாங்காங்)](../zh-HK/README.md) | [சீனம் (பாரம்பரியமானது, மக்காவ்)](../zh-MO/README.md) | [சீனம் (பாரம்பரியமானது, தைவான்)](../zh-TW/README.md) | [குரோஷியம்](../hr/README.md) | [செக்](../cs/README.md) | [டேனிஷ்](../da/README.md) | [டச்சு](../nl/README.md) | [எஸ்டோனியன்](../et/README.md) | [ஃபின்னிஷ்](../fi/README.md) | [பிரெஞ்சு](../fr/README.md) | [ஜெர்மன்](../de/README.md) | [கிரேக்கம்](../el/README.md) | [ஹீப்ரு](../he/README.md) | [இந்தி](../hi/README.md) | [ஹங்கேரியன்](../hu/README.md) | [இந்தோனேஷியன்](../id/README.md) | [இத்தாலியன்](../it/README.md) | [ஜப்பானியம்](../ja/README.md) | [கன்னடம்](../kn/README.md) | [கெமர்](../km/README.md) | [கொரியன்](../ko/README.md) | [லிதுவேனியன்](../lt/README.md) | [மலாய்](../ms/README.md) | [மலையாளம்](../ml/README.md) | [மராத்தி](../mr/README.md) | [நேபாளி](../ne/README.md) | [நைஜீரியன் பிட்ஜின்](../pcm/README.md) | [நார்வேஜியன்](../no/README.md) | [பாரசீகம் (ஃபார்சி)](../fa/README.md) | [போலிஷ்](../pl/README.md) | [போர்த்துகீசியம் (பிரேசில்)](../pt-BR/README.md) | [போர்த்துகீசியம் (போர்ச்சுகல்)](../pt-PT/README.md) | [பஞ்சாபி (குர்முகி)](../pa/README.md) | [ருமேனியன்](../ro/README.md) | [ரஷ்யன்](../ru/README.md) | [செர்பியன் (சிரிலிக்)](../sr/README.md) | [ஸ்லோவாக்](../sk/README.md) | [ஸ்லோவேனியன்](../sl/README.md) | [ஸ்பானிஷ்](../es/README.md) | [சுவாஹிலி](../sw/README.md) | [ஸ்வீடிஷ்](../sv/README.md) | [டாகாலோக் (ஃபிலிப்பினோ)](../tl/README.md) | [தமிழ்](./README.md) | [தெலுங்கு](../te/README.md) | [தாய்](../th/README.md) | [துருக்கியம்](../tr/README.md) | [உக்ரேனியன்](../uk/README.md) | [உருது](../ur/README.md) | [வியட்நாமியம்](../vi/README.md)
 
-> **உள்ளூர் கிளோன் செய்தல் விரும்புகிறீர்களா?**
+> **உங்கள் கணினியில் குளோன் செய்ய விரும்புகிறீர்களா?**
 >
-> இந்த நிரல்கூடு 50+ மொழி மொழிபெயர்ப்புகளை கொண்டுள்ளது, இது பதிவிறக்கம் அளவை பெரிதாக அதிகரிக்கிறது. மொழிபெயர்ப்புகள் இல்லாமல் கிளோன் செய்ய spares checkout பயன்படுத்தவும்:
+> இந்தக் களஞ்சியத்தில் 50-க்கும் மேற்பட்ட மொழிபெயர்ப்புகள் உள்ளதால், பதிவிறக்க அளவு கணிசமாக அதிகரிக்கிறது. மொழிபெயர்ப்புகள் இல்லாமல் குளோன் செய்ய, ஸ்பார்ஸ் செக்அவுட்டைப் பயன்படுத்தவும்:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -53,211 +53,212 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> இது விரைவான பதிவிறக்கத்துடன் படிப்பை முடிப்பதற்கு தேவையான அனைத்தையும் வழங்கும்.
+> இதன் மூலம், பாடத்திட்டத்தை முடிக்கத் தேவையான அனைத்தையும் மிக வேகமான பதிவிறக்கத்துடன் பெறுவீர்கள்.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**மேலும் மொழிபெயர்ப்பு மொழிகள் ஆதரவு தேவைப்பட்டால் இங்கு பட்டியலிடப்பட்டுள்ளது [இங்கே](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
+**மேலும் மொழிபெயர்ப்புகள் தேவைப்பட்டால், ஆதரிக்கப்படும் மொழிகள் [இங்கே பட்டியலிடப்பட்டுள்ளன](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
 
-#### எங்கள் சமுதாயத்தில் இணையுங்கள்
+#### எங்கள் சமூகத்தில் இணையுங்கள் 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-நாம் AI-ன் மூலம் கற்றல் தொடர் தொடர்ந்தும் நடைபெற்று வருகிறது, மேலும் அறிந்து எங்கள் [Learn with AI Series](https://aka.ms/learnwithai/discord) இல் 2025 செப்டம்பர் 18 - 30 வரை கலந்து கொள்ளுங்கள். தரவு அறிவியலுக்கான GitHub Copilot பயன்படுத்துவதற்கான குறிப்புகள் மற்றும் முறைகள் கிடைக்கும்.
+AI தொடருடன் கற்றல் பற்றிய Discord தொடர் தற்போது நடைபெற்று வருகிறது; மேலும் அறிந்து, செப்டம்பர் 18 - 30, 2025 அன்று நடைபெறும் [AI தொடருடன் கற்றல்](https://aka.ms/learnwithai/discord) நிகழ்ச்சியில் எங்களுடன் இணையுங்கள். தரவு அறிவியலுக்கு GitHub Copilot-ஐப் பயன்படுத்துவதற்கான குறிப்புகள் மற்றும் வழிமுறைகளைப் பெறுவீர்கள்.
 
-![Learn with AI series](../../translated_images/ta/1.2b28cdc6205e26fe.webp)
+![AI தொடருடன் கற்றல்](../../translated_images/ta/1.2b28cdc6205e26fe.webp)
 
 # நீங்கள் ஒரு மாணவரா?
 
-பின்வரும் வளன்களைத் தொடங்கு:
+பின்வரும் வளங்களுடன் தொடங்குங்கள்:
 
-- [மாணவர் மையப் பக்கம்](https://docs.microsoft.com/en-gb/learn/student-hub?WT.mc_id=academic-77958-bethanycheum) இந்த பக்கத்தில், நீங்கள் தொடக்க வளங்களையும், மாணவர் தொகுப்புகளையும், ஒரு இலவச சான்றிதழ் வௌ்சர் பெறுவதற்கான வழிகளையும் காணலாம். இது ஒரு பக்கம் நீங்கள் பூட்டியில் வைக்கவும், காலக்கெடுவின்போது மாற்றப்படும் உள்ளடக்கத்தைக் காணவும் வேண்டும்.
-- [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77958-bethanycheum) உலகளாவிய மாணவர் தூதர்கள் சமூகத்தில் இணையுங்கள், இது உங்கள் மைக்ரோசாஃப்ட் போக்குவரத்துக்கான வழியாக அமையலாம்.
+- [மாணவர் மையப் பக்கம்](https://docs.microsoft.com/en-gb/learn/student-hub?WT.mc_id=academic-77958-bethanycheum) இந்தப் பக்கத்தில், தொடக்கநிலையாளர்களுக்கான வளங்கள், மாணவர் பேக்குகள் மற்றும் இலவசச் சான்றிதழ் வவுச்சரைப் பெறுவதற்கான வழிகளையும் காணலாம். இந்தப் பக்கத்தைப் புக்மார்க் செய்து அவ்வப்போது பார்க்க வேண்டும்; ஏனெனில் குறைந்தது மாதந்தோறும் உள்ளடக்கத்தை மாற்றுகிறோம்.
+- [Microsoft Learn மாணவர் தூதர்கள்](https://studentambassadors.microsoft.com?WT.mc_id=academic-77958-bethanycheum) மாணவர் தூதர்களின் உலகளாவிய சமூகத்தில் இணையுங்கள்; இது Microsoft-க்குள் நுழைவதற்கான உங்கள் வழியாக இருக்கலாம்.
 
-# தொடக்கம்
+# தொடங்குதல்
 
 ## 📚 ஆவணங்கள்
 
-- **[நிறுவல் வழிகாட்டி](INSTALLATION.md)** - புதியவர்களுக்கு படிப்படியாக அமைக்கும் வழிமுறைகள்
-- **[பயன்பாடு வழிகாட்டி](USAGE.md)** - எடுத்துக்காட்டுகள் மற்றும் பொதுவான வேலைநடப்புகள்
-- **[பிரச்சனை தீர்வு](TROUBLESHOOTING.md)** - பொதுவான பிரச்சனைகளுக்கான தீர்வுகள்
-- **[பங்களிக்க வழிகாட்டி](CONTRIBUTING.md)** - இந்தத் திட்டத்தில் பங்களிப்பது எப்படி
-- **[ஆசிரியர்களுக்கு](for-teachers.md)** - கற்பித்தல் வழிகாட்டுதல் மற்றும் வகுப்பு வளங்கள்
+- **[நிறுவல் வழிகாட்டி](INSTALLATION.md)** - தொடக்கநிலையாளர்களுக்கான படிப்படியான அமைவு வழிமுறைகள்
+- **[பயன்பாட்டு வழிகாட்டி](USAGE.md)** - எடுத்துக்காட்டுகள் மற்றும் பொதுவான பணிப்பாய்வுகள்
+- **[சிக்கல் தீர்த்தல்](TROUBLESHOOTING.md)** - பொதுவான சிக்கல்களுக்கான தீர்வுகள்
+- **[பங்களிப்பு வழிகாட்டி](CONTRIBUTING.md)** - இந்தத் திட்டத்திற்கு எவ்வாறு பங்களிப்பது
+- **[ஆசிரியர்களுக்காக](for-teachers.md)** - கற்பித்தல் வழிகாட்டுதல் மற்றும் வகுப்பறை வளங்கள்
 
-## 👨‍🎓 மாணவர்களுக்கு
-> **முழுமையான தொடக்கக்கலார்கள்**: தரவு அறிவியலில் புதியவரா? எங்கள் [தொடக்கக்கடைகார எடுத்துக்காட்டுகளை](examples/README.md) நோக்குங்கள்! இந்த எளிமையான, நன்கு கருத்து செய்யபட்ட எடுத்துக்காட்டுகள் முழு பாடத்திட்டத்தில் நுழையுமுன் அடிப்படைகளை புரிந்துகொள்ள உதவும்.
-> **[மாணவர்கள்](https://aka.ms/student-page)**: இந்த பாடத்திட்டத்தை தனியாகப் பயன்படுத்த, முழு ரெப்போவை fork செய்து, முன்னுரை வினாடி வினா மூலம் தொடங்கி, பாடங்களை படித்து மற்ற செயல்களை முடிக்கவும். தீர்வு குறியீட்டை நகலெடுக்காமல் பாடங்களை புரிந்து கொண்டு திட்டங்களை உருவாக்க முயற்சிக்கவும்; இருப்பினும், தீர்வு குறியீடு ஒவ்வொரு திட்ட சார்ந்த பாடத்திலும் /solutions கோப்புறையில் கிடைக்கிறது. மேலும், நண்பர்களுடன் படிக்கும் குழுவை உருவாக்கி ஒன்றாக உள்ளடக்கத்தைப் பகிரவும். மேலதிக படிப்புக்காக, [Microsoft Learn](https://docs.microsoft.com/en-us/users/jenlooper-2911/collections/qprpajyoy3x0g7?WT.mc_id=academic-77958-bethanycheum) பரிந்துரைக்கப்படுகிறது.
+## 👨‍🎓 மாணவர்களுக்காக
+> **முழுமையான தொடக்கநிலையாளர்கள்**: தரவு அறிவியலுக்குப் புதியவரா? எங்களின் [தொடக்கநிலையாளர்களுக்கு ஏற்ற எடுத்துக்காட்டுகளுடன்](examples/README.md) தொடங்குங்கள்! இந்த எளிய, விரிவான விளக்கக் குறிப்புகளுடன் கூடிய எடுத்துக்காட்டுகள், முழுப் பாடத்திட்டத்தில் இறங்குவதற்கு முன்பு அடிப்படைகளைப் புரிந்துகொள்ள உதவும்.
+> **[மாணவர்கள்](https://aka.ms/student-page)**: இந்தப் பாடத்திட்டத்தை நீங்களாகவே பயன்படுத்த, முழுக் களஞ்சியத்தையும் ஃபோர்க் செய்து, முன்-விரிவுரை வினாடி வினாவில் தொடங்கி பயிற்சிகளை நீங்களாகவே முடிக்கவும். பின்னர் விரிவுரையைப் படித்து, மீதமுள்ள செயல்பாடுகளை முடிக்கவும். தீர்வுக் குறியீட்டை நகலெடுப்பதற்குப் பதிலாக, பாடங்களைப் புரிந்துகொண்டு திட்டங்களை உருவாக்க முயற்சிக்கவும்; இருப்பினும், ஒவ்வொரு திட்டம் சார்ந்த பாடத்திலும் உள்ள /solutions கோப்புறைகளில் அந்தக் குறியீடு கிடைக்கிறது. நண்பர்களுடன் ஒரு படிப்புக் குழுவை உருவாக்கி, உள்ளடக்கத்தை ஒன்றாகப் படிப்பதும் மற்றொரு யோசனையாகும். மேலும் படிப்பதற்கு, [Microsoft Learn](https://docs.microsoft.com/en-us/users/jenlooper-2911/collections/qprpajyoy3x0g7?WT.mc_id=academic-77958-bethanycheum) தளத்தைப் பரிந்துரைக்கிறோம்.
 
 **விரைவு தொடக்கம்:**
-1. உங்கள் சுற்றுச்சூழலை அமைப்பதற்கு [நிறுவல் வழிகாட்டி](INSTALLATION.md) ஐ பார்க்கவும்
-2. பாடத்திட்டத்துடன் எப்படிக் வேலை செய்ய வேண்டும் என்பதை அறிய [பயன்பாடு வழிகாட்டி](USAGE.md) ஐ மதிப்பாய்வு செய்யவும்
-3. பாடம் 1-ல் தொடங்கி வரிசைப்படுத்திப் பணி செய்யவும்
-4. ஆதரவுக்காக எங்கள் [Discord சமூகம்](https://aka.ms/ds4beginners/discord) இணைக்கவும்
+1. உங்கள் சூழலை அமைக்க [நிறுவல் வழிகாட்டியை](INSTALLATION.md) பார்க்கவும்
+2. பாடத்திட்டத்துடன் எவ்வாறு பணிபுரிவது என்பதை அறிய [பயன்பாட்டு வழிகாட்டியை](USAGE.md) படிக்கவும்
+3. பாடம் 1-இல் தொடங்கி வரிசையாகத் தொடரவும்
+4. ஆதரவுக்காக எங்கள் [Discord சமூகத்தில்](https://aka.ms/ds4beginners/discord) இணையுங்கள்
 
-## 👩‍🏫 ஆசிரியர்களுக்கு
-> **ஆசிரியர்கள்**: இந்த பாடத்திட்டத்தை பயன்படுத்துவதற்கான [சலுகைகள் சில](for-teachers.md) சேர்த்துள்ளோம். உங்கள் கருத்துக்களை [எங்கள் விவாத மேடையில்](https://github.com/microsoft/Data-Science-For-Beginners/discussions) பகிர்ந்து கொள்ளுங்கள்!
+## 👩‍🏫 ஆசிரியர்களுக்காக
 
-## குழுவை சந்திப்போம்
+> **ஆசிரியர்கள்**: இந்தப் பாடத்திட்டத்தை எவ்வாறு பயன்படுத்துவது என்பது குறித்த [சில பரிந்துரைகளைச் சேர்த்துள்ளோம்](for-teachers.md). [எங்கள் கலந்துரையாடல் மன்றத்தில்](https://github.com/microsoft/Data-Science-For-Beginners/discussions) உங்கள் கருத்துகளைப் பகிர்ந்தால் மகிழ்வோம்!
 
-[![பிரமோ வீடியோ](../../ds-for-beginners.gif)](https://youtu.be/8mzavjQSMM4 "பிரமோ வீடியோ")
+## குழுவைச் சந்திக்கவும்
 
-**கிஃப்ஸ் உருவாக்கியவர்** [Mohit Jaisal](https://www.linkedin.com/in/mohitjaisal)
+[![விளம்பரக் காணொளி](../../ds-for-beginners.gif)](https://youtu.be/8mzavjQSMM4 "விளம்பரக் காணொளி")
 
-> 🎥 மேலே உள்ள படம் கிளிக் செய்து இந்த திட்டத்தையும் அதை உருவாக்கியவர்களையும் பற்றிய காணொளியைப் பார்க்கவும்!
+**GIF உருவாக்கியவர்** [Mohit Jaisal](https://www.linkedin.com/in/mohitjaisal)
 
-## கற்பிக்க/body/body
+> 🎥 திட்டத்தைப் பற்றியும் அதை உருவாக்கியவர்களைப் பற்றியும் அறிய மேலே உள்ள படத்தைக் கிளிக் செய்து காணொளியைப் பாருங்கள்!
 
-இந்த பாடத்திட்டத்தை உருவாக்கும்போது இரண்டு கற்பித்தல் ஆதாரவாதங்களை நாம் தேர்ந்தெடுத்துள்ளோம்: அது திட்ட ஆதாரமாக இருக்க வேண்டும் மற்றும் நிறைவேற்று தடவைகள் அடிக்கடி இடம்பெற வேண்டும். இந்த தொடர் முடிவில், மாணவர்கள் தரவு அறிவியலின் அடிப்படையான கொள்கைகளையும், அறநெறி கருத்துகளை, தரவு தயார் செயல் முறைகளை, தரவுடன் வேலை செய்யும் விதங்களை, தரவு காட்சி வடிவமைப்புகளை, தரவு பகுப்பாய்வுகளை, தரவு அறிவியலின் உண்மையான உலக பயன்பாடுகளை ஆகியவற்றை கற்றுக்கொள்ளுவர்.
+## கற்பித்தல் முறை
 
-மேலும், வகுப்புக்கு முன் ஒரு குறைந்த-போகும் வினாடி வினா மாணவரின் ஒரு தலைவினை உருவாக்கி, வகுப்புக்குப் பிறகு ஒரு இரண்டாவது வினாடி வினா மேலும் நினைவில் வைத்திருப்பதை உறுதி செய்கிறது. இப்பாடத்திட்டம் இனிமையானதாகவும், திடீரெனமானதாகவும் இருக்கப் பாடப்படுகிறது மற்றும் முழுதாக அல்லது பகுதியாய் எடுத்துக் கொள்ளலாம். திட்டங்கள் சிறிது சிறிதாக தொடங்கி, 10 வார கால படியில் அதிகம் சிக்கலானவையாக மாறும்.
+இந்தப் பாடத்திட்டத்தை உருவாக்கும்போது, இரண்டு கற்பித்தல் கோட்பாடுகளைத் தேர்ந்தெடுத்தோம்: இது திட்டம் சார்ந்ததாக இருப்பதை உறுதிசெய்தல் மற்றும் அடிக்கடி வினாடி வினாக்களைச் சேர்த்தல். இந்தத் தொடரின் முடிவில், மாணவர்கள் தரவு அறிவியலின் அடிப்படைக் கோட்பாடுகளைக் கற்றிருப்பார்கள்; அவற்றில் நெறிமுறைக் கருத்துகள், தரவு தயாரித்தல், தரவுடன் பணிபுரியும் பல்வேறு வழிகள், தரவுக் காட்சிப்படுத்தல், தரவு பகுப்பாய்வு, தரவு அறிவியலின் நிஜ உலகப் பயன்பாட்டு நிகழ்வுகள் மற்றும் பலவும் அடங்கும்.
 
-> எங்கள் [நடத்தை விதிகள்](CODE_OF_CONDUCT.md), [சேர்க்கை](CONTRIBUTING.md), [மொழிபெயர்ப்பு](TRANSLATIONS.md) வழிகாட்டுதல்களை காணவும். உங்கள் கட்டமைப்பான கருத்துக்களை வரவேற்கிறோம்!
+கூடுதலாக, வகுப்புக்கு முன் நடத்தப்படும் குறைந்த அழுத்தமுள்ள வினாடி வினா, ஒரு தலைப்பைக் கற்றுக்கொள்வதில் மாணவரின் கவனத்தை ஒருமுகப்படுத்துகிறது; வகுப்புக்குப் பின் நடத்தப்படும் இரண்டாவது வினாடி வினா, கற்றவற்றை மேலும் நினைவில் வைத்திருக்க உதவுகிறது. இந்தப் பாடத்திட்டம் நெகிழ்வானதாகவும் சுவாரசியமானதாகவும் வடிவமைக்கப்பட்டுள்ளது; இதை முழுமையாகவோ பகுதியாகவோ எடுத்துக்கொள்ளலாம். திட்டங்கள் சிறிய அளவில் தொடங்கி, 10 வாரச் சுழற்சியின் முடிவில் படிப்படியாகச் சிக்கலானவையாக மாறுகின்றன.
 
-## ஒவ்வொரு பாடத்திலும் உள்ளவை:
+> எங்கள் [நடத்தை விதிமுறைகள்](CODE_OF_CONDUCT.md), [பங்களிப்பு](CONTRIBUTING.md), [மொழிபெயர்ப்பு](CONTRIBUTING.md#for-translations) வழிகாட்டுதல்களைக் காணுங்கள். உங்கள் ஆக்கபூர்வமான கருத்துகளை வரவேற்கிறோம்!
 
-- விருப்பமான ஸ்கெட்ச்நோட்டு
-- விருப்பமான கூடுதல் வீடியோ
-- பாடத்திற்குமுன் வெற்றிட சூத்திர வினா
-- எழுதப்பட்ட பாடம்
-- திட்ட ஆதார பாடங்களுக்கு, கட்டமைப்புக்கான படி படி வழிகாட்டிகள்
-- அறிவு பரிசோதனைகள்
+## ஒவ்வொரு பாடத்திலும் இடம்பெறுபவை:
+
+- விருப்பத்திற்குரிய வரைபடக் குறிப்பு
+- விருப்பத்திற்குரிய துணைக் காணொளி
+- பாடத்திற்கு முந்தைய தயாரிப்பு வினாடி வினா
+- எழுத்துப்பூர்வமான பாடம்
+- திட்டம் சார்ந்த பாடங்களுக்கு, திட்டத்தை எவ்வாறு உருவாக்குவது என்பதற்கான படிப்படியான வழிகாட்டிகள்
+- அறிவு சரிபார்ப்புகள்
 - ஒரு சவால்
 - கூடுதல் வாசிப்பு
-- பணிகள்
-- [பாடத்திற்குப் பிற.vinavan](https://ff-quizzes.netlify.app/en/)
+- பணி
+- [பாடத்திற்குப் பிந்தைய வினாடி வினா](https://ff-quizzes.netlify.app/en/)
 
-> **வினா பற்றிய ஒரு குறிப்பு**: அனைத்து வினாக்களும் Quiz-App கோப்புறையில் உள்ளன, மூன்று கேள்விகள் கொண்ட மொத்தம் 40 வினாக்கள். அவை பாடங்களில் இணைக்கப்பட்டுள்ளன, ஆனால் Quiz App ஐ உள்ளூரோ அல்லது Azure இல் இயக்கலாம்; `quiz-app` கோப்புறையில் உள்ள வழிகாட்டல்களை பின்பற்றவும். அவை படிப்படியாக உள்ளூர் மொழிபெயர்க்கப்பட்டு வருகின்றன.
+> **வினாடி வினாக்கள் பற்றிய குறிப்பு**: அனைத்து வினாடி வினாக்களும் Quiz-App கோப்புறையில் உள்ளன; மொத்தம் 40 வினாடி வினாக்கள், ஒவ்வொன்றிலும் மூன்று கேள்விகள் உள்ளன. அவற்றுக்கான இணைப்புகள் பாடங்களுக்குள்ளேயே உள்ளன. ஆனால், வினாடி வினா செயலியை உள்ளூரிலேயே இயக்கலாம் அல்லது Azure-இல் பயன்படுத்தலாம்; அதற்கான வழிமுறைகளைப் பின்பற்றவும் `quiz-app` கோப்புறையில். அவை படிப்படியாக உள்ளூர் மொழிகளில் மொழிபெயர்க்கப்பட்டு வருகின்றன.
 
-## 🎓 தொடக்க நண்பர் எடுத்துக்காட்டுகள்
+## 🎓 தொடக்கநிலையாளர்களுக்கு ஏற்ற எடுத்துக்காட்டுகள்
 
-**தரவு அறிவியலில் புதியவரா?** எளிய, நன்கு விளக்கப்பட்ட குறியீடுகளை கொண்ட ஒரு சிறப்பு [எடுத்துக்காட்டுகள் அடைவுப் பகுதி](examples/README.md) உருவாக்கியுள்ளோம்:
+**தரவு அறிவியலில் புதியவரா?** உங்களுக்கு உதவுவதற்காக, நாங்கள் ஒரு சிறப்பான [எடுத்துக்காட்டுகள் கோப்பகத்தை](examples/README.md) உருவாக்கியுள்ளோம். தொடங்குவதற்கு உதவும் வகையில், எளிமையான, தெளிவான விளக்கக் குறிப்புகளைக் கொண்ட குறியீடு இதில் உள்ளது:
 
-- 🌟 **வணக்கம் உலகம்** - உங்கள் முதல் தரவு அறிவியல் திட்டம்
-- 📂 **தரவு ஏற்றுதல்** - தரவுத்தொகுப்புகளைப் படிக்க மற்றும் ஆராய கற்றுக் கொள்ளுங்கள்
-- 📊 **எளிய பகுப்பாய்வு** - புள்ளிவிவரங்களை கணக்கிடவும், மாதிரிகளை கண்டறிக
-- 📈 **அடிப்படையான காட்சி** - வரைபடங்கள் மற்றும் பட்டியல்களை உருவாக்கு
-- 🔬 **உண்மையான உலக திட்டம்** - ஆரம்பத்திலிருந்து முடிவுவரை முழு பணிச்சுற்று
+- 🌟 **வணக்கம், உலகம்** - உங்கள் முதல் தரவு அறிவியல் நிரல்
+- 📂 **தரவை ஏற்றுதல்** - தரவுத்தொகுப்புகளைப் படித்து ஆராயக் கற்றுக்கொள்ளுங்கள்
+- 📊 **எளிய பகுப்பாய்வு** - புள்ளிவிவரங்களைக் கணக்கிட்டு வடிவங்களைக் கண்டறியுங்கள்
+- 📈 **அடிப்படை காட்சிப்படுத்தல்** - விளக்கப்படங்களையும் வரைபடங்களையும் உருவாக்குங்கள்
+- 🔬 **நிஜ உலகத் திட்டம்** - தொடக்கம் முதல் முடிவு வரை முழுமையான பணிப்பாய்வு
 
-ஒவ்வொரு எடுத்துக்காட்டும் முழு விளக்கக்குறிப்புகளும் கொண்டிருக்கிறது, இது முற்றிலும் ஆரம்பகற்கக்கூடியவர்களுக்கு ஏற்றதாக இருக்கிறது!
+ஒவ்வொரு எடுத்துக்காட்டிலும் ஒவ்வொரு படியையும் விளக்கும் விரிவான குறிப்புகள் உள்ளன. எனவே, முற்றிலும் தொடக்கநிலையாளர்களுக்கு இது மிகவும் ஏற்றது!
 
-👉 **[எடுத்துக்காட்டுகளுடன் தொடங்கவும்](examples/README.md)** 👈
+👉 **[எடுத்துக்காட்டுகளுடன் தொடங்குங்கள்](examples/README.md)** 👈
 
 ## பாடங்கள்
 
 
-|![ Sketchnote by @sketchthedocs https://sketchthedocs.dev](../../translated_images/ta/00-Roadmap.4905d6567dff4753.webp)|
+|![ @sketchthedocs உருவாக்கிய காட்சிக் குறிப்பேடு https://sketchthedocs.dev](./sketchnotes/00-Roadmap.png)|
 |:---:|
-| தரவு அறிவியல் ஆரம்பக்காரர்களுக்கான சாலை வரைவு - _ஸ்கெட்ச்நோட்டு [@nitya](https://twitter.com/nitya) tarafından உருவாக்கப்பட்டது_ |
+| தொடக்கநிலையாளர்களுக்கான தரவு அறிவியல்: வழிகாட்டுப் பாதை - _காட்சிக் குறிப்பேட்டை உருவாக்கியவர் [@nitya](https://twitter.com/nitya)_ |
 
 
-| பாட எண் | பொருள் | பாட குழு | கற்றல் நோக்கங்கள் | இணைக்கப்பட்ட பாடம் | ஆசிரியர் |
+| பாட எண் | தலைப்பு | பாடத் தொகுப்பு | கற்றல் நோக்கங்கள் | இணைக்கப்பட்ட பாடம் | ஆசிரியர் |
 | :-----------: | :----------------------------------------: | :--------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------: | :----: |
-| 01 | தரவு அறிவியலை வரையறுத்தல் | [அறிமுகம்](1-Introduction/README.md) | தரவு அறிவியலின் அடிப்படை கொள்கைகளை மற்றும் இது செயற்கை நுண்ணறிவு, மெஷின் லெர்னிங் மற்றும் பெரிய தரவுடன் எப்படி தொடர்புடையதென கற்றுக்கொள்ளவும். | [பாடம்](1-Introduction/01-defining-data-science/README.md) [வீடியோ](https://youtu.be/beZ7Mb_oz9I) | [Dmitry](http://soshnikov.com) |
-| 02 | தரவு அறிவியல் தர்மம் | [அறிமுகம்](1-Introduction/README.md) | தரவு அறநெறி கொள்கைகள், சவால்கள் மற்றும் கட்டமைப்புகள். | [பாடம்](1-Introduction/02-ethics/README.md) | [Nitya](https://twitter.com/nitya) |
-| 03 | தரவினைப் வரையறுத்தல் | [அறிமுகம்](1-Introduction/README.md) | தரவு வகைப்படுத்தப்படுவது மற்றும் அதன் பொதுவான மூலங்கள். | [பாடம்](1-Introduction/03-defining-data/README.md) | [Jasmine](https://www.twitter.com/paladique) |
-| 04 | புள்ளியியல் மற்றும் நிகழ்ச்சி அறிமுகம் | [அறிமுகம்](1-Introduction/README.md) | தரவை புரிந்துகொள்ள நிகழ்ச்சி மற்றும் புள்ளியியல் கணித முறைகள். | [பாடம்](1-Introduction/04-stats-and-probability/README.md) [வீடியோ](https://youtu.be/Z5Zy85g4Yjw) | [Dmitry](http://soshnikov.com) |
-| 05 | தொடர்பு தரவுடன் பணியாற்றுதல் | [தரவு உடன் பணியாற்றுதல்](2-Working-With-Data/README.md) | தொடர்பு தரவை அறிமுகம் செய்தல் மற்றும் தொகுப்புசெலுத்தல் மற்றும் தொடர்பு தரவுகளை அறிய SQL (சீ-க்கு-எல் என்றெழுதப்படும்) பயன்படுத்துதல் அடிப்படைகள். | [பாடம்](2-Working-With-Data/05-relational-databases/README.md) | [Christopher](https://www.twitter.com/geektrainer) | | |
-| 06 | NoSQL தரவுடன் பணியாற்றுதல் | [தரவு உடன் பணியாற்றுதல்](2-Working-With-Data/README.md) | தொடர்பில்லாத தரவு, அதன் விதிகள் மற்றும் ஆவண தரவுத்தளங்களை ஆராய்ச்சி செய்வது பற்றிய அடிப்படைகள். | [பாடம்](2-Working-With-Data/06-non-relational/README.md) | [Jasmine](https://twitter.com/paladique) |
-| 07 | Python உடன் பணியாற்றுதல் | [தரவு உடன் பணியாற்றுதல்](2-Working-With-Data/README.md) | Pandas போன்ற நூலகங்களை பயன்படுத்தி தரவை ஆய்வு செய்வதில் Python அடிப்படைகள். Python நிரல் எழுததல் அடிப்படைகள் பரிந்துரைக்கப்படுகிறது. | [பாடம்](2-Working-With-Data/07-python/README.md) [வீடியோ](https://youtu.be/dZjWOGbsN4Y) | [Dmitry](http://soshnikov.com) |
-| 08 | தரவு தயார் பணிகள் | [தரவு உடன் பணியாற்றுதல்](2-Working-With-Data/README.md) | இழந்த, தவறான அல்லது பூர்த்தி செய்யாத தரவுடன் சம்பந்தப்பட்ட சவால்களை கையாள தரவு சுத்தம் மற்றும் மாற்றுதல் தொடர்பான தொழில்நுட்பங்கள். | [பாடம்](2-Working-With-Data/08-data-preparation/README.md) | [Jasmine](https://www.twitter.com/paladique) |
-| 09 | அளவுகளைக் காண்பித்தல் | [தரவு காட்சியமைப்பு](3-Data-Visualization/README.md) | சில பறவைகள் தரவை Matplotlib கொண்டு காண்பித்தல் 🦆 | [பாடம்](3-Data-Visualization/09-visualization-quantities/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 10 | தரவு விநியோகங்களை காண்பித்தல் | [தரவு காட்சியமைப்பு](3-Data-Visualization/README.md) | ஒரு இடைவெளியில் காணப்படும் கண்காணிப்புகள் மற்றும் போக்குகளை காண்பித்தல். | [பாடம்](3-Data-Visualization/10-visualization-distributions/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 11 | விகிதங்களைக் காண்பித்தல் | [தரவு காட்சியமைப்பு](3-Data-Visualization/README.md) | தனித்த மற்றும் கூட்டப்பட்ட சதவீதங்களை காண்பித்தல். | [பாடம்](3-Data-Visualization/11-visualization-proportions/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 12 | உறவுகளை காண்பித்தல் | [தரவு காட்சியமைப்பு](3-Data-Visualization/README.md) | தரவு தொகுதிகள் மற்றும் அவர்களின் மாறிலிகள் இடையேயான தொடர்புகள் மற்றும் ஒற்றுமைகளை காண்பித்து விளக்குதல். | [பாடம்](3-Data-Visualization/12-visualization-relationships/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 13 | பொருத்தமான காட்சிப்படுத்தல்கள் | [தரவு காட்சியமைப்பு](3-Data-Visualization/README.md) | உங்கள் காட்சிகளை மதிப்புமிக்கவை ஆக செய்யும் தொழில்நுட்பங்கள் மற்றும் வழிகாட்டல்கள். | [பாடம்](3-Data-Visualization/13-meaningful-visualizations/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 14 | தரவு அறிவியல் வாழ்க்கைச்சுற்று அறிமுகம் | [வாழ்க்கைச் சுற்று](4-Data-Science-Lifecycle/README.md) | தரவு அறிவியல் வாழ்க்கைச் சுற்று மற்றும் தரவை பெறல் மற்றும் எடுக்கும் முதற்கட்டம் அறிமுகம். | [பாடம்](4-Data-Science-Lifecycle/14-Introduction/README.md) | [Jasmine](https://twitter.com/paladique) |
-| 15 | பகுப்பாய்வு | [வாழ்க்கைச் சுற்று](4-Data-Science-Lifecycle/README.md) | தரவு அறிவியல் வாழ்க்கைச் சுற்றின் பகுப்பாய்வு கட்டத்தைச் சார்ந்த தொழில்நுட்பங்கள். | [பாடம்](4-Data-Science-Lifecycle/15-analyzing/README.md) | [Jasmine](https://twitter.com/paladique) | | |
-| 16 | தொடர்பு | [வாழ்க்கைச் சுற்று](4-Data-Science-Lifecycle/README.md) | தரவு இலக்குகளை எளிதாக புரிந்துகொள்ள முடியும் வகையில், முடிவெடுத்தோருக்கு தரவு அறிவுத் தரவுகளை அறிமுகப்படுத்தும் கட்டம். | [பாடம்](4-Data-Science-Lifecycle/16-communication/README.md) | [Jalen](https://twitter.com/JalenMcG) | | |
-| 17 | மேகத்தில் தரவு அறிவியல் | [மேக தரவு](5-Data-Science-In-Cloud/README.md) | மேகத்தில் தரவு அறிவியலின் அறிமுகம் மற்றும் அதன் நன்மைகள். | [பாடம்](5-Data-Science-In-Cloud/17-Introduction/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) மற்றும் [Maud](https://twitter.com/maudstweets) |
-| 18 | மேகத்தில் தரவு அறிவியல் | [மேக தரவு](5-Data-Science-In-Cloud/README.md) | குறைந்த குறியீடு கருவிகளை பயன்படுத்தி மாதிரிகள் பயிற்றல். | [பாடம்](5-Data-Science-In-Cloud/18-Low-Code/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) மற்றும் [Maud](https://twitter.com/maudstweets) |
-| 19 | மேகத்தில் தரவு அறிவியல் | [மேக தரவு](5-Data-Science-In-Cloud/README.md) | Azure Machine Learning Studio மூலம் மாதிரிகளை விவரிப்பது. | [பாடம்](5-Data-Science-In-Cloud/19-Azure/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) மற்றும் [Maud](https://twitter.com/maudstweets) |
-| 20 | இயற்கையில் தரவு அறிவியல் | [இயற்கையில்](6-Data-Science-In-Wild/README.md) | உண்மையான உலகில் தரவு அறிவியலில் இயக்கப்படும் திட்டங்கள். | [பாடம்](6-Data-Science-In-Wild/20-Real-World-Examples/README.md) | [Nitya](https://twitter.com/nitya) |
+| 01 | தரவு அறிவியலை வரையறுத்தல் | [அறிமுகம்](1-Introduction/README.md) | தரவு அறிவியலின் அடிப்படைக் கருத்துகளையும், செயற்கை நுண்ணறிவு, இயந்திரக் கற்றல், பெரிய தரவு ஆகியவற்றுடன் அதற்குள்ள தொடர்பையும் கற்றுக்கொள்ளுங்கள். | [பாடம்](1-Introduction/01-defining-data-science/README.md) [காணொளி](https://youtu.be/beZ7Mb_oz9I) | [Dmitry](http://soshnikov.com) |
+| 02 | தரவு அறிவியல் நெறிமுறைகள் | [அறிமுகம்](1-Introduction/README.md) | தரவு நெறிமுறைக் கருத்துகள், சவால்கள் மற்றும் கட்டமைப்புகள். | [பாடம்](1-Introduction/02-ethics/README.md) | [Nitya](https://twitter.com/nitya) |
+| 03 | தரவை வரையறுத்தல் | [அறிமுகம்](1-Introduction/README.md) | தரவு எவ்வாறு வகைப்படுத்தப்படுகிறது, அதன் பொதுவான மூலங்கள் யாவை. | [பாடம்](1-Introduction/03-defining-data/README.md) | [Jasmine](https://www.twitter.com/paladique) |
+| 04 | புள்ளியியல் மற்றும் நிகழ்தகவுக்கான அறிமுகம் | [அறிமுகம்](1-Introduction/README.md) | தரவைப் புரிந்துகொள்ள நிகழ்தகவு மற்றும் புள்ளியியலின் கணித நுட்பங்கள். | [பாடம்](1-Introduction/04-stats-and-probability/README.md) [காணொளி](https://youtu.be/Z5Zy85g4Yjw) | [Dmitry](http://soshnikov.com) |
+| 05 | தொடர்புநிலைத் தரவுடன் பணிபுரிதல் | [தரவைப் பயன்படுத்திப் பணிபுரிதல்](2-Working-With-Data/README.md) | தொடர்புநிலைத் தரவுக்கான அறிமுகம்; மேலும், Structured Query Language எனப்படும் SQL மூலம் தொடர்புநிலைத் தரவை ஆராய்ந்து பகுப்பாய்வு செய்வதற்கான அடிப்படைகள் (“சீ-க்வெல்” என்று உச்சரிக்கப்படுகிறது). | [பாடம்](2-Working-With-Data/05-relational-databases/README.md) | [Christopher](https://www.twitter.com/geektrainer) | | |
+| 06 | NoSQL தரவுடன் பணிபுரிதல் | [தரவைப் பயன்படுத்திப் பணிபுரிதல்](2-Working-With-Data/README.md) | தொடர்பற்ற தரவு, அதன் பல்வேறு வகைகள், ஆவணத் தரவுத்தளங்களை ஆராய்ந்து பகுப்பாய்வு செய்வதற்கான அடிப்படைகள் ஆகியவற்றுக்கான அறிமுகம். | [பாடம்](2-Working-With-Data/06-non-relational/README.md) | [Jasmine](https://twitter.com/paladique)|
+| 07 | Python-இல் பணிபுரிதல் | [தரவைப் பயன்படுத்திப் பணிபுரிதல்](2-Working-With-Data/README.md) | Pandas போன்ற நூலகங்களைப் பயன்படுத்தி, தரவை ஆராய Python-ஐப் பயன்படுத்துவதற்கான அடிப்படைகள். Python நிரலாக்கம் குறித்த அடிப்படைப் புரிதல் பரிந்துரைக்கப்படுகிறது. | [பாடம்](2-Working-With-Data/07-python/README.md) [காணொளி](https://youtu.be/dZjWOGbsN4Y) | [Dmitry](http://soshnikov.com) |
+| 08 | தரவைத் தயாரித்தல் | [தரவைப் பயன்படுத்திப் பணிபுரிதல்](2-Working-With-Data/README.md) | விடுபட்ட, தவறான அல்லது முழுமையற்ற தரவால் ஏற்படும் சவால்களைக் கையாள, தரவைச் சுத்தப்படுத்தி உருமாற்றுவதற்கான நுட்பங்கள். | [பாடம்](2-Working-With-Data/08-data-preparation/README.md) | [Jasmine](https://www.twitter.com/paladique) |
+| 09 | அளவுகளைக் காட்சிப்படுத்துதல் | [தரவு காட்சிப்படுத்தல்](3-Data-Visualization/README.md) | பறவைகள் குறித்த தரவைக் காட்சிப்படுத்த Matplotlib-ஐ எவ்வாறு பயன்படுத்துவது என்று கற்றுக்கொள்ளுங்கள் 🦆 | [பாடம்](3-Data-Visualization/09-visualization-quantities/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 10 | தரவு விநியோகங்களைக் காட்சிப்படுத்துதல் | [தரவு காட்சிப்படுத்தல்](3-Data-Visualization/README.md) | ஒரு இடைவெளிக்குள் உள்ள அவதானிப்புகளையும் போக்குகளையும் காட்சிப்படுத்துதல். | [பாடம்](3-Data-Visualization/10-visualization-distributions/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 11 | விகிதங்களைக் காட்சிப்படுத்துதல் | [தரவு காட்சிப்படுத்தல்](3-Data-Visualization/README.md) | தனித்த மற்றும் தொகுக்கப்பட்ட சதவீதங்களைக் காட்சிப்படுத்துதல். | [பாடம்](3-Data-Visualization/11-visualization-proportions/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 12 | தொடர்புகளைக் காட்சிப்படுத்துதல் | [தரவு காட்சிப்படுத்தல்](3-Data-Visualization/README.md) | தரவுத் தொகுப்புகளுக்கும் அவற்றின் மாறிகளுக்கும் இடையிலான இணைப்புகளையும் தொடர்புகளையும் காட்சிப்படுத்துதல். | [பாடம்](3-Data-Visualization/12-visualization-relationships/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 13 | பொருளுள்ள காட்சிப்படுத்தல்கள் | [தரவு காட்சிப்படுத்தல்](3-Data-Visualization/README.md) | சிக்கல்களைத் திறம்படத் தீர்க்கவும் நுண்ணறிவுகளைப் பெறவும் உங்கள் காட்சிப்படுத்தல்களைப் பயனுள்ளதாக்கும் நுட்பங்களும் வழிகாட்டுதல்களும். | [பாடம்](3-Data-Visualization/13-meaningful-visualizations/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 14 | தரவு அறிவியல் வாழ்க்கைச் சுழற்சிக்கான அறிமுகம் | [வாழ்க்கைச் சுழற்சி](4-Data-Science-Lifecycle/README.md) | தரவு அறிவியல் வாழ்க்கைச் சுழற்சிக்கும், தரவைப் பெறுதல் மற்றும் பிரித்தெடுத்தல் என்னும் அதன் முதல் படிக்கும் அறிமுகம். | [பாடம்](4-Data-Science-Lifecycle/14-Introduction/README.md) | [Jasmine](https://twitter.com/paladique) |
+| 15 | பகுப்பாய்வு | [வாழ்க்கைச் சுழற்சி](4-Data-Science-Lifecycle/README.md) | தரவு அறிவியல் வாழ்க்கைச் சுழற்சியின் இந்தக் கட்டம், தரவைப் பகுப்பாய்வு செய்வதற்கான நுட்பங்களில் கவனம் செலுத்துகிறது. | [பாடம்](4-Data-Science-Lifecycle/15-analyzing/README.md) | [Jasmine](https://twitter.com/paladique) | | |
+| 16 | தொடர்பாடல் | [வாழ்க்கைச் சுழற்சி](4-Data-Science-Lifecycle/README.md) | தரவு அறிவியல் வாழ்க்கைச் சுழற்சியின் இந்தக் கட்டம், முடிவெடுப்போர் எளிதில் புரிந்துகொள்ளும் வகையில் தரவிலிருந்து கிடைத்த நுண்ணறிவுகளை வழங்குவதில் கவனம் செலுத்துகிறது. | [பாடம்](4-Data-Science-Lifecycle/16-communication/README.md) | [Jalen](https://twitter.com/JalenMcG) | | |
+| 17 | மேகக் கணினியில் தரவு அறிவியல் | [மேகத் தரவு](5-Data-Science-In-Cloud/README.md) | இந்தப் பாடத் தொடர், மேகக் கணினியில் தரவு அறிவியலையும் அதன் நன்மைகளையும் அறிமுகப்படுத்துகிறது. | [பாடம்](5-Data-Science-In-Cloud/17-Introduction/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) மற்றும் [Maud](https://twitter.com/maudstweets) |
+| 18 | மேகக் கணினியில் தரவு அறிவியல் | [மேகத் தரவு](5-Data-Science-In-Cloud/README.md) | குறைந்த குறியீட்டுக் கருவிகளைப் பயன்படுத்தி மாதிரிகளைப் பயிற்றுவித்தல். |[பாடம்](5-Data-Science-In-Cloud/18-Low-Code/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) மற்றும் [Maud](https://twitter.com/maudstweets) |
+| 19 | மேகக் கணினியில் தரவு அறிவியல் | [மேகத் தரவு](5-Data-Science-In-Cloud/README.md) | Azure Machine Learning Studio மூலம் மாதிரிகளைப் பயன்படுத்துதல். | [பாடம்](5-Data-Science-In-Cloud/19-Azure/README.md)| [Tiffany](https://twitter.com/TiffanySouterre) மற்றும் [Maud](https://twitter.com/maudstweets) |
+| 20 | நிஜ உலகில் தரவு அறிவியல் | [நிஜ உலகில்](6-Data-Science-In-Wild/README.md) | நிஜ உலகில் தரவு அறிவியலை அடிப்படையாகக் கொண்ட திட்டங்கள். | [பாடம்](6-Data-Science-In-Wild/20-Real-World-Examples/README.md) | [Nitya](https://twitter.com/nitya) |
 
 ## GitHub Codespaces
 
-இந்த மாதிரியை Codespace இல் திறக்க கீழ்கண்ட படிகளை பின்தொடரவும்:
-1. Code ட்ராப்டவுன் மேனுவை கிளிக் செய்து Open with Codespaces விருப்பத்தை தேர்வு செய்யவும்.
-2. பக்கம் கீழே உள்ள + New codespace ஐ தேர்வு செய்யவும்.
-மேலும் விளக்கங்களுக்காக, [GitHub ஆவணத்தை](https://docs.github.com/en/codespaces/developing-in-codespaces/creating-a-codespace-for-a-repository#creating-a-codespace) பார்க்கவும்.
+இந்த மாதிரியை Codespace-இல் திறக்க, பின்வரும் படிகளைப் பின்பற்றுங்கள்:
+1. Code கீழிறங்குப் பட்டியலைக் கிளிக் செய்து, Open with Codespaces விருப்பத்தைத் தேர்ந்தெடுக்கவும்.
+2. பலகத்தின் கீழே உள்ள + New codespace என்பதைத் தேர்ந்தெடுக்கவும்.
+மேலும் தகவலுக்கு, [GitHub ஆவணத்தைப்](https://docs.github.com/en/codespaces/developing-in-codespaces/creating-a-codespace-for-a-repository#creating-a-codespace).
 
 ## VSCode Remote - Containers
-உங்கள் உள்ளூர் கணினியிலும் VSCode பயன்பாட்டையும் பயன்படுத்தி இந்த கோப்பகத்தை container இல் திறக்க கீழ்கண்ட படிகளை பின்பற்றவும்:
+உங்கள் உள்ளூர் கணினியையும் VSCode-ஐயும் பயன்படுத்தி, VS Code Remote - Containers நீட்டிப்பின் மூலம் இந்தக் களஞ்சியத்தை ஒரு கன்டெய்னரில் திறக்க, பின்வரும் படிகளைப் பின்பற்றுங்கள்:
 
-1. இது உங்கள் முதல் தடவை என்றால், தேவையான முன்னேற்பாடுகள் (உதாரணம்: Docker நிறுவப்பட்டுள்ளது) இருப்பதை [தொடங்கும் வழிகாட்டல்](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started) இலிருந்து உறுதிப்படுத்தவும்.
+1. மேம்பாட்டு கன்டெய்னரை முதன்முறையாகப் பயன்படுத்துகிறீர்கள் என்றால், உங்கள் கணினி முன்தேவைகளைப் பூர்த்திசெய்கிறதா என்பதை உறுதிப்படுத்தவும் (அதாவது, Docker நிறுவப்பட்டிருக்க வேண்டும்) என்பதை [தொடங்குவதற்கான ஆவணத்தில்](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started).
 
-இந்த கோப்பகத்தை பயன்படுத்த, நீங்கள் அணிகலனிலும் நோக்கி தொடங்கலாம்:
+இந்தக் களஞ்சியத்தைப் பயன்படுத்த, தனிமைப்படுத்தப்பட்ட Docker தொகுதியில் திறக்கலாம்:
 
-**குறிப்பு**: இந்த செயலியில் Remote-Containers: **Clone Repository in Container Volume...** கட்டளையை பயன்படுத்தி மூலக் குறியீட்டை உள்ளூர் கோப்பு முறைமைக்குப் பதிலாக Docker தொகுதியில் சுருக்கம் செய்யப்படும். [தொகுதிகள்](https://docs.docker.com/storage/volumes/) என்பவை container தரவைக் காப்பாற்றுவதற்கான நிதானமுறை.
+**குறிப்பு**: உள்ளகமாக, இது Remote-Containers: **கன்டெய்னர் தொகுதியில் களஞ்சியத்தை நகலெடு...** என்ற கட்டளையைப் பயன்படுத்தி, மூலக் குறியீட்டை உள்ளூர் கோப்பு முறைமைக்குப் பதிலாக Docker தொகுதியில் நகலெடுக்கும். [தொகுதிகள்](https://docs.docker.com/storage/volumes/) கன்டெய்னர் தரவைத் தொடர்ந்து வைத்திருக்கப் பரிந்துரைக்கப்படும் வழிமுறையாகும்.
 
-அல்லது உள்ளூர் படிமமாக அல்லது பதிவிறக்கம் செய்த கோப்பகத்தை திறக்கவும்:
+அல்லது, உள்ளூரில் நகலெடுக்கப்பட்ட அல்லது பதிவிறக்கப்பட்ட களஞ்சியத்தின் பதிப்பைத் திறக்கலாம்:
 
-- இந்த கோப்பகத்தை உள்ளூர் கோப்பு முறையில் க்ளோன் செய்யவும்.
-- F1 அழுத்தவும் மற்றும் **Remote-Containers: Open Folder in Container...** கட்டளையை தேர்வு செய்யவும்.
-- இந்த கோப்பகத்தின் க்ளோன் செய்யப்பட்ட பதிப்பை தேர்வு செய்யவும், container துவங்கும் வரை காத்திருக்கவும், பின்னர் சோதனை செய்யவும்.
+- இந்தக் களஞ்சியத்தை உங்கள் உள்ளூர் கோப்பு முறைமையில் நகலெடுக்கவும்.
+- F1 அழுத்தி, **Remote-Containers: Open Folder in Container...** கட்டளையைத் தேர்ந்தெடுக்கவும்.
+- இந்தக் கோப்புறையின் நகலெடுக்கப்பட்ட பதிப்பைத் தேர்ந்தெடுத்து, கன்டெய்னர் தொடங்கும் வரை காத்திருந்து, முயன்று பாருங்கள்.
 
-## ஆன்லைன் அலைஅணிகல்
+## இணையமின்றிப் பயன்படுத்துதல்
 
-[Docsify](https://docsify.js.org/#/) ஐப் பயன்படுத்தி இந்த ஆவணத்தை ஆன்லைனிலிருந்து இயக்கலாம். இந்த repo வை கிளோன் செய்து, உங்கள் உள்ளூர் கணினியில் [Docsify ஐ நிறுவி](https://docsify.js.org/#/quickstart), பின்னர் இந்த repo வின் ரூட் அடைவில் `docsify serve` என தட்டச்சு செய்யவும். இணையதளம் உங்கள் உள்ளூர் புலத்தில் 3000 இடைமுகத்தில் வழங்கப்படும்: `localhost:3000`.
+இந்த ஆவணத்தை இணையமின்றி இயக்க, [Docsify](https://docsify.js.org/#/)ஐப் பயன்படுத்தலாம். இந்தக் களஞ்சியத்தை Fork செய்து, [Docsify-ஐ நிறுவி,](https://docsify.js.org/#/quickstart) உங்கள் உள்ளூர் கணினியில், பின்னர் இந்தக் களஞ்சியத்தின் மூலக் கோப்புறையில் தட்டச்சு செய்யுங்கள் `docsify serve`. உங்கள் localhost-இல் 3000ஆம் துறைமுகத்தில் இணையதளம் வழங்கப்படும்: `localhost:3000`.
 
-> குறிப்பு, நோட்புக் கோப்புகள் Docsify மூலம் காண்பிக்கப்படமாட்டாது, ஆகையால் நோட்புக் இயக்கவேண்டுமானால் அதை தனித்தனியாக VS Code இல் Python கர்னல் இயக்கி செய்யவும்.
+> குறிப்பு: Docsify மூலம் நோட்புக்குகள் காட்டப்படாது. எனவே, நோட்புக்கை இயக்க வேண்டியிருந்தால், Python கர்னல் இயங்கும் VS Code-இல் தனியாக இயக்கவும்.
 
 ## பிற பாடத்திட்டங்கள்
 
-எங்கள் குழு பிற பாடத்திட்டங்களை உருவாக்குகிறது! பாருங்கள்:
+எங்கள் குழு பிற பாடத்திட்டங்களையும் உருவாக்குகிறது! பாருங்கள்:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j for Beginners](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![LangChain.js for Beginners](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![LangChain for Beginners](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![தொடக்கநிலையாளர்களுக்கான LangChain4j](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![தொடக்கநிலையாளர்களுக்கான LangChain.js](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![தொடக்கநிலையாளர்களுக்கான LangChain](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### ஆக்ஷர் / எட்ஜ் / MCP / பிரதிநிதிகள்
-[![AZD for Beginners](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Edge AI for Beginners](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![MCP for Beginners](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI Agents for Beginners](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
-
----
- 
-### உருவாக்கும் AI தொடர்
-[![Generative AI for Beginners](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Generative AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![Generative AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![Generative AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Azure / Edge / MCP / Agents
+[![தொடக்கநிலையாளர்களுக்கான AZD](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான Edge AI](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான MCP](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான AI முகவர்கள்](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### கோர் கற்றல்
-[![ML for Beginners](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Data Science for Beginners](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI for Beginners](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![Cybersecurity for Beginners](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Web Dev for Beginners](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT for Beginners](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![XR Development for Beginners](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+### ஜெனரேட்டிவ் AI தொடர்
+[![தொடக்கநிலையாளர்களுக்கான ஜெனரேட்டிவ் AI](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ஜெனரேட்டிவ் AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![ஜெனரேட்டிவ் AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![ஜெனரேட்டிவ் AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### கோபைலட் தொடர்
-[![Copilot for AI Paired Programming](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![Copilot for C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+### அடிப்படைக் கற்றல்
+[![தொடக்கநிலையாளர்களுக்கான ML](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான தரவு அறிவியல்](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான AI](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான இணையப் பாதுகாப்பு](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![தொடக்கநிலையாளர்களுக்கான இணைய மேம்பாடு](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான IoT](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![தொடக்கநிலையாளர்களுக்கான XR மேம்பாடு](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+
+---
+ 
+### Copilot தொடர்
+[![AI-உதவியுடன் இணைந்து நிரலாக்கம் செய்வதற்கான Copilot](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![C-க்கான Copilot#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Copilot சாகசம்](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ## உதவி பெறுதல்
 
-**பிரச்சனைகள் எதிர்கொள்கிறீர்களா?** பொதுவான பிரச்சனைகளுக்கு தீர்வாக எங்கள் [பிரச்சனை தீர்க்கும் வழிகாட்டியை](TROUBLESHOOTING.md) பார்க்கவும்.
+**சிக்கல்களை எதிர்கொள்கிறீர்களா?** பொதுவான சிக்கல்களுக்கான தீர்வுகளை எங்கள் [சிக்கல் தீர்க்கும் வழிகாட்டியில்](TROUBLESHOOTING.md) பாருங்கள்.
 
-நீங்கள் முடங்கியிருந்தும் அல்லது AI செயலிகளை உருவாக்குவது பற்றி எந்தவொரு கேள்விகளும் இருந்தாலும், MCP பற்றி பேசும் மற்ற கற்றல் ஈடுபட்டவர்கள் மற்றும் அனுபவமுள்ள டெவலப்பர்களுடன் சேரவும். இது கேள்விகளுக்கு வரவேற்பு அளிக்கும் மற்றும் அறிவு சாய்ந்துகொள்ளப்படும் ஒரு ஆதரவான சமூகமாகும்.
+AI பயன்பாடுகளை உருவாக்கும்போது சிக்கிக்கொண்டால் அல்லது ஏதேனும் கேள்விகள் இருந்தால், MCP பற்றிய விவாதங்களில் சக கற்றலாளர்களுடனும் அனுபவமிக்க டெவலப்பர்களுடனும் இணையுங்கள். இது கேள்விகளை வரவேற்று, அறிவைத் தாராளமாகப் பகிர்ந்துகொள்ளும் ஆதரவான சமூகம்.
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-உங்கள் தயாரிப்பு கருத்துக்களோ அல்லது பிழைகள் இருந்தால், கட்டுமானத்தின் போது பார்வையிடவும்:
+தயாரிப்பைப் பற்றிய கருத்துகள் அல்லது உருவாக்கும்போது பிழைகள் இருந்தால், இங்கு செல்லுங்கள்:
 
 [![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**பிரதி ஒத்திகை**:  
-இந்த ஆவணம் [Co-op Translator](https://github.com/Azure/co-op-translator) என்ற AI மொழிபெயர்ப்பு சேவையை பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நமது துல்லியத்திற்கான முயற்சிகள் இருந்தாலும், தானியங்கி மொழிபெயர்ப்புகளில் தவறுகள் அல்லது Bruinsசறுக்கைகள் உள்ளடக்கக்கூடும் என்பதைக் கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் சொந்த மொழியில் அதிகாரப்பூர்வ ஆதாரமாகக் கருதப்பட வேண்டும். முக்கிய தகவல்களுக்காக, தொழில்முறை மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்தியதனால் ஏற்படும் எந்தவொரு புரிதலின்மோ தவறான விளக்கமோ குறித்து நாங்கள் பொறுப்பேற்கப்போகவில்லை.
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

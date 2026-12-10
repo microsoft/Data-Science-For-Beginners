@@ -1,167 +1,172 @@
-# Pagpapakilala sa Data Science
+# Pagbibigay-kahulugan sa Agham ng Datos
 
-| ![Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/01-Definitions.1b14ddc9525dc0d9.webp) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
-|              Pagpapakilala sa Data Science - _Sketchnote ni [@nitya](https://twitter.com/nitya)_       |
+|              Pagbibigay-kahulugan sa Agham ng Datos - _Sketchnote ni [@nitya](https://twitter.com/nitya)_               |
 
 ---
 
-[![Video ng Pagpapakilala sa Data Science](../../../../translated_images/tl/video-def-ds.6623ee2392ef1abf.webp)](https://youtu.be/beZ7Mb_oz9I)
+[![Video tungkol sa Pagbibigay-kahulugan sa Agham ng Datos](../../../../translated_images/tl/video-def-ds.6623ee2392ef1abf.webp)](https://youtu.be/beZ7Mb_oz9I)
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/0)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
-## Ano ang Data?
-Sa araw-araw nating pamumuhay, palagi tayong napapalibutan ng data. Ang tekstong binabasa mo ngayon ay data. Ang listahan ng mga numero ng telepono ng iyong mga kaibigan sa iyong smartphone ay data, gayundin ang kasalukuyang oras na nakikita sa iyong relo. Bilang mga tao, natural na ginagamit natin ang data sa pamamagitan ng pagbibilang ng pera o pagsusulat ng mga liham sa ating mga kaibigan.
+## Ano ang Datos?
+Sa pang-araw-araw nating buhay, palagi tayong napapalibutan ng datos. Datos ang tekstong binabasa mo ngayon. Datos din ang listahan ng mga numero ng telepono ng mga kaibigan mo sa smartphone mo, gayundin ang oras na ipinapakita sa relo mo. Bilang mga tao, likas tayong gumagamit ng datos sa pagbibilang ng perang mayroon tayo o sa pagsulat ng mga liham sa ating mga kaibigan.
 
-Gayunpaman, naging mas mahalaga ang data sa paglikha ng mga computer. Ang pangunahing layunin ng mga computer ay magsagawa ng mga kalkulasyon, ngunit kailangan nila ng data upang magamit. Kaya, kailangan nating maunawaan kung paano iniimbak at pinoproseso ng mga computer ang data.
+Gayunman, naging higit na mahalaga ang datos nang maimbento ang mga computer. Pangunahing tungkulin ng mga computer ang magsagawa ng mga pagkukuwenta, ngunit kailangan nila ng datos upang gumana. Kaya kailangan nating maunawaan kung paano nag-iimbak at nagpoproseso ng datos ang mga computer.
 
-Sa pag-usbong ng Internet, mas lumaki ang papel ng mga computer bilang mga kagamitan sa paghawak ng data. Kung iisipin mo, mas ginagamit na natin ang mga computer para sa pagproseso ng data at komunikasyon, kaysa sa aktwal na mga kalkulasyon. Kapag nagsusulat tayo ng e-mail sa isang kaibigan o naghahanap ng impormasyon sa Internet - sa esensya, lumilikha, nag-iimbak, nagpapadala, at nagmamanipula tayo ng data.
-> Naalala mo ba ang huling beses na ginamit mo ang computer para aktwal na mag-compute ng isang bagay?
+Nang sumikat ang Internet, lumawak ang papel ng mga computer bilang mga kagamitang namamahala ng datos. Kung iisipin, mas ginagamit na natin ngayon ang mga computer sa pagproseso ng datos at pakikipag-ugnayan kaysa sa aktuwal na pagkukuwenta. Kapag nag-e-email tayo sa kaibigan o naghahanap ng impormasyon sa Internet, sa diwa nito ay lumilikha, nag-iimbak, nagpapadala, at nagmamanipula tayo ng datos.
+> Naaalala mo ba kung kailan ka huling gumamit ng computer para aktuwal na magkalkula ng isang bagay? 
 
-## Ano ang Data Science?
+## Ano ang Agham ng Datos?
 
-Ayon sa [Wikipedia](https://en.wikipedia.org/wiki/Data_science), ang **Data Science** ay tinutukoy bilang *isang larangan ng agham na gumagamit ng mga siyentipikong pamamaraan upang makuha ang kaalaman at mga pananaw mula sa structured at unstructured na data, at gamitin ang kaalaman at actionable insights mula sa data sa iba't ibang larangan ng aplikasyon*.
+Ayon sa [Wikipedia](https://en.wikipedia.org/wiki/Data_science), **Ang Agham ng Datos** ay inilalarawan bilang *isang larangang siyentipiko na gumagamit ng mga siyentipikong pamamaraan upang kumuha ng kaalaman at mga kabatiran mula sa nakabalangkas at di-nakabalangkas na datos, at magamit ang kaalaman at mga kabatirang maaaring isagawa mula sa datos sa malawak na hanay ng mga larangan ng aplikasyon*. 
 
-Ang depinisyong ito ay nagtatampok ng mga sumusunod na mahahalagang aspeto ng data science:
+Itinatampok ng depinisyong ito ang mahahalagang aspektong ito ng agham ng datos:
 
-* Ang pangunahing layunin ng data science ay **makakuha ng kaalaman** mula sa data, sa madaling salita - **maunawaan** ang data, hanapin ang mga nakatagong relasyon, at bumuo ng isang **modelo**.
-* Gumagamit ang data science ng **mga siyentipikong pamamaraan**, tulad ng probability at statistics. Sa katunayan, noong unang ipinakilala ang terminong *data science*, may mga nagsabi na ang data science ay isang bagong pangalan lamang para sa statistics. Sa ngayon, malinaw na mas malawak ang saklaw ng larangan.
-* Ang nakuha na kaalaman ay dapat gamitin upang makabuo ng **actionable insights**, ibig sabihin, mga praktikal na pananaw na maaaring magamit sa mga tunay na sitwasyon sa negosyo.
-* Dapat tayong marunong mag-operate sa parehong **structured** at **unstructured** na data. Babalikan natin ang talakayan tungkol sa iba't ibang uri ng data sa mga susunod na bahagi ng kurso.
-* Ang **application domain** ay isang mahalagang konsepto, at madalas na kailangan ng mga data scientist ang kahit kaunting kaalaman sa larangan ng problema, halimbawa: pananalapi, medisina, marketing, atbp.
+* Pangunahing layunin ng agham ng datos ang **kumuha ng kaalaman** mula sa datos; sa madaling salita, **unawain ang** datos, tumuklas ng mga nakatagong ugnayan, at bumuo ng **modelo**.
+* Gumagamit ang agham ng datos ng **mga siyentipikong pamamaraan**, gaya ng probabilidad at estadistika. Sa katunayan, noong unang ipinakilala ang katawagang *agham ng datos* may ilang nagsabing bagong magarbong katawagan lang ito para sa estadistika. Sa ngayon, malinaw nang higit na malawak ang larangang ito.    
+* Dapat gamitin ang nakuhang kaalaman upang makabuo ng mga **kabatirang maaaring isagawa**, ibig sabihin, mga praktikal na kabatirang magagamit mo sa mga totoong sitwasyon sa negosyo.
+* Dapat nating mapangasiwaan ang parehong **nakabalangkas** at **di-nakabalangkas na** datos. Tatalakayin natin sa susunod na bahagi ng kurso ang iba't ibang uri ng datos.
+* **Larangan ng aplikasyon** ay mahalagang konsepto, at kadalasan ay kailangan ng mga data scientist ng kahit kaunting kadalubhasaan sa larangang kinabibilangan ng problema, gaya ng pananalapi, medisina, marketing, at iba pa.
 
-> Isa pang mahalagang aspeto ng Data Science ay ang pag-aaral kung paano makukuha, maiimbak, at magagamit ang data gamit ang mga computer. Habang ang statistics ay nagbibigay sa atin ng mga pundasyong matematika, ang data science ay nag-aaplay ng mga konseptong matematika upang aktwal na makakuha ng mga pananaw mula sa data.
+> Isa pang mahalagang aspeto ng Agham ng Datos ang pag-aaral kung paano makakalap, maiimbak, at mapapamahalaan ang datos gamit ang mga computer. Nagbibigay sa atin ang estadistika ng mga pundasyong matematikal, samantalang ginagamit ng agham ng datos ang mga konseptong matematikal upang aktuwal na makakuha ng mga kabatiran mula sa datos.
 
-Isa sa mga paraan (na iniuugnay kay [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) upang tingnan ang data science ay ang ituring ito bilang isang hiwalay na paradigma ng agham:
-* **Empirical**, kung saan umaasa tayo sa mga obserbasyon at resulta ng mga eksperimento
-* **Theoretical**, kung saan lumalabas ang mga bagong konsepto mula sa umiiral na kaalaman sa agham
-* **Computational**, kung saan natutuklasan natin ang mga bagong prinsipyo batay sa ilang computational experiments
-* **Data-Driven**, batay sa pagtuklas ng mga relasyon at pattern sa data  
+Isa sa mga paraang (iniuugnay kay [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) upang tingnan ang agham ng datos ay ituring ito bilang hiwalay na paradigma ng agham:
+* **Empirikal**, kung saan pangunahing umaasa tayo sa mga obserbasyon at resulta ng mga eksperimento
+* **Teoretikal**, kung saan umuusbong ang mga bagong konsepto mula sa umiiral na kaalamang siyentipiko
+* **Kuwentasyonal**, kung saan natutuklasan natin ang mga bagong prinsipyo batay sa ilang kuwentasyonal na eksperimento
+* **Nakabatay sa Datos**, nakabatay sa pagtuklas ng mga ugnayan at padron sa datos  
 
 ## Iba Pang Kaugnay na Larangan
 
-Dahil ang data ay laganap, ang data science mismo ay isang malawak na larangan na sumasaklaw sa maraming iba pang disiplina.
+Dahil laganap ang datos, malawak ding larangan ang agham ng datos at sumasaklaw ito sa marami pang disiplina.
 
 <dl>
-<dt>Databases</dt>
+<dt>Mga Database</dt>
 <dd>
-Isang mahalagang konsiderasyon ay kung <b>paano iimbak</b> ang data, ibig sabihin, kung paano ito istrukturahin sa paraang mas mabilis itong maproseso. May iba't ibang uri ng databases na nag-iimbak ng structured at unstructured na data, na <a href="../../2-Working-With-Data/README.md">tatalakayin natin sa ating kurso</a>.
+Mahalagang isaalang-alang <b>kung paano iimbak</b> ang datos, ibig sabihin, kung paano ito aayusin upang mas mabilis itong maproseso. May iba't ibang uri ng database na nag-iimbak ng nakabalangkas at di-nakabalangkas na datos, na <a href="../../2-Working-With-Data/README.md">tatalakayin natin sa kursong ito</a>.
 </dd>
-<dt>Big Data</dt>
+<dt>Malaking Datos</dt>
 <dd>
-Madalas nating kailangang mag-imbak at magproseso ng napakalaking dami ng data na may simpleng istruktura. May mga espesyal na pamamaraan at kasangkapan upang maiimbak ang data na iyon sa isang distributed na paraan sa isang computer cluster, at maproseso ito nang epektibo.
+Madalas kailangan nating mag-imbak at magproseso ng napakaraming datos na medyo simple ang pagkakaayos. May mga natatanging pamamaraan at kagamitang ginagamit upang ipamahagi ang pag-iimbak ng datos sa isang kumpol ng mga computer at maproseso ito nang mahusay.
 </dd>
-<dt>Machine Learning</dt>
+<dt>Pagkatuto ng Makina</dt>
 <dd>
-Isang paraan upang maunawaan ang data ay ang <b>paggawa ng modelo</b> na makakapagpredikta ng nais na resulta. Ang pagbuo ng mga modelo mula sa data ay tinatawag na <b>machine learning</b>. Maaaring tingnan mo ang aming <a href="https://aka.ms/ml-beginners">Machine Learning for Beginners</a> Curriculum upang matuto pa tungkol dito.
+Isang paraan upang maunawaan ang datos ay <b>bumuo ng modelo</b> na makapaghuhula ng ninanais na resulta. Ang pagbuo ng mga modelo mula sa datos ay tinatawag na <b>pagkatuto ng makina</b>. Maaari mong tingnan ang aming kurikulum na <a href="https://aka.ms/ml-beginners">Pagkatuto ng Makina para sa mga Baguhan</a> upang higit pang matutuhan ito.
 </dd>
-<dt>Artificial Intelligence</dt>
+<dt>Artipisyal na Intelihensiya</dt>
 <dd>
-Ang isang larangan ng machine learning na kilala bilang artificial intelligence (AI) ay umaasa rin sa data, at ito ay kinabibilangan ng paggawa ng mga modelong may mataas na antas ng komplikasyon na ginagaya ang proseso ng pag-iisip ng tao. Ang mga pamamaraan ng AI ay madalas na nagbibigay-daan sa atin upang gawing structured insights ang unstructured data (halimbawa, natural language).
+Umaasa rin ang artipisyal na intelihensiya (AI) sa datos, at kabilang dito ang pagbuo ng mga napakakomplikadong modelong gumagaya sa mga proseso ng pag-iisip ng tao. Isang larangan ng AI ang pagkatuto ng makina. Kadalasang nagbibigay-daan ang mga pamamaraan ng AI upang gawing mga nakabalangkas na kabatiran ang di-nakabalangkas na datos (halimbawa, likas na wika) .
 </dd>
-<dt>Visualization</dt>
+<dt>Biswalisasyon</dt>
 <dd>
-Ang napakaraming dami ng data ay mahirap maunawaan ng isang tao, ngunit kapag nakagawa tayo ng mga kapaki-pakinabang na visualizations gamit ang data na iyon, mas mauunawaan natin ito at makakakuha ng mga konklusyon. Kaya't mahalagang malaman ang maraming paraan ng pag-visualize ng impormasyon - isang bagay na tatalakayin natin sa <a href="../../3-Data-Visualization/README.md">Seksyon 3</a> ng ating kurso. Ang mga kaugnay na larangan ay kinabibilangan ng <b>Infographics</b>, at <b>Human-Computer Interaction</b> sa pangkalahatan.
+Hindi kayang unawain ng tao ang napakaraming datos, ngunit kapag nakagawa tayo ng mga kapaki-pakinabang na biswalisasyon gamit ang datos na iyon, mas mauunawaan natin ito at makakabuo ng mga konklusyon. Kaya mahalagang malaman ang maraming paraan ng pagbibiswalisa ng impormasyon—isang paksang tatalakayin natin sa <a href="../../3-Data-Visualization/README.md">Seksyon 3</a> ng ating kurso. Kabilang din sa mga kaugnay na larangan ang <b>Infograpiko</b>, at <b>Ugnayan ng Tao at Computer</b> sa pangkalahatan. 
 </dd>
 </dl>
 
-## Mga Uri ng Data
+## Mga Uri ng Datos
 
-Tulad ng nabanggit na, ang data ay nasa lahat ng dako. Kailangan lang natin itong makuha sa tamang paraan! Kapaki-pakinabang na pag-iba-ibahin ang **structured** at **unstructured** na data. Ang una ay karaniwang kinakatawan sa isang maayos na istruktura, madalas bilang isang table o bilang maraming table, habang ang huli ay isang koleksyon lamang ng mga file. Minsan maaari rin tayong mag-usap tungkol sa **semi-structured** na data, na may ilang uri ng istruktura na maaaring mag-iba nang malaki.
+Gaya ng nabanggit na natin, nasa lahat ng dako ang datos. Kailangan lang natin itong makuha sa tamang paraan!  Mahalagang pag-ibahin ang **nakabalangkas** at **di-nakabalangkas na** datos. Karaniwang inilalarawan ang una sa isang maayos na pagkakaayos, kadalasan bilang isang talahanayan o ilang talahanayan, samantalang koleksiyon lang ng mga file ang huli. Minsan, pinag-uusapan din natin ang **medyo nakabalangkas na** datos, na may anyo ng pagkakabalangkas na maaaring mag-iba nang malaki.
 
-| Structured                                                                   | Semi-structured                                                                                | Unstructured                            |
+| Nakabalangkas                                                                   | Medyo nakabalangkas                                                                                | Di-nakabalangkas                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Listahan ng mga tao kasama ang kanilang mga numero ng telepono               | Mga pahina ng Wikipedia na may mga link                                                        | Teksto ng Encyclopedia Britannica       |
-| Temperatura sa lahat ng silid ng isang gusali bawat minuto sa nakalipas na 20 taon | Koleksyon ng mga scientific papers sa format na JSON na may mga author, petsa ng publikasyon, at abstract | File share na may mga corporate documents |
-| Data para sa edad at kasarian ng lahat ng taong pumapasok sa gusali          | Mga pahina ng Internet                                                                         | Raw video feed mula sa surveillance camera |
+| Listahan ng mga tao at mga numero ng kanilang telepono                                      | Mga pahina sa Wikipedia na may mga link                                                                     | Teksto ng Encyclopedia Britannica        |
+| Temperatura sa bawat silid ng gusali kada minuto sa nakalipas na 20 taon | Koleksiyon ng mga siyentipikong papel sa JSON format na may mga may-akda, petsa ng paglalathala, at abstrak | Imbakan ng mga file na naglalaman ng mga dokumento ng kompanya     |
+| Datos tungkol sa edad at kasarian ng lahat ng taong pumapasok sa gusali                  | Mga pahina sa Internet                                                                                 | Hilaw na bidyo mula sa surveillance camera |
 
-## Saan Makakakuha ng Data
+## Saan Kumuha ng Datos
 
-Maraming posibleng mapagkukunan ng data, at imposibleng mailista ang lahat ng mga ito! Gayunpaman, banggitin natin ang ilan sa mga karaniwang lugar kung saan makakakuha ng data:
+Maraming posibleng mapagkukunan ng datos, at imposibleng isa-isahin ang lahat ng ito! Gayunman, banggitin natin ang ilang karaniwang lugar kung saan ka makakakuha ng datos:
 
-* **Structured**
-  - **Internet of Things** (IoT), kabilang ang data mula sa iba't ibang sensors, tulad ng temperatura o pressure sensors, ay nagbibigay ng maraming kapaki-pakinabang na data. Halimbawa, kung ang isang gusali ng opisina ay may mga IoT sensors, maaari nating awtomatikong kontrolin ang heating at lighting upang mabawasan ang gastos.
-  - **Mga survey** na hinihiling natin sa mga user na sagutan pagkatapos ng pagbili, o pagkatapos bumisita sa isang website.
-  - **Pagsusuri ng ugali** ay maaaring makatulong sa atin na maunawaan kung gaano kalalim ang pagbisita ng isang user sa site, at ano ang karaniwang dahilan ng pag-alis sa site.
-* **Unstructured**
-  - **Mga teksto** ay maaaring maging mayamang mapagkukunan ng mga pananaw, tulad ng kabuuang **sentiment score**, o pagkuha ng mga keyword at semantikong kahulugan.
-  - **Mga imahe** o **video**. Ang video mula sa isang surveillance camera ay maaaring gamitin upang matantya ang trapiko sa kalsada, at magbigay ng impormasyon sa mga tao tungkol sa posibleng traffic jams.
-  - Mga **log ng web server** ay maaaring gamitin upang maunawaan kung aling mga pahina ng ating site ang madalas bisitahin, at kung gaano katagal.
-* Semi-structured
-  - Ang mga **Social Network** graphs ay maaaring maging mahusay na mapagkukunan ng data tungkol sa personalidad ng mga user at potensyal na pagiging epektibo sa pagpapalaganap ng impormasyon.
-  - Kapag mayroon tayong maraming litrato mula sa isang party, maaari nating subukang kunin ang data ng **Group Dynamics** sa pamamagitan ng paggawa ng graph ng mga taong nagpipicture kasama ang isa't isa.
+* **Nakabalangkas**
+  - **Internet of Things** (IoT), kasama ang datos mula sa iba't ibang sensor gaya ng mga sensor ng temperatura o presyon, na nagbibigay ng maraming kapaki-pakinabang na datos. Halimbawa, kung may mga IoT sensor ang isang gusali ng opisina, maaari nating awtomatikong kontrolin ang pagpapainit at ilaw upang mapaliit ang mga gastos. 
+  - **Mga Sarbey** na hinihiling nating sagutan ng mga gumagamit pagkatapos bumili o bumisita sa isang website.
+  - **Pagsusuri ng asal** na makatutulong, halimbawa, upang maunawaan kung gaano kalalim ang paggalugad ng isang gumagamit sa isang site, at kung ano ang karaniwang dahilan ng pag-alis niya rito.
+* **Di-nakabalangkas**
+  - **Mga Teksto** na maaaring pagmulan ng maraming kabatiran, gaya ng pangkalahatang **iskor ng damdamin**, o pagkuha ng mga susing salita at kahulugang semantiko.
+  - **Mga Larawan** o **Bidyo**. Maaaring gamitin ang bidyo mula sa surveillance camera upang tantiyahin ang daloy ng trapiko sa kalsada at magbigay-babala sa mga tao tungkol sa posibleng pagsisikip ng trapiko.
+  - Mga Talaan ng **Web server** na magagamit upang malaman kung aling mga pahina ng site natin ang pinakamadalas bisitahin at kung gaano katagal binibisita ang mga ito.
+* Medyo nakabalangkas
+  - **Mga grap ng social network** na maaaring maging mahusay na mapagkukunan ng datos tungkol sa personalidad ng mga gumagamit at sa posibleng bisa nila sa pagpapalaganap ng impormasyon.
+  - Kapag marami tayong litratong kuha sa isang salu-salo, maaari nating subukang kumuha ng datos tungkol sa **Dinamika ng Grupo** sa pamamagitan ng pagbuo ng grap ng mga taong nagkakakuhaan ng litrato.
 
-Sa pamamagitan ng kaalaman sa iba't ibang posibleng mapagkukunan ng data, maaari kang mag-isip tungkol sa iba't ibang mga senaryo kung saan maaaring magamit ang mga teknik ng data science upang mas maunawaan ang sitwasyon, at mapabuti ang mga proseso ng negosyo.
+Kapag alam mo ang iba't ibang posibleng mapagkukunan ng datos, maaari kang mag-isip ng iba't ibang sitwasyon kung saan magagamit ang mga pamamaraan ng agham ng datos upang mas maunawaan ang kalagayan at mapahusay ang mga proseso sa negosyo. 
 
-## Ano ang Magagawa Mo sa Data
+## Ano ang Magagawa Mo sa Datos
 
-Sa Data Science, nakatuon tayo sa mga sumusunod na hakbang ng paglalakbay ng data:
+Sa Agham ng Datos, nakatuon tayo sa mga sumusunod na hakbang sa paglalakbay ng datos:
 
 <dl>
-<dt>1) Pagkuha ng Data</dt>
+<dt>1) Pagkuha ng Datos</dt>
 <dd>
-Ang unang hakbang ay ang pagkolekta ng data. Habang sa maraming kaso ito ay maaaring isang simpleng proseso, tulad ng pagpasok ng data sa isang database mula sa isang web application, minsan kailangan nating gumamit ng mga espesyal na teknik. Halimbawa, ang data mula sa mga IoT sensors ay maaaring napakarami, at magandang kasanayan ang paggamit ng buffering endpoints tulad ng IoT Hub upang kolektahin ang lahat ng data bago ito iproseso.
+Ang unang hakbang ay ang pangangalap ng datos. Sa maraming pagkakataon, diretsong proseso ito, gaya ng pagpasok ng datos sa isang database mula sa isang web application. Pero kung minsan, kailangan nating gumamit ng mga natatanging pamamaraan. Halimbawa, napakarami ng datos mula sa mga IoT sensor, kaya mainam gumamit ng mga endpoint na nagsasala at nag-iipon muna ng datos, gaya ng IoT Hub, bago ito iproseso.
 </dd>
-<dt>2) Pag-iimbak ng Data</dt>
+<dt>2) Pag-iimbak ng Datos</dt>
 <dd>
-Ang pag-iimbak ng data ay maaaring maging hamon, lalo na kung pinag-uusapan natin ang big data. Kapag nagdedesisyon kung paano iimbak ang data, makatuwiran na isipin ang paraan kung paano mo gustong i-query ang data sa hinaharap. May ilang paraan kung paano maiimbak ang data:
+Maaaring maging mahirap ang pag-iimbak ng datos, lalo na kung malaking datos ang pinag-uusapan. Kapag nagpapasya kung paano ito iimbak, makabubuting pag-isipan kung paano mo ito gustong hanapin sa hinaharap. May ilang paraan ng pag-iimbak ng datos:
 <ul>
-<li>Ang relational database ay nag-iimbak ng koleksyon ng mga table, at gumagamit ng espesyal na wika na tinatawag na SQL upang i-query ang mga ito. Karaniwan, ang mga table ay nakaayos sa iba't ibang grupo na tinatawag na schemas. Sa maraming kaso, kailangan nating i-convert ang data mula sa orihinal na anyo upang magkasya sa schema.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Ang NoSQL</a> database, tulad ng <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, ay hindi nagtatakda ng mga schema sa data, at nagbibigay-daan sa pag-iimbak ng mas kumplikadong data, halimbawa, hierarchical JSON documents o graphs. Gayunpaman, ang mga NoSQL database ay walang mas maraming kakayahan sa pag-query tulad ng SQL, at hindi makakapagpatupad ng referential integrity, ibig sabihin, mga patakaran kung paano nakaayos ang data sa mga table at ang pamamahala sa mga relasyon sa pagitan ng mga table.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Ang Data Lake</a> storage ay ginagamit para sa malalaking koleksyon ng data sa raw, unstructured na anyo. Ang mga data lake ay madalas na ginagamit sa big data, kung saan ang lahat ng data ay hindi magkasya sa isang makina, at kailangang iimbak at iproseso ng isang cluster ng mga server. Ang <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> ay ang data format na madalas gamitin kasabay ng big data.</li> 
+<li>Nag-iimbak ang isang relational database ng koleksiyon ng mga talahanayan at gumagamit ito ng natatanging wikang tinatawag na SQL upang maghanap sa mga ito. Karaniwang inaayos ang mga talahanayan sa iba't ibang grupong tinatawag na schema. Sa maraming pagkakataon, kailangan nating baguhin ang orihinal na anyo ng datos upang tumugma ito sa schema.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">Ang isang NoSQL</a> database, gaya ng <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, ay hindi nagtatakda ng mga schema para sa datos at nagbibigay-daan sa pag-iimbak ng mas masalimuot na datos, halimbawa, mga JSON na dokumentong may hirarkiya o mga grap. Gayunman, hindi kasinghusay ng SQL sa paghahanap ng datos ang mga NoSQL database, at hindi nito matitiyak ang integridad ng mga ugnayan, ibig sabihin, mga tuntunin sa pagkakaayos ng datos sa mga talahanayan at sa mga ugnayan ng mga ito.</li>
+<li><a href="https://en.wikipedia.org/wiki/Data_lake">Ang Data Lake</a> ay ginagamit sa pag-iimbak ng malalaking koleksiyon ng hilaw at di-nakabalangkas na datos. Kadalasang ginagamit ang mga data lake sa malaking datos, kapag hindi kasya sa iisang makina ang lahat ng datos at kailangan itong itago at iproseso ng isang kumpol ng mga server. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Ang Parquet</a> ang format ng datos na kadalasang ginagamit kasama ng malaking datos.</li> 
 </ul>
 </dd>
-<dt>3) Pagproseso ng Data</dt>
+<dt>3) Pagproseso ng Datos</dt>
 <dd>
-Ito ang pinaka-kapanapanabik na bahagi ng paglalakbay ng data, na kinabibilangan ng pag-convert ng data mula sa orihinal na anyo nito patungo sa anyo na maaaring magamit para sa visualization/pagsasanay ng modelo. Kapag nakikitungo sa unstructured na data tulad ng teksto o mga imahe, maaaring kailanganin nating gumamit ng ilang teknik ng AI upang makuha ang <b>mga tampok</b> mula sa data, kaya't na-convert ito sa structured na anyo.
+Ito ang pinakakapana-panabik na bahagi ng paglalakbay ng datos. Kabilang dito ang pagbabago ng orihinal na anyo ng datos tungo sa anyong magagamit para sa biswalisasyon/o pagsasanay ng modelo. Kapag humaharap tayo sa di-nakabalangkas na datos gaya ng teksto o mga larawan, maaaring kailanganin nating gumamit ng mga pamamaraan ng AI upang kumuha ng <b>mga tampok</b> mula sa datos at sa gayon ay gawin itong nakabalangkas.
 </dd>
-<dt>4) Visualization / Human Insights</dt>
+<dt>4) Biswalisasyon / Mga Kabatiran ng Tao</dt>
 <dd>
-Madalas, upang maunawaan ang data, kailangan natin itong i-visualize. Sa pagkakaroon ng maraming iba't ibang teknik sa visualization sa ating toolbox, maaari nating mahanap ang tamang view upang makakuha ng pananaw. Madalas, ang isang data scientist ay kailangang "maglaro sa data", i-visualize ito nang maraming beses at hanapin ang ilang mga relasyon. Gayundin, maaari tayong gumamit ng mga teknik sa statistics upang subukan ang isang hypothesis o patunayan ang ugnayan sa pagitan ng iba't ibang piraso ng data.   
+Kadalasan, kailangan nating biswalisa ang datos upang maunawaan ito. Kapag marami tayong iba't ibang pamamaraan ng biswalisasyon, mahahanap natin ang tamang pananaw upang makabuo ng kabatiran. Madalas kailangang “makipaglaro sa datos” ang isang data scientist—paulit-ulit itong biswalisahin at maghanap ng mga ugnayan. Maaari rin tayong gumamit ng mga pamamaraang estadistikal upang subukan ang isang palagay o patunayan ang ugnayan ng iba't ibang piraso ng datos.   
 </dd>
-<dt>5) Pagsasanay ng predictive model</dt>
+<dt>5) Pagsasanay ng isang modelong panghula</dt>
 <dd>
-Dahil ang panghuling layunin ng data science ay ang makagawa ng mga desisyon batay sa data, maaaring gusto nating gamitin ang mga teknik ng <a href="http://github.com/microsoft/ml-for-beginners">Machine Learning</a> upang bumuo ng isang predictive model. Maaari natin itong gamitin upang makagawa ng mga prediksyon gamit ang mga bagong set ng data na may katulad na mga istruktura.
+Dahil ang pinakalayunin ng agham ng datos ay makapagpasya batay sa datos, maaari nating gamitin ang mga pamamaraan ng <a href="http://github.com/microsoft/ml-for-beginners">Pagkatuto ng Makina</a> upang bumuo ng modelong panghula. Magagamit natin ito upang gumawa ng mga hula gamit ang mga bagong set ng datos na may kahalintulad na pagkakaayos.
 </dd>
 </dl>
 
-Siyempre, depende sa aktwal na data, maaaring may mga hakbang na nawawala (halimbawa, kapag mayroon na tayong data sa database, o kapag hindi natin kailangan ang pagsasanay ng modelo), o maaaring ulitin ang ilang hakbang nang maraming beses (tulad ng pagproseso ng data).
+Siyempre, depende sa aktuwal na datos, maaaring hindi na kailangan ang ilang hakbang (halimbawa, kung nasa database na ang datos o kung hindi natin kailangang magsanay ng modelo), at maaari ring ulitin nang ilang beses ang ilang hakbang (gaya ng pagproseso ng datos).
 
-## Digitalization at Digital Transformation
+## Digitisasyon at Digital na Transpormasyon
 
-Sa nakaraang dekada, maraming negosyo ang nagsimulang maunawaan ang kahalagahan ng data sa paggawa ng mga desisyon sa negosyo. Upang magamit ang mga prinsipyo ng data science sa pagpapatakbo ng negosyo, kailangang mangolekta muna ng data, ibig sabihin, isalin ang mga proseso ng negosyo sa digital na anyo. Ito ay kilala bilang **digitalization**. Ang paggamit ng mga teknik ng data science sa data na ito upang gabayan ang mga desisyon ay maaaring magdulot ng makabuluhang pagtaas sa produktibidad (o kahit na pagbabago ng negosyo), na tinatawag na **digital transformation**.
+Sa nakalipas na dekada, nagsimulang maunawaan ng maraming negosyo ang kahalagahan ng datos sa paggawa ng mga pasya sa negosyo. Upang mailapat ang mga prinsipyo ng agham ng datos sa pagpapatakbo ng negosyo, kailangan munang mangalap ng datos, ibig sabihin, gawing digital ang mga proseso ng negosyo. Tinatawag itong **digitisasyon**.  Maaaring magdulot ng malaking pagtaas sa produktibidad ang paggamit ng mga pamamaraan ng agham ng datos sa impormasyong ito upang maging gabay sa mga pasya (o maging ng pagbabago sa direksiyon ng negosyo), na tinatawag na **digital na transpormasyon**.
 
-Isaalang-alang natin ang isang halimbawa. Ipagpalagay na mayroon tayong kurso sa data science (tulad ng kursong ito) na inihahatid natin online sa mga estudyante, at gusto nating gamitin ang data science upang mapabuti ito. Paano natin ito magagawa?
+Isaalang-alang natin ang isang halimbawa. Ipagpalagay na mayroon tayong kursong agham ng datos (gaya nito) na itinuturo natin online sa mga mag-aaral, at gusto nating gamitin ang agham ng datos upang pagbutihin ito. Paano natin ito magagawa?
 
-Maaari tayong magsimula sa pagtatanong ng "Ano ang maaaring i-digitize?" Ang pinakasimpleng paraan ay sukatin ang oras na ginugugol ng bawat estudyante upang makumpleto ang bawat module, at sukatin ang nakuha nilang kaalaman sa pamamagitan ng pagbibigay ng multiple-choice test sa dulo ng bawat module. Sa pamamagitan ng pag-average ng oras ng pagkumpleto sa lahat ng estudyante, malalaman natin kung aling mga module ang nagdudulot ng pinakamaraming hamon sa mga estudyante, at magtrabaho upang gawing mas madali ang mga ito.
-> Maaaring sabihin mo na ang pamamaraang ito ay hindi perpekto, dahil ang mga module ay maaaring may iba't ibang haba. Mas makatarungan siguro kung hahatiin ang oras batay sa haba ng module (sa bilang ng mga karakter), at ikumpara ang mga halagang iyon.
+Maaari tayong magsimula sa pagtatanong ng “Ano ang maaaring gawing digital?” Ang pinakasimpleng paraan ay sukatin kung gaano katagal bago matapos ng bawat mag-aaral ang bawat modyul at sukatin ang nakuhang kaalaman sa pamamagitan ng pagsusulit na maramihang-pagpipilian sa dulo ng bawat modyul. Sa pagkuha ng average na oras ng pagtatapos para sa lahat ng mag-aaral, malalaman natin kung aling mga modyul ang pinakamahirap para sa kanila at mapagbubuti natin ang mga ito sa pamamagitan ng pagpapasimple.
 
-Kapag sinimulan nating suriin ang mga resulta ng mga multiple-choice na pagsusulit, maaari nating subukang tukuyin kung aling mga konsepto ang mahirap maintindihan ng mga mag-aaral, at gamitin ang impormasyong iyon upang mapabuti ang nilalaman. Upang magawa ito, kailangan nating magdisenyo ng mga pagsusulit sa paraang ang bawat tanong ay tumutukoy sa isang tiyak na konsepto o bahagi ng kaalaman.
+> Maaari mong sabihing hindi mainam ang paraang ito dahil magkakaiba ang haba ng mga modyul. Malamang na mas patas kung hahatiin ang oras sa haba ng modyul (batay sa bilang ng mga karakter)at sa halip ay ihahambing ang mga halagang iyon.
 
-Kung nais nating gawing mas komplikado, maaari nating i-plot ang oras na ginugol sa bawat module laban sa kategorya ng edad ng mga mag-aaral. Maaaring matuklasan natin na para sa ilang kategorya ng edad, masyadong matagal ang ginugol upang matapos ang module, o kaya naman ay tumitigil ang mga mag-aaral bago ito matapos. Makakatulong ito upang magbigay ng rekomendasyon sa edad para sa module, at mabawasan ang pagkadismaya ng mga tao mula sa maling inaasahan.
+Kapag sinimulan nating suriin ang mga resulta ng mga pagsusulit na may maraming pagpipilian, maaari nating tukuyin kung aling mga konsepto ang nahihirapang unawain ng mga estudyante, at gamitin ang impormasyong iyon upang pagbutihin ang nilalaman. Para magawa iyon, kailangan nating magdisenyo ng mga pagsusulit sa paraang tumutugma ang bawat tanong sa isang partikular na konsepto o bahagi ng kaalaman.
+
+Kung gusto pa nating gawing mas komplikado, maaari nating iguhit ang tagal ng bawat module at ihambing ito sa kategorya ng edad ng mga estudyante. Maaari nating matuklasan na para sa ilang kategorya ng edad, hindi angkop na matagal bago matapos ang module, o kaya ay humihinto ang mga estudyante bago ito matapos. Makakatulong ito para makapagbigay tayo ng mga rekomendasyon sa edad para sa module, at mabawasan ang kawalang-kasiyahan ng mga tao dahil sa maling mga inaasahan.
 
 ## 🚀 Hamon
 
-Sa hamong ito, susubukan nating tukuyin ang mga konseptong may kaugnayan sa larangan ng Data Science sa pamamagitan ng pagsusuri sa mga teksto. Kukuha tayo ng isang artikulo mula sa Wikipedia tungkol sa Data Science, ida-download at ipoproseso ang teksto, at gagawa ng isang word cloud na ganito:
+Sa hamong ito, susubukan nating humanap ng mga konseptong nauugnay sa larangan ng Data Science sa pamamagitan ng pagsusuri ng mga teksto. Kukuha tayo ng artikulo sa Wikipedia tungkol sa Data Science, ida-download at ipoproseso ang teksto, at pagkatapos ay gagawa ng word cloud na tulad nito:
 
-![Word Cloud para sa Data Science](../../../../translated_images/tl/ds_wordcloud.664a7c07dca57de0.webp)
+![Word cloud para sa Data Science](../../../../translated_images/tl/ds_wordcloud.664a7c07dca57de0.webp)
 
-Bisitahin ang [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore') upang basahin ang code. Maaari mo ring patakbuhin ang code, at makita kung paano nito isinasagawa ang lahat ng data transformations sa real time.
+Bisitahin ang [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore') para basahin ang code. Maaari mo ring patakbuhin ang code at makita kung paano nito isinasagawa ang lahat ng pagbabago sa datos nang real time. 
 
-> Kung hindi mo alam kung paano patakbuhin ang code sa isang Jupyter Notebook, tingnan ang [artikulong ito](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+> Kung hindi mo alam kung paano magpatakbo ng code sa Jupyter Notebook, tingnan ang [artikulong ito](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/1)
 
-## Mga Gawain
 
-* **Gawain 1**: Baguhin ang code sa itaas upang tukuyin ang mga kaugnay na konsepto para sa mga larangan ng **Big Data** at **Machine Learning**
-* **Gawain 2**: [Pag-isipan ang mga Senaryo ng Data Science](assignment.md)
+## [Pagsusulit pagkatapos ng lektura](https://ff-quizzes.netlify.app/en/ds/quiz/1)
 
-## Mga Kredito
+## Mga Takdang-Aralin
+
+* **Gawain 1**: Baguhin ang code sa itaas upang malaman ang mga kaugnay na konsepto para sa mga larangan ng **Big Data** at **Machine Learning**
+* **Gawain 2**: [Pag-isipan ang mga Sitwasyon sa Data Science](assignment.md)
+
+## Mga Pagkilala
 
 Ang araling ito ay isinulat nang may ♥️ ni [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, mangyaring tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na mapagkakatiwalaang pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

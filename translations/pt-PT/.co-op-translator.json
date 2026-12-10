@@ -1,7 +1,7 @@
 {
   "1-Introduction/01-defining-data-science/README.md": {
-    "original_hash": "43212cc1ac137b7bb1dcfb37ca06b0f4",
-    "translation_date": "2025-10-25T18:48:59+00:00",
+    "original_hash": "78d59d2fcca81d73a80f2017a390f198",
+    "translation_date": "2026-12-09T23:55:28+00:00",
     "source_file": "1-Introduction/01-defining-data-science/README.md",
     "language_code": "pt-PT"
   },
@@ -114,8 +114,8 @@
     "language_code": "pt-PT"
   },
   "2-Working-With-Data/07-python/notebook-covidspread.ipynb": {
-    "original_hash": "da97f98781c7cd271063f605fe8d71d0",
-    "translation_date": "2026-07-17T21:57:55+00:00",
+    "original_hash": "8fe950c449e39fde642fe613d13d4964",
+    "translation_date": "2026-12-09T23:45:08+00:00",
     "source_file": "2-Working-With-Data/07-python/notebook-covidspread.ipynb",
     "language_code": "pt-PT"
   },
@@ -384,8 +384,8 @@
     "language_code": "pt-PT"
   },
   "README.md": {
-    "original_hash": "0b97d87bdd9506ce0239c2d7257f04d6",
-    "translation_date": "2026-04-06T18:38:06+00:00",
+    "original_hash": "7ecef46471b41f7db2032853f6bc9ab7",
+    "translation_date": "2026-12-09T23:53:19+00:00",
     "source_file": "README.md",
     "language_code": "pt-PT"
   },

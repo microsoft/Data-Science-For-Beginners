@@ -1,207 +1,208 @@
 # Duomenų mokslas pradedantiesiems – mokymo programa
 
-[![Atidaryti GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=344191198)
+[![Atidaryti „GitHub Codespaces“](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=344191198)
 
-[![GitHub licencija](https://img.shields.io/github/license/microsoft/Data-Science-For-Beginners.svg)](https://github.com/microsoft/Data-Science-For-Beginners/blob/master/LICENSE)
-[![GitHub autorių skaičius](https://img.shields.io/github/contributors/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/graphs/contributors/)
-[![GitHub problemos](https://img.shields.io/github/issues/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/issues/)
-[![GitHub pull requestai](https://img.shields.io/github/issues-pr/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/pulls/)
-[![PRs Laukiami](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![„GitHub“ licencija](https://img.shields.io/github/license/microsoft/Data-Science-For-Beginners.svg)](https://github.com/microsoft/Data-Science-For-Beginners/blob/master/LICENSE)
+[![„GitHub“ bendraautoriai](https://img.shields.io/github/contributors/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/graphs/contributors/)
+[![„GitHub“ problemos](https://img.shields.io/github/issues/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/issues/)
+[![„GitHub“ užklausos priimti pakeitimus](https://img.shields.io/github/issues-pr/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/pulls/)
+[![Kviečiame teikti užklausas priimti pakeitimus](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub stebėtojai](https://img.shields.io/github/watchers/microsoft/Data-Science-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/Data-Science-For-Beginners/watchers/)
-[![GitHub forkinimai](https://img.shields.io/github/forks/microsoft/Data-Science-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/Data-Science-For-Beginners/network/)
-[![GitHub žvaigždutės](https://img.shields.io/github/stars/microsoft/Data-Science-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/Data-Science-For-Beginners/stargazers/)
+[![„GitHub“ stebėtojai](https://img.shields.io/github/watchers/microsoft/Data-Science-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/Data-Science-For-Beginners/watchers/)
+[![„GitHub“ šakos](https://img.shields.io/github/forks/microsoft/Data-Science-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/Data-Science-For-Beginners/network/)
+[![„GitHub“ žvaigždutės](https://img.shields.io/github/stars/microsoft/Data-Science-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/Data-Science-For-Beginners/stargazers/)
 
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![„Microsoft Foundry“ „Discord“](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![„Microsoft Foundry“ kūrėjų forumas](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
-„Microsoft“ Azure Cloud advokatai džiaugiasi galėdami pasiūlyti 10 savaičių, 20 pamokų mokymo programą, skirtą Duomenų mokslo temai. Kiekviena pamoka apima prieš pamoką ir po pamokos testus, rašytines instrukcijas pamokai atlikti, sprendimą ir užduotį. Mūsų projektiniu pagrindu grindžiamas mokymosi metodas leidžia mokytis kurti iš karto – tai patikrintas būdas, kaip nauji įgūdžiai „įsitvirtina“.
+„Microsoft“ „Azure Cloud Advocates“ džiaugiasi galėdami pasiūlyti 10 savaičių, 20 pamokų mokymo programą apie duomenų mokslą. Kiekvienoje pamokoje pateikiamos užduotys prieš pamoką ir po jos, rašytinės pamokos atlikimo instrukcijos, sprendimas ir užduotis. Mūsų projektu pagrįsta pedagogika leidžia mokytis kuriant – tai patikrintas būdas įtvirtinti naujus įgūdžius.
 
-**Išskirtinis dėkingumas mūsų autoriams:** [Jasmine Greenaway](https://www.twitter.com/paladique), [Dmitry Soshnikov](http://soshnikov.com), [Nitya Narasimhan](https://twitter.com/nitya), [Jalen McGee](https://twitter.com/JalenMcG), [Jen Looper](https://twitter.com/jenlooper), [Maud Levy](https://twitter.com/maudstweets), [Tiffany Souterre](https://twitter.com/TiffanySouterre), [Christopher Harrison](https://www.twitter.com/geektrainer).
+**Nuoširdžiai dėkojame mūsų autoriams:** [Jasmine Greenaway](https://www.twitter.com/paladique), [Dmitry Soshnikov](http://soshnikov.com), [Nitya Narasimhan](https://twitter.com/nitya), [Jalen McGee](https://twitter.com/JalenMcG), [Jen Looper](https://twitter.com/jenlooper), [Maud Levy](https://twitter.com/maudstweets), [Tiffany Souterre](https://twitter.com/TiffanySouterre), [Christopher Harrison](https://www.twitter.com/geektrainer).
 
-**🙏 Specialus ačiū 🙏 mūsų [„Microsoft Student Ambassador“](https://studentambassadors.microsoft.com/) autoriams, recenzentams ir turinio prisidėjusiems,** ypač Aaryan Arora, [Aditya Garg](https://github.com/AdityaGarg00), [Alondra Sanchez](https://www.linkedin.com/in/alondra-sanchez-molina/), [Ankita Singh](https://www.linkedin.com/in/ankitasingh007), [Anupam Mishra](https://www.linkedin.com/in/anupam--mishra/), [Arpita Das](https://www.linkedin.com/in/arpitadas01/), ChhailBihari Dubey, [Dibri Nsofor](https://www.linkedin.com/in/dibrinsofor), [Dishita Bhasin](https://www.linkedin.com/in/dishita-bhasin-7065281bb), [Majd Safi](https://www.linkedin.com/in/majd-s/), [Max Blum](https://www.linkedin.com/in/max-blum-6036a1186/), [Miguel Correa](https://www.linkedin.com/in/miguelmque/), [Mohamma Iftekher (Iftu) Ebne Jalal](https://twitter.com/iftu119), [Nawrin Tabassum](https://www.linkedin.com/in/nawrin-tabassum), [Raymond Wangsa Putra](https://www.linkedin.com/in/raymond-wp/), [Rohit Yadav](https://www.linkedin.com/in/rty2423), Samridhi Sharma, [Sanya Sinha](https://www.linkedin.com/mwlite/in/sanya-sinha-13aab1200),
+**🙏 Ypatingai dėkojame 🙏 mūsų [„Microsoft Student Ambassador“](https://studentambassadors.microsoft.com/) programos autoriams, recenzentams ir turinio bendraautoriams,** ypač Aaryan Arora, [Aditya Garg](https://github.com/AdityaGarg00), [Alondra Sanchez](https://www.linkedin.com/in/alondra-sanchez-molina/), [Ankita Singh](https://www.linkedin.com/in/ankitasingh007), [Anupam Mishra](https://www.linkedin.com/in/anupam--mishra/), [Arpita Das](https://www.linkedin.com/in/arpitadas01/), ChhailBihari Dubey, [Dibri Nsofor](https://www.linkedin.com/in/dibrinsofor), [Dishita Bhasin](https://www.linkedin.com/in/dishita-bhasin-7065281bb), [Majd Safi](https://www.linkedin.com/in/majd-s/), [Max Blum](https://www.linkedin.com/in/max-blum-6036a1186/), [Miguel Correa](https://www.linkedin.com/in/miguelmque/), [Mohamma Iftekher (Iftu) Ebne Jalal](https://twitter.com/iftu119), [Nawrin Tabassum](https://www.linkedin.com/in/nawrin-tabassum), [Raymond Wangsa Putra](https://www.linkedin.com/in/raymond-wp/), [Rohit Yadav](https://www.linkedin.com/in/rty2423), Samridhi Sharma, [Sanya Sinha](https://www.linkedin.com/mwlite/in/sanya-sinha-13aab1200),
 [Sheena Narula](https://www.linkedin.com/in/sheena-narua-n/), [Tauqeer Ahmad](https://www.linkedin.com/in/tauqeerahmad5201/), Yogendrasingh Pawar , [Vidushi Gupta](https://www.linkedin.com/in/vidushi-gupta07/), [Jasleen Sondhi](https://www.linkedin.com/in/jasleen-sondhi/)
 
-|![Sketchnote by @sketchthedocs https://sketchthedocs.dev](../../translated_images/lt/00-Title.8af36cd35da1ac55.webp)|
+|![Sketchnote sukūrė @sketchthedocs https://sketchthedocs.dev](./sketchnotes/00-Title.png)|
 |:---:|
-| Duomenų mokslas pradedantiesiems – _Sketchnote parengė [@nitya](https://twitter.com/nitya)_ |
+| Duomenų mokslas pradedantiesiems – _sketchnote sukūrė [@nitya](https://twitter.com/nitya)_ |
 
-### 🌐 Daugiakalbė parama
+### 🌐 Palaikomos kelios kalbos
 
-#### Palaikoma per GitHub Action (automatiškai ir visada atnaujinama)
+#### Vertimus prižiūri [„Co-op Translator“](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](./README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[Arabų](../ar/README.md) | [Bengalų](../bn/README.md) | [Bulgarų](../bg/README.md) | [Birmiečių (Mianmaro)](../my/README.md) | [Kinų (supaprastintoji)](../zh-CN/README.md) | [Kinų (tradicinė, Honkongas)](../zh-HK/README.md) | [Kinų (tradicinė, Makao)](../zh-MO/README.md) | [Kinų (tradicinė, Taivanas)](../zh-TW/README.md) | [Kroatų](../hr/README.md) | [Čekų](../cs/README.md) | [Danų](../da/README.md) | [Olandų](../nl/README.md) | [Estų](../et/README.md) | [Suomių](../fi/README.md) | [Prancūzų](../fr/README.md) | [Vokiečių](../de/README.md) | [Graikų](../el/README.md) | [Hebrajų](../he/README.md) | [Hindi](../hi/README.md) | [Vengrų](../hu/README.md) | [Indoneziečių](../id/README.md) | [Italų](../it/README.md) | [Japonų](../ja/README.md) | [Kanadų](../kn/README.md) | [Khmerų](../km/README.md) | [Korėjiečių](../ko/README.md) | [Lietuvių](./README.md) | [Malajiečių](../ms/README.md) | [Malajalių](../ml/README.md) | [Marathų](../mr/README.md) | [Nepaliečių](../ne/README.md) | [Nigerijos pidžinų](../pcm/README.md) | [Norvegų](../no/README.md) | [Persų (farsi)](../fa/README.md) | [Lenkų](../pl/README.md) | [Portugalų (Brazilija)](../pt-BR/README.md) | [Portugalų (Portugalija)](../pt-PT/README.md) | [Pandžabų (Gurmukhi)](../pa/README.md) | [Rumunų](../ro/README.md) | [Rusų](../ru/README.md) | [Serbų (kirilica)](../sr/README.md) | [Slovakų](../sk/README.md) | [Slovėnų](../sl/README.md) | [Ispanų](../es/README.md) | [Suahilių](../sw/README.md) | [Švedų](../sv/README.md) | [Tagalų (filipiniečių)](../tl/README.md) | [Tamilų](../ta/README.md) | [Telugų](../te/README.md) | [Tajų](../th/README.md) | [Turkų](../tr/README.md) | [Ukrainiečių](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamiečių](../vi/README.md)
 
-> **Norite klonuoti vietoje?**
+> **Norite klonuoti saugyklą į vietinį kompiuterį?**
 >
-> Šiame saugykloje yra daugiau nei 50 kalbų vertimų, dėl ko žymiai padidėja atsisiuntimo dydis. Norėdami klonuoti be vertimų, naudokite sparsų atsisiuntimą:
+> Šioje saugykloje yra daugiau nei 50 vertimų į įvairias kalbas, todėl atsisiunčiamo turinio dydis gerokai padidėja. Norėdami klonuoti saugyklą be vertimų, naudokite dalinį išsaugojimą:
 >
-> **Bash / macOS / Linux:**
+> **„Bash“ / „macOS“ / „Linux“:**
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/Data-Science-For-Beginners.git
 > cd Data-Science-For-Beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
 >
-> **CMD (Windows):**
+> **CMD („Windows“):**
 > ```cmd
 > git clone --filter=blob:none --sparse https://github.com/microsoft/Data-Science-For-Beginners.git
 > cd Data-Science-For-Beginners
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Tai suteikia viską, ko reikia kursui užbaigti, su daug greitesniu atsisiuntimu.
+> Taip gausite viską, ko reikia kursui užbaigti, ir atsisiuntimas bus gerokai greitesnis.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Jei norite palaikyti papildomas vertimo kalbas, jos yra išvardytos [čia](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
+**Jei norite papildomų vertimų, palaikomų kalbų sąrašą rasite [čia](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
 
-#### Prisijunkite prie mūsų bendruomenės  
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+#### Prisijunkite prie mūsų bendruomenės 
+[![„Microsoft Foundry“ „Discord“](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Vyksta Discord paskaitų serija „Mokykimės su dirbtiniu intelektu“, sužinokite daugiau ir prisijunkite prie mūsų [mokymosi su DI serijos](https://aka.ms/learnwithai/discord) nuo 2025 m. rugsėjo 18 iki 30 d. Jūs gausite patarimų ir gudrybių, kaip naudoti GitHub Copilot duomenų moksle.
+„Discord“ vyksta mūsų mokymosi naudojant DI serija. Sužinokite daugiau ir prisijunkite prie mūsų [Mokymosi naudojant DI serijos](https://aka.ms/learnwithai/discord), kuri vyks 2025 m. rugsėjo 18–30 d. Sužinosite patarimų ir gudrybių, kaip naudoti „GitHub Copilot“ duomenų mokslui.
 
-![Learn with AI series](../../translated_images/lt/1.2b28cdc6205e26fe.webp)
+![Mokymosi naudojant DI serija](../../translated_images/lt/1.2b28cdc6205e26fe.webp)
 
-# Ar esate studentas?
+# Ar esi studentas?
 
-Pradėkite nuo šių išteklių:
+Pradėk nuo šių išteklių:
 
-- [Studentų centras](https://docs.microsoft.com/en-gb/learn/student-hub?WT.mc_id=academic-77958-bethanycheum) Šiame puslapyje rasite pradedančiųjų išteklius, studentų paketus ir net galimybes gauti nemokamą sertifikato kuponą. Tai puslapis, kurį verta užsirašyti ir reguliariai patikrinti, nes turinys atnaujinamas bent kartą per mėnesį.
-- [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77958-bethanycheum) Prisijunkite prie pasaulinės studentų ambasadorių bendruomenės, tai gali būti jūsų kelias į Microsoft.
+- [Studentų centro puslapis](https://docs.microsoft.com/en-gb/learn/student-hub?WT.mc_id=academic-77958-bethanycheum) Šiame puslapyje rasi pradedantiesiems skirtų išteklių, studentų paketų ir net būdų gauti nemokamą sertifikato kuponą. Šį puslapį verta įtraukti į žymes ir kartkartėmis patikrinti, nes turinį keičiame bent kartą per mėnesį.
+- [„Microsoft Learn Student Ambassadors“](https://studentambassadors.microsoft.com?WT.mc_id=academic-77958-bethanycheum) Prisijunk prie pasaulinės studentų ambasadorių bendruomenės – tai gali būti tavo kelias į „Microsoft“.
 
-# Pradžia
+# Darbo pradžia
 
 ## 📚 Dokumentacija
 
-- **[Įdiegimo vadovas](INSTALLATION.md)** – žingsnis po žingsnio instrukcijos pradedantiesiems
+- **[Diegimo vadovas](INSTALLATION.md)** – nuoseklios aplinkos paruošimo instrukcijos pradedantiesiems
 - **[Naudojimo vadovas](USAGE.md)** – pavyzdžiai ir įprasti darbo procesai
-- **[Probleminio sprendimo gidas](TROUBLESHOOTING.md)** – sprendimai dažnoms problemoms
+- **[Problemų sprendimas](TROUBLESHOOTING.md)** – dažniausiai pasitaikančių problemų sprendimai
 - **[Prisidėjimo vadovas](CONTRIBUTING.md)** – kaip prisidėti prie šio projekto
-- **[Mokytojams](for-teachers.md)** – mokymo gairės ir klasės ištekliai
+- **[Mokytojams](for-teachers.md)** – mokymo gairės ir ištekliai darbui klasėje
 
 ## 👨‍🎓 Studentams
-> **Pilni pradedantieji:** Nauji duomenų moksle? Pradėkite nuo mūsų [pradedančiųjų pavyzdžių](examples/README.md)! Šie paprasti, gerai paaiškinti pavyzdžiai padės suprasti pagrindus prieš imantis visos programos.
-> **[Studentai](https://aka.ms/student-page):** norėdami naudotis programa savarankiškai, galite suforkinti visą saugyklą ir savarankiškai atlikti pratimus, pradėdami nuo testuko prieš paskaitą. Tada perskaitykite paskaitą ir atlikite likusias veiklas. Stenkitės kurti projektus suprasdami pamokas, o ne kopijuodami sprendimų kodą; tačiau tas kodas yra prieinamas /solutions aplankuose kiekvienoje projekto pamokoje. Kita idėja – sukurti mokymosi grupę su draugais ir kartu peržiūrėti medžiagą. Tolimesniam mokymuisi rekomenduojame [Microsoft Learn](https://docs.microsoft.com/en-us/users/jenlooper-2911/collections/qprpajyoy3x0g7?WT.mc_id=academic-77958-bethanycheum).
+> **Visiški pradedantieji**: pirmą kartą susiduri su duomenų mokslu? Pradėk nuo mūsų [pradedantiesiems skirtų pavyzdžių](examples/README.md)! Šie paprasti, išsamiai komentuoti pavyzdžiai padės suprasti pagrindus prieš pradedant visą mokymo programą.
+> **[Studentams](https://aka.ms/student-page)**: norėdami savarankiškai naudotis šia mokymo programa, sukurkite visos saugyklos šaką ir savarankiškai atlikite užduotis, pradėdami nuo trumpo testo prieš paskaitą. Tada perskaitykite paskaitą ir atlikite likusias užduotis. Stenkitės kurti projektus suprasdami pamokas, o ne kopijuodami sprendimo kodą; vis dėlto šį kodą rasite kiekvienos į projektus orientuotos pamokos aplankuose /solutions. Dar viena mintis – suburti draugus į mokymosi grupę ir kartu peržiūrėti turinį. Norintiems mokytis toliau rekomenduojame [„Microsoft Learn“](https://docs.microsoft.com/en-us/users/jenlooper-2911/collections/qprpajyoy3x0g7?WT.mc_id=academic-77958-bethanycheum).
 
-**Greitas pradžios planas:**
-1. Peržiūrėkite [Įdiegimo vadovą](INSTALLATION.md), kad sukonfigūruotumėte aplinką
-2. Susipažinkite su [Naudojimo vadovu](USAGE.md), kad sužinotumėte, kaip dirbti su programa
-3. Pradėkite nuo 1-os pamokos ir dirbkite nuosekliai
-4. Prisijunkite prie mūsų [Discord bendruomenės](https://aka.ms/ds4beginners/discord) pagalbai
+**Greita pradžia:**
+1. Peržiūrėkite [Diegimo vadovą](INSTALLATION.md), kad paruoštumėte savo aplinką
+2. Peržiūrėkite [Naudojimo vadovą](USAGE.md), kad sužinotumėte, kaip naudotis mokymo programa
+3. Pradėkite nuo 1 pamokos ir tęskite iš eilės
+4. Prisijunkite prie mūsų [„Discord“ bendruomenės](https://aka.ms/ds4beginners/discord), kur gausite pagalbos
 
 ## 👩‍🏫 Mokytojams
-> **Mokytojams**: mes įtraukėme [keletą pasiūlymų](for-teachers.md), kaip naudoti šią mokymo programą. Laukiame jūsų atsiliepimų [mūsų diskusijų forume](https://github.com/microsoft/Data-Science-For-Beginners/discussions)!
+
+> **Mokytojams**: [pateikėme keletą pasiūlymų](for-teachers.md), kaip naudotis šia mokymo programa. Mielai išgirstume jūsų atsiliepimus [mūsų diskusijų forume](https://github.com/microsoft/Data-Science-For-Beginners/discussions)!
 
 ## Susipažinkite su komanda
 
 [![Reklaminis vaizdo įrašas](../../ds-for-beginners.gif)](https://youtu.be/8mzavjQSMM4 "Reklaminis vaizdo įrašas")
 
-**GIF sukūrė** [Mohit Jaisal](https://www.linkedin.com/in/mohitjaisal)
+**Gif sukūrė** [Mohit Jaisal](https://www.linkedin.com/in/mohitjaisal)
 
-> 🎥 Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte vaizdo įrašą apie projektą ir žmones, kurie jį sukūrė!
+> 🎥 Spustelėkite aukščiau esantį vaizdą, kad pamatytumėte vaizdo įrašą apie projektą ir jo kūrėjus!
 
 ## Pedagogika
 
-Kurdami šią mokymo programą pasirinkome du pedagoginius principus: užtikrinti, kad ji būtų paremta projektais ir apimtų dažnus testus. Baigus šią seriją studentai išmoks pagrindines duomenų mokslo taisykles, įskaitant etikos koncepcijas, duomenų paruošimą, skirtingus duomenų apdorojimo būdus, duomenų vizualizaciją, duomenų analizę, realius duomenų mokslo panaudojimo atvejus ir daugiau.
+Kurdami šią mokymo programą pasirinkome du pedagoginius principus: užtikrinti, kad ji būtų pagrįsta projektais ir apimtų dažnus testus. Baigę šią seriją studentai bus išmokę pagrindinių duomenų mokslo principų, įskaitant etikos sąvokas, duomenų paruošimą, įvairius darbo su duomenimis būdus, duomenų vizualizavimą, duomenų analizę, duomenų mokslo taikymą realiame pasaulyje ir dar daugiau.
 
-Be to, prieš paskaitą rengiamas mažos svarbos testas skatina mokinių norą mokytis temą, o antras testas po paskaitos užtikrina geresnį įsisavinimą. Ši mokymo programa sukurta būti lanksti ir įdomi, ją galima atlikti visą arba atskiras dalis. Projektai prasideda nuo mažesnių ir palaipsniui tampa sudėtingesni per 10 savaičių ciklą.
+Be to, trumpas testas prieš pamoką padeda mokiniui nusiteikti mokytis temos, o antras testas po pamokos padeda geriau įsiminti medžiagą. Ši mokymo programa sukurta taip, kad būtų lanksti ir smagi, ją galima atlikti visą arba dalimis. Projektai pradedami nuo paprastų ir iki 10 savaičių ciklo pabaigos tampa vis sudėtingesni.
 
-> Raskite mūsų [Elgesio kodeksą](CODE_OF_CONDUCT.md), [Prisidėjimo gaires](CONTRIBUTING.md), [Vertimo gaires](TRANSLATIONS.md). Laukiame jūsų konstruktyvių atsiliepimų!
+> Peržiūrėkite mūsų [Elgesio kodeksą](CODE_OF_CONDUCT.md), [Prisidėjimo](CONTRIBUTING.md) ir [Vertimo](CONTRIBUTING.md#for-translations) gaires. Laukiame konstruktyvių atsiliepimų!
 
-## Kiekviena pamoka apima:
+## Kiekvienoje pamokoje yra:
 
-- Pasirenkamą eskizą
-- Pasirenkamą papildomą vaizdo įrašą
-- Apšilimo testą prieš pamoką
-- Rašytinę pamoką
-- Projektais pagrįstose pamokose – žingsnis po žingsnio instrukcijas, kaip sukurti projektą
-- Žinių tikrinimą
-- Iššūkį
-- Papildomą literatūrą
-- Užduotį
-- [Testą po pamokos](https://ff-quizzes.netlify.app/en/)
+- Pasirenkamas sketchnote
+- Pasirenkamas papildomas vaizdo įrašas
+- Įvadinis testas prieš pamoką
+- Rašytinė pamoka
+- Projektinėse pamokose – nuoseklūs projekto kūrimo vadovai
+- Žinių patikrinimai
+- Iššūkis
+- Papildoma literatūra
+- Užduotis
+- [Pamokos pabaigos testas](https://ff-quizzes.netlify.app/en/)
 
-> **Pastaba apie testus**: visi testai yra Quiz-App aplanke, iš viso 40 testų po tris klausimus. Jie susieti pamokose, bet testų programėlę galima paleisti vietoje arba įdiegti į Azure; vykdykite nurodymus `quiz-app` aplanke. Jie palaipsniui yra lokalizuojami.
+> **Pastaba apie testus**: Visi testai yra aplanke Quiz-App, iš viso jų yra 40, kiekviename – po tris klausimus. Nuorodos į juos pateiktos pamokose, tačiau testų programą galima paleisti vietoje arba įdiegti „Azure“; vadovaukitės instrukcijomis aplanke `quiz-app`. Testai pamažu lokalizuojami.
 
 ## 🎓 Pavyzdžiai pradedantiesiems
 
-**Naujas duomenų mokslui?** Sukūrėme specialų [pavyzdžių katalogą](examples/README.md) su paprastu, gerai komentuotu kodu, padedančiu pradėti:
+**Dar tik pradedate domėtis duomenų mokslu?** Sukūrėme specialų [pavyzdžių katalogą](examples/README.md) su paprastu, išsamiai komentuotu kodu, kuris padės jums pradėti:
 
-- 🌟 **Hello World** – Jūsų pirmoji duomenų mokslo programa
-- 📂 **Duomenų įkėlimas** – Išmokite skaityti ir tyrinėti duomenų rinkinius
-- 📊 **Paprasta analizė** – Apskaičiuokite statistinius duomenis ir raskite dėsningumus
-- 📈 **Pagrindinė vizualizacija** – Kurkite diagramas ir grafikus
-- 🔬 **Realus projektas** – Pilnas darbo procesas nuo pradžios iki pabaigos
+- 🌟 **Hello World** – jūsų pirmoji duomenų mokslo programa
+- 📂 **Duomenų įkėlimas** – išmokite skaityti duomenų rinkinius ir juos tyrinėti
+- 📊 **Paprasta analizė** – apskaičiuokite statistinius rodiklius ir raskite dėsningumus
+- 📈 **Pagrindinė vizualizacija** – kurkite diagramas ir grafikus
+- 🔬 **Projektas iš realaus pasaulio** – visas procesas nuo pradžios iki pabaigos
 
-Kiekviename pavyzdyje pateikti išsamūs komentarai paaiškina kiekvieną žingsnį – tai puiku visiškiems pradedantiesiems!
+Kiekviename pavyzdyje pateikiami išsamūs komentarai, paaiškinantys kiekvieną žingsnį, todėl jie puikiai tinka visiškiems pradedantiesiems!
 
 👉 **[Pradėkite nuo pavyzdžių](examples/README.md)** 👈
 
 ## Pamokos
 
 
-|![Eskizas sukurtas @sketchthedocs https://sketchthedocs.dev](../../translated_images/lt/00-Roadmap.4905d6567dff4753.webp)|
+|![ Užrašų eskizas: @sketchthedocs https://sketchthedocs.dev](./sketchnotes/00-Roadmap.png)|
 |:---:|
-| Duomenų mokslas pradedantiesiems: kelio žemėlapis - _Eskizas sukurtas [@nitya](https://twitter.com/nitya)_ |
+| Duomenų mokslas pradedantiesiems: veiksmų planas – _užrašų eskizas: [@nitya](https://twitter.com/nitya)_ |
 
 
-| Pamokos numeris | Tema | Pamokos grupė | Mokymosi tikslai | Susieta pamoka | Autorius |
+| Pamokos numeris | Tema | Pamokų grupė | Mokymosi tikslai | Susieta pamoka | Autorius |
 | :-----------: | :----------------------------------------: | :--------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------: | :----: |
-| 01 | Duomenų mokslo apibrėžimas | [Įvadas](1-Introduction/README.md) | Sužinokite pagrindines duomenų mokslo sąvokas ir kaip jis susijęs su dirbtiniu intelektu, mašininio mokymosi bei didžiųjų duomenų apdorojimu. | [pamoka](1-Introduction/01-defining-data-science/README.md) [vaizdo įrašas](https://youtu.be/beZ7Mb_oz9I) | [Dmitrijus](http://soshnikov.com) |
-| 02 | Duomenų mokslo etika | [Įvadas](1-Introduction/README.md) | Duomenų etikos sąvokos, iššūkiai ir pagrindai. | [pamoka](1-Introduction/02-ethics/README.md) | [Nitya](https://twitter.com/nitya) |
-| 03 | Duomenų apibrėžimas | [Įvadas](1-Introduction/README.md) | Kaip klasifikuojami duomenys ir jų įprasti šaltiniai. | [pamoka](1-Introduction/03-defining-data/README.md) | [Jasmine](https://www.twitter.com/paladique) |
-| 04 | Įvadas į statistiką ir tikimybes | [Įvadas](1-Introduction/README.md) | Matematiniai tikimybių ir statistikos metodai duomenims suprasti. | [pamoka](1-Introduction/04-stats-and-probability/README.md) [vaizdo įrašas](https://youtu.be/Z5Zy85g4Yjw) | [Dmitrijus](http://soshnikov.com) |
-| 05 | Darbas su reliaciniais duomenimis | [Darbas su duomenimis](2-Working-With-Data/README.md) | Įvadas į reliacinius duomenis ir pagrindai, kaip tyrinėti bei analizuoti reliacinius duomenis naudojant struktūrinės užklausų kalbą, dar vadinamą SQL (ištariama „es-ki-u-el“). | [pamoka](2-Working-With-Data/05-relational-databases/README.md) | [Christopher](https://www.twitter.com/geektrainer) |
-| 06 | Darbas su NoSQL duomenimis | [Darbas su duomenimis](2-Working-With-Data/README.md) | Įvadas į nereliacinius duomenis, jų įvairias rūšis ir pagrindus, kaip tyrinėti ir analizuoti dokumentų duomenų bazes. | [pamoka](2-Working-With-Data/06-non-relational/README.md) | [Jasmine](https://twitter.com/paladique)|
-| 07 | Darbas su Python | [Darbas su duomenimis](2-Working-With-Data/README.md) | Python naudojimo duomenų tyrimui pagrindai su bibliotekomis, tokiomis kaip Pandas. Rekomenduojama turėti pagrindines Python programavimo žinias. | [pamoka](2-Working-With-Data/07-python/README.md) [vaizdo įrašas](https://youtu.be/dZjWOGbsN4Y) | [Dmitrijus](http://soshnikov.com) |
-| 08 | Duomenų paruošimas | [Darbas su duomenimis](2-Working-With-Data/README.md) | Duomenų valymo ir transformavimo technikos, skirtos spręsti trūkstamų, netikslių ar nebaigtų duomenų problemas. | [pamoka](2-Working-With-Data/08-data-preparation/README.md) | [Jasmine](https://www.twitter.com/paladique) |
-| 09 | Kiekybių vizualizavimas | [Duomenų vizualizacija](3-Data-Visualization/README.md) | Išmokite naudoti Matplotlib, kad vizualizuotumėte paukščių duomenis 🦆 | [pamoka](3-Data-Visualization/09-visualization-quantities/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 10 | Duomenų pasiskirstymo vizualizavimas | [Duomenų vizualizacija](3-Data-Visualization/README.md) | Duomenų stebėjimų ir tendencijų vizualizavimas intervale. | [pamoka](3-Data-Visualization/10-visualization-distributions/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 11 | Proporcijų vizualizavimas | [Duomenų vizualizacija](3-Data-Visualization/README.md) | Diskrečių ir grupuotų procentų vizualizavimas. | [pamoka](3-Data-Visualization/11-visualization-proportions/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 12 | Ryšių vizualizavimas | [Duomenų vizualizacija](3-Data-Visualization/README.md) | Ryšių ir koreliacijų tarp duomenų rinkinių bei jų kintamųjų vizualizavimas. | [pamoka](3-Data-Visualization/12-visualization-relationships/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 13 | Prasmingos vizualizacijos | [Duomenų vizualizacija](3-Data-Visualization/README.md) | Technikos ir patarimai, kaip padaryti vizualizacijas vertingas efektyviam problemų sprendimui ir įžvalgoms. | [pamoka](3-Data-Visualization/13-meaningful-visualizations/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 14 | Įvadas į duomenų mokslo gyvavimo ciklą | [Gyvavimo ciklas](4-Data-Science-Lifecycle/README.md) | Įvadas į duomenų mokslo gyvavimo ciklą ir jo pirmąjį žingsnį – duomenų gavimą ir išgavimą. | [pamoka](4-Data-Science-Lifecycle/14-Introduction/README.md) | [Jasmine](https://twitter.com/paladique) |
-| 15 | Duomenų analizė | [Gyvavimo ciklas](4-Data-Science-Lifecycle/README.md) | Ši duomenų mokslo gyvavimo ciklo dalis orientuota į duomenų analizės technikas. | [pamoka](4-Data-Science-Lifecycle/15-analyzing/README.md) | [Jasmine](https://twitter.com/paladique) |
-| 16 | Komunikacija | [Gyvavimo ciklas](4-Data-Science-Lifecycle/README.md) | Ši duomenų mokslo gyvavimo ciklo dalis orientuota į rezultatų iš duomenų pateikimą taip, kad sprendimų priėmėjams būtų aiškiau suprasti. | [pamoka](4-Data-Science-Lifecycle/16-communication/README.md) | [Jalen](https://twitter.com/JalenMcG) |
-| 17 | Duomenų mokslas debesyje | [Debesų duomenys](5-Data-Science-In-Cloud/README.md) | Šių pamokų serija pristato duomenų mokslą debesyje ir jo privalumus. | [pamoka](5-Data-Science-In-Cloud/17-Introduction/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) ir [Maud](https://twitter.com/maudstweets) |
-| 18 | Duomenų mokslas debesyje | [Debesų duomenys](5-Data-Science-In-Cloud/README.md) | Modelių mokymas naudojant Low Code įrankius. | [pamoka](5-Data-Science-In-Cloud/18-Low-Code/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) ir [Maud](https://twitter.com/maudstweets) |
-| 19 | Duomenų mokslas debesyje | [Debesų duomenys](5-Data-Science-In-Cloud/README.md) | Modelių diegimas naudojant Azure Machine Learning Studio. | [pamoka](5-Data-Science-In-Cloud/19-Azure/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) ir [Maud](https://twitter.com/maudstweets) |
-| 20 | Duomenų mokslas gamtoje | [Gamtoje](6-Data-Science-In-Wild/README.md) | Duomenų mokslo projektai realiame pasaulyje. | [pamoka](6-Data-Science-In-Wild/20-Real-World-Examples/README.md) | [Nitya](https://twitter.com/nitya) |
+| 01 | Duomenų mokslo apibrėžimas | [Įvadas](1-Introduction/README.md) | Išmokite pagrindines duomenų mokslo sąvokas ir sužinokite, kaip jis susijęs su dirbtiniu intelektu, mašininiu mokymusi ir didžiaisiais duomenimis. | [pamoka](1-Introduction/01-defining-data-science/README.md) [vaizdo įrašas](https://youtu.be/beZ7Mb_oz9I) | [Dmitry](http://soshnikov.com) |
+| 02 | Duomenų mokslo etika | [Įvadas](1-Introduction/README.md) | Duomenų etikos sąvokos, iššūkiai ir sistemos. | [pamoka](1-Introduction/02-ethics/README.md) | [Nitya](https://twitter.com/nitya) |
+| 03 | Duomenų apibrėžimas | [Įvadas](1-Introduction/README.md) | Kaip klasifikuojami duomenys ir kokie yra jų įprasti šaltiniai. | [pamoka](1-Introduction/03-defining-data/README.md) | [Jasmine](https://www.twitter.com/paladique) |
+| 04 | Statistikos ir tikimybių teorijos įvadas | [Įvadas](1-Introduction/README.md) | Matematiniai tikimybių teorijos ir statistikos metodai duomenims suprasti. | [pamoka](1-Introduction/04-stats-and-probability/README.md) [vaizdo įrašas](https://youtu.be/Z5Zy85g4Yjw) | [Dmitry](http://soshnikov.com) |
+| 05 | Darbas su sąryšiniais duomenimis | [Darbas su duomenimis](2-Working-With-Data/README.md) | Įvadas į sąryšinius duomenis ir darbo su jais pagrindai: tyrinėjimas ir analizė naudojant struktūrinę užklausų kalbą, dar vadinamą SQL (tariama „sikvel“). | [pamoka](2-Working-With-Data/05-relational-databases/README.md) | [Christopher](https://www.twitter.com/geektrainer) | | |
+| 06 | Darbas su NoSQL duomenimis | [Darbas su duomenimis](2-Working-With-Data/README.md) | Įvadas į nesąryšinius duomenis, įvairius jų tipus ir dokumentų duomenų bazių tyrinėjimo bei analizės pagrindus. | [pamoka](2-Working-With-Data/06-non-relational/README.md) | [Jasmine](https://twitter.com/paladique)|
+| 07 | Darbas su Python | [Darbas su duomenimis](2-Working-With-Data/README.md) | Darbo su Python pagrindai, skirti duomenims tyrinėti naudojant tokias bibliotekas kaip Pandas. Rekomenduojama turėti pagrindinių Python programavimo žinių. | [pamoka](2-Working-With-Data/07-python/README.md) [vaizdo įrašas](https://youtu.be/dZjWOGbsN4Y) | [Dmitry](http://soshnikov.com) |
+| 08 | Duomenų paruošimas | [Darbas su duomenimis](2-Working-With-Data/README.md) | Duomenų valymo ir transformavimo metodai, skirti spręsti trūkstamų, netikslių ar neišsamių duomenų keliamas problemas. | [pamoka](2-Working-With-Data/08-data-preparation/README.md) | [Jasmine](https://www.twitter.com/paladique) |
+| 09 | Kiekių vizualizavimas | [Duomenų vizualizavimas](3-Data-Visualization/README.md) | Išmokite naudoti Matplotlib paukščių duomenims vizualizuoti 🦆 | [pamoka](3-Data-Visualization/09-visualization-quantities/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 10 | Duomenų pasiskirstymo vizualizavimas | [Duomenų vizualizavimas](3-Data-Visualization/README.md) | Stebėjimų ir tendencijų intervale vizualizavimas. | [pamoka](3-Data-Visualization/10-visualization-distributions/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 11 | Proporcijų vizualizavimas | [Duomenų vizualizavimas](3-Data-Visualization/README.md) | Diskrečiųjų ir grupuotų procentinių dalių vizualizavimas. | [pamoka](3-Data-Visualization/11-visualization-proportions/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 12 | Sąryšių vizualizavimas | [Duomenų vizualizavimas](3-Data-Visualization/README.md) | Duomenų rinkinių ir jų kintamųjų sąsajų bei koreliacijų vizualizavimas. | [pamoka](3-Data-Visualization/12-visualization-relationships/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 13 | Prasmingos vizualizacijos | [Duomenų vizualizavimas](3-Data-Visualization/README.md) | Metodai ir patarimai, kaip kurti vertingas vizualizacijas, padedančias veiksmingai spręsti problemas ir įžvelgti svarbius dalykus. | [pamoka](3-Data-Visualization/13-meaningful-visualizations/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 14 | Įvadas į duomenų mokslo gyvavimo ciklą | [Gyvavimo ciklas](4-Data-Science-Lifecycle/README.md) | Įvadas į duomenų mokslo gyvavimo ciklą ir pirmąjį jo žingsnį – duomenų įsigijimą ir išgavimą. | [pamoka](4-Data-Science-Lifecycle/14-Introduction/README.md) | [Jasmine](https://twitter.com/paladique) |
+| 15 | Analizė | [Gyvavimo ciklas](4-Data-Science-Lifecycle/README.md) | Šiame duomenų mokslo gyvavimo ciklo etape daugiausia dėmesio skiriama duomenų analizės metodams. | [pamoka](4-Data-Science-Lifecycle/15-analyzing/README.md) | [Jasmine](https://twitter.com/paladique) | | |
+| 16 | Komunikacija | [Gyvavimo ciklas](4-Data-Science-Lifecycle/README.md) | Šiame duomenų mokslo gyvavimo ciklo etape daugiausia dėmesio skiriama įžvalgų iš duomenų pateikimui taip, kad sprendimus priimantiems asmenims būtų lengviau jas suprasti. | [pamoka](4-Data-Science-Lifecycle/16-communication/README.md) | [Jalen](https://twitter.com/JalenMcG) | | |
+| 17 | Duomenų mokslas debesyje | [Duomenys debesyje](5-Data-Science-In-Cloud/README.md) | Ši pamokų serija supažindina su duomenų mokslu debesyje ir jo teikiama nauda. | [pamoka](5-Data-Science-In-Cloud/17-Introduction/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) ir [Maud](https://twitter.com/maudstweets) |
+| 18 | Duomenų mokslas debesyje | [Duomenys debesyje](5-Data-Science-In-Cloud/README.md) | Modelių mokymas naudojant mažai kodo reikalaujančius įrankius. |[pamoka](5-Data-Science-In-Cloud/18-Low-Code/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) ir [Maud](https://twitter.com/maudstweets) |
+| 19 | Duomenų mokslas debesyje | [Duomenys debesyje](5-Data-Science-In-Cloud/README.md) | Modelių diegimas naudojant Azure Machine Learning Studio. | [pamoka](5-Data-Science-In-Cloud/19-Azure/README.md)| [Tiffany](https://twitter.com/TiffanySouterre) ir [Maud](https://twitter.com/maudstweets) |
+| 20 | Duomenų mokslas praktikoje | [Praktikoje](6-Data-Science-In-Wild/README.md) | Duomenų mokslu pagrįsti projektai realiame pasaulyje. | [pamoka](6-Data-Science-In-Wild/20-Real-World-Examples/README.md) | [Nitya](https://twitter.com/nitya) |
 
 ## GitHub Codespaces
 
-Vadovaukitės šiomis instrukcijomis, kaip atidaryti šį pavyzdį Codespace aplinkoje:
-1. Spustelėkite Code išskleidžiamąjį meniu ir pasirinkite Open with Codespaces parinktį.
-2. Apačioje pasirinkite + New codespace.
+Atlikite šiuos veiksmus, kad atidarytumėte šį pavyzdį Codespace aplinkoje:
+1. Spustelėkite išskleidžiamąjį meniu Code ir pasirinkite parinktį Open with Codespaces.
+2. Srities apačioje pasirinkite + New codespace.
 Daugiau informacijos rasite [GitHub dokumentacijoje](https://docs.github.com/en/codespaces/developing-in-codespaces/creating-a-codespace-for-a-repository#creating-a-codespace).
 
-## VSCode Nuotolinė - konteineriai
-Vadovaukitės šiomis instrukcijomis, kaip atidaryti šį saugyklą konteineryje, naudodami savo kompiuterį ir VSCode su VS Code Remote - Containers plėtiniu:
+## VSCode Remote - Containers
+Atlikite šiuos veiksmus, kad atidarytumėte šią saugyklą konteineryje naudodami vietinį kompiuterį ir VSCode su VS Code Remote - Containers plėtiniu:
 
-1. Jei tai pirmas kartas, kai naudojate plėtros konteinerį, įsitikinkite, kad jūsų sistema atitinka reikalavimus (pvz., įdiegta Docker) pagal [pradžios gaires](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started).
+1. Jei kūrimo konteinerį naudojate pirmą kartą, įsitikinkite, kad jūsų sistema atitinka būtinąsias sąlygas (t. y. įdiegtas Docker), nurodytas [darbo pradžios dokumentacijoje](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started).
 
-Norėdami naudoti šią saugyklą, galite atidaryti ją izoliuotame Docker tūryje:
+Norėdami naudoti šią saugyklą, galite ją atidaryti izoliuotame Docker tome:
 
-**Pastaba**: Iš esmės tai naudos Remote-Containers: **Clone Repository in Container Volume...** komandą, kad šaltinio kodas būtų nukopijuotas į Docker tūrį, o ne vietinę failų sistemą. [Tūriai](https://docs.docker.com/storage/volumes/) yra pageidaujama duomenų konteineryje išlaikymo priemonė.
+**Pastaba**: viduje bus naudojama komanda Remote-Containers: **Clone Repository in Container Volume...**, kad šaltinio kodas būtų klonuotas į Docker tomą, o ne į vietinę failų sistemą. [Tomai](https://docs.docker.com/storage/volumes/) yra rekomenduojamas būdas konteinerio duomenims išsaugoti.
 
-Arba atidarykite vietoje nuklonuotą arba parsisiųstą saugyklos kopiją:
+Arba atidarykite vietoje klonuotą arba atsisiųstą saugyklos versiją:
 
-- Nuklonuokite šią saugyklą į vietinę failų sistemą.
+- Klonuokite šią saugyklą į vietinę failų sistemą.
 - Paspauskite F1 ir pasirinkite komandą **Remote-Containers: Open Folder in Container...**.
-- Pasirinkite šios aplanko nuklonuotą kopiją, palaukite, kol konteineris paleis, ir išbandykite.
+- Pasirinkite klonuotą šio aplanko kopiją, palaukite, kol konteineris bus paleistas, ir išbandykite.
 
-## Offline prieiga
+## Prieiga neprisijungus
 
-Galite naudoti šią dokumentaciją neprisijungę naudodami [Docsify](https://docsify.js.org/#/). Nuklonuokite šią saugyklą, [įdiekite Docsify](https://docsify.js.org/#/quickstart) savo kompiuteryje, tada paleiskite `docsify serve` šios saugyklos šakninėje aplankoje. Svetainė bus pasiekiama per 3000 prievadą `localhost:3000`.
+Šią dokumentaciją galite naudoti neprisijungę, pasitelkę [Docsify](https://docsify.js.org/#/). Sukurkite šios saugyklos šaką, [įdiekite Docsify](https://docsify.js.org/#/quickstart) vietiniame kompiuteryje, tada šios saugyklos šakniniame aplanke įveskite `docsify serve`. Svetainė bus pateikiama per 3000 prievadą jūsų vietiniame serveryje: `localhost:3000`.
 
-> Pastaba: užrašų knygelės (notebooks) nebus atvaizduojamos Docsify, todėl jei reikia paleisti užrašų knygelę, atlikite tai atskirai VS Code su Python branduoliu.
+> Atkreipkite dėmesį, kad Docsify neatvaizduos užrašinių, todėl, kai reikės paleisti užrašinę, tai atlikite atskirai VS Code aplinkoje, kurioje veikia Python branduolys.
 
 ## Kitos mokymo programos
 
-Mūsų komanda kuria ir kitas mokymo programas! Patikrinkite:
+Mūsų komanda rengia ir kitas mokymo programas! Peržiūrėkite:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -210,54 +211,54 @@ Mūsų komanda kuria ir kitas mokymo programas! Patikrinkite:
 [![LangChain pradedantiesiems](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / Agentai
+### Azure / Edge / MCP / agentai
 [![AZD pradedantiesiems](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Edge AI pradedantiesiems](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![MCP pradedantiesiems](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI agentai pradedantiesiems](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![DI agentai pradedantiesiems](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Generatyvusis DI serija
-[![Generatyvusis DI pradedantiesiems](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Generatyvusis DI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![Generatyvusis DI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![Generatyvusis DI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Generatyvinio DI serija
+[![Generatyvinis DI pradedantiesiems](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Generatyvinis DI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![Generatyvinis DI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![Generatyvinis DI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Pagrindinis mokymasis
-[![ML pradedantiesiems](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+### Pagrindinės mokymo programos
+[![Mašininis mokymasis pradedantiesiems](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![Duomenų mokslas pradedantiesiems](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![DI pradedantiesiems](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![Dirbtinis intelektas pradedantiesiems](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Kibernetinis saugumas pradedantiesiems](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Tinklalapių kūrimas pradedantiesiems](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![Žiniatinklio kūrimas pradedantiesiems](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
 [![Daiktų internetas pradedantiesiems](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
 [![XR kūrimas pradedantiesiems](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### Copilot serija
-[![Copilot DI porinė programavimas](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![Copilot C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot nuotykiai](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Copilot poriniam programavimui su DI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot, skirtas C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Copilot nuotykis](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## Pagalbos gavimas
+## Pagalba
 
-**Susiduriate su problemomis?** Peržiūrėkite mūsų [Trikčių šalinimo vadovą](TROUBLESHOOTING.md) sprendimams rasti dažniausiai pasitaikančias problemas.
+**Kilo problemų?** Sprendimų įprastoms problemoms ieškokite mūsų [trikčių šalinimo vadove](TROUBLESHOOTING.md).
 
-Jei užstrigote ar turite klausimų apie DI programėlių kūrimą. Prisijunkite prie mokymosi bendruomenės ir patyrusių kūrėjų diskusijų apie MCP. Tai palaikanti bendruomenė, kurioje klausimai laukiami, o žinios dalijamasi laisvai.
+Jei įstrigote arba turite klausimų apie DI programėlių kūrimą, prisijunkite prie diskusijų apie MCP kartu su kitais besimokančiaisiais ir patyrusiais kūrėjais. Tai palaikanti bendruomenė, kurioje laukiami klausimai ir noriai dalijamasi žiniomis.
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![„Microsoft Foundry“ „Discord“](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Jei turite produkto atsiliepimų ar klaidų derindami apsilankykite:
+Jei turite atsiliepimų apie produktą arba kurdami susidūrėte su klaidomis, apsilankykite:
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![„Microsoft Foundry“ kūrėjų forumas](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant DI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas patikimiausiu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmonių vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus aiškinimus, kilusius dėl šio vertimo naudojimo.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

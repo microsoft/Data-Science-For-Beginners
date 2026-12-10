@@ -1,167 +1,172 @@
-# Definiranje podatkovne znanosti
+# Definiranje znanosti o podacima
 
 | ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hr/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
-|              Definiranje podatkovne znanosti - _Sketchnote by [@nitya](https://twitter.com/nitya)_     |
+|              Definiranje znanosti o podacima - _Vizualna bilješka autora [@nitya](https://twitter.com/nitya)_               |
 
 ---
 
-[![Video o definiranju podatkovne znanosti](../../../../translated_images/hr/video-def-ds.6623ee2392ef1abf.webp)](https://youtu.be/beZ7Mb_oz9I)
+[![Video o definiranju znanosti o podacima](../../../../translated_images/hr/video-def-ds.6623ee2392ef1abf.webp)](https://youtu.be/beZ7Mb_oz9I)
 
 ## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Što su podaci?
-U svakodnevnom životu stalno smo okruženi podacima. Tekst koji sada čitate su podaci. Popis telefonskih brojeva vaših prijatelja u pametnom telefonu su podaci, kao i trenutno vrijeme prikazano na vašem satu. Kao ljudska bića, prirodno se koristimo podacima, bilo da brojimo novac koji imamo ili pišemo pisma prijateljima.
+U svakodnevnom životu stalno smo okruženi podacima. Tekst koji sada čitate podatak je. Popis telefonskih brojeva vaših prijatelja u pametnom telefonu također je podatak, kao i trenutačno vrijeme prikazano na vašem satu. Kao ljudi prirodno radimo s podacima kada brojimo novac koji imamo ili pišemo pisma prijateljima.
 
-Međutim, podaci su postali mnogo važniji s pojavom računala. Primarna uloga računala je obavljanje izračuna, ali za to im trebaju podaci. Stoga moramo razumjeti kako računala pohranjuju i obrađuju podatke.
+Međutim, podaci su postali mnogo važniji pojavom računala. Glavna je uloga računala obavljati izračune, ali za to su im potrebni podaci. Stoga moramo razumjeti kako računala pohranjuju i obrađuju podatke.
 
-S pojavom interneta, uloga računala kao uređaja za rukovanje podacima se povećala. Ako razmislite, sada sve više koristimo računala za obradu i komunikaciju podataka, a ne samo za stvarne izračune. Kada pišemo e-mail prijatelju ili tražimo informacije na internetu - u biti stvaramo, pohranjujemo, prenosimo i manipuliramo podacima.
-> Možete li se sjetiti kada ste zadnji put koristili računalo za stvarno računanje?
+Pojavom interneta porasla je uloga računala kao uređaja za obradu podataka. Ako razmislite, danas računala sve više koristimo za obradu podataka i komunikaciju, a ne za same izračune. Kada prijatelju pišemo e-poruku ili tražimo informacije na internetu, zapravo stvaramo, pohranjujemo, prenosimo i obrađujemo podatke.
+> Možete li se sjetiti kada ste posljednji put upotrijebili računalo za izračunavanje nečega? 
 
-## Što je podatkovna znanost?
+## Što je znanost o podacima?
 
-Na [Wikipediji](https://en.wikipedia.org/wiki/Data_science), **podatkovna znanost** je definirana kao *znanstveno područje koje koristi znanstvene metode za izvlačenje znanja i uvida iz strukturiranih i nestrukturiranih podataka te primjenu znanja i praktičnih uvida iz podataka u širokom rasponu primjena*.
+Na [Wikipediji](https://en.wikipedia.org/wiki/Data_science), **znanost o podacima** definira se kao *znanstveno područje koje primjenjuje znanstvene metode za izdvajanje znanja i uvida iz strukturiranih i nestrukturiranih podataka te primjenjuje znanje i primjenjive uvide iz podataka u širokom rasponu područja primjene*. 
 
-Ova definicija ističe sljedeće važne aspekte podatkovne znanosti:
+Ova definicija ističe sljedeće važne aspekte znanosti o podacima:
 
-* Glavni cilj podatkovne znanosti je **izvlačenje znanja** iz podataka, drugim riječima - **razumijevanje** podataka, pronalaženje skrivenih odnosa i izgradnja **modela**.
-* Podatkovna znanost koristi **znanstvene metode**, poput vjerojatnosti i statistike. Zapravo, kada je pojam *podatkovna znanost* prvi put uveden, neki su tvrdili da je to samo novi moderni naziv za statistiku. Danas je očito da je ovo područje mnogo šire.
-* Dobiveno znanje treba primijeniti kako bi se proizveli **praktični uvidi**, tj. korisni uvidi koji se mogu primijeniti u stvarnim poslovnim situacijama.
-* Trebali bismo biti sposobni raditi s **strukturiranim** i **nestrukturiranim** podacima. Kasnije u tečaju ćemo se vratiti na raspravu o različitim vrstama podataka.
-* **Područje primjene** je važan koncept, a podatkovni znanstvenici često trebaju barem određeni stupanj stručnosti u problematičnom području, na primjer: financije, medicina, marketing itd.
+* Glavni je cilj znanosti o podacima **izdvojiti znanje** iz podataka, odnosno **razumjeti** podatke, pronaći skrivene odnose i izgraditi **model**.
+* Znanost o podacima koristi **znanstvene metode**, kao što su vjerojatnost i statistika. Zapravo, kada je pojam *znanost o podacima* prvi put uveden, neki su tvrdili da je to samo nov, pomodan naziv za statistiku. Danas je očito da je to područje mnogo šire.    
+* Stečeno znanje treba primijeniti kako bi se dobili **primjenjivi uvidi**, odnosno praktični uvidi koji se mogu primijeniti u stvarnim poslovnim situacijama.
+* Trebali bismo moći raditi i sa **strukturiranim** i s **nestrukturiranim** podacima. Različitim vrstama podataka vratit ćemo se kasnije u tečaju.
+* **Područje primjene** važan je pojam, a stručnjacima za podatke često je potrebna barem određena razina stručnosti u području problema, primjerice u financijama, medicini, marketingu itd.
 
-> Još jedan važan aspekt podatkovne znanosti je proučavanje načina na koji se podaci mogu prikupljati, pohranjivati i obrađivati pomoću računala. Dok nam statistika daje matematičke temelje, podatkovna znanost primjenjuje matematičke koncepte kako bi zapravo izvukla uvide iz podataka.
+> Još jedan važan aspekt znanosti o podacima jest proučavanje načina prikupljanja, pohrane i obrade podataka pomoću računala. Dok nam statistika daje matematičke temelje, znanost o podacima primjenjuje matematičke koncepte kako bi iz podataka doista izvukla uvide.
 
-Jedan od načina (pripisan [Jim Grayu](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) za promatranje podatkovne znanosti je razmatranje kao zasebnog znanstvenog pristupa:
-* **Empirijski**, gdje se oslanjamo uglavnom na opažanja i rezultate eksperimenata
-* **Teorijski**, gdje novi koncepti proizlaze iz postojećeg znanstvenog znanja
-* **Računalni**, gdje otkrivamo nove principe na temelju računalnih eksperimenata
-* **Vođeni podacima**, temeljen na otkrivanju odnosa i obrazaca u podacima  
+Jedan od načina (koji se pripisuje [Jimu Grayu](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) promatranja znanosti o podacima jest da je smatramo zasebnom paradigmom znanosti:
+* **Empirijska**, u kojoj se uglavnom oslanjamo na opažanja i rezultate eksperimenata
+* **Teorijska**, u kojoj novi koncepti nastaju iz postojećeg znanstvenog znanja
+* **Računalna**, u kojoj otkrivamo nova načela na temelju računalnih eksperimenata
+* **Vođena podacima**, koja se temelji na otkrivanju odnosa i obrazaca u podacima  
 
-## Ostala povezana područja
+## Druga srodna područja
 
-Budući da su podaci sveprisutni, podatkovna znanost je također široko područje koje se dotiče mnogih drugih disciplina.
+Budući da su podaci sveprisutni, i sama znanost o podacima široko je područje koje se dotiče mnogih drugih disciplina.
 
 <dl>
 <dt>Baze podataka</dt>
 <dd>
-Ključna stvar je <b>kako pohraniti</b> podatke, tj. kako ih strukturirati na način koji omogućuje bržu obradu. Postoje različite vrste baza podataka koje pohranjuju strukturirane i nestrukturirane podatke, što <a href="../../2-Working-With-Data/README.md">ćemo razmotriti u našem tečaju</a>.
+Ključno je pitanje <b>kako pohraniti</b> podatke, odnosno kako ih strukturirati tako da se mogu brže obrađivati. Postoje različite vrste baza podataka koje pohranjuju strukturirane i nestrukturirane podatke, a koje <a href="../../2-Working-With-Data/README.md">ćemo razmotriti u našem tečaju</a>.
 </dd>
 <dt>Veliki podaci</dt>
 <dd>
-Često trebamo pohraniti i obraditi vrlo velike količine podataka s relativno jednostavnom strukturom. Postoje posebni pristupi i alati za pohranu tih podataka na distribuirani način na računalnom klasteru i njihovu učinkovitu obradu.
+Često trebamo pohraniti i obraditi vrlo velike količine podataka relativno jednostavne strukture. Postoje posebni pristupi i alati za distribuiranu pohranu tih podataka na računalnom klasteru i njihovu učinkovitu obradu.
 </dd>
 <dt>Strojno učenje</dt>
 <dd>
-Jedan od načina za razumijevanje podataka je <b>izgradnja modela</b> koji će moći predvidjeti željeni ishod. Razvijanje modela iz podataka naziva se <b>strojno učenje</b>. Možete pogledati naš <a href="https://aka.ms/ml-beginners">Kurikulum za početnike u strojnom učenju</a> kako biste saznali više o tome.
+Jedan je način razumijevanja podataka <b>izgraditi model</b> koji će moći predvidjeti željeni ishod. Razvoj modela na temelju podataka naziva se <b>strojno učenje</b>. Ako želite saznati više, pogledajte naš <a href="https://aka.ms/ml-beginners">program Strojno učenje za početnike</a> koji se bavi tom temom.
 </dd>
 <dt>Umjetna inteligencija</dt>
 <dd>
-Područje strojnog učenja poznato kao umjetna inteligencija (AI) također se oslanja na podatke, a uključuje izgradnju složenih modela koji oponašaju ljudske procese razmišljanja. AI metode često nam omogućuju pretvaranje nestrukturiranih podataka (npr. prirodnog jezika) u strukturirane uvide. 
+Umjetna inteligencija (AI) također se oslanja na podatke i uključuje izgradnju vrlo složenih modela koji oponašaju ljudske misaone procese. Strojno učenje jedno je od područja umjetne inteligencije. Metode umjetne inteligencije često nam omogućuju pretvaranje nestrukturiranih podataka (primjerice prirodnog jezika) u strukturirane uvide.
 </dd>
 <dt>Vizualizacija</dt>
 <dd>
-Velike količine podataka su nerazumljive za ljudsko biće, ali kada stvorimo korisne vizualizacije koristeći te podatke, možemo bolje razumjeti podatke i izvući zaključke. Stoga je važno poznavati mnoge načine vizualizacije informacija - nešto što ćemo obraditi u <a href="../../3-Data-Visualization/README.md">3. dijelu</a> našeg tečaja. Povezana područja uključuju i <b>infografiku</b> te općenito <b>interakciju čovjeka i računala</b>. 
+Ogromne količine podataka čovjeku su nerazumljive, ali kada pomoću njih izradimo korisne vizualizacije, možemo ih bolje razumjeti i donijeti neke zaključke. Stoga je važno poznavati mnogo načina vizualizacije informacija, što ćemo obraditi u <a href="../../3-Data-Visualization/README.md">odjeljku 3</a> našeg tečaja. Srodna područja također uključuju <b>infografiku</b>i <b>interakciju čovjeka i računala</b> općenito. 
 </dd>
 </dl>
 
 ## Vrste podataka
 
-Kao što smo već spomenuli, podaci su svugdje. Samo ih trebamo uhvatiti na pravi način! Korisno je razlikovati **strukturirane** i **nestrukturirane** podatke. Prvi su obično predstavljeni u nekom dobro strukturiranom obliku, često kao tablica ili više tablica, dok su drugi samo zbirka datoteka. Ponekad možemo govoriti i o **polustrukturiranim** podacima, koji imaju neku vrstu strukture koja može značajno varirati.
+Kao što smo već spomenuli, podaci su posvuda. Samo ih trebamo prikupiti na odgovarajući način!  Korisno je razlikovati **strukturirane** i **nestrukturirane** podatke. Prvi su obično prikazani u dobro strukturiranom obliku, često kao jedna tablica ili više njih, dok su drugi samo zbirka datoteka. Ponekad možemo govoriti i o **polustrukturiranim** podacima, koji imaju neku vrstu strukture, ali ona može znatno varirati.
 
-| Strukturirani                                                               | Polustrukturirani                                                                            | Nestrukturirani                        |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Popis ljudi s njihovim telefonskim brojevima                                 | Wikipedijine stranice s poveznicama                                                         | Tekst Enciklopedije Britannica         |
-| Temperatura u svim sobama zgrade svake minute u posljednjih 20 godina        | Zbirka znanstvenih radova u JSON formatu s autorima, datumom objave i sažetkom              | Datoteke s korporativnim dokumentima   |
-| Podaci o dobi i spolu svih ljudi koji ulaze u zgradu                         | Internetske stranice                                                                         | Sirovi video zapis s nadzorne kamere   |
+| Strukturirani                                                                   | Polustrukturirani                                                                                | Nestrukturirani                            |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Popis ljudi i njihovih telefonskih brojeva                                      | Stranice Wikipedije s poveznicama                                                                     | Tekst enciklopedije Britannica        |
+| Temperatura u svim prostorijama zgrade za svaku minutu u posljednjih 20 godina | Zbirka znanstvenih radova u formatu JSON s autorima, datumom objave i sažetkom | Dijeljeni prostor za datoteke s poslovnim dokumentima     |
+| Podaci o dobi i spolu svih ljudi koji ulaze u zgradu                  | Internetske stranice                                                                                 | Izvorni videosignal nadzorne kamere |
 
 ## Gdje pronaći podatke
 
-Postoji mnogo mogućih izvora podataka, i nemoguće je nabrojati ih sve! Međutim, spomenimo neka tipična mjesta gdje možete pronaći podatke:
+Postoji mnogo mogućih izvora podataka i nemoguće ih je sve navesti! Ipak, spomenimo neka od uobičajenih mjesta na kojima možete pronaći podatke:
 
 * **Strukturirani**
-  - **Internet stvari** (IoT), uključujući podatke s različitih senzora, poput senzora temperature ili tlaka, pruža mnogo korisnih podataka. Na primjer, ako je poslovna zgrada opremljena IoT senzorima, možemo automatski kontrolirati grijanje i osvjetljenje kako bismo smanjili troškove. 
-  - **Ankete** koje tražimo od korisnika da ispune nakon kupnje ili posjeta web stranici.
-  - **Analiza ponašanja** može nam, na primjer, pomoći da razumijemo koliko duboko korisnik ulazi na stranicu i koji je tipičan razlog za napuštanje stranice.
+  - **Internet stvari** (IoT), uključujući podatke s različitih senzora, kao što su senzori temperature ili tlaka, pruža mnogo korisnih podataka. Primjerice, ako je poslovna zgrada opremljena IoT senzorima, možemo automatski upravljati grijanjem i rasvjetom kako bismo smanjili troškove. 
+  - **Ankete** koje tražimo od korisnika da ispune nakon kupnje ili posjeta mrežnoj stranici.
+  - **Analiza ponašanja** može nam, primjerice, pomoći razumjeti koliko duboko korisnik istražuje mrežnu stranicu i koji je uobičajeni razlog njezina napuštanja.
 * **Nestrukturirani**
-  - **Tekstovi** mogu biti bogat izvor uvida, poput ukupnog **rezultata sentimenta** ili izdvajanja ključnih riječi i semantičkog značenja.
-  - **Slike** ili **videozapisi**. Videozapis s nadzorne kamere može se koristiti za procjenu prometa na cesti i informiranje ljudi o potencijalnim gužvama.
-  - **Zapisi web poslužitelja** mogu se koristiti za razumijevanje koje stranice naše web stranice se najčešće posjećuju i koliko dugo.
+  - **Tekstovi** mogu biti bogat izvor uvida, poput ukupne **ocjene sentimenta**, ili izdvojenih ključnih riječi i semantičkog značenja.
+  - **Slike** ili **videozapisi**. Videozapis nadzorne kamere može se upotrijebiti za procjenu prometa na cesti i obavještavanje ljudi o mogućim prometnim gužvama.
+  - Web poslužitelja **dnevnici** mogu se koristiti za utvrđivanje stranica našeg web-mjesta koje se najčešće posjećuju i trajanja tih posjeta.
 * Polustrukturirani
-  - Grafovi **društvenih mreža** mogu biti izvrsni izvori podataka o osobnostima korisnika i potencijalnoj učinkovitosti u širenju informacija.
-  - Kada imamo hrpu fotografija s zabave, možemo pokušati izvući podatke o **dinamici grupe** izgradnjom grafa ljudi koji se fotografiraju zajedno.
+  - **Društvenih mreža** grafovi mogu biti izvrstan izvor podataka o osobnosti korisnika i potencijalnoj učinkovitosti širenja informacija.
+  - Kada imamo mnogo fotografija sa zabave, možemo pokušati izdvojiti podatke o **grupnoj dinamici** izradom grafa ljudi koji se međusobno fotografiraju.
 
-Poznavanjem različitih mogućih izvora podataka, možete razmisliti o različitim scenarijima u kojima se tehnike podatkovne znanosti mogu primijeniti za bolje razumijevanje situacije i poboljšanje poslovnih procesa. 
+Poznavanjem različitih mogućih izvora podataka možete razmišljati o različitim scenarijima u kojima se tehnike znanosti o podacima mogu primijeniti za bolje razumijevanje situacije i poboljšanje poslovnih procesa. 
 
 ## Što možete učiniti s podacima
 
-U podatkovnoj znanosti fokusiramo se na sljedeće korake u radu s podacima:
+U znanosti o podacima usredotočujemo se na sljedeće korake u životnom ciklusu podataka:
 
 <dl>
 <dt>1) Prikupljanje podataka</dt>
 <dd>
-Prvi korak je prikupljanje podataka. Iako u mnogim slučajevima to može biti jednostavan proces, poput podataka koji dolaze u bazu podataka iz web aplikacije, ponekad moramo koristiti posebne tehnike. Na primjer, podaci s IoT senzora mogu biti preplavljujući, pa je dobra praksa koristiti međutočke za prikupljanje podataka, poput IoT Hub-a, prije daljnje obrade.
+Prvi je korak prikupiti podatke. Iako to u mnogim slučajevima može biti jednostavan postupak, primjerice kada podaci iz web-aplikacije pristižu u bazu podataka, ponekad moramo upotrijebiti posebne tehnike. Na primjer, količina podataka s IoT senzora može biti prevelika pa je dobra praksa koristiti završne točke s međuspremnikom, kao što je IoT Hub, za prikupljanje svih podataka prije daljnje obrade.
 </dd>
 <dt>2) Pohrana podataka</dt>
 <dd>
-Pohranjivanje podataka može biti izazovno, posebno ako govorimo o velikim podacima. Kada odlučujemo kako pohraniti podatke, ima smisla predvidjeti način na koji ćemo ih željeti pretraživati u budućnosti. Postoji nekoliko načina na koje se podaci mogu pohraniti:
+Pohrana podataka može biti izazovna, osobito kada je riječ o velikim podacima. Pri odlučivanju o načinu pohrane podataka ima smisla predvidjeti kako ćete ih u budućnosti željeti pretraživati. Podaci se mogu pohraniti na nekoliko načina:
 <ul>
-<li>Relacijska baza podataka pohranjuje zbirku tablica i koristi poseban jezik nazvan SQL za njihovo pretraživanje. Tablice su obično organizirane u različite grupe nazvane sheme. U mnogim slučajevima moramo pretvoriti podatke iz izvornog oblika kako bi odgovarali shemi.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> baza podataka, poput <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, ne nameće sheme na podatke i omogućuje pohranu složenijih podataka, na primjer, hijerarhijskih JSON dokumenata ili grafova. Međutim, NoSQL baze podataka nemaju bogate mogućnosti pretraživanja kao SQL i ne mogu osigurati referencijalni integritet, tj. pravila o tome kako su podaci strukturirani u tablicama i upravljanje odnosima između tablica.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> pohrana koristi se za velike zbirke podataka u sirovom, nestrukturiranom obliku. Data lakeovi se često koriste s velikim podacima, gdje svi podaci ne mogu stati na jedan stroj i moraju se pohraniti i obraditi na klasteru poslužitelja. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> je format podataka koji se često koristi u kombinaciji s velikim podacima.</li> 
+<li>Relacijska baza podataka pohranjuje skup tablica i za njihovo pretraživanje koristi poseban jezik SQL. Tablice su obično organizirane u različite skupine koje se nazivaju sheme. U mnogim slučajevima podatke moramo pretvoriti iz izvornog oblika kako bi odgovarali shemi.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> baza podataka, kao što je <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, ne nameće sheme podacima i omogućuje pohranu složenijih podataka, primjerice hijerarhijskih JSON dokumenata ili grafova. Međutim, NoSQL baze podataka nemaju bogate mogućnosti postavljanja upita koje nudi SQL i ne mogu osigurati referencijalni integritet, odnosno pravila o strukturi podataka u tablicama i odnosima među tablicama.</li>
+<li><a href="https://en.wikipedia.org/wiki/Data_lake">Podatkovno jezero</a> služi za pohranu velikih zbirki podataka u izvornom, nestrukturiranom obliku. Podatkovna jezera često se koriste za velike podatke kada svi podaci ne mogu stati na jedno računalo pa ih mora pohraniti i obraditi klaster poslužitelja. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> format je podataka koji se često koristi za velike podatke.</li> 
 </ul>
 </dd>
 <dt>3) Obrada podataka</dt>
 <dd>
-Ovo je najuzbudljiviji dio rada s podacima, koji uključuje pretvaranje podataka iz izvornog oblika u oblik koji se može koristiti za vizualizaciju ili obuku modela. Kada radimo s nestrukturiranim podacima poput teksta ili slika, možda ćemo morati koristiti neke AI tehnike za izdvajanje <b>značajki</b> iz podataka, čime ih pretvaramo u strukturirani oblik.
+Ovo je najuzbudljiviji dio životnog ciklusa podataka, koji uključuje pretvaranje podataka iz izvornog oblika u oblik koji se može koristiti za vizualizaciju/treniranje modela. Pri radu s nestrukturiranim podacima, kao što su tekst ili slike, možda ćemo morati primijeniti neke tehnike umjetne inteligencije kako bismo izdvojili <b>značajke</b> iz podataka i tako ih pretvorili u strukturirani oblik.
 </dd>
 <dt>4) Vizualizacija / Ljudski uvidi</dt>
 <dd>
-Često, kako bismo razumjeli podatke, moramo ih vizualizirati. Imati mnogo različitih tehnika vizualizacije u našem alatu omogućuje nam pronalaženje pravog prikaza za dobivanje uvida. Često podatkovni znanstvenik mora "igrati se s podacima", vizualizirati ih mnogo puta i tražiti odnose. Također, možemo koristiti statističke tehnike za testiranje hipoteza ili dokazivanje korelacije između različitih dijelova podataka.   
+Da bismo razumjeli podatke, često ih moramo vizualizirati. Kada imamo na raspolaganju mnogo različitih tehnika vizualizacije, možemo pronaći odgovarajući prikaz koji će nam pružiti uvid. Stručnjak za podatke često se mora „igrati podacima”, više ih puta vizualizirati i tražiti odnose među njima. Također možemo primijeniti statističke tehnike za provjeru hipoteze ili dokazivanje korelacije između različitih podataka.   
 </dd>
-<dt>5) Obuka prediktivnog modela</dt>
+<dt>5) Treniranje prediktivnog modela</dt>
 <dd>
-Budući da je krajnji cilj podatkovne znanosti donošenje odluka na temelju podataka, možda ćemo htjeti koristiti tehnike <a href="http://github.com/microsoft/ml-for-beginners">strojnog učenja</a> za izgradnju prediktivnog modela. Tada ga možemo koristiti za predviđanja koristeći nove skupove podataka slične strukture.
+Budući da je krajnji cilj znanosti o podacima omogućiti donošenje odluka na temelju podataka, možemo upotrijebiti tehnike <a href="http://github.com/microsoft/ml-for-beginners">strojnog učenja</a> za izgradnju prediktivnog modela. Zatim ga možemo koristiti za predviđanja na temelju novih skupova podataka slične strukture.
 </dd>
 </dl>
 
-Naravno, ovisno o stvarnim podacima, neki koraci mogu nedostajati (npr. kada već imamo podatke u bazi podataka ili kada ne trebamo obuku modela), ili se neki koraci mogu ponoviti nekoliko puta (poput obrade podataka).
+Naravno, ovisno o konkretnim podacima, neki koraci mogu izostati (primjerice kada podatke već imamo u bazi podataka ili kada nam treniranje modela nije potrebno), a neki se koraci mogu ponoviti više puta (primjerice obrada podataka).
 
 ## Digitalizacija i digitalna transformacija
 
-U posljednjem desetljeću, mnoge tvrtke počele su shvaćati važnost podataka pri donošenju poslovnih odluka. Kako bi primijenili principe podatkovne znanosti na vođenje poslovanja, prvo je potrebno prikupiti neke podatke, tj. prevesti poslovne procese u digitalni oblik. To je poznato kao **digitalizacija**. Primjena tehnika podatkovne znanosti na ove podatke za donošenje odluka može dovesti do značajnog povećanja produktivnosti (ili čak promjene poslovnog smjera), što se naziva **digitalna transformacija**.
+U posljednjem desetljeću mnoge su tvrtke počele shvaćati važnost podataka pri donošenju poslovnih odluka. Da bi se načela znanosti o podacima primijenila u poslovanju, najprije je potrebno prikupiti podatke, odnosno pretvoriti poslovne procese u digitalni oblik. To se naziva **digitalizacija**.  Primjena tehnika znanosti o podacima na te podatke radi usmjeravanja odluka može dovesti do znatnog povećanja produktivnosti (ili čak do zaokreta u poslovanju), a naziva se **digitalna transformacija**.
 
-Razmotrimo primjer. Pretpostavimo da imamo tečaj podatkovne znanosti (poput ovog) koji online dostavljamo studentima i želimo koristiti podatkovnu znanost za njegovo poboljšanje. Kako to možemo učiniti?
+Razmotrimo primjer. Pretpostavimo da imamo tečaj znanosti o podacima (poput ovoga) koji polaznicima pružamo putem interneta i da ga želimo poboljšati pomoću znanosti o podacima. Kako to možemo učiniti?
 
-Možemo započeti pitanjem "Što se može digitalizirati?" Najjednostavniji način bio bi mjerenje vremena koje je svakom studentu potrebno za završetak svakog modula i mjerenje stečenog znanja davanjem testa s višestrukim izborom na kraju svakog modula. Prosječnim vremenom završetka među svim studentima možemo otkriti koji moduli uzrokuju najviše poteškoća studentima i raditi na njihovom pojednostavljivanju.
-> Možete tvrditi da ovaj pristup nije idealan, jer moduli mogu biti različite duljine. Vjerojatno je pravednije podijeliti vrijeme s duljinom modula (u broju znakova) i usporediti te vrijednosti.
+Možemo početi pitanjem „Što se može digitalizirati?” Najjednostavnije bi bilo izmjeriti vrijeme potrebno svakom polazniku da završi svaki modul te provjeriti stečeno znanje testom s višestrukim izborom na kraju svakog modula. Izračunom prosječnog vremena završetka za sve polaznike možemo saznati koji im moduli zadaju najviše poteškoća i poraditi na njihovu pojednostavnjenju.
 
-Kada počnemo analizirati rezultate testova s višestrukim izborom, možemo pokušati odrediti koje koncepte studenti imaju poteškoća razumjeti i koristiti te informacije za poboljšanje sadržaja. Da bismo to učinili, moramo osmisliti testove na način da svako pitanje odgovara određenom konceptu ili dijelu znanja.
+> Moglo bi se reći da ovaj pristup nije idealan jer moduli mogu biti različite duljine. Vjerojatno je pravednije podijeliti vrijeme duljinom modula (izraženom brojem znakova)i umjesto toga usporediti te vrijednosti.
 
-Ako želimo ići još složenije, možemo prikazati vrijeme potrebno za svaki modul u odnosu na dobnu kategoriju studenata. Možda ćemo otkriti da za neke dobne kategorije treba neprikladno dugo vremena za dovršetak modula ili da studenti odustaju prije nego što ga završe. To nam može pomoći da damo preporuke za dobnu skupinu modula i smanjimo nezadovoljstvo ljudi zbog pogrešnih očekivanja.
+Kada počnemo analizirati rezultate testova s višestrukim izborom, možemo pokušati utvrditi koje pojmove učenici teško razumiju i upotrijebiti te informacije za poboljšanje sadržaja. Da bismo to učinili, testove trebamo osmisliti tako da se svako pitanje odnosi na određeni pojam ili skup znanja.
+
+Ako želimo ići korak dalje, možemo prikazati vrijeme potrebno za svaki modul u odnosu na dobnu kategoriju učenika. Mogli bismo otkriti da je nekim dobnim kategorijama potrebno neprikladno mnogo vremena za dovršetak modula ili da učenici odustaju prije nego što ga dovrše. To nam može pomoći da damo preporuke o dobi za modul i smanjimo nezadovoljstvo ljudi zbog pogrešnih očekivanja.
 
 ## 🚀 Izazov
 
-U ovom izazovu pokušat ćemo pronaći koncepte relevantne za područje Data Sciencea analizirajući tekstove. Uzet ćemo članak s Wikipedije o Data Scienceu, preuzeti i obraditi tekst, a zatim izraditi oblak riječi poput ovog:
+U ovom ćemo izazovu pokušati pronaći pojmove povezane s područjem podatkovne znanosti analizom tekstova. Preuzet ćemo članak s Wikipedije o podatkovnoj znanosti, preuzeti i obraditi tekst, a zatim izraditi oblak riječi poput ovoga:
 
-![Oblak riječi za Data Science](../../../../translated_images/hr/ds_wordcloud.664a7c07dca57de0.webp)
+![Oblak riječi za podatkovnu znanost](../../../../translated_images/hr/ds_wordcloud.664a7c07dca57de0.webp)
 
-Posjetite [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore') kako biste pregledali kod. Također možete pokrenuti kod i vidjeti kako u stvarnom vremenu obavlja sve transformacije podataka.
+Posjetite [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore') kako biste pregledali kod. Možete i pokrenuti kod te vidjeti kako izvodi sve transformacije podataka u stvarnom vremenu. 
 
 > Ako ne znate kako pokrenuti kod u Jupyter Notebooku, pogledajte [ovaj članak](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+
+
 
 ## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ds/quiz/1)
 
 ## Zadaci
 
-* **Zadatak 1**: Izmijenite gornji kod kako biste pronašli povezane koncepte za područja **Big Data** i **Machine Learning**
-* **Zadatak 2**: [Razmislite o scenarijima za Data Science](assignment.md)
+* **Zadatak 1**: Izmijenite gornji kod kako biste pronašli povezane pojmove za područja **velikih podataka** i **strojnog učenja**
+* **Zadatak 2**: [Razmislite o scenarijima podatkovne znanosti](assignment.md)
 
 ## Zasluge
 
-Ovu lekciju je s ljubavlju napisao [Dmitry Soshnikov](http://soshnikov.com)
+Ovu je lekciju s ♥️ izradio [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

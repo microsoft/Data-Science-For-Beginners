@@ -1,161 +1,164 @@
-# Kufafanua Sayansi ya Takwimu
+# Kufafanua Sayansi ya Data
 
-| ![Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/01-Definitions.1b14ddc9525dc0d9.webp) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
-|              Kufafanua Sayansi ya Takwimu - _Sketchnote na [@nitya](https://twitter.com/nitya)_               |
+|              Kufafanua Sayansi ya Data - _Mchoro wa maelezo na [@nitya](https://twitter.com/nitya)_               |
 
 ---
 
-[![Video ya Kufafanua Sayansi ya Takwimu](../../../../translated_images/sw/video-def-ds.6623ee2392ef1abf.webp)](https://youtu.be/beZ7Mb_oz9I)
+[![Video ya Kufafanua Sayansi ya Data](../../../../translated_images/sw/video-def-ds.6623ee2392ef1abf.webp)](https://youtu.be/beZ7Mb_oz9I)
 
 ## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
-## Takwimu ni nini?
-Katika maisha yetu ya kila siku, tunazungukwa na takwimu kila wakati. Maandishi unayosoma sasa ni takwimu. Orodha ya namba za simu za marafiki wako kwenye simu yako ni takwimu, pamoja na muda wa sasa unaoonyeshwa kwenye saa yako. Kama binadamu, tunafanya kazi na takwimu kwa asili kwa kuhesabu pesa tulizo nazo au kwa kuandika barua kwa marafiki zetu.
+## Data ni Nini?
+Katika maisha yetu ya kila siku, tunazungukwa na data kila wakati. Maandishi unayosoma sasa ni data. Orodha ya nambari za simu za marafiki zako kwenye simu yako janja ni data, kama ilivyo saa inayoonyeshwa kwenye saa yako. Kama binadamu, kwa kawaida tunatumia data tunapohesabu pesa tulizo nazo au kuwaandikia marafiki zetu barua.
 
-Hata hivyo, takwimu zimekuwa muhimu zaidi na kuundwa kwa kompyuta. Kazi kuu ya kompyuta ni kufanya mahesabu, lakini zinahitaji takwimu ili kufanya kazi. Kwa hivyo, tunahitaji kuelewa jinsi kompyuta zinavyohifadhi na kuchakata takwimu.
+Hata hivyo, data ilizidi kuwa muhimu sana kompyuta zilipoundwa. Kazi kuu ya kompyuta ni kufanya hesabu, lakini zinahitaji data ili kufanya kazi. Kwa hiyo, tunahitaji kuelewa jinsi kompyuta zinavyohifadhi na kuchakata data.
 
-Kwa kuibuka kwa mtandao, jukumu la kompyuta kama vifaa vya kushughulikia takwimu limeongezeka. Ukifikiria, sasa tunatumia kompyuta zaidi na zaidi kwa uchakataji wa takwimu na mawasiliano, badala ya mahesabu halisi. Tunapoandika barua pepe kwa rafiki au kutafuta taarifa fulani kwenye mtandao - kimsingi tunatengeneza, kuhifadhi, kusambaza, na kuendesha takwimu.
-> Je, unaweza kukumbuka mara ya mwisho ulipotumia kompyuta kufanya mahesabu halisi?
+Kuibuka kwa Intaneti kuliongeza umuhimu wa kompyuta kama vifaa vya kushughulikia data. Ukifikiria, sasa tunazidi kutumia kompyuta kuchakata data na kuwasiliana, badala ya kufanya hesabu zenyewe. Tunapomwandikia rafiki barua pepe au kutafuta taarifa kwenye Intaneti, kimsingi tunaunda, kuhifadhi, kusambaza na kubadilisha data.
+> Je, unakumbuka mara ya mwisho ulipotumia kompyuta kufanya hesabu? 
 
-## Sayansi ya Takwimu ni nini?
+## Sayansi ya Data ni Nini?
 
-Kulingana na [Wikipedia](https://en.wikipedia.org/wiki/Data_science), **Sayansi ya Takwimu** inafafanuliwa kama *sehemu ya kisayansi inayotumia mbinu za kisayansi kutoa maarifa na ufahamu kutoka kwa takwimu zilizopangwa na zisizo na mpangilio, na kutumia maarifa na ufahamu wa vitendo kutoka kwa takwimu katika nyanja mbalimbali za matumizi*.
+Katika [Wikipedia](https://en.wikipedia.org/wiki/Data_science), **Sayansi ya Data** inafafanuliwa kama *fani ya kisayansi inayotumia mbinu za kisayansi kupata maarifa na uelewa kutoka kwa data iliyopangwa na isiyopangwa, na kutumia maarifa na uelewa unaoweza kutekelezwa kutoka kwa data katika maeneo mengi ya matumizi*. 
 
-Ufafanuzi huu unaangazia vipengele muhimu vya sayansi ya takwimu:
+Ufafanuzi huu unaangazia vipengele muhimu vifuatavyo vya sayansi ya data:
 
-* Lengo kuu la sayansi ya takwimu ni **kutoa maarifa** kutoka kwa takwimu, kwa maneno mengine - **kuelewa** takwimu, kutafuta uhusiano uliofichika na kujenga **mfano**.
-* Sayansi ya takwimu hutumia **mbinu za kisayansi**, kama vile uwezekano na takwimu. Kwa kweli, wakati neno *sayansi ya takwimu* lilipoanzishwa, baadhi ya watu walidai kuwa sayansi ya takwimu ilikuwa tu jina jipya la kifahari la takwimu. Siku hizi imekuwa dhahiri kwamba uwanja huu ni mpana zaidi.
-* Maarifa yaliyopatikana yanapaswa kutumika kuzalisha **ufahamu wa vitendo**, yaani, maarifa ya vitendo ambayo unaweza kutumia katika hali halisi za biashara.
-* Tunapaswa kuwa na uwezo wa kufanya kazi na takwimu **zilizopangwa** na **zisizo na mpangilio**. Tutarejea kujadili aina tofauti za takwimu baadaye katika kozi.
-* **Nyanja ya matumizi** ni dhana muhimu, na wanasayansi wa takwimu mara nyingi wanahitaji angalau kiwango fulani cha utaalamu katika nyanja ya tatizo, kwa mfano: fedha, tiba, masoko, n.k.
+* Lengo kuu la sayansi ya data ni **kupata maarifa** kutoka kwa data, kwa maneno mengine - **kuelewa** data, kupata uhusiano uliofichika na kuunda **modeli**.
+* Sayansi ya data hutumia **mbinu za kisayansi**, kama vile uwezekano na takwimu. Kwa kweli, neno *sayansi ya data* lilipoanzishwa kwa mara ya kwanza, baadhi ya watu walidai kuwa sayansi ya data ilikuwa tu jina jipya la kuvutia la takwimu. Siku hizi imekuwa wazi kuwa fani hii ni pana zaidi.    
+* Maarifa yaliyopatikana yanapaswa kutumika kutoa **uelewa unaoweza kutekelezwa**, yaani uelewa wa vitendo unaoweza kutumika katika hali halisi za biashara.
+* Tunapaswa kuweza kushughulikia data **iliyopangwa** na **isiyopangwa** Tutarejea kujadili aina mbalimbali za data baadaye katika kozi hii.
+* **Eneo la matumizi** ni dhana muhimu, na wanasayansi wa data mara nyingi wanahitaji angalau kiwango fulani cha utaalamu katika eneo la tatizo, kwa mfano: fedha, tiba, masoko, n.k.
 
-> Kipengele kingine muhimu cha Sayansi ya Takwimu ni kwamba inachunguza jinsi takwimu zinavyoweza kukusanywa, kuhifadhiwa na kuendeshwa kwa kutumia kompyuta. Wakati takwimu zinatupa misingi ya hisabati, sayansi ya takwimu hutumia dhana za hisabati kutoa ufahamu halisi kutoka kwa takwimu.
+> Kipengele kingine muhimu cha Sayansi ya Data ni kwamba huchunguza jinsi data inavyoweza kukusanywa, kuhifadhiwa na kushughulikiwa kwa kutumia kompyuta. Ingawa takwimu hutupatia misingi ya kihisabati, sayansi ya data hutumia dhana za kihisabati kupata uelewa kutoka kwa data.
 
-Njia moja (inayohusishwa na [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) ya kuangalia sayansi ya takwimu ni kuiona kama dhana tofauti ya sayansi:
-* **Empirika**, ambapo tunategemea zaidi uchunguzi na matokeo ya majaribio
-* **Nadharia**, ambapo dhana mpya zinatokana na maarifa ya kisayansi yaliyopo
-* **Kompyuta**, ambapo tunagundua kanuni mpya kulingana na majaribio ya kompyuta
-* **Inayotokana na Takwimu**, inayotegemea kugundua uhusiano na mifumo katika takwimu  
+Mojawapo ya njia (inayohusishwa na [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) za kuiangalia sayansi ya data ni kuichukulia kuwa mfumo tofauti wa kisayansi:
+* **Kitegemea uchunguzi**, ambapo tunategemea zaidi uchunguzi na matokeo ya majaribio
+* **Kinadharia**, ambapo dhana mpya hutokana na maarifa ya kisayansi yaliyopo
+* **Kikokotozi**, ambapo tunagundua kanuni mpya kwa kutegemea majaribio ya kikokotozi
+* **Kinachoongozwa na data**, kinachotegemea kugundua uhusiano na mifumo katika data  
 
-## Nyanja Nyingine Zinazohusiana
+## Fani Nyingine Zinazohusiana
 
-Kwa kuwa takwimu zipo kila mahali, sayansi ya takwimu yenyewe pia ni uwanja mpana, unaogusa taaluma nyingi nyingine.
+Kwa kuwa data ipo kila mahali, sayansi ya data yenyewe pia ni fani pana inayohusisha taaluma nyingine nyingi.
 
 <dl>
 <dt>Hifadhidata</dt>
 <dd>
-Jambo muhimu ni <b>jinsi ya kuhifadhi</b> takwimu, yaani jinsi ya kuipanga kwa njia inayoruhusu uchakataji wa haraka. Kuna aina tofauti za hifadhidata zinazohifadhi takwimu zilizopangwa na zisizo na mpangilio, ambazo <a href="../../2-Working-With-Data/README.md">tutazichunguza katika kozi yetu</a>.
+Jambo muhimu la kuzingatia ni <b>jinsi ya kuhifadhi</b> data, yaani jinsi ya kuipanga ili iweze kuchakatwa haraka zaidi. Kuna aina mbalimbali za hifadhidata zinazohifadhi data iliyopangwa na isiyopangwa, ambazo <a href="../../2-Working-With-Data/README.md">tutazichunguza katika kozi yetu</a>.
 </dd>
-<dt>Takwimu Kubwa</dt>
+<dt>Data Kubwa</dt>
 <dd>
-Mara nyingi tunahitaji kuhifadhi na kuchakata kiasi kikubwa cha takwimu zenye muundo rahisi. Kuna mbinu maalum na zana za kuhifadhi takwimu hizo kwa njia ya kusambazwa kwenye klasta ya kompyuta, na kuzichakata kwa ufanisi.
+Mara nyingi tunahitaji kuhifadhi na kuchakata kiasi kikubwa sana cha data yenye muundo rahisi kwa kadiri. Kuna mbinu na zana maalumu za kuhifadhi data hiyo kwa kuisambaza katika kundi la kompyuta, na kuichakata kwa ufanisi.
 </dd>
-<dt>Ujifunzaji wa Mashine</dt>
+<dt>Mafunzo ya Mashine</dt>
 <dd>
-Njia moja ya kuelewa takwimu ni <b>kujenga mfano</b> ambao utaweza kutabiri matokeo yanayotarajiwa. Kuunda mifano kutoka kwa takwimu kunaitwa <b>ujifunzaji wa mashine</b>. Unaweza kutaka kuangalia <a href="https://aka.ms/ml-beginners">Mtaala wa Ujifunzaji wa Mashine kwa Wanaoanza</a> ili kujifunza zaidi kuhusu hili.
+Njia moja ya kuelewa data ni <b>kuunda modeli</b> itakayoweza kutabiri matokeo yanayohitajika. Kuunda modeli kutokana na data huitwa <b>mafunzo ya mashine</b>. Unaweza kutaka kuangalia <a href="https://aka.ms/ml-beginners">Mafunzo ya Mashine kwa Wanaoanza</a> katika mtaala wetu ili kujifunza zaidi kuihusu.
 </dd>
 <dt>Akili Bandia</dt>
 <dd>
-Eneo la ujifunzaji wa mashine linalojulikana kama akili bandia (AI) pia linategemea takwimu, na linahusisha kujenga mifano ya hali ya juu inayofanana na michakato ya kufikiri ya binadamu. Mbinu za AI mara nyingi hutuwezesha kubadilisha takwimu zisizo na mpangilio (mfano lugha asilia) kuwa ufahamu ulio na muundo.
+Akili bandia (AI) pia hutegemea data, na inahusisha kuunda modeli tata sana zinazoiga michakato ya kufikiri ya binadamu. Mafunzo ya mashine ni mojawapo ya maeneo ya AI. Mbinu za AI mara nyingi hutuwezesha kubadilisha data isiyopangwa (k.m. lugha ya kawaida) kuwa uelewa uliopangwa.
 </dd>
-<dt>Uwasilishaji wa Takwimu</dt>
+<dt>Uwasilishaji wa Kimuonekano</dt>
 <dd>
-Kiasi kikubwa cha takwimu ni vigumu kueleweka kwa binadamu, lakini mara tunapounda uwasilishaji wa maana kwa kutumia takwimu hizo, tunaweza kuelewa zaidi takwimu hizo, na kutoa hitimisho fulani. Kwa hivyo, ni muhimu kujua njia nyingi za kuwasilisha taarifa - jambo ambalo tutalifundisha katika <a href="../../3-Data-Visualization/README.md">Sehemu ya 3</a> ya kozi yetu. Nyanja zinazohusiana pia ni pamoja na <b>Infographics</b>, na <b>Uingiliano wa Binadamu na Kompyuta</b> kwa ujumla.
+Kiasi kikubwa sana cha data ni vigumu kwa binadamu kukielewa, lakini tunapounda mawasilisho muhimu ya kimuonekano kwa kutumia data hiyo, tunaweza kuielewa vizuri zaidi na kufikia hitimisho. Kwa hiyo, ni muhimu kujua njia nyingi za kuwasilisha taarifa kimuonekano - jambo ambalo tutalishughulikia katika <a href="../../3-Data-Visualization/README.md">Sehemu ya 3</a> ya kozi yetu. Fani zinazohusiana pia zinajumuisha <b>Infografia</b>, na <b>Mwingiliano wa Binadamu na Kompyuta</b> kwa ujumla. 
 </dd>
 </dl>
 
-## Aina za Takwimu
+## Aina za Data
 
-Kama tulivyokwisha taja, takwimu zipo kila mahali. Tunahitaji tu kuzichukua kwa njia sahihi! Ni muhimu kutofautisha kati ya takwimu **zilizopangwa** na **zisizo na mpangilio**. Takwimu zilizopangwa kwa kawaida huwakilishwa kwa muundo mzuri, mara nyingi kama jedwali au idadi ya majedwali, wakati takwimu zisizo na mpangilio ni mkusanyiko wa faili. Wakati mwingine tunaweza pia kuzungumzia takwimu **zisizo na mpangilio wa nusu**, ambazo zina aina fulani ya muundo unaoweza kutofautiana sana.
+Kama tulivyokwisha kutaja, data ipo kila mahali. Tunahitaji tu kuikusanya kwa njia sahihi!  Ni muhimu kutofautisha kati ya data **iliyopangwa** na **isiyopangwa** Aina ya kwanza kwa kawaida huwakilishwa katika muundo uliopangwa vizuri, mara nyingi kama jedwali moja au majedwali kadhaa, ilhali ya pili ni mkusanyiko tu wa faili. Wakati mwingine tunaweza pia kuzungumzia data **iliyopangwa kwa kiasi** ambayo ina aina fulani ya muundo unaoweza kutofautiana sana.
 
-| Zilizopangwa                                                                   | Zisizo na mpangilio wa nusu                                                                                | Zisizo na mpangilio                            |
+| Iliyopangwa                                                                   | Iliyopangwa kwa kiasi                                                                                | Isiyopangwa                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Orodha ya watu na namba zao za simu                                      | Kurasa za Wikipedia zenye viungo                                                                     | Maandishi ya Encyclopedia Britannica        |
-| Joto katika vyumba vyote vya jengo kila dakika kwa miaka 20 iliyopita | Mkusanyiko wa makala za kisayansi katika muundo wa JSON na waandishi, tarehe ya kuchapishwa, na muhtasari | Hifadhi ya faili yenye nyaraka za kampuni     |
-| Takwimu za umri na jinsia ya watu wote wanaoingia jengoni                  | Kurasa za mtandao                                                                                 | Video ghafi kutoka kamera ya ulinzi |
+| Orodha ya watu na nambari zao za simu                                      | Kurasa za Wikipedia zenye viungo                                                                     | Maandishi ya Encyclopedia Britannica        |
+| Halijoto katika vyumba vyote vya jengo kwa kila dakika katika miaka 20 iliyopita | Mkusanyiko wa makala za kisayansi katika umbizo la JSON zenye waandishi, tarehe ya uchapishaji na muhtasari | Mahali pa kushiriki faili zenye nyaraka za kampuni     |
+| Data ya umri na jinsia ya watu wote wanaoingia kwenye jengo                  | Kurasa za Intaneti                                                                                 | Video ghafi kutoka kwa kamera ya ufuatiliaji |
 
-## Wapi pa Kupata Takwimu
+## Mahali pa Kupata Data
 
-Kuna vyanzo vingi vinavyowezekana vya takwimu, na itakuwa vigumu kuorodhesha vyote! Hata hivyo, hebu tutaje baadhi ya maeneo ya kawaida ambapo unaweza kupata takwimu:
+Kuna vyanzo vingi vinavyowezekana vya data, na haitawezekana kuviorodhesha vyote! Hata hivyo, hebu tutaje baadhi ya maeneo ya kawaida ambapo unaweza kupata data:
 
-* **Zilizopangwa**
-  - **Mtandao wa Vitu** (IoT), ikiwa ni pamoja na takwimu kutoka kwa sensa tofauti, kama vile sensa za joto au shinikizo, hutoa takwimu nyingi za manufaa. Kwa mfano, ikiwa jengo la ofisi limewekwa sensa za IoT, tunaweza kudhibiti kiotomatiki joto na taa ili kupunguza gharama.
-  - **Utafiti** tunaowauliza watumiaji kukamilisha baada ya ununuzi, au baada ya kutembelea tovuti.
-  - **Uchambuzi wa tabia** unaweza, kwa mfano, kutusaidia kuelewa jinsi mtumiaji anavyotumia tovuti, na sababu ya kawaida ya kuondoka kwenye tovuti.
-* **Zisizo na mpangilio**
-  - **Maandishi** yanaweza kuwa chanzo kikubwa cha ufahamu, kama vile alama ya jumla ya **hisia**, au kutoa maneno muhimu na maana ya kisemantiki.
-  - **Picha** au **Video**. Video kutoka kamera ya ulinzi inaweza kutumika kukadiria trafiki barabarani, na kuwajulisha watu kuhusu msongamano wa magari.
-  - **Kumbukumbu za seva za mtandao** zinaweza kutumika kuelewa ni kurasa zipi za tovuti yetu zinatembelewa mara nyingi zaidi, na kwa muda gani.
-* Zisizo na mpangilio wa nusu
-  - **Mitandao ya Kijamii** inaweza kuwa vyanzo vikubwa vya takwimu kuhusu tabia za watumiaji na ufanisi wa kueneza taarifa.
-  - Tunapokuwa na mkusanyiko wa picha kutoka sherehe, tunaweza kujaribu kutoa takwimu za **Dinamiki ya Kundi** kwa kujenga grafu ya watu wanaopiga picha pamoja.
+* **Iliyopangwa**
+  - **Intaneti ya Vitu** (IoT), ikijumuisha data kutoka kwa vihisi mbalimbali, kama vile vihisi vya halijoto au shinikizo, hutoa data nyingi muhimu. Kwa mfano, ikiwa jengo la ofisi lina vihisi vya IoT, tunaweza kudhibiti joto na mwanga kiotomatiki ili kupunguza gharama. 
+  - **Tafiti** tunazowaomba watumiaji wajaze baada ya kununua au kutembelea tovuti.
+  - **Uchanganuzi wa tabia** unaweza, kwa mfano, kutusaidia kuelewa mtumiaji anafikia wapi ndani ya tovuti, na sababu ya kawaida ya kuondoka kwenye tovuti hiyo.
+* **Isiyopangwa**
+  - **Maandishi** yanaweza kuwa chanzo kikubwa cha uelewa, kama vile **alama ya jumla ya hisia**, au kupata maneno muhimu na maana ya kisemantiki.
+  - **Picha** au **Video**. Video kutoka kwa kamera ya ufuatiliaji inaweza kutumika kukadiria trafiki barabarani na kuwajulisha watu kuhusu uwezekano wa msongamano.
+  - Seva ya wavuti **Kumbukumbu** zinaweza kutumika kuelewa ni kurasa zipi za tovuti yetu zinazotembelewa mara nyingi zaidi, na kwa muda gani.
+* Iliyopangwa kwa kiasi
+  - **Mtandao wa Kijamii** grafu zake zinaweza kuwa vyanzo vizuri vya data kuhusu haiba za watumiaji na uwezo wao wa kusambaza taarifa kwa ufanisi.
+  - Tunapokuwa na picha nyingi kutoka kwenye sherehe, tunaweza kujaribu kupata **Mienendo ya Kikundi** kama data kwa kuunda grafu ya watu wanaopigana picha.
 
-Kwa kujua vyanzo tofauti vya takwimu vinavyowezekana, unaweza kujaribu kufikiria kuhusu hali tofauti ambapo mbinu za sayansi ya takwimu zinaweza kutumika kujua hali vizuri zaidi, na kuboresha michakato ya biashara.
+Kwa kujua vyanzo mbalimbali vinavyowezekana vya data, unaweza kujaribu kufikiria hali mbalimbali ambapo mbinu za sayansi ya data zinaweza kutumika kuelewa hali vizuri zaidi na kuboresha michakato ya biashara. 
 
-## Unachoweza Kufanya na Takwimu
+## Unachoweza Kufanya kwa Data
 
-Katika Sayansi ya Takwimu, tunazingatia hatua zifuatazo za safari ya takwimu:
+Katika Sayansi ya Data, tunazingatia hatua zifuatazo za safari ya data:
 
 <dl>
-<dt>1) Upatikanaji wa Takwimu</dt>
+<dt>1) Ukusanyaji wa Data</dt>
 <dd>
-Hatua ya kwanza ni kukusanya takwimu. Ingawa katika hali nyingi inaweza kuwa mchakato rahisi, kama vile takwimu zinazoingia kwenye hifadhidata kutoka kwa programu ya mtandao, wakati mwingine tunahitaji kutumia mbinu maalum. Kwa mfano, takwimu kutoka sensa za IoT zinaweza kuwa nyingi, na ni mazoea mazuri kutumia vituo vya kuhifadhi kama IoT Hub kukusanya takwimu zote kabla ya uchakataji zaidi.
+Hatua ya kwanza ni kukusanya data. Ingawa katika hali nyingi mchakato huu unaweza kuwa rahisi, kama data inayoingia kwenye hifadhidata kutoka kwa programu ya wavuti, wakati mwingine tunahitaji kutumia mbinu maalumu. Kwa mfano, data kutoka kwa vihisi vya IoT inaweza kuwa nyingi kupita kiasi, na ni vyema kutumia vituo vya kuipokea na kuihifadhi kwa muda kama IoT Hub ili kukusanya data yote kabla ya kuichakata zaidi.
 </dd>
-<dt>2) Uhifadhi wa Takwimu</dt>
+<dt>2) Uhifadhi wa Data</dt>
 <dd>
-Kuhifadhi takwimu kunaweza kuwa changamoto, hasa ikiwa tunazungumzia takwimu kubwa. Wakati wa kuamua jinsi ya kuhifadhi takwimu, inafaa kutarajia jinsi unavyotaka kuuliza takwimu hizo baadaye. Kuna njia kadhaa za kuhifadhi takwimu:
+Kuhifadhi data kunaweza kuwa changamoto, hasa tunapozungumzia data kubwa. Unapoamua jinsi ya kuhifadhi data, ni vyema kutarajia jinsi utakavyotaka kuitafuta baadaye. Kuna njia kadhaa za kuhifadhi data:
 <ul>
-<li>Hifadhidata ya uhusiano huhifadhi mkusanyiko wa majedwali, na hutumia lugha maalum inayoitwa SQL kuyauliza. Kwa kawaida, majedwali hupangwa katika vikundi tofauti vinavyoitwa schemas. Katika hali nyingi tunahitaji kubadilisha takwimu kutoka muundo wa awali ili kuendana na schema.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Hifadhidata ya NoSQL</a>, kama vile <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, haifungi takwimu kwenye schemas, na inaruhusu kuhifadhi takwimu ngumu zaidi, kwa mfano, nyaraka za JSON za kihierarkia au grafu. Hata hivyo, hifadhidata za NoSQL hazina uwezo wa kuuliza takwimu kwa kina kama SQL, na haziwezi kuweka uadilifu wa marejeleo, yaani, sheria za jinsi takwimu zinavyopangwa kwenye majedwali na zinavyohusiana.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Uhifadhi wa Ziwa la Takwimu</a> hutumika kwa makusanyo makubwa ya takwimu katika muundo ghafi, usio na mpangilio. Maziwa ya takwimu mara nyingi hutumika na takwimu kubwa, ambapo takwimu zote haziwezi kutoshea kwenye mashine moja, na lazima zihifadhiwe na kuchakatwa na klasta ya seva. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> ni muundo wa takwimu ambao mara nyingi hutumika pamoja na takwimu kubwa.</li> 
+<li>Hifadhidata ya kimahusiano huhifadhi mkusanyiko wa majedwali na kutumia lugha maalumu iitwayo SQL kuyaulizia. Kwa kawaida, majedwali hupangwa katika vikundi mbalimbali vinavyoitwa skima. Katika hali nyingi tunahitaji kubadilisha data kutoka umbizo lake la asili ili ilingane na skima.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">Hifadhidata ya NoSQL</a> kama vile <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, hailazimishi matumizi ya skima kwenye data, na inaruhusu kuhifadhi data changamano zaidi, kwa mfano, nyaraka za JSON zenye ngazi au grafu. Hata hivyo, hifadhidata za NoSQL hazina uwezo mpana wa kuulizia data kama SQL, na haziwezi kuhakikisha uadilifu wa marejeleo, yaani sheria za jinsi data inavyopangwa katika majedwali na zinazosimamia uhusiano kati ya majedwali.</li>
+<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> ni hifadhi inayotumika kwa mikusanyiko mikubwa ya data katika hali ghafi isiyopangwa. Data lake mara nyingi hutumiwa na data kubwa, ambapo data yote haiwezi kutoshea kwenye mashine moja, na lazima ihifadhiwe na kuchakatwa na kundi la seva. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> ni umbizo la data linalotumiwa mara nyingi pamoja na data kubwa.</li> 
 </ul>
 </dd>
-<dt>3) Uchakataji wa Takwimu</dt>
+<dt>3) Uchakataji wa Data</dt>
 <dd>
-Hii ndiyo sehemu ya kusisimua zaidi ya safari ya takwimu, ambayo inahusisha kubadilisha takwimu kutoka muundo wake wa awali kuwa muundo unaoweza kutumika kwa uwasilishaji/mafunzo ya mfano. Tunaposhughulika na takwimu zisizo na mpangilio kama vile maandishi au picha, tunaweza kuhitaji kutumia mbinu za AI kutoa <b>sifa</b> kutoka kwa takwimu, hivyo kuibadilisha kuwa muundo uliopangwa.
+Hii ndiyo sehemu ya kusisimua zaidi ya safari ya data, inayohusisha kubadilisha data kutoka umbizo lake la asili hadi umbizo linaloweza kutumika kwa uwasilishaji wa kimuonekano/kufundisha modeli. Tunaposhughulikia data isiyopangwa kama maandishi au picha, huenda tukahitaji kutumia mbinu fulani za AI kupata <b>sifa</b> kutoka kwa data, na hivyo kuibadilisha kuwa umbizo lililopangwa.
 </dd>
-<dt>4) Uwasilishaji / Ufahamu wa Binadamu</dt>
+<dt>4) Uwasilishaji wa Kimuonekano / Uelewa wa Binadamu</dt>
 <dd>
-Mara nyingi, ili kuelewa takwimu, tunahitaji kuziwasilisha. Kwa kuwa na mbinu nyingi tofauti za uwasilishaji katika zana zetu, tunaweza kupata mtazamo sahihi wa kutoa ufahamu. Mara nyingi, mwanasayansi wa takwimu anahitaji "kucheza na takwimu", kuziwasilisha mara nyingi na kutafuta uhusiano fulani. Pia, tunaweza kutumia mbinu za takwimu kujaribu dhana au kuthibitisha uhusiano kati ya vipande tofauti vya takwimu.   
+Mara nyingi, ili kuelewa data, tunahitaji kuiwasilisha kimuonekano. Kwa kuwa na mbinu nyingi tofauti za uwasilishaji wa kimuonekano, tunaweza kupata mwonekano unaofaa ili kupata uelewa. Mara nyingi, mwanasayansi wa data anahitaji "kuchezea data", akiiwasilisha kimuonekano mara nyingi na kutafuta uhusiano fulani. Pia tunaweza kutumia mbinu za kitakwimu kupima dhana au kuthibitisha uwiano kati ya vipande tofauti vya data.   
 </dd>
-<dt>5) Mafunzo ya mfano wa utabiri</dt>
+<dt>5) Kufundisha modeli ya utabiri</dt>
 <dd>
-Kwa sababu lengo kuu la sayansi ya takwimu ni kuwa na uwezo wa kufanya maamuzi kulingana na takwimu, tunaweza kutaka kutumia mbinu za <a href="http://github.com/microsoft/ml-for-beginners">Ujifunzaji wa Mashine</a> kujenga mfano wa utabiri. Tunaweza kisha kutumia hii kufanya utabiri kwa kutumia seti mpya za takwimu zenye muundo sawa.
+Kwa kuwa lengo kuu la sayansi ya data ni kuweza kufanya maamuzi kwa kutegemea data, tunaweza kutaka kutumia mbinu za <a href="http://github.com/microsoft/ml-for-beginners">Mafunzo ya Mashine</a> kuunda modeli ya utabiri. Kisha tunaweza kuitumia kufanya utabiri kwa kutumia seti mpya za data zenye miundo inayofanana.
 </dd>
 </dl>
 
-Bila shaka, kulingana na takwimu halisi, baadhi ya hatua zinaweza kukosekana (mfano, wakati tayari tuna takwimu kwenye hifadhidata, au wakati hatuhitaji mafunzo ya mfano), au baadhi ya hatua zinaweza kurudiwa mara kadhaa (kama vile uchakataji wa takwimu).
+Bila shaka, kutegemea data halisi, baadhi ya hatua zinaweza kukosekana (k.m. tunapokuwa tayari na data kwenye hifadhidata, au tusipohitaji kufundisha modeli), au baadhi ya hatua zinaweza kurudiwa mara kadhaa (kama vile uchakataji wa data).
 
-## Kidigitali na Mabadiliko ya Kidigitali
+## Uwekaji katika Mfumo wa Kidijitali na Mageuzi ya Kidijitali
 
-Katika muongo uliopita, biashara nyingi zimeanza kuelewa umuhimu wa takwimu wakati wa kufanya maamuzi ya kibiashara. Ili kutumia kanuni za sayansi ya takwimu katika kuendesha biashara, mtu anahitaji kwanza kukusanya takwimu fulani, yaani kutafsiri michakato ya biashara kuwa muundo wa kidigitali. Hii inajulikana kama **kidigitali**. Kutumia mbinu za sayansi ya takwimu kwa takwimu hizi kuongoza maamuzi kunaweza kusababisha ongezeko kubwa la tija (au hata mabadiliko ya biashara), yanayoitwa **mabadiliko ya kidigitali**.
+Katika muongo uliopita, biashara nyingi zilianza kuelewa umuhimu wa data katika kufanya maamuzi ya biashara. Ili kutumia kanuni za sayansi ya data kuendesha biashara, kwanza mtu anahitaji kukusanya data, yaani kubadilisha michakato ya biashara iwe ya kidijitali. Hii inajulikana kama **uwekaji katika mfumo wa kidijitali**.  Kutumia mbinu za sayansi ya data kwenye data hii ili kuongoza maamuzi kunaweza kuongeza tija kwa kiasi kikubwa (au hata kubadilisha mwelekeo wa biashara), jambo linaloitwa **mageuzi ya kidijitali**.
 
-Hebu tuchukue mfano. Tuseme tuna kozi ya sayansi ya takwimu (kama hii) ambayo tunatoa mtandaoni kwa wanafunzi, na tunataka kutumia sayansi ya takwimu kuiboresha. Tunawezaje kufanya hivyo?
+Hebu tuchunguze mfano. Tuseme tuna kozi ya sayansi ya data (kama hii) ambayo tunawafundisha wanafunzi mtandaoni, na tunataka kutumia sayansi ya data kuiboresha. Tunawezaje kufanya hivyo?
 
-Tunaweza kuanza kwa kujiuliza "Ni nini kinaweza kubadilishwa kuwa kidigitali?" Njia rahisi itakuwa kupima muda unaochukua kila mwanafunzi kukamilisha kila moduli, na kupima maarifa yaliyopatikana kwa kutoa jaribio la chaguo nyingi mwishoni mwa kila moduli. Kwa kuhesabu wastani wa muda wa kukamilisha kwa wanafunzi wote, tunaweza kugundua ni moduli zipi zinazosababisha ugumu zaidi kwa wanafunzi, na kufanya kazi ya kuziboresha.
-> Unaweza kusema kwamba mbinu hii si bora, kwa sababu moduli zinaweza kuwa na urefu tofauti. Inawezekana ni haki zaidi kugawanya muda kwa urefu wa moduli (kwa idadi ya herufi), na kulinganisha thamani hizo badala yake.
+Tunaweza kuanza kwa kuuliza "Ni nini kinachoweza kuwekwa katika mfumo wa kidijitali?" Njia rahisi zaidi itakuwa kupima muda ambao kila mwanafunzi anachukua kukamilisha kila moduli, na kupima maarifa aliyopata kwa kutoa jaribio la kuchagua majibu mwishoni mwa kila moduli. Kwa kukokotoa wastani wa muda wa kukamilisha kwa wanafunzi wote, tunaweza kujua ni moduli zipi zinazowapa wanafunzi ugumu zaidi, na kufanya kazi ya kuzirahisisha.
 
-Tunapoanza kuchambua matokeo ya mitihani ya kuchagua jibu sahihi, tunaweza kujaribu kubaini ni dhana zipi ambazo wanafunzi wanapata ugumu wa kuzielewa, na kutumia taarifa hiyo kuboresha maudhui. Ili kufanya hivyo, tunahitaji kubuni mitihani kwa namna ambayo kila swali linahusiana na dhana fulani au kipande cha maarifa.
+> Unaweza kudai kwamba mbinu hii si bora, kwa sababu moduli zinaweza kuwa na urefu tofauti. Huenda ikawa sawa zaidi kugawanya muda kwa urefu wa moduli (kwa idadi ya herufi), na kulinganisha thamani hizo badala yake.
 
-Ikiwa tunataka kufanya uchambuzi wa kina zaidi, tunaweza kuchora muda unaotumika kwa kila moduli dhidi ya kundi la umri wa wanafunzi. Tunaweza kugundua kwamba kwa baadhi ya makundi ya umri inachukua muda mrefu kupita kiasi kukamilisha moduli, au kwamba wanafunzi wanajiondoa kabla ya kuikamilisha. Hii inaweza kutusaidia kutoa mapendekezo ya umri kwa moduli, na kupunguza kutoridhika kwa watu kutokana na matarajio yasiyo sahihi.
+Tunapoanza kuchanganua matokeo ya mitihani ya maswali ya kuchagua, tunaweza kujaribu kubaini ni dhana zipi ambazo wanafunzi wanapata ugumu kuzielewa, na kutumia taarifa hiyo kuboresha maudhui. Ili kufanya hivyo, tunahitaji kubuni mitihani kwa namna ambayo kila swali linahusiana na dhana au kipande fulani cha maarifa.
+
+Tukitaka kufanya mambo yawe changamano zaidi, tunaweza kuchora grafu ya muda uliotumika kwa kila moduli dhidi ya kundi la umri la wanafunzi. Tunaweza kugundua kwamba kwa baadhi ya makundi ya umri inachukua muda mrefu kupita kiasi kukamilisha moduli, au kwamba wanafunzi huacha kabla ya kuikamilisha. Hili linaweza kutusaidia kutoa mapendekezo ya umri kwa moduli, na kupunguza kutoridhika kwa watu kunakotokana na matarajio yasiyo sahihi.
 
 ## 🚀 Changamoto
 
-Katika changamoto hii, tutajaribu kutafuta dhana zinazohusiana na uwanja wa Sayansi ya Takwimu kwa kuangalia maandishi. Tutachukua makala ya Wikipedia kuhusu Sayansi ya Takwimu, kupakua na kuchakata maandishi, kisha kujenga wingu la maneno kama hili:
+Katika changamoto hii, tutajaribu kupata dhana zinazohusiana na uga wa Sayansi ya Data kwa kuchunguza maandishi. Tutachukua makala ya Wikipedia kuhusu Sayansi ya Data, kupakua na kuchakata maandishi, kisha tutaunda wingu la maneno kama hili:
 
-![Wingu la Maneno kwa Sayansi ya Takwimu](../../../../translated_images/sw/ds_wordcloud.664a7c07dca57de0.webp)
+![Wingu la Maneno la Sayansi ya Data](../../../../translated_images/sw/ds_wordcloud.664a7c07dca57de0.webp)
 
-Tembelea [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore') kusoma kupitia msimbo. Unaweza pia kuendesha msimbo huo, na kuona jinsi unavyofanya mabadiliko yote ya data kwa wakati halisi.
+Tembelea [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore') ili kusoma msimbo. Unaweza pia kuendesha msimbo huo na kuona jinsi unavyotekeleza mabadiliko yote ya data kwa wakati halisi. 
 
-> Ikiwa hujui jinsi ya kuendesha msimbo katika Jupyter Notebook, angalia [makala hii](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+> Ikiwa hujui jinsi ya kuendesha msimbo katika Jupyter Notebook, soma [makala hii](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+
+
 
 ## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/1)
 
-## Majukumu
+## Kazi za kufanya
 
-* **Kazi ya 1**: Badilisha msimbo hapo juu ili kutafuta dhana zinazohusiana na nyanja za **Big Data** na **Machine Learning**
-* **Kazi ya 2**: [Fikiria Kuhusu Matukio ya Sayansi ya Takwimu](assignment.md)
+* **Kazi ya 1**: Rekebisha msimbo ulio hapo juu ili kupata dhana zinazohusiana na nyanja za **Data Kubwa** na **Ujifunzaji wa Mashine**
+* **Kazi ya 2**: [Fikiria kuhusu Matukio ya Sayansi ya Data](assignment.md)
 
 ## Shukrani
 
@@ -163,5 +166,7 @@ Somo hili limeandikwa kwa ♥️ na [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,167 +1,172 @@
 # Mendefinisikan Sains Data
 
-| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/01-Definitions.1b14ddc9525dc0d9.webp) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
-|              Mendefinisikan Sains Data - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_         |
+|              Mendefinisikan Sains Data - _Nota lakaran oleh [@nitya](https://twitter.com/nitya)_               |
 
 ---
 
-[![Video Mendefinisikan Sains Data](../../../../translated_images/ms/video-def-ds.6623ee2392ef1abf.webp)](https://youtu.be/beZ7Mb_oz9I)
+[![Video tentang Mendefinisikan Sains Data](../../../../translated_images/ms/video-def-ds.6623ee2392ef1abf.webp)](https://youtu.be/beZ7Mb_oz9I)
 
-## [Kuiz pra-kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/0)
+## [Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
-## Apa itu Data?
-Dalam kehidupan seharian kita, kita sentiasa dikelilingi oleh data. Teks yang sedang anda baca sekarang adalah data. Senarai nombor telefon rakan-rakan anda dalam telefon pintar adalah data, begitu juga dengan waktu semasa yang dipaparkan pada jam tangan anda. Sebagai manusia, kita secara semula jadi beroperasi dengan data seperti mengira wang yang kita ada atau menulis surat kepada rakan-rakan.
+## Apakah itu Data?
+Dalam kehidupan seharian, kita sentiasa dikelilingi data. Teks yang sedang anda baca ini ialah data. Senarai nombor telefon rakan anda dalam telefon pintar juga data, begitu juga waktu semasa yang dipaparkan pada jam tangan anda. Sebagai manusia, kita secara semula jadi menggunakan data dengan mengira wang yang kita ada atau menulis surat kepada rakan.
 
-Namun, data menjadi lebih penting dengan penciptaan komputer. Peranan utama komputer adalah untuk melakukan pengiraan, tetapi mereka memerlukan data untuk beroperasi. Oleh itu, kita perlu memahami bagaimana komputer menyimpan dan memproses data.
+Namun begitu, data menjadi jauh lebih penting dengan terciptanya komputer. Peranan utama komputer adalah untuk melakukan pengiraan, tetapi komputer memerlukan data untuk beroperasi. Oleh itu, kita perlu memahami cara komputer menyimpan dan memproses data.
 
-Dengan kemunculan Internet, peranan komputer sebagai alat pengendalian data semakin meningkat. Jika anda fikirkan, kita kini menggunakan komputer lebih banyak untuk pemprosesan dan komunikasi data, daripada pengiraan sebenar. Apabila kita menulis e-mel kepada rakan atau mencari maklumat di Internet - kita sebenarnya sedang mencipta, menyimpan, menghantar, dan memanipulasi data.
-> Bolehkah anda ingat kali terakhir anda menggunakan komputer untuk benar-benar melakukan pengiraan sesuatu?
+Dengan kemunculan Internet, peranan komputer sebagai peranti pengendalian data semakin meningkat. Jika difikirkan, kini kita semakin banyak menggunakan komputer untuk memproses data dan berkomunikasi, berbanding melakukan pengiraan sebenar. Apabila kita menulis e-mel kepada rakan atau mencari maklumat di Internet, pada asasnya kita sedang mencipta, menyimpan, menghantar dan memanipulasi data.
+> Bolehkah anda ingat kali terakhir anda menggunakan komputer untuk melakukan pengiraan sebenar? 
 
-## Apa itu Sains Data?
+## Apakah itu Sains Data?
 
-Dalam [Wikipedia](https://en.wikipedia.org/wiki/Data_science), **Sains Data** didefinisikan sebagai *bidang saintifik yang menggunakan kaedah saintifik untuk mengekstrak pengetahuan dan wawasan daripada data berstruktur dan tidak berstruktur, serta menerapkan pengetahuan dan wawasan yang boleh diambil tindakan daripada data merentasi pelbagai domain aplikasi*.
+Dalam [Wikipedia](https://en.wikipedia.org/wiki/Data_science), **Sains Data** ditakrifkan sebagai *bidang saintifik yang menggunakan kaedah saintifik untuk memperoleh pengetahuan dan wawasan daripada data berstruktur dan tidak berstruktur, serta menerapkan pengetahuan dan wawasan yang boleh diambil tindakan daripada data merentasi pelbagai bidang aplikasi*. 
 
-Definisi ini menonjolkan aspek penting berikut dalam sains data:
+Takrifan ini mengetengahkan aspek penting sains data yang berikut:
 
-* Matlamat utama sains data adalah untuk **mengekstrak pengetahuan** daripada data, dengan kata lain - untuk **memahami** data, mencari hubungan tersembunyi dan membina **model**.
-* Sains data menggunakan **kaedah saintifik**, seperti kebarangkalian dan statistik. Malah, apabila istilah *sains data* pertama kali diperkenalkan, sesetengah orang berpendapat bahawa sains data hanyalah nama baru yang lebih menarik untuk statistik. Kini telah terbukti bahawa bidang ini jauh lebih luas.
-* Pengetahuan yang diperoleh harus diterapkan untuk menghasilkan **wawasan yang boleh diambil tindakan**, iaitu wawasan praktikal yang boleh digunakan dalam situasi perniagaan sebenar.
-* Kita harus dapat beroperasi pada data **berstruktur** dan **tidak berstruktur**. Kita akan kembali membincangkan jenis data yang berbeza kemudian dalam kursus ini.
-* **Domain aplikasi** adalah konsep penting, dan saintis data sering memerlukan sekurang-kurangnya tahap kepakaran tertentu dalam domain masalah, contohnya: kewangan, perubatan, pemasaran, dan lain-lain.
+* Matlamat utama sains data adalah untuk **memperoleh pengetahuan** daripada data, dalam erti kata lain, untuk **memahami** data, mencari hubungan tersembunyi dan membina **model**.
+* Sains data menggunakan **kaedah saintifik**, seperti kebarangkalian dan statistik. Malah, apabila istilah *sains data* mula diperkenalkan, sesetengah orang berhujah bahawa sains data hanyalah nama baharu yang menarik untuk statistik. Kini, semakin jelas bahawa bidang ini jauh lebih luas.    
+* Pengetahuan yang diperoleh hendaklah digunakan untuk menghasilkan **wawasan yang boleh diambil tindakan**, iaitu wawasan praktikal yang boleh anda gunakan dalam situasi perniagaan sebenar.
+* Kita seharusnya dapat mengendalikan kedua-dua jenis data **berstruktur** dan **tidak berstruktur** . Kita akan membincangkan pelbagai jenis data dengan lebih lanjut kemudian dalam kursus ini.
+* **Bidang aplikasi** ialah konsep penting, dan saintis data sering memerlukan sekurang-kurangnya sedikit kepakaran dalam bidang masalah yang dikaji, contohnya kewangan, perubatan, pemasaran dan sebagainya.
 
-> Satu lagi aspek penting dalam Sains Data adalah ia mengkaji bagaimana data boleh dikumpulkan, disimpan dan dioperasikan menggunakan komputer. Walaupun statistik memberikan asas matematik, sains data menerapkan konsep matematik untuk benar-benar mendapatkan wawasan daripada data.
+> Satu lagi aspek penting Sains Data ialah kajiannya tentang cara data boleh dikumpulkan, disimpan dan dikendalikan menggunakan komputer. Statistik memberikan asas matematik kepada kita, manakala sains data menggunakan konsep matematik untuk benar-benar mendapatkan wawasan daripada data.
 
-Salah satu cara (dikaitkan dengan [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) untuk melihat sains data adalah menganggapnya sebagai paradigma sains yang berasingan:
-* **Empirikal**, di mana kita bergantung terutamanya pada pemerhatian dan hasil eksperimen
-* **Teoretikal**, di mana konsep baru muncul daripada pengetahuan saintifik sedia ada
-* **Komputasi**, di mana kita menemui prinsip baru berdasarkan beberapa eksperimen komputasi
-* **Berpandukan Data**, berdasarkan penemuan hubungan dan corak dalam data  
+Salah satu cara (yang dikaitkan dengan [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) untuk melihat sains data adalah dengan menganggapnya sebagai paradigma sains yang tersendiri:
+* **Empirik**, yang banyak bergantung pada pemerhatian dan hasil eksperimen
+* **Teoretikal**, yang melahirkan konsep baharu daripada pengetahuan saintifik sedia ada
+* **Pengkomputeran**, yang menemukan prinsip baharu berdasarkan eksperimen pengkomputeran
+* **Dipacu Data**, berdasarkan penemuan hubungan dan corak dalam data  
 
 ## Bidang Berkaitan Lain
 
-Oleh kerana data adalah meluas, sains data itu sendiri juga merupakan bidang yang luas, menyentuh banyak disiplin lain.
+Oleh sebab data terdapat di mana-mana, sains data sendiri juga merupakan bidang yang luas dan merangkumi banyak disiplin lain.
 
 <dl>
 <dt>Pangkalan Data</dt>
 <dd>
-Pertimbangan kritikal adalah <b>bagaimana untuk menyimpan</b> data, iaitu bagaimana untuk menyusunnya dengan cara yang membolehkan pemprosesan lebih cepat. Terdapat pelbagai jenis pangkalan data yang menyimpan data berstruktur dan tidak berstruktur, yang <a href="../../2-Working-With-Data/README.md">akan kita pertimbangkan dalam kursus kita</a>.
+Perkara penting yang perlu dipertimbangkan ialah <b>cara menyimpan</b> data, iaitu cara menyusunnya supaya pemprosesan dapat dilakukan dengan lebih pantas. Terdapat pelbagai jenis pangkalan data untuk menyimpan data berstruktur dan tidak berstruktur, yang <a href="../../2-Working-With-Data/README.md">akan kita pelajari dalam kursus ini</a>.
 </dd>
-<dt>Data Besar</dt>
+<dt>Data Raya</dt>
 <dd>
-Sering kali kita perlu menyimpan dan memproses sejumlah besar data dengan struktur yang agak mudah. Terdapat pendekatan dan alat khas untuk menyimpan data tersebut secara teragih pada kluster komputer, dan memprosesnya dengan cekap.
+Kita sering perlu menyimpan dan memproses data dalam jumlah yang sangat besar dengan struktur yang agak ringkas. Terdapat pendekatan dan alatan khas untuk menyimpan data tersebut secara teragih dalam kelompok komputer serta memprosesnya dengan cekap.
 </dd>
 <dt>Pembelajaran Mesin</dt>
 <dd>
-Salah satu cara untuk memahami data adalah dengan <b>membina model</b> yang dapat meramalkan hasil yang diinginkan. Membangunkan model daripada data dipanggil <b>pembelajaran mesin</b>. Anda mungkin ingin melihat <a href="https://aka.ms/ml-beginners">Kurikulum Pembelajaran Mesin untuk Pemula</a> kami untuk mengetahui lebih lanjut mengenainya.
+Salah satu cara untuk memahami data adalah dengan <b>membina model</b> yang boleh meramalkan hasil yang dikehendaki. Pembangunan model daripada data dipanggil <b>pembelajaran mesin</b>. Anda boleh melihat <a href="https://aka.ms/ml-beginners">Kurikulum Pembelajaran Mesin untuk Pemula</a> kami untuk mengetahui lebih lanjut mengenainya.
 </dd>
 <dt>Kecerdasan Buatan</dt>
 <dd>
-Satu bidang pembelajaran mesin yang dikenali sebagai kecerdasan buatan (AI) juga bergantung pada data, dan ia melibatkan pembinaan model berkompleksiti tinggi yang meniru proses pemikiran manusia. Kaedah AI sering membolehkan kita mengubah data tidak berstruktur (contohnya bahasa semula jadi) menjadi wawasan berstruktur.
+Kecerdasan buatan (AI) juga bergantung pada data dan melibatkan pembinaan model yang sangat kompleks untuk meniru proses pemikiran manusia. Pembelajaran mesin ialah salah satu bidang AI. Kaedah AI sering membolehkan kita menukar data tidak berstruktur (seperti bahasa semula jadi) kepada wawasan berstruktur.
 </dd>
 <dt>Visualisasi</dt>
 <dd>
-Jumlah data yang besar tidak dapat difahami oleh manusia, tetapi apabila kita mencipta visualisasi yang berguna menggunakan data tersebut, kita dapat memahami data dengan lebih baik, dan membuat beberapa kesimpulan. Oleh itu, adalah penting untuk mengetahui banyak cara untuk memvisualisasikan maklumat - sesuatu yang akan kita bahas dalam <a href="../../3-Data-Visualization/README.md">Bahagian 3</a> kursus kita. Bidang berkaitan juga termasuk <b>Infografik</b>, dan <b>Interaksi Manusia-Komputer</b> secara umum.
+Jumlah data yang sangat besar sukar difahami oleh manusia, tetapi apabila kita menghasilkan visualisasi yang berguna menggunakan data tersebut, kita dapat memahaminya dengan lebih baik dan membuat beberapa kesimpulan. Oleh itu, penting untuk mengetahui pelbagai cara memvisualisasikan maklumat—sesuatu yang akan kita pelajari dalam <a href="../../3-Data-Visualization/README.md">Bahagian 3</a> kursus ini. Bidang berkaitan juga merangkumi <b>Infografik</b>dan <b>Interaksi Manusia-Komputer</b> secara umum. 
 </dd>
 </dl>
 
 ## Jenis Data
 
-Seperti yang telah disebutkan, data ada di mana-mana. Kita hanya perlu menangkapnya dengan cara yang betul! Adalah berguna untuk membezakan antara **data berstruktur** dan **tidak berstruktur**. Yang pertama biasanya diwakili dalam bentuk yang terstruktur dengan baik, sering kali sebagai jadual atau beberapa jadual, manakala yang kedua hanyalah koleksi fail. Kadang-kadang kita juga boleh bercakap tentang **data separa berstruktur**, yang mempunyai beberapa jenis struktur yang mungkin sangat berbeza.
+Seperti yang telah disebutkan, data terdapat di mana-mana. Kita hanya perlu mendapatkannya dengan cara yang betul!  Perbezaan antara data **berstruktur** dan **tidak berstruktur** wajar dibuat. Data yang pertama lazimnya diwakili dalam bentuk yang tersusun rapi, selalunya sebagai satu atau beberapa jadual, manakala data yang kedua hanyalah himpunan fail. Kadangkala kita juga boleh menyebut data **separa berstruktur** yang mempunyai suatu bentuk struktur, tetapi strukturnya mungkin sangat berbeza-beza.
 
-| Berstruktur                                                                  | Separa berstruktur                                                                             | Tidak berstruktur                       |
+| Berstruktur                                                                   | Separa berstruktur                                                                                | Tidak berstruktur                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Senarai orang dengan nombor telefon mereka                                  | Halaman Wikipedia dengan pautan                                                               | Teks Ensiklopedia Britannica           |
-| Suhu di semua bilik bangunan setiap minit selama 20 tahun terakhir           | Koleksi kertas saintifik dalam format JSON dengan penulis, tarikh penerbitan, dan abstrak     | Perkongsian fail dengan dokumen korporat |
-| Data umur dan jantina semua orang yang memasuki bangunan                     | Halaman Internet                                                                               | Rakaman video mentah dari kamera pengawasan |
+| Senarai nama orang dan nombor telefon mereka                                      | Halaman Wikipedia dengan pautan                                                                     | Teks Encyclopedia Britannica        |
+| Suhu di semua bilik dalam sebuah bangunan setiap minit selama 20 tahun yang lalu | Kumpulan kertas saintifik dalam format JSON yang mengandungi pengarang, tarikh penerbitan dan abstrak | Perkongsian fail dengan dokumen korporat     |
+| Data umur dan jantina semua orang yang memasuki bangunan                  | Halaman Internet                                                                                 | Suapan video mentah daripada kamera pengawasan |
 
-## Di Mana Mendapatkan Data
+## Tempat Mendapatkan Data
 
-Terdapat banyak sumber data yang mungkin, dan mustahil untuk menyenaraikan semuanya! Walau bagaimanapun, mari kita sebutkan beberapa tempat biasa di mana anda boleh mendapatkan data:
+Terdapat banyak sumber data yang mungkin, dan mustahil untuk menyenaraikan semuanya! Namun begitu, mari kita lihat beberapa tempat lazim untuk mendapatkan data:
 
 * **Berstruktur**
-  - **Internet of Things** (IoT), termasuk data daripada pelbagai sensor, seperti sensor suhu atau tekanan, menyediakan banyak data berguna. Sebagai contoh, jika bangunan pejabat dilengkapi dengan sensor IoT, kita boleh mengawal pemanasan dan pencahayaan secara automatik untuk meminimumkan kos.
-  - **Tinjauan** yang kita minta pengguna untuk melengkapkan selepas pembelian, atau selepas melawat laman web.
-  - **Analisis tingkah laku** boleh, sebagai contoh, membantu kita memahami sejauh mana pengguna mendalami laman web, dan apa sebab utama mereka meninggalkan laman web tersebut.
+  - **Internet Pelbagai Benda** (IoT), termasuk data daripada pelbagai penderia seperti penderia suhu atau tekanan, menyediakan banyak data yang berguna. Contohnya, jika sebuah bangunan pejabat dilengkapi penderia IoT, kita boleh mengawal pemanasan dan pencahayaan secara automatik untuk meminimumkan kos. 
+  - **Tinjauan** yang kita minta pengguna lengkapkan selepas pembelian atau selepas melawati laman web.
+  - **Analisis tingkah laku** boleh membantu kita memahami sejauh mana pengguna meneroka laman web dan sebab lazim mereka meninggalkan laman tersebut.
 * **Tidak berstruktur**
-  - **Teks** boleh menjadi sumber wawasan yang kaya, seperti skor **sentimen keseluruhan**, atau mengekstrak kata kunci dan makna semantik.
-  - **Imej** atau **Video**. Video dari kamera pengawasan boleh digunakan untuk menganggarkan lalu lintas di jalan raya, dan memberitahu orang ramai tentang kemungkinan kesesakan lalu lintas.
-  - **Log** pelayan web boleh digunakan untuk memahami halaman mana di laman web kita yang paling kerap dikunjungi, dan untuk berapa lama.
-* **Separa berstruktur**
-  - Graf **Rangkaian Sosial** boleh menjadi sumber data yang hebat tentang personaliti pengguna dan keberkesanan potensi dalam menyebarkan maklumat.
-  - Apabila kita mempunyai sekumpulan gambar dari sebuah parti, kita boleh cuba mengekstrak data **Dinamika Kumpulan** dengan membina graf orang yang mengambil gambar bersama-sama.
+  - **Teks** boleh menjadi sumber wawasan yang kaya, seperti skor **sentimen keseluruhan**, atau pengekstrakan kata kunci dan makna semantik.
+  - **Imej** atau **Video**. Video daripada kamera pengawasan boleh digunakan untuk menganggarkan kesesakan lalu lintas di jalan raya dan memaklumkan orang ramai tentang kemungkinan kesesakan.
+  - Log **pelayan web** boleh digunakan untuk mengetahui halaman laman web kita yang paling kerap dilawati dan tempoh lawatan.
+* Separa berstruktur
+  - **Graf rangkaian sosial** boleh menjadi sumber data yang hebat tentang personaliti pengguna dan potensi keberkesanan penyebaran maklumat.
+  - Apabila kita mempunyai sekumpulan gambar daripada sebuah majlis, kita boleh cuba mengekstrak data **Dinamik Kumpulan** dengan membina graf orang yang saling mengambil gambar.
 
-Dengan mengetahui pelbagai sumber data yang mungkin, anda boleh cuba memikirkan pelbagai senario di mana teknik sains data boleh digunakan untuk memahami situasi dengan lebih baik, dan untuk meningkatkan proses perniagaan.
+Dengan mengetahui pelbagai sumber data yang mungkin, anda boleh memikirkan pelbagai senario yang membolehkan teknik sains data digunakan untuk memahami keadaan dengan lebih baik dan menambah baik proses perniagaan. 
 
-## Apa yang Boleh Anda Lakukan dengan Data
+## Perkara yang Boleh Dilakukan dengan Data
 
-Dalam Sains Data, kita memberi tumpuan kepada langkah-langkah berikut dalam perjalanan data:
+Dalam Sains Data, kita menumpukan perhatian pada langkah-langkah berikut dalam perjalanan data:
 
 <dl>
-<dt>1) Pengambilan Data</dt>
+<dt>1) Pemerolehan Data</dt>
 <dd>
-Langkah pertama adalah mengumpulkan data. Walaupun dalam banyak kes ia boleh menjadi proses yang mudah, seperti data yang masuk ke pangkalan data dari aplikasi web, kadang-kadang kita perlu menggunakan teknik khas. Sebagai contoh, data dari sensor IoT boleh menjadi sangat banyak, dan adalah amalan yang baik untuk menggunakan titik akhir penampan seperti IoT Hub untuk mengumpulkan semua data sebelum pemprosesan lanjut.
+Langkah pertama ialah mengumpulkan data. Dalam banyak kes, proses ini mungkin mudah, seperti data yang dihantar daripada aplikasi web ke pangkalan data. Namun, kadangkala kita perlu menggunakan teknik khusus. Contohnya, jumlah data daripada penderia IoT mungkin sangat besar, maka amalan yang baik adalah menggunakan titik akhir penimbal seperti IoT Hub untuk mengumpulkan semua data sebelum diproses selanjutnya.
 </dd>
 <dt>2) Penyimpanan Data</dt>
 <dd>
-Menyimpan data boleh menjadi cabaran, terutamanya jika kita bercakap tentang data besar. Apabila memutuskan bagaimana untuk menyimpan data, adalah masuk akal untuk menjangkakan cara anda ingin membuat pertanyaan terhadap data pada masa hadapan. Terdapat beberapa cara data boleh disimpan:
+Menyimpan data boleh menjadi mencabar, khususnya apabila melibatkan data raya. Apabila menentukan cara menyimpan data, kita wajar menjangkakan cara data itu akan ditanya pada masa hadapan. Data boleh disimpan dengan beberapa cara:
 <ul>
-<li>Pangkalan data relasional menyimpan koleksi jadual, dan menggunakan bahasa khas yang dipanggil SQL untuk membuat pertanyaan terhadapnya. Biasanya, jadual disusun ke dalam kumpulan yang berbeza yang dipanggil skema. Dalam banyak kes kita perlu menukar data dari bentuk asal untuk sesuai dengan skema.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Pangkalan data NoSQL</a>, seperti <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, tidak memaksa skema pada data, dan membolehkan penyimpanan data yang lebih kompleks, contohnya, dokumen JSON hierarki atau graf. Walau bagaimanapun, pangkalan data NoSQL tidak mempunyai keupayaan pertanyaan yang kaya seperti SQL, dan tidak dapat menegakkan integriti referensi, iaitu peraturan tentang bagaimana data disusun dalam jadual dan mengatur hubungan antara jadual.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Penyimpanan Data Lake</a> digunakan untuk koleksi data yang besar dalam bentuk mentah, tidak berstruktur. Data lake sering digunakan dengan data besar, di mana semua data tidak dapat dimuatkan pada satu mesin, dan perlu disimpan dan diproses oleh kluster pelayan. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> adalah format data yang sering digunakan bersama dengan data besar.</li> 
+<li>Pangkalan data hubungan menyimpan himpunan jadual dan menggunakan bahasa khas yang dipanggil SQL untuk membuat pertanyaan terhadapnya. Lazimnya, jadual disusun dalam kumpulan berbeza yang dipanggil skema. Dalam banyak kes, kita perlu menukar data daripada bentuk asalnya supaya sepadan dengan skema.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">Pangkalan data NoSQL</a> seperti <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, tidak mengenakan skema pada data dan membolehkan penyimpanan data yang lebih kompleks, contohnya dokumen JSON hierarki atau graf. Walau bagaimanapun, pangkalan data NoSQL tidak mempunyai keupayaan membuat pertanyaan yang menyeluruh seperti SQL dan tidak dapat menguatkuasakan integriti rujukan, iaitu peraturan tentang cara data disusun dalam jadual serta cara hubungan antara jadual ditadbir.</li>
+<li><a href="https://en.wikipedia.org/wiki/Data_lake">Storan Data Lake</a> digunakan untuk himpunan data besar dalam bentuk mentah dan tidak berstruktur. Data lake sering digunakan bersama data raya, apabila semua data tidak dapat dimuatkan dalam satu mesin dan perlu disimpan serta diproses oleh kelompok pelayan. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> ialah format data yang sering digunakan bersama data raya.</li> 
 </ul>
 </dd>
 <dt>3) Pemprosesan Data</dt>
 <dd>
-Ini adalah bahagian yang paling menarik dalam perjalanan data, yang melibatkan penukaran data dari bentuk asalnya ke bentuk yang boleh digunakan untuk visualisasi/pembelajaran model. Apabila berurusan dengan data tidak berstruktur seperti teks atau imej, kita mungkin perlu menggunakan beberapa teknik AI untuk mengekstrak <b>ciri-ciri</b> dari data, dengan itu menukarkannya kepada bentuk berstruktur.
+Inilah bahagian perjalanan data yang paling menarik, yang melibatkan penukaran data daripada bentuk asal kepada bentuk yang boleh digunakan untuk visualisasi/atau latihan model. Apabila mengendalikan data tidak berstruktur seperti teks atau imej, kita mungkin perlu menggunakan teknik AI untuk mengekstrak <b>ciri</b> daripada data, lalu menukarkannya kepada bentuk berstruktur.
 </dd>
 <dt>4) Visualisasi / Wawasan Manusia</dt>
 <dd>
-Sering kali, untuk memahami data, kita perlu memvisualisasikannya. Dengan mempunyai banyak teknik visualisasi yang berbeza dalam alat kita, kita dapat mencari pandangan yang tepat untuk mendapatkan wawasan. Selalunya, seorang saintis data perlu "bermain dengan data", memvisualisasikannya berkali-kali dan mencari beberapa hubungan. Selain itu, kita mungkin menggunakan teknik statistik untuk menguji hipotesis atau membuktikan korelasi antara bahagian data yang berbeza.
+Selalunya, untuk memahami data, kita perlu memvisualisasikannya. Dengan pelbagai teknik visualisasi yang tersedia, kita boleh mencari paparan yang sesuai untuk memperoleh wawasan. Saintis data sering perlu “bereksperimen dengan data”, memvisualisasikannya berulang kali dan mencari hubungan tertentu. Kita juga boleh menggunakan teknik statistik untuk menguji hipotesis atau membuktikan korelasi antara bahagian data yang berbeza.   
 </dd>
 <dt>5) Melatih model ramalan</dt>
 <dd>
-Kerana matlamat utama sains data adalah untuk dapat membuat keputusan berdasarkan data, kita mungkin ingin menggunakan teknik <a href="http://github.com/microsoft/ml-for-beginners">Pembelajaran Mesin</a> untuk membina model ramalan. Kita kemudian boleh menggunakan ini untuk membuat ramalan menggunakan set data baru dengan struktur yang serupa.
+Oleh sebab matlamat utama sains data adalah untuk membolehkan kita membuat keputusan berdasarkan data, kita mungkin mahu menggunakan teknik <a href="http://github.com/microsoft/ml-for-beginners">Pembelajaran Mesin</a> untuk membina model ramalan. Kemudian, kita boleh menggunakannya untuk membuat ramalan menggunakan set data baharu yang mempunyai struktur serupa.
 </dd>
 </dl>
 
-Sudah tentu, bergantung pada data sebenar, beberapa langkah mungkin tidak diperlukan (contohnya, apabila kita sudah mempunyai data dalam pangkalan data, atau apabila kita tidak memerlukan latihan model), atau beberapa langkah mungkin diulang beberapa kali (seperti pemprosesan data).
+Sudah tentu, bergantung pada data sebenar, sesetengah langkah mungkin tidak diperlukan (contohnya, jika data sudah berada dalam pangkalan data atau jika latihan model tidak diperlukan), manakala sesetengah langkah mungkin perlu diulang beberapa kali (seperti pemprosesan data).
 
-## Digitalisasi dan Transformasi Digital
+## Pendigitalan dan Transformasi Digital
 
-Dalam dekad terakhir, banyak perniagaan mula memahami kepentingan data dalam membuat keputusan perniagaan. Untuk menerapkan prinsip sains data dalam menjalankan perniagaan, seseorang perlu mengumpulkan beberapa data terlebih dahulu, iaitu menterjemahkan proses perniagaan ke dalam bentuk digital. Ini dikenali sebagai **digitalisasi**. Menerapkan teknik sains data pada data ini untuk membimbing keputusan boleh membawa kepada peningkatan produktiviti yang signifikan (atau bahkan perubahan arah perniagaan), yang disebut **transformasi digital**.
+Dalam dekad yang lalu, banyak perniagaan mula memahami kepentingan data dalam membuat keputusan perniagaan. Untuk menerapkan prinsip sains data dalam pengurusan perniagaan, kita perlu mengumpulkan data terlebih dahulu, iaitu menterjemahkan proses perniagaan ke dalam bentuk digital. Hal ini dikenali sebagai **pendigitalan**.  Penggunaan teknik sains data terhadap data ini untuk memandu keputusan boleh meningkatkan produktiviti dengan ketara (atau bahkan mengubah hala tuju perniagaan), yang dipanggil **transformasi digital**.
 
-Mari kita pertimbangkan satu contoh. Katakan kita mempunyai kursus sains data (seperti yang ini) yang kita sampaikan secara dalam talian kepada pelajar, dan kita ingin menggunakan sains data untuk meningkatkannya. Bagaimana kita boleh melakukannya?
+Mari kita lihat satu contoh. Katakan kita mempunyai kursus sains data (seperti kursus ini) yang kita sampaikan kepada pelajar dalam talian, dan kita mahu menggunakan sains data untuk menambah baiknya. Bagaimanakah caranya?
 
-Kita boleh mula dengan bertanya "Apa yang boleh didigitalkan?" Cara yang paling mudah adalah dengan mengukur masa yang diambil oleh setiap pelajar untuk menyelesaikan setiap modul, dan mengukur pengetahuan yang diperoleh dengan memberikan ujian pilihan berganda pada akhir setiap modul. Dengan mengambil purata masa penyelesaian di kalangan semua pelajar, kita dapat mengetahui modul mana yang menyebabkan kesukaran paling banyak kepada pelajar, dan bekerja untuk menyederhanakannya.
-> Anda mungkin berpendapat bahawa pendekatan ini tidak ideal, kerana modul boleh mempunyai panjang yang berbeza. Mungkin lebih adil untuk membahagikan masa dengan panjang modul (dalam bilangan aksara), dan membandingkan nilai-nilai tersebut.
+Kita boleh bermula dengan bertanya, “Apakah yang boleh didigitalkan?” Cara paling mudah ialah mengukur masa yang diambil oleh setiap pelajar untuk menyiapkan setiap modul, serta mengukur pengetahuan yang diperoleh dengan memberikan ujian aneka pilihan pada penghujung setiap modul. Dengan mempuratakan masa yang diambil oleh semua pelajar untuk menyiapkan modul, kita boleh mengetahui modul yang paling menyukarkan pelajar dan berusaha memudahkannya.
 
-Apabila kita mula menganalisis keputusan ujian pilihan berganda, kita boleh cuba menentukan konsep mana yang sukar difahami oleh pelajar, dan menggunakan maklumat tersebut untuk memperbaiki kandungan. Untuk melakukannya, kita perlu merancang ujian dengan cara setiap soalan memetakan kepada konsep tertentu atau bahagian pengetahuan.
+> Anda mungkin berhujah bahawa pendekatan ini tidak ideal kerana panjang setiap modul berbeza-beza. Mungkin lebih adil jika masa itu dibahagikan dengan panjang modul (dalam bilangan aksara), kemudian nilai tersebut dibandingkan.
 
-Jika kita ingin menjadi lebih rumit, kita boleh memplot masa yang diambil untuk setiap modul terhadap kategori umur pelajar. Kita mungkin mendapati bahawa untuk beberapa kategori umur, masa yang diambil untuk menyelesaikan modul adalah terlalu lama, atau pelajar berhenti sebelum menyelesaikannya. Ini boleh membantu kita memberikan cadangan umur untuk modul tersebut, dan meminimumkan ketidakpuasan orang akibat jangkaan yang salah.
+Apabila kita mula menganalisis keputusan ujian aneka pilihan, kita boleh cuba menentukan konsep yang sukar difahami oleh pelajar, dan menggunakan maklumat itu untuk menambah baik kandungan.  Untuk berbuat demikian, kita perlu mereka bentuk ujian sedemikian rupa sehingga setiap soalan dipadankan dengan konsep atau cebisan pengetahuan tertentu.
+
+Jika kita mahu menjadikannya lebih rumit lagi, kita boleh memplot masa yang diambil untuk setiap modul berbanding kategori umur pelajar.  Kita mungkin mendapati bahawa bagi sesetengah kategori umur, masa yang diambil untuk melengkapkan modul itu terlalu lama, atau pelajar berhenti sebelum melengkapkannya.  Hal ini dapat membantu kita memberikan cadangan umur untuk modul tersebut, dan meminimumkan rasa tidak puas hati orang ramai akibat jangkaan yang salah.
 
 ## 🚀 Cabaran
 
-Dalam cabaran ini, kita akan cuba mencari konsep yang relevan dengan bidang Sains Data dengan melihat teks. Kita akan mengambil artikel Wikipedia tentang Sains Data, memuat turun dan memproses teks tersebut, dan kemudian membina awan kata seperti ini:
+Dalam cabaran ini, kita akan cuba mencari konsep yang berkaitan dengan bidang Sains Data dengan meneliti teks.  Kita akan mengambil artikel Wikipedia tentang Sains Data, memuat turun dan memproses teks tersebut, kemudian membina awan perkataan seperti yang ini:
 
-![Awan Kata untuk Sains Data](../../../../translated_images/ms/ds_wordcloud.664a7c07dca57de0.webp)
+![Awan Perkataan untuk Sains Data](../../../../translated_images/ms/ds_wordcloud.664a7c07dca57de0.webp)
 
-Lawati [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore') untuk membaca kodnya. Anda juga boleh menjalankan kod tersebut, dan melihat bagaimana ia melaksanakan semua transformasi data secara langsung.
+Lawati [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore') untuk membaca kod tersebut.  Anda juga boleh menjalankan kod itu dan melihat cara kod tersebut melaksanakan semua transformasi data dalam masa nyata. 
 
 > Jika anda tidak tahu cara menjalankan kod dalam Jupyter Notebook, lihat [artikel ini](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+
+
 
 ## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/1)
 
 ## Tugasan
 
-* **Tugas 1**: Ubah suai kod di atas untuk mencari konsep berkaitan dengan bidang **Big Data** dan **Machine Learning**
-* **Tugas 2**: [Fikirkan Tentang Senario Sains Data](assignment.md)
+* **Tugasan 1**: Ubah suai kod di atas untuk mencari konsep berkaitan bidang **Data Besar** dan **Pembelajaran Mesin**
+* **Tugasan 2**: [Fikirkan Senario Sains Data](assignment.md)
 
-## Kredit
+## Penghargaan
 
-Pelajaran ini telah ditulis dengan ♥️ oleh [Dmitry Soshnikov](http://soshnikov.com)
+Pelajaran ini ditulis dengan ♥️ oleh [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

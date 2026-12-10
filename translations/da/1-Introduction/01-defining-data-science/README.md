@@ -1,160 +1,163 @@
-# Definition af Data Science
+# Definition af datavidenskab
 
-| ![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/01-Definitions.1b14ddc9525dc0d9.webp) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
-|              Definition af Data Science - _Sketchnote af [@nitya](https://twitter.com/nitya)_          |
+|              Definition af datavidenskab - _Sketchnote af [@nitya](https://twitter.com/nitya)_               |
 
 ---
 
-[![Video om definition af Data Science](../../../../translated_images/da/video-def-ds.6623ee2392ef1abf.webp)](https://youtu.be/beZ7Mb_oz9I)
+[![Video om definitionen af datavidenskab](../../../../translated_images/da/video-def-ds.6623ee2392ef1abf.webp)](https://youtu.be/beZ7Mb_oz9I)
 
-## [Quiz før forelæsning](https://ff-quizzes.netlify.app/en/ds/quiz/0)
+## [Quiz før forelæsningen](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Hvad er data?
-I vores dagligdag er vi konstant omgivet af data. Den tekst, du læser nu, er data. Listen over telefonnumre til dine venner på din smartphone er data, ligesom det aktuelle tidspunkt, der vises på dit ur. Som mennesker arbejder vi naturligt med data, når vi tæller penge, vi har, eller skriver breve til vores venner.
+I vores dagligdag er vi konstant omgivet af data. Den tekst, du læser nu, er data. Listen over dine venners telefonnumre på din smartphone er data, ligesom det aktuelle klokkeslæt på dit ur. Som mennesker arbejder vi naturligt med data, når vi tæller vores penge eller skriver breve til vores venner.
 
-Men data blev langt mere kritisk med opfindelsen af computere. Computernes primære rolle er at udføre beregninger, men de har brug for data at arbejde med. Derfor er det vigtigt at forstå, hvordan computere gemmer og behandler data.
+Data blev dog langt vigtigere med computerens fremkomst. Computerens primære rolle er at udføre beregninger, men den har brug for data at arbejde med. Derfor er vi nødt til at forstå, hvordan computere lagrer og behandler data.
 
-Med fremkomsten af internettet er computernes rolle som datahåndteringsenheder blevet større. Hvis du tænker over det, bruger vi nu computere mere og mere til databehandling og kommunikation frem for egentlige beregninger. Når vi skriver en e-mail til en ven eller søger efter information på internettet, skaber, gemmer, transmitterer og manipulerer vi i bund og grund data.
-> Kan du huske, hvornår du sidst brugte en computer til faktisk at beregne noget?
+Med internettets fremkomst voksede computerens rolle som redskab til datahåndtering. Hvis du tænker over det, bruger vi i dag computere mere og mere til databehandling og kommunikation frem for egentlige beregninger. Når vi skriver en e-mail til en ven eller søger efter information på internettet, skaber, lagrer, overfører og bearbejder vi i bund og grund data.
+> Kan du huske, hvornår du sidst brugte en computer til faktisk at beregne noget? 
 
-## Hvad er Data Science?
+## Hvad er datavidenskab?
 
-Ifølge [Wikipedia](https://en.wikipedia.org/wiki/Data_science) er **Data Science** defineret som *et videnskabeligt felt, der bruger videnskabelige metoder til at udtrække viden og indsigt fra strukturerede og ustrukturerede data og anvende viden og handlingsrettede indsigter fra data på tværs af en bred vifte af anvendelsesområder*.
+På [Wikipedia](https://en.wikipedia.org/wiki/Data_science), **datavidenskab** som *et videnskabeligt felt, der bruger videnskabelige metoder til at udlede viden og indsigt fra strukturerede og ustrukturerede data og anvender viden og handlingsorienteret indsigt fra data inden for en lang række anvendelsesområder*. 
 
-Denne definition fremhæver følgende vigtige aspekter af data science:
+Denne definition fremhæver følgende vigtige aspekter af datavidenskab:
 
-* Det primære mål med data science er at **udtrække viden** fra data, med andre ord - at **forstå** data, finde skjulte sammenhænge og opbygge en **model**.
-* Data science bruger **videnskabelige metoder**, såsom sandsynlighed og statistik. Faktisk, da begrebet *data science* først blev introduceret, argumenterede nogle for, at data science blot var et nyt fancy navn for statistik. I dag er det blevet tydeligt, at feltet er meget bredere.
-* Den opnåede viden bør anvendes til at producere **handlingsrettede indsigter**, dvs. praktiske indsigter, som kan anvendes i virkelige forretningssituationer.
-* Vi skal kunne arbejde med både **strukturerede** og **ustrukturerede** data. Vi vil senere i kurset vende tilbage til at diskutere forskellige typer data.
-* **Anvendelsesområde** er et vigtigt begreb, og dataforskere har ofte brug for en vis grad af ekspertise inden for problemområdet, f.eks.: finans, medicin, marketing osv.
+* Det primære mål med datavidenskab er at **udlede viden** fra data, med andre ord at **forstå** data, finde skjulte sammenhænge og bygge en **model**.
+* Datavidenskab bruger **videnskabelige metoder**, såsom sandsynlighedsregning og statistik. Da begrebet *datavidenskab* først blev introduceret, hævdede nogle faktisk, at datavidenskab blot var et nyt, smart navn for statistik. I dag er det blevet tydeligt, at feltet er langt bredere.    
+* Den opnåede viden bør anvendes til at skabe **handlingsorienteret indsigt**, det vil sige praktisk indsigt, som du kan bruge i virkelige forretningssituationer.
+* Vi bør kunne arbejde med både **strukturerede** og **ustrukturerede** data. Vi vender tilbage til forskellige typer data senere i kurset.
+* **Anvendelsesområde** er et vigtigt begreb, og dataforskere har ofte brug for i det mindste en vis ekspertise inden for problemområdet, for eksempel finans, medicin eller markedsføring.
 
-> Et andet vigtigt aspekt af Data Science er, at det undersøger, hvordan data kan indsamles, gemmes og bearbejdes ved hjælp af computere. Mens statistik giver os matematiske fundamenter, anvender data science matematiske begreber til faktisk at udtrække indsigt fra data.
+> Et andet vigtigt aspekt af datavidenskab er, at feltet undersøger, hvordan data kan indsamles, lagres og bearbejdes ved hjælp af computere. Mens statistik giver os et matematisk fundament, anvender datavidenskab matematiske begreber til faktisk at udlede indsigt fra data.
 
-En måde (tilskrevet [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) at betragte data science på er at se det som et separat videnskabeligt paradigme:
-* **Empirisk**, hvor vi primært stoler på observationer og resultater af eksperimenter
-* **Teoretisk**, hvor nye begreber opstår fra eksisterende videnskabelig viden
-* **Computational**, hvor vi opdager nye principper baseret på nogle beregningsmæssige eksperimenter
-* **Data-drevet**, baseret på at opdage sammenhænge og mønstre i data
+En af måderne (tilskrevet [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) at betragte datavidenskab på er at se det som et selvstændigt videnskabeligt paradigme:
+* **Empirisk**, hvor vi hovedsageligt baserer os på observationer og resultater af eksperimenter
+* **Teoretisk**, hvor nye begreber opstår ud fra eksisterende videnskabelig viden
+* **Beregningsbaseret**, hvor vi opdager nye principper baseret på beregningsmæssige eksperimenter
+* **Datadrevet**, baseret på at opdage sammenhænge og mønstre i data  
 
-## Andre relaterede områder
+## Andre relaterede felter
 
-Da data er allestedsnærværende, er data science i sig selv også et bredt felt, der berører mange andre discipliner.
+Da data findes overalt, er datavidenskab også et bredt felt, der berører mange andre discipliner.
 
 <dl>
 <dt>Databaser</dt>
 <dd>
-En vigtig overvejelse er <b>hvordan man gemmer</b> data, dvs. hvordan man strukturerer det på en måde, der muliggør hurtigere behandling. Der findes forskellige typer databaser, der gemmer strukturerede og ustrukturerede data, som <a href="../../2-Working-With-Data/README.md">vi vil overveje i vores kursus</a>.
+En afgørende overvejelse er, <b>hvordan data skal lagres</b> det vil sige, hvordan de struktureres, så de kan behandles hurtigere. Der findes forskellige typer databaser, som lagrer strukturerede og ustrukturerede data, og <a href="../../2-Working-With-Data/README.md">som vi vil se på i kurset</a>.
 </dd>
 <dt>Big Data</dt>
 <dd>
-Ofte har vi brug for at gemme og behandle meget store mængder data med en relativt enkel struktur. Der findes særlige metoder og værktøjer til at gemme disse data på en distribueret måde på en computerklynge og behandle dem effektivt.
+Ofte har vi brug for at lagre og behandle meget store datamængder med en forholdsvis enkel struktur. Der findes særlige metoder og værktøjer til at lagre disse data fordelt på en computerklynge og behandle dem effektivt.
 </dd>
 <dt>Maskinlæring</dt>
 <dd>
-En måde at forstå data på er at <b>opbygge en model</b>, der kan forudsige et ønsket resultat. Udvikling af modeller fra data kaldes <b>maskinlæring</b>. Du kan tage et kig på vores <a href="https://aka.ms/ml-beginners">Maskinlæring for begyndere</a> Curriculum for at lære mere om det.
+En måde at forstå data på er at <b>bygge en model</b> som kan forudsige et ønsket resultat. Udvikling af modeller ud fra data kaldes <b>maskinlæring</b>. Du kan se nærmere på vores <a href="https://aka.ms/ml-beginners">Machine Learning for Beginners</a> kursus for at lære mere om emnet.
 </dd>
 <dt>Kunstig intelligens</dt>
 <dd>
-Et område inden for maskinlæring kendt som kunstig intelligens (AI) er også afhængig af data og involverer opbygning af komplekse modeller, der efterligner menneskelige tankeprocesser. AI-metoder gør det ofte muligt for os at omdanne ustrukturerede data (f.eks. naturligt sprog) til strukturerede indsigter.
+Kunstig intelligens (AI) bygger også på data og indebærer opbygning af meget komplekse modeller, der efterligner menneskelige tankeprocesser. Maskinlæring er et område inden for AI. AI-metoder gør det ofte muligt at omdanne ustrukturerede data (f.eks. naturligt sprog) til struktureret indsigt.
 </dd>
 <dt>Visualisering</dt>
 <dd>
-Store mængder data kan være uforståelige for et menneske, men når vi skaber nyttige visualiseringer ved hjælp af disse data, kan vi bedre forstå dem og drage nogle konklusioner. Derfor er det vigtigt at kende mange måder at visualisere information på - noget vi vil dække i <a href="../../3-Data-Visualization/README.md">Sektion 3</a> af vores kursus. Relaterede områder inkluderer også <b>Infografik</b> og <b>Menneske-computer interaktion</b> generelt.
+Store datamængder kan være uoverskuelige for et menneske, men når vi skaber nyttige visualiseringer ud fra dataene, kan vi bedre forstå dem og drage konklusioner. Derfor er det vigtigt at kende mange måder at visualisere information på. Det vil vi gennemgå i <a href="../../3-Data-Visualization/README.md">afsnit 3</a> af vores kursus. Relaterede felter omfatter også <b>infografik</b>og <b>menneske-computer-interaktion</b> generelt. 
 </dd>
 </dl>
 
-## Typer af data
+## Datatyper
 
-Som vi allerede har nævnt, er data overalt. Vi skal bare fange det på den rigtige måde! Det er nyttigt at skelne mellem **strukturerede** og **ustrukturerede** data. Førstnævnte er typisk repræsenteret i en velstruktureret form, ofte som en tabel eller flere tabeller, mens sidstnævnte blot er en samling af filer. Nogle gange kan vi også tale om **semistrukturerede** data, der har en form for struktur, som kan variere meget.
+Som vi allerede har nævnt, findes data overalt. Vi skal blot indsamle dem på den rigtige måde!  Det er nyttigt at skelne mellem **strukturerede** og **ustrukturerede** data. Førstnævnte er typisk repræsenteret i en velstruktureret form, ofte som en tabel eller flere tabeller, mens sidstnævnte blot er en samling filer. Nogle gange kan vi også tale om **semistrukturerede** data, som har en form for struktur, der kan variere meget.
 
-| Struktureret                                                                | Semistruktureret                                                                              | Ustruktureret                          |
+| Strukturerede                                                                   | Semistrukturerede                                                                                | Ustrukturerede                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Liste over personer med deres telefonnumre                                   | Wikipedia-sider med links                                                                      | Tekst fra Encyclopedia Britannica      |
-| Temperatur i alle rum i en bygning hvert minut de sidste 20 år               | Samling af videnskabelige artikler i JSON-format med forfattere, udgivelsesdato og abstrakt    | Filarkiv med virksomheds-dokumenter    |
-| Data om alder og køn på alle personer, der går ind i bygningen               | Internet-sider                                                                                 | Rå videooptagelser fra overvågningskamera |
+| Liste over personer med deres telefonnumre                                      | Wikipedia-sider med links                                                                     | Tekst fra Encyclopedia Britannica        |
+| Temperaturen i alle rum i en bygning hvert minut i de seneste 20 år | Samling af videnskabelige artikler i JSON-format med forfattere, udgivelsesdato og resumé | Fælles filområde med virksomhedsdokumenter     |
+| Data om alder og køn for alle personer, der går ind i bygningen                  | Internetsider                                                                                 | Råt videofeed fra overvågningskamera |
 
-## Hvor kan man få data
+## Hvor kan man finde data?
 
-Der er mange mulige kilder til data, og det vil være umuligt at liste dem alle! Men lad os nævne nogle af de typiske steder, hvor du kan få data:
+Der findes mange mulige datakilder, og det er umuligt at nævne dem alle! Lad os dog nævne nogle af de typiske steder, hvor du kan få data:
 
-* **Struktureret**
-  - **Internet of Things** (IoT), inklusive data fra forskellige sensorer, såsom temperatur- eller tryksensorer, giver mange nyttige data. For eksempel, hvis en kontorbygning er udstyret med IoT-sensorer, kan vi automatisk kontrollere opvarmning og belysning for at minimere omkostningerne.
-  - **Undersøgelser**, som vi beder brugere om at udfylde efter et køb eller efter at have besøgt en hjemmeside.
-  - **Analyse af adfærd** kan for eksempel hjælpe os med at forstå, hvor dybt en bruger går ind på en hjemmeside, og hvad der typisk får dem til at forlade siden.
-* **Ustruktureret**
-  - **Tekster** kan være en rig kilde til indsigt, såsom en samlet **stemningsscore** eller udtrækning af nøgleord og semantisk betydning.
-  - **Billeder** eller **Video**. En video fra et overvågningskamera kan bruges til at estimere trafik på vejen og informere folk om potentielle trafikpropper.
-  - Webserver **Logfiler** kan bruges til at forstå, hvilke sider på vores hjemmeside der oftest besøges, og hvor længe.
-* Semistruktureret
-  - **Sociale netværk** grafer kan være fremragende kilder til data om brugerpersonligheder og potentiel effektivitet i at sprede information.
-  - Når vi har en bunke fotografier fra en fest, kan vi forsøge at udtrække data om **gruppedynamik** ved at opbygge en graf over personer, der tager billeder med hinanden.
+* **Strukturerede**
+  - **Internet of Things** (IoT), herunder data fra forskellige sensorer såsom temperatur- eller tryksensorer, leverer mange nyttige data. Hvis en kontorbygning for eksempel er udstyret med IoT-sensorer, kan vi automatisk styre opvarmning og belysning for at minimere omkostningerne. 
+  - **Spørgeskemaundersøgelser** som vi beder brugere udfylde efter et køb eller efter at have besøgt et websted.
+  - **Adfærdsanalyse** kan for eksempel hjælpe os med at forstå, hvor langt en bruger bevæger sig ind på et websted, og hvad den typiske grund til at forlade webstedet er.
+* **Ustrukturerede**
+  - **Tekster** kan være en rig kilde til indsigt, såsom en samlet **sentimentscore**, eller udtræk af nøgleord og semantisk betydning.
+  - **Billeder** eller **video**. En video fra et overvågningskamera kan bruges til at anslå trafikken på vejen og informere folk om mulige trafikpropper.
+  - Webserverens **logfiler** kan bruges til at forstå, hvilke sider på vores websted der besøges oftest, og hvor længe.
+* Semistrukturerede
+  - **Sociale netværks** grafer kan være gode datakilder til oplysninger om brugernes personligheder og den potentielle effektivitet af informationsspredning.
+  - Når vi har en samling fotografier fra en fest, kan vi forsøge at udtrække **gruppedynamiske** data ved at opbygge en graf over personer, der tager billeder sammen.
 
-Ved at kende forskellige mulige kilder til data kan du prøve at tænke på forskellige scenarier, hvor data science-teknikker kan anvendes til at forstå situationen bedre og forbedre forretningsprocesser.
+Når du kender forskellige mulige datakilder, kan du overveje forskellige scenarier, hvor datavidenskabelige metoder kan bruges til at forstå situationen bedre og forbedre forretningsprocesser. 
 
 ## Hvad du kan gøre med data
 
-I Data Science fokuserer vi på følgende trin i datarejsen:
+Inden for datavidenskab fokuserer vi på følgende trin i dataenes rejse:
 
 <dl>
 <dt>1) Dataindsamling</dt>
 <dd>
-Det første trin er at indsamle data. Mens det i mange tilfælde kan være en ligetil proces, som data der kommer til en database fra en webapplikation, kan vi nogle gange have brug for særlige teknikker. For eksempel kan data fra IoT-sensorer være overvældende, og det er en god praksis at bruge buffer-endepunkter som IoT Hub til at indsamle alle data, før de behandles yderligere.
+Det første trin er at indsamle data. I mange tilfælde kan det være en enkel proces, hvor data eksempelvis kommer til en database fra en webapplikation, men nogle gange skal vi bruge særlige teknikker. Data fra IoT-sensorer kan for eksempel være overvældende, og det er god praksis at bruge endepunkter med buffering såsom IoT Hub til at indsamle alle data før den videre behandling.
 </dd>
-<dt>2) Datagenerering</dt>
+<dt>2) Datalagring</dt>
 <dd>
-At gemme data kan være udfordrende, især hvis vi taler om big data. Når man beslutter, hvordan data skal gemmes, giver det mening at forudse, hvordan man gerne vil forespørge dataene i fremtiden. Der er flere måder, data kan gemmes:
+Det kan være udfordrende at lagre data, især når vi taler om big data. Når man beslutter, hvordan data skal lagres, giver det mening at overveje, hvordan man vil forespørge på dem i fremtiden. Data kan lagres på flere måder:
 <ul>
-<li>En relationel database gemmer en samling af tabeller og bruger et specielt sprog kaldet SQL til at forespørge dem. Typisk er tabeller organiseret i forskellige grupper kaldet skemaer. I mange tilfælde skal vi konvertere dataene fra den oprindelige form, så de passer til skemaet.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">En NoSQL</a> database, såsom <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, påtvinger ikke skemaer på data og tillader lagring af mere komplekse data, for eksempel hierarkiske JSON-dokumenter eller grafer. Dog har NoSQL-databaser ikke de rige forespørgselsmuligheder som SQL og kan ikke håndhæve referentiel integritet, dvs. regler for, hvordan data er struktureret i tabeller og styrer forholdet mellem tabeller.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> lagring bruges til store samlinger af data i rå, ustruktureret form. Data lakes bruges ofte med big data, hvor alle data ikke kan passe på én maskine og skal gemmes og behandles af en serverklynge. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> er det dataformat, der ofte bruges i forbindelse med big data.</li> 
+<li>En relationsdatabase lagrer en samling tabeller og bruger et særligt sprog kaldet SQL til at forespørge på dem. Tabeller er typisk organiseret i forskellige grupper kaldet skemaer. I mange tilfælde er vi nødt til at konvertere data fra deres oprindelige form, så de passer til skemaet.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">En NoSQL</a> database, såsom <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, påtvinger ikke data et skema og giver mulighed for at lagre mere komplekse data, for eksempel hierarkiske JSON-dokumenter eller grafer. NoSQL-databaser har dog ikke SQL's omfattende forespørgselsmuligheder og kan ikke håndhæve referentiel integritet, dvs. regler for, hvordan data struktureres i tabeller, og hvordan relationerne mellem tabeller styres.</li>
+<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> lagring bruges til store samlinger af data i rå, ustruktureret form. Data lakes bruges ofte til big data, hvor alle data ikke kan være på én maskine og derfor skal lagres og behandles af en klynge af servere. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> er det dataformat, der ofte bruges i forbindelse med big data.</li> 
 </ul>
 </dd>
 <dt>3) Databehandling</dt>
 <dd>
-Dette er den mest spændende del af datarejsen, som involverer at konvertere data fra dens oprindelige form til en form, der kan bruges til visualisering/modeltræning. Når vi arbejder med ustrukturerede data som tekst eller billeder, kan vi have brug for at bruge nogle AI-teknikker til at udtrække <b>funktioner</b> fra dataene og dermed konvertere dem til en struktureret form.
+Dette er den mest spændende del af dataenes rejse, hvor data konverteres fra deres oprindelige form til en form, der kan bruges til visualisering/modeltræning. Når vi arbejder med ustrukturerede data såsom tekst eller billeder, kan det være nødvendigt at bruge AI-teknikker til at udtrække <b>egenskaber</b> fra dataene og dermed omdanne dem til struktureret form.
 </dd>
 <dt>4) Visualisering / Menneskelig indsigt</dt>
 <dd>
-Ofte, for at forstå dataene, skal vi visualisere dem. Ved at have mange forskellige visualiseringsteknikker i vores værktøjskasse kan vi finde den rigtige visning for at få indsigt. Ofte har en dataforsker brug for at "lege med data", visualisere dem mange gange og lede efter nogle sammenhænge. Vi kan også bruge statistiske teknikker til at teste en hypotese eller bevise en korrelation mellem forskellige dataelementer.
+For at forstå data er vi ofte nødt til at visualisere dem. Med mange forskellige visualiseringsteknikker i værktøjskassen kan vi finde den rette visning til at opnå indsigt. En dataforsker skal ofte "lege med data" ved at visualisere dem flere gange og lede efter sammenhænge. Vi kan også bruge statistiske metoder til at teste en hypotese eller påvise en korrelation mellem forskellige dele af dataene.   
 </dd>
-<dt>5) Træning af en forudsigelsesmodel</dt>
+<dt>5) Træning af en prædiktiv model</dt>
 <dd>
-Da det ultimative mål med data science er at kunne træffe beslutninger baseret på data, kan vi ønske at bruge teknikker fra <a href="http://github.com/microsoft/ml-for-beginners">Maskinlæring</a> til at opbygge en forudsigelsesmodel. Vi kan derefter bruge denne til at lave forudsigelser ved hjælp af nye datasæt med lignende strukturer.
+Da det ultimative mål med datavidenskab er at kunne træffe beslutninger baseret på data, kan vi bruge teknikker fra <a href="http://github.com/microsoft/ml-for-beginners">maskinlæring</a> til at bygge en prædiktiv model. Den kan vi derefter bruge til at lave forudsigelser med nye datasæt med lignende strukturer.
 </dd>
 </dl>
 
-Selvfølgelig, afhængigt af de faktiske data, kan nogle trin mangle (f.eks. når vi allerede har dataene i databasen, eller når vi ikke har brug for modeltræning), eller nogle trin kan gentages flere gange (såsom databehandling).
+Afhængigt af de konkrete data kan nogle trin naturligvis være udeladt (f.eks. når vi allerede har dataene i databasen, eller når vi ikke har brug for modeltræning), eller nogle trin kan blive gentaget flere gange (såsom databehandling).
 
 ## Digitalisering og digital transformation
 
-I det sidste årti er mange virksomheder begyndt at forstå vigtigheden af data, når de træffer forretningsbeslutninger. For at anvende data science-principper til at drive en virksomhed, skal man først indsamle nogle data, dvs. oversætte forretningsprocesser til digital form. Dette kaldes **digitalisering**. Anvendelse af data science-teknikker på disse data for at vejlede beslutninger kan føre til betydelige produktivitetsforbedringer (eller endda forretningsmæssige ændringer), kaldet **digital transformation**.
+I det seneste årti er mange virksomheder begyndt at forstå betydningen af data, når de træffer forretningsbeslutninger. For at anvende datavidenskabelige principper i driften af en virksomhed skal man først indsamle data, dvs. omsætte forretningsprocesser til digital form. Dette kaldes **digitalisering**.  Anvendelse af datavidenskabelige metoder på disse data til at understøtte beslutninger kan føre til betydelige produktivitetsstigninger (eller endda en ændring af virksomhedens forretningsmodel), hvilket kaldes **digital transformation**.
 
-Lad os overveje et eksempel. Antag, at vi har et data science-kursus (som dette), som vi leverer online til studerende, og vi ønsker at bruge data science til at forbedre det. Hvordan kan vi gøre det?
+Lad os se på et eksempel. Antag, at vi har et kursus i datavidenskab (som dette) som vi udbyder online til studerende, og at vi vil bruge datavidenskab til at forbedre det. Hvordan kan vi gøre det?
 
-Vi kan starte med at spørge "Hvad kan digitaliseres?" Den enkleste måde ville være at måle den tid, det tager hver studerende at gennemføre hvert modul, og måle den opnåede viden ved at give en multiple-choice test i slutningen af hvert modul. Ved at beregne gennemsnitlig gennemførelsestid for alle studerende kan vi finde ud af, hvilke moduler der giver de største udfordringer for studerende, og arbejde på at gøre dem mere tilgængelige.
-> Du kunne argumentere for, at denne tilgang ikke er ideel, fordi moduler kan have forskellige længder. Det er sandsynligvis mere retfærdigt at dividere tiden med længden af modulet (i antal tegn) og sammenligne disse værdier i stedet.
+Vi kan starte med at spørge: "Hvad kan digitaliseres?" Den enkleste måde ville være at måle, hvor lang tid hver studerende bruger på at gennemføre hvert modul, og måle den opnåede viden ved hjælp af en multiple choice-test i slutningen af hvert modul. Ved at beregne den gennemsnitlige gennemførelsestid for alle studerende kan vi finde ud af, hvilke moduler der giver dem flest vanskeligheder, og arbejde på at gøre dem enklere.
 
-Når vi begynder at analysere resultaterne af multiple-choice tests, kan vi forsøge at finde ud af, hvilke begreber eleverne har svært ved at forstå, og bruge den information til at forbedre indholdet. For at gøre det skal vi designe tests på en måde, hvor hvert spørgsmål knyttes til et bestemt begreb eller en vidensdel.
+> Man kan indvende, at denne tilgang ikke er ideel, fordi modulerne kan have forskellig længde. Det er sandsynligvis mere retfærdigt at dividere tiden med modulets længde (målt i antal tegn), og sammenligne disse værdier i stedet.
 
-Hvis vi vil gøre det endnu mere kompliceret, kan vi plotte den tid, der bruges på hvert modul, mod elevernes alderskategori. Vi kunne finde ud af, at det for nogle alderskategorier tager uforholdsmæssigt lang tid at gennemføre modulet, eller at eleverne dropper ud, før de fuldfører det. Dette kan hjælpe os med at give aldersanbefalinger for modulet og minimere folks utilfredshed på grund af forkerte forventninger.
+Når vi begynder at analysere resultaterne af multiple choice-test, kan vi forsøge at afgøre, hvilke begreber de studerende har svært ved at forstå, og bruge den information til at forbedre indholdet. For at gøre det skal vi designe testene på en sådan måde, at hvert spørgsmål knytter sig til et bestemt begreb eller en vidensblok.
+
+Hvis vi vil gøre det endnu mere avanceret, kan vi afbilde den tid, der bruges på hvert modul, i forhold til de studerendes aldersgruppe. Vi finder måske ud af, at det for nogle aldersgrupper tager urimeligt lang tid at gennemføre modulet, eller at de studerende falder fra, før de gennemfører det. Det kan hjælpe os med at give aldersanbefalinger for modulet og mindske folks utilfredshed på grund af forkerte forventninger.
 
 ## 🚀 Udfordring
 
-I denne udfordring vil vi forsøge at finde begreber, der er relevante for området Data Science ved at kigge på tekster. Vi vil tage en Wikipedia-artikel om Data Science, downloade og bearbejde teksten og derefter opbygge en ordsky som denne:
+I denne udfordring vil vi forsøge at finde begreber, der er relevante for Data Science-feltet, ved at se på tekster. Vi tager en Wikipedia-artikel om Data Science, downloader og behandler teksten og opbygger derefter en ordsky som denne:
 
 ![Ordsky for Data Science](../../../../translated_images/da/ds_wordcloud.664a7c07dca57de0.webp)
 
-Besøg [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore') for at læse koden igennem. Du kan også køre koden og se, hvordan den udfører alle datatransformationer i realtid.
+Besøg [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore') for at gennemgå koden. Du kan også køre koden og se, hvordan den udfører alle datatransformationerne i realtid. 
 
 > Hvis du ikke ved, hvordan man kører kode i en Jupyter Notebook, kan du læse [denne artikel](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-## [Quiz efter forelæsning](https://ff-quizzes.netlify.app/en/ds/quiz/1)
+
+
+## [Quiz efter forelæsningen](https://ff-quizzes.netlify.app/en/ds/quiz/1)
 
 ## Opgaver
 
-* **Opgave 1**: Modificér koden ovenfor for at finde relaterede begreber for områderne **Big Data** og **Machine Learning**  
+* **Opgave 1**: Tilpas koden ovenfor for at finde relaterede begreber inden for **Big Data** og **maskinlæring**
 * **Opgave 2**: [Tænk over Data Science-scenarier](assignment.md)
 
 ## Kreditering
@@ -163,5 +166,7 @@ Denne lektion er skrevet med ♥️ af [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,8 +1,8 @@
 # Definícia dátovej vedy
 
-| ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sk/01-Definitions.1b14ddc9525dc0d9.webp) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sk/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
-|              Definícia dátovej vedy - _Sketchnote od [@nitya](https://twitter.com/nitya)_               |
+|              Definícia dátovej vedy - _Vizuálna poznámka od [@nitya](https://twitter.com/nitya)_               |
 
 ---
 
@@ -11,155 +11,162 @@
 ## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Čo sú dáta?
-V našom každodennom živote sme neustále obklopení dátami. Text, ktorý práve čítate, sú dáta. Zoznam telefónnych čísel vašich priateľov vo vašom smartfóne sú dáta, rovnako ako aktuálny čas zobrazený na vašich hodinkách. Ako ľudia prirodzene pracujeme s dátami, či už počítaním peňazí, ktoré máme, alebo písaním listov priateľom.
+V každodennom živote sme neustále obklopení dátami. Text, ktorý práve čítate, sú dáta. Dáta sú aj zoznam telefónnych čísel vašich priateľov v smartfóne či aktuálny čas zobrazený na hodinkách. Ako ľudia prirodzene pracujeme s dátami, keď počítame peniaze, ktoré máme, alebo píšeme listy priateľom.
 
-Avšak dáta sa stali oveľa dôležitejšími s príchodom počítačov. Primárnou úlohou počítačov je vykonávať výpočty, ale na to potrebujú dáta. Preto je dôležité pochopiť, ako počítače ukladajú a spracovávajú dáta.
+S vytvorením počítačov sa však dáta stali oveľa dôležitejšími. Hlavnou úlohou počítačov je vykonávať výpočty, ale na svoju činnosť potrebujú dáta. Preto musíme pochopiť, ako počítače dáta ukladajú a spracúvajú.
 
-S príchodom internetu sa úloha počítačov ako zariadení na spracovanie dát zvýšila. Ak sa nad tým zamyslíte, počítače teraz používame čoraz viac na spracovanie dát a komunikáciu, než na samotné výpočty. Keď píšeme e-mail priateľovi alebo hľadáme informácie na internete, v podstate vytvárame, ukladáme, prenášame a manipulujeme s dátami.
-> Pamätáte si, kedy ste naposledy použili počítač na skutočné výpočty?
+S nástupom internetu vzrástol význam počítačov ako zariadení na prácu s dátami. Keď sa nad tým zamyslíte, počítače dnes používame čoraz viac na spracovanie dát a komunikáciu než na samotné výpočty. Keď píšeme e-mail priateľovi alebo hľadáme informácie na internete, v podstate dáta vytvárame, ukladáme, prenášame a pracujeme s nimi.
+> Pamätáte si, kedy ste naposledy použili počítač na to, aby ste niečo skutočne vypočítali? 
 
 ## Čo je dátová veda?
 
-Podľa [Wikipédie](https://en.wikipedia.org/wiki/Data_science) je **dátová veda** definovaná ako *vedecká oblasť, ktorá využíva vedecké metódy na získanie poznatkov a vhľadov zo štruktúrovaných a neštruktúrovaných dát a aplikuje tieto poznatky a praktické vhľady z dát v širokom spektre aplikačných oblastí*.
+V [Wikipédii](https://en.wikipedia.org/wiki/Data_science), **je dátová veda** definovaná ako *vedecký odbor, ktorý využíva vedecké metódy na získavanie poznatkov a zistení zo štruktúrovaných a neštruktúrovaných dát a uplatňuje ich v širokej škále oblastí*. 
 
 Táto definícia zdôrazňuje nasledujúce dôležité aspekty dátovej vedy:
 
-* Hlavným cieľom dátovej vedy je **získanie poznatkov** z dát, inými slovami - **porozumieť** dátam, nájsť skryté vzťahy a vytvoriť **model**.
-* Dátová veda využíva **vedecké metódy**, ako sú pravdepodobnosť a štatistika. Keď bol pojem *dátová veda* prvýkrát predstavený, niektorí tvrdili, že ide len o nový módny názov pre štatistiku. Dnes je však zrejmé, že táto oblasť je oveľa širšia.
-* Získané poznatky by sa mali aplikovať na vytvorenie **praktických vhľadov**, teda praktických poznatkov, ktoré môžete aplikovať v reálnych obchodných situáciách.
-* Mali by sme byť schopní pracovať s **štruktúrovanými** aj **neštruktúrovanými** dátami. K rôznym typom dát sa vrátime neskôr v kurze.
-* **Aplikačná oblasť** je dôležitý koncept a dátoví vedci často potrebujú aspoň určitú mieru odbornosti v danej problematike, napríklad v oblasti financií, medicíny, marketingu atď.
+* Hlavným cieľom dátovej vedy je **získavať poznatky** z dát, inými slovami - **porozumieť** dátam, nájsť skryté vzťahy a vytvoriť **model**.
+* Dátová veda používa **vedecké metódy**, ako pravdepodobnosť a štatistiku. Keď bol pojem *dátová veda* prvýkrát zavedený, niektorí ľudia tvrdili, že ide len o nový módny názov pre štatistiku. Dnes je zrejmé, že tento odbor je oveľa širší.    
+* Získané poznatky by sa mali využiť na vytvorenie **prakticky využiteľných zistení**, teda zistení, ktoré môžete uplatniť v reálnych obchodných situáciách.
+* Mali by sme vedieť pracovať so **štruktúrovanými** aj **neštruktúrovanými** dátami. K rôznym typom dát sa v kurze ešte vrátime.
+* **Oblasť použitia** je dôležitý pojem a dátoví vedci často potrebujú aspoň určitú mieru odborných znalostí v danej problémovej oblasti, napríklad vo financiách, medicíne, marketingu a podobne.
 
-> Ďalším dôležitým aspektom dátovej vedy je štúdium toho, ako možno dáta zhromažďovať, ukladať a spracovávať pomocou počítačov. Zatiaľ čo štatistika nám poskytuje matematické základy, dátová veda aplikuje matematické koncepty na získanie skutočných poznatkov z dát.
+> Ďalším dôležitým aspektom dátovej vedy je, že skúma, ako možno dáta zhromažďovať, ukladať a spracúvať pomocou počítačov. Zatiaľ čo štatistika nám poskytuje matematické základy, dátová veda používa matematické koncepty na získavanie zistení z dát.
 
-Jedným zo spôsobov (pripisovaným [Jimovi Grayovi](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) ako sa pozerať na dátovú vedu, je považovať ju za samostatný vedecký paradigmus:
-* **Empirický**, kde sa spoliehame najmä na pozorovania a výsledky experimentov
-* **Teoretický**, kde nové koncepty vznikajú na základe existujúcich vedeckých poznatkov
-* **Výpočtový**, kde objavujeme nové princípy na základe výpočtových experimentov
-* **Dátovo orientovaný**, založený na objavovaní vzťahov a vzorcov v dátach  
+Jedným zo spôsobov (pripisovaným vedcovi [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) ako sa pozerať na dátovú vedu, je považovať ju za samostatnú vedeckú paradigmu:
+* **Empirická**, v ktorej sa opierame najmä o pozorovania a výsledky experimentov
+* **Teoretická**, v ktorej nové koncepty vznikajú z existujúcich vedeckých poznatkov
+* **Výpočtová**, v ktorej objavujeme nové princípy na základe výpočtových experimentov
+* **Založená na dátach**, založená na objavovaní vzťahov a vzorcov v dátach  
 
-## Ostatné príbuzné oblasti
+## Ďalšie súvisiace oblasti
 
-Keďže dáta sú všadeprítomné, dátová veda je tiež široká oblasť, ktorá sa dotýka mnohých iných disciplín.
+Keďže dáta sú všadeprítomné, aj samotná dátová veda je širokým odborom, ktorý zasahuje do mnohých ďalších disciplín.
 
 <dl>
 <dt>Databázy</dt>
 <dd>
-Dôležitým aspektom je <b>ako ukladať</b> dáta, teda ako ich štruktúrovať tak, aby sa dali rýchlejšie spracovať. Existujú rôzne typy databáz, ktoré ukladajú štruktúrované a neštruktúrované dáta, ktoré <a href="../../2-Working-With-Data/README.md">budeme skúmať v našom kurze</a>.
+Zásadnou otázkou je, <b>ako ukladať</b> dáta, teda ako ich usporiadať tak, aby ich bolo možné rýchlejšie spracúvať. Existujú rôzne typy databáz na ukladanie štruktúrovaných a neštruktúrovaných dát, ktorými <a href="../../2-Working-With-Data/README.md">sa budeme zaoberať v našom kurze</a>.
 </dd>
-<dt>Big Data</dt>
+<dt>Veľké dáta</dt>
 <dd>
-Často potrebujeme ukladať a spracovávať veľmi veľké množstvá dát s relatívne jednoduchou štruktúrou. Existujú špeciálne prístupy a nástroje na ukladanie týchto dát distribuovaným spôsobom na klastroch počítačov a ich efektívne spracovanie.
+Často potrebujeme ukladať a spracúvať veľmi veľké množstvá dát s relatívne jednoduchou štruktúrou. Existujú špeciálne postupy a nástroje na distribuované ukladanie týchto dát v klastri počítačov a ich efektívne spracovanie.
 </dd>
 <dt>Strojové učenie</dt>
 <dd>
-Jedným zo spôsobov, ako porozumieť dátam, je <b>vytvoriť model</b>, ktorý bude schopný predpovedať požadovaný výsledok. Vývoj modelov z dát sa nazýva <b>strojové učenie</b>. Môžete sa pozrieť na náš <a href="https://aka.ms/ml-beginners">kurz Strojové učenie pre začiatočníkov</a>, aby ste sa o tom dozvedeli viac.
+Jedným zo spôsobov, ako porozumieť dátam, je <b>vytvoriť model</b> schopný predpovedať požadovaný výsledok. Tvorba modelov z dát sa nazýva <b>strojové učenie</b>. Viac sa o ňom môžete dozvedieť v našom kurze <a href="https://aka.ms/ml-beginners">Strojové učenie pre začiatočníkov</a> určenom začiatočníkom.
 </dd>
 <dt>Umelá inteligencia</dt>
 <dd>
-Oblasť strojového učenia známa ako umelá inteligencia (AI) tiež závisí od dát a zahŕňa vytváranie modelov s vysokou komplexnosťou, ktoré napodobňujú ľudské myslenie. Metódy AI nám často umožňujú premeniť neštruktúrované dáta (napr. prirodzený jazyk) na štruktúrované poznatky.
+Umelá inteligencia (AI) sa tiež opiera o dáta a zahŕňa tvorbu veľmi zložitých modelov, ktoré napodobňujú ľudské myšlienkové procesy. Strojové učenie je jednou z oblastí AI. Metódy AI nám často umožňujú premieňať neštruktúrované dáta (napr. prirodzený jazyk) na štruktúrované poznatky.
 </dd>
 <dt>Vizualizácia</dt>
 <dd>
-Obrovské množstvo dát je pre človeka nepochopiteľné, ale keď vytvoríme užitočné vizualizácie pomocou týchto dát, môžeme lepšie pochopiť dáta a vyvodiť z nich závery. Preto je dôležité poznať mnoho spôsobov vizualizácie informácií - niečo, čo pokryjeme v <a href="../../3-Data-Visualization/README.md">Sekcii 3</a> nášho kurzu. Súvisiace oblasti zahŕňajú aj <b>infografiku</b> a <b>interakciu človeka s počítačom</b> vo všeobecnosti.
+Obrovské množstvá dát sú pre človeka nezrozumiteľné, ale keď z nich vytvoríme užitočné vizualizácie, dokážeme im lepšie porozumieť a vyvodiť určité závery. Preto je dôležité poznať rôzne spôsoby vizualizácie informácií, ktorým sa budeme venovať v <a href="../../3-Data-Visualization/README.md">3. časti</a> nášho kurzu. Medzi súvisiace oblasti patria aj <b>infografika</b>a <b>interakcia človeka s počítačom</b> vo všeobecnosti. 
 </dd>
 </dl>
 
 ## Typy dát
 
-Ako sme už spomenuli, dáta sú všade. Stačí ich zachytiť správnym spôsobom! Je užitočné rozlišovať medzi **štruktúrovanými** a **neštruktúrovanými** dátami. Prvé sú zvyčajne reprezentované v nejakej dobre štruktúrovanej forme, často ako tabuľka alebo množstvo tabuliek, zatiaľ čo druhé sú len zbierkou súborov. Niekedy môžeme hovoriť aj o **polostruktúrovaných** dátach, ktoré majú určitý druh štruktúry, ktorá sa môže značne líšiť.
+Ako sme už spomenuli, dáta sú všade. Stačí ich správnym spôsobom zachytiť!  Je užitočné rozlišovať medzi **štruktúrovanými** a **neštruktúrovanými** dátami. Prvé sa zvyčajne prezentujú v dobre usporiadanej forme, často ako tabuľka alebo viacero tabuliek, zatiaľ čo druhé sú len súborom súborov. Niekedy môžeme hovoriť aj o **pološtruktúrovaných** dátach, ktoré majú určitú štruktúru, no tá sa môže výrazne líšiť.
 
-| Štruktúrované                                                               | Polostruktúrované                                                                             | Neštruktúrované                        |
+| Štruktúrované                                                                   | Pološtruktúrované                                                                                | Neštruktúrované                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Zoznam ľudí s ich telefónnymi číslami                                        | Stránky Wikipédie s odkazmi                                                                   | Text Encyklopédie Britannica           |
-| Teplota vo všetkých miestnostiach budovy každú minútu za posledných 20 rokov | Zbierka vedeckých článkov vo formáte JSON s autormi, dátumom publikácie a abstraktom           | Zdieľané súbory s firemnými dokumentmi |
-| Dáta o veku a pohlaví všetkých ľudí vstupujúcich do budovy                   | Internetové stránky                                                                           | Surový videozáznam z bezpečnostnej kamery |
+| Zoznam ľudí s ich telefónnymi číslami                                      | Stránky Wikipédie s odkazmi                                                                     | Text encyklopédie Britannica        |
+| Teplota vo všetkých miestnostiach budovy každú minútu za posledných 20 rokov | Zbierka vedeckých článkov vo formáte JSON s autormi, dátumom vydania a abstraktom | Zdieľané úložisko s firemnými dokumentmi     |
+| Údaje o veku a pohlaví všetkých ľudí vstupujúcich do budovy                  | Internetové stránky                                                                                 | Surový videozáznam z bezpečnostnej kamery |
 
 ## Kde získať dáta
 
-Existuje mnoho možných zdrojov dát a je nemožné ich všetky vymenovať! Avšak spomeňme niektoré typické miesta, kde môžete získať dáta:
+Existuje veľa možných zdrojov dát a nie je možné vymenovať všetky! Spomeňme však niektoré typické miesta, kde možno dáta získať:
 
 * **Štruktúrované**
-  - **Internet vecí** (IoT), vrátane dát z rôznych senzorov, ako sú teplotné alebo tlakové senzory, poskytuje veľa užitočných dát. Napríklad, ak je kancelárska budova vybavená IoT senzormi, môžeme automaticky riadiť vykurovanie a osvetlenie, aby sme minimalizovali náklady.
-  - **Prieskumy**, ktoré žiadame používateľov vyplniť po nákupe alebo po návšteve webovej stránky.
-  - **Analýza správania** nám môže napríklad pomôcť pochopiť, ako hlboko sa používateľ dostane na stránku a aký je typický dôvod jej opustenia.
+  - **Internet vecí** (IoT), vrátane dát z rôznych snímačov, napríklad snímačov teploty alebo tlaku, poskytuje veľa užitočných dát. Ak je napríklad kancelárska budova vybavená snímačmi IoT, môžeme automaticky riadiť vykurovanie a osvetlenie s cieľom minimalizovať náklady. 
+  - **Prieskumy** ktoré žiadame používateľov vyplniť po nákupe alebo po návšteve webovej stránky.
+  - **Analýza správania** nám môže napríklad pomôcť pochopiť, ako hlboko používateľ prechádza webom a aký je typický dôvod jeho odchodu.
 * **Neštruktúrované**
-  - **Texty** môžu byť bohatým zdrojom poznatkov, ako je celkový **skóre sentimentu** alebo extrakcia kľúčových slov a sémantického významu.
-  - **Obrázky** alebo **video**. Video z bezpečnostnej kamery môže byť použité na odhad premávky na ceste a informovanie ľudí o možných dopravných zápchach.
-  - **Logy webových serverov** môžu byť použité na pochopenie, ktoré stránky našej webovej stránky sú najčastejšie navštevované a ako dlho.
-* Polostruktúrované
-  - **Grafy sociálnych sietí** môžu byť skvelými zdrojmi dát o osobnostiach používateľov a potenciálnej efektivite šírenia informácií.
-  - Keď máme množstvo fotografií z večierka, môžeme sa pokúsiť extrahovať dáta o **skupinovej dynamike** vytvorením grafu ľudí, ktorí sa fotili spolu.
+  - **Texty** môžu byť bohatým zdrojom poznatkov, napríklad o celkovom **skóre sentimentu**, alebo môžu slúžiť na získavanie kľúčových slov a sémantického významu.
+  - **Obrázky** alebo **video**. Video z bezpečnostnej kamery možno použiť na odhad premávky na ceste a informovanie ľudí o možných dopravných zápchach.
+  - Zo záznamov webového servera možno získať prehľad o návštevnosti. **Záznamy** možno použiť na zistenie, ktoré stránky nášho webu sú navštevované najčastejšie a ako dlho.
+* Pološtruktúrované
+  - **Grafy sociálnych sietí** môžu byť skvelým zdrojom dát o osobnostiach používateľov a ich možnej účinnosti pri šírení informácií.
+  - Ak máme viacero fotografií z večierka, môžeme sa pokúsiť získať dáta o **skupinovej dynamike** vytvorením grafu ľudí, ktorí sa spolu fotografujú.
 
-Poznaním rôznych možných zdrojov dát môžete premýšľať o rôznych scenároch, kde je možné aplikovať techniky dátovej vedy na lepšie pochopenie situácie a zlepšenie obchodných procesov.
+Ak poznáte rôzne možné zdroje dát, môžete premýšľať o rôznych situáciách, v ktorých možno použiť techniky dátovej vedy na lepšie pochopenie situácie a zlepšenie obchodných procesov. 
 
 ## Čo môžete robiť s dátami
 
-V dátovej vede sa zameriavame na nasledujúce kroky v ceste dát:
+V dátovej vede sa zameriavame na nasledujúce kroky životného cyklu dát:
 
 <dl>
 <dt>1) Získavanie dát</dt>
 <dd>
-Prvým krokom je zhromažďovanie dát. Zatiaľ čo v mnohých prípadoch to môže byť jednoduchý proces, ako napríklad dáta prichádzajúce do databázy z webovej aplikácie, niekedy musíme použiť špeciálne techniky. Napríklad dáta zo senzorov IoT môžu byť ohromujúce, a je dobrým zvykom používať medzibodové úložiská, ako je IoT Hub, na zhromažďovanie všetkých dát pred ďalším spracovaním.
+Prvým krokom je zhromažďovanie dát. Hoci v mnohých prípadoch môže ísť o jednoduchý proces, napríklad keď dáta prichádzajú do databázy z webovej aplikácie, niekedy musíme použiť špeciálne techniky. Napríklad dát zo snímačov IoT môže byť obrovské množstvo, a preto je vhodné použiť koncové body s vyrovnávacou pamäťou, ako je IoT Hub, ktoré všetky dáta zhromaždia pred ďalším spracovaním.
 </dd>
 <dt>2) Ukladanie dát</dt>
 <dd>
-Ukladanie dát môže byť náročné, najmä ak hovoríme o veľkých dátach. Pri rozhodovaní o tom, ako ukladať dáta, má zmysel predvídať spôsob, akým by ste chceli dáta v budúcnosti vyhľadávať. Existuje niekoľko spôsobov, ako môžu byť dáta uložené:
+Ukladanie dát môže byť náročné, najmä ak hovoríme o veľkých dátach. Pri rozhodovaní o spôsobe ukladania má zmysel predvídať, ako sa budete chcieť na dáta v budúcnosti dotazovať. Dáta možno ukladať viacerými spôsobmi:
 <ul>
-<li>Relačná databáza uchováva zbierku tabuliek a používa špeciálny jazyk nazývaný SQL na ich vyhľadávanie. Tabuľky sú zvyčajne organizované do rôznych skupín nazývaných schémy. V mnohých prípadoch musíme dáta konvertovať z pôvodnej formy, aby vyhovovali schéme.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> databáza, ako napríklad <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, nevyžaduje schémy na dáta a umožňuje ukladať zložitejšie dáta, napríklad hierarchické JSON dokumenty alebo grafy. Avšak NoSQL databázy nemajú bohaté možnosti vyhľadávania ako SQL a nemôžu zabezpečiť referenčnú integritu, teda pravidlá o tom, ako sú dáta štruktúrované v tabuľkách a ako sa vzťahujú medzi sebou.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Úložisko dátového jazera</a> sa používa na veľké zbierky dát v surovej, neštruktúrovanej forme. Dátové jazerá sa často používajú pri veľkých dátach, kde všetky dáta nemôžu byť uložené na jednom stroji a musia byť uložené a spracované klastrom serverov. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> je dátový formát, ktorý sa často používa v spojení s veľkými dátami.</li> 
+<li>Relačná databáza ukladá súbor tabuliek a na dotazovanie používa špeciálny jazyk SQL. Tabuľky sú zvyčajne usporiadané do rôznych skupín nazývaných schémy. V mnohých prípadoch musíme dáta previesť z pôvodnej podoby tak, aby zodpovedali schéme.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> databáza, ako napríklad <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, nevynucuje dátové schémy a umožňuje ukladať zložitejšie dáta, napríklad hierarchické dokumenty JSON alebo grafy. Databázy NoSQL však nemajú také bohaté možnosti dotazovania ako SQL a nedokážu vynucovať referenčnú integritu, teda pravidlá určujúce štruktúru dát v tabuľkách a vzťahy medzi nimi.</li>
+<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> je úložisko používané pre veľké zbierky dát v surovej, neštruktúrovanej podobe. Dátové jazerá sa často používajú pri veľkých dátach, keď sa všetky dáta nezmestia na jeden počítač a musia sa ukladať a spracúvať v klastri serverov. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> je dátový formát, ktorý sa často používa v spojení s veľkými dátami.</li> 
 </ul>
 </dd>
 <dt>3) Spracovanie dát</dt>
 <dd>
-Toto je najzaujímavejšia časť cesty dát, ktorá zahŕňa konverziu dát z ich pôvodnej formy na formu, ktorá môže byť použitá na vizualizáciu alebo tréning modelov. Pri práci s neštruktúrovanými dátami, ako sú texty alebo obrázky, môžeme potrebovať použiť niektoré techniky AI na extrakciu <b>znakov</b> z dát, čím ich konvertujeme na štruktúrovanú formu.
+Toto je najzaujímavejšia časť životného cyklu dát, ktorá zahŕňa prevod dát z pôvodnej podoby do formy použiteľnej na vizualizáciu/trénovanie modelu. Pri práci s neštruktúrovanými dátami, ako sú texty alebo obrázky, môže byť potrebné použiť techniky AI na získanie <b>príznakov</b> z dát, a tým ich previesť do štruktúrovanej podoby.
 </dd>
-<dt>4) Vizualizácia / Ľudské vhľady</dt>
+<dt>4) Vizualizácia / Ľudské poznatky</dt>
 <dd>
-Často, aby sme pochopili dáta, ich musíme vizualizovať. S mnohými rôznymi technikami vizualizácie v našej "nástrojovej skrinke" môžeme nájsť správny pohľad na získanie vhľadu. Často dátový vedec potrebuje "hrať sa s dátami", vizualizovať ich mnohokrát a hľadať nejaké vzťahy. Tiež môžeme použiť štatistické techniky na testovanie hypotéz alebo dokázanie korelácie medzi rôznymi časťami dát.   
+Aby sme dátam porozumeli, často ich potrebujeme vizualizovať. Ak máme k dispozícii veľa rôznych vizualizačných techník, môžeme nájsť správny pohľad a získať nové poznatky. Dátový vedec sa často musí „hrať s dátami“, opakovane ich vizualizovať a hľadať vzťahy. Na overovanie hypotéz alebo preukázanie korelácie medzi rôznymi časťami dát môžeme použiť aj štatistické metódy.   
 </dd>
-<dt>5) Tréning prediktívneho modelu</dt>
+<dt>5) Trénovanie prediktívneho modelu</dt>
 <dd>
-Keďže konečným cieľom dátovej vedy je byť schopný robiť rozhodnutia na základe dát, môžeme chcieť použiť techniky <a href="http://github.com/microsoft/ml-for-beginners">strojového učenia</a> na vytvorenie prediktívneho modelu. Tento model potom môžeme použiť na predpovede pomocou nových dátových súborov s podobnými štruktúrami.
+Keďže konečným cieľom dátovej vedy je umožniť rozhodovanie na základe dát, môžeme využiť techniky <a href="http://github.com/microsoft/ml-for-beginners">strojového učenia</a> na vytvorenie prediktívneho modelu. Ten potom môžeme použiť na predpovede s novými súbormi dát s podobnou štruktúrou.
 </dd>
 </dl>
 
-Samozrejme, v závislosti od skutočných dát môžu niektoré kroky chýbať (napr. keď už máme dáta v databáze alebo keď nepotrebujeme tréning modelu), alebo niektoré kroky môžu byť opakované viackrát (napríklad spracovanie dát).
+Samozrejme, v závislosti od konkrétnych dát môžu niektoré kroky chýbať (napr. keď už máme dáta v databáze alebo keď nepotrebujeme trénovať model), alebo sa niektoré kroky môžu viackrát opakovať (napríklad spracovanie dát).
 
 ## Digitalizácia a digitálna transformácia
 
-V poslednom desaťročí mnoho firiem začalo chápať dôležitosť dát pri rozhodovaní o podnikaní. Na aplikáciu princípov dátovej vedy na riadenie podnikania je najprv potrebné zhromaždiť nejaké dáta, teda preložiť obchodné procesy do digitálnej podoby. Toto je známe ako **digitalizácia**. Aplikácia techník dátovej vedy na tieto dáta na usmernenie rozhodnutí môže viesť k významnému zvýšeniu produktivity (alebo dokonca k zmene podnikania), čo sa nazýva **digitálna transformácia**.
+V poslednom desaťročí začali mnohé podniky chápať význam dát pri obchodnom rozhodovaní. Na uplatnenie princípov dátovej vedy v riadení podniku je najprv potrebné zhromaždiť dáta, teda previesť podnikové procesy do digitálnej podoby. Tento proces sa nazýva **digitalizácia**.  Použitie techník dátovej vedy na tieto dáta pri rozhodovaní môže viesť k výraznému zvýšeniu produktivity (alebo dokonca k zmene smerovania podniku), čo sa nazýva **digitálna transformácia**.
 
-Pozrime sa na príklad. Predpokladajme, že máme kurz dátovej vedy (ako je tento), ktorý poskytujeme online študentom, a chceme použiť dátovú vedu na jeho z
-> Môžete namietať, že tento prístup nie je ideálny, pretože moduly môžu mať rôznu dĺžku. Pravdepodobne by bolo spravodlivejšie rozdeliť čas podľa dĺžky modulu (v počte znakov) a porovnať tieto hodnoty.
+Pozrime sa na príklad. Predstavme si, že máme kurz dátovej vedy (ako tento) ktorý poskytujeme študentom online, a chceme ho pomocou dátovej vedy zlepšiť. Ako to môžeme urobiť?
 
-Keď začneme analyzovať výsledky testov s výberom odpovedí, môžeme sa pokúsiť určiť, ktoré koncepty majú študenti problém pochopiť, a použiť tieto informácie na zlepšenie obsahu. Aby sme to dosiahli, musíme navrhnúť testy tak, aby každá otázka zodpovedala určitému konceptu alebo časti vedomostí.
+Môžeme začať otázkou „Čo možno digitalizovať?“ Najjednoduchšie by bolo zmerať čas, ktorý každý študent potrebuje na dokončenie jednotlivých modulov, a získané vedomosti zmerať pomocou testu s výberom odpovedí na konci každého modulu. Vypočítaním priemerného času dokončenia za všetkých študentov môžeme zistiť, ktoré moduly im spôsobujú najväčšie ťažkosti, a pracovať na ich zjednodušení.
 
-Ak chceme ísť ešte ďalej, môžeme vykresliť čas potrebný na dokončenie každého modulu v závislosti od vekovej kategórie študentov. Môžeme zistiť, že pre niektoré vekové kategórie trvá neprimerane dlho dokončiť modul, alebo že študenti odchádzajú pred jeho dokončením. To nám môže pomôcť poskytnúť vekové odporúčania pre modul a minimalizovať nespokojnosť ľudí z nesprávnych očakávaní.
+> Môžete namietať, že tento prístup nie je ideálny, pretože moduly môžu mať rôznu dĺžku. Pravdepodobne je spravodlivejšie vydeliť čas dĺžkou modulu (vyjadrenou počtom znakov)a porovnať tieto hodnoty.
+
+Keď začneme analyzovať výsledky testov s výberom odpovedí, môžeme sa pokúsiť zistiť, ktorým konceptom študenti ťažko rozumejú, a tieto informácie využiť na zlepšenie obsahu. Aby sme to mohli urobiť, musíme testy navrhnúť tak, aby každá otázka zodpovedala určitému konceptu alebo tematickému celku.
+
+Ak to chceme ešte viac skomplikovať, môžeme znázorniť čas strávený pri každom module v závislosti od vekovej kategórie študentov. Môžeme zistiť, že niektorým vekovým kategóriám trvá dokončenie modulu neprimerane dlho alebo že študenti odídu ešte pred jeho dokončením. To nám môže pomôcť určiť odporúčania týkajúce sa veku pre daný modul a minimalizovať nespokojnosť ľudí spôsobenú nesprávnymi očakávaniami.
 
 ## 🚀 Výzva
 
-V tejto výzve sa pokúsime nájsť koncepty relevantné pre oblasť dátovej vedy tým, že sa pozrieme na texty. Vezmeme článok z Wikipédie o dátovej vede, stiahneme a spracujeme text, a potom vytvoríme oblak slov, ako je tento:
+V tejto výzve sa pokúsime nájsť koncepty súvisiace s oblasťou dátovej vedy pomocou textov. Stiahneme a spracujeme text z článku na Wikipédii o dátovej vede a potom vytvoríme takúto slovnú mapu:
 
-![Oblak slov pre dátovú vedu](../../../../translated_images/sk/ds_wordcloud.664a7c07dca57de0.webp)
+![Slovná mapa pre dátovú vedu](../../../../translated_images/sk/ds_wordcloud.664a7c07dca57de0.webp)
 
-Navštívte [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore'), aby ste si prečítali kód. Môžete tiež spustiť kód a vidieť, ako vykonáva všetky transformácie dát v reálnom čase.
+Prečítajte si kód na stránke [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore'). Môžete tiež spustiť kód a sledovať, ako vykonáva všetky transformácie údajov v reálnom čase. 
 
 > Ak neviete, ako spustiť kód v Jupyter Notebooku, pozrite si [tento článok](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
+
+
 ## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ds/quiz/1)
 
-## Úlohy
+## Zadania
 
-* **Úloha 1**: Upraviť vyššie uvedený kód na zistenie súvisiacich konceptov pre oblasti **Big Data** a **Machine Learning**
+* **Úloha 1**: Upravte vyššie uvedený kód a zistite súvisiace koncepty v oblastiach **veľkých dát** a **strojového učenia**
 * **Úloha 2**: [Premýšľajte o scenároch dátovej vedy](assignment.md)
 
-## Kredity
+## Poďakovanie
 
-Táto lekcia bola vytvorená s ♥️ [Dmitry Soshnikov](http://soshnikov.com)
+Túto lekciu vytvoril s ♥️ [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Zrieknutie sa zodpovednosti**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
