@@ -1,29 +1,32 @@
 # Ohtlike sidemete andmete visualiseerimise projekt
 
-Alustamiseks peab sul olema masinas paigaldatud NPM ja Node versiooniga **>=20.0.0**. Paigalda sõltuvused (npm install) ja seejärel käivita projekt lokaalselt (npm run serve):
+Alustamiseks installi npm ja Node.js **20.19+ or 22.12+**. Installi sõltuvused (`npm ci`) ja käivita seejärel projekt kohapeal (`npm run serve`).
 
 ## Projekti seadistamine
 ```
-npm install
+npm ci
 ```
 
-### Koostab ja laadib arendamiseks kiiresti uuesti
+### Kompileerib ja laadib arenduse ajal muudatused kuumalt uuesti
 ```
 npm run serve
 ```
 
-### Koostab ja minimeerib tootmiseks
+### Kompileerib ja minimeerib tootmiseks
 ```
 npm run build
 ```
 
-### Kontrollib ja parandab faile
+### Kontrollib koodi ESLintiga
 ```
 npm run lint
 ```
 
-### Kohanda seadistust
-Vaata [Konfiguratsiooni viidet](https://cli.vuejs.org/config/).
+### Kohanda konfiguratsiooni
+Vaata [Vite'i konfiguratsiooni viidet](https://vite.dev/config/).
+Arendusserver kuulab ainult localhosti. Tootmisfailid kirjutatakse asukohta `dist`.
+Vue ühilduvusversioon hoiab õppetunni `vue-d3-network` komponendi töökorras
+ilma vananenud Vue CLI sõltuvusahelat säilitamata.
 
 ---
 
