@@ -200,6 +200,43 @@ You can run this documentation offline by using [Docsify](https://docsify.js.org
 
 > Note, notebooks will not be rendered via Docsify, so when you need to run a notebook, do that separately in VS Code running a Python kernel.
 
+### Export the curriculum to PDF
+
+With Node.js 22.12 or newer, run these commands from the repository root:
+
+```sh
+npm ci
+npm run convert
+```
+
+The maintained [`md-to-pdf`](https://github.com/simonhaenisch/md-to-pdf) renderer
+uses Puppeteer to create `pdf/readme.pdf`. Installation downloads Chrome for
+Testing, so internet access and the [Chrome system dependencies](https://pptr.dev/guides/system-requirements)
+are required. To use an already installed compatible Chrome instead, set
+`PUPPETEER_SKIP_DOWNLOAD=true` before installation and
+`PUPPETEER_EXECUTABLE_PATH` to its executable before conversion.
+
+`docsifytopdf.js` remains the configuration file: `contents` lists sidebar files
+whose local Markdown links are expanded in order; `pathToPublic` selects the PDF
+destination; `pdfOptions` passes Puppeteer PDF options (including margins);
+`emulateMedia` selects `print` or `screen`. Lesson-relative Markdown and HTML
+images are resolved from each lesson, and links between exported chapters become
+PDF-internal links. Links to other local files refer to the checkout. Remote
+images require internet access. This exports lesson Markdown, not notebooks or
+Docsify plugins.
+
+With `removeTemp: true`, no intermediate files are written; set it to `false` to
+retain the assembled HTML beside the PDF for inspection. Missing local chapters
+or images, unsupported configuration options, and rendering errors fail the
+command with a nonzero exit code. Convert only trusted repository content:
+Markdown can contain HTML, and the renderer briefly serves the checkout locally.
+To use a different configuration, run `npm run convert -- path/to/config.js`
+(all configured paths remain relative to the repository root).
+
+Run `npm run test:pdf` for focused adapter tests and a real, local-image PDF
+conversion test. Generated PDFs and retained HTML are local artifacts; do not
+commit them.
+
 ## Other Curricula
 
 Our team produces other curricula! Check out:
