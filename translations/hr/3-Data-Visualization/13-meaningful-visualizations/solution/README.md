@@ -1,29 +1,32 @@
-# Projekt vizualizacije podataka Opasne veze
+# Projekt vizualizacije podataka Dangerous Liaisons
 
-Za početak, trebate osigurati da na vašem računalu imate instalirane NPM i Node **>=20.0.0**. Instalirajte ovisnosti (npm install) i zatim pokrenite projekt lokalno (npm run serve):
+Za početak instalirajte npm i Node.js **20.19+ or 22.12+**. Instalirajte ovisnosti (`npm ci`), a zatim pokrenite projekt lokalno (`npm run serve`).
 
 ## Postavljanje projekta
 ```
-npm install
+npm ci
 ```
 
-### Kompajlira i automatski osvježava za razvoj
+### Kompiliranje i automatsko ponovno učitavanje tijekom razvoja
 ```
 npm run serve
 ```
 
-### Kompajlira i minificira za produkciju
+### Kompiliranje i minimiziranje za produkciju
 ```
 npm run build
 ```
 
-### Lintira i popravlja datoteke
+### Provjera koda pomoću ESLinta
 ```
 npm run lint
 ```
 
 ### Prilagodba konfiguracije
-Pogledajte [Configuration Reference](https://cli.vuejs.org/config/).
+Pogledajte [referencu za konfiguraciju Vitea](https://vite.dev/config/).
+Razvojni poslužitelj sluša samo na localhostu. Produkcijske datoteke zapisuju se u `dist`.
+Kompatibilna međuverzija Vuea omogućuje da komponenta `vue-d3-network` iz lekcije nastavi raditi
+bez zadržavanja zastarjelog lanca ovisnosti Vue CLI-ja.
 
 ---
 

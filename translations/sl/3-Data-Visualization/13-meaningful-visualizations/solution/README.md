@@ -1,29 +1,32 @@
-# Vizualizacija podatkov projekta Nevarne povezave
+# Projekt vizualizacije podatkov Dangerous Liaisons
 
-Za začetek morate zagotoviti, da imate na svojem računalniku nameščen NPM in Node **>=20.0.0**. Namestite odvisnosti (npm install) in nato zaženite projekt lokalno (npm run serve):
+Za začetek namestite npm in Node.js **20.19+ or 22.12+**. Namestite odvisnosti (`npm ci`) in nato zaženite projekt lokalno (`npm run serve`).
 
 ## Nastavitev projekta
 ```
-npm install
+npm ci
 ```
 
-### Prevaja in vroče nalaga za razvoj
+### Prevajanje in samodejno ponovno nalaganje med razvojem
 ```
 npm run serve
 ```
 
-### Prevaja in stisne za produkcijo
+### Prevajanje in minimizacija za produkcijo
 ```
 npm run build
 ```
 
-### Preveri in popravi datoteke
+### Preverjanje kode z ESLint
 ```
 npm run lint
 ```
 
-### Prilagoditev konfiguracije
-Oglejte si [Configuration Reference](https://cli.vuejs.org/config/).
+### Prilagajanje konfiguracije
+Oglejte si [referenco konfiguracije Vite](https://vite.dev/config/).
+Razvojni strežnik posluša samo na localhost. Produkcijske datoteke so zapisane v `dist`.
+Združljivostna gradnja Vue ohranja delovanje komponente `vue-d3-network` v učni lekciji
+brez ohranjanja zastarele verige odvisnosti Vue CLI.
 
 ---
 
