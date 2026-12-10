@@ -1,43 +1,43 @@
-# Data Science pre začiatočníkov - Osnovy
+# Dátová veda pre začiatočníkov – učebné osnovy
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=344191198)
+[![Otvoriť v GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=344191198)
 
-[![GitHub license](https://img.shields.io/github/license/microsoft/Data-Science-For-Beginners.svg)](https://github.com/microsoft/Data-Science-For-Beginners/blob/master/LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/graphs/contributors/)
-[![GitHub issues](https://img.shields.io/github/issues/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/issues/)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/pulls/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![Licencia GitHub](https://img.shields.io/github/license/microsoft/Data-Science-For-Beginners.svg)](https://github.com/microsoft/Data-Science-For-Beginners/blob/master/LICENSE)
+[![Prispievatelia na GitHube](https://img.shields.io/github/contributors/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/graphs/contributors/)
+[![Problémy na GitHube](https://img.shields.io/github/issues/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/issues/)
+[![Žiadosti o stiahnutie na GitHube](https://img.shields.io/github/issues-pr/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/pulls/)
+[![Vítame PR](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/Data-Science-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/Data-Science-For-Beginners/watchers/)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/Data-Science-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/Data-Science-For-Beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/Data-Science-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/Data-Science-For-Beginners/stargazers/)
+[![Sledujúci na GitHube](https://img.shields.io/github/watchers/microsoft/Data-Science-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/Data-Science-For-Beginners/watchers/)
+[![Forky na GitHube](https://img.shields.io/github/forks/microsoft/Data-Science-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/Data-Science-For-Beginners/network/)
+[![Hviezdičky na GitHube](https://img.shields.io/github/stars/microsoft/Data-Science-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/Data-Science-For-Beginners/stargazers/)
 
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Fórum pre vývojárov Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
-Azure Cloud Advocates v Microsoft s radosťou ponúkajú 10-týždňový, 20-lekčný kurz zameraný na Data Science. Každá lekcia obsahuje predlekčný a poposledný kvíz, písomné inštrukcie na dokončenie lekcie, riešenie a úlohu. Naša projektová pedagogika vám umožňuje učiť sa pri tvorbe, čo je overený spôsob, ako nové zručnosti „zafixovať“.
+Azure Cloud Advocates v spoločnosti Microsoft s radosťou ponúkajú 10-týždňový učebný plán s 20 lekciami o dátovej vede. Každá lekcia obsahuje kvízy pred lekciou a po nej, písomné pokyny na absolvovanie lekcie, riešenie a zadanie. Naša projektovo orientovaná pedagogika vám umožňuje učiť sa pri tvorbe, čo je osvedčený spôsob, ako si nové zručnosti „osvojiť“.
 
-**Srdečná vďaka našim autorom:** [Jasmine Greenaway](https://www.twitter.com/paladique), [Dmitry Soshnikov](http://soshnikov.com), [Nitya Narasimhan](https://twitter.com/nitya), [Jalen McGee](https://twitter.com/JalenMcG), [Jen Looper](https://twitter.com/jenlooper), [Maud Levy](https://twitter.com/maudstweets), [Tiffany Souterre](https://twitter.com/TiffanySouterre), [Christopher Harrison](https://www.twitter.com/geektrainer).
+**Srdečne ďakujeme našim autorom:** [Jasmine Greenaway](https://www.twitter.com/paladique), [Dmitry Soshnikov](http://soshnikov.com), [Nitya Narasimhan](https://twitter.com/nitya), [Jalen McGee](https://twitter.com/JalenMcG), [Jen Looper](https://twitter.com/jenlooper), [Maud Levy](https://twitter.com/maudstweets), [Tiffany Souterre](https://twitter.com/TiffanySouterre), [Christopher Harrison](https://www.twitter.com/geektrainer).
 
-**🙏 Špeciálne poďakovanie 🙏 našim autorom, recenzentom a prispievateľom obsahu z [Microsoft Student Ambassador](https://studentambassadors.microsoft.com/),** hlavne Aaryan Arora, [Aditya Garg](https://github.com/AdityaGarg00), [Alondra Sanchez](https://www.linkedin.com/in/alondra-sanchez-molina/), [Ankita Singh](https://www.linkedin.com/in/ankitasingh007), [Anupam Mishra](https://www.linkedin.com/in/anupam--mishra/), [Arpita Das](https://www.linkedin.com/in/arpitadas01/), ChhailBihari Dubey, [Dibri Nsofor](https://www.linkedin.com/in/dibrinsofor), [Dishita Bhasin](https://www.linkedin.com/in/dishita-bhasin-7065281bb), [Majd Safi](https://www.linkedin.com/in/majd-s/), [Max Blum](https://www.linkedin.com/in/max-blum-6036a1186/), [Miguel Correa](https://www.linkedin.com/in/miguelmque/), [Mohamma Iftekher (Iftu) Ebne Jalal](https://twitter.com/iftu119), [Nawrin Tabassum](https://www.linkedin.com/in/nawrin-tabassum), [Raymond Wangsa Putra](https://www.linkedin.com/in/raymond-wp/), [Rohit Yadav](https://www.linkedin.com/in/rty2423), Samridhi Sharma, [Sanya Sinha](https://www.linkedin.com/mwlite/in/sanya-sinha-13aab1200),
+**🙏 Osobitne ďakujeme 🙏 našim autorom, recenzentom a prispievateľom k obsahu z radov [Microsoft Student Ambassador](https://studentambassadors.microsoft.com/),** najmä Aaryanovi Arorovi, [Aditya Garg](https://github.com/AdityaGarg00), [Alondra Sanchez](https://www.linkedin.com/in/alondra-sanchez-molina/), [Ankita Singh](https://www.linkedin.com/in/ankitasingh007), [Anupam Mishra](https://www.linkedin.com/in/anupam--mishra/), [Arpita Das](https://www.linkedin.com/in/arpitadas01/), ChhailBihari Dubey, [Dibri Nsofor](https://www.linkedin.com/in/dibrinsofor), [Dishita Bhasin](https://www.linkedin.com/in/dishita-bhasin-7065281bb), [Majd Safi](https://www.linkedin.com/in/majd-s/), [Max Blum](https://www.linkedin.com/in/max-blum-6036a1186/), [Miguel Correa](https://www.linkedin.com/in/miguelmque/), [Mohamma Iftekher (Iftu) Ebne Jalal](https://twitter.com/iftu119), [Nawrin Tabassum](https://www.linkedin.com/in/nawrin-tabassum), [Raymond Wangsa Putra](https://www.linkedin.com/in/raymond-wp/), [Rohit Yadav](https://www.linkedin.com/in/rty2423), Samridhi Sharma, [Sanya Sinha](https://www.linkedin.com/mwlite/in/sanya-sinha-13aab1200),
 [Sheena Narula](https://www.linkedin.com/in/sheena-narua-n/), [Tauqeer Ahmad](https://www.linkedin.com/in/tauqeerahmad5201/), Yogendrasingh Pawar , [Vidushi Gupta](https://www.linkedin.com/in/vidushi-gupta07/), [Jasleen Sondhi](https://www.linkedin.com/in/jasleen-sondhi/)
 
-|![Sketchnote by @sketchthedocs https://sketchthedocs.dev](../../translated_images/sk/00-Title.8af36cd35da1ac55.webp)|
+|![Sketchnote od @sketchthedocs https://sketchthedocs.dev](./sketchnotes/00-Title.png)|
 |:---:|
-| Data Science pre začiatočníkov - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
+| Dátová veda pre začiatočníkov - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 
 ### 🌐 Podpora viacerých jazykov
 
-#### Podporované cez GitHub Action (automatizované a vždy aktuálne)
+#### Preklady spravované pomocou [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](./README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[arabčina](../ar/README.md) | [bengálčina](../bn/README.md) | [bulharčina](../bg/README.md) | [barmčina (mjanmarská)](../my/README.md) | [čínština (zjednodušená)](../zh-CN/README.md) | [čínština (tradičná, Hongkong)](../zh-HK/README.md) | [čínština (tradičná, Macao)](../zh-MO/README.md) | [čínština (tradičná, Taiwan)](../zh-TW/README.md) | [chorvátčina](../hr/README.md) | [čeština](../cs/README.md) | [dánčina](../da/README.md) | [holandčina](../nl/README.md) | [estónčina](../et/README.md) | [fínčina](../fi/README.md) | [francúzština](../fr/README.md) | [nemčina](../de/README.md) | [gréčtina](../el/README.md) | [hebrejčina](../he/README.md) | [hindčina](../hi/README.md) | [maďarčina](../hu/README.md) | [indonézština](../id/README.md) | [taliančina](../it/README.md) | [japončina](../ja/README.md) | [kannadčina](../kn/README.md) | [khmérčina](../km/README.md) | [kórejčina](../ko/README.md) | [litovčina](../lt/README.md) | [malajčina](../ms/README.md) | [malajálamčina](../ml/README.md) | [maráthčina](../mr/README.md) | [nepálčina](../ne/README.md) | [nigérijský pidžin](../pcm/README.md) | [nórčina](../no/README.md) | [perzština (fársí)](../fa/README.md) | [poľština](../pl/README.md) | [portugalčina (Brazília)](../pt-BR/README.md) | [portugalčina (Portugalsko)](../pt-PT/README.md) | [pandžábčina (gurmukhí)](../pa/README.md) | [rumunčina](../ro/README.md) | [ruština](../ru/README.md) | [srbčina (cyrilika)](../sr/README.md) | [slovenčina](./README.md) | [slovinčina](../sl/README.md) | [španielčina](../es/README.md) | [svahilčina](../sw/README.md) | [švédčina](../sv/README.md) | [tagalčina (filipínčina)](../tl/README.md) | [tamilčina](../ta/README.md) | [telugčina](../te/README.md) | [thajčina](../th/README.md) | [turečtina](../tr/README.md) | [ukrajinčina](../uk/README.md) | [urdčina](../ur/README.md) | [vietnamčina](../vi/README.md)
 
-> **Uprednostňujete klonovanie lokálne?**
+> **Chcete si úložisko naklonovať lokálne?**
 >
-> Tento repozitár obsahuje preklady do viac ako 50 jazykov, čo výrazne zvyšuje veľkosť stiahnutia. Ak chcete klonovať bez prekladov, použite sparse checkout:
+> Toto úložisko obsahuje preklady do viac ako 50 jazykov, čo výrazne zväčšuje veľkosť sťahovania. Ak chcete klonovať bez prekladov, použite čiastočné načítanie:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -53,159 +53,160 @@ Azure Cloud Advocates v Microsoft s radosťou ponúkajú 10-týždňový, 20-lek
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Toto vám poskytne všetko potrebné na dokončenie kurzu s oveľa rýchlejším stiahnutím.
+> Získate tak všetko potrebné na absolvovanie kurzu a sťahovanie bude oveľa rýchlejšie.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Ak si želáte, aby boli podporované ďalšie jazyky s prekladmi, sú uvedené [tu](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
+**Ak si želáte ďalšie preklady, podporované jazyky nájdete [tu](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
 
 #### Pridajte sa k našej komunite 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Máme prebiehajúcu sériu Learn with AI na Discorde, dozviete sa viac a pripojíte sa na [Learn with AI Series](https://aka.ms/learnwithai/discord) od 18. do 30. septembra 2025. Dostanete tipy a triky na používanie GitHub Copilota pre Data Science.
+Na Discorde práve prebieha séria Learn with AI. Viac informácií a možnosť pridať sa k nám nájdete v rámci [série Learn with AI](https://aka.ms/learnwithai/discord), ktorá sa koná od 18. do 30. septembra 2025. Získate tipy a triky na používanie GitHub Copilot pre dátovú vedu.
 
-![Learn with AI series](../../translated_images/sk/1.2b28cdc6205e26fe.webp)
+![Séria Learn with AI](../../translated_images/sk/1.2b28cdc6205e26fe.webp)
 
 # Ste študent?
 
-Začnite s nasledujúcimi zdrojmi:
+Začnite s týmito zdrojmi:
 
-- [Stránka pre študentov](https://docs.microsoft.com/en-gb/learn/student-hub?WT.mc_id=academic-77958-bethanycheum) Na tejto stránke nájdete zdroje pre začiatočníkov, študentské balíky a dokonca aj spôsoby, ako získať bezplatný certifikačný poukaz. Toto je stránka, ktorú si chcete uložiť do záložiek a občas si ju pozrieť, pretože obsah aspoň raz za mesiac meníme.
-- [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77958-bethanycheum) Pridajte sa k globálnej komunite študentských ambasádorov, toto by mohla byť vaša cesta do Microsoftu.
+- [Stránka Student Hub](https://docs.microsoft.com/en-gb/learn/student-hub?WT.mc_id=academic-77958-bethanycheum) Na tejto stránke nájdete zdroje pre začiatočníkov, balíky pre študentov a dokonca aj možnosti, ako získať poukaz na certifikačnú skúšku zadarmo. Túto stránku si určite uložte do záložiek a pravidelne ju kontrolujte, pretože jej obsah aktualizujeme aspoň raz mesačne.
+- [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77958-bethanycheum) Pridajte sa ku globálnej komunite študentských ambasádorov; môže to byť vaša cesta do spoločnosti Microsoft.
 
 # Začíname
 
 ## 📚 Dokumentácia
 
-- **[Inštalačný návod](INSTALLATION.md)** - krok za krokom nastavenie pre začiatočníkov
-- **[Používateľský sprievodca](USAGE.md)** - príklady a bežné pracovné postupy
-- **[Riešenie problémov](TROUBLESHOOTING.md)** - riešenia bežných problémov
-- **[Sprievodca prispievania](CONTRIBUTING.md)** - ako prispieť do tohto projektu
-- **[Pre učiteľov](for-teachers.md)** - pedagogické vedenie a materiály do triedy
+- **[Sprievodca inštaláciou](INSTALLATION.md)** - Pokyny na nastavenie krok za krokom pre začiatočníkov
+- **[Používateľská príručka](USAGE.md)** - Príklady a bežné pracovné postupy
+- **[Riešenie problémov](TROUBLESHOOTING.md)** - Riešenia bežných problémov
+- **[Sprievodca prispievaním](CONTRIBUTING.md)** - Ako prispievať do tohto projektu
+- **[Pre učiteľov](for-teachers.md)** - Metodické pokyny a zdroje pre vyučovanie
 
 ## 👨‍🎓 Pre študentov
-> **Úplní začiatočníci**: Ste nový v oblasti data science? Začnite s našimi [príkladmi vhodnými pre začiatočníkov](examples/README.md)! Tieto jednoduché, dobre okomentované príklady vám pomôžu pochopiť základy predtým, než sa pustíte do celej osnovy.
-> **[Študenti](https://aka.ms/student-page)**: ak chcete používať túto osnovu sami, vytvorte si fork celého repozitára a cvičenia riešte samostatne, začínajúc prednáškovým kvízom. Potom si prečítajte prednášku a dokončite zvyšok aktivít. Pokúste sa vytvoriť projekty pochopením lekcií namiesto kopírovania riešení; tie však nájdete v priečinkoch /solutions v každej projektovo orientovanej lekcii. Ďalším nápadom je založiť študijnú skupinu s priateľmi a prejsť obsah spolu. Na ďalšie štúdium odporúčame [Microsoft Learn](https://docs.microsoft.com/en-us/users/jenlooper-2911/collections/qprpajyoy3x0g7?WT.mc_id=academic-77958-bethanycheum).
+> **Úplní začiatočníci**: Ste v dátovej vede noví? Začnite s našimi [príkladmi pre začiatočníkov](examples/README.md)! Tieto jednoduché a dobre okomentované príklady vám pomôžu pochopiť základy predtým, než sa pustíte do celého učebného plánu.
+> **[Študenti](https://aka.ms/student-page)**: ak chcete tento učebný plán používať samostatne, vytvorte si fork celého repozitára a vypracujte cvičenia vlastným tempom, začínajúc kvízom pred prednáškou. Potom si prečítajte prednášku a dokončite ostatné aktivity. Pokúste sa vytvárať projekty tak, že porozumiete lekciám, namiesto kopírovania kódu riešení; tento kód je však dostupný v priečinkoch /solutions v každej lekcii zameranej na projekt. Ďalšou možnosťou je založiť si s priateľmi študijnú skupinu a prechádzať obsah spoločne. Na ďalšie štúdium odporúčame [Microsoft Learn](https://docs.microsoft.com/en-us/users/jenlooper-2911/collections/qprpajyoy3x0g7?WT.mc_id=academic-77958-bethanycheum).
 
-**Rýchly štart:**
-1. Skontrolujte [Inštalačný návod](INSTALLATION.md) a nastavte si prostredie
-2. Prečítajte si [Používateľský sprievodca](USAGE.md), aby ste sa naučili pracovať s osnovou
-3. Začnite s Lekciou 1 a pokračujte postupne
-4. Pridajte sa k našej [Discord komunite](https://aka.ms/ds4beginners/discord) pre podporu
+**Rýchly začiatok:**
+1. Podľa [Sprievodcu inštaláciou](INSTALLATION.md) si nastavte svoje prostredie
+2. Prečítajte si [Používateľskú príručku](USAGE.md), aby ste sa naučili pracovať s učebným plánom
+3. Začnite lekciou 1 a postupujte v poradí
+4. Pridajte sa k našej [komunite na Discorde](https://aka.ms/ds4beginners/discord), kde získate podporu
 
 ## 👩‍🏫 Pre učiteľov
-> **Učitelia**: zahrnuli sme [niekoľko návrhov](for-teachers.md), ako tento učebný plán používať. Radi privítame vaše spätné väzby [na našom diskusnom fóre](https://github.com/microsoft/Data-Science-For-Beginners/discussions)!
 
-## Spoznajte tím
+> **Učitelia**: [pripravili sme niekoľko návrhov](for-teachers.md), ako používať tento učebný plán. Budeme radi za vašu spätnú väzbu [na našom diskusnom fóre](https://github.com/microsoft/Data-Science-For-Beginners/discussions)!
 
-[![Promo video](../../ds-for-beginners.gif)](https://youtu.be/8mzavjQSMM4 "Promo video")
+## Zoznámte sa s tímom
 
-**Gif od** [Mohit Jaisal](https://www.linkedin.com/in/mohitjaisal)
+[![Propagačné video](../../ds-for-beginners.gif)](https://youtu.be/8mzavjQSMM4 "Propagačné video")
 
-> 🎥 Kliknite na obrázok vyššie pre video o projekte a ľuďoch, ktorí ho vytvorili!
+**Gif vytvoril** [Mohit Jaisal](https://www.linkedin.com/in/mohitjaisal)
 
-## Pedagógia
+> 🎥 Kliknutím na obrázok vyššie si pozrite video o projekte a ľuďoch, ktorí ho vytvorili!
 
-Pri tvorbe tohto učebného plánu sme si zvolili dva pedagogické princípy: zabezpečiť, aby bol založený na projektoch a aby obsahoval časté kvízy. Na konci tejto série sa študenti naučia základné princípy dátovej vedy, vrátane etických konceptov, prípravy dát, rôznych spôsobov práce s dátami, vizualizácie dát, analýzy dát, reálnych prípadov použitia dátovej vedy a ďalšie.
+## Pedagogika
 
-Okrem toho kvíz s nízkou záťažou pred hodinou nastavuje študentovi cieľ učiť sa danú tému, zatiaľ čo druhý kvíz po hodine zabezpečuje ďalšie udržanie vedomostí. Tento učebný plán bol navrhnutý tak, aby bol flexibilný a zábavný, a môže byť absolvovaný celý alebo čiastočne. Projekty začínajú malé a postupne sa počas 10 týždňového cyklu stávajú zložitejšími.
+Pri tvorbe tohto učebného plánu sme si zvolili dva pedagogické princípy: zabezpečiť, aby bol založený na projektoch a aby obsahoval pravidelné kvízy. Na konci tejto série budú študenti poznať základné princípy dátovej vedy vrátane etických koncepcií, prípravy údajov, rôznych spôsobov práce s údajmi, vizualizácie údajov, analýzy údajov, prípadov využitia dátovej vedy v reálnom svete a ďalších tém.
 
-> Nájdite náš [Kódex správania](CODE_OF_CONDUCT.md), [Príspevky](CONTRIBUTING.md), [Preklady](TRANSLATIONS.md) pravidlá. Radi privítame vašu konštruktívnu spätnú väzbu!
+Nenáročný kvíz pred vyučovaním zároveň nasmeruje študenta na tému, ktorú sa bude učiť, zatiaľ čo druhý kvíz po vyučovaní pomáha lepšie si učivo zapamätať. Tento učebný plán bol navrhnutý tak, aby bol flexibilný a zábavný, a možno ho absolvovať celý alebo len čiastočne. Projekty začínajú jednoducho a do konca 10-týždňového cyklu sa postupne stávajú zložitejšími.
+
+> Prečítajte si naše pokyny [Kódex správania](CODE_OF_CONDUCT.md), [Prispievanie](CONTRIBUTING.md) a [Preklady](CONTRIBUTING.md#for-translations). Uvítame vašu konštruktívnu spätnú väzbu!
 
 ## Každá lekcia obsahuje:
 
-- Voliteľnú náčrtnú poznámku (sketchnote)
+- Voliteľnú sketchnote
 - Voliteľné doplnkové video
-- Rozcvičkový kvíz pred lekciou
-- Písanú lekciu
-- Pre lekcie založené na projektoch, krok za krokom návody na vytvorenie projektu
-- Overenia vedomostí
-- Výzvu
+- Úvodný kvíz pred lekciou
+- Písomnú lekciu
+- Pri projektových lekciách podrobné návody na vytvorenie projektu
+- Kontrolné otázky
+- Výzva
 - Doplnkové čítanie
 - Zadanie
 - [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/)
 
-> **Poznámka o kvízoch**: Všetky kvízy sú obsiahnuté v priečinku Quiz-App, celkovo 40 kvízov po tri otázky v každom. Sú prepojené v rámci lekcií, ale aplikáciu kvízov je možné spustiť lokálne alebo nasadiť na Azure; nasledujte inštrukcie v priečinku `quiz-app`. Postupne sa lokalizujú.
+> **Poznámka ku kvízom**: Všetky kvízy sa nachádzajú v priečinku Quiz-App; celkovo ide o 40 kvízov, každý s tromi otázkami. Odkazy na ne nájdete v lekciách, no kvízovú aplikáciu možno spustiť lokálne alebo nasadiť do Azure; postupujte podľa pokynov v priečinku `quiz-app`. Postupne sa lokalizujú.
 
 ## 🎓 Príklady vhodné pre začiatočníkov
 
-**Noví v dátovej vede?** Vytvorili sme špeciálny [adresár príkladov](examples/README.md) so jednoduchým, dobre komentovaným kódom, ktorý vám pomôže začať:
+**Začínate s dátovou vedou?** Vytvorili sme špeciálny [adresár s príkladmi](examples/README.md) s jednoduchým, dobre okomentovaným kódom, ktorý vám pomôže začať:
 
-- 🌟 **Hello World** - Váš prvý program v dátovej vede
-- 📂 **Načítavanie dát** - Naučte sa čítať a skúmať datasety
-- 📊 **Jednoduchá analýza** - Vypočítajte štatistiky a nájdite vzory
-- 📈 **Základná vizualizácia** - Vytvorte grafy a diagramy
-- 🔬 **Projekt z reálneho sveta** - Kompletný pracovný tok od začiatku do konca
+- 🌟 **Hello World** - Váš prvý program v oblasti dátovej vedy
+- 📂 **Načítanie údajov** - Naučte sa čítať a skúmať súbory údajov
+- 📊 **Jednoduchá analýza** - Vypočítajte štatistiky a hľadajte vzory
+- 📈 **Základy vizualizácie** - Vytvárajte grafy a diagramy
+- 🔬 **Projekt z reálneho sveta** - Kompletný pracovný postup od začiatku do konca
 
-Každý príklad obsahuje podrobné komentáre vysvetľujúce každý krok, čo je ideálne pre úplných začiatočníkov!
+Každý príklad obsahuje podrobné komentáre vysvetľujúce každý krok, takže je ideálny pre úplných začiatočníkov!
 
 👉 **[Začnite s príkladmi](examples/README.md)** 👈
 
 ## Lekcie
 
 
-|![ Sketchnote od @sketchthedocs https://sketchthedocs.dev](../../translated_images/sk/00-Roadmap.4905d6567dff4753.webp)|
+|![ Sketchnote od @sketchthedocs https://sketchthedocs.dev](./sketchnotes/00-Roadmap.png)|
 |:---:|
-| Dátová veda pre začiatočníkov: Plán - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
+| Dátová veda pre začiatočníkov: plán - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 
 
-| Číslo lekcie | Téma | Skupina lekcií | Ciele učenia | Prepojená lekcia | Autor |
+| Číslo lekcie | Téma | Skupina lekcií | Ciele vzdelávania | Odkaz na lekciu | Autor |
 | :-----------: | :----------------------------------------: | :--------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------: | :----: |
-| 01 | Definovanie dátovej vedy | [Úvod](1-Introduction/README.md) | Naučte sa základné koncepty dátovej vedy a ako súvisí s umelou inteligenciou, strojovým učením a veľkými dátami. | [lekcia](1-Introduction/01-defining-data-science/README.md) [video](https://youtu.be/beZ7Mb_oz9I) | [Dmitry](http://soshnikov.com) |
-| 02 | Etika dátovej vedy | [Úvod](1-Introduction/README.md) | Koncepty, výzvy a rámce etiky dát. | [lekcia](1-Introduction/02-ethics/README.md) | [Nitya](https://twitter.com/nitya) |
-| 03 | Definovanie dát | [Úvod](1-Introduction/README.md) | Ako sa klasifikujú dáta a ich bežné zdroje. | [lekcia](1-Introduction/03-defining-data/README.md) | [Jasmine](https://www.twitter.com/paladique) |
-| 04 | Úvod do štatistiky a pravdepodobnosti | [Úvod](1-Introduction/README.md) | Matematické techniky pravdepodobnosti a štatistiky na porozumenie dát. | [lekcia](1-Introduction/04-stats-and-probability/README.md) [video](https://youtu.be/Z5Zy85g4Yjw) | [Dmitry](http://soshnikov.com) |
-| 05 | Práca s relačnými dátami | [Práca s dátami](2-Working-With-Data/README.md) | Úvod do relačných dát a základy skúmania a analýzy relačných dát pomocou štruktúrovaného dopytovacieho jazyka, známeho ako SQL (vyslovované “see-quell”). | [lekcia](2-Working-With-Data/05-relational-databases/README.md) | [Christopher](https://www.twitter.com/geektrainer) | | |
-| 06 | Práca s NoSQL dátami | [Práca s dátami](2-Working-With-Data/README.md) | Úvod do nerelačných dát, ich rôznych typov a základy skúmania a analýzy dokumentových databáz. | [lekcia](2-Working-With-Data/06-non-relational/README.md) | [Jasmine](https://twitter.com/paladique)|
-| 07 | Práca s Python | [Práca s dátami](2-Working-With-Data/README.md) | Základy používania Pythonu na prieskum dát s knižnicami, ako je Pandas. Odporúča sa základné znalosť programovania v Pythone. | [lekcia](2-Working-With-Data/07-python/README.md) [video](https://youtu.be/dZjWOGbsN4Y) | [Dmitry](http://soshnikov.com) |
-| 08 | Príprava dát | [Práca s dátami](2-Working-With-Data/README.md) | Témy o technikách čistenia a transformácie dát na riešenie výziev so chýbajúcimi, nepresnými alebo neúplnými dátami. | [lekcia](2-Working-With-Data/08-data-preparation/README.md) | [Jasmine](https://www.twitter.com/paladique) |
-| 09 | Vizualizácia množstiev | [Vizualizácia dát](3-Data-Visualization/README.md) | Naučte sa používať Matplotlib na vizualizáciu údajov o vtákoch 🦆 | [lekcia](3-Data-Visualization/09-visualization-quantities/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 10 | Vizualizácia rozdelení dát | [Vizualizácia dát](3-Data-Visualization/README.md) | Vizualizácia pozorovaní a trendov v rámci intervalu. | [lekcia](3-Data-Visualization/10-visualization-distributions/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 11 | Vizualizácia pomerov | [Vizualizácia dát](3-Data-Visualization/README.md) | Vizualizácia diskrétnych a zoskupených percent. | [lekcia](3-Data-Visualization/11-visualization-proportions/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 12 | Vizualizácia vzťahov | [Vizualizácia dát](3-Data-Visualization/README.md) | Vizualizácia spojení a korelácií medzi dátovými sadami a ich premennými. | [lekcia](3-Data-Visualization/12-visualization-relationships/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 13 | Významné vizualizácie | [Vizualizácia dát](3-Data-Visualization/README.md) | Techniky a odporúčania na vytváranie hodnotných vizualizácií pre efektívne riešenie problémov a získavanie poznatkov. | [lekcia](3-Data-Visualization/13-meaningful-visualizations/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 14 | Úvod do životného cyklu dátovej vedy | [Životný cyklus](4-Data-Science-Lifecycle/README.md) | Úvod do životného cyklu dátovej vedy a jeho prvého kroku – získavanie a extrahovanie dát. | [lekcia](4-Data-Science-Lifecycle/14-Introduction/README.md) | [Jasmine](https://twitter.com/paladique) |
-| 15 | Analyzovanie | [Životný cyklus](4-Data-Science-Lifecycle/README.md) | Táto fáza životného cyklu dátovej vedy sa zameriava na techniky analýzy dát. | [lekcia](4-Data-Science-Lifecycle/15-analyzing/README.md) | [Jasmine](https://twitter.com/paladique) | | |
-| 16 | Komunikácia | [Životný cyklus](4-Data-Science-Lifecycle/README.md) | Táto fáza životného cyklu dátovej vedy sa zameriava na prezentovanie poznatkov z dát spôsobom, ktorý uľahčuje pochopenie pre rozhodovateľov. | [lekcia](4-Data-Science-Lifecycle/16-communication/README.md) | [Jalen](https://twitter.com/JalenMcG) | | |
-| 17 | Dátová veda v cloude | [Cloud Data](5-Data-Science-In-Cloud/README.md) | Táto séria lekcií predstavuje dátovú vedu v cloude a jej výhody. | [lekcia](5-Data-Science-In-Cloud/17-Introduction/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) a [Maud](https://twitter.com/maudstweets) |
-| 18 | Dátová veda v cloude | [Cloud Data](5-Data-Science-In-Cloud/README.md) | Tréning modelov pomocou nástrojov Low Code. |[lekcia](5-Data-Science-In-Cloud/18-Low-Code/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) a [Maud](https://twitter.com/maudstweets) |
-| 19 | Dátová veda v cloude | [Cloud Data](5-Data-Science-In-Cloud/README.md) | Nasadzovanie modelov cez Azure Machine Learning Studio. | [lekcia](5-Data-Science-In-Cloud/19-Azure/README.md)| [Tiffany](https://twitter.com/TiffanySouterre) a [Maud](https://twitter.com/maudstweets) |
-| 20 | Dátová veda v teréne | [In the Wild](6-Data-Science-In-Wild/README.md) | Projekty založené na dátovej vede v reálnom svete. | [lekcia](6-Data-Science-In-Wild/20-Real-World-Examples/README.md) | [Nitya](https://twitter.com/nitya) |
+| 01 | Definícia dátovej vedy | [Úvod](1-Introduction/README.md) | Naučte sa základné koncepty dátovej vedy a jej súvislosť s umelou inteligenciou, strojovým učením a veľkými dátami. | [lekcia](1-Introduction/01-defining-data-science/README.md) [video](https://youtu.be/beZ7Mb_oz9I) | [Dmitry](http://soshnikov.com) |
+| 02 | Etika dátovej vedy | [Úvod](1-Introduction/README.md) | Koncepty, výzvy a rámce etiky v oblasti dát. | [lekcia](1-Introduction/02-ethics/README.md) | [Nitya](https://twitter.com/nitya) |
+| 03 | Definícia dát | [Úvod](1-Introduction/README.md) | Ako sa údaje klasifikujú a aké sú ich bežné zdroje. | [lekcia](1-Introduction/03-defining-data/README.md) | [Jasmine](https://www.twitter.com/paladique) |
+| 04 | Úvod do štatistiky a pravdepodobnosti | [Úvod](1-Introduction/README.md) | Matematické techniky pravdepodobnosti a štatistiky na pochopenie údajov. | [lekcia](1-Introduction/04-stats-and-probability/README.md) [video](https://youtu.be/Z5Zy85g4Yjw) | [Dmitry](http://soshnikov.com) |
+| 05 | Práca s relačnými údajmi | [Práca s údajmi](2-Working-With-Data/README.md) | Úvod do relačných údajov a základy skúmania a analýzy relačných údajov pomocou štruktúrovaného dotazovacieho jazyka, známeho aj ako SQL (vyslovuje sa „sí-kvel“). | [lekcia](2-Working-With-Data/05-relational-databases/README.md) | [Christopher](https://www.twitter.com/geektrainer) | | |
+| 06 | Práca s údajmi NoSQL | [Práca s údajmi](2-Working-With-Data/README.md) | Úvod do nerelačných údajov, ich rôznych typov a základov skúmania a analýzy databáz dokumentov. | [lekcia](2-Working-With-Data/06-non-relational/README.md) | [Jasmine](https://twitter.com/paladique)|
+| 07 | Práca s Pythonom | [Práca s údajmi](2-Working-With-Data/README.md) | Základy používania jazyka Python na skúmanie údajov pomocou knižníc, ako je Pandas. Odporúčajú sa základné znalosti programovania v Pythone. | [lekcia](2-Working-With-Data/07-python/README.md) [video](https://youtu.be/dZjWOGbsN4Y) | [Dmitry](http://soshnikov.com) |
+| 08 | Príprava údajov | [Práca s údajmi](2-Working-With-Data/README.md) | Techniky čistenia a transformácie údajov na riešenie problémov s chýbajúcimi, nepresnými alebo neúplnými údajmi. | [lekcia](2-Working-With-Data/08-data-preparation/README.md) | [Jasmine](https://www.twitter.com/paladique) |
+| 09 | Vizualizácia množstiev | [Vizualizácia údajov](3-Data-Visualization/README.md) | Naučte sa používať Matplotlib na vizualizáciu údajov o vtákoch 🦆 | [lekcia](3-Data-Visualization/09-visualization-quantities/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 10 | Vizualizácia rozdelení údajov | [Vizualizácia údajov](3-Data-Visualization/README.md) | Vizualizácia pozorovaní a trendov v rámci intervalu. | [lekcia](3-Data-Visualization/10-visualization-distributions/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 11 | Vizualizácia podielov | [Vizualizácia údajov](3-Data-Visualization/README.md) | Vizualizácia diskrétnych a zoskupených percent. | [lekcia](3-Data-Visualization/11-visualization-proportions/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 12 | Vizualizácia vzťahov | [Vizualizácia údajov](3-Data-Visualization/README.md) | Vizualizácia súvislostí a korelácií medzi súbormi údajov a ich premennými. | [lekcia](3-Data-Visualization/12-visualization-relationships/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 13 | Zmysluplné vizualizácie | [Vizualizácia údajov](3-Data-Visualization/README.md) | Techniky a odporúčania, vďaka ktorým budú vaše vizualizácie prínosné pri efektívnom riešení problémov a získavaní poznatkov. | [lekcia](3-Data-Visualization/13-meaningful-visualizations/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 14 | Úvod do životného cyklu dátovej vedy | [Životný cyklus](4-Data-Science-Lifecycle/README.md) | Úvod do životného cyklu dátovej vedy a jeho prvého kroku, ktorým je získavanie a extrakcia údajov. | [lekcia](4-Data-Science-Lifecycle/14-Introduction/README.md) | [Jasmine](https://twitter.com/paladique) |
+| 15 | Analýza | [Životný cyklus](4-Data-Science-Lifecycle/README.md) | Táto fáza životného cyklu dátovej vedy sa zameriava na techniky analýzy údajov. | [lekcia](4-Data-Science-Lifecycle/15-analyzing/README.md) | [Jasmine](https://twitter.com/paladique) | | |
+| 16 | Komunikácia | [Životný cyklus](4-Data-Science-Lifecycle/README.md) | Táto fáza životného cyklu dátovej vedy sa zameriava na prezentovanie poznatkov z údajov tak, aby im osoby s rozhodovacou právomocou ľahšie porozumeli. | [lekcia](4-Data-Science-Lifecycle/16-communication/README.md) | [Jalen](https://twitter.com/JalenMcG) | | |
+| 17 | Dátová veda v cloude | [Cloudové údaje](5-Data-Science-In-Cloud/README.md) | Táto séria lekcií predstavuje dátovú vedu v cloude a jej výhody. | [lekcia](5-Data-Science-In-Cloud/17-Introduction/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) a [Maud](https://twitter.com/maudstweets) |
+| 18 | Dátová veda v cloude | [Cloudové údaje](5-Data-Science-In-Cloud/README.md) | Trénovanie modelov pomocou nástrojov s nízkou mierou programovania. |[lekcia](5-Data-Science-In-Cloud/18-Low-Code/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) a [Maud](https://twitter.com/maudstweets) |
+| 19 | Dátová veda v cloude | [Cloudové údaje](5-Data-Science-In-Cloud/README.md) | Nasadzovanie modelov pomocou Azure Machine Learning Studio. | [lekcia](5-Data-Science-In-Cloud/19-Azure/README.md)| [Tiffany](https://twitter.com/TiffanySouterre) a [Maud](https://twitter.com/maudstweets) |
+| 20 | Dátová veda v praxi | [V praxi](6-Data-Science-In-Wild/README.md) | Projekty založené na dátovej vede v reálnom svete. | [lekcia](6-Data-Science-In-Wild/20-Real-World-Examples/README.md) | [Nitya](https://twitter.com/nitya) |
 
 ## GitHub Codespaces
 
-Postupujte podľa týchto krokov, aby ste otvorili tento príklad v Codespace:
-1. Kliknite na rozbaľovacie menu Kód a vyberte možnosť Otvoriť v Codespaces.
-2. Vyberte + Nový codespace v spodnej časti panela.
-Pre viac informácií pozrite si [dokumentáciu GitHub](https://docs.github.com/en/codespaces/developing-in-codespaces/creating-a-codespace-for-a-repository#creating-a-codespace).
+Ak chcete tento príklad otvoriť v Codespace, postupujte takto:
+1. Kliknite na rozbaľovaciu ponuku Code a vyberte možnosť Open with Codespaces.
+2. V spodnej časti panela vyberte + New codespace.
+Ďalšie informácie nájdete v [dokumentácii GitHubu](https://docs.github.com/en/codespaces/developing-in-codespaces/creating-a-codespace-for-a-repository#creating-a-codespace).
 
-## VSCode Remote - Kontajnery
-Postupujte podľa týchto krokov, aby ste otvorili tento repozitár v kontejnery pomocou vášho lokálneho počítača a VSCode s rozšírením VS Code Remote - Containers:
+## VSCode Remote - Containers
+Ak chcete otvoriť toto úložisko v kontajneri pomocou svojho počítača a VSCode s rozšírením VS Code Remote - Containers, postupujte takto:
 
-1. Ak používate kontajner na vývoj po prvýkrát, uistite sa, prosím, že váš systém spĺňa požiadavky (t.j. máte nainštalovaný Docker) v [dokumentácii pre začiatočníkov](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started).
+1. Ak vývojový kontajner používate prvýkrát, uistite sa, že váš systém spĺňa predpoklady (t. j. máte nainštalovaný Docker) uvedené v [dokumentácii pre začiatočníkov](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started).
 
-Pre využitie tohto repozitára môžete buď otvoriť repozitár v izolovanom Docker volume:
+Toto úložisko môžete použiť tak, že ho otvoríte v izolovanom zväzku Docker:
 
-**Poznámka**: Pod kapotou sa použije príkaz Remote-Containers: **Clone Repository in Container Volume...** na naklonovanie zdrojového kódu do Docker volume namiesto lokálneho súborového systému. [Volume](https://docs.docker.com/storage/volumes/) sú preferovaný mechanizmus pre uchovávanie dát kontajnera.
+**Poznámka**: V pozadí sa na klonovanie zdrojového kódu do zväzku Docker namiesto lokálneho súborového systému použije príkaz Remote-Containers: **Clone Repository in Container Volume...**. [Zväzky](https://docs.docker.com/storage/volumes/) sú preferovaným spôsobom uchovávania údajov kontajnera.
 
-Alebo otvorte lokálne naklonovanú alebo stiahnutú verziu repozitára:
+Alebo otvorte lokálne naklonovanú či stiahnutú verziu úložiska:
 
-- Naklonujte si tento repozitár do lokálneho súborového systému.
-- Stlačte F1 a vyberte príkaz **Remote-Containers: Open Folder in Container...**.
-- Vyberte naklonovanú kópiu tohto priečinka, počkajte kým sa kontajner spustí, a vyskúšajte to.
+- Naklonujte toto úložisko do svojho lokálneho súborového systému.
+- Stlačte kláves F1 a vyberte príkaz **Remote-Containers: Open Folder in Container...**.
+- Vyberte naklonovanú kópiu tohto priečinka, počkajte, kým sa spustí kontajner, a vyskúšajte si prácu s ním.
 
-## Offline prístup
+## Prístup offline
 
-Túto dokumentáciu môžete používať aj offline pomocou [Docsify](https://docsify.js.org/#/). Forknite tento repozitár, [nainštalujte Docsify](https://docsify.js.org/#/quickstart) na vašom lokálnom počítači, potom v koreňovom priečinku tohto repozitára zadajte `docsify serve`. Webová stránka bude dostupná na porte 3000 na vašom localhost: `localhost:3000`.
+Túto dokumentáciu môžete používať offline pomocou nástroja [Docsify](https://docsify.js.org/#/). Vytvorte fork tohto úložiska, [nainštalujte Docsify](https://docsify.js.org/#/quickstart) na svoj lokálny počítač a potom v koreňovom priečinku tohto úložiska zadajte `docsify serve`. Webová stránka bude dostupná na porte 3000 na vašom lokálnom počítači: `localhost:3000`.
 
-> Poznámka, notebooky sa cez Docsify nevykresľujú, preto ak potrebujete spustiť notebook, robte to samostatne vo VS Code s bežiacim Python kernelom.
+> Poznámka: notebooky sa cez Docsify nevykreslia, takže ak potrebujete spustiť notebook, urobte to samostatne vo VS Code so spusteným jadrom Pythonu.
 
-## Iné učebné plány
+## Ďalšie učebné osnovy
 
-Náš tím vytvára aj iné učebné plány! Pozrite si:
+Náš tím vytvára aj ďalšie učebné osnovy! Pozrite si:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j for Beginners](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![LangChain4j pre začiatočníkov](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
 [![LangChain.js pre začiatočníkov](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
 [![LangChain pre začiatočníkov](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
@@ -214,11 +215,11 @@ Náš tím vytvára aj iné učebné plány! Pozrite si:
 [![AZD pre začiatočníkov](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Edge AI pre začiatočníkov](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![MCP pre začiatočníkov](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI Agenti pre začiatočníkov](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Agenti AI pre začiatočníkov](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Séria Generatívnej AI
+### Séria o generatívnej AI
 [![Generatívna AI pre začiatočníkov](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Generatívna AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
 [![Generatívna AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
@@ -226,9 +227,9 @@ Náš tím vytvára aj iné učebné plány! Pozrite si:
 
 ---
  
-### Základné učenie
-[![ML pre začiatočníkov](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Dáta vedy pre začiatočníkov](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+### Základy
+[![Strojové učenie pre začiatočníkov](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![Dátová veda pre začiatočníkov](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
 [![AI pre začiatočníkov](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Kybernetická bezpečnosť pre začiatočníkov](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
 [![Webový vývoj pre začiatočníkov](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
@@ -238,26 +239,26 @@ Náš tím vytvára aj iné učebné plány! Pozrite si:
 ---
  
 ### Séria Copilot
-[![Copilot pre AI párované programovanie](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot na párové programovanie s AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot pre C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot dobrodružstvo](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Dobrodružstvo s Copilotom](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## Získanie Pomoci
+## Pomoc
 
-**Máte problémy?** Skontrolujte náš [Sprievodca riešením problémov](TROUBLESHOOTING.md) pre riešenia bežných problémov.
+**Narazili ste na problém?** Pozrite si nášho [sprievodcu riešením problémov](TROUBLESHOOTING.md), kde nájdete riešenia bežných problémov.
 
-Ak ste zablokovaní alebo máte otázky týkajúce sa vývoja AI aplikácií, pripojte sa k ostatným študentom a skúseným vývojárom v diskusiách o MCP. Je to podporná komunita, kde sú otázky vítané a vedomosti sa slobodne zdieľajú.
+Ak sa zaseknete alebo máte otázky týkajúce sa vytvárania aplikácií s AI, zapojte sa do diskusií o MCP s ostatnými študentmi a skúsenými vývojármi. Je to podporná komunita, kde sú otázky vítané a znalosti sa slobodne zdieľajú.
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Microsoft Foundry na Discorde](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Ak máte spätnú väzbu k produktu alebo narazíte na chyby počas tvorby, navštívte:
+Ak chcete poskytnúť spätnú väzbu k produktu alebo nahlásiť chyby pri jeho vytváraní, navštívte:
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Fórum pre vývojárov Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zrieknutie sa zodpovednosti**:
-Tento dokument bol preložený pomocou automatizovanej prekladateľskej služby AI [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím uvedomte si, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Originálny dokument v jeho pôvodnom jazyku by sa mal považovať za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
