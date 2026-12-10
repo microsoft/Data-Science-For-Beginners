@@ -1,167 +1,172 @@
-# Definindo Ciência de Dados
+# Definir a Ciência de Dados
 
-| ![Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/pt-PT/01-Definitions.1b14ddc9525dc0d9.webp) |
+| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pt-PT/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
-|              Definindo Ciência de Dados - _Sketchnote por [@nitya](https://twitter.com/nitya)_         |
+|              Definir a Ciência de Dados - _Nota visual de [@nitya](https://twitter.com/nitya)_               |
 
 ---
 
-[![Vídeo Definindo Ciência de Dados](../../../../translated_images/pt-PT/video-def-ds.6623ee2392ef1abf.webp)](https://youtu.be/beZ7Mb_oz9I)
+[![Vídeo sobre a definição de Ciência de Dados](../../../../translated_images/pt-PT/video-def-ds.6623ee2392ef1abf.webp)](https://youtu.be/beZ7Mb_oz9I)
 
 ## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
-## O que é Dados?
-No nosso dia a dia, estamos constantemente rodeados por dados. O texto que está a ler agora é um dado. A lista de números de telefone dos seus amigos no seu smartphone é um dado, assim como a hora atual exibida no seu relógio. Como seres humanos, operamos naturalmente com dados ao contar o dinheiro que temos ou ao escrever cartas para os nossos amigos.
+## O que são dados?
+No nosso dia a dia, estamos constantemente rodeados de dados. O texto que está a ler agora são dados. A lista de números de telefone dos seus amigos no seu smartphone são dados, tal como a hora apresentada no seu relógio. Enquanto seres humanos, lidamos naturalmente com dados ao contar o dinheiro que temos ou ao escrever cartas aos nossos amigos.
 
-No entanto, os dados tornaram-se muito mais críticos com a criação dos computadores. A principal função dos computadores é realizar cálculos, mas eles precisam de dados para operar. Assim, precisamos entender como os computadores armazenam e processam dados.
+No entanto, os dados tornaram-se muito mais importantes com a criação dos computadores. A principal função dos computadores é efetuar cálculos, mas precisam de dados sobre os quais operar. Por isso, precisamos de compreender como os computadores armazenam e processam dados.
 
-Com o surgimento da Internet, o papel dos computadores como dispositivos de manipulação de dados aumentou. Se pensar bem, agora usamos os computadores cada vez mais para processamento e comunicação de dados, em vez de cálculos propriamente ditos. Quando escrevemos um e-mail para um amigo ou pesquisamos alguma informação na Internet - estamos essencialmente a criar, armazenar, transmitir e manipular dados.
-> Consegue lembrar-se da última vez que usou um computador para realmente calcular algo?
+Com o aparecimento da Internet, o papel dos computadores enquanto dispositivos de tratamento de dados aumentou. Se pensarmos bem, usamos cada vez mais os computadores para processar dados e comunicar, em vez de efetuar cálculos propriamente ditos. Quando escrevemos um e-mail a um amigo ou procuramos informação na Internet, estamos essencialmente a criar, armazenar, transmitir e manipular dados.
+> Consegue recordar-se da última vez que usou um computador para efetuar um cálculo? 
 
-## O que é Ciência de Dados?
+## O que é a Ciência de Dados?
 
-Na [Wikipedia](https://en.wikipedia.org/wiki/Data_science), **Ciência de Dados** é definida como *um campo científico que utiliza métodos científicos para extrair conhecimento e insights de dados estruturados e não estruturados, e aplicar conhecimento e insights acionáveis a partir de dados em uma ampla gama de domínios de aplicação*.
+Na [Wikipédia](https://en.wikipedia.org/wiki/Data_science), **Ciência de Dados** é definida como *um campo científico que utiliza métodos científicos para extrair conhecimento e informações relevantes de dados estruturados e não estruturados, e aplicar esse conhecimento e essas informações em que se pode agir numa ampla variedade de domínios de aplicação*. 
 
 Esta definição destaca os seguintes aspetos importantes da ciência de dados:
 
-* O principal objetivo da ciência de dados é **extrair conhecimento** dos dados, ou seja, **compreender** os dados, encontrar algumas relações ocultas e construir um **modelo**.
-* A ciência de dados utiliza **métodos científicos**, como probabilidade e estatística. Na verdade, quando o termo *ciência de dados* foi introduzido pela primeira vez, algumas pessoas argumentaram que ciência de dados era apenas um novo nome sofisticado para estatística. Hoje em dia, tornou-se evidente que o campo é muito mais amplo.
-* O conhecimento obtido deve ser aplicado para produzir **insights acionáveis**, ou seja, insights práticos que podem ser aplicados a situações reais de negócios.
-* Devemos ser capazes de operar tanto com dados **estruturados** quanto **não estruturados**. Voltaremos a discutir os diferentes tipos de dados mais tarde no curso.
-* **Domínio de aplicação** é um conceito importante, e os cientistas de dados frequentemente precisam de algum grau de especialização no domínio do problema, por exemplo: finanças, medicina, marketing, etc.
+* O principal objetivo da ciência de dados é **extrair conhecimento** dos dados, ou seja, **compreender** os dados, encontrar relações ocultas e construir um **modelo**.
+* A ciência de dados utiliza **métodos científicos**, como a probabilidade e a estatística. Na verdade, quando o termo *ciência de dados* foi introduzido, algumas pessoas defendiam que era apenas um novo nome mais apelativo para a estatística. Hoje em dia, tornou-se evidente que o campo é muito mais abrangente.    
+* O conhecimento obtido deve ser aplicado para produzir **informações em que se pode agir**, ou seja, informações práticas que possam ser aplicadas a situações empresariais reais.
+* Devemos ser capazes de trabalhar tanto com dados **estruturados** como **não estruturados** . Voltaremos a abordar os diferentes tipos de dados mais adiante no curso.
+* **Domínio de aplicação** é um conceito importante, e os cientistas de dados precisam muitas vezes de ter pelo menos algum conhecimento especializado no domínio do problema, por exemplo: finanças, medicina, marketing, etc.
 
-> Outro aspeto importante da Ciência de Dados é que ela estuda como os dados podem ser recolhidos, armazenados e manipulados usando computadores. Enquanto a estatística nos fornece fundamentos matemáticos, a ciência de dados aplica conceitos matemáticos para realmente extrair insights dos dados.
+> Outro aspeto importante da Ciência de Dados é o estudo da forma como os dados podem ser recolhidos, armazenados e manipulados com computadores. Enquanto a estatística nos fornece fundamentos matemáticos, a ciência de dados aplica conceitos matemáticos para efetivamente extrair informações relevantes dos dados.
 
-Uma das formas (atribuída a [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) de olhar para a ciência de dados é considerá-la como um paradigma separado da ciência:
-* **Empírico**, no qual confiamos principalmente em observações e resultados de experiências
-* **Teórico**, onde novos conceitos emergem do conhecimento científico existente
-* **Computacional**, onde descobrimos novos princípios com base em algumas experiências computacionais
-* **Baseado em Dados**, baseado na descoberta de relações e padrões nos dados  
+Uma das formas (atribuída a [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) de encarar a ciência de dados é considerá-la um paradigma científico autónomo:
+* **Empírico**, em que nos baseamos sobretudo em observações e resultados de experiências
+* **Teórico**, em que surgem novos conceitos a partir do conhecimento científico existente
+* **Computacional**, em que descobrimos novos princípios com base em experiências computacionais
+* **Orientado por dados**, baseado na descoberta de relações e padrões nos dados  
 
-## Outros Campos Relacionados
+## Outros campos relacionados
 
-Como os dados são omnipresentes, a ciência de dados também é um campo amplo, tocando muitas outras disciplinas.
+Como os dados estão presentes em todo o lado, a própria ciência de dados é também um campo abrangente, que toca em muitas outras disciplinas.
 
 <dl>
-<dt>Bases de Dados</dt>
+<dt>Bases de dados</dt>
 <dd>
-Uma consideração crítica é <b>como armazenar</b> os dados, ou seja, como estruturá-los de forma a permitir um processamento mais rápido. Existem diferentes tipos de bases de dados que armazenam dados estruturados e não estruturados, que <a href="../../2-Working-With-Data/README.md">consideraremos no nosso curso</a>.
+Uma questão essencial é <b>como armazenar</b> os dados, ou seja, como estruturá-los de forma a permitir um processamento mais rápido. Existem diferentes tipos de bases de dados que armazenam dados estruturados e não estruturados, que <a href="../../2-Working-With-Data/README.md">abordaremos no nosso curso</a>.
 </dd>
 <dt>Big Data</dt>
 <dd>
-Frequentemente precisamos armazenar e processar grandes quantidades de dados com uma estrutura relativamente simples. Existem abordagens e ferramentas especiais para armazenar esses dados de forma distribuída em um cluster de computadores e processá-los de forma eficiente.
+Muitas vezes precisamos de armazenar e processar quantidades muito grandes de dados com uma estrutura relativamente simples. Existem abordagens e ferramentas específicas para armazenar esses dados de forma distribuída num cluster de computadores e processá-los eficientemente.
 </dd>
-<dt>Aprendizagem Automática</dt>
+<dt>Aprendizagem automática</dt>
 <dd>
-Uma maneira de entender os dados é <b>construir um modelo</b> que seja capaz de prever um resultado desejado. Desenvolver modelos a partir de dados é chamado de <b>aprendizagem automática</b>. Pode querer dar uma olhada no nosso <a href="https://aka.ms/ml-beginners">Currículo de Aprendizagem Automática para Iniciantes</a> para aprender mais sobre isso.
+Uma forma de compreender os dados é <b>construir um modelo</b> capaz de prever um resultado pretendido. O desenvolvimento de modelos a partir de dados chama-se <b>aprendizagem automática</b>. Para saber mais, pode consultar o nosso <a href="https://aka.ms/ml-beginners">Machine Learning for Beginners</a> .
 </dd>
-<dt>Inteligência Artificial</dt>
+<dt>Inteligência artificial</dt>
 <dd>
-Uma área da aprendizagem automática conhecida como inteligência artificial (IA) também depende de dados, e envolve a construção de modelos de alta complexidade que imitam processos de pensamento humano. Métodos de IA frequentemente permitem transformar dados não estruturados (por exemplo, linguagem natural) em insights estruturados.
+A inteligência artificial (IA) também se baseia em dados e envolve a construção de modelos de elevada complexidade que imitam os processos de pensamento humanos. A aprendizagem automática é uma área da IA. Os métodos de IA permitem-nos frequentemente transformar dados não estruturados (por exemplo, linguagem natural) em informações estruturadas.
 </dd>
 <dt>Visualização</dt>
 <dd>
-Grandes quantidades de dados são incompreensíveis para um ser humano, mas, uma vez que criamos visualizações úteis usando esses dados, podemos entender melhor os dados e tirar algumas conclusões. Assim, é importante conhecer muitas maneiras de visualizar informações - algo que abordaremos na <a href="../../3-Data-Visualization/README.md">Seção 3</a> do nosso curso. Campos relacionados também incluem <b>Infográficos</b> e <b>Interação Humano-Computador</b> em geral.
+Grandes quantidades de dados são incompreensíveis para um ser humano, mas, quando criamos visualizações úteis com esses dados, conseguimos compreendê-los melhor e tirar algumas conclusões. Assim, é importante conhecer várias formas de visualizar informação — algo que abordaremos na <a href="../../3-Data-Visualization/README.md">Secção 3</a> do nosso curso. Os campos relacionados incluem também a <b>infografia</b>e a <b>interação humano-computador</b> em geral. 
 </dd>
 </dl>
 
-## Tipos de Dados
+## Tipos de dados
 
-Como já mencionámos, os dados estão em todo lugar. Só precisamos capturá-los da maneira certa! É útil distinguir entre dados **estruturados** e **não estruturados**. Os primeiros são geralmente representados de forma bem estruturada, muitas vezes como uma tabela ou várias tabelas, enquanto os últimos são apenas uma coleção de arquivos. Às vezes também podemos falar de dados **semi-estruturados**, que têm algum tipo de estrutura que pode variar bastante.
+Como já referimos, os dados estão em todo o lado. Só precisamos de os captar da forma correta!  É útil distinguir entre dados **estruturados** e **não estruturados** . Os primeiros são geralmente representados de uma forma bem estruturada, frequentemente numa tabela ou em várias tabelas, enquanto os segundos são apenas uma coleção de ficheiros. Por vezes, também podemos falar de dados **semiestruturados** , que possuem algum tipo de estrutura que pode variar bastante.
 
-| Estruturados                                                                | Semi-estruturados                                                                             | Não estruturados                        |
-| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Lista de pessoas com os seus números de telefone                            | Páginas da Wikipedia com links                                                               | Texto da Enciclopédia Britânica         |
-| Temperatura em todas as salas de um edifício a cada minuto nos últimos 20 anos | Coleção de artigos científicos em formato JSON com autores, data de publicação e resumo       | Arquivo de vídeos de câmaras de segurança |
-| Dados sobre idade e género de todas as pessoas que entram no edifício       | Páginas da Internet                                                                          | Vídeo bruto de câmaras de vigilância    |
+| Estruturados                                                                   | Semiestruturados                                                                                | Não estruturados                            |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Lista de pessoas com os respetivos números de telefone                                      | Páginas da Wikipédia com ligações                                                                     | Texto da Encyclopedia Britannica        |
+| Temperatura em todas as divisões de um edifício, a cada minuto, nos últimos 20 anos | Coleção de artigos científicos em formato JSON com autores, data de publicação e resumo | Partilha de ficheiros com documentos empresariais     |
+| Dados sobre a idade e o género de todas as pessoas que entram no edifício                  | Páginas da Internet                                                                                 | Fluxo de vídeo bruto de uma câmara de vigilância |
 
-## Onde obter Dados
+## Onde obter dados
 
-Existem muitas fontes possíveis de dados, e seria impossível listar todas elas! No entanto, vamos mencionar alguns dos lugares típicos onde pode obter dados:
+Existem muitas fontes possíveis de dados e seria impossível enumerá-las todas! No entanto, vamos mencionar alguns dos locais habituais onde pode obter dados:
 
 * **Estruturados**
-  - **Internet das Coisas** (IoT), incluindo dados de diferentes sensores, como sensores de temperatura ou pressão, fornece muitos dados úteis. Por exemplo, se um edifício de escritórios estiver equipado com sensores IoT, podemos controlar automaticamente o aquecimento e a iluminação para minimizar os custos.
-  - **Inquéritos** que pedimos aos utilizadores para preencherem após uma compra ou após visitar um site.
-  - **Análise de comportamento** pode, por exemplo, ajudar-nos a entender até que ponto um utilizador navega num site e qual é o motivo típico para sair do site.
+  - **Internet das Coisas** (IoT), incluindo dados de diferentes sensores, como sensores de temperatura ou de pressão, fornece muitos dados úteis. Por exemplo, se um edifício de escritórios estiver equipado com sensores IoT, podemos controlar automaticamente o aquecimento e a iluminação para minimizar os custos. 
+  - **Inquéritos** que pedimos aos utilizadores que preencham após uma compra ou depois de visitarem um site.
+  - **A análise do comportamento** pode, por exemplo, ajudar-nos a compreender até que ponto um utilizador explora um site e qual é a razão habitual para o abandonar.
 * **Não estruturados**
-  - **Textos** podem ser uma rica fonte de insights, como um **índice de sentimento geral**, ou extração de palavras-chave e significado semântico.
-  - **Imagens** ou **Vídeos**. Um vídeo de uma câmara de vigilância pode ser usado para estimar o tráfego na estrada e informar as pessoas sobre possíveis engarrafamentos.
-  - **Registos de servidores web** podem ser usados para entender quais páginas do nosso site são mais frequentemente visitadas e por quanto tempo.
-* Semi-estruturados
-  - **Grafos de Redes Sociais** podem ser ótimas fontes de dados sobre personalidades dos utilizadores e eficácia potencial na disseminação de informações.
-  - Quando temos um monte de fotografias de uma festa, podemos tentar extrair dados de **Dinâmica de Grupo** construindo um grafo de pessoas que tiraram fotos umas com as outras.
+  - **Os textos** podem ser uma fonte rica de informações, como uma **pontuação geral de sentimento**, ou permitir a extração de palavras-chave e do respetivo significado semântico.
+  - **Imagens** ou **vídeo**. Um vídeo de uma câmara de vigilância pode ser usado para estimar o trânsito na estrada e informar as pessoas sobre potenciais congestionamentos.
+  - Os **registos de um servidor Web** podem ser usados para compreender quais as páginas do nosso site mais visitadas e durante quanto tempo.
+* Semiestruturados
+  - **Os grafos de redes sociais** podem ser excelentes fontes de dados sobre as personalidades dos utilizadores e a potencial eficácia na divulgação de informação.
+  - Quando temos um conjunto de fotografias de uma festa, podemos tentar extrair dados sobre a **dinâmica de grupo** construindo um grafo das pessoas que tiram fotografias umas com as outras.
 
-Ao conhecer diferentes fontes possíveis de dados, pode tentar pensar em diferentes cenários onde as técnicas de ciência de dados podem ser aplicadas para entender melhor a situação e melhorar os processos de negócios.
+Ao conhecer diferentes fontes possíveis de dados, pode pensar em vários cenários em que as técnicas de ciência de dados podem ser aplicadas para compreender melhor a situação e melhorar os processos empresariais. 
 
-## O que pode fazer com Dados
+## O que pode fazer com os dados
 
-Na Ciência de Dados, focamo-nos nos seguintes passos da jornada dos dados:
+Na Ciência de Dados, concentramo-nos nas seguintes etapas do percurso dos dados:
 
 <dl>
-<dt>1) Aquisição de Dados</dt>
+<dt>1) Aquisição de dados</dt>
 <dd>
-O primeiro passo é recolher os dados. Embora em muitos casos isso possa ser um processo direto, como dados que chegam a uma base de dados a partir de uma aplicação web, às vezes precisamos usar técnicas especiais. Por exemplo, dados de sensores IoT podem ser avassaladores, e é uma boa prática usar pontos de buffer como o IoT Hub para recolher todos os dados antes de os processar.
+O primeiro passo é recolher os dados. Embora em muitos casos possa ser um processo simples, como quando os dados chegam a uma base de dados a partir de uma aplicação Web, por vezes precisamos de usar técnicas especiais. Por exemplo, os dados de sensores IoT podem ser excessivos, pelo que é boa prática usar pontos de entrada com armazenamento temporário, como o IoT Hub, para recolher todos os dados antes do processamento posterior.
 </dd>
-<dt>2) Armazenamento de Dados</dt>
+<dt>2) Armazenamento de dados</dt>
 <dd>
-Armazenar dados pode ser desafiador, especialmente se estivermos a falar de big data. Ao decidir como armazenar dados, faz sentido antecipar a forma como gostaria de consultar os dados no futuro. Existem várias maneiras de armazenar dados:
+Armazenar dados pode ser um desafio, sobretudo quando falamos de big data. Ao decidir como armazenar os dados, faz sentido antecipar a forma como os poderá querer consultar no futuro. Existem várias formas de armazenar dados:
 <ul>
-<li>Uma base de dados relacional armazena uma coleção de tabelas e usa uma linguagem especial chamada SQL para consultá-las. Normalmente, as tabelas são organizadas em diferentes grupos chamados esquemas. Em muitos casos, precisamos converter os dados da forma original para se ajustarem ao esquema.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Uma base de dados NoSQL</a>, como <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, não impõe esquemas aos dados e permite armazenar dados mais complexos, por exemplo, documentos JSON hierárquicos ou grafos. No entanto, bases de dados NoSQL não têm as capacidades de consulta ricas do SQL e não podem impor integridade referencial, ou seja, regras sobre como os dados são estruturados em tabelas e governam as relações entre tabelas.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Armazenamento em Data Lake</a> é usado para grandes coleções de dados em forma bruta e não estruturada. Os data lakes são frequentemente usados com big data, onde todos os dados não podem caber em uma única máquina e precisam ser armazenados e processados por um cluster de servidores. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> é o formato de dados frequentemente usado em conjunto com big data.</li> 
+<li>Uma base de dados relacional armazena uma coleção de tabelas e utiliza uma linguagem especial chamada SQL para as consultar. Normalmente, as tabelas são organizadas em diferentes grupos chamados esquemas. Em muitos casos, precisamos de converter os dados do seu formato original para que se ajustem ao esquema.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">Uma base de dados NoSQL</a> como a <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, não impõe esquemas aos dados e permite armazenar dados mais complexos, por exemplo, documentos JSON hierárquicos ou grafos. No entanto, as bases de dados NoSQL não têm as amplas capacidades de consulta do SQL e não conseguem impor a integridade referencial, ou seja, regras sobre a forma como os dados são estruturados em tabelas e sobre as relações entre tabelas.</li>
+<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> é uma forma de armazenamento utilizada para grandes coleções de dados em bruto e não estruturados. Os data lakes são frequentemente utilizados com big data, quando não é possível guardar todos os dados numa única máquina e estes têm de ser armazenados e processados por um cluster de servidores. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> é um formato de dados frequentemente utilizado em conjunto com big data.</li> 
 </ul>
 </dd>
-<dt>3) Processamento de Dados</dt>
+<dt>3) Processamento de dados</dt>
 <dd>
-Esta é a parte mais emocionante da jornada dos dados, que envolve converter os dados da sua forma original para uma forma que possa ser usada para visualização/treino de modelos. Ao lidar com dados não estruturados, como texto ou imagens, podemos precisar usar algumas técnicas de IA para extrair <b>características</b> dos dados, convertendo-os assim para uma forma estruturada.
+Esta é a parte mais estimulante do percurso dos dados e envolve a sua conversão do formato original para um formato que possa ser utilizado para visualização/treino de modelos. Ao lidar com dados não estruturados, como texto ou imagens, podemos precisar de usar algumas técnicas de IA para extrair <b>características</b> dos dados, convertendo-os assim para um formato estruturado.
 </dd>
-<dt>4) Visualização / Insights Humanos</dt>
+<dt>4) Visualização / Interpretação humana</dt>
 <dd>
-Muitas vezes, para entender os dados, precisamos visualizá-los. Tendo muitas técnicas diferentes de visualização na nossa caixa de ferramentas, podemos encontrar a visão certa para obter um insight. Frequentemente, um cientista de dados precisa "brincar com os dados", visualizando-os várias vezes e procurando algumas relações. Além disso, podemos usar técnicas estatísticas para testar hipóteses ou provar uma correlação entre diferentes partes dos dados.   
+Muitas vezes, para compreender os dados, precisamos de os visualizar. Tendo ao nosso dispor muitas técnicas de visualização diferentes, podemos encontrar a representação adequada para obter uma conclusão. Frequentemente, um cientista de dados precisa de «brincar com os dados», visualizando-os várias vezes e procurando relações. Podemos também usar técnicas estatísticas para testar uma hipótese ou demonstrar uma correlação entre diferentes conjuntos de dados.   
 </dd>
 <dt>5) Treino de um modelo preditivo</dt>
 <dd>
-Como o objetivo final da ciência de dados é ser capaz de tomar decisões com base nos dados, podemos querer usar as técnicas de <a href="http://github.com/microsoft/ml-for-beginners">Aprendizagem Automática</a> para construir um modelo preditivo. Podemos então usá-lo para fazer previsões usando novos conjuntos de dados com estruturas semelhantes.
+Como o objetivo final da ciência de dados é permitir tomar decisões com base em dados, podemos querer usar técnicas de <a href="http://github.com/microsoft/ml-for-beginners">aprendizagem automática</a> para construir um modelo preditivo. Podemos depois utilizá-lo para fazer previsões com novos conjuntos de dados com estruturas semelhantes.
 </dd>
 </dl>
 
-Claro, dependendo dos dados reais, alguns passos podem estar ausentes (por exemplo, quando já temos os dados na base de dados ou quando não precisamos de treino de modelo), ou alguns passos podem ser repetidos várias vezes (como o processamento de dados).
+Naturalmente, consoante os dados em questão, algumas etapas podem não ser necessárias (por exemplo, quando já temos os dados na base de dados ou quando não precisamos de treinar um modelo), ou algumas etapas podem ser repetidas várias vezes (como o processamento de dados).
 
-## Digitalização e Transformação Digital
+## Digitalização e transformação digital
 
-Na última década, muitas empresas começaram a entender a importância dos dados na tomada de decisões empresariais. Para aplicar os princípios da ciência de dados na gestão de um negócio, primeiro é necessário recolher alguns dados, ou seja, traduzir os processos empresariais para uma forma digital. Isso é conhecido como **digitalização**. Aplicar técnicas de ciência de dados a esses dados para orientar decisões pode levar a aumentos significativos na produtividade (ou até mesmo a uma mudança de rumo nos negócios), chamado de **transformação digital**.
+Na última década, muitas empresas começaram a compreender a importância dos dados na tomada de decisões empresariais. Para aplicar os princípios da ciência de dados à gestão de uma empresa, é primeiro necessário recolher alguns dados, ou seja, converter os processos empresariais para formato digital. Isto é conhecido como **digitalização**.  A aplicação de técnicas de ciência de dados a estes dados para orientar decisões pode conduzir a aumentos significativos de produtividade (ou até a uma mudança de rumo do negócio), num processo chamado **transformação digital**.
 
-Vamos considerar um exemplo. Suponha que temos um curso de ciência de dados (como este) que oferecemos online aos alunos e queremos usar a ciência de dados para melhorá-lo. Como podemos fazer isso?
+Consideremos um exemplo. Suponhamos que temos um curso de ciência de dados (como este) que disponibilizamos online aos alunos e que queremos usar a ciência de dados para o melhorar. Como podemos fazê-lo?
 
-Podemos começar por perguntar "O que pode ser digitalizado?" A maneira mais simples seria medir o tempo que cada aluno leva para concluir cada módulo e medir o conhecimento adquirido dando um teste de múltipla escolha no final de cada módulo. Ao calcular a média do tempo de conclusão entre todos os alunos, podemos descobrir quais módulos causam mais dificuldades e trabalhar para simplificá-los.
-> Pode argumentar que esta abordagem não é ideal, porque os módulos podem ter comprimentos diferentes. Provavelmente é mais justo dividir o tempo pelo comprimento do módulo (em número de caracteres) e comparar esses valores em vez disso.
+Podemos começar por perguntar «O que pode ser digitalizado?». A forma mais simples seria medir o tempo que cada aluno demora a concluir cada módulo e avaliar os conhecimentos adquiridos através de um teste de escolha múltipla no final de cada módulo. Calculando o tempo médio de conclusão de todos os alunos, podemos descobrir quais os módulos que lhes causam mais dificuldades e trabalhar para os simplificar.
 
-Quando começamos a analisar os resultados de testes de escolha múltipla, podemos tentar determinar quais conceitos os alunos têm dificuldade em compreender e usar essa informação para melhorar o conteúdo. Para isso, precisamos projetar os testes de forma que cada pergunta esteja associada a um determinado conceito ou bloco de conhecimento.
+> Poderá argumentar que esta abordagem não é ideal, porque os módulos podem ter comprimentos diferentes. Provavelmente, será mais justo dividir o tempo pelo comprimento do módulo (em número de caracteres)e comparar antes esses valores.
 
-Se quisermos ser ainda mais detalhados, podemos traçar o tempo gasto em cada módulo em relação à faixa etária dos alunos. Podemos descobrir que, para algumas faixas etárias, leva um tempo excessivamente longo para concluir o módulo ou que os alunos desistem antes de o terminar. Isso pode ajudar-nos a fornecer recomendações de idade para o módulo e minimizar a insatisfação das pessoas devido a expectativas erradas.
+Quando começamos a analisar os resultados de testes de escolha múltipla, podemos tentar determinar quais os conceitos que os alunos têm dificuldade em compreender e usar essa informação para melhorar o conteúdo. Para isso, precisamos de conceber os testes de forma a que cada pergunta corresponda a um determinado conceito ou bloco de conhecimento.
+
+Se quisermos complicar ainda mais as coisas, podemos representar graficamente o tempo que demora cada módulo em função da faixa etária dos alunos. Poderemos descobrir que, para algumas faixas etárias, demora um tempo excessivamente longo a concluir o módulo, ou que os alunos desistem antes de o concluir. Isto pode ajudar-nos a recomendar faixas etárias para o módulo e a minimizar a insatisfação das pessoas causada por expectativas erradas.
 
 ## 🚀 Desafio
 
-Neste desafio, vamos tentar encontrar conceitos relevantes para o campo da Ciência de Dados analisando textos. Vamos pegar um artigo da Wikipédia sobre Ciência de Dados, descarregar e processar o texto e, em seguida, criar uma nuvem de palavras como esta:
+Neste desafio, vamos tentar encontrar conceitos relevantes para a área da Ciência de Dados através da análise de textos. Vamos obter um artigo da Wikipédia sobre Ciência de Dados, descarregar e processar o texto e, em seguida, criar uma nuvem de palavras como esta:
 
-![Nuvem de Palavras para Ciência de Dados](../../../../translated_images/pt-PT/ds_wordcloud.664a7c07dca57de0.webp)
+![Nuvem de palavras sobre Ciência de Dados](../../../../translated_images/pt-PT/ds_wordcloud.664a7c07dca57de0.webp)
 
-Visite [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore') para ler o código. Também pode executar o código e ver como ele realiza todas as transformações de dados em tempo real.
+Visite [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore') para ler o código. Também pode executar o código e ver como realiza todas as transformações de dados em tempo real. 
 
-> Se não souber como executar código num Jupyter Notebook, veja [este artigo](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+> Se não sabe como executar código num Jupyter Notebook, consulte [este artigo](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+
+
 
 ## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ds/quiz/1)
 
-## Tarefas
+## Trabalhos
 
-* **Tarefa 1**: Modifique o código acima para descobrir conceitos relacionados aos campos de **Big Data** e **Machine Learning**  
-* **Tarefa 2**: [Pense em Cenários de Ciência de Dados](assignment.md)
+* **Tarefa 1**: Modifique o código acima para descobrir conceitos relacionados com as áreas de **Big Data** e **Aprendizagem Automática**
+* **Tarefa 2**: [Pense em cenários de Ciência de Dados](assignment.md)
 
 ## Créditos
 
-Esta lição foi criada com ♥️ por [Dmitry Soshnikov](http://soshnikov.com)
+Esta lição foi elaborada com ♥️ por [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
