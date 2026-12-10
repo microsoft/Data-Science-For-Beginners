@@ -1,29 +1,32 @@
 # Projekt vizualizace dat Nebezpečné známosti
 
-Pro začátek je třeba zajistit, že na vašem počítači běží NPM a Node **>=20.0.0**. Nainstalujte závislosti (npm install) a poté spusťte projekt lokálně (npm run serve):
+Začněte instalací npm a Node.js **20.19+ or 22.12+**. Nainstalujte závislosti (`npm ci`) a potom spusťte projekt lokálně (`npm run serve`).
 
 ## Nastavení projektu
 ```
-npm install
+npm ci
 ```
 
-### Kompilace a automatické znovunačtení pro vývoj
+### Kompiluje a automaticky znovu načítá při vývoji
 ```
 npm run serve
 ```
 
-### Kompilace a minifikace pro produkci
+### Kompiluje a minimalizuje pro produkční prostředí
 ```
 npm run build
 ```
 
-### Kontrola kódu a oprava souborů
+### Kontroluje kód pomocí ESLint
 ```
 npm run lint
 ```
 
 ### Přizpůsobení konfigurace
-Viz [Configuration Reference](https://cli.vuejs.org/config/).
+Viz [referenční příručka ke konfiguraci Vite](https://vite.dev/config/).
+Vývojový server naslouchá pouze na localhostu. Produkční soubory se zapisují do `dist`.
+Kompatibilní sestavení Vue zajišťuje funkčnost komponenty `vue-d3-network` v lekci
+bez nutnosti zachovat zastaralý řetězec závislostí Vue CLI.
 
 ---
 

@@ -1,96 +1,127 @@
 # Kvízek
 
-Ezek a kvízek a data science tananyag előtti és utáni kvízei, amely elérhető itt: https://aka.ms/datascience-beginners  
-## Fordított kvízkészlet hozzáadása
+Ezek az adattudományi tananyag előadások előtti és utáni kvízei, itt: https://aka.ms/datascience-beginners
+## Lefordított kvízkészlet hozzáadása
 
-Fordított kvízt úgy adhatsz hozzá, hogy létrehozod a megfelelő kvízstruktúrákat az `assets/translations` mappákban. Az eredeti kvízek az `assets/translations/en` mappában találhatók. A kvízek több csoportba vannak osztva. Ügyelj arra, hogy a számozás igazodjon a megfelelő kvízszekcióhoz. Összesen 40 kvíz van ebben a tananyagban, a számozás 0-tól kezdődik.
+Kvízfordítás hozzáadásához hozza létre a megfelelő kvízstruktúrákat a `assets/translations` mappákban. Az eredeti kvízek itt találhatók: `assets/translations/en`. A kvízek több csoportra vannak osztva. Ügyeljen arra, hogy a számozás megfeleljen a megfelelő kvízszakasznak. A tananyag összesen 40 kvízt tartalmaz, a számozás 0-tól kezdődik.
 
-A fordítások szerkesztése után szerkeszd az `index.js` fájlt a fordítási mappában, hogy importáld az összes fájlt az `en` mappában található konvenciók szerint.
+A fordítások szerkesztése után módosítsa a fordítási mappában lévő index.js fájlt, és importálja az összes fájlt az itt követett szabályok szerint: `en`.
 
-Szerkeszd az `index.js` fájlt az `assets/translations` mappában, hogy importáld az új fordított fájlokat.
+Szerkessze a `index.js` fájlt itt: `assets/translations` az újonnan lefordított fájlok importálásához.
 
-Ezután szerkeszd a legördülő menüt az `App.vue` fájlban ebben az alkalmazásban, hogy hozzáadd a nyelvedet. Azonosítsd a lokalizált rövidítést a nyelved mappanevével.
+Ezután szerkessze az alkalmazásban található legördülő menüt itt: `App.vue` és adja hozzá a nyelvet. A nyelv rövidítése egyezzen meg a hozzá tartozó mappa nevével.
 
-Végül szerkeszd az összes kvíz linket a fordított leckékben, ha léteznek, hogy tartalmazzák ezt a lokalizációt mint lekérdezési paramétert: például `?loc=fr`.
+Végül a lefordított leckékben található összes kvízhivatkozást módosítsa úgy, hogy a lokalizációt lekérdezési paraméterként tartalmazza: `?loc=fr` például.
 
-## Projekt beállítása
 
+
+## A projekt beállítása
+
+Használjon Node.js 22.13.0+ (22.x), 24+ (24.x), vagy 26+ verziót és npm-et.
+Futtassa ezeket a parancsokat innen: `quiz-app`:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Fejlesztéshez fordít és automatikusan újratölt
+### Fordítás és automatikus újratöltés fejlesztéshez
 
 ```
 npm run serve
 ```
 
-### Termeléshez fordít és minimalizál
+### Fordítás és tömörítés éles környezethez
 
 ```
 npm run build
 ```
 
-### Fájlokat ellenőriz és javít
+### Fájlok statikus ellenőrzése
 
-```
+```sh
 npm run lint
 ```
 
-### Konfiguráció testreszabása
+Az automatikus javításokhoz futtassa ezt: `npm run lint -- --fix`.
 
-Lásd: [Konfigurációs hivatkozás](https://cli.vuejs.org/config/).
+### Regressziós tesztek futtatása
 
-Köszönet az eredeti kvíz alkalmazás verziójáért: https://github.com/arpan45/simple-quiz-vue
+```sh
+npm test
+npm audit
+```
 
-## Azure-ra telepítés
+A tesztek a kvízek útvonalkezelését, a nyelv kiválasztását, a válaszokra adott visszajelzést és a kvízek befejezését ellenőrzik.
 
-Íme egy lépésről lépésre útmutató, hogy elkezdhesd:
+### A konfiguráció testreszabása
 
-1. Forkolj egy GitHub repót  
-Győződj meg róla, hogy a statikus webalkalmazásod kódja a GitHub repódban van. Forkold ezt a repót.
+Az alkalmazás Vue 3, Vue Router 4, vue-i18n 11 és Vite használatával készült. Lásd a
+[Vite konfigurációs útmutatóját](https://vite.dev/config/). A Vue CLI és a Babel
+már nem szükséges. A kvízadatok továbbra is itt találhatók: `src/assets/translations`; ezeket az alkalmazás
+egyszerű szövegként jeleníti meg, nem pedig vue-i18n üzenetsablonként fordítja le.
 
-2. Hozz létre egy Azure statikus webalkalmazást  
-- Hozz létre egy [Azure fiókot](http://azure.microsoft.com)  
-- Lépj be az [Azure portálra](https://portal.azure.com)  
-- Kattints a „Create a resource” gombra, és keress rá a „Static Web App”-ra.  
-- Kattints a „Create” gombra.
+Az alapértelmezett nyilvános alapútvonal: `/`. Alútvonalra történő telepítéshez futtassa ezt:
+`npm run build -- --base=/quizzes/` (vagy `npm run serve -- --base=/quizzes/`
+helyi fejlesztéshez). Az útválasztó előzményei és az erőforrások URL-címei ugyanezt az alapútvonalat használják.
+Állítsa be a kiszolgálót úgy, hogy ezt szolgálja ki: `index.html` az előzményalapú útvonalakhoz, például: `/quiz/0`;
+alútvonalra történő telepítéskor ezt a tartalék megoldást is korlátozza az alútvonalra.
+A meglévő `public/routes.json` és a favicon változtatás nélkül ide másolódik: `dist` .
+Ezt telepítse: `dist`, ne a forrásmappát. A verziókövetett `dist` fájlok újragenerálásához
+használja ezt: `npm run build`; a függőségek vagy a forrás módosítása után készítsen új buildet.
 
-3. Konfiguráld a statikus webalkalmazást  
-- Alapok:  
-  - Előfizetés: Válaszd ki az Azure előfizetésedet.  
-  - Erőforráscsoport: Hozz létre egy új erőforráscsoportot, vagy használj egy meglévőt.  
-  - Név: Adj nevet a statikus webalkalmazásodnak.  
-  - Régió: Válaszd ki a felhasználóidhoz legközelebbi régiót.  
+`?loc=en`, `?loc=es`, valamint a meglévő, részleges `?loc=fr` fordítás továbbra is
+támogatott. Ismeretlen vagy ismétlődő nyelvi paraméterek esetén az alkalmazás az angolra vált.
+A kezdőlapra és a kvízekre mutató hivatkozások megőrzik a kiválasztott nyelvet.
 
-- #### Telepítési részletek:  
-  - Forrás: Válaszd a „GitHub”-ot.  
-  - GitHub fiók: Engedélyezd az Azure számára, hogy hozzáférjen a GitHub fiókodhoz.  
-  - Szervezet: Válaszd ki a GitHub szervezetedet.  
-  - Repó: Válaszd ki azt a repót, amely tartalmazza a statikus webalkalmazásodat.  
-  - Ág: Válaszd ki azt az ágat, amelyből telepíteni szeretnél.  
+Köszönet a kvízalkalmazás eredeti verziójáért: https://github.com/arpan45/simple-quiz-vue
 
-- #### Build részletek:  
-  - Build előbeállítások: Válaszd ki azt a keretrendszert, amelyre az alkalmazásod épül (pl. React, Angular, Vue stb.).  
-  - Alkalmazás helye: Add meg azt a mappát, amely tartalmazza az alkalmazásod kódját (pl. / ha a gyökérben van).  
-  - API helye: Ha van API-d, add meg annak helyét (opcionális).  
-  - Kimeneti hely: Add meg azt a mappát, ahol a build kimenete generálódik (pl. build vagy dist).  
+## Telepítés az Azure-ba
 
-4. Áttekintés és létrehozás  
-Tekintsd át a beállításaidat, és kattints a „Create” gombra. Az Azure létrehozza a szükséges erőforrásokat, és létrehoz egy GitHub Actions munkafolyamatot a repódban.
+Az alábbi lépésenkénti útmutató segít az indulásban:
 
-5. GitHub Actions munkafolyamat  
-Az Azure automatikusan létrehoz egy GitHub Actions munkafolyamat fájlt a repódban (.github/workflows/azure-static-web-apps-<name>.yml). Ez a munkafolyamat kezeli a build és telepítési folyamatot.
+1. GitHub-adattár elágaztatása
+Győződjön meg arról, hogy a statikus webalkalmazás kódja a GitHub-adattárában található. Készítsen egy forkot erről az adattárról.
 
-6. A telepítés nyomon követése  
-Lépj a „Actions” fülre a GitHub repódban.  
-Látnod kell egy futó munkafolyamatot. Ez a munkafolyamat felépíti és telepíti a statikus webalkalmazásodat az Azure-ra.  
-Amint a munkafolyamat befejeződik, az alkalmazásod élő lesz az Azure által biztosított URL-en.
+2. Azure Static Web App létrehozása
+- Hozzon létre egy [Azure-fiókot](http://azure.microsoft.com)
+- Nyissa meg az [Azure portált](https://portal.azure.com) 
+- Kattintson a „Create a resource” gombra, és keressen rá a „Static Web App” kifejezésre.
+- Kattintson a „Create” gombra.
 
-### Példa munkafolyamat fájl
+3. A Static Web App konfigurálása
+- Basics: Subscription: Válassza ki az Azure-előfizetését.
+- Resource Group: Hozzon létre új erőforráscsoportot, vagy használjon egy meglévőt.
+- Name: Adja meg a statikus webalkalmazás nevét.
+- Region: Válassza ki a felhasználóihoz legközelebbi régiót.
 
-Íme, hogyan nézhet ki egy GitHub Actions munkafolyamat fájl:  
-name: Azure Static Web Apps CI/CD  
+- #### Deployment Details:
+- Source: Válassza a „GitHub” lehetőséget.
+- GitHub Account: Engedélyezze, hogy az Azure hozzáférjen a GitHub-fiókjához.
+- Organization: Válassza ki a GitHub-szervezetét.
+- Repository: Válassza ki a statikus webalkalmazást tartalmazó adattárat.
+- Branch: Válassza ki azt az ágat, amelyből telepíteni szeretne.
+
+- #### Build Details:
+- Build Presets: Válassza ki az alkalmazásához használt keretrendszert (például React, Angular, Vue stb.).
+- App Location: Adja meg az alkalmazás kódját tartalmazó mappát (például / ha a gyökérkönyvtárban található).
+- API Location: Ha rendelkezik API-val, adja meg annak helyét (opcionális).
+- Output Location: Adja meg azt a mappát, amelyben a build kimenete létrejön (például build vagy dist).
+
+4. Ellenőrzés és létrehozás
+Ellenőrizze a beállításokat, majd kattintson a „Create” gombra. Az Azure létrehozza a szükséges erőforrásokat és egy GitHub Actions-munkafolyamatot az adattárában.
+
+5. GitHub Actions-munkafolyamat
+Az Azure automatikusan létrehoz egy GitHub Actions-munkafolyamatfájlt az adattárában (.github/workflows/azure-static-web-apps-<name>.yml). Ez a munkafolyamat kezeli a buildelési és telepítési folyamatot.
+
+6. A telepítés nyomon követése
+Nyissa meg GitHub-adattárában az „Actions” lapot.
+Egy futó munkafolyamatot kell látnia. Ez elkészíti és telepíti a statikus webalkalmazást az Azure-ba.
+A munkafolyamat befejezése után az alkalmazás elérhető lesz a megadott Azure URL-címen.
+
+### Példa munkafolyamatfájlra
+
+Íme egy példa arra, hogyan nézhet ki a GitHub Actions-munkafolyamatfájl:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -119,11 +150,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### További források  
-- [Azure Static Web Apps Dokumentáció](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions Dokumentáció](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### További források
+- [Az Azure Static Web Apps dokumentációja](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [A GitHub Actions dokumentációja](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
