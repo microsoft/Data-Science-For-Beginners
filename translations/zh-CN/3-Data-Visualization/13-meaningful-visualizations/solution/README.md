@@ -1,10 +1,10 @@
 # 危险关系数据可视化项目
 
-要开始，请确保你的机器上运行了 NPM 和 Node **>=20.0.0**。安装依赖（npm install），然后本地运行项目（npm run serve）：
+若要开始，请安装 npm 和 Node.js **20.19+ or 22.12+**。安装依赖项（`npm ci`），然后在本地运行项目（`npm run serve`）。
 
 ## 项目设置
 ```
-npm install
+npm ci
 ```
 
 ### 编译并热重载以进行开发
@@ -17,13 +17,16 @@ npm run serve
 npm run build
 ```
 
-### 语法检查并修复文件
+### 使用 ESLint 检查代码
 ```
 npm run lint
 ```
 
 ### 自定义配置
-参见 [Configuration Reference](https://cli.vuejs.org/config/)。
+请参阅 [Vite 配置参考](https://vite.dev/config/)。
+开发服务器仅侦听 localhost。生产文件会写入 `dist`。
+Vue 的兼容构建可让课程中的 `vue-d3-network` 组件继续正常工作
+而无需保留过时的 Vue CLI 依赖链。
 
 ---
 
