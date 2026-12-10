@@ -1,97 +1,127 @@
 # 測驗
 
-這些測驗是數據科學課程的課前和課後測驗，課程網址：https://aka.ms/datascience-beginners
+這些測驗是以下資料科學課程的課前及課後測驗： https://aka.ms/datascience-beginners
+## 新增翻譯測驗集
 
-## 添加翻譯的測驗集
+在以下資料夾中建立對應的測驗結構，以新增測驗翻譯： `assets/translations` 資料夾。原版測驗位於 `assets/translations/en`。測驗分為多個組別，請確保編號與正確的測驗部分一致。本課程共有 40 個測驗，編號由 0 開始。
 
-要添加測驗翻譯，請在 `assets/translations` 文件夾中創建相應的測驗結構。原始測驗位於 `assets/translations/en`。測驗分為幾個組別。請確保編號與正確的測驗部分對齊。整個課程共有 40 個測驗，編號從 0 開始。
+編輯翻譯後，請編輯翻譯資料夾中的 index.js 檔案，按照以下慣例匯入所有檔案： `en`.
 
-編輯翻譯後，請編輯翻譯文件夾中的 index.js 文件，按照 `en` 中的約定導入所有文件。
+編輯 `index.js` 中的 `assets/translations` 檔案，以匯入新翻譯的檔案。
 
-接著，編輯 `assets/translations` 中的 `index.js` 文件以導入新的翻譯文件。
+然後編輯此應用程式中 `App.vue` 的下拉選單，加入你的語言。語言的本地化縮寫須與其資料夾名稱一致。
 
-然後，編輯此應用中的 `App.vue` 文件中的下拉選單，添加您的語言。將本地化縮寫與您的語言文件夾名稱匹配。
+最後，編輯翻譯課程中所有測驗連結（如有），將此本地化設定加入為查詢參數： `?loc=fr` 例如。
 
-最後，編輯翻譯課程中的所有測驗鏈接（如果存在），以包含本地化查詢參數，例如：`?loc=fr`。
 
-## 項目設置
 
+## 專案設定
+
+使用 Node.js 22.13.0 或以上版本 (22.x), 24+ (24.x)，或 26 以上版本，以及 npm。
+從以下位置執行這些指令： `quiz-app`:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### 編譯並熱重載以進行開發
+### 編譯並在開發時熱重載
 
 ```
 npm run serve
 ```
 
-### 編譯並壓縮以進行生產環境
+### 編譯及壓縮以供正式環境使用
 
 ```
 npm run build
 ```
 
-### 檢查並修復文件
+### 檢查檔案的程式碼風格
 
-```
+```sh
 npm run lint
 ```
 
-### 自定義配置
+如要自動修正，請執行 `npm run lint -- --fix`.
 
-請參閱 [配置參考](https://cli.vuejs.org/config/)。
+### 執行回歸測試
 
-致謝：感謝此測驗應用的原始版本：https://github.com/arpan45/simple-quiz-vue
+```sh
+npm test
+npm audit
+```
 
-## 部署到 Azure
+測試涵蓋測驗路由、語言地區選擇、答案回饋及完成狀態。
 
-以下是幫助您開始的逐步指南：
+### 自訂設定
 
-1. Fork GitHub 儲存庫  
-確保您的靜態網頁應用程式代碼在您的 GitHub 儲存庫中。Fork 此儲存庫。
+此應用程式使用 Vue 3、Vue Router 4、vue-i18n 11 和 Vite。請參閱
+[Vite 設定參考文件](https://vite.dev/config/)。Vue CLI 和 Babel
+不再是必要的。測驗資料仍存放於 `src/assets/translations`；資料會以
+純文字呈現，而不會編譯為 vue-i18n 訊息範本。
 
-2. 創建 Azure 靜態網頁應用  
-- 創建 [Azure 帳戶](http://azure.microsoft.com)  
-- 前往 [Azure 入口網站](https://portal.azure.com)  
-- 點擊“創建資源”，然後搜索“靜態網頁應用”。  
-- 點擊“創建”。
+預設的公開基礎路徑為 `/`。如要部署至子路徑，請執行
+`npm run build -- --base=/quizzes/` (或 `npm run serve -- --base=/quizzes/`
+用於本機開發)。路由歷史記錄和資源 URL 均使用相同的基礎路徑。
+設定主機為以下歷史記錄路由提供 `index.html` ，例如 `/quiz/0`;
+；部署至子路徑時，也須將該後備處理的範圍限制於該子路徑。
+現有的 `public/routes.json` 和 favicon 會原封不動地複製至 `dist` 。
+部署 `dist`，而不是原始碼資料夾。已追蹤的 `dist` 檔案會
+使用以下指令重新產生： `npm run build`；相依套件或原始碼變更後請重新建置。
 
-3. 配置靜態網頁應用  
-- 基本信息：  
-  - 訂閱：選擇您的 Azure 訂閱。  
-  - 資源組：創建新的資源組或使用現有的資源組。  
-  - 名稱：為您的靜態網頁應用提供一個名稱。  
-  - 地區：選擇最接近您的用戶的地區。
+`?loc=en`, `?loc=es`，以及現有的部分 `?loc=fr` 翻譯仍然
+受支援。未知或重複的語言地區參數會退回使用英文。
+首頁及測驗連結會保留所選的語言地區設定。
 
-- #### 部署詳情：  
-  - 資源：選擇“GitHub”。  
-  - GitHub 帳戶：授權 Azure 訪問您的 GitHub 帳戶。  
-  - 組織：選擇您的 GitHub 組織。  
-  - 儲存庫：選擇包含靜態網頁應用的儲存庫。  
-  - 分支：選擇您要部署的分支。
+致謝：感謝此測驗應用程式的原始版本： https://github.com/arpan45/simple-quiz-vue
 
-- #### 構建詳情：  
-  - 構建預設：選擇您的應用所使用的框架（例如 React、Angular、Vue 等）。  
-  - 應用位置：指定包含應用代碼的文件夾（例如，如果在根目錄，則為 /）。  
-  - API 位置：如果有 API，請指定其位置（可選）。  
-  - 輸出位置：指定生成構建輸出的文件夾（例如 build 或 dist）。
+## 部署至 Azure
 
-4. 審核並創建  
-審核您的設置並點擊“創建”。Azure 會設置必要的資源並在您的儲存庫中創建 GitHub Actions 工作流程。
+以下是助你開始使用的逐步指南：
 
-5. GitHub Actions 工作流程  
-Azure 會自動在您的儲存庫中創建 GitHub Actions 工作流程文件（.github/workflows/azure-static-web-apps-<name>.yml）。此工作流程將處理構建和部署過程。
+1. Fork GitHub 儲存庫
+確保你的靜態 Web 應用程式程式碼位於你的 GitHub 儲存庫中。請 Fork 此儲存庫。
 
-6. 監控部署  
-前往 GitHub 儲存庫中的“Actions”標籤。  
-您應該看到一個工作流程正在運行。此工作流程將構建並部署您的靜態網頁應用到 Azure。  
-工作流程完成後，您的應用將在提供的 Azure URL 上線。
+2. 建立 Azure Static Web App
+- 建立 [Azure 帳戶](http://azure.microsoft.com)
+- 前往 [Azure 入口網站](https://portal.azure.com) 
+- 按一下「建立資源」，然後搜尋「Static Web App」。
+- 按一下「建立」。
 
-### 示例工作流程文件
+3. 設定 Static Web App
+- 基本資料：訂閱：選擇你的 Azure 訂閱。
+- 資源群組：建立新的資源群組或使用現有的資源群組。
+- 名稱：為你的靜態 Web 應用程式提供名稱。
+- 區域：選擇最接近使用者的區域。
 
-以下是 GitHub Actions 工作流程文件的示例：  
-name: Azure Static Web Apps CI/CD  
+- #### 部署詳細資料：
+- 來源：選擇「GitHub」。
+- GitHub 帳戶：授權 Azure 存取你的 GitHub 帳戶。
+- 組織：選擇你的 GitHub 組織。
+- 儲存庫：選擇包含你的靜態 Web 應用程式的儲存庫。
+- 分支：選擇你要部署的來源分支。
+
+- #### 建置詳細資料：
+- 建置預設值：選擇用來建置應用程式的框架 (例如 React、Angular、Vue 等).
+- 應用程式位置：指定包含應用程式程式碼的資料夾 (例如 / 如果位於根目錄).
+- API 位置：如果你有 API，請指定其位置 (可選).
+- 輸出位置：指定產生建置輸出的資料夾 (例如 build 或 dist).
+
+4. 檢閱並建立
+檢閱你的設定，然後按一下「建立」。Azure 會設定所需資源，並在你的儲存庫中建立 GitHub Actions 工作流程。
+
+5. GitHub Actions 工作流程
+Azure 會自動在你的儲存庫中建立 GitHub Actions 工作流程檔案 (.github/workflows/azure-static-web-apps-<name>.yml)。此工作流程會處理建置和部署程序。
+
+6. 監察部署
+前往 GitHub 儲存庫中的「Actions」分頁。
+你應該會看到一個正在執行的工作流程。此工作流程會建置你的靜態 Web 應用程式並將其部署至 Azure。
+工作流程完成後，你的應用程式便會在提供的 Azure URL 上線。
+
+### 工作流程檔案範例
+
+以下是 GitHub Actions 工作流程檔案可能的範例：
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -120,9 +150,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### 其他資源  
-- [Azure 靜態網頁應用文檔](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions 文檔](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### 其他資源
+- [Azure Static Web Apps 文件](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [GitHub Actions 文件](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，請注意自動翻譯可能包含錯誤或不準確之處。原始語言的文件應被視為權威來源。對於重要資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
