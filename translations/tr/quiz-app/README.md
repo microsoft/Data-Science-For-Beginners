@@ -1,26 +1,30 @@
 # Quizler
 
-Bu quizler, https://aka.ms/datascience-beginners adresindeki veri bilimi müfredatının ders öncesi ve sonrası quizleridir.
+Bu quizler, veri bilimi müfredatındaki dersler öncesi ve sonrası quizlerdir: https://aka.ms/datascience-beginners
+## Çevrilmiş bir quiz seti ekleme
 
-## Çevirilmiş bir quiz seti ekleme
+Bir quiz çevirisi eklemek için şu konumda eşleşen quiz yapıları oluşturun: `assets/translations` klasörleri. Asıl quizler şu konumdadır: `assets/translations/en`. Bu müfredatta toplam 40 quiz bulunur ve numaralandırma 0'dan başlar. Quizler birkaç gruba ayrılmıştır. Numaralandırmayı doğru quiz bölümüyle eşleştirdiğinizden emin olun.
 
-Bir quiz çevirisi eklemek için `assets/translations` klasörlerinde eşleşen quiz yapıları oluşturun. Orijinal quizler `assets/translations/en` klasöründe bulunmaktadır. Quizler birkaç gruba ayrılmıştır. Numara sıralamasını doğru quiz bölümüyle hizalamayı unutmayın. Bu müfredatta toplamda 40 quiz bulunmaktadır ve numaralandırma 0'dan başlamaktadır.
+Çevirileri düzenledikten sonra, tüm dosyaları şu kurallara uyarak içe aktarmak için çeviri klasöründeki index.js dosyasını düzenleyin: `en`.
 
-Çevirileri düzenledikten sonra, `en` klasöründeki kurallara uygun olarak çeviri klasöründeki `index.js` dosyasını düzenleyerek tüm dosyaları içe aktarın.
+Yeni çevrilmiş dosyaları içe aktarmak için `index.js` dosyasını `assets/translations` konumunda düzenleyin.
 
-`assets/translations` klasöründeki `index.js` dosyasını düzenleyerek yeni çevrilmiş dosyaları içe aktarın.
+Ardından, dilinizi eklemek için bu uygulamadaki `App.vue` açılır menüyü düzenleyin. Yerelleştirilmiş kısaltmayı dilinizin klasör adıyla eşleştirin.
 
-Son olarak, bu uygulamadaki `App.vue` dosyasındaki açılır menüyü düzenleyerek dilinizi ekleyin. Yerelleştirilmiş kısaltmayı dilinizin klasör adıyla eşleştirin.
+Son olarak, çevrilmiş derslerdeki tüm quiz bağlantıları varsa, bunlara sorgu parametresi olarak bu yerel ayarı ekleyin: `?loc=fr` örneğin.
 
-Eğer varsa, çevrilmiş derslerdeki tüm quiz bağlantılarını düzenleyerek bu yerelleştirmeyi bir sorgu parametresi olarak ekleyin: örneğin `?loc=fr`.
+
 
 ## Proje kurulumu
 
-```
-npm install
+Node.js 22.13.0 veya üzerini kullanın (22.x), 24+ (24.x)veya 26+ ve npm.
+Bu komutları şu konumdan çalıştırın: `quiz-app`:
+
+```sh
+npm ci
 ```
 
-### Geliştirme için derler ve hızlı yeniden yükler
+### Geliştirme için derler ve sıcak yeniden yükleme yapar
 
 ```
 npm run serve
@@ -32,66 +36,92 @@ npm run serve
 npm run build
 ```
 
-### Dosyaları kontrol eder ve düzeltir
+### Dosyalardaki lint denetimlerini yapar
 
-```
+```sh
 npm run lint
 ```
 
+Otomatik düzeltmeler için şunu çalıştırın: `npm run lint -- --fix`.
+
+### Regresyon testlerini çalıştırır
+
+```sh
+npm test
+npm audit
+```
+
+Testler quiz yönlendirmesini, yerel ayar seçimini, yanıt geri bildirimini ve tamamlanma durumunu kapsar.
+
 ### Yapılandırmayı özelleştirme
 
-[Configuration Reference](https://cli.vuejs.org/config/) adresine bakın.
+Uygulama Vue 3, Vue Router 4, vue-i18n 11 ve Vite kullanır. Şuraya bakın:
+[Vite yapılandırma referansı](https://vite.dev/config/). Vue CLI ve Babel artık
+gerekli değildir. Quiz verileri `src/assets/translations`içinde kalır; bu veriler
+vue-i18n ileti şablonları olarak derlenmek yerine düz metin olarak görüntülenir.
 
-Teşekkürler: Bu quiz uygulamasının orijinal versiyonu için teşekkürler: https://github.com/arpan45/simple-quiz-vue
+Varsayılan genel temel yol `/`şeklindedir. Bir alt yol dağıtımı için şunu çalıştırın:
+`npm run build -- --base=/quizzes/` (veya `npm run serve -- --base=/quizzes/`
+yerel geliştirme için). Yönlendirici geçmişi ve varlık URL'leri aynı temel yolu kullanır.
+Ana makineyi, aşağıdaki dosyayı sunacak şekilde yapılandırın: `index.html` alt yol dağıtımı için `/quiz/0`;
+gibi geçmiş rotalarında bu geri dönüşü alt yol için de kapsamlandırın.
+Mevcut `public/routes.json` ve favicon, `dist` konumuna değiştirilmeden kopyalanır.
+Dağıtım için `dist`kaynak klasörünü değil. İzlenen `dist` dosyaları yeniden oluşturulur
+komutuyla; bağımlılıklar veya kaynak değiştikten sonra yeniden derleyin. `npm run build`ile
+
+`?loc=en`, `?loc=es`ve mevcut kısmi `?loc=fr` çevirisi desteklenmeye devam eder.
+Bilinmeyen veya yinelenen yerel ayar parametreleri İngilizceye geri döner.
+Ana sayfa ve quiz bağlantıları seçili yerel ayarı korur.
+
+Teşekkür: Bu quiz uygulamasının özgün sürümü için teşekkürler: https://github.com/arpan45/simple-quiz-vue
 
 ## Azure'a dağıtım
 
-Başlamak için adım adım bir rehber:
+Başlamanıza yardımcı olacak adım adım bir kılavuz:
 
-1. GitHub Deposu Çatallayın  
-Statik web uygulamanızın kodunun GitHub deponuzda olduğundan emin olun. Bu depoyu çatallayın.
+1. Bir GitHub deposunu forklayın
+Statik web uygulamanızın kodunun GitHub deponuzda olduğundan emin olun. Bu depoyu forklayın.
 
-2. Azure Statik Web Uygulaması Oluşturun  
-- Bir [Azure hesabı](http://azure.microsoft.com) oluşturun.  
-- [Azure portalına](https://portal.azure.com) gidin.  
-- “Create a resource” seçeneğine tıklayın ve “Static Web App” arayın.  
-- “Create” seçeneğine tıklayın.  
+2. Bir Azure Static Web App oluşturun
+- Bir [Azure hesabı oluşturun ve](http://azure.microsoft.com)
+- şuraya gidin: [Azure portalı](https://portal.azure.com) 
+- “Kaynak oluştur” seçeneğine tıklayın ve “Static Web App” araması yapın.
+- “Oluştur”a tıklayın.
 
-3. Statik Web Uygulamasını Yapılandırın  
-- Temel Bilgiler:  
-  - Abonelik: Azure aboneliğinizi seçin.  
-  - Kaynak Grubu: Yeni bir kaynak grubu oluşturun veya mevcut birini kullanın.  
-  - Ad: Statik web uygulamanız için bir ad sağlayın.  
-  - Bölge: Kullanıcılarınıza en yakın bölgeyi seçin.  
+3. Static Web App'i yapılandırın
+- Temel Bilgiler: Abonelik: Azure aboneliğinizi seçin.
+- Kaynak Grubu: Yeni bir kaynak grubu oluşturun veya mevcut bir grubu kullanın.
+- Ad: Statik web uygulamanız için bir ad girin.
+- Bölge: Kullanıcılarınıza en yakın bölgeyi seçin.
 
-- #### Dağıtım Detayları:  
-  - Kaynak: “GitHub” seçeneğini seçin.  
-  - GitHub Hesabı: Azure'un GitHub hesabınıza erişmesine izin verin.  
-  - Organizasyon: GitHub organizasyonunuzu seçin.  
-  - Depo: Statik web uygulamanızı içeren depoyu seçin.  
-  - Dal: Dağıtım yapmak istediğiniz dalı seçin.  
+- #### Dağıtım Ayrıntıları:
+- Kaynak: “GitHub”ı seçin.
+- GitHub Hesabı: Azure'a GitHub hesabınıza erişme yetkisi verin.
+- Kuruluş: GitHub kuruluşunuzu seçin.
+- Depo: Statik web uygulamanızı içeren depoyu seçin.
+- Dal: Dağıtım yapmak istediğiniz dalı seçin.
 
-- #### Yapı Detayları:  
-  - Yapı Ön Ayarları: Uygulamanızın hangi framework ile oluşturulduğunu seçin (örneğin, React, Angular, Vue, vb.).  
-  - Uygulama Konumu: Uygulama kodunuzu içeren klasörü belirtin (örneğin, kökteyse /).  
-  - API Konumu: Bir API'niz varsa, konumunu belirtin (isteğe bağlı).  
-  - Çıktı Konumu: Yapı çıktısının oluşturulduğu klasörü belirtin (örneğin, build veya dist).  
+- #### Derleme Ayrıntıları:
+- Derleme Önayarları: Uygulamanızın oluşturulduğu çatıyı seçin (ör. React, Angular, Vue vb.).
+- Uygulama Konumu: Uygulama kodunuzu içeren klasörü belirtin (ör. / kök dizindeyse).
+- API Konumu: Bir API'niz varsa konumunu belirtin (isteğe bağlı).
+- Çıktı Konumu: Derleme çıktısının oluşturulduğu klasörü belirtin (ör. build veya dist).
 
-4. Gözden Geçir ve Oluştur  
-Ayarlarınızı gözden geçirin ve “Create” seçeneğine tıklayın. Azure gerekli kaynakları ayarlayacak ve deponuzda bir GitHub Actions iş akışı oluşturacaktır.
+4. Gözden Geçirin ve Oluşturun
+Ayarlarınızı gözden geçirin ve “Oluştur”a tıklayın. Azure gerekli kaynakları ayarlayacak ve deponuzda bir GitHub Actions iş akışı oluşturacaktır.
 
-5. GitHub Actions İş Akışı  
-Azure, deponuzda otomatik olarak bir GitHub Actions iş akışı dosyası oluşturacaktır (.github/workflows/azure-static-web-apps-<name>.yml). Bu iş akışı, yapı ve dağıtım sürecini yönetecektir.
+5. GitHub Actions iş akışı
+Azure, deponuzda otomatik olarak şu adlı bir GitHub Actions iş akışı dosyası oluşturacaktır: (.github/workflows/azure-static-web-apps-<name>.yml). Bu iş akışı derleme ve dağıtım sürecini yönetecektir.
 
-6. Dağıtımı İzleme  
-GitHub deponuzdaki “Actions” sekmesine gidin.  
-Bir iş akışının çalıştığını görmelisiniz. Bu iş akışı, statik web uygulamanızı Azure'a oluşturacak ve dağıtacaktır.  
-İş akışı tamamlandığında, uygulamanız sağlanan Azure URL'sinde canlı olacaktır.
+6. Dağıtımı izleyin
+GitHub deponuzdaki “Actions” sekmesine gidin.
+Çalışan bir iş akışı görmelisiniz. Bu iş akışı, statik web uygulamanızı Azure'da derleyip dağıtacaktır.
+İş akışı tamamlandığında uygulamanız sağlanan Azure URL'sinde yayında olacaktır.
 
-### Örnek İş Akışı Dosyası
+### Örnek iş akışı dosyası
 
-GitHub Actions iş akışı dosyasının nasıl görünebileceğine dair bir örnek:  
-name: Azure Static Web Apps CI/CD  
+GitHub Actions iş akışı dosyasının nasıl görünebileceğine dair bir örnek:
+ad: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -120,11 +150,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Ek Kaynaklar  
-- [Azure Statik Web Uygulamaları Belgeleri](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions Belgeleri](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Ek kaynaklar
+- [Azure Static Web Apps belgeleri](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [GitHub Actions belgeleri](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı bir yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel bir insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan herhangi bir yanlış anlama veya yanlış yorumlama durumunda sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

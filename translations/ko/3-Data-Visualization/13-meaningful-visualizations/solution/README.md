@@ -1,29 +1,32 @@
-# 위험한 연관성 데이터 시각화 프로젝트
+# 위험한 관계 데이터 시각화 프로젝트
 
-시작하려면, NPM과 Node <strong>>=20.0.0</strong>이 머신에서 실행 중인지 확인해야 합니다. 의존성을 설치하세요 (npm install) 그리고 프로젝트를 로컬에서 실행하세요 (npm run serve):
+시작하려면 npm과 Node.js <strong>20.19+ 또는 22.12+</strong>를 설치하세요. 종속 항목(`npm ci`)을 설치한 다음 프로젝트를 로컬에서 실행하세요(`npm run serve`).
 
 ## 프로젝트 설정
 ```
-npm install
+npm ci
 ```
 
-### 개발용으로 컴파일하고 핫 리로드
+### 개발용 컴파일 및 핫 리로드
 ```
 npm run serve
 ```
 
-### 프로덕션용으로 컴파일하고 압축
+### 프로덕션용 컴파일 및 최소화
 ```
 npm run build
 ```
 
-### 린트 검사 및 파일 수정
+### ESLint로 코드 검사
 ```
 npm run lint
 ```
 
-### 구성 설정 사용자화
-[Configuration Reference](https://cli.vuejs.org/config/)를 참조하세요.
+### 구성 사용자 지정
+[Vite 구성 참조](https://vite.dev/config/)를 확인하세요.
+개발 서버는 localhost에서만 수신 대기합니다. 프로덕션 파일은 `dist`에 기록됩니다.
+Vue의 호환성 빌드는 레슨의 `vue-d3-network` 컴포넌트를 계속 작동하게 합니다.
+더 이상 사용되지 않는 Vue CLI 종속 항목 체인을 유지하지 않습니다.
 
 ---
 

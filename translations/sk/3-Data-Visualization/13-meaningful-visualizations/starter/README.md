@@ -1,29 +1,32 @@
-# Vizualizačný projekt Dangerous Liaisons
+# Projekt vizualizácie údajov Nebezpečné známosti
 
-Na začiatok musíte mať na svojom počítači nainštalovaný NPM a Node **>=20.0.0**. Nainštalujte závislosti (npm install) a potom spustite projekt lokálne (npm run serve):
+Na začiatok nainštalujte npm a Node.js **20.19+ alebo 22.12+**. Nainštalujte závislosti (`npm ci`) a potom spustite projekt lokálne (`npm run serve`).
 
 ## Nastavenie projektu
 ```
-npm install
+npm ci
 ```
 
-### Kompiluje a automaticky obnovuje počas vývoja
+### Kompilácia a automatické opätovné načítanie počas vývoja
 ```
 npm run serve
 ```
 
-### Kompiluje a minimalizuje pre produkciu
+### Kompilácia a minifikácia pre produkčné nasadenie
 ```
 npm run build
 ```
 
-### Kontroluje a opravuje súbory
+### Kontrola kódu pomocou ESLint
 ```
 npm run lint
 ```
 
 ### Prispôsobenie konfigurácie
-Pozrite si [Konfiguračnú referenciu](https://cli.vuejs.org/config/).
+Pozrite si [referenčnú príručku ku konfigurácii Vite](https://vite.dev/config/).
+Vývojový server počúva iba na localhoste. Produkčné súbory sa zapisujú do `dist`.
+Kompatibilná zostava Vue zabezpečuje fungovanie komponentu `vue-d3-network` v lekcii
+bez zachovania zastaraného reťazca závislostí Vue CLI.
 
 ---
 

@@ -1,29 +1,32 @@
-# Dangerous Liaisons adatvizualizációs projekt
+# Veszélyes viszonyok adatvizualizációs projekt
 
-A kezdéshez győződj meg róla, hogy a gépeden NPM és Node **>=20.0.0** fut. Telepítsd a függőségeket (npm install), majd futtasd a projektet helyileg (npm run serve):
+A kezdéshez telepítsd az npm-et és a Node.js **20.19+ vagy 22.12+** verzióját. Telepítsd a függőségeket (`npm ci`), majd futtasd helyben a projektet (`npm run serve`).
 
 ## Projekt beállítása
 ```
-npm install
+npm ci
 ```
 
-### Fejlesztéshez fordítás és forró újratöltés
+### Fordítás és hot reload a fejlesztéshez
 ```
 npm run serve
 ```
 
-### Gyártásra fordítás és tömörítés
+### Fordítás és tömörítés az éles környezethez
 ```
 npm run build
 ```
 
-### Fájlok lintelése és javítása
+### Kód ellenőrzése ESLinttel
 ```
 npm run lint
 ```
 
 ### Konfiguráció testreszabása
-Lásd a [Configuration Reference](https://cli.vuejs.org/config/).
+Lásd a [Vite konfigurációs útmutatóját](https://vite.dev/config/).
+A fejlesztői szerver csak a localhost címen figyel. Az éles fájlok ide kerülnek: `dist`.
+A Vue kompatibilitási buildje működőképesen tartja a lecke `vue-d3-network` komponensét
+anélkül, hogy megtartaná az elavult Vue CLI függőségi láncot.
 
 ---
 

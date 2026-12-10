@@ -1,29 +1,32 @@
-# Mradi wa uakisi data wa Dangerous Liaisons
+# Mradi wa taswira ya data wa Mahusiano Hatari
 
-Ili kuanza, unahitaji kuhakikisha kwamba una NPM na Node **>=20.0.0** zikiendesha kwenye mashine yako. Sakinisha utegemezi (npm install) kisha endesha mradi ndani ya eneo lako (npm run serve):
+Ili kuanza, sakinisha npm na Node.js **20.19+ au 22.12+**. Sakinisha vitegemezi (`npm ci`) kisha endesha mradi kwenye kompyuta yako (`npm run serve`).
 
 ## Usanidi wa mradi
 ```
-npm install
+npm ci
 ```
 
-### Hukuakusanya na kupasha moto kwa ajili ya maendeleo
+### Hukompaili na kupakia upya kiotomatiki kwa ajili ya uendelezaji
 ```
 npm run serve
 ```
 
-### Hukuakusanya na kupunguza kwa ajili ya uzalishaji
+### Hukompaili na kupunguza ukubwa wa faili kwa ajili ya uzalishaji
 ```
 npm run build
 ```
 
-### Hufanya ukaguzi wa msimbo na kurekebisha faili
+### Hukagua msimbo kwa kutumia ESLint
 ```
 npm run lint
 ```
 
-### Rekebisha usanidi
-Tazama [Configuration Reference](https://cli.vuejs.org/config/).
+### Geuza usanidi kukufaa
+Angalia [marejeleo ya usanidi wa Vite](https://vite.dev/config/).
+Seva ya uendelezaji husikiliza localhost pekee. Faili za uzalishaji huandikwa kwenye `dist`.
+Muundo wa uoanifu wa Vue huwezesha kipengele cha `vue-d3-network` cha somo kufanya kazi
+bila kuhifadhi msururu wa vitegemezi wa Vue CLI uliopitwa na wakati.
 
 ---
 

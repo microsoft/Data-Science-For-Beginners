@@ -1,23 +1,27 @@
 # Questionários
 
-Esses questionários são os questionários pré e pós-aula para o currículo de ciência de dados em https://aka.ms/datascience-beginners
+Estes questionários são os questionários pré e pós-aula do currículo de ciência de dados em https://aka.ms/datascience-beginners
+## Adicionar um conjunto de questionários traduzido
 
-## Adicionando um conjunto de questionários traduzidos
+Adicione uma tradução dos questionários criando estruturas correspondentes nas pastas `assets/translations`. Os questionários canônicos estão em `assets/translations/en`. Os questionários estão divididos em vários grupos. Certifique-se de alinhar a numeração com a seção correta do questionário. Há 40 questionários no total neste currículo, com a contagem começando em 0.
 
-Adicione uma tradução de questionário criando estruturas de questionários correspondentes nas pastas `assets/translations`. Os questionários originais estão em `assets/translations/en`. Os questionários estão divididos em vários agrupamentos. Certifique-se de alinhar a numeração com a seção correta do questionário. Há um total de 40 questionários neste currículo, começando a contagem em 0.
-
-Após editar as traduções, edite o arquivo index.js na pasta de tradução para importar todos os arquivos seguindo as convenções em `en`.
+Depois de editar as traduções, edite o arquivo index.js na pasta da tradução para importar todos os arquivos seguindo as convenções em `en`.
 
 Edite o arquivo `index.js` em `assets/translations` para importar os novos arquivos traduzidos.
 
-Depois, edite o menu suspenso em `App.vue` neste aplicativo para adicionar seu idioma. Combine a abreviação localizada com o nome da pasta do seu idioma.
+Em seguida, edite o menu suspenso em `App.vue` neste app para adicionar seu idioma. Use a abreviação localizada correspondente ao nome da pasta do seu idioma.
 
-Por fim, edite todos os links dos questionários nas lições traduzidas, se existirem, para incluir essa localização como um parâmetro de consulta: `?loc=fr`, por exemplo.
+Por fim, edite todos os links dos questionários nas aulas traduzidas, se existirem, para incluir essa localização como um parâmetro de consulta: por exemplo, `?loc=fr`.
+
+
 
 ## Configuração do projeto
 
-```
-npm install
+Use Node.js 22.13.0+ (22.x), 24+ (24.x) ou 26+ e npm.
+Execute estes comandos a partir de `quiz-app`:
+
+```sh
+npm ci
 ```
 
 ### Compila e recarrega automaticamente para desenvolvimento
@@ -26,72 +30,98 @@ npm install
 npm run serve
 ```
 
-### Compila e minimiza para produção
+### Compila e minifica para produção
 
 ```
 npm run build
 ```
 
-### Verifica e corrige arquivos
+### Verifica arquivos com lint
 
-```
+```sh
 npm run lint
 ```
 
-### Personalizar configuração
+Para correções automáticas, execute `npm run lint -- --fix`.
 
-Veja [Referência de Configuração](https://cli.vuejs.org/config/).
+### Executa testes de regressão
 
-Créditos: Agradecimentos à versão original deste aplicativo de questionário: https://github.com/arpan45/simple-quiz-vue
+```sh
+npm test
+npm audit
+```
 
-## Implantando no Azure
+Os testes abrangem o roteamento dos questionários, a seleção de localidade, o feedback das respostas e a conclusão.
 
-Aqui está um guia passo a passo para ajudá-lo a começar:
+### Personalizar a configuração
 
-1. Faça um fork do repositório GitHub  
-Certifique-se de que o código do seu aplicativo web estático esteja no seu repositório GitHub. Faça um fork deste repositório.
+O app usa Vue 3, Vue Router 4, vue-i18n 11 e Vite. Consulte a
+[referência de configuração do Vite](https://vite.dev/config/). Vue CLI e Babel
+não são mais necessários. Os dados dos questionários permanecem em `src/assets/translations`; eles são renderizados
+como texto simples, e não compilados como modelos de mensagem do vue-i18n.
 
-2. Crie um aplicativo web estático no Azure  
-- Crie uma [conta no Azure](http://azure.microsoft.com)  
-- Acesse o [portal do Azure](https://portal.azure.com)  
-- Clique em “Criar um recurso” e procure por “Aplicativo Web Estático”.  
+A base pública padrão é `/`. Para uma implantação em um subcaminho, execute
+`npm run build -- --base=/quizzes/` (ou `npm run serve -- --base=/quizzes/`
+para desenvolvimento local). O histórico do roteador e as URLs dos recursos usam essa mesma base.
+Configure o host para servir `index.html` para rotas do histórico, como `/quiz/0`;
+em uma implantação em subcaminho, aplique essa alternativa também ao subcaminho.
+O `public/routes.json` existente e o favicon são copiados para `dist` sem alterações.
+Implante `dist`, não a pasta de origem. Os arquivos `dist` versionados são gerados novamente
+com `npm run build`; faça uma nova compilação após alterações nas dependências ou no código-fonte.
+
+`?loc=en`, `?loc=es` e a tradução parcial existente de `?loc=fr` continuam
+sendo compatíveis. Parâmetros de localidade desconhecidos ou repetidos usam o inglês como padrão.
+Os links da página inicial e dos questionários preservam a localidade selecionada.
+
+Créditos: agradecemos à versão original deste app de questionários: https://github.com/arpan45/simple-quiz-vue
+
+## Implantar no Azure
+
+Aqui está um guia passo a passo para ajudar você a começar:
+
+1. Faça um fork de um repositório do GitHub
+Certifique-se de que o código do seu app Web estático esteja no seu repositório do GitHub. Faça um fork deste repositório.
+
+2. Crie um Azure Static Web App
+- Crie uma [conta do Azure](http://azure.microsoft.com)
+- Acesse o [portal do Azure](https://portal.azure.com) 
+- Clique em “Criar um recurso” e pesquise por “Static Web App”.
 - Clique em “Criar”.
 
-3. Configure o aplicativo web estático  
-- Básico:  
-  - Assinatura: Selecione sua assinatura do Azure.  
-  - Grupo de Recursos: Crie um novo grupo de recursos ou use um existente.  
-  - Nome: Forneça um nome para seu aplicativo web estático.  
-  - Região: Escolha a região mais próxima dos seus usuários.  
+3. Configure o Static Web App
+- Noções básicas: Assinatura: selecione sua assinatura do Azure.
+- Grupo de recursos: crie um novo grupo de recursos ou use um existente.
+- Nome: informe um nome para seu app Web estático.
+- Região: escolha a região mais próxima dos seus usuários.
 
-- #### Detalhes de Implantação:  
-  - Fonte: Selecione “GitHub”.  
-  - Conta do GitHub: Autorize o Azure a acessar sua conta do GitHub.  
-  - Organização: Selecione sua organização no GitHub.  
-  - Repositório: Escolha o repositório que contém seu aplicativo web estático.  
-  - Branch: Selecione o branch do qual deseja implantar.  
+- #### Detalhes da implantação:
+- Origem: selecione “GitHub”.
+- Conta do GitHub: autorize o Azure a acessar sua conta do GitHub.
+- Organização: selecione sua organização do GitHub.
+- Repositório: escolha o repositório que contém seu app Web estático.
+- Branch: selecione a branch da qual deseja implantar.
 
-- #### Detalhes de Build:  
-  - Presets de Build: Escolha o framework com o qual seu aplicativo foi construído (por exemplo, React, Angular, Vue, etc.).  
-  - Localização do Aplicativo: Especifique a pasta que contém o código do seu aplicativo (por exemplo, / se estiver na raiz).  
-  - Localização da API: Se você tiver uma API, especifique sua localização (opcional).  
-  - Localização de Saída: Especifique a pasta onde a saída do build é gerada (por exemplo, build ou dist).  
+- #### Detalhes da compilação:
+- Predefinições de compilação: escolha a estrutura com que seu app foi criado (por exemplo, React, Angular, Vue etc.).
+- Local do app: especifique a pasta que contém o código do app (por exemplo, / se estiver na raiz).
+- Local da API: se você tiver uma API, especifique o local dela (opcional).
+- Local de saída: especifique a pasta onde a saída da compilação é gerada (por exemplo, build ou dist).
 
-4. Revisar e Criar  
-Revise suas configurações e clique em “Criar”. O Azure configurará os recursos necessários e criará um arquivo de workflow do GitHub Actions no seu repositório.
+4. Revise e crie
+Revise suas configurações e clique em “Criar”. O Azure configurará os recursos necessários e criará um fluxo de trabalho do GitHub Actions no seu repositório.
 
-5. Workflow do GitHub Actions  
-O Azure criará automaticamente um arquivo de workflow do GitHub Actions no seu repositório (.github/workflows/azure-static-web-apps-<nome>.yml). Este workflow lidará com o processo de build e implantação.
+5. Fluxo de trabalho do GitHub Actions
+O Azure criará automaticamente um arquivo de fluxo de trabalho do GitHub Actions no seu repositório (.github/workflows/azure-static-web-apps-<name>.yml). Esse fluxo de trabalho cuidará do processo de compilação e implantação.
 
-6. Monitorar a Implantação  
-Acesse a aba “Actions” no seu repositório GitHub.  
-Você deverá ver um workflow em execução. Este workflow irá construir e implantar seu aplicativo web estático no Azure.  
-Assim que o workflow for concluído, seu aplicativo estará ativo no URL fornecido pelo Azure.
+6. Monitore a implantação
+Acesse a aba “Actions” no seu repositório do GitHub.
+Você deverá ver um fluxo de trabalho em execução. Esse fluxo de trabalho compilará e implantará seu app Web estático no Azure.
+Quando o fluxo de trabalho for concluído, seu app estará disponível na URL do Azure fornecida.
 
-### Exemplo de Arquivo de Workflow
+### Exemplo de arquivo de fluxo de trabalho
 
-Aqui está um exemplo de como o arquivo de workflow do GitHub Actions pode ser:  
-name: Azure Static Web Apps CI/CD  
+Veja um exemplo de como o arquivo de fluxo de trabalho do GitHub Actions pode ser:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -120,11 +150,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Recursos Adicionais  
-- [Documentação de Aplicativos Web Estáticos no Azure](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Documentação do GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Recursos adicionais
+- [Documentação do Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Documentação do GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

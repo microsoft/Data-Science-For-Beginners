@@ -1,29 +1,32 @@
-# Pavojingų ryšių duomenų vizualizavimo projektas
+# „Pavojingų ryšių“ duomenų vizualizavimo projektas
 
-Norėdami pradėti, turite įsitikinti, kad jūsų kompiuteryje veikia NPM ir Node **>=20.0.0**. Įdiekite priklausomybes (npm install), tada paleiskite projektą lokaliai (npm run serve):
+Norėdami pradėti, įdiekite npm ir Node.js **20.19+ arba 22.12+**. Įdiekite priklausomybes (`npm ci`), tada paleiskite projektą vietoje (`npm run serve`).
 
-## Projekto nustatymas
+## Projekto sąranka
 ```
-npm install
+npm ci
 ```
 
-### Kompiliuoja ir karštai perkrauna kūrimui
+### Kompiliuoja ir automatiškai įkelia pakeitimus kūrimo metu
 ```
 npm run serve
 ```
 
-### Kompiliuoja ir minimalizuoja produkcijai
+### Kompiliuoja ir sumažina failų dydį produkcinei aplinkai
 ```
 npm run build
 ```
 
-### Tikrina ir taiso failus
+### Tikrina kodą naudodama ESLint
 ```
 npm run lint
 ```
 
-### Konfigūracijos pritaikymas
-Žr. [Configuration Reference](https://cli.vuejs.org/config/).
+### Konfigūracijos tinkinimas
+Žr. [Vite konfigūracijos nuorodą](https://vite.dev/config/).
+Kūrimo serveris klausosi tik localhost. Produkciniai failai įrašomi į `dist`.
+Vue suderinamumo versija leidžia veikti pamokos `vue-d3-network` komponentui
+neįtraukiant pasenusios Vue CLI priklausomybių grandinės.
 
 ---
 

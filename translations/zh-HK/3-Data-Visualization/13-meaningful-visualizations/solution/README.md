@@ -1,29 +1,32 @@
 # 危險關係資料視覺化專案
 
-要開始，您需要確保您的機器上已執行 NPM 和 Node **>=20.0.0**。安裝相依套件（npm install），然後本地執行專案（npm run serve）：
+開始之前，請先安裝 npm 和 Node.js **20.19+ 或 22.12+**。安裝相依套件 (`npm ci`)，然後在本機執行專案 (`npm run serve`)。
 
 ## 專案設定
 ```
-npm install
+npm ci
 ```
 
-### 編譯並進行開發時即時熱重載
+### 編譯並在開發期間熱重載
 ```
 npm run serve
 ```
 
-### 編譯並進行生產模式的壓縮
+### 編譯並為正式環境壓縮
 ```
 npm run build
 ```
 
-### 檢查並修正程式碼格式
+### 使用 ESLint 檢查程式碼
 ```
 npm run lint
 ```
 
-### 自訂配置
-請參考 [Configuration Reference](https://cli.vuejs.org/config/)。
+### 自訂設定
+請參閱 [Vite 設定參考](https://vite.dev/config/)。
+開發伺服器只會在 localhost 上監聽。正式環境檔案會寫入 `dist`。
+Vue 的相容性建置會讓課程中的 `vue-d3-network` 元件繼續正常運作
+而無須保留已過時的 Vue CLI 相依套件鏈。
 
 ---
 

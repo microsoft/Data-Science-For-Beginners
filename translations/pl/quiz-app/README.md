@@ -1,97 +1,127 @@
 # Quizy
 
-Te quizy to quizy przed i po wykładach w ramach programu nauczania data science dostępnego na stronie https://aka.ms/datascience-beginners
-
+Quizy te są quizami przed wykładem i po nim, przeznaczonymi dla programu nauczania z zakresu data science w https://aka.ms/datascience-beginners
 ## Dodawanie przetłumaczonego zestawu quizów
 
-Dodaj tłumaczenie quizu, tworząc odpowiadające struktury quizów w folderach `assets/translations`. Kanoniczne quizy znajdują się w `assets/translations/en`. Quizy są podzielone na kilka grup. Upewnij się, że numeracja jest zgodna z odpowiednią sekcją quizu. W tym programie nauczania znajduje się łącznie 40 quizów, a numeracja zaczyna się od 0.
+Dodaj tłumaczenie quizu, tworząc odpowiadające mu struktury quizów w `assets/translations` folderach. Oryginalne quizy znajdują się w `assets/translations/en`. Quizy są podzielone na kilka grup. Upewnij się, że numeracja jest zgodna z odpowiednią sekcją quizów. Program nauczania obejmuje łącznie 40 quizów, numerowanych od 0.
 
-Po edycji tłumaczeń edytuj plik `index.js` w folderze tłumaczeń, aby zaimportować wszystkie pliki zgodnie z konwencjami w `en`.
+Po edycji tłumaczeń zmodyfikuj plik index.js w folderze tłumaczenia, aby zaimportować wszystkie pliki zgodnie z konwencjami opisanymi w `en`.
 
-Edytuj plik `index.js` w `assets/translations`, aby zaimportować nowe przetłumaczone pliki.
+Edytuj plik `index.js` w `assets/translations` , aby zaimportować nowe przetłumaczone pliki.
 
-Następnie edytuj rozwijane menu w `App.vue` w tej aplikacji, aby dodać swój język. Dopasuj lokalny skrót do nazwy folderu dla swojego języka.
+Następnie edytuj listę rozwijaną w `App.vue` tej aplikacji, aby dodać swój język. Dopasuj lokalny skrót do nazwy folderu swojego języka.
 
-Na koniec edytuj wszystkie linki do quizów w przetłumaczonych lekcjach, jeśli istnieją, aby dodać tę lokalizację jako parametr zapytania: `?loc=fr`, na przykład.
+Na koniec zmodyfikuj wszystkie linki do quizów w przetłumaczonych lekcjach, jeśli występują, dodając do nich parametr zapytania określający lokalizację: `?loc=fr` na przykład.
+
+
 
 ## Konfiguracja projektu
 
-```
-npm install
+Użyj Node.js w wersji 22.13.0 lub nowszej (22.x), 24+ (24.x), 26 lub nowszej oraz npm.
+Uruchom te polecenia z `quiz-app`:
+
+```sh
+npm ci
 ```
 
-### Kompilacja i automatyczne odświeżanie dla środowiska deweloperskiego
+### Kompiluje i uruchamia ponownie aplikację po zmianach na potrzeby programowania
 
 ```
 npm run serve
 ```
 
-### Kompilacja i minimalizacja dla środowiska produkcyjnego
+### Kompiluje i minifikuje aplikację na potrzeby produkcji
 
 ```
 npm run build
 ```
 
-### Lintowanie i naprawa plików
+### Sprawdza pliki pod kątem błędów
 
-```
+```sh
 npm run lint
 ```
 
-### Dostosowanie konfiguracji
+Aby automatycznie naprawić błędy, uruchom `npm run lint -- --fix`.
 
-Zobacz [Configuration Reference](https://cli.vuejs.org/config/).
+### Uruchamia testy regresji
 
-Podziękowania: Podziękowania dla oryginalnej wersji tej aplikacji quizowej: https://github.com/arpan45/simple-quiz-vue
+```sh
+npm test
+npm audit
+```
 
-## Wdrażanie na platformie Azure
+Testy obejmują routing quizów, wybór lokalizacji, informację zwrotną o odpowiedziach i ukończenie quizu.
 
-Oto przewodnik krok po kroku, który pomoże Ci zacząć:
+### Dostosowywanie konfiguracji
 
-1. Sforkuj repozytorium GitHub  
-Upewnij się, że kod Twojej statycznej aplikacji internetowej znajduje się w Twoim repozytorium GitHub. Sforkuj to repozytorium.
+Aplikacja korzysta z Vue 3, Vue Router 4, vue-i18n 11 i Vite. Zobacz
+[dokumentację konfiguracji Vite](https://vite.dev/config/). Vue CLI i Babel nie są
+już wymagane. Dane quizów nadal znajdują się w `src/assets/translations`; są renderowane
+jako zwykły tekst, a nie kompilowane jako szablony wiadomości vue-i18n.
 
-2. Utwórz statyczną aplikację internetową na platformie Azure  
-- Utwórz [konto Azure](http://azure.microsoft.com)  
-- Przejdź do [portalu Azure](https://portal.azure.com)  
-- Kliknij „Utwórz zasób” i wyszukaj „Static Web App”.  
+Domyślna publiczna ścieżka bazowa to `/`. Aby wdrożyć aplikację w podścieżce, uruchom
+`npm run build -- --base=/quizzes/` (lub `npm run serve -- --base=/quizzes/`
+na potrzeby programowania lokalnego). Historia routera i adresy URL zasobów korzystają z tej samej ścieżki bazowej.
+Skonfiguruj serwer tak, aby udostępniał `index.html` dla tras historii, takich jak `/quiz/0`;
+przy wdrożeniu w podścieżce skonfiguruj ten fallback również dla tej podścieżki.
+Istniejące pliki `public/routes.json` i favicon są kopiowane do `dist` bez zmian.
+Wdróż `dist`, a nie folder źródłowy. Śledzone pliki `dist` są generowane ponownie
+za pomocą `npm run build`; przebuduj aplikację po zmianach zależności lub kodu źródłowego.
+
+`?loc=en`, `?loc=es`, a istniejące częściowe tłumaczenie `?loc=fr` nadal jest obsługiwane. Nieznane lub powtórzone parametry lokalizacji powodują przejście na język angielski.
+Linki do strony głównej i quizów zachowują wybraną lokalizację.
+Podziękowania: dziękujemy twórcom pierwotnej wersji tej aplikacji z quizami:
+
+Wdrażanie w Azure https://github.com/arpan45/simple-quiz-vue
+
+## Oto instrukcja krok po kroku, która pomoże Ci rozpocząć:
+
+Forkuj repozytorium GitHub
+
+1. Upewnij się, że kod statycznej aplikacji internetowej znajduje się w Twoim repozytorium GitHub. Utwórz fork tego repozytorium.
+Utwórz statyczną aplikację internetową w Azure
+
+2. Utwórz konto
+- i [konto Azure](http://azure.microsoft.com)
+- Przejdź do [portalu Azure](https://portal.azure.com) 
+- Kliknij „Utwórz zasób” i wyszukaj „Static Web App”.
 - Kliknij „Utwórz”.
 
-3. Skonfiguruj statyczną aplikację internetową  
-- Podstawy:  
-  - Subskrypcja: Wybierz swoją subskrypcję Azure.  
-  - Grupa zasobów: Utwórz nową grupę zasobów lub użyj istniejącej.  
-  - Nazwa: Podaj nazwę swojej statycznej aplikacji internetowej.  
-  - Region: Wybierz region najbliższy Twoim użytkownikom.
+3. Skonfiguruj statyczną aplikację internetową
+- Podstawowe informacje: Subskrypcja: wybierz swoją subskrypcję Azure.
+- Grupa zasobów: utwórz nową grupę zasobów lub użyj istniejącej.
+- Nazwa: podaj nazwę statycznej aplikacji internetowej.
+- Region: wybierz region położony najbliżej użytkowników.
 
-- #### Szczegóły wdrożenia:  
-  - Źródło: Wybierz „GitHub”.  
-  - Konto GitHub: Autoryzuj Azure do uzyskania dostępu do Twojego konta GitHub.  
-  - Organizacja: Wybierz swoją organizację GitHub.  
-  - Repozytorium: Wybierz repozytorium zawierające Twoją statyczną aplikację internetową.  
-  - Gałąź: Wybierz gałąź, z której chcesz wdrożyć.
+- #### Szczegóły wdrożenia:
+- Źródło: wybierz „GitHub”.
+- Konto GitHub: zezwól Azure na dostęp do swojego konta GitHub.
+- Organizacja: wybierz swoją organizację GitHub.
+- Repozytorium: wybierz repozytorium zawierające kod statycznej aplikacji internetowej.
+- Gałąź: wybierz gałąź, z której chcesz wdrażać aplikację.
 
-- #### Szczegóły kompilacji:  
-  - Presety kompilacji: Wybierz framework, na którym zbudowana jest Twoja aplikacja (np. React, Angular, Vue itp.).  
-  - Lokalizacja aplikacji: Określ folder zawierający kod Twojej aplikacji (np. /, jeśli znajduje się w katalogu głównym).  
-  - Lokalizacja API: Jeśli masz API, określ jego lokalizację (opcjonalne).  
-  - Lokalizacja wynikowa: Określ folder, w którym generowane są wyniki kompilacji (np. build lub dist).
+- #### Szczegóły kompilacji:
+- Ustawienia wstępne kompilacji: wybierz framework, w którym zbudowano aplikację (np. React, Angular, Vue itp.).
+- Lokalizacja aplikacji: określ folder zawierający kod aplikacji (np. / jeśli znajduje się w katalogu głównym).
+- Lokalizacja API: jeśli masz API, określ jego lokalizację (opcjonalnie).
+- Lokalizacja wynikowa: określ folder, w którym generowane są pliki wynikowe kompilacji (np. build lub dist).
 
-4. Przejrzyj i utwórz  
-Przejrzyj swoje ustawienia i kliknij „Utwórz”. Azure skonfiguruje niezbędne zasoby i utworzy plik workflow GitHub Actions w Twoim repozytorium.
+4. Sprawdź i utwórz
+Sprawdź ustawienia i kliknij „Utwórz”. Azure skonfiguruje wymagane zasoby i utworzy przepływ pracy GitHub Actions w Twoim repozytorium.
 
-5. Workflow GitHub Actions  
-Azure automatycznie utworzy plik workflow GitHub Actions w Twoim repozytorium (.github/workflows/azure-static-web-apps-<name>.yml). Ten workflow zajmie się procesem kompilacji i wdrożenia.
+5. Przepływ pracy GitHub Actions
+Azure automatycznie utworzy plik przepływu pracy GitHub Actions w Twoim repozytorium (.github/workflows/azure-static-web-apps-<name>.yml). Ten przepływ pracy będzie obsługiwać proces kompilacji i wdrażania.
 
-6. Monitorowanie wdrożenia  
-Przejdź do zakładki „Actions” w swoim repozytorium GitHub.  
-Powinieneś zobaczyć uruchomiony workflow. Ten workflow skompiluje i wdroży Twoją statyczną aplikację internetową na platformie Azure.  
-Po zakończeniu workflow Twoja aplikacja będzie dostępna pod podanym adresem URL Azure.
+6. Monitorowanie wdrożenia
+Przejdź do karty „Actions” w swoim repozytorium GitHub.
+Powinien być widoczny uruchomiony przepływ pracy. Skompiluje on statyczną aplikację internetową i wdroży ją w Azure.
+Po zakończeniu przepływu pracy aplikacja będzie dostępna pod podanym adresem URL Azure.
 
-### Przykładowy plik workflow
+### Przykładowy plik przepływu pracy
 
-Oto przykład, jak może wyglądać plik workflow GitHub Actions:  
-name: Azure Static Web Apps CI/CD  
+Oto przykład tego, jak może wyglądać plik przepływu pracy GitHub Actions:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -120,9 +150,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Dodatkowe zasoby  
-- [Dokumentacja Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Dokumentacja GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Dodatkowe materiały
+- [Dokumentacja Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Dokumentacja GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

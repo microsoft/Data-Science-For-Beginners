@@ -1,28 +1,30 @@
-# Quizfragen
+# Quizze
 
-Diese Quizfragen sind die Vor- und Nachbereitungsquizfragen für den Data-Science-Lehrplan unter https://aka.ms/datascience-beginners
+Diese Quizze sind die Vor- und Nachlesungsquizze für den Data-Science-Lehrplan unter https://aka.ms/datascience-beginners
+## Einen übersetzten Quizsatz hinzufügen
 
-## Hinzufügen eines übersetzten Quiz-Sets
+Füge eine Quizübersetzung hinzu, indem du entsprechende Quizstrukturen in den `assets/translations` Ordnern erstellst. Die maßgeblichen Quizze befinden sich in `assets/translations/en`. Die Quizze sind in mehrere Gruppen unterteilt. Achte darauf, die Nummerierung dem richtigen Quizabschnitt zuzuordnen. Dieser Lehrplan enthält insgesamt 40 Quizze, wobei die Zählung bei 0 beginnt.
 
-Fügen Sie eine Quiz-Übersetzung hinzu, indem Sie passende Quiz-Strukturen in den Ordnern `assets/translations` erstellen. Die ursprünglichen Quizfragen befinden sich in `assets/translations/en`. Die Quizfragen sind in mehrere Gruppen unterteilt. Stellen Sie sicher, dass die Nummerierung mit dem entsprechenden Quizabschnitt übereinstimmt. Insgesamt gibt es 40 Quizfragen in diesem Lehrplan, beginnend mit der Nummer 0.
+Bearbeite nach der Übersetzung die Datei index.js im Übersetzungsordner, um alle Dateien gemäß den Konventionen in `en`.
 
-Nachdem Sie die Übersetzungen bearbeitet haben, bearbeiten Sie die Datei `index.js` im Übersetzungsordner, um alle Dateien gemäß den Konventionen in `en` zu importieren.
+Bearbeite die Datei `index.js` in `assets/translations` , um die neu übersetzten Dateien zu importieren.
 
-Bearbeiten Sie die Datei `index.js` in `assets/translations`, um die neuen übersetzten Dateien zu importieren.
+Bearbeite anschließend das Dropdown-Menü in `App.vue` in dieser App, um deine Sprache hinzuzufügen. Die lokalisierte Abkürzung muss dem Ordnernamen deiner Sprache entsprechen.
 
-Bearbeiten Sie anschließend das Dropdown-Menü in `App.vue` in dieser App, um Ihre Sprache hinzuzufügen. Stimmen Sie die lokalisierte Abkürzung mit dem Ordnernamen für Ihre Sprache ab.
-
-Bearbeiten Sie schließlich alle Quiz-Links in den übersetzten Lektionen, falls vorhanden, um diese Lokalisierung als Abfrageparameter hinzuzufügen: `?loc=fr` zum Beispiel.
-
+Bearbeite abschließend alle Quizlinks in den übersetzten Lektionen, sofern vorhanden, sodass sie diese Lokalisierung als Abfrageparameter enthalten: `?loc=fr` zum Beispiel.
 
 
-## Projektsetup
 
+## Projekteinrichtung
+
+Verwende Node.js 22.13.0+ (22.x), 24+ (24.x), oder 26+ und npm.
+Führe diese Befehle von `quiz-app`:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Kompiliert und lädt für die Entwicklung neu
+### Kompiliert und lädt Änderungen für die Entwicklung automatisch neu
 
 ```
 npm run serve
@@ -34,66 +36,92 @@ npm run serve
 npm run build
 ```
 
-### Überprüft und behebt Dateien
+### Prüft Dateien mit einem Linter
 
-```
+```sh
 npm run lint
 ```
 
+Für automatische Korrekturen führe `npm run lint -- --fix`.
+
+### Führt Regressionstests aus
+
+```sh
+npm test
+npm audit
+```
+
+Die Tests decken Quizrouting, Sprachauswahl, Rückmeldungen zu Antworten und den Abschluss ab.
+
 ### Konfiguration anpassen
 
-Siehe [Konfigurationsreferenz](https://cli.vuejs.org/config/).
+Die App verwendet Vue 3, Vue Router 4, vue-i18n 11 und Vite. Siehe die
+[Vite-Konfigurationsreferenz](https://vite.dev/config/). Vue CLI und Babel sind
+nicht mehr erforderlich. Die Quizdaten bleiben in `src/assets/translations`; sie werden
+als Klartext dargestellt und nicht als vue-i18n-Nachrichtenvorlagen kompiliert.
 
-Credits: Dank an die ursprüngliche Version dieser Quiz-App: https://github.com/arpan45/simple-quiz-vue
+Der öffentliche Basispfad ist standardmäßig `/`. Führe für eine Bereitstellung unter einem Unterpfad
+`npm run build -- --base=/quizzes/` (oder `npm run serve -- --base=/quizzes/`
+für die lokale Entwicklung)aus. Routerverlauf und Asset-URLs verwenden denselben Basispfad.
+Konfiguriere den Host so, dass er für History-Routen wie `index.html` die Datei `/quiz/0`;
+bereitstellt; beschränke diesen Fallback bei einer Bereitstellung unter einem Unterpfad ebenfalls auf diesen Unterpfad.
+Die vorhandene Datei `public/routes.json` und das Favicon werden unverändert nach `dist` kopiert.
+Stelle `dist`bereit, nicht den Quellordner. Die versionskontrollierten `dist` Dateien werden
+mit `npm run build`neu generiert; erstelle den Build nach Änderungen an Abhängigkeiten oder am Quellcode erneut.
 
-## Bereitstellung auf Azure
+`?loc=en`, `?loc=es`, und die bestehende teilweise `?loc=fr` Übersetzung werden weiterhin
+unterstützt. Unbekannte oder wiederholte locale-Parameter führen zu einem Rückfall auf Englisch.
+Links zur Startseite und zu Quizzen behalten die ausgewählte Sprache bei.
 
-Hier ist eine Schritt-für-Schritt-Anleitung, die Ihnen den Einstieg erleichtert:
+Danksagung: Danke für die ursprüngliche Version dieser Quiz-App: https://github.com/arpan45/simple-quiz-vue
 
-1. Forken Sie ein GitHub-Repository  
-Stellen Sie sicher, dass der Code Ihrer statischen Web-App in Ihrem GitHub-Repository ist. Forken Sie dieses Repository.
+## Bereitstellung in Azure
 
-2. Erstellen Sie eine Azure Static Web App  
-- Erstellen Sie ein [Azure-Konto](http://azure.microsoft.com)  
-- Gehen Sie zum [Azure-Portal](https://portal.azure.com)  
-- Klicken Sie auf „Create a resource“ und suchen Sie nach „Static Web App“.  
-- Klicken Sie auf „Create“.  
+Hier ist eine Schritt-für-Schritt-Anleitung für den Einstieg:
 
-3. Konfigurieren Sie die Static Web App  
-- Grundlagen:  
-  - Abonnement: Wählen Sie Ihr Azure-Abonnement aus.  
-  - Ressourcengruppe: Erstellen Sie eine neue Ressourcengruppe oder verwenden Sie eine vorhandene.  
-  - Name: Geben Sie einen Namen für Ihre statische Web-App an.  
-  - Region: Wählen Sie die Region, die Ihren Nutzern am nächsten liegt.  
+1. Ein GitHub-Repository forken
+Stelle sicher, dass sich der Code deiner statischen Web-App in deinem GitHub-Repository befindet. Forke dieses Repository.
 
-- #### Bereitstellungsdetails:  
-  - Quelle: Wählen Sie „GitHub“.  
-  - GitHub-Konto: Autorisieren Sie Azure, auf Ihr GitHub-Konto zuzugreifen.  
-  - Organisation: Wählen Sie Ihre GitHub-Organisation aus.  
-  - Repository: Wählen Sie das Repository, das Ihre statische Web-App enthält.  
-  - Branch: Wählen Sie den Branch, von dem aus Sie bereitstellen möchten.  
+2. Eine Azure Static Web App erstellen
+- Erstelle ein [Azure-Konto](http://azure.microsoft.com)
+- Rufe das [Azure-Portal auf](https://portal.azure.com) 
+- Klicke auf „Ressource erstellen“ und suche nach „Static Web App“.
+- Klicke auf „Erstellen“.
 
-- #### Build-Details:  
-  - Build-Voreinstellungen: Wählen Sie das Framework aus, mit dem Ihre App erstellt wurde (z. B. React, Angular, Vue usw.).  
-  - App-Standort: Geben Sie den Ordner an, der Ihren App-Code enthält (z. B. /, wenn er sich im Root befindet).  
-  - API-Standort: Falls Sie eine API haben, geben Sie deren Standort an (optional).  
-  - Ausgabe-Standort: Geben Sie den Ordner an, in dem die Build-Ausgabe generiert wird (z. B. build oder dist).  
+3. Die Static Web App konfigurieren
+- Grundlagen: Abonnement: Wähle dein Azure-Abonnement aus.
+- Ressourcengruppe: Erstelle eine neue Ressourcengruppe oder verwende eine vorhandene.
+- Name: Gib einen Namen für deine statische Web-App an.
+- Region: Wähle die Region aus, die deinen Nutzern am nächsten liegt.
 
-4. Überprüfen und Erstellen  
-Überprüfen Sie Ihre Einstellungen und klicken Sie auf „Create“. Azure wird die erforderlichen Ressourcen einrichten und einen GitHub Actions-Workflow in Ihrem Repository erstellen.
+- #### Bereitstellungsdetails:
+- Quelle: Wähle „GitHub“ aus.
+- GitHub-Konto: Autorisiere Azure für den Zugriff auf dein GitHub-Konto.
+- Organisation: Wähle deine GitHub-Organisation aus.
+- Repository: Wähle das Repository aus, das deine statische Web-App enthält.
+- Branch: Wähle den Branch aus, von dem aus du bereitstellen möchtest.
 
-5. GitHub Actions Workflow  
-Azure erstellt automatisch eine GitHub Actions-Workflow-Datei in Ihrem Repository (.github/workflows/azure-static-web-apps-<name>.yml). Dieser Workflow übernimmt den Build- und Bereitstellungsprozess.
+- #### Build-Details:
+- Build-Voreinstellungen: Wähle das Framework aus, mit dem deine App erstellt wurde (z. B. React, Angular, Vue usw.).
+- App-Speicherort: Gib den Ordner an, der den Code deiner App enthält (z. B. / wenn er sich im Stammverzeichnis befindet).
+- API-Speicherort: Falls du eine API hast, gib ihren Speicherort an (optional).
+- Ausgabespeicherort: Gib den Ordner an, in dem die Build-Ausgabe erzeugt wird (z. B. build oder dist).
 
-6. Überwachen der Bereitstellung  
-Gehen Sie zum Tab „Actions“ in Ihrem GitHub-Repository.  
-Sie sollten sehen, dass ein Workflow ausgeführt wird. Dieser Workflow wird Ihre statische Web-App auf Azure erstellen und bereitstellen.  
-Sobald der Workflow abgeschlossen ist, ist Ihre App unter der bereitgestellten Azure-URL live.
+4. Überprüfen und erstellen
+Überprüfe deine Einstellungen und klicke auf „Erstellen“. Azure richtet die erforderlichen Ressourcen ein und erstellt einen GitHub Actions-Workflow in deinem Repository.
 
-### Beispiel-Workflow-Datei
+5. GitHub Actions-Workflow
+Azure erstellt automatisch eine GitHub Actions-Workflowdatei in deinem Repository (.github/workflows/azure-static-web-apps-<name>.yml). Dieser Workflow übernimmt den Build- und Bereitstellungsprozess.
 
-Hier ist ein Beispiel, wie die GitHub Actions-Workflow-Datei aussehen könnte:  
-name: Azure Static Web Apps CI/CD  
+6. Die Bereitstellung überwachen
+Rufe die Registerkarte „Actions“ in deinem GitHub-Repository auf.
+Dort solltest du einen laufenden Workflow sehen. Dieser Workflow erstellt deine statische Web-App und stellt sie in Azure bereit.
+Sobald der Workflow abgeschlossen ist, ist deine App unter der bereitgestellten Azure-URL erreichbar.
+
+### Beispiel für eine Workflowdatei
+
+So könnte die GitHub Actions-Workflowdatei beispielsweise aussehen:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -122,9 +150,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Zusätzliche Ressourcen  
-- [Azure Static Web Apps Dokumentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions Dokumentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Weitere Ressourcen
+- [Azure Static Web Apps-Dokumentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [GitHub Actions-Dokumentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

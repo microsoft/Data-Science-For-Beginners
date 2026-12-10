@@ -1,13 +1,13 @@
-# Dangerous Liaisons Datenvisualisierungsprojekt
+# Datenvisualisierungsprojekt „Dangerous Liaisons“
 
-Um zu starten, müssen Sie sicherstellen, dass NPM und Node **>=20.0.0** auf Ihrem Computer laufen. Installieren Sie die Abhängigkeiten (npm install) und führen Sie dann das Projekt lokal aus (npm run serve):
+Installiere zunächst npm und Node.js **20.19+ oder 22.12+**. Installiere die Abhängigkeiten (`npm ci`) und führe das Projekt anschließend lokal aus (`npm run serve`).
 
-## Projekteinstellungen
+## Projekteinrichtung
 ```
-npm install
+npm ci
 ```
 
-### Kompiliert und lädt für die Entwicklung automatisch nach
+### Kompiliert und lädt während der Entwicklung automatisch neu
 ```
 npm run serve
 ```
@@ -17,13 +17,16 @@ npm run serve
 npm run build
 ```
 
-### Prüft und behebt Dateien
+### Prüft den Code mit ESLint
 ```
 npm run lint
 ```
 
 ### Konfiguration anpassen
-Siehe [Configuration Reference](https://cli.vuejs.org/config/).
+Siehe die [Vite-Konfigurationsreferenz](https://vite.dev/config/).
+Der Entwicklungsserver ist nur auf localhost erreichbar. Produktionsdateien werden nach `dist` geschrieben.
+Vues Kompatibilitäts-Build sorgt dafür, dass die Komponente `vue-d3-network` der Lektion weiterhin funktioniert,
+ohne die veraltete Abhängigkeitskette von Vue CLI beizubehalten.
 
 ---
 

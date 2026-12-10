@@ -1,10 +1,10 @@
-# Dangerous Liaisons データビジュアライゼーションプロジェクト
+# 危険な関係のデータ可視化プロジェクト
 
-始めるには、お使いのマシンに NPM と Node **>=20.0.0** がインストールされて実行されていることを確認してください。依存関係をインストール（npm install）し、その後ローカルでプロジェクトを実行します（npm run serve）:
+はじめに、npm と Node.js **20.19+ または 22.12+** をインストールしてください。依存関係（`npm ci`）をインストールしてから、プロジェクトをローカルで実行します（`npm run serve`）。
 
-## プロジェクトセットアップ
+## プロジェクトのセットアップ
 ```
-npm install
+npm ci
 ```
 
 ### 開発用にコンパイルしてホットリロード
@@ -17,13 +17,16 @@ npm run serve
 npm run build
 ```
 
-### ファイルのリントと修正
+### ESLint でコードをチェック
 ```
 npm run lint
 ```
 
 ### 設定のカスタマイズ
-詳細は [Configuration Reference](https://cli.vuejs.org/config/) をご覧ください。
+[Vite の設定リファレンス](https://vite.dev/config/)を参照してください。
+開発サーバーは localhost のみでリッスンします。本番用ファイルは `dist` に書き込まれます。
+Vue の互換ビルドにより、このレッスンの `vue-d3-network` コンポーネントは引き続き動作します
+古い Vue CLI の依存関係チェーンを残すことなく。
 
 ---
 

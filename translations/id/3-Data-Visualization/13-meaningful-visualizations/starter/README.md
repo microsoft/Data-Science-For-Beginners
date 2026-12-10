@@ -1,29 +1,32 @@
 # Proyek visualisasi data Dangerous Liaisons
 
-Untuk memulai, Anda perlu memastikan bahwa Anda memiliki NPM dan Node **>=20.0.0** yang berjalan di mesin Anda. Instal dependensi (npm install) dan kemudian jalankan proyek secara lokal (npm run serve):
+Untuk memulai, instal npm dan Node.js **20.19+ or 22.12+**. Instal dependensi (`npm ci`), lalu jalankan proyek secara lokal (`npm run serve`).
 
-## Pengaturan proyek
+## Penyiapan proyek
 ```
-npm install
+npm ci
 ```
 
-### Mengkompilasi dan menyegarkan secara hot untuk pengembangan
+### Kompilasi dan muat ulang otomatis untuk pengembangan
 ```
 npm run serve
 ```
 
-### Mengkompilasi dan meminifikasi untuk produksi
+### Kompilasi dan minimalkan untuk produksi
 ```
 npm run build
 ```
 
-### Melakukan lint dan memperbaiki file
+### Periksa kode dengan ESLint
 ```
 npm run lint
 ```
 
-### Menyesuaikan konfigurasi
-Lihat [Configuration Reference](https://cli.vuejs.org/config/).
+### Sesuaikan konfigurasi
+Lihat [referensi konfigurasi Vite](https://vite.dev/config/).
+Server pengembangan hanya mendengarkan di localhost. File produksi ditulis ke `dist`.
+Build kompatibilitas Vue menjaga komponen `vue-d3-network` dalam pelajaran tetap berfungsi
+tanpa mempertahankan rangkaian dependensi Vue CLI yang sudah usang.
 
 ---
 

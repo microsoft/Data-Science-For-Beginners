@@ -1,29 +1,32 @@
-# Dangerous Liaisons -datojen visualisointiprojekti
+# Vaaralliset suhteet -tiedon visualisointiprojekti
 
-Aloittaaksesi sinun tulee varmistaa, että koneellasi on käynnissä NPM ja Node **>=20.0.0**. Asenna riippuvuudet (npm install) ja käynnistä projekti paikallisesti (npm run serve):
+Aloita asentamalla npm ja Node.js **20.19+ tai 22.12+**. Asenna riippuvuudet (`npm ci`) ja käynnistä sitten projekti paikallisesti (`npm run serve`).
 
-## Projektin alustus
+## Projektin määritys
 ```
-npm install
+npm ci
 ```
 
-### Kääntää ja päivittää automaattisesti kehitystä varten
+### Kääntää ja lataa muutokset kuumasti kehitystä varten
 ```
 npm run serve
 ```
 
-### Kääntää ja minifioi tuotantoa varten
+### Kääntää ja minimoi tuotantokäyttöä varten
 ```
 npm run build
 ```
 
-### Tarkistaa ja korjaa tiedostot
+### Tarkistaa koodin ESLintillä
 ```
 npm run lint
 ```
 
-### Mukauta asetuksia
-Katso [Configuration Reference](https://cli.vuejs.org/config/).
+### Mukauta määrityksiä
+Katso [Viten määritysopas](https://vite.dev/config/).
+Kehityspalvelin kuuntelee vain localhostissa. Tuotantotiedostot kirjoitetaan kohteeseen `dist`.
+Vuen yhteensopivuuskoontiversio pitää oppitunnin `vue-d3-network`-komponentin toiminnassa
+ilman vanhentunutta Vue CLI -riippuvuusketjua.
 
 ---
 
