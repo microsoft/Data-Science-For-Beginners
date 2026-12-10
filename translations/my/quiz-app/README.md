@@ -1,96 +1,127 @@
-# မေးခွန်းများ
+# မေးခွန်းလွှာများ
 
-ဒီမေးခွန်းများကတော့ https://aka.ms/datascience-beginners မှာရှိတဲ့ ဒေတာသိပ္ပံ သင်ရိုးညွှန်းတန်းအတွက် သင်ခန်းစာမတိုင်မီနှင့်ပြီးလျှင် မေးခွန်းများဖြစ်ပါတယ်။
-## ဘာသာပြန်ထားသော မေးခွန်းအစုတစ်ခု ထည့်သွင်းခြင်း
+ဤမေးခွန်းလွှာများသည် ဒေတာသိပ္ပံ သင်ရိုးညွှန်းတမ်းအတွက် ဟောပြောပို့ချမှုမတိုင်မီနှင့် ပြီးနောက် ဖြေဆိုရသော မေးခွန်းလွှာများဖြစ်ပြီး https://aka.ms/datascience-beginners
+## ဘာသာပြန်ထားသော မေးခွန်းလွှာအစုကို ထည့်သွင်းခြင်း
 
-ဘာသာပြန်ထားသော မေးခွန်းများကို `assets/translations` ဖိုလ်ဒါထဲမှာ မူရင်းမေးခွန်းဖွဲ့စည်းမှုနဲ့ကိုက်ညီအောင် ဖန်တီးပြီး ထည့်သွင်းပါ။ မူရင်းမေးခွန်းများကို `assets/translations/en` မှာတွေ့နိုင်ပါတယ်။ မေးခွန်းများကို အုပ်စုအလိုက် ခွဲထားပါတယ်။ မေးခွန်းအပိုင်းနဲ့အမှတ်စဉ်ကိုမှန်ကန်အောင် သေချာစွာလိုက်နာပါ။ ဒီသင်ရိုးညွှန်းတန်းမှာ စုစုပေါင်း ၄၀ မေးခွန်းရှိပြီး၊ အမှတ်စဉ် ၀ မှစတင်ပါတယ်။
+မေးခွန်းလွှာဘာသာပြန်ကို ထည့်သွင်းရန်အတွက် တူညီသောပုံစံရှိသည့် မေးခွန်းလွှာဖွဲ့စည်းပုံများကို `assets/translations` ဖိုင်တွဲများအတွင်း ဖန်တီးပါ။ မူရင်းမေးခွန်းလွှာများကို `assets/translations/en`တွင် တွေ့နိုင်သည်။ မေးခွန်းလွှာများကို အုပ်စုအများအပြားအဖြစ် ခွဲထားသည်။ နံပါတ်စဉ်များကို သက်ဆိုင်ရာ မေးခွန်းလွှာအပိုင်းနှင့် ကိုက်ညီအောင် သေချာစစ်ဆေးပါ။ ဤသင်ရိုးညွှန်းတမ်းတွင် မေးခွန်းလွှာ စုစုပေါင်း ၄၀ ခုရှိပြီး နံပါတ်စဉ်ကို ၀ မှ စတင်ထားသည်။
 
-ဘာသာပြန်ထားသော မေးခွန်းများကို ပြင်ဆင်ပြီးနောက်၊ `en` မှာရှိတဲ့ စံနည်းများအတိုင်း translation ဖိုလ်ဒါထဲက `index.js` ဖိုင်ကို ပြင်ဆင်ပြီး ဖိုင်အားလုံးကို import လုပ်ပါ။
+ဘာသာပြန်များကို ပြင်ဆင်ပြီးနောက်၊ `en`.
 
-ထို့နောက်၊ `assets/translations` ထဲက `index.js` ဖိုင်ကို ပြင်ဆင်ပြီး ဘာသာပြန်ထားသော ဖိုင်အသစ်များကို import လုပ်ပါ။
+ဘာသာပြန်ဖိုင်တွဲရှိ `index.js` ဖိုင်ကို `assets/translations` စည်းမျဉ်းများနှင့်အညီ ဖိုင်အားလုံးကို import လုပ်ရန် ပြင်ဆင်ပါ။
 
-ပြီးရင် ဒီ app ရဲ့ `App.vue` ထဲမှာ dropdown ကို ပြင်ဆင်ပြီး သင့်ဘာသာစကားကို ထည့်သွင်းပါ။ ဘာသာပြန်ထားသော အတိုကောက်ကို သင့်ဘာသာစကားဖိုလ်ဒါနာမည်နဲ့ ကိုက်ညီအောင်လုပ်ပါ။
+ထို့နောက် ဤအက်ပ်ရှိ `App.vue` dropdown menu ကို ပြင်ဆင်ပြီး သင့်ဘာသာစကားကို ထည့်ပါ။ သင့်ဘာသာစကားအတွက် ဒေသသတ်မှတ်အတိုကောက်ကို ဖိုင်တွဲအမည်နှင့် ကိုက်ညီအောင် သတ်မှတ်ပါ။
 
-နောက်ဆုံးမှာ ဘာသာပြန်ထားသော သင်ခန်းစာများထဲက မေးခွန်းလင့်ခ်အားလုံးကို ပြင်ဆင်ပြီး localization ကို query parameter အနေနဲ့ ထည့်သွင်းပါ။ ဥပမာ - `?loc=fr`။
+နောက်ဆုံးအနေဖြင့် ဘာသာပြန်ထားသော သင်ခန်းစာများတွင် ရှိပါက မေးခွန်းလွှာလင့်ခ်အားလုံးကို ပြင်ဆင်ပြီး ဤဒေသသတ်မှတ်ကုဒ်ကို query parameter အဖြစ် ထည့်သွင်းပါ- `?loc=fr` ဥပမာ။
 
-## ပရောဂျက် စတင်ခြင်း
 
+
+## ပရောဂျက် စတင်ပြင်ဆင်ခြင်း
+
+Node.js 22.13.0+ (22.x), 24+ (24.x)သို့မဟုတ် 26+ နှင့် npm ကို အသုံးပြုပါ။
+ဤအမိန့်များကို အောက်ပါနေရာမှ လုပ်ဆောင်ပါ `quiz-app`:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### ဖွံ့ဖြိုးရေးအတွက် Compile နှင့် Hot-reload
+### ဖွံ့ဖြိုးရေးအတွက် compile လုပ်ပြီး အပြောင်းအလဲများကို ချက်ချင်းပြန်တင်ပေးသည်
 
 ```
 npm run serve
 ```
 
-### ထုတ်လုပ်မှုအတွက် Compile နှင့် Minify
+### ထုတ်လုပ်ရေးအတွက် compile လုပ်ပြီး အရွယ်အစားလျှော့ချသည်
 
 ```
 npm run build
 ```
 
-### ဖိုင်များကို Lint နှင့် ပြင်ဆင်ခြင်း
+### ဖိုင်များကို lint စစ်ဆေးသည်
 
-```
+```sh
 npm run lint
 ```
 
-### ဖွဲ့စည်းမှုကို Customize လုပ်ခြင်း
+အလိုအလျောက်ပြင်ဆင်ရန် `npm run lint -- --fix`.
 
-[Configuration Reference](https://cli.vuejs.org/config/) ကိုကြည့်ပါ။
+### regression စမ်းသပ်မှုများကို လုပ်ဆောင်သည်
 
-Credit: ဒီမေးခွန်း app ရဲ့ မူရင်းဗားရှင်းအတွက် ကျေးဇူးတင်ပါတယ် - https://github.com/arpan45/simple-quiz-vue
+```sh
+npm test
+npm audit
+```
+
+စမ်းသပ်မှုများတွင် မေးခွန်းလွှာလမ်းကြောင်းသတ်မှတ်ခြင်း၊ ဒေသသတ်မှတ်ချက်ရွေးချယ်ခြင်း၊ အဖြေအပေါ် တုံ့ပြန်ချက်နှင့် ပြီးဆုံးမှုတို့ ပါဝင်သည်။
+
+### ဖွဲ့စည်းပုံကို စိတ်ကြိုက်ပြင်ဆင်ခြင်း
+
+ဤအက်ပ်တွင် Vue 3၊ Vue Router 4၊ vue-i18n 11 နှင့် Vite ကို အသုံးပြုထားသည်။ ကြည့်ရန်
+[Vite ဖွဲ့စည်းပုံဆိုင်ရာ ကိုးကားချက်](https://vite.dev/config/)။ Vue CLI နှင့် Babel ကို
+မလိုအပ်တော့ပါ။ မေးခွန်းလွှာဒေတာကို `src/assets/translations`တွင် ထားရှိပြီး
+vue-i18n message template များအဖြစ် compile မလုပ်ဘဲ ရိုးရိုးစာသားအဖြစ် ပြသသည်။
+
+ပုံမှန် public base သည် `/`ဖြစ်သည်။ subpath တစ်ခုတွင် deploy လုပ်ရန်
+`npm run build -- --base=/quizzes/` (သို့မဟုတ် `npm run serve -- --base=/quizzes/`
+ဒေသတွင်းဖွံ့ဖြိုးရေးအတွက်)ကို လုပ်ဆောင်ပါ။ Router history နှင့် asset URL များတွင်လည်း အဆိုပါ base ကိုပင် အသုံးပြုသည်။
+host ကို အောက်ပါအရာကို ဝန်ဆောင်မှုပေးရန် ဖွဲ့စည်းပါ `index.html` ကဲ့သို့သော history route များအတွက် `/quiz/0`;
+subpath တစ်ခုတွင် deploy လုပ်ပါက fallback ကိုလည်း ထို subpath အတွင်းသာ သတ်မှတ်ပါ။
+ရှိပြီးသား `public/routes.json` နှင့် favicon ကို `dist` သို့ မပြောင်းလဲဘဲ ကူးယူထားသည်။
+deploy လုပ်ရာတွင် `dist`ကို အသုံးပြုပါ၊ source folder ကို မသုံးပါနှင့်။ ခြေရာခံထားသော `dist` ဖိုင်များကို ပြန်လည်ထုတ်လုပ်သည်
+ဖြင့် `npm run build`; dependency သို့မဟုတ် source ပြောင်းလဲမှုများရှိပါက ပြန်လည် build လုပ်ပါ။
+
+`?loc=en`, `?loc=es`နှင့် ရှိပြီးသား တစ်စိတ်တစ်ပိုင်း `?loc=fr` ဘာသာပြန်မှုကို ဆက်လက်ပံ့ပိုးထားသည်။
+မသိသော သို့မဟုတ် ထပ်နေသော locale parameter များရှိပါက English သို့ ပြန်ပြောင်းသည်။
+ပင်မစာမျက်နှာနှင့် မေးခွန်းလွှာလင့်ခ်များတွင် ရွေးချယ်ထားသော locale ကို ဆက်လက်အသုံးပြုသည်။
+
+အသိအမှတ်ပြုခြင်း။ ဤမေးခွန်းလွှာအက်ပ်၏ မူရင်းဗားရှင်းအတွက် ကျေးဇူးတင်ပါသည်- https://github.com/arpan45/simple-quiz-vue
 
 ## Azure သို့ Deploy လုပ်ခြင်း
 
-ဒီလမ်းညွှန်ချက်တွေက သင့်ကို စတင်ရန် ကူညီပေးပါမယ် -
+စတင်လုပ်ဆောင်နိုင်ရန် အဆင့်ဆင့်လမ်းညွှန်ချက်မှာ အောက်ပါအတိုင်းဖြစ်သည်-
 
-1. GitHub Repository ကို Fork လုပ်ပါ  
-သင့် Static Web App Code ကို GitHub Repository ထဲမှာထားပါ။ ဒီ Repository ကို Fork လုပ်ပါ။
+1. GitHub repository ကို fork လုပ်ပါ
+သင်၏ static web app ကုဒ်ကို GitHub repository တွင် ထည့်ထားကြောင်း သေချာပါစေ။ ဤ repository ကို fork လုပ်ပါ။
 
-2. Azure Static Web App တစ်ခု ဖန်တီးပါ  
-- [Azure account](http://azure.microsoft.com) တစ်ခု ဖန်တီးပါ  
-- [Azure portal](https://portal.azure.com) သို့ သွားပါ  
-- “Create a resource” ကိုနှိပ်ပြီး “Static Web App” ကို ရှာပါ။  
+2. Azure Static Web App တစ်ခု ဖန်တီးပါ
+- အကောင့်ဖွင့်ပြီး [Azure အကောင့်](http://azure.microsoft.com)
+- သို့ သွားပါ [Azure portal](https://portal.azure.com) 
+- “Create a resource” ကိုနှိပ်ပြီး “Static Web App” ကို ရှာပါ။
 - “Create” ကိုနှိပ်ပါ။
 
-3. Static Web App ကို Configure လုပ်ပါ  
-- #### Basics:  
-  - Subscription: သင့် Azure subscription ကိုရွေးပါ။  
-  - Resource Group: အသစ်တစ်ခုဖန်တီးပါ၊ သို့မဟုတ် ရှိပြီးသားတစ်ခုကို အသုံးပြုပါ။  
-  - Name: သင့် Static Web App အတွက် နာမည်တစ်ခုပေးပါ။  
-  - Region: သင့်အသုံးပြုသူများနဲ့အနီးဆုံးဒေသကိုရွေးပါ။  
+3. Static Web App ကို ဖွဲ့စည်းပါ
+- အခြေခံအချက်များ- Subscription: သင်၏ Azure subscription ကို ရွေးချယ်ပါ။
+- Resource Group: resource group အသစ်တစ်ခု ဖန်တီးပါ သို့မဟုတ် ရှိပြီးသားတစ်ခုကို အသုံးပြုပါ။
+- Name: သင်၏ static web app အတွက် အမည်တစ်ခုပေးပါ။
+- Region: သင့်အသုံးပြုသူများနှင့် အနီးဆုံး region ကို ရွေးချယ်ပါ။
 
-- #### Deployment Details:  
-  - Source: “GitHub” ကိုရွေးပါ။  
-  - GitHub Account: Azure ကို သင့် GitHub Account ကို အသုံးပြုခွင့်ပေးပါ။  
-  - Organization: သင့် GitHub Organization ကိုရွေးပါ။  
-  - Repository: သင့် Static Web App ကိုပါဝင်တဲ့ Repository ကိုရွေးပါ။  
-  - Branch: Deploy လုပ်ချင်တဲ့ Branch ကိုရွေးပါ။  
+- #### Deploy လုပ်ခြင်းဆိုင်ရာ အသေးစိတ်အချက်များ-
+- Source: “GitHub” ကို ရွေးချယ်ပါ။
+- GitHub Account: သင်၏ GitHub အကောင့်ကို ဝင်ရောက်အသုံးပြုရန် Azure ကို ခွင့်ပြုပါ။
+- Organization: သင်၏ GitHub organization ကို ရွေးချယ်ပါ။
+- Repository: သင်၏ static web app ပါဝင်သော repository ကို ရွေးချယ်ပါ။
+- Branch: deploy လုပ်လိုသော branch ကို ရွေးချယ်ပါ။
 
-- #### Build Details:  
-  - Build Presets: သင့် App ဖွဲ့စည်းထားတဲ့ Framework ကိုရွေးပါ (ဥပမာ - React, Angular, Vue, စသည်တို့)။  
-  - App Location: သင့် App Code ရှိတဲ့ ဖိုလ်ဒါကို သတ်မှတ်ပါ (ဥပမာ - / သို့မဟုတ် root မှာရှိရင် /)။  
-  - API Location: API ရှိရင်၊ API ရဲ့ တည်နေရာကို သတ်မှတ်ပါ (optional)။  
-  - Output Location: Build Output ဖိုင်တွေ ထွက်ရှိမယ့် ဖိုလ်ဒါကို သတ်မှတ်ပါ (ဥပမာ - build သို့မဟုတ် dist)။  
+- #### Build ဆိုင်ရာ အသေးစိတ်အချက်များ-
+- Build Presets: သင့်အက်ပ်ကို တည်ဆောက်ထားသော framework ကို ရွေးချယ်ပါ (ဥပမာ React၊ Angular၊ Vue စသည်တို့။).
+- App Location: သင့်အက်ပ်ကုဒ်ပါဝင်သော ဖိုင်တွဲကို သတ်မှတ်ပါ (ဥပမာ / ၎င်းသည် root ဖိုင်တွဲတွင် ရှိပါက).
+- API Location: API ရှိပါက ၎င်း၏တည်နေရာကို သတ်မှတ်ပါ (မဖြစ်မနေမဟုတ်ပါ).
+- Output Location: build output ကို ထုတ်ပေးသည့် ဖိုင်တွဲကို သတ်မှတ်ပါ (ဥပမာ build သို့မဟုတ် dist).
 
-4. Review နှင့် Create  
-သင့်အချက်အလက်များကို ပြန်လည်စစ်ဆေးပြီး “Create” ကိုနှိပ်ပါ။ Azure က လိုအပ်တဲ့ အရင်းအမြစ်တွေကို ဖန်တီးပြီး GitHub Actions Workflow တစ်ခုကို သင့် Repository ထဲမှာ ဖန်တီးပါမယ်။
+4. ပြန်လည်စစ်ဆေးပြီး ဖန်တီးပါ
+သင်၏ ဆက်တင်များကို ပြန်လည်စစ်ဆေးပြီး “Create” ကိုနှိပ်ပါ။ Azure သည် လိုအပ်သော အရင်းအမြစ်များကို ပြင်ဆင်သတ်မှတ်ပြီး သင်၏ repository တွင် GitHub Actions workflow တစ်ခုကို ဖန်တီးပေးမည်ဖြစ်သည်။
 
-5. GitHub Actions Workflow  
-Azure က GitHub Actions Workflow ဖိုင်တစ်ခုကို သင့် Repository ထဲမှာ အလိုအလျောက် ဖန်တီးပါမယ် (.github/workflows/azure-static-web-apps-<name>.yml)။ ဒီ Workflow က Build နှင့် Deployment လုပ်ငန်းစဉ်ကို စီမံဆောင်ရွက်ပါမယ်။
+5. GitHub Actions Workflow
+Azure သည် သင်၏ repository တွင် GitHub Actions workflow ဖိုင်တစ်ခုကို အလိုအလျောက် ဖန်တီးပေးမည်ဖြစ်သည် (.github/workflows/azure-static-web-apps-<name>.yml)။ ဤ workflow သည် build နှင့် deploy လုပ်ငန်းစဉ်ကို ဆောင်ရွက်ပေးမည်ဖြစ်သည်။
 
-6. Deployment ကို စောင့်ကြည့်ပါ  
-GitHub Repository ရဲ့ “Actions” Tab သို့ သွားပါ။  
-Workflow တစ်ခု လုပ်ဆောင်နေတယ်ဆိုတာ တွေ့ရပါမယ်။ ဒီ Workflow က သင့် Static Web App ကို Azure သို့ Build နှင့် Deploy လုပ်ပါမယ်။  
-Workflow ပြီးဆုံးသွားတဲ့အခါ၊ သင့် App ကို Azure URL မှာ Live ဖြစ်နေပါမယ်။
+6. Deploy လုပ်မှုကို စောင့်ကြည့်ပါ
+သင်၏ GitHub repository ရှိ “Actions” tab သို့ သွားပါ။
+လုပ်ဆောင်နေသော workflow တစ်ခုကို တွေ့ရမည်ဖြစ်သည်။ ဤ workflow သည် သင်၏ static web app ကို build လုပ်ပြီး Azure သို့ deploy လုပ်ပေးမည်ဖြစ်သည်။
+workflow ပြီးဆုံးသွားသည်နှင့် သင့်အက်ပ်ကို ပေးထားသော Azure URL တွင် အသုံးပြုနိုင်မည်ဖြစ်သည်။
 
-### ဥပမာ Workflow ဖိုင်
+### Workflow ဖိုင် နမူနာ
 
-GitHub Actions Workflow ဖိုင်က ဒီလိုပုံစံရှိနိုင်ပါတယ် -  
-name: Azure Static Web Apps CI/CD  
+GitHub Actions workflow ဖိုင်သည် အောက်ပါအတိုင်း ဖြစ်နိုင်သည်-
+အမည်: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -119,11 +150,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### ထပ်မံသိရှိရန် အရင်းအမြစ်များ  
-- [Azure Static Web Apps Documentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions Documentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### နောက်ထပ် အရင်းအမြစ်များ
+- [Azure Static Web Apps စာရွက်စာတမ်းများ](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [GitHub Actions စာရွက်စာတမ်းများ](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**ဝက်ဘ်ဆိုက်မှတ်ချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်ကြောင်း သတိပြုပါ။ မူလဘာသာဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတည်သော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုမှားများ သို့မဟုတ် အဓိပ္ပာယ်မှားများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

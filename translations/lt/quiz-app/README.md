@@ -1,96 +1,127 @@
 # Viktorinos
 
-Šios viktorinos yra prieš ir po paskaitų vykstančios viktorinos, skirtos duomenų mokslo mokymo programai adresu https://aka.ms/datascience-beginners.
+Šios viktorinos yra duomenų mokslo mokymo programos paskaitų pradžios ir pabaigos viktorinos, pateikiamos adresu https://aka.ms/datascience-beginners
+## Išversto viktorinų rinkinio pridėjimas
 
-## Kaip pridėti išverstą viktorinų rinkinį
+Pridėkite viktorinos vertimą, sukurdami atitinkamas viktorinų struktūras `assets/translations` aplankuose. Pagrindinės viktorinos yra `assets/translations/en`aplanke. Viktorinos suskirstytos į kelias grupes. Numeracija turi atitikti tinkamą viktorinų skyrių. Iš viso šią mokymo programą sudaro 40 viktorinų, numeruojamų nuo 0.
 
-Pridėkite viktorinų vertimą, sukurdami atitinkamas viktorinų struktūras aplankuose `assets/translations`. Pagrindinės viktorinos yra aplanke `assets/translations/en`. Viktorinos yra suskirstytos į kelias grupes. Užtikrinkite, kad numeracija atitiktų tinkamą viktorinų sekciją. Šioje mokymo programoje yra iš viso 40 viktorinų, o numeracija prasideda nuo 0.
+Baigę versti, vertimo aplanke redaguokite failą index.js, kad importuotumėte visus failus pagal konvencijas, aprašytas `en`.
 
-Po vertimų redagavimo, redaguokite failą `index.js` vertimų aplanke, kad importuotumėte visus failus pagal `en` aplanko konvencijas.
+Redaguokite `index.js` failą aplanke `assets/translations` ir importuokite naujus išverstus failus.
 
-Redaguokite failą `index.js` aplanke `assets/translations`, kad importuotumėte naujus išverstus failus.
+Tada redaguokite šios programos išskleidžiamąjį sąrašą faile `App.vue` ir įtraukite savo kalbą. Lokalizuota santrumpa turi sutapti su jūsų kalbos aplanko pavadinimu.
 
-Tada redaguokite išskleidžiamąjį meniu faile `App.vue` šiame projekte, kad pridėtumėte savo kalbą. Suderinkite lokalizuotą santrumpą su jūsų kalbos aplanko pavadinimu.
+Galiausiai, jei išverstose pamokose yra viktorinų nuorodų, redaguokite jas visas ir pridėkite šią lokalizaciją kaip užklausos parametrą: `?loc=fr` pavyzdžiui.
 
-Galiausiai, redaguokite visus viktorinų nuorodas išverstose pamokose, jei jos egzistuoja, kad įtrauktumėte šią lokalizaciją kaip užklausos parametrą: pavyzdžiui, `?loc=fr`.
 
-## Projekto nustatymas
 
+## Projekto paruošimas
+
+Naudokite Node.js 22.13.0+ (22.x), 24+ (24.x), arba 26+ ir npm.
+Vykdykite šias komandas iš `quiz-app`:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Kompiliavimas ir karštasis perkrovimas kūrimui
+### Sukompiliuoja ir automatiškai iš naujo įkelia programą kūrimo režimu
 
 ```
 npm run serve
 ```
 
-### Kompiliavimas ir minimizavimas gamybai
+### Sukompiliuoja ir sumažina failų dydį gamybinei aplinkai
 
 ```
 npm run build
 ```
 
-### Failų tikrinimas ir taisymas
+### Patikrina failų stilių
 
-```
+```sh
 npm run lint
 ```
 
-### Konfigūracijos pritaikymas
+Norėdami automatiškai ištaisyti klaidas, vykdykite `npm run lint -- --fix`.
 
-Žr. [Konfigūracijos nuorodą](https://cli.vuejs.org/config/).
+### Paleidžia regresinius testus
 
-Kreditai: Dėkojame už pradinę šios viktorinų programėlės versiją: https://github.com/arpan45/simple-quiz-vue
+```sh
+npm test
+npm audit
+```
 
-## Diegimas į Azure
+Testai apima viktorinų nukreipimą, lokalės pasirinkimą, atsakymų grįžtamąjį ryšį ir užbaigimą.
 
-Štai žingsnis po žingsnio vadovas, kaip pradėti:
+### Konfigūracijos tinkinimas
 
-1. Sukurkite GitHub saugyklos šaką  
-Įsitikinkite, kad jūsų statinės žiniatinklio programos kodas yra jūsų GitHub saugykloje. Sukurkite šaką iš šios saugyklos.
+Programoje naudojami Vue 3, Vue Router 4, vue-i18n 11 ir Vite. Žr.
+[Vite konfigūracijos nuorodą](https://vite.dev/config/). Vue CLI ir Babel
+nebereikalingi. Viktorinos duomenys ir toliau saugomi `src/assets/translations`; jie pateikiami
+kaip paprastas tekstas, o ne kompiliuojami kaip vue-i18n pranešimų šablonai.
 
-2. Sukurkite Azure statinę žiniatinklio programą  
-- Susikurkite [Azure paskyrą](http://azure.microsoft.com)  
-- Eikite į [Azure portalą](https://portal.azure.com)  
-- Spustelėkite „Sukurti išteklių“ ir ieškokite „Static Web App“.  
-- Spustelėkite „Sukurti“.
+Numatytoji viešoji bazė yra `/`. Jei diegiate pošakyje, vykdykite
+`npm run build -- --base=/quizzes/` (arba `npm run serve -- --base=/quizzes/`
+vietinei kūrimo aplinkai). Maršrutizatoriaus istorija ir išteklių URL naudoja tą pačią bazę.
+Sukonfigūruokite serverį, kad jis pateiktų `index.html` istorijos maršrutams, pavyzdžiui, `/quiz/0`;
+Jei diegiate pošakyje, šią atsarginę parinktį taip pat taikykite tik pošakiui.
+Esami `public/routes.json` ir favicon failai nukopijuojami į `dist` nepakeisti.
+Diekite `dist`, o ne šaltinio aplanką. Sekami `dist` failai sugeneruojami iš naujo
+naudojant `npm run build`; po priklausomybių ar šaltinio pakeitimų sukurkite naują versiją.
 
-3. Konfigūruokite statinę žiniatinklio programą  
-- Pagrindai: Prenumerata: Pasirinkite savo Azure prenumeratą.  
-- Išteklių grupė: Sukurkite naują išteklių grupę arba naudokite esamą.  
-- Pavadinimas: Nurodykite savo statinės žiniatinklio programos pavadinimą.  
-- Regionas: Pasirinkite regioną, artimiausią jūsų naudotojams.
+`?loc=en`, `?loc=es`, o esamas dalinis `?loc=fr` vertimas ir toliau palaikomas.
+Nežinomi arba pasikartojantys lokalės parametrai grąžina anglų kalbą.
+Pradžios puslapio ir viktorinų nuorodose išsaugoma pasirinkta lokalė.
 
-- #### Diegimo detalės:  
-- Šaltinis: Pasirinkite „GitHub“.  
-- GitHub paskyra: Įgaliokite Azure pasiekti jūsų GitHub paskyrą.  
-- Organizacija: Pasirinkite savo GitHub organizaciją.  
-- Saugykla: Pasirinkite saugyklą, kurioje yra jūsų statinė žiniatinklio programa.  
-- Šaka: Pasirinkite šaką, iš kurios norite diegti.
+Padėka: dėkojame originalios šios viktorinų programos versijos kūrėjams: https://github.com/arpan45/simple-quiz-vue
 
-- #### Kūrimo detalės:  
-- Kūrimo nustatymai: Pasirinkite sistemą, su kuria sukurta jūsų programa (pvz., React, Angular, Vue ir kt.).  
-- Programos vieta: Nurodykite aplanką, kuriame yra jūsų programos kodas (pvz., / jei jis yra šakniniame kataloge).  
-- API vieta: Jei turite API, nurodykite jos vietą (nebūtina).  
-- Išvesties vieta: Nurodykite aplanką, kuriame sugeneruojama kūrimo išvestis (pvz., build arba dist).
+## Diegimas „Azure“ platformoje
 
-4. Peržiūrėkite ir sukurkite  
-Peržiūrėkite savo nustatymus ir spustelėkite „Sukurti“. Azure nustatys reikiamus išteklius ir sukurs GitHub Actions darbo eigą jūsų saugykloje.
+Štai nuoseklus vadovas, padėsiantis pradėti:
 
-5. GitHub Actions darbo eiga  
-Azure automatiškai sukurs GitHub Actions darbo eigos failą jūsų saugykloje (.github/workflows/azure-static-web-apps-<name>.yml). Ši darbo eiga tvarkys kūrimo ir diegimo procesą.
+1. Sukurkite „GitHub“ saugyklos šaką
+Įsitikinkite, kad statinės žiniatinklio programos kodas yra jūsų „GitHub“ saugykloje. Sukurkite šios saugyklos šaką.
 
-6. Stebėkite diegimą  
-Eikite į „Actions“ skirtuką savo GitHub saugykloje.  
-Turėtumėte matyti veikiančią darbo eigą. Ši darbo eiga sukurs ir įdiegs jūsų statinę žiniatinklio programą į Azure.  
-Kai darbo eiga bus baigta, jūsų programa bus pasiekiama pateiktu Azure URL.
+2. Sukurkite „Azure Static Web App“
+- Sukurkite [„Azure“ paskyrą](http://azure.microsoft.com)
+- Eikite į [„Azure“ portalą](https://portal.azure.com) 
+- Spustelėkite „Create a resource“ ir ieškokite „Static Web App“.
+- Spustelėkite „Create“.
 
-### Pavyzdinis darbo eigos failas
+3. Sukonfigūruokite statinę žiniatinklio programą
+- Pagrindai: prenumerata: pasirinkite savo „Azure“ prenumeratą.
+- Išteklių grupė: sukurkite naują išteklių grupę arba pasirinkite esamą.
+- Pavadinimas: įveskite statinės žiniatinklio programos pavadinimą.
+- Regionas: pasirinkite arčiausiai naudotojų esantį regioną.
 
-Štai pavyzdys, kaip gali atrodyti GitHub Actions darbo eigos failas:  
-name: Azure Static Web Apps CI/CD  
+- #### Diegimo informacija:
+- Šaltinis: pasirinkite „GitHub“.
+- „GitHub“ paskyra: suteikite „Azure“ prieigą prie savo „GitHub“ paskyros.
+- Organizacija: pasirinkite savo „GitHub“ organizaciją.
+- Saugykla: pasirinkite saugyklą, kurioje yra jūsų statinė žiniatinklio programa.
+- Šaka: pasirinkite šaką, iš kurios norite diegti.
+
+- #### Kūrimo informacija:
+- Kūrimo išankstiniai nustatymai: pasirinkite, su kokia sistema sukurta jūsų programa (pvz., „React“, „Angular“, „Vue“ ir kt.).
+- Programos vieta: nurodykite aplanką, kuriame yra programos kodas (pvz., / jei jis yra šakniniame aplanke).
+- API vieta: jei turite API, nurodykite jos vietą (neprivaloma).
+- Išvesties vieta: nurodykite aplanką, kuriame sukuriami kompiliavimo rezultatai (pvz., build arba dist).
+
+4. Peržiūrėkite ir sukurkite
+Peržiūrėkite nustatymus ir spustelėkite „Create“. „Azure“ paruoš reikiamus išteklius ir jūsų saugykloje sukurs „GitHub Actions“ darbo eigą.
+
+5. „GitHub Actions“ darbo eiga
+„Azure“ automatiškai sukurs „GitHub Actions“ darbo eigos failą jūsų saugykloje (.github/workflows/azure-static-web-apps-<name>.yml). Ši darbo eiga atliks programos kūrimo ir diegimo procesą.
+
+6. Stebėkite diegimą
+Eikite į savo „GitHub“ saugyklos skirtuką „Actions“.
+Turėtumėte matyti vykdomą darbo eigą. Ji sukurs jūsų statinę žiniatinklio programą ir įdiegs ją „Azure“ platformoje.
+Kai darbo eiga bus baigta, jūsų programa veiks nurodytu „Azure“ URL adresu.
+
+### Darbo eigos failo pavyzdys
+
+Štai pavyzdys, kaip galėtų atrodyti „GitHub Actions“ darbo eigos failas:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -119,11 +150,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Papildomi ištekliai  
-- [Azure Static Web Apps dokumentacija](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions dokumentacija](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Papildomi ištekliai
+- [„Azure Static Web Apps“ dokumentacija](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [„GitHub Actions“ dokumentacija](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
