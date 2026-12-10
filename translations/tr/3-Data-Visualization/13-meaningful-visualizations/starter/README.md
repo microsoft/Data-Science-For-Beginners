@@ -1,10 +1,10 @@
-# Tehlikeli Bağlantılar veri görselleştirme projesi
+# Tehlikeli İlişkiler veri görselleştirme projesi
 
-Başlamak için, makinenizde NPM ve Node **>=20.0.0** yüklü ve çalışıyor olmalıdır. Bağımlılıkları yükleyin (npm install) ve ardından projeyi yerel olarak çalıştırın (npm run serve):
+Başlamak için npm ve Node.js **20.19+ veya 22.12+** sürümlerini yükleyin. Bağımlılıkları (`npm ci`) yükleyin ve ardından projeyi yerel olarak çalıştırın (`npm run serve`).
 
 ## Proje kurulumu
 ```
-npm install
+npm ci
 ```
 
 ### Geliştirme için derler ve sıcak yeniden yükleme yapar
@@ -17,13 +17,16 @@ npm run serve
 npm run build
 ```
 
-### Dosyaları denetler ve düzeltir
+### ESLint ile kodu denetler
 ```
 npm run lint
 ```
 
-### Yapılandırmayı özelleştir
-Bakınız [Configuration Reference](https://cli.vuejs.org/config/).
+### Yapılandırmayı özelleştirme
+[Vite yapılandırma başvurusuna](https://vite.dev/config/) bakın.
+Geliştirme sunucusu yalnızca localhost adresini dinler. Üretim dosyaları `dist` konumuna yazılır.
+Vue uyumluluk derlemesi, eski Vue CLI bağımlılık zincirini tutmadan dersin `vue-d3-network` bileşeninin çalışmasını sağlar
+.
 
 ---
 
