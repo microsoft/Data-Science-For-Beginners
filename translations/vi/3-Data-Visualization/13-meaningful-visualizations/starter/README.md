@@ -1,29 +1,32 @@
 # Dự án trực quan hóa dữ liệu Dangerous Liaisons
 
-Để bắt đầu, bạn cần đảm bảo rằng bạn có NPM và Node **>=20.0.0** đang chạy trên máy của bạn. Cài đặt các phụ thuộc (npm install) và sau đó chạy dự án cục bộ (npm run serve):
+Để bắt đầu, hãy cài đặt npm và Node.js **20.19+ hoặc 22.12+**. Cài đặt các phần phụ thuộc (`npm ci`), sau đó chạy dự án trên máy cục bộ (`npm run serve`).
 
 ## Thiết lập dự án
 ```
-npm install
+npm ci
 ```
 
-### Biên dịch và tải lại nóng cho phát triển
+### Biên dịch và tự động tải lại khi phát triển
 ```
 npm run serve
 ```
 
-### Biên dịch và nén cho sản xuất
+### Biên dịch và thu nhỏ để phát hành
 ```
 npm run build
 ```
 
-### Kiểm tra và sửa các tệp
+### Kiểm tra mã bằng ESLint
 ```
 npm run lint
 ```
 
 ### Tùy chỉnh cấu hình
-Xem [Configuration Reference](https://cli.vuejs.org/config/).
+Xem [tài liệu tham khảo về cấu hình Vite](https://vite.dev/config/).
+Máy chủ phát triển chỉ lắng nghe trên localhost. Các tệp phát hành được ghi vào `dist`.
+Bản dựng tương thích của Vue giúp thành phần `vue-d3-network` trong bài học tiếp tục hoạt động
+mà không cần giữ lại chuỗi phụ thuộc Vue CLI đã lỗi thời.
 
 ---
 

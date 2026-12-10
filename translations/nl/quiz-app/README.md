@@ -1,97 +1,127 @@
 # Quizzen
 
-Deze quizzen zijn de quizzen vóór en na de lessen in het data science-curriculum op https://aka.ms/datascience-beginners
-
+Deze quizzen zijn de quizzen vóór en na de colleges voor het curriculum data science van https://aka.ms/datascience-beginners
 ## Een vertaalde quizset toevoegen
 
-Voeg een vertaling van een quiz toe door bijpassende quizstructuren te maken in de map `assets/translations`. De originele quizzen staan in `assets/translations/en`. De quizzen zijn onderverdeeld in verschillende groepen. Zorg ervoor dat de nummering overeenkomt met de juiste quizsectie. In totaal zijn er 40 quizzen in dit curriculum, waarbij de telling begint bij 0.
+Voeg een vertaling van de quiz toe door overeenkomende quizstructuren aan te maken in de `assets/translations` mappen. De canonieke quizzen staan in `assets/translations/en`. De quizzen zijn opgesplitst in verschillende groepen. Zorg dat de nummering overeenkomt met de juiste quizsectie. Er zijn in totaal 40 quizzen in dit curriculum, waarbij de telling begint bij 0.
 
-Na het bewerken van de vertalingen, bewerk het bestand `index.js` in de vertaalmap om alle bestanden te importeren volgens de conventies in `en`.
+Bewerk na het aanpassen van de vertalingen het bestand index.js in de vertaalmap om alle bestanden te importeren volgens de conventies in `en`.
 
-Bewerk het bestand `index.js` in `assets/translations` om de nieuw vertaalde bestanden te importeren.
+Bewerk het `index.js` bestand in `assets/translations` om de nieuwe vertaalde bestanden te importeren.
 
-Bewerk vervolgens het dropdownmenu in `App.vue` in deze app om jouw taal toe te voegen. Zorg ervoor dat de lokale afkorting overeenkomt met de mapnaam van jouw taal.
+Bewerk vervolgens de vervolgkeuzelijst in `App.vue` in deze app om je taal toe te voegen. Laat de gelokaliseerde afkorting overeenkomen met de mapnaam voor je taal.
 
-Ten slotte, bewerk alle quizlinks in de vertaalde lessen, indien aanwezig, om deze lokalisatie toe te voegen als queryparameter: `?loc=fr` bijvoorbeeld.
+Bewerk ten slotte alle quizlinks in de vertaalde lessen, als die er zijn, zodat deze lokalisatie als queryparameter is opgenomen: `?loc=fr` bijvoorbeeld.
 
-## Projectinstellingen
 
+
+## Project instellen
+
+Gebruik Node.js 22.13.0+ (22.x), 24+ (24.x), of 26+ en npm.
+Voer deze opdrachten uit vanuit `quiz-app`:
+
+```sh
+npm ci
 ```
-npm install
-```
 
-### Compileert en herlaadt automatisch voor ontwikkeling
+### Compileert en voert hot-reload uit voor ontwikkeling
 
 ```
 npm run serve
 ```
 
-### Compileert en minimaliseert voor productie
+### Compileert en verkleint voor productie
 
 ```
 npm run build
 ```
 
-### Controleert en herstelt bestanden
+### Controleert bestanden op lintfouten
 
-```
+```sh
 npm run lint
 ```
 
+Voer voor automatische oplossingen uit `npm run lint -- --fix`.
+
+### Voert regressietests uit
+
+```sh
+npm test
+npm audit
+```
+
+Tests omvatten quizroutering, taalkeuze, feedback op antwoorden en voltooiing.
+
 ### Configuratie aanpassen
 
-Zie [Configuratiereferentie](https://cli.vuejs.org/config/).
+De app gebruikt Vue 3, Vue Router 4, vue-i18n 11 en Vite. Zie de
+[Vite-configuratiereferentie](https://vite.dev/config/). Vue CLI en Babel zijn
+niet langer vereist. Quizgegevens blijven in `src/assets/translations`; deze worden weergegeven
+als platte tekst en niet gecompileerd als vue-i18n-berichttemplates.
 
-Credits: Dank aan de originele versie van deze quiz-app: https://github.com/arpan45/simple-quiz-vue
+De standaard openbare basis is `/`. Voer voor implementatie onder een subpad uit
+`npm run build -- --base=/quizzes/` (of `npm run serve -- --base=/quizzes/`
+voor lokale ontwikkeling). Routergeschiedenis en asset-URL's gebruiken dezelfde basis.
+Configureer de host om `index.html` te serveren voor geschiedenisroutes zoals `/quiz/0`;
+scope die fallback bij implementatie onder een subpad ook tot dat subpad.
+De bestaande `public/routes.json` en favicon worden ongewijzigd gekopieerd naar `dist` ongewijzigd.
+Implementeer `dist`, niet de bronmap. De bijgehouden `dist` bestanden worden opnieuw gegenereerd
+met `npm run build`; bouw opnieuw na wijzigingen in afhankelijkheden of broncode.
 
-## Deployen naar Azure
+`?loc=en`, `?loc=es`, en de bestaande gedeeltelijke `?loc=fr` vertaling blijven ondersteund. Onbekende of herhaalde taalparameters vallen terug op Engels.
+Home- en quizlinks behouden de geselecteerde taal.
+Met dank aan de oorspronkelijke versie van deze quizapp:
 
-Hier is een stapsgewijze handleiding om je op weg te helpen:
+Credits: Dank aan de oorspronkelijke versie van deze quizapp: https://github.com/arpan45/simple-quiz-vue
 
-1. Fork een GitHub-repository  
-Zorg ervoor dat je statische webapp-code in je GitHub-repository staat. Fork deze repository.
+## Implementeren op Azure
 
-2. Maak een Azure Static Web App  
-- Maak een [Azure-account](http://azure.microsoft.com) aan.  
-- Ga naar het [Azure-portaal](https://portal.azure.com).  
-- Klik op "Create a resource" en zoek naar "Static Web App".  
-- Klik op "Create".  
+Hier volgt een stapsgewijze handleiding om aan de slag te gaan:
 
-3. Configureer de Static Web App  
-- **Basisinstellingen:**  
-  - Abonnement: Selecteer je Azure-abonnement.  
-  - Resourcegroep: Maak een nieuwe resourcegroep aan of gebruik een bestaande.  
-  - Naam: Geef een naam op voor je statische webapp.  
-  - Regio: Kies de regio die het dichtst bij je gebruikers ligt.  
+1. Fork een GitHub-repository
+Zorg ervoor dat de code van je statische webapp in je GitHub-repository staat. Fork deze repository.
 
-- **Details voor implementatie:**  
-  - Bron: Selecteer "GitHub".  
-  - GitHub-account: Autoriseer Azure om toegang te krijgen tot je GitHub-account.  
-  - Organisatie: Selecteer je GitHub-organisatie.  
-  - Repository: Kies de repository die je statische webapp bevat.  
-  - Branch: Selecteer de branch waarvan je wilt implementeren.  
+2. Een Azure Static Web App maken
+- Maak een Azure-account aan en [Azure-account](http://azure.microsoft.com)
+- Ga naar de [Azure-portal](https://portal.azure.com) 
+- Klik op “Een resource maken” en zoek naar “Static Web App”.
+- Klik op “Maken”.
 
-- **Details voor build:**  
-  - Build-presets: Kies het framework waarmee je app is gebouwd (bijv. React, Angular, Vue, etc.).  
-  - App-locatie: Geef de map op die je app-code bevat (bijv. / als het in de root staat).  
-  - API-locatie: Als je een API hebt, geef de locatie op (optioneel).  
-  - Outputlocatie: Geef de map op waar de build-output wordt gegenereerd (bijv. build of dist).  
+3. De Static Web App configureren
+- Basis: Abonnement: Selecteer je Azure-abonnement.
+- Resourcegroep: Maak een nieuwe resourcegroep of gebruik een bestaande.
+- Naam: Geef je statische webapp een naam.
+- Regio: Kies de regio die het dichtst bij je gebruikers ligt.
 
-4. Controleer en maak aan  
-Controleer je instellingen en klik op "Create". Azure zal de benodigde resources instellen en een GitHub Actions-workflow in je repository aanmaken.
+- #### Implementatiedetails:
+- Bron: Selecteer “GitHub”.
+- GitHub-account: Autoriseer Azure om toegang te krijgen tot je GitHub-account.
+- Organisatie: Selecteer je GitHub-organisatie.
+- Repository: Kies de repository met je statische webapp.
+- Branch: Selecteer de branch van waaruit je wilt implementeren.
 
-5. GitHub Actions-workflow  
-Azure maakt automatisch een GitHub Actions-workflowbestand aan in je repository (.github/workflows/azure-static-web-apps-<naam>.yml). Deze workflow zal het build- en implementatieproces afhandelen.
+- #### Buildgegevens:
+- Buildvoorinstellingen: Kies het framework waarmee je app is gebouwd (bijv. React, Angular, Vue, enz.).
+- App-locatie: Geef de map op met je app-code (bijv. / als deze zich in de hoofdmap bevindt).
+- API-locatie: Geef de locatie op als je een API hebt (optioneel).
+- Uitvoermap: Geef de map op waarin de builduitvoer wordt gegenereerd (bijv. build of dist).
 
-6. Monitor de implementatie  
-Ga naar het tabblad "Actions" in je GitHub-repository.  
-Je zou een workflow moeten zien draaien. Deze workflow zal je statische webapp bouwen en implementeren naar Azure.  
-Zodra de workflow voltooid is, is je app live op de opgegeven Azure-URL.
+4. Controleren en maken
+Controleer je instellingen en klik op “Maken”. Azure stelt de benodigde resources in en maakt een GitHub Actions-workflow in je repository.
+
+5. GitHub Actions-workflow
+Azure maakt automatisch een GitHub Actions-workflowbestand in je repository aan (.github/workflows/azure-static-web-apps-<name>.yml). Deze workflow verzorgt het build- en implementatieproces.
+
+6. De implementatie controleren
+Ga naar het tabblad “Actions” in je GitHub-repository.
+Je zou een workflow moeten zien die wordt uitgevoerd. Deze workflow bouwt je statische webapp en implementeert deze op Azure.
+Zodra de workflow is voltooid, is je app beschikbaar via de opgegeven Azure-URL.
 
 ### Voorbeeld van een workflowbestand
 
-Hier is een voorbeeld van hoe het GitHub Actions-workflowbestand eruit zou kunnen zien:  
-name: Azure Static Web Apps CI/CD  
+Hier volgt een voorbeeld van hoe het GitHub Actions-workflowbestand eruit kan zien:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -121,10 +151,12 @@ jobs:
 ```
 
 ### Aanvullende bronnen
-- [Azure Static Web Apps Documentatie](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions Documentatie](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+- [Documentatie over Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Documentatie over GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
