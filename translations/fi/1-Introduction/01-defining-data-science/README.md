@@ -1,167 +1,172 @@
-# Määritelmä: Tietojenkäsittelytiede
+# Datatieteen määrittely
 
 | ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/01-Definitions.1b14ddc9525dc0d9.webp) |
 | :----------------------------------------------------------------------------------------------------: |
-|              Tietojenkäsittelytieteen määritelmä - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|              Datatieteen määrittely – _Sketchnote-kuvitus: [@nitya](https://twitter.com/nitya)_               |
 
 ---
 
-[![Tietojenkäsittelytieteen määritelmä - Video](../../../../translated_images/fi/video-def-ds.6623ee2392ef1abf.webp)](https://youtu.be/beZ7Mb_oz9I)
+[![Datatieteen määrittely -video](../../../../translated_images/fi/video-def-ds.6623ee2392ef1abf.webp)](https://youtu.be/beZ7Mb_oz9I)
 
-## [Esiluennon kysely](https://ff-quizzes.netlify.app/en/ds/quiz/0)
+## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Mitä data on?
-Jokapäiväisessä elämässämme olemme jatkuvasti datan ympäröimänä. Teksti, jota luet juuri nyt, on dataa. Ystäviesi puhelinnumerolista älypuhelimessasi on dataa, samoin kuin kellosi näyttämä nykyinen aika. Ihmisinä käsittelemme luonnostaan dataa laskemalla rahaa tai kirjoittamalla kirjeitä ystävillemme.
+Arkielämässämme olemme jatkuvasti datan ympäröimiä. Tämä teksti, jota parhaillaan luet, on dataa. Älypuhelimeesi tallennettu ystäviesi puhelinnumeroiden luettelo on dataa, samoin kellossasi näkyvä kellonaika. Ihmisinä käsittelemme luonnostamme dataa esimerkiksi laskemalla, paljonko meillä on rahaa, tai kirjoittamalla kirjeitä ystävillemme.
 
-Tietokoneiden keksimisen myötä datasta tuli kuitenkin paljon tärkeämpää. Tietokoneiden päätehtävä on suorittaa laskutoimituksia, mutta ne tarvitsevat dataa toimiakseen. Siksi meidän on ymmärrettävä, miten tietokoneet tallentavat ja käsittelevät dataa.
+Tietokoneiden keksimisen myötä datan merkitys kuitenkin kasvoi. Tietokoneiden päätehtävä on suorittaa laskutoimituksia, mutta ne tarvitsevat dataa toimiakseen. Siksi meidän on ymmärrettävä, miten tietokoneet tallentavat ja käsittelevät dataa.
 
-Internetin syntyminen on lisännyt tietokoneiden roolia datan käsittelylaitteina. Jos mietit asiaa, käytämme nykyään tietokoneita yhä enemmän datan käsittelyyn ja viestintään kuin varsinaisiin laskutoimituksiin. Kun kirjoitamme sähköpostia ystävälle tai etsimme tietoa internetistä, luomme, tallennamme, siirrämme ja käsittelemme dataa.
-> Muistatko, milloin viimeksi käytit tietokonetta varsinaiseen laskemiseen?
+Internetin yleistyessä tietokoneiden rooli datan käsittelylaitteina kasvoi. Jos asiaa ajattelee, käytämme nykyään tietokoneita yhä enemmän datan käsittelyyn ja viestintään varsinaisten laskutoimitusten sijaan. Kun kirjoitamme ystävälle sähköpostia tai etsimme tietoa internetistä, luomme, tallennamme, välitämme ja muokkaamme dataa.
+> Muistatko, milloin viimeksi käytit tietokonetta jonkin asian varsinaiseen laskemiseen? 
 
-## Mitä on tietojenkäsittelytiede?
+## Mitä datatiede on?
 
-[Wikipedian](https://en.wikipedia.org/wiki/Data_science) mukaan **tietojenkäsittelytiede** määritellään *tieteelliseksi alaksi, joka käyttää tieteellisiä menetelmiä tiedon ja oivallusten hankkimiseksi sekä rakenteellisesta että rakenteettomasta datasta ja soveltaa tietoa ja käytännön oivalluksia dataan laajalla sovellusalueella*.
+Kuten [Wikipedia](https://en.wikipedia.org/wiki/Data_science), **datatiede** määritellään *tieteelliseksi alaksi, joka käyttää tieteellisiä menetelmiä tiedon ja oivallusten johtamiseen rakenteisesta ja rakenteettomasta datasta sekä soveltaa dataan perustuvaa tietoa ja käytännössä hyödynnettäviä oivalluksia monilla eri sovellusalueilla*. 
 
-Tämä määritelmä korostaa seuraavia tietojenkäsittelytieteen keskeisiä näkökohtia:
+Tämä määritelmä tuo esiin datatieteen seuraavat tärkeät piirteet:
 
-* Tietojenkäsittelytieteen päätavoite on **hankkia tietoa** datasta, toisin sanoen **ymmärtää** dataa, löytää piilotettuja yhteyksiä ja rakentaa **malli**.
-* Tietojenkäsittelytiede käyttää **tieteellisiä menetelmiä**, kuten todennäköisyyslaskentaa ja tilastotiedettä. Kun termi *tietojenkäsittelytiede* alun perin esiteltiin, jotkut väittivät sen olevan vain uusi hieno nimi tilastotieteelle. Nykyään on selvää, että ala on paljon laajempi.
-* Hankittu tieto tulisi soveltaa tuottamaan **käytännön oivalluksia**, eli käytännöllisiä näkemyksiä, joita voidaan soveltaa todellisiin liiketoimintatilanteisiin.
-* Meidän tulisi pystyä käsittelemään sekä **rakenteellista** että **rakenteetonta** dataa. Palaamme myöhemmin kurssilla keskustelemaan datan eri tyypeistä.
-* **Sovellusalue** on tärkeä käsite, ja tietojenkäsittelytieteilijöiden on usein oltava ainakin jossain määrin asiantuntijoita ongelma-alueella, esimerkiksi: rahoitus, lääketiede, markkinointi jne.
+* Datatieteen päätavoitteena on **johtaa tietoa** datasta eli toisin sanoen **ymmärtää** dataa, löytää siitä piileviä yhteyksiä ja rakentaa **malli**.
+* Datatieteessä käytetään **tieteellisiä menetelmiä**, kuten todennäköisyyslaskentaa ja tilastotiedettä. Kun termi *datatiede* otettiin ensimmäisen kerran käyttöön, jotkut väittivätkin datatieteen olevan vain uusi hienompi nimitys tilastotieteelle. Nykyään on selvää, että ala on paljon laajempi.    
+* Saatua tietoa tulisi soveltaa, jotta saadaan aikaan **käytännössä hyödynnettäviä oivalluksia**, eli käytännöllisiä havaintoja, joita voit soveltaa todellisissa liiketoimintatilanteissa.
+* Meidän tulisi pystyä käsittelemään sekä **rakenteista** että **rakenteetonta** dataa. Palaamme datan eri tyyppeihin myöhemmin tällä kurssilla.
+* **Sovellusalue** on tärkeä käsite, ja datatieteilijät tarvitsevat usein ainakin jonkin verran asiantuntemusta ongelma-alueesta, esimerkiksi rahoituksesta, lääketieteestä tai markkinoinnista.
 
-> Toinen tärkeä näkökohta tietojenkäsittelytieteessä on se, että se tutkii, miten dataa voidaan kerätä, tallentaa ja käsitellä tietokoneiden avulla. Vaikka tilastotiede antaa meille matemaattiset perusteet, tietojenkäsittelytiede soveltaa matemaattisia käsitteitä oivallusten saamiseksi datasta.
+> Toinen datatieteen tärkeä piirre on sen tutkiminen, miten dataa voidaan kerätä, tallentaa ja käsitellä tietokoneilla. Tilastotiede tarjoaa matemaattisen perustan, ja datatieteessä matemaattisia käsitteitä sovelletaan oivallusten johtamiseen datasta.
 
-Yksi tapa (liitetty [Jim Grayhin](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) tarkastella tietojenkäsittelytiedettä on pitää sitä erillisenä tieteen paradigmana:
+Yksi tavoista (jonka kerrotaan olevan peräisin [Jim Graylta](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) hahmottaa datatiedettä on pitää sitä erillisenä tieteen tekemisen paradigmana:
 * **Empiirinen**, jossa luotamme pääasiassa havaintoihin ja kokeiden tuloksiin
-* **Teoreettinen**, jossa uudet käsitteet syntyvät olemassa olevasta tieteellisestä tiedosta
+* **Teoreettinen**, jossa uusia käsitteitä syntyy olemassa olevan tieteellisen tiedon pohjalta
 * **Laskennallinen**, jossa löydämme uusia periaatteita laskennallisten kokeiden avulla
-* **Dataohjautuva**, perustuu datan suhteiden ja mallien löytämiseen  
+* **Dataohjautuva**, joka perustuu datan yhteyksien ja säännönmukaisuuksien löytämiseen  
 
-## Muita liittyviä aloja
+## Muita aiheeseen liittyviä aloja
 
-Koska data on kaikkialla, tietojenkäsittelytiede on myös laaja ala, joka koskettaa monia muita tieteenaloja.
+Koska dataa on kaikkialla, datatiede on itsekin laaja ala, joka liittyy moniin muihin tieteenaloihin.
 
 <dl>
 <dt>Tietokannat</dt>
 <dd>
-Keskeinen kysymys on <b>miten dataa tallennetaan</b>, eli miten se jäsennetään niin, että käsittely on nopeampaa. On olemassa erilaisia tietokantoja, jotka tallentavat rakenteellista ja rakenteetonta dataa, joita <a href="../../2-Working-With-Data/README.md">käsittelemme kurssillamme</a>.
+Tärkeä kysymys on <b>miten data tallennetaan</b> eli miten se jäsennetään niin, että sitä voidaan käsitellä nopeammin. On olemassa erilaisia tietokantoja, joihin tallennetaan rakenteista ja rakenteetonta dataa ja joita <a href="../../2-Working-With-Data/README.md">tarkastelemme kurssillamme</a>.
 </dd>
-<dt>Big Data</dt>
+<dt>Massadata</dt>
 <dd>
-Usein meidän täytyy tallentaa ja käsitellä erittäin suuria määriä dataa, jolla on suhteellisen yksinkertainen rakenne. On olemassa erityisiä lähestymistapoja ja työkaluja, jotka mahdollistavat datan tallentamisen hajautetusti tietokoneklusterissa ja sen tehokkaan käsittelyn.
+Usein meidän on tallennettava ja käsiteltävä erittäin suuria määriä dataa, jonka rakenne on suhteellisen yksinkertainen. Tällaisen datan hajautettuun tallentamiseen tietokoneklusteriin ja tehokkaaseen käsittelyyn on olemassa erityisiä menetelmiä ja työkaluja.
 </dd>
 <dt>Koneoppiminen</dt>
 <dd>
-Yksi tapa ymmärtää dataa on <b>rakentaa malli</b>, joka pystyy ennustamaan halutun lopputuloksen. Mallien kehittäminen datasta tunnetaan nimellä <b>koneoppiminen</b>. Voit tutustua <a href="https://aka.ms/ml-beginners">Koneoppiminen aloittelijoille</a> -opetusohjelmaamme saadaksesi lisätietoa.
+Yksi tapa ymmärtää dataa on <b>rakentaa malli</b> joka pystyy ennustamaan halutun lopputuloksen. Datan pohjalta mallien kehittämistä kutsutaan <b>koneoppimiseksi</b>. Voit tutustua myös <a href="https://aka.ms/ml-beginners">Aloittelijan koneoppimiskurssiin</a> saadaksesi aiheesta lisää tietoa.
 </dd>
-<dt>Keinoäly</dt>
+<dt>Tekoäly</dt>
 <dd>
-Koneoppimisen alue, joka tunnetaan nimellä keinoäly (AI), perustuu myös dataan ja sisältää monimutkaisten mallien rakentamisen, jotka jäljittelevät ihmisen ajatteluprosesseja. AI-menetelmät mahdollistavat usein rakenteettoman datan (esim. luonnollinen kieli) muuttamisen rakenteellisiksi oivalluksiksi.
+Tekoäly (AI) perustuu myös dataan, ja siinä rakennetaan erittäin monimutkaisia malleja, jotka jäljittelevät ihmisen ajatteluprosesseja. Koneoppiminen on yksi tekoälyn osa-alue. Tekoälymenetelmien avulla rakenteeton data, kuten (esimerkiksi luonnollinen kieli) , voidaan usein muuntaa rakenteisiksi oivalluksiksi.
 </dd>
 <dt>Visualisointi</dt>
 <dd>
-Valtavat määrät dataa ovat ihmiselle vaikeasti ymmärrettäviä, mutta kun luomme hyödyllisiä visualisointeja datasta, voimme ymmärtää sitä paremmin ja tehdä johtopäätöksiä. Siksi on tärkeää tuntea monia tapoja visualisoida tietoa - asia, jota käsittelemme <a href="../../3-Data-Visualization/README.md">kurssimme osassa 3</a>. Liittyviä aloja ovat myös <b>infografiikka</b> ja yleisesti <b>ihmisen ja tietokoneen vuorovaikutus</b>.
+Ihminen ei pysty hahmottamaan valtavia datamääriä, mutta kun luomme datasta hyödyllisiä visualisointeja, pystymme ymmärtämään sitä paremmin ja tekemään siitä johtopäätöksiä. Siksi on tärkeää tuntea monia tapoja visualisoida tietoa – käsittelemme niitä kurssin <a href="../../3-Data-Visualization/README.md">osiossa 3</a> . Aiheeseen liittyviin aloihin kuuluvat myös <b>infografiikka</b>, sekä <b>ihmisen ja tietokoneen vuorovaikutus</b> yleisesti. 
 </dd>
 </dl>
 
 ## Datan tyypit
 
-Kuten jo mainitsimme, dataa on kaikkialla. Meidän täytyy vain tallentaa se oikealla tavalla! On hyödyllistä erottaa toisistaan **rakenteellinen** ja **rakenteeton** data. Ensimmäinen esitetään tyypillisesti hyvin jäsennellyssä muodossa, usein taulukkona tai useina taulukoina, kun taas jälkimmäinen on vain kokoelma tiedostoja. Joskus voidaan puhua myös **puolirakenteisesta** datasta, jolla on jonkinlainen rakenne, joka voi vaihdella suuresti.
+Kuten jo mainitsimme, dataa on kaikkialla. Meidän tarvitsee vain kerätä sitä oikealla tavalla!  On hyödyllistä erottaa toisistaan **rakenteinen** ja **rakenteeton** data. Ensin mainittu esitetään yleensä selkeästi jäsennellyssä muodossa, usein taulukkona tai useina taulukkoina, kun taas jälkimmäinen on vain kokoelma tiedostoja. Joskus voidaan puhua myös **puolirakenteisesta** datasta, jossa on jonkinlainen rakenne, mutta se voi vaihdella suuresti.
 
-| Rakenteellinen                                                              | Puolirakenteinen                                                                            | Rakenteeton                            |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------- |
-| Lista ihmisistä ja heidän puhelinnumeroistaan                               | Wikipedian sivut linkkeineen                                                               | Encyclopedia Britannican teksti        |
-| Lämpötila kaikissa rakennuksen huoneissa joka minuutti viimeisen 20 vuoden ajan | Tieteellisten artikkelien kokoelma JSON-muodossa, jossa on kirjoittajat, julkaisupäivä ja tiivistelmä | Yritysdokumenttien tiedostokansio      |
-| Tiedot rakennukseen tulevien ihmisten iästä ja sukupuolesta                  | Internet-sivut                                                                             | Valvontakameran raaka videokuva         |
+| Rakenteinen                                                                   | Puolirakenteinen                                                                                | Rakenteeton                            |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Luettelo henkilöistä ja heidän puhelinnumeroistaan                                      | Wikipedia-sivut linkkeineen                                                                     | Encyclopedia Britannican teksti        |
+| Rakennuksen kaikkien huoneiden lämpötila minuutin välein viimeisten 20 vuoden ajalta | Kokoelma JSON-muotoisia tieteellisiä artikkeleita, joissa on kirjoittajat, julkaisupäivä ja tiivistelmä | Yrityksen asiakirjoja sisältävä tiedostojako     |
+| Rakennukseen saapuvien henkilöiden ikää ja sukupuolta koskevat tiedot                  | Internet-sivut                                                                                 | Valvontakameran raakavideokuva |
 
 ## Mistä dataa saa?
 
-Datalla on monia mahdollisia lähteitä, eikä niitä kaikkia ole mahdollista luetella! Mainitaan kuitenkin joitakin tyypillisiä paikkoja, joista dataa voi saada:
+Mahdollisia datalähteitä on lukuisia, eikä niitä kaikkia ole mahdollista luetella! Mainitaan kuitenkin joitakin tyypillisiä paikkoja, joista dataa voi saada:
 
-* **Rakenteellinen**
-  - **Esineiden internet** (IoT), mukaan lukien erilaisista sensoreista, kuten lämpötila- tai paineantureista, saatu data tarjoaa paljon hyödyllistä tietoa. Esimerkiksi, jos toimistorakennus on varustettu IoT-sensoreilla, voimme automaattisesti ohjata lämmitystä ja valaistusta kustannusten minimoimiseksi.
-  - **Kyselyt**, joita pyydämme käyttäjiä täyttämään ostoksen jälkeen tai verkkosivustolla vierailun jälkeen.
-  - **Käyttäytymisanalyysi** voi esimerkiksi auttaa meitä ymmärtämään, kuinka syvälle käyttäjä menee sivustolla ja mikä on tyypillinen syy sivustolta poistumiseen.
+* **Rakenteinen**
+  - **esineiden internet** (IoT), johon sisältyy eri antureiden, kuten lämpötila- tai paineanturien, tuottamaa dataa, tarjoaa paljon hyödyllistä tietoa. Jos esimerkiksi toimistorakennuksessa on IoT-antureita, voimme ohjata lämmitystä ja valaistusta automaattisesti kustannusten minimoimiseksi. 
+  - **Kyselyt** joihin pyydämme käyttäjiä vastaamaan ostoksen jälkeen tai verkkosivustolla vierailtuaan.
+  - **Käyttäytymisen analysointi** voi esimerkiksi auttaa meitä ymmärtämään, miten pitkälle käyttäjä etenee sivustolla ja mikä on tyypillisin syy sivustolta poistumiseen.
 * **Rakenteeton**
-  - **Tekstit** voivat olla rikas oivallusten lähde, kuten yleinen **tunnelmapisteytys** tai avainsanojen ja semanttisen merkityksen poiminta.
-  - **Kuvat** tai **videot**. Valvontakameran videoita voidaan käyttää liikenteen arvioimiseen tiellä ja ihmisten informoimiseen mahdollisista ruuhkista.
-  - Verkkopalvelimen **lokitiedostot** voivat auttaa ymmärtämään, mitkä sivuston sivut ovat useimmin vierailtuja ja kuinka kauan niillä viivytään.
+  - **Tekstit** voivat tarjota runsaasti oivalluksia, kuten yleisen **tunnelmasävyarvion**, tai avainsanojen ja semanttisen merkityksen poimimisen.
+  - **Kuvat** tai **videot**. Valvontakameran kuvaa voidaan käyttää tieliikenteen määrän arviointiin ja ihmisten varoittamiseen mahdollisista ruuhkista.
+  - Verkkopalvelimen **lokeista** voidaan selvittää, millä sivuillamme vieraillaan useimmin ja kuinka kauan.
 * Puolirakenteinen
-  - **Sosiaalisen verkoston** graafit voivat olla erinomaisia tietolähteitä käyttäjien persoonallisuuksista ja mahdollisesta tehokkuudesta tiedon levittämisessä.
-  - Kun meillä on joukko valokuvia juhlista, voimme yrittää poimia **ryhmädynamiikkaa** rakentamalla graafin ihmisistä, jotka ottavat kuvia yhdessä.
+  - **Sosiaalisen verkoston** graafit voivat tarjota hyödyllistä tietoa käyttäjien persoonallisuudesta ja heidän kyvystään levittää tietoa.
+  - Kun meillä on kokoelma juhlista otettuja valokuvia, voimme yrittää johtaa niistä **ryhmädynamiikkaa koskevaa** dataa muodostamalla graafin ihmisistä, jotka ottavat toisistaan kuvia.
 
-Kun tiedät erilaiset mahdolliset datan lähteet, voit miettiä erilaisia skenaarioita, joissa tietojenkäsittelytieteen tekniikoita voidaan soveltaa tilanteen ymmärtämiseksi paremmin ja liiketoimintaprosessien parantamiseksi.
+Kun tunnet erilaisia datalähteitä, voit pohtia erilaisia tilanteita, joissa datatieteen menetelmien avulla voidaan ymmärtää tilannetta paremmin ja tehostaa liiketoimintaprosesseja. 
 
 ## Mitä datalla voi tehdä?
 
-Tietojenkäsittelytieteessä keskitymme seuraaviin datan käsittelyn vaiheisiin:
+Datatieteessä keskitymme datan elinkaaren seuraaviin vaiheisiin:
 
 <dl>
 <dt>1) Datan hankinta</dt>
 <dd>
-Ensimmäinen askel on datan kerääminen. Vaikka monissa tapauksissa se voi olla yksinkertainen prosessi, kuten datan siirtyminen tietokantaan verkkosovelluksesta, joskus meidän täytyy käyttää erityisiä tekniikoita. Esimerkiksi IoT-sensoreista tuleva data voi olla ylivoimaista, ja on hyvä käytäntö käyttää välimuistipäätteitä, kuten IoT Hubia, keräämään kaikki data ennen sen jatkokäsittelyä.
+Ensimmäinen vaihe on datan kerääminen. Monissa tapauksissa tämä voi olla yksinkertainen prosessi, jossa data siirtyy verkkosovelluksesta tietokantaan. Joskus meidän on kuitenkin käytettävä erityisiä menetelmiä. Esimerkiksi IoT-antureista voi tulla niin paljon dataa, että kaikki kannattaa kerätä ensin puskuroivaan päätepisteeseen, kuten IoT Hubiin, ennen jatkokäsittelyä.
 </dd>
 <dt>2) Datan tallennus</dt>
 <dd>
-Datan tallentaminen voi olla haastavaa, erityisesti jos puhumme big datasta. Kun päätämme, miten dataa tallennetaan, on järkevää ennakoida, miten haluamme kysellä dataa tulevaisuudessa. Datan tallentamiseen on useita tapoja:
+Datan tallentaminen voi olla haastavaa, etenkin jos puhumme massadatasta. Tallennustapaa valittaessa kannattaa ennakoida, miten dataa halutaan myöhemmin kysellä. Dataa voidaan tallentaa useilla tavoilla:
 <ul>
-<li>Relaatiotietokanta tallentaa taulukoiden kokoelman ja käyttää erityistä kieltä nimeltä SQL niiden kyselyyn. Tyypillisesti taulukot järjestetään eri ryhmiin, joita kutsutaan skeemoiksi. Monissa tapauksissa meidän täytyy muuntaa data alkuperäisestä muodosta sopimaan skeemaan.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a>-tietokanta, kuten <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, ei pakota skeemoja dataan ja mahdollistaa monimutkaisemman datan, kuten hierarkkisten JSON-dokumenttien tai graafien, tallentamisen. Kuitenkin NoSQL-tietokannoilla ei ole yhtä rikkaita kyselyominaisuuksia kuin SQL:llä, eikä ne voi varmistaa viite-eheyttä, eli sääntöjä siitä, miten data on jäsennelty taulukoihin ja miten taulukoiden väliset suhteet toimivat.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> -tallennusta käytetään suurten datakokoelmien tallentamiseen raakana, rakenteettomassa muodossa. Datajärviä käytetään usein big datan kanssa, jossa kaikki data ei mahdu yhdelle koneelle ja se täytyy tallentaa ja käsitellä palvelinklustereilla. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> on datamuoto, jota käytetään usein yhdessä big datan kanssa.</li> 
+<li>Relaatiotietokanta tallentaa kokoelman tauluja, joista tietoja haetaan SQL-nimisellä erikoiskielellä. Taulut järjestetään yleensä ryhmiin, joita kutsutaan skeemoiksi. Usein data on muunnettava alkuperäisestä muodosta skeemaan sopivaksi.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL-</a> tietokanta, kuten <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, ei pakota käyttämään datassa skeemaa ja sallii monimutkaisempien tietojen tallentamisen, kuten hierarkkiset JSON-dokumentit tai graafit. NoSQL-tietokantojen kyselyominaisuudet eivät kuitenkaan ole yhtä monipuolisia kuin SQL:n, eivätkä ne voi valvoa viite-eheyttä eli sääntöjä siitä, miten data jäsennetään taulukoihin ja miten taulukoiden väliset suhteet määritellään.</li>
+<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake -</a> tallennusta käytetään suurten, raakana ja rakenteettomana tallennettujen datakokoelmien säilyttämiseen. Data lake -ratkaisuja käytetään usein massadatan kanssa, kun kaikki data ei mahdu yhdelle koneelle ja se on tallennettava ja käsiteltävä palvelinklusterissa. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> on datamuoto, jota käytetään usein massadatan yhteydessä.</li> 
 </ul>
 </dd>
 <dt>3) Datan käsittely</dt>
 <dd>
-Tämä on datan käsittelyn jännittävin osa, joka sisältää datan muuntamisen alkuperäisestä muodosta muotoon, jota voidaan käyttää visualisointiin tai mallin kouluttamiseen. Kun käsittelemme rakenteetonta dataa, kuten tekstiä tai kuvia, saatamme tarvita joitakin AI-tekniikoita datan <b>ominaisuuksien</b> poimimiseen, jolloin se voidaan muuntaa rakenteelliseksi muodoksi.
+Tämä on datan elinkaaren kiinnostavin vaihe. Siinä data muunnetaan alkuperäisestä muodosta visualisointiin tai/mallin kouluttamiseen sopivaan muotoon. Kun käsittelemme rakenteetonta dataa, kuten tekstiä tai kuvia, saatamme joutua käyttämään tekoälymenetelmiä datan <b>piirteiden</b> poimimiseen, jolloin data muunnetaan rakenteiseen muotoon.
 </dd>
-<dt>4) Visualisointi / Ihmisen oivallukset</dt>
+<dt>4) Visualisointi / Ihmiselle tuotettavat oivallukset</dt>
 <dd>
-Usein datan ymmärtämiseksi meidän täytyy visualisoida se. Kun meillä on monia erilaisia visualisointitekniikoita työkalupakissamme, voimme löytää oikean näkökulman oivallusten tekemiseksi. Usein tietojenkäsittelytieteilijän täytyy "leikkiä datalla", visualisoida sitä useita kertoja ja etsiä yhteyksiä. Lisäksi voimme käyttää tilastollisia tekniikoita hypoteesien testaamiseen tai korrelaation todistamiseen eri datan osien välillä.
+Usein meidän on visualisoitava dataa, jotta ymmärtäisimme sitä. Kun käytössämme on erilaisia visualisointitekniikoita, voimme löytää oikean näkymän oivalluksen saamiseksi. Datatieteilijän on usein ”leikittävä datalla”: visualisoitava sitä monta kertaa ja etsittävä yhteyksiä. Voimme myös käyttää tilastollisia menetelmiä hypoteesin testaamiseen tai eri datakohteiden välisen korrelaation osoittamiseen.   
 </dd>
 <dt>5) Ennustavan mallin kouluttaminen</dt>
 <dd>
-Koska tietojenkäsittelytieteen lopullinen tavoite on pystyä tekemään päätöksiä datan perusteella, saatamme haluta käyttää <a href="http://github.com/microsoft/ml-for-beginners">koneoppimisen</a> tekniikoita ennustavan mallin rakentamiseen. Voimme sitten käyttää tätä mallia ennustamaan uusia datakokonaisuuksia, joilla on samanlainen rakenne.
+Koska datatieteen perimmäisenä tavoitteena on pystyä tekemään päätöksiä datan perusteella, voimme käyttää <a href="http://github.com/microsoft/ml-for-beginners">koneoppimisen</a> menetelmiä ennustavan mallin rakentamiseen. Sen avulla voimme tehdä ennusteita uusista, rakenteeltaan samankaltaisista aineistoista.
 </dd>
 </dl>
 
-Tietenkin, riippuen datasta, jotkut vaiheet voivat puuttua (esim. kun data on jo tietokannassa tai kun emme tarvitse mallin koulutusta), tai jotkut vaiheet voivat toistua useita kertoja (kuten datan käsittely).
+Todellisen datan mukaan joitakin vaiheita voi tietenkin puuttua (esimerkiksi silloin, kun data on jo tietokannassa tai kun mallia ei tarvitse kouluttaa), tai joitakin vaiheita voidaan toistaa useita kertoja (kuten datan käsittelyä).
 
 ## Digitalisaatio ja digitaalinen transformaatio
 
-Viime vuosikymmenen aikana monet yritykset ovat alkaneet ymmärtää datan merkityksen liiketoimintapäätösten tekemisessä. Jotta tietojenkäsittelytieteen periaatteita voidaan soveltaa liiketoiminnan johtamiseen, on ensin kerättävä dataa, eli muutettava liiketoimintaprosessit digitaaliseen muotoon. Tätä kutsutaan **digitalisaatioksi**. Tietojenkäsittelytieteen tekniikoiden soveltaminen tähän dataan päätösten ohjaamiseksi voi johtaa merkittäviin tuottavuuden parannuksiin (tai jopa liiketoiminnan uudistamiseen), mikä tunnetaan nimellä **digitaalinen transformaatio**.
+Viime vuosikymmenen aikana monet yritykset ovat alkaneet ymmärtää datan merkityksen liiketoimintapäätösten tekemisessä. Jotta datatieteen periaatteita voidaan soveltaa liiketoimintaan, dataa on ensin kerättävä eli liiketoimintaprosessit on muutettava digitaaliseen muotoon. Tätä kutsutaan **digitalisaatioksi**.  Kun dataan sovelletaan datatieteen menetelmiä päätöksenteon tueksi, tuottavuus voi kasvaa merkittävästi (tai yritys voi jopa suunnata toimintaansa uudelleen), mitä kutsutaan **digitaaliseksi transformaatioksi**.
 
-Otetaan esimerkki. Oletetaan, että meillä on tietojenkäsittelytieteen kurssi (kuten tämä), jonka toimitamme verkossa opiskelijoille, ja haluamme käyttää tietojenkäsittelytieteen menetelmiä sen parantamiseksi. Kuinka voimme tehdä sen?
+Tarkastellaan esimerkkiä. Oletetaan, että meillä on datatieteen kurssi (kuten tämä) jonka järjestämme verkossa opiskelijoille ja jota haluamme kehittää datatieteen avulla. Miten voisimme tehdä sen?
 
-Voimme aloittaa kysymällä "Mitä voidaan digitalisoida?" Yksinkertaisin tapa olisi mitata, kuinka kauan kunkin opiskelijan kestää suorittaa kukin moduuli, ja mitata hankittu tieto antamalla monivalintatesti kunkin moduulin lopussa. Kun lasketaan keskimääräinen suorittamisaika kaikkien opiskelijoiden kesken, voimme selvittää, mitkä moduulit aiheuttavat eniten vaikeuksia opiskelijoille ja työskennellä niiden yksinkertaistamiseksi.
-> Voit väittää, että tämä lähestymistapa ei ole ihanteellinen, koska moduulit voivat olla eri pituisia. On todennäköisesti oikeudenmukaisempaa jakaa aika moduulin pituudella (merkkien lukumäärällä) ja verrata näitä arvoja keskenään.
+Voimme aloittaa kysymällä: ”Mitä voidaan digitalisoida?” Yksinkertaisinta olisi mitata, kuinka kauan kullakin opiskelijalla kestää suorittaa kukin moduuli, ja mitata opittua järjestämällä kunkin moduulin lopuksi monivalintakoe. Kun laskemme kaikkien opiskelijoiden suoritusajat yhteen ja keskiarvon, saamme selville, mitkä moduulit tuottavat eniten vaikeuksia, ja voimme pyrkiä yksinkertaistamaan niitä.
 
-Kun alamme analysoida monivalintatestien tuloksia, voimme yrittää selvittää, mitkä käsitteet ovat opiskelijoille vaikeita ymmärtää, ja käyttää tätä tietoa sisällön parantamiseen. Tämän tekemiseksi meidän on suunniteltava testit siten, että jokainen kysymys liittyy tiettyyn käsitteeseen tai tietokokonaisuuteen.
+> Voit väittää, ettei tämä lähestymistapa ole ihanteellinen, sillä moduulit voivat olla eripituisia. Reilumpaa olisi luultavasti jakaa aika moduulin pituudella (merkkimäärällä mitattuna)ja vertailla sen sijaan näitä arvoja.
 
-Jos haluamme mennä vielä pidemmälle, voimme piirtää kaavion, jossa esitetään kunkin moduulin suorittamiseen käytetty aika suhteessa opiskelijoiden ikäryhmiin. Voimme huomata, että joillekin ikäryhmille moduulin suorittaminen vie suhteettoman kauan tai että opiskelijat keskeyttävät ennen sen suorittamista. Tämä voi auttaa meitä antamaan ikäsuosituksia moduulille ja vähentämään ihmisten tyytymättömyyttä väärien odotusten vuoksi.
+Kun alamme analysoida monivalintatestien tuloksia, voimme yrittää selvittää, mitkä käsitteet tuottavat opiskelijoille vaikeuksia, ja käyttää tätä tietoa sisällön parantamiseen. Tätä varten meidän on suunniteltava testit niin, että jokainen kysymys liittyy tiettyyn käsitteeseen tai tietokokonaisuuteen.
+
+Jos haluamme tehdä analyysista vielä monimutkaisemman, voimme verrata kunkin moduulin suorittamiseen käytettyä aikaa opiskelijoiden ikäryhmään. Saatamme huomata, että joissakin ikäryhmissä moduulin suorittaminen kestää kohtuuttoman kauan tai että opiskelijat keskeyttävät ennen sen suorittamista. Tämä voi auttaa meitä antamaan moduulille ikäsuosituksia ja vähentämään ihmisten tyytymättömyyttä, jota väärät odotukset aiheuttavat.
 
 ## 🚀 Haaste
 
-Tässä haasteessa yritämme löytää Data Science -alaan liittyviä käsitteitä tarkastelemalla tekstejä. Otamme Wikipedia-artikkelin Data Sciencesta, lataamme ja käsittelemme tekstin ja luomme sitten sanapilven, joka näyttää tältä:
+Tässä haasteessa yritämme löytää datatieteen alaan liittyviä käsitteitä tekstien avulla. Otamme Wikipedia-artikkelin datatieteestä, lataamme ja käsittelemme tekstin ja luomme sitten tällaisen sanapilven:
 
-![Sanapilvi Data Sciencesta](../../../../translated_images/fi/ds_wordcloud.664a7c07dca57de0.webp)
+![Datatieteen sanapilvi](../../../../translated_images/fi/ds_wordcloud.664a7c07dca57de0.webp)
 
-Vieraile tiedostossa [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore') lukeaksesi koodin läpi. Voit myös suorittaa koodin ja nähdä, kuinka se suorittaa kaikki datan muunnokset reaaliajassa.
+Käy osoitteessa [`notebook.ipynb`](../../../../1-Introduction/01-defining-data-science/notebook.ipynb ':ignore') tutustumassa koodiin. Voit myös suorittaa koodin ja nähdä, miten se tekee kaikki datamuunnokset reaaliajassa.
 
 > Jos et tiedä, miten koodia suoritetaan Jupyter Notebookissa, tutustu [tähän artikkeliin](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-## [Luentojälkeinen kysely](https://ff-quizzes.netlify.app/en/ds/quiz/1)
+
+
+## [Luentoa seuraava tietovisa](https://ff-quizzes.netlify.app/en/ds/quiz/1)
 
 ## Tehtävät
 
-* **Tehtävä 1**: Muokkaa yllä olevaa koodia löytääksesi **Big Data**- ja **Machine Learning** -aloihin liittyviä käsitteitä.
-* **Tehtävä 2**: [Pohdi Data Science -skenaarioita](assignment.md)
+* **Tehtävä 1**: Muokkaa yllä olevaa koodia niin, että löydät **massadataan** ja **koneoppimiseen** liittyviä käsitteitä
+* **Tehtävä 2**: [Pohdi datatieteen tilanteita](assignment.md)
 
 ## Kiitokset
 
-Tämän oppitunnin on laatinut ♥️:lla [Dmitry Soshnikov](http://soshnikov.com)
+Tämän oppitunnin on kirjoittanut ♥️ [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Tärkeissä tiedoissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
