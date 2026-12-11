@@ -30,6 +30,9 @@
 		"md-to-pdf": "^5.2.5",
 		"puppeteer": "^26.0.0"
 	},
+	"overrides": {
+		"css-what": "8.1.0"
+	},
 	"engines": {
 		"node": ">=22.12.0"
 	}
