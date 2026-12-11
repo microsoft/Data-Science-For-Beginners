@@ -117,27 +117,26 @@ You will complete a web app that will display an animated view of this social ne
 
 2. Open the `starter/src` folder. You'll discover an `assets` folder where you can find a .json file with all the letters from the novel, numbered, with a 'to' and 'from' annotation.
 
-3. Complete the code in `components/Nodes.vue` to enable the visualization. Look for the method called `createLinks()` and add the following nested loop.
+3. Complete the code in `components/Nodes.vue` to enable the visualization. Look for the method called `createLinks()` and add the following code.
 
-Loop through the .json object to capture the 'to' and 'from' data for the letters and build up the `links` object so that the visualization library can consume it:
+Build a lookup from each character's name to its node ID, then create one link per letter. Names must match exactly: the dataset consistently uses `Cécile Volanges`, including letter 1 (whose source spelling was `Cécile de Volanges`). Check both endpoints before creating an edge; never substitute node zero or reuse the preceding letter's endpoints when a name is unknown.
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
+
+`Map.has` distinguishes an unknown name from the valid ID `0`. Replacing `this.links` also prevents duplicate edges if you rebuild the graph. The reference solution extracts this algorithm into `src/graph.mjs` so it can be tested without a browser. From this lesson directory, run `node --test tests/graph.test.mjs`: both datasets must yield 176 correctly identified links across 15 characters. Repeated letters between the same characters remain separate edges.
+
+For optional background on JavaScript arrays and browser events, see Microsoft's [Web Development for Beginners](https://github.com/microsoft/Web-Dev-For-Beginners). This supplements, rather than replaces, the visualization exercise.
 
 Run your app from the terminal (npm run serve) and enjoy the visualization!
 

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "lessons": [
+    "1-Introduction/01-defining-data-science",
+    "1-Introduction/02-ethics",
+    "1-Introduction/03-defining-data",
+    "1-Introduction/04-stats-and-probability",
+    "2-Working-With-Data/05-relational-databases",
+    "2-Working-With-Data/06-non-relational",
+    "2-Working-With-Data/07-python",
+    "2-Working-With-Data/08-data-preparation",
+    "3-Data-Visualization/09-visualization-quantities",
+    "3-Data-Visualization/10-visualization-distributions",
+    "3-Data-Visualization/11-visualization-proportions",
+    "3-Data-Visualization/12-visualization-relationships",
+    "3-Data-Visualization/13-meaningful-visualizations",
+    "4-Data-Science-Lifecycle/14-Introduction",
+    "4-Data-Science-Lifecycle/15-analyzing",
+    "4-Data-Science-Lifecycle/16-communication",
+    "5-Data-Science-In-Cloud/17-Introduction",
+    "5-Data-Science-In-Cloud/18-Low-Code",
+    "5-Data-Science-In-Cloud/19-Azure",
+    "6-Data-Science-In-Wild/20-Real-World-Examples"
+  ],
+  "sharedFiles": [
+    "README.md", "INSTALLATION.md", "USAGE.md", "TROUBLESHOOTING.md",
+    "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "SUPPORT.md", "VALIDATION.md",
+    "for-teachers.md", "index.html", "docsifytopdf.js", "package.json", "package-lock.json",
+    "requirements.in", "requirements.txt", ".github/workflows/english-curriculum-validation.yml",
+    "1-Introduction/README.md", "2-Working-With-Data/README.md",
+    "3-Data-Visualization/README.md", "4-Data-Science-Lifecycle/README.md",
+    "5-Data-Science-In-Cloud/README.md", "6-Data-Science-In-Wild/README.md"
+  ],
+  "sharedDirectories": [
+    "1-Introduction/tests", "2-Working-With-Data/tests", "3-Data-Visualization/tests",
+    "3-Data-Visualization/R", "examples", "data", "images", "sketchnotes",
+    "docs", "scripts", "quiz-app", ".github/tests"
+  ],
+  "englishQuizDirectory": "quiz-app/src/assets/translations/en",
+  "excludedDirectories": [
+    "translations", "translated_images", "node_modules", "dist", ".git",
+    ".venv", "venv", "__pycache__", ".ipynb_checkpoints"
+  ],
+  "excludedFiles": ["AGENTS.md", "CLAUDE.md"],
+  "sourceExtensions": [".md", ".ipynb", ".py", ".r", ".sql", ".html", ".js", ".mjs", ".cjs", ".json", ".vue", ".css", ".txt", ".in", ".yml"]
+}

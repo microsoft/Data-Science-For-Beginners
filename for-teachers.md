@@ -26,7 +26,11 @@ All sketchnotes, including a large-format poster, are in [this folder](./sketchn
 
 You can also run this curriculum as a standalone, offline-friendly web site by using [Docsify](https://docsify.js.org/#/). [Install Docsify](https://docsify.js.org/#/quickstart) on your local machine, then in the root folder of your local copy of this repo, type `docsify serve`. The website will be served on port 3000 on your localhost: `localhost:3000`.
 
-An offline-friendly version of the curriculum will open as a standalone web page: https://localhost:3000
+Open the locally hosted curriculum at http://localhost:3000. CDN assets, videos, and cloud activities still require a network connection; a local server alone does not make the site fully offline.
+
+Before class, follow the [installation](INSTALLATION.md) and [validation](VALIDATION.md) guides in a clean environment. Check the sample or assignment you intend to use, including its working directory and expected output. Keep student TODOs separate from instructor reference solutions. Grade open-ended analyses on evidence, assumptions, limitations, and communication rather than requiring identical charts or conclusions.
+
+For follow-on study, [Machine Learning for Beginners](https://github.com/microsoft/ML-For-Beginners) develops classical modeling and evaluation, while [Web Development for Beginners](https://github.com/microsoft/Web-Dev-For-Beginners) supports learners extending the interactive visualization project. These are optional extensions, not replacements for this course's Azure Machine Learning track.
 
 Lessons are grouped into 6 parts:
 

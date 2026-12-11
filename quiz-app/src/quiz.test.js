@@ -5,6 +5,7 @@ import App from './App.vue';
 import { createQuizI18n } from './i18n';
 import { createQuizRouter } from './router';
 import messages from './assets/translations';
+import { findQuiz } from './catalog';
 
 const { document, Event } = globalThis;
 let app;
@@ -28,6 +29,70 @@ afterEach(() => {
 });
 
 describe('quiz migration', () => {
+  const englishQuizzes = Object.values(messages.en).flatMap(group => group.quizzes);
+
+  it('has a complete unique English catalog and unambiguous answer keys', () => {
+    expect(englishQuizzes.map(quiz => quiz.id).sort((a, b) => a - b)).toEqual(
+      Array.from({ length: 40 }, (_, index) => index),
+    );
+    for (const quiz of englishQuizzes) {
+      expect(quiz.title.trim()).not.toBe('');
+      expect(quiz.quiz.length).toBeGreaterThan(0);
+      for (const question of quiz.quiz) {
+        expect(question.questionText.trim()).not.toBe('');
+        expect(question.answerOptions.length).toBeGreaterThan(1);
+        expect(new Set(question.answerOptions.map(option => option.answerText)).size).toBe(question.answerOptions.length);
+        expect(question.answerOptions.filter(option => option.isCorrect === 'true')).toHaveLength(1);
+        for (const option of question.answerOptions) {
+          expect(option.answerText.trim()).not.toBe('');
+          expect(['true', 'false']).toContain(option.isCorrect);
+        }
+      }
+    }
+  });
+
+  it.each(englishQuizzes)('completes quiz $id only after every correct answer', async (quiz) => {
+    await open(`/quiz/${quiz.id}?loc=en`);
+    expect(element.querySelector('h1').textContent).toBe(quiz.title);
+    for (const question of quiz.quiz) {
+      const buttons = element.querySelectorAll('button');
+      buttons[question.answerOptions.findIndex(option => option.isCorrect === 'false')].click();
+      await nextTick();
+      expect(element.querySelector('.error')).not.toBeNull();
+      expect(element.querySelector('h2').textContent).toBe(question.questionText);
+      expect(element.querySelector('.complete')).toBeNull();
+      buttons[question.answerOptions.findIndex(option => option.isCorrect === 'true')].click();
+      await nextTick();
+    }
+    expect(element.querySelector('.complete')).not.toBeNull();
+    expect(element.querySelector('button')).toBeNull();
+    expect(element.querySelector('.error')).toBeNull();
+  });
+
+  it.each(['-1', '40', '9999', '00', '1.5', 'word', 'Infinity'])('recovers from invalid quiz ID %s', async (id) => {
+    expect(findQuiz('en', id)).toBeNull();
+    const router = await open(`/quiz/${id}?loc=en`);
+    expect(element.textContent).toContain('Sorry, wrong number!');
+    expect(element.querySelector('.card')).toBeNull();
+    element.querySelector('a:last-child').click();
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('home'));
+    expect(element.querySelectorAll('.link')).toHaveLength(40);
+  });
+
+  it('derives progression from the quiz data rather than a fixed three questions', async () => {
+    const quiz = englishQuizzes[0];
+    const original = quiz.quiz;
+    quiz.quiz = [original[0]];
+    try {
+      await open('/quiz/0');
+      element.querySelectorAll('button')[original[0].answerOptions.findIndex(option => option.isCorrect === 'true')].click();
+      await nextTick();
+      expect(element.querySelector('.complete')).not.toBeNull();
+    } finally {
+      quiz.quiz = original;
+    }
+  });
+
   it.each(['en', 'es', 'fr'])('loads %s deep links and preserves locale on Home', async (locale) => {
     const router = await open(`/quiz/0?loc=${locale}`);
     const quiz = messages[locale][0].quizzes[0];

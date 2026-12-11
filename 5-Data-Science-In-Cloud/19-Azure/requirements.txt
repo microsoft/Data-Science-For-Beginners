@@ -1,0 +1,6 @@
+# SDK orchestration only, Python 3.10-3.13; use a separate virtual environment.
+# Latest stable releases verified from public PyPI metadata on 2026-12-11.
+azure-ai-ml==1.35.2
+azure-identity==1.27.1
+# Notebook execution uses the course's Jupyter tooling, installed separately.
+# AutoML trains remotely; do not install the legacy azureml-sdk package.

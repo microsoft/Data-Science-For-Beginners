@@ -8,7 +8,24 @@
 
 Test your knowledge of what's to come with the Pre-Lecture Quiz above!
 
+## Learning objectives and prerequisites
+
+Build on the visualization lessons and your analysis in lesson 15. You will
+choose an audience, support a clear message with evidence, present an accessible
+visual/text explanation, and communicate uncertainty without overstating the
+data. A document editor or Markdown editor is sufficient for the assignment.
+
 # Introduction
+
+The Emerson examples in this lesson are illustrative communication scenarios,
+not evidence about a real organization. Use them to practice matching a message
+to an audience, rather than as an empirical dataset for general conclusions.
+
+The optional [presentation graphic workbook](data-communication-emerson-presentation-graphic.xlsx)
+supports that example. Open it in Excel or another compatible spreadsheet viewer
+to inspect its worksheet and chart layout; no macros are required. Describe the
+message in text as well as visually. The assignment uses a dataset you select
+and cite, not unverified figures from this illustration.
 
 ### What is Communication?
 Let’s start this lesson by defining what it means to communicate. **To communicate is to convey or exchange information.** Information can be ideas, thoughts, feelings, messages, covert signals, data – anything that a **_sender_** (someone sending information) wants a **_receiver_** (someone receiving information) to understand. In this lesson, we will refer to senders as  communicators, and receivers as the audience. 
@@ -218,4 +235,4 @@ Review what you've just learned with the Post-Lecture Quiz above!
 
 ## Assignment
 
-[Market Research](assignment.md)
+[Tell a story](assignment.md)

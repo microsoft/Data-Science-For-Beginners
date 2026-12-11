@@ -5,7 +5,10 @@
 	"main": "index.js",
 	"scripts": {
 		"convert": "node scripts/convert-pdf.js",
-		"test:pdf": "node --test scripts/convert-pdf.test.js"
+		"test:pdf": "node --test scripts/convert-pdf.test.js",
+		"test:english": "node --test scripts/english-curriculum.test.js",
+		"validate:english": "node scripts/validate-english.js",
+		"test:browser": "node scripts/browser-smoke.js"
 	},
 	"repository": {
 		"type": "git",
@@ -34,6 +37,6 @@
 		"css-what": "8.1.0"
 	},
 	"engines": {
-		"node": ">=22.12.0"
+		"node": "^22.22.2 || ^24.15.0 || >=26.0.0"
 	}
 }

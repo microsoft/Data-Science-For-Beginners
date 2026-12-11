@@ -17,7 +17,8 @@ Finally, edit all the quiz links in the translated lessons, if they exist, to in
 
 ## Project setup
 
-Use Node.js 22.13.0+ (22.x), 24+ (24.x), or 26+ and npm.
+Use Node.js 22.22.2+ (22.x), 24.15.0+ (24.x), or 26+ and npm.
+The shared delivery checks were run with Node.js 22.24.0.
 Run these commands from `quiz-app`:
 
 ```sh
@@ -51,7 +52,10 @@ npm test
 npm audit
 ```
 
-Tests cover quiz routing, locale selection, answer feedback, and completion.
+Tests validate all 40 English quiz IDs and answer keys, every question's
+wrong-answer/retry/completion behavior, invalid-ID recovery, locale selection,
+route reuse and deployment bases. Questions advance according to each quiz's
+data, not a hard-coded question count. Completion hides the answer buttons.
 
 ### Customize configuration
 
@@ -65,13 +69,23 @@ The default public base is `/`. For a subpath deployment, run
 for local development). Router history and asset URLs use that same base.
 Configure the host to serve `index.html` for history routes such as `/quiz/0`;
 for a subpath deployment, scope that fallback to the subpath as well.
-The existing `public/routes.json` and favicon are copied to `dist` unchanged.
+`public/staticwebapp.config.json` supplies the root deployment's Azure Static
+Web Apps history fallback; assets are excluded so missing files return 404.
+For a subpath deployment, change the host fallback to `/quizzes/index.html`.
+The legacy `public/routes.json` is retained for existing hosts.
 Deploy `dist`, not the source folder. The tracked `dist` files are regenerated
 with `npm run build`; rebuild after dependency or source changes.
 
 `?loc=en`, `?loc=es`, and the existing partial `?loc=fr` translation remain
 supported. Unknown or repeated locale parameters fall back to English.
 Home and quiz links preserve the selected locale.
+Invalid quiz IDs show a recovery link instead of an empty quiz card.
+
+From the repository root, `npm run test:browser` builds isolated production
+copies for `/` and `/quizzes/`, tests direct loads and reloads in Chromium, then
+checks the Docsify sidebar and local images. It removes its build copies and
+stops its local server even on failure; it never replaces tracked `dist` files.
+The Docsify part requires access to the pinned CDN assets in `index.html`.
 
 Credits: Thanks to the original version of this quiz app: https://github.com/arpan45/simple-quiz-vue
 

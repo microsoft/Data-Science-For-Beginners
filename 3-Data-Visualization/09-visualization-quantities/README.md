@@ -112,7 +112,7 @@ for i in range(len(birds)):
 plt.show()
 ```
 
-By filtering out outliers, your data is now more cohesive and understandable.
+This plot temporarily excludes two suspicious wingspans; it does not change `birds`. Verify units against the source before correcting measurements. Keep all birds for counts and lengths, which do not depend on these wingspans.
 
 ![scatterplot of wingspans](images/scatterplot-wingspan-02.png)
 
@@ -129,31 +129,25 @@ Bar charts are practical when you need to show groupings of data. Let's explore 
 
 In the notebook file, create a basic bar chart
 
-✅ Note, you can either filter out the two outlier birds we identified in the previous section, edit the typo in their wingspan, or leave them in for these exercises which do not depend on wingspan values.
+✅ Use all 443 birds for category counts. A suspicious wingspan does not invalidate a bird's category.
 
-If you want to create a bar chart, you can select the data you want to focus on. Bar charts can be created from raw data:
+Select a quantity with one clear unit. Count the species in each category rather than stacking lengths and masses, which cannot meaningfully be added:
 
 ```python
-birds.plot(x='Category',
-        kind='bar',
-        stacked=True,
-        title='Birds of Minnesota')
+category_count = birds['Category'].value_counts()
+category_count.plot.bar(title='Birds of Minnesota', ylabel='Number of species')
 
 ```
-![full data as a bar chart](images/full-data-bar-02.png)
-
-This bar chart, however, is unreadable because there is too much non-grouped data. You need to select only the data that you want to plot, so let's look at the length of birds based on their category. 
-
-Filter your data to include only the bird's category. 
+Many category names crowd the horizontal axis. Turn the bars horizontally so labels are easier to read without changing the counts.
 
 ✅ Notice that you use Pandas to manage the data, and then let Matplotlib do the charting.
 
 Since there are many categories, you can display this chart vertically and tweak its height to account for all the data:
 
 ```python
-category_count = birds.value_counts(birds['Category'].values, sort=True)
+category_count = birds['Category'].value_counts()
 plt.rcParams['figure.figsize'] = [6, 12]
-category_count.plot.barh()
+category_count.plot.barh(xlabel='Number of species', ylabel='Category')
 ```
 ![category and length](images/category-counts-02.png)
 
@@ -166,8 +160,10 @@ This bar chart shows a good view of the number of birds in each category. In a b
 You can try different comparisons of grouped data by creating new axes. Try a comparison of the MaxLength of a bird, based on its category:
 
 ```python
-maxlength = birds['MaxLength']
-plt.barh(y=birds['Category'], width=maxlength)
+lengths = birds.groupby('Category').agg(MinLength=('MinLength', 'min'),
+                                       MaxLength=('MaxLength', 'max'))
+plt.barh(y=lengths.index, width=lengths['MaxLength'])
+plt.xlabel('Maximum length (cm)')
 plt.rcParams['figure.figsize'] = [6, 12]
 plt.show()
 ```
@@ -178,16 +174,18 @@ Nothing is surprising here: hummingbirds have the least MaxLength compared to Pe
 You can create more interesting visualizations of bar charts by superimposing data. Let's superimpose Minimum and Maximum Length on a given bird category:
 
 ```python
-minLength = birds['MinLength']
-maxLength = birds['MaxLength']
-category = birds['Category']
+minLength = lengths['MinLength']
+maxLength = lengths['MaxLength']
+category = lengths.index
 
-plt.barh(category, maxLength)
-plt.barh(category, minLength)
+plt.barh(category, maxLength, label='Longest maximum')
+plt.barh(category, minLength, label='Shortest minimum')
+plt.xlabel('Length (cm)')
+plt.legend()
 
 plt.show()
 ```
-In this plot, you can see the range per bird category of the Minimum Length and Maximum length. You can safely say that, given this data, the bigger the bird, the larger its length range. Fascinating!
+Each category has one bar for its longest maximum and another for its shortest minimum. These extremes can come from different species, so the gap is not the growth range of an individual bird. Historical images show earlier versions; use the explicit aggregation and legend in the current code.
 
 ![superimposed values](images/superimposed-02.png)
 

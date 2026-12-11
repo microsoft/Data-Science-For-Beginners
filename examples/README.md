@@ -14,13 +14,32 @@ Each example is self-contained and includes:
 
 ### Prerequisites
 Before running these examples, make sure you have:
-- Python 3.7 or higher installed
+- Python 3.12 or 3.13 in the environment from the [Installation Guide](../INSTALLATION.md)
 - Basic understanding of how to run Python scripts
 
 ### Installing Required Libraries
 ```bash
-pip install pandas numpy matplotlib
+# From the repository root, with the virtual environment active:
+python -m pip install -r requirements.txt
 ```
+
+### Run the examples
+
+The scripts locate bundled datasets relative to their own files, so they work from the repository root as well as from `examples`. For example:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python examples/03_simple_analysis.py
+python examples/04_basic_visualization.py --output-dir example-output
+python examples/05_real_world_example.py --output-dir example-output
+```
+
+Example 05 pauses after introducing its questions. Use `--no-pause` for an unattended run. Examples 04 and 05 write four honey charts and two bird charts, respectively; without `--output-dir`, images go to your current directory. Do not commit generated charts. On a headless machine, set `MPLBACKEND=Agg` in your shell before running.
+
+Expected checkpoints: example 01 reports an average of **87.60** and Diana's top score of **95**; example 02 loads **443 rows and 13 columns**; example 03 identifies **ND** with **33,120,000 pounds** in 2012. Example 05 identifies Mute swan as the heaviest bird and Bald eagle as having the greatest wingspan in the bundled data. These are historical dataset results, not current population or production estimates.
+
+Run `python -m unittest discover -s scripts -p "test_examples.py"` from the repository root to check the scripts, working directories, redirected output, and generated PNG files.
 
 ## 📖 Examples Overview
 

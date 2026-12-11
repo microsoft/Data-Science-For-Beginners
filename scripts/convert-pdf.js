@@ -1,24 +1,10 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const { pathToFileURL, fileURLToPath } = require('node:url');
 const { load } = require('cheerio');
-
-const isExternal = (href) => /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href);
-
-function localReference(href, source, root) {
-	const url = href.startsWith('/')
-		? new URL(`.${href}`, pathToFileURL(path.join(root, 'index.md')))
-		: new URL(href, pathToFileURL(source));
-	const file = fileURLToPath(url);
-	const relative = path.relative(root, file);
-	if (relative.startsWith(`..${path.sep}`) || relative === '..' || path.isAbsolute(relative)) {
-		throw new Error(`Reference outside the repository: ${href} in ${source}`);
-	}
-	return { file, suffix: url.search + url.hash, hash: url.hash };
-}
+const { isExternal, localReference, exactFile, markdownDocument, hasFragment } = require('./markdown-links');
 
 function validateConfig(config) {
-	const supported = ['contents', 'pathToPublic', 'pdfOptions', 'removeTemp', 'emulateMedia'];
+	const supported = ['contents', 'pathToPublic', 'pdfOptions', 'removeTemp', 'emulateMedia', 'publicBaseUrl'];
 	for (const key of Object.keys(config)) {
 		if (!supported.includes(key)) throw new Error(`Unsupported PDF configuration option: ${key}`);
 	}
@@ -36,15 +22,17 @@ function validateConfig(config) {
 	if (!['print', 'screen'].includes(config.emulateMedia)) {
 		throw new Error('emulateMedia must be print or screen');
 	}
+	if (config.publicBaseUrl && !/^https:\/\/[^/]+\/.*\/$/.test(config.publicBaseUrl)) {
+		throw new Error('publicBaseUrl must be an HTTPS URL ending in /');
+	}
 }
 
 async function buildHtml(config, root) {
 	validateConfig(config);
-	const { marked } = await import('marked');
 	const chapters = new Map();
 	for (const contents of config.contents) {
 		const sidebar = path.resolve(root, contents);
-		const $ = load(await marked.parse(await fs.readFile(sidebar, 'utf8')));
+		const $ = await markdownDocument(await fs.readFile(sidebar, 'utf8'));
 		for (const link of $('a[href]').toArray()) {
 			const href = $(link).attr('href');
 			if (isExternal(href) || href.startsWith('#')) continue;
@@ -58,44 +46,48 @@ async function buildHtml(config, root) {
 
 	const sections = [];
 	for (const [file, chapterId] of chapters) {
-		const $ = load(await marked.parse(await fs.readFile(file, 'utf8')), null, false);
-		const slugs = new Map();
-		$('h1, h2, h3, h4, h5, h6').each((_, heading) => {
-			const element = $(heading);
-			if (element.attr('id')) return;
-			const slug = element.text().toLowerCase().replace(/[^\p{L}\p{N}_\s-]/gu, '').replace(/\s/g, '-');
-			const count = slugs.get(slug) || 0;
-			slugs.set(slug, count + 1);
-			element.attr('id', `${slug}${count ? `-${count}` : ''}`);
-		});
-		$('[id]').each((_, element) => {
-			$(element).attr('id', `${chapterId}-${$(element).attr('id')}`);
+		const $ = await markdownDocument(await fs.readFile(file, 'utf8'));
+		$('[id], a[name]').each((_, element) => {
+			for (const attribute of ['id', 'name']) {
+				if ($(element).attr(attribute)) $(element).attr(attribute, `${chapterId}-${$(element).attr(attribute)}`);
+			}
 		});
 		for (const element of $('[src], a[href]').toArray()) {
 			const attribute = $(element).attr('src') !== undefined ? 'src' : 'href';
 			const href = $(element).attr(attribute);
 			if (!href || isExternal(href)) continue;
 			if (attribute === 'href' && href.startsWith('#')) {
-				$(element).attr(attribute, `#${chapterId}-${href.slice(1)}`);
+				$(element).attr(attribute, href === '#' ? `#${chapterId}` : `#${chapterId}-${href.slice(1)}`);
 				continue;
 			}
 			const target = localReference(href, file, root);
-			if (attribute === 'src') {
-				await fs.access(target.file).catch(() => {
-					throw new Error(`Missing local asset "${href}" in ${path.relative(root, file)}`);
-				});
+			try {
+				target.file = await exactFile(target.file, root);
+			} catch (error) {
+				throw new Error(`Missing local ${attribute === 'src' ? 'asset' : 'link'} "${href}" in ${path.relative(root, file)}: ${error.message}`);
+			}
+			if (target.hash && /\.md$/i.test(target.file)) {
+				const document = await markdownDocument(await fs.readFile(target.file, 'utf8'));
+				if (!hasFragment(document, target.hash)) throw new Error(`Missing anchor "${href}" in ${path.relative(root, file)}`);
 			}
 			const targetChapter = chapters.get(target.file);
 			const rebased = targetChapter && attribute === 'href'
 				? `#${targetChapter}${target.hash ? `-${target.hash.slice(1)}` : ''}`
 				: attribute === 'src'
 					? '/' + path.relative(root, target.file).split(path.sep).map(encodeURIComponent).join('/') + target.suffix
-					: pathToFileURL(target.file).href + target.suffix;
+					: new URL(path.relative(root, target.file).split(path.sep).map(encodeURIComponent).join('/') + target.suffix,
+						config.publicBaseUrl || 'https://github.com/microsoft/Data-Science-For-Beginners/blob/main/').href;
 			$(element).attr(attribute, rebased);
 		}
 		sections.push(`<section id="${chapterId}">${$.html()}</section>`);
 	}
-	return sections.join('\n\n');
+	const html = sections.join('\n\n');
+	const $ = load(html);
+	for (const link of $('a[href^="#"]').toArray()) {
+		const href = $(link).attr('href');
+		if (!hasFragment($, href)) throw new Error(`Unresolved PDF fragment: ${href}`);
+	}
+	return html;
 }
 
 async function convert(config, root = process.cwd(), renderer) {

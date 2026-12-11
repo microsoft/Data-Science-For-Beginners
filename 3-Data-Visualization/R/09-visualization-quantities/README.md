@@ -4,7 +4,7 @@
 | Visualizing Quantities - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
 In this lesson you will explore how to use some of the many available R packages libraries to learn how to create interesting visualizations all around the concept of quantity. Using a cleaned dataset about the birds of Minnesota, you can learn many interesting facts about local wildlife. 
-## [Pre-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
 ## Observe wingspan with ggplot2
 An excellent library to create both simple and sophisticated plots and charts of various kinds is [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). In general terms, the process of plotting data using these libraries includes identifying the parts of your dataframe that you want to target, performing any transforms on that data necessary, assigning its x and y axis values, deciding what kind of plot to show, and then showing the plot.
@@ -28,13 +28,13 @@ Choose the best geometry (type of plot) according to your data and the story you
 
 ## Build a line plot about bird wingspan values
 
-Open the R console and import the dataset. 
+Open the R console with this lesson directory as your working directory and import the dataset. Before starting, prepare R with `ggplot2` and `dplyr` using your institution's approved package source. No example installs packages; see the [R validation instructions](../README.md).
 > Note: The dataset is stored in the root of this repo in the `/data` folder.
 
 Let's import the dataset and observe the head (top 5 rows) of the data.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
 ```
 The head of the data has a mix of text and numbers:
@@ -50,12 +50,11 @@ The head of the data has a mix of text and numbers:
 Let's start by plotting some of the numeric data using a basic line plot. Suppose you wanted a view of the maximum wingspan for these interesting birds.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
 ```
-Here, you install the `ggplot2` package and then import it into the workspace using the `library("ggplot2")` command. To plot any plot in ggplot, the `ggplot()` function is used and you specify the dataset, x and y variables as attributes. In this case, we use the `geom_line()` function since we aim to plot a line plot.
+Here, you load the already installed `ggplot2` package with `library("ggplot2")`. `ggplot()` specifies the dataset and axis variables; `geom_line()` adds a line. Bird names are not a time series, so this first line is an exploration of values, not evidence of a trend.
 
 ![MaxWingspan-lineplot](images/MaxWingspan-lineplot.png)
 
@@ -83,9 +82,9 @@ Even with the rotation of the labels set to 45 degrees, there are too many to re
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
+  ggtitle("Max Wingspan in Centimeters")
 ```
 What's going on here? You used the `geom_point()` function to plot scatter points. With this, you added labels for birds who had their `MaxWingspan > 500` and also hid the labels on the x axis to declutter the plot. 
 
@@ -108,7 +107,7 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
 ```
-We made a new dataframe `birds_filtered` and then plotted a scatter plot. By filtering out outliers, your data is now more cohesive and understandable.
+We made a separate dataframe `birds_filtered` for this wingspan illustration. Keep the original `birds` data for counts and other measurements: a suspicious wingspan does not invalidate a bird's category or mass. Investigate units against the source before correcting or removing an observation.
 
 ![MaxWingspan-scatterplot-improved](images/MaxWingspan-scatterplot-improved.png)
 
@@ -122,47 +121,24 @@ While line and scatter plots can display information about data values and their
 ## Explore bar charts
 
 Bar charts are practical when you need to show groupings of data. Let's explore the categories of birds that exist in this dataset to see which is the most common by number.
-Let's create a bar chart on filtered data.
+Let's count species in the original dataset. Do not stack lengths, masses and wingspans together: their different units cannot be added meaningfully.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
-
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
-
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
 ```
-In the following snippet, we install the [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) and [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0) packages to help manipulate and group data in order to plot a stacked bar chart. First, you group the data by the `Category` of bird and then summarise the `MinLength`, `MaxLength`, `MinBodyMass`,`MaxdyMass`,`MinWingspan`,`MaxWingspan` columns. Then, plot the bar chart using `ggplot2` package and specify the colours for the different category and the labels. 
+The [dplyr `count()` function](https://dplyr.tidyverse.org/reference/count.html) returns one row per category. `geom_col()` uses these counts as bar heights. They sum to all 443 species.
 
-![Stacked bar chart](images/stacked-bar-chart.png)
-
-This bar chart, however, is unreadable because there is too much non-grouped data. You need to select only the data that you want to plot, so let's look at the length of birds based on their category.
-
-Filter your data to include only the bird's category.
+The category names crowd the horizontal axis. We can make them easier to read without changing the counts.
 
 Since there are many categories, you can display this chart vertically and tweak its height to account for all the data:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
 ```
 You first count unique values in the `Category` column and then sort them into a new dataframe `birds_count`.This sorted data is then factored in the same level so that it is plotted in the sorted way. Using `ggplot2` you then plot the data in a bar chart. The `coord_flip()` plots horizontal bars. 
 
@@ -177,17 +153,18 @@ This bar chart shows a good view of the number of birds in each category. In a b
 You can try different comparisons of grouped data by creating new axes. Try a comparison of the MaxLength of a bird, based on its category:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
 ```
-We group the `birds_filtered` data by `Category` and then plot a bar graph. 
+We summarize the original `birds` data by `Category`: the longest maximum and shortest minimum length in each category, in centimeters. These two extremes can belong to different species; they are not a single bird's range.
 
 ![comparing data](images/comparingdata.png)
 
@@ -206,7 +183,7 @@ ggplot(data=birds_grouped, aes(x=Category)) +
 ## 🚀 Challenge
 
 This bird dataset offers a wealth of information about different types of birds within a particular ecosystem. Search around the internet and see if you can find other bird-oriented datasets. Practice building charts and graphs around these birds to discover facts you didn't realize.
-## [Post-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
 ## Review & Self Study
 

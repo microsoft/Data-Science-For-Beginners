@@ -20,5 +20,9 @@ Use some the techniques in this lesson to do your own EDA in the notebook (add c
 
 ## Rubric
 
-Exemplary | Adequate | Needs Improvement
---- | --- | -- |
+| Criterion | Exemplary | Adequate | Needs Improvement |
+| --- | --- | --- | --- |
+| Reproducible exploration | Notebook runs from this directory; checks the 200 rows, dates, missing values and units, and documents any filtering. | Code runs and includes basic summaries. | Results cannot be reproduced or filters are unexplained. |
+| Comparisons | Compares January and July using summaries and a labeled chart; distinguishes tip amount from tip percentage and handles zero fares explicitly. | Makes a labeled comparison with one suitable summary. | Compares incompatible quantities or leaves units unclear. |
+| Bias and confounding | Discusses payment type (cash tips are not recorded), fares/trip lengths and the small, nonrepresentative sample. | Explains at least one relevant confounder or sampling limit. | Treats correlation as proof that season causes tipping. |
+| Answer | Answers all three questions with evidence and uncertainty; “insufficient evidence” is acceptable. | Answers the questions with some evidence. | Forces a winter/summer conclusion without support. |

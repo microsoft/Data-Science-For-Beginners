@@ -9,7 +9,7 @@ The [Coca Cola Co spreadsheet](CocaColaCo.xlsx) is missing some calculations. Yo
 1. Calculate the average of all the gross profits. Try to do this with a function.
     - Average = Sum of gross profits divided by the number of fiscal years (10)
     - Documentation on the [AVERAGE function](https://support.microsoft.com/en-us/office/average-function-047bac88-d466-426c-a32b-8f33eb960cf6)
-1. This is an Excel file, but it should be editable in any spreadsheet platform
+1. Open a copy in Excel or LibreOffice Calc. Basic subtraction and `AVERAGE` are supported in both, although formatting can differ. Keep macros disabled; this exercise needs none.
 
 [Data source credit to Yiyi Wang](https://www.kaggle.com/yiyiwang0826/cocacola-excel)
 
@@ -17,3 +17,12 @@ The [Coca Cola Co spreadsheet](CocaColaCo.xlsx) is missing some calculations. Yo
 
 Exemplary | Adequate | Needs Improvement
 --- | --- | -- |
+All four missing profits use formulas, the ten-year average references ten numeric profits, and one result is independently checked | Correct profits and average, but formulas or an independent check are missing | Missing years, incorrect subtraction, or an average over the wrong range |
+
+## Reference method
+
+For each fiscal-year column, enter `=<revenue cell>-<cost cell>` in its Gross Profit row, then fill across the four missing years. Use `=AVERAGE(<ten gross-profit cells>)` for the summary, checking that the range contains ten numbers rather than labels or blank cells. Select a filled cell to verify that references point to **the same year**. `SUM` of those ten profits divided by 10 should match `AVERAGE`.
+
+In the bundled workbook, enter `=I4-I5` in `I6` and fill through `L6`. Expected profits (million USD) are **26,812**, **25,398**, **22,155**, and **20,086**. In `C8`, `=AVERAGE(C6:L6)` gives **25,061.2 million USD**. Check `=SUM(C6:L6)/10` independently. These values describe FY 2009–2018, not current company finances.
+
+Save a separate completed workbook and submit the four profits, ten-year mean, formula references, and a screenshot or accessible text export. Opening the ZIP container successfully does not validate recalculated formulas.

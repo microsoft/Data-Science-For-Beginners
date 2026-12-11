@@ -8,13 +8,17 @@ Visualizing data is one of the most important tasks of a data scientist. Images 
 
 In these five lessons, you will explore data sourced from nature and create interesting and beautiful visualizations using various techniques.
 
+Prepare the [shared Python environment](../INSTALLATION.md) before opening notebooks (pandas, NumPy, Matplotlib, Seaborn and PyWaffle). Run each notebook with its own directory as the working directory: starter READMEs use `../../data`, while reference notebooks in `solution` use `../../../data`. The heading-only starter notebooks intentionally leave the analysis to you. For R packages, working directories and execution checks, follow the [R setup guide](R/README.md).
+
+Run the focused Python checks from the repository root with `python -m unittest discover -s 3-Data-Visualization/tests -v`. They execute the four reference notebooks, correlation notebook, and English Python lesson fences, save rendered plots under ignored `artifacts`, and check numerical outcomes. For further practice with classical prediction, Microsoft's [Machine Learning for Beginners](https://github.com/microsoft/ML-For-Beginners) builds on these data exploration skills.
+
 | Topic Number | Topic | Linked Lesson | Author |
 | :-----------: | :--: | :-----------: | :----: |
 | 1. | Visualizing quantities | <ul> <li> [Python](09-visualization-quantities/README.md)</li>  <li>[R](R/09-visualization-quantities) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
 | 2. | Visualizing distribution | <ul> <li> [Python](10-visualization-distributions/README.md)</li>  <li>[R](R/10-visualization-distributions) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
-| 3. | Visualizing proportions | <ul> <li> [Python](11-visualization-proportions/README.md)</li>  <li>[R]() </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
-| 4. | Visualizing relationships | <ul> <li> [Python](12-visualization-relationships/README.md)</li>  <li>[R]() </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
-| 5. | Making Meaningful Visualizations | <ul> <li> [Python](13-meaningful-visualizations/README.md)</li>  <li>[R]() </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
+| 3. | Visualizing proportions | <ul> <li> [Python](11-visualization-proportions/README.md)</li>  <li>[R](R/11-visualization-proportions/README.md) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
+| 4. | Visualizing relationships | <ul> <li> [Python](12-visualization-relationships/README.md)</li>  <li>[R](R/12-visualization-relationships/README.md) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
+| 5. | Making Meaningful Visualizations | <ul> <li> [Python](13-meaningful-visualizations/README.md)</li>  <li>[R](R/13-meaningful-vizualizations/README.md) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
 
 ### Credits
 

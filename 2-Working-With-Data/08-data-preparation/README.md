@@ -10,13 +10,23 @@
 
 Depending on its source, raw data may contain some inconsistencies that will cause challenges in analysis and modeling. In other words, this data can be categorized as “dirty” and will need to be cleaned up. This lesson focuses on techniques for cleaning and transforming the data to handle challenges of missing, inaccurate, or incomplete data. Topics covered in this lesson will utilize Python and the Pandas library and will be [demonstrated in the notebook](notebook.ipynb) within this directory.
 
+Use the root Python requirements and run from this lesson directory. The notebook intentionally raises a `TypeError` when summing an array containing `None`; read the explanation, then continue with the next cell. This single cell is tagged `raises-exception` for bounded validation. Comment-only practice cells and the final TODO remain student work, not completed solutions.
+
+Assign filled columns explicitly, for example `df['age'] = df['age'].fillna(df['age'].median())`. Do not use `df['age'].fillna(..., inplace=True)`: mutating a selected Series does not reliably update its parent, particularly with pandas Copy-on-Write. Forward/backward fill uses `.ffill()` and `.bfill()`; only use it when the row ordering has a meaningful relationship.
+
+For near-duplicates, `.str.strip()` only trims the ends; `.str.replace(r'\s+', ' ', regex=True).str.strip()` also collapses internal whitespace. Matching names are candidates for review, **not unique person IDs**. The notebook flags candidates and preserves distinct IDs and purchase records rather than silently deleting people.
+
+## Learning objectives and prerequisites
+
+After lesson 07, you will inspect missing values, choose and justify a cleaning strategy, and distinguish a duplicate record from a possible shared name. The root Python environment supplies the libraries; no service account is needed. Preserve original values and explain each transformation so another person can review your decisions.
+
 ## The importance of cleaning data
 
 - **Ease of use and reuse**: When data is properly organized and normalized it’s easier to search, use, and share with others.
 
 - **Consistency**: Data science often requires working with more than one dataset, where datasets from different sources need to be joined together. Making sure that each individual data set has common standardization will ensure that the data is still useful when they are all merged into one dataset.
 
-- **Model accuracy**: Data that has been cleaned improves the accuracy of models that rely on it.
+- **Model quality**: Appropriate cleaning can improve model quality; unjustified imputation or deletion can also introduce bias. Fit learned preprocessing on training data only, and evaluate its effect rather than assuming every cleaning step helps.
 
 ## Common cleaning goals and strategies
 
@@ -101,9 +111,9 @@ Most of the time the datasets you want to use (of have to use) have missing valu
 
 Pandas handles missing values in two ways. The first you've seen before in previous sections: `NaN`, or Not a Number. This is a actually a special value that is part of the IEEE floating-point specification and it is only used to indicate missing floating-point values.
 
-For missing values apart from floats, pandas uses the Python `None` object. While it might seem confusing that you will encounter two different kinds of values that say essentially the same thing, there are sound programmatic reasons for this design choice and, in practice, going this route enables pandas to deliver a good compromise for the vast majority of cases. Notwithstanding this, both `None` and `NaN` carry restrictions that you need to be mindful of with regards to how they can be used.
+The missing-value marker depends on dtype: floating-point columns commonly use `NaN`, datetime columns use `NaT`, and nullable pandas types can use `pd.NA`. Python `None` can also occur in object columns or be converted to the column's missing marker. Use `isna()`/`notna()` rather than comparing values directly to these markers, and inspect dtype before choosing an operation.
 
-Check out more about `NaN` and `None` from the [notebook](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/4-Data-Science-Lifecycle/15-analyzing/notebook.ipynb)!
+Explore `NaN` and `None` in this lesson's [notebook](notebook.ipynb). The deliberate `TypeError` demonstrates a NumPy object array, not the behavior of every pandas reduction.
 
 - **Detecting null values**: In `pandas`, the `isnull()` and `notnull()` methods are your primary methods for detecting null data. Both return Boolean masks over your data. We will be using `numpy` for `NaN` values:
 ```python
@@ -223,7 +233,7 @@ dtype: float64
 ```
 You can **forward-fill** null values, which is to use the last valid value to fill a null:
 ```python
-example3.fillna(method='ffill')
+example3.ffill()
 ```
 ```
 a    1.0
@@ -235,7 +245,7 @@ dtype: float64
 ```
 You can also **back-fill** to propagate the next valid value backward to fill a null:
 ```python
-example3.fillna(method='bfill')
+example3.bfill()
 ```
 ```
 a    1.0
@@ -247,7 +257,7 @@ dtype: float64
 ```
 As you might guess, this works the same with `DataFrame`s, but you can also specify an `axis` along which to fill null values. taking the previously used `example2` again:
 ```python
-example2.fillna(method='ffill', axis=1)
+example2.ffill(axis=1)
 ```
 ```
 	0	1	2	3
@@ -310,7 +320,7 @@ letters	numbers
 1	B	2
 ```
 
-> **Takeaway:** Removing duplicate data is an essential part of almost every data-science project. Duplicate data can change the results of your analyses and give you inaccurate results!
+> **Takeaway:** Investigate duplicate records before removing them. Repeated transactions, measurements or shared names may be legitimate. Define the record's key and check the effect on totals; document any rows removed.
 
 
 ## 🚀 Challenge

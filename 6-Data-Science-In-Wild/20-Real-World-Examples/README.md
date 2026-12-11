@@ -93,24 +93,44 @@ Using this workflow, we can explore the seasonal impacts on the sentiment of the
 
 ## Data Science + Sustainability
 
+For this activity, draw on the lifecycle and visualization lessons to evaluate
+a public geospatial example. You will record a bounded query, interpret a
+visualization and explain its limits. A browser is sufficient; the assignment
+also offers an offline critique when the public service cannot be used.
+
 | ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
 | :---------------------------------------------------------------------------------------------------------------: |
 |              Data Science & Sustainability - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
 
 The [2030 Agenda For Sustainable Development](https://sdgs.un.org/2030agenda) - adopted by all United Nations members in 2015 - identifies 17 goals including ones that focus on **Protecting the Planet** from degradation and the impact of climate change. The [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) initiative supports these goals by exploring ways in which technology solutions can support and build more sustainable futures with a [focus on 4 goals](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - being carbon negative, water positive, zero waste, and bio-diverse by 2030.
 
-Tackling these challenges in a scalable and timely manner requires cloud-scale thinking - and large scale data. The [Planetary Computer](https://planetarycomputer.microsoft.com/) initiative provides 4 components to help data scientists and developers in this effort:
- 
- * [Data Catalog](https://planetarycomputer.microsoft.com/catalog) - with petabytes of Earth Systems data (free & Azure-hosted).
- * [Planetary API](https://planetarycomputer.microsoft.com/docs/reference/stac/) - to help users search for relevant data across space and time.
- * [Hub](https://planetarycomputer.microsoft.com/docs/overview/environment/) - managed environment for scientists to process massive geospatial datasets.
- * [Applications](https://planetarycomputer.microsoft.com/applications) - showcase use cases & tools for sustainability insights.
+Tackling these challenges requires careful choices about scale and evidence.
+Start with the public [Planetary Computer Catalog](https://planetarycomputer.microsoft.com/catalog)
+and [Explorer](https://planetarycomputer.microsoft.com/explore), not a paid compute
+environment. The [STAC API](https://planetarycomputer.microsoft.com/docs/reference/stac/)
+lets you search metadata by location and date. STAC means SpatioTemporal Asset
+Catalog: a standard way to describe where and when geospatial observations exist.
 
-**The Planetary Computer Project is currently in preview (as of Sep 2021)** - here's how you can get started contributing to sustainability solutions using data science.
+For a bounded example, inspect
+[Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2),
+choose a small area around Seattle and a July 2023 date range, and render one
+scene. Record the collection/item ID, area, dates, bands and rendering choices.
+Cloud cover, sensor resolution, season and the chosen color scale can all affect
+what you can infer. A single image does not establish a climate trend.
 
-* [Request access](https://planetarycomputer.microsoft.com/account/request) to start exploration and connect with peers.
-* [Explore documentation](https://planetarycomputer.microsoft.com/docs/overview/about) to understand supported datasets and APIs.
-* Explore applications like [Ecosystem Monitoring](https://analytics-lab.org/ecosystemmonitoring/) for inspiration on application ideas.
+The [assignment](assignment.md) includes a public one-item metadata query and a
+local illustration fallback. Neither requires an Azure subscription or a Hub
+account. Read each collection's license and provider attribution before copying
+assets; public access does not mean every dataset has the same reuse terms.
+Large raster downloads, processing and egress can still cost money.
+
+On 11 December 2026 the public catalog API returned the bounded example's
+metadata, and its `rendered_preview` PNG was retrieved and visually inspected.
+That confirms the one-scene public API/preview route, not every collection or
+the interactive Explorer UI. Catalog/Explorer pages returned their JavaScript
+application shell; that alone does **not** validate browser interaction. The historical Hub
+instructions are no longer prerequisites in this lesson; no Hub retirement
+date is asserted.
   
 Think about how you can use data visualization to expose or amplify relevant insights into areas like climate change and deforestation. Or think about how insights can be used to create new user experiences that motivate behavioral changes for more sustainable living. 
 

@@ -6,6 +6,13 @@
 
 ## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/26)
 
+## Learning objectives and prerequisites
+
+Build on lessons 1–8: distinguish capture, processing and maintenance decisions;
+ask measurable stakeholder questions; and assess whether a dataset supports
+them. The assignment uses the bundled taxi CSV and basic pandas from lesson 7
+(or a spreadsheet viewer). You do not need a cloud account.
+
 At this point you've probably come to the realization that data science is a process. This process can be broken down into 5 stages:
 
 - Capturing
@@ -21,6 +28,10 @@ This lesson focuses on 3 parts of the life cycle: capturing, processing and main
 > Photo by [Berkeley School of Information](https://ischoolonline.berkeley.edu/data-science/what-is-data-science/)
 
 ## Capturing
+
+Before starting the assignment, use the course Python environment and open
+`notebook.ipynb` with this lesson directory as the working directory. No Azure
+account is needed: the taxi sample is already included in the repository.
 
 The first stage of the lifecycle is very important as the next stages are dependent on it. It’s practically two stages combined into one: acquiring the data and defining the purpose and problems that need to be addressed. 
 Defining the goals of the project will require deeper context into the problem or question. First, we need to identify and acquire those who need their problem solved. These may be stakeholders in a business or sponsors of the project, who can help identify who or what will benefit from this project as well as what, and why they need it. A well-defined goal should be measurable and quantifiable to define an acceptable result. 
@@ -91,7 +102,7 @@ Explore the [Team Data Science Process lifecycle](https://docs.microsoft.com/en-
 |Team Data Science Process (TDSP)|Cross-industry standard process for data mining (CRISP-DM)|
 |--|--|
 |![Team Data Science Lifecycle](./images/tdsp-lifecycle2.png) | ![Data Science Process Alliance Image](./images/CRISP-DM.png) |
-| Image by [Microsoft](https://docs.microsoft.comazure/architecture/data-science-process/lifecycle) | Image by [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
+| Image by [Microsoft](https://learn.microsoft.com/azure/architecture/data-science-process/lifecycle) | Image by [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/27)
 

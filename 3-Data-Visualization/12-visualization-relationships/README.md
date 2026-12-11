@@ -6,7 +6,7 @@
 
 Continuing with the nature focus of our research, let's discover interesting visualizations to show the relationships between various types of honey, according to a dataset derived from the [United States Department of Agriculture](https://www.nass.usda.gov/About_NASS/index.php). 
 
-This dataset of about 600 items displays honey production in many U.S. states. So, for example, you can look at the number of colonies, yield per colony, total production, stocks, price per pound, and value of the honey produced in a given state from 1998-2012, with one row per year for each state. 
+This historical dataset has 626 observations across 44 U.S. states from 1998–2012, with one row per reporting state/year. Coverage varies by year. Prices are nominal USD per pound (not inflation-adjusted); production and yield are pounds. These observations can show associations, but cannot establish what caused changes in bee health or describe today's conditions.
 
 It will be interesting to visualize the relationship between a given state's production per year and, for example, the price of honey in that state. Alternately, you could visualize the relationship between states' honey yield per colony. This year span covers the devastating 'CCD' or 'Colony Collapse Disorder' first seen in 2006 (http://npic.orst.edu/envir/ccd.html), so it is a poignant dataset to study. 🐝
 
@@ -75,7 +75,7 @@ With this color scheme change, you can see that there's obviously a strong progr
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
 
-Another way to visualize this progression is to use size, rather than color. For colorblind users, this might be a better option. Edit your visualization to show an increase of price by an increase in dot circumference:
+Another way to encode year is dot size rather than color. Larger dots represent later years, not higher prices; horizontal position still shows price. A size legend helps readers distinguish the two encodings:
 
 ```python
 sns.relplot(x="priceperlb", y="state", size="year", data=honey, height=15, aspect=.5);
@@ -93,18 +93,24 @@ To discover a correlation between some of the variables in this dataset, let's e
 Question: Is there a clear rise in price of honey per pound year over year? You can most easily discover that by creating a single line chart:
 
 ```python
-sns.relplot(x="year", y="priceperlb", kind="line", data=honey);
+annual = honey.groupby('year', as_index=False).agg(
+    mean_price=('priceperlb', 'mean'), totalprod=('totalprod', 'sum'),
+    numcol=('numcol', 'sum'), states=('state', 'nunique'))
+annual['yieldpercol'] = annual['totalprod'] / annual['numcol']
+sns.relplot(x='year', y='mean_price', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Mean state price (USD/lb)')
 ```
 Answer: Yes, with some exceptions around the year 2003:
 
 ![line chart 1](images/line1.png)
 
-✅ Because Seaborn is aggregating data around one line, it displays "the multiple measurements at each x value by plotting the mean and the 95% confidence interval around the mean". [Source](https://seaborn.pydata.org/tutorial/relational.html). This time-consuming behavior can be disabled by adding `ci=None`.
+✅ We aggregate explicitly before plotting: `mean_price` is the unweighted mean of reporting-state prices, not a production-weighted national price. `totalprod` and `numcol` are totals over reporting states. `yieldpercol` is total production divided by total colonies (a colony-weighted yield). `estimator=None, errorbar=None` prevents a second aggregation or bootstrap confidence band. An interval around a mean of states would not express uncertainty about a national total. See [Seaborn's relational tutorial](https://seaborn.pydata.org/tutorial/relational.html).
 
 Question: Well, in 2003 can we also see a spike in the honey supply? What if you look at total production year over year?
 
 ```python
-sns.relplot(x="year", y="totalprod", kind="line", data=honey);
+sns.relplot(x='year', y='totalprod', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Reporting-state production (lb)')
 ```
 
 ![line chart 2](images/line2.png)
@@ -127,10 +133,10 @@ sns.relplot(
     x="yieldpercol", y="numcol",
     col="year", 
     col_wrap=3,
-    kind="line"
-    )
+    kind="scatter"
+    ).set_axis_labels('Yield per colony (lb)', 'Number of colonies')
 ```
-In this visualization, you can compare the yield per colony and number of colonies year over year, side by side with a wrap set at 3 for the columns:
+Each point is a state/year observation. Do not join different states with a line: they have no natural sequence along this axis. Compare yield and colony count in each year, with three facets per row:
 
 ![facet grid](images/facet.png)
 
@@ -142,22 +148,19 @@ Try a multiline plot by superimposing two lineplots on top of each other, using 
 
 ```python
 fig, ax = plt.subplots(figsize=(12,6))
-lineplot = sns.lineplot(x=honey['year'], y=honey['numcol'], data=honey, 
-                        label = 'Number of bee colonies', legend=False)
-sns.despine()
-plt.ylabel('# colonies')
-plt.title('Honey Production Year over Year');
+sns.lineplot(data=annual, x='year', y='numcol', ax=ax, estimator=None, errorbar=None,
+             label='Reporting-state colonies', legend=False)
+ax.set(xlabel='Year', ylabel='Total colonies', title='Honey production, 1998–2012')
 
 ax2 = ax.twinx()
-lineplot2 = sns.lineplot(x=honey['year'], y=honey['yieldpercol'], ax=ax2, color="r", 
-                         label ='Yield per colony', legend=False) 
-sns.despine(right=False)
-plt.ylabel('colony yield')
+sns.lineplot(data=annual, x='year', y='yieldpercol', ax=ax2, color='r',
+             estimator=None, errorbar=None, label='Colony-weighted yield', legend=False)
+ax2.set_ylabel('Yield per colony (lb)')
 ax.figure.legend();
 ```
 ![superimposed plots](images/dual-line.png)
 
-While nothing jumps out to the eye around the year 2003, it does allow us to end this lesson on a little happier note: while there are overall a declining number of colonies, the number of colonies is stabilizing even if their yield per colony is decreasing.
+Dual axes have independently chosen scales: crossings do not imply equal values or causation. Try separate vertically aligned charts as a less ambiguous alternative. Historical images above illustrate earlier versions; the executable examples now show explicit reporting-state totals, weighted yield, and scatter facets. Interpret only the 1998–2012 period and check `annual['states']` for coverage changes.
 
 Go, bees, go!
 

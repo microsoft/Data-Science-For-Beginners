@@ -61,9 +61,7 @@ Azure Cloud Advocates at Microsoft are pleased to offer a 10-week, 20-lesson cur
 #### Join Our Community 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-We have a Discord learn with AI series ongoing, learn more and join us at [Learn with AI Series](https://aka.ms/learnwithai/discord) from 18 - 30 September, 2025. You will get tips and tricks of using GitHub Copilot for Data Science.
-
-![Learn with AI series](/images/1.jpg)
+Find current community sessions and learning discussions through [Learn with AI](https://aka.ms/learnwithai/discord). Check each event's date and prerequisites before joining.
 
 # Are you a student?
 
@@ -81,6 +79,7 @@ Get started with the following resources:
 - **[Troubleshooting](TROUBLESHOOTING.md)** - Solutions to common issues
 - **[Contributing Guide](CONTRIBUTING.md)** - How to contribute to this project
 - **[For Teachers](for-teachers.md)** - Teaching guidance and classroom resources
+- **[Validation Guide](VALIDATION.md)** - Reproduce English sample checks and understand manual/cloud validation boundaries
 
 ## 👨‍🎓 For Students
 > **Complete Beginners**: New to data science? Start with our [beginner-friendly examples](examples/README.md)! These simple, well-commented examples will help you understand the basics before diving into the full curriculum.
@@ -182,21 +181,11 @@ For more info, check out the [GitHub documentation](https://docs.github.com/en/c
 ## VSCode Remote - Containers
 Follow these steps to open this repo in a container using your local machine and VSCode using  the VS Code Remote - Containers extension:
 
-1. If this is your first time using a development container, please ensure your system meets the pre-reqs (i.e. have Docker installed) in [the getting started documentation](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started).
-
-To use this repository, you can either open the repository in an isolated Docker volume:
-
-**Note**: Under the hood, this will use the Remote-Containers: **Clone Repository in Container Volume...** command to clone the source code in a Docker volume instead of the local filesystem. [Volumes](https://docs.docker.com/storage/volumes/) are the preferred mechanism for persisting container data.
-
-Or open a locally cloned or downloaded version of the repository:
-
-- Clone this repository to your local filesystem.
-- Press F1 and select the **Remote-Containers: Open Folder in Container...** command.
-- Select the cloned copy of this folder, wait for the container to start, and try things out.
+Use VS Code's Python and Jupyter extensions with the environment in the [Installation Guide](INSTALLATION.md). This repository does not include a `.devcontainer` configuration. If you create a custom container, install the same course dependency profile and verify it before using it with learners; opening the repository in a container does not by itself install the course.
 
 ## Offline access
 
-You can run this documentation offline by using [Docsify](https://docsify.js.org/#/). Fork this repo, [install Docsify](https://docsify.js.org/#/quickstart) on your local machine,  then in the root folder of this repo, type `docsify serve`. The website will be served on port 3000 on your localhost: `localhost:3000`.
+You can serve this documentation locally with [Docsify](https://docsify.js.org/#/). Clone the repository, [install Docsify](https://docsify.js.org/#/quickstart), then run `docsify serve` from its root and open `http://localhost:3000`. CDN assets, videos, external datasets and cloud exercises still need internet access. Installed Python libraries and bundled datasets can be used offline; test your chosen activities before an offline class.
 
 > Note, notebooks will not be rendered via Docsify, so when you need to run a notebook, do that separately in VS Code running a Python kernel.
 

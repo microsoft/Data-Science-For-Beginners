@@ -14,10 +14,16 @@ In this assignment, we will work with a small dataset of diabetes patients taken
 * Open the [assignment notebook](assignment.ipynb) in a jupyter notebook environment
 * Complete all tasks listed in the notebook, namely:
    * [ ] Compute mean values and variance for all values
-   * [ ] Plot boxplots for BMI, BP and Y depending on gender
+   * [ ] Plot boxplots for BMI, BP and Y by the recorded SEX category; do not infer gender identity from this code
    * [ ] What is the the distribution of Age, Sex, BMI and Y variables?
    * [ ] Test the correlation between different variables and disease progression (Y)
-   * [ ] Test the hypothesis that the degree of diabetes progression is different between men and women
+   * [ ] Use a two-sided Welch test to compare mean Y across the two recorded SEX categories; report the statistic, p-value and limitations
+
+Run from this lesson directory using the root Python environment. The bundled dataset has **442 rows and 11 columns**. Y is a quantitative disease-progression measure after one year. SEX is categorical despite its numeric coding, so its arithmetic mean is not a meaningful physical quantity. S5 is log serum triglycerides and S6 is blood sugar.
+
+## Reference outcome
+
+The [solution notebook](solution/assignment.ipynb) runs from its `solution` directory. BMI and S5 have the largest positive correlations with Y among the features. The Welch test returns approximately `p = 0.3674`: at a preselected 0.05 threshold this is insufficient evidence of different mean Y, not proof of equal means or evidence about causation. Histograms alone do not prove a distribution family. This historical observational exercise is not clinical advice.
    
 ## Rubric
 

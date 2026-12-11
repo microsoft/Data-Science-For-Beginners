@@ -1,0 +1,29 @@
+{
+  "notebooks": [
+    {"path":"1-Introduction/01-defining-data-science/notebook.ipynb","role":"reference","execute":true,"network":"Wikipedia; WIKIPEDIA_HTML may supply a saved page","timeout":120},
+    {"path":"1-Introduction/01-defining-data-science/solution/notebook.ipynb","role":"reference","execute":true,"network":"Wikipedia; WIKIPEDIA_HTML may supply a saved page","timeout":120},
+    {"path":"1-Introduction/04-stats-and-probability/notebook.ipynb","role":"reference","execute":true,"requires_plot":true},
+    {"path":"1-Introduction/04-stats-and-probability/assignment.ipynb","role":"exercise","execute":true,"reason":"Setup runs; blank student analysis cells are intentionally preserved."},
+    {"path":"1-Introduction/04-stats-and-probability/solution/assignment.ipynb","role":"reference","execute":true,"requires_plot":true},
+    {"path":"2-Working-With-Data/07-python/notebook.ipynb","role":"reference","execute":true},
+    {"path":"2-Working-With-Data/07-python/notebook-covidspread.ipynb","role":"reference","execute":true,"requires_plot":true},
+    {"path":"2-Working-With-Data/07-python/notebook-papers.ipynb","role":"reference","execute":true},
+    {"path":"2-Working-With-Data/07-python/R/notebook.ipynb","role":"R reference","execute":false,"reason":"Requires R/IRkernel and its declared R packages; Python execution is not evidence for this track."},
+    {"path":"2-Working-With-Data/08-data-preparation/notebook.ipynb","role":"reference","execute":true,"expected_errors":{"26":"TypeError"}},
+    {"path":"2-Working-With-Data/08-data-preparation/assignment.ipynb","role":"exercise","execute":true,"reason":"Runs supplied analysis; preserve open-ended investigation and the deliberately flawed form."},
+    {"path":"3-Data-Visualization/09-visualization-quantities/notebook.ipynb","role":"starter","execute":false,"reason":"Heading-only starter; students add the taught cells. Validate the matching solution."},
+    {"path":"3-Data-Visualization/09-visualization-quantities/solution/notebook.ipynb","role":"reference","execute":true,"requires_plot":true},
+    {"path":"3-Data-Visualization/10-visualization-distributions/notebook.ipynb","role":"starter","execute":false,"reason":"Heading-only starter; students add the taught cells. Validate the matching solution."},
+    {"path":"3-Data-Visualization/10-visualization-distributions/solution/notebook.ipynb","role":"reference","execute":true,"requires_plot":true},
+    {"path":"3-Data-Visualization/11-visualization-proportions/notebook.ipynb","role":"starter","execute":false,"reason":"Heading-only starter; students add the taught cells. Validate the matching solution."},
+    {"path":"3-Data-Visualization/11-visualization-proportions/solution/notebook.ipynb","role":"reference","execute":true,"requires_plot":true},
+    {"path":"3-Data-Visualization/12-visualization-relationships/notebook.ipynb","role":"starter","execute":false,"reason":"Heading-only starter; students add the taught cells. Validate the matching solution."},
+    {"path":"3-Data-Visualization/12-visualization-relationships/solution/notebook.ipynb","role":"reference","execute":true,"requires_plot":true},
+    {"path":"3-Data-Visualization/13-meaningful-visualizations/correlation-analysis.ipynb","role":"reference","execute":true,"requires_plot":true},
+    {"path":"4-Data-Science-Lifecycle/14-Introduction/notebook.ipynb","role":"reference","execute":true},
+    {"path":"4-Data-Science-Lifecycle/15-analyzing/notebook.ipynb","role":"reference","execute":true},
+    {"path":"4-Data-Science-Lifecycle/15-analyzing/assignment.ipynb","role":"exercise","execute":true,"reason":"Setup runs; the learner's EDA cell remains intentionally blank."},
+    {"path":"5-Data-Science-In-Cloud/19-Azure/notebook.ipynb","role":"cloud reference","execute":false,"reason":"Use the isolated Azure ML SDK profile for offline tests; live training/inference require an approved subscription, quota, budget and cleanup."},
+    {"path":"5-Data-Science-In-Cloud/19-Azure/solution/notebook.ipynb","role":"cloud reference","execute":false,"reason":"Cloud switches are intentionally off. Run offline contracts first, then separately authorize and record live Azure ML validation."}
+  ]
+}

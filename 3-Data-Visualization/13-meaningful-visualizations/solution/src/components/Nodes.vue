@@ -7,6 +7,7 @@
 <script>
 import D3Network from "./D3Network";
 import letters from "../assets/letters.json";
+import { createLinks } from "../graph.mjs";
 
 export default {
   name: "NetworkNodes",
@@ -26,22 +27,7 @@ export default {
   },
   methods: {
     createLinks(characters) {
-      //loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-      
+      this.links = createLinks(characters, letters);
     },
     getCount(name) {
       var count = 0;
@@ -95,7 +81,7 @@ export default {
         id: j,
         name: characters[j],
         _size: this.getCount(characters[j]) + 20,
-        _color: "#" + Math.floor(Math.random() * 16777215).toString(16),
+        _color: "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0"),
       });
     }
   },

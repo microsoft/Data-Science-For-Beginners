@@ -6,7 +6,14 @@
 
 ## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/28)
 
-Analyzing in the data lifecycle confirms that the data can answer the questions that are proposed or solving a particular problem. This step can also focus on confirming a model is correctly addressing these questions and problems. This lesson is focused on Exploratory Data Analysis or EDA, which are techniques for defining features and relationships within the data and can be used to prepare the data for modeling. 
+## Learning objectives and prerequisites
+
+Use the course Python environment and start the notebook in this lesson
+directory. Building on lesson 7 and lesson 14, you will summarize, sample and
+query data; identify inconsistencies; and explain why patterns do not by
+themselves establish causation or representativeness.
+
+Analyzing in the data lifecycle investigates whether the available data can support an answer to a question. It may reveal that more or different evidence is needed. This step can also evaluate whether a model addresses the intended problem. This lesson focuses on Exploratory Data Analysis (EDA): techniques for discovering features, relationships and limitations before modeling.
 
  We'll be using an example dataset from [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) to show how this can be applied with Python and the Pandas library. This dataset contains a count of some common words found in emails, the sources of these emails are anonymous. Use the [notebook](notebook.ipynb) in this directory to follow along.
 
@@ -25,7 +32,7 @@ How do we evaluate if we have enough data to solve this problem? Data profiling 
 In a few of the previous lessons, we have used Pandas to provide some descriptive statistics with the [`describe()` function]( https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html). It provides the count, max and min values, mean, standard deviation and quantiles on the numerical data. Using descriptive statistics like the `describe()` function can help you assess how much you have and if you need more.
 
 ## Sampling and Querying
-Exploring everything in a large dataset can be very time consuming and a task that’s usually left up to a computer to do. However, sampling is a helpful tool in understanding the data and allows us to have a better understanding of what’s in the dataset and what it represents. With a sample, you can apply probability and statistics to come to some general conclusions about your data. While there’s no defined rule on how much data you should sample it’s important to note that the more data you sample, the more precise of a generalization you can make of about data. 
+Exploring everything in a large dataset can be time consuming. A sample is a smaller selection that helps us inspect the data. A larger, well-designed sample can reduce random uncertainty, but size alone cannot repair selection bias. Generalizing to a population requires understanding how observations were selected. The notebook uses `random_state=42` so that its ten-row inspection is repeatable; this does not make the underlying email source representative.
 Pandas has the [`sample()` function in its library](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) where you can pass an argument of how many random samples you’d like to receive and use. 
 
 General querying of the data can help you answer some general questions and theories you may have. In contrast to sampling, queries allow you to have control and focus on specific parts of the data you have questions about. 

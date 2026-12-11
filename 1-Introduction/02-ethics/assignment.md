@@ -8,7 +8,7 @@ In this assignment, you'll write your own case study reflecting a data ethics ch
 
 1. `Pick a Data Ethics Challenge`. Look at [the lesson examples](README.md#2-ethics-challenges) or explore online examples like [the Deon Checklist](https://deon.drivendata.org/examples/) to get inspiration.
 
-2. `Describe a Real World Example`. Think about a situation you have heard of (headlines, research study etc.) or experienced (local community), where this specific challenge occurred. Think about the data ethics questions related to the challenge - and discuss the potential harms or unintended consequences that arise because of this issue. Bonus points: think about potential solutions or processes that may be applied here to help eliminate or mitigate the adverse impact of this challenge.
+2. `Describe a Real World Example`. Identify affected people, the data collected, who made decisions, and at least two potential harms. Separate documented facts from your interpretation. Propose a mitigation for each harm, who would implement it, and how you would check whether it helps. Discuss one remaining risk.
 
 3. `Provide a Related Resources list`. Share one or more resources (links to an article, a personal blog post or image, online research paper etc.) to prove this was a real-world occurrence. Bonus points: share resources that also showcase the potential harms & consequences from the incident, or highlight positive steps taken to prevent its recurrence.
 
@@ -16,6 +16,12 @@ In this assignment, you'll write your own case study reflecting a data ethics ch
 
 ## Rubric
 
+Include a date and at least one primary source (for example a regulator's decision or an organization's published report). Do not include private personal data from your own experience.
+
 Exemplary | Adequate | Needs Improvement
 --- | --- | -- |
-One or more data ethics challenges are identified. <br/> <br/> The case study clearly describes a real-world incident reflecting that challenge, and highlights undesirable consequences or harms it caused. <br/><br/> There is at least one linked resource to prove this occurred. | One data ethics challenge is identified. <br/><br/> At least one relevant harm or consequence is discussed briefly. <br/><br/> However discussion is limited or lacks proof of real-world occurence. | A data challenge is identified. <br/><br/> However the description or resources do not adequately reflect the challenge or prove it's real-world occurence. |
+Identifies stakeholders, two harms, dated evidence, two actionable mitigations and a residual risk; distinguishes facts from interpretation | Identifies a supported incident, stakeholders, at least one harm and a feasible mitigation | Lacks supporting evidence, affected people, or a feasible mitigation |
+
+## Example reference approach
+
+For the lesson's 2019 FTC Facebook settlement, cite the FTC decision rather than attributing it to a later breach. Explain the risks of undisclosed data sharing and ineffective consent; propose collection limits and an independently audited consent process. An audit can check compliance, but does not by itself establish that users understand every consequence.

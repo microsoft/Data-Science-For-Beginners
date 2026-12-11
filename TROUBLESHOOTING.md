@@ -48,20 +48,17 @@ python3 -m pip install jupyter
 **Solution:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
 
-# Then activate
-venv\Scripts\activate
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
 ```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
-
-# Then activate
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
@@ -69,7 +66,7 @@ source venv/bin/activate
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
 ### Jupyter Kernel Issues
@@ -86,7 +83,7 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
 **Problem:** Wrong Python version in Jupyter
@@ -95,7 +92,7 @@ jupyter notebook
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -120,7 +117,7 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
@@ -146,13 +143,7 @@ pip install package-name
 
 **Solution:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
-
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+Check the system clock, proxy settings, and certificate chain. On a managed network, ask your administrator for the approved package configuration and CA certificate. Keep certificate verification enabled; do not use `--trusted-host` to bypass a failing trust check. Do not copy private feed addresses or credentials into course files.
 
 ### Package Version Conflicts
 
@@ -165,31 +156,25 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ## Jupyter Notebook Issues
 
 ### Jupyter Won't Start
 
-**Problem:** `jupyter notebook` command not found
+**Problem:** `jupyter lab` command not found
 
 **Solution:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
 ### Notebook Won't Load or Save
@@ -211,10 +196,7 @@ chmod 644 notebook.ipynb  # If needed
 # Copy content to new notebook if corrupted
 ```
 
-3. Clear Jupyter cache
-```bash
-jupyter notebook --clear-cache
-```
+3. Close and reopen JupyterLab after saving a copy of your work. If the file itself is invalid JSON, clearing a browser cache will not repair it; compare it with the original repository version without overwriting your unsaved work.
 
 ### Cell Won't Execute
 
@@ -244,34 +226,28 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternative for interactive plots:**
+**Optional interactive plots:** install the compatible `ipympl` backend in your environment before using the following notebook-only magic. The standard course checks use static plots and do not require it.
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
 ## Quiz Application Issues
 
-### npm install Fails
+### npm ci Fails
 
-**Problem:** Errors during `npm install`
+**Problem:** Errors during `npm ci`
 
 **Solution:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
+
+Keep the checked-in lockfile. Do not delete it or use `--legacy-peer-deps` to hide a dependency conflict. If the error is authentication or network-related, use your organization's approved package setup. Include the exact error and runtime versions in a support request, but remove tokens and private host details.
 
 ### Quiz App Won't Start
 
@@ -281,12 +257,11 @@ npm install --legacy-peer-deps
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
 npm run serve -- --port 8081

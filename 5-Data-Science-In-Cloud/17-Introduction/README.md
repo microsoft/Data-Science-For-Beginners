@@ -48,11 +48,25 @@ Developers and IT professionals chose to work with the Cloud for many reasons, i
 * Using data analytics services: cloud services like Azure Synapse Analytics, Azure Stream Analytics and Azure Databricks to help you turn your data into actionable insights. 
 * Using Machine Learning and data intelligence services: Instead of starting from scratch, you can use machine learning algorithms offered by the cloud provider, with services such as AzureML. You can also use cognitive services such as speech-to-text, text to speech, computer vision and more.
 
+## Learning objectives and prerequisites
+
+Build on the data lifecycle to explain when remote compute/storage is useful,
+compare cloud service responsibilities and costs, and identify when local
+analysis is sufficient. This is a reading/research lesson: no account, deployment
+or paid resources are required. The next two lessons stay on Azure Machine
+Learning for classical tabular ML.
+
 ## Examples of Data Science in the Cloud 
 
 Let’s make this more tangible by looking at a couple of scenarios. 
  
 ### Real-time social media sentiment analysis
+This is a historical architecture illustration, not a runnable exercise. As of
+this course review (11 December 2026), live X/Twitter data requires separately
+verified API access, terms, privacy/consent decisions and pricing. Azure streaming
+resources can also incur costs. Do not provision them for this lesson's research
+assignment; use an appropriately licensed static sample to discuss the design.
+
 We’ll start with a scenario commonly studied by people who start with machine learning: social media sentiment analysis in real time. 
 
 Let's say you run a news media website and you want to leverage live data to understand what content your readers could be interested in. To know more about that, you can build a program that performs real-time sentiment analysis of data from Twitter publications, on topics that are relevant to your readers. 

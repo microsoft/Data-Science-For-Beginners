@@ -13,7 +13,12 @@ What you'll learn:
 Prerequisites: pandas library (install with: pip install pandas)
 """
 
+from pathlib import Path
+import sys
+
 import pandas as pd
+
+sys.stdout.reconfigure(encoding="utf-8")
 
 print("=" * 70)
 print("Simple Data Analysis Tutorial")
@@ -22,7 +27,10 @@ print()
 
 # Load a dataset - we'll use the honey production data
 print("📂 Loading honey production data...")
-data = pd.read_csv('../data/honey.csv')
+data = pd.read_csv(Path(__file__).resolve().parent.parent / 'data' / 'honey.csv')
+required_columns = {'state', 'year', 'totalprod'}
+if not required_columns.issubset(data.columns):
+    raise ValueError(f"Honey data is missing columns: {sorted(required_columns - set(data.columns))}")
 print("✅ Data loaded!\n")
 
 # Quick look at the data

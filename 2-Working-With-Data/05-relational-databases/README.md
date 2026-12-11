@@ -123,6 +123,10 @@ WHERE country = 'New Zealand';
 -- Auckland
 ```
 
+## Learning objectives and prerequisites
+
+Using the tables introduced above, you will select columns, filter rows and join records by keys. The reading needs no account or database server. For the assignment, use the bundled SQLite file and a local SQLite client; the reference queries explain expected counts and unmatched rows.
+
 ## Joining data
 
 Until now we've retrieved data from a single table. Now we want to bring the data together from both **cities** and **rainfall**. This is done by *joining* them together. You will effectively create a seam between the two tables, and match up the values from a column from each table.
@@ -134,7 +138,7 @@ Let's retrieve the rainfall for 2019 for all our cities.
 We're going to do this in steps. The first step is to join the data together by indicating the columns for the seam - **city_id** as highlighted before.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
     INNER JOIN rainfall ON cities.city_id = rainfall.city_id
@@ -143,7 +147,7 @@ FROM cities
 We have highlighted the two columns we want, and the fact we want to join the tables together by the **city_id**. Now we can add the `WHERE` statement to filter out only year 2019.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
     INNER JOIN rainfall ON cities.city_id = rainfall.city_id

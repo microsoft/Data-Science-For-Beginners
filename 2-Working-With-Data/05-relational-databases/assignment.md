@@ -58,3 +58,22 @@ Create queries to return the following information:
 
 | Exemplary | Adequate | Needs Improvement |
 | --------- | -------- | ----------------- |
+| Four executable read-only queries return the requested columns and correct rows; explains unmatched airports | At least three queries work, but joins or interpretation need clarification | Fewer than three correct queries or a join without a matching key |
+
+## Reference queries and checks
+
+The repository already includes `airports.db`; no download is needed after cloning. A SQLite-capable editor or Python's standard-library `sqlite3` can query it locally. Do not edit the database to make counts match.
+
+```sql
+SELECT city FROM cities ORDER BY city;
+SELECT city FROM cities WHERE country = 'Ireland' ORDER BY city;
+SELECT airports.name, cities.city, cities.country
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+ORDER BY airports.name;
+SELECT airports.name, airports.code
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+WHERE cities.city = 'London' AND cities.country = 'United Kingdom'
+ORDER BY airports.name;
+```
+
+For the bundled version, expect **170**, **16**, **180** and **6** rows respectively. There are 181 airports, but one has no matching city; an inner join excludes it. Find it with a `LEFT JOIN` and `WHERE cities.id IS NULL`. A join can also increase row counts when keys are not unique, so always inspect keys rather than assuming equal table sizes.

@@ -8,5 +8,4 @@ Data Science is all about storytelling. Pick any dataset and write a short paper
 
 Exemplary | Adequate | Needs Improvement
 --- | --- | -- |
-
-A one-page essay is presented in .doc format with the dataset explained, documented, credited, and a coherent story is presented about it with detailed examples from the data.| A shorter essay is presented in less detailed format | The essay is found lacking in one of the above details.
+A one-page story in accessible Markdown, HTML, PDF or Word names its audience, cites the dataset, uses two concrete observations and a labeled visual with text alternative, and explains uncertainty and limitations. | A readable story cites the dataset and uses at least one supported observation, but the audience or limitations need clarification. | The story lacks attribution, accessible explanation or evidence for its claims.

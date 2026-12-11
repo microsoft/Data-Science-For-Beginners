@@ -67,7 +67,7 @@ Before contributing, ensure you have:
 
 1. A GitHub account
 2. Git installed on your system
-3. Python 3.7+ and Jupyter installed
+3. Python 3.12 or 3.13 and the root `requirements.txt` environment for local Python lessons
 4. Node.js and npm (for quiz app contributions)
 5. Familiarity with the curriculum structure
 
@@ -177,7 +177,7 @@ When modifying the quiz application:
 1. **Test locally**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
 

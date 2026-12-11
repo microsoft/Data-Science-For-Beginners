@@ -4,10 +4,10 @@ In this assignment, we will ask you to elaborate on the code we have started dev
 
 ## COVID-19 Spread Modelling
 
- - [ ] Plot *R<sub>t</sub>* graphs for 5-6 different countries on one plot for comparison, or using several plots side-by-side
+ - [ ] Plot the notebook's four-day reported-case growth ratio for 5-6 countries over matching dates; label it as a proxy, not a validated Rₜ estimate
  - [ ] See how the number of deaths and recoveries correlate with number of infected cases.
- - [ ] Find out how long a typical disease lasts by visually correlating infection rate and deaths rate and looking for some anomalies. You may need to look at different countries to find that out.
- - [ ] Calculate the fatality rate and how it changes over time. *You may want to take into account the length of the disease in days to shift one time series before doing calculations*
+ - [ ] Compare shifted case/death curves and discuss reporting delays and anomalies. Explain why aggregate curves cannot determine an individual's illness duration.
+ - [ ] Compute a descriptive reported-death/reported-case ratio with explicit zero/missing handling. Explain why it is not an infection fatality rate and how incomplete case detection and follow-up affect it.
 
 ## COVID-19 Papers Analysis
 
@@ -20,4 +20,12 @@ In this assignment, we will ask you to elaborate on the code we have started dev
 
 Exemplary | Adequate | Needs Improvement
 --- | --- | -- |
-All tasks are complete, graphically illustrated and explained, including at least one of two stretch goals | More than 5 tasks are complete, no stretch goals are attempted, or the results are not clear | Less than 5 (but more than 3) tasks are complete, visualizations do not help to demonstrate the point
+Completes the four time-series tasks and medication co-occurrence/heatmap, reports input provenance and limitations, and checks meaningful invariants | Completes at least four core tasks with readable plots and some limitations | Fewer than four core tasks or medical/causal conclusions unsupported by these data |
+
+Stretch goals are optional and are not needed for full credit. Work with the default synthetic abstracts or an explicitly identified real CORD-19 release; never present synthetic results as biomedical findings.
+
+## Reference checks
+
+For medication/medication co-occurrence, form a binary presence matrix `present = df[medications].gt(0).to_numpy(dtype=int)` and calculate `present.T @ present`. The result is 11 × 11, symmetric, nonnegative, and its diagonal equals the number of abstracts mentioning each medication. Repeated mentions in one abstract count only once.
+
+For COVID, each country/date aggregate must equal the sum of its province rows. Keep missing growth-ratio windows missing when denominators are zero or reporting corrections are negative. State the actual snapshot dates and distinguish historical reported counts from present conditions. A good explanation of uncertainty is more important than a visually smooth curve.

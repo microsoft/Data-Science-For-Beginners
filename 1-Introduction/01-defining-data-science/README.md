@@ -73,7 +73,7 @@ As we have already mentioned, data is everywhere.  We just need to capture it in
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
 | List of people with their phone numbers                                      | Wikipedia pages with links                                                                     | Text of Encyclopedia Britannica        |
 | Temperature in all rooms of a building at every minute for the last 20 years | Collection of scientific papers in JSON format with authors, data of publication, and abstract | File share with corporate documents     |
-| Data for age and gender of all people entering the building                  | Internet pages                                                                                 | Raw video feed from surveillance camera |
+| Counts of visitors entering a building by hour                              | Internet pages                                                                                 | Images used with permission             |
 
 ## Where to get Data
 
@@ -107,7 +107,7 @@ The first step is to collect the data.  While in many cases it can be a straight
 Storing data can be challenging, especially if we are talking about big data.  When deciding how to store data, it makes sense to anticipate the way you would like to query the data in the future.  There are several ways data can be stored:
 <ul>
 <li>A relational database stores a collection of tables, and uses a special language called SQL to query them. Typically, tables are organized into different groups called schemas. In many cases we need to convert the data from original form to fit the schema.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">A NoSQL</a> database, such as <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, does not enforce schemas on data, and allows storing more complex data, for example, hierarchical JSON documents or graphs. However, NoSQL databases do not have the rich querying capabilities of SQL, and cannot enforce referential integrity, i.e. rules on how the data is structured in tables and governing the relationships between tables.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> systems can store documents, key-value pairs, graphs or other models. For example, Azure Cosmos DB for NoSQL stores JSON documents and supports SQL-like queries. Schema validation, joins and relationship constraints vary by product; a flexible schema does not remove the need to validate data.</li>
 <li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> storage is used for large collections of data in raw, unstructured form. Data lakes are often used with big data, where all data cannot fit on one machine, and has to be stored and processed by a cluster of servers. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> is the data format that is often used in conjunction with big data.</li> 
 </ul>
 </dd>
@@ -117,7 +117,7 @@ This is the most exciting part of the data journey, which involves converting th
 </dd>
 <dt>4) Visualization / Human Insights</dt>
 <dd>
-Oftentimes, in order to understand the data, we need to visualize it.  Having many different visualization techniques in our toolbox, we can find the right view to make an insight.  Often, a data scientist needs to "play with data", visualizing it many times and looking for some relationships.  Also, we may use statistical techniques to test a hypotheses or prove a correlation between different pieces of data.   
+Oftentimes, in order to understand the data, we need to visualize it. Different visualizations can reveal patterns, gaps or surprising values. Statistical techniques help assess hypotheses and quantify associations, but an observed correlation does not establish cause.
 </dd>
 <dt>5) Training a predictive model</dt>
 <dd>
@@ -141,7 +141,19 @@ When we start analyzing results of multiple-choice tests, we can try to determin
 
 If we want to get even more complicated, we can plot the time taken for each module against the age category of students.  We might find out that for some age categories it takes an inappropriately long time to complete the module, or that students drop out before completing it.  This can help us provide age recommendations for the module, and minimize people's dissatisfaction from wrong expectations.
 
+## Learning objectives and prerequisites
+
+You will describe the data-science process, distinguish an observation from a justified conclusion, and trace a text example from acquisition to visualization. No prior statistics is required; basic Python helps with the optional notebook. Use the root [installation guide](../../INSTALLATION.md).
+
+Before collecting data, identify a purpose, permissions and retention period. A useful analysis may stop at a clear visualization or a decision; training a predictive model is not always necessary.
+
 ## 🚀 Challenge
+
+### Setup and expected outcome
+
+Follow the root [installation guide](../../INSTALLATION.md) and install its requirements before selecting your notebook kernel. Run each notebook from its own directory. Live Wikipedia access is required by default; the notebook explains how to supply a saved HTML article with `WIKIPEDIA_HTML` when offline. An unavailable article is a blocked acquisition step, not an empty successful analysis.
+
+The notebook produces nonempty article text, keyword scores, a bar chart and a word cloud under `outputs` (or `COURSE_OUTPUT_DIR`). It never overwrites the tracked illustration. The [reference notebook](solution/notebook.ipynb) analyzes Machine Learning; rankings depend on the retrieved article. Compare at least three phrases and explain why a keyword score is not a scientific conclusion.
 
 In this challenge, we will try to find concepts relevant to the field of Data Science by looking at texts.  We will take a Wikipedia article on Data Science, download and process the text, and then build a word cloud like this one:
 

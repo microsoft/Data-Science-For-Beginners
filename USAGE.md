@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -68,13 +68,13 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
 ### Running Notebook Cells
 
 1. **Execute a cell**: Press `Shift + Enter` or click the "Run" button
-2. **Execute all cells**: Select "Cell" → "Run All" from the menu
+2. **Execute all cells**: In JupyterLab, select "Run" → "Run All Cells"
 3. **Restart kernel**: Select "Kernel" → "Restart" if you encounter issues
 
 ### Example: Working with Data in a Notebook
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,10 +95,11 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
@@ -191,7 +192,7 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
 
 ## Tips for Self-Learners
@@ -262,7 +263,7 @@ my_data = pd.read_csv('my-project/data.csv')
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
 ### Assignment Grading
@@ -298,6 +299,8 @@ Deliverables:
 ## Working Offline
 
 ### Download Resources
+
+The bundled local datasets and installed Python libraries can be used without a network connection. The documentation website still loads CDN assets, and remote notebooks, videos, quizzes hosted elsewhere, and Azure exercises have separate network requirements. Test your planned classroom activities offline beforehand rather than assuming a clone contains every resource.
 
 ```bash
 # Clone the entire repository
@@ -338,6 +341,14 @@ cd translations/de  # German
 Each translation maintains the same structure as the English version.
 
 ## Additional Resources
+
+### Continue with Microsoft curricula
+
+- [Machine Learning for Beginners](https://github.com/microsoft/ML-For-Beginners): deepen classical regression, classification, clustering, and model evaluation after the data preparation lessons.
+- [AI for Beginners](https://github.com/microsoft/AI-For-Beginners): explore neural networks, computer vision, and language processing after you understand the foundational data workflow.
+- [Web Development for Beginners](https://github.com/microsoft/Web-Dev-For-Beginners): build HTML, CSS, and JavaScript skills before extending lesson 13's interactive visualization.
+
+These are optional next steps, not prerequisites for every lesson. The cloud track in this course remains **Azure Machine Learning** for classical tabular ML, with current Studio workflows and SDK v2; it does not switch to a different AI platform.
 
 ### Continue Learning
 

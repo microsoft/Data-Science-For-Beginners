@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 import Home from '@/views/Home.vue';
 import Quiz from '@/components/Quiz.vue';
 import NotFound from '@/views/NotFound.vue';
+import { findQuiz } from '@/catalog';
 
 export function createQuizRouter(history = createWebHistory(import.meta.env.BASE_URL)) {
 	return createRouter({
@@ -16,6 +17,9 @@ export function createQuizRouter(history = createWebHistory(import.meta.env.BASE
 				path: '/quiz/:id',
 				name: 'Quiz',
 				component: Quiz,
+				beforeEnter: (to) => findQuiz('en', to.params.id)
+					? true
+					: { name: 'NotFound', params: { pathMatch: to.path.slice(1).split('/') }, query: to.query },
 			},
 			{
 				path: '/:pathMatch(.*)*',

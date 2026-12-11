@@ -83,18 +83,18 @@
             ]
           },
           {
-            "questionText": "In which way(s) do data scientists use the cloud?",
+            "questionText": "Which is an example of a data-analysis task supported by cloud services?",
             "answerOptions": [
               {
-                "answerText": "Infrastructure tasks",
+                "answerText": "Replacing every security and governance decision",
                 "isCorrect": "false"
               },
               {
-                "answerText": "Storing large amounts of data",
+                "answerText": "Storing and analyzing datasets using managed compute",
                 "isCorrect": "true"
               },
               {
-                "answerText": "Configuring networking options",
+                "answerText": "Guaranteeing that a model is unbiased without evaluation",
                 "isCorrect": "false"
               }
             ]
@@ -206,18 +206,18 @@
             ]
           },
           {
-            "questionText": "In which case do you need GPU over CPU?",
+            "questionText": "Which compute choice is a sensible starting point for this small tabular AutoML exercise?",
             "answerOptions": [
               {
-                "answerText": "When you have tabular data",
+                "answerText": "The most expensive GPU available",
                 "isCorrect": "false"
               },
               {
-                "answerText": "When you have enough money to afford it",
+                "answerText": "An unlimited cluster with no timeout",
                 "isCorrect": "false"
               },
               {
-                "answerText": "When you do Deep Learning",
+                "answerText": "A small supported CPU cluster with bounded jobs and idle scale-down",
                 "isCorrect": "true"
               }
             ]
@@ -229,18 +229,18 @@
         "title": "Data Science in the Cloud - Azure - Pre-Quiz",
         "quiz": [
           {
-            "questionText": "Which of these would be affected by increasing the cluster size?",
+            "questionText": "What should you consider before increasing the maximum number of compute nodes?",
             "answerOptions": [
               {
-                "answerText": "Responsiveness",
+                "answerText": "More nodes guarantee better prediction accuracy",
                 "isCorrect": "false"
               },
               {
-                "answerText": "Cost",
+                "answerText": "More nodes remove the need for a validation dataset",
                 "isCorrect": "false"
               },
               {
-                "answerText": "Model performance",
+                "answerText": "More active nodes can increase cost and require sufficient quota",
                 "isCorrect": "true"
               }
             ]
@@ -266,15 +266,15 @@
             "questionText": "What is AutoML?",
             "answerOptions": [
               {
-                "answerText": "A tool for automating the preprocessing of data",
+                "answerText": "A replacement for choosing a suitable prediction target",
                 "isCorrect": "false"
               },
               {
-                "answerText": "A tool for automating the deployment of models",
+                "answerText": "A way to search and evaluate candidate models and training configurations",
                 "isCorrect": "true"
               },
               {
-                "answerText": "All of the above",
+                "answerText": "A guarantee that a model is ready for production",
                 "isCorrect": "false"
               }
             ]
@@ -286,18 +286,18 @@
         "title": "Data Science in the Cloud - Azure - Post-Quiz",
         "quiz": [
           {
-            "questionText": "What is the reason for creating an AutoMLConfig?",
+            "questionText": "What does automl.classification(...) create in the Azure Machine Learning SDK v2?",
             "answerOptions": [
               {
-                "answerText": "It is where the training and the testing data are split",
+                "answerText": "A deployed production endpoint without submitting a job",
                 "isCorrect": "false"
               },
               {
-                "answerText": "It is where you specify the model to be trained",
+                "answerText": "A replacement for authenticating to your Azure ML workspace",
                 "isCorrect": "false"
               },
               {
-                "answerText": "It provides all the details of your AutoML experiment",
+                "answerText": "An AutoML classification job definition with data, target, metric and compute settings",
                 "isCorrect": "true"
               }
             ]
@@ -323,11 +323,11 @@
             "questionText": "What is NOT an advantage of using the SDK?",
             "answerOptions": [
               {
-                "answerText": "It can be used to automate multiple tasks and runs",
+                "answerText": "It can submit and inspect jobs with MLClient",
                 "isCorrect": "false"
               },
               {
-                "answerText": "It makes it easier to programmatically edit runs",
+                "answerText": "It makes job settings reproducible in version-controlled Python code",
                 "isCorrect": "false"
               },
               {

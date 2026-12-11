@@ -17,7 +17,7 @@ In this lesson, you will review:
 5. How to build animated or 3D charting solutions
 6. How to build a creative visualization
 
-## [Pre-Lecture Quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
 ## Choose the right chart type
 
@@ -111,33 +111,30 @@ You will complete a web app that will display an animated view of this social ne
 
 ## Project: Build a chart to show a network using D3.js
 
-> This lesson folder includes a `solution` folder where you can find the completed project, for your reference.
+> This R track shares the JavaScript [starter](../../13-meaningful-visualizations/starter/README.md) and [solution](../../13-meaningful-visualizations/solution/README.md) with the Python track; there are no separate local web apps.
 
-1. Follow the instructions in the README.md file in the starter folder's root. Make sure you have NPM and Node.js running on your machine before installing your project's dependencies.
+1. Follow the instructions in the shared starter README linked above. Make sure you have npm and a supported Node.js version before installing the project's dependencies.
 
-2. Open the `starter/src` folder. You'll discover an `assets` folder where you can find a .json file with all the letters from the novel, numbered, with a 'to' and 'from' annotation.
+2. Open `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Its `assets` folder contains the letters, numbered, with a 'to' and 'from' annotation.
 
-3. Complete the code in `components/Nodes.vue` to enable the visualization. Look for the method called `createLinks()` and add the following nested loop.
+3. Complete `createLinks()` in `components/Nodes.vue` using the lookup below. Names must match exactly; both datasets consistently use `Cécile Volanges` (including letter 1, originally spelled `Cécile de Volanges`).
 
 Loop through the .json object to capture the 'to' and 'from' data for the letters and build up the `links` object so that the visualization library can consume it:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
+
+Check membership with `Map.has`: node ID `0` is valid, but an unknown name must fail rather than reuse the preceding letter's endpoints. Rebuilding replaces the array instead of duplicating edges. See the [shared lesson](../../13-meaningful-visualizations/README.md) for the graph regression command and expected 176 links across 15 nodes.
 
 Run your app from the terminal (npm run serve) and enjoy the visualization!
 
@@ -145,7 +142,7 @@ Run your app from the terminal (npm run serve) and enjoy the visualization!
 
 Take a tour of the internet to discover deceptive visualizations. How does the author fool the user, and is it intentional? Try correcting the visualizations to show how they should look.
 
-## [Post-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
 ## Review & Self Study
 
@@ -165,4 +162,4 @@ https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd
 
 ## Assignment
 
-[Build your own custom visualization](assignment.md)
+[Build your own custom visualization](../../13-meaningful-visualizations/assignment.md)

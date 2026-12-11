@@ -1,0 +1,190 @@
+name: English curriculum validation
+
+on:
+  pull_request:
+    paths:
+      - '1-Introduction/**'
+      - '2-Working-With-Data/**'
+      - '3-Data-Visualization/**'
+      - '4-Data-Science-Lifecycle/**'
+      - '5-Data-Science-In-Cloud/**'
+      - '6-Data-Science-In-Wild/**'
+      - '*.md'
+      - 'examples/**'
+      - 'data/**'
+      - 'images/**'
+      - 'sketchnotes/**'
+      - 'docs/**'
+      - 'scripts/**'
+      - 'requirements*.txt'
+      - 'requirements*.in'
+      - 'quiz-app/**'
+      - 'index.html'
+      - 'docsifytopdf.js'
+      - 'package*.json'
+      - '.github/tests/**'
+      - '.github/workflows/english-curriculum-validation.yml'
+      - '!**/translations/**'
+      - '!**/translated_images/**'
+      - '!**/*.??.md'
+      - '!**/*.??-??.md'
+      - '!**/*.pcm.md'
+      - '!**/*.??.ipynb'
+      - '!**/*.??-??.ipynb'
+      - '!**/*.pcm.ipynb'
+      - '!**/README_*.md'
+      - '!**/assignment_*.md'
+      - '!**/dist/**'
+      - 'quiz-app/src/assets/translations/en/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: english-curriculum-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  delivery:
+    name: English links, quizzes and PDF
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.24.0'
+          package-manager-cache: false
+      - name: Install locked delivery dependencies
+        run: npm ci --no-audit --fund=false
+      - name: Install locked quiz dependencies
+        run: npm --prefix quiz-app ci --no-audit --fund=false
+      - name: Check English coverage, exclusions and navigation rules
+        run: npm run test:english
+      - name: Validate English Markdown, notebook links and local assets
+        run: npm run validate:english
+      - name: Lint without rewriting sources
+        run: npm --prefix quiz-app run lint
+      - name: Test every English quiz and route recovery
+        run: npm --prefix quiz-app test
+      - name: Validate the complete course HTML and a focused real PDF
+        run: npm run test:pdf
+      - name: Smoke fresh root and subpath builds, reloads and Docsify navigation
+        run: npm run test:browser
+      - name: Install locked visualization test dependencies
+        run: |
+          npm --prefix 3-Data-Visualization/13-meaningful-visualizations/starter ci --no-audit --fund=false
+          npm --prefix 3-Data-Visualization/13-meaningful-visualizations/solution ci --no-audit --fund=false
+      - name: Test graph calculations and lint without rewriting sources
+        run: |
+          npm --prefix 3-Data-Visualization/13-meaningful-visualizations/solution test
+          npm --prefix 3-Data-Visualization/13-meaningful-visualizations/starter run lint
+          npm --prefix 3-Data-Visualization/13-meaningful-visualizations/solution run lint
+      - name: Build isolated visualization copies
+        run: |
+          npm --prefix 3-Data-Visualization/13-meaningful-visualizations/starter run build -- --outDir ../../artifacts/starter-dist --base=./ --emptyOutDir
+          npm --prefix 3-Data-Visualization/13-meaningful-visualizations/solution run build -- --outDir ../../artifacts/solution-dist --base=./ --emptyOutDir
+      - name: Reuse the prepared Chromium for graph tests
+        run: node -e "console.log('PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=' + require('puppeteer').executablePath())" >> "$GITHUB_ENV"
+      - name: Check graph rendering, resize and unmount in Chromium
+        run: npm --prefix 3-Data-Visualization/13-meaningful-visualizations/solution run test:browser
+      - name: Ensure validation did not modify tracked output
+        run: git diff --exit-code
+
+  python:
+    name: Local Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13']
+    env:
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: curriculum
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the locked local learning environment
+        run: python -m pip install -r curriculum/requirements.txt
+      - name: Run local script and data assertions
+        run: python -m unittest discover -s curriculum/scripts -p "test_*.py"
+      - name: Test introductory statistics
+        run: python -m unittest discover -s curriculum/1-Introduction/tests -v
+      - name: Test data preparation and SQL
+        run: python -m unittest discover -s curriculum/2-Working-With-Data/tests -v
+      - name: Test visualization calculations and notebook plots
+        run: python -m unittest discover -s curriculum/3-Data-Visualization/tests -v
+      - name: Execute classified local reference notebooks
+        run: python curriculum/scripts/validate_notebooks.py --execute --output-dir artifacts/notebooks
+      - name: Retain notebook execution evidence, including failures and blocked profiles
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: notebooks-${{ matrix.os }}-${{ matrix.python }}
+          path: artifacts/notebooks
+          if-no-files-found: warn
+      - name: Ensure validation did not modify tracked sources
+        run: git -C curriculum diff --exit-code
+
+  r:
+    name: English R data and visualizations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Install the explicit R lesson dependencies
+        shell: Rscript {0}
+        run: |
+          install.packages(c("ggplot2", "dplyr", "lubridate", "xts", "stringr", "repr"))
+          sessionInfo()
+      - name: Execute the English R data notebook and its result assertions
+        run: python 2-Working-With-Data/tests/validate_r.py
+      - name: Execute the English R lessons and verify numeric results and plots
+        run: python 3-Data-Visualization/tests/validate_r.py
+      - name: Retain R plots and execution logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: r-data-and-visualizations
+          path: |
+            2-Working-With-Data/artifacts
+            3-Data-Visualization/artifacts/r
+          if-no-files-found: warn
+      - name: Ensure validation did not modify tracked sources
+        run: git diff --exit-code
+
+  azure-contract:
+    name: Azure ML SDK v2 offline contracts (no cloud access)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Install only the separate Azure ML SDK profile
+        run: python -m pip install -r 5-Data-Science-In-Cloud/19-Azure/requirements.txt
+      - name: Test payloads, SDK definitions and mocked resource lifecycle without authentication
+        run: python -m unittest discover -s 5-Data-Science-In-Cloud/19-Azure -p test_cloud_workflow.py -v
+      - name: Ensure validation did not modify tracked sources
+        run: git diff --exit-code

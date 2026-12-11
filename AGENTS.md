@@ -7,8 +7,8 @@ Data Science for Beginners is a comprehensive 10-week, 20-lesson curriculum crea
 **Key Technologies:**
 - **Jupyter Notebooks**: Primary learning medium using Python 3
 - **Python Libraries**: pandas, numpy, matplotlib for data analysis and visualization
-- **Vue.js 2**: Quiz application (quiz-app folder)
-- **Docsify**: Documentation site generator for offline access
+- **Vue.js 3 and Vite**: Quiz application (quiz-app folder)
+- **Docsify**: Local documentation hosting; CDN assets still need network access
 - **Node.js/npm**: Package management for JavaScript components
 - **Markdown**: All lesson content and documentation
 
@@ -34,8 +34,9 @@ cd Data-Science-For-Beginners
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 
-# Install common data science libraries (no requirements.txt exists)
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the resolved local-course profile
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ### Quiz Application Setup
@@ -104,7 +105,7 @@ Each lesson typically contains:
 - `images/` folder - Supporting visual materials
 
 ### Quiz Application Development
-- Vue.js 2 application with hot-reload during development
+- Vue.js 3 application with Vite hot-reload during development
 - Quizzes stored in `quiz-app/src/assets/translations/`
 - Each language has its own translation folder (en, fr, es, etc.)
 - Quiz numbering starts at 0 and goes up to 39 (40 quizzes total)
@@ -131,10 +132,13 @@ npm run serve
 ```
 
 ### Notebook Testing
-- No automated test framework exists for notebooks
-- Manual validation: Run all cells in sequence to ensure no errors
+- Run `python scripts/validate_notebooks.py --execute --output-dir <absolute-artifact-directory>` from the repository root; the output directory must be outside the checkout
+- Keep the English asset inventory in `scripts/python-assets.json` current
+- Preserve intentional learner TODOs and narrowly declared teaching exceptions
 - Verify data files are accessible and outputs are generated correctly
 - Check that visualizations render properly
+- Run `python -m unittest discover -s scripts -p "test_*.py"` for introductory examples and runner safeguards
+- Validate R, spreadsheet, browser and live Azure paths separately; see `VALIDATION.md`
 
 ### Documentation Testing
 ```bash
@@ -171,8 +175,8 @@ npm run lint
   ```
 
 ### JavaScript/Vue.js
-- Follow Vue.js 2 style guide and best practices
-- ESLint configuration in `quiz-app/package.json`
+- Follow the existing Vue.js 3 component patterns and best practices
+- ESLint configuration in `quiz-app/eslint.config.js`
 - Use Vue single-file components (.vue files)
 - Maintain component-based architecture
 - Run `npm run lint` before committing changes
@@ -223,10 +227,10 @@ npm run convert
 ```
 
 ### GitHub Codespaces
-- Repository includes dev container configuration
-- Codespaces automatically sets up Python and Node.js environment
+- This repository does not include a dev container configuration
+- Follow `INSTALLATION.md` in the available Codespaces environment
 - Open repository in Codespace via GitHub UI
-- All dependencies install automatically
+- Install the pinned Python and JavaScript dependencies explicitly
 
 ## Pull Request Guidelines
 
@@ -308,15 +312,14 @@ python -m ipykernel install --user --name=datascience
 
 **npm Install Failures:**
 ```bash
-# Clear npm cache and retry
-npm cache clean --force
-rm -rf node_modules package-lock.json
-npm install
+# Verify the cache and restore the checked-in dependency versions
+npm cache verify
+npm ci
 ```
 
 **Import Errors in Notebooks:**
 - Verify all required libraries are installed
-- Check Python version compatibility (Python 3.7+ recommended)
+- Use Python 3.12 or 3.13 for the local course profile; Azure ML has a separate dependency profile
 - Ensure virtual environment is activated
 
 **Docsify Not Loading:**
