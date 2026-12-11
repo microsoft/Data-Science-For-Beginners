@@ -47,29 +47,23 @@ python3 -m pip install jupyter
 
 **Solution:**
 
-**Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-
-# Then activate
-venv\Scripts\activate
+**Windows PowerShell:**
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
+
+If your organization's policy prevents activation, you can select the environment's
+Python directly without changing that policy: `.\venv\Scripts\python.exe -m jupyter notebook`.
 
 **macOS/Linux:**
 ```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
-
-# Then activate
 source venv/bin/activate
 ```
 
 **Verify activation:**
 ```bash
-# Your prompt should show (venv)
-# Check Python location
-which python  # Should point to venv
+# The printed path should point inside your virtual environment
+python -c "import sys; print(sys.executable)"
 ```
 
 ### Jupyter Kernel Issues
@@ -147,12 +141,13 @@ pip install package-name
 **Solution:**
 
 ```bash
-# Update pip first
-python -m pip install --upgrade pip
-
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
+# Check which Python and pip you are using
+python -m pip --version
 ```
+
+Check your computer's date and time, and follow your organization's certificate
+and package-source setup instructions if you use a managed network. Do not disable
+certificate checks or mark an untrusted host as trusted to hide the error.
 
 ### Package Version Conflicts
 
@@ -165,13 +160,14 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Let pip choose compatible versions for your supported Python release
+python -m pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip check
 ```
+
+Avoid copying old version pins into a new environment: older pandas and NumPy
+releases may not support your Python version. If a cloud lesson specifies a
+different SDK environment, keep it separate from the local notebook environment.
 
 ## Jupyter Notebook Issues
 
@@ -211,10 +207,9 @@ chmod 644 notebook.ipynb  # If needed
 # Copy content to new notebook if corrupted
 ```
 
-3. Clear Jupyter cache
-```bash
-jupyter notebook --clear-cache
-```
+3. If the file is damaged, recover it from your backup or Git history before
+   continuing. Make a copy before attempting repairs; clearing browser data does
+   not repair notebook JSON.
 
 ### Cell Won't Execute
 
@@ -244,12 +239,14 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternative for interactive plots:**
+**Alternative for interactive plots:** Install `ipympl` in the notebook's Python
+environment, restart the kernel, then use:
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
+
+The older `%matplotlib notebook` backend is not supported in Jupyter Notebook 7.
+Static plots with `%matplotlib inline` are a simpler starting point.
 
 ## Quiz Application Issues
 
@@ -260,18 +257,14 @@ plt.show()  # Make sure to call show()
 **Solution:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Run from quiz-app with a supported Node.js version
+npm cache verify
+npm ci
 ```
+
+Keep `package-lock.json`: it records the dependency versions used by the project.
+Read the first installation error before changing dependencies; `--legacy-peer-deps`
+can hide incompatible packages rather than fix the cause.
 
 ### Quiz App Won't Start
 
@@ -281,35 +274,29 @@ npm install --legacy-peer-deps
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Must satisfy quiz-app/package.json; Node.js 22.24 is one supported choice
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
 ### Port Already in Use
 
-**Problem:** "Port 8080 is already in use"
+**Problem:** The development server's port is already in use
 
 **Solution:**
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# Choose a different port without stopping another application's process
+npm run serve -- --port 5174
 ```
+
+Vite normally starts on port 5173. Open the exact address printed in the terminal.
+To stop a development server you started, press `Ctrl+C` in its terminal.
 
 ### Quiz Not Loading or Blank Page
 
@@ -368,9 +355,7 @@ sudo dnf install git      # Fedora
 # Use HTTPS URL
 git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 
-# If you have 2FA enabled on GitHub, use Personal Access Token
-# Create token at: https://github.com/settings/tokens
-# Use token as password when prompted
+# Reading this public repository does not require a GitHub password or token
 ```
 
 ### Permission Denied (publickey)
@@ -401,22 +386,13 @@ ssh-add ~/.ssh/id_ed25519
 **Solution:**
 
 ```bash
-# Install globally
-npm install -g docsify-cli
-
-# If permission error on macOS/Linux
-sudo npm install -g docsify-cli
-
-# Verify installation
-docsify --version
-
-# If still not found, add npm global path
-# Find npm global path
-npm config get prefix
-
-# Add to PATH (add to ~/.bashrc or ~/.zshrc)
-export PATH="$PATH:/usr/local/bin"
+# Run from the repository root without a global installation
+npx --package docsify-cli docsify serve
 ```
+
+This downloads the CLI if needed and may ask you to confirm installation. The
+current documentation page also loads Docsify and its theme from a CDN, so local
+serving alone does not provide a fully offline copy.
 
 ### Documentation Not Loading
 
@@ -457,21 +433,16 @@ docsify serve --port 3000
 **Solution:**
 
 ```python
-import os
-
-# Check current working directory
-print(os.getcwd())
-
-# Use absolute path
-data_path = os.path.join(os.getcwd(), 'data', 'filename.csv')
-df = pd.read_csv(data_path)
-
-# Or use relative path from notebook location
-df = pd.read_csv('../data/filename.csv')
-
-# Verify file exists
-print(os.path.exists('data/filename.csv'))
+from pathlib import Path
+print(Path.cwd())
+print(Path('data/birds.csv').is_file())
 ```
+
+This check assumes your notebook is in the repository root. For a notebook inside
+a lesson folder, use the relative dataset path given by that lesson; starting
+Jupyter from the root does not make every notebook use the root as its working
+directory. The standalone scripts in `examples` locate their inputs relative to
+the script and can be launched from any directory.
 
 ### CSV Reading Errors
 
@@ -503,20 +474,26 @@ df = pd.read_csv('file.csv', delimiter=';')
 **Solution:**
 
 ```python
-# Read in chunks
-chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+import pandas as pd
 
-# Or read specific columns only
-df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
-
-# Use more efficient data types
-df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
+# From the repository root, practice processing a file in small pieces
+total_production = 0
+for chunk in pd.read_csv('data/honey.csv', chunksize=100):
+    total_production += chunk['totalprod'].sum()
+print(total_production)
 ```
+
+Each chunk is a small table. Adding its production total to a running total avoids
+keeping all chunks in memory; appending every chunk to a list and joining them
+would still require memory for the whole dataset.
+
+```python
+# Or load only the columns you need
+df = pd.read_csv('data/honey.csv', usecols=['state', 'year', 'totalprod'])
+```
+
+`usecols` reduces memory use by leaving other columns out. Choose column names
+that actually exist in your dataset.
 
 ## Performance Issues
 
@@ -546,7 +523,7 @@ result = data * 2  # NumPy/Pandas vectorization
 4. **Sample large datasets:**
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=0)  # or df.head(1000)
 ```
 
 ### Browser Crashes
@@ -585,8 +562,8 @@ When creating an issue or asking for help, include:
 
 **Example:**
 ```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+**Operating System:** macOS (include your version)
+**Python Version:** 3.13.5
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,7 +571,7 @@ When creating an issue or asking for help, include:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Ran python -m pip install pandas
 - Restarted Jupyter
 ```
 

@@ -1,301 +1,140 @@
-# Data Science in the Cloud: The "Azure ML SDK" way 
+# Data Science in the Cloud: Azure Machine Learning SDK v2
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/19-DataScience-Cloud.png)|
-|:---:|
-| Data Science In The Cloud: Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+In Lesson 18, you used a visual workflow to prepare a classification experiment. Now let's express that workflow in Python so that the choices can be reviewed and repeated. A **software development kit (SDK)** is a library that lets your code work with a service.
 
-Table of contents:
-
-- [Data Science in the Cloud: The "Azure ML SDK" way](#data-science-in-the-cloud-the-azure-ml-sdk-way)
-  - [Pre-Lecture Quiz](#pre-lecture-quiz)
-  - [1. Introduction](#1-introduction)
-    - [1.1 What is Azure ML SDK?](#11-what-is-azure-ml-sdk)
-    - [1.2 Heart failure prediction project and dataset introduction](#12-heart-failure-prediction-project-and-dataset-introduction)
-  - [2. Training a model with the Azure ML SDK](#2-training-a-model-with-the-azure-ml-sdk)
-    - [2.1 Create an Azure ML workspace](#21-create-an-azure-ml-workspace)
-    - [2.2 Create a compute instance](#22-create-a-compute-instance)
-    - [2.3 Loading the Dataset](#23-loading-the-dataset)
-    - [2.4 Creating Notebooks](#24-creating-notebooks)
-    - [2.5 Training a model](#25-training-a-model)
-      - [2.5.1 Setup Workspace, experiment, compute cluster and dataset](#251-setup-workspace-experiment-compute-cluster-and-dataset)
-      - [2.5.2 AutoML Configuration and training](#252-automl-configuration-and-training)
-  - [3. Model deployment and endpoint consumption with the Azure ML SDK](#3-model-deployment-and-endpoint-consumption-with-the-azure-ml-sdk)
-    - [3.1 Saving the best model](#31-saving-the-best-model)
-    - [3.2 Model Deployment](#32-model-deployment)
-    - [3.3 Endpoint consumption](#33-endpoint-consumption)
-  - [🚀 Challenge](#-challenge)
-  - [Post-lecture quiz](#post-lecture-quiz)
-  - [Review & Self Study](#review--self-study)
-  - [Assignment](#assignment)
+We use the current Azure Machine Learning **v2 interfaces** through `azure-ai-ml`. The package's release number can still begin with `1`; “SDK v2” describes its interfaces, not the package's major version. This is classical machine learning on labeled tabular data, not a generative AI or Microsoft Foundry tutorial. For those workflows, visit [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners).
 
 ## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/36)
 
-## 1. Introduction
+Recall the role of a target column, a validation metric, and a compute limit. These choices remain important when you switch from studio controls to Python.
 
-### 1.1 What is Azure ML SDK?
+The [notebook](notebook.ipynb) contains the complete workflow. The [solution notebook](solution/notebook.ipynb) includes the same runnable stages with additional reasoning and an evaluation exercise. Both default to local preparation only; paid training and deployment each require an explicit switch.
 
-Data scientists and AI developers use the Azure Machine Learning SDK to build and run machine learning workflows with the Azure Machine Learning service. You can interact with the service in any Python environment, including Jupyter Notebooks, Visual Studio Code, or your favorite Python IDE.
+## Define a careful learning experiment
 
-Key areas of the SDK include:
+Use the [UCI Heart Failure Clinical Records dataset](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records). Its `DEATH_EVENT` label records death during follow-up among patients who already had heart failure. We are not predicting a heart attack or diagnosing heart failure.
 
-- Explore, prepare and manage the lifecycle of your datasets used in machine learning experiments.
-- Manage cloud resources for monitoring, logging, and organizing your machine learning experiments.
-- Train models either locally or by using cloud resources, including GPU-accelerated model training.
-- Use automated machine learning, which accepts configuration parameters and training data. It automatically iterates through algorithms and hyperparameter settings to find the best model for running predictions.
-- Deploy web services to convert your trained models into RESTful services that can be consumed in any application.
+As in [Lesson 18](../18-Low-Code/README.md), exclude `time`, the follow-up duration, because it is unavailable at an initial visit. The provided helper makes a reproducible stratified 80/20 split, leaving 239 rows for training and 60 for a held-out test. Cross-validation uses only the training rows to compare candidates. This small, educational classifier is not a clinically validated tool and does not model varying follow-up durations.
 
-[Learn more about the Azure Machine Learning SDK](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+## Prepare your environment and configuration
 
-In the [previous lesson](../18-Low-Code/README.md), we saw how to train, deploy and consume a model in a Low code/No code fashion. We used the Heart Failure dataset to generate and Heart failure prediction model. In this lesson, we are going to do the exact same thing but using the Azure Machine Learning SDK.
+Download and extract `heart_failure_clinical_records_dataset.csv` into this lesson directory. Open either notebook using this directory or its `solution` subdirectory as the working directory. The downloaded data and generated files are ignored by Git; do not commit them.
 
-![project-schema](images/project-schema.PNG)
+The local data-preparation stages were checked with the course's
+[Python 3.13.5 baseline](../../INSTALLATION.md#python-3135-validation-scope).
+This does not certify Azure SDK installation or cloud execution. The current
+endpoint documentation requires Python 3.10 or later; check the supported versions
+of all cloud packages when preparing a separate learning environment. Install
+the current stable client packages through your approved package source:
 
-### 1.2 Heart failure prediction project and dataset introduction
-
-Check [here](../18-Low-Code/README.md) the Heart failure prediction project and dataset introduction.
-
-## 2. Training a model with the Azure ML SDK
-### 2.1 Create an Azure ML workspace
-
-For simplicity, we are going to work on a jupyter notebook. This implies that you already have a Workspace and a compute instance. If you already have a Workspace, you can directly jump to the section 2.3 Notebook creation.
-
-If not, please follow the instructions in the section **2.1 Create an Azure ML workspace** in the [previous lesson](../18-Low-Code/README.md) to create a workspace.
-
-### 2.2 Create a compute instance
-
-In the [Azure ML workspace](https://ml.azure.com/) that we created earlier, go to the compute menu and you will see the different compute resources available
-
-![compute-instance-1](images/compute-instance-1.PNG)
-
-Let's create a compute instance to provision a jupyter notebook. 
-1. Click on the + New button. 
-2. Give a name to your compute instance.
-3. Choose your options: CPU or GPU, VM size and core number.
-4. Click in the Create button.
-
-Congratulations, you have just created a compute instance! We will use this compute instance to create a Notebook the [Creating Notebooks section](#23-creating-notebooks).
-
-### 2.3 Loading the Dataset
-Refer the [previous lesson](../18-Low-Code/README.md) in the section **2.3 Loading the Dataset** if you have not uploaded the dataset yet.
-
-### 2.4 Creating Notebooks
-
-> **_NOTE:_** For the next step you can either create a new notebook from scratch, or you can upload the [notebook we created](notebook.ipynb) in you Azure ML Studio. To upload it, simply click on the "Notebook" menu and upload the notebook.
-
-Notebook are a really important part of the data science process. They can be used to Conduct Exploratory Data Analysis (EDA), call out to a computer cluster to train a model, call out to an inference cluster to deploy an endpoint. 
-
-To create a Notebook, we need a compute node that is serving out the jupyter notebook instance. Go back to the [Azure ML workspace](https://ml.azure.com/) and click on Compute instances. In the list of compute instances you should see the [compute instance we created earlier](#22-create-a-compute-instance). 
-
-1. In the Applications section, click on the Jupyter option. 
-2. Tick the "Yes, I understand" box and click on the Continue button.
-![notebook-1](images/notebook-1.PNG)
-3. This should open a new browser tab with your jupyter notebook instance as follow. Click on the "New" button to create a notebook.
-
-![notebook-2](images/notebook-2.PNG)
-
-Now that we have a Notebook, we can start training the model with Azure ML SDK.
-
-### 2.5 Training a model
-
-First of all, if you ever have a doubt, refer to the [Azure ML SDK documentation](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). It contains all the necessary information to understand the modules we are going to see in this lesson.
-
-#### 2.5.1 Setup Workspace, experiment, compute cluster and dataset
-
-You need to load the `workspace` from the configuration file using the following code:
-
-```python
-from azureml.core import Workspace
-ws = Workspace.from_config()
+```powershell
+python -m pip install --upgrade azure-ai-ml azure-identity mlflow azureml-mlflow pandas numpy scikit-learn
 ```
 
-This returns an object of type `Workspace` that represents the workspace. The you need to create an `experiment` using the following code:
+This command excludes preview releases by default. The `azureml-mlflow` package is the current Azure integration for MLflow; it is not the old workspace-management SDK. Do not install legacy workspace-management packages to make v2 imports work. The workflow below follows the stable SDK v2 APIs documented in Microsoft's [AutoML guide](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2) and [MLflow endpoint guide](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
 
-```python
-from azureml.core import Experiment
-experiment_name = 'aml-experiment'
-experiment = Experiment(ws, experiment_name)
-```
-To get or create an experiment from a workspace, you request the experiment using the experiment name. Experiment name must be 3-36 characters, start with a letter or a number, and can only contain letters, numbers, underscores, and dashes. If the experiment is not found in the workspace, a new experiment is created.
+Before cloud work, obtain an approved existing regular Azure Machine Learning workspace (not a Foundry hub or project), an existing CPU training cluster, the necessary workspace/storage permissions, and available regional quota. This sample does not create a workspace, compute cluster, account, or role assignment. Configure only the current shell session, using your own values in place of these placeholders:
 
-Now you need to create a compute cluster for the training using the following code. Note that this step can take a few minutes. 
-
-```python
-from azureml.core.compute import AmlCompute
-
-aml_name = "heart-f-cluster"
-try:
-    aml_compute = AmlCompute(ws, aml_name)
-    print('Found existing AML compute context.')
-except:
-    print('Creating new AML compute context.')
-    aml_config = AmlCompute.provisioning_configuration(vm_size = "Standard_D2_v2", min_nodes=1, max_nodes=3)
-    aml_compute = AmlCompute.create(ws, name = aml_name, provisioning_configuration = aml_config)
-    aml_compute.wait_for_completion(show_output = True)
-
-cts = ws.compute_targets
-compute_target = cts[aml_name]
+```powershell
+$env:AZURE_SUBSCRIPTION_ID = "<subscription-id>"
+$env:AZURE_RESOURCE_GROUP = "<resource-group>"
+$env:AZURE_ML_WORKSPACE = "<workspace-name>"
+$env:AZURE_ML_COMPUTE_NAME = "<existing-cpu-cluster-name>"
 ```
 
-You can get the dataset from the workspace using the dataset name in the following way:
+For the optional endpoint, also set `$env:AZURE_ML_DEPLOYMENT_VM_SIZE` to an approved supported VM size with sufficient quota and memory. VM availability varies by region. Start Jupyter from that shell so that its kernel inherits the process variables. Do not create a `.env` file or put real identifiers in notebook source or saved outputs.
+
+Authentication uses `DefaultAzureCredential` with an existing Microsoft Entra developer sign-in. Follow your organization's [local development authentication guidance](https://learn.microsoft.com/azure/developer/python/sdk/authentication/local-development-environment) if needed. The sample never requests, prints, or stores API keys. For a production Azure-hosted application, use an explicitly configured managed identity rather than relying on a developer credential chain.
+
+## Start with local data preparation
+
+The helper in [`prepare_data.py`](prepare_data.py) validates numeric measurements, drops the unavailable follow-up input, and keeps labels separate from scoring inputs. You can inspect the data before any Azure package is imported or any paid work starts.
+
+The notebooks begin with local preparation and a majority-class baseline. A **baseline** is a simple reference result: here it always predicts the most common training class. It helps you judge whether a more elaborate model adds useful performance.
 
 ```python
-dataset = ws.datasets['heart-failure-records']
-df = dataset.to_pandas_dataframe()
-df.describe()
+from prepare_data import prepare_data
+train, test = prepare_data("heart_failure_clinical_records_dataset.csv", "generated")
 ```
-#### 2.5.2 AutoML Configuration and training
 
-To set the AutoML configuration, use the [AutoMLConfig class](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.automlconfig(class)?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+This produces separate `train` and `test` folders, each with a CSV and an `MLTable` file. An **MLTable** is a short description of the data's path and reading rules. The SDK uploads only the training folder as the training input; the test data stays local until the optional scoring request.
 
-As described in the doc, there are a lot of parameters with which you can play with. For this project, we will use the following parameters:
+You can check the local helper without Azure credentials or SDK packages. From this lesson directory, choose an output folder and run the focused tests:
 
-- `experiment_timeout_minutes`: The maximum amount of time (in minutes) that the experiment is allowed to run before it is automatically stopped and results are automatically made available
-- `max_concurrent_iterations`: The maximum number of concurrent training iterations allowed for the experiment.
-- `primary_metric`: The primary metric used to determine the experiment's status.
-- `compute_target`: The Azure Machine Learning compute target to run the Automated Machine Learning experiment on.
-- `task`: The type of task to run. Values can be 'classification', 'regression', or 'forecasting' depending on the type of automated ML problem to solve.
-- `training_data`: The training data to be used within the experiment. It should contain both training features and a label column (optionally a sample weights column).
-- `label_column_name`: The name of the label column.
-- `path`: The full path to the Azure Machine Learning project folder.
-- `enable_early_stopping`: Whether to enable early termination if the score is not improving in the short term.
-- `featurization`: Indicator for whether featurization step should be done automatically or not, or whether customized featurization should be used.
-- `debug_log`: The log file to write debug information to.
+```powershell
+$env:CURRICULUM_TEST_OUTPUT = ".\generated\test-fixtures"
+python -m unittest -v test_prepare_data
+```
+
+These tests check reproducible separation, feature-only scoring requests, invalid measurements, and prediction alignment. They do not train a model in Azure or verify endpoint provisioning.
+
+## Configure and submit an AutoML job
+
+Set `RUN_TRAINING = True` in your own notebook session only after reviewing permissions, compute, and costs. The notebook reads process variables, creates an `MLClient`, and checks the existing compute. An **MLClient** is your Python connection to the selected workspace.
+
+The central job definition is:
 
 ```python
-from azureml.train.automl import AutoMLConfig
-
-project_folder = './aml-project'
-
-automl_settings = {
-    "experiment_timeout_minutes": 20,
-    "max_concurrent_iterations": 3,
-    "primary_metric" : 'AUC_weighted'
-}
-
-automl_config = AutoMLConfig(compute_target=compute_target,
-                             task = "classification",
-                             training_data=dataset,
-                             label_column_name="DEATH_EVENT",
-                             path = project_folder,  
-                             enable_early_stopping= True,
-                             featurization= 'auto',
-                             debug_log = "automl_errors.log",
-                             **automl_settings
-                            )
+training_input = Input(type=AssetTypes.MLTABLE, path=str(output_dir / "train"))
+job = automl.classification(
+    compute=compute_name,
+    experiment_name="heart-failure-education",
+    training_data=training_input,
+    target_column_name="DEATH_EVENT",
+    primary_metric="AUC_weighted",
+    n_cross_validations=5,
+)
+job.set_training(enable_model_explainability=False)
 ```
-Now that you have your configuration set, you can train the model using the following code. This step can take up to an hour depending on your cluster size.
+
+The complete imports and connection code are in the notebooks. `Input` identifies the training MLTable, `target_column_name` names the label, and `n_cross_validations=5` requests five-fold validation within the training set. `AUC_weighted` is a ranking metric, not an accuracy percentage.
+
+The notebook then sets 3 trials, 1 concurrent trial, a 30-minute job timeout, and a 10-minute trial timeout. Ensembles and automatic explanations are disabled for this small exercise. These settings limit work, not total spending or guaranteed wall-clock time. Submission uploads data and starts paid cloud training; reviewing configuration alone does neither.
+
+## Retrieve the selected model and its dependencies
+
+After the job completes, MLflow's tracking client reads the parent job's `automl_best_child_run_id` tag to find the recommended trial. **Artifacts** are files saved by that trial. The notebook downloads its `outputs/mlflow-model` artifact and checks for `MLmodel`, `conda.yaml`, and the `python_function` flavor required for no-code MLflow serving.
+
+This follows the [official AutoML SDK v2 example](https://github.com/Azure/azureml-examples/blob/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing/automl-classification-task-bankmarketing.ipynb). The model is registered as `AssetTypes.MLFLOW_MODEL` from that exact child-job folder, not from an assumed parent output or a lone pickle file. If the tag or files are absent, stop and inspect the job rather than selecting an arbitrary child.
+
+Review the generated `conda.yaml` before deployment. AutoML models can require inference libraries beyond pandas and scikit-learn. The managed MLflow deployment uses the model's recorded dependencies; do not load the fitted model in your SDK environment or replace its dependencies with guessed versions. Package availability and environment building still need to succeed in Azure.
+
+## Optional: deploy, invoke, and evaluate
+
+Keep `RUN_DEPLOYMENT = False` unless you have approval for a paid, continuously running endpoint. The notebook creates a unique **managed online endpoint**, deploys the registered MLflow model, and waits for provisioning to finish. There is no custom scoring script or manually fabricated inference environment.
+
+The endpoint uses Microsoft Entra token authentication, `auth_mode="aad_token"`. Your identity needs scoring permission in addition to the permissions required to manage endpoints. See [endpoint authentication and authorization](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2); do not work around a permission error by disabling authentication.
+
+The request uses the service's documented MLflow `input_data` format:
 
 ```python
-remote_run = experiment.submit(automl_config)
-```
-You can run the RunDetails widget to show the different experiments.
-```python
-from azureml.widgets import RunDetails
-RunDetails(remote_run).show()
-```
-## 3. Model deployment and endpoint consumption with the Azure ML SDK
-
-### 3.1 Saving the best model
-
-The `remote_run` an object of type [AutoMLRun](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). This object contains the method `get_output()` which returns the best run and the corresponding fitted model.
-
-```python
-best_run, fitted_model = remote_run.get_output()
-```
-You can see the parameters used for the best model by just printing the fitted_model and see the properties of the best model by using the [get_properties()](https://docs.microsoft.com/python/api/azureml-core/azureml.core.run(class)?view=azure-ml-py#azureml_core_Run_get_properties?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) method.
-
-```python
-best_run.get_properties()
+request = make_request(test)
+request_path.write_text(json.dumps(request), encoding="utf-8")
+response = ml_client.online_endpoints.invoke(
+    endpoint_name=endpoint_name,
+    deployment_name="blue",
+    request_file=str(request_path),
+)
 ```
 
-Now register the model with the [register_model](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?view=azure-ml-py#register-model-model-name-none--description-none--tags-none--iteration-none--metric-none-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) method.
-```python
-model_name = best_run.properties['model_name']
-script_file_name = 'inference/score.py'
-best_run.download_file('outputs/scoring_file_v_1_0_0.py', 'inference/score.py')
-description = "aml heart failure project sdk"
-model = best_run.register_model(model_name = model_name,
-                                model_path = './outputs/',
-                                description = description,
-                                tags = None)
-```
-### 3.2 Model Deployment
+`make_request` supplies only the 11 input features in the training column order, with numeric values. It omits `time` and `DEATH_EVENT`. This `input_data` contract differs from a custom scoring script's request format; do not substitute another tutorial's payload.
 
-Once the best model is saved, we can deploy it with the [InferenceConfig](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model.inferenceconfig?view=azure-ml-py?ocid=AID3041109) class. InferenceConfig represents the configuration settings for a custom environment used for deployment. The [AciWebservice](https://docs.microsoft.com/python/api/azureml-core/azureml.core.webservice.aciwebservice?view=azure-ml-py) class represents a machine learning model deployed as a web service endpoint on Azure Container Instances. A deployed service is created from a model, script, and associated files. The resulting web service is a load-balanced, HTTP endpoint with a REST API. You can send data to this API and receive the prediction returned by the model.
+The notebooks compare returned classes with the held-out labels, reporting accuracy, balanced accuracy, and a confusion matrix alongside the baseline. **Balanced accuracy** averages recall across classes so that a frequent class does not dominate the summary. We do not calculate test AUC from class labels: AUC requires ranking scores or probabilities.
 
-The model is deployed using the [deploy](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model(class)?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false--show-output-false-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) method.
+## Clean up, including after an error
 
-```python
-from azureml.core.model import InferenceConfig, Model
-from azureml.core.webservice import AciWebservice
+Set `DELETE_ENDPOINT = True` and run the cleanup cell as soon as testing is finished. It deletes only the unique endpoint created by this notebook and waits for deletion to complete; the endpoint's deployments are removed with it. You can run cleanup after a failed deployment because the endpoint name is assigned before creation starts. If your kernel state is lost, find your learning endpoint in studio and delete it there—do not delete a shared endpoint.
 
-inference_config = InferenceConfig(entry_script=script_file_name, environment=best_run.get_environment())
+This sample reuses existing training compute and never deletes it automatically. Cancel unwanted jobs, let an approved zero-minimum cluster scale down, and stop notebook compute you started. Review uploaded data and model artifacts with the workspace owner for storage costs. Archiving an asset is not the same as deleting its stored files. Remove process variables or close the learning shell when finished; never save tokens, environment values, or cloud responses containing identifiers in the repository.
 
-aciconfig = AciWebservice.deploy_configuration(cpu_cores = 1,
-                                               memory_gb = 1,
-                                               tags = {'type': "automl-heart-failure-prediction"},
-                                               description = 'Sample service for AutoML Heart Failure Prediction')
+## [Post-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/37)
 
-aci_service_name = 'automl-hf-sdk'
-aci_service = Model.deploy(ws, aci_service_name, [model], inference_config, aciconfig)
-aci_service.wait_for_deployment(True)
-print(aci_service.state)
-```
-This step should take a few minutes.
+You have expressed the same classical learning workflow through current SDK interfaces. Use the quiz to check the distinction between configuration, paid execution, and evidence that a model generalizes.
 
-### 3.3 Endpoint consumption
+Syntax checks and schema checks do not prove that training, model environment construction, or deployment will succeed in a particular subscription. Record the package versions and stages you actually tested when reporting results.
 
-You consume your endpoint by creating a sample input:
+## Assignment and self-study
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
+Complete the [SDK project assignment](assignment.md). Explain why the test data was not used for model selection and why a successful endpoint response does not establish clinical usefulness.
 
-test_sample = str.encode(json.dumps(data))
-```
-And then you can send this input to your model for prediction : 
-
-```python
-response = aci_service.run(input_data=test_sample)
-response
-```
-This should output `'{"result": [false]}'`. This means that the patient input we sent to the endpoint generated the prediction `false` which means this person is not likely to have a heart attack.
-
-Congratulations! You just consumed the model deployed and trained on Azure ML with the Azure ML SDK!
-
-> **_NOTE:_** Once you are done with the project, don't forget to delete all the resources.
-
-## 🚀 Challenge
-
- There are many other things you can do through the SDK, unfortunately, we can not view them all in this lesson. But good news, learning how to skim through the SDK documentation can take you a long way on your own. Have a look at the Azure ML SDK documentation and find the `Pipeline` class that allows you to create pipelines. A Pipeline is a collection of steps which can be executed as a workflow.
-
-**HINT:** Go to the [SDK documentation](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) and type keywords in the search bar like "Pipeline". You should have the `azureml.pipeline.core.Pipeline` class in the search results.
-
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/37)
-
-## Review & Self Study
-
-In this lesson, you learned how to train, deploy and consume a model to predict heart failure risk with the Azure ML SDK in the cloud. Check this [documentation](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) for further information about the Azure ML SDK. Try to create your own model with the Azure ML SDK. 
-
-## Assignment
-
-[Data Science project using Azure ML SDK](assignment.md)
-
-
+For further classical ML automation, explore the [SDK v2 pipeline tutorial](https://learn.microsoft.com/azure/machine-learning/tutorial-pipeline-python-sdk?view=azureml-api-2). For generative models and Microsoft Foundry workflows, use [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners) rather than treating a language-model response as a statistical prediction.

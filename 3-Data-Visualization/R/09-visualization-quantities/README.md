@@ -4,7 +4,7 @@
 | Visualizing Quantities - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
 In this lesson you will explore how to use some of the many available R packages libraries to learn how to create interesting visualizations all around the concept of quantity. Using a cleaned dataset about the birds of Minnesota, you can learn many interesting facts about local wildlife. 
-## [Pre-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
 ## Observe wingspan with ggplot2
 An excellent library to create both simple and sophisticated plots and charts of various kinds is [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). In general terms, the process of plotting data using these libraries includes identifying the parts of your dataframe that you want to target, performing any transforms on that data necessary, assigning its x and y axis values, deciding what kind of plot to show, and then showing the plot.
@@ -31,10 +31,10 @@ Choose the best geometry (type of plot) according to your data and the story you
 Open the R console and import the dataset. 
 > Note: The dataset is stored in the root of this repo in the `/data` folder.
 
-Let's import the dataset and observe the head (top 5 rows) of the data.
+Set your R working directory to this lesson folder. Then import the dataset and inspect its first six rows with `head()`.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
 ```
 The head of the data has a mix of text and numbers:
@@ -83,9 +83,9 @@ Even with the rotation of the labels set to 45 degrees, there are too many to re
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
+  ggtitle("Max Wingspan in Centimeters")
 ```
 What's going on here? You used the `geom_point()` function to plot scatter points. With this, you added labels for birds who had their `MaxWingspan > 500` and also hid the labels on the x axis to declutter the plot. 
 
@@ -181,7 +181,7 @@ birds_grouped <- birds_filtered %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE)
            ) %>%
   arrange(Category)
   
@@ -206,7 +206,7 @@ ggplot(data=birds_grouped, aes(x=Category)) +
 ## 🚀 Challenge
 
 This bird dataset offers a wealth of information about different types of birds within a particular ecosystem. Search around the internet and see if you can find other bird-oriented datasets. Practice building charts and graphs around these birds to discover facts you didn't realize.
-## [Post-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
 ## Review & Self Study
 

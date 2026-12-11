@@ -2,7 +2,7 @@
 
 ## Instructions
 
-Data Science is all about storytelling. Pick any dataset and write a short paper about a story you could tell about it. What do you hope your dataset can reveal? What will you do if its revelations prove problematic? What if your data doesn't easily unlock its secrets? Think of the scenarios your dataset might present and write them down.
+Data communication helps people understand what the evidence does—and does not—show. Pick a dataset and write a short paper about a question you could investigate with it. Who is your audience, and what decision might your analysis support? Explain the data source, any missing information, and what you would do if the findings challenged your expectations. An uncertain or inconclusive result is worth reporting too.
 
 ## Rubric
 

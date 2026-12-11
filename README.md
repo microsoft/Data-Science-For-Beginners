@@ -2,7 +2,7 @@
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=344191198)
 
-[![GitHub license](https://img.shields.io/github/license/microsoft/Data-Science-For-Beginners.svg)](https://github.com/microsoft/Data-Science-For-Beginners/blob/master/LICENSE)
+[![GitHub license](https://img.shields.io/github/license/microsoft/Data-Science-For-Beginners.svg)](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/LICENSE)
 [![GitHub contributors](https://img.shields.io/github/contributors/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/graphs/contributors/)
 [![GitHub issues](https://img.shields.io/github/issues/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/issues/)
 [![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/pulls/)
@@ -61,16 +61,15 @@ Azure Cloud Advocates at Microsoft are pleased to offer a 10-week, 20-lesson cur
 #### Join Our Community 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-We have a Discord learn with AI series ongoing, learn more and join us at [Learn with AI Series](https://aka.ms/learnwithai/discord) from 18 - 30 September, 2025. You will get tips and tricks of using GitHub Copilot for Data Science.
-
-![Learn with AI series](/images/1.jpg)
+Visit the [Learn with AI community](https://aka.ms/learnwithai/discord)
+for learning resources and current event announcements.
 
 # Are you a student?
 
 Get started with the following resources:
 
-- [Student Hub page](https://docs.microsoft.com/en-gb/learn/student-hub?WT.mc_id=academic-77958-bethanycheum) In this page, you will find beginner resources, Student packs and even ways to get a free cert voucher. This is one page you want to bookmark and check from time to time as we switch out content at least monthly.
-- [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77958-bethanycheum) Join a global community of student ambassadors, this could be your way into Microsoft.
+- [Student Hub page](https://learn.microsoft.com/training/student-hub/) Find beginner learning resources and current student offers. Availability and eligibility can change, so check the current terms rather than assuming a free certification voucher is included.
+- [Microsoft Student Ambassadors](https://mvp.microsoft.com/studentambassadors) Explore student community, technical learning, and leadership opportunities.
 
 # Getting Started
 
@@ -169,7 +168,7 @@ Each example includes detailed comments explaining every step, making it perfect
 | 16 | Communication | [Lifecycle](4-Data-Science-Lifecycle/README.md) | This phase of the data science lifecycle focuses on presenting the insights from the data in a way that makes it easier for decision makers to understand. | [lesson](4-Data-Science-Lifecycle/16-communication/README.md) | [Jalen](https://twitter.com/JalenMcG) | | |
 | 17 | Data Science in the Cloud | [Cloud Data](5-Data-Science-In-Cloud/README.md) | This series of lessons introduces data science in the cloud and its benefits. | [lesson](5-Data-Science-In-Cloud/17-Introduction/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) and [Maud](https://twitter.com/maudstweets) |
 | 18 | Data Science in the Cloud | [Cloud Data](5-Data-Science-In-Cloud/README.md) | Training models using Low Code tools. |[lesson](5-Data-Science-In-Cloud/18-Low-Code/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) and [Maud](https://twitter.com/maudstweets) |
-| 19 | Data Science in the Cloud | [Cloud Data](5-Data-Science-In-Cloud/README.md) | Deploying models with Azure Machine Learning Studio. | [lesson](5-Data-Science-In-Cloud/19-Azure/README.md)| [Tiffany](https://twitter.com/TiffanySouterre) and [Maud](https://twitter.com/maudstweets) |
+| 19 | Data Science in the Cloud | [Cloud Data](5-Data-Science-In-Cloud/README.md) | Training and deploying classical models with the Azure Machine Learning SDK v2. | [lesson](5-Data-Science-In-Cloud/19-Azure/README.md)| [Tiffany](https://twitter.com/TiffanySouterre) and [Maud](https://twitter.com/maudstweets) |
 | 20 | Data Science in the Wild | [In the Wild](6-Data-Science-In-Wild/README.md) | Data science driven projects in the real world. | [lesson](6-Data-Science-In-Wild/20-Real-World-Examples/README.md) | [Nitya](https://twitter.com/nitya) |
 
 ## GitHub Codespaces
@@ -177,26 +176,39 @@ Each example includes detailed comments explaining every step, making it perfect
 Follow these steps to open this sample in a Codespace:
 1. Click the Code drop-down menu and select the Open with Codespaces option.
 2. Select + New codespace at the bottom on the pane.
-For more info, check out the [GitHub documentation](https://docs.github.com/en/codespaces/developing-in-codespaces/creating-a-codespace-for-a-repository#creating-a-codespace).
+Install the lesson packages using the [installation guide](INSTALLATION.md);
+this repository does not currently include a custom dev container configuration.
+For more information, see [creating a codespace for a repository](https://docs.github.com/en/codespaces/developing-in-codespaces/creating-a-codespace-for-a-repository#creating-a-codespace).
 
 ## VSCode Remote - Containers
 Follow these steps to open this repo in a container using your local machine and VSCode using  the VS Code Remote - Containers extension:
 
 1. If this is your first time using a development container, please ensure your system meets the pre-reqs (i.e. have Docker installed) in [the getting started documentation](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started).
 
-To use this repository, you can either open the repository in an isolated Docker volume:
+To use this repository in a container, first add a Python dev container
+configuration to your own fork, following the [VS Code guide](https://code.visualstudio.com/docs/devcontainers/containers).
+There is no checked-in `.devcontainer` configuration to reopen automatically.
 
-**Note**: Under the hood, this will use the Remote-Containers: **Clone Repository in Container Volume...** command to clone the source code in a Docker volume instead of the local filesystem. [Volumes](https://docs.docker.com/storage/volumes/) are the preferred mechanism for persisting container data.
+You can then either open the repository in an isolated Docker volume:
+
+**Note**: Use **Dev Containers: Clone Repository in Container Volume...** to clone
+the source code in a Docker volume instead of the local filesystem. [Volumes](https://docs.docker.com/storage/volumes/)
+can persist your work when you recreate a container.
 
 Or open a locally cloned or downloaded version of the repository:
 
 - Clone this repository to your local filesystem.
-- Press F1 and select the **Remote-Containers: Open Folder in Container...** command.
+- Press F1 and select **Dev Containers: Reopen in Container...**.
 - Select the cloned copy of this folder, wait for the container to start, and try things out.
 
 ## Offline access
 
-You can run this documentation offline by using [Docsify](https://docsify.js.org/#/). Fork this repo, [install Docsify](https://docsify.js.org/#/quickstart) on your local machine,  then in the root folder of this repo, type `docsify serve`. The website will be served on port 3000 on your localhost: `localhost:3000`.
+You can serve this documentation locally using [Docsify](https://docsify.js.org/#/).
+Fork this repo, [install Docsify](https://docsify.js.org/#/quickstart), then run
+`docsify serve` from the repository root and open `http://localhost:3000`.
+The current site loads Docsify and its theme from a CDN, and some lessons use
+online datasets or media, so serving locally is not the same as working fully
+offline. Download the resources you need before disconnecting.
 
 > Note, notebooks will not be rendered via Docsify, so when you need to run a notebook, do that separately in VS Code running a Python kernel.
 
@@ -285,7 +297,14 @@ Our team produces other curricula! Check out:
 
 **Encountering issues?** Check our [Troubleshooting Guide](TROUBLESHOOTING.md) for solutions to common problems.
 
-If you get stuck or have any questions about building AI apps. Join fellow learners and experienced developers in discussions about MCP. It's a supportive community where questions are welcome and knowledge is shared freely.
+For questions about the lessons, use this repository's
+[Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions).
+Include the lesson name, the command you ran, and the error message, but remove
+credentials and personal information before posting.
+
+For Microsoft Foundry and generative AI workflows, start with
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners).
+The following community links provide additional product-specific support.
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 

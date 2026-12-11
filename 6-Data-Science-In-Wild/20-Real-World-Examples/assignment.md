@@ -4,7 +4,7 @@
 
 In this lesson, we talked about various data science application domains - with deep dives into examples related to research, sustainability and digital humanities. In this assignment, you'll explore one of these examples in more detail, and apply some of your learnings around data visualizations and analysis to derive insights about sustainability data.
 
-The [Planetary Computer](https://planetarycomputer.microsoft.com/) project has datasets and APIs that can be accessed with an account - request one for access if you want to try the bonus step of the assignment. The site also provides an [Explorer](https://planetarycomputer.microsoft.com/explore) feature that you can use without creating an account. 
+The [Planetary Computer](https://planetarycomputer.microsoft.com/) open data catalog and APIs no longer require an account or API subscription key. Use the [Explorer](https://planetarycomputer.microsoft.com/explore) for this assignment without creating cloud resources. The hosted Hub [retired on June 6, 2024](https://github.com/microsoft/PlanetaryComputer/discussions/347), so the old "Launch Hub" option is not a supported route to a notebook.
 
 
 `Steps:`
@@ -15,7 +15,9 @@ The Explorer interface (shown in the screenshot below) lets you select a dataset
  3. Use the Explorer - pick a dataset of interest, select a relevant query & rendering option.
 
 
-![The Planetary Computer Explorer](images/planetary-computer-explorer.png)
+![Historical Planetary Computer Explorer interface; controls may differ today](images/planetary-computer-explorer.png)
+
+The screenshot is a historical illustration, not a requirement to find identical controls. If a dataset cannot be displayed in the current Explorer, choose another supported dataset. If the Explorer is unavailable, use a dataset's documented example visualization and clearly state that you reviewed an existing result rather than running a query yourself.
 
 `Your Task:`
 Now study the visualization that is rendered in the browser and answer the following:
@@ -26,10 +28,9 @@ Now study the visualization that is rendered in the browser and answer the follo
  * If you could get the raw data, what _alternative visualizations_ would you create, and why?
 
 `Bonus Points:`
-Apply for an account - and login when accepted.
- * Use the _Launch Hub_ option to open the raw data in a Notebook.
- * Explore the data interactively, and implement the alternative visualizations you thought of.
- * Now analyze your custom visualizations - were you able to derive the insights you missed before?
+ * **Choose a notebook environment**: Use a local Jupyter environment or another environment you already have permission to use. The [Hub retirement announcement](https://github.com/microsoft/PlanetaryComputer/discussions/347) lists alternatives; provisioned cloud compute may incur charges.
+ * **Start with a small example**: Follow a notebook linked from your dataset's catalog page. Review its dependencies and limit the geographic area and time range. Some files need temporary access tokens, obtained through the documented examples rather than an account application.
+ * **Compare your results**: Implement one alternative visualization and explain whether it reveals information missing from the first view. If you cannot run the notebook, describe your proposed visualization and the dependencies you would need instead.
 
 ## Rubric
 

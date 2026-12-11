@@ -99,17 +99,18 @@ Answer: Yes, with some exceptions around the year 2003:
 
 ![line chart 1](images/line1.png)
 
-✅ Because Seaborn is aggregating data around one line, it displays "the multiple measurements at each x value by plotting the mean and the 95% confidence interval around the mean". [Source](https://seaborn.pydata.org/tutorial/relational.html). This time-consuming behavior can be disabled by adding `ci=None`.
+✅ Seaborn plots the mean of the state-level prices for each year, with a 95% confidence interval by default. This is not a national price weighted by how much honey each state produces. In Seaborn 0.12 or later, `errorbar=None` disables the interval calculation. [Source](https://seaborn.pydata.org/tutorial/relational.html).
 
 Question: Well, in 2003 can we also see a spike in the honey supply? What if you look at total production year over year?
 
 ```python
-sns.relplot(x="year", y="totalprod", kind="line", data=honey);
+annual_production = honey.groupby('year', as_index=False)['totalprod'].sum()
+sns.relplot(x="year", y="totalprod", kind="line", data=annual_production);
 ```
 
 ![line chart 2](images/line2.png)
 
-Answer: Not really. If you look at total production, it actually seems to have increased in that particular year, even though generally speaking the amount of honey being produced is in decline during these years.
+Here, we explicitly sum production across the states reported in each year. Without that grouping, Seaborn would show the mean state production rather than the total. The set of reported states can change, so check coverage before interpreting changes as national trends. Neither this chart nor the price chart alone establishes what caused a change in price.
 
 Question: In that case, what could have caused that spike in the price of honey around 2003? 
 
@@ -141,15 +142,17 @@ For this dataset, nothing particularly stands out with regards to the number of 
 Try a multiline plot by superimposing two lineplots on top of each other, using Seaborn's 'despine' to remove their top and right spines, and using `ax.twinx` [derived from Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html). Twinx allows a chart to share the x axis and display two y axes. So, display the yield per colony and number of colonies, superimposed:
 
 ```python
+annual = honey.groupby('year', as_index=False)[['numcol', 'totalprod']].sum()
+annual['yieldpercol'] = annual['totalprod'] / annual['numcol']
 fig, ax = plt.subplots(figsize=(12,6))
-lineplot = sns.lineplot(x=honey['year'], y=honey['numcol'], data=honey, 
+lineplot = sns.lineplot(x='year', y='numcol', data=annual,
                         label = 'Number of bee colonies', legend=False)
 sns.despine()
 plt.ylabel('# colonies')
 plt.title('Honey Production Year over Year');
 
 ax2 = ax.twinx()
-lineplot2 = sns.lineplot(x=honey['year'], y=honey['yieldpercol'], ax=ax2, color="r", 
+lineplot2 = sns.lineplot(x='year', y='yieldpercol', data=annual, ax=ax2, color="r",
                          label ='Yield per colony', legend=False) 
 sns.despine(right=False)
 plt.ylabel('colony yield')
@@ -157,7 +160,7 @@ ax.figure.legend();
 ```
 ![superimposed plots](images/dual-line.png)
 
-While nothing jumps out to the eye around the year 2003, it does allow us to end this lesson on a little happier note: while there are overall a declining number of colonies, the number of colonies is stabilizing even if their yield per colony is decreasing.
+The first series is the total number of reported colonies; the second is total production divided by those colonies, a colony-weighted yield. Dual axes have independent scales, so line crossings do not indicate equal values. This historical dataset alone cannot establish colony health or explain changes in production.
 
 Go, bees, go!
 

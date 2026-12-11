@@ -99,11 +99,9 @@ iris_df.tail()
 
 Most of the time the datasets you want to use (of have to use) have missing values in them. How missing data is handled carries with it subtle tradeoffs that can affect your final analysis and real-world outcomes.
 
-Pandas handles missing values in two ways. The first you've seen before in previous sections: `NaN`, or Not a Number. This is a actually a special value that is part of the IEEE floating-point specification and it is only used to indicate missing floating-point values.
+Pandas represents missing values differently depending on a column's **data type**, the kind of values it stores. You may encounter NumPy's `NaN` (*Not a Number*) in floating-point data, Python's `None` in object data, `NaT` in dates, or `pd.NA` in pandas' nullable types, such as `Int64`. Nullable types can represent both ordinary values and missing entries.
 
-For missing values apart from floats, pandas uses the Python `None` object. While it might seem confusing that you will encounter two different kinds of values that say essentially the same thing, there are sound programmatic reasons for this design choice and, in practice, going this route enables pandas to deliver a good compromise for the vast majority of cases. Notwithstanding this, both `None` and `NaN` carry restrictions that you need to be mindful of with regards to how they can be used.
-
-Check out more about `NaN` and `None` from the [notebook](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/4-Data-Science-Lifecycle/15-analyzing/notebook.ipynb)!
+Use `isnull()` or its alias `isna()` to detect missing values across these types, rather than comparing values directly with `NaN`. The [accompanying notebook](notebook.ipynb) explores these examples.
 
 - **Detecting null values**: In `pandas`, the `isnull()` and `notnull()` methods are your primary methods for detecting null data. Both return Boolean masks over your data. We will be using `numpy` for `NaN` values:
 ```python
@@ -135,7 +133,7 @@ example1
 2     
 dtype: object
 ```
-Note that this should look like your output from `example3[example3.notnull()]`. The difference here is that, rather than just indexing on the masked values, `dropna` has removed those missing values from the `Series` `example1`.
+This keeps the same entries as `example1[example1.notnull()]` would before the assignment. `dropna()` returns a filtered Series; assigning it back to `example1` saves that result.
 
 Because `DataFrame`s have two dimensions, they afford more options for dropping data.
 
@@ -174,7 +172,7 @@ example2.dropna(axis='columns')
 ```
 Notice that this can drop a lot of data that you might want to keep, particularly in smaller datasets. What if you just want to drop rows or columns that contain several or even just all null values? You specify those setting in `dropna` with the `how` and `thresh` parameters.
 
-By default, `how='any'` (if you would like to check for yourself or see what other parameters the method has, run `example4.dropna?` in a code cell). You could alternatively specify `how='all'` so as to drop only rows or columns that contain all null values. Let's expand our example `DataFrame` to see this in action.
+By default, `how='any'` (to inspect the parameters, run `example2.dropna?` in a notebook code cell). You could alternatively specify `how='all'` to drop only rows or columns that contain all null values. Let's expand our example `DataFrame` to see this in action.
 
 ```python
 example2[3] = np.nan
@@ -223,7 +221,7 @@ dtype: float64
 ```
 You can **forward-fill** null values, which is to use the last valid value to fill a null:
 ```python
-example3.fillna(method='ffill')
+example3.ffill()
 ```
 ```
 a    1.0
@@ -235,7 +233,7 @@ dtype: float64
 ```
 You can also **back-fill** to propagate the next valid value backward to fill a null:
 ```python
-example3.fillna(method='bfill')
+example3.bfill()
 ```
 ```
 a    1.0
@@ -247,7 +245,7 @@ dtype: float64
 ```
 As you might guess, this works the same with `DataFrame`s, but you can also specify an `axis` along which to fill null values. taking the previously used `example2` again:
 ```python
-example2.fillna(method='ffill', axis=1)
+example2.ffill(axis=1)
 ```
 ```
 	0	1	2	3
@@ -255,7 +253,7 @@ example2.fillna(method='ffill', axis=1)
 1	2.0	5.0	8.0	8.0
 2	NaN	6.0	9.0	9.0
 ```
-Notice that when a previous value is not available for forward-filling, the null value remains.
+Notice that when a previous value is not available for forward-filling, the null value remains. `axis=1` fills across columns; only do this when neighboring columns represent values that can meaningfully replace one another. Forward- or back-filling down rows likewise requires a meaningful row order.
 
 > **Takeaway:** There are multiple ways to deal with missing values in your datasets. The specific strategy you use (removing them, replacing them, or even how you replace them) should be dictated by the particulars of that data. You will develop a better sense of how to deal with missing values the more you handle and interact with datasets.
 

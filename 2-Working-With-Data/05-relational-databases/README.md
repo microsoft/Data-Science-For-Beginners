@@ -20,7 +20,7 @@ Let's begin our exploration by starting a table to store information about citie
 | Atlanta  | United States |
 | Auckland | New Zealand   |
 
-Notice the column names of **city**, **country** and **population** describe the data being stored, and each row has information about one city.
+Notice the column names **City** and **Country** describe the data being stored, and each row has information about one city.
 
 ## The shortcomings of a single table approach
 
@@ -68,7 +68,7 @@ But before we create the next table, we need to figure out how to reference each
 | 2       | Atlanta  | United States |
 | 3       | Auckland | New Zealand   |
 
-> ✅ You will notice we use the terms "id" and "primary key" interchangeably during this lesson. The concepts here apply to DataFrames, which you will explore later. DataFrames don't use the terminology of "primary key", however you will notice they behave much in the same way.
+> ✅ Here, each ID is a primary key: it must be unique and cannot be missing. Later you will use DataFrame indexes to label rows, but those labels can be duplicated, so an index does not automatically provide the same guarantees.
 
 With our cities table created, let's store the rainfall. Rather than duplicating the full information about the city, we can use the id. We should also ensure the newly created table has an *id* column as well, as all tables should have an id or primary key.
 
@@ -134,7 +134,7 @@ Let's retrieve the rainfall for 2019 for all our cities.
 We're going to do this in steps. The first step is to join the data together by indicating the columns for the seam - **city_id** as highlighted before.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
     INNER JOIN rainfall ON cities.city_id = rainfall.city_id
@@ -143,7 +143,7 @@ FROM cities
 We have highlighted the two columns we want, and the fact we want to join the tables together by the **city_id**. Now we can add the `WHERE` statement to filter out only year 2019.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
     INNER JOIN rainfall ON cities.city_id = rainfall.city_id

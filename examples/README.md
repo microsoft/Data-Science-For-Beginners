@@ -14,13 +14,23 @@ Each example is self-contained and includes:
 
 ### Prerequisites
 Before running these examples, make sure you have:
-- Python 3.7 or higher installed
+- Standard, non-free-threaded CPython **3.13.5** for the exact compatibility baseline
 - Basic understanding of how to run Python scripts
+
+Python 3.13.5 is not the latest security patch. Follow your organization's update
+policy rather than downgrading an existing installation. The
+[installation guide](../INSTALLATION.md#python-3135-validation-scope) records the
+exact checks: examples 01-03 passed; plotting examples 04-05 still require runtime
+validation with Matplotlib.
 
 ### Installing Required Libraries
 ```bash
-pip install pandas numpy matplotlib
+python -m pip install pandas numpy matplotlib
 ```
+
+Use a virtual environment, a separate space for this project's Python packages,
+as described in the [installation guide](../INSTALLATION.md). The first example
+uses only Python's built-in tools; the later examples introduce pandas and Matplotlib.
 
 ## 📖 Examples Overview
 
@@ -100,6 +110,16 @@ This example shows you a complete workflow from start to finish.
 4. **Run the code**: Execute each example and observe the output. Compare it with what you expected.
 
 5. **Build on it**: Once you understand an example, try extending it with your own ideas.
+
+For example, from the repository root run `python examples/02_loading_data.py`.
+You can also open a terminal in `examples` and run `python 02_loading_data.py`.
+Each script locates its input dataset relative to the script itself, so changing
+your terminal's folder does not change which dataset it reads. The visualization
+examples save their PNG files in your terminal's current working directory.
+
+The bird example uses the included Minnesota bird-species dataset, not bird-strike
+incident records. The honey dataset is historical: use its `year` column to check
+the time period before describing a result as a current trend.
 
 ## 💡 Tips for Beginners
 

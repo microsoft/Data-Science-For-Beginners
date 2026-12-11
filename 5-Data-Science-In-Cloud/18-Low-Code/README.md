@@ -1,339 +1,123 @@
-# Data Science in the Cloud: The "Low code/No code" way 
+# Data Science in the Cloud: Low-Code Training with Azure Machine Learning
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/18-DataScience-Cloud.png)|
-|:---:|
-| Data Science In The Cloud: Low Code - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+You have explored data locally. Now let's use a visual interface to compare several classification models without writing cloud-training code. **Classification** means predicting a category; here the categories are `0` and `1`.
 
-Table of contents:
+This lesson uses **Azure Machine Learning studio**, the browser interface for Azure Machine Learning. It preserves the course's classical machine learning goal: learning a relationship from labeled tabular data. Generative AI produces content and is a different workflow; see [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners) for those processes, including Microsoft Foundry.
 
-- [Data Science in the Cloud: The "Low code/No code" way](#data-science-in-the-cloud-the-low-codeno-code-way)
-  - [Pre-Lecture quiz](#pre-lecture-quiz)
-  - [1. Introduction](#1-introduction)
-    - [1.1 What is Azure Machine Learning?](#11-what-is-azure-machine-learning)
-    - [1.2 The Heart Failure Prediction Project:](#12-the-heart-failure-prediction-project)
-    - [1.3 The Heart Failure Dataset:](#13-the-heart-failure-dataset)
-  - [2. Low code/No code training of a model in Azure ML Studio](#2-low-codeno-code-training-of-a-model-in-azure-ml-studio)
-    - [2.1 Create an Azure ML workspace](#21-create-an-azure-ml-workspace)
-    - [2.2 Compute Resources](#22-compute-resources)
-      - [2.2.1 Choosing the right options for your compute resources](#221-choosing-the-right-options-for-your-compute-resources)
-      - [2.2.2 Creating a compute cluster](#222-creating-a-compute-cluster)
-    - [2.3 Loading the Dataset](#23-loading-the-dataset)
-    - [2.4 Low code/No Code training with AutoML](#24-low-codeno-code-training-with-automl)
-  - [3. Low code/No Code model deployment and endpoint consumption](#3-low-codeno-code-model-deployment-and-endpoint-consumption)
-    - [3.1 Model deployment](#31-model-deployment)
-    - [3.2 Endpoint consumption](#32-endpoint-consumption)
-  - [🚀 Challenge](#-challenge)
-  - [Post-Lecture Quiz](#post-lecture-quiz)
-  - [Review & Self Study](#review--self-study)
-  - [Assignment](#assignment)
-  
-## [Pre-Lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/34)
 
-## 1. Introduction
-### 1.1 What is Azure Machine Learning?
+Use the quiz to recall the cloud concepts from Lesson 17. You do not need to create resources to review the concepts in this lesson.
 
-The Azure cloud platform is more than 200 products and cloud services designed to help you bring new solutions to life.
-Data scientists expend a lot of effort exploring and pre-processing data, and trying various types of model-training algorithms to produce accurate models. These tasks are time consuming, and often make inefficient use of expensive compute hardware.
+If you cannot use Azure, complete the planning alternative in the assignment. Clearly distinguish a proposed workflow from one you have actually run.
 
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) is a cloud-based platform for building and operating machine learning solutions in Azure. It includes a wide range of features and capabilities that help data scientists prepare data, train models, publish predictive services, and monitor their usage. Most importantly, it helps them to increase their efficiency by automating many of the time-consuming tasks associated with training models; and it enables them to use cloud-based compute resources that scale effectively, to handle large volumes of data while incurring costs only when actually used.
+## Understand the question and data
 
-Azure ML provides all the tools developers and data scientists need for their machine learning workflows. These include:
+We will use the public [UCI Heart Failure Clinical Records dataset](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records), also available on [Kaggle](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data). Its 299 rows describe patients who **already had heart failure**. The target column, `DEATH_EVENT`, records whether a patient died during follow-up. It does not record a future heart attack or the onset of heart failure.
 
-- **Azure Machine Learning Studio**: it is a web portal in Azure Machine Learning for low-code and no-code options for model training, deployment, automation, tracking and asset management. The studio integrates with the Azure Machine Learning SDK for a seamless experience.
-- **Jupyter Notebooks**: quickly prototype and test ML models.
-- **Azure Machine Learning Designer**: allows to drag-n-drop modules to build experiments and then deploy pipelines in a low-code environment.
-- **Automated machine learning UI (AutoML)** : automates iterative tasks of machine learning model development, allowing to build ML models with high scale, efficiency, and productivity, all while sustaining model quality.
-- **Data Labelling**: an assisted ML tool to automatically label data.
-- **Machine learning extension for Visual Studio Code**: provides a full-featured development environment for building and managing ML projects.
-- **Machine learning CLI**: provides commands for managing Azure ML resources from the command line.
-- **Integration with open-source frameworks** such as PyTorch, TensorFlow, Scikit-learn and many more for training, deploying, and managing the end-to-end machine learning process.
-- **MLflow**: It is an open-source library for managing the life cycle of your machine learning experiments. **MLFlow Tracking** is a component of MLflow that logs and tracks your training run metrics and model artifacts, irrespective of your experiment's environment.
+Our learning goal is to compare candidate classifiers and evaluate their limitations—not to build a medical decision tool. Follow-up periods vary, the sample is small, and a binary classification exercise does not account for time-to-event or differences in patient populations. These limitations remain even if a model achieves a high score.
 
-### 1.2 The Heart Failure Prediction Project:
+| Columns | Meaning |
+|---|---|
+| `age`, `anaemia`, `diabetes`, `high_blood_pressure`, `sex`, `smoking` | Recorded patient characteristics; binary fields use `0` and `1` |
+| `creatinine_phosphokinase`, `ejection_fraction`, `platelets`, `serum_creatinine`, `serum_sodium` | Recorded clinical measurements; consult the UCI data dictionary for units |
+| `time` | Follow-up duration in days; **exclude this input** |
+| `DEATH_EVENT` | Label to predict: `1` indicates death during follow-up, `0` indicates no recorded death during follow-up |
 
-There is no doubt that making and building projects is the best way to put your skills and knowledge to the test. In this lesson, we are going to explore two different ways of building a data science project for the prediction of heart failure attacks in Azure ML Studio, through Low code/No code and through the Azure ML SDK as shown in the following schema:
+`time` is not known at the first visit. Including it in an initial-visit predictor would introduce **data leakage**: information unavailable when a prediction is made leaks into model development. Exclude it from the actual input file, not just from a chart or explanation.
 
-![project-schema](images/project-schema.PNG)
+## Prepare a small, reproducible experiment
 
-Each way has its own pros and cons. The Low code/No code way is easier to start with as it involves interacting with a GUI (Graphical User Interface), with no prior knowledge of code required. This method enables quick testing of the project's viability and to create POC (Proof Of Concept). However, as the project grows and things need to be production ready, it is not feasible to create resources through GUI. We need to programmatically automate everything, from the creation of resources, to the deployment of a model. This is where knowing how to use the Azure ML SDK becomes crucial.
+A **training set** supplies examples used to build models. A separate **test set** supplies examples reserved for a final check. We will also use **cross-validation**, which repeatedly holds back part of the training set to compare candidate models without using the final test set.
 
-|                   | Low code/No code | Azure ML SDK              |
-|-------------------|------------------|---------------------------|
-| Expertise in code | Not required     | Required                  |
-| Time to develop   | Fast and easy    | Depends on code expertise |
-| Production ready  | No               | Yes                       |
+Download and extract `heart_failure_clinical_records_dataset.csv` from the UCI dataset page. With Python, pandas, NumPy, and scikit-learn available, run the shared local preparation helper from this lesson directory:
 
-### 1.3 The Heart Failure Dataset: 
-
-Cardiovascular diseases (CVDs) are the number 1 cause of death globally, accounting for 31% of all deaths worldwide. Environmental and behavioral risk factors such as use of tobacco, unhealthy diet and obesity, physical inactivity and harmful use of alcohol could be used as features for estimation models. Being able to estimate the probability of the development of a CVD could be of great use to prevent attacks in high risk people.
-
-Kaggle has made a [Heart Failure dataset](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data) publicly available, that we are going to use for this project. You can download the dataset now. This is a tabular dataset with 13 columns (12 features and 1 target variable) and 299 rows. 
-
-|    | Variable name             | Type            | Description                                               | Example           |
-|----|---------------------------|-----------------|-----------------------------------------------------------|-------------------|
-| 1  | age                       | numerical       | age of the patient                                        | 25                |
-| 2  | anaemia                   | boolean         | Decrease of red blood cells or haemoglobin                | 0 or 1            |
-| 3  | creatinine_phosphokinase  | numerical       | Level of CPK enzyme in the blood                          | 542               |
-| 4  | diabetes                  | boolean         | If the patient has diabetes                               | 0 or 1            |
-| 5  | ejection_fraction         | numerical       | Percentage of blood leaving the heart on each contraction | 45                |
-| 6  | high_blood_pressure       | boolean         | If the patient has hypertension                           | 0 or 1            |
-| 7  | platelets                 | numerical       | Platelets in the blood                                    | 149000            |
-| 8  | serum_creatinine          | numerical       | Level of serum creatinine in the blood                    | 0.5               |
-| 9  | serum_sodium              | numerical       | Level of serum sodium in the blood                        | jun               |
-| 10 | sex                       | boolean         | woman or man                                              | 0 or 1            |
-| 11 | smoking                   | boolean         | If the patient smokes                                     | 0 or 1            |
-| 12 | time                      | numerical       | follow-up period (days)                                   | 4                 |
-|----|---------------------------|-----------------|-----------------------------------------------------------|-------------------|
-| 21 | DEATH_EVENT [Target]      | boolean         | if the patient dies during the follow-up period           | 0 or 1            |
-
-Once you have the dataset, we can start the project in Azure.
-
-## 2. Low code/No code training of a model in Azure ML Studio
-### 2.1 Create an Azure ML workspace
-To train a model in Azure ML you first need to create an Azure ML workspace. The workspace is the top-level resource for Azure Machine Learning, providing a centralized place to work with all the artifacts you create when you use Azure Machine Learning. The workspace keeps a history of all training runs, including logs, metrics, output, and a snapshot of your scripts. You use this information to determine which training run produces the best model. [Learn more](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-It is recommended to use the most up-to-date browser that's compatible with your operating system. The following browsers are supported:
-
-- Microsoft Edge (The new Microsoft Edge, latest version. Not Microsoft Edge legacy)
-- Safari (latest version, Mac only)
-- Chrome (latest version)
-- Firefox (latest version)
-
-To use Azure Machine Learning, create a workspace in your Azure subscription. You can then use this workspace to manage data, compute resources, code, models, and other artifacts related to your machine learning workloads.
-
-> **_NOTE:_** Your Azure subscription will be charged a small amount for data storage as long as the Azure Machine Learning workspace exists in your subscription, so we recommend you to delete the Azure Machine Learning workspace when you are no longer using it.
-
-1. Sign into the [Azure portal](https://ms.portal.azure.com/) using the Microsoft credentials associated with your Azure subscription.
-2. Select **＋Create a resource**
-   
-   ![workspace-1](images/workspace-1.PNG)
-
-   Search for Machine Learning and select the Machine Learning tile
-
-   ![workspace-2](images/workspace-2.PNG)
-
-   Click the create button
-
-   ![workspace-3](images/workspace-3.PNG)
-
-   Fill in the settings as follows:
-   - Subscription: Your Azure subscription
-   - Resource group: Create or select a resource group
-   - Workspace name: Enter a unique name for your workspace
-   - Region: Select the geographical region closest to you
-   - Storage account: Note the default new storage account that will be created for your workspace
-   - Key vault: Note the default new key vault that will be created for your workspace
-   - Application insights: Note the default new application insights resource that will be created for your workspace
-   - Container registry: None (one will be created automatically the first time you deploy a model to a container)
-
-    ![workspace-4](images/workspace-4.PNG)
-
-   - Click the create + review and then on the create button
-3. Wait for your workspace to be created (this can take a few minutes). Then go to it in the portal. You can find it through the Machine Learning Azure service.
-4. On the Overview page for your workspace, launch Azure Machine Learning studio (or open a new browser tab and navigate to https://ml.azure.com), and sign into Azure Machine Learning studio using your Microsoft account. If prompted, select your Azure directory and subscription, and your Azure Machine Learning workspace.
-   
-![workspace-5](images/workspace-5.PNG)
-
-5. In Azure Machine Learning studio, toggle the ☰ icon at the top left to view the various pages in the interface. You can use these pages to manage the resources in your workspace.
-
-![workspace-6](images/workspace-6.PNG)
-
-You can manage your workspace using the Azure portal, but for data scientists and Machine Learning operations engineers, Azure Machine Learning Studio provides a more focused user interface for managing workspace resources.
-
-### 2.2 Compute Resources
-
-Compute Resources are cloud-based resources on which you can run model training and data exploration processes. There are four kinds of compute resource you can create:
-
-- **Compute Instances**: Development workstations that data scientists can use to work with data and models. This involves the creation of a Virtual Machine (VM) and launch a notebook instance. You can then train a model by calling a computer cluster from the notebook.
-- **Compute Clusters**: Scalable clusters of VMs for on-demand processing of experiment code. You will need it when training a model. Compute clusters can also employ specialized GPU or CPU resources.
-- **Inference Clusters**: Deployment targets for predictive services that use your trained models.
-- **Attached Compute**: Links to existing Azure compute resources, such as Virtual Machines or Azure Databricks clusters.
-
-
-#### 2.2.1 Choosing the right options for your compute resources
-
-Some key factors are to consider when creating a compute resource and those choices can be critical decisions to make. 
-
-**Do you need CPU or GPU ?**
-
-A CPU (Central Processing Unit) is the electronic circuitry that executes instructions comprising a computer program. A GPU (Graphics Processing Unit) is a specialized electronic circuit that can execute graphics-related code at a very high rate. 
-
-The main difference between CPU and GPU architecture is that a CPU is designed to handle a wide-range of tasks quickly (as measured by CPU clock speed), but are limited in the concurrency of tasks that can be running. GPUs are designed for parallel computing and therefore are much better at deep learning tasks.
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| Less expensive                          | More expensive              |
-| Lower level of concurrency              | Higher level of concurrency |
-| Slower in training deep learning models | Optimal for deep learning   |
-
-
-**Cluster Size**
-
-Larger clusters are more expensive but will result in better responsiveness. Therefore, if you have time but not enough money, you should start with a small cluster. Conversely, if you have money but not much time, you should start with a larger cluster.
-
-**VM Size**
-
-Depending on your time and budgetary constraints, you can vary the size of your RAM, disk, number of cores and clock speed. Increasing all those parameters will be costlier, but will result in better performance.
-
-**Dedicated or Low-Priority Instances ?**
-
-A low-priority instance means that it is interruptible: essentially, Microsoft Azure can take those resources and assign them to another task, thus interrupting a job. A dedicated instance, or non-interruptible, means that the job will never be terminated without your permission.
-This is another consideration of time vs money, since interruptible instances are less expensive than dedicated ones.
-
-#### 2.2.2 Creating a compute cluster
-
-In the [Azure ML workspace](https://ml.azure.com/) that we created earlier, go to compute and you will be able to see the different compute resources we just discussed (i.e compute instances, compute clusters, inference clusters and attached compute). For this project, we are going to need a compute cluster for model training. In the Studio, Click on the "Compute" menu, then the "Compute cluster" tab and click on the "+ New" button to create a compute cluster.
-
-![22](images/cluster-1.PNG)
-
-1. Choose your options: Dedicated vs Low priority, CPU or GPU, VM size and core number (you can keep the default settings for this project).
-2. Click on the Next button.
-
-![23](images/cluster-2.PNG)
-
-3. Give the cluster a compute name 
-4. Choose your options: Minimum/Maximum number of nodes, Idle seconds before scale down, SSH access. Note that if the minimum number of nodes is 0, you will save money when the cluster is idle. Note that the higher the number of maximum nodes, the shorter the training will be. The maximum number of nodes recommended is 3.  
-5. Click on the "Create" button. This step may take a few minutes. 
-
-![29](images/cluster-3.PNG)
-
-Awesome! Now that we have a Compute cluster, we need to load the data to Azure ML Studio. 
-
-### 2.3 Loading the Dataset
-
-1. In the [Azure ML workspace](https://ml.azure.com/) that we created earlier, click on "Datasets" in the left menu and click on the "+ Create dataset" button to create a dataset. Choose the "From local files" option and select the Kaggle dataset we downloaded earlier.
-   
-   ![24](images/dataset-1.PNG)
-
-2. Give your dataset a name, a type and a description. Click Next. Upload the data from files. Click Next.
-   
-   ![25](images/dataset-2.PNG)
-
-3. In the Schema, change the data type to Boolean for the following features: anaemia, diabetes, high blood pressure, sex, smoking, and DEATH_EVENT. Click Next and Click Create.
-   
-   ![26](images/dataset-3.PNG)
-
-Great! Now that the dataset is in place and the compute cluster is created, we can start the training of the model!
-
-### 2.4 Low code/No Code training with AutoML 
-
-Traditional machine learning model development is resource-intensive, requires significant domain knowledge and time to produce and compare dozens of models. 
-Automated machine learning (AutoML), is the process of automating the time-consuming, iterative tasks of machine learning model development. It allows data scientists, analysts, and developers to build ML models with high scale, efficiency, and productivity, all while sustaining model quality. It reduces the time it takes to get production-ready ML models, with great ease and efficiency. [Learn more](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. In the [Azure ML workspace](https://ml.azure.com/) that we created earlier click on "Automated ML" in the left menu and select the dataset you just uploaded. Click Next.
-
-   ![27](images/aml-1.PNG)
-
-2.  Enter a new experiment name, the target column (DEATH_EVENT) and the compute cluster we created. Click Next.
-   
-   ![28](images/aml-2.PNG)
-
-3. Choose "Classification" and Click Finish. This step might take between 30 minutes to 1 hour, depending upon your compute cluster size.
-    
-    ![30](images/aml-3.PNG)
-
-4. Once the run is complete, click on the "Automated ML" tab, click on your run, and click on the Algorithm in the "Best model summary" card.
-    
-    ![31](images/aml-4.PNG)
-
-Here you can see a detailed description of the best model that AutoML generated. You can also explore other modes generated in the Models tab. Take a few minutes to explore the models in the Explanations (preview button). Once you have chosen the model you want to use (here we will chose the best model selected by autoML), we will see how we can deploy it.
-
-## 3. Low code/No Code model deployment and endpoint consumption
-### 3.1 Model deployment
-
-The automated machine learning interface allows you to deploy the best model as a web service in a few steps. Deployment is the integration of the model so that it can make predictions based on new data and identify potential areas of opportunity. For this project, deployment to a web service means that medical applications will be able to consume the model to be able to make live predictions of their patients risk to get a heart attack.
-
-In the best model description, click on the "Deploy" button.
-    
-![deploy-1](images/deploy-1.PNG)
-
-15. Give it a name, a description, compute type (Azure Container Instance), enable authentication and click on Deploy. This step might take about 20 minutes to complete. The deployment process entails several steps including registering the model, generating resources, and configuring them for the web service. A status message appears under Deploy status. Select Refresh periodically to check the deployment status. It is deployed and running when the status is "Healthy".
-
-![deploy-2](images/deploy-2.PNG)
-
-16. Once it has been deployed, click on the Endpoint tab and click on the endpoint you just deployed. You can find here all the details you need to know about the endpoint. 
-
-![deploy-3](images/deploy-3.PNG)
-
-Amazing! Now that we have a model deployed, we can start the consumption of the endpoint.
-
-### 3.2 Endpoint consumption
-
-Click on the "Consume" tab. Here you can find the REST endpoint and a python script in the consumption option. Take some time to read the python code. 
-
-This script can be run directly from your local machine and will consume your endpoint.
-
-![35](images/consumption-1.PNG)
-
-Take a moment to check those 2 lines of code: 
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
+```powershell
+python ..\19-Azure\prepare_data.py --csv "<path-to-downloaded-csv>" --output ..\19-Azure\generated
 ```
-The `url` variable is the REST endpoint found in the consume tab and the `api_key` variable is the primary key also found in the consume tab (only in the case you have enabled authentication). This is how the script can consume the endpoint.
 
-18. Running the script, you should see the following output:
-    ```python
-    b'"{\\"result\\": [true]}"'
-    ```
-This means that the prediction of heart failure for the data given is true. This makes sense because if you look more closely at the data automatically generated in the script, everything is at 0 and false by default. You can change the data with the following input sample:
+Replace the placeholder with your local CSV path. The helper does not contact Azure. It validates numeric data, removes `time`, keeps the remaining 11 input features, and makes a reproducible stratified 80/20 split. **Stratified** means that both parts retain approximately the original class proportions.
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
-```
-The script should return :
-    ```python
-    b'"{\\"result\\": [true, false]}"'
-    ```
+You will use these generated files:
 
-Congratulations! You just consumed the model deployed and trained it on Azure ML !
+• **`generated\train\heart.csv`**: 239 training rows with the label column.
 
-> **_NOTE:_** Once you are done with the project, don't forget to delete all the resources.
-## 🚀 Challenge
+• **`generated\test\heart.csv`**: 60 held-out rows with the same columns.
 
-Look closely at the model explanations and details that AutoML generated for the top models. Try to understand why the best model is better than the other ones. What algorithms were compared? What are the differences between them? Why is the best one performing better in this case?
+• **`generated\sample-request.json`**: The held-out inputs without labels, ready for an optional endpoint test.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+The helper also creates MLTable definitions for Lesson 19. An **MLTable** describes how Azure Machine Learning should read a table. Do not mix the held-out rows back into training or choose the winning model by repeatedly inspecting their results.
 
-## Review & Self Study
+## Check access and costs before using Azure
 
-In this lesson, you learned how to train, deploy and consume a model to predict heart failure risk in a Low code/No code fashion in the cloud. If you have not done it yet, dive deeper into the model explanations that AutoML generated for the top models and try to understand why the best model is better than others.
+The following steps use the current [studio AutoML training workflow](https://learn.microsoft.com/azure/machine-learning/how-to-use-automated-ml-for-ml-models?view=azureml-api-2). **Automated machine learning (AutoML)** tries algorithms and settings, then ranks candidates using a metric you choose. It does not make data suitable automatically or prove that a model is safe to deploy.
 
-You can go further into Low code/No code AutoML by reading this [documentation](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+You need an Azure subscription, an existing Azure Machine Learning workspace or permission to create one, access to workspace storage, and available CPU compute quota in the workspace's region. Ask your course administrator for an approved learning workspace. Follow the [current resource setup guide](https://learn.microsoft.com/azure/machine-learning/quickstart-create-resources?view=azureml-api-2) only if you are authorized to create resources.
 
-## Assignment
+• **Training compute**: Use an approved CPU compute cluster. Start small; this dataset does not require a GPU. A cluster with minimum nodes `0` can scale down when idle, while its maximum node count limits its size.
 
-[Low code/No code Data Science project on Azure ML](assignment.md)
+• **Budget**: Review VM pricing and regional availability. Training, explanation jobs, storage, and deployed endpoints can incur charges. More nodes can run more trials concurrently but do not guarantee greater accuracy.
+
+• **Identity**: Use your organization's Microsoft Entra identity and appropriate workspace permissions. Do not copy credentials, keys, account identifiers, or authentication output into this repository.
+
+• **Cleanup**: Plan how you will remove your own learning deployment and stop unused compute before you start. Do not delete shared resources.
+
+## Create and submit the training job
+
+Open [Azure Machine Learning studio](https://ml.azure.com) and select the intended workspace. The steps below describe the current workflow without relying on the older screenshots retained in this folder. If labels move, consult the linked studio guide rather than selecting a different service.
+
+First configure the data and target. Then review limits and validation before submitting; the final submission starts paid cloud work.
+
+1. Select **Authoring > Automated ML > New automated ML job**. Choose **Train automatically** if prompted.
+2. Under **Basic settings**, choose an experiment name such as `heart-failure-education`. An experiment groups related jobs; a job is one submitted training workflow.
+3. Under **Task type & data**, select **Classification** and **Create** a data asset. A data asset is a named reference to data in the workspace.
+4. Choose **Tabular**, **From local files**, and an approved datastore. Upload only `generated\train\heart.csv`, not the original CSV or the entire generated folder.
+5. Review the comma delimiter, UTF-8 encoding, headers, column names, and numeric types. Confirm that `time` is absent and `DEATH_EVENT` contains `0` and `1`. Finish creating the asset and select it for training.
+6. Under **Task settings**, choose `DEATH_EVENT` as the target column. Keep deep learning off for this small tabular exercise.
+7. In additional settings, choose **AUCWeighted** as the primary metric. It summarizes how well a model ranks the classes over possible decision thresholds. It is not the percentage of predictions that are correct.
+8. Under **Limits**, start with **3 trials**, **1 concurrent trial**, an experiment timeout of **30 minutes**, and a trial timeout of **10 minutes**. Disable optional ensembles where offered for this short exercise. These limits reduce work; they are not a spending cap or a guaranteed completion time.
+9. Under **Validate and test**, select **k-fold cross-validation** with **5 folds**. Do not provide the held-out test data as validation data.
+10. If the **Test data** feature is available, create/select a separate tabular asset from `generated\test\heart.csv`. This automatic test feature is documented as **preview**; it is optional. If it is unavailable, keep the test file for the endpoint evaluation in Lesson 19 rather than substituting training rows.
+11. Select the approved CPU compute cluster. Review data, target, limits, validation, compute, and expected charges, then select **Submit training job** only when ready.
+
+If a job fails, read its error details before resubmitting. A permission, quota, or data-format error is a setup issue to investigate—not evidence that you need more expensive hardware. Avoid leaving several accidental training jobs running.
+
+## Compare results before considering deployment
+
+Wait for the parent job to finish, then open **Models + child jobs**. A **trial**, also called a child job, trains one candidate. Compare the recorded validation metric, not just the algorithm's name.
+
+Review the confusion matrix and class-specific results as well. A **confusion matrix** counts correct and incorrect predictions for each class; it can reveal missed positive cases that an overall accuracy score hides. If you request explanations, remember they can require additional paid compute and do not establish cause and effect.
+
+Record your selected model and explain why it was chosen. If automatic testing was available, review the final held-out results once. If not, report only validation results at this stage. Neither a high validation score nor an explanation makes this dataset clinically representative.
+
+## Optional: deploy and test an MLflow model
+
+Deployment is optional and paid. An **endpoint** is an address that receives input and returns predictions; a **deployment** is the model and compute serving behind it. You can learn about training without keeping an online endpoint running.
+
+Use the current [MLflow managed-online-endpoint guide](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2), not an Azure Container Instances web-service tutorial. **MLflow** packages the model, its input description, and its dependencies so that the service can load it consistently.
+
+1. Open the selected child job's **Outputs + logs** and locate `outputs/mlflow-model`. Confirm that it contains `MLmodel` and `conda.yaml`. Register that folder as an **MLflow** model. Do not register only `model.pkl`.
+2. In **Endpoints > Real-time endpoints > Create**, select the registered model. Use **Managed online** deployment, a unique endpoint name, and a small supported VM size with sufficient memory and quota.
+3. Select **Microsoft Entra token (`aad_token`)** authentication in the endpoint options. Your identity needs permission to score the endpoint as well as manage it. Do not disable authentication or substitute a key. See the [authentication guide](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) if these permissions are missing.
+4. For this MLflow model, let the service infer the scoring script and environment from the package. Review `conda.yaml`; required AutoML inference dependencies must remain available. Do not replace them with a generic scikit-learn environment.
+5. Review costs and create the deployment only when approved. Wait for successful provisioning. In **Test**, submit the contents of `generated\sample-request.json`. If studio testing is blocked by your identity permissions, use the keyless SDK invocation in Lesson 19 after the permissions are corrected.
+6. Compare predictions with the labels in the held-out CSV in the same row order. A predicted `0` means the model predicts the dataset's no-recorded-death class, not that a patient is healthy. Predictions may differ between training runs.
+
+If the model folder or dependencies differ, stop and inspect the job artifacts. Do not invent a scoring path or replace a missing package with a different version until you understand the model's requirements.
+
+## Clean up your learning resources
+
+Stopping requests does not stop endpoint charges. Delete your learning endpoint after testing; deleting the endpoint also removes its deployments. Verify in **Endpoints** that deletion completed, including after a failed deployment.
+
+Cancel any jobs you no longer need. Let an approved zero-minimum training cluster scale down, and stop any notebook compute instance you started. Review stored data and model artifacts with the workspace owner: archiving an asset does not necessarily remove the underlying files or their storage charges. Delete a whole resource group only if you own it and nothing else in it is needed.
+
+## [Post-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+
+You have connected data preparation, model selection, validation, and optional deployment. Use the quiz to check which responsibilities remain yours even when AutoML handles the search.
+
+For another way to repeat these steps, continue to the SDK v2 workflow in Lesson 19. Both approaches use the same classical machine learning service.
+
+## Review and assignment
+
+Explain why the follow-up duration was excluded and how the test rows were protected from model selection. Then describe one limitation that cannot be fixed merely by trying more algorithms.
+
+Complete the [low-code project assignment](assignment.md). Without Azure access, prepare the same experiment plan and identify which cloud steps remain untested.

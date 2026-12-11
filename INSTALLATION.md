@@ -2,6 +2,9 @@
 
 This guide will help you set up your environment to work with the Data Science for Beginners curriculum.
 
+Start with the Python setup for lessons and examples. The quiz app and documentation
+server are optional, so you can add those tools when you need them.
+
 ## Table of Contents
 
 - [Prerequisites](#prerequisites)
@@ -21,15 +24,19 @@ Before you begin, you should have:
 
 ### Option 1: GitHub Codespaces (Recommended for Beginners)
 
-The easiest way to get started is with GitHub Codespaces, which provides a complete development environment in your browser.
+GitHub Codespaces provides a development environment in your browser, without
+requiring a local Python installation. You need a GitHub account; usage allowances
+and charges depend on your account.
 
 1. Navigate to the [repository](https://github.com/microsoft/Data-Science-For-Beginners)
 2. Click the **Code** dropdown menu
 3. Select the **Codespaces** tab
 4. Click **Create codespace on main**
-5. Wait for the environment to initialize (2-3 minutes)
+5. Wait for the environment to initialize
 
-Your environment is now ready with all dependencies pre-installed!
+This repository does not currently include a custom dev container configuration,
+so do not assume that lesson packages are pre-installed. In the Codespaces terminal,
+follow the Python environment and package steps below before opening a notebook.
 
 ### Option 2: Local Development
 
@@ -74,49 +81,60 @@ cd Data-Science-For-Beginners
 
 ### Step 3: Install Python and Jupyter
 
-Python 3.7 or higher is required for the data science lessons.
+Use standard, non-free-threaded **CPython 3.13.5** as the compatibility baseline
+for the local Python examples. Choose the [Python 3.13.5 release](https://www.python.org/downloads/release/python-3135/)
+when reproducing this exact environment.
+
+Python 3.13.5 is an older maintenance release, not the latest security update.
+Do not downgrade a newer, security-patched installation globally or override your
+organization's patching policy. Keep exact-version experiments in a separate
+environment. See the [Python version status](https://devguide.python.org/versions/)
+for supported releases.
+
+Cloud SDKs can have different Python requirements. Use a separate environment and
+the current service instructions linked in the cloud lessons; local checks do
+not certify cloud package installation, training, or deployment.
 
 **Windows:**
-1. Download Python from [python.org](https://www.python.org/downloads/)
+1. Download the standard Windows installer from the [Python 3.13.5 release page](https://www.python.org/downloads/release/python-3135/).
 2. During installation, check "Add Python to PATH"
-3. Verify installation:
+3. Verify that the selected interpreter reports `Python 3.13.5`:
 ```bash
 python --version
 ```
 
 **macOS:**
-```bash
-# Using Homebrew
-brew install python3
+Use the macOS installer from the same release page, or your organization's
+approved Python version manager. A generic Homebrew installation may select a
+different version. Verify the interpreter before creating the virtual environment:
 
-# Verify installation
-python3 --version
+```bash
+python3.13 --version
 ```
 
 **Linux:**
+Your distribution's `python3` package may provide a different version. Use an
+approved version manager to install Python 3.13.5 alongside the system Python;
+do not replace the interpreter used by your operating system.
+
 ```bash
-# Most Linux distributions come with Python pre-installed
-python3 --version
-
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
-
-# Fedora
-sudo dnf install python3 python3-pip
+python3.13 --version
 ```
 
 ### Step 4: Set Up Python Environment
 
 It's recommended to use a virtual environment to keep dependencies isolated.
+In the commands below, `python` must refer to your selected Python 3.13.5
+interpreter. On macOS/Linux, you may need `python3.13` until the environment is
+activated.
 
 ```bash
 # Create a virtual environment
 python -m venv venv
 
 # Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+# On Windows PowerShell:
+.\venv\Scripts\Activate.ps1
 
 # On macOS/Linux:
 source venv/bin/activate
@@ -127,12 +145,37 @@ source venv/bin/activate
 Install the required data science libraries:
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+```
+
+`python -m pip` installs packages into the Python environment you selected. Some
+lessons introduce additional libraries; install those only when the lesson needs them.
+
+### Python 3.13.5 Validation Scope
+
+Exact-version checks passed using the Windows x64 build of CPython 3.13.5 with
+the existing installed pandas 2.3.3, NumPy 2.4.4, and scikit-learn 1.8.0 packages. Checks covered
+examples 01-03, Lesson 8's data-preparation cells, local lifecycle notebook cells,
+and both Azure notebooks' default local-only stages. The sample-path and cloud
+data-preparation regression tests also passed. These package versions describe
+the checked environment; they are not dependency pins.
+
+This was not a fresh package installation or a complete course execution.
+Plotting examples 04-05, full Jupyter rendering, R, large external-dataset
+workflows, and Azure training/deployment still need their own checks. After
+installing the required packages, rerun the available regression tests with
+your selected interpreter:
+
+```bash
+python -m unittest discover -s scripts -p test_examples.py -v
+python -m unittest discover -s 5-Data-Science-In-Cloud/19-Azure -p test_prepare_data.py -v
 ```
 
 ### Step 6: Install Node.js and npm (For Quiz App)
 
-The quiz application requires Node.js and npm.
+The quiz application uses Vue 3 and Vite. Choose a supported Node.js version that
+meets [`quiz-app/package.json`](quiz-app/package.json), such as Node.js 22.24 or
+newer in the 22.x line, or a supported 24.x/26.x release.
 
 **Windows/macOS:**
 - Download from [nodejs.org](https://nodejs.org/) (LTS version recommended)
@@ -140,25 +183,14 @@ The quiz application requires Node.js and npm.
 
 **Linux:**
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
+
+For Linux installation options, follow the [Node.js download instructions](https://nodejs.org/en/download).
+Distribution package managers may provide an older version, so check the version
+before continuing.
 
 ### Step 7: Install Quiz App Dependencies
 
@@ -167,7 +199,7 @@ npm --version
 cd quiz-app
 
 # Install dependencies
-npm install
+npm ci
 
 # Return to root directory
 cd ..
@@ -175,7 +207,7 @@ cd ..
 
 ### Step 8: Install Docsify (Optional)
 
-For offline access to documentation:
+For serving the documentation on your own computer:
 
 ```bash
 npm install -g docsify-cli
@@ -188,7 +220,7 @@ npm install -g docsify-cli
 ```bash
 # Activate your virtual environment if not already activated
 # On Windows:
-venv\Scripts\activate
+.\venv\Scripts\Activate.ps1
 # On macOS/Linux:
 source venv/bin/activate
 
@@ -208,7 +240,8 @@ cd quiz-app
 npm run serve
 ```
 
-The quiz app should be available at `http://localhost:8080` (or another port if 8080 is busy).
+Open the address printed by Vite, normally `http://localhost:5173`. If that port is
+busy, Vite may choose another available port.
 
 ### Test Documentation Server
 
@@ -219,16 +252,16 @@ docsify serve
 
 The documentation should be available at `http://localhost:3000`.
 
-## Using VS Code Dev Containers
+## Using VS Code with a Container
 
-If you have Docker installed, you can use VS Code Dev Containers:
+If you already use Docker, the VS Code Dev Containers extension can open a folder
+inside a container. A container is a separate environment for your tools and packages.
 
-1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop)
-2. Install [Visual Studio Code](https://code.visualstudio.com/)
-3. Install the [Remote - Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-4. Open the repository in VS Code
-5. Press `F1` and select "Remote-Containers: Reopen in Container"
-6. Wait for the container to build (first time only)
+There is no checked-in `.devcontainer` configuration in this repository. Follow
+the [Dev Containers getting-started guide](https://code.visualstudio.com/docs/devcontainers/containers)
+to add a Python configuration to your own fork, then install the lesson packages
+inside it. Local Python or Codespaces are simpler starting points if you are new
+to containers.
 
 ## Next Steps
 

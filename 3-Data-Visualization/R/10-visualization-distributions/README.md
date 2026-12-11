@@ -6,7 +6,7 @@
 
 In the previous lesson, you learned some interesting facts about a dataset about the birds of Minnesota. You found some erroneous data by visualizing outliers and looked at the differences between bird categories by their maximum length.
 
-## [Pre-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/18)
+## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 ## Explore the birds dataset
 
 Another way to dig into data is by looking at its distribution, or how the data is organized along an axis. Perhaps, for example, you'd like to learn about the general distribution, for this dataset, of the maximum wingspan or maximum body mass for the birds of Minnesota. 
@@ -16,7 +16,7 @@ Let's discover some facts about the distributions of data in this dataset. In yo
 ```r
 library(ggplot2)
 
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 
 birds_filtered <- subset(birds, MaxWingspan < 500)
 head(birds_filtered)
@@ -57,7 +57,7 @@ ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + geom_histogram(bins=30)+yl
 
 ![distribution-30bins](images/distribution-30bins.png)
 
-This chart shows the distribution in a bit more granular fashion. A chart less skewed to the left could be created by ensuring that you only select data within a given range:
+This chart shows the distribution in more detail. Most observations are small with a long tail toward larger values, called **right skew**. Filtering to a smaller range lets us inspect small species, but changes which species the chart describes:
 
 Filter your data to get only those birds whose body mass is under 60, and show 30 `bins`:
 
@@ -69,7 +69,7 @@ ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) +
 
 ![filtered histogram](images/filtered-histogram.png)
 
-✅ Try some other filters and data points. To see the full distribution of the data, remove the `['MaxBodyMass']` filter to show labeled distributions.
+✅ Try other ranges. To return to the data before the body-mass filter, plot `birds_filtered` instead of `birds_filtered_1`.
 
 The histogram offers some nice color and labeling enhancements to try as well:
 
@@ -100,16 +100,15 @@ This dataset also includes good information about the bird category and its genu
 These are text-based values so you will need to do a transform to create a histogram. Using the filteredBirds dataframe, display its conservation status alongside its Minimum Wingspan. What do you see? 
 
 ```r
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EX'] <- 'x1' 
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'CR'] <- 'x2'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EN'] <- 'x3'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'NT'] <- 'x4'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'VU'] <- 'x5'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'LC'] <- 'x6'
-
 ggplot(data=birds_filtered_1, aes(x = MinWingspan, fill = ConservationStatus)) +
   geom_histogram(position = "identity", alpha = 0.4, bins = 20) +
-  scale_fill_manual(name="Conservation Status",values=c("red","green","blue","pink"),labels=c("Endangered","Near Threathened","Vulnerable","Least Concern"))
+  scale_fill_manual(
+    name = "Conservation Status",
+    values = c(EX="red", CR="orange", EN="yellow", NT="green", VU="blue", LC="gray"),
+    breaks = c("EX", "CR", "EN", "NT", "VU", "LC"),
+    labels = c("Extinct", "Critically Endangered", "Endangered",
+               "Near Threatened", "Vulnerable", "Least Concern")) +
+  labs(x = "Minimum wingspan (cm)", y = "Species count")
 ```
 
 ![wingspan and conservation collation](images/wingspan-conservation-collation.png)
@@ -158,7 +157,7 @@ ggplot(data=birds_filtered_1,aes(x = MaxBodyMass, fill = Order)) +
 
 Histograms are a more sophisticated type of chart than basic scatterplots, bar charts, or line charts. Go on a search on the internet to find good examples of the use of histograms. How are they used, what do they demonstrate, and in what fields or areas of inquiry do they tend to be used?
 
-## [Post-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/19)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
 ## Review & Self Study
 

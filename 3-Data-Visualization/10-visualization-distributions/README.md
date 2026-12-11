@@ -61,7 +61,7 @@ plt.show()
 ```
 ![distribution over the entire dataset with larger bins param](images/dist2-wb.png)
 
-This chart shows the distribution in a bit more granular fashion. A chart less skewed to the left could be created by ensuring that you only select data within a given range:
+This chart shows the distribution in more detail. Most observations are small, with a long tail toward larger values: this is called **right skew**. To inspect smaller species more closely, select a range, remembering that this changes which species the chart describes:
 
 Filter your data to get only those birds whose body mass is under 60, and show 40 `bins`:
 
@@ -113,7 +113,9 @@ x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
 x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
 x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
 
-kwargs = dict(alpha=0.5, bins=20)
+import numpy as np
+bins = np.histogram_bin_edges(filteredBirds['MinWingspan'].dropna(), bins=20)
+kwargs = dict(alpha=0.5, bins=bins)
 
 plt.hist(x1, **kwargs, color='red', label='Extinct')
 plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
@@ -122,13 +124,13 @@ plt.hist(x4, **kwargs, color='green', label='Near Threatened')
 plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
 plt.hist(x6, **kwargs, color='gray', label='Least Concern')
 
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
+plt.gca().set(title='Conservation Status', xlabel='Min Wingspan (cm)', ylabel='Species count')
 plt.legend();
 ```
 
 ![wingspan and conservation collation](images/histogram-conservation-wb.png)
 
-There doesn't seem to be a good correlation between minimum wingspan and conservation status. Test other elements of the dataset using this method. You can try different filters as well. Do you find any correlation?
+All groups use the same bin edges, so a bar at a given position represents the same wingspan range in every group. The vertical axis counts listed species, not individual birds. This plot alone does not establish a relationship with conservation status; group sizes differ and some groups may be empty after filtering. Try other measurements and filters, and describe what changes.
 
 ## Density plots
 

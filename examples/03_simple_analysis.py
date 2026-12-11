@@ -13,6 +13,7 @@ What you'll learn:
 Prerequisites: pandas library (install with: pip install pandas)
 """
 
+from pathlib import Path
 import pandas as pd
 
 print("=" * 70)
@@ -22,7 +23,8 @@ print()
 
 # Load a dataset - we'll use the honey production data
 print("📂 Loading honey production data...")
-data = pd.read_csv('../data/honey.csv')
+data_path = Path(__file__).resolve().parent.parent / 'data' / 'honey.csv'
+data = pd.read_csv(data_path)
 print("✅ Data loaded!\n")
 
 # Quick look at the data

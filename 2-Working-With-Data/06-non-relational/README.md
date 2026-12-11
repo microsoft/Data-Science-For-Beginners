@@ -49,7 +49,7 @@ NoSQL is an umbrella term for the different ways to store non-relational data an
 
 ![Graphical representation of a columnar data store showing a customer database with two column families named Identity and Contact Info](images/columnar-db.png)
 
-[Columnar](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) data stores organizes data into columns and rows like a relational data structure but each column is divided into groups called a column family, where all the data under one column is related and can be retrieved and changed in one unit. 
+[Wide-column or column-family](https://learn.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#column-family-data-stores) stores organize related columns into groups called column families. Rows can have different sets of columns. These NoSQL stores differ from analytical column-oriented databases, which store each table column together to speed up large scans.
 
 
 ### Document Data Stores with the Azure Cosmos DB 
@@ -115,6 +115,7 @@ In most instances, APIs that return JSON data can be directly transferred and st
     "_etag": "\"00000000-0000-0000-9f84-a0958ad901d7\"",
     "_attachments": "attachments/",
     "_ts": 1630537000
+}
 ```
 
 The fields of interest in this document are: `created_at`, `id`, and `text`.

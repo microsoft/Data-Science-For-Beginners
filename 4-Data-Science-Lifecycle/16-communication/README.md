@@ -30,7 +30,7 @@ When communicating data, there will be cases where you will be using one-way com
 ### Your Responsibilities as a communicator
 When communicating, it is your job to make sure that your receiver(s) are taking away the information that you want them to take away. When you’re communicating data, you don’t just want your receivers to takeaway numbers, you want your receivers to takeaway a story that’s informed by your data. A good data communicator is a good storyteller.
 
-How do you tell a story with data? There are infinite ways – but below are 6 that we will talk about in this lesson.
+How do you tell a story with data? There are many ways—below are five that we will explore in this lesson.
 1.	Understand Your Audience, Your Medium, & Your Communication Method
 2.	Begin with the End in Mind
 3.	Approach it Like an Actual Story
@@ -73,7 +73,7 @@ How do you begin with the end in mind? Before communicating your data, write dow
 
 Be Aware – While starting with the end in mind is ideal, you don’t want to communicate only the data that supports your intended takeaways. Doing this is called Cherry-Picking, which happens when a communicator only communicates data that supports the point they are tying to make and ignores all other data.
 
-If all the data that you collected clearly supports your intended takeaways, great. But if there is data that you collected that doesn’t support your takeaways, or even supports an argument against your key takeaways, you should communicate that data as well. If this happens, be upfront with your audience and let them know why you're choosing to stick with your story even though all the data doesn't necessarily support it. 
+If some findings challenge your intended takeaways, share them too. Reconsider your conclusion rather than holding on to a preferred story. Explain what the evidence supports, where uncertainty remains, and what further information could help. This gives your audience a sound basis for making a decision.
 
 
 ### 3. Approach it Like an Actual Story
@@ -121,7 +121,7 @@ How do you use emotion when communicating data? Below are a couple of ways.
 		 - Yellow is usually optimism and happiness
 
 # Communication Case Study
-Emerson is a Product Manager for a mobile app. Emerson has noticed that customers submit 42% more complaints and bug reports on the weekends. Emerson also noticed that customers who submit a complaint that goes unanswered after 48 hours are 32% more likely to give the app a rating of 1 or 2 in the app store.
+In this fictional example, Emerson is a Product Manager for a mobile app. Emerson has noticed that customers submit 42% more complaints and bug reports on the weekends. Emerson also noticed that customers who submit a complaint that goes unanswered after 48 hours are 32% more likely to give the app a rating of 1 or 2 in the app store. Here, "32% more likely" is a relative increase, not an increase of 32 percentage points. The association does not establish that the delay caused the low rating.
 
 After doing research, Emerson has a couple of solutions that will address the issue. Emerson sets up a 30-minute meeting with the 3 company leads to communicate the data and the proposed solutions.
 
@@ -147,7 +147,7 @@ It could be laid out this way: "Currently, our app's rating in the app store is 
 
 **Conflict** Emerson could then move to talk for the next 5 minutes or so on the conflict.
 
-It could go like this: “Users submit 42% more complaints and bug reports on the weekends. Customers who submit a complaint that goes unanswered after 48 hours are more 32% less likely to give our app a rating over a 2 in the app store. Improving our app's rating in the app store to a 4 would improve our visibility by 20-30%, which I project would increase revenue by 10%." Of course, Emerson should be prepared to justify these numbers. 
+It could go like this: “Users submit 42% more complaints and bug reports on the weekends. Customers whose complaints go unanswered after 48 hours are 32% more likely to give our app a rating of 1 or 2. Let's test whether faster responses improve customer experience before projecting effects on ratings or revenue.” Emerson should also explain the time period, comparison groups, and uncertainty behind these figures.
 
 **Climax** After laying the groundwork, Emerson could then move to the Climax for 5 or so minutes. 
 

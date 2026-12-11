@@ -80,7 +80,7 @@ export default {
         id: j,
         name: characters[j],
         _size: this.getCount(characters[j]) + 20,
-        _color: "#" + Math.floor(Math.random() * 16777215).toString(16),
+        _color: "#" + Math.floor(Math.random() * 16777216).toString(16).padStart(6, "0"),
       });
     }
   },

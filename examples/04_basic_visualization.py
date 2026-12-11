@@ -15,6 +15,7 @@ Prerequisites:
 - matplotlib library (install with: pip install matplotlib)
 """
 
+from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -25,7 +26,8 @@ print()
 
 # Load data
 print("📂 Loading honey production data...")
-data = pd.read_csv('../data/honey.csv')
+data_path = Path(__file__).resolve().parent.parent / 'data' / 'honey.csv'
+data = pd.read_csv(data_path)
 print("✅ Data loaded!\n")
 
 # For better display, we'll use a subset of the data
@@ -197,7 +199,7 @@ print("  ✓ Plot multiple data series on one chart")
 print("  ✓ Customize colors, labels, and titles")
 print("  ✓ Save your visualizations as image files")
 print()
-print("Your visualizations have been saved in the examples/ folder!")
+print("Your visualizations have been saved in your current working directory!")
 print()
 print("Try this yourself:")
 print("  • Change the colors of your charts")

@@ -10,7 +10,7 @@ While databases offer very efficient ways to store data and query them using que
 Data processing can be programmed in any programming language, but there are certain languages that are higher level with respect to working with data. Data scientists typically prefer one of the following languages:
 
 * **[Python](https://www.python.org/)**, a general-purpose programming language, which is often considered one of the best options for beginners due to its simplicity. Python has a lot of additional libraries that can help you solve many practical problems, such as extracting your data from ZIP archive, or converting picture to grayscale. In addition to data science, Python is also often used for web development. 
-* **[R](https://www.r-project.org/)** is a traditional toolbox developed with statistical data processing in mind. It also contains large repository of libraries (CRAN), making it a good choice for data processing. However, R is not a general-purpose programming language, and is rarely used outside of data science domain.
+* **[R](https://www.r-project.org/)** is a programming language designed for statistical computing and graphics. Its large package repository, CRAN, supports data processing and analysis. R can also support tasks such as web applications and reporting, although statistics remains a major focus.
 * **[Julia](https://julialang.org/)** is another language developed specifically for data science. It is intended to give better performance than Python, making it a great tool for scientific experimentation.
 
 In this lesson, we will focus on using Python for simple data processing. We will assume basic familiarity with the language. If you want a deeper tour of Python, you can refer to one of the following resources:
@@ -45,10 +45,10 @@ Here is a piece of code that you would typically use to import those libraries i
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy import ... # you need to specify exact sub-packages that you need
+from scipy import stats
 ``` 
 
-Pandas is centered around a few basic concepts.
+Here, `stats` is SciPy's statistics module. Import only the modules you need for your own analysis. Pandas is centered around a few basic concepts.
 
 ### Series 
 
@@ -79,13 +79,15 @@ total_items.plot()
 ```
 ![Time Series Plot](images/timeseries-2.png)
 
-> **Note** that we are not using simple syntax `total_items+additional_items`. If we did, we would have received a lot of `NaN` (*Not a Number*) values in the resulting series. This is because there are missing values for some of the index point in the `additional_items` series, and adding `Nan` to anything results in `NaN`. Thus we need to specify `fill_value` parameter during addition.
+> **Note** that we use `items_sold.add(additional_items, fill_value=0)` rather than `items_sold + additional_items`. The weekly series has no entry for most days. Pandas aligns the dates, and ordinary addition would produce `NaN` (*Not a Number*, used here for a missing value) on those days. `fill_value=0` treats the absent weekly contribution as zero.
 
 With time series, we can also **resample** the series with different time intervals. For example, suppose we want to compute mean sales volume monthly. We can use the following code:
 ```python
-monthly = total_items.resample("1M").mean()
+monthly = total_items.resample(pd.offsets.MonthEnd()).mean()
 ax = monthly.plot(kind='bar')
 ```
+`pd.offsets.MonthEnd()` groups daily values into calendar months, labeled by the last day of each month. Taking `mean()` then gives the average daily total for each month.
+
 ![Monthly Time Series Averages](images/timeseries-3.png)
 
 ### DataFrame
@@ -93,7 +95,7 @@ ax = monthly.plot(kind='bar')
 A DataFrame is essentially a collection of series with the same index. We can combine several series together into a DataFrame:
 ```python
 a = pd.Series(range(1,10))
-b = pd.Series(["I","like","to","play","games","and","will","not","change"],index=range(0,9))
+b = pd.Series(["I","like","to","use","Python","and","Pandas","very","much"],index=range(0,9))
 df = pd.DataFrame([a,b])
 ```
 This will create a horizontal table like this:
@@ -210,7 +212,7 @@ This overview covers most important concepts of Pandas, however, the library is 
 
 ## 🚀 Challenge 1: Analyzing COVID Spread
 
-First problem we will focus on is modelling of epidemic spread of COVID-19. In order to do that, we will use the data on the number of infected individuals in different countries, provided by the [Center for Systems Science and Engineering](https://systems.jhu.edu/) (CSSE) at [Johns Hopkins University](https://jhu.edu/). Dataset is available in [this GitHub Repository](https://github.com/CSSEGISandData/COVID-19).
+First, we will explore historical reports of confirmed COVID-19 cases from the [Center for Systems Science and Engineering](https://systems.jhu.edu/) (CSSE) at [Johns Hopkins University](https://jhu.edu/). The [dataset repository](https://github.com/CSSEGISandData/COVID-19) was archived in March 2023 and is no longer updated. Reported cases are not a count of all infections; testing and reporting practices affect the results. This is a data-processing exercise, not a current public-health forecast.
 
 Since we want to demonstrate how to deal with data, we invite you to open [`notebook-covidspread.ipynb`](notebook-covidspread.ipynb) and read it from top to bottom. You can also execute cells, and do some challenges that we have left for you at the end.
 
@@ -228,11 +230,11 @@ While data very often comes in tabular form, in some cases we need to deal with 
 
 ## 🚀 Challenge 2: Analyzing COVID Papers
 
-In this challenge, we will continue with the topic of COVID pandemic, and focus on processing scientific papers on the subject. There is [CORD-19 Dataset](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) with more than 7000 (at the time of writing) papers on COVID, available with metadata and abstracts (and for about half of them there is also full text provided).
+In this challenge, we will process historical scientific papers using the [CORD-19 dataset](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge). It contains paper metadata, abstracts, and some full texts; its final release was in June 2022. Counting mentions of a medicine tells us about this collection of papers, not whether that medicine is safe or effective.
 
 A full example of analyzing this dataset using [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health/?WT.mc_id=academic-77958-bethanycheum) cognitive service is described [in this blog post](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). We will discuss simplified version of this analysis.
 
-> **NOTE**: We do not provide a copy of the dataset as part of this repository. You may first need to download the [`metadata.csv`](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge?select=metadata.csv) file from [this dataset on Kaggle](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge). Registration with Kaggle may be required. You may also download the dataset without registration [from here](https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/historical_releases.html), but it will include all full texts in addition to metadata file.
+> Download `metadata.csv` from [Kaggle](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge?select=metadata.csv) and save it beside `notebook-papers.ipynb`. Registration may be required. The [official historical archive](https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/historical_releases.html) is another source, but its final full release is about 18.7 GB compressed; only the metadata is needed here. The notebook reads that local CSV rather than relying on the former course-hosted download.
 
 Open [`notebook-papers.ipynb`](notebook-papers.ipynb) and read it from top to bottom. You can also execute cells, and do some challenges that we have left for you at the end.
 
@@ -242,15 +244,15 @@ Open [`notebook-papers.ipynb`](notebook-papers.ipynb) and read it from top to bo
 
 Recently, very powerful AI models have been developed that allow us to understand images. There are many tasks that can be solved using pre-trained neural networks, or cloud services. Some examples include:
 
-* **Image Classification**, which can help you categorize the image into one of the pre-defined classes. You can easily train your own image classifiers using services such as [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum)
-* **Object Detection** to detect different objects in the image. Services such as [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum) can detect a number of common objects, and you can train [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum) model to detect some specific objects of interest.
-* **Face Detection**, including Age, Gender and Emotion detection. This can be done via [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum).
+* **Image Classification**, which assigns an image to a category, such as a type of plant. You can train a model using [Azure Machine Learning's image classification support](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-auto-train-image-models).
+* **Object Detection**, which locates objects within an image as well as identifying their categories. [Azure Machine Learning supports object detection models](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-auto-train-image-models) for custom image datasets.
+* **Face Detection**, which locates faces in an image. This is different from identifying a person or inferring their feelings. Azure Face retired emotion and gender inference; check the [current Face documentation](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-identity) for available features and access restrictions.
 
 All those cloud services can be called using [Python SDKs](https://docs.microsoft.com/samples/azure-samples/cognitive-services-python-sdk-samples/cognitive-services-python-sdk-samples/?WT.mc_id=academic-77958-bethanycheum), and thus can be easily incorporated into your data exploration workflow. 
 
 Here are some examples of exploring data from Image data sources:
 * In the blog post [How to Learn Data Science without Coding](https://soshnikov.com/azure/how-to-learn-data-science-without-coding/) we explore Instagram photos, trying to understand what makes people give more likes to a photo. We first extract as much information from pictures as possible using [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum), and then use [Azure Machine Learning AutoML](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml/?WT.mc_id=academic-77958-bethanycheum) to build interpretable model.
-* In [Facial Studies Workshop](https://github.com/CloudAdvocacy/FaceStudies) we use [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum) to extract emotions on people on photographs from events, in order to try to understand what makes people happy. 
+* The historical [Facial Studies Workshop](https://github.com/CloudAdvocacy/FaceStudies) used features that have since been retired. Treat it as a discussion of the limitations of facial analysis, not a runnable guide to measuring happiness: a facial expression does not reliably establish someone's emotional state.
 
 ## Conclusion
 

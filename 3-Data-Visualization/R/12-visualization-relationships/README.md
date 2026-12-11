@@ -10,18 +10,18 @@ This dataset of about 600 items displays honey production in many U.S. states. S
 
 It will be interesting to visualize the relationship between a given state's production per year and, for example, the price of honey in that state. Alternately, you could visualize the relationship between states' honey yield per colony. This year span covers the devastating 'CCD' or 'Colony Collapse Disorder' first seen in 2006 (http://npic.orst.edu/envir/ccd.html), so it is a poignant dataset to study. 🐝
 
-## [Pre-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/22)
+## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-In this lesson, you can use ggplot2, which you have used before, as a good library to visualize relationships between variables. Particularly interesting is the use of ggplot2's `geom_point`and `qplot` function that allows scatter plots and line plots to quickly visualize '[statistical relationships](https://ggplot2.tidyverse.org/)', which allow the data scientist to better understand how variables relate to each other.
+In this lesson, you can use ggplot2 to visualize relationships between variables. We will use `geom_point()` for scatterplots and `geom_line()` for line charts. These show patterns worth investigating, but a pattern alone does not establish cause and effect.
 
 ## Scatterplots
 
 Use a scatterplot to show how the price of honey has evolved, year over year, per state. ggplot2, using `ggplot` and `geom_point`, conveniently groups the state data and displays data points for both categorical and numeric data. 
 
-Let's start by importing the data and Seaborn:
+Let's start by importing the data. Run the examples with the working directory set to this lesson folder:
 
 ```r
-honey=read.csv('../../data/honey.csv')
+honey=read.csv('../../../data/honey.csv')
 head(honey)
 ```
 You notice that the honey data has several interesting columns, including year and price per pound. Let's explore this data, grouped by U.S. state:
@@ -96,21 +96,27 @@ To discover a correlation between some of the variables in this dataset, let's e
 Question: Is there a clear rise in price of honey per pound year over year? You can most easily discover that by creating a single line chart:
 
 ```r
-qplot(honey$year,honey$priceperlb, geom='smooth', span =0.5, xlab = "year",ylab = "priceperlb")
+annual_price <- aggregate(priceperlb ~ year, data = honey, FUN = mean)
+ggplot(annual_price, aes(x = year, y = priceperlb)) +
+  geom_line() +
+  labs(y = "Mean state price per pound")
 ```
-Answer: Yes, with some exceptions around the year 2003:
+This plots the mean of the reported state-level prices for each year, not a production-weighted national price. Compare years to find increases and decreases:
 
 ![line chart 1](images/line1.png)
 
 Question: Well, in 2003 can we also see a spike in the honey supply? What if you look at total production year over year?
 
-```python
-qplot(honey$year,honey$totalprod, geom='smooth', span =0.5, xlab = "year",ylab = "totalprod")
+```r
+annual_production <- aggregate(totalprod ~ year, data = honey, FUN = sum)
+ggplot(annual_production, aes(x = year, y = totalprod)) +
+  geom_line() +
+  labs(y = "Total reported production (lb)")
 ```
 
 ![line chart 2](images/line2.png)
 
-Answer: Not really. If you look at total production, it actually seems to have increased in that particular year, even though generally speaking the amount of honey being produced is in decline during these years.
+Here, we sum production across reported states instead of smoothing individual state observations. Check which states reported each year before interpreting a change in totals. This chart alone cannot explain a change in prices.
 
 Question: In that case, what could have caused that spike in the price of honey around 2003? 
 
@@ -123,8 +129,8 @@ Facet grids take one facet of your dataset (in our case, you can choose 'year' t
 Create a facet grid by using `facet_wrap` as recommended by [ggplot2's documentation](https://ggplot2.tidyverse.org/reference/facet_wrap.html). 
 
 ```r
-ggplot(honey, aes(x=yieldpercol, y = numcol,group = 1)) + 
-  geom_line() + facet_wrap(vars(year))
+ggplot(honey, aes(x=yieldpercol, y = numcol)) +
+  geom_point() + facet_wrap(vars(year), ncol = 3)
 ```
 In this visualization, you can compare the yield per colony and number of colonies year over year, side by side with a wrap set at 3 for the columns:
 
@@ -138,17 +144,20 @@ Try a multiline plot by superimposing two lineplots on top of each other, using 
 
 
 ```r
-par(mar = c(5, 4, 4, 4) + 0.3)              
-plot(honey$year, honey$numcol, pch = 16, col = 2,type="l")              
+annual <- aggregate(cbind(numcol, totalprod) ~ year, data = honey, FUN = sum)
+annual$yieldpercol <- annual$totalprod / annual$numcol
+par(mar = c(5, 4, 4, 4) + 0.3)
+plot(annual$year, annual$numcol, pch = 16, col = 2, type = "l",
+     xlab = "Year", ylab = "Reported colonies")
 par(new = TRUE)                             
-plot(honey$year, honey$yieldpercol, pch = 17, col = 3,              
+plot(annual$year, annual$yieldpercol, pch = 17, col = 3,
      axes = FALSE, xlab = "", ylab = "",type="l")
-axis(side = 4, at = pretty(range(y2)))      
+axis(side = 4, at = pretty(range(annual$yieldpercol)))
 mtext("colony yield", side = 4, line = 3)   
 ```
 ![superimposed plots](images/dual-line.png)
 
-While nothing jumps out to the eye around the year 2003, it does allow us to end this lesson on a little happier note: while there are overall a declining number of colonies, the number of colonies is stabilizing even if their yield per colony is decreasing.
+We summed reported colonies and calculated colony-weighted yield as total production divided by the colony total. Each series has its own vertical scale, so line crossings do not mean equal values. This historical dataset alone cannot establish colony health or explain production changes.
 
 Go, bees, go!
 
@@ -156,11 +165,11 @@ Go, bees, go!
 ## 🚀 Challenge
 
 In this lesson, you learned a bit more about other uses of scatterplots and line grids, including facet grids. Challenge yourself to create a facet grid using a different dataset, maybe one you used prior to these lessons. Note how long they take to create and how you need to be careful about how many grids you need to draw using these techniques.
-## [Post-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/23)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
 ## Review & Self Study
 
 Line plots can be simple or quite complex. Do a bit of reading in the [ggplot2 documentation](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) on the various ways you can build them. Try to enhance the line charts you built in this lesson with other methods listed in the docs.
 ## Assignment
 
-[Dive into the beehive](assignment.md)
+[Dive into the beehive](../../12-visualization-relationships/assignment.md)

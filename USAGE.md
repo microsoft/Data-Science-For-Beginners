@@ -74,33 +74,58 @@ jupyter notebook
 ### Running Notebook Cells
 
 1. **Execute a cell**: Press `Shift + Enter` or click the "Run" button
-2. **Execute all cells**: Select "Cell" → "Run All" from the menu
+2. **Execute all cells**: Use the **Run All Cells** command; in Jupyter Notebook 7 it is in the **Run** menu
 3. **Restart kernel**: Select "Kernel" → "Restart" if you encounter issues
 
 ### Example: Working with Data in a Notebook
 
+Run these examples from a notebook opened in the repository root. A notebook's
+working directory is the folder used to resolve relative file paths; it is not
+necessarily the folder where you first started Jupyter.
+
+Start by loading the included bird-species dataset. A pandas `DataFrame` is a table
+of rows and columns, like a spreadsheet.
+
 ```python
-# Import required libraries
 import pandas as pd
-import numpy as np
+birds = pd.read_csv('data/birds.csv')
+birds.head()
+```
+
+`read_csv` reads the real file included in this repository. `head()` displays its
+first five rows, so you can check the column names before choosing one to analyze.
+
+Now select one measurement and summarize it. `dropna()` leaves out missing values;
+`describe()` reports the count, mean, and other summary statistics.
+
+```python
+import pandas as pd
+birds = pd.read_csv('data/birds.csv')
+wingspans = birds['MaxWingspan'].dropna()
+print(wingspans.describe())
+```
+
+`MaxWingspan` records maximum wingspan in millimeters for each species. These
+measurements describe species, not individual birds counted in the wild.
+
+Finally, put a chart in a reusable function. A histogram groups numerical values
+into intervals, helping you see where measurements are concentrated.
+
+```python
+import pandas as pd
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
-
-# Explore the data
-df.head()
-df.info()
-df.describe()
-
-# Create a visualization
-plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
-plt.show()
+def plot_wingspans(data):
+    data['MaxWingspan'].dropna().hist(bins=20)
+    plt.xlabel('Maximum wingspan (mm)')
+    plt.ylabel('Number of species')
+    plt.show()
+birds = pd.read_csv('data/birds.csv')
+plot_wingspans(birds)
 ```
+
+The function accepts a table and draws the same kind of chart for that table.
+Try changing `bins=20` to `bins=10` and notice how the grouping changes.
 
 ### Saving Your Work
 
@@ -119,7 +144,7 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the printed address, normally http://localhost:5173
 ```
 
 ### Taking Quizzes
@@ -185,13 +210,24 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 
 ### Workflow 4: Cloud-Based Data Science
 
+Lessons 18-19 focus on classical machine learning: learning patterns from labeled
+tabular data, then evaluating and deploying a prediction model. Lesson 18 uses
+low-code tools; Lesson 19 uses the Azure Machine Learning SDK v2. An SDK (software
+development kit) provides tools for calling a service from code. Check costs and
+cleanup instructions before creating cloud resources.
+
+For generative AI, which creates content such as text and images, continue with
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners).
+That curriculum covers generative AI workflows, including Microsoft Foundry;
+those workflows do not replace the classical ML experiments in this course.
+
 ```bash
 # Learn about cloud data science (Lessons 17-19)
 cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
 
 ## Tips for Self-Learners
@@ -241,7 +277,7 @@ my_data = pd.read_csv('my-project/data.csv')
 ### Classroom Setup
 
 1. Review [for-teachers.md](for-teachers.md) for detailed guidance
-2. Set up a shared environment (GitHub Classroom or Codespaces)
+2. Choose a consistent Python environment for students, locally or in Codespaces
 3. Establish a communication channel (Discord, Slack, or Teams)
 
 ### Lesson Planning
@@ -255,14 +291,14 @@ my_data = pd.read_csv('my-project/data.csv')
 - **Week 9**: Cloud Data Science (Lessons 17-19)
 - **Week 10**: Real-World Applications & Final Projects (Lesson 20)
 
-### Running Docsify for Offline Access
+### Serving Lessons Locally
 
 ```bash
 # Serve documentation locally for classroom use
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# The current site loads Docsify and its theme from a CDN, so it still needs internet
 ```
 
 ### Assignment Grading
@@ -296,6 +332,15 @@ Deliverables:
 ```
 
 ## Working Offline
+
+Prepare while you still have an internet connection: clone the repository, install
+the packages for your chosen lessons, and download any external datasets. A local
+copy does not include linked videos, cloud services, or every dataset.
+
+The documentation currently loads Docsify and its theme from a content delivery
+network (CDN), which is an external server. Running `docsify serve` does not remove
+that dependency. For a fully offline classroom, prepare a separate copy with those
+assets stored locally and check each planned lesson before disconnecting.
 
 ### Download Resources
 
@@ -343,7 +388,7 @@ Each translation maintains the same structure as the English version.
 
 - [Microsoft Learn](https://docs.microsoft.com/learn/) - Additional learning paths
 - [Student Hub](https://docs.microsoft.com/learn/student-hub) - Resources for students
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Community forum
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - Community forum
 
 ### Related Curricula
 

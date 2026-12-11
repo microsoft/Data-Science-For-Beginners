@@ -23,7 +23,7 @@ This lesson focuses on 3 parts of the life cycle: capturing, processing and main
 ## Capturing
 
 The first stage of the lifecycle is very important as the next stages are dependent on it. It’s practically two stages combined into one: acquiring the data and defining the purpose and problems that need to be addressed. 
-Defining the goals of the project will require deeper context into the problem or question. First, we need to identify and acquire those who need their problem solved. These may be stakeholders in a business or sponsors of the project, who can help identify who or what will benefit from this project as well as what, and why they need it. A well-defined goal should be measurable and quantifiable to define an acceptable result. 
+Defining the goals of the project requires context about the problem or question. Start by identifying and speaking with the people affected by the problem. These may include stakeholders (people who use or are affected by the results) and project sponsors (people who provide resources). Together, agree on who should benefit and what a useful result would look like. A measurable goal helps the team check whether the project meets those needs.
 
 Questions a data scientist may ask:
 -	Has this problem been approached before? What was discovered?
@@ -49,7 +49,7 @@ The processing stage of the lifecycle focuses on discovering patterns in the dat
 
 Common techniques used in this stage are covered in the ML for Beginners curriculum.  Follow the links to learn more about them:
 
-- [Classification](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification):  Organizing data into categories for more efficient use.
+- [Classification](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): Learning from labeled examples to predict a category, such as whether an email is spam.
 - [Clustering](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering): Grouping data into similar groups.
 - [Regression](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): Determine the relationships between variables to predict or forecast values.
 
@@ -63,7 +63,7 @@ Here’s some aspects of modern data storage systems that can affect these choic
 
 **On premise vs off premise vs public or private cloud**
 
-On premise refers to hosting managing the data on your own equipment, like owning a server with hard drives that store the data, while off premise relies on equipment that you don’t own, such as a data center. The public cloud is a popular choice for storing data that requires no knowledge of how or where exactly the data is stored, where public refers to a unified underlying infrastructure that is shared by all who use the cloud. Some organizations have strict security policies that require that they have complete access to the equipment where the data is hosted and will rely on a private cloud that provides its own cloud services. You’ll learn more about data in the cloud in [later lessons](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/5-Data-Science-In-Cloud).
+On-premises storage runs on equipment at your organization's location. Off-premises storage runs elsewhere, such as a provider's data center. A public cloud shares provider-managed infrastructure among customers; this does not mean your data is public. A private cloud serves one organization and may run on-premises or at a provider's location. In either case, the team still needs to choose an appropriate data region, control access, and meet privacy requirements. You’ll learn more about data in the cloud in [later lessons](../../5-Data-Science-In-Cloud/README.md).
 
 **Cold vs hot data**
 
@@ -86,21 +86,20 @@ Here’s some things that a team may do with security in mind:
 
 There are many versions of the Data Science Lifecycle, where each step may have different names and number of stages but will contain the same processes mentioned within this lesson.
 
-Explore the [Team Data Science Process lifecycle](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) and the [Cross-industry standard process for data mining](https://www.datascience-pm.com/crisp-dm-2/). Name 3 similarities and differences between the two.
+Compare the historical Team Data Science Process (TDSP) diagram below with the [Cross-industry standard process for data mining (CRISP-DM)](https://www.datascience-pm.com/crisp-dm-2/). Identify three similarities and three differences. Focus on the work each stage describes, rather than expecting the stage names to match exactly.
 
 |Team Data Science Process (TDSP)|Cross-industry standard process for data mining (CRISP-DM)|
 |--|--|
 |![Team Data Science Lifecycle](./images/tdsp-lifecycle2.png) | ![Data Science Process Alliance Image](./images/CRISP-DM.png) |
-| Image by [Microsoft](https://docs.microsoft.comazure/architecture/data-science-process/lifecycle) | Image by [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
+| Historical TDSP image by Microsoft | Image by [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/27)
 
 ## Review & Self Study
 
-Applying the Data Science Lifecycle involves multiple roles and tasks, where some may focus on particular parts of each stage. The Team Data Science Process provides a few resources that explain the types of roles and tasks that someone may have in a project.
+Applying the data science lifecycle involves several roles, and people may focus on different stages. Use the diagrams above to consider who would define the problem, check data quality, evaluate results, and maintain the solution.
 
-* [Team Data Science Process roles and tasks](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)
-* [Execute data science tasks: exploration, modeling, and deployment](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/execute-data-science-tasks)
+The original Microsoft TDSP lifecycle, roles, and task documentation now redirects to [Plan for AI adoption](https://learn.microsoft.com/azure/cloud-adoption-framework/ai/plan). That current guide discusses business goals, responsibilities, resources, and measurable outcomes. It complements this lesson, but it does not reproduce the historical TDSP walkthrough.
 
 ## Assignment
 

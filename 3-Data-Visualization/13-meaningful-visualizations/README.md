@@ -122,10 +122,10 @@ You will complete a web app that will display an animated view of this social ne
 Loop through the .json object to capture the 'to' and 'from' data for the letters and build up the `links` object so that the visualization library can consume it:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
+      this.links = [];
       for (var i = 0; i < letters.length; i++) {
+          let f = -1;
+          let t = -1;
           for (var j = 0; j < characters.length; j++) {
               
             if (characters[j] == letters[i].from) {
@@ -135,11 +135,15 @@ Loop through the .json object to capture the 'to' and 'from' data for the letter
               t = j;
             }
         }
-        this.links.push({ sid: f, tid: t });
+        if (f !== -1 && t !== -1) {
+          this.links.push({ sid: f, tid: t });
+        }
       }
   ```
 
-Run your app from the terminal (npm run serve) and enjoy the visualization!
+Each letter starts with source and target IDs of `-1`, meaning "not found". Only add a link when both names match known characters; otherwise an unknown name could inherit the previous letter's ID and create a false connection. Clearing `links` first also makes it safe to rebuild the network.
+
+Run your app from the terminal (`npm run serve`) and enjoy the visualization!
 
 ## 🚀 Challenge
 

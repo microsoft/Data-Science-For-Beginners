@@ -67,7 +67,7 @@ Vast amounts of data are incomprehensible for a human being, but once we create 
 
 ## Types of Data
 
-As we have already mentioned, data is everywhere.  We just need to capture it in the right way!  It is useful to distinguish between **structured** and **unstructured** data. The former is typically represented in some well-structured form, often as a table or number of tables, while the latter is just a collection of files.  Sometimes we can also talk about **semi-structured** data, that have some sort of a structure that may vary greatly.
+As we have already mentioned, data is everywhere. It is useful to distinguish between **structured** data, organized using a defined set of fields, and **unstructured** data, such as free-form text, images, or video that do not fit neatly into those fields. **Semi-structured** data uses labels or tags to organize information without requiring every record to have the same fields. A file can contain any of these types; the way its contents are organized is what matters.
 
 | Structured                                                                   | Semi-structured                                                                                | Unstructured                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
@@ -107,8 +107,8 @@ The first step is to collect the data.  While in many cases it can be a straight
 Storing data can be challenging, especially if we are talking about big data.  When deciding how to store data, it makes sense to anticipate the way you would like to query the data in the future.  There are several ways data can be stored:
 <ul>
 <li>A relational database stores a collection of tables, and uses a special language called SQL to query them. Typically, tables are organized into different groups called schemas. In many cases we need to convert the data from original form to fit the schema.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">A NoSQL</a> database, such as <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, does not enforce schemas on data, and allows storing more complex data, for example, hierarchical JSON documents or graphs. However, NoSQL databases do not have the rich querying capabilities of SQL, and cannot enforce referential integrity, i.e. rules on how the data is structured in tables and governing the relationships between tables.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> storage is used for large collections of data in raw, unstructured form. Data lakes are often used with big data, where all data cannot fit on one machine, and has to be stored and processed by a cluster of servers. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> is the data format that is often used in conjunction with big data.</li> 
+<li>A <a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> database, such as <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">Azure Cosmos DB</a>, can store data as documents, graphs, or other non-relational structures. Many offer flexible schemas, meaning records need not all have the same fields. Query languages, validation rules, and support for relationships vary by database; some also support SQL-like queries.</li>
+<li>A <a href="https://en.wikipedia.org/wiki/Data_lake">data lake</a> stores collections of structured, semi-structured, and unstructured data, often alongside processed copies. Large datasets can be processed across a cluster, a group of computers working together. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> is a column-oriented file format often used for structured analytical data.</li>
 </ul>
 </dd>
 <dt>3) Data Processing</dt>

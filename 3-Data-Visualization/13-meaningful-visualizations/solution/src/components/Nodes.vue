@@ -26,10 +26,10 @@ export default {
   },
   methods: {
     createLinks(characters) {
-      //loop through letters
-      let f = 0;
-      let t = 0;
+      this.links = [];
       for (var i = 0; i < letters.length; i++) {
+          let f = -1;
+          let t = -1;
           for (var j = 0; j < characters.length; j++) {
               
             if (characters[j] == letters[i].from) {
@@ -39,7 +39,9 @@ export default {
               t = j;
             }
         }
-        this.links.push({ sid: f, tid: t });
+        if (f !== -1 && t !== -1) {
+          this.links.push({ sid: f, tid: t });
+        }
       }
       
     },
@@ -95,7 +97,7 @@ export default {
         id: j,
         name: characters[j],
         _size: this.getCount(characters[j]) + 20,
-        _color: "#" + Math.floor(Math.random() * 16777215).toString(16),
+        _color: "#" + Math.floor(Math.random() * 16777216).toString(16).padStart(6, "0"),
       });
     }
   },

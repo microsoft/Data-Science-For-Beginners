@@ -46,7 +46,7 @@ This data is a mix of text and numbers:
 |    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
 |    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Let's start by plotting some of the numeric data using a basic line plot. Suppose you wanted a view of the maximum wingspan for these interesting birds.
+Let's first try a line plot of maximum wingspan. The horizontal axis is just row order, not time or a continuous measurement: connecting species does not imply a trend between them. We will then compare it with a scatterplot.
 
 ```python
 wingspan = birds['MaxWingspan'] 
@@ -142,7 +142,7 @@ birds.plot(x='Category',
 ```
 ![full data as a bar chart](images/full-data-bar-02.png)
 
-This bar chart, however, is unreadable because there is too much non-grouped data. You need to select only the data that you want to plot, so let's look at the length of birds based on their category. 
+This chart is unreadable because it stacks different measurements with different units and shows too many rows. Instead, let's count the species listed in each category.
 
 Filter your data to include only the bird's category. 
 
@@ -151,13 +151,13 @@ Filter your data to include only the bird's category.
 Since there are many categories, you can display this chart vertically and tweak its height to account for all the data:
 
 ```python
-category_count = birds.value_counts(birds['Category'].values, sort=True)
+category_count = birds['Category'].value_counts()
 plt.rcParams['figure.figsize'] = [6, 12]
 category_count.plot.barh()
 ```
 ![category and length](images/category-counts-02.png)
 
-This bar chart shows a good view of the number of birds in each category. In a blink of an eye, you see that the largest number of birds in this region are in the Ducks/Geese/Waterfowl category. Minnesota is the 'land of 10,000 lakes' so this isn't surprising!
+This chart counts dataset rows, each representing a bird species, in each category. Ducks/Geese/Waterfowl has the most listed species; this does not tell us how many individual birds live in Minnesota.
 
 ✅ Try some other counts on this dataset. Does anything surprise you?
 
@@ -166,9 +166,10 @@ This bar chart shows a good view of the number of birds in each category. In a b
 You can try different comparisons of grouped data by creating new axes. Try a comparison of the MaxLength of a bird, based on its category:
 
 ```python
-maxlength = birds['MaxLength']
-plt.barh(y=birds['Category'], width=maxlength)
+category_lengths = birds.groupby('Category')[['MinLength', 'MaxLength']].agg(
+    {'MinLength': 'min', 'MaxLength': 'max'})
 plt.rcParams['figure.figsize'] = [6, 12]
+plt.barh(y=category_lengths.index, width=category_lengths['MaxLength'])
 plt.show()
 ```
 ![comparing data](images/category-length-02.png)
@@ -178,16 +179,16 @@ Nothing is surprising here: hummingbirds have the least MaxLength compared to Pe
 You can create more interesting visualizations of bar charts by superimposing data. Let's superimpose Minimum and Maximum Length on a given bird category:
 
 ```python
-minLength = birds['MinLength']
-maxLength = birds['MaxLength']
-category = birds['Category']
+minLength = category_lengths['MinLength']
+maxLength = category_lengths['MaxLength']
+category = category_lengths.index
 
 plt.barh(category, maxLength)
 plt.barh(category, minLength)
 
 plt.show()
 ```
-In this plot, you can see the range per bird category of the Minimum Length and Maximum length. You can safely say that, given this data, the bigger the bird, the larger its length range. Fascinating!
+Each category now has one pair of bars: the smallest listed minimum length and the largest listed maximum length. These values may come from different species, so the gap describes a category's overall span, not the variation within a single bird species.
 
 ![superimposed values](images/superimposed-02.png)
 

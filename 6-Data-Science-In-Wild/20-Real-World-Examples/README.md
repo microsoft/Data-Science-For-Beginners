@@ -33,7 +33,7 @@ Thanks to the democratization of AI, developers are now finding it easier to des
 
 ![Data Science Applications in The Real World](./images/data-science-applications.png) Image Credit: [Data Flair: 6 Amazing Data Science Applications ](https://data-flair.training/blogs/data-science-applications/)
 
-The figure shows other domains and examples for applying data science techniques. Want to explore other applications? Check out the [Review & Self Study](?id=review-amp-self-study) section below.
+The figure shows other domains and examples for applying data science techniques. Want to explore other applications? Check out the [Review & Self Study](#review--self-study) section below. Many linked articles are historical case studies, not current product tutorials; check their publication dates and any service prerequisites before reusing code.
 
 ## Data Science + Research
 
@@ -54,7 +54,7 @@ Let's look at one example - the [MIT Gender Shades Study](http://gendershades.or
  * **Why:** Facial analysis is used in areas like law enforcement, airport security, hiring systems and more - contexts where inaccurate classifications (e.g., due to bias) can cause potential economic and social harms to affected individuals or groups. Understanding (and eliminating or mitigating) biases is key to fairness in usage.
  * **How:** Researchers recognized that existing benchmarks used predominantly lighter-skinned subjects, and curated a new data set (1000+ images) that was _more balanced_ by gender and skin type. The data set was used to evaluate the accuracy of three gender classification products (from Microsoft, IBM & Face++). 
 
-Results showed that though overall classification accuracy was good, there was a noticeable difference in error rates between various subgroups - with **misgendering** being higher for females or persons with darker skin types, indicative of bias.
+The study found large differences in classification error rates across skin-type and gender subgroups, with the highest errors for darker-skinned women. These products classified faces into binary gender categories; that task does not establish a person's gender identity. The lesson is to examine performance for intersecting groups rather than relying only on one overall accuracy score.
 
 **Key Outcomes:** Raised awareness that data science needs more _representative datasets_ (balanced subgroups) and more _inclusive teams_ (diverse backgrounds) to recognize and eliminate or mitigate such biases earlier in AI solutions. Research efforts like this are also instrumental in many organizations defining principles and practices for _responsible AI_ to improve fairness across their AI products and processes.
 
@@ -78,7 +78,7 @@ Digital Humanities [has been defined](https://digitalhumanities.stanford.edu/abo
 
 *Want to explore and extend a project in this space?*
 
-Check out ["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) - a great example from [Jen Looper](https://twitter.com/jenlooper) that asks how we can use data science to revisit familiar poetry and re-evaluate its meaning and the contributions of its author in new contexts. For instance, _can we predict the season in which a poem was authored by analyzing its tone or sentiment_ - and what does this tell us about the author's state of mind over the relevant period?
+Check out ["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671), a historical example from [Jen Looper](https://twitter.com/jenlooper) that uses data science to revisit familiar poetry. For instance, _does the language of a poem vary with the season in which it was written?_ Sentiment analysis estimates the emotional tone of text; it cannot reliably establish the author's state of mind.
 
 To answer that question, we follow the steps of our data science lifecycle:
  * [`Data Acquisition`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - to collect a relevant dataset for analysis. Options including using an API ( e.g., [Poetry DB API](https://poetrydb.org/index.html)) or scraping web pages  (e.g., [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) using tools like [Scrapy](https://scrapy.org/).
@@ -86,7 +86,7 @@ To answer that question, we follow the steps of our data science lifecycle:
  * [`Data Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - explains how we can now import the dataset into "Notebooks" for analysis using Python packages (like pandas, numpy and matplotlib) to organize and visualize the data.
  * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - explains how we can integrate cloud services like Text Analytics, using low-code tools like [Power Automate](https://flow.microsoft.com/en-us/) for automated data processing workflows.
 
-Using this workflow, we can explore the seasonal impacts on the sentiment of the poems, and help us fashion our own perspectives on the author. Try it out yourself - then extend the notebook to ask other questions or visualize the data in new ways!
+Using this workflow, we can explore associations between season and the language of the poems without assuming that season caused a change in sentiment. The linked example uses older cloud-service names and interfaces. Read the [sentiment analysis lifecycle notice](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview): Azure Language sentiment analysis retires on March 31, 2029, and Microsoft directs new projects to Microsoft Foundry. Review the linked transition guidance and its account, permission, and pricing requirements before choosing a service. You can also explore word counts and visualizations locally without a cloud account.
 
 > You can use some of the tools in the [Digital Humanities toolkit](https://github.com/Digital-Humanities-Toolkit) to pursue these avenues of inquiry
 
@@ -99,18 +99,16 @@ Using this workflow, we can explore the seasonal impacts on the sentiment of the
 
 The [2030 Agenda For Sustainable Development](https://sdgs.un.org/2030agenda) - adopted by all United Nations members in 2015 - identifies 17 goals including ones that focus on **Protecting the Planet** from degradation and the impact of climate change. The [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) initiative supports these goals by exploring ways in which technology solutions can support and build more sustainable futures with a [focus on 4 goals](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - being carbon negative, water positive, zero waste, and bio-diverse by 2030.
 
-Tackling these challenges in a scalable and timely manner requires cloud-scale thinking - and large scale data. The [Planetary Computer](https://planetarycomputer.microsoft.com/) initiative provides 4 components to help data scientists and developers in this effort:
+Large environmental datasets can help us investigate these challenges. The [Planetary Computer](https://planetarycomputer.microsoft.com/) provides an open data catalog and APIs (interfaces that programs use to request data). You can explore:
  
- * [Data Catalog](https://planetarycomputer.microsoft.com/catalog) - with petabytes of Earth Systems data (free & Azure-hosted).
- * [Planetary API](https://planetarycomputer.microsoft.com/docs/reference/stac/) - to help users search for relevant data across space and time.
- * [Hub](https://planetarycomputer.microsoft.com/docs/overview/environment/) - managed environment for scientists to process massive geospatial datasets.
- * [Applications](https://planetarycomputer.microsoft.com/applications) - showcase use cases & tools for sustainability insights.
+ * **[Data Catalog](https://planetarycomputer.microsoft.com/catalog)**: Browse Earth observation and environmental datasets, and review each dataset's coverage and license.
+ * **[STAC API](https://planetarycomputer.microsoft.com/docs/reference/stac/)**: Search data by location and time using the SpatioTemporal Asset Catalog standard, a common way to describe geospatial files.
+ * **[Explorer](https://planetarycomputer.microsoft.com/explore)**: View supported datasets on a map before downloading or processing them.
 
-**The Planetary Computer Project is currently in preview (as of Sep 2021)** - here's how you can get started contributing to sustainability solutions using data science.
+**The hosted Planetary Computer Hub retired on June 6, 2024.** The data and APIs remain available, but the old "Launch Hub" workflow no longer works. Microsoft's [retirement announcement](https://github.com/microsoft/PlanetaryComputer/discussions/347) lists alternative notebook environments. The maintainers [confirm that accounts and API subscription keys are no longer required](https://github.com/microsoft/PlanetaryComputer/discussions/351) for the open data catalog's data and APIs; some data files still require a temporary access token, which the examples obtain for you. This does not make your own processing or cloud compute free.
 
-* [Request access](https://planetarycomputer.microsoft.com/account/request) to start exploration and connect with peers.
-* [Explore documentation](https://planetarycomputer.microsoft.com/docs/overview/about) to understand supported datasets and APIs.
-* Explore applications like [Ecosystem Monitoring](https://analytics-lab.org/ecosystemmonitoring/) for inspiration on application ideas.
+* **[Explore documentation](https://planetarycomputer.microsoft.com/docs/overview/about)**: Choose a dataset and review its access requirements.
+* **Start small**: Use the Explorer or a dataset's example notebook in a local or separately provisioned environment. Limit the area and time range so that your first experiment fits your available memory and budget.
   
 Think about how you can use data visualization to expose or amplify relevant insights into areas like climate change and deforestation. Or think about how insights can be used to create new user experiences that motivate behavioral changes for more sustainable living. 
 

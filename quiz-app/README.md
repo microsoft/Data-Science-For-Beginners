@@ -3,11 +3,11 @@
 These quizzes are the pre- and post-lecture quizzes for the data science curriculum at https://aka.ms/datascience-beginners
 ## Adding a translated quiz set
 
-Add a quiz translation by creating matching quiz structures in the `assets/translations` folders. The canonical quizzes are in `assets/translations/en`. The quizzes are broken into several groupings. Make sure to align the numbering with the proper quiz section. There are 40 quizzes total in this curriculum, with the count starting at 0.
+Add a quiz translation by creating matching quiz structures in the `src/assets/translations` folders. The canonical quizzes are in `src/assets/translations/en`. The quizzes are broken into several groupings. Make sure to align the numbering with the proper quiz section. There are 40 quizzes total in this curriculum, with the count starting at 0.
 
 After editing the translations, edit the index.js file in the translation folder to import all the files following the conventions in `en`.
 
-Edit the `index.js` file in `assets/translations` to import the new translated files.
+Edit the `index.js` file in `src/assets/translations` to import the new translated files.
 
 Then, edit the dropdown in `App.vue` in this app to add your language. Match the localized abbreviation to the folder name for your language.
 
@@ -17,7 +17,8 @@ Finally, edit all the quiz links in the translated lessons, if they exist, to in
 
 ## Project setup
 
-Use Node.js 22.13.0+ (22.x), 24+ (24.x), or 26+ and npm.
+Use a supported Node.js version that satisfies `package.json` and the locked
+dependencies, such as Node.js 22.24+ (22.x), 24.15+ (24.x), or 26+, and npm.
 Run these commands from `quiz-app`:
 
 ```sh
@@ -29,6 +30,8 @@ npm ci
 ```
 npm run serve
 ```
+
+Open the address printed by Vite, normally `http://localhost:5173`.
 
 ### Compiles and minifies for production
 
@@ -65,7 +68,9 @@ The default public base is `/`. For a subpath deployment, run
 for local development). Router history and asset URLs use that same base.
 Configure the host to serve `index.html` for history routes such as `/quiz/0`;
 for a subpath deployment, scope that fallback to the subpath as well.
-The existing `public/routes.json` and favicon are copied to `dist` unchanged.
+Vite copies `public/staticwebapp.config.json` and the favicon to `dist`.
+The configuration enables history-route fallback for Azure Static Web Apps;
+other hosts need an equivalent fallback rule.
 Deploy `dist`, not the source folder. The tracked `dist` files are regenerated
 with `npm run build`; rebuild after dependency or source changes.
 
@@ -77,78 +82,26 @@ Credits: Thanks to the original version of this quiz app: https://github.com/arp
 
 ## Deploying to Azure
 
-Here’s a step-by-step guide to help you get started:
+The quiz app is a static site: it builds into HTML, JavaScript, and CSS files in
+`dist`. You can practice locally first; creating Azure resources is optional and
+requires an Azure subscription. Review the selected plan and any charges before
+creating resources.
 
-1. Fork the a GitHub Repository
-Ensure your static web app code is in your GitHub repository. Fork this repository.
+Follow the [current Vue deployment quickstart](https://learn.microsoft.com/azure/static-web-apps/deploy-vue)
+for the portal screens and generated GitHub Actions workflow. Use your own fork
+and the settings below rather than copying an old workflow or a deployment token.
 
-2. Create an Azure Static Web App
-- Create and [Azure account](http://azure.microsoft.com)
-- Go to the [Azure portal](https://portal.azure.com) 
-- Click on “Create a resource” and search for “Static Web App”.
-- Click “Create”.
+1. **Build locally**: From `quiz-app`, run `npm ci`, `npm test`, and `npm run build`.
+2. **Choose the repository**: In the Azure portal, create a Static Web App and connect your fork and intended branch.
+3. **Set the build paths**: Set the app location to `quiz-app`, leave the API location empty, and set the output location to `dist`.
+4. **Check the build runtime**: Ensure the workflow uses a Node.js version supported by this project's dependencies. If the hosted builder does not provide it, follow the [prebuilt-app instructions](https://learn.microsoft.com/azure/static-web-apps/build-configuration#skip-building-front-end-app) to build with `actions/setup-node`, upload `quiz-app/dist`, and set `skip_app_build: true`.
+5. **Keep secrets private**: Let the portal create the deployment secret in your fork. Never paste its value into source files, screenshots, or issues.
+6. **Check a direct quiz link**: After deployment, open `/quiz/0?loc=en` directly and refresh it, then check an answer and the Home link.
 
-3. Configure the Static Web App
-- Basics: Subscription: Select your Azure subscription.
-- Resource Group: Create a new resource group or use an existing one.
-- Name: Provide a name for your static web app.
-- Region: Choose the region closest to your users.
-
-- #### Deployment Details:
-- Source: Select “GitHub”.
-- GitHub Account: Authorize Azure to access your GitHub account.
-- Organization: Select your GitHub organization.
-- Repository: Choose the repository containing your static web app.
-- Branch: Select the branch you want to deploy from.
-
-- #### Build Details:
-- Build Presets: Choose the framework your app is built with (e.g., React, Angular, Vue, etc.).
-- App Location: Specify the folder containing your app code (e.g., / if it’s in the root).
-- API Location: If you have an API, specify its location (optional).
-- Output Location: Specify the folder where the build output is generated (e.g., build or dist).
-
-4. Review and Create
-Review your settings and click “Create”. Azure will set up the necessary resources and create a GitHub Actions workflow in your repository.
-
-5. GitHub Actions Workflow
-Azure will automatically create a GitHub Actions workflow file in your repository (.github/workflows/azure-static-web-apps-<name>.yml). This workflow will handle the build and deployment process.
-
-6. Monitor the Deployment
-Go to the “Actions” tab in your GitHub repository.
-You should see a workflow running. This workflow will build and deploy your static web app to Azure.
-Once the workflow completes, your app will be live on the provided Azure URL.
-
-### Example Workflow File
-
-Here’s an example of what the GitHub Actions workflow file might look like:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
+`public/staticwebapp.config.json` provides the fallback that serves `index.html`
+when a learner opens a quiz route directly. Azure's older `routes.json` format
+is deprecated; see the [current routing configuration](https://learn.microsoft.com/azure/static-web-apps/configuration).
+The configuration must be present at the root of the deployed `dist` directory.
 
 ### Additional Resources
 - [Azure Static Web Apps Documentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)

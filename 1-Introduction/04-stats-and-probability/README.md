@@ -39,11 +39,11 @@ Another important distribution is **normal distribution**, which we will talk ab
 
 ## Mean, Variance and Standard Deviation
 
-Suppose we draw a sequence of n samples of a random variable X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. We can define **mean** (or **arithmetic average**) value of the sequence in the traditional way as (x<sub>1</sub>+x<sub>2</sub>+x<sub>n</sub>)/n. As we grow the size of the sample (i.e. take the limit with n&rarr;&infin;), we will obtain the mean (also called **expectation**) of the distribution. We will denote expectation by **E**(x).
+Suppose we draw n observations of a random variable X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Their **mean** (or **arithmetic average**) is (x<sub>1</sub>+x<sub>2</sub>+...+x<sub>n</sub>)/n. For independent observations from the same distribution with a finite mean, this sample average approaches the distribution's mean as the sample grows. The distribution's mean is also called its **expectation**, denoted **E**(X).
 
 > It can be demonstrated that for any discrete distribution with values {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} and corresponding probabilities p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, the expectation would equal to E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
 
-To identify how far the values are spread, we can compute the variance &sigma;<sup>2</sup> = &sum;(x<sub>i</sub> - &mu;)<sup>2</sup>/n, where &mu; is the mean of the sequence. The value &sigma; is called **standard deviation**, and &sigma;<sup>2</sup> is called a **variance**.
+To describe how far the observed values spread around their mean, we can compute **variance**: &sum;(x<sub>i</sub> - x&#772;)<sup>2</sup>/n, where x&#772; is the sample mean. The **standard deviation** is the square root of the variance and uses the same units as the data. When estimating a population's variance from a sample, we usually divide by n−1 instead. NumPy's `var()` uses n by default; pandas' `var()` uses n−1.
 
 ## Mode, Median and Quartiles
 
@@ -89,12 +89,12 @@ To see what the distribution of our data is, we can plot a graph called a **hist
 
 From this histogram you can see that all values are centered around certain mean weight, and the further we go from that weight - the fewer weights of that value are encountered. I.e., it is very improbable that the weight of a baseball player would be very different from the mean weight. Variance of weights show the extent to which weights are likely to differ from the mean.
 
-> If we take weights of other people, not from the baseball league, the distribution is likely to be different. However, the shape of the distribution will be the same, but mean and variance would change. So, if we train our model on baseball players, it is likely to give wrong results when applied to students of a university, because the underlying distribution is different.
+> A different population, such as university students, may have a different mean, variance, and distribution shape. A model trained on baseball players may therefore perform poorly for that population.
 ## Normal Distribution
 
 The distribution of weights that we have seen above is very typical, and many measurements from real world follow the same type of distribution, but with different mean and variance. This distribution is called **normal distribution**, and it plays a very important role in statistics.
 
-Using normal distribution is a correct way to generate random weights of potential baseball players. Once we know mean weight `mean` and standard deviation `std`, we can generate 1000 weight samples in the following way:
+A normal distribution can be a useful approximation for some measurements, but it is not appropriate for every dataset. If that approximation is reasonable, we can generate 1000 simulated weights using the observed mean weight `mean` and standard deviation `std`:
 ```python
 samples = np.random.normal(mean,std,1000)
 ``` 
@@ -111,15 +111,15 @@ When we talk about weights of baseball players, we assume that there is certain 
 
 The easiest answer would be to calculate mean and variance of our sample. However, it could happen that our random sample does not accurately represent complete population. Thus it makes sense to talk about **confidence interval**.
 
-> **Confidence interval** is the estimation of true mean of the population given our sample, which is accurate is a certain probability (or **level of confidence**).
+> A **confidence interval** is a range calculated from a sample using a method with a stated long-run coverage rate. A 95% method would produce intervals containing the fixed population mean in about 95% of repeated samples, under its assumptions.
 
-Suppose we have a sample X<sub>1</sub>, ..., X<sub>n</sub> from our distribution. Each time we draw a sample from our distribution, we would end up with different mean value &mu;. Thus &mu; can be considered to be a random variable. A **confidence interval** with confidence p is a pair of values (L<sub>p</sub>,R<sub>p</sub>), such that **P**(L<sub>p</sub>&leq;&mu;&leq;R<sub>p</sub>) = p, i.e. a probability of measured mean value falling within the interval equals to p.
+Suppose we repeatedly draw independent samples X<sub>1</sub>, ..., X<sub>n</sub> from the same population. The sample mean and interval endpoints change from sample to sample; the population mean &mu; does not. The confidence level describes how often those changing intervals cover &mu;, not the probability that a particular observed interval contains it.
 
-It does beyond our short intro to discuss in detail how those confidence intervals are calculated. Some more details can be found [on Wikipedia](https://en.wikipedia.org/wiki/Confidence_interval). In short, we define the distribution of computed sample mean relative to the true mean of the population, which is called **student distribution**.
+For independent observations from a normal population with unknown variance, the sample mean's difference from the population mean, divided by its estimated standard error, follows **Student's t-distribution**. The resulting t-interval is also often used as an approximation for sufficiently large samples. More details are available [on Wikipedia](https://en.wikipedia.org/wiki/Confidence_interval).
 
 > **Interesting fact**: Student distribution is named after mathematician William Sealy Gosset, who published his paper under the pseudonym "Student". He worked in the Guinness brewery, and, according to one of the versions, his employer did not want general public to know that they were using statistical tests to determine the quality of raw materials.
 
-If we want to estimate the mean &mu; of our population with confidence p, we need to take *(1-p)/2-th percentile* of a Student distribution A, which can either be taken from tables, or computer using some built-in functions of statistical software (eg. Python, R, etc.). Then the interval for &mu; would be given by X&pm;A*D/&radic;n, where X is the obtained mean of the sample, D is the standard deviation.
+For confidence level p, let A be the positive *(1+p)/2 quantile* of a t-distribution with n−1 degrees of freedom. A quantile is the value below which a given fraction of the distribution lies. The interval is x&#772;&pm;A*s/&radic;n, where x&#772; is the sample mean and s is the sample standard deviation. The notebook uses SciPy to calculate A.
 
 > **Note**: We also omit the discussion of an important concept of [degrees of freedom](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), which is important in relation to Student distribution. You can refer to more complete books on statistics to understand this concept deeper.
 
@@ -127,9 +127,9 @@ An example of calculating confidence interval for weights and heights is given i
 
 | p | Weight mean |
 |-----|-----------|
-| 0.85 | 201.73±0.94 |
-| 0.90 | 201.73±1.08 |
-| 0.95 | 201.73±1.28 |
+| 0.85 | 201.69±0.94 |
+| 0.90 | 201.69±1.08 |
+| 0.95 | 201.69±1.28 |
 
 Notice that the higher is the confidence probability, the wider is the confidence interval. 
 
@@ -163,19 +163,19 @@ Let's compute confidence intervals separately for heights of first and second ba
 | 0.90 | 73.56..74.44 | 70.99..71.73 |
 | 0.95 | 73.47..74.53 | 70.92..71.81 |
 
-We can see that under no confidence the intervals overlap. That proves our hypothesis that first basemen are higher than second basemen.
+The intervals do not overlap at the confidence levels shown, suggesting a difference in mean heights. Comparing separate intervals is not a substitute for a direct test of the difference, and does not prove a claim about every player.
 
 More formally, the problem we are solving is to see if **two probability distributions are the same**, or at least have the same parameters. Depending on the distribution, we need to use different tests for that. If we know that our distributions are normal, we can apply **[Student t-test](https://en.wikipedia.org/wiki/Student%27s_t-test)**. 
 
-In Student t-test, we compute so-called **t-value**, which indicates the difference between means, taking into account the variance. It is demonstrated that t-value follows **student distribution**, which allows us to get the threshold value for a given confidence level **p** (this can be computed, or looked up in the numerical tables). We then compare t-value to this threshold to approve or reject the hypothesis.
+In a t-test, the **t-statistic** measures the difference between sample means relative to its estimated standard error. We start with a **null hypothesis**, here that the population means are equal, and assess how compatible the data are with that hypothesis and the test's assumptions.
 
-In Python, we can use the **SciPy** package, which includes `ttest_ind` function (in addition to many other useful statistical functions!). It computes the t-value for us, and also does the reverse lookup of confidence p-value, so that we can just look at the confidence to draw the conclusion.
+In Python, SciPy's `ttest_ind` returns the t-statistic and a **p-value**. The p-value is the probability, assuming the null hypothesis and test assumptions hold, of a statistic at least as extreme as the one observed. It is not the probability that the null hypothesis is true. Setting `equal_var=False` selects Welch's t-test, which does not assume equal population variances.
 
 For example, our comparison between heights of first and second basemen give us the following results: 
 ```python
 from scipy.stats import ttest_ind
 
-tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Designated_Hitter',['Height']],equal_var=False)
+tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Second_Baseman',['Height']],equal_var=False)
 print(f"T-value = {tval[0]:.2f}\nP-value: {pval[0]}")
 ```
 ```
@@ -185,17 +185,17 @@ P-value: 9.137321189738925e-12
 In our case, p-value is very low, meaning that there is strong evidence supporting that first basemen are taller.
 
 There are also different other types of hypothesis that we might want to test, for example:
-* To prove that a given sample follows some distribution. In our case we have assumed that heights are normally distributed, but that needs formal statistical verification. 
-* To prove that a mean value of a sample corresponds to some predefined value
+* To assess whether the data are compatible with a proposed distribution, such as a normal distribution.
+* To test whether a population mean differs from a predefined value
 * To compare means of a number of samples (eg. what is the difference in happiness levels among different age groups)
 
 ## Law of Large Numbers and Central Limit Theorem
 
-One of the reasons why normal distribution is so important is so-called **central limit theorem**. Suppose we have a large sample of independent N values X<sub>1</sub>, ..., X<sub>N</sub>, sampled from any distribution with mean &mu; and variance &sigma;<sup>2</sup>. Then, for sufficiently large N (in other words, when N&rarr;&infin;), the mean &Sigma;<sub>i</sub>X<sub>i</sub> would be normally distributed, with mean &mu; and variance &sigma;<sup>2</sup>/N.
+One reason the normal distribution is important is the **central limit theorem**. For independent observations X<sub>1</sub>, ..., X<sub>N</sub> drawn from the same distribution with finite mean &mu; and finite, positive variance &sigma;<sup>2</sup>, the sample mean (1/N)&Sigma;<sub>i</sub>X<sub>i</sub> is approximately normally distributed for sufficiently large N, with mean &mu; and variance &sigma;<sup>2</sup>/N.
 
-> Another way to interpret the central limit theorem is to say that regardless of distribution, when you compute the mean of a sum of any random variable values you end up with normal distribution. 
+> The approximation concerns averages across repeated samples, not the distribution of the original observations. How large N needs to be depends on the original distribution.
 
-From the central limit theorem it also follows that, when N&rarr;&infin;, the probability of the sample mean to be equal to &mu; becomes 1. This is known as **the law of large numbers**.
+The related **law of large numbers** says that the sample mean approaches &mu; as N grows under suitable assumptions. It does not say that a finite sample mean must equal &mu; exactly.
 
 ## Covariance and Correlation
 
@@ -205,7 +205,7 @@ One of the things Data Science does is finding relations between data. We say th
 
  Mathematically, the main concept that shows the relation between two random variables is **covariance**, that is computed like this: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. We compute the deviation of both variables from their mean values, and then product of those deviations. If both variables deviate together, the product would always be a positive value, that would add up to positive covariance. If both variables deviate out-of-sync (i.e. one falls below average when another one rises above average), we will always get negative numbers, that will add up to negative covariance. If the deviations are not dependent, they will add up to roughly zero.
 
-The absolute value of covariance does not tell us much on how large the correlation is, because it depends on the magnitude of actual values. To normalize it, we can divide covariance by standard deviation of both variables, to get **correlation**. The good thing is that correlation is always in the range of [-1,1], where 1 indicates strong positive correlation between values, -1 - strong negative correlation, and 0 - no correlation at all (variables are independent). 
+The magnitude of covariance depends on the variables' units. Dividing it by the product of their standard deviations gives **Pearson correlation**, a measure of linear association between −1 and 1 when both variances are nonzero. Values of 1 and −1 indicate perfect positive and negative linear relationships. Zero means no linear association; the variables may still have a nonlinear relationship and need not be independent.
 
 **Example**: We can compute correlation between weights and heights of baseball players from the dataset mentioned above:
 ```python
@@ -213,8 +213,8 @@ print(np.corrcoef(weights,heights))
 ```
 As a result, we get **correlation matrix** like this one:
 ```
-array([[1.        , 0.52959196],
-       [0.52959196, 1.        ]])
+array([[1.        , 0.53188647],
+       [0.53188647, 1.        ]])
 ```
 
 > Correlation matrix C can be computed for any number of input sequences S<sub>1</sub>, ..., S<sub>n</sub>. The value of C<sub>ij</sub> is the correlation between S<sub>i</sub> and S<sub>j</sub>, and diagonal elements are always 1 (which is also self-correlation of S<sub>i</sub>).
@@ -232,7 +232,7 @@ In this section, we have learnt:
 * basic statistical properties of data, such as mean, variance, mode and quartiles
 * different distributions of random variables, including normal distribution
 * how to find correlation between different properties
-* how to use sound apparatus of math and statistics in order to prove some hypotheses, 
+* how statistical tests assess evidence about hypotheses without proving them,
 * how to compute confidence intervals for random variable given data sample
 
 While this is definitely not exhaustive list of topics that exist within probability and statistics, it should be enough to give you a good start into this course.

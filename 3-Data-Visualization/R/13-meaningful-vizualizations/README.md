@@ -17,7 +17,7 @@ In this lesson, you will review:
 5. How to build animated or 3D charting solutions
 6. How to build a creative visualization
 
-## [Pre-Lecture Quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
 ## Choose the right chart type
 
@@ -111,7 +111,7 @@ You will complete a web app that will display an animated view of this social ne
 
 ## Project: Build a chart to show a network using D3.js
 
-> This lesson folder includes a `solution` folder where you can find the completed project, for your reference.
+> This project shares the [starter](../../13-meaningful-visualizations/starter/README.md) and [solution](../../13-meaningful-visualizations/solution/README.md) with the Python visualization track. The web app uses JavaScript, not R.
 
 1. Follow the instructions in the README.md file in the starter folder's root. Make sure you have NPM and Node.js running on your machine before installing your project's dependencies.
 
@@ -122,10 +122,10 @@ You will complete a web app that will display an animated view of this social ne
 Loop through the .json object to capture the 'to' and 'from' data for the letters and build up the `links` object so that the visualization library can consume it:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
+      this.links = [];
       for (var i = 0; i < letters.length; i++) {
+          let f = -1;
+          let t = -1;
           for (var j = 0; j < characters.length; j++) {
               
             if (characters[j] == letters[i].from) {
@@ -135,17 +135,21 @@ Loop through the .json object to capture the 'to' and 'from' data for the letter
               t = j;
             }
         }
-        this.links.push({ sid: f, tid: t });
+        if (f !== -1 && t !== -1) {
+          this.links.push({ sid: f, tid: t });
+        }
       }
   ```
 
-Run your app from the terminal (npm run serve) and enjoy the visualization!
+Start each letter with IDs of `-1` ("not found"), and add a link only when both character names are recognized. This prevents a missing name from reusing a previous letter's ID. Clearing `links` first prevents duplicates when rebuilding the network.
+
+Run your app from the terminal (`npm run serve`) and enjoy the visualization!
 
 ## 🚀 Challenge
 
 Take a tour of the internet to discover deceptive visualizations. How does the author fool the user, and is it intentional? Try correcting the visualizations to show how they should look.
 
-## [Post-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
 ## Review & Self Study
 
@@ -165,4 +169,4 @@ https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd
 
 ## Assignment
 
-[Build your own custom visualization](assignment.md)
+[Build your own custom visualization](../../13-meaningful-visualizations/assignment.md)

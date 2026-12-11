@@ -37,7 +37,7 @@ A table is printed out with some great data for analysis:
 Right away, you notice that all the data is textual. You will have to convert this data to be able to use it in a chart. Most of the data, in fact, is represented as an object:
 
 ```python
-print(mushrooms.select_dtypes(["object"]).columns)
+print(mushrooms.select_dtypes(["object", "string"]).columns)
 ```
 
 The output is:
@@ -54,12 +54,12 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
 Take this data and convert the 'class' column to a category:
 
 ```python
-cols = mushrooms.select_dtypes(["object"]).columns
+cols = mushrooms.select_dtypes(["object", "string"]).columns
 mushrooms[cols] = mushrooms[cols].astype('category')
 ```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby(['class'], observed=True).count()
 edibleclass
 ```
 
@@ -93,7 +93,7 @@ A somewhat more visually interesting pie chart is a donut chart, which is a pie 
 Take a look at the various habitats where mushrooms grow:
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby(['habitat'], observed=True).count()
 habitat
 ```
 Here, you are grouping your data by habitat. There are 7 listed, so use those as labels for your donut chart:
@@ -125,14 +125,14 @@ Now that you know how to group your data and then display it as a pie or donut, 
 
 A 'waffle' type chart is a different way to visualize quantities as a 2D array of squares. Try visualizing the different quantities of mushroom cap colors in this dataset. To do this, you need to install a helper library called [PyWaffle](https://pypi.org/project/pywaffle/) and use Matplotlib:
 
-```python
+```bash
 pip install pywaffle
 ```
 
 Select a segment of your data to group:
 
 ```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby(['cap-color'], observed=True).count()
 capcolor
 ```
 

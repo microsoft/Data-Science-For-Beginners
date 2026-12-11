@@ -4,15 +4,19 @@
 
 > Photo by [Jelleke Vanooteghem](https://unsplash.com/@ilumire) from [Unsplash](https://unsplash.com/s/photos/cloud?orientation=landscape)
 
-When it comes to doing data science with big data, the cloud can be a game changer. In the next three lessons, we are going to see what the cloud is and why it can be very helpful. We are also going to explore a heart failure dataset and build a model to help assess the probability of someone having a heart failure. We will use the power of the cloud to train, deploy and consume a model in two different ways. One way using only the user interface in a Low code/No code fashion, the other way using the Azure Machine Learning Software Developer Kit (Azure ML SDK).
+When a dataset or training job outgrows your computer, cloud services can provide additional storage and computing resources. These three lessons introduce those services and compare a visual workflow with a Python software development kit (SDK), a library for working with a service through code.
 
-![project-schema](19-Azure/images/project-schema.PNG)
+Lessons 18 and 19 teach the same classical classification experiment in two ways: current Azure Machine Learning studio AutoML controls, then the Azure Machine Learning Python SDK v2. Both exclude follow-up duration from the input features, protect a held-out test set, and make paid online deployment optional. Review permissions, regional quota, costs, and cleanup before starting cloud work; use an approved regular Azure Machine Learning workspace, not a Foundry hub or project.
+
+The project uses records of 299 patients who already had heart failure. Its target, `DEATH_EVENT`, indicates death during follow-up—not a future heart attack or the onset of heart failure. This small educational dataset is not a clinically validated prediction tool.
+
+These lessons do not use a language model to calculate statistics or replace a tabular predictor. For generative AI processes and Microsoft Foundry workflows, continue with [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners).
 
 ### Topics
 
 1. [Why use Cloud for Data Science?](17-Introduction/README.md)
-2. [Data Science in the Cloud: The "Low code/No code" way ](18-Low-Code/README.md)
-3. [Data Science in the Cloud: The "Azure ML SDK" way ](19-Azure/README.md)
+2. [Low-code classification with Azure Machine Learning studio](18-Low-Code/README.md)
+3. [A repeatable classification workflow with Azure Machine Learning SDK v2](19-Azure/README.md)
 
 ### Credits
 These lessons were written with ☁️ and 💕 by [Maud Levy](https://twitter.com/maudstweets) and [Tiffany Souterre](https://twitter.com/TiffanySouterre)

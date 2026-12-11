@@ -20,7 +20,7 @@
                 "isCorrect": "false"
               },
               {
-                "answerText": "To make is sound cool",
+                "answerText": "To make it sound cool",
                 "isCorrect": "false"
               }
             ]
@@ -136,7 +136,7 @@
             ]
           },
           {
-            "questionText": "Which of the following are a part of ethical challenges?",
+            "questionText": "Which ethical concern focuses on how personal information is collected and shared?",
             "answerOptions": [
               {
                 "answerText": "Transparency",
@@ -209,7 +209,7 @@
             "questionText": "Which of these are real ethical principles and practices that can be applied?",
             "answerOptions": [
               {
-                "answerText": "Collection bias",
+                "answerText": "Checking for bias in how data is collected",
                 "isCorrect": "false"
               },
               {
@@ -343,18 +343,18 @@
         "title": "Statistics and Probability - Pre-Quiz",
         "quiz": [
           {
-            "questionText": "Why statistics and probability are important for data science?",
+            "questionText": "Why are statistics and probability useful in data science?",
             "answerOptions": [
               {
                 "answerText": "Because you cannot operate on data without knowing math",
                 "isCorrect": "false"
               },
               {
-                "answerText": "Because data science is a science and has strong formal foundation",
+                "answerText": "They help us describe patterns and reason about uncertainty",
                 "isCorrect": "true"
               },
               {
-                "answerText": "Because we want to keep uneducated people from doing data science",
+                "answerText": "They guarantee that every prediction will be correct",
                 "isCorrect": "false"
               }
             ]
@@ -373,7 +373,7 @@
             ]
           },
           {
-            "questionText": "When you throw a dice, what is the probability of getting an even number?",
+            "questionText": "When you roll a fair six-sided die, what is the probability of getting an even number?",
             "answerOptions": [
               {
                 "answerText": "1/2",
@@ -396,7 +396,7 @@
         "title": "Statistics and Probability - Post-Quiz",
         "quiz": [
           {
-            "questionText": "We want to prove that basketball players are taller than average people. We have collected heights of 20 people from both groups. What do we need to do?",
+            "questionText": "We want to compare average heights in two independent groups. After checking the test assumptions, which statistical test can help us assess the difference?",
             "answerOptions": [
               {
                 "answerText": "compare means",
@@ -407,16 +407,16 @@
                 "isCorrect": "false"
               },
               {
-                "answerText": "use t-test",
+                "answerText": "use a two-sample t-test",
                 "isCorrect": "true"
               }
             ]
           },
           {
-            "questionText": "How can we demonstrate that income of a person is dependent on the level of education?",
+            "questionText": "Which measure can summarize a linear association between years of education and income, without proving that one causes the other?",
             "answerOptions": [
               {
-                "answerText": "compute correlation coefficient",
+                "answerText": "compute a correlation coefficient",
                 "isCorrect": "true"
               },
               {
@@ -430,14 +430,14 @@
             ]
           },
           {
-            "questionText": "We throw the dice 100 times and compute the average value. What would be the distribution of the result?",
+            "questionText": "We repeatedly roll a fair die 100 times and record each batch's mean. What shape approximately describes the distribution of these means?",
             "answerOptions": [
               {
                 "answerText": "uniform",
                 "isCorrect": "false"
               },
               {
-                "answerText": "normal",
+                "answerText": "approximately normal",
                 "isCorrect": "true"
               },
               {

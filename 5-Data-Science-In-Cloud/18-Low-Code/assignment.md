@@ -2,10 +2,14 @@
 
 ## Instructions
 
-We saw how to use the Azure ML platform to train, deploy and consume a model in a Low code/No code fashion. Now look around for some data that you could use to train an other model, deploy it and consume it. You can look for datasets on [Kaggle](https://kaggle.com) and [Azure Open Datasets](https://azure.microsoft.com/services/open-datasets/catalog?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Follow the [lesson's current studio training workflow](README.md) with the prepared heart-failure data. Explain the target, why `time` was removed, and how the training, validation, and held-out test data differ. Record the compute and search limits you selected, and compare at least two completed candidates if the job produced them. Do not invent results when a job did not finish.
+
+If you choose optional paid deployment, use the lesson's managed MLflow endpoint steps with Microsoft Entra authentication. Compare predictions with held-out labels and delete your learning endpoint after testing. Otherwise, describe the deployment and cleanup plan without creating an endpoint.
+
+Before cloud work, check your Azure subscription, permissions, regional quota, and budget. Without cloud access, run the local preparation helper if possible and submit a workflow plan naming the data, target, validation approach, compute limits, optional deployment, and cleanup. Clearly label completed, planned, and blocked steps; a plan is not evidence that a model was trained or deployed. Discuss why this small educational dataset is not suitable for medical decisions.
 
 ## Rubric
 
 | Exemplary | Adequate | Needs Improvement |
 |-----------|----------|-------------------|
-|When uploading the data you took care of changing the feature's type if necessary. You also cleaned the data if needed. You ran a training on a dataset through AutoML, and you checked the model explanations. You deployed the best model and you were able to consume it. | When uploading the data you took care of changing the feature's type if necessary. You ran a training on a dataset through AutoML, you deployed the best model and you were able to consume it. | You have deployed the best model trained by AutoML and you were able to consume it. |
+| Explains data preparation, validation results or planned checks, model limitations, resource costs, and cleanup. Clearly distinguishes executed work from a workflow plan. | Presents a coherent workflow or completed experiment, but gives limited reasoning about evaluation or resource management. | Leaves key workflow stages unexplained or claims training/deployment without evidence. |
