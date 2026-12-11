@@ -308,6 +308,15 @@ paket-files/
 __pycache__/
 *.pyc
 venv/
+.venv/
+
+# Local configuration and credentials
+.env
+.env.*
+*.key
+*.pem
+*.p12
+.azure/
 
 # Cake - Uncomment if you are using it
 # tools/**

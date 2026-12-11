@@ -164,10 +164,18 @@ second local AutoML/MLflow runtime.
 In **Outputs + logs**, verify the `outputs/mlflow-model` folder contains
 `MLmodel`, the model signature and its `conda.yaml`. The notebook registers
 that folder, not a guessed pickle, using an explicit model name and version.
-It checks the selected job is a completed child of this parent. It records the
-resolved, versioned training environment ID alongside data, parent job, child
-job and model IDs in `lineage.json`. Preserve the job's environment definition,
-generated training code and model dependency files with your run evidence.
+It checks the selected job is a completed child listed under this parent.
+Some AutoML children can be listed through the SDK but cannot be retrieved with
+`jobs.get(child_name)`. The reference uses the listing, not that unsupported
+retrieval. If the listing omits the environment, copy the selected job's resolved
+versioned **Environment** reference from Studio into `REVIEWED_ENVIRONMENT_ID`.
+Do not substitute a guessed version or a `latest` label.
+
+The reference records that environment ID and its provenance alongside data,
+parent job, child job and model IDs in `lineage.json`. Preserve the environment
+definition, generated training code and model dependency files with your run
+evidence. The manually reviewed environment reference is not claimed to have
+been inferred automatically from the SDK.
 
 The reference refuses to overwrite an existing `lineage.json`. Before starting
 another run, finish and verify cleanup, then preserve that receipt under its run
@@ -222,9 +230,13 @@ only after authorized execution, live service results. Record them separately.
 Keep the source hash, derived split hashes, exact asset/environment/job IDs,
 metric, model signature, response shape and cleanup receipt together.
 
-The current refresh has **not** executed training, model registration, managed
-serving, Studio UI acceptance or Azure cleanup. Those remain live acceptance
-gates, not passed tests.
+On 11 December 2026, an isolated classic Azure ML validation run completed data
+registration, all three bounded AutoML trials and scoped compute deletion.
+The test resource group was subsequently deleted and its absence verified.
+Model registration, managed serving and Studio UI acceptance were **not**
+validated live. These remain acceptance gates, not passed tests. The
+AutoML-child listing fix has offline regression coverage; it is not an
+end-to-end deployment pass.
 
 ## Practice Time
 
@@ -235,6 +247,11 @@ That is useful evidence, not a deployed-model claim.
 Compare your explanation of classification and evaluation with Microsoft's
 [ML for Beginners classification lessons](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
 This supplemental classical-ML material does not replace the Azure ML platform.
+
+If you later want to build generative-AI applications, Microsoft's
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+is an optional, separate learning path. Its models and application workflows are
+not substitutions for this lesson's classical Azure ML SDK v2 experiment.
 
 ## Solution Walkthrough
 

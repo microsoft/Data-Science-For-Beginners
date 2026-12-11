@@ -117,7 +117,9 @@ def train(client, folder, size, *, approved=False):
     raise TimeoutError("Monitoring limit reached. Verify cancellation in Studio, then clean up.")
 
 
-def register_selected(client, folder, child_name, reviewed_auc, *, approved=False):
+def register_selected(
+    client, folder, child_name, reviewed_auc, *, reviewed_environment_id=None, approved=False
+):
     if not approved:
         raise PermissionError("Review the selected child job and artifacts before registration.")
     from azure.ai.ml.constants import AssetTypes
@@ -128,20 +130,42 @@ def register_selected(client, folder, child_name, reviewed_auc, *, approved=Fals
     require_scope(client, receipt)
     parent = client.jobs.get(receipt["job"])
     require_owned(parent, receipt)
-    child = client.jobs.get(child_name)
+    # AutoML child runs can be listed even when jobs.get(child_name) is unsupported.
+    child = next(
+        (item for item in client.jobs.list(parent_job_name=receipt["job"])
+         if item.name == child_name),
+        None,
+    )
+    if child is None:
+        raise ValueError("Selected job is not listed under this training run.")
     if parent.status != "Completed" or child.status != "Completed":
         raise ValueError("Both parent and selected child must have Completed status.")
-    if child.parent_job_name != receipt["job"]:
-        raise ValueError("Selected job is not a child of this training run.")
     if not math.isfinite(reviewed_auc) or not 0 <= reviewed_auc <= 1:
         raise ValueError("Copy the finite AUC_weighted metric from this child's Metrics tab.")
-    environment = child.environment
-    environment_id = environment if isinstance(environment, str) else environment.id
+    reported_score = (child.properties or {}).get("score")
+    if reported_score is not None and not math.isclose(
+        float(reported_score), reviewed_auc, rel_tol=1e-6, abs_tol=1e-8
+    ):
+        raise ValueError("Reviewed AUC does not match the selected child's reported score.")
+    environment = getattr(child, "environment", None)
+    environment_id = environment if isinstance(environment, str) else getattr(environment, "id", None)
+    environment_source = "SDK-listed child environment"
+    if not environment_id:
+        environment_id = reviewed_environment_id
+        environment_source = "user-reviewed selected-job Environment reference in Studio"
     if not environment_id or not re.search(r"/versions/[^/]+$|^azureml:[^:]+:[^:]+$", environment_id):
-        raise ValueError("Record a resolved versioned environment, not a label such as latest.")
+        raise ValueError(
+            "The SDK may omit an AutoML child's environment. Copy its resolved versioned "
+            "Environment reference from Studio into reviewed_environment_id; do not use a label."
+        )
     if environment_id.endswith((":latest", "/latest")):
         raise ValueError("An environment label is not a resolved version.")
-    child.dump(str(folder / f"{child_name}.yaml"))
+    (folder / "selected-child.json").write_text(json.dumps({
+        "name": child.name, "status": child.status,
+        "properties": child.properties, "tags": child.tags,
+        "training_environment_id": environment_id,
+        "environment_source": environment_source,
+    }, indent=2), encoding="utf-8")
     model = client.models.create_or_update(Model(
         name=f"heart-failure-{receipt['run']}", version="1",
         type=AssetTypes.MLFLOW_MODEL,
@@ -150,6 +174,7 @@ def register_selected(client, folder, child_name, reviewed_auc, *, approved=Fals
     ))
     receipt.update({
         "child_job": child_name, "training_environment_id": environment_id,
+        "environment_source": environment_source,
         "reviewed_AUC_weighted": reviewed_auc,
         "metric_source": "selected child Metrics tab, manually reviewed",
         "model_id": model.id, "model_version": model.version,

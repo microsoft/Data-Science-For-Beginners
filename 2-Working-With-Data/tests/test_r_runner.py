@@ -38,6 +38,25 @@ class RRunnerTests(unittest.TestCase):
         run.assert_not_called()
         mkdir.assert_not_called()
 
+    def test_date_gate_checks_calendar_values_not_storage_identity(self):
+        script = validate_r.build_script(Path("review-artifacts"))
+        self.assertIn(validate_r.DATE_INDEX_CHECK, script)
+        self.assertIn("all(as.numeric(actual) == as.numeric(expected))", script)
+        self.assertIn("length(actual) == length(expected)", script)
+        self.assertIn("!anyNA(actual) && !anyNA(expected)", script)
+        for altered in (
+            "double_dates + 1",
+            "double_dates + 0.5",
+            "rev(double_dates)",
+            "double_dates[-1]",
+            "double_dates[c(1, 1, 3)]",
+            'structure(c(1, NA_real_, 3), class="Date")',
+        ):
+            self.assertIn(f"!same_date_index(integer_dates, {altered})", script)
+        self.assertIn("same_date_index(idx, expected_dates)", validate_r.CHECKS[14])
+        self.assertIn("same_date_index(row_dates, expected_dates)", validate_r.CHECKS[14])
+        self.assertNotIn("identical(", validate_r.CHECKS[14])
+
 
 if __name__ == "__main__":
     unittest.main()

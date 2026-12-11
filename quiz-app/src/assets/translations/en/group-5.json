@@ -43,7 +43,7 @@
             ]
           },
           {
-            "questionText": "What are some advantages of the cloud?",
+            "questionText": "Which capabilities can cloud services provide when configured appropriately?",
             "answerOptions": [
               {
                 "answerText": "Flexibility, scalability, reliability, security",
@@ -66,18 +66,18 @@
         "title": "Data Science in the Cloud - Introduction - Post-Quiz",
         "quiz": [
           {
-            "questionText": "Which one is NOT necessarily a good reason for choosing the cloud?",
+            "questionText": "Which statement is NOT a safe assumption when choosing cloud services?",
             "answerOptions": [
               {
-                "answerText": "Using Machine Learning and data intelligence services",
+                "answerText": "Cloud services can provide machine learning tools",
                 "isCorrect": "false"
               },
               {
-                "answerText": "Processing large amounts of data",
+                "answerText": "Cloud services can process large amounts of data",
                 "isCorrect": "false"
               },
               {
-                "answerText": "Storing sensitive/confidential governmental data",
+                "answerText": "All sensitive data can be uploaded without reviewing privacy and security requirements",
                 "isCorrect": "true"
               }
             ]
@@ -123,7 +123,7 @@
         "title": "Data Science in the Cloud - Low-Code - Pre-Quiz",
         "quiz": [
           {
-            "questionText": "One benefit of using Jupyter Notebooks is that you can quickly prototype models.",
+            "questionText": "Jupyter notebooks can combine executable code with explanations of a data science experiment.",
             "answerOptions": [
               {
                 "answerText": "True",
@@ -136,31 +136,31 @@
             ]
           },
           {
-            "questionText": "Why would a data scientist use Azure Machine Learning?",
+            "questionText": "Why use Azure Machine Learning AutoML for a classification experiment?",
             "answerOptions": [
               {
-                "answerText": "To save time exploring and pre-processing data.",
+                "answerText": "To guarantee perfect predictions on unseen data",
                 "isCorrect": "false"
               },
               {
-                "answerText": "To produce accurate models",
+                "answerText": "To avoid checking data quality and privacy requirements",
                 "isCorrect": "false"
               },
               {
-                "answerText": "All of the above",
+                "answerText": "To compare candidate models and training settings for a specified prediction task",
                 "isCorrect": "true"
               }
             ]
           },
           {
-            "questionText": "You don't need to have expertise in coding to use Azure ML.",
+            "questionText": "Which statement about low-code machine learning tools is correct?",
             "answerOptions": [
               {
-                "answerText": "True",
+                "answerText": "They reduce application code, but still require data-quality, privacy, and cost checks",
                 "isCorrect": "true"
               },
               {
-                "answerText": "False, code is always needed",
+                "answerText": "They guarantee accurate predictions without evaluation",
                 "isCorrect": "false"
               }
             ]
@@ -172,18 +172,18 @@
         "title": "Data Science in the Cloud - Low-Code - Post-Quiz",
         "quiz": [
           {
-            "questionText": "What do you need to create before accessing Azure ML Studio?",
+            "questionText": "Which Azure Machine Learning resource organizes data assets, jobs, models, and endpoints?",
             "answerOptions": [
               {
                 "answerText": "A workspace",
                 "isCorrect": "true"
               },
               {
-                "answerText": "A compute instance",
+                "answerText": "A single compute instance",
                 "isCorrect": "false"
               },
               {
-                "answerText": "A compute cluster",
+                "answerText": "A local Jupyter notebook file",
                 "isCorrect": "false"
               }
             ]
@@ -246,18 +246,18 @@
             ]
           },
           {
-            "questionText": "What is a benefit of using low code tools?",
+            "questionText": "What is a software development kit, or SDK?",
             "answerOptions": [
               {
-                "answerText": "No expertise of code required",
+                "answerText": "A set of tools and client libraries for calling a service from code",
                 "isCorrect": "true"
               },
               {
-                "answerText": "Automatically label the dataset",
+                "answerText": "A dataset with automatically correct labels",
                 "isCorrect": "false"
               },
               {
-                "answerText": "Better security of the model",
+                "answerText": "A guarantee that a model's output is accurate",
                 "isCorrect": "false"
               }
             ]
@@ -303,7 +303,7 @@
             ]
           },
           {
-            "questionText": "Which of the following metrics is supported by Automated ML for a classification task?",
+            "questionText": "Which of the following is a metric for evaluating a classification model?",
             "answerOptions": [
               {
                 "answerText": "Accuracy",
@@ -314,24 +314,24 @@
                 "isCorrect": "false"
               },
               {
-                "answerText": "normalized_root_mean_error",
+                "answerText": "normalized_root_mean_squared_error",
                 "isCorrect": "false"
               }
             ]
           },
           {
-            "questionText": "What is NOT an advantage of using the SDK?",
+            "questionText": "Why use keyless authentication instead of embedding credentials in a shared notebook?",
             "answerOptions": [
               {
-                "answerText": "It can submit and inspect jobs with MLClient",
+                "answerText": "It means the SDK never needs permission to access cloud resources",
                 "isCorrect": "false"
               },
               {
-                "answerText": "It makes job settings reproducible in version-controlled Python code",
+                "answerText": "It makes every cloud operation free",
                 "isCorrect": "false"
               },
               {
-                "answerText": "It can be used through a Graphical User Interface",
+                "answerText": "It avoids exposing credentials while allowing access controlled by Microsoft Entra permissions",
                 "isCorrect": "true"
               }
             ]

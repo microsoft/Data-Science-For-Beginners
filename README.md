@@ -2,7 +2,7 @@
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=344191198)
 
-[![GitHub license](https://img.shields.io/github/license/microsoft/Data-Science-For-Beginners.svg)](https://github.com/microsoft/Data-Science-For-Beginners/blob/master/LICENSE)
+[![GitHub license](https://img.shields.io/github/license/microsoft/Data-Science-For-Beginners.svg)](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/LICENSE)
 [![GitHub contributors](https://img.shields.io/github/contributors/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/graphs/contributors/)
 [![GitHub issues](https://img.shields.io/github/issues/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/issues/)
 [![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/pulls/)
@@ -67,8 +67,8 @@ Find current community sessions and learning discussions through [Learn with AI]
 
 Get started with the following resources:
 
-- [Student Hub page](https://docs.microsoft.com/en-gb/learn/student-hub?WT.mc_id=academic-77958-bethanycheum) In this page, you will find beginner resources, Student packs and even ways to get a free cert voucher. This is one page you want to bookmark and check from time to time as we switch out content at least monthly.
-- [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77958-bethanycheum) Join a global community of student ambassadors, this could be your way into Microsoft.
+- [Microsoft Learn Student Hub](https://learn.microsoft.com/training/student-hub/) offers beginner learning paths and student resources. Check the current eligibility and availability of any student offers.
+- [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com/) is a community for students to develop technical and leadership skills. Check the current program requirements before applying.
 
 # Getting Started
 
@@ -274,10 +274,17 @@ Our team produces other curricula! Check out:
 
 **Encountering issues?** Check our [Troubleshooting Guide](TROUBLESHOOTING.md) for solutions to common problems.
 
-If you get stuck or have any questions about building AI apps. Join fellow learners and experienced developers in discussions about MCP. It's a supportive community where questions are welcome and knowledge is shared freely.
+For course questions, use the repository's [Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions).
+For a reproducible lesson or sample defect, [open an issue](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+with the lesson, steps and environment versions; do not include credentials or private data.
+
+This curriculum focuses on data science and classical machine learning. If you
+want a separate introduction to generative AI and Microsoft Foundry, continue with
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners).
+The following community links are optional resources for that extension:
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-If you have product feedback or errors while building visit:
+For Microsoft Foundry product feedback, visit:
 
 [![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)

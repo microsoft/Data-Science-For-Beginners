@@ -27,3 +27,10 @@ guaranteed.
 | Experiment | Reproducible bounded settings, justified validation/holdout and baseline; records live evidence or explicit blockers. | Describes core settings but misses some limits or evidence. | Uses uncontrolled defaults or invents successful execution. |
 | Interpretation | Explains metric, imbalance, uncertainty and noncausal explanations. | Reports results with one limitation. | Treats a leaderboard winner as proof of real-world safety. |
 | Operations | Optional serving is authorized; scoped cleanup and residual costs are recorded, or honestly planned but not executed. | Includes cleanup but overlooks some resources. | Leaves running resources unaccounted for or proposes broad deletion. |
+
+## Optional further learning
+
+Read Microsoft's [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+to compare generating content with predicting a tabular classification target.
+This separate topic is not graded here and requires no additional deployment;
+keep this assignment on classical Azure ML Studio.

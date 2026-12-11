@@ -40,10 +40,17 @@ files. They also cover redirected Windows output and the bird workflow's
 interactive/noninteractive modes. Generated files stay in a temporary directory.
 
 The pinned profile was resolved on Windows/Python 3.13; Windows-only dependencies
-are marked accordingly. Cross-platform CI is a separate compatibility gate, not
-proof inferred from a local run. `requirements.in` documents direct dependency
-ranges; maintainers should resolve and test changes deliberately rather than
-unpinning the whole environment to fix one package.
+are marked accordingly. CI installs it into fresh Linux and Windows environments
+for the exact CPython 3.13.5 teaching baseline and the current 3.12/3.13 maintenance
+releases. The older baseline is not a security-update recommendation; see
+[INSTALLATION.md](INSTALLATION.md). Record the actual interpreter version and
+result of each job instead of inferring compatibility from a different local run.
+`requirements.in` documents direct dependency ranges; maintainers should resolve
+and test changes deliberately rather than unpinning the whole environment to fix
+one package. This teaching profile pins pandas 2.3. A separate Linux/CPython 3.13.5
+compatibility job upgrades only pandas to the current 3.x release and runs the
+same checks without changing the teaching lockfile. Report that job's actual
+pandas version and result separately.
 
 ## Fresh-kernel notebooks
 
@@ -120,8 +127,10 @@ behavior without editing its generated content.
 
 PDF acceptance must check the full set of 20 chapters, representative text and
 images, and link destinations, not only a `%PDF-` signature. Links in a distributed
-PDF must not expose a developer's local checkout path. Generated PDF and web
-build artifacts are not source changes; do not commit them accidentally.
+PDF must not expose a developer's local checkout path. Generated PDFs and isolated
+test builds are not source changes; do not commit them. The existing tracked
+`quiz-app/dist` is a deliberate exception: regenerate it from the final source
+with `npm --prefix quiz-app run build`, never copy a bundle from another branch.
 
 ## Azure Machine Learning live gate
 

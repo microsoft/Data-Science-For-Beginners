@@ -74,10 +74,23 @@ cd Data-Science-For-Beginners
 
 ### Step 3: Install Python and Jupyter
 
-Use **Python 3.12 or 3.13** for the local lessons. The course dependency profile targets these versions; do not combine it with an old global Python environment. Azure Machine Learning lessons have a separate environment and permission checklist in [lesson 19](5-Data-Science-In-Cloud/19-Azure/README.md).
+The reproducible teaching baseline is **CPython 3.13.5**. The course dependency
+profile also supports Python 3.12 and current Python 3.13 maintenance releases;
+CI checks these alongside the exact baseline on Linux and Windows.
+
+**Security note:** 3.13.5 is an older patch release, not the latest security
+release. Do not downgrade an existing maintained environment just to follow the
+lessons. Prefer a current supported 3.13 patch for new everyday work; use an
+isolated 3.13.5 environment when reproducing that exact teaching baseline.
+The [3.13.5 release page](https://www.python.org/downloads/release/python-3135/)
+provides its official installers.
+
+Do not combine the course dependencies with an old global Python environment.
+Azure Machine Learning lessons have a separate environment and permission
+checklist in [lesson 19](5-Data-Science-In-Cloud/19-Azure/README.md).
 
 **Windows:**
-1. Download Python from [python.org](https://www.python.org/downloads/)
+1. Download a supported Python 3.13 installer from [python.org](https://www.python.org/downloads/), or use the exact baseline release linked above.
 2. During installation, check "Add Python to PATH"
 3. Verify installation:
 ```bash
@@ -86,25 +99,24 @@ python --version
 
 **macOS:**
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
-python3 --version
+python3.13 --version
 ```
 
 **Linux:**
 ```bash
-# Most Linux distributions come with Python pre-installed
+# Check your distribution's existing Python version
 python3 --version
-
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
-
-# Fedora
-sudo dnf install python3 python3-pip
 ```
+
+If it is outside the supported 3.12/3.13 range, install a supported interpreter
+through your distribution's instructions or an approved version manager.
+Do not replace the operating system's own Python. On macOS/Linux, use the
+verified interpreter's command (for example `python3.13`) instead of `python`
+to create the virtual environment below.
 
 ### Step 4: Set Up Python Environment
 
@@ -152,22 +164,12 @@ Use **Node.js 22.24 or a supported newer LTS meeting each app's `engines` requir
 - Run the installer
 
 **Linux:**
+Follow the [official Node.js installation instructions](https://nodejs.org/en/download)
+for your distribution or an approved version manager. Check that the selected
+version meets the project's `engines` requirement; a distribution's default
+package may be older. Do not pipe an unreviewed download into a privileged shell.
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
@@ -233,7 +235,7 @@ cd quiz-app
 npm run serve
 ```
 
-The quiz app should be available at `http://localhost:8080` (or another port if 8080 is busy).
+Open the address printed by Vite, normally `http://localhost:5173`. If that port is busy, Vite may select another port.
 
 ### Test Documentation Server
 

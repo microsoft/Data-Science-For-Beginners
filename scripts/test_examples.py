@@ -56,6 +56,8 @@ class ExampleTests(unittest.TestCase):
             )
             self.assertIn("Mute swan (14,300.0 g)", birds)
             self.assertIn("Bald eagle (2,300.0 mm)", birds)
+            self.assertIn("threatened species (VU, EN, CR)", birds)
+            self.assertIn("Near Threatened (NT) is a separate category", birds)
             expected = {
                 "bar_chart_example.png", "line_plot_example.png",
                 "pie_chart_example.png", "comparison_plot_example.png",

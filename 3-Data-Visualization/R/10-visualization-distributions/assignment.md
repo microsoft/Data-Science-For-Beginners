@@ -2,7 +2,7 @@
 
 ## Instructions
 
-So far, you have worked with the Minnesota birds dataset to discover information about bird quantities and population density. Practice your application of these techniques by trying a different dataset, perhaps sourced from [Kaggle](https://www.kaggle.com/). Build a R script to tell a story about this dataset, and make sure to use histograms when discussing it.
+So far, you have worked with the Minnesota birds dataset to explore counts of listed species and distributions of measurements such as body mass and wingspan. These records do not measure bird population density: that would require counts of individual birds per unit area. Practice these techniques with a different dataset, perhaps sourced from [Kaggle](https://www.kaggle.com/). Build an R script to tell a story about the dataset, and use histograms to explain the distributions of its numerical measurements.
 ## Rubric
 
 Exemplary | Adequate | Needs Improvement

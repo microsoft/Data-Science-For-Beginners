@@ -264,26 +264,18 @@ cd quiz-app
 npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
 ### Port Already in Use
 
-**Problem:** "Port 8080 is already in use"
+**Problem:** The quiz app's default port, 5173, is already in use.
 
-**Solution:**
+**Solution:** Use the address printed by Vite, which may choose another port, or select an unused port explicitly. Do not terminate an unrelated application just to free a port.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
 ### Quiz Not Loading or Blank Page
@@ -478,13 +470,14 @@ df = pd.read_csv('file.csv', delimiter=';')
 **Solution:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -521,7 +514,7 @@ result = data * 2  # NumPy/Pandas vectorization
 4. **Sample large datasets:**
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
 ### Browser Crashes
@@ -561,7 +554,7 @@ When creating an issue or asking for help, include:
 **Example:**
 ```
 **Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment

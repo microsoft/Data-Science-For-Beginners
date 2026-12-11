@@ -13,6 +13,28 @@ GROUP = Path(__file__).resolve().parents[1]
 NOTEBOOK = GROUP / "07-python" / "R" / "notebook.ipynb"
 PACKAGES = ("dplyr", "ggplot2", "lubridate", "xts", "stringr", "repr")
 PLOT_CELLS = (11, 15, 18, 47, 48)
+DATE_INDEX_CHECK = """
+# Date storage can be integer or double: base R explicitly warns against
+# identical() on Date objects (library/base/html/Dates.html).
+same_date_index <- function(actual, expected) {
+    inherits(actual, "Date") && inherits(expected, "Date") &&
+        length(actual) == length(expected) &&
+        !anyNA(actual) && !anyNA(expected) &&
+        all(as.numeric(actual) == as.numeric(expected))
+}
+integer_dates <- structure(1:3, class="Date")
+double_dates <- structure(as.double(1:3), class="Date")
+stopifnot(
+    same_date_index(integer_dates, double_dates),
+    !same_date_index(integer_dates, double_dates + 1),
+    !same_date_index(integer_dates, double_dates + 0.5),
+    !same_date_index(integer_dates, rev(double_dates)),
+    !same_date_index(integer_dates, double_dates[-1]),
+    !same_date_index(integer_dates, double_dates[c(1, 1, 3)]),
+    !same_date_index(integer_dates, structure(c(1, NA_real_, 3), class="Date")),
+    !same_date_index(as.numeric(integer_dates), double_dates)
+)
+"""
 CHECKS = {
     13: """
 stopifnot(length(idx) == 366L, nrow(additional_items) == 52L,
@@ -20,8 +42,12 @@ stopifnot(length(idx) == 366L, nrow(additional_items) == 52L,
           sum(is.na(total$total)) == 314L)
 """,
     14: """
+expected_dates <- seq(base::as.Date("2020-01-01"), base::as.Date("2020-12-31"), by="day")
+row_dates <- base::as.Date(rownames(total))
+cat("Date storage modes: row_dates=", typeof(row_dates), ", idx=", typeof(idx), "\\n", sep="")
 stopifnot(nrow(total) == 366L, !anyNA(total),
-          identical(as.Date(rownames(total)), idx),
+          same_date_index(idx, expected_dates),
+          same_date_index(row_dates, expected_dates),
           isTRUE(all.equal(sum(total$total - sales), 520)))
 """,
     18: """
@@ -46,6 +72,7 @@ def build_script(output_dir):
         raise ValueError("The reviewed notebook must use R.")
     lines = [
         "options(warn = 1)",
+        DATE_INDEX_CHECK,
         "required <- c(" + ", ".join(json.dumps(p) for p in PACKAGES) + ")",
         'missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]',
         'if (length(missing)) { message("BLOCKED: missing R packages: ", paste(missing, collapse=", ")); quit(status=2L) }',

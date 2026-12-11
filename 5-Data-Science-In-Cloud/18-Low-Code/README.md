@@ -237,6 +237,11 @@ For more classical-ML background, see Microsoft's
 [ML for Beginners classification curriculum](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
 It supplements evaluation concepts without changing this lesson's platform.
 
+For a separate optional topic, explore Microsoft's
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners).
+Its generative-AI application lessons do not replace this classical Azure ML
+Studio experiment or add requirements to the assignment.
+
 ## Solution Walkthrough
 
 Compare your configuration with the table and bounded job settings in

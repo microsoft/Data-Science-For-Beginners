@@ -10,7 +10,7 @@ In this lesson, you will use a different nature-focused dataset to visualize pro
 - Donut charts 🍩
 - Waffle charts 🧇
 
-> 💡 A very interesting project called [Charticulator](https://charticulator.com) by Microsoft Research offers a free drag and drop interface for data visualizations. In one of their tutorials they also use this mushroom dataset! So you can explore the data and learn the library at the same time: [Charticulator tutorial](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 Use the Matplotlib and PyWaffle examples in this lesson to explore the mushroom dataset. Microsoft's [Charticulator repository](https://github.com/microsoft/charticulator) is archived; its historical tutorials are not a required or maintained learning path.
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
@@ -164,7 +164,7 @@ In this lesson, you learned three ways to visualize proportions. First, you need
 
 ## 🚀 Challenge
 
-Try recreating these tasty charts in [Charticulator](https://charticulator.com).
+Use Matplotlib to compare the same category counts in a pie chart and a bar chart. Keep category labels and colors consistent, and explain which chart makes small differences easier to compare.
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
 ## Review & Self Study

@@ -78,15 +78,17 @@ Digital Humanities [has been defined](https://digitalhumanities.stanford.edu/abo
 
 *Want to explore and extend a project in this space?*
 
-Check out ["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) - a great example from [Jen Looper](https://twitter.com/jenlooper) that asks how we can use data science to revisit familiar poetry and re-evaluate its meaning and the contributions of its author in new contexts. For instance, _can we predict the season in which a poem was authored by analyzing its tone or sentiment_ - and what does this tell us about the author's state of mind over the relevant period?
+Check out ["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671), a historical walkthrough by [Jen Looper](https://twitter.com/jenlooper). It explores how text analysis can help us ask new questions about familiar poetry, such as whether sentiment scores vary across poems associated with different seasons. A sentiment score describes a model's interpretation of text: it does not establish the author's mental state or show that a season caused a change in tone.
 
-To answer that question, we follow the steps of our data science lifecycle:
+Use the walkthrough to discuss these lifecycle stages, rather than treating its older service setup as current deployment instructions:
  * [`Data Acquisition`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - to collect a relevant dataset for analysis. Options including using an API ( e.g., [Poetry DB API](https://poetrydb.org/index.html)) or scraping web pages  (e.g., [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) using tools like [Scrapy](https://scrapy.org/).
  * [`Data Cleaning`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - explains how text can be formatted, sanitized and simplified using basic tools like Visual Studio Code and Microsoft Excel.
  * [`Data Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - explains how we can now import the dataset into "Notebooks" for analysis using Python packages (like pandas, numpy and matplotlib) to organize and visualize the data.
- * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - explains how we can integrate cloud services like Text Analytics, using low-code tools like [Power Automate](https://flow.microsoft.com/en-us/) for automated data processing workflows.
+ * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - illustrates a historical Text Analytics integration. Compare its outputs with human readings of the poems and consider how figurative language, historical context and selection bias affect interpretation.
 
-Using this workflow, we can explore the seasonal impacts on the sentiment of the poems, and help us fashion our own perspectives on the author. Try it out yourself - then extend the notebook to ask other questions or visualize the data in new ways!
+Azure Language sentiment analysis and opinion mining are [scheduled to retire on March 31, 2029](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview). The service guidance directs new projects to Microsoft Foundry. For an optional introduction to that separate topic, see [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners); this course's cloud lessons continue to use classical Azure Machine Learning.
+
+Use the local analysis and visualization techniques from earlier lessons to compare text patterns, document uncertainty, and propose another question. No cloud deployment is required for this discussion.
 
 > You can use some of the tools in the [Digital Humanities toolkit](https://github.com/Digital-Humanities-Toolkit) to pursue these avenues of inquiry
 
@@ -128,9 +130,10 @@ On 11 December 2026 the public catalog API returned the bounded example's
 metadata, and its `rendered_preview` PNG was retrieved and visually inspected.
 That confirms the one-scene public API/preview route, not every collection or
 the interactive Explorer UI. Catalog/Explorer pages returned their JavaScript
-application shell; that alone does **not** validate browser interaction. The historical Hub
-instructions are no longer prerequisites in this lesson; no Hub retirement
-date is asserted.
+application shell; that alone does **not** validate browser interaction. The
+[Planetary Computer Hub retired on June 6, 2024](https://github.com/microsoft/PlanetaryComputer/discussions/347);
+the retirement notice distinguishes that hosted compute service from the public
+data and APIs. Historical Hub instructions are not prerequisites for this lesson.
   
 Think about how you can use data visualization to expose or amplify relevant insights into areas like climate change and deforestation. Or think about how insights can be used to create new user experiences that motivate behavioral changes for more sustainable living. 
 

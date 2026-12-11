@@ -14,7 +14,7 @@ Each example is self-contained and includes:
 
 ### Prerequisites
 Before running these examples, make sure you have:
-- Python 3.12 or 3.13 in the environment from the [Installation Guide](../INSTALLATION.md)
+- The environment from the [Installation Guide](../INSTALLATION.md): CPython 3.13.5 is the reproducible teaching baseline, with Python 3.12 and maintained 3.13 patches also supported. Read the guide's security caveat before choosing the older exact patch.
 - Basic understanding of how to run Python scripts
 
 ### Installing Required Libraries
@@ -99,7 +99,7 @@ Learn to communicate your findings visually!
 
 Put it all together with a complete example:
 - Load real data from the repository
-- Clean and prepare the data
+- Inspect missing data and explain appropriate cleaning choices
 - Perform analysis
 - Create meaningful visualizations
 - Draw conclusions

@@ -320,7 +320,7 @@ Include in your PR description:
 
 ### JavaScript/Vue.js
 
-- Follow Vue.js 2 style guide
+- Follow the existing Vue.js 3 component patterns
 - Use ESLint configuration provided
 - Write modular, reusable components
 - Add comments for complex logic

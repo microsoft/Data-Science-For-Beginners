@@ -9,7 +9,7 @@
         "title": "Relational Databases - Pre Quiz",
         "quiz": [
           {
-            "questionText": "A database can be considered a table with columns and rows",
+            "questionText": "A relational database table organizes data into columns and rows",
             "answerOptions": [
               {
                 "answerText": "True",
@@ -39,14 +39,14 @@
             ]
           },
           {
-            "questionText": "You can avoid duplicating column names by",
+            "questionText": "How can you avoid repeating all customer details in every order row?",
             "answerOptions": [
               {
                 "answerText": "creating many tables",
                 "isCorrect": "false"
               },
               {
-                "answerText": "creating tables with relationships built in",
+                "answerText": "storing customers and orders in separate tables linked by customer IDs",
                 "isCorrect": "true"
               },
               {
@@ -79,7 +79,7 @@
             ]
           },
           {
-            "questionText": "A numeric 'ID' column would be a good primary key",
+            "questionText": "A numeric ID that is unique and never missing can be used as a primary key",
             "answerOptions": [
               {
                 "answerText": "true",
@@ -95,11 +95,11 @@
             "questionText": "A foreign key is used to",
             "answerOptions": [
               {
-                "answerText": "values that reference the ids in a separate table",
+                "answerText": "link rows by referencing a primary or unique key in another table",
                 "isCorrect": "true"
               },
               {
-                "answerText": "values that reference the strings in a separate table",
+                "answerText": "convert all values in another table into strings",
                 "isCorrect": "false"
               },
               {
@@ -115,7 +115,7 @@
         "title": "Non-Relational Databases - Pre Quiz",
         "quiz": [
           {
-            "questionText": "Spreadsheets are non-relational data",
+            "questionText": "A document database can store records with different sets of fields",
             "answerOptions": [
               {
                 "answerText": "True",
@@ -128,14 +128,14 @@
             ]
           },
           {
-            "questionText": "Identify the difference between non-relational and relational data?",
+            "questionText": "Which statement correctly describes a relational database?",
             "answerOptions": [
               {
-                "answerText": "Relational databases always contain columns and rows",
+                "answerText": "Relational databases organize records into tables with columns and rows",
                 "isCorrect": "true"
               },
               {
-                "answerText": "Some types of non-relational data use columns",
+                "answerText": "Relational databases cannot have relationships between tables",
                 "isCorrect": "false"
               },
               {
@@ -168,7 +168,7 @@
         "title": "Non-Relational Databases - Post Quiz",
         "quiz": [
           {
-            "questionText": "Which one of these is NOT a type of NoSQL?",
+            "questionText": "Which is NOT one of the four NoSQL database models introduced in this lesson?",
             "answerOptions": [
               {
                 "answerText": "Object oriented",
@@ -278,7 +278,7 @@
         "title": "Python - Post Quiz",
         "quiz": [
           {
-            "questionText": "Which library would you use to represent a list of grades of students in class?",
+            "questionText": "Which library provides a Series for storing student grades with labels?",
             "answerOptions": [
               {
                 "answerText": "Numpy",
@@ -312,10 +312,10 @@
             ]
           },
           {
-            "questionText": "You have 100 friends and you want to represent the information on how frequently they take pictures with each other. Which data structure would you use?",
+            "questionText": "Which NumPy data structure can store a matrix of counts showing how often each pair of friends appears in a photo?",
             "answerOptions": [
               {
-                "answerText": "Numpy array",
+                "answerText": "A two-dimensional NumPy array",
                 "isCorrect": "true"
               },
               {
@@ -355,7 +355,7 @@
             "questionText": "Why is data preparation so important?",
             "answerOptions": [
               {
-                "answerText": "It makes models more accurate",
+                "answerText": "It helps us find data-quality issues before drawing conclusions or training models",
                 "isCorrect": "true"
               },
               {

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import shutil
 import socket
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 import uuid
@@ -12,7 +13,7 @@ from cloud_workflow import (
     FEATURES, build_compute, build_endpoint, build_training_job,
     make_payload, prepare_data, read_source, split_rows, validate_predictions,
 )
-from reference_workflow import connect, deploy_and_score, require_owned, require_scope, train
+from reference_workflow import connect, deploy_and_score, register_selected, require_owned, require_scope, train
 
 
 class OfflineContractTests(unittest.TestCase):
@@ -107,6 +108,41 @@ class OfflineContractTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "receipt already exists"):
                 train(client, output, "Standard_DS3_v2", approved=True)
             self.assertEqual(client.mock_calls, [])
+        finally:
+            if output.exists():
+                shutil.rmtree(output)
+
+    def test_registration_lists_automl_children_and_requires_environment_evidence(self):
+        output = Path(__file__).parent / "artifacts" / f"test-{uuid.uuid4().hex}"
+        client = Mock(subscription_id="s", resource_group_name="g", workspace_name="w")
+        parent = Mock(name="parent", status="Completed", tags={"course_run": "mine"})
+        child = SimpleNamespace(
+            name="selected-child", status="Completed", properties={"score": "0.75"}, tags={}
+        )
+        client.jobs.get.return_value = parent
+        client.jobs.list.return_value = [child]
+        client.models.create_or_update.return_value = SimpleNamespace(id="azureml:heart-failure-mine:1", version="1")
+        try:
+            output.mkdir(parents=True)
+            (output / "lineage.json").write_text(json.dumps({
+                "scope": ["s", "g", "w"], "job": "parent", "run": "mine",
+                "data_id": "azureml:training-data:1",
+            }), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "resolved versioned"):
+                register_selected(client, output, child.name, 0.75, approved=True)
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                register_selected(client, output, child.name, 0.8, approved=True)
+            with self.assertRaisesRegex(ValueError, "not listed"):
+                register_selected(client, output, "unrelated-child", 0.75, approved=True)
+            client.models.create_or_update.assert_not_called()
+            receipt = register_selected(
+                client, output, child.name, 0.75,
+                reviewed_environment_id="azureml:reviewed-training-environment:41", approved=True,
+            )
+            self.assertEqual(receipt["training_environment_id"], "azureml:reviewed-training-environment:41")
+            self.assertTrue(all(call.args == ("parent",) for call in client.jobs.get.call_args_list))
+            self.assertEqual(client.models.create_or_update.call_args.args[0].path,
+                             "azureml://jobs/selected-child/outputs/artifacts/paths/outputs/mlflow-model")
         finally:
             if output.exists():
                 shutil.rmtree(output)

@@ -31,3 +31,11 @@ acceptance. Compare your work with [the reference](solution/notebook.ipynb).
 | SDK/reproducibility | Uses SDK v2, explicit versions and passing offline schema/API checks; records live lineage or clearly blocked steps. | Builds a valid job and records most inputs. | Uses obsolete APIs or claims unexecuted steps passed. |
 | Interpretation | Explains uncertainty, class imbalance and holdout use without guaranteed results. | Reports results with a limitation. | Treats ranking metrics as clinical validity or causation. |
 | Cost/operations | Uses zero-min training, bounded search, optional serving and scoped cleanup receipt (or an explicit unexecuted cleanup plan). | Describes compute and cleanup but misses residual costs. | Leaves paid resources unaccounted for or proposes broad deletion. |
+
+## Optional further learning
+
+Microsoft's [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+offers a separate application-building path. As an ungraded reading exercise,
+compare its evaluation questions with this classification task's metrics and
+held-out test set. Do not replace the Azure ML SDK v2 workflow or deploy
+additional resources for this comparison.

@@ -35,6 +35,7 @@ describe('quiz migration', () => {
     expect(englishQuizzes.map(quiz => quiz.id).sort((a, b) => a - b)).toEqual(
       Array.from({ length: 40 }, (_, index) => index),
     );
+    expect(englishQuizzes.flatMap(quiz => quiz.quiz)).toHaveLength(120);
     for (const quiz of englishQuizzes) {
       expect(quiz.title.trim()).not.toBe('');
       expect(quiz.quiz.length).toBeGreaterThan(0);
@@ -67,6 +68,23 @@ describe('quiz migration', () => {
     expect(element.querySelector('.complete')).not.toBeNull();
     expect(element.querySelector('button')).toBeNull();
     expect(element.querySelector('.error')).toBeNull();
+  });
+
+  it('accepts numeric measurements, not category labels, for a histogram', async () => {
+    await open('/quiz/19?loc=en');
+    const question = element.querySelector('h2').textContent;
+    const answer = text => [...element.querySelectorAll('button')]
+      .find(button => button.textContent.trim() === text);
+
+    answer('both of the above').click();
+    await nextTick();
+    expect(element.querySelector('.error')).not.toBeNull();
+    expect(element.querySelector('h2').textContent).toBe(question);
+
+    answer('numeric').click();
+    await nextTick();
+    expect(element.querySelector('.error')).toBeNull();
+    expect(element.querySelector('h2').textContent).not.toBe(question);
   });
 
   it.each(['-1', '40', '9999', '00', '1.5', 'word', 'Infinity'])('recovers from invalid quiz ID %s', async (id) => {

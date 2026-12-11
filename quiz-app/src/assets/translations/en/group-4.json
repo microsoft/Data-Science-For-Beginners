@@ -186,7 +186,7 @@
             ]
           },
           {
-            "questionText": "Which Panda functions provides basic data profiling?",
+            "questionText": "Which pandas method summarizes numerical columns with count, mean, and other statistics?",
             "answerOptions": [
               {
                 "answerText": "pandas()",

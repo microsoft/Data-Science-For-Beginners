@@ -24,6 +24,13 @@ approval; they have **not** been validated by the offline checks.
 2. [Data Science in the Cloud: The "Low code/No code" way ](18-Low-Code/README.md)
 3. [Data Science in the Cloud: The "Azure ML SDK" way ](19-Azure/README.md)
 
+### Optional further learning
+
+Microsoft's [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+explores building generative-AI applications. It is a separate, optional learning
+path—not a prerequisite or replacement for this module's classical tabular ML
+with Azure Machine Learning Studio and SDK v2.
+
 ### Credits
 These lessons were written with ☁️ and 💕 by [Maud Levy](https://twitter.com/maudstweets) and [Tiffany Souterre](https://twitter.com/TiffanySouterre)
 

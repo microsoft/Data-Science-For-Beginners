@@ -120,7 +120,7 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
 ### Taking Quizzes
@@ -195,6 +195,12 @@ cd 5-Data-Science-In-Cloud
 # 19: Azure Machine Learning SDK v2
 ```
 
+This track uses classical machine learning in Azure ML Studio and the Azure ML
+SDK v2. Generative AI is a separate, optional topic: use
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+for an introduction to generative AI and Microsoft Foundry. It is not a
+prerequisite for completing these lessons.
+
 ## Tips for Self-Learners
 
 ### Stay Organized
@@ -242,7 +248,7 @@ my_data = pd.read_csv('my-project/data.csv')
 ### Classroom Setup
 
 1. Review [for-teachers.md](for-teachers.md) for detailed guidance
-2. Set up a shared environment (GitHub Classroom or Codespaces)
+2. Choose a shared environment, such as Codespaces, and a supported assignment-management tool. GitHub Classroom retired in August 2026; see [for-teachers.md](for-teachers.md).
 3. Establish a communication channel (Discord, Slack, or Teams)
 
 ### Lesson Planning
@@ -354,7 +360,7 @@ These are optional next steps, not prerequisites for every lesson. The cloud tra
 
 - [Microsoft Learn](https://docs.microsoft.com/learn/) - Additional learning paths
 - [Student Hub](https://docs.microsoft.com/learn/student-hub) - Resources for students
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Community forum
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - Optional AI community forum, separate from this course's classical Azure ML track
 
 ### Related Curricula
 
