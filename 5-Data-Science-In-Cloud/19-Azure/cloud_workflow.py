@@ -107,7 +107,9 @@ def prepare_data(source, output):
         (folder / "MLTable").write_text(
             "paths:\n  - file: ./records.csv\ntransformations:\n"
             "  - read_delimited:\n      delimiter: ','\n"
-            "      encoding: utf8\n      header: all_files_same_headers\n",
+            "      encoding: utf8\n      header: all_files_same_headers\n"
+            "  - convert_column_types:\n"
+            f"      - columns: [{TARGET}]\n        column_type: int\n",
             encoding="utf-8",
         )
     payload = make_payload([{key: row[key] for key in FEATURES} for row in test])

@@ -104,7 +104,7 @@ async function convert(config, root = process.cwd(), renderer) {
 		launch_options: process.env.PUPPETEER_EXECUTABLE_PATH
 			? { executablePath: process.env.PUPPETEER_EXECUTABLE_PATH }
 			: {},
-		css: 'img { max-width: 100%; } section + section { break-before: page; }',
+		css: 'img { max-width: 100%; } section + section { break-before: page; } h1, h2, h3, h4 { break-after: avoid; }',
 	});
 	if (!result?.content || Buffer.from(result.content).subarray(0, 5).toString() !== '%PDF-') {
 		throw new Error('The PDF renderer did not return a valid PDF');

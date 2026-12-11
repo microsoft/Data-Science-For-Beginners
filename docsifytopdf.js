@@ -3,7 +3,7 @@ module.exports = {
 	publicBaseUrl: 'https://github.com/microsoft/Data-Science-For-Beginners/blob/main/',
 	pathToPublic: 'pdf/readme.pdf', // path where pdf will stored
 	pdfOptions: {
-		margin: { top: '100px', bottom: '100px' }
+		margin: { top: '100px', right: '60px', bottom: '100px', left: '60px' }
 	}, // https://pptr.dev/api/puppeteer.pdfoptions
 	removeTemp: true, // remove generated .md and .html or not
 	emulateMedia: 'print', // https://pptr.dev/api/puppeteer.page.emulatemediatype

@@ -9,10 +9,12 @@ decide whether the data, target and evaluation are appropriate.
 
 The local preparation can be completed without an Azure account. Training and
 optional deployment use paid resources and require explicit authorization.
-The workspace home, AutoML entry point and new-job wizard have been checked
-live; this is **not a completed UI-only training and deployment test**. UI labels
-may vary; use the linked official guides and record differences rather than
-guessing through a paid operation.
+Data creation, bounded training, result inspection and model registration have
+been checked in a full browser. Optional serving passed SDK and HTTPS checks,
+but the browser's Test panel reported a network error. The deployment and
+validation record below explains that boundary. UI labels may vary; use the
+linked official guides and record differences rather than guessing through a
+paid operation.
 
 [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/34)
 
@@ -92,13 +94,23 @@ SHA-256 is:
 Use [lesson 19's local preparation instructions](../19-Azure/README.md#acquire-and-prepare-the-data)
 to obtain the exact 239-row training/60-row test split. Running that small local
 helper is optional preparation for this low-code lesson, not Azure SDK training.
-An instructor can supply the prepared CSVs and manifest to learners who prefer
-the entirely UI-based path. Do not silently substitute an unverified dataset.
+An instructor can supply the prepared folders and manifest to learners who
+prefer the entirely UI-based path. Do not silently substitute an unverified
+dataset.
 
-Upload only `artifacts/train/records.csv`. It has 11 baseline predictors and
-`DEATH_EVENT`; `time` has been removed. Keep `artifacts/test/records.csv` and
-`request.json` local for final evaluation. There are 19 positive test cases.
-Do not upload the entire artifacts folder, which would mix train and test rows.
+Upload only the `artifacts/train` folder. It contains `records.csv`, with 11
+baseline predictors and `DEATH_EVENT`, and an `MLTable` file. `MLTable` is a small
+text file of reading instructions: it names the CSV and specifies its delimiter,
+encoding, headers and the integer type of `DEATH_EVENT`. CSV text does not carry
+column types. Without an explicit integer conversion, Studio can infer decimal
+labels and reject them for classification, even when every value is 0 or 1.
+Studio's **Table (mltable)** workflow requires this file alongside the data;
+uploading the CSV alone is not sufficient.
+
+Check that this folder contains only those two files and that `time` has been
+removed from the CSV. Keep `artifacts/test/records.csv` and `request.json` local
+for final evaluation. There are 19 positive test cases. Do not upload the whole
+artifacts folder, which would mix train and test rows.
 
 ## 2. Configure a small Studio experiment
 
@@ -115,39 +127,73 @@ that page's deployment examples still describe ACI/authentication-disabled
 serving; **do not use those settings here**. Our optional deployment follows the
 current managed MLflow endpoint guide instead.
 
+Use a full browser for interactive sign-in and complete any Windows Hello,
+security-key or multifactor prompt there. Check **Profile** and **Switch
+Directory** so the browser uses the approved account, directory and subscription.
+Azure CLI authentication is separate: a working CLI session does not confirm
+which account Studio is using.
+
 1. Select the approved workspace. Go to **Authoring → Automated ML → New
    Automated ML job**. The checked wizard groups its settings under **Training
    method**, **Basic settings**, **Task type & data**, **Task settings**,
    **Compute** and **Review**. Choose automated training if prompted for a method.
 2. In **Basic settings**, name an experiment such as `heart-failure-education`
    and give the job a unique name that you record.
-3. Under **Task type & data**, choose **Classification** and **Create** a data
-   asset from local files. Studio's **Data assets** list displays the SDK-created
-   MLTable as **Table**; creation-screen labels may vary. Record the actual asset
-   type and inspect its contents rather than inferring compatibility from a
-   display label alone.
-4. Upload **only the prepared training CSV** to the approved datastore.
-   Use a comma delimiter, UTF-8 encoding, first-row headers and no skipped data
-   rows. Preview all 239 rows and 12 columns. Confirm `time` is absent, values
-   are numeric and the target has both classes.
-5. Name the Studio data asset `heart-failure-baseline-studio`, version `1`.
-   Record its actual type, ID and version. The distinct name avoids confusing
-   it with lesson 19's `heart-failure-baseline-train:1` MLTable.
-6. Select `DEATH_EVENT` as the target and **AUCWeighted** as the primary metric
-   (SDK spelling: `AUC_weighted`). Select three-fold cross-validation. Do not
-   configure the held-out test file for model selection.
-7. In additional settings/limits, set at most **3 trials**, **1 concurrent
-   trial**, **20 minutes total**, and **5 minutes per trial**. Disable voting/
-   stacking ensembles and automatic explanations for the first budgeted run.
-   Restrict algorithms to logistic regression and random forest if the UI
-   offers an allowlist; record any equivalent blocklist used.
-8. Select an approved CPU **compute cluster**, minimum **0**, maximum **1** node,
+3. Under **Task type & data**, choose **Classification**. For a new asset,
+   choose **Create** and name it `heart-failure-baseline-studio`. If that name
+   already exists, keep the job wizard open and open the workspace's **Data**
+   list in another browser tab. Select the existing asset and choose
+   **New version** instead of creating a duplicate name. In either flow, keep
+   **Table (mltable)** as its type, then choose **From local files**.
+4. Select the approved datastore, then **Upload folder** and choose only
+   `artifacts/train`. Its `MLTable` must reference `./records.csv` with a comma
+   delimiter, UTF-8 encoding, first-row headers and an integer conversion for
+   `DEATH_EVENT`; the preparation helper writes these settings. Confirm both
+   files finish uploading, with
+   **Overwrite if already exists** left off. This flow uses the `MLTable`
+   reading instructions rather than a separate CSV-format screen.
+5. Review and create the asset. A new asset starts at version `1`; a correction
+   creates a new version. Record its type, ID and version. Return to the job
+   wizard, **Refresh** the data list and explicitly select the asset again:
+   refreshing alone can retain the earlier selection. Do not overwrite files
+   backing an earlier version. The distinct name avoids confusing it with lesson 19's
+   `heart-failure-baseline-train:1` MLTable. Check the source file has 239 rows
+   and 12 numeric columns, with both target classes and no `time`, and inspect
+   the columns Studio reads before training.
+6. Select `DEATH_EVENT` as the target and check that Studio reports an integer
+   type, not **Decimal**. Choose **AUCWeighted** as the primary metric
+   (SDK spelling: `AUC_weighted`). Select **k-fold cross validation** and set
+   **Number of cross validations** to **3**. Changing the data selection can
+   reset this field, so recheck it before submission. Leave **Test data** as
+   **None**; do not use the held-out test file for model selection.
+7. Open **View additional configuration settings**. Clear **Explain best
+   model** and **Enable ensemble stacking**. Turn off **Use all supported
+   models**, then select **LogisticRegression** and **RandomForest** under
+   **Allowed models**. Leave the optional **Positive class label** blank for
+   automatic selection. It is a model setting, not a sign-in field: dismiss
+   password-manager suggestions and remove any autofilled account details.
+   Save these settings. Record an equivalent blocklist if your interface
+   offers that instead.
+8. Expand **Limits**. Set **Max trials** to **3**, **Max concurrent trials**
+   to **1**, **Max nodes** to **1**, **Experiment timeout (minutes)** to **20**
+   and **Iteration timeout (minutes)** to **15**. The checked Studio interface
+   rejects iteration timeouts below 15 minutes; do not copy the SDK example's
+   five-minute limit into this field. Check for inline validation messages
+   before continuing.
+9. Select an approved CPU **compute cluster**, minimum **0**, maximum **1** node,
    with **120 seconds** before idle scale-down. Do not use a permanently running
    compute instance or unreviewed serverless defaults. Choose the actual SKU
    only after checking memory, price, regional capacity and quota.
-9. Review all settings before **Submit training job**. If the current UI cannot
-   express the limits, stop before submission and use the explicit SDK v2
-   configuration in lesson 19 rather than accepting unrestricted defaults.
+10. Review all settings before **Submit training job**. If the current UI cannot
+    express the limits, stop before submission and use the explicit SDK v2
+    configuration in lesson 19 rather than accepting unrestricted defaults.
+
+The checked Studio interface exposes a stacking switch, but no separate voting
+switch. Both methods combine trained models; disabling stacking alone does not
+prove that voting is disabled. A voting-ensemble job may add work after the
+search trials. Lesson 19's SDK profile explicitly disables both methods and
+uses five-minute trial timeouts. Choose the profile that fits your approved
+budget rather than treating the two configurations as identical.
 
 Monitor the job and cost. At a 30-minute wall-clock limit, cancel an unfinished
 run in Studio, verify cancellation, then clean up. Search timeouts are not a
@@ -167,9 +213,17 @@ behavior, not causal relationships. Generating explanations is an optional,
 separately budgeted job.
 
 In the selected child's **Outputs + logs**, find the MLflow model folder
-containing `MLmodel`, its signature and `conda.yaml`. Register that folder as an
-**MLflow** model with a recorded name/version. If these artifacts are missing,
-investigate the job rather than selecting a random pickle. Compare with
+containing `MLmodel`, its signature, `conda.yaml`, `python_env.yaml`,
+`requirements.txt` and the saved model. Read the runtime metadata as well as
+the feature names; the training runtime is separate from your local Python
+environment.
+
+Open the child's toolbar **More commands → Register model**. Select the named
+output containing that folder, confirm the **MLflow** type, and enter a model
+name and version. Review before **Register**. Follow the success link and check
+the model's type, version and **Created by job** link against the selected child.
+If the artifacts are missing, investigate the job rather than selecting a
+random pickle. Compare with
 [the official registration guide](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
 
 ## 4. Optional HTTPS deployment and cleanup
@@ -179,24 +233,45 @@ Deployment is optional and has a separate quota/permissions/budget gate.
 Managed online instances can bill when no requests are arriving.
 
 To try inference, use **Endpoints → Real-time endpoints → Create** and select
-the registered MLflow model. Create a uniquely named **managed online endpoint**
-with one approved serving instance and **Microsoft Entra token (`aad_token`)**
-authentication. Verify the signed-in identity has scoring permission. If the
-wizard does not expose the required authentication/settings, use lesson 19's
-explicit endpoint configuration; do not disable authentication.
+the registered MLflow model. Choose **More options** rather than immediately
+submitting the quick-deployment panel: its checked default was three instances.
+In **Endpoint**, choose a unique name, **Managed** compute and **Microsoft Entra
+token-based (Azure AD)** authentication (`aad_token`). Verify the signed-in
+identity has scoring permission. Review the deployment and compute settings,
+including exactly one approved serving instance, before any submission.
 
 MLflow no-code deployment can generate a scoring environment from the model.
 Review its dependencies and your organization's approved package sources before
 allowing a build. Lesson 19 instead supplies a resolved Microsoft-curated
 environment with an explicit scoring adapter and verifies the downloaded model
-artifacts. Record the actual
-serving environment and check the model signature against the 11-feature request.
-In **Test**, paste the prepared `request.json`:
+artifacts.
+
+The advanced wizard's **Code + environment** step has a **Customize environment
+and scoring script** switch. For that explicit path, select
+[lesson 19's scoring adapter](../19-Azure/scoring/score.py) and the exact curated
+environment version recorded for the model. Do not substitute the picker's
+newest version. In the checked interface, `ai-ml-automl:65` was listed, but
+filtering for the model's resolved version `41` returned no results. The
+versioned registry page and SDK reference remained available. When the required
+version or authentication settings are unavailable in the wizard, stop before
+**Deploy** and use lesson 19's explicit SDK configuration with approval; do not
+disable authentication or build an unreviewed replacement environment.
+
+Record whether deployment was created through Studio or the SDK. Then check
+the actual serving environment and the model signature against the 11-feature
+request. Wait for the deployment to reach **Succeeded**; the checked interface
+did not show **Test** while it was still creating the deployment. Open **Test**,
+select the intended deployment explicitly, and paste the prepared `request.json`.
+This shorter example shows the same structure with one row:
 
 ```json
 {
   "input_data": {
-    "columns": ["age", "anaemia", "creatinine_phosphokinase", "diabetes", "ejection_fraction", "high_blood_pressure", "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"],
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
+    ],
     "index": [0],
     "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
   }
@@ -204,10 +279,19 @@ In **Test**, paste the prepared `request.json`:
 ```
 
 The row above is synthetic and demonstrates shape only. Never include the target
-or follow-up duration in the request. This `input_data` envelope is for MLflow
-no-code serving; custom scoring scripts can require a different format. Verify
+or follow-up duration in the request. This `input_data` envelope matches MLflow
+no-code serving and lesson 19's adapter; other custom scripts can require a
+different format. Verify
 the endpoint URI starts with **HTTPS**, keep TLS verification on, and never
 paste credentials into a saved notebook.
+
+Select **Test** and inspect the actual response. If the panel reports
+**Network Error**, do not count that message as a prediction or change
+authentication, TLS or browser protections to make it disappear. Record the
+browser failure separately from any authorized SDK/HTTPS checks. During
+validation, a one-row request from the reserved test set succeeded through
+authenticated HTTPS, but the same request in Studio displayed
+**Failed to test model: Network Error**.
 
 Expect one class label per row, not a guaranteed `[true, false]` sequence. A zero
 means the fitted model selected the “no recorded death during follow-up” class;
@@ -232,18 +316,47 @@ Studio and SDK v2 express the same ML decisions, even when their data-asset
 wizards differ. Keep the original data hash, prepared split manifest, exact
 asset IDs/versions, job/environment/model IDs, evaluation and cleanup together.
 
-The live navigation check confirmed the classic workspace home, **Authoring →
-Automated ML**, the new-job wizard and a completed SDK-created training job.
-It also checked the versioned training asset under **Data assets**, the curated
-and custom **Environments** views, and the experiment under **Jobs**.
-The empty wizard was inspected without submitting a second job. A header may
-include both “Microsoft Foundry” and “Azure Machine Learning”; these steps still
-use the classic Azure Machine Learning workspace and AutoML service.
+On 11 December 2026, the full-browser walkthrough uploaded the prepared training
+data, created a corrected integer-target asset version and submitted one bounded
+Studio job. It completed in about 12 minutes. Its leaderboard contained two
+RandomForest trials and one winning VotingEnsemble, with cross-validation
+weighted AUC **0.7644**. The winner's metrics, MLflow files and runtime metadata
+were inspected before registering it through Studio.
 
-The navigation check does not validate every wizard setting or an entirely
-UI-created run. See lesson 19 for the separate SDK validation scope. Your own
-quota, permissions, environment compatibility, deployment, cost and cleanup
-still need to be verified; do not treat an earlier check as a guarantee.
+The raw confusion matrix pooled the three validation folds. Rows are true
+labels and columns are predicted labels:
+
+| True class | Predicted 0 | Predicted 1 |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
+
+For class 1, **recall** is the fraction of actual positives found:
+`38 / (39 + 38)`, or **49.35%**. That is a useful warning against judging the
+model by AUC alone. These counts describe the training cross-validation rows,
+not the held-out 60-row test set. Ratios calculated from pooled counts can also
+differ from Studio's averages of per-fold metrics.
+
+The endpoint wizard was inspected separately: Entra authentication and a custom
+scoring script were available, but the exact curated runtime was not listed.
+The approved SDK fallback deployed the Studio-registered model with the course
+adapter and exact runtime. Both SDK invocation and authenticated HTTPS returned
+the same 60 held-out predictions. Missing-column and oversized-integer requests
+were rejected with HTTP 424 and model status 400, not counted as predictions.
+
+On that untouched holdout, accuracy was **71.67%**, compared with a **68.33%**
+majority-class baseline. Death-class recall was **26.32%** (5 of 19 cases);
+non-death-class recall was **92.68%** (38 of 41). These are different rows and
+metrics from the cross-validation results above. Only class labels were
+collected, so no held-out AUC was calculated.
+
+The native Test tab was inspected after deployment. A user-triggered request
+displayed **Failed to test model: Network Error**, so browser inference remains
+unverified despite the successful service checks. This is not a claim of
+UI-only deployment or end-to-end UI success. See lesson 19 for the distinct
+SDK-trained model's results. Your own quota, permissions, environment
+compatibility, deployment, cost and cleanup still need to be verified; an
+earlier check is not a guarantee or clinical validation.
 
 ## Practice Time
 

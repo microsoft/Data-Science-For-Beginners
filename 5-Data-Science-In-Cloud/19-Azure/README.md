@@ -89,11 +89,15 @@ python cloud_workflow.py artifacts/source/heart_failure_clinical_records_dataset
 ```
 
 It writes 239 training and 60 held-out rows, an `MLTable` file beside each CSV,
-`request.json` and `data-manifest.json`. An MLTable describes how to read a table;
-the SDK uploads its folder only when you explicitly register the data. The split
-uses seed 42 within each target class, with 19 positive test cases. Keep that
-test set out of model selection. Prepared CSVs contain 11 baseline predictors
-plus the target; neither includes `time`.
+`request.json` and `data-manifest.json`. An MLTable describes how to read a table.
+Each file explicitly converts `DEATH_EVENT` to an integer: CSV text does not
+declare column types, and Studio rejects inferred decimal targets for
+classification. This reading instruction does not rewrite the CSV values.
+The SDK uploads the folder only when you explicitly register the data.
+
+The split uses seed 42 within each target class, with 19 positive test cases.
+Keep that test set out of model selection. Prepared CSVs contain 11 baseline
+predictors plus the target; neither includes `time`.
 
 ### Open the notebooks
 
@@ -271,18 +275,51 @@ baseline. Death-class recall was only **36.8%**; non-death-class recall was
 **85.4%**. The training cross-validation AUC of **0.7738** is a different metric
 on different rows. These small-cohort results are not clinical validation.
 
-The malformed-request check exposed an SDK error-parsing failure because the
-adapter returned an error string instead of an Azure-shaped error object.
-The corrected response has an offline regression through the actual SDK's
-`invoke` method, but live malformed-request acceptance is still pending.
-This is **not a complete end-to-end pass**. Earlier container-startup and
-serving-quota failures were genuine failures, not expected negative tests.
+The first malformed-request check exposed an SDK error-parsing failure because
+the adapter returned an error string instead of an object with a code and
+message. After that correction, a bounded live follow-up verified both SDK
+invocation and direct authenticated HTTPS. Each returned the same 60 predictions
+for valid input. Missing-column and oversized-integer requests each returned
+HTTP 424 with model status 400 and a structured `InvalidRequest` error. Here,
+424 reports that the model rejected the input; these are expected rejection
+checks, not successful predictions or authentication failures.
 
-Studio checks verified the required profile, completed-job listing, wizard
-labels and Data/Jobs/Environments listings. They did not inspect job metrics,
-model/environment details or UI deployment/inference, and no UI training job
-was submitted. Keep this partial UI scope separate from SDK evidence. Preserve
-scoped cleanup receipts for every run; final cloud billing is not yet verified.
+The follow-up reused the verified model and exact prebuilt environment without
+retraining, and its scoring-source hash matched the published adapter. The
+endpoint and dedicated workspace were removed, with resource-group absence
+independently verified. Earlier container-startup and serving-quota failures
+remain genuine historical failures, not expected negative tests.
+
+A separate full-browser walkthrough subsequently created the versioned training
+asset, completed a bounded Studio-submitted job and inspected its metrics,
+confusion matrix, five MLflow files and runtime metadata. Its winning
+VotingEnsemble was registered through Studio. Its cross-validation AUC was
+**0.7644**; do not confuse that run with the SDK-trained model evaluated above.
+See [lesson 18's walkthrough](../18-Low-Code/README.md#putting-it-together)
+for the UI configuration and interpretation.
+
+The advanced endpoint wizard exposed Entra authentication and custom scoring,
+but its curated-environment selector did not list the model's resolved version.
+The versioned registry page remained accessible. An approved SDK fallback
+deployed that exact environment and the unchanged adapter with the
+Studio-registered model. SDK invocation and authenticated HTTPS again returned
+60 matching predictions, and both malformed-input cases returned HTTP 424 with
+model status 400 and `InvalidRequest`.
+
+For this Studio-trained model, held-out accuracy was **71.67%** against the
+same **68.33%** baseline. Death-class recall was **26.32%** and non-death-class
+recall was **92.68%**. The higher accuracy did not mean better recognition of
+the death class. These results belong to the separate VotingEnsemble run,
+not the earlier SDK-trained RandomForest. No held-out AUC was calculated from
+the collected class labels.
+
+The native Studio **Test** tab appeared once deployment completed. Its
+user-triggered one-row request displayed **Failed to test model: Network Error**,
+although that same request succeeded through authenticated HTTPS. Browser
+inference is therefore not verified; service success does not erase the UI
+failure. Do not silently switch runtimes, disable authentication or weaken
+browser protections. Preserve scoped cleanup receipts for every run; final
+cloud billing is not yet verified.
 
 ## Practice Time
 

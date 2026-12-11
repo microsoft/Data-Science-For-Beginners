@@ -265,6 +265,31 @@ class OfflineContractTests(unittest.TestCase):
                 action()
         self.assertEqual(client.mock_calls, [])
 
+    def test_prepared_tables_declare_integer_target_without_rewriting_csv_labels(self):
+        import csv
+        import yaml
+
+        output = Path(__file__).parent / "artifacts" / f"test-{uuid.uuid4().hex}"
+        rows = [{**self.row, "time": i, "DEATH_EVENT": float(i < 96)} for i in range(299)]
+        try:
+            with patch("cloud_workflow.read_source", return_value=rows):
+                prepare_data("unused.csv", output)
+            for split, expected_rows, expected_deaths in (("train", 239, 77), ("test", 60, 19)):
+                with self.subTest(split=split):
+                    table = yaml.safe_load((output / split / "MLTable").read_text(encoding="utf-8"))
+                    self.assertIn("read_delimited", table["transformations"][0])
+                    self.assertEqual(table["transformations"][1:], [{
+                        "convert_column_types": [{"columns": ["DEATH_EVENT"], "column_type": "int"}],
+                    }])
+                    with (output / split / "records.csv").open(encoding="utf-8") as handle:
+                        prepared = list(csv.DictReader(handle))
+                    self.assertEqual(len(prepared), expected_rows)
+                    self.assertEqual({row["DEATH_EVENT"] for row in prepared}, {"0.0", "1.0"})
+                    self.assertEqual(sum(float(row["DEATH_EVENT"]) for row in prepared), expected_deaths)
+        finally:
+            if output.exists():
+                shutil.rmtree(output)
+
     def test_cleanup_scope_and_ownership_fail_closed(self):
         client = Mock(subscription_id="s", resource_group_name="g", workspace_name="w")
         with self.assertRaises(ValueError):
