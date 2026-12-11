@@ -148,6 +148,23 @@ def run(command, environment, timeout=120):
     return result.stdout.strip()
 
 
+def verify_rendered_charts(pdf, text_tool, image_tool, environment):
+    # Layout extraction interleaves chart titles with worksheet cells covered by
+    # the charts. Content-stream order keeps the visible chart labels together.
+    text = run([text_tool, "-raw", str(pdf), "-"], environment)
+    pdf.with_suffix(".txt").write_text(text, encoding="utf-8")
+    run([image_tool, "-f", "1", "-singlefile", "-scale-to", "1600", "-png",
+         str(pdf), str(pdf.with_suffix(""))], environment)
+    normalized = " ".join(text.split())
+    for label in (
+        "Complaints over the Weekend",
+        "Ratings Based on Response Time to Complaints",
+        "1-2 Stars", "3+ Stars",
+    ):
+        if label not in normalized:
+            raise AssertionError(f"Rendered chart PDF is missing {label!r}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifacts", type=Path, default=Path(__file__).parent / "artifacts")
@@ -193,18 +210,7 @@ def main(argv=None):
         pdf = workbook.with_suffix(".pdf")
         if not pdf.is_file() or pdf.stat().st_size < 1000:
             raise AssertionError("LibreOffice did not render the chart workbook PDF")
-        text = run([text_tool, "-layout", str(pdf), "-"], environment)
-        normalized = " ".join(text.split())
-        for label in (
-            "Complaints over the Weekend",
-            "Ratings Based on Response Time to Complaints",
-            "1-2 Stars", "3+ Stars",
-        ):
-            if label not in normalized:
-                raise AssertionError(f"Rendered chart PDF is missing {label!r}")
-        (outputs / "communication-baseline.txt").write_text(text, encoding="utf-8")
-        run([image_tool, "-f", "1", "-singlefile", "-scale-to", "1600", "-png",
-             str(pdf), str(outputs / "communication-baseline")], environment)
+        verify_rendered_charts(pdf, text_tool, image_tool, environment)
         report["rendered_chart_pdf"] = pdf.name
         report["status"] = "passed"
     except (AssertionError, OSError, subprocess.SubprocessError, ValueError) as error:
