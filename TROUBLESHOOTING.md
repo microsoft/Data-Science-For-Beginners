@@ -37,6 +37,7 @@ python3 -m pip install jupyter
 ```
 
 **Windows Solution:**
+
 1. Reinstall Python from [python.org](https://www.python.org/)
 2. During installation, check "Add Python to PATH"
 3. Restart your terminal/command prompt
@@ -48,28 +49,28 @@ python3 -m pip install jupyter
 **Solution:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
 **Verify activation:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
 ### Jupyter Kernel Issues
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
 **Problem:** Wrong Python version in Jupyter
 
 **Solution:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -120,7 +122,7 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
@@ -146,13 +148,7 @@ pip install package-name
 
 **Solution:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
-
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+Check the system clock, proxy settings, and certificate chain. On a managed network, ask your administrator for the approved package configuration and CA certificate. Keep certificate verification enabled; do not use `--trusted-host` to bypass a failing trust check. Do not copy private feed addresses or credentials into course files.
 
 ### Package Version Conflicts
 
@@ -165,31 +161,25 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ## Jupyter Notebook Issues
 
 ### Jupyter Won't Start
 
-**Problem:** `jupyter notebook` command not found
+**Problem:** `jupyter lab` command not found
 
 **Solution:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
 ### Notebook Won't Load or Save
@@ -199,6 +189,7 @@ export PATH="$HOME/.local/bin:$PATH"
 **Solution:**
 
 1. Check file permissions
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
@@ -206,15 +197,13 @@ chmod 644 notebook.ipynb  # If needed
 ```
 
 2. Check for file corruption
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Clear Jupyter cache
-```bash
-jupyter notebook --clear-cache
-```
+3. Close and reopen JupyterLab after saving a copy of your work. If the file itself is invalid JSON, clearing a browser cache will not repair it; compare it with the original repository version without overwriting your unsaved work.
 
 ### Cell Won't Execute
 
@@ -244,34 +233,29 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternative for interactive plots:**
+**Optional interactive plots:** install the compatible `ipympl` backend in your environment before using the following notebook-only magic. The standard course checks use static plots and do not require it.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
 ## Quiz Application Issues
 
-### npm install Fails
+### npm ci Fails
 
-**Problem:** Errors during `npm install`
+**Problem:** Errors during `npm ci`
 
 **Solution:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
+
+Keep the checked-in lockfile. Do not delete it or use `--legacy-peer-deps` to hide a dependency conflict. If the error is authentication or network-related, use your organization's approved package setup. Include the exact error and runtime versions in a support request, but remove tokens and private host details.
 
 ### Quiz App Won't Start
 
@@ -281,34 +265,25 @@ npm install --legacy-peer-deps
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
 ### Port Already in Use
 
-**Problem:** "Port 8080 is already in use"
+**Problem:** The quiz app's default port, 5173, is already in use.
 
-**Solution:**
+**Solution:** Use the address printed by Vite, which may choose another port, or select an unused port explicitly. Do not terminate an unrelated application just to free a port.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
 ### Quiz Not Loading or Blank Page
@@ -338,12 +313,14 @@ npm run serve
 **Solution:**
 
 **Windows:**
+
 - Install Git from [git-scm.com](https://git-scm.com/)
 - Restart terminal after installation
 
 **macOS:**
 
 > **Note:** If you do not have Homebrew installed, follow the instructions at [https://brew.sh/](https://brew.sh/) to install it first.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,6 +330,7 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
@@ -503,13 +481,14 @@ df = pd.read_csv('file.csv', delimiter=';')
 **Solution:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -532,6 +511,7 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 2. **Close unused notebooks**
 
 3. **Optimize code:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -544,9 +524,10 @@ result = data * 2  # NumPy/Pandas vectorization
 ```
 
 4. **Sample large datasets:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
 ### Browser Crashes
@@ -559,6 +540,7 @@ df_sample = df.sample(n=1000)  # or df.head(1000)
 2. Clear browser cache
 3. Increase browser memory (Chrome: `chrome://settings/system`)
 4. Use JupyterLab instead:
+
 ```bash
 pip install jupyterlab
 jupyter lab
@@ -584,9 +566,10 @@ When creating an issue or asking for help, include:
 5. **What You've Tried**: Solutions you've already attempted
 
 **Example:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,7 +577,7 @@ When creating an issue or asking for help, include:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 

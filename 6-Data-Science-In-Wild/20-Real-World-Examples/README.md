@@ -9,6 +9,7 @@ We're almost at the end of this learning journey!
 We started with definitions of data science and ethics, explored various tools & techniques for data analysis and visualization, reviewed the data science lifecycle, and looked at scaling and automating data science workflows with cloud computing services. So, you're probably wondering: _"How exactly do I map all these learnings to real-world contexts?"_
 
 In this lesson, we'll explore real-world applications of data science across industry and dive into specific examples in the research, digital humanities, and sustainability, contexts. We'll look at student project opportunities and conclude with useful resources to help you continue your learning journey!
+
 ## Pre-Lecture Quiz
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/38)
@@ -78,20 +79,28 @@ Digital Humanities [has been defined](https://digitalhumanities.stanford.edu/abo
 
 *Want to explore and extend a project in this space?*
 
-Check out ["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) - a great example from [Jen Looper](https://twitter.com/jenlooper) that asks how we can use data science to revisit familiar poetry and re-evaluate its meaning and the contributions of its author in new contexts. For instance, _can we predict the season in which a poem was authored by analyzing its tone or sentiment_ - and what does this tell us about the author's state of mind over the relevant period?
+Check out ["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671), a historical walkthrough by [Jen Looper](https://twitter.com/jenlooper). It explores how text analysis can help us ask new questions about familiar poetry, such as whether sentiment scores vary across poems associated with different seasons. A sentiment score describes a model's interpretation of text: it does not establish the author's mental state or show that a season caused a change in tone.
 
-To answer that question, we follow the steps of our data science lifecycle:
+Use the walkthrough to discuss these lifecycle stages, rather than treating its older service setup as current deployment instructions:
+
  * [`Data Acquisition`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - to collect a relevant dataset for analysis. Options including using an API ( e.g., [Poetry DB API](https://poetrydb.org/index.html)) or scraping web pages  (e.g., [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) using tools like [Scrapy](https://scrapy.org/).
  * [`Data Cleaning`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - explains how text can be formatted, sanitized and simplified using basic tools like Visual Studio Code and Microsoft Excel.
  * [`Data Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - explains how we can now import the dataset into "Notebooks" for analysis using Python packages (like pandas, numpy and matplotlib) to organize and visualize the data.
- * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - explains how we can integrate cloud services like Text Analytics, using low-code tools like [Power Automate](https://flow.microsoft.com/en-us/) for automated data processing workflows.
+ * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - illustrates a historical Text Analytics integration. Compare its outputs with human readings of the poems and consider how figurative language, historical context and selection bias affect interpretation.
 
-Using this workflow, we can explore the seasonal impacts on the sentiment of the poems, and help us fashion our own perspectives on the author. Try it out yourself - then extend the notebook to ask other questions or visualize the data in new ways!
+Azure Language sentiment analysis and opinion mining are [scheduled to retire on March 31, 2029](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview). The service guidance directs new projects to Microsoft Foundry. For an optional introduction to that separate topic, see [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners); this course's cloud lessons continue to use classical Azure Machine Learning.
+
+Use the local analysis and visualization techniques from earlier lessons to compare text patterns, document uncertainty, and propose another question. No cloud deployment is required for this discussion.
 
 > You can use some of the tools in the [Digital Humanities toolkit](https://github.com/Digital-Humanities-Toolkit) to pursue these avenues of inquiry
 
 
 ## Data Science + Sustainability
+
+For this activity, draw on the lifecycle and visualization lessons to evaluate
+a public geospatial example. You will record a bounded query, interpret a
+visualization and explain its limits. A browser is sufficient; the assignment
+also offers an offline critique when the public service cannot be used.
 
 | ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../sketchnotes/20-DataScience-Sustainability.png) |
 | :---------------------------------------------------------------------------------------------------------------: |
@@ -99,18 +108,34 @@ Using this workflow, we can explore the seasonal impacts on the sentiment of the
 
 The [2030 Agenda For Sustainable Development](https://sdgs.un.org/2030agenda) - adopted by all United Nations members in 2015 - identifies 17 goals including ones that focus on **Protecting the Planet** from degradation and the impact of climate change. The [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) initiative supports these goals by exploring ways in which technology solutions can support and build more sustainable futures with a [focus on 4 goals](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - being carbon negative, water positive, zero waste, and bio-diverse by 2030.
 
-Tackling these challenges in a scalable and timely manner requires cloud-scale thinking - and large scale data. The [Planetary Computer](https://planetarycomputer.microsoft.com/) initiative provides 4 components to help data scientists and developers in this effort:
- 
- * [Data Catalog](https://planetarycomputer.microsoft.com/catalog) - with petabytes of Earth Systems data (free & Azure-hosted).
- * [Planetary API](https://planetarycomputer.microsoft.com/docs/reference/stac/) - to help users search for relevant data across space and time.
- * [Hub](https://planetarycomputer.microsoft.com/docs/overview/environment/) - managed environment for scientists to process massive geospatial datasets.
- * [Applications](https://planetarycomputer.microsoft.com/applications) - showcase use cases & tools for sustainability insights.
+Tackling these challenges requires careful choices about scale and evidence.
+Start with the public [Planetary Computer Catalog](https://planetarycomputer.microsoft.com/catalog)
+and [Explorer](https://planetarycomputer.microsoft.com/explore), not a paid compute
+environment. The [STAC API](https://planetarycomputer.microsoft.com/docs/reference/stac/)
+lets you search metadata by location and date. STAC means SpatioTemporal Asset
+Catalog: a standard way to describe where and when geospatial observations exist.
 
-**The Planetary Computer Project is currently in preview (as of Sep 2021)** - here's how you can get started contributing to sustainability solutions using data science.
+For a bounded example, inspect
+[Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2),
+choose a small area around Seattle and a July 2023 date range, and render one
+scene. Record the collection/item ID, area, dates, bands and rendering choices.
+Cloud cover, sensor resolution, season and the chosen color scale can all affect
+what you can infer. A single image does not establish a climate trend.
 
-* [Request access](https://planetarycomputer.microsoft.com/account/request) to start exploration and connect with peers.
-* [Explore documentation](https://planetarycomputer.microsoft.com/docs/overview/about) to understand supported datasets and APIs.
-* Explore applications like [Ecosystem Monitoring](https://analytics-lab.org/ecosystemmonitoring/) for inspiration on application ideas.
+The [assignment](assignment.md) includes a public one-item metadata query and a
+local illustration fallback. Neither requires an Azure subscription or a Hub
+account. Read each collection's license and provider attribution before copying
+assets; public access does not mean every dataset has the same reuse terms.
+Large raster downloads, processing and egress can still cost money.
+
+On 11 December 2026 the public catalog API returned the bounded example's
+metadata, and its `rendered_preview` PNG was retrieved and visually inspected.
+That confirms the one-scene public API/preview route, not every collection or
+the interactive Explorer UI. Catalog/Explorer pages returned their JavaScript
+application shell; that alone does **not** validate browser interaction. The
+[Planetary Computer Hub retired on June 6, 2024](https://github.com/microsoft/PlanetaryComputer/discussions/347);
+the retirement notice distinguishes that hosted compute service from the public
+data and APIs. Historical Hub instructions are not prerequisites for this lesson.
   
 Think about how you can use data visualization to expose or amplify relevant insights into areas like climate change and deforestation. Or think about how insights can be used to create new user experiences that motivate behavioral changes for more sustainable living. 
 
@@ -123,11 +148,12 @@ Here are some examples of data science student projects to inspire you.
  * [MSR Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) with GitHub [projects](https://github.com/msr-ds3) exploring topics like:
     - [Racial Bias in Police Use of Force](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [Github](https://github.com/msr-ds3/stop-question-frisk)
     - [Reliability of NYC Subway System](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [Github](https://github.com/msr-ds3/nyctransit)
- * [Digitizing Material Culture: Exploring socio-economic distributions in Sirkap](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc)- from [Ornella Altunyan](https://twitter.com/ornelladotcom) and team at Claremont, using using [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
+ * [Digitizing Material Culture: Exploring socio-economic distributions in Sirkap](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc)- from [Ornella Altunyan](https://twitter.com/ornelladotcom) and team at Claremont, using [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
 
 ## 🚀 Challenge
 
 Search for articles that recommend data science projects that are beginner friendly - like [these 50 topic areas](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) or [these 21 project ideas](https://www.intellspot.com/data-science-project-ideas) or [these 16 projects with source code](https://data-flair.training/blogs/data-science-project-ideas/) that you can deconstruct and remix. And don't forget to blog about your learning journeys and share your insights with all of us.
+
 ## Post-Lecture Quiz
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/39)
@@ -135,11 +161,13 @@ Search for articles that recommend data science projects that are beginner frien
 ## Review & Self Study
 
 Want to explore more use cases? Here are a few relevant articles:
+
  * [17 Data Science Applications and Examples](https://builtin.com/data-science/data-science-applications-examples) - Jul 2021
  * [11 Breathtaking Data Science Applications in Real World](https://myblindbird.com/data-science-applications-real-world/) - May 2021
  * [Data Science In The Real World](https://towardsdatascience.com/data-science-in-the-real-world/home) - Article Collection
  * [12 Real-World Data Science Applications with Examples](https://www.scaler.com/blog/data-science-applications/) - May 2024
  * Data Science In: [Education](https://data-flair.training/blogs/data-science-in-education/), [Agriculture](https://data-flair.training/blogs/data-science-in-agriculture/), [Finance](https://data-flair.training/blogs/data-science-in-finance/), [Movies](https://data-flair.training/blogs/data-science-at-movies/), [Health Care](https://onlinedegrees.sandiego.edu/data-science-health-care/) & more.
+
 ## Assignment
 
 [Explore A Planetary Computer Dataset](assignment.md)

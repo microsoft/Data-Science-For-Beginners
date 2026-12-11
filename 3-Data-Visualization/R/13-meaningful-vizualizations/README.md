@@ -14,25 +14,25 @@ In this lesson, you will review:
 2. How to avoid deceptive charting
 3. How to work with color
 4. How to style your charts for readability
-5. How to build animated or 3D charting solutions
+5. When animation or 3D helps, and when it obscures the data
 6. How to build a creative visualization
 
-## [Pre-Lecture Quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
 ## Choose the right chart type
 
-In previous lessons, you experimented with building all kinds of interesting data visualizations using Matplotlib and Seaborn for charting. In general, you can select the [right kind of chart](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) for the question you are asking using this table:
+In previous lessons, you used ggplot2 and base R to create charts. Choose the [right kind of chart](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) for the question you are asking using this table:
 
 | You need to:               | You should use:                 |
 | -------------------------- | ------------------------------- |
 | Show data trends over time | Line                            |
-| Compare categories         | Bar, Pie                        |
-| Compare totals             | Pie, Stacked Bar                |
-| Show relationships         | Scatter, Line, Facet, Dual Line |
-| Show distributions         | Scatter, Histogram, Box         |
-| Show proportions           | Pie, Donut, Waffle              |
+| Compare categories         | Bar with a zero baseline        |
+| Compare totals and parts   | Bar, Stacked Bar                |
+| Show relationships         | Scatter; use facets to compare groups |
+| Show distributions         | Histogram, Box, Violin          |
+| Show proportions           | Bar; Pie, Donut, or Waffle for a few parts of one whole |
 
-> ✅ Depending on the makeup of your data, you might need to convert it from text to numeric to get a given chart to support it.
+> ✅ Convert numeric text to numbers before plotting, and check units and missing values. Use lines only when connecting observations has meaning, such as a time sequence; category names are not automatically a continuous scale.
 
 ## Avoid deception
 
@@ -50,7 +50,7 @@ This chart reverses the X axis to show the opposite of the truth, based on date:
 
 ![bad chart 2](images/bad-chart-2.jpg)
 
-This notorious example uses color AND a flipped Y axis to deceive: instead of concluding that gun deaths spiked after the passage of gun-friendly legislation, in fact the eye is fooled to think that the opposite is true:
+This example uses color and an inverted vertical axis: larger death counts appear lower on the page. That can make an increase look like a decrease. The timing of a law on the chart does not, by itself, establish that the law caused a change:
 
 ![bad chart 3](images/bad-chart-3.jpg)
 
@@ -58,7 +58,7 @@ This strange chart shows how proportion can be manipulated, to hilarious effect:
 
 ![bad chart 4](images/bad-chart-4.jpg)
 
-Comparing the incomparable is yet another shady trick. There is a [wonderful web site](https://tylervigen.com/spurious-correlations) all about 'spurious correlations' displaying 'facts' correlating things like the divorce rate in Maine and the consumption of margarine. A Reddit group also collects the [ugly uses](https://www.reddit.com/r/dataisugly/top/?t=all) of data.
+A **spurious correlation** is an apparent statistical association that does not establish a meaningful causal relationship. [Spurious Correlations](https://tylervigen.com/spurious-correlations) illustrates this with unrelated time series, such as divorce rates and margarine consumption. A Reddit group also collects [misleading or confusing charts](https://www.reddit.com/r/dataisugly/top/?t=all).
 
 It's important to understand how easily the eye can be fooled by deceptive charts. Even if the data scientist's intention is good, the choice of a bad type of chart, such as a pie chart showing too many categories, can be deceptive.
 
@@ -66,36 +66,33 @@ It's important to understand how easily the eye can be fooled by deceptive chart
 
 You saw in the 'Florida gun violence' chart above how color can provide an additional layer of meaning to charts, especially ones not designed using libraries such as ggplot2 and RColorBrewer which come with various vetted color libraries and palettes. If you are making a chart by hand, do a little study of [color theory](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Be aware, when designing charts, that accessibility is an important aspect of visualization. Some of your users might be color blind - does your chart display well for users with visual impairments?
+> ✅ Do not rely on color alone. Add direct labels, distinguishable marker shapes or line styles, adequate contrast, and a text summary or data table. Tooltips should supplement, not replace, information available without hovering.
 
-Be careful when choosing colors for your chart, as color can convey meaning you might not intend. The 'pink ladies' in the 'height' chart above convey a distinctly 'feminine' ascribed meaning that adds to the bizarreness of the chart itself.
+Color meanings vary across cultures and contexts; red does not always mean danger, nor green success. Explain the mapping with labels rather than expecting readers to infer it.
 
-While [color meaning](https://colormatters.com/color-symbolism/the-meanings-of-colors) might be different in different parts of the world, and tend to change in meaning according to their shade. Generally speaking, color meanings include:
+Choose a palette for the kind of variable you have:
 
-| Color  | Meaning             |
-| ------ | ------------------- |
-| red    | power               |
-| blue   | trust, loyalty      |
-| yellow | happiness, caution  |
-| green  | ecology, luck, envy |
-| purple | happiness           |
-| orange | vibrance            |
-
-If you are tasked with building a chart with custom colors, ensure that your charts are both accessible and the color you choose coincides with the meaning you are trying to convey.
+| Variable | Palette | Example |
+| --- | --- | --- |
+| Unordered categories | Distinct colors without an implied ranking | Bird species |
+| Ordered numeric values | Sequential: a clear light-to-dark progression | Production from low to high |
+| Values around a meaningful midpoint | Diverging: two directions away from a neutral center | Change below or above zero |
 
 ## Styling your charts for readability
 
-Charts are not meaningful if they are not readable! Take a moment to consider styling the width and height of your chart to scale well with your data. If one variable (such as all 50 states) need to be displayed, show them vertically on the Y axis if possible so as to avoid a horizontally-scrolling chart.
+Charts are not meaningful if they are not readable. Choose a size that keeps labels legible. If a categorical variable has many long labels, such as state names, use horizontal bars or split the chart into smaller panels.
 
 Label your axes, provide a legend if necessary, and offer tooltips for better comprehension of data.
 
-If your data is textual and verbose on the X axis, you can angle the text for better readability. [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) offers 3d plotting, if you data supports it. Sophisticated data visualizations can be produced using it.
+If labels are long, try wrapping them before rotating them. The optional [plot3D package](https://cran.r-project.org/web/packages/plot3D/index.html) can plot three-dimensional data, but perspective can hide points and distort comparisons. Prefer a two-dimensional view or small panels unless the third dimension answers your question. This lesson does not require installing plot3D.
 
 ![3d plots](images/3d.png)
 
 ## Animation and 3D chart display
 
-Some of the best data visualizations today are animated. Shirley Wu has amazing ones done with D3, such as '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', where each flower is a visualization of a movie. Another example for the Guardian is 'bussed out', an interactive experience combining visualizations with Greensock and D3 plus a scrollytelling article format to show how NYC handles its homeless problem by bussing people out of the city.
+Animation can help readers follow a transition, but it can also distract or make comparisons harder to remember. Offer pause controls, respect reduced-motion preferences, and provide a static summary when designing an animated chart.
+
+A historical example is the Guardian's *Bussed Out*, which combines interactive maps and charts with a scrolling article to investigate programs that relocate people experiencing homelessness across the United States. Treat this as a storytelling example, not a current library setup guide.
 
 ![busing](images/busing.png)
 
@@ -103,49 +100,48 @@ Some of the best data visualizations today are animated. Shirley Wu has amazing 
 
 While this lesson is insufficient to go into depth to teach these powerful visualization libraries, try your hand at D3 in a Vue.js app using a library to display a visualization of the book "Dangerous Liaisons" as an animated social network.
 
-> "Les Liaisons Dangereuses" is an epistolary novel, or a novel presented as a series of letters. Written in 1782 by Choderlos de Laclos, it tells the story of the vicious, morally-bankrupt social maneuvers of two dueling protagonists of the French aristocracy in the late 18th century, the Vicomte de Valmont and the Marquise de Merteuil. Both meet their demise in the end but not without inflicting a great deal of social damage. The novel unfolds as a series of letters written to various people in their circles, plotting for revenge or simply to make trouble. Create a visualization of these letters to discover the major kingpins of the narrative, visually.
+> *Les Liaisons Dangereuses* (1782), by Choderlos de Laclos, is an **epistolary novel**: a story told through letters. Its characters include the Vicomte de Valmont and the Marquise de Merteuil. Mapping senders and recipients lets you explore who communicates with whom without treating the graph as a complete account of the story.
 
-You will complete a web app that will display an animated view of this social network. It uses a library that was built to create a [visual of a network](https://github.com/emiliorizzo/vue-d3-network) using Vue.js and D3. When the app is running, you can pull the nodes around on the screen to shuffle the data around.
+You will complete a web app using [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3, and Vue's compatibility build. A **node** represents a character; a **link**, or edge, represents a letter. A force simulation moves nodes to produce a readable layout. Dragging nodes changes their positions, not the underlying correspondence data. Distances are layout choices, not measurements of friendship or importance.
+
+The older graph component is retained for this exercise, not presented as a native Vue 3 implementation. Use the checked-in project dependencies rather than substituting versions from an external tutorial. The animated view does not provide a complete accessible alternative: include a sender–recipient table and text summary when adapting it for others.
 
 ![liaisons](images/liaisons.png)
 
 ## Project: Build a chart to show a network using D3.js
 
-> This lesson folder includes a `solution` folder where you can find the completed project, for your reference.
+> This R track shares the JavaScript [starter](../../13-meaningful-visualizations/starter/README.md) and [solution](../../13-meaningful-visualizations/solution/README.md) with the Python track; there are no separate local web apps.
 
-1. Follow the instructions in the README.md file in the starter folder's root. Make sure you have NPM and Node.js running on your machine before installing your project's dependencies.
+1. Follow the instructions in the shared starter README linked above. Make sure you have npm and a supported Node.js version before installing the project's dependencies.
 
-2. Open the `starter/src` folder. You'll discover an `assets` folder where you can find a .json file with all the letters from the novel, numbered, with a 'to' and 'from' annotation.
+2. Open `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Its `assets` folder contains the letters, numbered, with a 'to' and 'from' annotation.
 
-3. Complete the code in `components/Nodes.vue` to enable the visualization. Look for the method called `createLinks()` and add the following nested loop.
+3. Complete `createLinks()` in `components/Nodes.vue` using the lookup below. Names must match exactly; both datasets consistently use `Cécile Volanges` (including letter 1, originally spelled `Cécile de Volanges`).
 
-Loop through the .json object to capture the 'to' and 'from' data for the letters and build up the `links` object so that the visualization library can consume it:
+Build a lookup from character names to node IDs, then create one entry in the `links` array per letter. Reject unrecognized names rather than silently connecting a letter to the wrong character:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Run your app from the terminal (npm run serve) and enjoy the visualization!
+Check membership with `Map.has`: node ID `0` is valid, but an unknown name must fail rather than reuse the preceding letter's endpoints. Rebuilding replaces the array instead of duplicating edges. See the [shared lesson](../../13-meaningful-visualizations/README.md) for the graph regression command and expected 176 links across 15 nodes.
+
+Run `npm run serve` from the shared starter directory and inspect the graph. Compare several links with the letter records before interpreting the network.
 
 ## 🚀 Challenge
 
 Take a tour of the internet to discover deceptive visualizations. How does the author fool the user, and is it intentional? Try correcting the visualizations to show how they should look.
 
-## [Post-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
 ## Review & Self Study
 
@@ -155,7 +151,7 @@ https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Take a look at these interest visualizations for historical assets and artifacts:
+Explore these visualizations of historical assets and artifacts:
 
 https://handbook.pubpub.org/
 
@@ -165,4 +161,4 @@ https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd
 
 ## Assignment
 
-[Build your own custom visualization](assignment.md)
+[Build your own custom visualization](../../13-meaningful-visualizations/assignment.md)

@@ -8,11 +8,11 @@
 
 We are all data citizens living in a datafied world.
 
-Market trends tell us that by 2022, 1-in-3 large organizations will buy and sell their data through online [Marketplaces and Exchanges](https://www.gartner.com/smarterwithgartner/gartner-top-10-trends-in-data-and-analytics-for-2020/). As **App Developers**, we'll find it easier and cheaper to integrate data-driven insights and algorithm-driven automation into daily user experiences. But as AI becomes pervasive, we'll also need to understand the potential harms caused by the [weaponization](https://www.youtube.com/watch?v=TQHs8SA1qpk) of such algorithms at scale.
+Data marketplaces let organizations exchange datasets. As **App Developers**, we can integrate data-driven insights and algorithm-driven automation into user experiences, but availability does not establish permission, quality, or suitability. We must also consider potential harms when algorithms are used at scale.
 
-Trends suggest that by 2025, we will generate and consume over [180 zettabytes](https://www.statista.com/statistics/871513/worldwide-data-created/) of data. For **Data Scientists**, this explosion of information provides unprecedented access to personal and behavioral data. With it comes the power to build detailed user profiles and subtly influence decision-making—often in ways that foster an [illusion of free choice](https://www.datasciencecentral.com/the-pareto-set-and-the-paradox-of-choice/). While this can be used to nudge users toward preferred outcomes, it also raises critical questions about data privacy, autonomy, and the ethical boundaries of algorithmic influence.
+For **Data Scientists**, large collections of personal and behavioral data make detailed profiling possible. Such profiles can influence decisions without people understanding how. This raises questions about privacy, autonomy, informed consent, and whether collecting the data is necessary at all. The principles here do not depend on a particular forecast of worldwide data volume.
 
-Data ethics are now _necessary guardrails_ for data science and engineering, helping us minimize potential harms and unintended consequences from our data-driven actions. The [Gartner Hype Cycle for AI](https://www.gartner.com/smarterwithgartner/2-megatrends-dominate-the-gartner-hype-cycle-for-artificial-intelligence-2020/) identifies relevant trends in digital ethics, responsible AI, and AI governance as key drivers for larger megatrends around _democratization_ and _industrialization_ of AI.
+Data ethics are _necessary guardrails_ for data science and engineering, helping us minimize potential harms and unintended consequences. The following 2020 Gartner illustration is a historical example of industry interest in these issues, not a current forecast.
 
 ![Gartner's Hype Cycle for AI - 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
 
@@ -20,6 +20,10 @@ In this lesson, we'll explore the fascinating area of data ethics - from core co
 
 
 
+
+## Learning objectives and prerequisites
+
+Build on lesson 01's data-science process to identify affected people, distinguish ethical concerns from legal findings, and propose practical safeguards. No programming or account is required. Historical examples illustrate principles; they are not current legal advice.
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
 
@@ -34,7 +38,7 @@ widely accepted norms of what is "right vs. wrong". However, ethical considerati
 
 **Data Ethics** is a [new branch of ethics](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1) that "studies and evaluates moral problems related to _data, algorithms and corresponding practices_". Here, **"data"** focuses on actions related to generation, recording, curation, processing, dissemination, sharing, and usage, **"algorithms"** focuses on AI, agents, machine learning, and robots, and **"practices"** focuses on topics like responsible innovation, programming, hacking, and ethics codes.
 
-**Applied Ethics** is the [practical application of moral considerations](https://en.wikipedia.org/wiki/Applied_ethics). It's the process of actively investigating ethical issues in the context of _real-world actions, products and processes_, and taking corrective measures to make that these remain aligned with our defined ethical values.
+**Applied Ethics** is the [practical application of moral considerations](https://en.wikipedia.org/wiki/Applied_ethics). It's the process of investigating ethical issues in _real-world actions, products and processes_, then taking corrective measures to keep them aligned with our ethical values.
 
 **Ethics Culture** is about [_operationalizing_ applied ethics](https://hbr.org/2019/05/how-to-design-an-ethical-organization) to make sure that our ethical principles and practices are adopted in a consistent and scalable manner across the entire organization. Successful ethics cultures define organization-wide ethical principles, provide meaningful incentives for compliance, and reinforce ethics norms by encouraging and amplifying desired behaviors at every level of the organization.
 
@@ -78,6 +82,7 @@ In both cases, ethics challenges highlight areas where our actions may encounter
 Data collection often involves personal data that can identify the data subjects. [Data ownership](https://permission.io/blog/data-ownership) is about _control_ and [_user rights_](https://permission.io/blog/data-ownership) related to the creation, processing ,and dissemination of data. 
 
 The moral questions we need to ask are: 
+
  * Who owns the data? (user or organization)
  * What rights do data subjects have? (ex: access, erasure, portability)
  * What rights do organizations have? (ex: rectify malicious user reviews)
@@ -87,6 +92,7 @@ The moral questions we need to ask are:
 [Informed consent](https://legaldictionary.net/informed-consent/) defines the act of users agreeing to an action (like data collection) with a _full understanding_ of relevant facts including the purpose, potential risks, and alternatives. 
 
 Questions to explore here are:
+
  * Did the user (data subject) give permission for data capture and usage?
  * Did the user understand the purpose for which that data was captured?
  * Did the user understand the potential risks from  their participation?
@@ -96,6 +102,7 @@ Questions to explore here are:
 [Intellectual property](https://en.wikipedia.org/wiki/Intellectual_property) refers to intangible creations resulting from the human initiative, that may _have economic value_ to individuals or businesses. 
 
 Questions to explore here are:
+
  * Did the collected data have economic value to a user or business?
  * Does the **user** have intellectual property here?
  * Does the **organization** have intellectual property here?
@@ -106,10 +113,11 @@ Questions to explore here are:
 [Data privacy](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) or information privacy refers to the preservation of user privacy and protection of user identity with respect to personally identifiable information. 
 
 Questions to explore here are:
+
  * Is users' (personal) data secured against hacks and leaks?
  * Is users' data accessible only to authorized users and contexts?
  * Is users' anonymity preserved when data is shared or disseminated?
- * Can a user be de-identified from anonymized datasets?
+ * Could someone be re-identified by linking this dataset with other information?
 
 
 #### 2.5 Right To Be Forgotten
@@ -117,6 +125,7 @@ Questions to explore here are:
 The [Right To Be Forgotten](https://en.wikipedia.org/wiki/Right_to_be_forgotten) or [Right to Erasure](https://www.gdpreu.org/right-to-be-forgotten/) provides additional personal data protection to users. Specifically, it gives users the right to request deletion or removal of personal data from Internet searches and other locations, _under specific circumstances_ - allowing them a fresh start online without past actions being held against them.
 
 Questions to explore here are:
+
  * Does the system allow data subjects to request erasure?
  * Should the withdrawal of user consent trigger automated erasure?
  * Was data collected without consent or by unlawful means?
@@ -128,6 +137,7 @@ Questions to explore here are:
 Dataset or [Collection Bias](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) is about selecting a _non-representative_ subset of data for algorithm development, creating potential  unfairness in result outcomes for diverse groups. Types of bias include selection or sampling bias, volunteer bias, and instrument bias. 
 
 Questions to explore here are:
+
  * Did we recruit a representative set of data subjects?
  * Did we test our collected or curated dataset for various biases?
  * Can we mitigate or remove any discovered biases?
@@ -137,6 +147,7 @@ Questions to explore here are:
 [Data Quality](https://lakefs.io/data-quality-testing/) looks at the validity of the curated dataset used to develop our algorithms, checking to see if features and records meet requirements for the level of accuracy and consistency needed for our AI purpose.
 
 Questions to explore here are:
+
  * Did we capture valid _features_ for our use case?
  * Was data captured _consistently_ across diverse data sources?
  * Is the dataset _complete_ for diverse conditions or scenarios?
@@ -147,6 +158,7 @@ Questions to explore here are:
 [Algorithm Fairness](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) checks to see if the algorithm design systematically discriminates against specific subgroups of data subjects leading to [potential harms](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) in _allocation_ (where resources are denied or withheld from that group) and _quality of service_ (where AI is not as accurate for some subgroups as it is for others). 
 
 Questions to explore here are:
+
  * Did we evaluate model accuracy for diverse subgroups and conditions?
  * Did we scrutinize the system for potential harms (e.g., stereotyping)?
  * Can we revise data or retrain models to mitigate identified harms?
@@ -158,15 +170,18 @@ Explore resources like [AI Fairness checklists](https://query.prod.cms.rt.micros
 [Data Misrepresentation](https://www.sciencedirect.com/topics/computer-science/misrepresentation) is about asking whether we are communicating insights from honestly reported data in a deceptive manner to support a desired narrative. 
 
 Questions to explore here are:
+
  * Are we reporting incomplete or inaccurate data?
  * Are we visualizing data in a manner that drives misleading conclusions?
  * Are we using selective statistical techniques to manipulate outcomes?
  * Are there alternative explanations that may offer a different conclusion?
 
 #### 2.10 Free Choice
+
 The [Illusion of Free Choice](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) occurs when system "choice architectures" use decision-making algorithms to nudge people towards taking a preferred outcome while seeming to give them options and control. These [dark patterns](https://www.darkpatterns.org/) can cause social and economic harm to users. Because user decisions impact behavior profiles, these actions potentially drive future choices that can amplify or extend the impact of these harms.
 
 Questions to explore here are:
+
  * Did the user understand the implications of making that choice?
  * Was the user aware of (alternative) choices and the pros & cons of each?
  * Can the user reverse an automated or influenced choice later?
@@ -182,12 +197,13 @@ Here are a few examples:
 | **Informed Consent** | 1972 - [Tuskegee Syphilis Study](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) - African American men who participated in the study were promised free medical care _but deceived_ by researchers who failed to inform subjects of their diagnosis or about availability of treatment. Many subjects died & partners or children were affected; the study lasted 40 years. | 
 | **Data Privacy** |  2007 - The [Netflix data prize](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) provided researchers with _10M anonymized movie rankings from 50K customers_ to help improve recommendation algorithms. However, researchers were able to correlate anonymized data with personally-identifiable data in _external datasets_ (e.g., IMDb comments) - effectively "de-anonymizing" some Netflix subscribers.|
 | **Collection Bias**  | 2013 - The City of Boston [developed Street Bump](https://www.boston.gov/transportation/street-bump), an app that let citizens report potholes, giving the city better roadway data to find and fix issues. However, [people in lower income groups had less access to cars and phones](https://hbr.org/2013/04/the-hidden-biases-in-big-data), making their roadway issues invisible in this app. Developers worked with academics to _equitable access and digital divides_ issues for fairness. |
-| **Algorithmic Fairness**  | 2018 - The MIT [Gender Shades Study](http://gendershades.org/overview.html) evaluated the accuracy of gender classification AI products, exposing gaps in accuracy for women and persons of color. A [2019 Apple Card](https://www.wired.com/story/the-apple-card-didnt-see-genderand-thats-the-problem/) seemed to offer less credit to women than men. Both illustrated issues in algorithmic bias leading to socio-economic harms.|
+| **Algorithmic Fairness** | 2018 - The [Gender Shades study](http://gendershades.org/overview.html) measured error-rate differences across evaluated skin-tone and binary gender groups in commercial classifiers. Separate 2019 Apple Card complaints raised fairness concerns; the [New York regulator's 2021 investigation](https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202103231) did **not** find evidence of unlawful discrimination, but identified transparency and customer-service shortcomings. Distinguish an allegation, a measured disparity and a legal finding. |
 | **Data Misrepresentation** | 2020 - The [Georgia Department of Public Health released COVID-19 charts](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening) that appeared to mislead citizens about trends in confirmed cases with non-chronological ordering on the x-axis. This illustrates misrepresentation through visualization tricks. |
 | **Illusion of free choice** | 2020 - Learning app [ABCmouse paid $10M to settle an FTC complaint](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/) where parents were trapped into paying for subscriptions they couldn't cancel. This illustrates dark patterns in choice architectures, where users were nudged towards potentially harmful choices. |
-| **Data Privacy & User Rights** | 2021 - Facebook [Data Breach](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) exposed data from 530M users, resulting in a $5B settlement to the FTC. It however refused to notify users of the breach violating user rights around data transparency and access. |
+| **Data Privacy & User Rights** | 2021 - Reporting on [Facebook data exposed for over 530M users](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) raised questions about notification and transparency. This was not the cause of the separate [2019 $5B FTC privacy settlement](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook). Distinguish documented events, legal findings, and your ethical assessment. |
 
 Want to explore more case studies? Check out these resources:
+
 * [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - ethics dilemmas across diverse industries. 
 * [Data Science Ethics course](https://www.coursera.org/learn/data-science-ethics#syllabus) - landmark case studies explored.
 * [Where things have gone wrong](https://deon.drivendata.org/examples/) - deon checklist with examples
@@ -217,6 +233,7 @@ While professional codes define required _ethical behavior_ from practitioners, 
 Checklists convert questions into "yes/no" tasks that can be operationalized, allowing them to be tracked as part of standard product release workflows. 
 
 Examples include:
+
  * [Deon](https://deon.drivendata.org/) - a general-purpose data ethics checklist created from [industry recommendations](https://deon.drivendata.org/#checklist-citations) with a command-line tool for easy integration.
  * [Privacy Audit Checklist](https://cyber.harvard.edu/ecommerce/privacyaudit.html) - provides general guidance for information handling practices from legal and social exposure perspectives.
  * [AI Fairness Checklist](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) - created by AI practitioners to support the adoption and integration of fairness checks into AI development cycles.
@@ -235,7 +252,7 @@ Examples of data protection and privacy regulations:
  * `1998`, [US Children's Online Privacy Protection Act (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) - protects data privacy of children under 13.
  * `2018`, [General Data Protection Regulation (GDPR)](https://gdpr-info.eu/) - provides user rights, data protection ,and privacy.
  * `2018`, [California Consumer Privacy Act (CCPA)](https://www.oag.ca.gov/privacy/ccpa) gives consumers more _rights_ over their (personal) data.
- * `2021`, China's [Personal Information Protection Law](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) just passed, creating one of the strongest online data privacy regulations worldwide.
+ * `2021`, China's [Personal Information Protection Law](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) was passed and took effect on 1 November 2021. This is a historical milestone, not a summary of all current obligations. Check the law and regulator guidance applicable to your jurisdiction and date.
 
 > 🚨 The European Union defined GDPR (General Data Protection Regulation) remains one of the most influential data privacy regulations today. Did you know it also defines [8 user rights](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) to protect citizens' digital privacy and personal data? Learn about what these are, and why they matter.
 
@@ -247,7 +264,9 @@ Note that there remains an intangible gap between _compliance_ (doing enough to 
 The latter requires [collaborative approaches to defining ethics cultures](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f) that build emotional connections and consistent shared values _across organizations_ in the industry. This calls for more [formalized data ethics cultures](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) in organizations - allowing _anyone_ to [pull the Andon cord](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (to raise ethics concerns early in the process) and making _ethical assessments_ (e.g., in hiring) a core criteria team formation in AI projects.
 
 ---
+
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
+
 ## Review & Self Study 
 
 Courses and books help with understanding core ethics concepts and challenges, while case studies and tools help with applied ethics practices in real-world contexts. Here are a few resources to start with.
@@ -258,6 +277,6 @@ Courses and books help with understanding core ethics concepts and challenges, w
 * [Data Science Ethics](https://www.coursera.org/learn/data-science-ethics#syllabus) - online course from the University of Michigan.
 * [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - case studies from the University of Texas.
 
-# Assignment 
+## Assignment
 
 [Write A Data Ethics Case Study](assignment.md)

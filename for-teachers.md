@@ -2,19 +2,29 @@
 
 Would you like to use this curriculum in your classroom? Please feel free!
 
-In fact, you can use it within GitHub itself by using GitHub Classroom.
+You can share lesson links through your course website and use GitHub repositories
+to distribute starter code and receive student work. Keep the full curriculum
+together or prepare a smaller template for one lesson; a separate repository for
+every lesson is optional.
 
-To do that, fork this repo. You are going to need to create a repo for each lesson, so you're going to need to extract each folder into a separate repo. That way, [GitHub Classroom](https://classroom.github.com/classrooms) can pick up each lesson separately. 
-
-These [full instructions](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) will give you an idea how to set up your classroom.
+GitHub Classroom retired on August 28, 2026. Existing repositories and organizations
+are not affected, but new courses should not rely on its assignment service. See
+[GitHub's retirement notice and supported alternatives](https://docs.github.com/education/manage-coursework-with-github-classroom)
+before choosing an assignment-management tool.
 
 ## Using the repo as is
 
-If you would like to use this repo as it currently stands, without using GitHub Classroom, that can be done as well. You would need to communicate with your students which lesson to work through together.
+To use this repository directly, tell students which lesson to open and which
+assignment to complete. They can read the lesson online or work from a local copy.
 
-In an online format (Zoom, Teams, or other) you might form breakout rooms for the quizzes, and mentor students to help them get ready to learn. Then invite students to for the quizzes and submit their answers as 'issues' at a certain time. You might do the same with assignments, if you want students to work collaboratively out in the open.
+For online teaching, use breakout rooms to discuss quiz questions and ask students
+to explain their reasoning. You can use issues for collaborative discussion, but
+avoid posting grades or private student information in a public repository.
 
-If you prefer a more private format, ask your students to fork the curriculum, lesson by lesson, to their own GitHub repos as private repos, and give you access. Then they can complete quizzes and assignments privately and submit them to you via issues on your classroom repo.
+If you prefer a private format, ask students to create private repositories containing their own work and the
+required course material, retaining its license. A fork of a public repository
+cannot simply be made private. Invite the required collaborators so students can
+share assignments without publishing their work.
 
 There are many ways to make this work in an online classroom format. Please let us know what works best for you!
 
@@ -24,9 +34,15 @@ There are many ways to make this work in an online classroom format. Please let 
 
 All sketchnotes, including a large-format poster, are in [this folder](./sketchnotes/).
 
-You can also run this curriculum as a standalone, offline-friendly web site by using [Docsify](https://docsify.js.org/#/). [Install Docsify](https://docsify.js.org/#/quickstart) on your local machine, then in the root folder of your local copy of this repo, type `docsify serve`. The website will be served on port 3000 on your localhost: `localhost:3000`.
+You can also serve the written lessons locally using [Docsify](https://docsify.js.org/#/).
+[Install Docsify](https://docsify.js.org/#/quickstart), then run `docsify serve`
+from the repository root.
 
-An offline-friendly version of the curriculum will open as a standalone web page: https://localhost:3000
+Open the locally hosted curriculum at http://localhost:3000. CDN assets, videos, and cloud activities still require a network connection; a local server alone does not make the site fully offline.
+
+Before class, follow the [installation](INSTALLATION.md) and [validation](VALIDATION.md) guides in a clean environment. Check the sample or assignment you intend to use, including its working directory and expected output. Keep student TODOs separate from instructor reference solutions. Grade open-ended analyses on evidence, assumptions, limitations, and communication rather than requiring identical charts or conclusions.
+
+For follow-on study, [Machine Learning for Beginners](https://github.com/microsoft/ML-For-Beginners) develops classical modeling and evaluation, while [Web Development for Beginners](https://github.com/microsoft/Web-Dev-For-Beginners) supports learners extending the interactive visualization project. These are optional extensions, not replacements for this course's Azure Machine Learning track.
 
 Lessons are grouped into 6 parts:
 

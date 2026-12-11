@@ -67,7 +67,7 @@ Before contributing, ensure you have:
 
 1. A GitHub account
 2. Git installed on your system
-3. Python 3.7+ and Jupyter installed
+3. Python 3.12 or 3.13 and the root `requirements.txt` environment for local Python lessons
 4. Node.js and npm (for quiz app contributions)
 5. Familiarity with the curriculum structure
 
@@ -97,6 +97,7 @@ git checkout -b fix/your-bug-fix
 ```
 
 Branch naming conventions:
+
 - `feature/` - New features or lessons
 - `fix/` - Bug fixes
 - `docs/` - Documentation changes
@@ -177,7 +178,7 @@ When modifying the quiz application:
 1. **Test locally**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
 
@@ -248,11 +249,12 @@ When adding or updating translations:
 
 Use clear, descriptive titles following this format:
 
-```
+```text
 [Component] Brief description
 ```
 
 Examples:
+
 - `[Lesson 7] Fix Python notebook import error`
 - `[Quiz App] Add German translation`
 - `[Docs] Update README with new prerequisites`
@@ -320,7 +322,7 @@ Include in your PR description:
 
 ### JavaScript/Vue.js
 
-- Follow Vue.js 2 style guide
+- Follow the existing Vue.js 3 component patterns
 - Use ESLint configuration provided
 - Write modular, reusable components
 - Add comments for complex logic

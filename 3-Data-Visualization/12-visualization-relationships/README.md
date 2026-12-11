@@ -4,11 +4,11 @@
 |:---:|
 |Visualizing Relationships - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
-Continuing with the nature focus of our research, let's discover interesting visualizations to show the relationships between various types of honey, according to a dataset derived from the [United States Department of Agriculture](https://www.nass.usda.gov/About_NASS/index.php). 
+Continuing our nature-focused examples, explore relationships between honey production, colony counts, yield, and price using a dataset derived from the [United States Department of Agriculture](https://www.nass.usda.gov/About_NASS/index.php). The rows describe states and years, not varieties of honey.
 
-This dataset of about 600 items displays honey production in many U.S. states. So, for example, you can look at the number of colonies, yield per colony, total production, stocks, price per pound, and value of the honey produced in a given state from 1998-2012, with one row per year for each state. 
+This historical dataset has 626 observations across 44 U.S. states from 1998–2012, with one row per reporting state/year. Coverage varies by year. Prices are nominal USD per pound (not inflation-adjusted); production is measured in pounds and yield in pounds per colony. These observations can show associations, but cannot establish what caused changes in bee health or describe today's conditions.
 
-It will be interesting to visualize the relationship between a given state's production per year and, for example, the price of honey in that state. Alternately, you could visualize the relationship between states' honey yield per colony. This year span covers the devastating 'CCD' or 'Colony Collapse Disorder' first seen in 2006 (http://npic.orst.edu/envir/ccd.html), so it is a poignant dataset to study. 🐝
+You can ask how production and price vary within a state, or compare yield per colony between states. The period overlaps reports of [colony collapse disorder](https://npic.orst.edu/envir/ccd.html), but this dataset contains no direct measures of that disorder, disease, or individual bee health.
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
@@ -27,6 +27,7 @@ import seaborn as sns
 honey = pd.read_csv('../../data/honey.csv')
 honey.head()
 ```
+
 You notice that the honey data has several interesting columns, including year and price per pound. Let's explore this data, grouped by U.S. state:
 
 | state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
@@ -43,18 +44,20 @@ Create a basic scatterplot to show the relationship between the price per pound 
 ```python
 sns.relplot(x="priceperlb", y="state", data=honey, height=15, aspect=.5);
 ```
+
 ![scatterplot 1](images/scatter1.png)
 
 Now, show the same data with a honey color scheme to show how the price evolves over the years. You can do this by adding a 'hue' parameter to show the change, year over year:
 
-> ✅ Learn more about the [color palettes you can use in Seaborn](https://seaborn.pydata.org/tutorial/color_palettes.html) - try a beautiful rainbow color scheme!
+> ✅ For ordered values such as year, choose a sequential palette with a clear light-to-dark progression. See [Seaborn's color-palette guide](https://seaborn.pydata.org/tutorial/color_palettes.html). Keep a legend and a tabular alternative; color alone is not accessible to every reader.
 
 ```python
 sns.relplot(x="priceperlb", y="state", hue="year", palette="YlOrBr", data=honey, height=15, aspect=.5);
 ```
+
 ![scatterplot 2](images/scatter2.png)
 
-With this color scheme change, you can see that there's obviously a strong progression over the years in terms of honey price per pound. Indeed, if you look at a sample set in the data to verify (pick a given state, Arizona for example) you can see a pattern of price increases year over year, with few exceptions:
+Check a state's actual values rather than relying only on the colors. Arizona's nominal price is higher at the end of the period than at the start, but it does not increase every year:
 
 | state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
@@ -75,49 +78,53 @@ With this color scheme change, you can see that there's obviously a strong progr
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
 
-Another way to visualize this progression is to use size, rather than color. For colorblind users, this might be a better option. Edit your visualization to show an increase of price by an increase in dot circumference:
+Another way to encode year is dot size rather than color. Larger dots represent later years, not higher prices; horizontal position still shows price. A size legend helps readers distinguish the two encodings:
 
 ```python
 sns.relplot(x="priceperlb", y="state", size="year", data=honey, height=15, aspect=.5);
 ```
+
 You can see the size of the dots gradually increasing.
 
 ![scatterplot 3](images/scatter3.png)
 
-Is this a simple case of supply and demand? Due to factors such as climate change and colony collapse, is there less honey available for purchase year over year, and thus the price increases?
-
-To discover a correlation between some of the variables in this dataset, let's explore some line charts.
+Could changes in production help explain price patterns? This is a question to investigate, not a conclusion. These records alone cannot separate supply, demand, inflation, reporting changes, or environmental effects. Start by comparing yearly summaries.
 
 ## Line charts
 
 Question: Is there a clear rise in price of honey per pound year over year? You can most easily discover that by creating a single line chart:
 
 ```python
-sns.relplot(x="year", y="priceperlb", kind="line", data=honey);
+annual = honey.groupby('year', as_index=False).agg(
+    mean_price=('priceperlb', 'mean'), totalprod=('totalprod', 'sum'),
+    numcol=('numcol', 'sum'), states=('state', 'nunique'))
+annual['yieldpercol'] = annual['totalprod'] / annual['numcol']
+sns.relplot(x='year', y='mean_price', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Mean state price (USD/lb)')
 ```
-Answer: Yes, with some exceptions around the year 2003:
+
+The mean state price generally rises over the full period, but not every year. For example, it rises from about $1.37/lb in 2002 to $1.49/lb in 2003, then falls to $1.28/lb in 2004. The number of reporting states also changes from 44 to 41 in 2004.
 
 ![line chart 1](images/line1.png)
 
-✅ Because Seaborn is aggregating data around one line, it displays "the multiple measurements at each x value by plotting the mean and the 95% confidence interval around the mean". [Source](https://seaborn.pydata.org/tutorial/relational.html). This time-consuming behavior can be disabled by adding `ci=None`.
+✅ We aggregate explicitly before plotting: `mean_price` is the unweighted mean of reporting-state prices, not a production-weighted national price. `totalprod` and `numcol` are totals over reporting states. `yieldpercol` is total production divided by total colonies (a colony-weighted yield). `estimator=None, errorbar=None` prevents a second aggregation or bootstrap confidence band. An interval around a mean of states would not express uncertainty about a national total. See [Seaborn's relational tutorial](https://seaborn.pydata.org/tutorial/relational.html).
 
-Question: Well, in 2003 can we also see a spike in the honey supply? What if you look at total production year over year?
+Did reporting-state honey production increase or decrease from 2002 to 2003? Compare the yearly totals:
 
 ```python
-sns.relplot(x="year", y="totalprod", kind="line", data=honey);
+sns.relplot(x='year', y='totalprod', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Reporting-state production (lb)')
 ```
 
 ![line chart 2](images/line2.png)
 
-Answer: Not really. If you look at total production, it actually seems to have increased in that particular year, even though generally speaking the amount of honey being produced is in decline during these years.
+Production increases from 171,265,000 lb in 2002 to 181,372,000 lb in 2003, with 44 reporting states in both years. Both production and mean state price rose over that interval; a simple “less production means a higher price” explanation does not describe this comparison.
 
-Question: In that case, what could have caused that spike in the price of honey around 2003? 
-
-To discover this, you can explore a facet grid.
+This comparison does not identify the cause of the price change. Next, inspect the state-level observations to see which patterns are hidden by the yearly totals.
 
 ## Facet grids
 
-Facet grids take one facet of your dataset (in our case, you can choose 'year' to avoid having too many facets produced). Seaborn can then make a plot for each of those facets of your chosen x and y coordinates for more easy visual comparison. Does 2003 stand out in this type of comparison?
+A **facet grid** repeats the same chart in separate panels for groups of observations. Here, each panel shows one year with the same axis variables and scales, making comparisons easier. Fifteen yearly panels are already a lot: avoid splitting by both state and year unless readers can still follow the result.
 
 Create a facet grid by continuing to use `relplot` as recommended by [Seaborn's documentation](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid). 
 
@@ -127,41 +134,41 @@ sns.relplot(
     x="yieldpercol", y="numcol",
     col="year", 
     col_wrap=3,
-    kind="line"
-    )
+    kind="scatter"
+    ).set_axis_labels('Yield per colony (lb)', 'Number of colonies')
 ```
-In this visualization, you can compare the yield per colony and number of colonies year over year, side by side with a wrap set at 3 for the columns:
+
+Each point is a state/year observation. Do not join different states with a line: they have no natural sequence along this axis. Compare yield and colony count in each year, with three facets per row:
 
 ![facet grid](images/facet.png)
 
-For this dataset, nothing particularly stands out with regards to the number of colonies and their yield, year over year and state over state. Is there a different way to look at finding a correlation between these two variables?
+Look for states with unusually high colony counts or yields, and verify any point of interest against the table. Similar-looking panels do not prove that conditions were unchanged.
 
 ## Dual-line Plots
 
-Try a multiline plot by superimposing two lineplots on top of each other, using Seaborn's 'despine' to remove their top and right spines, and using `ax.twinx` [derived from Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html). Twinx allows a chart to share the x axis and display two y axes. So, display the yield per colony and number of colonies, superimposed:
+A **dual-axis line chart** shares one horizontal axis but gives each series a separate vertical scale. Matplotlib's [`ax.twinx()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html) lets you compare total colony counts with yield per colony, which have different units. Read each line against its own labeled axis:
 
 ```python
 fig, ax = plt.subplots(figsize=(12,6))
-lineplot = sns.lineplot(x=honey['year'], y=honey['numcol'], data=honey, 
-                        label = 'Number of bee colonies', legend=False)
-sns.despine()
-plt.ylabel('# colonies')
-plt.title('Honey Production Year over Year');
+sns.lineplot(data=annual, x='year', y='numcol', ax=ax, estimator=None, errorbar=None,
+             label='Reporting-state colonies', legend=False)
+ax.set(xlabel='Year', ylabel='Total colonies', title='Honey production, 1998–2012')
 
 ax2 = ax.twinx()
-lineplot2 = sns.lineplot(x=honey['year'], y=honey['yieldpercol'], ax=ax2, color="r", 
-                         label ='Yield per colony', legend=False) 
-sns.despine(right=False)
-plt.ylabel('colony yield')
+sns.lineplot(data=annual, x='year', y='yieldpercol', ax=ax2, color='r',
+             estimator=None, errorbar=None, label='Colony-weighted yield', legend=False)
+ax2.set_ylabel('Yield per colony (lb)')
 ax.figure.legend();
 ```
+
 ![superimposed plots](images/dual-line.png)
 
-While nothing jumps out to the eye around the year 2003, it does allow us to end this lesson on a little happier note: while there are overall a declining number of colonies, the number of colonies is stabilizing even if their yield per colony is decreasing.
+Dual axes have independently chosen scales: crossings do not imply equal values or causation. Try separate vertically aligned charts as a less ambiguous alternative. Historical images above illustrate earlier versions; the executable examples now show explicit reporting-state totals, weighted yield, and scatter facets. Interpret only the 1998–2012 period and check `annual['states']` for coverage changes.
 
 Go, bees, go!
 
 🐝❤️
+
 ## 🚀 Challenge
 
 In this lesson, you learned a bit more about other uses of scatterplots and line grids, including facet grids. Challenge yourself to create a facet grid using a different dataset, maybe one you used prior to these lessons. Note how long they take to create and how you need to be careful about how many grids you need to draw using these techniques.
@@ -171,6 +178,7 @@ In this lesson, you learned a bit more about other uses of scatterplots and line
 ## Review & Self Study
 
 Line plots can be simple or quite complex. Do a bit of reading in the [Seaborn documentation](https://seaborn.pydata.org/generated/seaborn.lineplot.html) on the various ways you can build them. Try to enhance the line charts you built in this lesson with other methods listed in the docs.
+
 ## Assignment
 
 [Dive into the beehive](assignment.md)

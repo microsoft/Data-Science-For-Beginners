@@ -2,10 +2,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
-const { spawnSync } = require('node:child_process');
 const { test } = require('node:test');
 const { load } = require('cheerio');
 const { buildHtml, convert } = require('./convert-pdf');
+const { runIsolated } = require('./pdf-test-process');
 
 async function fixture(t) {
 	const root = path.join(process.cwd(), `.pdf-test-${randomUUID()}`);
@@ -48,6 +48,40 @@ test('expands sidebar chapters in order and rebases Markdown and HTML images and
 	assert.equal($('code').text().trim(), '![Not an image](missing.png)');
 });
 
+test('uses public URLs for nonincluded files and rejects broken fragments and case mismatches', async (t) => {
+	const { root, config } = await fixture(t);
+	await fs.writeFile(path.join(root, 'lessons', 'exercise.ipynb'), '{}');
+	await fs.appendFile(path.join(root, 'lessons', 'one.md'), '\n[Exercise](exercise.ipynb)\n<a name="legacy"></a>\n[Named](#legacy)\n');
+	const $ = load(await buildHtml(config, root));
+	assert.equal($('a:contains("Exercise")').attr('href'),
+		'https://github.com/microsoft/Data-Science-For-Beginners/blob/main/lessons/exercise.ipynb');
+	assert.equal($('a[href^="file:"]').length, 0);
+	assert.equal($('a:contains("Named")').attr('href'), '#chapter-1-legacy');
+	assert.equal($('a[name]').attr('name'), 'chapter-1-legacy');
+	await fs.appendFile(path.join(root, 'lessons', 'one.md'), '\n[Broken](#missing)\n');
+	await assert.rejects(buildHtml(config, root), /Unresolved PDF fragment/);
+	await fs.writeFile(path.join(root, 'lessons', 'one.md'), '# First\n\n[Wrong case](Two.md)');
+	await assert.rejects(buildHtml(config, root), /case-mismatched/);
+});
+
+test('full English course HTML includes all 20 actual lessons, images, content and valid internal links', async () => {
+	const config = require('../docsifytopdf');
+	const { manifest } = require('./english-curriculum');
+	const { markdownDocument, hasFragment } = require('./markdown-links');
+	const $ = load(await buildHtml(config, process.cwd()));
+	assert.equal($('section').length, 20);
+	for (const [index, lesson] of manifest.lessons.entries()) {
+		const source = await markdownDocument(await fs.readFile(path.join(lesson, 'README.md'), 'utf8'));
+		const section = $(`#chapter-${index + 1}`);
+		assert.equal(section.find('h1').first().text(), source('h1').first().text(), lesson);
+		assert.ok(section.text().length > 100, `${lesson} is not heading-only`);
+		assert.equal(section.find('img').length, source('img').length, `${lesson} lost images`);
+	}
+	assert.ok($('img').length > 50);
+	assert.equal($('a[href^="file:"]').length, 0);
+	for (const link of $('a[href^="#"]').toArray()) assert.ok(hasFragment($, $(link).attr('href')));
+});
+
 test('passes existing configuration to md-to-pdf and retains HTML only on request', async (t) => {
 	const { root, config } = await fixture(t);
 	config.removeTemp = false;
@@ -85,16 +119,63 @@ test('propagates renderer failures and rejects invalid output', async (t) => {
 	await assert.rejects(fs.access(path.join(root, 'pdf', 'readme.html')), /ENOENT/);
 });
 
-test('CLI reports configuration failure with a nonzero exit code', () => {
-	const result = spawnSync(process.execPath, [path.join(__dirname, 'convert-pdf.js'), 'missing-pdf-config.cjs'],
-		{ encoding: 'utf8', timeout: 10000 });
-	assert.equal(result.status, 1);
-	assert.match(result.stderr, /PDF conversion failed:/);
+test('CLI reports configuration failure with a nonzero exit code', async () => {
+	await assert.rejects(runIsolated([path.join(__dirname, 'convert-pdf.js'), 'missing-pdf-config.cjs'],
+		{ timeout: 10000 }), (error) => {
+		assert.equal(error.timedOut, false);
+		assert.match(error.message, /exited 1/);
+		assert.match(error.stderr, /PDF conversion failed:/);
+		return true;
+	});
+});
+
+test('isolated rendering deadline terminates a stuck server and its child process', { timeout: 20000 }, async () => {
+	const started = Date.now();
+	let failure;
+	await runIsolated(['-e', `
+		const { spawn } = require('node:child_process');
+		const child = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' });
+		require('node:http').createServer().listen(0, '127.0.0.1', () => {
+			console.log(JSON.stringify({ parent: process.pid, child: child.pid }));
+		});
+	`], { timeout: 1500 }).catch((error) => { failure = error; });
+	assert.equal(failure?.timedOut, true);
+	assert.match(failure.message, /timed out after 1500 ms/);
+	const processes = JSON.parse(failure.stdout.trim());
+	for (const pid of Object.values(processes)) {
+		let running = true;
+		for (let attempt = 0; attempt < 20 && running; attempt++) {
+			try {
+				process.kill(pid, 0);
+				if (process.platform === 'linux') {
+					// An orphan may briefly await init's reap after the process group was killed.
+					const stat = await fs.readFile(`/proc/${pid}/stat`, 'utf8').catch(() => '');
+					running = stat !== '' && !/\)\s+Z\s/.test(stat);
+				}
+			} catch (error) {
+				assert.equal(error.code, 'ESRCH');
+				running = false;
+			}
+			if (running) await new Promise((resolve) => setTimeout(resolve, 50));
+		}
+		assert.equal(running, false, `Process ${pid} survived timeout cleanup`);
+	}
+	assert.ok(Date.now() - started < 15000, 'Timed-out render cleanup must be bounded');
 });
 
 test('renders linked chapters and local images into a real PDF', { timeout: 60000 }, async (t) => {
 	const { root, config } = await fixture(t);
-	const destination = await convert(config, root);
+	const configFile = path.join(root, 'pdf-config.json');
+	await fs.writeFile(configFile, JSON.stringify(config));
+	const result = await runIsolated([
+		'--require', path.join(__dirname, 'pdf-render-trace.js'),
+		path.join(__dirname, 'convert-pdf.js'), configFile,
+	], { cwd: root });
+	assert.match(result.stderr, /Chromium close: done/);
+	assert.match(result.stderr, /HTTP server close: done/);
+	t.diagnostic('Real Chromium render completed; browser and HTTP server closed.');
+	assert.match(result.stdout, /PDF written to/);
+	const destination = path.join(root, config.pathToPublic);
 	const pdf = await fs.readFile(destination);
 	assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
 	assert.ok(pdf.length > 1000);

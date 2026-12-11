@@ -5,12 +5,12 @@
   
 In these lessons, you'll explore some of the aspects of the Data Science lifecycle, including analysis and communication around data.
 
-### Topics
+## Topics
 
 1. [Introduction](14-Introduction/README.md)
 2. [Analyzing](15-analyzing/README.md)
 3. [Communication](16-communication/README.md)
 
-### Credits
+## Credits
 
 These lessons were written with ❤️ by [Jalen McGee](https://twitter.com/JalenMCG) and [Jasmine Greenaway](https://twitter.com/paladique)

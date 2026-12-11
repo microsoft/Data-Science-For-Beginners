@@ -13,6 +13,10 @@ What you'll learn:
 Prerequisites: Just Python installed on your computer!
 """
 
+import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+
 # Let's start with the classic "Hello, World!" but with a data science twist
 print("=" * 50)
 print("Hello, World of Data Science!")

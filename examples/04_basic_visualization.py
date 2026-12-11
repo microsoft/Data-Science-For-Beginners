@@ -15,8 +15,19 @@ Prerequisites:
 - matplotlib library (install with: pip install matplotlib)
 """
 
+import argparse
+from pathlib import Path
+import sys
+
 import pandas as pd
 import matplotlib.pyplot as plt
+
+sys.stdout.reconfigure(encoding="utf-8")
+parser = argparse.ArgumentParser(description="Plot the bundled historical honey dataset.")
+parser.add_argument("--output-dir", type=Path, default=Path.cwd(),
+                    help="Directory for the four generated PNG charts.")
+args = parser.parse_args()
+args.output_dir.mkdir(parents=True, exist_ok=True)
 
 print("=" * 70)
 print("Basic Data Visualization Tutorial")
@@ -25,15 +36,11 @@ print()
 
 # Load data
 print("📂 Loading honey production data...")
-data = pd.read_csv('../data/honey.csv')
+data = pd.read_csv(Path(__file__).resolve().parent.parent / 'data' / 'honey.csv')
+required_columns = {'state', 'year', 'totalprod'}
+if not required_columns.issubset(data.columns):
+    raise ValueError(f"Honey data is missing columns: {sorted(required_columns - set(data.columns))}")
 print("✅ Data loaded!\n")
-
-# For better display, we'll use a subset of the data
-# Let's focus on a few states in recent years
-if 'state' in data.columns and 'year' in data.columns:
-    # Get data for a few states in recent years
-    states_to_show = ['CA', 'FL', 'ND', 'SD', 'MT']
-    recent_data = data[(data['year'] >= 2010) & (data['state'].isin(states_to_show))]
 
 # VISUALIZATION 1: Bar Chart
 print("=" * 70)
@@ -69,7 +76,7 @@ if 'state' in data.columns and 'totalprod' in data.columns:
     plt.tight_layout()
     
     # Save the figure
-    plt.savefig('bar_chart_example.png', dpi=300, bbox_inches='tight')
+    plt.savefig(args.output_dir / 'bar_chart_example.png', dpi=300, bbox_inches='tight')
     print("✅ Bar chart saved as 'bar_chart_example.png'")
     plt.close()  # Close to free memory
     print()
@@ -106,7 +113,7 @@ if 'year' in data.columns and 'totalprod' in data.columns:
     plt.grid(True, alpha=0.3, linestyle='--')
     
     plt.tight_layout()
-    plt.savefig('line_plot_example.png', dpi=300, bbox_inches='tight')
+    plt.savefig(args.output_dir / 'line_plot_example.png', dpi=300, bbox_inches='tight')
     print("✅ Line plot saved as 'line_plot_example.png'")
     plt.close()
     print()
@@ -141,7 +148,7 @@ if 'state' in data.columns and 'totalprod' in data.columns:
     plt.title('Share of Total Honey Production',
               fontsize=14, fontweight='bold', pad=20)
     
-    plt.savefig('pie_chart_example.png', dpi=300, bbox_inches='tight')
+    plt.savefig(args.output_dir / 'pie_chart_example.png', dpi=300, bbox_inches='tight')
     print("✅ Pie chart saved as 'pie_chart_example.png'")
     plt.close()
     print()
@@ -180,7 +187,7 @@ if 'year' in data.columns and 'totalprod' in data.columns and 'state' in data.co
     plt.grid(True, alpha=0.3, linestyle='--')
     
     plt.tight_layout()
-    plt.savefig('comparison_plot_example.png', dpi=300, bbox_inches='tight')
+    plt.savefig(args.output_dir / 'comparison_plot_example.png', dpi=300, bbox_inches='tight')
     print("✅ Comparison plot saved as 'comparison_plot_example.png'")
     plt.close()
     print()
@@ -197,7 +204,7 @@ print("  ✓ Plot multiple data series on one chart")
 print("  ✓ Customize colors, labels, and titles")
 print("  ✓ Save your visualizations as image files")
 print()
-print("Your visualizations have been saved in the examples/ folder!")
+print(f"Your visualizations have been saved in {args.output_dir.resolve()}")
 print()
 print("Try this yourself:")
 print("  • Change the colors of your charts")

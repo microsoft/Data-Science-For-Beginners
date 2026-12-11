@@ -119,7 +119,7 @@
         "title": "Visualizing Distributions - Pre-Quiz",
         "quiz": [
           {
-            "questionText": "Histograms are overall more sophisticated types of chart than scatterplots",
+            "questionText": "A histogram groups numerical values into intervals called bins",
             "answerOptions": [
               {
                 "answerText": "True",
@@ -132,10 +132,10 @@
             ]
           },
           {
-            "questionText": "You can visualize distributions using this type of chart:",
+            "questionText": "Which chart groups numerical values into intervals to show their distribution?",
             "answerOptions": [
               {
-                "answerText": "scatterplot",
+                "answerText": "histogram",
                 "isCorrect": "true"
               },
               {
@@ -175,16 +175,16 @@
             "questionText": "Histograms can be used to analyze this type of data:",
             "answerOptions": [
               {
-                "answerText": "textual",
+                "answerText": "category names without any numerical measurements",
                 "isCorrect": "false"
               },
               {
                 "answerText": "numeric",
-                "isCorrect": "false"
+                "isCorrect": "true"
               },
               {
                 "answerText": "both of the above",
-                "isCorrect": "true"
+                "isCorrect": "false"
               }
             ]
           },
@@ -229,7 +229,7 @@
         "title": "Visualizing Proportions - Pre-Quiz",
         "quiz": [
           {
-            "questionText": "To visualize proprtions, use this type of chart:",
+            "questionText": "To visualize proportions, use this type of chart:",
             "answerOptions": [
               {
                 "answerText": "pie",
@@ -246,7 +246,7 @@
             ]
           },
           {
-            "questionText": "A free tool for visualizing your data is:",
+            "questionText": "A free Python library for visualizing your data is:",
             "answerOptions": [
               {
                 "answerText": "Popculator",
@@ -257,7 +257,7 @@
                 "isCorrect": "false"
               },
               {
-                "answerText": "Charticulator",
+                "answerText": "Matplotlib",
                 "isCorrect": "true"
               }
             ]
@@ -373,18 +373,18 @@
             ]
           },
           {
-            "questionText": "By editing a scatterplot's hue, you can:",
+            "questionText": "By mapping a variable to a scatterplot's hue (color), you can:",
             "answerOptions": [
               {
-                "answerText": "display a dataset's distribution",
+                "answerText": "distinguish groups or values using color",
                 "isCorrect": "true"
               },
               {
-                "answerText": "display item colors",
+                "answerText": "change the stored values in the dataset",
                 "isCorrect": "false"
               },
               {
-                "answerText": "display temperatures",
+                "answerText": "remove all missing values automatically",
                 "isCorrect": "false"
               }
             ]
@@ -396,7 +396,7 @@
         "title": "Visualizing Relationships - Post-Quiz",
         "quiz": [
           {
-            "questionText": "A more accessible way to display distribution is:",
+            "questionText": "Alongside color, what can help readers distinguish groups without relying on color alone?",
             "answerOptions": [
               {
                 "answerText": "Using datapoint shape variation",
@@ -429,7 +429,7 @@
             "questionText": "Facet grids help visualize",
             "answerOptions": [
               {
-                "answerText": "a given facet of your data",
+                "answerText": "separate plots for subsets of data, using shared axes",
                 "isCorrect": "true"
               },
               {

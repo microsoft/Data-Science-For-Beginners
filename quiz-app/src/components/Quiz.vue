@@ -1,76 +1,52 @@
 <template>
-  <div class="card">
-    <div v-for="q in questions[currLocale]" :key="q.quizzes[0].id">
-      <div v-for="quiz in q.quizzes" :key="quiz.id">
-        
-        <div v-if="route == quiz.id">
-          <div>
-            <h3 v-if="complete" class="message complete">{{ q.complete }}</h3>
-            <div v-else>
-              <h3 v-if="error" class="error">{{ q.error }}</h3>
-            </div>
-
-            <h1>{{quiz.title}}</h1>
-
-
-            <h2>
-              {{ quiz.quiz[currentQuestion].questionText }}
-            </h2>
-            <div>
-              <button
-                :key="index"
-                v-for="(option, index) in quiz.quiz[currentQuestion]
-                  .answerOptions"
-                @click="handleAnswerClick(option.isCorrect)"
-                class="btn ans-btn"
-              >
-                {{ option.answerText }}
-              </button>
-            </div>
-          </div>
-        </div>
+  <div v-if="selected" class="card">
+    <h1>{{ selected.quiz.title }}</h1>
+    <p v-if="complete" class="message complete" role="status">{{ selected.group.complete }}</p>
+    <template v-else>
+      <p v-if="error" class="error" role="alert">{{ selected.group.error }}</p>
+      <h2>{{ question.questionText }}</h2>
+      <div>
+        <button
+          v-for="(option, index) in question.answerOptions"
+          :key="index"
+          class="btn ans-btn"
+          @click="handleAnswerClick(option.isCorrect)"
+        >
+          {{ option.answerText }}
+        </button>
       </div>
-    </div>
+    </template>
   </div>
+  <NotFound v-else />
 </template>
 
 <script>
-import messages from "@/assets/translations";
+import { findQuiz } from '@/catalog';
+import NotFound from '@/views/NotFound.vue';
 
 export default {
-  name: "Quiz",
+  name: 'Quiz',
+  components: { NotFound },
   data() {
-    return {
-      currentQuestion: 0,
-      complete: false,
-      error: false,
-    };
+    return { currentQuestion: 0, complete: false, error: false };
   },
   computed: {
-    questions() {
-      return messages;
+    selected() {
+      return findQuiz(this.$i18n.locale, this.$route.params.id);
     },
-    currLocale() {
-      return this.$i18n.locale;
+    question() {
+      return this.selected?.quiz.quiz[this.currentQuestion];
     },
-    route() {
-      return this.$route.params.id;
-    }
   },
-
   methods: {
     handleAnswerClick(isCorrect) {
-      this.error = false;
-      let nextQuestion = this.currentQuestion + 1;
-      if (isCorrect == "true") {
-        //always 3 questions per quiz
-        if (nextQuestion < 3) {
-          this.currentQuestion = nextQuestion;
-        } else {
-          this.complete = true;
-        }
+      if (this.complete || !this.selected) return;
+      this.error = isCorrect !== 'true';
+      if (this.error) return;
+      if (this.currentQuestion + 1 < this.selected.quiz.quiz.length) {
+        this.currentQuestion++;
       } else {
-        this.error = true;
+        this.complete = true;
       }
     },
   },

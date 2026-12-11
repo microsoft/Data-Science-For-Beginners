@@ -2,9 +2,10 @@
 
 ## Instructions
 
-In this lesson you learned that there are several important cloud providers. Do some market research to discover what each can offer to the Data Scientist. Are the offerings comparable? Write a paper to describe the offerings of three or more of these cloud providers.
+In this lesson you learned that there are several important cloud providers. Compare three or more providers using dated official service and pricing sources. Compare the same workload and region assumptions, including storage, training, inference, data transfer, access controls and cleanup. Explain shared responsibility: which tasks belong to the provider and which remain yours? Research only; creating accounts or provisioning paid resources is not required.
+
 ## Rubric
 
 Exemplary | Adequate | Needs Improvement
 --- | --- | -- |
-A one page paper describes three cloud providers' data science offerings and differentiates between them. | A shorter paper is presented | A paper is presented without completing the analysis
+A one-page comparison covers at least three providers, cites dated official sources, states workload/region assumptions and explains cost, privacy and operational tradeoffs. | Compares three providers with sources but leaves some assumptions or responsibilities unclear. | Omits providers, sources or like-for-like comparison.

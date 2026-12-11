@@ -10,6 +10,8 @@ Follow the prompts in this assignment to identify and classify the data with one
 
 **Source Types**: Primary or Secondary
 
+State whose perspective you are using and which fields you classify. Give a one-sentence reason for each choice; mixed fields and defensible alternatives are welcome. A file extension alone does not determine the answer.
+
 1. A company has been acquired and now has a parent company. The data scientists have received a spreadsheet of customer phone numbers from the parent company. 
 
 Structure Type:
@@ -62,4 +64,12 @@ Source Type:
 
 Exemplary | Adequate | Needs Improvement
 --- | --- | -- |
-Correctly identifies all structure, value, and sources |Correctly identifies 3 all structure, value, and sources|Correctly identifies 2 or less all structure, value, and sources|
+Classifies all five scenarios, explains field types and investigator perspective, and justifies ambiguity | Gives defensible classifications and reasons for at least three scenarios | Gives unsupported labels or addresses fewer than three scenarios |
+
+## Reference reasoning
+
+1. **Customer phones**: structured spreadsheet; qualitative identifiers; secondary for the receiving analysts. Arithmetic on phone numbers is not meaningful.
+2. **Watch readings**: semi-structured JSON (or structured if a fixed schema is enforced); quantitative heart rate plus temporal timestamps; primary for a wearer collecting readings for this study, secondary for a researcher reusing them.
+3. **Morale survey**: structured CSV; ordinal categories for rating scales and qualitative free text. Scores require a justified analysis rather than assuming equal distances between categories. Primary for the team running the survey; secondary when reused.
+4. **Galaxy database**: structured table; quantitative counts plus categorical galaxy identifiers; primary for the collecting mission's study, secondary for other analysts. Whether the measurements actually support the stated planet counts is a separate data-quality question.
+5. **Finance app**: structured transaction table containing quantitative amounts, qualitative account identifiers and temporal dates. Usually secondary for the app's analysis because the bank collected the transactions.

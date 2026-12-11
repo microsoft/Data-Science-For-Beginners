@@ -1,0 +1,246 @@
+name: English curriculum validation
+
+on:
+  pull_request:
+    paths:
+      - '1-Introduction/**'
+      - '2-Working-With-Data/**'
+      - '3-Data-Visualization/**'
+      - '4-Data-Science-Lifecycle/**'
+      - '5-Data-Science-In-Cloud/**'
+      - '6-Data-Science-In-Wild/**'
+      - '*.md'
+      - 'examples/**'
+      - 'data/**'
+      - 'images/**'
+      - 'sketchnotes/**'
+      - 'docs/**'
+      - 'scripts/**'
+      - 'requirements*.txt'
+      - 'requirements*.in'
+      - 'quiz-app/**'
+      - 'index.html'
+      - 'docsifytopdf.js'
+      - 'package*.json'
+      - '.github/tests/**'
+      - '.github/workflows/english-curriculum-validation.yml'
+      - '!**/translations/**'
+      - '!**/translated_images/**'
+      - '!**/*.[a-z][a-z].md'
+      - '!**/*.[a-z][a-z]-[A-Za-z][A-Za-z].md'
+      - '!**/*.pcm.md'
+      - '!**/*.[a-z][a-z].ipynb'
+      - '!**/*.[a-z][a-z]-[A-Za-z][A-Za-z].ipynb'
+      - '!**/*.pcm.ipynb'
+      - '!**/README_*.md'
+      - '!**/assignment_*.md'
+      - '!**/dist/**'
+      - 'quiz-app/src/assets/translations/en/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: english-curriculum-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  delivery:
+    name: English links, quizzes and PDF
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate workflow syntax with checksum-pinned actionlint
+        run: |
+          mkdir -p artifacts/actionlint
+          curl --fail --silent --show-error --location \
+            --output artifacts/actionlint/actionlint.tar.gz \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          printf '%s  %s\n' '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8' \
+            'artifacts/actionlint/actionlint.tar.gz' | sha256sum --check -
+          tar -xzf artifacts/actionlint/actionlint.tar.gz -C artifacts/actionlint actionlint
+          artifacts/actionlint/actionlint -color .github/workflows/english-curriculum-validation.yml
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.24.0'
+          package-manager-cache: false
+      - name: Select the runner's sandbox-enabled Chrome
+        run: |
+          chrome="$(command -v google-chrome)"
+          "$chrome" --version
+          echo "PUPPETEER_EXECUTABLE_PATH=$chrome" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$chrome" >> "$GITHUB_ENV"
+      - name: Install locked delivery dependencies
+        run: npm ci --no-audit --fund=false
+      - name: Install locked quiz dependencies
+        run: npm --prefix quiz-app ci --no-audit --fund=false
+      - name: Check English coverage, exclusions and navigation rules
+        run: npm run test:english
+      - name: Validate English Markdown, notebook links and local assets
+        run: npm run validate:english
+      - name: Test English Markdown validation rules
+        run: npm run test:markdown
+      - name: Validate authored English Markdown
+        run: npm run validate:markdown
+      - name: Test browser failure cleanup
+        run: npm run test:browser-harness
+      - name: Lint without rewriting sources
+        run: npm --prefix quiz-app run lint
+      - name: Test every English quiz and route recovery
+        run: npm --prefix quiz-app test
+      - name: Validate the complete course HTML and a focused real PDF
+        run: npm run test:pdf
+      - name: Smoke fresh root and subpath builds, reloads and Docsify navigation
+        run: npm run test:browser
+      - name: Install locked visualization test dependencies
+        run: |
+          npm --prefix 3-Data-Visualization/13-meaningful-visualizations/starter ci --no-audit --fund=false
+          npm --prefix 3-Data-Visualization/13-meaningful-visualizations/solution ci --no-audit --fund=false
+      - name: Test graph calculations and lint without rewriting sources
+        run: |
+          npm --prefix 3-Data-Visualization/13-meaningful-visualizations/solution test
+          npm --prefix 3-Data-Visualization/13-meaningful-visualizations/starter run lint
+          npm --prefix 3-Data-Visualization/13-meaningful-visualizations/solution run lint
+      - name: Build isolated visualization copies
+        run: |
+          npm --prefix 3-Data-Visualization/13-meaningful-visualizations/starter run build -- --outDir ../../artifacts/starter-dist --base=./ --emptyOutDir
+          npm --prefix 3-Data-Visualization/13-meaningful-visualizations/solution run build -- --outDir ../../artifacts/solution-dist --base=./ --emptyOutDir
+      - name: Check graph rendering, resize and unmount in Chromium
+        run: npm --prefix 3-Data-Visualization/13-meaningful-visualizations/solution run test:browser
+      - name: Ensure validation did not modify tracked output
+        run: git diff --exit-code
+
+  python:
+    name: Local Python ${{ matrix.python }} on ${{ matrix.os }} (pandas ${{ matrix.pandas }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        python: ['3.12', '3.13.5', '3.13']
+        pandas: ['locked']
+        include:
+          - os: ubuntu-24.04
+            python: '3.13.5'
+            pandas: '3'
+    env:
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: curriculum
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the locked local learning environment
+        run: python -m pip install -r curriculum/requirements.txt
+      - name: Exercise pandas 3 compatibility separately from the teaching lockfile
+        if: matrix.pandas == '3'
+        run: python -m pip install --upgrade "pandas>=3,<4"
+      - name: Verify the installed dependency profile
+        run: python -m pip check
+      - name: Record actual Python and pandas versions
+        run: python -c "import platform, pandas; print('Python', platform.python_version()); print('pandas', pandas.__version__)"
+      - name: Validate English PR workflow boundaries
+        run: python -m unittest discover -s curriculum/.github/tests -p "test_*.py" -v
+      - name: Run local script and data assertions
+        run: python -m unittest discover -s curriculum/scripts -p "test_*.py"
+      - name: Test introductory statistics
+        run: python -m unittest discover -s curriculum/1-Introduction/tests -v
+      - name: Test data preparation and SQL
+        run: python -m unittest discover -s curriculum/2-Working-With-Data/tests -v
+      - name: Prepare the real spreadsheet rendering engine
+        if: matrix.os == 'ubuntu-24.04' && matrix.python == '3.13' && matrix.pandas == 'locked'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends libreoffice-calc poppler-utils
+          libreoffice --version
+          pdftoppm -v
+      - name: Recalculate spreadsheet copies and render their charts
+        if: matrix.os == 'ubuntu-24.04' && matrix.python == '3.13' && matrix.pandas == 'locked'
+        run: python curriculum/2-Working-With-Data/tests/validate_spreadsheets.py
+      - name: Retain spreadsheet recalculation and rendering evidence
+        if: always() && matrix.os == 'ubuntu-24.04' && matrix.python == '3.13' && matrix.pandas == 'locked'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: spreadsheets-libreoffice
+          path: curriculum/2-Working-With-Data/tests/artifacts/spreadsheets-*
+          if-no-files-found: warn
+      - name: Test visualization calculations and notebook plots
+        run: python -m unittest discover -s curriculum/3-Data-Visualization/tests -v
+      - name: Execute classified local reference notebooks
+        run: python curriculum/scripts/validate_notebooks.py --execute --output-dir artifacts/notebooks
+      - name: Retain notebook execution evidence, including failures and blocked profiles
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: notebooks-${{ matrix.os }}-${{ matrix.python }}-pandas-${{ matrix.pandas }}
+          path: artifacts/notebooks
+          if-no-files-found: warn
+      - name: Ensure validation did not modify tracked sources
+        run: git -C curriculum diff --exit-code
+
+  r:
+    name: English R data and visualizations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Install the explicit R lesson dependencies
+        shell: Rscript {0}
+        run: |
+          install.packages(c("ggplot2", "dplyr", "lubridate", "xts", "stringr", "repr"))
+          sessionInfo()
+      - name: Execute the English R data notebook and its result assertions
+        run: python 2-Working-With-Data/tests/validate_r.py
+      - name: Execute the English R lessons and verify numeric results and plots
+        if: ${{ !cancelled() }}
+        run: python 3-Data-Visualization/tests/validate_r.py
+      - name: Retain R plots and execution logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: r-data-and-visualizations
+          path: |
+            2-Working-With-Data/tests/artifacts
+            3-Data-Visualization/artifacts/r
+          if-no-files-found: warn
+      - name: Ensure validation did not modify tracked sources
+        run: git diff --exit-code
+
+  azure-contract:
+    name: Azure ML SDK v2 offline contracts (no cloud access)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Install the separate Azure SDK validation profiles
+        run: |
+          python -m pip install -r 5-Data-Science-In-Cloud/19-Azure/requirements.txt -r 2-Working-With-Data/tests/requirements-cosmos.txt
+          python -m pip check
+      - name: Test payloads, SDK definitions and mocked resource lifecycle without authentication
+        run: python -m unittest discover -s 5-Data-Science-In-Cloud/19-Azure -p test_cloud_workflow.py -v
+      - name: Test Cosmos fixtures and isolation without authentication
+        run: python -m unittest discover -s 2-Working-With-Data/tests -p test_cosmos.py -v
+      - name: Ensure validation did not modify tracked sources
+        run: git diff --exit-code

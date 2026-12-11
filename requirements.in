@@ -1,0 +1,24 @@
+# Local English lessons and notebook validation. Azure ML uses its own profile.
+beautifulsoup4>=4.13,<5
+ipykernel>=6.30,<8
+ipywidgets>=8.1,<9
+jupyterlab>=4.4,<5
+matplotlib>=3.10,<4
+nbclient>=0.10,<1
+nbconvert>=7.16,<8
+nbformat>=5.10,<6
+nlp-rake>=0.0.2,<1
+numpy>=2.2,<3
+openpyxl>=3.1,<4
+pandas>=2.3,<3
+plotly>=6,<7
+pywaffle>=1.1,<2
+rapidfuzz>=3,<4
+requests>=2.32,<3
+scikit-learn>=1.6,<2
+scipy>=1.15,<2
+seaborn>=0.13,<1
+statsmodels>=0.14,<1
+wordcloud>=1.9,<2
+# Formulaic's prerelease lower bound otherwise permits development wrapt wheels.
+wrapt==2.5.2

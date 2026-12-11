@@ -20,9 +20,20 @@ and ecologists protect wildlife and monitor ecosystem health.
 Let's analyze bird species data to understand patterns and conservation status.
 """
 
+import argparse
 from pathlib import Path
+import sys
+
 import matplotlib.pyplot as plt
 import pandas as pd
+
+sys.stdout.reconfigure(encoding="utf-8")
+parser = argparse.ArgumentParser(description="Explore the bundled bird-species dataset.")
+parser.add_argument("--no-pause", action="store_true", help="Run without the introductory prompt.")
+parser.add_argument("--output-dir", type=Path, default=Path.cwd(),
+                    help="Directory for the two generated PNG charts.")
+args = parser.parse_args()
+args.output_dir.mkdir(parents=True, exist_ok=True)
 
 print("=" * 80)
 print("REAL WORLD DATA SCIENCE PROJECT: BIRD SPECIES ANALYSIS")
@@ -40,7 +51,8 @@ print("  2. What are the most common bird categories and families?")
 print("  3. What is the conservation status distribution of these birds?")
 print("  4. Which bird species are the largest (wingspan and body mass)?")
 print()
-input("Press Enter to continue...")
+if not args.no_pause:
+    input("Press Enter to continue...")
 print()
 
 # STEP 2: LOAD THE DATA
@@ -184,7 +196,7 @@ plt.ylabel('Bird Category', fontsize=12)
 plt.title('Top 10 Bird Categories in Minnesota', fontsize=14, fontweight='bold')
 plt.grid(axis='x', alpha=0.3)
 plt.tight_layout()
-plt.savefig('birds_top_categories.png', dpi=300, bbox_inches='tight')
+plt.savefig(args.output_dir / 'birds_top_categories.png', dpi=300, bbox_inches='tight')
 plt.close()
 print("  ✅ Saved as 'birds_top_categories.png'")
 print()
@@ -198,7 +210,7 @@ plt.ylabel('Number of Species', fontsize=12)
 plt.title('Distribution of Maximum Wingspan Across Bird Species', fontsize=14, fontweight='bold')
 plt.grid(axis='y', alpha=0.3)
 plt.tight_layout()
-plt.savefig('birds_wingspan_distribution.png', dpi=300, bbox_inches='tight')
+plt.savefig(args.output_dir / 'birds_wingspan_distribution.png', dpi=300, bbox_inches='tight')
 plt.close()
 print("  ✅ Saved as 'birds_wingspan_distribution.png'")
 print()
@@ -223,7 +235,8 @@ print()
 print("Implications:")
 print("-" * 80)
 print("  • Understanding bird biodiversity helps local conservation programs")
-print("  • Monitoring threatened species (NT, VU, EN, CR) guides habitat protection")
+print("  • Monitoring threatened species (VU, EN, CR) guides habitat protection")
+print("  • Near Threatened (NT) is a separate category worth monitoring")
 print("  • Morphological data supports avian biology and ecological research")
 print()
 
@@ -249,7 +262,7 @@ print("You practiced the complete data science workflow:")
 print("  ✓ Step 1: Defined clear questions to answer")
 print("  ✓ Step 2: Loaded real-world data")
 print("  ✓ Step 3: Explored the data structure")
-print("  ✓ Step 4: Cleaned and prepared the data")
+print("  ✓ Step 4: Inspected missing data and discussed cleaning choices")
 print("  ✓ Step 5: Analyzed the data to find patterns")
 print("  ✓ Step 6: Visualized findings")
 print("  ✓ Step 7: Drew meaningful conclusions")

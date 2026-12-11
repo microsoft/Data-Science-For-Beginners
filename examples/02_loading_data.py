@@ -15,7 +15,12 @@ Prerequisites: pandas library (install with: pip install pandas)
 
 # Import the pandas library - it's the most popular tool for working with data in Python
 # We give it the short name 'pd' so we can type less
+from pathlib import Path
+import sys
+
 import pandas as pd
+
+sys.stdout.reconfigure(encoding="utf-8")
 
 print("=" * 70)
 print("Welcome to Data Loading and Exploration!")
@@ -30,7 +35,7 @@ print()
 
 # Load the data into a DataFrame (think of it as a smart spreadsheet)
 # A DataFrame is pandas' main data structure - it organizes data in rows and columns
-data = pd.read_csv('../data/birds.csv')
+data = pd.read_csv(Path(__file__).resolve().parent.parent / 'data' / 'birds.csv')
 
 print("✅ Data loaded successfully!")
 print()
@@ -70,7 +75,7 @@ print()
 print("-" * 70)
 print("DATA TYPES AND NON-NULL COUNTS")
 print("-" * 70)
-print(data.info())  # Shows column names, data types, and count of non-null values
+data.info()  # Shows column names, data types, and count of non-null values
 print()
 
 # Step 6: Get statistical summary

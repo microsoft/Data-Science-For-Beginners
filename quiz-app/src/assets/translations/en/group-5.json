@@ -43,7 +43,7 @@
             ]
           },
           {
-            "questionText": "What are some advantages of the cloud?",
+            "questionText": "Which capabilities can cloud services provide when configured appropriately?",
             "answerOptions": [
               {
                 "answerText": "Flexibility, scalability, reliability, security",
@@ -66,35 +66,35 @@
         "title": "Data Science in the Cloud - Introduction - Post-Quiz",
         "quiz": [
           {
-            "questionText": "Which one is NOT necessarily a good reason for choosing the cloud?",
+            "questionText": "Which statement is NOT a safe assumption when choosing cloud services?",
             "answerOptions": [
               {
-                "answerText": "Using Machine Learning and data intelligence services",
+                "answerText": "Cloud services can provide machine learning tools",
                 "isCorrect": "false"
               },
               {
-                "answerText": "Processing large amounts of data",
+                "answerText": "Cloud services can process large amounts of data",
                 "isCorrect": "false"
               },
               {
-                "answerText": "Storing sensitive/confidential governmental data",
+                "answerText": "All sensitive data can be uploaded without reviewing privacy and security requirements",
                 "isCorrect": "true"
               }
             ]
           },
           {
-            "questionText": "In which way(s) do data scientists use the cloud?",
+            "questionText": "Which is an example of a data-analysis task supported by cloud services?",
             "answerOptions": [
               {
-                "answerText": "Infrastructure tasks",
+                "answerText": "Replacing every security and governance decision",
                 "isCorrect": "false"
               },
               {
-                "answerText": "Storing large amounts of data",
+                "answerText": "Storing and analyzing datasets using managed compute",
                 "isCorrect": "true"
               },
               {
-                "answerText": "Configuring networking options",
+                "answerText": "Guaranteeing that a model is unbiased without evaluation",
                 "isCorrect": "false"
               }
             ]
@@ -123,7 +123,7 @@
         "title": "Data Science in the Cloud - Low-Code - Pre-Quiz",
         "quiz": [
           {
-            "questionText": "One benefit of using Jupyter Notebooks is that you can quickly prototype models.",
+            "questionText": "Jupyter notebooks can combine executable code with explanations of a data science experiment.",
             "answerOptions": [
               {
                 "answerText": "True",
@@ -136,31 +136,31 @@
             ]
           },
           {
-            "questionText": "Why would a data scientist use Azure Machine Learning?",
+            "questionText": "Why use Azure Machine Learning AutoML for a classification experiment?",
             "answerOptions": [
               {
-                "answerText": "To save time exploring and pre-processing data.",
+                "answerText": "To guarantee perfect predictions on unseen data",
                 "isCorrect": "false"
               },
               {
-                "answerText": "To produce accurate models",
+                "answerText": "To avoid checking data quality and privacy requirements",
                 "isCorrect": "false"
               },
               {
-                "answerText": "All of the above",
+                "answerText": "To compare candidate models and training settings for a specified prediction task",
                 "isCorrect": "true"
               }
             ]
           },
           {
-            "questionText": "You don't need to have expertise in coding to use Azure ML.",
+            "questionText": "Which statement about low-code machine learning tools is correct?",
             "answerOptions": [
               {
-                "answerText": "True",
+                "answerText": "They reduce application code, but still require data-quality, privacy, and cost checks",
                 "isCorrect": "true"
               },
               {
-                "answerText": "False, code is always needed",
+                "answerText": "They guarantee accurate predictions without evaluation",
                 "isCorrect": "false"
               }
             ]
@@ -172,18 +172,18 @@
         "title": "Data Science in the Cloud - Low-Code - Post-Quiz",
         "quiz": [
           {
-            "questionText": "What do you need to create before accessing Azure ML Studio?",
+            "questionText": "Which Azure Machine Learning resource organizes data assets, jobs, models, and endpoints?",
             "answerOptions": [
               {
                 "answerText": "A workspace",
                 "isCorrect": "true"
               },
               {
-                "answerText": "A compute instance",
+                "answerText": "A single compute instance",
                 "isCorrect": "false"
               },
               {
-                "answerText": "A compute cluster",
+                "answerText": "A local Jupyter notebook file",
                 "isCorrect": "false"
               }
             ]
@@ -206,18 +206,18 @@
             ]
           },
           {
-            "questionText": "In which case do you need GPU over CPU?",
+            "questionText": "Which compute choice is a sensible starting point for this small tabular AutoML exercise?",
             "answerOptions": [
               {
-                "answerText": "When you have tabular data",
+                "answerText": "The most expensive GPU available",
                 "isCorrect": "false"
               },
               {
-                "answerText": "When you have enough money to afford it",
+                "answerText": "An unlimited cluster with no timeout",
                 "isCorrect": "false"
               },
               {
-                "answerText": "When you do Deep Learning",
+                "answerText": "A small supported CPU cluster with bounded jobs and idle scale-down",
                 "isCorrect": "true"
               }
             ]
@@ -229,35 +229,35 @@
         "title": "Data Science in the Cloud - Azure - Pre-Quiz",
         "quiz": [
           {
-            "questionText": "Which of these would be affected by increasing the cluster size?",
+            "questionText": "What should you consider before increasing the maximum number of compute nodes?",
             "answerOptions": [
               {
-                "answerText": "Responsiveness",
+                "answerText": "More nodes guarantee better prediction accuracy",
                 "isCorrect": "false"
               },
               {
-                "answerText": "Cost",
+                "answerText": "More nodes remove the need for a validation dataset",
                 "isCorrect": "false"
               },
               {
-                "answerText": "Model performance",
+                "answerText": "More active nodes can increase cost and require sufficient quota",
                 "isCorrect": "true"
               }
             ]
           },
           {
-            "questionText": "What is a benefit of using low code tools?",
+            "questionText": "What is a software development kit, or SDK?",
             "answerOptions": [
               {
-                "answerText": "No expertise of code required",
+                "answerText": "A set of tools and client libraries for calling a service from code",
                 "isCorrect": "true"
               },
               {
-                "answerText": "Automatically label the dataset",
+                "answerText": "A dataset with automatically correct labels",
                 "isCorrect": "false"
               },
               {
-                "answerText": "Better security of the model",
+                "answerText": "A guarantee that a model's output is accurate",
                 "isCorrect": "false"
               }
             ]
@@ -266,15 +266,15 @@
             "questionText": "What is AutoML?",
             "answerOptions": [
               {
-                "answerText": "A tool for automating the preprocessing of data",
+                "answerText": "A replacement for choosing a suitable prediction target",
                 "isCorrect": "false"
               },
               {
-                "answerText": "A tool for automating the deployment of models",
+                "answerText": "A way to search and evaluate candidate models and training configurations",
                 "isCorrect": "true"
               },
               {
-                "answerText": "All of the above",
+                "answerText": "A guarantee that a model is ready for production",
                 "isCorrect": "false"
               }
             ]
@@ -286,24 +286,24 @@
         "title": "Data Science in the Cloud - Azure - Post-Quiz",
         "quiz": [
           {
-            "questionText": "What is the reason for creating an AutoMLConfig?",
+            "questionText": "What does automl.classification(...) create in the Azure Machine Learning SDK v2?",
             "answerOptions": [
               {
-                "answerText": "It is where the training and the testing data are split",
+                "answerText": "A deployed production endpoint without submitting a job",
                 "isCorrect": "false"
               },
               {
-                "answerText": "It is where you specify the model to be trained",
+                "answerText": "A replacement for authenticating to your Azure ML workspace",
                 "isCorrect": "false"
               },
               {
-                "answerText": "It provides all the details of your AutoML experiment",
+                "answerText": "An AutoML classification job definition with data, target, metric and compute settings",
                 "isCorrect": "true"
               }
             ]
           },
           {
-            "questionText": "Which of the following metrics is supported by Automated ML for a classification task?",
+            "questionText": "Which of the following is a metric for evaluating a classification model?",
             "answerOptions": [
               {
                 "answerText": "Accuracy",
@@ -314,24 +314,24 @@
                 "isCorrect": "false"
               },
               {
-                "answerText": "normalized_root_mean_error",
+                "answerText": "normalized_root_mean_squared_error",
                 "isCorrect": "false"
               }
             ]
           },
           {
-            "questionText": "What is NOT an advantage of using the SDK?",
+            "questionText": "Why use keyless authentication instead of embedding credentials in a shared notebook?",
             "answerOptions": [
               {
-                "answerText": "It can be used to automate multiple tasks and runs",
+                "answerText": "It means the SDK never needs permission to access cloud resources",
                 "isCorrect": "false"
               },
               {
-                "answerText": "It makes it easier to programmatically edit runs",
+                "answerText": "It makes every cloud operation free",
                 "isCorrect": "false"
               },
               {
-                "answerText": "It can be used through a Graphical User Interface",
+                "answerText": "It avoids exposing credentials while allowing access controlled by Microsoft Entra permissions",
                 "isCorrect": "true"
               }
             ]

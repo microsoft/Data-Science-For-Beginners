@@ -15,6 +15,8 @@ assert.ok(Object.hasOwn(entries, kind), 'BUILD_KIND must be html, javascript or 
 assert.equal(entry, entries[kind], 'BUILD_ENTRY must match the selected build kind');
 const entryPath = resolve(entry);
 const outputDirectory = dirname(entryPath);
+const base = process.env.BUILD_BASE || '/';
+assert.ok(base.startsWith('/') && base.endsWith('/'), 'BUILD_BASE must start and end with /');
 
 function assertNonemptyFile(path) {
   const stat = statSync(path);
@@ -46,7 +48,8 @@ if (kind === 'html') {
       if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(url)) continue;
       const file = decodeURIComponent(url.split(/[?#]/, 1)[0]);
       if (!/\.(?:m?js|css)$/i.test(file)) continue;
-      const asset = resolve(outputDirectory, file.replace(/^\/+/, ''));
+      if (file.startsWith('/')) assert.ok(file.startsWith(base), `Asset does not use build base ${base}: ${url}`);
+      const asset = resolve(outputDirectory, file.startsWith('/') ? file.slice(base.length) : file);
       const location = relative(outputDirectory, asset);
       assert.ok(
         !isAbsolute(location) && location !== '..' && !location.startsWith(`..${sep}`),

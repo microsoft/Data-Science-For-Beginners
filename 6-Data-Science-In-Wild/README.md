@@ -2,10 +2,10 @@
 
 Real-world applications of data science across industries.
 
-### Topics
+## Topics
 
 1. [Data Science in the Real World](20-Real-World-Examples/README.md)
 
-### Credits
+## Credits
 
 Written with ❤️ by [Nitya Narasimhan](https://twitter.com/nitya)
