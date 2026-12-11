@@ -11,7 +11,49 @@ changes have already been merged or deployed.
 
 ## Unreleased
 
-The English refresh is being consolidated in
+These Studio follow-up corrections and validation notes were not included in
+the merged refresh below.
+
+### Studio follow-up
+
+- **PDF layout**: Added side margins and kept headings with their following
+  content to improve readability in the exported course.
+- **Studio sign-in guidance**: Added full-browser sign-in guidance and checks
+  that Studio uses the approved account rather than assuming it shares CLI
+  identity.
+- **Serving validation evidence**: A corrected live follow-up confirmed valid
+  and malformed requests through both the SDK and authenticated HTTPS, with
+  scoped cleanup verified. Studio UI evidence remains separate from these
+  live-serving checks and the offline error-handling regressions.
+- **Studio data upload**: Corrected the CSV-only instructions for the current
+  Table (mltable) wizard. Upload only the prepared training folder containing
+  the CSV and its `MLTable` reading instructions; keep holdout data local.
+- **Classification target schema**: The preparation helper now explicitly
+  converts `DEATH_EVENT` to an integer in the MLTable instructions. Studio
+  rejected inferred decimal labels even though their values were 0 and 1.
+  The correction preserves the CSV bytes and held-out split; existing assets
+  need a new version rather than overwritten backing files. Studio confirmed
+  the corrected Integer target. The walkthrough also reselects updated assets
+  and rechecks validation folds after changing the data selection.
+- **Studio job limits**: Documented the interface's 15-minute minimum trial
+  timeout and its separate stacking control. The SDK's five-minute trials and
+  explicit disabling of both ensemble methods are a different profile;
+  neither search timeouts nor a zero-minimum cluster guarantee a spending cap.
+- **Studio result inspection**: Replaced navigation-only evidence with a
+  completed browser-submitted experiment, confusion-matrix interpretation,
+  MLflow runtime inspection and model registration. The advanced deployment
+  instructions now distinguish Entra/custom-scoring support from availability
+  of an exact curated environment version; an unlisted version requires the
+  explicit SDK fallback, not an unreviewed newer runtime.
+- **Studio serving evidence**: Verified the Studio-trained model through SDK
+  and authenticated HTTPS with valid and malformed requests. The browser's
+  Test panel instead displayed a network error; the walkthrough records this
+  unresolved UI path without claiming that service checks prove browser
+  inference or suggesting weaker authentication.
+
+## 2026-12-11
+
+The English refresh was merged in
 [#877](https://github.com/microsoft/Data-Science-For-Beginners/pull/877).
 It keeps the existing 20-lesson structure and classical Azure Machine Learning
 track while updating examples, explanations and validation.
