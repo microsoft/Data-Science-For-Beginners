@@ -2,7 +2,9 @@
 
 ## Instructions
 
-In this lesson, you worked with line charts, scatterplots, and bar charts to show interesting facts about this dataset. In this assignment, dig deeper into the dataset to discover a fact about a given type of bird. For example, create a notebook visualizing all the interesting data you can uncover about Snow Geese. Use the three plots mentioned above to tell a story in your notebook.
+In this lesson, you explored line charts, scatterplots, and bar charts. Now choose a group of species, such as geese, and compare their recorded measurements in a notebook. Each row represents a species, so a single species such as Snow Goose does not provide repeated observations for a distribution or a time trend.
+
+Use the three plot types to tell a story, explaining what each axis measures and including units. For a line chart, sort by a numeric measurement and explain why connecting points is useful; do not imply that alphabetical species order is time. State one limitation of the dataset and provide a short text summary of your findings.
 
 ## Rubric
 

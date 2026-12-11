@@ -103,6 +103,73 @@ not establish correct formulas or charts. Do not enable workbook macros merely
 to inspect a formula lesson. Follow each assignment's rubric for open-ended
 analysis rather than requiring identical learner conclusions.
 
+### Spreadsheet recalculation and rendering
+
+The repeatable spreadsheet gate requires installed LibreOffice Calc and
+Poppler tools (`pdftotext` and `pdftoppm`). It uses disposable copies of the
+lesson 6 financial workbook and lesson 16 communication workbook:
+
+```console
+python -m unittest discover -s 2-Working-With-Data/tests -p "test_spreadsheets.py" -v
+python 2-Working-With-Data/tests/validate_spreadsheets.py
+```
+
+The runner removes cached formula answers, asks Calc to recalculate, and checks
+the gross-profit and average calculations. It changes input values in separate
+copies to verify that formulas and chart series update. It also renders the
+communication charts to PDF and PNG and checks the expected chart labels.
+Reports and disposable workbooks go under
+`2-Working-With-Data/tests/artifacts/spreadsheets-<run-id>`; source workbook
+hashes must remain unchanged.
+
+A missing engine returns exit code 2 and is **blocked**, not passed. A headless
+Calc pass establishes compatible calculation and rendering, not Microsoft
+Excel UI behavior. Record a separate Excel walkthrough for entering formulas,
+changing chart data and observing the resulting values and labels.
+
+### Cosmos DB for NoSQL
+
+The optional Cosmos profile is separate from the local Python environment:
+
+```console
+python -m pip install -r 2-Working-With-Data/tests/requirements-cosmos.txt
+python -m unittest discover -s 2-Working-With-Data/tests -p "test_cosmos.py" -v
+```
+
+Those unit tests check fixtures, endpoint restrictions, cleanup ownership and
+error handling without connecting to a service. They do not establish that an
+Emulator or Azure account works.
+
+For an existing local Emulator, set `COSMOS_KEY` privately and trust its
+certificate through `COSMOS_CA_BUNDLE` when necessary. Do not disable TLS
+verification. The default endpoint is `https://localhost:8081/`:
+
+```console
+python 2-Working-With-Data/tests/validate_cosmos.py --run --report <artifact-directory>/cosmos.json
+```
+
+Live Azure testing additionally requires an explicitly authorized dedicated
+`dsbeg-validate-*` account, a `dsbeg-validation-*` database, and `Persons` and
+`Tweets` containers with partition key `/id`. Provision those through management
+APIs, use minimum scoped data-plane permissions, and set `COSMOS_ENDPOINT`
+privately to that account's HTTPS endpoint. Replace the placeholders below
+with the verified testing subscription and database:
+
+```console
+python 2-Working-With-Data/tests/validate_cosmos.py --run --allow-cloud --entra --subscription <subscription-id> --database <database-id> --report <artifact-directory>/cosmos.json
+```
+
+The runner checks six people, four people under 40, ten tweets and six
+case-sensitive Microsoft matches. It requires HTTP 409 for a duplicate item
+and HTTP 400 for a malformed query, and verifies that the fixture files did
+not change. Reports exclude credentials and raw provider error text.
+
+The cloud helper does not provision or delete the prepared account/database:
+the authorized resource-group owner must remove those test resources and verify
+cleanup, even after failure. The local Emulator path removes only its own
+temporary database. Missing dependencies or opt-in flags are **blocked**, not
+passed. Live NoSQL SDK evidence is not Emulator UI evidence.
+
 ## English quizzes, website and PDF
 
 Install root and quiz dependencies from their respective lockfiles:
@@ -121,6 +188,25 @@ catalog, local-link, and browser checks. Run lesson 13's lint/build and graph
 behavior checks in its starter/solution directories. A starter with no edges
 before its exercise is completed is intentional; a reference solution assigning
 an edge to the wrong character is not.
+
+For Markdown changes, run:
+
+```console
+npm run test:markdown
+npm run validate:markdown
+```
+
+The quality check uses the English inventory and also includes the root
+`AGENTS.md`. It checks heading structure, labelled and closed code fences,
+table columns, spacing needed for readable blocks, empty links and local
+targets/anchors. Generated translation blocks are excluded without shifting
+the reported source line numbers. Human review is still needed for the
+meaning of an explanation, an accessible chart description or a scientific
+claim; a linter cannot establish factual accuracy.
+
+The introductory Python test suite also executes the three reviewed examples
+in `study_guide.md` independently and checks their calculations and empty-input
+behavior. It does not execute arbitrary shell commands copied from Markdown.
 
 Browser acceptance includes the first and last English quizzes, invalid IDs,
 scoring/completion, direct reload, and the documented deployment base. Website
@@ -153,11 +239,39 @@ job IDs, finite evaluation metrics, scoring response shape and expected malforme
 input behavior. Predictions are not guaranteed labels or clinical advice. Test
 the current Studio flow separately from SDK orchestration.
 
+The lesson's scoring adapter runs in a reviewed, versioned remote environment,
+not the local SDK environment. Verify both valid predictions and a malformed
+request against the actual deployed adapter. Expected rejection is HTTP 400/422,
+or HTTP 424 with the model-error header identifying 400/422. An authentication
+failure, SDK parsing exception or HTTP 404 after teardown is not evidence that
+the input contract works. Capture the response before cleanup, and record the
+exact scoring-source hash so a later local fix is not mistaken for a live pass.
+
 Cancel unfinished jobs, remove only the test resources that were authorized,
 and verify cleanup. Storage, images and logs may continue billing after compute
 stops. Delete a whole resource group only if it was explicitly dedicated to this
 run and its deletion was approved. A spending target is not an enforced Azure
 billing cap.
+
+## Pull request automation
+
+The English curriculum workflow runs for changes to English lessons, supporting
+data, examples, delivery code and its own checks. Translation-only paths are
+excluded, with the authored English quiz catalog explicitly included.
+
+The workflow checks Markdown and local links, quizzes, browser behavior, graph
+interactions, PDF delivery, Python samples and fresh-kernel notebooks. Separate
+jobs exercise R and offline Azure SDK contracts. The SDK job installs and
+checks the separate ML and Cosmos profiles and runs the Cosmos fixture and
+isolation tests without authentication. One locked Linux/Python 3.13
+job installs the real spreadsheet engine and retains its recalculation and
+rendering evidence, including reports from failed runs.
+
+Workflow contract tests and checksum-pinned actionlint check the automation
+itself. Actions use immutable revisions, checkout does not persist credentials,
+and PR permissions are read-only. Ordinary PR runs do not receive Azure
+credentials or create paid cloud resources. Live Azure and authenticated
+portal walkthroughs remain separately authorized acceptance gates.
 
 ## Completion evidence
 

@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -12,6 +13,33 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ExampleTests(unittest.TestCase):
+    def test_study_guide_calculations_and_empty_input(self):
+        guide = (ROOT / "study_guide.md").read_text(encoding="utf-8")
+        snippets = re.findall(r"^```python\n(.*?)^```$", guide, re.MULTILINE | re.DOTALL)
+        self.assertEqual(len(snippets), 3)
+        expected = ["3", "Mean mass: 33.3 g", "Mean mass: 33.3 g"]
+        checks = (
+            "\nimport unittest\n"
+            "check = unittest.TestCase()\n"
+            "check.assertEqual(mean_mass([20, 35, 45, 100]), 50)\n"
+            "check.assertEqual(mean_mass([0]), 0)\n"
+            "check.assertAlmostEqual(mean_mass([45, 20, 35]), 100 / 3)\n"
+            "with check.assertRaisesRegex(ValueError, 'at least one mass'):\n"
+            "    mean_mass([])\n"
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            for index, (snippet, output) in enumerate(zip(snippets, expected)):
+                with self.subTest(step=index + 1):
+                    result = subprocess.run(
+                        [sys.executable, "-c", snippet + (checks if index == 2 else "")],
+                        cwd=temporary,
+                        capture_output=True,
+                        encoding="utf-8",
+                        timeout=15,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout.strip(), output)
+
     def run_example(self, name, cwd, *arguments, input_text=None):
         env = dict(os.environ, MPLBACKEND="Agg")
         env.pop("PYTHONIOENCODING", None)

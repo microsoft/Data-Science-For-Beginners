@@ -43,7 +43,7 @@ Another important distribution is **normal distribution**, which we will talk ab
 
 ## Mean, Variance and Standard Deviation
 
-Suppose we draw a sequence of n samples of a random variable X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. We can define **mean** (or **arithmetic average**) value of the sequence in the traditional way as (x<sub>1</sub>+x<sub>2</sub>+x<sub>n</sub>)/n. As we grow the size of the sample (i.e. take the limit with n&rarr;&infin;), we will obtain the mean (also called **expectation**) of the distribution. We will denote expectation by **E**(x).
+Suppose we observe n values of a random variable X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Their **mean** (or **arithmetic average**) is (x<sub>1</sub>+x<sub>2</sub>+...+x<sub>n</sub>)/n. The population mean is also called the **expectation**, denoted **E**(X). Under suitable sampling assumptions, the sample mean approaches this expectation as the sample grows; we return to those assumptions in the law of large numbers.
 
 > It can be demonstrated that for any discrete distribution with values {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} and corresponding probabilities p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, the expectation would equal to E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
 
@@ -53,7 +53,7 @@ That formula describes the variance of the observed values (NumPy's default). Wh
 
 ## Mode, Median and Quartiles
 
-Sometimes, mean does not adequately represent the "typical" value for data. For example, when there are a few extreme values that are completely out of range, they can affect the mean. Another good indication is a **median**, a value such that half of data points are lower than it, and another half - higher.
+Sometimes the mean does not adequately represent a "typical" value: a few extreme observations can move it substantially. The **median** is the middle value after sorting; for an even number of observations, we usually average the two middle values. At least half the observations are at or below it and at least half are at or above it, including ties.
 
 To help us understand the distribution of data, it is helpful to talk about **quartiles**:
 
@@ -66,12 +66,13 @@ Graphically we can represent relationship between median and quartiles in a diag
 
 Here we also compute **inter-quartile range** IQR=Q3-Q1, and so-called **outliers** - values, that lie outside the boundaries [Q1-1.5*IQR,Q3+1.5*IQR].
 
-For finite distribution that contains a small number of possible values, a good "typical" value is the one that appears the most frequently, which is called **mode**. It is often applied to categorical data, such as colors. Consider a situation when we have two groups of people - some that strongly prefer red, and others who prefer blue. If we code colors by numbers, the mean value for a favorite color would be somewhere in the orange-green spectrum, which does not indicate the actual preference on neither group. However, the mode would be either one of the colors, or both colors, if the number of people voting for them is equal (in this case we call the sample **multimodal**).
+The **mode** is the most frequently observed value and is useful for categorical data such as favorite colors. If red is coded as 1 and blue as 2, the mean of those codes does not describe a meaningful favorite color; the codes are arbitrary labels. The mode is the most popular color. If two or more colors tie for the highest count, there are multiple modes.
+
 ## Real-world Data
 
 When we analyze data from real life, they often are not random variables as such, in a sense that we do not perform experiments with unknown result. For example, consider a team of baseball players, and their body data, such as height, weight and age. Those numbers are not exactly random, but we can still apply the same mathematical concepts. For example, a sequence of people's weights can be considered to be a sequence of values drawn from some random variable. Below is the sequence of weights of actual baseball players from [Major League Baseball](http://mlb.mlb.com/index.jsp), taken from [this dataset](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (for your convenience, only first 20 values are shown):
 
-```
+```text
 [180.0, 215.0, 210.0, 210.0, 188.0, 176.0, 209.0, 200.0, 231.0, 180.0, 188.0, 180.0, 185.0, 160.0, 180.0, 185.0, 197.0, 189.0, 185.0, 219.0]
 ```
 
@@ -85,9 +86,9 @@ Since our data contains information about different player **roles**, we can als
 
 ![Box plot by role](images/boxplot_byrole.png)
 
-This diagram suggests that, on average, height of first basemen is higher that height of second basemen. Later in this lesson we will learn how we can test this hypothesis more formally, and how to demonstrate that our data is statistically significant to show that.
+This diagram suggests that first basemen in this sample are taller on average than second basemen. Later we will test the difference more formally, while stating the assumptions and limits of that comparison.
 
-> When working with real-world data, we assume that all data points are samples drawn from some probability distribution. This assumption allows us to apply machine learning techniques and build working predictive models.
+> A probability model can help us reason about observations, but we must consider how the data was collected. Records may be dependent or unrepresentative. Applying a statistical method does not, by itself, make a prediction reliable.
 
 To see what the distribution of our data is, we can plot a graph called a **histogram**. X-axis would contain a number of different weight intervals (so-called **bins**), and the vertical axis would show the number of times our random variable sample was inside a given interval. 
 
@@ -96,11 +97,13 @@ To see what the distribution of our data is, we can plot a graph called a **hist
 From this histogram you can see that all values are centered around certain mean weight, and the further we go from that weight - the fewer weights of that value are encountered. I.e., it is very improbable that the weight of a baseball player would be very different from the mean weight. Variance of weights show the extent to which weights are likely to differ from the mean.
 
 > A different population, such as university students, can have a different mean, variance **and shape**. A model trained on baseball players is not automatically suitable for that population. This is one reason to examine who is represented in a dataset.
+>
 ## Normal Distribution
 
 The distribution of weights that we have seen above is very typical, and many measurements from real world follow the same type of distribution, but with different mean and variance. This distribution is called **normal distribution**, and it plays a very important role in statistics.
 
 The normal distribution is a useful approximation for some measurements, not a rule that all measurements follow. After checking that approximation, we can simulate weights using the observed mean and standard deviation:
+
 ```python
 samples = np.random.normal(mean,std,1000)
 ``` 
@@ -180,19 +183,23 @@ Here we use **Welch's two-sample t-test**, which does not assume equal populatio
 SciPy's `ttest_ind(..., equal_var=False)` returns a t-statistic and a two-sided p-value. The p-value is the probability, **assuming the null hypothesis and test assumptions**, of a result at least as extreme as observed. It is not the probability that the null hypothesis is true. Choose a significance level before testing and report the difference in inches as well as the p-value.
 
 For example, our comparison between heights of first and second basemen give us the following results: 
+
 ```python
 from scipy.stats import ttest_ind
 
 tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Second_Baseman',['Height']],equal_var=False)
 print(f"T-value = {tval[0]:.2f}\nP-value: {pval[0]}")
 ```
-```
+
+```text
 T-value = 7.65
 P-value: 9.137321189738925e-12
 ```
+
 The small p-value is evidence against equal mean heights under the test assumptions. First basemen in this sample average about 2.64 inches taller. This observational comparison does not establish that playing a position causes a height difference.
 
 There are also different other types of hypothesis that we might want to test, for example:
+
 * To assess whether observed data are compatible with a specified distribution; failing to reject does not prove that distribution.
 * To test a population mean against a specified value
 * To compare means of a number of samples (eg. what is the difference in happiness levels among different age groups)
@@ -209,24 +216,27 @@ The **law of large numbers** is a distinct result: under suitable assumptions, t
 
 One of the things Data Science does is finding relations between data. We say that two sequences **correlate** when they exhibit the similar behavior at the same time, i.e. they either rise/fall simultaneously, or one sequence rises when another one falls and vice versa. In other words, there seems to be some relation between two sequences.
 
-> Correlation does not necessarily indicate causal relationship between two sequences; sometimes both variables can depend on some external cause, or it can be purely by chance the two sequences correlate. However, strong mathematical correlation is a good indication that two variables are somehow connected.
+> Correlation alone does not establish a causal relationship. Confounding variables, selection effects and chance can produce an association. Plot the data and examine how it was collected before interpreting a correlation.
 
  Mathematically, the main concept that shows the relation between two random variables is **covariance**, that is computed like this: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. We compute the deviation of both variables from their mean values, and then product of those deviations. If both variables deviate together, the product would always be a positive value, that would add up to positive covariance. If both variables deviate out-of-sync (i.e. one falls below average when another one rises above average), we will always get negative numbers, that will add up to negative covariance. If the deviations are not dependent, they will add up to roughly zero.
 
 Covariance depends on measurement units. Dividing by both standard deviations gives **Pearson correlation**, between -1 and 1 when both variables have nonzero variance. Values 1 and -1 indicate perfect positive and negative linear relationships; 0 means no linear relationship, **not independence**. For example, X and X² can have zero correlation for a symmetric distribution of X while being dependent.
 
 **Example**: We can compute correlation between weights and heights of baseball players from the dataset mentioned above:
+
 ```python
 complete = df[['Weight', 'Height']].dropna()
 print(complete.corr().to_numpy())
 ```
+
 As a result, we get **correlation matrix** like this one:
-```
+
+```text
 [[1.         0.53188586]
  [0.53188586 1.        ]]
 ```
 
-> Correlation matrix C can be computed for any number of input sequences S<sub>1</sub>, ..., S<sub>n</sub>. The value of C<sub>ij</sub> is the correlation between S<sub>i</sub> and S<sub>j</sub>, and diagonal elements are always 1 (which is also self-correlation of S<sub>i</sub>).
+> In a correlation matrix C, C<sub>ij</sub> is the correlation between variables S<sub>i</sub> and S<sub>j</sub>. Diagonal entries are 1 when the variable has nonzero variance and enough valid observations. Constant or insufficiently observed columns can produce undefined (`NaN`) entries instead.
 
 In our case, the value 0.53 indicates that there is some correlation between weight and height of a person. We can also make the scatter plot of one value against the other to see the relationship visually:
 
@@ -249,6 +259,7 @@ While this is definitely not exhaustive list of topics that exist within probabi
 ## 🚀 Challenge
 
 Use the sample code in the notebook to test other hypothesis that: 
+
 1. First basemen are older than second basemen
 2. First basemen are taller than third basemen
 3. Shortstops are taller than second basemen

@@ -18,21 +18,25 @@ approval; they have **not** been validated by the offline checks.
 
 ![project-schema](19-Azure/images/project-schema.PNG)
 
-### Topics
+## Topics
 
 1. [Why use Cloud for Data Science?](17-Introduction/README.md)
 2. [Data Science in the Cloud: The "Low code/No code" way ](18-Low-Code/README.md)
 3. [Data Science in the Cloud: The "Azure ML SDK" way ](19-Azure/README.md)
 
-### Optional further learning
+## Optional further learning
 
 Microsoft's [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
 explores building generative-AI applications. It is a separate, optional learning
 path—not a prerequisite or replacement for this module's classical tabular ML
 with Azure Machine Learning Studio and SDK v2.
 
-### Credits
+## Credits
+
 These lessons were written with ☁️ and 💕 by [Maud Levy](https://twitter.com/maudstweets) and [Tiffany Souterre](https://twitter.com/TiffanySouterre)
 
-Data for the Heart Failure Prediction project is sourced from [
-Larxel](https://www.kaggle.com/andrewmvd) on [Kaggle](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data). It is licensed under the [Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+The cloud examples use the [UCI Heart failure clinical records dataset](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records),
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Lesson 19 identifies the exact source file and checksum used by both cloud
+lessons. The dataset also has a [Kaggle mirror shared by Larxel](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data);
+do not silently substitute a mirror's bytes for the checked source.

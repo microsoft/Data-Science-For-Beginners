@@ -5,6 +5,12 @@ const { load } = require('cheerio');
 
 const isExternal = (href) => /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href);
 
+function withoutGeneratedTranslations(content) {
+	return content.replace(
+		/<!-- CO-OP TRANSLATOR (.+?) START -->[\s\S]*?<!-- CO-OP TRANSLATOR \1 END -->/g,
+		(block) => block.replace(/[^\r\n]/g, ''));
+}
+
 function localReference(href, source, root) {
 	const url = href.startsWith('/')
 		? new URL(`.${href}`, pathToFileURL(path.join(root, 'index.md')))
@@ -40,7 +46,7 @@ async function exactFile(file, root) {
 async function markdownDocument(content, { generated = true } = {}) {
 	const { marked } = await import('marked');
 	if (!generated) {
-		content = content.replace(/<!-- CO-OP TRANSLATOR (.+?) START -->[\s\S]*?<!-- CO-OP TRANSLATOR \1 END -->/g, '');
+		content = withoutGeneratedTranslations(content);
 	}
 	const $ = load(await marked.parse(content), null, false);
 	const slugs = new Map();
@@ -109,4 +115,7 @@ async function validateLinks(files, root = process.cwd()) {
 	return failures;
 }
 
-module.exports = { isExternal, localReference, exactFile, markdownDocument, hasFragment, validateLinks };
+module.exports = {
+	isExternal, localReference, exactFile, markdownDocument, hasFragment,
+	validateLinks, withoutGeneratedTranslations
+};

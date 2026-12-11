@@ -15,7 +15,7 @@ choose an audience, support a clear message with evidence, present an accessible
 visual/text explanation, and communicate uncertainty without overstating the
 data. A document editor or Markdown editor is sufficient for the assignment.
 
-# Introduction
+## Introduction
 
 The Emerson examples in this lesson are illustrative communication scenarios,
 not evidence about a real organization. Use them to practice matching a message
@@ -28,12 +28,15 @@ message in text as well as visually. The assignment uses a dataset you select
 and cite, not unverified figures from this illustration.
 
 ### What is Communication?
+
 Let’s start this lesson by defining what it means to communicate. **To communicate is to convey or exchange information.** Information can be ideas, thoughts, feelings, messages, covert signals, data – anything that a **_sender_** (someone sending information) wants a **_receiver_** (someone receiving information) to understand. In this lesson, we will refer to senders as  communicators, and receivers as the audience. 
 
 ### Data Communication & Storytelling
+
 We understand that when communicating, the aim is to convey or exchange information. But when communicating data, your aim shouldn't be to simply pass along numbers to your audience. Your aim should be to communicate a story that is informed by your data - effective data communication and storytelling go hand-in-hand. Your audience is more likely to remember a story you tell, than a number you give. Later in this lesson, we will go over a few ways that you can use storytelling to communicate your data more effectively. 
 
 ### Types of Communication
+
 Throughout this lesson two different types of communication will be discussed, One-Way Communication and Two-Way Communication.
 
 **One way communication** happens when a sender sends information to a receiver, without any feedback or response. We see examples of one-way communication every day – in bulk/mass emails, when the news delivers the most recent stories, or even when a television commercial comes on and informs you about why their product is great. In each of these instances, the sender is not seeking an exchange of information. They are only seeking to convey or deliver information.
@@ -42,12 +45,14 @@ Throughout this lesson two different types of communication will be discussed, O
 
 When communicating data, there will be cases where you will be using one-way communication (think about presenting at a conference, or to a large group where questions won’t be asked directly after) and there will be cases where you will use two-way communication (think about using data to persuade a few stakeholders for buy-in, or to convince a teammate that time and effort should be spent building something new).
 
-# Effective Communication
+## Effective Communication
 
 ### Your Responsibilities as a communicator
+
 When communicating, it is your job to make sure that your receiver(s) are taking away the information that you want them to take away. When you’re communicating data, you don’t just want your receivers to takeaway numbers, you want your receivers to takeaway a story that’s informed by your data. A good data communicator is a good storyteller.
 
-How do you tell a story with data? There are infinite ways – but below are 6 that we will talk about in this lesson.
+How do you tell a story with data? There are many approaches; below are five that we will explore in this lesson.
+
 1.	Understand Your Audience, Your Medium, & Your Communication Method
 2.	Begin with the End in Mind
 3.	Approach it Like an Actual Story
@@ -57,9 +62,10 @@ How do you tell a story with data? There are infinite ways – but below are 6 t
 Each of these strategies is explained in greater detail below. 
 
 ### 1. Understand Your Audience, Your Channel & Your Communication Method
+
 The way you communicate with family members is likely different than the way you communicate with your friends. You probably use different words and phrases that the people you’re speaking to are more likely to understand. You should take the same approach when communicating data. Think about who you’re communicating to. Think about their goals and the context that they have around the situation that you’re explaining to them.
 
-You can likely group the majority of your audience them within a category. In a _Harvard Business Review_ article, “[How to Tell a Story with Data](http://blogs.hbr.org/2013/04/how-to-tell-a-story-with-data/),” Dell Executive Strategist Jim Stikeleather identifies five categories of audiences.
+You can often group your audience into broad categories. In a _Harvard Business Review_ article, “[How to Tell a Story with Data](https://hbr.org/2013/04/how-to-tell-a-story-with-data),” Dell Executive Strategist Jim Stikeleather identifies five categories of audiences.
 
  - **Novice**: first exposure to the subject, but doesn’t want
    oversimplification
@@ -84,24 +90,27 @@ If you are communicating with a majority Managerial audience and you’re using 
 
 
 ### 2. Begin With The End In Mind
+
 Beginning with the end in mind means understanding your intended takeaways for your audience before you start communicating with them. Being thoughtful about what you want your audience to takeaway ahead of time can help you craft a story that your audience can follow. Beginning with the end in mind is appropriate for both one-way communication and two-way communication.
 
 How do you begin with the end in mind? Before communicating your data, write down your key takeaways. Then, every step of the way as you're preparing the story that you want to tell with your data, ask yourself, "How does this integrate into the story I'm telling?"
 
 Be Aware – While starting with the end in mind is ideal, you don’t want to communicate only the data that supports your intended takeaways. Doing this is called Cherry-Picking, which happens when a communicator only communicates data that supports the point they are tying to make and ignores all other data.
 
-If all the data that you collected clearly supports your intended takeaways, great. But if there is data that you collected that doesn’t support your takeaways, or even supports an argument against your key takeaways, you should communicate that data as well. If this happens, be upfront with your audience and let them know why you're choosing to stick with your story even though all the data doesn't necessarily support it. 
+Communicate evidence that challenges your intended takeaways as well as evidence that supports them. Revise or qualify your conclusion when the evidence calls for it, and explain what remains uncertain. The story should follow the evidence, not the other way around.
 
 
 ### 3. Approach it Like an Actual Story
+
 A traditional story happens in 5 Phases. You may have heard these phases expressed as Exposition, Rising Action, Climax, Falling Action, and Denouncement. Or the easier to remember Context, Conflict, Climax, Closure, Conclusion. When communicating your data and your story, you can take a similar approach. 
 
 You can begin with context, set the stage and make sure your audience is all on the same page. Then introduce the conflict. Why did you need to collect this data? What problems were you seeking to solve? After that, the climax. What is the data? What does the data mean? What solutions does the data tell us we need? Then you get to the closure, where you can reiterate the problem, and the proposed solution(s). Lastly, we come to the conclusion, where you can summarize your key takeaways and the next steps you recommend the team takes.
 
 ### 4. Use Meaningful Words & Phrases
+
 If you and I were working together on a product, and I said to you "Our users take a long time to onboard onto our platform," how long would you estimate that "long time" to be? An hour? A week? It's hard to know. What if I said that to an entire audience? Everyone in the audience may end up with a different idea of how long users take to onboard onto our platform. 
 
-Instead, what if I said "Out users take, on average, 3 minutes to sign up and onboard onto our platform." 
+Instead, what if I said "Our users take, on average, 3 minutes to sign up and onboard onto our platform."
 
 That messaging is more clear. When communicating data, it can be easy to think that everyone in your audience is thinking just like you. But that is not always the case. Driving clarity around your data and what it means is one of your responsibilities as a communicator.  If the data or your story is not clear, your audience will have a hard time following, and it is less likely that they will understand your key takeaways. 
 
@@ -118,6 +127,7 @@ Using vague words could be useful as an introduction to more data that's coming,
  
 
 ### 5. Use Emotion
+
 Emotion is key in storytelling. It's even more important when you're telling a story with data. When you're communicating data, everything is focused on the takeaways you want your audience to have. When you evoke an emotion for an audience it helps them empathize, and makes them more likely to take action. Emotion also increases the likelihood that an audience will remember your message. 
 
 You may have encountered this before with TV commercials. Some commercials are very somber, and use a sad emotion to connect with their audience and make the data that they're presenting really stand out. Or, some commercials are very upbeat and happy may make you associate their data with a happy feeling. 
@@ -137,12 +147,15 @@ How do you use emotion when communicating data? Below are a couple of ways.
 		 - Red is usually passion and excitement
 		 - Yellow is usually optimism and happiness
 
-# Communication Case Study
-Emerson is a Product Manager for a mobile app. Emerson has noticed that customers submit 42% more complaints and bug reports on the weekends. Emerson also noticed that customers who submit a complaint that goes unanswered after 48 hours are 32% more likely to give the app a rating of 1 or 2 in the app store.
+## Communication Case Study
+
+Emerson is a Product Manager for a mobile app who wants to investigate whether weekend response delays are associated with lower ratings. For storytelling practice, this fictional scenario assumes that customers whose complaints go unanswered after 48 hours are 32% more likely to give a rating of 1 or 2 than customers whose complaints receive an earlier response. This is an illustrative assumption, not a result calculated from the workbook.
+
+The workbook's first chart compares 142 complaints with 100 compliments, not weekends with weekdays. It cannot substantiate a claim of 42% more complaints on weekends. To investigate that question, Emerson would need dated complaints, response times, ratings and an appropriate comparison, such as complaints per day or per active customer.
 
 After doing research, Emerson has a couple of solutions that will address the issue. Emerson sets up a 30-minute meeting with the 3 company leads to communicate the data and the proposed solutions.
 
-During this meeting, Emerson’s goal is to have the company leads understand that the 2 solutions below can improve the app’s rating, which will likely translate into higher revenue.
+During this meeting, Emerson's goal is to explain how the two proposed changes could improve response times and customer experience. Their effects on ratings and revenue would still need to be tested.
 
 **Solution 1.** Hire customer service reps to work on weekends
 
@@ -164,7 +177,7 @@ It could be laid out this way: "Currently, our app's rating in the app store is 
 
 **Conflict** Emerson could then move to talk for the next 5 minutes or so on the conflict.
 
-It could go like this: “Users submit 42% more complaints and bug reports on the weekends. Customers who submit a complaint that goes unanswered after 48 hours are more 32% less likely to give our app a rating over a 2 in the app store. Improving our app's rating in the app store to a 4 would improve our visibility by 20-30%, which I project would increase revenue by 10%." Of course, Emerson should be prepared to justify these numbers. 
+It could go like this: “Our hypothesis is that response delays contribute to lower ratings. The scenario assumes a 32% higher likelihood of a rating of 1 or 2 when a complaint remains unanswered after 48 hours. We need to verify that comparison and investigate weekend response times before recommending a staffing change.” A relative increase of 32% is not an increase of 32 percentage points. Any forecast about visibility or revenue would also need evidence and stated uncertainty.
 
 **Climax** After laying the groundwork, Emerson could then move to the Climax for 5 or so minutes. 
 
@@ -177,8 +190,10 @@ Emerson could introduce the proposed solutions, lay out how those solutions will
 If Emerson took approach #2, it is much more likely that the team leads will take away from the meeting exactly what Emerson intended for them to take away – that the way complaints and bugs are handled could be improved, and there are 2 solutions that could be put in place to make that improvement happen. This approach would be a much more effective approach to communicating the data, and the story, that Emerson wants to communicate.  
 
 
-# Conclusion
+## Conclusion
+
 ### Summary of main points
+
  - To communicate is to convey or exchange information.
  - When communicating data, your aim shouldn't be to simply pass along numbers to your audience. Your aim should be to communicate a story that is informed by your data. 
  - There are 2 types of communication, One-Way Communication (information is communicated with no intention of a response) and Two-Way Communication (information is communicated back and forth.)
@@ -190,6 +205,7 @@ If Emerson took approach #2, it is much more likely that the team leads will tak
 	 - Use Emotion
 
 ### Recommended Resources for Self Study
+
 [The Five C's of Storytelling - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
 
 [1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)

@@ -11,6 +11,7 @@
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## What is Data?
+
 In our everyday life, we are constantly surrounded by data. The text you are reading now is data.  The list of phone numbers of your friends in your smartphone is data, as well as the current time displayed on your watch. As human beings, we naturally operate with data by counting the money we have or by writing letters to our friends.
 
 However, data became much more critical with the creation of computers.  The primary role of computers is to perform computations, but they need data to operate on.  Thus, we need to understand how computers store and process data.
@@ -33,6 +34,7 @@ This definition highlights the following important aspects of data science:
 > Another important aspect of Data Science is that it studies how data can be gathered, stored and operated upon using computers.  While statistics gives us mathematical foundations, data science applies mathematical concepts to actually draw insights from data.
 
 One of the ways (attributed to [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) to look at the data science is to consider it to be a separate paradigm of science:
+
 * **Empirical**, in which we rely mostly on observations and results of experiments
 * **Theoretical**, where new concepts emerge from existing scientific knowledge
 * **Computational**, where we discover new principles based on some computational experiments
@@ -57,7 +59,7 @@ One way to understand data is to <b>build a model</b> that will be able to predi
 </dd>
 <dt>Artificial Intelligence</dt>
 <dd>
-Artificial intelligence (AI) also relies on data, and it involves building high complexity models that mimic human thought processes.  Machine learning is one area of AI. AI methods often allow us to turn unstructured data (e.g. natural language) into structured insights.
+Artificial intelligence (AI) develops systems that perform tasks such as reasoning, perception and language processing. Some approaches use learned models; others use explicit rules. Machine learning is one area of AI. These systems can help extract structured information from text or images, but their predictions do not demonstrate human-like understanding.
 </dd>
 <dt>Visualization</dt>
 <dd>
@@ -67,12 +69,12 @@ Vast amounts of data are incomprehensible for a human being, but once we create 
 
 ## Types of Data
 
-As we have already mentioned, data is everywhere.  We just need to capture it in the right way!  It is useful to distinguish between **structured** and **unstructured** data. The former is typically represented in some well-structured form, often as a table or number of tables, while the latter is just a collection of files.  Sometimes we can also talk about **semi-structured** data, that have some sort of a structure that may vary greatly.
+As we have already mentioned, data is everywhere. It is useful to distinguish between **structured** and **unstructured** representations. Structured data follows a defined schema, often as a table or collection of tables. Unstructured content, such as prose or an image, does not directly follow a tabular schema. **Semi-structured** data uses features such as named fields or tags without necessarily sharing one fixed table layout. A file can contain any of these representations.
 
 | Structured                                                                   | Semi-structured                                                                                | Unstructured                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
 | List of people with their phone numbers                                      | Wikipedia pages with links                                                                     | Text of Encyclopedia Britannica        |
-| Temperature in all rooms of a building at every minute for the last 20 years | Collection of scientific papers in JSON format with authors, data of publication, and abstract | File share with corporate documents     |
+| Temperature in all rooms of a building at every minute for the last 20 years | Collection of scientific papers in JSON format with authors, date of publication, and abstract | File share with corporate documents     |
 | Counts of visitors entering a building by hour                              | Internet pages                                                                                 | Images used with permission             |
 
 ## Where to get Data
@@ -86,10 +88,9 @@ There are many possible sources of data, and it will be impossible to list all o
 * **Unstructured**
   - **Texts** can be a rich source of insights, such as an overall **sentiment score**, or extracting keywords and semantic meaning.
   - **Images** or **Video**. A video from a surveillance camera can be used to estimate traffic on the road, and inform people about potential traffic jams.
-  - Web server **Logs** can be used to understand which pages of our site are most often visited, and for how long.
-* Semi-structured
-  - **Social Network** graphs can be great sources of data about user personalities and potential effectiveness in spreading information around.
-  - When we have a bunch of photographs from a party, we can try to extract **Group Dynamics** data by building a graph of people taking pictures with each other.
+* **Semi-structured**
+  - Web server **logs**, such as JSON records, can help count requests to different pages. A request timestamp alone does not tell us how long someone read a page.
+  - **Social-network records** may describe connections and interactions. They do not establish someone's personality or intentions. Collect and analyze personal data only with an appropriate purpose and permission.
 
 By knowing different possible sources of data, you can try to think about different scenarios where data science techniques can be applied to know the situation better, and to improve business processes. 
 
@@ -108,7 +109,7 @@ Storing data can be challenging, especially if we are talking about big data.  W
 <ul>
 <li>A relational database stores a collection of tables, and uses a special language called SQL to query them. Typically, tables are organized into different groups called schemas. In many cases we need to convert the data from original form to fit the schema.</li>
 <li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> systems can store documents, key-value pairs, graphs or other models. For example, Azure Cosmos DB for NoSQL stores JSON documents and supports SQL-like queries. Schema validation, joins and relationship constraints vary by product; a flexible schema does not remove the need to validate data.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> storage is used for large collections of data in raw, unstructured form. Data lakes are often used with big data, where all data cannot fit on one machine, and has to be stored and processed by a cluster of servers. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> is the data format that is often used in conjunction with big data.</li> 
+<li>A <a href="https://en.wikipedia.org/wiki/Data_lake">data lake</a> can hold structured, semi-structured and unstructured data in original or processed forms. Large collections may require distributed processing. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, for example, is a column-oriented format for structured tabular data often stored in a data lake.</li>
 </ul>
 </dd>
 <dt>3) Data Processing</dt>
@@ -139,7 +140,7 @@ We can start by asking "What can be digitized?"  The simplest way would be to me
 
 When we start analyzing results of multiple-choice tests, we can try to determine which concepts that students have difficulty understanding, and use that information to improve the content.  To do that, we need to design tests in such a way that each question maps to a certain concept or chunk of knowledge.
 
-If we want to get even more complicated, we can plot the time taken for each module against the age category of students.  We might find out that for some age categories it takes an inappropriately long time to complete the module, or that students drop out before completing it.  This can help us provide age recommendations for the module, and minimize people's dissatisfaction from wrong expectations.
+We could also compare completion patterns across learning conditions, such as device type or access to a quiet study space, when that information can be collected appropriately. Completion time alone does not measure ability: prior experience, accessibility, interruptions and connectivity can all affect it. Combine the measurements with voluntary learner feedback before changing the course, rather than excluding learners based on age or another demographic category.
 
 ## Learning objectives and prerequisites
 

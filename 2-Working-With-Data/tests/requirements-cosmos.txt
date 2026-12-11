@@ -1,0 +1,4 @@
+# Optional, opt-in Cosmos DB for NoSQL runtime validation only.
+# Stable release verified against the Azure SDK release history.
+azure-cosmos==4.17.1
+azure-identity==1.27.1

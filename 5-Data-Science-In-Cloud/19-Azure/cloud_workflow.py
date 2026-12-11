@@ -158,13 +158,16 @@ def build_compute(name, size):
     )
 
 
-def build_endpoint(name, model_id, size):
-    from azure.ai.ml.entities import ManagedOnlineDeployment, ManagedOnlineEndpoint
+def build_endpoint(name, model_id, size, *, environment_id):
+    from azure.ai.ml.entities import CodeConfiguration, ManagedOnlineDeployment, ManagedOnlineEndpoint
 
     endpoint = ManagedOnlineEndpoint(name=name, auth_mode="aad_token", tags=TAGS)
     deployment = ManagedOnlineDeployment(
         name="blue", endpoint_name=name, model=model_id,
-        instance_type=size, instance_count=1, tags=TAGS,
+        instance_type=size, instance_count=1, environment=environment_id, tags=TAGS,
+        code_configuration=CodeConfiguration(
+            code=str(Path(__file__).parent / "scoring"), scoring_script="score.py"
+        ),
     )
     return endpoint, deployment
 

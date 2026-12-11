@@ -13,12 +13,193 @@ from cloud_workflow import (
     FEATURES, build_compute, build_endpoint, build_training_job,
     make_payload, prepare_data, read_source, split_rows, validate_predictions,
 )
-from reference_workflow import connect, deploy_and_score, register_selected, require_owned, require_scope, train
+from reference_workflow import (
+    connect, deploy_and_score, inspect_model_artifacts, register_selected,
+    require_owned, require_scope, resolve_environment, train, wait_for_operation,
+)
+from scoring.score import request_rows
+from scoring import score
 
 
 class OfflineContractTests(unittest.TestCase):
     def setUp(self):
         self.row = dict(zip(FEATURES, [60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]))
+
+    def test_scoring_contract_uses_model_feature_order_and_rejects_bad_rows(self):
+        payload = make_payload([self.row])
+        self.assertEqual(request_rows(json.dumps(payload), FEATURES), payload["input_data"]["data"])
+        for change in (
+            lambda t: t["columns"].reverse(),
+            lambda t: t["columns"].append("DEATH_EVENT"),
+            lambda t: t["data"][0].pop(),
+            lambda t: t["data"][0].__setitem__(0, True),
+            lambda t: t["data"][0].__setitem__(0, float("nan")),
+            lambda t: t.__setitem__("index", [1]),
+        ):
+            altered = make_payload([self.row])
+            change(altered["input_data"])
+            with self.assertRaises(ValueError):
+                request_rows(json.dumps(altered), FEATURES)
+
+    def test_scoring_predicts_valid_rows_and_returns_400_before_invalid_prediction(self):
+        model = Mock()
+        model.predict.return_value.tolist.return_value = [1]
+        pandas = Mock()
+
+        def response(message, status, **kwargs):
+            return SimpleNamespace(status_code=status, message=message)
+
+        with patch.object(score, "model", model, create=True), \
+             patch.object(score, "columns", FEATURES, create=True), \
+             patch.dict("sys.modules", {
+                 "pandas": pandas,
+                 "azureml_inference_server_http.api.aml_response": SimpleNamespace(AMLResponse=response)
+             }):
+            payload = make_payload([self.row])
+            self.assertEqual(score.run(json.dumps(payload)), [1])
+            pandas.DataFrame.assert_called_once_with(
+                payload["input_data"]["data"], columns=FEATURES, dtype=float
+            )
+            model.predict.assert_called_once_with(pandas.DataFrame.return_value)
+            model.reset_mock()
+            payload["input_data"]["columns"].pop()
+            self.assertEqual(score.run(json.dumps(payload)).status_code, 400)
+            model.predict.assert_not_called()
+            payload = make_payload([self.row])
+            payload["input_data"]["data"][0][0] = 10 ** 400
+            self.assertEqual(score.run(json.dumps(payload)).status_code, 400)
+            model.predict.assert_not_called()
+
+    def test_scoring_error_is_parseable_by_actual_sdk_invoke(self):
+        from azure.ai.ml import MLClient
+        from azure.core.exceptions import HttpResponseError
+
+        output = Path(__file__).parent / "artifacts" / f"test-{uuid.uuid4().hex}"
+        client = MLClient(Mock(), "s", "g", "w", enable_telemetry=False)
+        response_body = []
+
+        def capture_response(body, status, **kwargs):
+            response_body.append(body)
+            return SimpleNamespace(status_code=status)
+
+        try:
+            output.mkdir(parents=True)
+            request = output / "request.json"
+            request.write_text('{"input_data": {}}', encoding="utf-8")
+            with patch.object(score, "columns", FEATURES, create=True), patch.dict("sys.modules", {
+                "pandas": Mock(),
+                "azureml_inference_server_http.api.aml_response": SimpleNamespace(AMLResponse=capture_response),
+            }):
+                self.assertEqual(score.run(request.read_text()).status_code, 400)
+            response = Mock(status_code=400, reason="Bad Request", headers={})
+            response.json.return_value = response_body[0]
+            response.text.return_value = json.dumps(response_body[0])
+            operations = client.online_endpoints
+            with patch.object(socket.socket, "connect", side_effect=AssertionError("Network forbidden")), \
+                 patch.object(operations, "_online_operation") as rest, \
+                 patch.object(operations, "_get_online_credentials", return_value=None), \
+                 patch.object(operations, "_requests_pipeline") as pipeline:
+                rest.get.return_value = SimpleNamespace(
+                    properties=SimpleNamespace(auth_mode="AADToken", scoring_uri="https://example.invalid/score")
+                )
+                pipeline.post.return_value = response
+                with self.assertRaises(HttpResponseError) as raised:
+                    operations.invoke("offline", request_file=str(request))
+                self.assertEqual(raised.exception.status_code, 400)
+        finally:
+            if output.exists():
+                shutil.rmtree(output)
+
+    def write_model_metadata(self, folder, features=None):
+        folder = Path(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "MLmodel").write_text(json.dumps({
+            "flavors": {"python_function": {"env": {"conda": "conda.yaml"}}},
+            "signature": {"inputs": json.dumps([
+                {"name": name, "type": "double"} for name in (features or FEATURES)
+            ])},
+        }), encoding="utf-8")
+        (folder / "conda.yaml").write_text("dependencies: [python=3.10]\n", encoding="utf-8")
+
+    def test_artifact_inspection_rejects_leakage_and_changed_dependencies(self):
+        output = Path(__file__).parent / "artifacts" / f"test-{uuid.uuid4().hex}"
+        try:
+            self.write_model_metadata(output)
+            original = inspect_model_artifacts(output)
+            (output / "conda.yaml").write_text("dependencies: [python=3.12]\n", encoding="utf-8")
+            self.assertNotEqual(original, inspect_model_artifacts(output))
+            self.write_model_metadata(output, FEATURES + ["time"])
+            with self.assertRaisesRegex(ValueError, "11 baseline"):
+                inspect_model_artifacts(output)
+            self.write_model_metadata(output)
+            (output / "conda.yaml").unlink()
+            with self.assertRaisesRegex(ValueError, "must exist"):
+                inspect_model_artifacts(output)
+        finally:
+            if output.exists():
+                shutil.rmtree(output)
+
+    def test_environment_resolution_reads_exact_version_and_rejects_other_scope(self):
+        client = Mock(subscription_id="s", resource_group_name="g", workspace_name="w")
+        client.environments.get.return_value = SimpleNamespace(
+            id="azureml:reviewed-env:41", version="41"
+        )
+        self.assertEqual(resolve_environment(client, "azureml:reviewed-env:41").version, "41")
+        client.environments.get.assert_called_once_with(name="reviewed-env", version="41")
+        for reference in ("azureml:reviewed-env:latest", "/subscriptions/other/environments/e/versions/1"):
+            with self.subTest(reference=reference), self.assertRaises(ValueError):
+                resolve_environment(client, reference)
+
+    def test_connect_pins_cli_credential_to_requested_subscription(self):
+        with patch.dict("os.environ", {
+            "AZURE_SUBSCRIPTION_ID": "s", "AZURE_RESOURCE_GROUP": "g", "AZUREML_WORKSPACE_NAME": "w",
+        }), patch("azure.identity.AzureCliCredential") as credential, patch("azure.ai.ml.MLClient"):
+            connect(approved=True)
+        credential.assert_called_once_with(subscription="s")
+
+    def test_pending_operation_timeout_does_not_count_as_completion(self):
+        poller = Mock()
+        poller.done.return_value = False
+        with self.assertRaisesRegex(TimeoutError, "still pending"):
+            wait_for_operation(poller, timeout=1)
+        poller.wait.assert_called_once_with(timeout=1)
+        poller.result.assert_not_called()
+
+    def test_serving_reuses_reviewed_environment_and_checks_model_validation_status(self):
+        from azure.core.exceptions import HttpResponseError, ResourceNotFoundError
+
+        output = Path(__file__).parent / "artifacts" / f"test-{uuid.uuid4().hex}"
+        client = Mock(subscription_id="s", resource_group_name="g", workspace_name="w")
+        environment_id = "azureml:reviewed-env:41"
+        client.environments.get.return_value = SimpleNamespace(id=environment_id, version="41")
+        client.online_endpoints.get.side_effect = [
+            ResourceNotFoundError("new endpoint"),
+            SimpleNamespace(scoring_uri="https://example.invalid/score", auth_mode="aad_token"),
+        ]
+        client.online_deployments.get.return_value = SimpleNamespace(environment=environment_id)
+        invalid = HttpResponseError(message="missing required model column")
+        invalid.status_code = 424
+        invalid.response = SimpleNamespace(headers={"ms-azureml-model-error-statuscode": "400"})
+        client.online_endpoints.invoke.side_effect = ["[0, 1]", invalid]
+        try:
+            self.write_model_metadata(output / "registered-model")
+            (output / "lineage.json").write_text(json.dumps({
+                "scope": ["s", "g", "w"], "run": "mine", "endpoint": "ds19-test",
+                "model_id": "azureml:reviewed-model:1",
+                "training_environment_id": environment_id,
+                "model_artifacts": inspect_model_artifacts(output / "registered-model"),
+            }), encoding="utf-8")
+            (output / "request.json").write_text(json.dumps(make_payload([self.row, self.row])), encoding="utf-8")
+            self.assertEqual(deploy_and_score(client, output, "Standard_DS2_v2", approved=True), [0, 1])
+            deployment = client.online_deployments.begin_create_or_update.call_args.args[0]
+            self.assertEqual(deployment.environment, environment_id)
+            self.assertEqual(deployment.code_configuration.scoring_script, "score.py")
+            self.assertTrue((Path(deployment.code_configuration.code) / "score.py").is_file())
+            receipt = json.loads((output / "lineage.json").read_text(encoding="utf-8"))
+            self.assertEqual((receipt["malformed_input_status"], receipt["malformed_input_model_status"]), (424, "400"))
+        finally:
+            if output.exists():
+                shutil.rmtree(output)
 
     def test_payload_round_trip_and_feature_order(self):
         payload = make_payload([self.row, self.row])
@@ -121,7 +302,13 @@ class OfflineContractTests(unittest.TestCase):
         )
         client.jobs.get.return_value = parent
         client.jobs.list.return_value = [child]
-        client.models.create_or_update.return_value = SimpleNamespace(id="azureml:heart-failure-mine:1", version="1")
+        client.models.create_or_update.return_value = SimpleNamespace(
+            id="azureml:heart-failure-mine:1", name="heart-failure-mine", version="1"
+        )
+        client.environments.get.return_value = SimpleNamespace(
+            id="azureml:reviewed-training-environment:41", version="41"
+        )
+        client.models.download.side_effect = lambda **kwargs: self.write_model_metadata(kwargs["download_path"])
         try:
             output.mkdir(parents=True)
             (output / "lineage.json").write_text(json.dumps({
@@ -140,6 +327,8 @@ class OfflineContractTests(unittest.TestCase):
                 reviewed_environment_id="azureml:reviewed-training-environment:41", approved=True,
             )
             self.assertEqual(receipt["training_environment_id"], "azureml:reviewed-training-environment:41")
+            self.assertIn("model_artifacts", receipt)
+            client.jobs.download.assert_not_called()
             self.assertTrue(all(call.args == ("parent",) for call in client.jobs.get.call_args_list))
             self.assertEqual(client.models.create_or_update.call_args.args[0].path,
                              "azureml://jobs/selected-child/outputs/artifacts/paths/outputs/mlflow-model")
@@ -151,7 +340,10 @@ class OfflineContractTests(unittest.TestCase):
         with patch.object(socket.socket, "connect", side_effect=AssertionError("Network forbidden")):
             compute = build_compute("ds19-offline", "Standard_DS3_v2")
             job = build_training_job("ds19-offline", "azureml:heart-failure-baseline-train:1", "ds19-test")
-            endpoint, deployment = build_endpoint("ds19-offline", "azureml:heart-failure:1", "Standard_DS3_v2")
+            endpoint, deployment = build_endpoint(
+                "ds19-offline", "azureml:heart-failure:1", "Standard_DS3_v2",
+                environment_id="azureml:reviewed-env:41",
+            )
             self.assertEqual((compute.min_instances, compute.max_instances), (0, 1))
             self.assertEqual(job.limits.timeout_minutes, 20)
             self.assertEqual(job.limits.max_concurrent_trials, 1)

@@ -25,13 +25,24 @@ test("both built graphs render, resize and release their simulation on unmount",
     }
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.diagnostic(`Task-owned graph server port: ${server.address().port}`);
   let browser;
   try {
     browser = await chromium.launch({
       headless: true,
+      chromiumSandbox: true,
+      args: ["--enable-automation"],
       ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
         ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}),
     });
+    t.diagnostic(`Browser profile: ${process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? "explicit executable" : "bundled"}; ${browser.version()}`);
+    const protocol = await browser.newBrowserCDPSession();
+    const { arguments: launchArguments } = await protocol.send("Browser.getBrowserCommandLine");
+    assert.ok(!launchArguments.some((argument) => /^--(?:no-sandbox|disable-setuid-sandbox)(?:=|$)/.test(argument)),
+      "Graph browser tests must preserve Chromium sandboxing");
+    const { processInfo } = await protocol.send("SystemInfo.getProcessInfo");
+    t.diagnostic(`Task-owned graph browser PID: ${processInfo.find((process) => process.type === "browser").id}`);
+    await protocol.detach();
     for (const project of ["starter", "solution"]) {
       const page = await browser.newPage({ viewport: { width: 1000, height: 800 } });
       const errors = [];
@@ -88,7 +99,12 @@ test("both built graphs render, resize and release their simulation on unmount",
       await page.close();
     }
   } finally {
-    await browser?.close();
-    await new Promise((resolve) => server.close(resolve));
+    try {
+      await browser?.close();
+    } finally {
+      server.closeAllConnections();
+      await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+    }
+    t.diagnostic("Cleanup complete: task-owned browser and HTTP server closed.");
   }
 });

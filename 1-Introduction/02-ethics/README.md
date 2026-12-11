@@ -38,7 +38,7 @@ widely accepted norms of what is "right vs. wrong". However, ethical considerati
 
 **Data Ethics** is a [new branch of ethics](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1) that "studies and evaluates moral problems related to _data, algorithms and corresponding practices_". Here, **"data"** focuses on actions related to generation, recording, curation, processing, dissemination, sharing, and usage, **"algorithms"** focuses on AI, agents, machine learning, and robots, and **"practices"** focuses on topics like responsible innovation, programming, hacking, and ethics codes.
 
-**Applied Ethics** is the [practical application of moral considerations](https://en.wikipedia.org/wiki/Applied_ethics). It's the process of actively investigating ethical issues in the context of _real-world actions, products and processes_, and taking corrective measures to make that these remain aligned with our defined ethical values.
+**Applied Ethics** is the [practical application of moral considerations](https://en.wikipedia.org/wiki/Applied_ethics). It's the process of investigating ethical issues in _real-world actions, products and processes_, then taking corrective measures to keep them aligned with our ethical values.
 
 **Ethics Culture** is about [_operationalizing_ applied ethics](https://hbr.org/2019/05/how-to-design-an-ethical-organization) to make sure that our ethical principles and practices are adopted in a consistent and scalable manner across the entire organization. Successful ethics cultures define organization-wide ethical principles, provide meaningful incentives for compliance, and reinforce ethics norms by encouraging and amplifying desired behaviors at every level of the organization.
 
@@ -82,6 +82,7 @@ In both cases, ethics challenges highlight areas where our actions may encounter
 Data collection often involves personal data that can identify the data subjects. [Data ownership](https://permission.io/blog/data-ownership) is about _control_ and [_user rights_](https://permission.io/blog/data-ownership) related to the creation, processing ,and dissemination of data. 
 
 The moral questions we need to ask are: 
+
  * Who owns the data? (user or organization)
  * What rights do data subjects have? (ex: access, erasure, portability)
  * What rights do organizations have? (ex: rectify malicious user reviews)
@@ -91,6 +92,7 @@ The moral questions we need to ask are:
 [Informed consent](https://legaldictionary.net/informed-consent/) defines the act of users agreeing to an action (like data collection) with a _full understanding_ of relevant facts including the purpose, potential risks, and alternatives. 
 
 Questions to explore here are:
+
  * Did the user (data subject) give permission for data capture and usage?
  * Did the user understand the purpose for which that data was captured?
  * Did the user understand the potential risks from  their participation?
@@ -100,6 +102,7 @@ Questions to explore here are:
 [Intellectual property](https://en.wikipedia.org/wiki/Intellectual_property) refers to intangible creations resulting from the human initiative, that may _have economic value_ to individuals or businesses. 
 
 Questions to explore here are:
+
  * Did the collected data have economic value to a user or business?
  * Does the **user** have intellectual property here?
  * Does the **organization** have intellectual property here?
@@ -110,10 +113,11 @@ Questions to explore here are:
 [Data privacy](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) or information privacy refers to the preservation of user privacy and protection of user identity with respect to personally identifiable information. 
 
 Questions to explore here are:
+
  * Is users' (personal) data secured against hacks and leaks?
  * Is users' data accessible only to authorized users and contexts?
  * Is users' anonymity preserved when data is shared or disseminated?
- * Can a user be de-identified from anonymized datasets?
+ * Could someone be re-identified by linking this dataset with other information?
 
 
 #### 2.5 Right To Be Forgotten
@@ -121,6 +125,7 @@ Questions to explore here are:
 The [Right To Be Forgotten](https://en.wikipedia.org/wiki/Right_to_be_forgotten) or [Right to Erasure](https://www.gdpreu.org/right-to-be-forgotten/) provides additional personal data protection to users. Specifically, it gives users the right to request deletion or removal of personal data from Internet searches and other locations, _under specific circumstances_ - allowing them a fresh start online without past actions being held against them.
 
 Questions to explore here are:
+
  * Does the system allow data subjects to request erasure?
  * Should the withdrawal of user consent trigger automated erasure?
  * Was data collected without consent or by unlawful means?
@@ -132,6 +137,7 @@ Questions to explore here are:
 Dataset or [Collection Bias](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) is about selecting a _non-representative_ subset of data for algorithm development, creating potential  unfairness in result outcomes for diverse groups. Types of bias include selection or sampling bias, volunteer bias, and instrument bias. 
 
 Questions to explore here are:
+
  * Did we recruit a representative set of data subjects?
  * Did we test our collected or curated dataset for various biases?
  * Can we mitigate or remove any discovered biases?
@@ -141,6 +147,7 @@ Questions to explore here are:
 [Data Quality](https://lakefs.io/data-quality-testing/) looks at the validity of the curated dataset used to develop our algorithms, checking to see if features and records meet requirements for the level of accuracy and consistency needed for our AI purpose.
 
 Questions to explore here are:
+
  * Did we capture valid _features_ for our use case?
  * Was data captured _consistently_ across diverse data sources?
  * Is the dataset _complete_ for diverse conditions or scenarios?
@@ -151,6 +158,7 @@ Questions to explore here are:
 [Algorithm Fairness](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) checks to see if the algorithm design systematically discriminates against specific subgroups of data subjects leading to [potential harms](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) in _allocation_ (where resources are denied or withheld from that group) and _quality of service_ (where AI is not as accurate for some subgroups as it is for others). 
 
 Questions to explore here are:
+
  * Did we evaluate model accuracy for diverse subgroups and conditions?
  * Did we scrutinize the system for potential harms (e.g., stereotyping)?
  * Can we revise data or retrain models to mitigate identified harms?
@@ -162,15 +170,18 @@ Explore resources like [AI Fairness checklists](https://query.prod.cms.rt.micros
 [Data Misrepresentation](https://www.sciencedirect.com/topics/computer-science/misrepresentation) is about asking whether we are communicating insights from honestly reported data in a deceptive manner to support a desired narrative. 
 
 Questions to explore here are:
+
  * Are we reporting incomplete or inaccurate data?
  * Are we visualizing data in a manner that drives misleading conclusions?
  * Are we using selective statistical techniques to manipulate outcomes?
  * Are there alternative explanations that may offer a different conclusion?
 
 #### 2.10 Free Choice
+
 The [Illusion of Free Choice](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) occurs when system "choice architectures" use decision-making algorithms to nudge people towards taking a preferred outcome while seeming to give them options and control. These [dark patterns](https://www.darkpatterns.org/) can cause social and economic harm to users. Because user decisions impact behavior profiles, these actions potentially drive future choices that can amplify or extend the impact of these harms.
 
 Questions to explore here are:
+
  * Did the user understand the implications of making that choice?
  * Was the user aware of (alternative) choices and the pros & cons of each?
  * Can the user reverse an automated or influenced choice later?
@@ -192,6 +203,7 @@ Here are a few examples:
 | **Data Privacy & User Rights** | 2021 - Reporting on [Facebook data exposed for over 530M users](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) raised questions about notification and transparency. This was not the cause of the separate [2019 $5B FTC privacy settlement](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook). Distinguish documented events, legal findings, and your ethical assessment. |
 
 Want to explore more case studies? Check out these resources:
+
 * [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - ethics dilemmas across diverse industries. 
 * [Data Science Ethics course](https://www.coursera.org/learn/data-science-ethics#syllabus) - landmark case studies explored.
 * [Where things have gone wrong](https://deon.drivendata.org/examples/) - deon checklist with examples
@@ -221,6 +233,7 @@ While professional codes define required _ethical behavior_ from practitioners, 
 Checklists convert questions into "yes/no" tasks that can be operationalized, allowing them to be tracked as part of standard product release workflows. 
 
 Examples include:
+
  * [Deon](https://deon.drivendata.org/) - a general-purpose data ethics checklist created from [industry recommendations](https://deon.drivendata.org/#checklist-citations) with a command-line tool for easy integration.
  * [Privacy Audit Checklist](https://cyber.harvard.edu/ecommerce/privacyaudit.html) - provides general guidance for information handling practices from legal and social exposure perspectives.
  * [AI Fairness Checklist](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) - created by AI practitioners to support the adoption and integration of fairness checks into AI development cycles.
@@ -251,7 +264,9 @@ Note that there remains an intangible gap between _compliance_ (doing enough to 
 The latter requires [collaborative approaches to defining ethics cultures](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f) that build emotional connections and consistent shared values _across organizations_ in the industry. This calls for more [formalized data ethics cultures](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) in organizations - allowing _anyone_ to [pull the Andon cord](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (to raise ethics concerns early in the process) and making _ethical assessments_ (e.g., in hiring) a core criteria team formation in AI projects.
 
 ---
+
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
+
 ## Review & Self Study 
 
 Courses and books help with understanding core ethics concepts and challenges, while case studies and tools help with applied ethics practices in real-world contexts. Here are a few resources to start with.
@@ -262,6 +277,6 @@ Courses and books help with understanding core ethics concepts and challenges, w
 * [Data Science Ethics](https://www.coursera.org/learn/data-science-ethics#syllabus) - online course from the University of Michigan.
 * [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - case studies from the University of Texas.
 
-# Assignment 
+## Assignment
 
 [Write A Data Ethics Case Study](assignment.md)

@@ -9,9 +9,10 @@ decide whether the data, target and evaluation are appropriate.
 
 The local preparation can be completed without an Azure account. Training and
 optional deployment use paid resources and require explicit authorization.
-This walkthrough is documentation-reviewed, **not a completed live Studio
-test**. UI labels may vary; use the linked official guides and record differences
-rather than guessing through a paid operation.
+The workspace home, AutoML entry point and new-job wizard have been checked
+live; this is **not a completed UI-only training and deployment test**. UI labels
+may vary; use the linked official guides and record differences rather than
+guessing through a paid operation.
 
 [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/34)
 
@@ -71,9 +72,10 @@ training and inference.
 | `time` | Follow-up period in days; exclude from baseline predictors |
 | `DEATH_EVENT` | Death during follow-up, 0/1; target, never an input feature |
 
-Use the [Kaggle source credited by this course](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
-or the [UCI dataset](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+Use the [UCI dataset](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
 ([download ZIP](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+The [Kaggle mirror](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+is an alternative source only if the CSV matches the checksum below.
 Preserve the [CC BY 4.0 attribution](https://creativecommons.org/licenses/by/4.0/)
 and cite the source: Chicco and Jurman (2020), *Machine learning can predict
 survival of patients with heart failure from serum creatinine and ejection
@@ -114,13 +116,16 @@ serving; **do not use those settings here**. Our optional deployment follows the
 current managed MLflow endpoint guide instead.
 
 1. Select the approved workspace. Go to **Authoring → Automated ML → New
-   Automated ML job**, then **Train automatically → Start configuring job**.
-2. Name an experiment such as `heart-failure-education` and give the job a unique
-   name that you record.
+   Automated ML job**. The checked wizard groups its settings under **Training
+   method**, **Basic settings**, **Task type & data**, **Task settings**,
+   **Compute** and **Review**. Choose automated training if prompted for a method.
+2. In **Basic settings**, name an experiment such as `heart-failure-education`
+   and give the job a unique name that you record.
 3. Under **Task type & data**, choose **Classification** and **Create** a data
-   asset from local files. The no-code wizard's type may be labeled **Tabular**.
-   The SDK v2 lesson explicitly uses **MLTable**; do not assume the Studio asset
-   type is interchangeable with that SDK asset.
+   asset from local files. Studio's **Data assets** list displays the SDK-created
+   MLTable as **Table**; creation-screen labels may vary. Record the actual asset
+   type and inspect its contents rather than inferring compatibility from a
+   display label alone.
 4. Upload **only the prepared training CSV** to the approved datastore.
    Use a comma delimiter, UTF-8 encoding, first-row headers and no skipped data
    rows. Preview all 239 rows and 12 columns. Confirm `time` is absent, values
@@ -180,9 +185,13 @@ authentication. Verify the signed-in identity has scoring permission. If the
 wizard does not expose the required authentication/settings, use lesson 19's
 explicit endpoint configuration; do not disable authentication.
 
-For MLflow no-code deployment, the service builds the scoring environment from
-the model. Record the resolved serving environment and check the model signature
-against the 11-feature request. In **Test**, paste the prepared `request.json`:
+MLflow no-code deployment can generate a scoring environment from the model.
+Review its dependencies and your organization's approved package sources before
+allowing a build. Lesson 19 instead supplies a resolved Microsoft-curated
+environment with an explicit scoring adapter and verifies the downloaded model
+artifacts. Record the actual
+serving environment and check the model signature against the 11-feature request.
+In **Test**, paste the prepared `request.json`:
 
 ```json
 {
@@ -223,9 +232,18 @@ Studio and SDK v2 express the same ML decisions, even when their data-asset
 wizards differ. Keep the original data hash, prepared split manifest, exact
 asset IDs/versions, job/environment/model IDs, evaluation and cleanup together.
 
-Current evidence is local/source/schema review only. Actual Studio navigation,
-training completion, artifact/environment compatibility, inference, quota,
-permissions, cost and Azure cleanup are **unvalidated live gates**.
+The live navigation check confirmed the classic workspace home, **Authoring →
+Automated ML**, the new-job wizard and a completed SDK-created training job.
+It also checked the versioned training asset under **Data assets**, the curated
+and custom **Environments** views, and the experiment under **Jobs**.
+The empty wizard was inspected without submitting a second job. A header may
+include both “Microsoft Foundry” and “Azure Machine Learning”; these steps still
+use the classic Azure Machine Learning workspace and AutoML service.
+
+The navigation check does not validate every wizard setting or an entirely
+UI-created run. See lesson 19 for the separate SDK validation scope. Your own
+quota, permissions, environment compatibility, deployment, cost and cleanup
+still need to be verified; do not treat an earlier check as a guarantee.
 
 ## Practice Time
 

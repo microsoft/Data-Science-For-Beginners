@@ -4,7 +4,7 @@
 |:---:|
 |Defining Data - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
-Data is facts, information, observations and measurements that are used to make discoveries and to support informed decisions. A data point is a single unit of data with in a dataset, which is collection of data points. Datasets may come in different formats and structures, and will usually be based on its source, or where the data came from. For example, a company's monthly earnings might be in a spreadsheet but hourly heart rate data from a smartwatch may be in [JSON](https://stackoverflow.com/a/383699) format. It's common for data scientists to work with different types of data within a dataset. 
+Data consists of facts, observations and measurements used to explore questions and support informed decisions. A **data point** is a single observation or value within a **dataset**, a collection of related data. Datasets have different formats and structures depending on their source and purpose. For example, monthly earnings might be in a spreadsheet, while a smartwatch might record heart-rate measurements in JavaScript Object Notation (**JSON**), a text format for named values and nested objects. One dataset can contain several types of data.
 
 This lesson focuses on identifying and classifying data by its characteristics and its sources.
 
@@ -13,18 +13,23 @@ This lesson focuses on identifying and classifying data by its characteristics a
 After the introductory lessons, you will classify representations, distinguish quantities from category codes, and explain primary versus secondary data from an investigator's perspective. No programming is required. Practice justifying a classification rather than memorizing extensions.
 
 ## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/4)
+
 ## How Data is Described
 
 ### Raw Data
-Raw data is data that has come from its source in its initial state and has not been analyzed or organized. In order to make sense of what is happening with a dataset, it needs to be organized into a format that can be understood by humans as well as the technology they may use to analyze it further. The structure of a dataset describes how it's organized and can be classified at structured, unstructured and semi-structured. These types of structure will vary, depending on the source but will ultimately fit in these three categories. 
+
+Raw data is data retained in the form in which it was collected, before the transformations used for an analysis. It can already have a structure: a sensor's original CSV export is still raw data. Inspect the source format, units and missing values before changing it, and preserve an original copy. Structured, semi-structured and unstructured describe organization, not whether data has been analyzed.
 
 ### Quantitative Data
+
 Quantitative data is numerical observations within a dataset and can typically be analyzed, measured and used mathematically. Some examples of quantitative data are: a country's population, a person's height or a company's quarterly earnings. With some additional analysis, quantitative data could be used to discover seasonal trends of the Air Quality Index (AQI) or estimate the probability of rush hour traffic on a typical work day.
 
 ### Qualitative Data
+
 Qualitative data describes categories or qualities, rather than amounts. Categories can be objectively recorded (a car's model) or subjective (a person's opinion). A phone number is an identifier, not a quantity: averaging phone numbers has no useful meaning. Store identifiers as strings to preserve leading zeroes and international prefixes. Timestamps are temporal data: differences between timestamps can measure durations. Free-text comments are qualitative content, but not necessarily a fixed set of categories.
 
 ### Structured Data
+
 Structured data follows a defined schema, commonly rows and columns. Each column has a named meaning and expected type. Validation rules help ensure useful values: a phone-number field might require an international prefix and appropriate digit count, while storing the value as text to preserve `+` and leading zeroes. A rule should fit the purpose and the people represented, rather than assuming every country's format is the same.
 
 A benefit of structured data is that it can be organized in such a way that it can be related to other structured data. However, because the data is designed to be organized in a specific way, making changes to its overall structure can take a lot of effort to do. For example, adding an email column to the customer spreadsheet that cannot be empty means you'll need figure out how you'll add these values to the existing rows of customers in the dataset. 
@@ -32,11 +37,15 @@ A benefit of structured data is that it can be organized in such a way that it c
 Examples of structured data: a consistently tabular spreadsheet, a relational table, or exported bank transactions with a fixed schema. A phone number is a field value, not a dataset structure; a scanned bank statement is an image rather than a table until its content is extracted.
 
 ### Unstructured Data
-Unstructured data typically cannot be categorized into rows or columns and doesn't contain a format or set of rules to follow. Because unstructured data has less restrictions on its structure it's easier to add new information in comparison to a structured dataset. If a sensor capturing data on barometric pressure every 2 minutes has received an update that now allows it to measure and record temperature, it doesn't require altering the existing data if it's unstructured. However, this may make analyzing or investigating this type of data take longer. For example, a scientist who wants to find the average temperature of the previous month from the sensors data, but discovers that the sensor recorded an "e" in some of its recorded data to note that it was broken instead of a typical number, which means the data is incomplete.
+
+Unstructured content does not directly fit a fixed table of fields. Examples include the prose in a customer comment, an audio recording or a photograph. These files still have technical formats and encoding rules; "unstructured" does not mean "without any structure."
+
+To analyze this content as a table, you may first extract features such as word counts or image dimensions. Keep the original content and document how those features were derived. A sensor record with named temperature and pressure fields is usually structured or semi-structured, even if some values are missing or invalid.
 
 Examples of unstructured data: text files, text messages, video files
 
 ### Semi-structured
+
 Semi-structured data has features that make it a combination of structured and unstructured data. It doesn't typically conform to a format of rows and columns but is organized in a way that is considered structured and may follow a fixed format or set of rules. The structure will vary between sources, such as a well defined hierarchy to something more flexible that allows for easy integration of new information. Metadata are indicators that help decide how the data is organized and stored and will have various names, based on the type of data. Some common names for metadata are tags, elements, entities and attributes. For example, a typical email message will have a subject, body and a set of recipients and can be organized by whom or when it was sent. 
 
 Examples of semi-structured data: HTML and nested JavaScript Object Notation (JSON). A CSV with consistent columns is normally structured tabular data; a JSON document may also conform to a strict schema. Classify the actual representation and fields, not just the filename extension. One dataset can contain quantitative amounts, categorical identifiers, and unstructured comments together.
@@ -58,9 +67,9 @@ In this lesson we have learned:
 
 ## 🚀 Challenge
 
-Kaggle is an excellent source of open datasets. Use the [dataset search tool](https://www.kaggle.com/datasets) to find some interesting datasets and classify 3-5 datasets with this criteria:
+Use Kaggle's [dataset search tool](https://www.kaggle.com/datasets) to find 3–5 datasets. Check each dataset's license and access requirements, then classify its actual contents:
 
-- Is the data quantitative or qualitative?
+- Which fields are quantitative, qualitative or temporal? A dataset can include all three.
 - Is the data structured, unstructured, or semi-structured?
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/5)

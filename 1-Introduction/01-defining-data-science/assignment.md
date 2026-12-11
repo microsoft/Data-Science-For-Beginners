@@ -15,6 +15,7 @@ Here are some of the problem domains and problems that can get you started think
 1. How can you use data to improve education process for children in schools?
 1. How can you use data to control vaccination during the pandemic?
 1. How can you use data to make sure you are being productive at work?
+
 ## Instructions
 
 Fill in the following table (substitute suggested problem domains for your own ones if needed):

@@ -1,12 +1,13 @@
 # Visualizing Distributions
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/10-Visualizing-Distributions.png)|
+|![Sketchnote summarizing distributions and histograms](../../../sketchnotes/10-Visualizing-Distributions.png)|
 |:---:|
 | Visualizing Distributions - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
-In the previous lesson, you learned some interesting facts about a dataset about the birds of Minnesota. You found some erroneous data by visualizing outliers and looked at the differences between bird categories by their maximum length.
+In the previous lesson, you investigated suspicious wingspan values and compared bird categories by length. Here you will explore how measurements are distributed across the listed species. A suspicious value deserves investigation; an outlier is not automatically an error.
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/18)
+
 ## Explore the birds dataset
 
 Another way to dig into data is by looking at its distribution, or how the data is organized along an axis. Perhaps, for example, you'd like to learn about the general distribution, for this dataset, of the maximum wingspan or maximum body mass for the birds of Minnesota. 
@@ -21,6 +22,7 @@ birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 birds_filtered <- birds
 head(birds_filtered)
 ```
+
 |      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
 |    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
@@ -36,20 +38,23 @@ ggplot(data=birds_filtered, aes(x=Order, y=MaxLength,group=1)) +
   geom_point() +
   ggtitle("Max Length per order") + coord_flip()
 ```
+
 ![max length per order](images/max-length-per-order.png)
 
-This gives an overview of the general distribution of body length per bird Order, but it is not the optimal way to display true distributions. That task is usually handled by creating a Histogram.
+Each point represents one species' maximum length in centimeters, grouped by biological order. To see how many species fall into each range of a measurement, use a histogram.
+
 ## Working with histograms
 
-`ggplot2` offers very good ways to visualize data distribution using Histograms. This type of chart is like a bar chart where the distribution can be seen via a rise and fall of the bars. To build a histogram, you need numeric data. To build a Histogram, you can plot a chart defining the kind as 'hist' for Histogram. This chart shows the distribution of MaxBodyMass for the entire dataset's range of numeric data. By dividing the array of data it is given into smaller bins, it can display the distribution of the data's values:
+A **histogram** divides numeric values into intervals called **bins**, then counts observations in each interval. Unlike a bar chart of named categories, its horizontal axis follows a numeric scale. In ggplot2, `geom_histogram()` draws these bars. Here, each row counts one species, not one individual bird.
 
 ```r
 ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + 
   geom_histogram(bins=10)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
+
 ![distribution over entire dataset](images/distribution-over-the-entire-dataset.png)
 
-As you can see, most of the 400+ birds in this dataset fall in the range of under 2000 for their Max Body Mass. Gain more insight into the data by changing  the `bins` parameter to a higher number, something like 30:
+Most listed species have a maximum body mass below 2,000 g. Try 30 bins instead of 10 to see finer detail. Bin choices change the display, not the underlying observations:
 
 ```r
 ggplot(data = birds_filtered, aes(x = MaxBodyMass)) +
@@ -58,7 +63,7 @@ ggplot(data = birds_filtered, aes(x = MaxBodyMass)) +
 
 ![distribution-30bins](images/distribution-30bins.png)
 
-This chart shows the distribution in a bit more granular fashion. A chart less skewed to the left could be created by ensuring that you only select data within a given range:
+The full distribution is **right-skewed**: most observations are near the low end, with a long tail toward larger masses. To study smaller species, select a subset—but describe the filter clearly, because the new chart no longer represents all species.
 
 Filter your data to get only those birds whose maximum body mass is greater than 1 and less than 60 grams, and show 40 `bins`:
 
@@ -70,21 +75,23 @@ ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) +
 
 ![filtered histogram](images/filtered-histogram.png)
 
-✅ Try some other filters and data points. To see the full distribution of the data, remove the `['MaxBodyMass']` filter to show labeled distributions.
+✅ To return to all 443 species, use `data=birds` instead of `data=birds_filtered_1`. Keep `aes(x=MaxBodyMass)` to select the same measurement.
 
 The histogram offers some nice color and labeling enhancements to try as well:
 
-Create a 2D histogram to compare the relationship between two distributions. Let's compare `MaxBodyMass` vs. `MaxLength`. `ggplot2` offers a built-in way to show convergence using brighter colors:
+A **2D histogram** divides two numeric axes into rectangular bins. Each rectangle's color shows how many observations fall into that pair of ranges. Compare maximum body mass in grams with maximum length in centimeters:
 
 ```r
 ggplot(data=birds_filtered_1, aes(x=MaxBodyMass, y=MaxLength) ) +
   geom_bin2d() +scale_fill_continuous(type = "viridis")
 ```
-There appears to be an expected correlation between these two elements along an expected axis, with one particularly strong point of convergence:
+
+The color scale reports species counts, not the strength of a correlation. Inspect where observations cluster, then check whether an apparent relationship persists under different bin choices.
 
 ![2d plot](images/2d-plot.png)
 
 Histograms work well by default for numeric data. What if you need to see distributions according to text data? 
+
 ## Explore the dataset for distributions using text data 
 
 This dataset also includes good information about the bird category and its genus, species, and family as well as its conservation status. Let's dig into this conservation information. What is the distribution of the birds according to their conservation status?
@@ -117,35 +124,38 @@ The 193-species subset contains LC=179, NT=10, VU=3 and EN=1. The raw counts mos
 
 ## Density plots
 
-You may have noticed that the histograms we have looked at so far are 'stepped' and do not flow smoothly in an arc. To show a smoother density chart, you can try a density plot.
+A **kernel density estimate (KDE)** draws a smooth estimate of a numeric distribution. Its vertical axis is probability density, not a count: the area under a normalized curve is 1. This is unrelated to bird population density, which would require counts of individual birds per unit area.
 
-Let's work with density plot's now!
+Use `geom_density()` to estimate the distribution of minimum wingspan:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MinWingspan)) + 
   geom_density()
 ```
+
 ![density plot](images/density-plot.png)
 
-You can see how the plot echoes the previous one for Minimum Wingspan data; it's just a bit smoother. If you wanted to revisit that jagged MaxBodyMass line in the second chart you built, you could smooth it out very well by recreating it using this method:
+The curve summarizes the same minimum-wingspan observations as the histogram, but its height is not directly comparable to a count bar. Smoothing can hide structure or extend beyond valid measurement bounds. Now estimate the distribution of maximum body mass from its observations:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density()
 ```
+
 ![bodymass density](images/bodymass-smooth.png)
 
-If you wanted a smooth, but not too smooth line, edit the `adjust` parameter: 
+The **bandwidth** controls smoothing. A smaller `adjust` reveals more local variation; a larger value smooths more. Neither setting is automatically more accurate:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density(adjust = 1/5)
 ```
+
 ![less smooth bodymass](images/less-smooth-bodymass.png)
 
 ✅ Read about the parameters available for this type of plot and experiment!
 
-This type of chart offers beautifully explanatory visualizations. With a few lines of code, for example, you can show the max body mass density per bird Order:
+Compare body-mass distributions by biological order. Each group's curve has area 1, so you compare shapes rather than group sizes. Keep a count table beside the plot to show how much data supports each curve:
 
 ```r
 density_groups <- split(birds_filtered_1, birds_filtered_1$Order)
@@ -155,18 +165,19 @@ density_birds <- do.call(rbind, density_groups)
 ggplot(data=density_birds,aes(x = MaxBodyMass, fill = Order)) +
   geom_density(alpha=0.5)
 ```
+
 Only groups with at least five varying observations receive a density curve. This teaching guard avoids fitting a smooth curve to a single observation; it is not a statistical guarantee. Inspect small groups with points instead.
 ![bodymass per order](images/bodymass-per-order.png)
 
 ## 🚀 Challenge
 
-Histograms are a more sophisticated type of chart than basic scatterplots, bar charts, or line charts. Go on a search on the internet to find good examples of the use of histograms. How are they used, what do they demonstrate, and in what fields or areas of inquiry do they tend to be used?
+Find examples of histograms used in another field. What measurement is plotted, what does each bin count, and how does the bin width affect the story? A more complex chart is not automatically more useful.
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
 ## Review & Self Study
 
-In this lesson, you used `ggplot2` and started working to show more sophisticated charts. Do some research on `geom_density_2d()` a "continuous probability density curve in one or more dimensions". Read through [the documentation](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) to understand how it works.
+You used `ggplot2` to compare numeric distributions. For further practice, explore `geom_density_2d()`, which draws contour lines of estimated density for two numeric variables. Read [the documentation](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) and compare the contours with a scatterplot of the same observations.
 
 ## Assignment
 

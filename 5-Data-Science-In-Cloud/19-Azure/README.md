@@ -73,7 +73,7 @@ jobs or validate service permissions.
 
 Download the [UCI Heart Failure Clinical Records ZIP](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)
 and extract `heart_failure_clinical_records_dataset.csv` into `artifacts/source`.
-Alternatively, obtain the same file from the [original Kaggle source](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
+Alternatively, obtain the same bytes from the [course's Kaggle mirror](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
 Do not upload personal patient data. Source bytes were checked against this SHA-256:
 
 ```text
@@ -164,6 +164,10 @@ second local AutoML/MLflow runtime.
 In **Outputs + logs**, verify the `outputs/mlflow-model` folder contains
 `MLmodel`, the model signature and its `conda.yaml`. The notebook registers
 that folder, not a guessed pickle, using an explicit model name and version.
+It then downloads the registered model through the model asset API and checks
+the feature signature, dependency-file location and file hashes without
+unpickling the model. This also avoids `jobs.download()`, which internally calls
+the unsupported child-job retrieval for some AutoML runs.
 It checks the selected job is a completed child listed under this parent.
 Some AutoML children can be listed through the SDK but cannot be retrieved with
 `jobs.get(child_name)`. The reference uses the listing, not that unsupported
@@ -171,7 +175,9 @@ retrieval. If the listing omits the environment, copy the selected job's resolve
 versioned **Environment** reference from Studio into `REVIEWED_ENVIRONMENT_ID`.
 Do not substitute a guessed version or a `latest` label.
 
-The reference records that environment ID and its provenance alongside data,
+The reference looks up that exact environment version in its registry or the
+current workspace; a well-formed but nonexistent ID is not sufficient.
+It records the resolved environment ID and its provenance alongside data,
 parent job, child job and model IDs in `lineage.json`. Preserve the environment
 definition, generated training code and model dependency files with your run
 evidence. The manually reviewed environment reference is not claimed to have
@@ -189,10 +195,29 @@ resolved environment before building a separate command job.
 
 ## 4. Optional managed HTTPS inference and cleanup
 
-The reference uses a registered MLflow `python_function` model for no-code
-deployment. Azure ML derives serving dependencies from the model; check its
-signature before sending the prepared `input_data` JSON. A generated scoring
-script's `Inputs` envelope is a **different** contract.
+The reference pairs a registered MLflow `python_function` model with an
+[explicit scoring adapter](scoring/score.py) and the resolved training
+environment. For this AutoML example, use the matching Microsoft-curated
+environment and verify that it supports the exported model and inference
+server. Do not invent an image tag or install packages into an unreviewed
+container build.
+
+This is the documented custom-scoring route, not automatic no-code environment
+generation. The adapter loads the verified model once, reads its feature names
+from the model signature, validates requests and returns numeric class labels.
+It does not install packages. Supplying a training environment alone does not
+prove that an automatically generated inference container will start.
+
+Check the [managed-endpoint quota reservation](https://learn.microsoft.com/azure/machine-learning/reference-managed-online-endpoints-vm-sku-list?view=azureml-api-2),
+not just the core count of one VM. For SKUs subject to the 20% instance reserve,
+one instance requires quota for two after rounding up. A four-core DS3_v2
+therefore needed eight available family cores in validation, not six. Choose
+an approved SKU that meets both runtime memory needs and the actual quota;
+do not bypass this check or assume a smaller instance will always work.
+
+The helper rechecks downloaded artifact hashes before deployment. Check the
+model signature before sending the prepared `input_data` JSON. A generated
+scoring script's `Inputs` envelope is a **different** contract.
 
 With separately approved serving quota/budget, set `AZUREML_SERVING_SKU` and
 enable deployment. The managed endpoint uses Microsoft Entra authentication
@@ -200,7 +225,12 @@ enable deployment. The managed endpoint uses Microsoft Entra authentication
 appropriate endpoint scoring permission. Do not disable TLS verification or
 print bearer tokens. The notebook verifies an HTTPS scoring URI, invokes the
 specific deployment and checks one 0/1 result per input. It never promises
-particular labels.
+particular labels. Missing-column requests must fail validation; Azure may
+return HTTP 400/422 directly, or HTTP 424 with a model-error header identifying
+400/422. Authentication failures are not successful malformed-input tests.
+When deployment fails, the helper attempts to save diagnostic logs locally
+before cleanup. Keep these private. A container-startup failure needs runtime
+diagnosis, not weaker authentication or an assumption that quota is the cause.
 
 Use the held-out labels once to report accuracy and class-specific recall,
 including the majority-class baseline and the small test size. Repeatedly
@@ -230,13 +260,29 @@ only after authorized execution, live service results. Record them separately.
 Keep the source hash, derived split hashes, exact asset/environment/job IDs,
 metric, model signature, response shape and cleanup receipt together.
 
-On 11 December 2026, an isolated classic Azure ML validation run completed data
-registration, all three bounded AutoML trials and scoped compute deletion.
-The test resource group was subsequently deleted and its absence verified.
-Model registration, managed serving and Studio UI acceptance were **not**
-validated live. These remain acceptance gates, not passed tests. The
-AutoML-child listing fix has offline regression coverage; it is not an
-end-to-end deployment pass.
+On 11 December 2026, isolated classic Azure ML checks completed data registration,
+all three bounded AutoML trials, model registration and verification of five
+downloaded model files. The explicit scoring adapter deployed on a DS2_v2
+instance with the resolved Microsoft-curated environment and returned 60
+numeric predictions through an authenticated HTTPS endpoint.
+
+The held-out accuracy was **70%**, compared with a **68.3%** majority-class
+baseline. Death-class recall was only **36.8%**; non-death-class recall was
+**85.4%**. The training cross-validation AUC of **0.7738** is a different metric
+on different rows. These small-cohort results are not clinical validation.
+
+The malformed-request check exposed an SDK error-parsing failure because the
+adapter returned an error string instead of an Azure-shaped error object.
+The corrected response has an offline regression through the actual SDK's
+`invoke` method, but live malformed-request acceptance is still pending.
+This is **not a complete end-to-end pass**. Earlier container-startup and
+serving-quota failures were genuine failures, not expected negative tests.
+
+Studio checks verified the required profile, completed-job listing, wizard
+labels and Data/Jobs/Environments listings. They did not inspect job metrics,
+model/environment details or UI deployment/inference, and no UI training job
+was submitted. Keep this partial UI scope separate from SDK evidence. Preserve
+scoped cleanup receipts for every run; final cloud billing is not yet verified.
 
 ## Practice Time
 
@@ -281,9 +327,10 @@ in real-world applications.
 
 Reviewed 11 December 2026:
 
-- [Azure ML package release metadata](https://pypi.org/pypi/azure-ai-ml/json) and [Azure Identity metadata](https://pypi.org/pypi/azure-identity/json): current stable client pins above; not a claim that all transitive packages are locked.
+- [Azure ML release history](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ml/azure-ai-ml/CHANGELOG.md) and [Azure Identity release history](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md): current stable client pins above; unreleased entries are not install targets.
+- [PyYAML releases](https://github.com/yaml/pyyaml/releases): the pinned parser reads exported model metadata with `safe_load`; the profile is not a full transitive lockfile.
 - [Configure AutoML with SDK v2](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2): MLTable, classification and limits.
 - [Official tabular AutoML example](https://github.com/Azure/azureml-examples/tree/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing): child jobs and generated artifacts; its dataset differs from ours.
-- [MLflow managed endpoint guide](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2): registered models, no-code serving and `input_data`.
+- [MLflow managed endpoint guide](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2): registered models, no-code and explicit custom scoring, and `input_data`.
 - [Endpoint authentication](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) and [workspace permissions](https://learn.microsoft.com/azure/machine-learning/how-to-assign-roles?view=azureml-api-2).
 - [SDK v1 support notice](https://learn.microsoft.com/previous-versions/azure/machine-learning/how-to-deploy-azure-container-instance?view=azureml-api-1): support ended 30 June 2026; this does not assert that every existing v1 job stopped running.

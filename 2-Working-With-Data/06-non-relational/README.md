@@ -14,15 +14,15 @@ Build on lesson 05 to compare tabular workbooks with JSON documents, calculate p
 
 ## Spreadsheets
 
-Spreadsheets are a popular way to store and explore data because it requires less work to setup and get started. In this lesson you'll learn the basic components of a spreadsheet, as well as formulas and functions. The examples will be illustrated with Microsoft Excel, but most of the parts and topics will have similar names and steps in comparison to other spreadsheet software. 
+Spreadsheets are a familiar way to store and explore data without first setting up a database. In this lesson you'll learn their basic components, formulas and functions. The examples use Microsoft Excel; other spreadsheet applications often offer similar features under different names.
 
 ![An empty Microsoft Excel workbook with two worksheets](images/parts-of-spreadsheet.png)
 
 A spreadsheet is a file and will be accessible in the file system of a computer, device, or cloud based file system. The software itself may be browser based or an application that must be installed on a computer or downloaded as an app. In Excel these files are also defined as **workbooks** and this terminology will be used the remainder of this lesson.
 
-A workbook contains one or more **worksheets**, where each worksheet are labeled by tabs. Within a worksheet are rectangles called **cells**, which will contain the actual data. A cell is the intersection of a row and column, where the columns are labeled with alphabetical characters and rows labeled numerically. Some spreadsheets will contain headers in the first few rows to describe the data in a cell.
+A workbook contains one or more **worksheets**, each identified by a tab. A worksheet contains **cells**, which hold values or formulas. A cell is the intersection of a row and a column: columns have letter labels and rows have number labels. For example, `B3` is the cell in column B, row 3. Header cells describe what the values in a row or column mean.
 
-With these basic elements of an Excel workbook, we'll use and an example from [Microsoft Templates](https://templates.office.com/) focused on an inventory to walk through some additional parts of a spreadsheet. 
+To practice these concepts, we'll use the bundled inventory example, originally distributed through [Microsoft Templates](https://templates.office.com/).
 
 ### Managing an Inventory 
 
@@ -36,7 +36,7 @@ There are instances where a cell is dependent on the values of other cells to ge
 
 ![A highlighted function from an example inventory list in Microsoft Excel](images/function-excel.png)
 
-We can use another formula to add all the values of Inventory Value together to get its total value. This could be calculated by adding each cell to generate the sum, but that can be a tedious task. Excel has [**functions**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89), or predefined formulas to perform calculations on cell values. Functions require arguments, which are the required values used to perform these calculations. When functions require more than one argument, they will need to be listed in a particular order or the function may not calculate the correct value. This example uses the SUM function, and uses the values of on Inventory Value as the argument to add generate the total listed under row 3, column B (also referred to as B3).
+To total the Inventory Value column, use Excel's [**SUM function**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89). A function is a named calculation; its **arguments** are the values or cell ranges it uses. For example, `=SUM(D5:D10)` adds the values in cells D5 through D10. In the inventory example, inspect the formula in `B3` to see which inventory-value cells contribute to its total.
 
 ## NoSQL
 
@@ -62,7 +62,7 @@ NoSQL is an umbrella term for the different ways to store non-relational data an
 
 [Document](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) data stores build on the concept of a key-value data store and is made up of a series of fields and objects. This section will explore document databases with the Cosmos DB emulator. 
 
-A Cosmos DB database fits the definition of "Not Only SQL", where Cosmos DB's document database relies on SQL to query the data. The [previous lesson](../05-relational-databases/README.md) on SQL covers the basics of the language, and we'll be able to apply some of the same queries to a document database here. We'll be using the Cosmos DB Emulator, which allows us to create and explore a document database locally on a computer. Read more about the Emulator [here](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21).
+Azure Cosmos DB for NoSQL stores JSON documents and supports a SQL-like query language. `SELECT` and `WHERE` will look familiar from the [previous lesson](../05-relational-databases/README.md), but this is not the same SQL dialect or relational model. For example, Cosmos DB joins operate within an item, not between containers as relational joins do between tables. We'll use the local Cosmos DB Emulator to practice document imports and queries.
 
 A document is a collection of fields and object values, where the fields describe what the object value represents. Below is an example of a document.
 
@@ -111,7 +111,7 @@ With the six bundled people, the query returns **four** documents: Christophe, P
 
 JSON represents objects, arrays and primitive values. The `PersonsData.json` file contains the six objects used above. Confirm unique string IDs and the partition key before importing; a JSON response is not automatically a valid database item.
 
-In most instances, APIs that return JSON data can be directly transferred and stored in document databases. Below is another document, it represents tweets from the Microsoft Twitter account that was retrieved using the Twitter API, then inserted into Cosmos DB.
+An API's JSON response may need preparation before it becomes a database item: check its shape, identifier, partition key and reserved fields. The historical example below represents one tweet retrieved from the Microsoft Twitter account and stored as a document.
 
 ```json
 {
@@ -133,17 +133,42 @@ This is a **historical 2021 Twitter snapshot**, not an instruction to call today
 ## 🚀 Challenge
 
 
-There is a `TwitterData.json` file that you can upload to the SampleDB database. It's recommended that you add it to a separate container. This can be done by:
+Use the ten historical records in `TwitterData.json` in a separate container:
 
-1. Clicking the new container button in the top right
-1. Selecting the existing database (SampleDB) creating a container id for the container
-1. Setting the partition key to `/id`
-1. Clicking OK (you can ignore rest of the information in this view as this is a small dataset running locally on your machine)
-1. Open your new container and upload the Twitter Data file with `Upload Item` button
+1. Make a separate working copy of the JSON file. For each object, keep `id`, `text` and `created_at`; remove the Cosmos-generated fields listed above.
+1. Select **New Container**, choose the existing `SampleDB` database, and name the container `Tweets`.
+1. Set the partition key to `/id`. Confirm that you are using the **local emulator**, not a billable Azure account.
+1. Open `Tweets` and use **Upload Item** to import your cleaned copy. If your emulator variant lacks bulk upload, use **New Item** for each object.
+1. Run `SELECT * FROM c` and verify **ten separate items**, each with its original unique string `id`. Do not save the outer array as one item.
 
 Try to run a few select queries to find the documents that have Microsoft in the text field. Hint: try to use the [LIKE keyword](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)
 
 Reference query: `SELECT c.id, c.text FROM c WHERE c.text LIKE '%Microsoft%'`. Match the case shown here: six of the ten supplied tweet objects contain `Microsoft`. If the emulator is unavailable, you can still inspect the JSON and apply an equivalent Python filter (`'Microsoft' in item['text']`) to understand the data, but this **does not validate** Cosmos query execution.
+
+### Optional runtime validation
+
+The maintainer helper [`validate_cosmos.py`](../tests/validate_cosmos.py) performs these imports and queries against an already-running **NoSQL** endpoint. In emulator mode, it creates a uniquely named validation database, checks the `/id` partition keys and document round trips, then deletes only that database. It also checks that a duplicate item is rejected with HTTP 409 and a malformed query with HTTP 400. It does not install an emulator, provision an Azure account or validate the Data Explorer UI.
+
+From the repository root, install the optional dependencies into an isolated environment:
+
+```shell
+python -m pip install -r 2-Working-With-Data/tests/requirements-cosmos.txt
+python 2-Working-With-Data/tests/validate_cosmos.py --run
+```
+
+Before running, supply `COSMOS_KEY` privately through your environment and set `COSMOS_ENDPOINT` to your emulator's HTTPS endpoint (the default is `https://localhost:8081/`). Follow the official certificate-import instructions; `COSMOS_CA_BUNDLE` can point to a trusted PEM certificate bundle. Never disable TLS verification or commit keys. Expected counts are **6 people, 4 under 40, 10 tweets and 6 case-sensitive Microsoft matches**. Missing dependencies or configuration report a blocked check, not a pass.
+
+Cloud testing is a separate, explicitly authorized maintainer path and uses **keyless Microsoft Entra authentication**, not `COSMOS_KEY`. An authorized maintainer must first prepare a dedicated `dsbeg-validate-*` NoSQL account, a `dsbeg-validation-*` database, and empty `Persons`/`Tweets` containers with partition key `/id` through Azure's management APIs. Entra data-plane permissions do not replace management permissions for creating databases and containers. Use the [native Cosmos DB data-plane role guidance](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control), limiting the built-in Data Contributor role to that dedicated database.
+
+After confirming the signed-in CLI identity and subscription, supply the endpoint privately and run:
+
+```shell
+python 2-Working-With-Data/tests/validate_cosmos.py --run --allow-cloud --entra --subscription "<verified-subscription>" --database "<dedicated-database>" --report "<report-path>"
+```
+
+In this mode, the helper only imports and queries data; it neither creates nor deletes the prepared database. The resource owner must delete the dedicated account/resource group in a `finally` cleanup path and independently verify absence, even when validation fails. A successful API report does not certify that cleanup happened. Never grant subscription-wide permissions for this check.
+
+Cloud testing can incur charges, and its result is not proof that the local emulator or its UI works. Ordinary pull requests must not provision cloud resources or receive Azure credentials. They can run the standard-library fixture and isolation tests with `python -m unittest discover -s 2-Working-With-Data/tests -p test_cosmos.py -v`.
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/11)
 

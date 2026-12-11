@@ -5,6 +5,7 @@ Welcome to the examples directory! This collection of simple, well-commented exa
 ## 📚 What You'll Find Here
 
 Each example is self-contained and includes:
+
 - **Clear comments** explaining every step
 - **Simple, readable code** that demonstrates one concept at a time
 - **Real-world context** to help you understand when and why to use these techniques
@@ -13,11 +14,14 @@ Each example is self-contained and includes:
 ## 🚀 Getting Started
 
 ### Prerequisites
+
 Before running these examples, make sure you have:
+
 - The environment from the [Installation Guide](../INSTALLATION.md): CPython 3.13.5 is the reproducible teaching baseline, with Python 3.12 and maintained 3.13 patches also supported. Read the guide's security caveat before choosing the older exact patch.
 - Basic understanding of how to run Python scripts
 
 ### Installing Required Libraries
+
 ```bash
 # From the repository root, with the virtual environment active:
 python -m pip install -r requirements.txt
@@ -44,9 +48,11 @@ Run `python -m unittest discover -s scripts -p "test_examples.py"` from the repo
 ## 📖 Examples Overview
 
 ### 1. Hello World - Data Science Style
+
 **File:** `01_hello_world_data_science.py`
 
 Your first data science program! Learn how to:
+
 - Load a simple dataset
 - Display basic information about your data
 - Print your first data science output
@@ -56,9 +62,11 @@ Perfect for absolute beginners who want to see their first data science program 
 ---
 
 ### 2. Loading and Exploring Data
+
 **File:** `02_loading_data.py`
 
 Learn the fundamentals of working with data:
+
 - Read data from CSV files
 - View the first few rows of your dataset
 - Get basic statistics about your data
@@ -69,9 +77,11 @@ This is often the first step in any data science project!
 ---
 
 ### 3. Simple Data Analysis
+
 **File:** `03_simple_analysis.py`
 
 Perform your first data analysis:
+
 - Calculate basic statistics (mean, median, mode)
 - Find maximum and minimum values
 - Count occurrences of values
@@ -82,9 +92,11 @@ See how to answer simple questions about your data.
 ---
 
 ### 4. Data Visualization Basics
+
 **File:** `04_basic_visualization.py`
 
 Create your first visualizations:
+
 - Make a simple bar chart
 - Create a line plot
 - Generate a pie chart
@@ -95,9 +107,11 @@ Learn to communicate your findings visually!
 ---
 
 ### 5. Working with Real Data
+
 **File:** `05_real_world_example.py`
 
 Put it all together with a complete example:
+
 - Load real data from the repository
 - Inspect missing data and explain appropriate cleaning choices
 - Perform analysis
@@ -131,6 +145,7 @@ This example shows you a complete workflow from start to finish.
 ## 🔗 Next Steps
 
 After completing these examples, you're ready to:
+
 - Work through the main curriculum lessons
 - Try the assignments in each lesson folder
 - Explore the Jupyter notebooks for more in-depth learning

@@ -3,6 +3,7 @@
 ## Instructions
 
 In this lesson you learned that there are several important cloud providers. Compare three or more providers using dated official service and pricing sources. Compare the same workload and region assumptions, including storage, training, inference, data transfer, access controls and cleanup. Explain shared responsibility: which tasks belong to the provider and which remain yours? Research only; creating accounts or provisioning paid resources is not required.
+
 ## Rubric
 
 Exemplary | Adequate | Needs Improvement

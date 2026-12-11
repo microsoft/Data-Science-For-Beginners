@@ -2,7 +2,10 @@
 
 ## Instructions
 
-Using the code sample in this project to create a social network, mock up data of your own social interactions. You could map your usage of social media or make a diagram of your family members. Create an interesting web app that shows a unique visualization of a social network.
+Adapt the project's code to show a social network using fictional characters or synthetic interactions. You can model a familiar kind of network, such as a study group, without publishing real names, private messages, or personal relationships.
+
+Explain what a node and a link represent, give every character a unique identity, and reject links to unknown characters. Include a text summary and a table of connections alongside the visualization. Describe the graph layout as a visual arrangement, not a measured level of friendship or influence.
+
 ## Rubric
 
 Exemplary | Adequate | Needs Improvement

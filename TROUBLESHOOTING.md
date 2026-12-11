@@ -37,6 +37,7 @@ python3 -m pip install jupyter
 ```
 
 **Windows Solution:**
+
 1. Reinstall Python from [python.org](https://www.python.org/)
 2. During installation, check "Add Python to PATH"
 3. Restart your terminal/command prompt
@@ -48,6 +49,7 @@ python3 -m pip install jupyter
 **Solution:**
 
 **Windows:**
+
 ```powershell
 # Activate if your organization's policy permits it
 .\venv\Scripts\Activate.ps1
@@ -57,12 +59,14 @@ python3 -m pip install jupyter
 ```
 
 **macOS/Linux:**
+
 ```bash
 # Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
 **Verify activation:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
@@ -89,6 +93,7 @@ jupyter lab
 **Problem:** Wrong Python version in Jupyter
 
 **Solution:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
@@ -184,6 +189,7 @@ python -m jupyter lab
 **Solution:**
 
 1. Check file permissions
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
@@ -191,6 +197,7 @@ chmod 644 notebook.ipynb  # If needed
 ```
 
 2. Check for file corruption
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
@@ -227,6 +234,7 @@ plt.show()  # Make sure to call show()
 ```
 
 **Optional interactive plots:** install the compatible `ipympl` backend in your environment before using the following notebook-only magic. The standard course checks use static plots and do not require it.
+
 ```python
 %matplotlib widget
 ```
@@ -305,12 +313,14 @@ npm run serve
 **Solution:**
 
 **Windows:**
+
 - Install Git from [git-scm.com](https://git-scm.com/)
 - Restart terminal after installation
 
 **macOS:**
 
 > **Note:** If you do not have Homebrew installed, follow the instructions at [https://brew.sh/](https://brew.sh/) to install it first.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -320,6 +330,7 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
@@ -500,6 +511,7 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 2. **Close unused notebooks**
 
 3. **Optimize code:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -512,6 +524,7 @@ result = data * 2  # NumPy/Pandas vectorization
 ```
 
 4. **Sample large datasets:**
+
 ```python
 # Work with sample during development
 df_sample = df.sample(n=min(1000, len(df)), random_state=42)
@@ -527,6 +540,7 @@ df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 2. Clear browser cache
 3. Increase browser memory (Chrome: `chrome://settings/system`)
 4. Use JupyterLab instead:
+
 ```bash
 pip install jupyterlab
 jupyter lab
@@ -552,8 +566,9 @@ When creating an issue or asking for help, include:
 5. **What You've Tried**: Solutions you've already attempted
 
 **Example:**
-```
-**Operating System:** macOS 12.0
+
+```markdown
+**Operating System:** Paste your operating system name and version
 **Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
@@ -562,7 +577,7 @@ When creating an issue or asking for help, include:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 

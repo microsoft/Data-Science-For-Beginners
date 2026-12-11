@@ -23,7 +23,7 @@
     "6-Data-Science-In-Wild/20-Real-World-Examples"
   ],
   "sharedFiles": [
-    "README.md", "INSTALLATION.md", "USAGE.md", "TROUBLESHOOTING.md",
+    "README.md", "study_guide.md", "CHANGELOG.md", "INSTALLATION.md", "USAGE.md", "TROUBLESHOOTING.md",
     "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "SUPPORT.md", "VALIDATION.md",
     "for-teachers.md", "index.html", "docsifytopdf.js", "package.json", "package-lock.json",
     "requirements.in", "requirements.txt", ".github/workflows/english-curriculum-validation.yml",

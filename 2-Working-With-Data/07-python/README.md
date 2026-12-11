@@ -10,8 +10,8 @@ While databases offer very efficient ways to store data and query them using que
 Data processing can be programmed in any programming language, but there are certain languages that are higher level with respect to working with data. Data scientists typically prefer one of the following languages:
 
 * **[Python](https://www.python.org/)**, a general-purpose programming language, which is often considered one of the best options for beginners due to its simplicity. Python has a lot of additional libraries that can help you solve many practical problems, such as extracting your data from ZIP archive, or converting picture to grayscale. In addition to data science, Python is also often used for web development. 
-* **[R](https://www.r-project.org/)** is a traditional toolbox developed with statistical data processing in mind. It also contains large repository of libraries (CRAN), making it a good choice for data processing. However, R is not a general-purpose programming language, and is rarely used outside of data science domain.
-* **[Julia](https://julialang.org/)** is another language developed specifically for data science. It is intended to give better performance than Python, making it a great tool for scientific experimentation.
+* **[R](https://www.r-project.org/)** is a programming language and environment designed for statistical computing and graphics. Its CRAN package repository provides many tools for analysis.
+* **[Julia](https://julialang.org/)** is a general-purpose language designed for high-performance numerical computing. Performance depends on the implementation and workload, not just the language.
 
 In this lesson, we will focus on using Python for simple data processing. We will assume basic familiarity with the language. If you want a deeper tour of Python, you can refer to one of the following resources:
 
@@ -37,14 +37,17 @@ You will align Series by index, filter and group DataFrames, handle time-indexed
 You have already met tabular data when we talked about relational databases. When you have a lot of data, and it is contained in many different linked tables, it definitely makes sense to use SQL for working with it. However, there are many cases when we have a table of data, and we need to gain some **understanding** or **insights** about this data, such as the distribution, correlation between values, etc. In data science, there are a lot of cases when we need to perform some transformations of the original data, followed by visualization. Both those steps can be easily done using Python.
 
 There are two most useful libraries in Python that can help you deal with tabular data:
+
 * **[Pandas](https://pandas.pydata.org/)** allows you to manipulate so-called **Dataframes**, which are analogous to relational tables. You can have named columns, and perform different operations on row, columns and dataframes in general. 
 * **[Numpy](https://numpy.org/)** is a library for working with **tensors**, i.e. multi-dimensional **arrays**. Array has values of the same underlying type, and it is simpler than dataframe, but it offers more mathematical operations, and creates less overhead.
 
 There are also a couple of other libraries you should know about:
+
 * **[Matplotlib](https://matplotlib.org/)** is a library used for data visualization and plotting graphs
 * **[SciPy](https://www.scipy.org/)** is a library with some additional scientific functions. We have already come across this library when talking about probability and statistics
 
 Here is a piece of code that you would typically use to import those libraries in the beginning of your Python program:
+
 ```python
 import numpy as np
 import pandas as pd
@@ -70,46 +73,58 @@ print(f"Length of index is {len(idx)}")
 items_sold = pd.Series(np.random.randint(25,50,size=len(idx)),index=idx)
 items_sold.plot()
 ```
+
 ![Time Series Plot](images/timeseries-1.png)
 
 Now suppose that each week we are organizing a party for friends, and we take additional 10 packs of ice-cream for a party. We can create another series, indexed by week, to demonstrate that:
+
 ```python
 additional_items = pd.Series(10,index=pd.date_range(start_date,end_date,freq="W"))
 ```
+
 When we add two series together, we get total number:
+
 ```python
 total_items = items_sold.add(additional_items,fill_value=0)
 total_items.plot()
 ```
+
 ![Time Series Plot](images/timeseries-2.png)
 
-> **Note** that we are not using simple syntax `total_items+additional_items`. If we did, we would have received a lot of `NaN` (*Not a Number*) values in the resulting series. This is because there are missing values for some of the index point in the `additional_items` series, and adding `Nan` to anything results in `NaN`. Thus we need to specify `fill_value` parameter during addition.
+> **Note** that `items_sold + additional_items` would produce `NaN` (*Not a Number*) on dates missing from `additional_items`. pandas aligns the two Series by their date labels. Here `fill_value=0` is appropriate because no weekly entry means zero extra packs, not an unknown number of sales.
 
 With time series, we can also **resample** the series with different time intervals. For example, suppose we want to compute mean sales volume monthly. We can use the following code:
+
 ```python
 monthly = total_items.resample("1ME").mean()
 ax = monthly.plot(kind='bar')
 ```
+
 ![Monthly Time Series Averages](images/timeseries-3.png)
 
 ### DataFrame
 
 A DataFrame is essentially a collection of series with the same index. We can combine several series together into a DataFrame:
+
 ```python
 a = pd.Series(range(1,10))
 b = pd.Series(["I","like","to","use","Python","and","Pandas","very","much"],index=range(0,9))
 df = pd.DataFrame([a,b])
 ```
+
 This will create a horizontal table like this:
+
 |     | 0   | 1    | 2   | 3   | 4      | 5   | 6      | 7    | 8    |
 | --- | --- | ---- | --- | --- | ------ | --- | ------ | ---- | ---- |
 | 0   | 1   | 2    | 3   | 4   | 5      | 6   | 7      | 8    | 9    |
 | 1   | I   | like | to  | use | Python | and | Pandas | very | much |
 
 We can also use Series as columns, and specify column names using dictionary:
+
 ```python
 df = pd.DataFrame({ 'A' : a, 'B' : b })
 ```
+
 This will give us a table like this:
 
 |     | A   | B      |
@@ -125,9 +140,11 @@ This will give us a table like this:
 | 8   | 9   | much   |
 
 **Note** that we can also get this table layout by transposing the previous table, eg. by writing 
+
 ```python
 df = pd.DataFrame([a,b]).T.rename(columns={ 0 : 'A', 1 : 'B' })
 ```
+
 Here `.T` means the operation of transposing the DataFrame, i.e. changing rows and columns, and `rename` operation allows us to rename columns to match the previous example.
 
 Here are a few most important operations we can perform on DataFrames:
@@ -139,17 +156,22 @@ Here are a few most important operations we can perform on DataFrames:
 > **Note**: The way filtering works is the following. The expression `df['A']<5` returns a boolean series, which indicates whether expression is `True` or `False` for each element of the original series `df['A']`. When boolean series is used as an index, it returns subset of rows in the DataFrame. Thus it is not possible to use arbitrary Python boolean expression, for example, writing `df[df['A']>5 and df['A']<7]` would be wrong. Instead, you should use special `&` operation on boolean series, writing `df[(df['A']>5) & (df['A']<7)]` (*brackets are important here*).
 
 **Creating new computable columns**. We can easily create new computable columns for our DataFrame by using intuitive expression like this:
+
 ```python
 df['DivA'] = df['A']-df['A'].mean() 
 ``` 
+
 This example calculates divergence of A from its mean value. What actually happens here is we are computing a series, and then assigning this series to the left-hand-side, creating another column. Thus, we cannot use any operations that are not compatible with series, for example, the code below is wrong:
+
 ```python
 # Wrong code -> df['ADescr'] = "Low" if df['A'] < 5 else "Hi"
 df['LenB'] = len(df['B']) # <- Wrong result
 ``` 
+
 The latter example, while being syntactically correct, gives us wrong result, because it assigns the length of series `B` to all values in the column, and not the length of individual elements as we intended.
 
 If we need to compute complex expressions like this, we can use `apply` function. The last example can be written as follows:
+
 ```python
 df['LenB'] = df['B'].apply(lambda x : len(x))
 # or 
@@ -171,20 +193,25 @@ After operations above, we will end up with the following DataFrame:
 | 8   | 9   | much   | 4.0  | 4    |
 
 **Selecting rows based on numbers** can be done using `iloc` construct. For example, to select first 5 rows from the DataFrame:
+
 ```python
 df.iloc[:5]
 ```
 
 **Grouping** is often used to get a result similar to *pivot tables* in Excel. Suppose that we want to compute mean value of column `A` for each given number of `LenB`. Then we can group our DataFrame by `LenB`, and call `mean`:
+
 ```python
 df.groupby(by='LenB')[['A','DivA']].mean()
 ```
+
 If we need to compute mean and the number of elements in the group, then we can use more complex `aggregate` function:
+
 ```python
 df.groupby(by='LenB') \
  .aggregate({ 'DivA' : len, 'A' : lambda x: x.mean() }) \
  .rename(columns={ 'DivA' : 'Count', 'A' : 'Mean'})
 ```
+
 This gives us the following table:
 
 | LenB | Count | Mean     |
@@ -197,10 +224,12 @@ This gives us the following table:
 
 ### Getting Data
 
-We have seen how easy it is to construct Series and DataFrames from Python objects. However, data usually comes in the form of a text file, or an Excel table. Luckily, Pandas offers us a simple way to load data from disk. For example, reading CSV file is as simple as this:
+We have seen how to construct Series and DataFrames from Python objects. Data can also come from a CSV file. Running from this lesson directory, load the bundled honey dataset with:
+
 ```python
-df = pd.read_csv('file.csv')
+df = pd.read_csv('../../data/honey.csv')
 ```
+
 We will see more examples of loading data, including fetching it from external web sites, in the "Challenge" section
 
 
@@ -263,9 +292,11 @@ Whether you already have structured or unstructured data, using Python you can p
 ## Review & Self Study
 
 **Books**
+
 * [Wes McKinney. Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython](https://www.amazon.com/gp/product/1491957662)
 
 **Online Resources**
+
 * Official [10 minutes to Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html) tutorial
 * [Documentation on Pandas Visualization](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
 * [ML for Beginners: preparing data for regression](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression) connects these tables and plots to classical prediction; it is supplemental, not a replacement for this lesson.
@@ -287,6 +318,7 @@ The runner uses only Python's standard library to extract every R code cell unch
 Artifacts are stored in a unique directory beneath `2-Working-With-Data/tests/artifacts`; use `--output-dir <directory>` to choose another artifact root. Missing R or packages reports **BLOCKED** with nonzero status, not a pass. Execution has a 180-second timeout. The structural tests can run without R using `python -m unittest discover -s 2-Working-With-Data/tests -p test_r_runner.py -v`, but they do **not** establish that the R examples execute.
 
 **Learning Python**
+
 * [Learn Python in a Fun Way with Turtle Graphics and Fractals](https://github.com/shwars/pycourse)
 * [Take your First Steps with Python](https://docs.microsoft.com/learn/paths/python-first-steps/?WT.mc_id=academic-77958-bethanycheum) Learning Path on [Microsoft Learn](http://learn.microsoft.com/?WT.mc_id=academic-77958-bethanycheum)
 

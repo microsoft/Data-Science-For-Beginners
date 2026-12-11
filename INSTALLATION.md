@@ -42,14 +42,17 @@ For working on your own computer, follow the detailed instructions below.
 Git is required to clone the repository and track your changes.
 
 **Windows:**
+
 - Download from [git-scm.com](https://git-scm.com/download/win)
 - Run the installer with default settings
 
 **macOS:**
+
 - Install via Homebrew: `brew install git`
 - Or download from [git-scm.com](https://git-scm.com/download/mac)
 
 **Linux:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -90,14 +93,17 @@ Azure Machine Learning lessons have a separate environment and permission
 checklist in [lesson 19](5-Data-Science-In-Cloud/19-Azure/README.md).
 
 **Windows:**
+
 1. Download a supported Python 3.13 installer from [python.org](https://www.python.org/downloads/), or use the exact baseline release linked above.
 2. During installation, check "Add Python to PATH"
 3. Verify installation:
+
 ```bash
 python --version
 ```
 
 **macOS:**
+
 ```bash
 # Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
 brew install python@3.13
@@ -107,6 +113,7 @@ python3.13 --version
 ```
 
 **Linux:**
+
 ```bash
 # Check your distribution's existing Python version
 python3 --version
@@ -128,16 +135,19 @@ python -m venv venv
 ```
 
 **PowerShell:**
+
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
 **Command Prompt:**
+
 ```cmd
 venv\Scripts\activate.bat
 ```
 
 **macOS/Linux:**
+
 ```bash
 source venv/bin/activate
 ```
@@ -160,6 +170,7 @@ python -m pip check
 Use **Node.js 22.24 or a supported newer LTS meeting each app's `engines` requirement**, with npm. Node is needed for the quiz, visualization web project, and PDF export, not the introductory Python scripts.
 
 **Windows/macOS:**
+
 - Download from [nodejs.org](https://nodejs.org/) (LTS version recommended)
 - Run the installer
 

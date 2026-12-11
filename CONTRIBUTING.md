@@ -97,6 +97,7 @@ git checkout -b fix/your-bug-fix
 ```
 
 Branch naming conventions:
+
 - `feature/` - New features or lessons
 - `fix/` - Bug fixes
 - `docs/` - Documentation changes
@@ -248,11 +249,12 @@ When adding or updating translations:
 
 Use clear, descriptive titles following this format:
 
-```
+```text
 [Component] Brief description
 ```
 
 Examples:
+
 - `[Lesson 7] Fix Python notebook import error`
 - `[Quiz App] Add German translation`
 - `[Docs] Update README with new prerequisites`

@@ -4,11 +4,11 @@
 |:---:|
 |Visualizing Relationships - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
-Continuing with the nature focus of our research, let's discover interesting visualizations to show the relationships between various types of honey, according to a dataset derived from the [United States Department of Agriculture](https://www.nass.usda.gov/About_NASS/index.php). 
+Continuing our nature-focused examples, explore relationships between honey production, colony counts, yield, and price using a dataset derived from the [United States Department of Agriculture](https://www.nass.usda.gov/About_NASS/index.php). The rows describe states and years, not varieties of honey.
 
-This dataset of about 600 items displays honey production in many U.S. states. So, for example, you can look at the number of colonies, yield per colony, total production, stocks, price per pound, and value of the honey produced in a given state from 1998-2012, with one row per year for each state. 
+The dataset contains 626 reporting-state/year observations from 1998–2012. Its columns record colony counts, yield per colony, total production, stocks, price per pound, and production value. Not every state appears in every year.
 
-It will be interesting to visualize the relationship between a given state's production per year and, for example, the price of honey in that state. Alternately, you could visualize the relationship between states' honey yield per colony. This year span covers the devastating 'CCD' or 'Colony Collapse Disorder' first seen in 2006 (http://npic.orst.edu/envir/ccd.html), so it is a poignant dataset to study. 🐝
+You can ask how production and price vary within a state, or compare yield per colony between states. The period overlaps reports of [colony collapse disorder](https://npic.orst.edu/envir/ccd.html), but this dataset contains no direct measures of that disorder, disease, or individual bee health.
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
@@ -20,12 +20,13 @@ Use a scatterplot to show how the price of honey has evolved, year over year, pe
 
 Let's start by importing the data:
 
-Start R in this lesson directory with `ggplot2` already installed; see the [R setup and validation guide](../README.md). The 626 observations cover 44 reporting states in 1998–2012, with varying coverage by year. Production and yield use pounds; prices are nominal USD per pound. This historical dataset cannot establish causes of bee-health changes or describe current conditions.
+Start R in this lesson directory with `ggplot2` already installed; see the [R setup and validation guide](../README.md). The 626 observations cover 44 reporting states in 1998–2012, with varying coverage by year. Production is measured in pounds, yield in pounds per colony, and prices in nominal USD per pound (not inflation-adjusted). This historical dataset cannot establish causes of bee-health changes or describe current conditions.
 
 ```r
 honey=read.csv('../../../data/honey.csv')
 head(honey)
 ```
+
 You notice that the honey data has several interesting columns, including year and price per pound. Let's explore this data, grouped by U.S. state:
 
 | state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
@@ -45,6 +46,7 @@ library(ggplot2)
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(colour = "blue")
 ```
+
 ![scatterplot 1](images/scatter1.png)
 
 Now map year to a continuous color scale to show when each observation was recorded:
@@ -55,9 +57,10 @@ Now map year to a continuous color scale to show when each observation was recor
 ggplot(honey, aes(x = priceperlb, y = state, color=year)) +
   geom_point()+scale_color_viridis_c(name="Year")
 ```
+
 ![scatterplot 2](images/scatter2.png)
 
-With this color scheme change, you can see that there's obviously a strong progression over the years in terms of honey price per pound. Indeed, if you look at a sample set in the data to verify (pick a given state, Arizona for example) you can see a pattern of price increases year over year, with few exceptions:
+Check a state's actual values rather than relying only on the colors. Arizona's nominal price is higher at the end of the period than at the start, but it does not increase every year. Keep the table alongside the chart as an accessible way to recover exact values:
 
 | state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
@@ -85,13 +88,12 @@ ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(aes(size = year),colour = "blue") +
   scale_size_continuous(range = c(0.25, 3))
 ```
+
 You can see the size of the dots gradually increasing.
 
 ![scatterplot 3](images/scatter3.png)
 
-Is this a simple case of supply and demand? Due to factors such as climate change and colony collapse, is there less honey available for purchase year over year, and thus the price increases?
-
-To discover a correlation between some of the variables in this dataset, let's explore some line charts.
+Could changes in production help explain price patterns? This is a question to investigate, not a conclusion. These records alone cannot separate supply, demand, inflation, reporting changes, or environmental effects. Start by comparing yearly summaries.
 
 ## Line charts
 
@@ -105,13 +107,14 @@ annual$yieldpercol <- annual$totalprod / annual$numcol
 ggplot(annual, aes(year, priceperlb)) +
   geom_line() + labs(x="Year", y="Mean state price (USD/lb)")
 ```
+
 `priceperlb` is the unweighted mean of reporting-state prices, not a weighted national price. `totalprod` and `numcol` are reporting-state totals; `yieldpercol` is total production divided by total colonies. `geom_line()` connects these explicit yearly summaries without smoothing or a confidence band. An interval around state means would not measure uncertainty about a national total.
 
-Prices generally rise over this historical period, with exceptions around 2003:
+The mean state price generally rises over the full period, but not every year. For example, it rises from about $1.37/lb in 2002 to $1.49/lb in 2003, then falls to $1.28/lb in 2004. The number of reporting states also changes from 44 to 41 in 2004.
 
 ![line chart 1](images/line1.png)
 
-Question: Well, in 2003 can we also see a spike in the honey supply? What if you look at total production year over year?
+Did reporting-state honey production increase or decrease from 2002 to 2003? Compare the yearly totals:
 
 ```r
 ggplot(annual, aes(year, totalprod)) +
@@ -120,15 +123,13 @@ ggplot(annual, aes(year, totalprod)) +
 
 ![line chart 2](images/line2.png)
 
-Answer: Not really. If you look at total production, it actually seems to have increased in that particular year, even though generally speaking the amount of honey being produced is in decline during these years.
+Production increases from 171,265,000 lb in 2002 to 181,372,000 lb in 2003, with 44 reporting states in both years. Both production and mean state price rose over that interval; a simple “less production means a higher price” explanation does not describe this comparison.
 
-Question: In that case, what could have caused that spike in the price of honey around 2003? 
-
-To discover this, you can explore a facet grid.
+This comparison does not identify the cause of the price change. Next, inspect the state-level observations to see which patterns are hidden by the yearly totals.
 
 ## Facet grids
 
-Facet grids split the data into panels (here, one year per panel). ggplot2 then plots each state/year observation as a point. Do not join different states with a line: they have no natural ordering along this axis.
+A **facet grid** repeats the same chart in separate panels for groups of observations (here, one year per panel). Use the same axis variables and scales to make comparisons easier. ggplot2 plots each state/year observation as a point; do not join different states with a line, because they have no natural ordering along this axis.
 
 Create a facet grid by using `facet_wrap` as recommended by [ggplot2's documentation](https://ggplot2.tidyverse.org/reference/facet_wrap.html). 
 
@@ -137,15 +138,16 @@ ggplot(honey, aes(x=yieldpercol, y=numcol)) +
   geom_point() + facet_wrap(vars(year), ncol=3) +
   labs(x="Yield per colony (lb)", y="Number of colonies")
 ```
+
 In this visualization, you can compare the yield per colony and number of colonies year over year, side by side with a wrap set at 3 for the columns:
 
 ![facet grid](images/facet.png)
 
-For this dataset, nothing particularly stands out with regards to the number of colonies and their yield, year over year and state over state. Is there a different way to look at finding a correlation between these two variables?
+Look for states with unusually high colony counts or yields, and verify any point of interest against the table. Similar-looking panels do not prove that conditions were unchanged.
 
 ## Dual-line Plots
 
-Try a multiline plot by superimposing two lineplots on top of each other, using R's `par` and `plot` function. We will be plotting the year in the x axis and display two y axes. So, display the yield per colony and number of colonies, superimposed:
+A **dual-axis line chart** shares one horizontal axis but gives each series a separate vertical scale. R's `par()` and `plot()` let you compare total colony counts with yield per colony, which have different units. Read each line against its own labeled axis:
 
 
 ```r
@@ -160,6 +162,7 @@ mtext("Colony-weighted yield (lb)", side=4, line=3)
 legend("topright", c("Total colonies", "Weighted yield"), col=c("blue", "red"), lty=1)
 par(old_par)
 ```
+
 ![superimposed plots](images/dual-line.png)
 
 Dual axes use independently chosen scales; their crossings do not imply equal values or causation. Try vertically aligned separate plots as an alternative. Historical images above predate the explicit totals and scatter facets: interpret the current code, the 1998–2012 period and changing reporting-state coverage, not today's bee health.
@@ -167,14 +170,17 @@ Dual axes use independently chosen scales; their crossings do not imply equal va
 Go, bees, go!
 
 🐝❤️
+
 ## 🚀 Challenge
 
 In this lesson, you learned a bit more about other uses of scatterplots and line grids, including facet grids. Challenge yourself to create a facet grid using a different dataset, maybe one you used prior to these lessons. Note how long they take to create and how you need to be careful about how many grids you need to draw using these techniques.
+
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
 ## Review & Self Study
 
 Line plots can be simple or quite complex. Do a bit of reading in the [ggplot2 documentation](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) on the various ways you can build them. Try to enhance the line charts you built in this lesson with other methods listed in the docs.
+
 ## Assignment
 
 [Dive into the beehive](../../12-visualization-relationships/assignment.md)

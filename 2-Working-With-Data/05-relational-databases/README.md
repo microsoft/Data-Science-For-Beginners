@@ -20,7 +20,7 @@ Let's begin our exploration by starting a table to store information about citie
 | Atlanta  | United States |
 | Auckland | New Zealand   |
 
-Notice the column names of **city**, **country** and **population** describe the data being stored, and each row has information about one city.
+Notice that the column names **City** and **Country** describe the data being stored, and each row has information about one city.
 
 ## The shortcomings of a single table approach
 
@@ -68,9 +68,9 @@ But before we create the next table, we need to figure out how to reference each
 | 2       | Atlanta  | United States |
 | 3       | Auckland | New Zealand   |
 
-> ✅ You will notice we use the terms "id" and "primary key" interchangeably during this lesson. The concepts here apply to DataFrames, which you will explore later. DataFrames don't use the terminology of "primary key", however you will notice they behave much in the same way.
+> ✅ In these tables, each `city_id` is a primary key: it must be unique and non-null. A pandas DataFrame index, introduced later, is not automatically a primary key; pandas permits duplicate index labels unless you check or restrict them.
 
-With our cities table created, let's store the rainfall. Rather than duplicating the full information about the city, we can use the id. We should also ensure the newly created table has an *id* column as well, as all tables should have an id or primary key.
+With our cities table created, let's store the rainfall. Rather than repeating each city's full description, we can reference its ID. Here we give each rainfall record a `rainfall_id` primary key. A primary key can also consist of several columns: for one annual measurement per city, `(city_id, year)` could be a unique combination.
 
 ### rainfall
 
@@ -141,7 +141,7 @@ We're going to do this in steps. The first step is to join the data together by 
 SELECT cities.city,
     rainfall.amount
 FROM cities
-    INNER JOIN rainfall ON cities.city_id = rainfall.city_id
+    INNER JOIN rainfall ON cities.city_id = rainfall.city_id;
 ```
 
 We have highlighted the two columns we want, and the fact we want to join the tables together by the **city_id**. Now we can add the `WHERE` statement to filter out only year 2019.
@@ -151,7 +151,7 @@ SELECT cities.city,
     rainfall.amount
 FROM cities
     INNER JOIN rainfall ON cities.city_id = rainfall.city_id
-WHERE rainfall.year = 2019
+WHERE rainfall.year = 2019;
 
 -- Output
 
@@ -169,8 +169,6 @@ Relational databases are centered around dividing information between multiple t
 ## 🚀 Challenge
 
 There are numerous relational databases available on the internet. You can explore the data by using the skills you've learned above.
-
-## Post-Lecture Quiz
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/9)
 

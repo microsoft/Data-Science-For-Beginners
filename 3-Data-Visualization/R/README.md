@@ -28,12 +28,12 @@ python 3-Data-Visualization/tests/validate_r.py
 
 The runner extracts only the four English lesson READMEs' R fences, executes each sequence in a **fresh** `Rscript --vanilla` process, prints ggplot objects to a PDF, and checks dataset totals and aggregation. It never executes shell/install fences or localized content. Scripts, PDFs and logs are written under ignored `3-Data-Visualization/artifacts/r`; no source notebook or illustration is overwritten.
 
-A missing R runtime or missing package is a **failed validation gate**, not a pass. R execution has not been verified on the refresh host because `Rscript` is unavailable; rerun this command on an R-equipped machine before claiming rendered R coverage. Python notebook or JavaScript tests do not validate R.
+A missing R runtime or missing package is a **failed validation gate**, not a pass. Run this command on an R-equipped machine to check your changes; Python notebook or JavaScript tests do not validate R. See the repository's [validation record](../../VALIDATION.md) for the distinction between local runtime availability and completed R CI runs.
 
 ## Practice and expected outcomes
 
-- [09: Quantities](09-visualization-quantities/README.md): 443 birds; category counts sum to 443. Preserve suspicious wingspan observations in the source.
-- [10: Distributions](10-visualization-distributions/README.md): 193 birds in the 1–60 g subset; shared bins and honest count labels.
+- [09: Quantities](09-visualization-quantities/README.md): 443 bird-species records; category counts sum to 443. Preserve suspicious wingspan observations in the source.
+- [10: Distributions](10-visualization-distributions/README.md): 193 species records in the 1–60 g subset; shared bins and honest count labels.
 - [11: Proportions](11-visualization-proportions/README.md): 8,124 mushroom observations; 4,208 edible and 3,916 poisonous. A 1,000-tile waffle uses explicit rounding.
 - [12: Relationships](12-visualization-relationships/README.md): 626 state/year honey observations; totals and colony-weighted yield are distinct from an unweighted mean state price.
 - [13: Meaningful visualizations](13-meaningful-vizualizations/README.md): shared graph exercise and assignment.

@@ -19,7 +19,7 @@ We usually differentiate the Public, Private and Hybrid clouds as follows:
 
 * Public cloud: a public cloud is owned and operated by a third-party cloud service provider which delivers its computing resources over the Internet to the public. 
 * Private cloud: refers to cloud computing resources used exclusively by a single business or organization, with services and an infrastructure maintained on a private network. 
-* Hybrid cloud: the hybrid cloud is a system that combines public and private clouds. Users opt for an on-premises datacenter, while allowing data and applications to be run on one or more public clouds. 
+* Hybrid cloud: connects private-cloud or on-premises infrastructure with public-cloud services, allowing organizations to choose where different workloads and data belong.
 
 Most cloud computing services fall into three categories: Infrastructure as a Service (IaaS), Platform as a Service (PaaS) and Software as a Service (SaaS).
 
@@ -28,9 +28,16 @@ Most cloud computing services fall into three categories: Infrastructure as a Se
 * Software as a Service (SaaS): users get access to software applications over the Internet, on demand and typically on a subscription basis. Users don’t need to worry about hosting and managing the software application, the underlying infrastructure or the maintenance, like software upgrades and security patching. 
 
 Some of the largest Cloud providers are Amazon Web Services, Google Cloud Platform and Microsoft Azure.
+
+Responsibility is shared: even when a provider manages servers and software
+updates, you still need appropriate data permissions, access controls,
+configuration and retention decisions. Pay-as-you-go is not a spending cap.
+Storage and a provisioned inference endpoint can keep billing when no training
+job is running.
+
 ## Why Choose the Cloud for Data Science? 
 
-Developers and IT professionals chose to work with the Cloud for many reasons, including the following: 
+Developers and IT professionals choose to work with the Cloud for many reasons, including the following:
 
 * Innovation: you can power your applications by integrating innovative services created by Cloud providers directly into your apps.
 * Flexibility: you only pay for the services that you need and can choose from a wide range of services. You typically pay as you go and adapt your services according to your evolving needs. 
@@ -61,6 +68,7 @@ Learning for classical tabular ML.
 Let’s make this more tangible by looking at a couple of scenarios. 
  
 ### Real-time social media sentiment analysis
+
 This is a historical architecture illustration, not a runnable exercise. As of
 this course review (11 December 2026), live X/Twitter data requires separately
 verified API access, terms, privacy/consent decisions and pricing. Azure streaming
@@ -83,12 +91,15 @@ The steps necessary to create this project are as follows:
 * Start the job 
 
 To view the full process, check out the [documentation](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
+
 ### Scientific papers analysis
+
 Let’s take another example of a project created by [Dmitry Soshnikov](http://soshnikov.com), one of the authors of this curriculum. 
 
 Dmitry created a tool that analyses COVID papers. By reviewing this project, you will see how you can create a tool that extracts knowledge from scientific papers, gains insights and helps researchers navigate through large collections of papers in an efficient way.
 
 Let's see the different steps used for this: 
+
 * Extracting and pre-processing information with [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
 * Using [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) to parallelize the processing
 * Storing and querying information with [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
@@ -97,9 +108,11 @@ Let's see the different steps used for this:
 To see the full process, visit [Dmitry’s blog](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
  
 As you can see, we can leverage Cloud services in many ways to perform Data Science. 
+
 ## Footnote
 
 Sources:
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  

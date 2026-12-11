@@ -10,7 +10,7 @@ import time
 import uuid
 
 from cloud_workflow import (
-    DATA_NAME, DATA_VERSION, TAGS, build_compute, build_endpoint,
+    DATA_NAME, DATA_VERSION, FEATURES, TAGS, build_compute, build_endpoint,
     build_training_job, validate_predictions,
 )
 
@@ -21,9 +21,10 @@ def connect(*, approved=False):
     from azure.ai.ml import MLClient
     from azure.identity import AzureCliCredential
 
+    subscription = os.environ["AZURE_SUBSCRIPTION_ID"]
     return MLClient(
-        AzureCliCredential(),
-        os.environ["AZURE_SUBSCRIPTION_ID"],
+        AzureCliCredential(subscription=subscription),
+        subscription,
         os.environ["AZURE_RESOURCE_GROUP"],
         os.environ["AZUREML_WORKSPACE_NAME"],
     )
@@ -43,6 +44,82 @@ def require_scope(client, receipt):
 def require_owned(resource, receipt):
     if (resource.tags or {}).get("course_run") != receipt["run"]:
         raise ValueError("Refusing to modify a resource not tagged for this exact course run.")
+
+
+def wait_for_operation(poller, *, timeout=600):
+    """Bound local waiting; a timeout still requires checking and cleanup."""
+    poller.wait(timeout=timeout)
+    if not poller.done():
+        raise TimeoutError("Azure operation is still pending; inspect its state and run scoped cleanup.")
+    return poller.result()
+
+
+def resolve_environment(client, reference):
+    """Read an immutable environment version, never silently resolve latest."""
+    from azure.ai.ml import MLClient
+    from azure.identity import AzureCliCredential
+
+    registry = re.fullmatch(
+        r"azureml://registries/([^/]+)/environments/([^/]+)/versions/([^/]+)", reference
+    )
+    short = re.fullmatch(r"azureml:([^:]+):([^:]+)", reference)
+    prefix = (
+        f"/subscriptions/{client.subscription_id}/resourceGroups/{client.resource_group_name}"
+        f"/providers/Microsoft.MachineLearningServices/workspaces/{client.workspace_name}"
+    )
+    workspace = re.fullmatch(
+        re.escape(prefix) + r"/environments/([^/]+)/versions/([^/]+)", reference,
+        flags=re.IGNORECASE,
+    )
+    if registry:
+        registry_name, name, version = registry.groups()
+        operations = MLClient(
+            AzureCliCredential(subscription=client.subscription_id), registry_name=registry_name
+        ).environments
+    elif short or workspace:
+        name, version = (short or workspace).groups()
+        operations = client.environments
+    else:
+        raise ValueError("Use a versioned registry or current-workspace environment reference.")
+    if version.lower() == "latest":
+        raise ValueError("An environment label is not a resolved version.")
+    environment = operations.get(name=name, version=version)
+    if str(environment.version) != version or not environment.id:
+        raise ValueError("Environment resolution did not return the requested immutable version.")
+    return environment
+
+
+def inspect_model_artifacts(folder):
+    """Inspect metadata without loading or unpickling a trained model."""
+    import yaml
+
+    folder = Path(folder).resolve()
+    descriptors = list(folder.rglob("MLmodel"))
+    if len(descriptors) != 1:
+        raise ValueError("Expected exactly one downloaded MLflow MLmodel descriptor.")
+    descriptor = descriptors[0]
+    metadata = yaml.safe_load(descriptor.read_text(encoding="utf-8"))
+    flavor = metadata.get("flavors", {}).get("python_function")
+    if not flavor:
+        raise ValueError("The selected model needs the MLflow python_function flavor.")
+    inputs = metadata.get("signature", {}).get("inputs")
+    inputs = json.loads(inputs) if isinstance(inputs, str) else inputs
+    if not isinstance(inputs, list) or [item.get("name") for item in inputs] != FEATURES:
+        raise ValueError("Model signature must match the 11 baseline features in order.")
+    environment = flavor.get("env")
+    environment = environment.get("conda") if isinstance(environment, dict) else environment
+    if not isinstance(environment, str):
+        raise ValueError("The model must declare its exported conda dependency file.")
+    dependency_file = (descriptor.parent / environment).resolve()
+    if not dependency_file.is_relative_to(descriptor.parent.resolve()) or not dependency_file.is_file():
+        raise ValueError("Model dependency file must exist inside the downloaded model.")
+    hashes = {}
+    for path in sorted(folder.rglob("*")):
+        if path.is_file():
+            if not path.resolve().is_relative_to(folder):
+                raise ValueError("Model artifacts must not link outside their download directory.")
+            hashes[str(path.relative_to(folder))] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return {"files_sha256": hashes, "features": FEATURES, "dependency_file": environment}
 
 
 def train(client, folder, size, *, approved=False):
@@ -77,7 +154,7 @@ def train(client, folder, size, *, approved=False):
         raise ValueError("Compute name exists; refusing to update it.")
     compute = build_compute(receipt["compute"], size)
     compute.tags = {**TAGS, "course_run": run}
-    client.compute.begin_create_or_update(compute).result()
+    wait_for_operation(client.compute.begin_create_or_update(compute))
     # Keep one immutable data version for these exact prepared bytes.
     try:
         asset = client.data.get(DATA_NAME, DATA_VERSION)
@@ -111,7 +188,7 @@ def train(client, folder, size, *, approved=False):
                 raise RuntimeError(f"Training ended with {current.status}; inspect logs and clean up.")
             return receipt
         time.sleep(20)
-    client.jobs.begin_cancel(submitted.name).result()
+    wait_for_operation(client.jobs.begin_cancel(submitted.name), timeout=180)
     receipt["status"] = "cancellation-requested-after-30-minutes"
     save_receipt(folder, receipt)
     raise TimeoutError("Monitoring limit reached. Verify cancellation in Studio, then clean up.")
@@ -152,7 +229,7 @@ def register_selected(
     environment_source = "SDK-listed child environment"
     if not environment_id:
         environment_id = reviewed_environment_id
-        environment_source = "user-reviewed selected-job Environment reference in Studio"
+        environment_source = "explicit reviewed versioned environment reference, resolved through SDK"
     if not environment_id or not re.search(r"/versions/[^/]+$|^azureml:[^:]+:[^:]+$", environment_id):
         raise ValueError(
             "The SDK may omit an AutoML child's environment. Copy its resolved versioned "
@@ -160,6 +237,7 @@ def register_selected(
         )
     if environment_id.endswith((":latest", "/latest")):
         raise ValueError("An environment label is not a resolved version.")
+    environment_id = resolve_environment(client, environment_id).id
     (folder / "selected-child.json").write_text(json.dumps({
         "name": child.name, "status": child.status,
         "properties": child.properties, "tags": child.tags,
@@ -176,9 +254,15 @@ def register_selected(
         "child_job": child_name, "training_environment_id": environment_id,
         "environment_source": environment_source,
         "reviewed_AUC_weighted": reviewed_auc,
-        "metric_source": "selected child Metrics tab, manually reviewed",
+        "metric_source": "explicit reviewed AUC, checked against SDK child score when available",
         "model_id": model.id, "model_version": model.version,
     })
+    save_receipt(folder, receipt)
+    # jobs.download also calls jobs.get, which cannot retrieve some AutoML children.
+    # Download the registered model instead, using its public asset API.
+    model_folder = folder / "registered-model"
+    client.models.download(name=model.name, version=model.version, download_path=str(model_folder))
+    receipt["model_artifacts"] = inspect_model_artifacts(model_folder)
     save_receipt(folder, receipt)
     return receipt
 
@@ -191,19 +275,35 @@ def deploy_and_score(client, folder, size, *, approved=False):
     folder = Path(folder)
     receipt = json.loads((folder / "lineage.json").read_text(encoding="utf-8"))
     require_scope(client, receipt)
+    if inspect_model_artifacts(folder / "registered-model") != receipt.get("model_artifacts"):
+        raise ValueError("Model artifacts changed or were not verified before deployment.")
+    environment_id = resolve_environment(client, receipt["training_environment_id"]).id
     try:
         client.online_endpoints.get(receipt["endpoint"])
     except ResourceNotFoundError:
         pass
     else:
         raise ValueError("Endpoint name already exists; inspect it rather than retry creation.")
-    endpoint, deployment = build_endpoint(receipt["endpoint"], receipt["model_id"], size)
+    endpoint, deployment = build_endpoint(
+        receipt["endpoint"], receipt["model_id"], size, environment_id=environment_id
+    )
     endpoint.tags = {**TAGS, "course_run": receipt["run"]}
-    client.online_endpoints.begin_create_or_update(endpoint).result()
-    client.online_deployments.begin_create_or_update(deployment).result()
+    wait_for_operation(client.online_endpoints.begin_create_or_update(endpoint), timeout=300)
+    try:
+        wait_for_operation(client.online_deployments.begin_create_or_update(deployment), timeout=1200)
+    except Exception:
+        try:
+            logs = client.online_deployments.get_logs(
+                name="blue", endpoint_name=receipt["endpoint"], lines=200
+            )
+            (folder / "deployment-failure.log").write_text(logs, encoding="utf-8")
+        except Exception as log_error:
+            receipt["deployment_diagnostics"] = f"Logs unavailable: {type(log_error).__name__}"
+            save_receipt(folder, receipt)
+        raise
     live_endpoint = client.online_endpoints.get(receipt["endpoint"])
-    if not live_endpoint.scoring_uri.startswith("https://"):
-        raise ValueError("Expected an HTTPS managed endpoint.")
+    if not live_endpoint.scoring_uri.startswith("https://") or live_endpoint.auth_mode != "aad_token":
+        raise ValueError("Expected an HTTPS managed endpoint with aad_token authentication.")
     live_deployment = client.online_deployments.get("blue", receipt["endpoint"])
     env = live_deployment.environment
     receipt["serving_environment_id"] = env if isinstance(env, str) else getattr(env, "id", None)
@@ -229,9 +329,14 @@ def deploy_and_score(client, folder, size, *, approved=False):
             request_file=str(invalid_path),
         )
     except HttpResponseError as error:
-        if error.status_code not in (400, 422):
+        headers = getattr(error.response, "headers", {}) or {}
+        model_status = headers.get("ms-azureml-model-error-statuscode")
+        if error.status_code not in (400, 422) and not (
+            error.status_code == 424 and str(model_status) in {"400", "422"}
+        ):
             raise
         receipt["malformed_input_status"] = error.status_code
+        receipt["malformed_input_model_status"] = model_status
         save_receipt(folder, receipt)
     else:
         raise ValueError("Endpoint accepted a missing required column; investigate its signature.")
@@ -254,7 +359,7 @@ def cleanup(client, folder, *, confirmed_run=""):
     else:
         require_owned(job, receipt)
         if job.status not in {"Completed", "Failed", "Canceled"}:
-            client.jobs.begin_cancel(job.name).result()
+            wait_for_operation(client.jobs.begin_cancel(job.name), timeout=180)
     for kind, operations in (("endpoint", client.online_endpoints), ("compute", client.compute)):
         name = receipt[kind]
         try:
@@ -262,7 +367,7 @@ def cleanup(client, folder, *, confirmed_run=""):
         except ResourceNotFoundError:
             continue
         require_owned(resource, receipt)
-        operations.begin_delete(name).result()
+        wait_for_operation(operations.begin_delete(name))
         try:
             operations.get(name)
         except ResourceNotFoundError:
