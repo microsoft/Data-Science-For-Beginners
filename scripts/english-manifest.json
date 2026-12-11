@@ -39,7 +39,7 @@
   "englishQuizDirectory": "quiz-app/src/assets/translations/en",
   "excludedDirectories": [
     "translations", "translated_images", "node_modules", "dist", ".git",
-    ".venv", "venv", "__pycache__", ".ipynb_checkpoints"
+    ".venv", "venv", "__pycache__", ".ipynb_checkpoints", "artifacts"
   ],
   "excludedFiles": ["AGENTS.md", "CLAUDE.md"],
   "sourceExtensions": [".md", ".ipynb", ".py", ".r", ".sql", ".html", ".js", ".mjs", ".cjs", ".json", ".vue", ".css", ".txt", ".in", ".yml"]

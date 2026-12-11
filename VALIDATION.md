@@ -18,6 +18,8 @@ sources. `scripts/python-assets.json` classifies notebooks by role and execution
 requirements. Include the authored English quiz catalog beneath
 `quiz-app/src/assets/translations/en`; exclude every non-English catalog,
 root/nested translation tree, and `translated_images`.
+Generated `artifacts` directories are excluded so local validation output is
+not counted as curriculum source.
 
 Do not fill student TODOs just to obtain a passing run. Do not repair the
 deliberately flawed HTML form in the preparation assignment as if it were the
