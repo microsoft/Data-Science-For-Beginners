@@ -22,13 +22,21 @@ or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any addi
 
 ### Reporting Bugs
 
-Before creating bug reports, please check the existing issues to avoid duplicates. When you create a bug report, include as many details as possible:
+For course or setup questions, use the repository's
+[Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions).
+For a reproducible lesson or sample bug, check the existing
+[issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) to avoid duplicates.
+If you are unsure whether the problem is a bug, start a discussion and share what you tried.
+When you create a bug report, include as many details as possible:
 
 - **Use a clear and descriptive title**
 - **Describe the exact steps to reproduce the problem**
 - **Provide specific examples** (code snippets, screenshots)
 - **Describe the behavior you observed and what you expected**
 - **Include your environment details** (OS, Python version, browser)
+
+Do not include credentials or private data in reports or screenshots. Report suspected
+security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ### Suggesting Enhancements
 
@@ -347,9 +355,10 @@ instructions provided by the bot. You will only need to do this once across all 
 
 ## Questions?
 
-- Check our [Discord Channel #data-science-for-beginners](https://aka.ms/ds4beginners/discord)
-- Join our [Discord community](https://aka.ms/ds4beginners/discord)
-- Review existing [issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) and [pull requests](https://github.com/microsoft/Data-Science-For-Beginners/pulls)
+For course or setup help, search the repository's
+[Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
+or start a new discussion. See [SUPPORT.md](SUPPORT.md) for setup guides and
+instructions for reporting reproducible bugs or requesting features.
 
 ## Thank You!
 
