@@ -2,11 +2,20 @@
 
 ## How to file issues and get help
 
-This project uses GitHub Issues to track bugs and feature requests. Please search the existing
-issues before filing new issues to avoid duplicates.  For new issues, file your bug or
-feature request as a new Issue.
+For course or setup questions, ask in the
+[dedicated Discord channel](https://aka.ms/foundry/discord).
+You can also check the [Installation Guide](INSTALLATION.md)
+and [Troubleshooting Guide](TROUBLESHOOTING.md) for help getting started.
 
-For help and questions about using this project, file an issue.
+For a reproducible lesson or sample bug, search the existing
+[issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) before opening
+a new one. Include the lesson, file, steps to reproduce, expected and actual behavior,
+and environment versions. If you are unsure whether the problem is a bug, ask in
+Discord and share what you tried.
+
+Feature requests are also welcome in Issues. Do not include credentials or private
+data in issues, Discord messages or screenshots. Report suspected security vulnerabilities
+privately as described in [SECURITY.md](SECURITY.md).
 
 ## Microsoft Support Policy
 

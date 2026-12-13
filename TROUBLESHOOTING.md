@@ -583,9 +583,8 @@ When creating an issue or asking for help, include:
 
 ### Community Resources
 
-- **GitHub Issues**: [Create an issue](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Join our community](https://aka.ms/ds4beginners/discord)
-- **Discussions**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
+- **GitHub Issues**: [Report a reproducible lesson or sample bug](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Ask course or setup questions in the dedicated channel](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [Q&A Forums](https://docs.microsoft.com/answers/)
 
 ### Related Documentation

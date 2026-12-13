@@ -534,7 +534,7 @@ npm ci
 - Main curriculum: https://aka.ms/datascience-beginners
 - Microsoft Learn: https://learn.microsoft.com/training/
 - Student Hub: https://learn.microsoft.com/training/student-hub/
-- Discussion Forum: https://github.com/microsoft/Data-Science-For-Beginners/discussions
+- Dedicated Discord channel: https://aka.ms/foundry/discord
 - Other Microsoft curricula: ML for Beginners, AI for Beginners, Web Dev for Beginners
 
 ## Project Maintenance
