@@ -11,6 +11,11 @@ changes have already been merged or deployed.
 
 ## Unreleased
 
+Course and setup questions now use the
+[dedicated Discord channel](https://aka.ms/foundry/discord).
+Reproducible bugs and feature requests remain in GitHub Issues, and security
+reports remain private as described in `SECURITY.md`.
+
 These Studio follow-up corrections and validation notes were not included in
 the merged refresh below.
 

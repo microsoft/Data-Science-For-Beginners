@@ -139,7 +139,7 @@ This example shows you a complete workflow from start to finish.
 - **Don't rush**: Take time to understand each example before moving to the next one
 - **Type the code yourself**: Don't just copy-paste. Typing helps you learn and remember
 - **Look up unfamiliar concepts**: If you see something you don't understand, search for it online or in the main lessons
-- **Ask questions**: Join the [discussion forum](https://github.com/microsoft/Data-Science-For-Beginners/discussions) if you need help
+- **Ask questions**: Join the [dedicated Discord channel](https://aka.ms/foundry/discord) if you need help
 - **Practice regularly**: Try to code a little bit every day rather than long sessions once a week
 
 ## 🔗 Next Steps

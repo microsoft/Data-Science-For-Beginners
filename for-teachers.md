@@ -75,4 +75,6 @@ Lessons are grouped into 6 parts:
 
 ## Please give us your thoughts!
 
-We want to make this curriculum work for you and your students. Please give us feedback in the discussion boards! Feel free to create a classroom area on the discussion boards for your students.
+We want to make this curriculum work for you and your students. Please share
+course feedback in the [dedicated Discord channel](https://aka.ms/foundry/discord).
+Keep private student work and grades in your classroom's private space.

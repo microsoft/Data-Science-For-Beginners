@@ -291,5 +291,7 @@ available to your account.
   the course's classical Azure Machine Learning track.
 
 If a step does not work, consult [troubleshooting](TROUBLESHOOTING.md) and
-[support](SUPPORT.md). When asking for help, include the lesson, command,
+[support](SUPPORT.md), or ask in the
+[dedicated Discord channel](https://aka.ms/foundry/discord).
+When asking for help, include the lesson, command,
 software versions and error message, but remove credentials and personal data.

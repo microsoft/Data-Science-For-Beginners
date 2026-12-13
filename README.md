@@ -94,11 +94,11 @@ Get started with the following resources:
 1. Check the [Installation Guide](INSTALLATION.md) to set up your environment
 2. Use the [Study Guide](study_guide.md) to plan your route and the [Usage Guide](USAGE.md) for practical workflows
 3. Start with Lesson 1 and work through sequentially
-4. Join our [Discord community](https://aka.ms/ds4beginners/discord) for support
+4. Ask course or setup questions in the [dedicated Discord channel](https://aka.ms/foundry/discord)
 
 ### 👩‍🏫 For Teachers
 
-> **Teachers**: we have [included some suggestions](for-teachers.md) on how to use this curriculum.  We'd love your feedback [in our discussion forum](https://github.com/microsoft/Data-Science-For-Beginners/discussions)!
+> **Teachers**: we have [included some suggestions](for-teachers.md) on how to use this curriculum.  We'd love your feedback [in the dedicated Discord channel](https://aka.ms/foundry/discord)!
 
 ## Meet the Team
 
@@ -281,7 +281,7 @@ Our team produces other curricula! Check out:
 
 **Encountering issues?** Check our [Troubleshooting Guide](TROUBLESHOOTING.md) for solutions to common problems.
 
-For course questions, use the repository's [Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions).
+For course or setup questions, ask in the [dedicated Discord channel](https://aka.ms/foundry/discord).
 For a reproducible lesson or sample defect, [open an issue](https://github.com/microsoft/Data-Science-For-Beginners/issues)
 with the lesson, steps and environment versions; do not include credentials or private data.
 

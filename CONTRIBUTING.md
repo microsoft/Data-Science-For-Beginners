@@ -22,11 +22,11 @@ or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any addi
 
 ### Reporting Bugs
 
-For course or setup questions, use the repository's
-[Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions).
+For course or setup questions, ask in the
+[dedicated Discord channel](https://aka.ms/foundry/discord).
 For a reproducible lesson or sample bug, check the existing
 [issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) to avoid duplicates.
-If you are unsure whether the problem is a bug, start a discussion and share what you tried.
+If you are unsure whether the problem is a bug, ask in Discord and share what you tried.
 When you create a bug report, include as many details as possible:
 
 - **Use a clear and descriptive title**
@@ -355,9 +355,9 @@ instructions provided by the bot. You will only need to do this once across all 
 
 ## Questions?
 
-For course or setup help, search the repository's
-[Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-or start a new discussion. See [SUPPORT.md](SUPPORT.md) for setup guides and
+For course or setup help, ask in the
+[dedicated Discord channel](https://aka.ms/foundry/discord).
+See [SUPPORT.md](SUPPORT.md) for setup guides and
 instructions for reporting reproducible bugs or requesting features.
 
 ## Thank You!
