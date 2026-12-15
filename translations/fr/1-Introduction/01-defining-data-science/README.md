@@ -45,51 +45,50 @@ Comme les données sont omniprésentes, la science des données est elle-même u
 <dl>
 <dt>Bases de données</dt>
 <dd>
-Un aspect essentiel à prendre en compte est <b>la manière de stocker</b> les données, c’est-à-dire de les structurer de façon à accélérer leur traitement. Il existe différents types de bases de données qui stockent des données structurées et non structurées, que <a href="../../2-Working-With-Data/README.md">nous étudierons dans notre cours</a>.
+Un élément essentiel est <b>la manière de stocker</b> les données, c’est-à-dire la façon de les structurer pour permettre un traitement plus rapide. Il existe différents types de bases de données qui stockent des données structurées et non structurées, que <a href="../../2-Working-With-Data/README.md">nous étudierons dans notre cours</a>.
 </dd>
-<dt>Big Data</dt>
+<dt>Mégadonnées</dt>
 <dd>
-Nous devons souvent stocker et traiter de très grandes quantités de données ayant une structure relativement simple. Il existe des approches et des outils spécifiques pour stocker ces données de façon distribuée sur un cluster d’ordinateurs et les traiter efficacement.
+Nous devons souvent stocker et traiter de très grandes quantités de données ayant une structure relativement simple. Il existe des approches et des outils spécifiques pour stocker ces données de manière distribuée sur un cluster d’ordinateurs et les traiter efficacement.
 </dd>
 <dt>Apprentissage automatique</dt>
 <dd>
-Une façon de comprendre les données consiste à <b>construire un modèle</b> capable de prédire le résultat souhaité. La création de modèles à partir de données s’appelle l’ <b>apprentissage automatique</b>. Vous pouvez consulter notre programme de formation <a href="https://aka.ms/ml-beginners">Apprentissage automatique pour débutants</a> pour en savoir plus.
+Une façon de comprendre les données consiste à <b>construire un modèle</b> capable de prédire un résultat souhaité. Le développement de modèles à partir de données s’appelle <b>apprentissage automatique</b>. Vous pouvez consulter notre <a href="https://aka.ms/ml-beginners">Programme d’apprentissage automatique pour débutants</a> pour en savoir plus.
 </dd>
 <dt>Intelligence artificielle</dt>
 <dd>
-L’intelligence artificielle (IA) s’appuie également sur les données et consiste à construire des modèles très complexes qui imitent les processus de pensée humains. L’apprentissage automatique est un domaine de l’IA. Les méthodes d’IA nous permettent souvent de transformer des données non structurées (par exemple le langage naturel) en perspectives structurées.
+L’intelligence artificielle (IA) développe des systèmes qui accomplissent des tâches telles que le raisonnement, la perception et le traitement du langage. Certaines approches utilisent des modèles appris ; d’autres, des règles explicites. L’apprentissage automatique est un domaine de l’IA. Ces systèmes peuvent aider à extraire des informations structurées à partir de textes ou d’images, mais leurs prédictions ne démontrent pas une compréhension semblable à celle des humains.
 </dd>
 <dt>Visualisation</dt>
 <dd>
-De grandes quantités de données sont incompréhensibles pour un être humain, mais une fois que nous créons des visualisations utiles à partir de ces données, nous pouvons mieux les comprendre et en tirer des conclusions. Il est donc important de connaître différentes façons de visualiser l’information — un sujet que nous aborderons dans la <a href="../../3-Data-Visualization/README.md">section 3</a> de notre cours. Les domaines connexes comprennent également les <b>infographies</b>, ainsi que l’ <b>interaction humain-machine</b> en général. 
+De très grandes quantités de données sont incompréhensibles pour un être humain, mais lorsque nous créons des visualisations utiles à partir de ces données, nous pouvons mieux les comprendre et en tirer des conclusions. Il est donc important de connaître de nombreuses façons de visualiser l’information — un sujet que nous aborderons dans la <a href="../../3-Data-Visualization/README.md">section 3</a> de notre cours. Les domaines connexes comprennent également <b>l’infographie</b>, ainsi que <b>l’interaction humain-machine</b> en général. 
 </dd>
 </dl>
 
 ## Types de données
 
-Comme nous l’avons déjà mentionné, les données sont partout. Il suffit de les recueillir de la bonne façon!  Il est utile de distinguer les données **structurées** et **non structurées** . Les premières sont généralement représentées sous une forme bien organisée, souvent sous la forme d’un tableau ou de plusieurs tableaux, tandis que les secondes ne sont qu’un ensemble de fichiers. On peut aussi parfois parler de données **semi-structurées** , qui possèdent une certaine structure, mais dont la forme peut varier considérablement.
+Comme nous l’avons déjà mentionné, les données sont partout. Il est utile de distinguer entre les représentations de type **structuré** et **non structuré** . Les données structurées suivent un schéma défini, souvent sous la forme d’un tableau ou d’un ensemble de tableaux. Le contenu non structuré, comme un texte suivi ou une image, ne suit pas directement un schéma tabulaire. **Les données semi-structurées** utilisent des caractéristiques telles que des champs nommés ou des balises, sans nécessairement partager une disposition de tableau unique. Un fichier peut contenir chacune de ces représentations.
 
-| Structurées                                                                   | Semi-structurées                                                                                | Non structurées                            |
+| Structuré                                                                   | Semi-structuré                                                                                | Non structuré                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
 | Liste de personnes avec leurs numéros de téléphone                                      | Pages Wikipédia avec des liens                                                                     | Texte de l’Encyclopædia Britannica        |
-| Température de toutes les pièces d’un bâtiment, relevée chaque minute pendant les 20 dernières années | Collection d’articles scientifiques au format JSON comprenant les auteurs, la date de publication et le résumé | Partage de fichiers contenant des documents d’entreprise     |
-| Données sur l’âge et le genre de toutes les personnes qui entrent dans le bâtiment                  | Pages Internet                                                                                 | Flux vidéo brut d’une caméra de surveillance |
+| Température dans toutes les pièces d’un bâtiment, relevée chaque minute au cours des 20 dernières années | Collection d’articles scientifiques au format JSON avec les auteurs, la date de publication et le résumé | Partage de fichiers contenant des documents d’entreprise     |
+| Nombre de visiteurs entrant dans un bâtiment par heure                              | Pages Internet                                                                                 | Images utilisées avec autorisation             |
 
 ## Où trouver des données
 
 Il existe de nombreuses sources de données possibles, et il serait impossible de toutes les énumérer! Cependant, citons quelques endroits typiques où trouver des données :
 
 * **Structurées**
-  - **Internet des objets** (IoT), y compris les données provenant de différents capteurs, comme les capteurs de température ou de pression, fournit une grande quantité de données utiles. Par exemple, si un immeuble de bureaux est équipé de capteurs IoT, nous pouvons contrôler automatiquement le chauffage et l’éclairage afin de réduire les coûts. 
-  - **Enquêtes** que nous demandons aux utilisateurs de remplir après un achat ou après avoir visité un site Web.
-  - **L’analyse du comportement** peut, par exemple, nous aider à comprendre jusqu’où un utilisateur navigue sur un site et quelle est la raison la plus fréquente pour laquelle il le quitte.
+  - **Internet des objets** (IoT), qui fournit de nombreuses données utiles, notamment des données provenant de différents capteurs, tels que des capteurs de température ou de pression. Par exemple, si un immeuble de bureaux est équipé de capteurs IoT, nous pouvons contrôler automatiquement le chauffage et l’éclairage afin de réduire les coûts au minimum. 
+  - **Enquêtes** que nous demandons aux utilisateurs de remplir après un achat ou après avoir visité un site web.
+  - **Analyse du comportement** peut, par exemple, nous aider à comprendre jusqu’où un utilisateur explore un site et quelle est la raison habituelle pour laquelle il le quitte.
 * **Non structurées**
-  - **Les textes** peuvent être une riche source d’informations, par exemple pour obtenir un **score de sentiment**, global ou extraire des mots-clés et une signification sémantique.
-  - **Les images** ou les **vidéos**. Une vidéo provenant d’une caméra de surveillance peut servir à estimer la circulation sur une route et à informer les gens des risques d’embouteillage.
-  - Les journaux **de serveur Web** peuvent nous aider à déterminer quelles pages de notre site sont les plus consultées et pendant combien de temps.
-* Semi-structurées
-  - **Les graphes de réseaux sociaux** peuvent être d’excellentes sources d’information sur la personnalité des utilisateurs et sur la capacité potentielle à diffuser des informations.
-  - Lorsque nous avons un ensemble de photos prises lors d’une fête, nous pouvons essayer d’extraire des données sur la **dynamique de groupe** en créant un graphe des personnes qui se prennent mutuellement en photo.
+  - **Textes** peuvent être une riche source d’informations, comme un **score global de sentiment**, ou l’extraction de mots-clés et de sens sémantique.
+  - **Images** ou **vidéo**. Une vidéo provenant d’une caméra de surveillance peut servir à estimer la circulation sur la route et à informer les gens des éventuels embouteillages.
+* **Semi-structurées**
+  - Serveur web **journaux**, tels que des enregistrements JSON, peuvent aider à compter les requêtes vers différentes pages. L’horodatage d’une requête ne permet pas à lui seul de savoir combien de temps une personne a passé à lire une page.
+  - **Enregistrements des réseaux sociaux** peuvent décrire les liens et les interactions. Ils ne permettent pas d’établir la personnalité ou les intentions d’une personne. Ne collectez et n’analysez des données personnelles qu’à des fins appropriées et avec l’autorisation nécessaire.
 
 En connaissant les différentes sources de données possibles, vous pouvez imaginer divers scénarios où des techniques de science des données peuvent être appliquées pour mieux comprendre une situation et améliorer les processus d’entreprise. 
 
@@ -100,28 +99,28 @@ En science des données, nous nous intéressons aux étapes suivantes du parcour
 <dl>
 <dt>1) Acquisition des données</dt>
 <dd>
-La première étape consiste à collecter les données. Dans bien des cas, le processus est simple, par exemple lorsque des données sont envoyées à une base de données par une application Web. Parfois, cependant, il faut recourir à des techniques spécifiques. Par exemple, le volume de données provenant de capteurs IoT peut être considérable, et il est recommandé d’utiliser des points de terminaison de mise en mémoire tampon, comme IoT Hub, pour collecter toutes les données avant de les traiter.
+La première étape consiste à collecter les données. Dans de nombreux cas, le processus peut être simple, par exemple lorsque des données sont transmises à une base de données par une application Web. Parfois, cependant, il faut recourir à des techniques particulières. Par exemple, le volume des données provenant de capteurs IoT peut être considérable ; il est donc recommandé d’utiliser des points de terminaison de mise en mémoire tampon, tels qu’IoT Hub, pour collecter toutes les données avant de les traiter.
 </dd>
 <dt>2) Stockage des données</dt>
 <dd>
-Le stockage des données peut être difficile, surtout lorsqu’il s’agit de mégadonnées. Lorsqu’on décide comment stocker les données, il est judicieux d’anticiper la façon dont on voudra les interroger plus tard. Il existe plusieurs façons de stocker les données :
+Le stockage des données peut être difficile, surtout lorsqu’il s’agit de mégadonnées. Pour décider comment stocker les données, il est judicieux d’anticiper la manière dont vous souhaiterez les interroger par la suite. Il existe plusieurs façons de stocker les données :
 <ul>
-<li>Une base de données relationnelle stocke un ensemble de tables et utilise un langage spécifique appelé SQL pour les interroger. En général, les tables sont organisées en différents groupes appelés schémas. Dans bien des cas, il faut convertir les données depuis leur forme d’origine pour les adapter au schéma.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Une base de données NoSQL</a> comme <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, n’impose pas de schéma aux données et permet de stocker des données plus complexes, par exemple des documents JSON hiérarchiques ou des graphes. Cependant, les bases de données NoSQL n’offrent pas les riches capacités d’interrogation de SQL et ne peuvent pas assurer l’intégrité référentielle, c’est-à-dire appliquer les règles de structuration des données dans les tables et régir les relations entre celles-ci.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Le stockage en lac de données</a> sert à conserver de grandes collections de données brutes et non structurées. Les lacs de données sont souvent utilisés avec les mégadonnées, lorsque toutes les données ne peuvent pas tenir sur une seule machine et doivent être stockées et traitées par un cluster de serveurs. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> est le format de données souvent utilisé avec les mégadonnées.</li> 
+<li>Une base de données relationnelle stocke un ensemble de tables et utilise un langage spécialisé appelé SQL pour les interroger. En général, les tables sont organisées en différents groupes appelés schémas. Il faut souvent convertir les données depuis leur forme d’origine pour les adapter au schéma.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> Les systèmes peuvent stocker des documents, des paires clé-valeur, des graphes ou d’autres modèles. Par exemple, Azure Cosmos DB for NoSQL stocke des documents JSON et prend en charge les requêtes de type SQL. La validation des schémas, les jointures et les contraintes relationnelles varient selon le produit ; un schéma flexible ne dispense pas de valider les données.</li>
+<li>Un <a href="https://en.wikipedia.org/wiki/Data_lake">lac de données</a> peut contenir des données structurées, semi-structurées et non structurées, sous leur forme d’origine ou après traitement. Les grands ensembles de données peuvent nécessiter un traitement distribué. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, par exemple, est un format orienté colonnes destiné aux données tabulaires structurées, souvent stockées dans un lac de données.</li>
 </ul>
 </dd>
 <dt>3) Traitement des données</dt>
 <dd>
-C’est la partie la plus passionnante du parcours des données : elle consiste à convertir les données depuis leur forme d’origine vers une forme qui peut être utilisée pour la visualisation/ou l’entraînement de modèles. Lorsqu’on travaille avec des données non structurées, comme du texte ou des images, il peut être nécessaire d’utiliser des techniques d’IA pour en extraire des <b>caractéristiques</b> , et ainsi les convertir en données structurées.
+C’est la partie la plus passionnante du parcours des données, qui consiste à convertir les données depuis leur forme d’origine en une forme utilisable pour la visualisation/l’entraînement de modèles. Lorsqu’on traite des données non structurées, telles que du texte ou des images, il peut être nécessaire d’utiliser des techniques d’IA pour en extraire <b>des caractéristiques</b> et ainsi les convertir en données structurées.
 </dd>
-<dt>4) Visualisation / Interprétation humaine</dt>
+<dt>4) Visualisation / Perspectives humaines</dt>
 <dd>
-Bien souvent, pour comprendre les données, nous devons les visualiser. En disposant de différentes techniques de visualisation, nous pouvons trouver la représentation la plus adaptée pour faire ressortir une information. Les scientifiques des données doivent souvent « jouer avec les données », les visualiser à plusieurs reprises et rechercher des relations. Nous pouvons également utiliser des techniques statistiques pour tester une hypothèse ou établir une corrélation entre différents ensembles de données.   
+Bien souvent, pour comprendre les données, il faut les visualiser. Différentes visualisations peuvent révéler des tendances, des lacunes ou des valeurs surprenantes. Les techniques statistiques aident à évaluer des hypothèses et à quantifier les associations, mais une corrélation observée ne permet pas d’établir un lien de causalité.
 </dd>
 <dt>5) Entraînement d’un modèle prédictif</dt>
 <dd>
-Puisque l’objectif ultime de la science des données est de pouvoir prendre des décisions fondées sur les données, nous pouvons utiliser les techniques d’ <a href="http://github.com/microsoft/ml-for-beginners">apprentissage automatique</a> pour construire un modèle prédictif. Nous pouvons ensuite l’utiliser pour faire des prédictions à partir de nouveaux jeux de données de structure similaire.
+Puisque la science des données a pour objectif ultime de permettre de prendre des décisions fondées sur les données, nous pouvons vouloir utiliser les techniques de <a href="http://github.com/microsoft/ml-for-beginners">l’apprentissage automatique</a> pour créer un modèle prédictif. Nous pouvons ensuite l’utiliser pour effectuer des prédictions à partir de nouveaux jeux de données de structure similaire.
 </dd>
 </dl>
 
@@ -139,9 +138,21 @@ Nous pouvons commencer par nous demander : « Que peut-on numériser ? » La sol
 
 Lorsque nous commençons à analyser les résultats de tests à choix multiples, nous pouvons essayer de déterminer quels concepts les étudiants ont du mal à comprendre, et utiliser ces informations pour améliorer le contenu. Pour cela, nous devons concevoir les tests de manière à ce que chaque question corresponde à un concept ou à un bloc de connaissances donné.
 
-Si nous voulons aller encore plus loin, nous pouvons représenter le temps consacré à chaque module en fonction de la catégorie d’âge des étudiants. Nous pourrions découvrir que, pour certaines catégories d’âge, il faut un temps excessivement long pour terminer le module, ou que les étudiants abandonnent avant de l’avoir terminé. Cela peut nous aider à formuler des recommandations d’âge pour le module et à réduire l’insatisfaction des personnes due à des attentes erronées.
+Nous pourrions également comparer les tendances en matière de réussite selon les conditions d’apprentissage, par exemple le type d’appareil utilisé ou l’accès à un espace d’étude calme, lorsque ces informations peuvent être recueillies de manière appropriée. Le temps nécessaire pour terminer ne mesure pas à lui seul les capacités : l’expérience préalable, l’accessibilité, les interruptions et la connectivité peuvent tous avoir une incidence. Combinez ces mesures avec les commentaires volontaires des apprenants avant de modifier le cours, plutôt que d’exclure des apprenants en fonction de leur âge ou d’une autre catégorie démographique.
+
+## Objectifs pédagogiques et prérequis
+
+Vous décrirez le processus de science des données, distinguerez une observation d’une conclusion justifiée et suivrez un exemple de texte, de son acquisition à sa visualisation. Aucune connaissance préalable en statistiques n’est requise ; des bases en Python sont utiles pour le notebook facultatif. Utilisez le [guide d’installation principal](../../INSTALLATION.md).
+
+Avant de collecter des données, définissez un objectif, les autorisations nécessaires et une durée de conservation. Une analyse utile peut s’arrêter à une visualisation claire ou à une décision ; il n’est pas toujours nécessaire d’entraîner un modèle prédictif.
 
 ## 🚀 Défi
+
+### Configuration et résultat attendu
+
+Suivez le guide principal d’ [installation](../../INSTALLATION.md) et installez ses dépendances avant de sélectionner le noyau de votre notebook. Exécutez chaque notebook depuis son propre répertoire. Par défaut, l’accès à Wikipédia en direct est requis ; le notebook explique comment fournir un article HTML enregistré avec `WIKIPEDIA_HTML` en mode hors ligne. Un article indisponible constitue une étape d’acquisition bloquée, et non une analyse réussie mais vide.
+
+Le notebook produit un texte d’article non vide, des scores de mots-clés, un graphique à barres et un nuage de mots dans `outputs` (ou `COURSE_OUTPUT_DIR`). Il n’écrase jamais l’illustration suivie dans le contrôle de version. Le [notebook de référence](solution/notebook.ipynb) analyse l’apprentissage automatique ; les classements dépendent de l’article récupéré. Comparez au moins trois expressions et expliquez pourquoi un score de mot-clé n’est pas une conclusion scientifique.
 
 Dans ce défi, nous allons essayer de trouver des concepts liés au domaine de la science des données en examinant des textes. Nous allons télécharger et traiter un article Wikipédia sur la science des données, puis créer un nuage de mots comme celui-ci :
 

@@ -1,37 +1,20 @@
-# Devoir : Scénarios en Science des Données
+# Référence : Scénarios de science des données
 
-Dans ce premier devoir, nous vous demandons de réfléchir à un processus ou un problème réel dans différents domaines, et comment vous pourriez l'améliorer en utilisant le processus de la Science des Données. Pensez aux points suivants :
+Voici des approches possibles, et non des consignes pour collecter des données personnelles. Une réponse utile commence par une question et ne collecte que les données nécessaires pour y répondre.
 
-1. Quelles données pouvez-vous collecter ?
-1. Comment les collecteriez-vous ?
-1. Comment stockeriez-vous ces données ? Quelle serait leur taille approximative ?
-1. Quels enseignements pourriez-vous tirer de ces données ? Quelles décisions pourrions-nous prendre sur la base de ces données ?
+| Domaine | Question et données minimales | Collecte et stockage | Enseignements possibles et limites | Mesures de protection |
+|---|---|---|---|---|
+| Éducation | Quels concepts nécessitent des explications plus claires ? Recueillir des commentaires facultatifs et anonymes et agréger les résultats des questions du quiz. | Proposer des formulaires de commentaires accessibles ; stocker les résultats agrégés dans un tableau à accès restreint et supprimer les réponses brutes après examen. | Repérer les concepts difficiles, pas les « élèves en difficulté ». L’assiduité et les notes ne suffisent pas à établir une cause ; le travail, le handicap et les responsabilités familiales peuvent influer sur la participation. | Ne pas utiliser la reconnaissance faciale, le suivi des appareils ou des classements publics d’assiduité. Éviter les petits groupes qui pourraient révéler des identités ; proposer un moyen de réponse non numérique. |
+| Vaccination | Quels créneaux de rendez-vous en clinique sont insuffisamment desservis ? Utiliser les réservations agrégées, les disponibilités et les temps d’attente par zone suffisamment vaste. | Utiliser les récapitulatifs autorisés des cliniques ; conserver séparément les données opérationnelles, avec un accès restreint et une durée de conservation définie. | Adapter les horaires des cliniques ou proposer un transport accessible ; un faible taux de réservation ne permet pas d’établir une réticence à se faire vacciner. | Ne pas publier de dossiers de santé individuels ni pénaliser des personnes en fonction de leur statut vaccinal supposé. Examiner les obstacles à l’accès avec la communauté. |
+| Productivité | À quels moments est-ce que je me sens le plus capable de me concentrer ? Noter volontairement la durée des tâches et évaluer mon niveau d’énergie de manière approximative. | Un tableur personnel enregistré localement, consulté chaque semaine et supprimé lorsqu’il n’est plus utile. | Comparer mes propres habitudes sans prétendre qu’il existe un emploi du temps optimal universel ni qu’un effet causal est établi. | Ne pas surveiller les écrans, les messages ou les appareils de collègues ; éviter de consigner des détails sur d’autres personnes. |
 
-Essayez de réfléchir à 3 problèmes/processus différents et décrivez chacun des points ci-dessus pour chaque domaine.
+## Évaluation
 
-Voici quelques domaines et problèmes pour vous aider à démarrer votre réflexion :
+Une réponse complète couvre trois domaines, justifie la collecte et le stockage, précise ce que les données **ne peuvent pas** établir, et inclut le consentement, la minimisation des données, l’accessibilité et la durée de conservation. D’autres solutions sont acceptables si leurs compromis sont expliqués.
 
-1. Comment pouvez-vous utiliser les données pour améliorer le processus éducatif des enfants à l'école ?
-1. Comment pouvez-vous utiliser les données pour contrôler la vaccination pendant une pandémie ?
-1. Comment pouvez-vous utiliser les données pour vous assurer d'être productif au travail ?
+---
 
-## Instructions
-
-Remplissez le tableau suivant (remplacez les domaines suggérés par vos propres idées si nécessaire) :
-
-| Domaine | Problème | Quelles données collecter | Comment stocker les données | Quels enseignements/décisions pouvons-nous tirer | 
-|---------|----------|---------------------------|-----------------------------|-----------------------------------------------|
-| Éducation | À l'université, nous avons généralement une faible participation aux cours, et nous avons l'hypothèse que les étudiants qui assistent aux cours réussissent mieux en moyenne aux examens. Nous voulons stimuler la participation et tester cette hypothèse. | Nous pouvons suivre la participation grâce à des photos prises par la caméra de sécurité en classe, ou en suivant les adresses bluetooth/wifi des téléphones mobiles des étudiants en classe. Les données des examens sont déjà disponibles dans la base de données de l'université. | Si nous utilisons les images des caméras de sécurité, nous devons stocker quelques (5-10) photographies pendant le cours (données non structurées), puis utiliser l'IA pour identifier les visages des étudiants (convertir les données en format structuré). | Nous pouvons calculer les données de participation moyenne pour chaque étudiant et voir s'il existe une corrélation avec les notes des examens. Nous parlerons davantage de corrélation dans la section [probabilité et statistiques](../../04-stats-and-probability/README.md). Pour stimuler la participation des étudiants, nous pouvons publier le classement hebdomadaire de participation sur le portail de l'école et tirer au sort des prix parmi ceux ayant la meilleure participation. |
-| Vaccination | | | | |
-| Productivité | | | | |
-
-> *Nous fournissons une réponse comme exemple, afin que vous puissiez avoir une idée de ce qui est attendu dans ce devoir.*
-
-## Grille d'évaluation
-
-Exemplaire | Adéquat | À améliorer
---- | --- | -- |
-La personne a su identifier des sources de données raisonnables, des moyens de stockage des données et des décisions/enseignements possibles pour tous les domaines | Certains aspects de la solution ne sont pas détaillés, le stockage des données n'est pas discuté, au moins 2 domaines sont décrits | Seules certaines parties de la solution sont décrites, un seul domaine est considéré.
-
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

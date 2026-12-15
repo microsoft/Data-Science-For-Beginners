@@ -1,39 +1,43 @@
 # Visualiser les proportions
 
-|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/fr/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/fr/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Visualiser les proportions - _Sketchnote par [@nitya](https://twitter.com/nitya)_ |
+|Visualiser les proportions - _Croquis-note par [@nitya](https://twitter.com/nitya)_ |
 
-Dans cette leçon, vous utiliserez un ensemble de données axé sur la nature pour visualiser des proportions, comme le nombre de types différents de champignons présents dans un ensemble de données sur les champignons. Explorons ces fascinants champignons à l'aide d'un ensemble de données provenant d'Audubon, qui répertorie des détails sur 23 espèces de champignons à lamelles des familles Agaricus et Lepiota. Vous expérimenterez des visualisations savoureuses telles que :
+Dans cette leçon, vous allez visualiser les **proportions**: effectifs des catégories divisés par le nombre total d’observations. Le jeu de données sur les champignons Agaricus/Lepiota contient 8 124 échantillons hypothétiques répartis sur 23 colonnes. Le nombre de lignes ne correspond ni au nombre d’espèces distinctes ni à une estimation de leur abondance dans la nature.
 
-- Des graphiques en secteurs 🥧
-- Des graphiques en anneaux 🍩
-- Des graphiques en gaufres 🧇
+Ces échantillons servent à apprendre l’analyse de données, et non à déterminer si un vrai champignon peut être consommé sans danger. Vous comparerez trois façons de représenter les parties d’un tout :
 
-> 💡 Un projet très intéressant appelé [Charticulator](https://charticulator.com) de Microsoft Research propose une interface gratuite de glisser-déposer pour les visualisations de données. Dans l'un de leurs tutoriels, ils utilisent également cet ensemble de données sur les champignons ! Vous pouvez donc explorer les données et apprendre à utiliser la bibliothèque en même temps : [Tutoriel Charticulator](https://charticulator.com/tutorials/tutorial4.html).
+- Diagrammes circulaires 🥧
+- Diagrammes en anneau 🍩
+- Diagrammes en gaufre 🧇
 
-## [Quiz avant le cours](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+> 💡 Utilisez les exemples ggplot2 de cette leçon pour explorer le jeu de données sur les champignons. Le dépôt [Charticulator](https://github.com/microsoft/charticulator) est archivé ; ses tutoriels historiques ne constituent pas un parcours d’apprentissage requis ou maintenu.
 
-## Faites connaissance avec vos champignons 🍄
+## [Quiz avant la leçon](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-Les champignons sont très intéressants. Importons un ensemble de données pour les étudier :
+## Familiarisez-vous avec les champignons 🍄
+
+Démarrez R dans le répertoire de cette leçon avec `ggplot2` et `dplyr` déjà installé ; consultez le [guide d’installation et de validation de R](../README.md). Ces échantillons hypothétiques de champignons servent à apprendre l’analyse, pas à identifier des champignons ni à déterminer s’ils sont comestibles sans danger. Importons-les :
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-Un tableau est affiché avec des données intéressantes pour l'analyse :
 
-| classe     | forme-chapeau | surface-chapeau | couleur-chapeau | meurtrissures | odeur    | attache-lamelle | espacement-lamelle | taille-lamelle | couleur-lamelle | forme-pied | racine-pied | surface-pied-au-dessus-anneau | surface-pied-en-dessous-anneau | couleur-pied-au-dessus-anneau | couleur-pied-en-dessous-anneau | type-voile | couleur-voile | nombre-anneaux | type-anneau | couleur-spores | population | habitat |
-| --------- | ------------- | ---------------- | --------------- | ------------- | -------- | ---------------- | ------------------ | -------------- | --------------- | ---------- | ----------- | --------------------------- | --------------------------- | --------------------------- | --------------------------- | --------- | ------------ | -------------- | ---------- | -------------- | ---------- | ------- |
-| Toxique   | Convexe       | Lisse           | Marron          | Meurtri       | Piquant  | Libre           | Serré              | Étroit         | Noir            | Élargi     | Égal        | Lisse                      | Lisse                      | Blanc                      | Blanc                      | Partiel   | Blanc        | Un             | Pendant    | Noir           | Dispersé   | Urbain  |
-| Comestible| Convexe       | Lisse           | Jaune           | Meurtri       | Amande   | Libre           | Serré              | Large          | Noir            | Élargi     | Massue      | Lisse                      | Lisse                      | Blanc                      | Blanc                      | Partiel   | Blanc        | Un             | Pendant    | Marron         | Nombreux   | Herbes  |
-| Comestible| Cloché        | Lisse           | Blanc           | Meurtri       | Anis     | Libre           | Serré              | Large          | Marron          | Élargi     | Massue      | Lisse                      | Lisse                      | Blanc                      | Blanc                      | Partiel   | Blanc        | Un             | Pendant    | Marron         | Nombreux   | Prairies|
-| Toxique   | Convexe       | Écailleux       | Blanc           | Meurtri       | Piquant  | Libre           | Serré              | Étroit         | Marron          | Élargi     | Égal        | Lisse                      | Lisse                      | Blanc                      | Blanc                      | Partiel   | Blanc        | Un             | Pendant    | Noir           | Dispersé   | Urbain  |
-| Comestible| Convexe       | Lisse           | Vert            | Pas meurtri   | Aucun    | Libre           | Serré              | Large          | Noir            | Effilé     | Égal        | Lisse                      | Lisse                      | Blanc                      | Blanc                      | Partiel   | Blanc        | Un             | Évanescent | Marron         | Abondant   | Herbes  |
-| Comestible| Convexe       | Écailleux       | Jaune           | Meurtri       | Amande   | Libre           | Serré              | Large          | Marron          | Élargi     | Massue      | Lisse                      | Lisse                      | Blanc                      | Blanc                      | Partiel   | Blanc        | Un             | Pendant    | Noir           | Nombreux   | Herbes  |
+Un tableau s’affiche, rempli de données intéressantes à analyser :
 
-Vous remarquez immédiatement que toutes les données sont textuelles. Vous devrez convertir ces données pour pouvoir les utiliser dans un graphique. La plupart des données sont en fait représentées comme un objet :
+
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
+| --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
+      
+Les colonnes décrivent des catégories à l’aide de texte. Pour représenter les proportions, comptez les lignes de chaque catégorie ; il n’est pas nécessaire d’attribuer des nombres arbitraires aux noms des catégories. `names()` répertorie les noms des colonnes, et non leurs types de données. Par défaut, `read.csv()` remplace les traits d’union des noms de colonnes par des points, d’où l’utilisation de `cap.color` plutôt que de `cap-color`:
 
 ```r
 names(mushrooms)
@@ -55,7 +59,8 @@ Le résultat est :
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Prenez ces données et convertissez la colonne 'classe' en catégorie :
+
+Regroupez les lignes par la colonne `class` , puis utilisez `n()` pour compter les échantillons de chaque groupe :
 
 ```r
 library(dplyr)
@@ -64,74 +69,83 @@ grouped=mushrooms %>%
   summarise(count=n())
 ```
 
-Maintenant, si vous affichez les données des champignons, vous pouvez voir qu'elles ont été regroupées en catégories selon la classe toxique/comestible :
+
+Affichez le nouveau résumé `grouped`; les lignes d’origine dans `mushrooms` restent disponibles :
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
-| classe | nombre |
+
+| class | count |
 | --------- | --------- |
-| Comestible | 4208 |
-| Toxique    | 3916 |
+| Edible | 4208 |
+| Poisonous| 3916 |
 
-Si vous suivez l'ordre présenté dans ce tableau pour créer vos étiquettes de catégorie de classe, vous pouvez construire un graphique en secteurs.
 
-## Secteurs !
+
+Si vous suivez l’ordre présenté dans ce tableau pour créer les étiquettes des catégories, vous pouvez réaliser un diagramme circulaire. 
+
+## Diagrammes circulaires!
+
+Un **diagramme circulaire** divise un cercle en secteurs proportionnels aux effectifs. Les deux classes forment un tout de 8 124 échantillons : 51,8 % sont comestibles et 48,2 % sont vénéneux. Gardez le tableau à côté du graphique afin que les lecteurs n’aient pas à estimer les valeurs à partir des angles des secteurs.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Voilà, un graphique en secteurs montrant les proportions de ces données selon ces deux classes de champignons. Il est très important de respecter l'ordre des étiquettes, surtout ici, alors assurez-vous de vérifier l'ordre dans lequel le tableau des étiquettes est construit !
 
-![graphique en secteurs](../../../../../translated_images/fr/pie1-wb.685df063673751f4.webp)
+Et voilà un diagramme circulaire montrant les proportions de ces données selon les deux classes de champignons. Il est très important de respecter l’ordre des étiquettes, surtout ici ; pensez donc à vérifier l’ordre dans lequel le tableau des étiquettes est construit!
 
-## Anneaux !
+![diagramme circulaire](../../../../../translated_images/fr/pie1-wb.685df063673751f4.webp)
 
-Un graphique en anneau, un peu plus visuellement intéressant, est un graphique en secteurs avec un trou au milieu. Regardons nos données avec cette méthode.
+## Diagrammes en anneau!
 
-Examinez les différents habitats où poussent les champignons :
+Une variante du diagramme circulaire un peu plus intéressante visuellement est le diagramme en anneau, qui comporte un trou au milieu. Observons nos données avec cette méthode.
+
+Examinons les différents habitats où poussent les champignons :
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-Le résultat est :
-| habitat | nombre |
-| --------- | --------- |
-| Herbes    | 2148 |
-| Feuilles  | 832   |
-| Prairies  | 292   |
-| Sentiers  | 1144  |
-| Urbain    | 368   |
-| Déchets   | 192   |
-| Bois      | 3148  |
 
-Ici, vous regroupez vos données par habitat. Il y en a 7 répertoriés, alors utilisez-les comme étiquettes pour votre graphique en anneau :
+Le résultat est :
+
+| habitat| count |
+| --------- | --------- |
+| Grasses    | 2148 |
+| Leaves| 832 |
+| Meadows    | 292 |
+| Paths| 1144 |
+| Urban    | 368 |
+| Waste| 192 |
+| Wood| 3148 |
+
+
+Ici, vous regroupez les données par habitat. Il y en a 7 dans la liste ; utilisez-les comme étiquettes pour votre diagramme en anneau :
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
-![graphique en anneau](../../../../../translated_images/fr/donut-wb.34e6fb275da9d834.webp)
+![diagramme en anneau](../../../../../translated_images/fr/donut-wb.34e6fb275da9d834.webp)
 
-Ce code utilise deux bibliothèques - ggplot2 et webr. En utilisant la fonction PieDonut de la bibliothèque webr, nous pouvons facilement créer un graphique en anneau !
+Ce code utilise uniquement ggplot2 : une colonne empilée devient un anneau en coordonnées polaires. Les étiquettes proviennent de la même colonne habitat que les effectifs.
 
-Les graphiques en anneau dans R peuvent également être réalisés uniquement avec la bibliothèque ggplot2. Vous pouvez en apprendre davantage à ce sujet [ici](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) et l'essayer vous-même.
+Pour sept catégories, un diagramme à barres horizontal avec étiquettes est souvent plus facile à comparer que des secteurs. Gardez le tableau des effectifs par habitat à côté de l’un ou l’autre graphique afin que les valeurs restent accessibles sans dépendre des couleurs.
 
-Maintenant que vous savez comment regrouper vos données et les afficher sous forme de graphique en secteurs ou en anneau, vous pouvez explorer d'autres types de graphiques. Essayez un graphique en gaufres, qui est simplement une autre façon d'explorer les quantités.
+Maintenant que vous savez regrouper vos données, puis les représenter sous forme de diagramme circulaire ou en anneau, vous pouvez explorer d’autres types de graphiques. Essayez un diagramme en gaufre, une autre façon de représenter les quantités.
 
-## Gaufres !
+## Diagrammes en gaufre!
 
-Un graphique de type 'gaufre' est une autre manière de visualiser les quantités sous forme de tableau 2D de carrés. Essayez de visualiser les différentes quantités de couleurs de chapeau de champignon dans cet ensemble de données. Pour ce faire, vous devez installer une bibliothèque d'assistance appelée [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) et l'utiliser pour générer votre visualisation :
-
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
+Un diagramme en gaufre représente les proportions sous la forme d’une grille de carrés. Nous pouvons le créer avec ggplot2, déjà chargé, sans installer un autre package pendant l’analyse.
 
 Sélectionnez un segment de vos données à regrouper :
 
@@ -140,34 +154,45 @@ library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Créez un graphique en gaufres en créant des étiquettes, puis en regroupant vos données :
+Créez un diagramme en gaufre en définissant des étiquettes, puis en regroupant vos données :
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-Avec un graphique en gaufres, vous pouvez clairement voir les proportions des couleurs de chapeau dans cet ensemble de données sur les champignons. Fait intéressant, il y a beaucoup de champignons avec des chapeaux verts !
+La méthode des plus grands restes commence par attribuer des tuiles entières, puis distribue les tuiles restantes aux fractions les plus grandes. Les 1 000 tuiles totalisent 100 % ; l’écart entre chaque catégorie et sa proportion exacte est inférieur à une tuile. Les noms des couleurs correspondent aux catégories, et non à un ordre de tri présumé.
 
-![graphique en gaufres](../../../../../translated_images/fr/waffle.aaa75c5337735a6e.webp)
+![diagramme en gaufre](../../../../../translated_images/fr/waffle.aaa75c5337735a6e.webp)
 
-Dans cette leçon, vous avez appris trois façons de visualiser les proportions. Tout d'abord, vous devez regrouper vos données en catégories, puis décider de la meilleure façon de les afficher - en secteurs, en anneau ou en gaufres. Tous sont délicieux et offrent à l'utilisateur un aperçu instantané d'un ensemble de données.
+Vous avez pratiqué trois façons de représenter les parties d’un tout. Avant d’en choisir une, vérifiez que les catégories ne se chevauchent pas et que leurs effectifs correspondent au total indiqué. Gardez les effectifs exacts à disposition et utilisez un diagramme à barres lorsque les comparaisons précises importent davantage qu’une représentation des parties d’un tout.
 
 ## 🚀 Défi
 
-Essayez de recréer ces graphiques savoureux dans [Charticulator](https://charticulator.com).
+Utilisez ggplot2 pour comparer les effectifs des mêmes catégories dans un diagramme circulaire et un diagramme à barres. Gardez des étiquettes et des couleurs cohérentes, puis expliquez quel graphique permet de mieux comparer les petites différences.
 
-## [Quiz après le cours](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+## [Quiz après la leçon](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-## Révision et auto-apprentissage
+## Révision et étude autonome
 
-Parfois, il n'est pas évident de savoir quand utiliser un graphique en secteurs, en anneau ou en gaufres. Voici quelques articles à lire sur ce sujet :
+Il n’est pas toujours évident de savoir quand utiliser un diagramme circulaire, en anneau ou en gaufre. Voici quelques articles à lire sur le sujet :
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -177,11 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Faites des recherches pour trouver plus d'informations sur cette décision délicate.
+Faites des recherches pour trouver d’autres informations sur cette décision délicate.
 
 ## Devoir
 
-[Essayez-le dans Excel](assignment.md)
+[Essayez dans Excel](../../11-visualization-proportions/assignment.md)
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

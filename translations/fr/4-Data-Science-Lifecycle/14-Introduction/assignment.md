@@ -1,26 +1,34 @@
-# Évaluation d'un ensemble de données
+# Évaluer un jeu de données
 
-Un client a sollicité votre équipe pour l'aider à analyser les habitudes de dépenses saisonnières des clients de taxis à New York.
+Un client a sollicité votre équipe pour l’aider à étudier les habitudes saisonnières de dépenses des clients des taxis à New York.
 
-Il souhaite savoir : **Les passagers des taxis jaunes à New York donnent-ils plus de pourboires aux chauffeurs en hiver ou en été ?**
+Il veut savoir : **Les passagers des taxis jaunes de New York donnent-ils davantage de pourboires aux chauffeurs en hiver ou en été?**
 
-Votre équipe est dans la phase [Capture](Readme.md#Capturing) du cycle de vie de la science des données, et vous êtes chargé de gérer l'ensemble de données. On vous a fourni un notebook et des [données](../../../../data/taxi.csv) à explorer.
+Votre équipe se trouve à l’étape de [Collecte](README.md#capturing) du cycle de vie de la science des données, et vous êtes chargé de traiter le jeu de données. On vous a fourni un notebook et [des données](../../../../data/taxi.csv) à explorer.
 
-Dans ce répertoire, vous trouverez un [notebook](../../../../4-Data-Science-Lifecycle/14-Introduction/notebook.ipynb) qui utilise Python pour charger les données des trajets des taxis jaunes provenant de la [NYC Taxi & Limousine Commission](https://docs.microsoft.com/en-us/azure/open-datasets/dataset-taxi-yellow?tabs=azureml-opendatasets).
-Vous pouvez également ouvrir le fichier de données des taxis dans un éditeur de texte ou un logiciel de tableur comme Excel.
+Dans ce répertoire se trouve un [notebook](notebook.ipynb) qui utilise Python pour charger des données sur les trajets en taxi jaune provenant de la [NYC Taxi & Limousine Commission](https://learn.microsoft.com/azure/open-datasets/dataset-taxi-yellow).
+Vous pouvez également ouvrir le fichier de données sur les taxis dans un éditeur de texte ou un tableur comme Excel.
 
 ## Instructions
 
-- Évaluez si les données de cet ensemble peuvent répondre à la question posée.
-- Explorez le [catalogue de données ouvertes de NYC](https://data.cityofnewyork.us/browse?sortBy=most_accessed&utf8=%E2%9C%93). Identifiez un ensemble de données supplémentaire qui pourrait être utile pour répondre à la question du client.
-- Rédigez 3 questions que vous poseriez au client pour obtenir des clarifications et mieux comprendre le problème.
+- Évaluez si les données de ce jeu de données peuvent ou non aider à répondre à la question.
+- Explorez le [catalogue NYC Open Data](https://data.cityofnewyork.us/browse). Identifiez un jeu de données supplémentaire qui pourrait éventuellement aider à répondre à la question du client.
+- Rédigez trois questions que vous poseriez au client pour clarifier le problème.
 
-Consultez le [dictionnaire de l'ensemble de données](https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) et le [guide utilisateur](https://www1.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf) pour plus d'informations sur les données.
+Consultez le [dictionnaire des données](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) et le [guide de l’utilisateur](https://www.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf) pour en savoir plus.
 
 ## Barème
 
-Exemplaire | Adéquat | À améliorer
---- | --- | --- |
+| Critère | Excellent | Adéquat | À améliorer |
+| --- | --- | --- | --- |
+| Pertinence des données | Vérifie les dates, les unités, les valeurs manquantes et l’échantillon de 200 lignes ; distingue cet échantillon de l’ensemble des trajets à New York. Explique que les pourboires enregistrés excluent les pourboires en espèces. | Vérifie les dates et les colonnes pertinentes ; relève au moins une limite. | Suppose que l’échantillon représente l’ensemble des trajets sans le vérifier. |
+| Éléments de preuve supplémentaires | Cite un jeu de données supplémentaire et explique ses clés de jointure, sa couverture et en quoi il aiderait à répondre à la question. | Identifie un jeu de données pertinent et son utilité. | Ne fournit aucune source ou aucun lien avec la question. |
+| Questions aux parties prenantes | Pose trois questions distinctes portant sur le sens de « plus » (montant ou pourcentage), la population/la période et la décision visée. | Pose trois questions pertinentes, dont certaines se recoupent. | Pose moins de trois questions pertinentes. |
+| Conclusion | Justifie si des éléments de preuve supplémentaires sont nécessaires sans affirmer l’existence d’un effet saisonnier causal. | Formule une conclusion en mentionnant une limite. | Affirme sans fondement qu’une saison l’emporte. |
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de faire appel à une traduction professionnelle humaine. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,303 +1,380 @@
-# Ciencia de Datos en la Nube: El camino del "Azure ML SDK"
+# Ciencia de datos en la nube: Azure Machine Learning SDK v2
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/19-DataScience-Cloud.177b38fb86301fc6.webp)|
-|:---:|
-| Ciencia de Datos en la Nube: Azure ML SDK - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
+## Introducción
 
-Tabla de contenidos:
+En la lección 18 usaste Azure Machine Learning Studio para describir un
+experimento de entrenamiento. Aquí describes la misma tarea clásica de clasificación tabular en
+Python. La plataforma sigue siendo **Azure Machine Learning**, y no un servicio de IA
+diferente.
 
-- [Ciencia de Datos en la Nube: El camino del "Azure ML SDK"](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Cuestionario previo a la clase](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [1. Introducción](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.1 ¿Qué es Azure ML SDK?](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.2 Introducción al proyecto de predicción de insuficiencia cardíaca y al conjunto de datos](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [2. Entrenamiento de un modelo con Azure ML SDK](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.1 Crear un espacio de trabajo de Azure ML](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.2 Crear una instancia de cómputo](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.3 Cargar el conjunto de datos](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.4 Crear Notebooks](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.5 Entrenar un modelo](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.1 Configurar espacio de trabajo, experimento, clúster de cómputo y conjunto de datos](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.2 Configuración de AutoML y entrenamiento](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [3. Despliegue del modelo y consumo del endpoint con Azure ML SDK](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.1 Guardar el mejor modelo](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.2 Despliegue del modelo](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.3 Consumo del endpoint](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [🚀 Desafío](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Cuestionario posterior a la clase](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Revisión y autoestudio](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Tarea](../../../../5-Data-Science-In-Cloud/19-Azure)
+Empieza localmente: puedes validar los datos y construir objetos del SDK sin iniciar
+sesión ni gastar dinero. El entrenamiento y la implementación opcional son pasos separados y expresamente
+autorizados. **Las comprobaciones sin conexión no demuestran que un trabajo o punto de conexión en la nube
+funcione.**
 
-## [Cuestionario previo a la clase](https://ff-quizzes.netlify.app/en/ds/quiz/36)
+[Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ds/quiz/36)
 
-## 1. Introducción
+## Objetivos de aprendizaje
 
-### 1.1 ¿Qué es Azure ML SDK?
+Relacionarás las etapas de captura, análisis y mantenimiento del ciclo de vida con
+activos versionados de Azure ML. Una versión es una instantánea con nombre que permite
+identificar qué entradas produjeron un resultado.
 
-Los científicos de datos y desarrolladores de IA utilizan el SDK de Azure Machine Learning para construir y ejecutar flujos de trabajo de aprendizaje automático con el servicio de Azure Machine Learning. Puedes interactuar con el servicio en cualquier entorno de Python, incluidos Jupyter Notebooks, Visual Studio Code o tu IDE de Python favorito.
+Al terminar, podrás preparar una partición que evite la filtración de datos, describir un trabajo de AutoML acotado, rastrear el linaje de los datos,
+trabajo/entorno/modelo/y explicar cómo probar y
+eliminar un punto de conexión administrado autenticado opcional.
 
-Áreas clave del SDK incluyen:
+## Fundamentos conceptuales
 
-- Explorar, preparar y gestionar el ciclo de vida de tus conjuntos de datos utilizados en experimentos de aprendizaje automático.
-- Administrar recursos en la nube para monitoreo, registro y organización de tus experimentos de aprendizaje automático.
-- Entrenar modelos localmente o utilizando recursos en la nube, incluyendo entrenamiento acelerado por GPU.
-- Usar aprendizaje automático automatizado, que acepta parámetros de configuración y datos de entrenamiento. Itera automáticamente a través de algoritmos y configuraciones de hiperparámetros para encontrar el mejor modelo para realizar predicciones.
-- Desplegar servicios web para convertir tus modelos entrenados en servicios RESTful que pueden ser consumidos en cualquier aplicación.
+El objetivo `DEATH_EVENT` significa **muerte durante el seguimiento entre pacientes con insuficiencia cardíaca
+con insuficiencia cardíaca**. No significa un ataque cardíaco ni la aparición de insuficiencia cardíaca. Este
+pequeño conjunto de datos históricos es para fines educativos, no para diagnóstico, triaje ni tratamiento.
+La variación en los períodos de seguimiento y la población seleccionada limitan la generalización.
 
-[Aprende más sobre el SDK de Azure Machine Learning](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+Omitimos `time` (la duración del seguimiento) de los predictores porque no se conoce en
+el momento de predicción de referencia propuesto. Eliminarla no convierte este ejercicio
+en un modelo clínico validado. Consulta la [lección 18](../18-Low-Code/README.md) para conocer
+el significado de las características, la atribución de la fuente y la configuración correspondiente en Studio.
 
-En la [lección anterior](../18-Low-Code/README.md), vimos cómo entrenar, desplegar y consumir un modelo de manera Low code/No code. Utilizamos el conjunto de datos de insuficiencia cardíaca para generar un modelo de predicción de insuficiencia cardíaca. En esta lección, vamos a hacer exactamente lo mismo pero utilizando el SDK de Azure Machine Learning.
-
-![esquema-del-proyecto](../../../../5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG)
-
-### 1.2 Introducción al proyecto de predicción de insuficiencia cardíaca y al conjunto de datos
-
-Consulta [aquí](../18-Low-Code/README.md) la introducción al proyecto de predicción de insuficiencia cardíaca y al conjunto de datos.
-
-## 2. Entrenamiento de un modelo con Azure ML SDK
-### 2.1 Crear un espacio de trabajo de Azure ML
-
-Para simplificar, vamos a trabajar en un notebook de Jupyter. Esto implica que ya tienes un espacio de trabajo y una instancia de cómputo. Si ya tienes un espacio de trabajo, puedes saltar directamente a la sección 2.3 Creación de Notebook.
-
-Si no, sigue las instrucciones en la sección **2.1 Crear un espacio de trabajo de Azure ML** en la [lección anterior](../18-Low-Code/README.md) para crear un espacio de trabajo.
-
-### 2.2 Crear una instancia de cómputo
-
-En el [espacio de trabajo de Azure ML](https://ml.azure.com/) que creamos anteriormente, ve al menú de cómputo y verás los diferentes recursos de cómputo disponibles.
-
-![instancia-de-cómputo-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/compute-instance-1.PNG)
-
-Vamos a crear una instancia de cómputo para provisionar un notebook de Jupyter. 
-1. Haz clic en el botón + Nuevo. 
-2. Asigna un nombre a tu instancia de cómputo.
-3. Elige tus opciones: CPU o GPU, tamaño de la VM y número de núcleos.
-4. Haz clic en el botón Crear.
-
-¡Felicidades, acabas de crear una instancia de cómputo! Usaremos esta instancia de cómputo para crear un Notebook en la sección [Creación de Notebooks](../../../../5-Data-Science-In-Cloud/19-Azure).
-
-### 2.3 Cargar el conjunto de datos
-Consulta la [lección anterior](../18-Low-Code/README.md) en la sección **2.3 Cargar el conjunto de datos** si aún no has subido el conjunto de datos.
-
-### 2.4 Crear Notebooks
-
-> **_NOTA:_** Para el siguiente paso puedes crear un nuevo notebook desde cero, o puedes subir el [notebook que creamos](../../../../5-Data-Science-In-Cloud/19-Azure/notebook.ipynb) en tu Azure ML Studio. Para subirlo, simplemente haz clic en el menú "Notebook" y sube el notebook.
-
-Los notebooks son una parte realmente importante del proceso de ciencia de datos. Pueden ser utilizados para realizar análisis exploratorio de datos (EDA), llamar a un clúster de cómputo para entrenar un modelo, o llamar a un clúster de inferencia para desplegar un endpoint. 
-
-Para crear un Notebook, necesitamos un nodo de cómputo que esté sirviendo la instancia de notebook de Jupyter. Regresa al [espacio de trabajo de Azure ML](https://ml.azure.com/) y haz clic en Instancias de cómputo. En la lista de instancias de cómputo deberías ver la [instancia de cómputo que creamos anteriormente](../../../../5-Data-Science-In-Cloud/19-Azure). 
-
-1. En la sección de Aplicaciones, haz clic en la opción Jupyter. 
-2. Marca la casilla "Sí, entiendo" y haz clic en el botón Continuar.
-![notebook-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-1.PNG)
-3. Esto debería abrir una nueva pestaña del navegador con tu instancia de notebook de Jupyter como se muestra. Haz clic en el botón "Nuevo" para crear un notebook.
-
-![notebook-2](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-2.PNG)
-
-Ahora que tenemos un Notebook, podemos comenzar a entrenar el modelo con Azure ML SDK.
-
-### 2.5 Entrenar un modelo
-
-Primero que nada, si alguna vez tienes dudas, consulta la [documentación del SDK de Azure ML](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Contiene toda la información necesaria para entender los módulos que vamos a ver en esta lección.
-
-#### 2.5.1 Configurar espacio de trabajo, experimento, clúster de cómputo y conjunto de datos
-
-Necesitas cargar el `workspace` desde el archivo de configuración utilizando el siguiente código:
-
-```python
-from azureml.core import Workspace
-ws = Workspace.from_config()
+```text
+source CSV + checksum → fixed train/test split → versioned training data
+                                            → AutoML parent/child jobs
+                                            → resolved training environment
+                                            → versioned MLflow model
+                                            → optional HTTPS deployment
 ```
 
-Esto devuelve un objeto de tipo `Workspace` que representa el espacio de trabajo. Luego necesitas crear un `experiment` utilizando el siguiente código:
+## 1. Prepara tu entorno local
 
-```python
-from azureml.core import Experiment
-experiment_name = 'aml-experiment'
-experiment = Experiment(ws, experiment_name)
-```
-Para obtener o crear un experimento desde un espacio de trabajo, solicitas el experimento utilizando el nombre del experimento. El nombre del experimento debe tener entre 3 y 36 caracteres, comenzar con una letra o un número, y solo puede contener letras, números, guiones bajos y guiones. Si el experimento no se encuentra en el espacio de trabajo, se crea un nuevo experimento.
+Usa el entorno Python del curso para los cuadernos. Instala el perfil adicional de
+[nube](../../../../5-Data-Science-In-Cloud/19-Azure/requirements.txt) en un entorno aislado, no en el
+entorno que ejecuta una aplicación de producción. Python 3.10–3.13 cumple estos
+requisitos del paquete cliente; el entorno de entrenamiento de AutoML administrado remotamente
+es otro entorno.
 
-Ahora necesitas crear un clúster de cómputo para el entrenamiento utilizando el siguiente código. Ten en cuenta que este paso puede tardar unos minutos. 
+Las versiones públicas estables comprobadas el **11 de diciembre de 2026** son
+`azure-ai-ml==1.35.2` y `azure-identity==1.27.1`. «SDK v2» es la generación de la API;
+la versión del `1.x` paquete no **lo** convierte en SDK v1. No se utiliza la ruta
+`azureml.core`/`azureml-sdk` retirada. No copies sus ejemplos de `AutoMLConfig`,
+`AciWebservice` ni de `Model.deploy` en este cuaderno.
 
-```python
-from azureml.core.compute import AmlCompute
+Desde `5-Data-Science-In-Cloud/19-Azure`:
 
-aml_name = "heart-f-cluster"
-try:
-    aml_compute = AmlCompute(ws, aml_name)
-    print('Found existing AML compute context.')
-except:
-    print('Creating new AML compute context.')
-    aml_config = AmlCompute.provisioning_configuration(vm_size = "Standard_D2_v2", min_nodes=1, max_nodes=3)
-    aml_compute = AmlCompute.create(ws, name = aml_name, provisioning_configuration = aml_config)
-    aml_compute.wait_for_completion(show_output = True)
-
-cts = ws.compute_targets
-compute_target = cts[aml_name]
+```console
+python -m pip install -r requirements.txt
+python -m unittest discover -s . -p test_cloud_workflow.py -v
 ```
 
-Puedes obtener el conjunto de datos desde el espacio de trabajo utilizando el nombre del conjunto de datos de la siguiente manera:
+Estas pruebas crean y serializan entidades reales del SDK con la red bloqueada.
+También rechazan entradas de puntuación mal formadas. No autentican, envían
+trabajos ni validan permisos del servicio.
 
-```python
-dataset = ws.datasets['heart-failure-records']
-df = dataset.to_pandas_dataframe()
-df.describe()
-```
-#### 2.5.2 Configuración de AutoML y entrenamiento
+### Obtén y prepara los datos
 
-Para configurar AutoML, utiliza la clase [AutoMLConfig](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.automlconfig(class)?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Descarga el archivo [ZIP de registros clínicos de insuficiencia cardíaca de UCI](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)
+y extráelo en `heart_failure_clinical_records_dataset.csv` la carpeta `artifacts/source`.
+Como alternativa, obtén los mismos bytes desde el [espejo de Kaggle del curso](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
+No cargues datos personales de pacientes. Los bytes de origen se verificaron con este SHA-256:
 
-Como se describe en la documentación, hay muchos parámetros con los que puedes jugar. Para este proyecto, utilizaremos los siguientes parámetros:
-
-- `experiment_timeout_minutes`: El tiempo máximo (en minutos) que se permite que el experimento se ejecute antes de que se detenga automáticamente y los resultados se hagan disponibles automáticamente.
-- `max_concurrent_iterations`: El número máximo de iteraciones de entrenamiento concurrentes permitidas para el experimento.
-- `primary_metric`: La métrica principal utilizada para determinar el estado del experimento.
-- `compute_target`: El objetivo de cómputo de Azure Machine Learning para ejecutar el experimento de aprendizaje automático automatizado.
-- `task`: El tipo de tarea a ejecutar. Los valores pueden ser 'classification', 'regression' o 'forecasting' dependiendo del tipo de problema de aprendizaje automático automatizado a resolver.
-- `training_data`: Los datos de entrenamiento que se utilizarán dentro del experimento. Debe contener tanto características de entrenamiento como una columna de etiquetas (opcionalmente una columna de pesos de muestra).
-- `label_column_name`: El nombre de la columna de etiquetas.
-- `path`: La ruta completa a la carpeta del proyecto de Azure Machine Learning.
-- `enable_early_stopping`: Si se habilita la terminación anticipada si la puntuación no mejora a corto plazo.
-- `featurization`: Indicador de si el paso de featurización debe realizarse automáticamente o no, o si se debe utilizar una featurización personalizada.
-- `debug_log`: El archivo de registro para escribir información de depuración.
-
-```python
-from azureml.train.automl import AutoMLConfig
-
-project_folder = './aml-project'
-
-automl_settings = {
-    "experiment_timeout_minutes": 20,
-    "max_concurrent_iterations": 3,
-    "primary_metric" : 'AUC_weighted'
-}
-
-automl_config = AutoMLConfig(compute_target=compute_target,
-                             task = "classification",
-                             training_data=dataset,
-                             label_column_name="DEATH_EVENT",
-                             path = project_folder,  
-                             enable_early_stopping= True,
-                             featurization= 'auto',
-                             debug_log = "automl_errors.log",
-                             **automl_settings
-                            )
-```
-Ahora que tienes tu configuración lista, puedes entrenar el modelo utilizando el siguiente código. Este paso puede tardar hasta una hora dependiendo del tamaño de tu clúster.
-
-```python
-remote_run = experiment.submit(automl_config)
-```
-Puedes ejecutar el widget RunDetails para mostrar los diferentes experimentos.
-```python
-from azureml.widgets import RunDetails
-RunDetails(remote_run).show()
-```
-## 3. Despliegue del modelo y consumo del endpoint con Azure ML SDK
-
-### 3.1 Guardar el mejor modelo
-
-El `remote_run` es un objeto de tipo [AutoMLRun](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Este objeto contiene el método `get_output()` que devuelve la mejor ejecución y el modelo ajustado correspondiente.
-
-```python
-best_run, fitted_model = remote_run.get_output()
-```
-Puedes ver los parámetros utilizados para el mejor modelo simplemente imprimiendo el `fitted_model` y ver las propiedades del mejor modelo utilizando el método [get_properties()](https://docs.microsoft.com/python/api/azureml-core/azureml.core.run(class)?view=azure-ml-py#azureml_core_Run_get_properties?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-
-```python
-best_run.get_properties()
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
 ```
 
-Ahora registra el modelo con el método [register_model](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?view=azure-ml-py#register-model-model-name-none--description-none--tags-none--iteration-none--metric-none-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-```python
-model_name = best_run.properties['model_name']
-script_file_name = 'inference/score.py'
-best_run.download_file('outputs/scoring_file_v_1_0_0.py', 'inference/score.py')
-description = "aml heart failure project sdk"
-model = best_run.register_model(model_name = model_name,
-                                model_path = './outputs/',
-                                description = description,
-                                tags = None)
+El [script de preparación](../../../../5-Data-Science-In-Cloud/19-Azure/cloud_workflow.py) comprueba esta suma de verificación, las 13 columnas de origen,
+los valores numéricos finitos, 299 filas y los recuentos de objetivos (203 ceros, 96 unos).
+Cualquier descarga distinta debe investigarse, no aceptarse silenciosamente como versión 1.
+
+```console
+python cloud_workflow.py artifacts/source/heart_failure_clinical_records_dataset.csv --output artifacts
 ```
-### 3.2 Despliegue del modelo
 
-Una vez que el mejor modelo está guardado, podemos desplegarlo con la clase [InferenceConfig](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model.inferenceconfig?view=azure-ml-py?ocid=AID3041109). InferenceConfig representa la configuración para un entorno personalizado utilizado para el despliegue. La clase [AciWebservice](https://docs.microsoft.com/python/api/azureml-core/azureml.core.webservice.aciwebservice?view=azure-ml-py) representa un modelo de aprendizaje automático desplegado como un endpoint de servicio web en Azure Container Instances. Un servicio web desplegado se crea a partir de un modelo, script y archivos asociados. El servicio web resultante es un endpoint HTTP balanceado con una API REST. Puedes enviar datos a esta API y recibir la predicción devuelta por el modelo.
+Escribe 239 filas de entrenamiento y 60 filas reservadas para prueba, un archivo `MLTable` junto a cada CSV,
+`request.json` y `data-manifest.json`. Un MLTable describe cómo leer una tabla.
+Cada archivo convierte explícitamente `DEATH_EVENT` a entero: el texto CSV no
+declara tipos de columna y Studio rechaza los objetivos decimales inferidos para la
+clasificación. Esta instrucción de lectura no modifica los valores del CSV.
+El SDK carga la carpeta solo cuando registras explícitamente los datos.
 
-El modelo se despliega utilizando el método [deploy](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model(class)?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false--show-output-false-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+La partición usa la semilla 42 dentro de cada clase objetivo, con 19 casos positivos en la prueba.
+Mantén ese conjunto de prueba fuera de la selección del modelo. Los CSV preparados contienen 11 predictores de referencia
+más el objetivo; ninguno incluye `time`.
+
+### Abre los cuadernos
+
+Ejecuta [el cuaderno guiado](notebook.ipynb) desde el directorio de esta lección. Empieza
+con entradas sintéticas únicamente para probar el formato de la solicitud, no para simular evidencia clínica. Ejecuta
+el cuaderno de referencia [desde](solution/notebook.ipynb) la carpeta `solution`;
+; localiza explícitamente la función auxiliar principal y los artefactos.
+
+Todos los interruptores de nube del cuaderno de referencia tienen por defecto el valor `False`. Déjalos desactivados hasta que se cumpla la
+condición siguiente. No uses «Ejecutar todo» después de habilitar operaciones en la nube.
+
+## 2. Autoriza una pequeña ejecución de entrenamiento
+
+Usa un espacio de trabajo de Azure ML existente y aprobado explícitamente. Acuerda la suscripción,
+el grupo de recursos, la región, los permisos aprobados por el administrador, la cuota de CPU y el
+presupuesto antes de iniciar sesión. El cuaderno nunca crea un espacio de trabajo ni
+asigna roles. Pide al administrador únicamente las operaciones necesarias del espacio de trabajo para datos,/trabajos,
+procesamiento y, (si es necesario,) puntos de conexión; no solicites acceso de propietario en toda la suscripción.
+
+Tras obtener la autorización, autentícate con Azure CLI en tu equipo y selecciona
+la suscripción aprobada. La referencia usa `AzureCliCredential` para que
+use ese inicio de sesión deliberado en lugar de intentar usar credenciales no relacionadas. Configura
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZUREML_WORKSPACE_NAME` y
+`AZUREML_TRAINING_SKU` en tu shell local. Estos identificadores son parámetros de configuración,
+no secretos; nunca incluyas tokens ni credenciales en un cuaderno.
+
+La SKU se elige deliberadamente tras comprobar la disponibilidad regional, la memoria,
+el precio y la cuota. Un tamaño de CPU como `Standard_DS3_v2` es un ejemplo, no una
+promesa de capacidad ni de precio fijo.
+
+| Configuración | Valor predeterminado del curso | Motivo |
+| --- | --- | --- |
+| Nodos de entrenamiento | Mínimo 0, máximo 1 | Reduce la capacidad de proceso de entrenamiento inactiva. |
+| Reducción de escala por inactividad | 120 segundos | Evita un nodo mínimo siempre activo. |
+| Concurrencia de prueba | 1 | Limita el entrenamiento simultáneo. |
+| Tiempo de espera de AutoML / tiempo de espera de la prueba | 20 / 5 minutos | Limita la búsqueda; no se garantiza un modelo útil. |
+| Pruebas / pliegues de validación | 3 / 3 | Búsqueda pequeña con validación cruzada solo con los datos de entrenamiento. |
+| Ensamblado / trabajos de explicabilidad | Desactivados inicialmente | Evita trabajo adicional fuera del tiempo de espera principal. |
+| Instancia de proceso del cuaderno | No es necesaria | Orquesta localmente en lugar de alquilar otra máquina virtual. |
+| Implementación en línea | Desactivada | La inferencia aprovisionada puede generar cargos incluso cuando está inactiva. |
+
+Los tiempos de espera no son un límite monetario: la cola,/el aprovisionamiento, el almacenamiento y la limpieza pueden
+prolongar el tiempo transcurrido. La referencia también cancela un trabajo de entrenamiento sin terminar
+después de una ventana local de supervisión de 30 minutos. Supervisa Cost Management y el
+trabajo en Studio; desconectar el cuaderno no **lo** cancela en remoto.
+
+## 3. Crea, inspecciona y rastrea el trabajo
+
+La función auxiliar crea un trabajo sin enviarlo a Azure. Empieza con un objeto pequeño:
 
 ```python
-from azureml.core.model import InferenceConfig, Model
-from azureml.core.webservice import AciWebservice
-
-inference_config = InferenceConfig(entry_script=script_file_name, environment=best_run.get_environment())
-
-aciconfig = AciWebservice.deploy_configuration(cpu_cores = 1,
-                                               memory_gb = 1,
-                                               tags = {'type': "automl-heart-failure-prediction"},
-                                               description = 'Sample service for AutoML Heart Failure Prediction')
-
-aci_service_name = 'automl-hf-sdk'
-aci_service = Model.deploy(ws, aci_service_name, [model], inference_config, aciconfig)
-aci_service.wait_for_deployment(True)
-print(aci_service.state)
+from cloud_workflow import build_training_job
+job = build_training_job("approved-compute", "azureml:heart-failure-baseline-train:1", "ds19-example")
 ```
-Este paso debería tardar unos minutos.
 
-### 3.3 Consumo del endpoint
+La referencia registra la carpeta preparada como una MLTable con versión explícita,
+y luego proporciona a esta función el ID del activo devuelto. Usa clasificación,
+`AUC_weighted` y validación cruzada de tres pliegues. AUC mide la clasificación relativa a través de
+umbrales; no es una probabilidad individual calibrada ni una aprobación clínica.
+Inspecciona también la recuperación por clase, la matriz de confusión y las limitaciones de la población.
 
-Puedes consumir tu endpoint creando una entrada de muestra:
+Después de que un **trabajo principal se haya completado** usa la opción **Modelos + trabajos secundarios** de Studio para inspeccionar
+la prueba seleccionada. Registra el nombre exacto de su trabajo secundario y una métrica principal finita
+entre 0 y 1. No selecciones el modelo examinando los resultados del conjunto de prueba reservado. La
+referencia te pide deliberadamente que revises ese trabajo secundario en vez de introducir un
+segundo entorno de ejecución local de AutoML/MLflow.
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
+En **Salidas + registros**, verifica que la carpeta `outputs/mlflow-model` contenga
+`MLmodel`, la firma del modelo y su archivo `conda.yaml`. El cuaderno registra
+esa carpeta, no un archivo pickle supuesto, con un nombre y una versión de modelo explícitos.
+Luego descarga el modelo registrado mediante la API de activos de modelo y comprueba
+la firma de las características, la ubicación del archivo de dependencias y los hashes de los archivos sin
+deserializar el modelo. Así también se evita `jobs.download()`, que internamente llama a
+la recuperación no admitida del trabajo secundario en algunas ejecuciones de AutoML.
+Comprueba que el trabajo seleccionado sea un trabajo secundario completado que figure bajo este principal.
+Algunos trabajos secundarios de AutoML pueden aparecer en la lista del SDK, pero no se pueden recuperar con
+`jobs.get(child_name)`. La referencia usa el listado, no esa recuperación no admitida.
+Si en el listado no aparece el entorno, copia la referencia versionada
+resuelta **del entorno** desde Studio en `REVIEWED_ENVIRONMENT_ID`.
+. No sustituyas la referencia por una versión supuesta ni una `latest` etiqueta.
 
-test_sample = str.encode(json.dumps(data))
-```
-Y luego puedes enviar esta entrada a tu modelo para obtener una predicción:
-```python
-response = aci_service.run(input_data=test_sample)
-response
-```  
-Esto debería generar `'{"result": [false]}'`. Esto significa que la entrada del paciente que enviamos al endpoint generó la predicción `false`, lo que indica que esta persona no es propensa a sufrir un ataque al corazón.
+La referencia busca esa versión exacta del entorno en su registro o en el espacio de trabajo actual;
+un ID bien formado pero inexistente no es suficiente.
+Registra el ID del entorno resuelto y su procedencia junto con los ID de los datos,
+el trabajo principal, el trabajo secundario y el modelo en `lineage.json`. Conserva la definición del entorno,
+el código de entrenamiento generado y los archivos de dependencias del modelo con la evidencia de tu ejecución.
+No se afirma que la referencia del entorno revisada manualmente se haya
+inferido automáticamente a partir del SDK.
 
-¡Felicidades! Acabas de consumir el modelo desplegado y entrenado en Azure ML con el Azure ML SDK.
+La referencia se niega a sobrescribir un `lineage.json`. Antes de iniciar
+otra ejecución, termina y verifica la limpieza; luego conserva ese recibo en el directorio de evidencia, bajo el ID de su ejecución.
+Nunca elimines un recibo de una ejecución sin terminar solo para eludir
+esta comprobación: es la forma de encontrar recursos tras una sesión fallida del cuaderno.
 
-> **_NOTA:_** Una vez que termines el proyecto, no olvides eliminar todos los recursos.
+AutoML elige su entorno de entrenamiento administrado; fijar la versión local del SDK no
+fija ese entorno de ejecución remoto. No lo sustituyas por una imagen «latest» inventada.
+Para una reproducibilidad estricta del reentrenamiento, revisa el código de entrenamiento exportado y
+el entorno resuelto antes de crear un trabajo de comando separado.
 
-## 🚀 Desafío
+## 4. Inferencia HTTPS administrada opcional y limpieza
 
-Hay muchas otras cosas que puedes hacer a través del SDK; desafortunadamente, no podemos verlas todas en esta lección. Pero buenas noticias: aprender a explorar la documentación del SDK puede llevarte muy lejos por tu cuenta. Echa un vistazo a la documentación del Azure ML SDK y encuentra la clase `Pipeline`, que te permite crear pipelines. Un Pipeline es una colección de pasos que pueden ejecutarse como un flujo de trabajo.
+La referencia combina un modelo MLflow `python_function` registrado con un
+[adaptador explícito de puntuación](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) y el entorno de entrenamiento
+resuelto. Para este ejemplo de AutoML, usa el entorno correspondiente, seleccionado por Microsoft, y verifica que admita el modelo exportado y el servidor de
+inferencia. No inventes una etiqueta de imagen ni instales paquetes en una
+compilación de contenedor no revisada.
+contenedor.
 
-**PISTA:** Ve a la [documentación del SDK](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) y escribe palabras clave como "Pipeline" en la barra de búsqueda. Deberías encontrar la clase `azureml.pipeline.core.Pipeline` en los resultados de búsqueda.
+Esta es la ruta documentada de puntuación personalizada, no la generación automática de entornos sin código.
+El adaptador carga el modelo verificado una vez, obtiene los nombres de sus características
+de la firma del modelo, valida las solicitudes y devuelve etiquetas de clase numéricas.
+No instala paquetes. Proporcionar solo un entorno de entrenamiento no
+demuestra que se iniciará un contenedor de inferencia generado automáticamente.
 
-## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+Comprueba la [reserva de cuota para puntos de conexión administrados](https://learn.microsoft.com/azure/machine-learning/reference-managed-online-endpoints-vm-sku-list?view=azureml-api-2),
+no solo el recuento de núcleos de una máquina virtual. Para las SKU sujetas a la reserva del 20 % de instancias,
+una instancia requiere cuota para dos, tras redondear hacia arriba. Por lo tanto, una DS3_v2
+DS3_v2 de cuatro núcleos necesitaba ocho núcleos de familia disponibles durante la validación, no seis. Elige
+una SKU aprobada que satisfaga tanto las necesidades de memoria en tiempo de ejecución como la cuota real;
+no omitas esta comprobación ni des por sentado que una instancia más pequeña siempre funcionará.
 
-## Revisión y Autoestudio
+La función auxiliar vuelve a comprobar los hashes de los artefactos descargados antes de la implementación. Comprueba la
+firma del modelo antes de enviar el JSON `input_data` preparado. Un
+script de puntuación generado `Inputs` tiene un formato **distinto** de contrato.
 
-En esta lección, aprendiste a entrenar, desplegar y consumir un modelo para predecir el riesgo de insuficiencia cardíaca con el Azure ML SDK en la nube. Consulta esta [documentación](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) para obtener más información sobre el Azure ML SDK. Intenta crear tu propio modelo con el Azure ML SDK.
+Con una cuota de servicio aprobada por separado y un/presupuesto, configura `AZUREML_SERVING_SKU` y
+habilita la implementación. El punto de conexión administrado usa autenticación de Microsoft Entra
+(`aad_token`), una instancia y HTTPS. La identidad que invoca también necesita el
+permiso de puntuación de punto de conexión adecuado. No desactives la verificación de TLS ni
+imprimas tokens de portador. El cuaderno verifica un URI de puntuación HTTPS, invoca la
+implementación específica y comprueba un resultado de 0 o/1 por entrada. No garantiza
+etiquetas concretas. Las solicitudes a las que les falten columnas deben fallar la validación; Azure puede
+devolver directamente HTTP 400 o/HTTP 422, o HTTP 424 con un encabezado de error del modelo que identifique
+400/el código 422. Los fallos de autenticación no cuentan como pruebas satisfactorias de entradas mal formadas.
+Cuando falla la implementación, la función auxiliar intenta guardar localmente los registros de diagnóstico
+antes de la limpieza. Mantenlos privados. Un fallo al iniciar el contenedor requiere diagnosticar el entorno de ejecución,
+no debilitar la autenticación ni suponer que la causa es la cuota.
 
-## Tarea
+Usa una vez las etiquetas reservadas para prueba para informar la exactitud y la recuperación por clase,
+incluido el valor de referencia de la clase mayoritaria y el pequeño tamaño de la prueba. Ajustar repetidamente
+el modelo a este conjunto de prueba lo convertiría en otro conjunto de validación. Las explicaciones opcionales del modelo
+suponen trabajo adicional y explican el modelo ajustado, no la causalidad.
 
-[Proyecto de Ciencia de Datos usando Azure ML SDK](assignment.md)
+Ejecuta la limpieza de la referencia, confirmada explícitamente, incluso después de fallos. Esta
+elimina únicamente el punto de conexión y el clúster de entrenamiento que tienen los nombres únicos
+y las etiquetas de propiedad de esta ejecución. Eliminar el punto de conexión también elimina sus implementaciones. Confirma la eliminación
+e inspecciona Studio en busca de trabajos en ejecución, nodos y cualquier instancia de proceso creada por separado.
+Los activos de datos del modelo,/los blobs cargados, las imágenes del registro y los registros pueden
+permanecer y generar cargos. Archivar un activo no elimina los bytes almacenados.
+Elimina un grupo de recursos completo únicamente mediante un proceso de limpieza aprobado por separado y
+dedicado a esos recursos, no desde este cuaderno.
+
+La [eliminación temporal de espacios de trabajo de Azure ML](https://learn.microsoft.com/azure/machine-learning/concept-soft-delete?view=azureml-api-2)
+puede conservar metadatos y reservar el nombre de un espacio de trabajo eliminado durante 14 días. Eliminar
+un grupo de recursos no implica que el nombre pueda reutilizarse de inmediato. Para un espacio de trabajo desechable
+autorizado por separado, revisa la eliminación permanente **antes de** eliminar
+su grupo de recursos; nunca purgues un/espacio de trabajo compartido para evitar un
+conflicto de nombres.
+
+## Ponerlo todo en práctica
+
+Ahora tienes dos tipos distintos de evidencia: comprobaciones locales del esquema/de la API y,
+solo después de una ejecución autorizada, resultados del servicio en vivo. Regístralos por separado.
+Mantén juntos el hash de origen, los hashes de las particiones derivadas, el entorno exacto de los recursos/y/los ID de los trabajos,
+la métrica, la firma del modelo, la forma de la respuesta y el comprobante de limpieza.
+
+El 11 de diciembre de 2026, las comprobaciones aisladas de Azure ML clásico completaron el registro de datos,
+los tres ensayos acotados de AutoML, el registro del modelo y la verificación de cinco
+archivos del modelo descargados. El adaptador explícito de puntuación se implementó en una DS2_v2
+instancia con el entorno resuelto, seleccionado por Microsoft, y devolvió 60
+predicciones numéricas mediante un punto de conexión HTTPS autenticado.
+
+La exactitud en el conjunto reservado fue del **70%**, en comparación con una **68.3%** mayoría de la clase
+de referencia. La recuperación de la clase de fallecimiento fue de solo **36.8%**; la recuperación de la clase de no fallecimiento fue del
+**85.4%**. El AUC de validación cruzada del entrenamiento, de **0.7738** es una métrica distinta
+sobre filas diferentes. Estos resultados de una cohorte pequeña no constituyen una validación clínica.
+
+La primera comprobación de una solicitud malformada reveló un fallo al analizar errores del SDK, porque
+el adaptador devolvió una cadena de error en lugar de un objeto con un código y un
+mensaje. Tras corregirlo, un seguimiento acotado en vivo verificó tanto la invocación del SDK
+como HTTPS autenticado directo. Ambos devolvieron las mismas 60 predicciones
+para una entrada válida. Las solicitudes con una columna ausente y con un entero demasiado grande devolvieron cada una
+el código HTTP 424, el estado 400 del modelo y un error estructurado de `InvalidRequest` error. Aquí,
+el código 424 indica que el modelo rechazó la entrada; estas son comprobaciones
+de rechazo esperadas, no predicciones correctas ni fallos de autenticación.
+
+El seguimiento reutilizó el modelo verificado y el entorno exacto creado previamente sin
+volver a entrenar, y el hash del código fuente de puntuación coincidió con el adaptador publicado. Se eliminaron el punto de conexión
+y el área de trabajo dedicada, y se verificó de forma independiente la ausencia del grupo de recursos.
+Los fallos anteriores de inicio del contenedor y de cuota de servicio
+siguen siendo fallos históricos reales, no pruebas negativas esperadas.
+
+Posteriormente, un recorrido completo e independiente por el navegador creó el recurso de entrenamiento versionado,
+completó un trabajo acotado enviado desde Studio e inspeccionó sus métricas,
+matriz de confusión, cinco archivos de MLflow y metadatos de tiempo de ejecución. El modelo ganador
+VotingEnsemble se registró mediante Studio. Su AUC de validación cruzada fue de
+**0.7644**; no confundas esa ejecución con el modelo entrenado con el SDK que se evaluó arriba.
+Consulta [el recorrido de la lección 18](../18-Low-Code/README.md#putting-it-together)
+para ver la configuración de la interfaz de usuario y su interpretación.
+
+El asistente avanzado de puntos de conexión mostró la autenticación de Entra y la puntuación personalizada,
+pero su selector de entorno seleccionado no mostraba la versión resuelta del modelo.
+La página versionada del registro seguía siendo accesible. Una alternativa aprobada mediante el SDK
+implementó ese entorno exacto y el adaptador sin cambios con el modelo
+registrado en Studio. La invocación del SDK y HTTPS autenticado volvieron a devolver
+60 predicciones coincidentes, y ambos casos de entrada malformada devolvieron el código HTTP 424 con
+el estado 400 del modelo y `InvalidRequest`.
+
+Para este modelo entrenado con Studio, la exactitud en el conjunto reservado fue del **71.67%** frente a la
+misma **68.33%** línea de referencia. La recuperación de la clase de fallecimiento fue del **26.32%** y la de la clase de no fallecimiento fue del
+La **92.68%**. mayor exactitud no significó un mejor reconocimiento de
+la clase de fallecimiento. Estos resultados corresponden a la ejecución independiente de VotingEnsemble,
+no al modelo RandomForest anterior, entrenado con el SDK. No se calculó el AUC del conjunto reservado a partir de
+las etiquetas de clase recopiladas.
+
+La pestaña nativa de **Prueba** de Studio apareció una vez completada la implementación. Su solicitud de una fila iniciada por el
+usuario mostró **Error al probar el modelo: Error de red**,
+aunque esa misma solicitud se completó correctamente mediante HTTPS autenticado. Por lo tanto, la inferencia en el navegador
+no está verificada; el éxito del servicio no anula el fallo de la interfaz de usuario.
+No cambies de entorno de ejecución sin avisar, desactives la autenticación ni debilites
+las protecciones del navegador. Conserva los comprobantes de limpieza con alcance limitado de cada ejecución; la facturación final
+de la nube aún no está verificada.
+
+## Hora de practicar
+
+Completa la [tarea](assignment.md). Si no tienes acceso a Azure, entrega las comprobaciones locales y una especificación del trabajo revisada, indicando explícitamente que los pasos en vivo están bloqueados.
+Eso es evidencia útil, no una afirmación de que se haya implementado un modelo.
+Compara tu explicación de la clasificación y la evaluación con las lecciones de clasificación de Microsoft
+
+ML for Beginners
+[Este material complementario sobre aprendizaje automático clásico no sustituye a la plataforma Azure ML.](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+Si más adelante quieres crear aplicaciones de IA generativa,
+
+Generative AI for Beginners
+[de Microsoft es una ruta de aprendizaje opcional e independiente. Sus modelos y flujos de trabajo de aplicaciones](https://github.com/microsoft/generative-ai-for-beginners)
+no sustituyen el experimento clásico de Azure ML SDK v2 de esta lección.
+Recorrido de la solución
+
+## El
+
+cuaderno de referencia [separa la preparación, el entrenamiento,](solution/notebook.ipynb) la selección,
+el registro, la implementación y la limpieza. Lee la celda explicativa/antes de habilitar cada etapa. El asistente se comparte con el cuaderno guiado, por lo que
+sus esquemas de carga útil y la configuración segura de los trabajos no pueden divergir de forma independiente.
+Los resultados locales esperados son 239
+
+filas de entrenamiento y 60/filas de prueba, sin columnas de seguimiento del objetivo/en las solicitudes, y pruebas locales satisfactorias. Los modelos ganadores, las métricas y las etiquetas de predicción/en vivo dependen de la ejecución; se deben informar los fallos y la cuota no disponible.
+Comprobación de conocimientos
+¿Por qué excluir
+
+## reduce la fuga de información en el momento de la predicción sin demostrar la validez clínica?
+
+1. ¿Qué costos pueden persistir después de que un clúster de entrenamiento con mínimo cero quede inactivo? `time` Resumen del capítulo
+2. Relacionaste un contrato de datos con un flujo de trabajo de AutoML acotado y versionado, y aprendiste
+
+## dónde termina la evidencia local. A continuación, la lección 20 explora cómo cuestionar la evidencia
+
+en aplicaciones del mundo real.
+Cuestionario posterior a la lección
+Fuentes y revisión de versiones
+
+[Revisado el 11 de diciembre de 2026:](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+
+## Historial de versiones de Azure ML
+
+y
+
+- [Historial de versiones de Azure Identity](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ml/azure-ai-ml/CHANGELOG.md) : versiones estables actuales de los clientes fijados arriba; las entradas aún no publicadas no son objetivos de instalación. [Versiones de PyYAML](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md): el analizador fijado lee los metadatos del modelo exportado con
+- [; el perfil no es un archivo de bloqueo completo de dependencias transitivas.](https://github.com/yaml/pyyaml/releases)Configurar AutoML con SDK v2 `safe_load`: MLTable, clasificación y límites.
+- [Ejemplo oficial de AutoML tabular](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2): trabajos secundarios y artefactos generados; su conjunto de datos es distinto del nuestro.
+- [Guía de puntos de conexión administrados de MLflow](https://github.com/Azure/azureml-examples/tree/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing): modelos registrados, puntuación sin código y puntuación personalizada explícita, y
+- [Autenticación de puntos de conexión](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2)y `input_data`.
+- [permisos del área de trabajo](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) Aviso de soporte de SDK v1 [: el soporte finalizó el 30 de junio de 2026; esto no afirma que todos los trabajos v1 existentes hayan dejado de ejecutarse.](https://learn.microsoft.com/azure/machine-learning/how-to-assign-roles?view=azureml-api-2).
+- [Aviso de soporte de SDK v1](https://learn.microsoft.com/previous-versions/azure/machine-learning/how-to-deploy-azure-container-instance?view=azureml-api-1): el soporte finalizó el 30 de junio de 2026; esto no afirma que todos los trabajos v1 existentes hayan dejado de ejecutarse.
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

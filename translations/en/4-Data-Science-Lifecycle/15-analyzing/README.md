@@ -6,43 +6,50 @@
 
 ## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/28)
 
-The "Analyzing" phase in the data lifecycle ensures that the data can answer the proposed questions or solve a specific problem. This step may also involve verifying that a model is effectively addressing these questions and problems. This lesson focuses on Exploratory Data Analysis (EDA), which includes techniques for identifying features and relationships within the data and preparing it for modeling.
+## Learning objectives and prerequisites
 
-We’ll use an example dataset from [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) to demonstrate how this can be done using Python and the Pandas library. This dataset contains counts of common words found in emails, with the sources of these emails anonymized. Use the [notebook](notebook.ipynb) in this directory to follow along.
+Use the course Python environment and start the notebook in this lesson
+directory. Building on lesson 7 and lesson 14, you will summarize, sample and
+query data; identify inconsistencies; and explain why patterns do not by
+themselves establish causation or representativeness.
+
+Analyzing in the data lifecycle investigates whether the available data can support an answer to a question. It may reveal that more or different evidence is needed. This step can also evaluate whether a model addresses the intended problem. This lesson focuses on Exploratory Data Analysis (EDA): techniques for discovering features, relationships and limitations before modeling.
+
+ We'll be using an example dataset from [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) to show how this can be applied with Python and the Pandas library. This dataset contains a count of some common words found in emails, the sources of these emails are anonymous. Use the [notebook](notebook.ipynb) in this directory to follow along.
 
 ## Exploratory Data Analysis
 
-The "Capture" phase of the lifecycle involves acquiring data and defining the problems and questions at hand. But how can we confirm that the data will support the desired outcomes?  
-Remember, a data scientist might ask the following questions when acquiring data:
--   Do I have enough data to solve this problem?
--   Is the data of sufficient quality for this problem?
--   If I uncover new insights from this data, should we consider revising or redefining the goals?
+The capture phase of the lifecycle is where the data is acquired as well as the problems and questions at hand, but how do we know the data can help support the end result? 
+Recall that a data scientist may ask the following questions when they acquire the data:
 
-Exploratory Data Analysis is the process of familiarizing yourself with the data. It can help answer these questions and identify challenges associated with the dataset. Let’s explore some techniques used to achieve this.
+-   Do I have enough data to solve this problem?
+-   Is the data of acceptable quality for this problem?
+-   If I discover additional information through this data, should we consider changing or redefining the goals?
+Exploratory Data Analysis is the process of getting to know that data and can be used to answer these questions, as well identify the challenges of working with the dataset. Let’s focus on some of the techniques used to achieve this.
 
 ## Data Profiling, Descriptive Statistics, and Pandas
 
-How can we determine if we have enough data to solve the problem? Data profiling summarizes and gathers general information about the dataset using descriptive statistics. Data profiling helps us understand what is available, while descriptive statistics help us understand how much is available.
+How do we evaluate if we have enough data to solve this problem? Data profiling can summarize and gather some general overall information about our dataset through techniques of descriptive statistics. Data profiling helps us understand what is available to us, and descriptive statistics helps us understand how many things are available to us. 
 
-In previous lessons, we used Pandas to generate descriptive statistics with the [`describe()` function](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html). This function provides the count, maximum and minimum values, mean, standard deviation, and quantiles for numerical data. Using descriptive statistics like `describe()` can help you evaluate whether you have enough data or need more.
+In previous lessons, we used pandas' [`describe()` method](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html) to summarize numerical columns. It reports nonmissing counts, minimum and maximum values, means, standard deviations and quantiles. These summaries help you inspect coverage and unusual values, but do not by themselves establish that the data is sufficient or representative.
 
 ## Sampling and Querying
 
-Exploring an entire large dataset can be time-consuming and is often left to computers. However, sampling is a useful tool for understanding the data. It allows you to gain insights into what the dataset contains and represents. With a sample, you can apply probability and statistics to draw general conclusions about the data. While there’s no strict rule on how much data to sample, it’s important to note that the more data you sample, the more accurate your generalizations will be.
+Exploring everything in a large dataset can be time consuming. A sample is a smaller selection that helps us inspect the data. A larger, well-designed sample can reduce random uncertainty, but size alone cannot repair selection bias. Generalizing to a population requires understanding how observations were selected. The notebook uses `random_state=42` so that its ten-row inspection is repeatable; this does not make the underlying email source representative.
+Pandas has the [`sample()` function in its library](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) where you can pass an argument of how many random samples you’d like to receive and use. 
 
-Pandas includes the [`sample()` function](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html), which allows you to specify the number of random samples you want to retrieve and use.
-
-General querying of the data can help answer specific questions or test theories. Unlike sampling, queries allow you to focus on particular parts of the data that you’re curious about. The [`query()` function](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) in the Pandas library lets you select columns and retrieve rows to answer specific questions about the data.
+General querying of the data can help you answer some general questions and theories you may have. In contrast to sampling, queries allow you to have control and focus on specific parts of the data you have questions about. 
+The [`query()` method](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) filters **rows** using a condition. In the notebook, `email_df.query("the < to")` selects emails containing more occurrences of “to” than “the”. Selecting columns is a separate operation, such as `email_df[["the", "to"]]`.
 
 ## Exploring with Visualizations
 
-You don’t need to wait until the data is fully cleaned and analyzed to start creating visualizations. In fact, visualizations during the exploration phase can help identify patterns, relationships, and issues in the data. Additionally, visualizations are a great way to communicate findings to stakeholders who may not be directly involved in managing the data. They can also help surface new questions that weren’t addressed during the "Capture" phase. Refer to the [section on Visualizations](../../../../../../../../../3-Data-Visualization) to learn more about popular methods for visual exploration.
+You don’t have to wait until the data is thoroughly cleaned and analyzed to start creating visualizations. In fact, having a visual representation while exploring can help identify patterns, relationships, and problems in the data. Furthermore, visualizations provide a means of communication with those who are not involved with managing the data and can be an opportunity to share and clarify additional questions that were not addressed in the capture stage. Refer to the [section on Visualizations](../../3-Data-Visualization/README.md) to learn more about some popular ways to explore visually.
 
-## Exploring to Identify Inconsistencies
+## Exploring to identify inconsistencies
 
-The techniques covered in this lesson can help identify missing or inconsistent values, but Pandas also provides specific functions for this purpose. The [isna() or isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) functions can check for missing values. A key part of exploring these values is understanding why they are missing in the first place. This can guide you in deciding what [actions to take to address them](/2-Working-With-Data/08-data-preparation/notebook.ipynb).
+All the topics in this lesson can help identify missing or inconsistent values, but pandas provides functions to check for some of these. [isna() or isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) can check for missing values. One important piece of exploring for these values within your data is to explore why they ended up that way in the first place. This can help you decide on what [actions to take to resolve them](../../2-Working-With-Data/08-data-preparation/notebook.ipynb).
 
-## [Post-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/29)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/29)
 
 ## Assignment
 
@@ -50,5 +57,7 @@ The techniques covered in this lesson can help identify missing or inconsistent 
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

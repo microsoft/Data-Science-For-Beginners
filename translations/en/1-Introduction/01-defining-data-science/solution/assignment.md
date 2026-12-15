@@ -1,39 +1,20 @@
-# Assignment: Data Science Scenarios
+# Reference: Data Science Scenarios
 
-In this first assignment, we ask you to think about some real-life processes or problems in different domains, and how you can improve them using the Data Science process. Consider the following:
+These are possible approaches, not instructions to collect personal data. A useful answer starts with a question and collects only what is needed to answer it.
 
-1. What data can you collect?
-1. How would you collect it?
-1. How would you store the data? How large is the data likely to be?
-1. What insights might you be able to derive from this data? What decisions could be made based on the data?
+| Domain | Question and minimum data | Collection and storage | Possible insight and limitations | Safeguards |
+|---|---|---|---|---|
+| Education | Which concepts need clearer explanations? Collect optional anonymous feedback and aggregate quiz-item results. | Offer accessible feedback forms; store aggregate counts in a restricted table and delete raw responses after review. | Identify difficult concepts, not “poor students.” Attendance and scores alone cannot establish cause; work, disability and caring responsibilities can affect participation. | Do not use face recognition, device tracking or public attendance rankings. Avoid small groups that reveal identities; offer a non-digital response method. |
+| Vaccination | Which clinic appointment times are underserved? Use aggregate bookings, availability and waiting times by sufficiently large area. | Use authorized clinic summaries; keep operational data separately with restricted access and a defined retention period. | Adjust clinic hours or accessible transport; low booking rates do not establish unwillingness to vaccinate. | Do not publish individual health records or penalize people based on inferred vaccination status. Review access barriers with the community. |
+| Productivity | When do I feel most able to focus? Keep voluntary self-recorded task durations and a coarse energy rating. | A personal local spreadsheet, reviewed weekly and deleted when no longer useful. | Compare my own patterns without claiming a universal best schedule or a causal effect. | Do not monitor coworkers' screens, messages or devices; avoid recording other people's details. |
 
-Try to think about three different problems or processes and describe each of the points above for each domain.
+## Assessment
 
-Here are some domains and problems to help you start thinking:
-
-1. How can you use data to improve the education process for children in schools?
-1. How can you use data to manage vaccination during a pandemic?
-1. How can you use data to ensure you are being productive at work?
-
-## Instructions
-
-Fill in the following table (replace the suggested domains with your own if needed):
-
-| Problem Domain | Problem | What data to collect | How to store the data | What insights/decisions we can make | 
-|----------------|---------|-----------------------|-----------------------|--------------------------------------|
-| Education | At universities, lecture attendance is often low, and we hypothesize that students who attend lectures more frequently tend to perform better in exams. We want to encourage attendance and test this hypothesis. | Attendance can be tracked using photos taken by security cameras in classrooms or by tracking the Bluetooth/Wi-Fi addresses of students' mobile phones in class. Exam data is already available in the university database. | If we use security camera images, we need to store a few (5-10) photos taken during class (unstructured data) and then use AI to identify students' faces (convert data to structured form). | We can calculate average attendance for each student and check for correlations with exam grades. We'll discuss correlation further in the [probability and statistics](../../04-stats-and-probability/README.md) section. To encourage attendance, we can publish weekly attendance rankings on the school portal and hold prize draws for students with the highest attendance. |
-| Vaccination | | | | |
-| Productivity | | | | |
-
-> *We provide just one example answer to give you an idea of what is expected in this assignment.*
-
-## Rubric
-
-Exemplary | Adequate | Needs Improvement
---- | --- | -- |
-Reasonable data sources, storage methods, and possible decisions/insights are identified for all domains | Some aspects of the solution lack detail, data storage is not discussed, at least two domains are described | Only parts of the data solution are described, and only one domain is considered.
+A complete response covers three domains, justifies collection and storage, states what the data **cannot** establish, and includes consent, minimization, accessibility and retention. Alternative solutions are welcome if their tradeoffs are explained.
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

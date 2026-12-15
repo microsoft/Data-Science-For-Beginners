@@ -1,41 +1,103 @@
-# Explore a Planetary Computer Dataset
+# Explore a Planetary Computer dataset
 
 ## Instructions
 
-In this lesson, we discussed various domains of data science applications, diving deeper into examples related to research, sustainability, and digital humanities. In this assignment, you'll explore one of these examples in greater detail and apply your knowledge of data visualizations and analysis to extract insights about sustainability data.
+Use the public [Catalog](https://planetarycomputer.microsoft.com/catalog) and
+[Explorer](https://planetarycomputer.microsoft.com/explore) to investigate one
+small, reproducible sustainability example. No Azure subscription, account
+application or managed Hub is required for this core activity.
 
-The [Planetary Computer](https://planetarycomputer.microsoft.com/) project offers datasets and APIs that can be accessed with an account—request one if you'd like to try the bonus step of the assignment. The site also includes an [Explorer](https://planetarycomputer.microsoft.com/explore) feature that you can use without needing to create an account.
+1. Read the [Explorer guide](https://planetarycomputer.microsoft.com/docs/overview/explorer/)
+   and a collection's description, license, providers, units and resolution.
+2. Select [Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2)
+   or another documented collection. For a bounded example, use the Seattle
+   area (longitude -122.4 to -122.2; latitude 47.5 to 47.7) and July 2023.
+3. Render a single scene before expanding the query. Record collection/item ID,
+   bounding box, dates, selected bands/color scale and access date. Do not
+   download an entire collection.
+4. Include a screenshot and a text description of the same visible evidence.
+   Distinguish your observations from hypotheses that need more data.
 
-`Steps:`  
-The Explorer interface (shown in the screenshot below) allows you to select a dataset (from the available options), a preset query (to filter the data), and a rendering option (to generate a relevant visualization). For this assignment, your task is to:
+### Public metadata alternative
 
-1. Read the [Explorer documentation](https://planetarycomputer.microsoft.com/docs/overview/explorer/) to understand the available options.  
-2. Explore the dataset [Catalog](https://planetarycomputer.microsoft.com/catalog) to learn the purpose of each dataset.  
-3. Use the Explorer to choose a dataset of interest, select a relevant query, and pick a rendering option.  
+The following standard-library Python example reads at most one page with one
+item. It requires internet, but no sign-in or paid compute. It does not download
+satellite rasters or prove that Explorer rendered them.
 
-![The Planetary Computer Explorer](../../../../6-Data-Science-In-Wild/20-Real-World-Examples/images/planetary-computer-explorer.png)
+```python
+import json
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
-`Your Task:`  
-Once you've studied the visualization rendered in the browser, answer the following questions:  
-* What _features_ does the dataset include?  
-* What _insights_ or results does the visualization reveal?  
-* What are the _implications_ of those insights for the sustainability goals of the project?  
-* What are the _limitations_ of the visualization (i.e., what insights were not provided)?  
-* If you had access to the raw data, what _alternative visualizations_ would you create, and why?  
+parameters = urlencode({
+    "collections": "landsat-c2-l2",
+    "bbox": "-122.4,47.5,-122.2,47.7",
+    "datetime": "2023-07-01T00:00:00Z/2023-07-31T23:59:59Z",
+    "limit": 1,
+})
+url = "https://planetarycomputer.microsoft.com/api/stac/v1/search?" + parameters
+with urlopen(url, timeout=30) as response:
+    items = json.load(response)["features"]
+for item in items:
+    print(item["id"], item["properties"]["datetime"], item["bbox"])
+    preview = item["assets"].get("rendered_preview")
+    if preview:
+        print(preview["href"])
+```
 
-`Bonus Points:`  
-Apply for an account and log in once accepted.  
-* Use the _Launch Hub_ option to open the raw data in a Notebook.  
-* Explore the data interactively and implement the alternative visualizations you envisioned.  
-* Analyze your custom visualizations—were you able to uncover the insights you missed earlier?  
+This query returned `LC08_L2SP_046027_20230731_02_T1` during the 11 December 2026
+review. Catalog ordering or contents can change; record the actual item you
+receive rather than forcing that ID. A scene's footprint can extend beyond the
+requested bounding box. Metadata describes an observation, not an environmental
+conclusion.
+
+Open the returned HTTPS preview link to view that one scene without downloading
+its full-resolution raster bands. The example's 1.24 MB PNG was retrieved and
+visually inspected during review: it shows water, developed areas, vegetation,
+mountains and scattered bright clouds/snow. Those observations do not establish
+land-use change or a climate trend. Record the selected red/green/blue bands and
+color settings in the returned link; interactive Explorer acceptance remains a
+separate check.
+
+### Offline fallback
+
+If the service, browser or network is unavailable, use this bundled historical
+Explorer illustration. Label it **historical illustration, not a fresh query**.
+Describe only what is visible; mark unknown collection/date/band details as
+unknown and explain what you would need to verify. You can answer the same five
+questions, but must not claim a new environmental measurement or current UI
+validation.
+
+![Historical Planetary Computer Explorer interface used for the offline critique](../../../../translated_images/en/planetary-computer-explorer.c1e95a9b053167d6.webp)
+
+## Your task
+
+Answer all five questions:
+
+1. What features, units and spatial/temporal coverage does the dataset have?
+2. What observations does the visualization support, and what remains a hypothesis?
+3. How could those observations inform a sustainability question?
+4. What limitations arise from resolution, clouds, sampling, date range or rendering?
+5. What alternative visualization would help, and what additional data would it need?
+
+## Optional extension
+
+Use the collection's documented sample notebook on **your local machine** to
+explore a small subset and create the alternative visualization. Read its
+dependency, download-size and licensing requirements first. Signed asset URLs
+may expire; use the documented Planetary Computer signing workflow rather than
+publishing tokens. Cloud processing is not required and is not authorized by
+this assignment.
 
 ## Rubric
 
-Exemplary | Adequate | Needs Improvement  
---- | --- | ---  
-All five core questions were answered. The student clearly identified how current and alternative visualizations could provide insights into sustainability objectives or outcomes. | The student answered at least the top three questions in detail, demonstrating practical experience with the Explorer. | The student failed to answer multiple questions or provided insufficient detail, indicating that no meaningful attempt was made for the project.  
+| Exemplary | Adequate | Needs Improvement |
+| --- | --- | --- |
+| Answers all five questions; records reproducible query/render choices or clearly labels the offline fallback; cites license/provider; distinguishes observations, uncertainty and sustainability hypotheses; provides a text alternative. | Answers all five questions with a source and some limitations, but reproducibility or interpretation needs detail. | Omits questions or attribution, presents the historical image as fresh evidence, or draws conclusions unsupported by the visualization. |
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,20 @@
-# Build your own custom vis
+# Build your own custom visualization
 
 ## Instructions
 
-Using the code sample provided in this project, create a social network by mocking up data based on your own social interactions. You could map out your social media usage or design a diagram of your family members. Build an engaging web app that showcases a unique visualization of a social network.
+Adapt the project's code to show a social network using fictional characters or synthetic interactions. You can model a familiar kind of network, such as a study group, without publishing real names, private messages, or personal relationships.
+
+Explain what a node and a link represent, give every character a unique identity, and reject links to unknown characters. Include a text summary and a table of connections alongside the visualization. Describe the graph layout as a visual arrangement, not a measured level of friendship or influence.
 
 ## Rubric
 
 Exemplary | Adequate | Needs Improvement
---- | --- | --- |
-A GitHub repository is provided with code that functions correctly (consider deploying it as a static web app) and includes a well-annotated README explaining the project | The repository either does not function correctly or lacks proper documentation | The repository neither functions correctly nor includes proper documentation
+--- | --- | -- |
+A GitHub repo is presented with code that runs properly (try deploying it as a static web app) and has an annotated README explaining the project | The repo does not run properly or is not documented well | The repo does not run properly and is not documented well
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

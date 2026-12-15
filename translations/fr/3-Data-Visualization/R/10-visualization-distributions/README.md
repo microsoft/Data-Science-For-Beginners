@@ -1,173 +1,191 @@
 # Visualiser les distributions
 
-|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/10-Visualizing-Distributions.png)|
+|![Sketchnote résumant les distributions et les histogrammes](../../../../../translated_images/fr/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Visualiser les distributions - _Sketchnote par [@nitya](https://twitter.com/nitya)_ |
+| Visualiser les distributions - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 
-Dans la leçon précédente, vous avez appris des faits intéressants sur un jeu de données concernant les oiseaux du Minnesota. Vous avez identifié des données erronées en visualisant les valeurs aberrantes et examiné les différences entre les catégories d'oiseaux en fonction de leur longueur maximale.
+Dans la leçon précédente, vous avez examiné des valeurs suspectes d’envergure et comparé les catégories d’oiseaux selon leur longueur. Ici, vous allez explorer la distribution des mesures parmi les espèces répertoriées. Une valeur suspecte mérite d’être examinée ; une valeur aberrante n’est pas automatiquement une erreur.
 
-## [Quiz avant le cours](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/18)
+## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ds/quiz/18)
+
 ## Explorer le jeu de données sur les oiseaux
 
-Une autre façon d'explorer les données est d'examiner leur distribution, c'est-à-dire comment elles sont organisées le long d'un axe. Par exemple, vous pourriez vouloir en savoir plus sur la distribution générale, dans ce jeu de données, de l'envergure maximale ou de la masse corporelle maximale des oiseaux du Minnesota.
+Une autre façon d’explorer les données consiste à examiner leur distribution, c’est-à-dire leur organisation le long d’un axe. Vous voudrez peut-être, par exemple, connaître la distribution générale, dans ce jeu de données, de l’envergure maximale ou de la masse corporelle maximale des oiseaux du Minnesota. 
 
-Découvrons quelques faits sur les distributions des données dans ce jeu de données. Dans votre console R, importez `ggplot2` et la base de données. Supprimez les valeurs aberrantes de la base de données comme dans le sujet précédent.
+Démarrez R dans le répertoire de cette leçon avec `ggplot2` déjà installé (consultez le [guide de configuration et de validation de R](../README.md)). Conservez tous les oiseaux pour les histogrammes de masse corporelle : le filtre portant uniquement sur l’envergure de la leçon 09 ne s’applique pas à la masse.
 
 ```r
 library(ggplot2)
 
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 
-birds_filtered <- subset(birds, MaxWingspan < 500)
+birds_filtered <- birds
 head(birds_filtered)
 ```
-|      | Nom                          | NomScientifique        | Catégorie             | Ordre        | Famille  | Genre       | StatutConservation | LongueurMin | LongueurMax | MasseMin | MasseMax | EnvergureMin | EnvergureMax |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | -----------:| -----------:| --------:| --------:| ------------:| ------------:|
-|    0 | Dendrocygne à ventre noir    | Dendrocygna autumnalis | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Dendrocygna | LC                 |        47   |        56   |       652 |      1020 |          76  |          94  |
-|    1 | Dendrocygne fauve            | Dendrocygna bicolor    | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Dendrocygna | LC                 |        45   |        53   |       712 |      1050 |          85  |          93  |
-|    2 | Oie des neiges               | Anser caerulescens     | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Anser       | LC                 |        64   |        79   |      2050 |      4050 |         135  |         165  |
-|    3 | Oie de Ross                  | Anser rossii           | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Anser       | LC                 |      57.3   |        64   |      1066 |      1567 |         113  |         116  |
-|    4 | Oie rieuse                   | Anser albifrons        | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Anser       | LC                 |        64   |        81   |      1930 |      3310 |         130  |         165  |
 
-En général, vous pouvez rapidement observer la manière dont les données sont distribuées en utilisant un nuage de points, comme nous l'avons fait dans la leçon précédente :
+|      | Nom                         | Nom scientifique         | Catégorie              | Ordre        | Famille   | Genre       | Statut de conservation | Longueur minimale | Longueur maximale | Masse corporelle minimale | Masse corporelle maximale | Envergure minimale | Envergure maximale |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Dendrocygne à ventre noir | Dendrocygna autumnalis | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Dendrocygne fauve       | Dendrocygna bicolor    | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Oie des neiges                   | Anser caerulescens     | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Oie de Ross                 | Anser rossii           | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Grande Oie des neiges  | Anser albifrons        | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+En général, vous pouvez rapidement observer la distribution des données à l’aide d’un nuage de points, comme nous l’avons fait dans la leçon précédente :
 
 ```r
 ggplot(data=birds_filtered, aes(x=Order, y=MaxLength,group=1)) +
   geom_point() +
   ggtitle("Max Length per order") + coord_flip()
 ```
-![longueur max par ordre](../../../../../translated_images/fr/max-length-per-order.e5b283d952c78c12.webp)
 
-Cela donne un aperçu de la distribution générale de la longueur corporelle par ordre d'oiseaux, mais ce n'est pas la meilleure façon de représenter les distributions réelles. Cette tâche est généralement mieux réalisée avec un histogramme.
+![longueur maximale par ordre](../../../../../translated_images/fr/max-length-per-order.e5b283d952c78c12.webp)
 
-## Travailler avec des histogrammes
+Chaque point représente la longueur maximale, en centimètres, d’une espèce, regroupée par ordre biologique. Pour voir combien d’espèces se trouvent dans chaque intervalle d’une mesure, utilisez un histogramme.
 
-`ggplot2` offre d'excellents moyens de visualiser la distribution des données à l'aide d'histogrammes. Ce type de graphique ressemble à un diagramme en barres où la distribution peut être observée à travers la montée et la descente des barres. Pour construire un histogramme, vous avez besoin de données numériques. Pour créer un histogramme, vous pouvez tracer un graphique en définissant le type comme 'hist' pour Histogramme. Ce graphique montre la distribution de la MasseCorporelleMax pour l'ensemble des données numériques du jeu de données. En divisant l'ensemble des données en plus petits intervalles, il peut afficher la distribution des valeurs des données :
+## Utiliser des histogrammes
+
+Un **histogramme** répartit les valeurs numériques en intervalles appelés **classes**, puis compte les observations dans chaque intervalle. Contrairement à un diagramme en barres représentant des catégories nommées, son axe horizontal suit une échelle numérique. Dans ggplot2, `geom_histogram()` trace ces barres. Ici, chaque ligne représente une espèce, et non un oiseau individuel.
 
 ```r
 ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=10)+ylab('Frequency')
+  geom_histogram(bins=10)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
-![distribution sur l'ensemble du jeu de données](../../../../../translated_images/fr/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
 
-Comme vous pouvez le voir, la plupart des 400+ oiseaux de ce jeu de données ont une Masse Corporelle Max inférieure à 2000. Obtenez plus d'informations sur les données en modifiant le paramètre `bins` à une valeur plus élevée, comme 30 :
+![distribution sur l’ensemble du jeu de données](../../../../../translated_images/fr/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
+
+La masse corporelle maximale de la plupart des espèces répertoriées est inférieure à 2 000 g. Essayez 30 classes plutôt que 10 pour observer davantage de détails. Le choix des classes modifie l’affichage, pas les observations sous-jacentes :
 
 ```r
-ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + geom_histogram(bins=30)+ylab('Frequency')
+ggplot(data = birds_filtered, aes(x = MaxBodyMass)) +
+  geom_histogram(bins=30)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![distribution-30bins](../../../../../translated_images/fr/distribution-30bins.6a3921ea7a421bf7.webp)
+![distribution avec 30 classes](../../../../../translated_images/fr/distribution-30bins.6a3921ea7a421bf7.webp)
 
-Ce graphique montre la distribution de manière un peu plus détaillée. Un graphique moins biaisé vers la gauche pourrait être créé en s'assurant que vous ne sélectionnez que des données dans une plage donnée :
+La distribution complète est **asymétrique à droite**: la plupart des observations se situent dans la partie basse, avec une longue queue vers les masses plus élevées. Pour étudier les espèces de plus petite taille, sélectionnez un sous-ensemble, mais décrivez clairement le filtre, car le nouveau graphique ne représente plus toutes les espèces.
 
-Filtrez vos données pour ne conserver que les oiseaux dont la masse corporelle est inférieure à 60, et affichez 30 `bins` :
+Filtrez vos données pour ne conserver que les oiseaux dont la masse corporelle maximale est supérieure à 1 gramme et inférieure à 60 grammes, puis affichez 40 `bins`:
 
 ```r
 birds_filtered_1 <- subset(birds_filtered, MaxBodyMass > 1 & MaxBodyMass < 60)
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=30)+ylab('Frequency')
+  geom_histogram(bins=40)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
 ![histogramme filtré](../../../../../translated_images/fr/filtered-histogram.6bf5d2bfd8253322.webp)
 
-✅ Essayez d'autres filtres et points de données. Pour voir la distribution complète des données, supprimez le filtre `['MaxBodyMass']` pour afficher les distributions étiquetées.
+✅ Pour revenir aux 443 espèces, utilisez `data=birds` au lieu de `data=birds_filtered_1`. Conservez `aes(x=MaxBodyMass)` pour sélectionner la même mesure.
 
-L'histogramme offre également des améliorations intéressantes en termes de couleurs et d'étiquetage :
+Vous pouvez également essayer d’améliorer les couleurs et les étiquettes de l’histogramme :
 
-Créez un histogramme 2D pour comparer la relation entre deux distributions. Comparons `MaxBodyMass` et `MaxLength`. `ggplot2` propose une méthode intégrée pour montrer la convergence à l'aide de couleurs plus vives :
+Un **histogramme 2D** répartit deux axes numériques en classes rectangulaires. La couleur de chaque rectangle indique le nombre d’observations dans cette paire d’intervalles. Comparez la masse corporelle maximale en grammes à la longueur maximale en centimètres :
 
 ```r
 ggplot(data=birds_filtered_1, aes(x=MaxBodyMass, y=MaxLength) ) +
   geom_bin2d() +scale_fill_continuous(type = "viridis")
 ```
-Il semble y avoir une corrélation attendue entre ces deux éléments le long d'un axe attendu, avec un point de convergence particulièrement fort :
+
+L’échelle de couleurs indique le nombre d’espèces, et non l’intensité d’une corrélation. Examinez les zones où les observations se regroupent, puis vérifiez si une relation apparente persiste lorsque vous modifiez le choix des classes.
 
 ![graphique 2D](../../../../../translated_images/fr/2d-plot.c504786f439bd7eb.webp)
 
-Les histogrammes fonctionnent bien par défaut pour les données numériques. Que faire si vous devez examiner les distributions en fonction de données textuelles ? 
-## Explorer le jeu de données pour les distributions à l'aide de données textuelles 
+Par défaut, les histogrammes conviennent bien aux données numériques. Que faire si vous devez observer des distributions en fonction de données textuelles ? 
 
-Ce jeu de données contient également de bonnes informations sur la catégorie des oiseaux, leur genre, leur espèce, leur famille ainsi que leur statut de conservation. Explorons ces informations de conservation. Quelle est la distribution des oiseaux selon leur statut de conservation ?
+## Explorer les distributions du jeu de données à partir de données textuelles 
 
-> ✅ Dans le jeu de données, plusieurs acronymes sont utilisés pour décrire le statut de conservation. Ces acronymes proviennent des [Catégories de la Liste Rouge de l'UICN](https://www.iucnredlist.org/), une organisation qui catalogue le statut des espèces.
+Ce jeu de données contient également des renseignements utiles sur la catégorie des oiseaux, leur genre, leur espèce et leur famille, ainsi que sur leur statut de conservation. Examinons ces informations sur la conservation. Quelle est la distribution des oiseaux selon leur statut de conservation ?
+
+> ✅ Dans le jeu de données, plusieurs sigles servent à décrire le statut de conservation. Ils proviennent de la [Liste rouge de l’UICN](https://www.iucnredlist.org/), une organisation qui répertorie le statut des espèces.
 > 
-> - CR : En danger critique d'extinction
+> - CR : En danger critique
 > - EN : En danger
 > - EX : Éteint
 > - LC : Préoccupation mineure
 > - NT : Quasi menacé
 > - VU : Vulnérable
 
-Ces valeurs sont basées sur du texte, vous devrez donc effectuer une transformation pour créer un histogramme. En utilisant le dataframe filteredBirds, affichez son statut de conservation avec son EnvergureMin. Que remarquez-vous ? 
+Regroupez les envergures minimales par statut de conservation, en utilisant des limites de classes communes. Un histogramme empilé additionne les effectifs verticalement ; un histogramme superposé place des barres transparentes les unes sur les autres sans additionner leurs hauteurs. Conservez les codes de statut d’origine et associez les étiquettes par nom, et non selon leur ordre fortuit.
 
 ```r
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EX'] <- 'x1' 
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'CR'] <- 'x2'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EN'] <- 'x3'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'NT'] <- 'x4'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'VU'] <- 'x5'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'LC'] <- 'x6'
-
+status_labels <- c(EX="Extinct", CR="Critically Endangered", EN="Endangered",
+                   NT="Near Threatened", VU="Vulnerable", LC="Least Concern")
+status_colors <- c(EX="red", CR="orange", EN="gold", NT="green", VU="blue", LC="grey")
+bin_edges <- seq(min(birds_filtered_1$MinWingspan), max(birds_filtered_1$MinWingspan), length.out=21)
 ggplot(data=birds_filtered_1, aes(x = MinWingspan, fill = ConservationStatus)) +
-  geom_histogram(position = "identity", alpha = 0.4, bins = 20) +
-  scale_fill_manual(name="Conservation Status",values=c("red","green","blue","pink"),labels=c("Endangered","Near Threathened","Vulnerable","Least Concern"))
+  geom_histogram(position="stack", breaks=bin_edges) +
+  scale_fill_manual(name="Conservation status", values=status_colors, labels=status_labels) +
+  labs(x="Minimum wingspan (cm)", y="Number of species")
 ```
 
-![collation envergure et conservation](../../../../../translated_images/fr/wingspan-conservation-collation.4024e9aa6910866a.webp)
+![regroupement de l’envergure et du statut de conservation](../../../../../translated_images/fr/wingspan-conservation-collation.4024e9aa6910866a.webp)
 
-Il ne semble pas y avoir de bonne corrélation entre l'envergure minimale et le statut de conservation. Testez d'autres éléments du jeu de données en utilisant cette méthode. Essayez également différents filtres. Trouvez-vous une corrélation ?
+Le sous-ensemble de 193 espèces comprend LC=179, NT=10, VU=3 et EN=1. Les effectifs bruts reflètent principalement le groupe LC ; ils ne prouvent pas que l’envergure permet de prédire le statut de conservation. Les images historiques montrent des versions antérieures ; utilisez les étiquettes de classes communes et les totaux du code actuel.
 
 ## Graphiques de densité
 
-Vous avez peut-être remarqué que les histogrammes que nous avons examinés jusqu'à présent sont "en escalier" et ne s'écoulent pas de manière fluide en arc. Pour afficher un graphique de densité plus fluide, vous pouvez essayer un graphique de densité.
+Une **estimation par noyau de la densité (KDE)** trace une estimation lissée d’une distribution numérique. Son axe vertical représente une densité de probabilité, et non un effectif : l’aire sous une courbe normalisée est égale à 1. Cela n’a aucun rapport avec la densité de population des oiseaux, qui nécessiterait de compter les oiseaux individuels par unité de surface.
 
-Travaillons maintenant avec des graphiques de densité !
+Utilisez `geom_density()` pour estimer la distribution de l’envergure minimale :
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MinWingspan)) + 
   geom_density()
 ```
+
 ![graphique de densité](../../../../../translated_images/fr/density-plot.675ccf865b76c690.webp)
 
-Vous pouvez voir comment le graphique reflète le précédent pour les données d'EnvergureMin ; il est juste un peu plus fluide. Si vous vouliez revisiter cette ligne irrégulière de MasseCorporelleMax dans le deuxième graphique que vous avez construit, vous pourriez la lisser très bien en la recréant avec cette méthode :
+La courbe résume les mêmes observations d’envergure minimale que l’histogramme, mais sa hauteur n’est pas directement comparable à celle d’une barre d’effectif. Le lissage peut masquer une structure ou dépasser les limites de mesure valides. Estimez maintenant la distribution de la masse corporelle maximale à partir des observations correspondantes :
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density()
 ```
-![densité masse corporelle](../../../../../translated_images/fr/bodymass-smooth.d31ce526d82b0a1f.webp)
 
-Si vous vouliez une ligne lisse, mais pas trop lisse, modifiez le paramètre `adjust` : 
+![densité de la masse corporelle](../../../../../translated_images/fr/bodymass-smooth.d31ce526d82b0a1f.webp)
+
+La **largeur de bande** contrôle le lissage. Une valeur plus petite `adjust` fait apparaître davantage de variations locales ; une valeur plus grande lisse davantage. Aucun réglage n’est automatiquement plus précis :
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density(adjust = 1/5)
 ```
-![masse corporelle moins lisse](../../../../../translated_images/fr/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-✅ Lisez les paramètres disponibles pour ce type de graphique et expérimentez !
+![masse corporelle moins lissée](../../../../../translated_images/fr/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-Ce type de graphique offre des visualisations magnifiquement explicatives. Avec quelques lignes de code, par exemple, vous pouvez montrer la densité de la masse corporelle maximale par ordre d'oiseaux :
+✅ Découvrez les paramètres disponibles pour ce type de graphique et faites des essais!
+
+Comparez les distributions de masse corporelle par ordre biologique. L’aire sous la courbe de chaque groupe est égale à 1 ; vous comparez donc les formes plutôt que les tailles des groupes. Gardez un tableau d’effectifs à côté du graphique pour indiquer la quantité de données qui étaye chaque courbe :
 
 ```r
-ggplot(data=birds_filtered_1,aes(x = MaxBodyMass, fill = Order)) +
+density_groups <- split(birds_filtered_1, birds_filtered_1$Order)
+density_groups <- Filter(function(group) nrow(group) >= 5 &&
+                           length(unique(group$MaxBodyMass)) > 1, density_groups)
+density_birds <- do.call(rbind, density_groups)
+ggplot(data=density_birds,aes(x = MaxBodyMass, fill = Order)) +
   geom_density(alpha=0.5)
 ```
+
+Seuls les groupes comportant au moins cinq observations variables ont une courbe de densité. Cette précaution pédagogique évite d’ajuster une courbe lisse à une seule observation ; ce n’est pas une garantie statistique. Examinez les petits groupes à l’aide de points.
 ![masse corporelle par ordre](../../../../../translated_images/fr/bodymass-per-order.9d2b065dd931b928.webp)
 
 ## 🚀 Défi
 
-Les histogrammes sont un type de graphique plus sophistiqué que les nuages de points, les diagrammes en barres ou les graphiques linéaires de base. Faites une recherche sur Internet pour trouver de bons exemples d'utilisation des histogrammes. Comment sont-ils utilisés, que démontrent-ils, et dans quels domaines ou champs d'étude ont-ils tendance à être utilisés ?
+Trouvez des exemples d’histogrammes utilisés dans un autre domaine. Quelle mesure est représentée, que compte chaque classe et comment la largeur des classes influence-t-elle l’interprétation ? Un graphique plus complexe n’est pas automatiquement plus utile.
 
-## [Quiz après le cours](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/19)
+## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Révision et auto-apprentissage
+## Révision et autoformation
 
-Dans cette leçon, vous avez utilisé `ggplot2` et commencé à travailler sur des graphiques plus sophistiqués. Faites des recherches sur `geom_density_2d()`, une "courbe de densité de probabilité continue dans une ou plusieurs dimensions". Lisez [la documentation](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) pour comprendre comment cela fonctionne.
+Vous avez utilisé `ggplot2` pour comparer des distributions numériques. Pour vous exercer davantage, explorez `geom_density_2d()`, qui trace des courbes de niveau de la densité estimée pour deux variables numériques. Lisez [la documentation](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) et comparez les courbes à un nuage de points des mêmes observations.
 
 ## Devoir
 
-[Appliquez vos compétences](assignment.md)
+[Mettez vos compétences en pratique](assignment.md)
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,107 +1,114 @@
-# A Brief Introduction to Statistics and Probability
+# A Brief Introduction to Statisticscs and Probability
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/en/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
 | Statistics and Probability - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
-Statistics and Probability Theory are two closely related branches of Mathematics that are highly relevant to Data Science. While you can work with data without a deep understanding of mathematics, it's still beneficial to grasp some basic concepts. This introduction will help you get started.
+Statistics and Probability Theory are two highly related areas of Mathematics that are highly relevant to Data Science. It is possible to work with data without deep knowledge of mathematics, but it is still better to know at least some basic concepts. Here we will present a short introduction that will help you get started.
 
 [![Intro Video](../../../../translated_images/en/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
+
+
+## Learning objectives and prerequisites
+
+Use averages and plots to summarize data, interpret confidence intervals and p-values carefully, and distinguish linear correlation from causation. Familiarity with lesson 03 and basic arithmetic is enough for the reading. For Python practice, follow the root [installation guide](../../INSTALLATION.md) and run the main notebook from this directory (the reference assignment from `solution`).
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
 ## Probability and Random Variables
 
-**Probability** is a number between 0 and 1 that represents how likely an **event** is to occur. It is calculated as the number of favorable outcomes (leading to the event) divided by the total number of possible outcomes, assuming all outcomes are equally likely. For example, when rolling a die, the probability of getting an even number is 3/6 = 0.5.
+**Probability** is a number between 0 and 1 that expresses how probable an **event** is. It is defined as the number of positive outcomes (that lead to the event), divided by the total number of outcomes, given that all outcomes are equally probable. For example, when we roll a die, the probability of getting an even number is 3/6 = 0.5.
 
-When discussing events, we use **random variables**. For instance, the random variable representing the number rolled on a die can take values from 1 to 6. This set of numbers (1 to 6) is called the **sample space**. We can calculate the probability of a random variable taking a specific value, such as P(X=3)=1/6.
+When we talk about events, we use **random variables**. For example, the random variable that represents the number obtained when rolling a die would take values from 1 to 6. The set of numbers from 1 to 6 is called **sample space**. We can talk about the probability of a random variable taking a certain value, for example P(X=3)=1/6.
 
-The random variable in the example above is called **discrete** because its sample space consists of countable values that can be listed. In other cases, the sample space might be a range of real numbers or the entire set of real numbers. Such variables are called **continuous**. A good example is the time a bus arrives.
+The random variable in the previous example is called **discrete**, because it has a countable sample space, i.e. there are separate values that can be enumerated. There are cases when the sample space is a range of real numbers, or the whole set of real numbers. Such variables are called **continuous**. A good example is the time when the bus arrives.
 
 ## Probability Distribution
 
-For discrete random variables, it's straightforward to describe the probability of each event using a function P(X). For every value *s* in the sample space *S*, the function assigns a number between 0 and 1, ensuring that the sum of all P(X=s) values equals 1.
+In the case of discrete random variables, it is easy to describe the probability of each event by a function P(X). For each value *s* from the sample space *S* it will give a number from 0 to 1, such that the sum of all values of P(X=s) for all events would be 1.
 
-The most common discrete distribution is the **uniform distribution**, where the sample space has N elements, each with an equal probability of 1/N.
+The best-known discrete distribution is the **uniform distribution**, in which there is a sample space of N elements, with equal probability of 1/N for each of them. 
 
-Describing the probability distribution of a continuous variable, such as values within an interval [a,b] or the entire set of real numbers ℝ, is more complex. Consider the bus arrival time example. The probability of the bus arriving at an exact time *t* is actually 0!
+It is more difficult to describe the probability distribution of a continuous variable, with values drawn from some interval [a,b], or the whole set of real numbers &Ropf;. Consider the case of bus arrival time. In fact, for each exact arrival time *t*, the probability of a bus arriving at exactly that time is 0!
 
-> Now you know that events with 0 probability can happen—and they happen often! For example, every time the bus arrives!
+> Now you know that events with probability 0 happen, and very often! At least every time the bus arrives!
 
-Instead, we talk about the probability of a variable falling within a range of values, e.g., P(t<sub>1</sub>≤X<t<sub>2</sub>). In this case, the probability distribution is described by a **probability density function** p(x), such that:
+We can only talk about the probability of a variable falling in a given interval of values, e.g. P(t<sub>1</sub>&le;X&lt;t<sub>2</sub>). In this case, the probability distribution is described by a **probability density function** p(x), such that
 
 ![P(t_1\le X<t_2)=\int_{t_1}^{t_2}p(x)dx](../../../../translated_images/en/probability-density.a8aad29f17a14afb.webp)
+  
+A continuous analogue of the uniform distribution is called **continuous uniform**, which is defined on a finite interval. The probability that the value X falls into an interval of length l is proportional to l, and rises up to 1.
 
-A continuous analog of the uniform distribution is called **continuous uniform distribution**, defined over a finite interval. The probability that X falls within an interval of length l is proportional to l and can reach up to 1.
+Another important distribution is the **normal distribution**, which we will discuss in more detail below.
 
-Another important distribution is the **normal distribution**, which we will explore in more detail later.
+## Mean, Variance and Standard Deviation
 
-## Mean, Variance, and Standard Deviation
+Suppose we observe n values of a random variable X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Their **mean** (or **arithmetic average**) is (x<sub>1</sub>+x<sub>2</sub>+...+x<sub>n</sub>)/n. The population mean is also called the **expectation**, denoted **E**(X). Under suitable sampling assumptions, the sample mean approaches this expectation as the sample grows; we return to those assumptions in the law of large numbers.
 
-Suppose we take a sequence of n samples of a random variable X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. The **mean** (or **arithmetic average**) of the sequence is calculated as (x<sub>1</sub>+x<sub>2</sub>+...+x<sub>n</sub>)/n. As the sample size grows (n→∞), the mean approaches the **expectation** of the distribution, denoted as **E**(x).
+> It can be shown that for any discrete distribution with values {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} and corresponding probabilities p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, the expectation is equal to E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
 
-> For any discrete distribution with values {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} and corresponding probabilities p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, the expectation is given by E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
+To identify how spread out the values are, we can compute the variance &sigma;<sup>2</sup> = &sum;(x<sub>i</sub> - &mu;)<sup>2</sup>/n, where &mu; is the mean of the sequence. The value &sigma; is called **standard deviation**, and &sigma;<sup>2</sup> is called the **variance**.
 
-To measure how spread out the values are, we calculate the variance σ<sup>2</sup> = ∑(x<sub>i</sub> - μ)<sup>2</sup>/n, where μ is the mean of the sequence. The square root of the variance, σ, is called the **standard deviation**, while σ<sup>2</sup> is the **variance**.
+That formula describes the variance of the observed values (NumPy's default). When estimating population variance from a sample, use the sample variance with denominator `n - 1`; pandas `var()` and `std()` use this convention by default. Variance has squared units; standard deviation has the original units.
 
-## Mode, Median, and Quartiles
+## Mode, Median and Quartiles
 
-Sometimes, the mean doesn't accurately represent the "typical" value of the data, especially when there are extreme values that skew the average. A better indicator might be the **median**, which is the value where half the data points are below it and half are above it.
+Sometimes the mean does not adequately represent a "typical" value: a few extreme observations can move it substantially. The **median** is the middle value after sorting; for an even number of observations, we usually average the two middle values. At least half the observations are at or below it and at least half are at or above it, including ties.
 
-To better understand the distribution of data, we use **quartiles**:
+To help us understand the distribution of data, it is helpful to talk about **quartiles**:
 
-* The first quartile (Q1) is the value below which 25% of the data falls.
-* The third quartile (Q3) is the value below which 75% of the data falls.
+* The first quartile, or Q1, is a value such that 25% of the data fall below it
+* The third quartile, or Q3, is a value such that 75% of the data fall below it
 
-The relationship between the median and quartiles can be visualized using a **box plot**:
+Graphically, we can represent the relationship between the median and quartiles in a diagram called the **box plot**:
 
 <img src="../../../../translated_images/en/boxplot_explanation.4039b7de08780fd4.webp" alt="Box Plot Explanation" width="50%">
 
-We also calculate the **interquartile range** (IQR=Q3-Q1) and identify **outliers**—values outside the range [Q1-1.5*IQR, Q3+1.5*IQR].
+Here we also compute the **interquartile range** IQR=Q3-Q1, and so-called **outliers** - values that lie outside the boundaries [Q1-1.5*IQR,Q3+1.5*IQR].
 
-For small, finite distributions, the most frequent value is a good "typical" value, called the **mode**. Mode is often used for categorical data, such as colors. For example, if one group prefers red and another prefers blue, the mean of their preferences might fall somewhere in the orange-green spectrum, which doesn't represent either group's preference. However, the mode would correctly identify the most popular color(s). If two colors are equally popular, the sample is called **multimodal**.
+The **mode** is the most frequently observed value and is useful for categorical data such as favorite colors. If red is coded as 1 and blue as 2, the mean of those codes does not describe a meaningful favorite color; the codes are arbitrary labels. The mode is the most popular color. If two or more colors tie for the highest count, there are multiple modes.
 
 ## Real-world Data
 
-When analyzing real-world data, the values often aren't random variables in the strict sense, as they don't result from experiments with unknown outcomes. For example, consider a baseball team and their physical attributes like height, weight, and age. These numbers aren't truly random, but we can still apply mathematical concepts. For instance, a sequence of players' weights can be treated as values drawn from a random variable. Below is a sequence of weights from actual baseball players in [Major League Baseball](http://mlb.mlb.com/index.jsp), sourced from [this dataset](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (only the first 20 values are shown for convenience):
+When we analyze data from real life, they often are not random variables as such, in the sense that we do not perform experiments with unknown results. For example, consider a team of baseball players and their body data, such as height, weight and age. Those numbers are not exactly random, but we can still apply the same mathematical concepts. For example, a sequence of people's weights can be considered a sequence of values drawn from some random variable. Below is the sequence of weights of actual baseball players from [Major League Baseball](http://mlb.mlb.com/index.jsp), taken from [this dataset](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (for your convenience, only the first 20 values are shown):
 
-```
+```text
 [180.0, 215.0, 210.0, 210.0, 188.0, 176.0, 209.0, 200.0, 231.0, 180.0, 188.0, 180.0, 185.0, 160.0, 180.0, 185.0, 197.0, 189.0, 185.0, 219.0]
 ```
 
-> **Note**: To see an example of working with this dataset, check out the [accompanying notebook](notebook.ipynb). This lesson includes several challenges that you can complete by adding code to the notebook. If you're unsure how to work with data, don't worry—we'll revisit data manipulation using Python later. If you don't know how to run code in Jupyter Notebook, refer to [this article](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+> **Note**: To see an example of working with this dataset, have a look at the [accompanying notebook](notebook.ipynb). There are also a number of challenges throughout this lesson, and you may complete them by adding some code to that notebook. If you are not sure how to work with data, do not worry - we will return to working with data using Python later. If you do not know how to run code in Jupyter Notebook, have a look at [this article](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-Here is a box plot showing the mean, median, and quartiles for the data:
+Here is the box plot showing the mean, median and quartiles for our data:
 
 ![Weight Box Plot](../../../../translated_images/en/weight-boxplot.1dbab1c03af26f8a.webp)
 
-Since the dataset includes information about different player **roles**, we can create box plots by role to see how the values differ across roles. This time, we'll consider height:
+Since our data contains information about different player **roles**, we can also create a box plot by role - it will give us an idea of how parameter values differ across roles. This time we will consider height:
 
 ![Box plot by role](../../../../translated_images/en/boxplot_byrole.036b27a1c3f52d42.webp)
 
-This diagram suggests that, on average, first basemen are taller than second basemen. Later in this lesson, we'll learn how to formally test this hypothesis and demonstrate statistical significance.
+This diagram suggests that first basemen in this sample are taller on average than second basemen. Later we will test the difference more formally, while stating the assumptions and limits of that comparison.
 
-> When working with real-world data, we assume that all data points are samples drawn from a probability distribution. This assumption allows us to apply machine learning techniques and build predictive models.
+> A probability model can help us reason about observations, but we must consider how the data was collected. Records may be dependent or unrepresentative. Applying a statistical method does not, by itself, make a prediction reliable.
 
-To visualize the distribution of the data, we can create a **histogram**. The X-axis represents weight intervals (or **bins**), and the Y-axis shows the frequency of values within each interval.
+To see what the distribution of our data looks like, we can plot a graph called a **histogram**. The X-axis would contain a number of different weight intervals (so-called **bins**), and the vertical axis would show the number of times our random-variable sample fell inside a given interval. 
 
 ![Histogram of real-world data](../../../../translated_images/en/weight-histogram.bfd00caf7fc30b14.webp)
 
-From this histogram, you can see that most values cluster around a certain mean weight, with fewer values appearing as we move further from the mean. This indicates that extreme weights are less likely. The variance shows how much the weights deviate from the mean.
+From this histogram you can see that all values are centered around a certain mean weight, and the further we move from that weight, the fewer weights of that value are encountered. I.e., it is very improbable that the weight of a baseball player would be very different from the mean weight. The variance of weights shows the extent to which weights are likely to differ from the mean.
 
-> If we analyzed weights from a different group, such as university students, the distribution might differ. While the shape of the distribution would remain similar, the mean and variance would change. Training a model on baseball players might yield inaccurate results when applied to students, as the underlying distributions differ.
-
+> A different population, such as university students, can have a different mean, variance **and shape**. A model trained on baseball players is not automatically suitable for that population. This is one reason to examine who is represented in a dataset.
+>
 ## Normal Distribution
 
-The weight distribution we observed above is very common, and many real-world measurements follow a similar pattern, albeit with different means and variances. This pattern is called the **normal distribution**, which plays a crucial role in statistics.
+The distribution of weights that we have seen above is very typical, and many real-world measurements follow the same type of distribution, but with different means and variances. This distribution is called the **normal distribution**, and it plays a very important role in statistics.
 
-Using the normal distribution is a valid way to generate random weights for potential baseball players. Once we know the mean weight `mean` and standard deviation `std`, we can generate 1000 weight samples as follows:
+The normal distribution is a useful approximation for some measurements, not a rule that all measurements follow. After checking that approximation, we can simulate weights using the observed mean and standard deviation:
 
 ```python
 samples = np.random.normal(mean,std,1000)
-```
+``` 
 
-If we plot a histogram of the generated samples, it will resemble the earlier histogram. Increasing the number of samples and bins will produce a graph closer to the ideal normal distribution:
+If we plot the histogram of the generated samples, we will see a picture very similar to the one shown above. And if we increase the number of samples and the number of bins, we can generate a picture of a normal distribution that is closer to ideal:
 
 ![Normal Distribution with mean=0 and std.dev=1](../../../../translated_images/en/normal-histogram.dfae0d67c202137d.webp)
 
@@ -109,154 +116,163 @@ If we plot a histogram of the generated samples, it will resemble the earlier hi
 
 ## Confidence Intervals
 
-When discussing baseball players' weights, we assume there is a **random variable W** representing the ideal probability distribution of weights for all players (the **population**). Our sequence of weights represents a subset of players, called a **sample**. A key question is whether we can determine the population's distribution parameters, such as mean and variance.
+When we talk about the weights of baseball players, we assume that there is a certain **random variable W** that corresponds to the ideal probability distribution of the weights of all baseball players (so-called **population**). Our sequence of weights corresponds to a subset of all baseball players that we call a **sample**. An interesting question is: can we know the parameters of the distribution of W, i.e. the mean and variance of the population?
 
-The simplest approach is to calculate the sample's mean and variance. However, the sample might not perfectly represent the population. This is where **confidence intervals** come in.
+The easiest answer would be to calculate the mean and variance of our sample. However, it could happen that our random sample does not accurately represent the complete population. Thus, it makes sense to talk about a **confidence interval**.
 
-> **Confidence interval** estimates the true mean of the population based on the sample, with a certain probability (or **level of confidence**).
+> A **95% confidence interval** is produced by a procedure that would include the fixed population mean in about 95% of repeated independent samples, under its assumptions. It is not a statement that 95% of players fall inside the interval or that an already computed interval has a 95% probability of containing the mean.
 
-Suppose we have a sample X...
-<sub>
-1₁, ..., Xₙ from our distribution. Each time we draw a sample from our distribution, we would end up with a different mean value μ. Thus, μ can be considered a random variable. A **confidence interval** with confidence level p is a pair of values (Lₚ, Rₚ), such that **P**(Lₚ ≤ μ ≤ Rₚ) = p, meaning the probability of the measured mean value falling within the interval equals p.
+Across repeated samples, the sample mean and interval endpoints vary; the population mean &mu; does not. We need a representative sampling process and appropriate independence assumptions. A narrow interval cannot correct biased sampling.
 
-It goes beyond the scope of this brief introduction to discuss in detail how these confidence intervals are calculated. More details can be found [on Wikipedia](https://en.wikipedia.org/wiki/Confidence_interval). In short, we define the distribution of the computed sample mean relative to the true mean of the population, which is called the **Student's t-distribution**.
+The notebook uses a **Student's t interval**. For independent normally distributed observations, the standardized sample mean using the estimated standard deviation follows Student's t distribution. For other populations this can be an approximation; inspect sample size, skew and dependence.
 
-> **Interesting fact**: The Student's t-distribution is named after mathematician William Sealy Gosset, who published his paper under the pseudonym "Student." He worked at the Guinness brewery, and, according to one version, his employer did not want the general public to know that they were using statistical tests to assess the quality of raw materials.
+> **Interesting fact**: Student's distribution is named after the mathematician William Sealy Gosset, who published his paper under the pseudonym "Student". He worked in the Guinness brewery, and, according to one version, his employer did not want the general public to know that they were using statistical tests to determine the quality of raw materials.
 
-If we want to estimate the mean μ of our population with confidence level p, we need to take the *(1-p)/2-th percentile* of a Student's t-distribution A, which can either be obtained from tables or computed using built-in functions in statistical software (e.g., Python, R, etc.). Then the interval for μ would be given by X ± A * D / √n, where X is the sample mean, and D is the standard deviation.
+For confidence p, take the positive `(1+p)/2` quantile A of Student's t distribution with `n-1` degrees of freedom. The interval is X&pm;A*D/&radic;n, where X is the sample mean and D is the sample standard deviation.
 
-> **Note**: We are also omitting the discussion of an important concept called [degrees of freedom](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), which is relevant to the Student's t-distribution. You can refer to more comprehensive statistics books to explore this concept further.
+> **Note**: We also omit the discussion of an important concept of [degrees of freedom](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), which is important in relation to Student distribution. You can refer to more complete books on statistics to understand this concept deeper.
 
-An example of calculating confidence intervals for weights and heights is provided in the [accompanying notebooks](notebook.ipynb).
+An example of calculating confidence interval for weights and heights is given in the [accompanying notebooks](notebook.ipynb).
 
-| p    | Weight mean   |
-|------|---------------|
-| 0.85 | 201.73 ± 0.94 |
-| 0.90 | 201.73 ± 1.08 |
-| 0.95 | 201.73 ± 1.28 |
+| p | Weight mean |
+|-----|-----------|
+| 0.85 | 201.69±0.94 |
+| 0.90 | 201.69±1.08 |
+| 0.95 | 201.69±1.28 |
 
-Notice that the higher the confidence level, the wider the confidence interval.
+Weights are in pounds and heights in inches. The bundled TSV stores **height before weight**. We omit the one missing weight rather than inventing a value from the preceding player; 1,033 observed weights contribute to these intervals.
 
-## Hypothesis Testing
+Notice that the higher is the confidence probability, the wider is the confidence interval. 
 
-In our baseball players dataset, there are different player roles, which can be summarized as follows (refer to the [accompanying notebook](notebook.ipynb) to see how this table was calculated):
+## Hypothesis Testing 
 
-| Role              | Height     | Weight     | Count |
-|-------------------|------------|------------|-------|
-| Catcher           | 72.723684  | 204.328947 | 76    |
-| Designated_Hitter | 74.222222  | 220.888889 | 18    |
-| First_Baseman     | 74.000000  | 213.109091 | 55    |
-| Outfielder        | 73.010309  | 199.113402 | 194   |
-| Relief_Pitcher    | 74.374603  | 203.517460 | 315   |
-| Second_Baseman    | 71.362069  | 184.344828 | 58    |
-| Shortstop         | 71.903846  | 182.923077 | 52    |
-| Starting_Pitcher  | 74.719457  | 205.163636 | 221   |
-| Third_Baseman     | 73.044444  | 200.955556 | 45    |
+In our baseball players dataset, there are different player roles, that can be summarized below (look at the [accompanying notebook](notebook.ipynb) to see how this table can be calculated):
 
-We can observe that the mean height of first basemen is greater than that of second basemen. This might lead us to conclude that **first basemen are taller than second basemen**.
+| Role | Height | Weight | Count |
+|------|--------|--------|-------|
+| Catcher | 72.723684 | 204.328947 | 76 |
+| Designated_Hitter | 74.222222 | 220.888889 | 18 |
+| First_Baseman | 74.000000 | 213.109091 | 55 |
+| Outfielder | 73.010309 | 199.113402 | 194 |
+| Relief_Pitcher | 74.374603 | 203.517460 | 315 |
+| Second_Baseman | 71.362069 | 184.344828 | 58 |
+| Shortstop | 71.903846 | 182.923077 | 52 |
+| Starting_Pitcher | 74.719457 | 205.163636 | 221 |
+| Third_Baseman | 73.044444 | 200.955556 | 45 |
 
-> This statement is called **a hypothesis**, as we do not know whether it is actually true or not.
+We can notice that the mean heights of first basemen is higher than that of second basemen. Thus, we may be tempted to conclude that **first basemen are higher than second basemen**.
 
-However, it is not always clear whether we can draw this conclusion. From the discussion above, we know that each mean has an associated confidence interval, and this difference could simply be a statistical error. We need a more formal method to test our hypothesis.
+> This statement is called **a hypothesis**, because we do not know whether the fact is actually true or not.
 
-Let’s compute confidence intervals separately for the heights of first and second basemen:
+However, it is not always obvious whether we can make this conclusion. From the discussion above we know that each mean has an associated confidence interval, and thus this difference can just be a statistical error. We need some more formal way to test our hypothesis.
 
-| Confidence | First Basemen   | Second Basemen  |
-|------------|-----------------|-----------------|
-| 0.85       | 73.62..74.38   | 71.04..71.69    |
-| 0.90       | 73.56..74.44   | 70.99..71.73    |
-| 0.95       | 73.47..74.53   | 70.92..71.81    |
+Let's compute confidence intervals separately for heights of first and second basemen:
 
-We can see that the intervals do not overlap at any confidence level. This supports our hypothesis that first basemen are taller than second basemen.
+| Confidence | First Basemen | Second Basemen |
+|------------|---------------|----------------|
+| 0.85 | 73.62..74.38 | 71.04..71.69 |
+| 0.90 | 73.56..74.44 | 70.99..71.73 |
+| 0.95 | 73.47..74.53 | 70.92..71.81 |
 
-More formally, the problem we are solving is to determine whether **two probability distributions are the same**, or at least have the same parameters. Depending on the distribution, different tests are used. If we know that our distributions are normal, we can apply the **[Student's t-test](https://en.wikipedia.org/wiki/Student%27s_t-test)**.
+The displayed intervals do not overlap, suggesting a difference. Comparing separate intervals is not the same as testing a difference, and neither approach proves a claim about every player or every population.
 
-In the Student's t-test, we compute the **t-value**, which measures the difference between means while accounting for variance. It has been shown that the t-value follows the **Student's t-distribution**, which allows us to determine the threshold value for a given confidence level **p** (this can be computed or looked up in numerical tables). We then compare the t-value to this threshold to either accept or reject the hypothesis.
+More formally, the problem we are solving is to see if **two probability distributions are the same**, or at least have the same parameters. Depending on the distribution, we need to use different tests for that. If we know that our distributions are normal, we can apply **[Student t-test](https://en.wikipedia.org/wiki/Student%27s_t-test)**. 
 
-In Python, we can use the **SciPy** package, which includes the `ttest_ind` function (along with many other useful statistical functions!). This function computes the t-value for us and also performs the reverse lookup of the confidence p-value, so we can simply examine the confidence level to draw conclusions.
+Here we use **Welch's two-sample t-test**, which does not assume equal population variances. Its null hypothesis is that the two population mean heights are equal. The t-statistic expresses the observed mean difference relative to its estimated standard error.
 
-For example, comparing the heights of first and second basemen yields the following results: 
+SciPy's `ttest_ind(..., equal_var=False)` returns a t-statistic and a two-sided p-value. The p-value is the probability, **assuming the null hypothesis and test assumptions**, of a result at least as extreme as observed. It is not the probability that the null hypothesis is true. Choose a significance level before testing and report the difference in inches as well as the p-value.
+
+For example, our comparison between heights of first and second basemen give us the following results: 
+
 ```python
 from scipy.stats import ttest_ind
 
-tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Designated_Hitter',['Height']],equal_var=False)
+tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Second_Baseman',['Height']],equal_var=False)
 print(f"T-value = {tval[0]:.2f}\nP-value: {pval[0]}")
 ```
-```
+
+```text
 T-value = 7.65
 P-value: 9.137321189738925e-12
 ```
-In this case, the p-value is very low, indicating strong evidence that first basemen are taller.
 
-There are also other types of hypotheses we might want to test, such as:
-* Verifying whether a given sample follows a specific distribution. For instance, we assumed that heights are normally distributed, but this requires formal statistical verification.
-* Testing whether the mean value of a sample matches a predefined value.
-* Comparing the means of multiple samples (e.g., differences in happiness levels across age groups).
+The small p-value is evidence against equal mean heights under the test assumptions. First basemen in this sample average about 2.64 inches taller. This observational comparison does not establish that playing a position causes a height difference.
+
+There are also different other types of hypothesis that we might want to test, for example:
+
+* To assess whether observed data are compatible with a specified distribution; failing to reject does not prove that distribution.
+* To test a population mean against a specified value
+* To compare means of a number of samples (eg. what is the difference in happiness levels among different age groups)
 
 ## Law of Large Numbers and Central Limit Theorem
 
-One reason why the normal distribution is so important is the **central limit theorem**. Suppose we have a large sample of independent values X₁, ..., Xₙ, drawn from any distribution with mean μ and variance σ². Then, for sufficiently large n (as n → ∞), the mean Σ₁ⁿXᵢ will be normally distributed, with mean μ and variance σ²/n.
+The **central limit theorem** explains why normal approximations arise for averages. For independent, identically distributed observations with finite mean &mu; and finite positive variance &sigma;<sup>2</sup>, the standardized sample mean approaches a normal distribution as N grows. For sufficiently large N, the sample mean `(X₁ + ... + Xₙ)/N` is approximately normal with mean &mu; and variance &sigma;<sup>2</sup>/N.
 
-> Another way to interpret the central limit theorem is to say that regardless of the original distribution, the mean of a sum of random variables will follow a normal distribution.
+> This concerns the distribution of repeated sample means, not the distribution of the original observations. It does not apply to arbitrary dependent observations or infinite-variance distributions without additional conditions.
 
-The central limit theorem also implies that as n → ∞, the probability of the sample mean equaling μ approaches 1. This is known as the **law of large numbers**.
+The **law of large numbers** is a distinct result: under suitable assumptions, the sample mean gets arbitrarily close to &mu; as sample size increases. It does not promise exact equality in a finite sample.
 
 ## Covariance and Correlation
 
-One of the goals of data science is to identify relationships between data. Two sequences are said to **correlate** when they exhibit similar behavior simultaneously—either rising/falling together or moving in opposite directions. In other words, there appears to be some relationship between the two sequences.
+One of the things Data Science does is finding relations between data. We say that two sequences **correlate** when they exhibit the similar behavior at the same time, i.e. they either rise/fall simultaneously, or one sequence rises when another one falls and vice versa. In other words, there seems to be some relation between two sequences.
 
-> Correlation does not necessarily imply causation; the relationship could be due to an external factor or even random chance. However, strong mathematical correlation is a good indication that two variables are connected in some way.
+> Correlation alone does not establish a causal relationship. Confounding variables, selection effects and chance can produce an association. Plot the data and examine how it was collected before interpreting a correlation.
 
-Mathematically, the relationship between two random variables is measured by **covariance**, which is calculated as: Cov(X, Y) = **E**[(X - **E**(X))(Y - **E**(Y))]. This measures the product of deviations of both variables from their mean values. If both variables deviate together, the product will be positive, resulting in positive covariance. If they deviate in opposite directions, the product will be negative, leading to negative covariance. If the deviations are independent, the covariance will be close to zero.
+ Mathematically, the main concept that shows the relation between two random variables is **covariance**, that is computed like this: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. We compute the deviation of both variables from their mean values, and then product of those deviations. If both variables deviate together, the product would always be a positive value, that would add up to positive covariance. If both variables deviate out-of-sync (i.e. one falls below average when another one rises above average), we will always get negative numbers, that will add up to negative covariance. If the deviations are not dependent, they will add up to roughly zero.
 
-The absolute value of covariance does not indicate the strength of the correlation, as it depends on the magnitude of the values. To normalize it, we divide the covariance by the standard deviations of both variables, resulting in **correlation**. Correlation values range from -1 to 1, where 1 indicates strong positive correlation, -1 indicates strong negative correlation, and 0 indicates no correlation (independence).
+Covariance depends on measurement units. Dividing by both standard deviations gives **Pearson correlation**, between -1 and 1 when both variables have nonzero variance. Values 1 and -1 indicate perfect positive and negative linear relationships; 0 means no linear relationship, **not independence**. For example, X and X² can have zero correlation for a symmetric distribution of X while being dependent.
 
-**Example**: We can compute the correlation between the weights and heights of baseball players from the dataset:
+**Example**: We can compute correlation between weights and heights of baseball players from the dataset mentioned above:
+
 ```python
-print(np.corrcoef(weights,heights))
-```
-This produces a **correlation matrix** like the following:
-```
-array([[1.        , 0.52959196],
-       [0.52959196, 1.        ]])
+complete = df[['Weight', 'Height']].dropna()
+print(complete.corr().to_numpy())
 ```
 
-> A correlation matrix C can be computed for any number of input sequences S₁, ..., Sₙ. The value of Cᵢⱼ represents the correlation between Sᵢ and Sⱼ, and diagonal elements are always 1 (self-correlation).
+As a result, we get **correlation matrix** like this one:
 
-In this case, the value 0.53 indicates a moderate correlation between a person’s weight and height. We can also create a scatter plot to visualize the relationship:
+```text
+[[1.         0.53188586]
+ [0.53188586 1.        ]]
+```
+
+> In a correlation matrix C, C<sub>ij</sub> is the correlation between variables S<sub>i</sub> and S<sub>j</sub>. Diagonal entries are 1 when the variable has nonzero variance and enough valid observations. Constant or insufficiently observed columns can produce undefined (`NaN`) entries instead.
+
+In our case, the value 0.53 indicates that there is some correlation between weight and height of a person. We can also make the scatter plot of one value against the other to see the relationship visually:
 
 ![Relationship between weight and height](../../../../translated_images/en/weight-height-relationship.3f06bde4ca2aba99.webp)
 
-> More examples of correlation and covariance can be found in the [accompanying notebook](notebook.ipynb).
+> More examples of correlation and covariance can be found in [accompanying notebook](notebook.ipynb).
 
 ## Conclusion
 
-In this section, we covered:
+In this section, we have learnt:
 
-* Basic statistical properties of data, such as mean, variance, mode, and quartiles.
-* Different distributions of random variables, including the normal distribution.
-* How to identify correlations between different properties.
-* How to use mathematical and statistical tools to test hypotheses.
-* How to compute confidence intervals for random variables based on data samples.
+* basic statistical properties of data, such as mean, variance, mode and quartiles
+* different distributions of random variables, including normal distribution
+* how to find correlation between different properties
+* how to use statistical tests to assess evidence for hypotheses, without claiming proof,
+* how to compute confidence intervals for random variable given data sample
 
-While this is not an exhaustive list of topics in probability and statistics, it provides a solid foundation for this course.
+While this is definitely not exhaustive list of topics that exist within probability and statistics, it should be enough to give you a good start into this course.
 
 ## 🚀 Challenge
 
-Use the sample code in the notebook to test the following hypotheses:
-1. First basemen are older than second basemen.
-2. First basemen are taller than third basemen.
-3. Shortstops are taller than second basemen.
+Use the sample code in the notebook to test other hypothesis that: 
+
+1. First basemen are older than second basemen
+2. First basemen are taller than third basemen
+3. Shortstops are taller than second basemen
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/7)
 
 ## Review & Self Study
 
-Probability and statistics is a vast field that warrants its own course. If you want to dive deeper into the theory, consider exploring the following resources:
+Probability and statistics is such a broad topic that it deserves its own course. If you are interested to go deeper into theory, you may want to continue reading some of the following books:
 
-1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) from New York University has excellent lecture notes: [Probability and Statistics for Data Science](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (available online).
-2. [Peter and Andrew Bruce. Practical Statistics for Data Scientists.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[Sample code in R](https://github.com/andrewgbruce/statistics-for-data-scientists)].
-3. [James D. Miller. Statistics for Data Science](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[Sample code in R](https://github.com/PacktPublishing/Statistics-for-Data-Science)].
+1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) from New York University has great lecture notes [Probability and Statistics for Data Science](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (available online)
+1. [Peter and Andrew Bruce. Practical Statistics for Data Scientists.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[sample code in R](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
+1. [James D. Miller. Statistics for Data Science](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[sample code in R](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
 
 ## Assignment
 
@@ -264,9 +280,11 @@ Probability and statistics is a vast field that warrants its own course. If you 
 
 ## Credits
 
-This lesson was created with ♥️ by [Dmitry Soshnikov](http://soshnikov.com).
+This lesson has been authored with ♥️ by [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

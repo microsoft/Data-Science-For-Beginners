@@ -4,13 +4,13 @@ This guide provides examples and common workflows for using the Data Science for
 
 ## Table of Contents
 
-- [How to Use This Curriculum](../..)
-- [Working with Lessons](../..)
-- [Working with Jupyter Notebooks](../..)
-- [Using the Quiz Application](../..)
-- [Common Workflows](../..)
-- [Tips for Self-Learners](../..)
-- [Tips for Teachers](../..)
+- [How to Use This Curriculum](#how-to-use-this-curriculum)
+- [Working with Lessons](#working-with-lessons)
+- [Working with Jupyter Notebooks](#working-with-jupyter-notebooks)
+- [Using the Quiz Application](#using-the-quiz-application)
+- [Common Workflows](#common-workflows)
+- [Tips for Self-Learners](#tips-for-self-learners)
+- [Tips for Teachers](#tips-for-teachers)
 
 ## How to Use This Curriculum
 
@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -68,13 +68,13 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
 ### Running Notebook Cells
 
 1. **Execute a cell**: Press `Shift + Enter` or click the "Run" button
-2. **Execute all cells**: Select "Cell" → "Run All" from the menu
+2. **Execute all cells**: In JupyterLab, select "Run" → "Run All Cells"
 3. **Restart kernel**: Select "Kernel" → "Restart" if you encounter issues
 
 ### Example: Working with Data in a Notebook
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,10 +95,11 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
@@ -119,7 +120,7 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
 ### Taking Quizzes
@@ -191,8 +192,14 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
+
+This track uses classical machine learning in Azure ML Studio and the Azure ML
+SDK v2. Generative AI is a separate, optional topic: use
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+for an introduction to generative AI and Microsoft Foundry. It is not a
+prerequisite for completing these lessons.
 
 ## Tips for Self-Learners
 
@@ -214,8 +221,7 @@ echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 
 ### Engage with the Community
 
-- Join the [Discord community](https://aka.ms/ds4beginners/discord)
-- Participate in #Data-Science-for-Beginners Channel in Discord [Discord Discussions](https://aka.ms/ds4beginners/discord)
+- Join the [dedicated Discord channel](https://aka.ms/foundry/discord)
 - Share your progress and ask questions
 
 ### Build Your Own Projects
@@ -241,7 +247,7 @@ my_data = pd.read_csv('my-project/data.csv')
 ### Classroom Setup
 
 1. Review [for-teachers.md](for-teachers.md) for detailed guidance
-2. Set up a shared environment (GitHub Classroom or Codespaces)
+2. Choose a shared environment, such as Codespaces, and a supported assignment-management tool. GitHub Classroom retired in August 2026; see [for-teachers.md](for-teachers.md).
 3. Establish a communication channel (Discord, Slack, or Teams)
 
 ### Lesson Planning
@@ -262,7 +268,7 @@ my_data = pd.read_csv('my-project/data.csv')
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
 ### Assignment Grading
@@ -298,6 +304,8 @@ Deliverables:
 ## Working Offline
 
 ### Download Resources
+
+The bundled local datasets and installed Python libraries can be used without a network connection. The documentation website still loads CDN assets, and remote notebooks, videos, quizzes hosted elsewhere, and Azure exercises have separate network requirements. Test your planned classroom activities offline beforehand rather than assuming a clone contains every resource.
 
 ```bash
 # Clone the entire repository
@@ -339,11 +347,19 @@ Each translation maintains the same structure as the English version.
 
 ## Additional Resources
 
+### Continue with Microsoft curricula
+
+- [Machine Learning for Beginners](https://github.com/microsoft/ML-For-Beginners): deepen classical regression, classification, clustering, and model evaluation after the data preparation lessons.
+- [AI for Beginners](https://github.com/microsoft/AI-For-Beginners): explore neural networks, computer vision, and language processing after you understand the foundational data workflow.
+- [Web Development for Beginners](https://github.com/microsoft/Web-Dev-For-Beginners): build HTML, CSS, and JavaScript skills before extending lesson 13's interactive visualization.
+
+These are optional next steps, not prerequisites for every lesson. The cloud track in this course remains **Azure Machine Learning** for classical tabular ML, with current Studio workflows and SDK v2; it does not switch to a different AI platform.
+
 ### Continue Learning
 
 - [Microsoft Learn](https://docs.microsoft.com/learn/) - Additional learning paths
 - [Student Hub](https://docs.microsoft.com/learn/student-hub) - Resources for students
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Community forum
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - Optional AI community forum, separate from this course's classical Azure ML track
 
 ### Related Curricula
 
@@ -361,5 +377,7 @@ Each translation maintains the same structure as the English version.
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

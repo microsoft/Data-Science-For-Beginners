@@ -4,31 +4,39 @@ Thank you for your interest in contributing to the Data Science for Beginners cu
 
 ## Table of Contents
 
-- [Code of Conduct](../..)
-- [How Can I Contribute?](../..)
-- [Getting Started](../..)
-- [Contribution Guidelines](../..)
-- [Pull Request Process](../..)
-- [Style Guidelines](../..)
-- [Contributor License Agreement](../..)
+- [Code of Conduct](#code-of-conduct)
+- [How Can I Contribute?](#how-can-i-contribute)
+- [Getting Started](#getting-started)
+- [Contribution Guidelines](#contribution-guidelines)
+- [Pull Request Process](#pull-request-process)
+- [Style Guidelines](#style-guidelines)
+- [Contributor License Agreement](#contributor-license-agreement)
 
 ## Code of Conduct
 
 This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-For more information, see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
+For more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
 or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
 
 ## How Can I Contribute?
 
 ### Reporting Bugs
 
-Before creating bug reports, please check the existing issues to avoid duplicates. When you create a bug report, include as many details as possible:
+For course or setup questions, ask in the
+[dedicated Discord channel](https://aka.ms/foundry/discord).
+For a reproducible lesson or sample bug, check the existing
+[issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) to avoid duplicates.
+If you are unsure whether the problem is a bug, ask in Discord and share what you tried.
+When you create a bug report, include as many details as possible:
 
 - **Use a clear and descriptive title**
 - **Describe the exact steps to reproduce the problem**
 - **Provide specific examples** (code snippets, screenshots)
 - **Describe the behavior you observed and what you expected**
 - **Include your environment details** (OS, Python version, browser)
+
+Do not include credentials or private data in reports or screenshots. Report suspected
+security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ### Suggesting Enhancements
 
@@ -67,7 +75,7 @@ Before contributing, ensure you have:
 
 1. A GitHub account
 2. Git installed on your system
-3. Python 3.7+ and Jupyter installed
+3. Python 3.12 or 3.13 and the root `requirements.txt` environment for local Python lessons
 4. Node.js and npm (for quiz app contributions)
 5. Familiarity with the curriculum structure
 
@@ -97,6 +105,7 @@ git checkout -b fix/your-bug-fix
 ```
 
 Branch naming conventions:
+
 - `feature/` - New features or lessons
 - `fix/` - Bug fixes
 - `docs/` - Documentation changes
@@ -177,7 +186,7 @@ When modifying the quiz application:
 1. **Test locally**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
 
@@ -207,7 +216,7 @@ When adding or updating translations:
 
 ### Before Submitting
 
-1. **Update your branch** with the latest changes:
+1. **Update your branch** with latest changes:
    ```bash
    git fetch upstream
    git rebase upstream/main
@@ -248,11 +257,12 @@ When adding or updating translations:
 
 Use clear, descriptive titles following this format:
 
-```
+```text
 [Component] Brief description
 ```
 
 Examples:
+
 - `[Lesson 7] Fix Python notebook import error`
 - `[Quiz App] Add German translation`
 - `[Docs] Update README with new prerequisites`
@@ -303,7 +313,7 @@ Include in your PR description:
   import pandas as pd
   ```
   ````
-- Add alt text to images: `![Alt text](../../translated_images/en/image.4ee84a82b5e4c9e6651b13fd27dcf615e427ec584929f2cef7167aa99151a77a.png)`
+- Add alt text to images: `![Alt text](image.png)`
 - Keep line lengths reasonable (around 80-100 characters)
 
 ### Python
@@ -320,7 +330,7 @@ Include in your PR description:
 
 ### JavaScript/Vue.js
 
-- Follow Vue.js 2 style guide
+- Follow the existing Vue.js 3 component patterns
 - Use ESLint configuration provided
 - Write modular, reusable components
 - Add comments for complex logic
@@ -345,9 +355,10 @@ instructions provided by the bot. You will only need to do this once across all 
 
 ## Questions?
 
-- Check our [Discord Channel #data-science-for-beginners](https://aka.ms/ds4beginners/discord)
-- Join our [Discord community](https://aka.ms/ds4beginners/discord)
-- Review existing [issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) and [pull requests](https://github.com/microsoft/Data-Science-For-Beginners/pulls)
+For course or setup help, ask in the
+[dedicated Discord channel](https://aka.ms/foundry/discord).
+See [SUPPORT.md](SUPPORT.md) for setup guides and
+instructions for reporting reproducible bugs or requesting features.
 
 ## Thank You!
 
@@ -355,5 +366,7 @@ Your contributions make this curriculum better for everyone. Thank you for takin
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
