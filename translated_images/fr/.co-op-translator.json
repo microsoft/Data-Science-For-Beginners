@@ -104,9 +104,10 @@
   },
   "13-MeaningfulViz.4db6f1997e519908.webp": {
     "language_code": "fr",
-    "original_hash": "6d0db913181bac3b1aebc649e843ddb3",
+    "original_hash": "b2ff40a8f5e0352185940cc677d5198e3e714c55fa7709f0ada1cff607c5f2c1",
     "source_file": "sketchnotes/13-MeaningfulViz.png",
-    "translation_date": "2026-01-16T07:49:22+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T15:33:09+00:00"
   },
   "14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp": {
     "language_code": "fr",
@@ -117,9 +118,10 @@
   },
   "15-Analyzing.b501f3dbdc958f6f.webp": {
     "language_code": "fr",
-    "original_hash": "973333ac82d2472591675e2b93afc87e",
+    "original_hash": "c1dd45743329b43afcd7abe6ba8dd366ca12d565eded29d8d0f225adb0a67b6f",
     "source_file": "sketchnotes/15-Analyzing.png",
-    "translation_date": "2026-01-16T07:49:37+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T15:32:08+00:00"
   },
   "16-Communicating.f1d29cd7984442a4.webp": {
     "language_code": "fr",

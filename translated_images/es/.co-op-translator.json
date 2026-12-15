@@ -130,9 +130,10 @@
   },
   "17-DataScience-Cloud.0df76ac874805c14.webp": {
     "language_code": "es",
-    "original_hash": "221a9e5d40e6f47fe793f175a8754ae0",
+    "original_hash": "c49877b89a38c6c77fa78206898cea957a851dbb033c97abf939aebdcf2a8d80",
     "source_file": "sketchnotes/17-DataScience-Cloud.png",
-    "translation_date": "2026-01-16T07:48:52+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T15:34:28+00:00"
   },
   "18-DataScience-Cloud.3a7292e8182b74eb.webp": {
     "language_code": "es",

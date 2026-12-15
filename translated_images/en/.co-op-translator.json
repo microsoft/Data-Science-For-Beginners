@@ -610,9 +610,10 @@
   },
   "density4.e9d6c033f15c500f.webp": {
     "language_code": "en",
-    "original_hash": "e007401afeb86f57097c31b272c54f59",
+    "original_hash": "b24e257dc49b74f8110df957a1e7f7d55119da58e8cec98d8c17c42e42a69d2b",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/density4.png",
-    "translation_date": "2026-01-16T08:03:28+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T15:35:08+00:00"
   },
   "deploy-1.ddad725acadc84e3.webp": {
     "language_code": "en",
