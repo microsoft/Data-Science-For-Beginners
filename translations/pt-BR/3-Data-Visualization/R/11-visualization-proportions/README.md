@@ -1,45 +1,49 @@
-# Visualizando Proporções
+# Visualizando proporções
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/pt-BR/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/pt-BR/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Visualizando Proporções - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
+|Visualizando proporções - _Esquema de [@nitya](https://twitter.com/nitya)_ |
 
-Nesta lição, você usará um conjunto de dados com foco na natureza para visualizar proporções, como a quantidade de diferentes tipos de fungos presentes em um conjunto de dados sobre cogumelos. Vamos explorar esses fascinantes fungos usando um conjunto de dados da Audubon que lista detalhes sobre 23 espécies de cogumelos com lamelas das famílias Agaricus e Lepiota. Você experimentará visualizações interessantes como:
+Nesta lição, você visualizará **proporções**: contagens de categorias divididas pelo número total de observações. O conjunto de dados de cogumelos Agaricus/Lepiota contém 8.124 amostras hipotéticas com 23 colunas. O número de linhas não corresponde à contagem de espécies distintas nem é uma estimativa de sua abundância na natureza.
 
-- Gráficos de pizza 🥧  
-- Gráficos de rosca 🍩  
-- Gráficos de waffle 🧇  
+Estas amostras são para aprender análise de dados, não para decidir se um cogumelo real é seguro para consumo. Você vai comparar três maneiras de exibir partes de um todo:
 
-> 💡 Um projeto muito interessante chamado [Charticulator](https://charticulator.com) da Microsoft Research oferece uma interface gratuita de arrastar e soltar para visualizações de dados. Em um de seus tutoriais, eles também usam este conjunto de dados de cogumelos! Assim, você pode explorar os dados e aprender a biblioteca ao mesmo tempo: [Tutorial do Charticulator](https://charticulator.com/tutorials/tutorial4.html).
+- Gráficos de pizza 🥧
+- Gráficos de rosca 🍩
+- Gráficos waffle 🧇
 
-## [Quiz pré-aula](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+> 💡 Use os exemplos com ggplot2 desta lição para explorar o conjunto de dados de cogumelos. O repositório Charticulator da Microsoft [repositório do Charticulator](https://github.com/microsoft/charticulator) está arquivado; seus tutoriais antigos não são um percurso de aprendizagem obrigatório nem mantido.
+
+## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
 ## Conheça seus cogumelos 🍄
 
-Cogumelos são muito interessantes. Vamos importar um conjunto de dados para estudá-los:
+Inicie o R no diretório desta lição com `ggplot2` e `dplyr` já instalados; consulte o [guia de configuração e validação do R](../README.md). Estas amostras hipotéticas de cogumelos ensinam análise, não identificação segura nem comestibilidade. Vamos importá-las:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
-```  
-Uma tabela é exibida com alguns dados excelentes para análise:
+```
 
-| classe     | formato do chapéu | superfície do chapéu | cor do chapéu | machucados | odor    | fixação das lamelas | espaçamento das lamelas | tamanho das lamelas | cor das lamelas | formato do caule | raiz do caule | superfície acima do anel | superfície abaixo do anel | cor acima do anel | cor abaixo do anel | tipo de véu | cor do véu | número de anéis | tipo de anel | cor do esporo | população | habitat |
-| --------- | ----------------- | -------------------- | ------------- | ---------- | ------- | ------------------- | ----------------------- | ------------------- | --------------- | --------------- | ------------ | ------------------------ | ------------------------ | ----------------- | ----------------- | ---------- | ---------- | -------------- | ------------ | ------------- | ---------- | ------- |
-| Venenoso  | Convexo           | Liso                | Marrom        | Machucado  | Pungente | Livre              | Fechado                | Estreito           | Preto           | Alargado         | Igual        | Liso                     | Liso                     | Branco            | Branco            | Parcial    | Branco     | Um              | Pendente     | Preto         | Espalhado  | Urbano  |
-| Comestível| Convexo           | Liso                | Amarelo       | Machucado  | Amêndoa | Livre              | Fechado                | Largo              | Preto           | Alargado         | Club         | Liso                     | Liso                     | Branco            | Branco            | Parcial    | Branco     | Um              | Pendente     | Marrom        | Numeroso   | Gramíneas |
-| Comestível| Sino              | Liso                | Branco        | Machucado  | Anis    | Livre              | Fechado                | Largo              | Marrom          | Alargado         | Club         | Liso                     | Liso                     | Branco            | Branco            | Parcial    | Branco     | Um              | Pendente     | Marrom        | Numeroso   | Prados   |
-| Venenoso  | Convexo           | Escamoso            | Branco        | Machucado  | Pungente | Livre              | Fechado                | Estreito           | Marrom          | Alargado         | Igual        | Liso                     | Liso                     | Branco            | Branco            | Parcial    | Branco     | Um              | Pendente     | Preto         | Espalhado  | Urbano   |
-| Comestível| Convexo           | Liso                | Verde         | Sem machucados | Nenhum | Livre              | Aglomerado             | Largo              | Preto           | Afunilado        | Igual        | Liso                     | Liso                     | Branco            | Branco            | Parcial    | Branco     | Um              | Evanescente  | Marrom        | Abundante  | Gramíneas |
-| Comestível| Convexo           | Escamoso            | Amarelo       | Machucado  | Amêndoa | Livre              | Fechado                | Largo              | Marrom          | Alargado         | Club         | Liso                     | Liso                     | Branco            | Branco            | Parcial    | Branco     | Um              | Pendente     | Preto         | Numeroso   | Gramíneas |
+Uma tabela é exibida com ótimos dados para análise:
 
-Logo de cara, você percebe que todos os dados são textuais. Será necessário converter esses dados para poder usá-los em um gráfico. Na verdade, a maior parte dos dados está representada como um objeto:
+
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
+| --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
+      
+As colunas descrevem categorias usando texto. Para representar proporções em um gráfico, conte as linhas de cada categoria; não é necessário atribuir números arbitrários aos nomes das categorias. `names()` lista os nomes das colunas, não seus tipos de dados. Por padrão, `read.csv()` substitui hífens nos nomes das colunas por pontos, por isso o código usa `cap.color` em vez de `cap-color`:
 
 ```r
 names(mushrooms)
-```  
+```
 
-A saída é:
+O resultado é:
 
 ```output
 [1] "class"                    "cap.shape"               
@@ -54,135 +58,159 @@ A saída é:
 [19] "ring.number"              "ring.type"               
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
-```  
-Pegue esses dados e converta a coluna 'class' para uma categoria:
+```
+
+Agrupe as linhas pela coluna `class` e use `n()` para contar as amostras em cada grupo:
 
 ```r
 library(dplyr)
 grouped=mushrooms %>%
   group_by(class) %>%
   summarise(count=n())
-```  
+```
 
-Agora, se você imprimir os dados dos cogumelos, verá que eles foram agrupados em categorias de acordo com a classe venenoso/comestível:  
+
+Exiba o novo resumo `grouped`; as linhas originais em `mushrooms` continuam disponíveis:
+
 ```r
-View(grouped)
-```  
+print(grouped)
+```
 
-| classe    | contagem |
-| --------- | -------- |
-| Comestível| 4208     |
-| Venenoso  | 3916     |
 
-Se você seguir a ordem apresentada nesta tabela para criar os rótulos da categoria 'class', poderá construir um gráfico de pizza.
+| classe | contagem |
+| --------- | --------- |
+| Edible | 4208 |
+| Poisonous| 3916 |
+
+
+
+Se você seguir a ordem apresentada nesta tabela para criar os rótulos das categorias de classe, poderá criar um gráfico de pizza. 
 
 ## Pizza!
 
+Um **gráfico de pizza** divide um círculo em fatias proporcionais às contagens. As duas classes formam um todo de 8.124 amostras: 51,8% comestíveis e 48,2% venenosos. Mantenha a tabela ao lado do gráfico para que os leitores não precisem estimar os valores pelos ângulos das fatias.
+
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
-```  
-Voilá, um gráfico de pizza mostrando as proporções desses dados de acordo com essas duas classes de cogumelos. É muito importante obter a ordem correta dos rótulos, especialmente aqui, então certifique-se de verificar a ordem com a qual o array de rótulos foi construído!
+```
+
+Voilà, um gráfico de pizza que mostra as proporções desses dados de acordo com as duas classes de cogumelos. É muito importante que a ordem dos rótulos esteja correta, especialmente neste caso; portanto, confira a ordem em que a matriz de rótulos é criada!
 
 ![gráfico de pizza](../../../../../translated_images/pt-BR/pie1-wb.685df063673751f4.webp)
 
-## Roscas!
+## Gráficos de rosca!
 
-Um gráfico de pizza um pouco mais visualmente interessante é o gráfico de rosca, que é um gráfico de pizza com um buraco no meio. Vamos observar nossos dados usando este método.
+Uma versão um pouco mais interessante visualmente do gráfico de pizza é o gráfico de rosca, que tem um buraco no meio. Vamos observar nossos dados usando esse método.
 
-Veja os diversos habitats onde os cogumelos crescem:
+Confira os diversos habitats onde os cogumelos crescem:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
-```  
-A saída é:  
-| habitat   | contagem |
-| --------- | -------- |
-| Gramíneas | 2148     |
-| Folhas    | 832      |
-| Prados    | 292      |
-| Trilhas   | 1144     |
-| Urbano    | 368      |
-| Resíduos  | 192      |
-| Madeira   | 3148     |
+print(habitat)
+```
 
-Aqui, você está agrupando seus dados por habitat. Existem 7 listados, então use-os como rótulos para seu gráfico de rosca:
+O resultado é:
+
+| habitat| contagem |
+| --------- | --------- |
+| Grasses    | 2148 |
+| Leaves| 832 |
+| Meadows    | 292 |
+| Paths| 1144 |
+| Urban    | 368 |
+| Waste| 192 |
+| Wood| 3148 |
+
+
+Aqui, você está agrupando os dados por habitat. Há 7 habitats listados, então use-os como rótulos no gráfico de rosca:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
-```  
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
+```
 
 ![gráfico de rosca](../../../../../translated_images/pt-BR/donut-wb.34e6fb275da9d834.webp)
 
-Este código usa duas bibliotecas - ggplot2 e webr. Usando a função PieDonut da biblioteca webr, podemos criar um gráfico de rosca facilmente!
+Este código usa apenas ggplot2: uma coluna empilhada se transforma em um anel em coordenadas polares. Os rótulos vêm da mesma coluna de habitat que as contagens.
 
-Gráficos de rosca no R também podem ser feitos usando apenas a biblioteca ggplot2. Você pode aprender mais sobre isso [aqui](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) e experimentar por conta própria.
+Para sete categorias, um gráfico de barras horizontal com rótulos costuma ser mais fácil de comparar do que fatias. Mantenha a tabela de contagens por habitat junto de qualquer um dos gráficos para que os valores continuem disponíveis sem depender das cores.
 
-Agora que você sabe como agrupar seus dados e exibi-los como pizza ou rosca, pode explorar outros tipos de gráficos. Experimente um gráfico de waffle, que é apenas uma maneira diferente de explorar quantidades.
+Agora que você sabe agrupar os dados e exibi-los em um gráfico de pizza ou de rosca, pode explorar outros tipos de gráfico. Experimente um gráfico waffle, que é apenas outra maneira de explorar quantidades.
 
-## Waffles!
+## Gráficos waffle!
 
-Um gráfico do tipo 'waffle' é uma maneira diferente de visualizar quantidades como uma matriz 2D de quadrados. Experimente visualizar as diferentes quantidades de cores de chapéus de cogumelos neste conjunto de dados. Para isso, você precisa instalar uma biblioteca auxiliar chamada [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) e usá-la para gerar sua visualização:
+Um gráfico waffle mostra proporções como uma grade de quadrados. Podemos criá-lo com o ggplot2 já carregado, sem instalar outro pacote durante a análise.
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```  
-
-Selecione um segmento de seus dados para agrupar:
+Selecione um segmento dos seus dados para agrupar:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
-```  
+print(cap_color)
+```
 
-Crie um gráfico de waffle criando rótulos e agrupando seus dados:
+Crie um gráfico waffle criando rótulos e, em seguida, agrupando seus dados:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
-```  
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
+```
 
-Usando um gráfico de waffle, você pode ver claramente as proporções das cores dos chapéus neste conjunto de dados de cogumelos. Curiosamente, há muitos cogumelos com chapéus verdes!
+O método dos maiores restos começa com blocos inteiros e depois distribui os blocos restantes às maiores frações. Os 1.000 blocos totalizam 100%; cada categoria difere de sua proporção exata em menos de um bloco. Os nomes das cores são associados às categorias, não a uma ordem de classificação presumida.
 
-![gráfico de waffle](../../../../../translated_images/pt-BR/waffle.aaa75c5337735a6e.webp)
+![gráfico waffle](../../../../../translated_images/pt-BR/waffle.aaa75c5337735a6e.webp)
 
-Nesta lição, você aprendeu três maneiras de visualizar proporções. Primeiro, você precisa agrupar seus dados em categorias e, em seguida, decidir qual é a melhor maneira de exibir os dados - pizza, rosca ou waffle. Todas são deliciosas e proporcionam ao usuário uma visão instantânea de um conjunto de dados.
+Você praticou três maneiras de exibir partes de um todo. Antes de escolher uma, verifique se as categorias não se sobrepõem e se suas contagens somam o total indicado. Mantenha as contagens exatas disponíveis e use um gráfico de barras quando comparações precisas forem mais importantes do que a visualização de partes de um todo.
 
 ## 🚀 Desafio
 
-Tente recriar esses gráficos saborosos no [Charticulator](https://charticulator.com).  
-## [Quiz pós-aula](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+Use ggplot2 para comparar as contagens das mesmas categorias em um gráfico de pizza e em um gráfico de barras. Mantenha os rótulos e as cores das categorias consistentes e explique qual gráfico facilita a comparação de pequenas diferenças.
 
-## Revisão e Autoestudo
+## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Às vezes, não é óbvio quando usar um gráfico de pizza, rosca ou waffle. Aqui estão alguns artigos para ler sobre este tópico:
+## Revisão e estudo individual
 
-https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart  
+Às vezes, não é óbvio quando usar um gráfico de pizza, de rosca ou waffle. Aqui estão alguns artigos sobre o tema:
 
-https://medium.com/@hypsypops/pie-chart-vs-donut-chart-showdown-in-the-ring-5d24fd86a9ce  
+https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
-https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm  
+https://medium.com/@hypsypops/pie-chart-vs-donut-chart-showdown-in-the-ring-5d24fd86a9ce
 
-https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402  
+https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
-Pesquise mais informações sobre essa decisão difícil.  
+https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
+
+Pesquise para encontrar mais informações sobre essa decisão difícil.
 
 ## Tarefa
 
-[Tente no Excel](assignment.md)  
+[Experimente no Excel](../../11-visualization-proportions/assignment.md)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte oficial. Para informações críticas, recomenda-se a tradução profissional feita por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

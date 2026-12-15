@@ -1,14 +1,18 @@
-# Ciência de Dados na Prática
+# Ciência de Dados no Terreno
 
-Aplicações reais de ciência de dados em diferentes indústrias.
+Aplicações da ciência de dados no mundo real, em vários setores.
 
-### Tópicos
+## Tópicos
 
 1. [Ciência de Dados no Mundo Real](20-Real-World-Examples/README.md)
 
-### Créditos
+## Créditos
 
 Escrito com ❤️ por [Nitya Narasimhan](https://twitter.com/nitya)
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original no seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

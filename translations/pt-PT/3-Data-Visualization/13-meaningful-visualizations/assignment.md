@@ -1,14 +1,20 @@
-# Crie a sua própria visualização personalizada
+# Cria a tua própria visualização personalizada
 
 ## Instruções
 
-Utilizando o exemplo de código deste projeto para criar uma rede social, simule dados das suas próprias interações sociais. Pode mapear o seu uso de redes sociais ou criar um diagrama dos membros da sua família. Desenvolva uma aplicação web interessante que apresente uma visualização única de uma rede social.
+Adapta o código do projeto para mostrar uma rede social com personagens fictícias ou interações sintéticas. Podes modelar um tipo de rede conhecido, como um grupo de estudo, sem publicar nomes reais, mensagens privadas ou relações pessoais.
 
-## Critérios de Avaliação
+Explica o que representa um nó e uma ligação, atribui uma identidade única a cada personagem e rejeita ligações a personagens desconhecidas. Inclui um resumo em texto e uma tabela de ligações, juntamente com a visualização. Descreve a disposição do grafo como uma organização visual, não como uma medida do nível de amizade ou influência.
 
-Exemplar | Adequado | Necessita de Melhorias
---- | --- | --- |
-Um repositório GitHub é apresentado com código que funciona corretamente (experimente implementá-lo como uma aplicação web estática) e inclui um README anotado que explica o projeto | O repositório não funciona corretamente ou não está bem documentado | O repositório não funciona corretamente e não está bem documentado
+## Grelha de avaliação
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, tenha em atenção que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+Excelente | Adequado | Precisa de melhorar
+--- | --- | -- |
+É apresentado um repositório do GitHub com código que funciona corretamente (experimenta implementá-lo como uma aplicação Web estática) e que inclui um README anotado que explica o projeto | O repositório não funciona corretamente ou não está bem documentado | O repositório não funciona corretamente e não está bem documentado
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,140 +1,176 @@
-# Exemplos de Ciência de Dados para Iniciantes
+# Exemplos de ciência de dados para principiantes
 
-Bem-vindo ao diretório de exemplos! Esta coleção de exemplos simples e bem comentados foi criada para ajudar-te a começar com ciência de dados, mesmo que sejas um completo principiante.
+Bem-vindo ao diretório de exemplos! Esta coleção de exemplos simples e bem comentados foi concebida para ajudar a começar a trabalhar com ciência de dados, mesmo que seja um principiante absoluto.
 
-## 📚 O Que Vais Encontrar Aqui
+## 📚 O que vai encontrar aqui
 
 Cada exemplo é autónomo e inclui:
-- **Comentários claros** explicando cada passo
-- **Código simples e legível** que demonstra um conceito de cada vez
-- **Contexto do mundo real** para ajudar-te a entender quando e por que usar estas técnicas
-- **Saída esperada** para saberes o que procurar
 
-## 🚀 Começar
+- **Comentários claros** que explicam cada passo
+- **Código simples e legível** que demonstra um conceito de cada vez
+- **Contexto do mundo real** para ajudar a perceber quando e por que motivo deve utilizar estas técnicas
+- **Resultado esperado** para saber o que deve procurar
+
+## 🚀 Como começar
 
 ### Pré-requisitos
-Antes de executares estes exemplos, certifica-te de que tens:
-- Python 3.7 ou superior instalado
-- Compreensão básica de como executar scripts em Python
 
-### Instalar Bibliotecas Necessárias
+Antes de executar estes exemplos, certifique-se de que tem:
+
+- O ambiente indicado no [Guia de instalação](../INSTALLATION.md): CPython 3.13.5 é a versão de referência reproduzível para fins didáticos, sendo também suportadas as versões Python 3.12 e as atualizações mantidas da série 3.13. Leia a nota de segurança do guia antes de escolher a versão de correção mais antiga e específica.
+- Conhecimentos básicos sobre como executar scripts Python
+
+### Instalar as bibliotecas necessárias
+
 ```bash
-pip install pandas numpy matplotlib
+# From the repository root, with the virtual environment active:
+python -m pip install -r requirements.txt
 ```
 
-## 📖 Visão Geral dos Exemplos
+### Executar os exemplos
 
-### 1. Hello World - Estilo Ciência de Dados
+Os scripts localizam os conjuntos de dados incluídos relativamente aos seus próprios ficheiros, pelo que funcionam a partir da raiz do repositório, bem como a partir de `examples`. Por exemplo:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python examples/03_simple_analysis.py
+python examples/04_basic_visualization.py --output-dir example-output
+python examples/05_real_world_example.py --output-dir example-output
+```
+
+O exemplo 05 faz uma pausa depois de apresentar as perguntas. Utilize `--no-pause` para uma execução sem supervisão. Os exemplos 04 e 05 criam quatro gráficos de mel e dois gráficos de aves, respetivamente; sem `--output-dir`, as imagens são guardadas no diretório atual. Não submeta os gráficos gerados. Numa máquina sem interface gráfica, defina `MPLBACKEND=Agg` na sua shell antes de executar.
+
+Pontos de verificação esperados: o exemplo 01 apresenta uma média de **87.60** e a pontuação mais alta de Diana é **95**; o exemplo 02 carrega **443 linhas e 13 colunas**; o exemplo 03 identifica **ND** com **33 120 000 libras** em 2012. O exemplo 05 identifica o cisne-mudo como a ave mais pesada e a águia-careca como a ave com a maior envergadura nos dados incluídos. Estes são resultados históricos do conjunto de dados, não estimativas atuais da população ou da produção.
+
+Execute `python -m unittest discover -s scripts -p "test_examples.py"` a partir da raiz do repositório para verificar os scripts, os diretórios de trabalho, o redireccionamento da saída e os ficheiros PNG gerados.
+
+## 📖 Visão geral dos exemplos
+
+### 1. Olá, mundo — ao estilo da ciência de dados
+
 **Ficheiro:** `01_hello_world_data_science.py`
 
-O teu primeiro programa de ciência de dados! Aprende a:
-- Carregar um conjunto de dados simples
-- Exibir informações básicas sobre os teus dados
-- Imprimir a tua primeira saída de ciência de dados
+O seu primeiro programa de ciência de dados! Aprenda a:
 
-Perfeito para principiantes absolutos que querem ver o seu primeiro programa de ciência de dados em ação.
+- Carregar um conjunto de dados simples
+- Apresentar informações básicas sobre os seus dados
+- Imprimir o seu primeiro resultado de ciência de dados
+
+Perfeito para principiantes absolutos que queiram ver o seu primeiro programa de ciência de dados em ação.
 
 ---
 
-### 2. Carregar e Explorar Dados
+### 2. Carregar e explorar dados
+
 **Ficheiro:** `02_loading_data.py`
 
-Aprende os fundamentos de trabalhar com dados:
+Aprenda os princípios básicos do trabalho com dados:
+
 - Ler dados de ficheiros CSV
-- Visualizar as primeiras linhas do teu conjunto de dados
-- Obter estatísticas básicas sobre os teus dados
+- Ver as primeiras linhas do seu conjunto de dados
+- Obter estatísticas básicas sobre os seus dados
 - Compreender os tipos de dados
 
-Este é frequentemente o primeiro passo em qualquer projeto de ciência de dados!
+Este é frequentemente o primeiro passo de qualquer projeto de ciência de dados!
 
 ---
 
-### 3. Análise Simples de Dados
+### 3. Análise de dados simples
+
 **Ficheiro:** `03_simple_analysis.py`
 
-Realiza a tua primeira análise de dados:
+Faça a sua primeira análise de dados:
+
 - Calcular estatísticas básicas (média, mediana, moda)
-- Encontrar valores máximos e mínimos
-- Contar ocorrências de valores
+- Encontrar os valores máximos e mínimos
+- Contar as ocorrências dos valores
 - Filtrar dados com base em condições
 
-Descobre como responder a perguntas simples sobre os teus dados.
+Veja como responder a perguntas simples sobre os seus dados.
 
 ---
 
-### 4. Noções Básicas de Visualização de Dados
+### 4. Noções básicas de visualização de dados
+
 **Ficheiro:** `04_basic_visualization.py`
 
-Cria as tuas primeiras visualizações:
-- Fazer um gráfico de barras simples
-- Criar um gráfico de linhas
-- Gerar um gráfico de pizza
-- Guardar as tuas visualizações como imagens
+Crie as suas primeiras visualizações:
 
-Aprende a comunicar as tuas descobertas visualmente!
+- Criar um gráfico de barras simples
+- Criar um gráfico de linhas
+- Gerar um gráfico circular
+- Guardar as visualizações como imagens
+
+Aprenda a comunicar visualmente as suas conclusões!
 
 ---
 
-### 5. Trabalhar com Dados Reais
+### 5. Trabalhar com dados reais
+
 **Ficheiro:** `05_real_world_example.py`
 
-Coloca tudo em prática com um exemplo completo:
+Junte tudo num exemplo completo:
+
 - Carregar dados reais do repositório
-- Limpar e preparar os dados
-- Realizar análises
-- Criar visualizações significativas
+- Inspecionar os dados em falta e explicar as opções de limpeza adequadas
+- Efetuar uma análise
+- Criar visualizações úteis
 - Tirar conclusões
 
-Este exemplo mostra-te um fluxo de trabalho completo do início ao fim.
+Este exemplo mostra-lhe um fluxo de trabalho completo, do princípio ao fim.
 
 ---
 
-## 🎯 Como Usar Estes Exemplos
+## 🎯 Como utilizar estes exemplos
 
-1. **Começa pelo início**: Os exemplos estão numerados por ordem de dificuldade. Começa com `01_hello_world_data_science.py` e avança gradualmente.
+1. **Comece pelo princípio**: Os exemplos estão numerados por ordem de dificuldade. Comece pelo `01_hello_world_data_science.py` e avance pela sequência.
 
-2. **Lê os comentários**: Cada ficheiro tem comentários detalhados explicando o que o código faz e porquê. Lê-os com atenção!
+2. **Leia os comentários**: Cada ficheiro inclui comentários detalhados que explicam o que o código faz e porquê. Leia-os com atenção!
 
-3. **Experimenta**: Tenta modificar o código. O que acontece se mudares um valor? Faz alterações e corrige-as - é assim que se aprende!
+3. **Experimente**: Tente modificar o código. O que acontece se alterar um valor? Faça asneiras e corrija-as — é assim que se aprende!
 
-4. **Executa o código**: Executa cada exemplo e observa a saída. Compara com o que esperavas.
+4. **Execute o código**: Execute cada exemplo e observe o resultado. Compare-o com aquilo que esperava.
 
-5. **Constrói sobre isso**: Quando entenderes um exemplo, tenta expandi-lo com as tuas próprias ideias.
+5. **Desenvolva a partir daí**: Depois de compreender um exemplo, tente ampliá-lo com as suas próprias ideias.
 
-## 💡 Dicas para Iniciantes
+## 💡 Sugestões para principiantes
 
-- **Não tenhas pressa**: Dedica tempo para entender cada exemplo antes de passar para o próximo
-- **Escreve o código tu mesmo**: Não copies e coles apenas. Escrever ajuda-te a aprender e a memorizar
-- **Procura conceitos desconhecidos**: Se vires algo que não entendes, pesquisa online ou nas lições principais
-- **Faz perguntas**: Junta-te ao [fórum de discussão](https://github.com/microsoft/Data-Science-For-Beginners/discussions) se precisares de ajuda
-- **Pratica regularmente**: Tenta programar um pouco todos os dias em vez de sessões longas uma vez por semana
+- **Não tenha pressa**: Dedique algum tempo a compreender cada exemplo antes de passar ao seguinte
+- **Escreva o código por si**: Não se limite a copiar e colar. Escrever ajuda a aprender e a memorizar
+- **Pesquise os conceitos que não conhece**: Se encontrar algo que não compreende, pesquise na Internet ou nas lições principais
+- **Faça perguntas**: Junte-se ao [canal dedicado no Discord](https://aka.ms/foundry/discord) se precisar de ajuda
+- **Pratique regularmente**: Tente programar um pouco todos os dias, em vez de fazer sessões longas uma vez por semana
 
-## 🔗 Próximos Passos
+## 🔗 Próximos passos
 
-Depois de completares estes exemplos, estás pronto para:
-- Trabalhar nas lições principais do currículo
-- Experimentar os exercícios em cada pasta de lições
-- Explorar os Jupyter notebooks para um aprendizado mais aprofundado
-- Criar os teus próprios projetos de ciência de dados
+Depois de concluir estes exemplos, estará pronto para:
 
-## 📚 Recursos Adicionais
+- Avançar pelas lições do currículo principal
+- Experimentar os exercícios na pasta de cada lição
+- Explorar os notebooks Jupyter para aprender com mais profundidade
+- Criar os seus próprios projetos de ciência de dados
 
-- [Currículo Principal](../README.md) - O curso completo de 20 lições
-- [Para Professores](../for-teachers.md) - Usar este currículo na tua sala de aula
+## 📚 Recursos adicionais
+
+- [Currículo principal](../README.md) - O curso completo de 20 lições
+- [Para professores](../for-teachers.md) - Como utilizar este currículo na sua sala de aula
 - [Microsoft Learn](https://docs.microsoft.com/learn/) - Recursos de aprendizagem online gratuitos
 - [Documentação do Python](https://docs.python.org/3/) - Referência oficial do Python
 
 ## 🤝 Contribuir
 
-Encontraste um erro ou tens uma ideia para um novo exemplo? Aceitamos contribuições! Consulta o nosso [Guia de Contribuição](../CONTRIBUTING.md).
+Encontrou um erro ou tem uma ideia para um novo exemplo? A sua contribuição é bem-vinda! Consulte o nosso [Guia de contribuição](../CONTRIBUTING.md).
 
 ---
 
-**Boa Aprendizagem! 🎉**
+**Boa aprendizagem! 🎉**
 
-Lembra-te: Todo especialista já foi um principiante. Dá um passo de cada vez e não tenhas medo de cometer erros - eles fazem parte do processo de aprendizagem!
+Lembre-se: todos os especialistas já foram principiantes. Avance passo a passo e não tenha medo de cometer erros — fazem parte do processo de aprendizagem!
 
 ---
 
-**Aviso**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

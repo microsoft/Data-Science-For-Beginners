@@ -1,16 +1,18 @@
-# Pesquisa de Mercado
+# Pesquisa de mercado
 
 ## Instruções
 
-Nesta lição, você aprendeu que existem vários provedores de nuvem importantes. Faça uma pesquisa de mercado para descobrir o que cada um pode oferecer ao Cientista de Dados. As ofertas são comparáveis? Escreva um artigo descrevendo as ofertas de três ou mais desses provedores de nuvem.
+Nesta lição, você aprendeu que existem vários provedores de nuvem importantes. Compare três ou mais provedores usando fontes oficiais e datadas sobre serviços e preços. Compare a mesma carga de trabalho e as mesmas premissas de região, incluindo armazenamento, treinamento, inferência, transferência de dados, controles de acesso e limpeza. Explique a responsabilidade compartilhada: quais tarefas cabem ao provedor e quais continuam sendo suas? Faça apenas a pesquisa; não é necessário criar contas nem provisionar recursos pagos.
 
-## Rubrica
+## Critérios de avaliação
 
-Exemplar | Adequado | Precisa Melhorar
+Excelente | Adequado | Precisa melhorar
 --- | --- | -- |
-Um artigo de uma página descreve as ofertas de ciência de dados de três provedores de nuvem e diferencia entre elas. | Um artigo mais curto é apresentado. | Um artigo é apresentado sem concluir a análise.
+Uma comparação de uma página abrange pelo menos três provedores, cita fontes oficiais datadas e especifica a carga de trabalho/e as premissas de região, além de explicar as compensações entre custo, privacidade e operação. | Compara três provedores com fontes, mas deixa algumas premissas ou responsabilidades pouco claras. | Não inclui provedores, fontes ou uma comparação equivalente.
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

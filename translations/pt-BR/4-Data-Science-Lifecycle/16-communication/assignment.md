@@ -2,16 +2,17 @@
 
 ## Instruções
 
-Ciência de Dados é, acima de tudo, sobre contar histórias. Escolha qualquer conjunto de dados e escreva um pequeno artigo sobre uma história que você poderia contar com ele. O que você espera que seu conjunto de dados revele? O que você fará se as revelações forem problemáticas? E se seus dados não revelarem seus segredos facilmente? Pense nos cenários que seu conjunto de dados pode apresentar e escreva sobre eles.
+A Ciência de Dados trata de contar histórias. Escolha qualquer conjunto de dados e escreva um breve texto sobre uma história que você poderia contar com ele. O que você espera que seu conjunto de dados possa revelar? O que fará se as revelações se mostrarem problemáticas? E se os dados não revelarem seus segredos com facilidade? Pense nos cenários que seu conjunto de dados pode apresentar e anote-os.
 
 ## Rubrica
 
-Exemplar | Adequado | Precisa de Melhorias
+Excelente | Adequado | Precisa melhorar
 --- | --- | -- |
-
-Um ensaio de uma página é apresentado em formato .doc com o conjunto de dados explicado, documentado, creditado, e uma história coerente é apresentada sobre ele com exemplos detalhados dos dados. | Um ensaio mais curto é apresentado em um formato menos detalhado | O ensaio apresenta falhas em um dos detalhes acima.
+Uma história de uma página, em Markdown, HTML, PDF ou Word acessível, identifica seu público, cita o conjunto de dados, usa duas observações concretas e um recurso visual identificado com uma alternativa textual, além de explicar as incertezas e limitações. | Uma história legível cita o conjunto de dados e usa pelo menos uma observação fundamentada, mas é preciso esclarecer o público ou as limitações. | A história não apresenta atribuição, explicação acessível ou evidências que sustentem suas afirmações.
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
