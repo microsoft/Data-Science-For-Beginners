@@ -50,9 +50,10 @@
   },
   "06-NoSQL.42a91ea0cd5769fe.webp": {
     "language_code": "pa",
-    "original_hash": "f5873c65a3a544e1b1a94417c5ee55c8",
+    "original_hash": "5229e2cfa815d7343f465058b4eb4ba3617b0832bf18fe3cf296bf59a2e82f09",
     "source_file": "sketchnotes/06-NoSQL.png",
-    "translation_date": "2026-01-16T13:01:38+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T23:05:22+00:00"
   },
   "07-WorkWithPython.8bf4a5013718bef9.webp": {
     "language_code": "pa",
@@ -104,9 +105,10 @@
   },
   "13-MeaningfulViz.4db6f1997e519908.webp": {
     "language_code": "pa",
-    "original_hash": "6d0db913181bac3b1aebc649e843ddb3",
+    "original_hash": "b2ff40a8f5e0352185940cc677d5198e3e714c55fa7709f0ada1cff607c5f2c1",
     "source_file": "sketchnotes/13-MeaningfulViz.png",
-    "translation_date": "2026-01-16T13:07:01+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T23:05:14+00:00"
   },
   "14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp": {
     "language_code": "pa",
@@ -173,9 +175,10 @@
   },
   "20-DataScience-Sustainability.d4097bc684431da6.webp": {
     "language_code": "pa",
-    "original_hash": "966e2a6eea920d7cb30a343e0bf5c856",
+    "original_hash": "2d98c93315a34be493cef05e1f279c619b4b6d6a0788a244472e607827bd60a3",
     "source_file": "sketchnotes/20-DataScience-Sustainability.png",
-    "translation_date": "2026-01-16T13:04:21+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T23:04:52+00:00"
   },
   "2D-wb.ae22fdd33936507a.webp": {
     "language_code": "pa",
