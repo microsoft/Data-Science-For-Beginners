@@ -119,9 +119,10 @@
   },
   "15-Analyzing.b501f3dbdc958f6f.webp": {
     "language_code": "pt-BR",
-    "original_hash": "973333ac82d2472591675e2b93afc87e",
+    "original_hash": "c1dd45743329b43afcd7abe6ba8dd366ca12d565eded29d8d0f225adb0a67b6f",
     "source_file": "sketchnotes/15-Analyzing.png",
-    "translation_date": "2026-01-16T13:07:32+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T22:50:00+00:00"
   },
   "16-Communicating.f1d29cd7984442a4.webp": {
     "language_code": "pt-BR",
@@ -151,9 +152,10 @@
   },
   "20-DataScience-Humanities.1d1a155f4d12a667.webp": {
     "language_code": "pt-BR",
-    "original_hash": "1458acca113e1f3c64fb18d6a434fb5c",
+    "original_hash": "245a6bf420274fe4e5f4546f33eb7effa2a5179fdc703dee1bb499ebc455277e",
     "source_file": "sketchnotes/20-DataScience-Humanities.png",
-    "translation_date": "2026-01-16T13:04:13+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T22:53:59+00:00"
   },
   "20-DataScience-RealWorld.976976229ee11342.webp": {
     "language_code": "pt-BR",

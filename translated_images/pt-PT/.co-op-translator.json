@@ -35,9 +35,10 @@
   },
   "04-Statistics-Probability.cfc569d84a9f1867.webp": {
     "language_code": "pt-PT",
-    "original_hash": "2ee100d33c054ce8a39267530f23377c",
+    "original_hash": "969323278b190944541a9664f6220e542bf427b77aacec088adab4d7f79ae175",
     "source_file": "sketchnotes/04-Statistics-Probability.png",
-    "translation_date": "2026-01-16T13:06:49+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T22:52:55+00:00"
   },
   "05-RelationalData.af50f5a3e50f7456.webp": {
     "language_code": "pt-PT",
@@ -89,9 +90,10 @@
   },
   "11-Visualizing-Proportions.3e82f24af94d206e.webp": {
     "language_code": "pt-PT",
-    "original_hash": "e7f8f167d209a389c3100d3ac210b69d",
+    "original_hash": "1245ace841c3c5f181258acbb8968e5539efa3a2f29cc05b69d6151a95b7cb77",
     "source_file": "sketchnotes/11-Visualizing-Proportions.png",
-    "translation_date": "2026-01-16T13:03:06+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T22:55:05+00:00"
   },
   "12-Visualizing-Relationships.4466f9bd260f03dd.webp": {
     "language_code": "pt-PT",
@@ -116,9 +118,10 @@
   },
   "15-Analyzing.b501f3dbdc958f6f.webp": {
     "language_code": "pt-PT",
-    "original_hash": "973333ac82d2472591675e2b93afc87e",
+    "original_hash": "c1dd45743329b43afcd7abe6ba8dd366ca12d565eded29d8d0f225adb0a67b6f",
     "source_file": "sketchnotes/15-Analyzing.png",
-    "translation_date": "2026-01-16T13:07:26+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T22:49:48+00:00"
   },
   "16-Communicating.f1d29cd7984442a4.webp": {
     "language_code": "pt-PT",
@@ -135,9 +138,10 @@
   },
   "18-DataScience-Cloud.3a7292e8182b74eb.webp": {
     "language_code": "pt-PT",
-    "original_hash": "c1094124ae2e325016c6ddcb95599c7a",
+    "original_hash": "25b06cb7c87caaf75aabc8f51abb7d34a73b2acdcad06f9538b283ef250a3f66",
     "source_file": "sketchnotes/18-DataScience-Cloud.png",
-    "translation_date": "2026-01-16T13:05:34+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T22:53:13+00:00"
   },
   "19-DataScience-Cloud.177b38fb86301fc6.webp": {
     "language_code": "pt-PT",
@@ -148,9 +152,10 @@
   },
   "20-DataScience-Humanities.1d1a155f4d12a667.webp": {
     "language_code": "pt-PT",
-    "original_hash": "1458acca113e1f3c64fb18d6a434fb5c",
+    "original_hash": "245a6bf420274fe4e5f4546f33eb7effa2a5179fdc703dee1bb499ebc455277e",
     "source_file": "sketchnotes/20-DataScience-Humanities.png",
-    "translation_date": "2026-01-16T13:04:07+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T22:53:46+00:00"
   },
   "20-DataScience-RealWorld.976976229ee11342.webp": {
     "language_code": "pt-PT",
@@ -167,9 +172,10 @@
   },
   "20-DataScience-Sustainability.d4097bc684431da6.webp": {
     "language_code": "pt-PT",
-    "original_hash": "966e2a6eea920d7cb30a343e0bf5c856",
+    "original_hash": "2d98c93315a34be493cef05e1f279c619b4b6d6a0788a244472e607827bd60a3",
     "source_file": "sketchnotes/20-DataScience-Sustainability.png",
-    "translation_date": "2026-01-16T13:04:28+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T22:52:13+00:00"
   },
   "2D-wb.ae22fdd33936507a.webp": {
     "language_code": "pt-PT",
@@ -1202,9 +1208,10 @@
   },
   "weight-height-relationship.3f06bde4ca2aba99.webp": {
     "language_code": "pt-PT",
-    "original_hash": "2412d31f9c41004d2d0cb80179d6021f",
+    "original_hash": "6c1499339ada6eaaee0b7f6abcf661b00a341d64204445fe357f5d096ec024fa",
     "source_file": "1-Introduction/04-stats-and-probability/images/weight-height-relationship.png",
-    "translation_date": "2026-01-16T13:09:09+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-15T22:55:37+00:00"
   },
   "weight-histogram.bfd00caf7fc30b14.webp": {
     "language_code": "pt-PT",
