@@ -1,24 +1,24 @@
 # คู่มือแก้ไขปัญหา
 
-คู่มือนี้ให้คำแนะนำในการแก้ไขปัญหาทั่วไปที่คุณอาจพบเมื่อทำงานกับหลักสูตร Data Science for Beginners
+คู่มือนี้นำเสนอวิธีแก้ไขปัญหาทั่วไปที่คุณอาจพบขณะใช้งานหลักสูตร Data Science for Beginners
 
 ## สารบัญ
 
-- [ปัญหาเกี่ยวกับ Python และ Jupyter](../..)
-- [ปัญหาเกี่ยวกับแพ็กเกจและการพึ่งพา](../..)
-- [ปัญหาเกี่ยวกับ Jupyter Notebook](../..)
-- [ปัญหาเกี่ยวกับแอปพลิเคชันแบบทดสอบ](../..)
-- [ปัญหาเกี่ยวกับ Git และ GitHub](../..)
-- [ปัญหาเกี่ยวกับเอกสาร Docsify](../..)
-- [ปัญหาเกี่ยวกับข้อมูลและไฟล์](../..)
-- [ปัญหาด้านประสิทธิภาพ](../..)
-- [การขอความช่วยเหลือเพิ่มเติม](../..)
+- [ปัญหาเกี่ยวกับ Python และ Jupyter](#python-and-jupyter-issues)
+- [ปัญหาเกี่ยวกับแพ็กเกจและการขึ้นต่อกัน](#package-and-dependency-issues)
+- [ปัญหาเกี่ยวกับ Jupyter Notebook](#jupyter-notebook-issues)
+- [ปัญหาเกี่ยวกับแอปแบบทดสอบ](#quiz-application-issues)
+- [ปัญหาเกี่ยวกับ Git และ GitHub](#git-and-github-issues)
+- [ปัญหาเกี่ยวกับเอกสาร Docsify](#docsify-documentation-issues)
+- [ปัญหาเกี่ยวกับข้อมูลและไฟล์](#data-and-file-issues)
+- [ปัญหาด้านประสิทธิภาพ](#performance-issues)
+- [ขอความช่วยเหลือเพิ่มเติม](#getting-additional-help)
 
 ## ปัญหาเกี่ยวกับ Python และ Jupyter
 
-### Python ไม่พบหรือเวอร์ชันไม่ถูกต้อง
+### ไม่พบ Python หรือพบเวอร์ชันไม่ถูกต้อง
 
-**ปัญหา:** `python: command not found` หรือเวอร์ชัน Python ไม่ถูกต้อง
+**ปัญหา:** `python: command not found` หรือเป็น Python เวอร์ชันที่ไม่ถูกต้อง
 
 **วิธีแก้ไข:**
 
@@ -37,44 +37,45 @@ python3 -m pip install jupyter
 ```
 
 **วิธีแก้ไขสำหรับ Windows:**
+
 1. ติดตั้ง Python ใหม่จาก [python.org](https://www.python.org/)
-2. ในระหว่างการติดตั้ง ให้เลือก "Add Python to PATH"
-3. รีสตาร์ท terminal/command prompt ของคุณ
+2. ระหว่างติดตั้ง ให้เลือก "Add Python to PATH"
+3. เปิดเทอร์มินัลอีกครั้ง/พร้อมท์คำสั่ง
 
-### ปัญหาการเปิดใช้งาน Virtual Environment
+### ปัญหาในการเปิดใช้งานสภาพแวดล้อมเสมือน
 
-**ปัญหา:** Virtual environment ไม่สามารถเปิดใช้งานได้
+**ปัญหา:** เปิดใช้งานสภาพแวดล้อมเสมือนไม่ได้
 
 **วิธีแก้ไข:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
 **ตรวจสอบการเปิดใช้งาน:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### ปัญหาเกี่ยวกับ Jupyter Kernel
+### ปัญหาเกี่ยวกับเคอร์เนล Jupyter
 
-**ปัญหา:** "Kernel not found" หรือ "Kernel keeps dying"
+**ปัญหา:** "ไม่พบเคอร์เนล" หรือ "เคอร์เนลหยุดทำงานซ้ำ ๆ"
 
 **วิธีแก้ไข:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**ปัญหา:** เวอร์ชัน Python ไม่ถูกต้องใน Jupyter
+**ปัญหา:** ใช้ Python เวอร์ชันไม่ถูกต้องใน Jupyter
 
 **วิธีแก้ไข:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,9 +105,9 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## ปัญหาเกี่ยวกับแพ็กเกจและการพึ่งพา
+## ปัญหาเกี่ยวกับแพ็กเกจและการขึ้นต่อกัน
 
-### Import Errors
+### ข้อผิดพลาดในการนำเข้า
 
 **ปัญหา:** `ModuleNotFoundError: No module named 'pandas'` (หรือแพ็กเกจอื่น ๆ)
 
@@ -120,13 +122,13 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### ปัญหาการติดตั้ง Pip
+### การติดตั้งด้วย Pip ล้มเหลว
 
 **ปัญหา:** `pip install` ล้มเหลวเนื่องจากข้อผิดพลาดเกี่ยวกับสิทธิ์
 
@@ -142,21 +144,15 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**ปัญหา:** `pip install` ล้มเหลวเนื่องจากข้อผิดพลาด SSL certificate
+**ปัญหา:** `pip install` ล้มเหลวเนื่องจากข้อผิดพลาดเกี่ยวกับใบรับรอง SSL
 
 **วิธีแก้ไข:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+ตรวจสอบนาฬิการะบบ การตั้งค่าพร็อกซี และสายโซ่ใบรับรอง หากใช้เครือข่ายที่มีการจัดการ ให้สอบถามผู้ดูแลระบบเกี่ยวกับการกำหนดค่าแพ็กเกจและใบรับรอง CA ที่ได้รับอนุมัติ เปิดใช้การตรวจสอบใบรับรองไว้ อย่าใช้ `--trusted-host` เพื่อข้ามการตรวจสอบความน่าเชื่อถือที่ล้มเหลว อย่าคัดลอกที่อยู่ฟีดส่วนตัวหรือข้อมูลรับรองลงในไฟล์หลักสูตร
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+### แพ็กเกจเวอร์ชันขัดแย้งกัน
 
-### ความขัดแย้งของเวอร์ชันแพ็กเกจ
-
-**ปัญหา:** เวอร์ชันแพ็กเกจไม่เข้ากัน
+**ปัญหา:** แพ็กเกจเวอร์ชันที่เข้ากันไม่ได้
 
 **วิธีแก้ไข:**
 
@@ -165,40 +161,35 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ## ปัญหาเกี่ยวกับ Jupyter Notebook
 
-### Jupyter ไม่สามารถเริ่มต้นได้
+### เปิด Jupyter ไม่ได้
 
-**ปัญหา:** คำสั่ง `jupyter notebook` ไม่พบ
+**ปัญหา:** `jupyter lab` ไม่พบคำสั่ง
 
 **วิธีแก้ไข:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook ไม่สามารถโหลดหรือบันทึกได้
+### เปิดหรือบันทึกโน้ตบุ๊กไม่ได้
 
-**ปัญหา:** "Notebook failed to load" หรือข้อผิดพลาดในการบันทึก
+**ปัญหา:** "โหลดโน้ตบุ๊กไม่สำเร็จ" หรือมีข้อผิดพลาดในการบันทึก
 
 **วิธีแก้ไข:**
 
 1. ตรวจสอบสิทธิ์ของไฟล์
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
@@ -206,30 +197,28 @@ chmod 644 notebook.ipynb  # If needed
 ```
 
 2. ตรวจสอบว่าไฟล์เสียหายหรือไม่
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. ล้างแคชของ Jupyter
-```bash
-jupyter notebook --clear-cache
-```
+3. ปิดแล้วเปิด JupyterLab อีกครั้งหลังจากบันทึกสำเนางานของคุณแล้ว หากไฟล์ไม่ใช่ JSON ที่ถูกต้อง การล้างแคชของเบราว์เซอร์จะไม่ช่วยซ่อมแซม ให้เปรียบเทียบกับไฟล์ต้นฉบับในที่เก็บโดยไม่เขียนทับงานที่ยังไม่ได้บันทึก
 
-### เซลล์ไม่สามารถรันได้
+### เรียกใช้เซลล์ไม่ได้
 
-**ปัญหา:** เซลล์ติดอยู่ที่ "In [*]" หรือใช้เวลานานมาก
+**ปัญหา:** เซลล์ค้างอยู่ที่ "In [*]" หรือใช้เวลานานมาก
 
 **วิธีแก้ไข:**
 
-1. **หยุด kernel**: คลิกปุ่ม "Interrupt" หรือกด `I, I`
-2. **รีสตาร์ท kernel**: เมนู Kernel → Restart
-3. **ตรวจสอบโค้ดว่ามีลูปไม่สิ้นสุด** 
-4. **ล้าง output**: Cell → All Output → Clear
+1. **ขัดจังหวะเคอร์เนล**: คลิกปุ่ม "Interrupt" หรือกด `I, I`
+2. **เริ่มเคอร์เนลใหม่**: เมนู Kernel → Restart
+3. **ตรวจสอบว่ามีลูปไม่สิ้นสุดหรือไม่** ในโค้ดของคุณ
+4. **ล้างเอาต์พุต**: Cell → All Output → Clear
 
-### กราฟไม่แสดงผล
+### ไม่แสดงกราฟ
 
-**ปัญหา:** กราฟ `matplotlib` ไม่แสดงใน notebook
+**ปัญหา:** `matplotlib` กราฟไม่แสดงในโน้ตบุ๊ก
 
 **วิธีแก้ไข:**
 
@@ -244,36 +233,31 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**ทางเลือกสำหรับกราฟแบบ interactive:**
+**กราฟแบบโต้ตอบ (ไม่บังคับ):** ติดตั้ง `ipympl` แบ็กเอนด์ที่เข้ากันได้ในสภาพแวดล้อมของคุณก่อนใช้คำสั่ง magic ที่ใช้ได้เฉพาะในโน้ตบุ๊กต่อไปนี้ การตรวจสอบมาตรฐานของหลักสูตรใช้กราฟแบบคงที่ จึงไม่จำเป็นต้องใช้สิ่งนี้
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## ปัญหาเกี่ยวกับแอปพลิเคชันแบบทดสอบ
+## ปัญหาเกี่ยวกับแอปแบบทดสอบ
 
-### npm install ล้มเหลว
+### npm ci ล้มเหลว
 
-**ปัญหา:** ข้อผิดพลาดระหว่าง `npm install`
+**ปัญหา:** ข้อผิดพลาดระหว่าง `npm ci`
 
 **วิธีแก้ไข:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### แอปแบบทดสอบไม่สามารถเริ่มต้นได้
+เก็บไฟล์ lockfile ที่ติดตามอยู่ในที่เก็บไว้ อย่าลบไฟล์นี้หรือใช้ `--legacy-peer-deps` เพื่อซ่อนความขัดแย้งของการขึ้นต่อกัน หากข้อผิดพลาดเกี่ยวข้องกับการยืนยันตัวตนหรือเครือข่าย ให้ใช้การตั้งค่าแพ็กเกจที่องค์กรอนุมัติ ระบุข้อผิดพลาดที่แน่ชัดและเวอร์ชันของ runtime ในคำขอรับการสนับสนุน แต่ลบโทเค็นและรายละเอียดโฮสต์ส่วนตัวออก
+
+### เปิดแอปแบบทดสอบไม่ได้
 
 **ปัญหา:** `npm run serve` ล้มเหลว
 
@@ -281,47 +265,38 @@ npm install --legacy-peer-deps
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### พอร์ตถูกใช้งานแล้ว
+### มีการใช้พอร์ตอยู่แล้ว
 
-**ปัญหา:** "Port 8080 is already in use"
+**ปัญหา:** พอร์ตเริ่มต้นของแอปแบบทดสอบคือ 5173 และมีการใช้งานอยู่แล้ว
 
-**วิธีแก้ไข:**
+**วิธีแก้ไข:** ใช้ที่อยู่ที่ Vite แสดง ซึ่งอาจเลือกพอร์ตอื่น หรือระบุพอร์ตที่ยังไม่มีการใช้งานอย่างชัดเจน อย่าปิดแอปพลิเคชันอื่นที่ไม่เกี่ยวข้องเพียงเพื่อให้พอร์ตว่าง
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### แบบทดสอบไม่โหลดหรือหน้าเปล่า
+### แบบทดสอบไม่โหลดหรือหน้าเว็บว่างเปล่า
 
-**ปัญหา:** แอปแบบทดสอบโหลดแต่แสดงหน้าเปล่า
+**ปัญหา:** แอปแบบทดสอบโหลดแล้วแต่แสดงหน้าเว็บว่างเปล่า
 
 **วิธีแก้ไข:**
 
-1. ตรวจสอบข้อผิดพลาดใน console ของเบราว์เซอร์ (F12)
+1. ตรวจสอบข้อผิดพลาดในคอนโซลของเบราว์เซอร์ (F12)
 2. ล้างแคชและคุกกี้ของเบราว์เซอร์
 3. ลองใช้เบราว์เซอร์อื่น
-4. ตรวจสอบว่า JavaScript เปิดใช้งานอยู่
-5. ตรวจสอบว่า ad blockers ไม่รบกวน
+4. ตรวจสอบว่าเปิดใช้งาน JavaScript แล้ว
+5. ตรวจสอบว่าส่วนขยายบล็อกโฆษณารบกวนหรือไม่
 
 ```bash
 # Rebuild the app
@@ -331,19 +306,21 @@ npm run serve
 
 ## ปัญหาเกี่ยวกับ Git และ GitHub
 
-### Git ไม่ถูกจดจำ
+### ไม่รู้จัก Git
 
 **ปัญหา:** `git: command not found`
 
 **วิธีแก้ไข:**
 
 **Windows:**
+
 - ติดตั้ง Git จาก [git-scm.com](https://git-scm.com/)
-- รีสตาร์ท terminal หลังการติดตั้ง
+- เปิดเทอร์มินัลอีกครั้งหลังติดตั้ง
 
 **macOS:**
 
 > **หมายเหตุ:** หากคุณยังไม่ได้ติดตั้ง Homebrew ให้ทำตามคำแนะนำที่ [https://brew.sh/](https://brew.sh/) เพื่อติดตั้งก่อน
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,14 +330,15 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Clone ล้มเหลว
+### โคลนไม่สำเร็จ
 
-**ปัญหา:** `git clone` ล้มเหลวเนื่องจากข้อผิดพลาดการยืนยันตัวตน
+**ปัญหา:** `git clone` ล้มเหลวเนื่องจากข้อผิดพลาดในการยืนยันตัวตน
 
 **วิธีแก้ไข:**
 
@@ -373,9 +351,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### Permission Denied (publickey)
+### ถูกปฏิเสธการอนุญาต (publickey)
 
-**ปัญหา:** การยืนยันตัวตน SSH key ล้มเหลว
+**ปัญหา:** การยืนยันตัวตนด้วยคีย์ SSH ล้มเหลว
 
 **วิธีแก้ไข:**
 
@@ -394,7 +372,7 @@ ssh-add ~/.ssh/id_ed25519
 
 ## ปัญหาเกี่ยวกับเอกสาร Docsify
 
-### คำสั่ง Docsify ไม่พบ
+### ไม่พบคำสั่ง Docsify
 
 **ปัญหา:** `docsify: command not found`
 
@@ -418,9 +396,9 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### เอกสารไม่โหลด
+### โหลดเอกสารไม่ได้
 
-**ปัญหา:** Docsify ทำงานแต่เนื้อหาไม่โหลด
+**ปัญหา:** Docsify ทำงานได้ แต่โหลดเนื้อหาไม่ขึ้น
 
 **วิธีแก้ไข:**
 
@@ -437,22 +415,22 @@ docsify serve --port 3000
 # Check browser console for errors (F12)
 ```
 
-### รูปภาพไม่แสดงผล
+### ไม่แสดงรูปภาพ
 
 **ปัญหา:** รูปภาพแสดงไอคอนลิงก์เสีย
 
 **วิธีแก้ไข:**
 
-1. ตรวจสอบว่าเส้นทางของรูปภาพเป็นแบบ relative
-2. ตรวจสอบว่าไฟล์รูปภาพมีอยู่ใน repository
+1. ตรวจสอบว่าเส้นทางรูปภาพเป็นแบบสัมพันธ์
+2. ตรวจสอบว่ามีไฟล์รูปภาพอยู่ในที่เก็บ
 3. ล้างแคชของเบราว์เซอร์
-4. ตรวจสอบว่าไฟล์นามสกุลตรงกัน (ระบบบางระบบแยกแยะตัวพิมพ์เล็กใหญ่)
+4. ตรวจสอบว่านามสกุลไฟล์ตรงกัน (บางระบบแยกตัวพิมพ์เล็กและตัวพิมพ์ใหญ่)
 
 ## ปัญหาเกี่ยวกับข้อมูลและไฟล์
 
-### ข้อผิดพลาด File Not Found
+### ข้อผิดพลาดไม่พบไฟล์
 
-**ปัญหา:** `FileNotFoundError` เมื่อโหลดข้อมูล
+**ปัญหา:** `FileNotFoundError` ขณะโหลดข้อมูล
 
 **วิธีแก้ไข:**
 
@@ -475,7 +453,7 @@ print(os.path.exists('data/filename.csv'))
 
 ### ข้อผิดพลาดในการอ่าน CSV
 
-**ปัญหา:** ข้อผิดพลาดในการอ่านไฟล์ CSV
+**ปัญหา:** เกิดข้อผิดพลาดขณะอ่านไฟล์ CSV
 
 **วิธีแก้ไข:**
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### ข้อผิดพลาด Memory กับชุดข้อมูลขนาดใหญ่
+### ข้อผิดพลาดหน่วยความจำเมื่อใช้ชุดข้อมูลขนาดใหญ่
 
-**ปัญหา:** `MemoryError` เมื่อโหลดไฟล์ขนาดใหญ่
+**ปัญหา:** `MemoryError` ขณะโหลดไฟล์ขนาดใหญ่
 
 **วิธีแก้ไข:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## ปัญหาด้านประสิทธิภาพ
 
-### ประสิทธิภาพของ Notebook ช้า
+### โน้ตบุ๊กทำงานช้า
 
-**ปัญหา:** Notebook ทำงานช้ามาก
+**ปัญหา:** โน้ตบุ๊กทำงานช้ามาก
 
 **วิธีแก้ไข:**
 
-1. **รีสตาร์ท kernel และล้าง output**
+1. **เริ่มเคอร์เนลใหม่และล้างเอาต์พุต**
    - Kernel → Restart & Clear Output
 
-2. **ปิด notebook ที่ไม่ได้ใช้งาน**
+2. **ปิดโน้ตบุ๊กที่ไม่ได้ใช้งาน**
 
-3. **ปรับปรุงโค้ด:**
+3. **ปรับโค้ดให้มีประสิทธิภาพ:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -544,49 +524,52 @@ result = data * 2  # NumPy/Pandas vectorization
 ```
 
 4. **สุ่มตัวอย่างชุดข้อมูลขนาดใหญ่:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### เบราว์เซอร์ค้าง
+### เบราว์เซอร์ขัดข้อง
 
-**ปัญหา:** เบราว์เซอร์ค้างหรือไม่ตอบสนอง
+**ปัญหา:** เบราว์เซอร์ขัดข้องหรือไม่ตอบสนอง
 
 **วิธีแก้ไข:**
 
 1. ปิดแท็บที่ไม่ได้ใช้งาน
 2. ล้างแคชของเบราว์เซอร์
-3. เพิ่มหน่วยความจำเบราว์เซอร์ (Chrome: `chrome://settings/system`)
+3. เพิ่มหน่วยความจำของเบราว์เซอร์ (Chrome: `chrome://settings/system`)
 4. ใช้ JupyterLab แทน:
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## การขอความช่วยเหลือเพิ่มเติม
+## ขอความช่วยเหลือเพิ่มเติม
 
 ### ก่อนขอความช่วยเหลือ
 
-1. ตรวจสอบคู่มือการแก้ไขปัญหานี้
-2. ค้นหา [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. ทบทวน [INSTALLATION.md](INSTALLATION.md) และ [USAGE.md](USAGE.md)
-4. ลองค้นหาข้อความข้อผิดพลาดออนไลน์
+1. ตรวจสอบคู่มือแก้ไขปัญหานี้
+2. ค้นหา [ปัญหาใน GitHub](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. ตรวจดู [INSTALLATION.md](INSTALLATION.md) และ [USAGE.md](USAGE.md)
+4. ลองค้นหาข้อความแสดงข้อผิดพลาดทางออนไลน์
 
-### วิธีการขอความช่วยเหลือ
+### วิธีขอความช่วยเหลือ
 
-เมื่อสร้าง issue หรือขอความช่วยเหลือ ให้ระบุ:
+เมื่อสร้าง issue หรือขอความช่วยเหลือ ให้ระบุข้อมูลต่อไปนี้:
 
-1. **ระบบปฏิบัติการ**: Windows, macOS หรือ Linux (ระบุ distribution)
-2. **เวอร์ชัน Python**: รันคำสั่ง `python --version`
-3. **ข้อความข้อผิดพลาด**: คัดลอกข้อความข้อผิดพลาดทั้งหมด
-4. **ขั้นตอนที่ทำก่อนเกิดข้อผิดพลาด**: สิ่งที่คุณทำก่อนเกิดข้อผิดพลาด
-5. **สิ่งที่คุณลองทำแล้ว**: วิธีแก้ไขที่คุณลองแล้ว
+1. **ระบบปฏิบัติการ**: Windows, macOS หรือ Linux (และดิสทริบิวชันที่ใช้)
+2. **เวอร์ชัน Python**: เรียกใช้ `python --version`
+3. **ข้อความแสดงข้อผิดพลาด**: คัดลอกข้อความแสดงข้อผิดพลาดทั้งหมด
+4. **ขั้นตอนในการทำให้เกิดปัญหาซ้ำ**: สิ่งที่คุณทำก่อนเกิดข้อผิดพลาด
+5. **สิ่งที่ลองทำไปแล้ว**: วิธีแก้ไขที่คุณได้ลองแล้ว
 
 **ตัวอย่าง:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ jupyter lab
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### แหล่งข้อมูลชุมชน
+### แหล่งข้อมูลจากชุมชน
 
-- **GitHub Issues**: [สร้าง issue](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [เข้าร่วมชุมชนของเรา](https://aka.ms/ds4beginners/discord)
-- **Discussions**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [ฟอรัม Q&A](https://docs.microsoft.com/answers/)
+- **ปัญหาใน GitHub**: [รายงานข้อบกพร่องในบทเรียนหรือตัวอย่างที่ทำให้เกิดซ้ำได้](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [สอบถามเกี่ยวกับหลักสูตรหรือการตั้งค่าในช่องเฉพาะ](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [ฟอรัมถามตอบ](https://docs.microsoft.com/answers/)
 
 ### เอกสารที่เกี่ยวข้อง
 
-- [INSTALLATION.md](INSTALLATION.md) - คำแนะนำการตั้งค่า
-- [USAGE.md](USAGE.md) - วิธีการใช้งานหลักสูตร
-- [CONTRIBUTING.md](CONTRIBUTING.md) - วิธีการมีส่วนร่วม
-- [README.md](README.md) - ภาพรวมของโปรเจกต์
+- [INSTALLATION.md](INSTALLATION.md) - คำแนะนำในการตั้งค่า
+- [USAGE.md](USAGE.md) - วิธีใช้หลักสูตร
+- [CONTRIBUTING.md](CONTRIBUTING.md) - วิธีมีส่วนร่วม
+- [README.md](README.md) - ภาพรวมโครงการ
 
 ---
 
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้การแปลมีความถูกต้องมากที่สุด แต่โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาดั้งเดิมควรถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลภาษามนุษย์ที่มีความเชี่ยวชาญ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดที่เกิดจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,22 @@
 # Felsökningsguide
 
-Den här guiden ger lösningar på vanliga problem som du kan stöta på när du arbetar med Data Science for Beginners-kursen.
+Den här guiden innehåller lösningar på vanliga problem som du kan stöta på när du arbetar med läroplanen Data Science for Beginners.
 
 ## Innehållsförteckning
 
-- [Problem med Python och Jupyter](../..)
-- [Problem med paket och beroenden](../..)
-- [Problem med Jupyter Notebook](../..)
-- [Problem med quiz-applikationen](../..)
-- [Problem med Git och GitHub](../..)
-- [Problem med Docsify-dokumentation](../..)
-- [Problem med data och filer](../..)
-- [Prestandaproblem](../..)
-- [Få ytterligare hjälp](../..)
+- [Problem med Python och Jupyter](#python-and-jupyter-issues)
+- [Problem med paket och beroenden](#package-and-dependency-issues)
+- [Problem med Jupyter Notebook](#jupyter-notebook-issues)
+- [Problem med quizappen](#quiz-application-issues)
+- [Problem med Git och GitHub](#git-and-github-issues)
+- [Problem med Docsify-dokumentationen](#docsify-documentation-issues)
+- [Problem med data och filer](#data-and-file-issues)
+- [Prestandaproblem](#performance-issues)
+- [Få ytterligare hjälp](#getting-additional-help)
 
 ## Problem med Python och Jupyter
 
-### Python saknas eller fel version
+### Python hittas inte eller fel version
 
 **Problem:** `python: command not found` eller fel Python-version
 
@@ -37,44 +37,45 @@ python3 -m pip install jupyter
 ```
 
 **Lösning för Windows:**
+
 1. Installera om Python från [python.org](https://www.python.org/)
-2. Under installationen, kryssa i "Add Python to PATH"
-3. Starta om din terminal/kommandotolk
+2. Markera "Add Python to PATH" under installationen
+3. Starta om terminalen/kommandotolken
 
-### Problem med att aktivera virtuella miljöer
+### Problem med aktivering av virtuell miljö
 
-**Problem:** Virtuell miljö aktiveras inte
+**Problem:** Den virtuella miljön aktiveras inte
 
 **Lösning:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**Verifiera aktivering:**
+**Kontrollera att aktiveringen lyckades:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
 ### Problem med Jupyter-kärnan
 
-**Problem:** "Kernel not found" eller "Kernel keeps dying"
+**Problem:** "Kärnan hittades inte" eller "Kärnan avslutas hela tiden"
 
 **Lösning:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
 **Problem:** Fel Python-version i Jupyter
 
 **Lösning:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -120,15 +122,15 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Problem med pip-installation
+### Installationen med pip misslyckas
 
-**Problem:** `pip install` misslyckas med behörighetsfel
+**Problem:** `pip install` misslyckas på grund av behörighetsfel
 
 **Lösning:**
 
@@ -142,21 +144,15 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Problem:** `pip install` misslyckas med SSL-certifikatfel
+**Problem:** `pip install` misslyckas på grund av SSL-certifikatfel
 
 **Lösning:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
-
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+Kontrollera systemklockan, proxyinställningarna och certifikatkedjan. På ett hanterat nätverk kan du be administratören om den godkända paketkonfigurationen och CA-certifikatet. Låt certifikatverifieringen vara aktiverad; använd inte `--trusted-host` för att kringgå en misslyckad tillitskontroll. Kopiera inte privata feedadresser eller autentiseringsuppgifter till kursfiler.
 
 ### Konflikter mellan paketversioner
 
-**Problem:** Okompatibla paketversioner
+**Problem:** Inkompatibla paketversioner
 
 **Lösning:**
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ## Problem med Jupyter Notebook
 
 ### Jupyter startar inte
 
-**Problem:** `jupyter notebook`-kommandot hittas inte
+**Problem:** `jupyter lab` kommandot hittades inte
 
 **Lösning:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook laddas inte eller sparas inte
+### Anteckningsboken läses inte in eller sparas inte
 
-**Problem:** "Notebook failed to load" eller sparfel
+**Problem:** "Det gick inte att läsa in anteckningsboken" eller fel vid sparande
 
 **Lösning:**
 
-1. Kontrollera filbehörigheter
+1. Kontrollera filbehörigheterna
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Kontrollera om filen är korrupt
+2. Kontrollera om filen är skadad
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Rensa Jupyter-cache
-```bash
-jupyter notebook --clear-cache
-```
+3. Stäng och öppna JupyterLab igen efter att du har sparat en kopia av ditt arbete. Om själva filen innehåller ogiltig JSON löser det inte problemet att rensa webbläsarens cache. Jämför filen med originalversionen i repot utan att skriva över ditt osparade arbete.
 
-### Celler körs inte
+### Cellen körs inte
 
-**Problem:** Cellen fastnar på "In [*]" eller tar väldigt lång tid
+**Problem:** Cellen har fastnat på "In [*]" eller tar oändligt lång tid
 
 **Lösning:**
 
-1. **Avbryt kärnan**: Klicka på "Interrupt"-knappen eller tryck `I, I`
-2. **Starta om kärnan**: Kernel-menyn → Restart
-3. **Kontrollera för oändliga loopar** i din kod
-4. **Rensa output**: Cell → All Output → Clear
+1. **Avbryt kärnan**: Klicka på knappen "Interrupt" eller tryck på `I, I`
+2. **Starta om kärnan**: Menyn Kernel → Restart
+3. **Kontrollera om det finns oändliga loopar** i din kod
+4. **Rensa utdata**: Cell → All Output → Clear
 
 ### Diagram visas inte
 
-**Problem:** `matplotlib`-diagram visas inte i notebook
+**Problem:** `matplotlib` diagram visas inte i anteckningsboken
 
 **Lösning:**
 
@@ -244,36 +233,31 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternativ för interaktiva diagram:**
+**Interaktiva diagram (valfritt):** installera det kompatibla `ipympl` gränssnittet i din miljö innan du använder den notebook-specifika magiska kommandoraden nedan. Kursens standardkontroller använder statiska diagram och kräver inte detta.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## Problem med quiz-applikationen
+## Problem med quizappen
 
-### npm install misslyckas
+### npm ci misslyckas
 
-**Problem:** Fel under `npm install`
+**Problem:** Fel under `npm ci`
 
 **Lösning:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Quiz-applikationen startar inte
+Behåll den versionshanterade låsfilen. Ta inte bort den och använd inte `--legacy-peer-deps` för att dölja en beroendekonflikt. Om felet gäller autentisering eller nätverk använder du organisationens godkända paketkonfiguration. Ta med det exakta felet och runtime-versionerna i en supportförfrågan, men ta bort token och privata värduppgifter.
+
+### Quizappen startar inte
 
 **Problem:** `npm run serve` misslyckas
 
@@ -281,45 +265,36 @@ npm install --legacy-peer-deps
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Port redan i användning
+### Porten används redan
 
-**Problem:** "Port 8080 is already in use"
+**Problem:** Quizappens standardport, 5173, används redan.
 
-**Lösning:**
+**Lösning:** Använd adressen som Vite skriver ut, eftersom den kan välja en annan port, eller välj en ledig port uttryckligen. Avsluta inte ett orelaterat program bara för att frigöra en port.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Quiz laddas inte eller visar tom sida
+### Quizet läses inte in eller sidan är tom
 
-**Problem:** Quiz-applikationen laddas men visar en tom sida
+**Problem:** Quizappen läses in men visar en tom sida
 
 **Lösning:**
 
-1. Kontrollera webbläsarens konsol för fel (F12)
+1. Kontrollera webbläsarkonsolen efter fel (F12)
 2. Rensa webbläsarens cache och cookies
-3. Testa en annan webbläsare
+3. Prova en annan webbläsare
 4. Kontrollera att JavaScript är aktiverat
 5. Kontrollera om annonsblockerare stör
 
@@ -338,12 +313,14 @@ npm run serve
 **Lösning:**
 
 **Windows:**
+
 - Installera Git från [git-scm.com](https://git-scm.com/)
 - Starta om terminalen efter installationen
 
 **macOS:**
 
-> **Obs:** Om du inte har Homebrew installerat, följ instruktionerna på [https://brew.sh/](https://brew.sh/) för att installera det först.
+> **Obs!:** Om du inte har Homebrew installerat följer du instruktionerna på [https://brew.sh/](https://brew.sh/) för att installera det först.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,12 +330,13 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Kloning misslyckas
+### Kloningen misslyckas
 
 **Problem:** `git clone` misslyckas med autentiseringsfel
 
@@ -373,9 +351,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### Åtkomst nekad (publickey)
+### Åtkomst nekas (publickey)
 
-**Problem:** SSH-nyckelautentisering misslyckas
+**Problem:** Autentisering med SSH-nyckel misslyckas
 
 **Lösning:**
 
@@ -392,9 +370,9 @@ ssh-add ~/.ssh/id_ed25519
 # Add at: https://github.com/settings/keys
 ```
 
-## Problem med Docsify-dokumentation
+## Problem med Docsify-dokumentationen
 
-### Docsify-kommandot hittas inte
+### Kommandot Docsify hittas inte
 
 **Problem:** `docsify: command not found`
 
@@ -418,9 +396,9 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### Dokumentation laddas inte
+### Dokumentationen läses inte in
 
-**Problem:** Docsify startar men innehållet laddas inte
+**Problem:** Docsify körs, men innehållet läses inte in
 
 **Lösning:**
 
@@ -439,20 +417,20 @@ docsify serve --port 3000
 
 ### Bilder visas inte
 
-**Problem:** Bilder visar en trasig länkikon
+**Problem:** Bilder visas med en ikon för bruten länk
 
 **Lösning:**
 
-1. Kontrollera att bildvägarna är relativa
+1. Kontrollera att bildsökvägarna är relativa
 2. Kontrollera att bildfilerna finns i repot
 3. Rensa webbläsarens cache
-4. Kontrollera att filändelserna matchar (skiftlägeskänsligt på vissa system)
+4. Kontrollera att filändelserna stämmer (skiftlägeskänsligt på vissa system)
 
 ## Problem med data och filer
 
-### Filen hittas inte
+### Fel om att filen inte hittas
 
-**Problem:** `FileNotFoundError` vid laddning av data
+**Problem:** `FileNotFoundError` när data läses in
 
 **Lösning:**
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Minnesfel med stora dataset
+### Minnesfel med stora datamängder
 
-**Problem:** `MemoryError` vid laddning av stora filer
+**Problem:** `MemoryError` när stora filer läses in
 
 **Lösning:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -522,16 +501,17 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ### Långsam notebook-prestanda
 
-**Problem:** Notebookar körs väldigt långsamt
+**Problem:** Anteckningsböckerna körs mycket långsamt
 
 **Lösning:**
 
-1. **Starta om kärnan och rensa output**
+1. **Starta om kärnan och rensa utdata**
    - Kernel → Restart & Clear Output
 
-2. **Stäng oanvända notebookar**
+2. **Stäng oanvända anteckningsböcker**
 
-3. **Optimera kod:**
+3. **Optimera koden:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,22 +523,24 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Prova med urval av stora dataset:**
+4. **Använd exempel på stora datamängder:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
 ### Webbläsaren kraschar
 
-**Problem:** Webbläsaren kraschar eller blir svarslös
+**Problem:** Webbläsaren kraschar eller slutar svara
 
 **Lösning:**
 
 1. Stäng oanvända flikar
 2. Rensa webbläsarens cache
 3. Öka webbläsarens minne (Chrome: `chrome://settings/system`)
-4. Använd JupyterLab istället:
+4. Använd i stället JupyterLab:
+
 ```bash
 pip install jupyterlab
 jupyter lab
@@ -568,25 +550,26 @@ jupyter lab
 
 ### Innan du ber om hjälp
 
-1. Kontrollera den här felsökningsguiden
-2. Sök på [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. Granska [INSTALLATION.md](INSTALLATION.md) och [USAGE.md](USAGE.md)
-4. Försök att söka felmeddelandet online
+1. Läs den här felsökningsguiden
+2. Sök i [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Läs igenom [INSTALLATION.md](INSTALLATION.md) och [USAGE.md](USAGE.md)
+4. Prova att söka efter felmeddelandet på nätet
 
-### Hur du ber om hjälp
+### Så ber du om hjälp
 
-När du skapar ett ärende eller ber om hjälp, inkludera:
+Ta med följande när du skapar ett ärende eller ber om hjälp:
 
 1. **Operativsystem**: Windows, macOS eller Linux (vilken distribution)
 2. **Python-version**: Kör `python --version`
 3. **Felmeddelande**: Kopiera hela felmeddelandet
-4. **Steg för att återskapa**: Vad du gjorde innan felet inträffade
-5. **Vad du har försökt**: Lösningar du redan har testat
+4. **Steg för att återskapa felet**: Vad du gjorde innan felet uppstod
+5. **Vad du har provat**: Lösningar du redan har provat
 
 **Exempel:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ När du skapar ett ärende eller ber om hjälp, inkludera:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### Resurser för communityn
+### Resurser för gemenskapen
 
-- **GitHub Issues**: [Skapa ett ärende](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Gå med i vår community](https://aka.ms/ds4beginners/discord)
-- **Diskussioner**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
+- **GitHub Issues**: [Rapportera ett reproducerbart fel i en lektion eller ett exempel](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Ställ frågor om kursen eller konfigurationen i den särskilda kanalen](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [Q&A-forum](https://docs.microsoft.com/answers/)
 
 ### Relaterad dokumentation
 
-- [INSTALLATION.md](INSTALLATION.md) - Installationsinstruktioner
-- [USAGE.md](USAGE.md) - Hur man använder kursen
-- [CONTRIBUTING.md](CONTRIBUTING.md) - Hur man bidrar
+- [INSTALLATION.md](INSTALLATION.md) - Konfigurationsinstruktioner
+- [USAGE.md](USAGE.md) - Så använder du läroplanen
+- [CONTRIBUTING.md](CONTRIBUTING.md) - Så bidrar du
 - [README.md](README.md) - Projektöversikt
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

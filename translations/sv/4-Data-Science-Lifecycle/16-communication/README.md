@@ -1,218 +1,261 @@
-# Livscykeln för Data Science: Kommunikation
+# Datavetenskapens livscykel: kommunikationunication
 
 |![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/sv/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
-| Livscykeln för Data Science: Kommunikation - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
+| Datavetenskapens livscykel: kommunikation – _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 
-## [Quiz före föreläsningen](https://ff-quizzes.netlify.app/en/ds/quiz/30)
+## [Förberedande quiz](https://ff-quizzes.netlify.app/en/ds/quiz/30)
 
-Testa dina kunskaper om vad som kommer att tas upp med quizet ovan!
+Testa dina kunskaper om det som väntar med det förberedande quizet ovan!
 
-# Introduktion
+## Lärandemål och förkunskaper
+
+Bygg vidare på lektionerna om visualisering och din analys i lektion 15. Du ska
+välja en målgrupp, stödja ett tydligt budskap med belägg, presentera en tillgänglig
+visuell/förklaring i text och kommunicera osäkerhet utan att överdriva
+data. En dokumentredigerare eller Markdown-redigerare räcker för uppgiften.
+
+## Introduktion
+
+Exemplen med Emerson i den här lektionen är illustrativa kommunikationsscenarier,
+inte belägg om en verklig organisation. Använd dem för att öva på att anpassa ett budskap
+till en målgrupp, inte som empiriska data för allmänna slutsatser.
+
+Den valfria [arbetsboken med presentationsgrafik](../../../../4-Data-Science-Lifecycle/16-communication/data-communication-emerson-presentation-graphic.xlsx)
+stödjer det exemplet. Öppna den i Excel eller ett annat kompatibelt kalkylbladsprogram
+för att granska dess kalkylblad och diagramlayout. Inga makron krävs. Beskriv
+budskapet både i text och visuellt. I uppgiften använder du en datamängd som du väljer
+och hänvisar till, inte obekräftade siffror från den här illustrationen.
 
 ### Vad är kommunikation?
-Låt oss börja denna lektion med att definiera vad det innebär att kommunicera. **Att kommunicera är att förmedla eller utbyta information.** Information kan vara idéer, tankar, känslor, meddelanden, dolda signaler, data – allt som en **_avsändare_** (någon som skickar information) vill att en **_mottagare_** (någon som tar emot information) ska förstå. I denna lektion kommer vi att referera till avsändare som kommunikatörer och mottagare som publiken.
 
-### Datakommunikation & Berättande
-Vi förstår att syftet med kommunikation är att förmedla eller utbyta information. Men när det gäller att kommunicera data bör målet inte bara vara att överföra siffror till din publik. Målet bör vara att berätta en historia som baseras på din data – effektiv datakommunikation och berättande går hand i hand. Din publik kommer troligare att minnas en historia du berättar än en siffra du ger. Senare i denna lektion kommer vi att gå igenom några sätt att använda berättande för att kommunicera din data mer effektivt.
+Låt oss börja lektionen med att definiera vad det innebär att kommunicera. **Att kommunicera innebär att förmedla eller utbyta information.** Information kan vara idéer, tankar, känslor, meddelanden, dolda signaler, data – vad som helst som en **_avsändare_** (någon som skickar information) vill att en **_mottagare_** (någon som tar emot information) ska förstå. I den här lektionen kallar vi avsändare för kommunikatörer och mottagare för målgruppen. 
+
+### Datakommunikation och berättande
+
+Vi vet att målet med kommunikation är att förmedla eller utbyta information. Men när du kommunicerar data bör målet inte bara vara att förmedla siffror till målgruppen. Målet bör vara att förmedla en berättelse som grundar sig på dina data – effektiv datakommunikation och berättande hör ihop. Målgruppen minns sannolikt en berättelse du berättar bättre än en siffra du anger. Senare i lektionen går vi igenom några sätt att använda berättande för att kommunicera dina data mer effektivt. 
 
 ### Typer av kommunikation
-Under denna lektion kommer två olika typer av kommunikation att diskuteras: Envägskommunikation och Tvåvägskommunikation.
 
-**Envägskommunikation** sker när en avsändare skickar information till en mottagare utan att få någon feedback eller respons. Vi ser exempel på envägskommunikation varje dag – i massutskick via e-post, när nyheterna rapporterar de senaste händelserna, eller när en TV-reklam berättar varför deras produkt är fantastisk. I dessa fall söker avsändaren inte ett informationsutbyte, utan endast att förmedla eller leverera information.
+I den här lektionen går vi igenom två olika typer av kommunikation: envägskommunikation och tvåvägskommunikation.
 
-**Tvåvägskommunikation** sker när alla inblandade parter agerar både som avsändare och mottagare. En avsändare börjar med att kommunicera till en mottagare, och mottagaren ger feedback eller en respons. Tvåvägskommunikation är vad vi traditionellt tänker på när vi pratar om kommunikation. Vi tänker oftast på människor som är engagerade i en konversation – antingen personligen, via telefonsamtal, sociala medier eller textmeddelanden.
+**Envägskommunikation** sker när en avsändare skickar information till en mottagare utan någon återkoppling eller respons. Vi ser exempel på envägskommunikation varje dag – i massutskick av/e-post, när nyheterna rapporterar de senaste händelserna eller när en tv-reklam visas och berättar varför en produkt är så bra. I alla dessa fall försöker avsändaren inte utbyta information. Avsändaren försöker bara förmedla information.
 
-När du kommunicerar data kommer det att finnas tillfällen då du använder envägskommunikation (tänk på att presentera på en konferens eller för en stor grupp där frågor inte ställs direkt efteråt) och tillfällen då du använder tvåvägskommunikation (tänk på att använda data för att övertyga några intressenter om att investera, eller för att övertyga en kollega om att tid och resurser bör läggas på att bygga något nytt).
+**Tvåvägskommunikation** sker när alla inblandade agerar både avsändare och mottagare. En avsändare börjar med att kommunicera med en mottagare, som ger återkoppling eller svarar. Tvåvägskommunikation är vad vi traditionellt menar när vi talar om kommunikation. Vi tänker oftast på människor som samtalar – antingen ansikte mot ansikte eller via telefonsamtal, sociala medier eller textmeddelanden.
 
-# Effektiv kommunikation
+När du kommunicerar data kommer det att finnas tillfällen då du använder envägskommunikation (till exempel när du presenterar på en konferens eller för en stor grupp där ingen ställer frågor direkt efteråt) och tillfällen då du använder tvåvägskommunikation (till exempel när du använder data för att övertyga några intressenter om att stödja ett förslag eller för att övertyga en kollega om att det är värt att lägga tid och arbete på att bygga något nytt).
 
-### Dina ansvar som kommunikatör
-När du kommunicerar är det ditt jobb att se till att dina mottagare tar till sig den information du vill att de ska ta till sig. När du kommunicerar data vill du inte bara att dina mottagare ska ta till sig siffror, du vill att de ska ta till sig en historia som baseras på din data. En bra datakommunikatör är en bra berättare.
+## Effektiv kommunikation
 
-Hur berättar du en historia med data? Det finns oändliga sätt – men nedan är 6 som vi kommer att prata om i denna lektion:
-1. Förstå din publik, din kanal och din kommunikationsmetod
-2. Börja med slutet i åtanke
-3. Närma dig det som en riktig berättelse
-4. Använd meningsfulla ord och fraser
-5. Använd känslor
+### Ditt ansvar som kommunikatör
 
-Varje strategi förklaras mer i detalj nedan.
+När du kommunicerar är det ditt jobb att se till att alla mottagar(na) tar till sig den information som du vill att de ska ta till sig. När du kommunicerar data vill du inte bara att mottagarna ska ta till sig siffror, utan också en berättelse som grundar sig på dina data. En bra datakommunikatör är en bra berättare.
 
-### 1. Förstå din publik, din kanal och din kommunikationsmetod
-Sättet du kommunicerar med familjemedlemmar är förmodligen annorlunda än sättet du kommunicerar med dina vänner. Du använder förmodligen olika ord och fraser som de personer du pratar med är mer benägna att förstå. Du bör ta samma tillvägagångssätt när du kommunicerar data. Tänk på vem du kommunicerar med. Tänk på deras mål och den kontext de har kring situationen du förklarar för dem.
+Hur berättar man en historia med data? Det finns många sätt. Nedan följer fem som vi går igenom i den här lektionen.
 
-Du kan förmodligen gruppera majoriteten av din publik inom en kategori. I en artikel från _Harvard Business Review_, “[How to Tell a Story with Data](http://blogs.hbr.org/2013/04/how-to-tell-a-story-with-data/)” identifierar Dell Executive Strategist Jim Stikeleather fem kategorier av publik:
+1.	Förstå din målgrupp, ditt medium och din kommunikationsmetod
+2.	Börja med slutet i åtanke
+3.	Utforma det som en riktig berättelse
+4.	Använd meningsfulla ord och fraser
+5.	Använd känslor
 
- - **Nybörjare**: första exponeringen för ämnet, men vill inte ha
-   överförenkling
- - **Generalist**: medveten om ämnet, men söker en översiktlig förståelse och
-   huvudteman
- - **Ledare**: djupgående, handlingsbar förståelse av detaljer och
-   samband med tillgång till detaljer
- - **Expert**: mer utforskning och upptäckt och mindre berättande med
-   stor detaljrikedom
- - **Chef**: har bara tid att förstå betydelsen och slutsatserna av
-   sannolikheter
+Var och en av dessa strategier förklaras mer ingående nedan. 
 
-Dessa kategorier kan informera hur du presenterar data för din publik.
+### 1. Förstå din målgrupp, din kanal och din kommunikationsmetod
 
-Utöver att tänka på din publiks kategori bör du också överväga kanalen du använder för att kommunicera med din publik. Din metod bör vara något annorlunda om du skriver ett memo eller e-post jämfört med att ha ett möte eller presentera på en konferens.
+Du kommunicerar sannolikt annorlunda med familjemedlemmar än med vänner. Du använder förmodligen andra ord och fraser som personerna du pratar med lättare förstår. Gör likadant när du kommunicerar data. Tänk på vem du kommunicerar med. Tänk på deras mål och sammanhanget kring situationen som du förklarar för dem.
 
-Att förstå din publik och veta hur du kommer att kommunicera med dem (använda envägskommunikation eller tvåvägskommunikation) är också avgörande.
+Ofta kan du dela in målgruppen i breda kategorier. I en _Harvard Business Review_ -artikel, ”[Så berättar du en historia med data](https://hbr.org/2013/04/how-to-tell-a-story-with-data)”, identifierar Dell Executive Strategist Jim Stikeleather fem målgruppskategorier.
 
-Om du kommunicerar med en majoritet nybörjare och använder envägskommunikation måste du först utbilda publiken och ge dem rätt kontext. Sedan måste du presentera din data för dem och berätta vad din data betyder och varför den är viktig. I detta fall kan det vara viktigt att fokusera på att skapa klarhet, eftersom din publik inte kommer att kunna ställa några direkta frågor.
+ - **Nybörjare**: har just kommit i kontakt med ämnet, men vill inte ha en
+   alltför förenklad förklaring
+ - **Generalist**: känner till ämnet, men vill ha en överblick
+   och förstå de viktigaste temana
+ - **Chef**: vill ha en djupgående och användbar förståelse av detaljer och
+   samband, med tillgång till detaljer
+ - **Expert**: vill utforska och upptäcka mer och få mindre berättande med
+   många detaljer
+ - **Ledningsperson**: har bara tid att ta till sig betydelsen och slutsatserna av
+   viktade sannolikheter
 
-Om du kommunicerar med en majoritet ledare och använder tvåvägskommunikation behöver du förmodligen inte utbilda din publik eller ge dem mycket kontext. Du kan förmodligen gå direkt in på att diskutera den data du har samlat in och varför den är viktig. I detta scenario bör du dock fokusera på timing och kontrollera din presentation. När du använder tvåvägskommunikation (särskilt med en ledande publik som söker en "handlingsbar förståelse av detaljer och samband med tillgång till detaljer") kan frågor dyka upp under interaktionen som kan ta diskussionen i en riktning som inte relaterar till den historia du försöker berätta. När detta händer kan du agera och föra diskussionen tillbaka på rätt spår med din historia.
+De här kategorierna kan vägleda hur du presenterar data för målgruppen. 
+
+Förutom att tänka på vilken kategori din målgrupp tillhör bör du också tänka på vilken kanal du använder för att kommunicera med den. Du bör anpassa ditt tillvägagångssätt något om du skriver ett PM eller e-postmeddelande jämfört med om du håller ett möte eller presenterar på en konferens. 
+
+Förutom att förstå målgruppen är det också viktigt att veta hur du kommer att kommunicera med den (med envägskommunikation eller tvåvägskommunikation) .
+
+Om du kommunicerar med en målgrupp som till största delen består av nybörjare och använder envägskommunikation måste du först utbilda målgruppen och ge den rätt sammanhang. Sedan presenterar du dina data och förklarar vad de betyder och varför de är viktiga. I det här fallet bör du fokusera mycket på tydlighet, eftersom målgruppen inte kan ställa direkta frågor till dig.
+
+Om du kommunicerar med en målgrupp som till största delen består av chefer och använder tvåvägskommunikation behöver du troligen inte utbilda målgruppen eller ge den särskilt mycket sammanhang. Du kan kanske gå direkt till att diskutera vilka data du har samlat in och varför de är viktiga. I det här fallet bör du däremot fokusera på tidsplaneringen och styra presentationen. När du använder tvåvägskommunikation (särskilt med en chefsinriktad målgrupp som vill ha en ”användbar förståelse av detaljer och samband, med tillgång till detaljer”) kan frågor dyka upp under samtalet och leda diskussionen i en riktning som inte passar berättelsen du försöker förmedla. Då kan du ingripa och styra tillbaka diskussionen till berättelsens huvudspår.
+
 
 ### 2. Börja med slutet i åtanke
-Att börja med slutet i åtanke innebär att förstå dina avsedda slutsatser för din publik innan du börjar kommunicera med dem. Att vara genomtänkt kring vad du vill att din publik ska ta med sig i förväg kan hjälpa dig att skapa en historia som din publik kan följa. Att börja med slutet i åtanke är lämpligt för både envägskommunikation och tvåvägskommunikation.
 
-Hur börjar du med slutet i åtanke? Innan du kommunicerar din data, skriv ner dina nyckelslutsatser. Sedan, varje steg på vägen när du förbereder den historia du vill berätta med din data, fråga dig själv, "Hur integreras detta i den historia jag berättar?"
+Att börja med slutet i åtanke innebär att du förstår vad du vill att målgruppen ska ta med sig innan du börjar kommunicera med den. Om du i förväg tänker igenom vad du vill att målgruppen ska ta med sig kan du skapa en berättelse som den kan följa. Att börja med slutet i åtanke passar både för envägs- och tvåvägskommunikation.
 
-Var medveten – även om det är idealiskt att börja med slutet i åtanke, vill du inte bara kommunicera den data som stöder dina avsedda slutsatser. Att göra detta kallas Cherry-Picking, vilket händer när en kommunikatör endast kommunicerar data som stöder den poäng de försöker göra och ignorerar all annan data.
+Hur börjar man med slutet i åtanke? Skriv ner dina viktigaste budskap innan du kommunicerar dina data. Fråga dig sedan hela tiden medan du förbereder berättelsen du vill förmedla med dina data: ”Hur passar det här in i berättelsen jag berättar?”
 
-Om all data du samlat in tydligt stöder dina avsedda slutsatser, fantastiskt. Men om det finns data som du samlat in som inte stöder dina slutsatser, eller till och med stöder ett argument mot dina nyckelslutsatser, bör du kommunicera den datan också. Om detta händer, var ärlig med din publik och låt dem veta varför du väljer att hålla fast vid din historia även om all data inte nödvändigtvis stöder den.
+Tänk på följande – Även om det är bra att börja med slutet i åtanke bör du inte bara kommunicera data som stöder de budskap du vill få fram. Det kallas cherry-picking och innebär att en kommunikatör bara förmedlar data som stöder poängen hen vill göra och ignorerar alla andra data.
 
-### 3. Närma dig det som en riktig berättelse
-En traditionell berättelse sker i 5 faser. Du kanske har hört dessa faser uttryckas som Exposition, Rising Action, Climax, Falling Action och Denouement. Eller de lättare att komma ihåg: Kontext, Konflikt, Klimax, Avslutning, Slutsats. När du kommunicerar din data och din historia kan du ta en liknande metod.
+Kommunicera både belägg som utmanar dina avsedda budskap och belägg som stöder dem. Revidera eller nyansera slutsatsen när beläggen kräver det, och förklara vad som fortfarande är osäkert. Berättelsen ska följa beläggen, inte tvärtom.
 
-Du kan börja med kontext, sätta scenen och se till att din publik är på samma sida. Sedan introducerar du konflikten. Varför behövde du samla in denna data? Vilka problem försökte du lösa? Därefter klimax. Vad är datan? Vad betyder datan? Vilka lösningar säger datan att vi behöver? Sedan kommer du till avslutningen, där du kan upprepa problemet och de föreslagna lösningarna. Slutligen kommer vi till slutsatsen, där du kan sammanfatta dina nyckelslutsatser och de nästa steg du rekommenderar att teamet tar.
+
+### 3. Utforma det som en riktig berättelse
+
+En traditionell berättelse har fem faser. Du kanske har hört dem beskrivas som exposition, stegrande handling, klimax, avtoning och upplösning. Eller som de mer lättmemorerade faserna sammanhang, konflikt, klimax, avslut och slutsats. När du kommunicerar dina data och berättelsen om dem kan du använda ett liknande upplägg. 
+
+Du kan börja med sammanhanget, lägga grunden och se till att målgruppen är med på noterna. Sedan introducerar du konflikten. Varför behövde du samla in dessa data? Vilka problem försökte du lösa? Därefter kommer klimax. Vad visar data? Vad betyder de? Vilka lösningar visar data att vi behöver? Sedan kommer avslutningen, där du kan upprepa problemet och den föreslagna lösning(en). Slutligen kommer slutsatsen, där du kan sammanfatta dina viktigaste budskap och de nästa steg som du rekommenderar att teamet tar.
 
 ### 4. Använd meningsfulla ord och fraser
-Om du och jag arbetade tillsammans på en produkt, och jag sa till dig "Våra användare tar lång tid att registrera sig på vår plattform," hur lång tid skulle du uppskatta att "lång tid" är? En timme? En vecka? Det är svårt att veta. Vad om jag sa det till en hel publik? Alla i publiken kan sluta med olika idéer om hur lång tid det tar för användare att registrera sig på vår plattform.
 
-Istället, vad om jag sa "Våra användare tar i genomsnitt 3 minuter att registrera sig och komma igång på vår plattform."
+Om du och jag arbetade tillsammans med en produkt och jag sa till dig: ”Det tar lång tid för våra användare att komma igång med vår plattform”, hur lång tid skulle du tro att ”lång tid” innebär? En timme? En vecka? Det är svårt att veta. Tänk om jag sa det till en hel målgrupp. Alla i målgruppen kanske får olika uppfattningar om hur lång tid det tar för användarna att komma igång med vår plattform. 
 
-Det budskapet är tydligare. När du kommunicerar data kan det vara lätt att tro att alla i din publik tänker precis som du. Men det är inte alltid fallet. Att skapa klarhet kring din data och vad den betyder är ett av dina ansvar som kommunikatör. Om datan eller din historia inte är tydlig kommer din publik att ha svårt att följa, och det är mindre sannolikt att de förstår dina nyckelslutsatser.
+Tänk om jag i stället sa: ”Det tar i genomsnitt tre minuter för våra användare att registrera sig och komma igång med vår plattform.”
 
-Du kan kommunicera data mer tydligt när du använder meningsfulla ord och fraser istället för vaga. Nedan är några exempel.
+Det budskapet är tydligare. När du kommunicerar data är det lätt att tro att alla i målgruppen tänker precis som du. Men så är det inte alltid. Det är ditt ansvar som kommunikatör att göra dina data och deras betydelse tydliga. Om data eller berättelsen är otydlig får målgruppen svårt att följa med och förstår sannolikt inte dina viktigaste budskap. 
 
- - Vi hade ett *imponerande* år!
-	 - En person kan tro att ett imponerande år innebär en ökning av intäkterna med 2% - 3%, och en annan person kan tro att det innebär en ökning med 50% - 60%.
- - Våra användares framgångsgrad ökade *dramatiskt*.
-	 - Hur stor ökning är en dramatisk ökning?
- - Detta projekt kommer att kräva *betydande* ansträngning.
-	 - Hur mycket ansträngning är betydande?
+Du kan kommunicera data tydligare genom att använda meningsfulla ord och fraser i stället för vaga formuleringar. Här är några exempel. 
 
-Att använda vaga ord kan vara användbart som en introduktion till mer data som kommer, eller som en sammanfattning av den historia du just berättat. Men överväg att säkerställa att varje del av din presentation är tydlig för din publik.
+ - Vi hade ett *imponerande* år! 
+	 - En person kan tycka att ett imponerande år innebär en intäktsökning på 2–3 procent, medan en annan tycker att det innebär en ökning på 50–60 procent. 
+ - Våra användares framgångsfrekvens ökade *dramatiskt*.
+	 - Hur stor är en dramatisk ökning?
+ - Det här projektet kommer att kräva en *betydande* insats.
+	 - Hur stor insats räknas som betydande?
+
+Vaga ord kan vara användbara som inledning till mer data som kommer eller som en sammanfattning av berättelsen du just har berättat. Se ändå till att alla delar av presentationen är tydliga för målgruppen. 
+ 
 
 ### 5. Använd känslor
-Känslor är nyckeln i berättande. Det är ännu viktigare när du berättar en historia med data. När du kommunicerar data är allt fokuserat på de slutsatser du vill att din publik ska ha. När du väcker en känsla hos en publik hjälper det dem att känna empati och gör dem mer benägna att agera. Känslor ökar också sannolikheten att en publik kommer att minnas ditt budskap.
 
-Du kanske har stött på detta tidigare med TV-reklamer. Vissa reklamer är mycket allvarsamma och använder en sorglig känsla för att ansluta till sin publik och göra den data de presenterar verkligen framträdande. Eller, vissa reklamer är mycket glada och positiva och kan få dig att associera deras data med en lycklig känsla.
+Känslor är centrala i berättande. De är ännu viktigare när du berättar en historia med data. När du kommunicerar data kretsar allt kring vad du vill att målgruppen ska ta med sig. När du väcker en känsla hos målgruppen blir det lättare för den att känna empati, och den blir mer benägen att agera. Känslor ökar också sannolikheten för att målgruppen kommer ihåg ditt budskap. 
 
-Hur använder du känslor när du kommunicerar data? Nedan är några sätt.
+Du kanske har sett exempel på det här i tv-reklam. Vissa reklamfilmer är mycket allvarliga och använder sorg för att skapa kontakt med målgruppen och få data de presenterar att verkligen sticka ut. Andra reklamfilmer är väldigt upplyftande och glada och kan få dig att förknippa deras data med en glad känsla. 
 
- - Använd vittnesmål och personliga berättelser
-	 - När du samlar in data, försök att samla in både kvantitativ och kvalitativ data, och integrera båda typerna av data när du kommunicerar. Om din data är främst kvantitativ, sök berättelser från individer för att lära dig mer om deras erfarenheter med det som din data berättar.
- - Använd bilder
-	 - Bilder hjälper en publik att se sig själva i en situation. När du använder bilder kan du styra en publik mot den känsla du tycker att de ska ha om din data.
+Hur använder du känslor när du kommunicerar data? Här är några sätt. 
+
+ - Använd vittnesmål och personliga berättelser 
+	- När du samlar in data bör du försöka samla in både kvantitativa och kvalitativa data och kombinera båda typerna när du kommunicerar. Om dina data främst är kvantitativa kan du be enskilda personer berätta om sina erfarenheter för att få veta mer om det som data visar.
+ - Använd bildspråk
+	 - Bilder hjälper målgruppen att föreställa sig själv i en situation. När du använder
+	   bilder kan du styra målgruppen mot den känsla som du tycker
+	   att den bör ha inför dina data.
  - Använd färg
-	 - Olika färger väcker olika känslor. Populära färger och de känslor de väcker är nedan. Var medveten om att färger kan ha olika betydelser i olika kulturer.
-		 - Blå väcker vanligtvis känslor av lugn och tillit
-		 - Grön är vanligtvis relaterad till natur och miljö
-		 - Röd är vanligtvis passion och spänning
-		 - Gul är vanligtvis optimism och glädje
+	 - Olika färger väcker olika känslor. Nedan följer några vanliga färger och känslorna de väcker. Tänk på att färger kan ha olika betydelser i olika kulturer. 
+		 - Blått väcker ofta känslor av lugn och tillit
+		 - Grönt förknippas oftast med natur och miljö
+		 - Rött förknippas oftast med passion och entusiasm
+		 - Gult förknippas oftast med optimism och glädje
 
-# Fallstudie: Kommunikation
-Emerson är produktchef för en mobilapp. Emerson har märkt att kunder skickar in 42% fler klagomål och buggrapporter under helgerna. Emerson har också märkt att kunder som skickar in ett klagomål som förblir obesvarat efter 48 timmar är 32% mer benägna att ge appen ett betyg på 1 eller 2 i appbutiken.
+## Fallstudie om kommunikation
 
-Efter att ha gjort forskning har Emerson ett par lösningar som kommer att adressera problemet. Emerson bokar ett 30-minuters möte med de tre företagsledarna för att kommunicera datan och de föreslagna lösningarna.
+Emerson är produktchef för en mobilapp och vill undersöka om fördröjningar i svaren under helgerna hänger samman med lägre betyg. För att öva på berättande utgår det här fiktiva scenariot från att kunder vars klagomål förblir obesvarade efter 48 timmar är 32 % mer benägna att ge betyget 1 eller 2 än kunder vars klagomål får ett tidigare svar. Detta är ett illustrativt antagande, inte ett resultat som har beräknats från arbetsboken.
 
-Under detta möte är Emersons mål att få företagsledarna att förstå att de två lösningarna nedan kan förbättra appens betyg, vilket sannolikt kommer att översättas till högre intäkter.
+Arbetsbokens första diagram jämför 142 klagomål med 100 komplimanger, inte helger med vardagar. Det kan inte styrka ett påstående om 42 % fler klagomål under helgerna. För att undersöka den frågan behöver Emerson daterade klagomål, svarstider, betyg och en lämplig jämförelse, till exempel klagomål per dag eller per aktiv kund.
 
-**Lösning 1.** Anställa kundtjänstmedarbetare som arbetar på helger
+Efter att ha gjort efterforskningar har Emerson ett par lösningar som kan åtgärda problemet. Emerson bokar ett 30-minutersmöte med företagets tre ledare för att presentera data och de föreslagna lösningarna.
 
-**Lösning 2.** Köpa ett nytt system för kundtjänstärenden där kundtjänstmedarbetare enkelt kan identifiera vilka klagomål som har varit i kön längst – så att de kan se vilka som ska hanteras mest omedelbart.
+Under mötet är Emersons mål att förklara hur de två föreslagna förändringarna skulle kunna förbättra svarstiderna och kundupplevelsen. Deras effekter på betyg och intäkter behöver fortfarande testas.
 
-Under mötet spenderar Emerson 5 minuter på att förklara varför det är dåligt att ha ett lågt betyg i appbutiken, 10 minuter på att förklara forskningsprocessen och hur trenderna identifierades, 10 minuter på att gå igenom några av de senaste kundklagomålen, och de sista 5 minuterna på att snabbt gå igenom de två potentiella lösningarna.
-Var detta ett effektivt sätt för Emerson att kommunicera under detta möte?
+**Lösning 1.** Anställ kundtjänstmedarbetare som arbetar på helger
 
-Under mötet fokuserade en företagsledare enbart på de 10 minuter av kundklagomål som Emerson gick igenom. Efter mötet var dessa klagomål det enda som denna ledare kom ihåg. En annan företagsledare fokuserade främst på Emersons beskrivning av forskningsprocessen. Den tredje företagsledaren kom ihåg de lösningar som Emerson föreslog, men var osäker på hur dessa lösningar skulle kunna implementeras.
+**Lösning 2.** Köp ett nytt ärendehanteringssystem för kundtjänsten där medarbetarna enkelt kan se vilka klagomål som har legat i kön längst – så att de vet vilka de bör ta itu med först.
 
-I situationen ovan kan man se att det fanns en betydande skillnad mellan vad Emerson ville att företagsledarna skulle ta med sig och vad de faktiskt tog med sig från mötet. Nedan finns ett annat tillvägagångssätt som Emerson skulle kunna överväga.
+Under mötet ägnar Emerson 5 minuter åt att förklara varför ett lågt betyg i appbutiken är dåligt, 10 minuter åt att förklara forskningsprocessen och hur trenderna identifierades, 10 minuter åt att gå igenom några av de senaste kundklagomålen och de sista 5 minuterna åt att snabbt beröra de två möjliga lösningarna.
 
-Hur kan Emerson förbättra detta tillvägagångssätt?  
-Kontext, Konflikt, Klimax, Avslutning, Slutsats  
-**Kontext** - Emerson skulle kunna ägna de första 5 minuterna åt att introducera hela situationen och se till att företagsledarna förstår hur problemen påverkar viktiga företagsmått, som intäkter.
+Var detta ett effektivt sätt för Emerson att kommunicera under mötet?
 
-Det skulle kunna läggas upp så här: "För närvarande är vårt apps betyg i appbutiken 2,5. Betyg i appbutiken är avgörande för App Store Optimization, vilket påverkar hur många användare som ser vår app i sökningar och hur vår app uppfattas av potentiella användare. Och naturligtvis är antalet användare direkt kopplat till intäkterna."
+Under mötet fastnade en av företagets ledare vid de 10 minuter då Emerson gick igenom kundklagomålen. Efter mötet var klagomålen det enda som den här teamledaren kom ihåg. En annan företagsledare fokuserade främst på Emersons beskrivning av forskningsprocessen. Den tredje företagsledaren kom ihåg lösningarna som Emerson föreslog, men var osäker på hur de skulle kunna genomföras. 
 
-**Konflikt** Emerson skulle sedan kunna ägna de följande 5 minuterna åt att prata om konflikten.
+I situationen ovan ser du att det fanns en betydande skillnad mellan vad Emerson ville att teamledarna skulle ta med sig och vad de faktiskt tog med sig från mötet. Nedan följer ett annat upplägg som Emerson skulle kunna överväga.
 
-Det skulle kunna låta så här: "Användare skickar in 42 % fler klagomål och buggrapporter under helgerna. Kunder som skickar in ett klagomål som förblir obesvarat efter 48 timmar är 32 % mindre benägna att ge vår app ett betyg över 2 i appbutiken. Att förbättra vårt apps betyg i appbutiken till 4 skulle förbättra vår synlighet med 20–30 %, vilket jag förutspår skulle öka intäkterna med 10 %." Naturligtvis bör Emerson vara beredd att motivera dessa siffror.
+Hur skulle Emerson kunna förbättra upplägget? 
+Kontext, konflikt, höjdpunkt, avslutning, slutsats
+**Kontext** - Emerson skulle kunna ägna de första 5 minuterna åt att presentera hela situationen och säkerställa att teamledarna förstår hur problemen påverkar mått som är avgörande för företaget, till exempel intäkterna. 
 
-**Klimax** Efter att ha lagt grunden skulle Emerson sedan kunna gå vidare till klimaxet under cirka 5 minuter.
+Det skulle kunna läggas upp så här: ”För närvarande har vår app betyget 2,5 i appbutiken. Betyg i appbutiken är avgörande för App Store-optimering, vilket påverkar hur många användare som ser vår app i sökresultaten och hur potentiella användare uppfattar den. Och självklart är antalet användare vi har direkt kopplat till intäkterna.”
 
-Emerson skulle kunna presentera de föreslagna lösningarna, förklara hur dessa lösningar kommer att adressera de problem som har beskrivits, hur lösningarna kan integreras i befintliga arbetsflöden, vad lösningarna kostar, vad avkastningen på investeringen skulle vara, och kanske till och med visa några skärmdumpar eller wireframes av hur lösningarna skulle se ut om de implementerades. Emerson skulle också kunna dela med sig av användarberättelser från personer vars klagomål tog över 48 timmar att hantera, samt en kommentar från en nuvarande kundtjänstrepresentant inom företaget som har synpunkter på det nuvarande ärendehanteringssystemet.
+**Konflikt** Därefter skulle Emerson kunna ägna ungefär de följande 5 minuterna åt att prata om konflikten.
 
-**Avslutning** Nu kan Emerson ägna 5 minuter åt att återigen beskriva de problem som företaget står inför, gå igenom de föreslagna lösningarna och sammanfatta varför dessa lösningar är de rätta.
+Det skulle kunna låta så här: ”Vår hypotes är att förseningar i svaren bidrar till lägre betyg. I scenariot antas det vara 32 % större sannolikhet för ett betyg på 1 eller 2 när ett klagomål förblir obesvarat i mer än 48 timmar. Vi behöver verifiera den jämförelsen och undersöka svarstiderna under helger innan vi rekommenderar en förändring av bemanningen.” En relativ ökning på 32 % är inte en ökning med 32 procentenheter. Alla prognoser om synlighet eller intäkter skulle också behöva underbyggas med belägg och ange graden av osäkerhet.
 
-**Slutsats** Eftersom detta är ett möte med några intressenter där tvåvägskommunikation kommer att användas, skulle Emerson kunna planera att lämna 10 minuter för frågor, för att säkerställa att allt som var oklart för företagsledarna kan förtydligas innan mötet avslutas.
+**Höjdpunkt** Efter att ha lagt grunden skulle Emerson kunna gå vidare till höjdpunkten i ungefär 5 minuter. 
 
-Om Emerson använde tillvägagångssätt #2 är det mycket mer sannolikt att företagsledarna tar med sig precis det Emerson avsåg – att sättet klagomål och buggar hanteras kan förbättras, och att det finns två lösningar som kan implementeras för att göra denna förbättring möjlig. Detta tillvägagångssätt skulle vara ett mycket mer effektivt sätt att kommunicera den data och den berättelse som Emerson vill förmedla.
+Emerson skulle kunna presentera de föreslagna lösningarna, beskriva hur de skulle åtgärda problemen som tagits upp, hur de skulle kunna införas i befintliga arbetsflöden, vad de skulle kosta och vilken avkastning på investeringen de skulle ge. Emerson skulle kanske till och med kunna visa skärmbilder eller wireframes av hur lösningarna skulle se ut om de infördes. Emerson skulle också kunna dela vittnesmål från användare vars klagomål tog mer än 48 timmar att få åtgärdade, samt ett vittnesmål från en nuvarande kundtjänstmedarbetare på företaget med synpunkter på det nuvarande ärendehanteringssystemet. 
 
-# Slutsats  
-### Sammanfattning av huvudpunkter  
-- Att kommunicera innebär att förmedla eller utbyta information.  
-- När du kommunicerar data bör ditt mål inte vara att bara överföra siffror till din publik. Ditt mål bör vara att berätta en historia som baseras på din data.  
-- Det finns två typer av kommunikation: envägskommunikation (information förmedlas utan avsikt att få ett svar) och tvåvägskommunikation (information förmedlas fram och tillbaka).  
-- Det finns många strategier du kan använda för att berätta en historia med din data. Fem strategier vi har gått igenom är:  
-  - Förstå din publik, ditt medium och din kommunikationsmetod  
-  - Börja med slutet i åtanke  
-  - Närma dig det som en riktig berättelse  
-  - Använd meningsfulla ord och fraser  
-  - Använd känslor  
+**Avslutning** Nu kan Emerson ägna 5 minuter åt att återge företagets problem, gå igenom de föreslagna lösningarna igen och förklara varför just de lösningarna är rätt val. 
 
-### Rekommenderade resurser för självstudier  
-[The Five C's of Storytelling - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)  
+**Slutsats** Eftersom det här är ett möte med några få intressenter där kommunikationen går åt båda hållen, skulle Emerson kunna avsätta 10 minuter för frågor för att säkerställa att sådant som teamledarna inte förstått kan klargöras innan mötet avslutas. 
 
-[1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)  
+Om Emerson använde upplägg #2 är det mycket mer sannolikt att teamledarna lämnar mötet med just det Emerson ville att de skulle ta med sig – att hanteringen av klagomål och buggar skulle kunna förbättras och att det finns två lösningar som kan införas för att åstadkomma förbättringen. Det här upplägget skulle vara ett mycket effektivare sätt att förmedla den data och den berättelse som Emerson vill kommunicera.  
 
-[How to Tell a Story with Data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)  
 
-[Two-Way Communication: 4 Tips for a More Engaged Workplace (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)  
+## Slutsats
 
-[6 succinct steps to great data storytelling - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)  
+### Sammanfattning av huvudpunkterna
 
-[How to Tell a Story With Data | Lucidchart Blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)  
+ - Att kommunicera innebär att förmedla eller utbyta information.
+ - När du kommunicerar data bör målet inte vara att bara förmedla siffror till din publik. Målet bör vara att berätta en historia som bygger på dina data. 
+ - Det finns två typer av kommunikation: envägskommunikation (information förmedlas utan avsikt att få ett svar) och tvåvägskommunikation (information utbyts fram och tillbaka.)
+ - Det finns många strategier för att berätta en historia med dina data. Här är fem strategier som vi har gått igenom:
+	 - Förstå din målgrupp, ditt medium och din kommunikationsmetod
+	 - Börja med slutet i åtanke
+	 - Se det som en riktig berättelse
+	 - Använd meningsfulla ord och fraser
+	 - Väck känslor
 
-[6 Cs of Effective Storytelling on Social Media | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)  
+### Rekommenderade resurser för självstudier
 
-[The Importance of Emotions In Presentations | Ethos3 - A Presentation Training and Design Agency](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)  
+[Berättandets fem C:n – Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
 
-[Data storytelling: linking emotions and rational decisions (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)  
+[1.4 Ditt ansvar som kommunikatör – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)
 
-[Emotional Advertising: How Brands Use Feelings to Get People to Buy (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)  
+[Så berättar du en historia med data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)
 
-[Choosing Colors for Your Presentation Slides | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)  
+[Tvåvägskommunikation: 4 tips för en mer engagerad arbetsplats (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)
 
-[How To Present Data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)  
+[6 kortfattade steg till effektivt data-berättande – BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)
 
-[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)  
+[Så berättar du en historia med data | Lucidchart-bloggen](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)
 
-[The Power of Story for Your Data (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)  
+[Effektivt berättande på sociala medier: de 6 C:na | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)
 
-[Common Mistakes in Data Presentation (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)  
+[Känslornas betydelse i presentationer | Ethos3 – en byrå för presentationsträning och design](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
 
-[Infographic: Here are 15 Common Data Fallacies to Avoid (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)  
+[Data-berättande: att koppla känslor till rationella beslut (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)
 
-[Cherry Picking: When People Ignore Evidence that They Dislike – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)  
+[Känslomässig reklam: hur varumärken använder känslor för att få människor att köpa (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)
 
-[Tell Stories with Data: Communication in Data Science | by Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)  
+[Välja färger till presentationsbilder | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)
 
-[1. Communicating Data - Communicating Data with Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)  
+[Så presenterar du data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/31)  
+[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)
 
-Gå igenom vad du just har lärt dig med quizet ovan!  
+[Berättelsens kraft för dina data (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)
 
-## Uppgift  
+[Vanliga misstag vid datapresentationer (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)
 
-[Marknadsundersökning](assignment.md)  
+[Infografik: Här är 15 vanliga felslut om data att undvika (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)
+
+[Körsbärsplockning: när människor bortser från belägg de ogillar – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)
+
+[Berätta historier med data: kommunikation inom datavetenskap | av Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)
+
+[1. Kommunicera data – Communicating Data with Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)
+
+## [Kunskapsquiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ds/quiz/31)
+
+Repetera det du just har lärt dig med kunskapsquizet efter föreläsningen ovan!
+
+
+## Uppgift
+
+[Berätta en historia](assignment.md)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

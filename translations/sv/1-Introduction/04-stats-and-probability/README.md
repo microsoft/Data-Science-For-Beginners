@@ -1,144 +1,152 @@
-# En kort introduktion till statistik och sannolikhet
+# En kort introduktion till statistikcs and Probability
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/04-Statistics-Probability.cfc569d84a9f1867.webp)|
+|![ Sskissanteckning av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
-| Statistik och sannolikhet - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
+| Statistik och sannolikhet – _Skissanteckning av [@nitya](https://twitter.com/nitya)_ |
 
-Statistik och sannolikhetsteori är två nära besläktade områden inom matematiken som är mycket relevanta för datavetenskap. Det är möjligt att arbeta med data utan djupa kunskaper i matematik, men det är ändå bättre att känna till åtminstone några grundläggande begrepp. Här presenterar vi en kort introduktion som hjälper dig att komma igång.
+Sannolikhetsteori och statistik är två nära besläktade matematikområden som är mycket relevanta inom datavetenskap. Det går att arbeta med data utan djupa matematikkunskaper, men det är ändå bra att känna till åtminstone några grundläggande begrepp. Här ger vi en kort introduktion som hjälper dig att komma igång.
 
 [![Introduktionsvideo](../../../../translated_images/sv/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
 
-## [Quiz före föreläsningen](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
-## Sannolikhet och slumpmässiga variabler
+## Lärandemål och förkunskaper
 
-**Sannolikhet** är ett tal mellan 0 och 1 som uttrycker hur sannolikt en **händelse** är. Den definieras som antalet positiva utfall (som leder till händelsen), dividerat med det totala antalet utfall, givet att alla utfall är lika sannolika. Till exempel, när vi kastar en tärning, är sannolikheten att vi får ett jämnt tal 3/6 = 0,5.
+Använd medelvärden och diagram för att sammanfatta data, tolka konfidensintervall och p-värden omsorgsfullt och skilja mellan linjär korrelation och orsakssamband. Det räcker att ha gått igenom lektion 03 och kunna grundläggande aritmetik för att läsa texten. För övningar i Python följer du rotens [installationsguide](../../INSTALLATION.md) och kör den huvudsakliga notebook-filen från den här katalogen (referensuppgiften från `solution`).
 
-När vi pratar om händelser använder vi **slumpmässiga variabler**. Till exempel, den slumpmässiga variabeln som representerar ett tal som erhålls vid ett tärningskast skulle anta värden från 1 till 6. Mängden av tal från 1 till 6 kallas **utfallsrum**. Vi kan prata om sannolikheten att en slumpmässig variabel antar ett visst värde, till exempel P(X=3)=1/6.
+## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
-Den slumpmässiga variabeln i det tidigare exemplet kallas **diskret**, eftersom den har ett räkneligt utfallsrum, det vill säga det finns separata värden som kan numreras. Det finns fall där utfallsrummet är ett intervall av reella tal, eller hela mängden av reella tal. Sådana variabler kallas **kontinuerliga**. Ett bra exempel är tiden när bussen anländer.
+## Sannolikhet och stokastiska variabler
+
+**Sannolikhet** är ett tal mellan 0 och 1 som anger hur sannolik en **händelse** är. Den definieras som antalet gynnsamma utfall (som leder till händelsen), dividerat med det totala antalet utfall, under antagandet att alla utfall är lika sannolika. Om vi till exempel kastar en tärning är sannolikheten att få ett jämnt tal 3/6 = 0.5.
+
+När vi talar om händelser använder vi **stokastiska variabler**. Den stokastiska variabel som representerar talet vi får när vi kastar en tärning kan till exempel anta värdena 1 till 6. Mängden tal från 1 till 6 kallas **utfallsrum**. Vi kan tala om sannolikheten för att en stokastisk variabel antar ett visst värde, till exempel P(X=3)=1/6.
+
+Den stokastiska variabeln i föregående exempel kallas **diskret**, eftersom den har ett uppräkneligt utfallsrum, det vill säga separata värden som kan räknas upp. Ibland består utfallsrummet av ett intervall av reella tal eller av alla reella tal. Sådana variabler kallas **kontinuerliga**. Ett bra exempel är tidpunkten då bussen kommer.
 
 ## Sannolikhetsfördelning
 
-För diskreta slumpmässiga variabler är det enkelt att beskriva sannolikheten för varje händelse med en funktion P(X). För varje värde *s* från utfallsrummet *S* ger den ett tal mellan 0 och 1, så att summan av alla värden av P(X=s) för alla händelser blir 1.
+För diskreta stokastiska variabler är det enkelt att beskriva sannolikheten för varje händelse med en funktion P(X). För varje värde *s* i utfallsrummet *S* ger den ett tal mellan 0 och 1, så att summan av alla värden för P(X=s) för alla händelser blir 1.
 
-Den mest kända diskreta fördelningen är **likformig fördelning**, där det finns ett utfallsrum med N element, med lika sannolikhet 1/N för vart och ett av dem.
+Den mest välkända diskreta fördelningen är **likformig fördelning**, där utfallsrummet består av N element, alla med sannolikheten 1/N var. 
 
-Det är svårare att beskriva sannolikhetsfördelningen för en kontinuerlig variabel, med värden från ett intervall [a,b], eller hela mängden av reella tal ℝ. Tänk på fallet med busstider. Faktum är att för varje exakt ankomsttid *t* är sannolikheten att en buss anländer exakt vid den tiden 0!
+Det är svårare att beskriva sannolikhetsfördelningen för en kontinuerlig variabel, vars värden hämtas från ett intervall [a,b], eller från mängden av alla reella tal &Ropf;. Betrakta tidpunkten då bussen kommer. Sannolikheten att bussen kommer vid en exakt viss tidpunkt *t*, är faktiskt 0!
 
-> Nu vet du att händelser med sannolikhet 0 inträffar, och väldigt ofta! Åtminstone varje gång bussen kommer!
+> Nu vet du att händelser med sannolikheten 0 inträffar, och det händer ofta! åtminstone varje gång bussen kommer!
 
-Vi kan bara prata om sannolikheten att en variabel faller inom ett givet intervall av värden, t.ex. P(t<sub>1</sub>≤X<t<sub>2</sub>). I detta fall beskrivs sannolikhetsfördelningen av en **sannolikhetstäthetsfunktion** p(x), sådan att
+Vi kan bara tala om sannolikheten för att en variabel hamnar inom ett visst värdeintervall, till exempel P(t<sub>1</sub>&le;X&lt;t<sub>2</sub>). I så fall beskrivs sannolikhetsfördelningen med en **sannolikhetstäthetsfunktion** p(x), sådan att
 
 ![P(t_1\le X<t_2)=\int_{t_1}^{t_2}p(x)dx](../../../../translated_images/sv/probability-density.a8aad29f17a14afb.webp)
+  
+En kontinuerlig motsvarighet till den likformiga fördelningen kallas **kontinuerlig likformig fördelning**, och definieras på ett ändligt intervall. Sannolikheten att värdet X hamnar i ett intervall med längden l är proportionell mot l och ökar upp till 1.
 
-En kontinuerlig analog till likformig fördelning kallas **kontinuerligt likformig**, som definieras på ett ändligt intervall. Sannolikheten att värdet X faller inom ett intervall av längd l är proportionell mot l och stiger upp till 1.
-
-En annan viktig fördelning är **normalfördelning**, som vi kommer att prata mer om nedan.
+En annan viktig fördelning är **normalfördelningen**, som vi går igenom mer ingående längre fram.
 
 ## Medelvärde, varians och standardavvikelse
 
-Anta att vi drar en sekvens av n stickprov från en slumpmässig variabel X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Vi kan definiera **medelvärde** (eller **aritmetiskt medelvärde**) för sekvensen på det traditionella sättet som (x<sub>1</sub>+x<sub>2</sub>+x<sub>n</sub>)/n. När vi ökar stickprovets storlek (dvs. tar gränsvärdet med n→∞), får vi medelvärdet (även kallat **förväntat värde**) för fördelningen. Vi betecknar förväntat värde med **E**(x).
+Anta att vi observerar n värden på en stokastisk variabel X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Deras **medelvärde** (eller **aritmetiska medelvärde**) är (x<sub>1</sub>+x<sub>2</sub>+...+x<sub>n</sub>)/n. Populationens medelvärde kallas också **väntevärde**, och betecknas **E**(X). Under lämpliga antaganden om urvalet närmar sig stickprovsmedelvärdet detta väntevärde när stickprovet växer; vi återkommer till antagandena i lagen om stora tal.
 
-> Det kan visas att för varje diskret fördelning med värden {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} och motsvarande sannolikheter p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, skulle förväntat värde vara E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
+> Det går att visa att för varje diskret fördelning med värdena {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} och motsvarande sannolikheter p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>är väntevärdet lika med E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
 
-För att identifiera hur spridda värdena är kan vi beräkna variansen σ<sup>2</sup> = ∑(x<sub>i</sub> - μ)<sup>2</sup>/n, där μ är medelvärdet för sekvensen. Värdet σ kallas **standardavvikelse**, och σ<sup>2</sup> kallas **varians**.
+För att ta reda på hur utspridda värdena är kan vi beräkna variansen &sigma;<sup>2</sup> = &sum;(x<sub>i</sub> - &mu;)<sup>2</sup>/n, där &mu; är sekvensens medelvärde. Värdet &sigma; kallas **standardavvikelse**, och &sigma;<sup>2</sup> kallas **varians**.
+
+Formeln beskriver variansen för de observerade värdena (NumPys standardinställning). När du skattar populationens varians utifrån ett stickprov använder du stickprovsvariansen med nämnaren `n - 1`; pandas `var()` och `std()` använder den här konventionen som standard. Variansen har kvadrerade enheter; standardavvikelsen har samma enhet som ursprungsvärdena.
 
 ## Typvärde, median och kvartiler
 
-Ibland representerar medelvärdet inte tillräckligt väl det "typiska" värdet för data. Till exempel, när det finns några extrema värden som är helt utanför intervallet, kan de påverka medelvärdet. Ett annat bra mått är **median**, ett värde sådant att hälften av datapunkterna är lägre än det, och den andra hälften är högre.
+Ibland beskriver medelvärdet inte ett ”typiskt” värde särskilt väl: några få extrema observationer kan påverka det rejält. **Medianen** är det mittersta värdet när värdena sorterats; om antalet observationer är jämnt beräknar vi oftast medelvärdet av de två mittersta värdena. Minst hälften av observationerna är lika med eller mindre än medianen och minst hälften är lika med eller större, medräknat lika värden.
 
-För att förstå fördelningen av data är det också användbart att prata om **kvartiler**:
+För att förstå datafördelningen är det användbart att tala om **kvartiler**:
 
-* Första kvartilen, eller Q1, är ett värde sådant att 25% av data ligger under det
-* Tredje kvartilen, eller Q3, är ett värde sådant att 75% av data ligger under det
+* Första kvartilen, eller Q1, är ett värde som 25 % av data ligger under
+* Tredje kvartilen, eller Q3, är ett värde som 75 % av data ligger under
 
-Grafiskt kan vi representera förhållandet mellan median och kvartiler i ett diagram som kallas **låddiagram**:
+Sambandet mellan medianen och kvartilerna kan visas grafiskt i ett diagram som kallas **låddiagram**:
 
-<img src="../../../../translated_images/sv/boxplot_explanation.4039b7de08780fd4.webp" alt="Förklaring av låddiagram" width="50%">
+<img src="../../../../translated_images/sv/boxplot_explanation.4039b7de08780fd4.webp" alt="Box Plot Explanation" width="50%">
 
-Här beräknar vi också **interkvartilavstånd** IQR=Q3-Q1, och så kallade **uteliggare** - värden som ligger utanför gränserna [Q1-1.5*IQR,Q3+1.5*IQR].
+Här beräknar vi också **kvartilavståndet** IQR=Q3-Q1, och de så kallade **avvikande värdena** – värden som ligger utanför gränserna [Q1-1.5*IQR,Q3+1.5*IQR].
 
-För en ändlig fördelning som innehåller ett litet antal möjliga värden är ett bra "typiskt" värde det som förekommer oftast, vilket kallas **typvärde**. Det används ofta för kategoriska data, såsom färger. Tänk på en situation där vi har två grupper av människor - några som starkt föredrar rött, och andra som föredrar blått. Om vi kodar färger med siffror, skulle medelvärdet för en favoritfärg ligga någonstans i det orange-gröna spektrumet, vilket inte indikerar den faktiska preferensen för någon av grupperna. Däremot skulle typvärdet vara antingen en av färgerna, eller båda färgerna, om antalet personer som röstar på dem är lika (i detta fall kallar vi stickprovet **multimodalt**).
+Det **vanligaste värdet** är det värde som förekommer oftast och är användbart för kategoriska data, till exempel favoritfärger. Om röd kodas som 1 och blå som 2 säger medelvärdet av koderna inget meningsfullt om favoritfärgen; koderna är godtyckliga etiketter. Typvärdet är den populäraste färgen. Om två eller fler färger har samma högsta antal förekomster finns det flera typvärden.
 
 ## Data från verkligheten
 
-När vi analyserar data från verkligheten är de ofta inte slumpmässiga variabler i den meningen att vi inte utför experiment med okänt resultat. Till exempel, tänk på ett lag av basebollspelare och deras kroppsliga data, såsom längd, vikt och ålder. Dessa siffror är inte exakt slumpmässiga, men vi kan ändå tillämpa samma matematiska begrepp. Till exempel kan en sekvens av människors vikter betraktas som en sekvens av värden dragna från en slumpmässig variabel. Nedan är sekvensen av vikter för faktiska basebollspelare från [Major League Baseball](http://mlb.mlb.com/index.jsp), hämtad från [denna dataset](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (för din bekvämlighet visas endast de första 20 värdena):
+När vi analyserar data från verkligheten är de ofta inte stokastiska variabler i egentlig mening, eftersom vi inte utför experiment med okänt resultat. Tänk till exempel på ett baseballag och spelarnas kroppsmått, som längd, vikt och ålder. Dessa tal är inte direkt slumpmässiga, men vi kan ändå använda samma matematiska begrepp. En följd av personers vikter kan till exempel betraktas som en följd värden från en stokastisk variabel. Nedan visas vikterna för faktiska baseballspelare från [Major League Baseball](http://mlb.mlb.com/index.jsp), hämtade från [den här datamängden](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (för enkelhetens skull visas bara de första 20 värdena):
 
-```
+```text
 [180.0, 215.0, 210.0, 210.0, 188.0, 176.0, 209.0, 200.0, 231.0, 180.0, 188.0, 180.0, 185.0, 160.0, 180.0, 185.0, 197.0, 189.0, 185.0, 219.0]
 ```
 
-> **Notera**: För att se ett exempel på hur man arbetar med denna dataset, titta på [den medföljande notebooken](notebook.ipynb). Det finns också ett antal utmaningar genom hela lektionen, och du kan slutföra dem genom att lägga till lite kod i den notebooken. Om du inte är säker på hur man arbetar med data, oroa dig inte - vi kommer tillbaka till att arbeta med data med Python senare. Om du inte vet hur man kör kod i Jupyter Notebook, titta på [denna artikel](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+> **Obs**: Se [den tillhörande notebook-filen](notebook.ipynb)för ett exempel på hur man arbetar med den här datamängden. Under lektionen finns också flera utmaningar som du kan lösa genom att lägga till kod i notebook-filen. Oroa dig inte om du är osäker på hur du arbetar med data – senare återkommer vi till datahantering med Python. Om du inte vet hur du kör kod i Jupyter Notebook kan du läsa [den här artikeln](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
 Här är låddiagrammet som visar medelvärde, median och kvartiler för våra data:
 
-![Låddiagram för vikt](../../../../translated_images/sv/weight-boxplot.1dbab1c03af26f8a.webp)
+![Låddiagram över vikter](../../../../translated_images/sv/weight-boxplot.1dbab1c03af26f8a.webp)
 
-Eftersom våra data innehåller information om olika spelares **roller**, kan vi också göra ett låddiagram per roll - det låter oss få en uppfattning om hur parametrarnas värden skiljer sig mellan roller. Den här gången tittar vi på längd:
+Eftersom våra data innehåller information om spelarnas olika **positioner**, kan vi också skapa ett låddiagram per position. Det hjälper oss att se hur parametrarnas värden skiljer sig åt mellan positionerna. Den här gången tittar vi på längd:
 
-![Låddiagram per roll](../../../../translated_images/sv/boxplot_byrole.036b27a1c3f52d42.webp)
+![Låddiagram per position](../../../../translated_images/sv/boxplot_byrole.036b27a1c3f52d42.webp)
 
-Detta diagram antyder att, i genomsnitt, är längden på första basmän högre än längden på andra basmän. Senare i denna lektion kommer vi att lära oss hur vi kan testa denna hypotes mer formellt och hur vi kan visa att våra data är statistiskt signifikanta för att bevisa detta.
+Diagrammet antyder att första basmän i det här stickprovet i genomsnitt är längre än andra basmän. Senare undersöker vi skillnaden mer formellt och redogör för jämförelsens antaganden och begränsningar.
 
-> När vi arbetar med data från verkligheten antar vi att alla datapunkter är stickprov dragna från någon sannolikhetsfördelning. Detta antagande gör det möjligt för oss att tillämpa maskininlärningstekniker och bygga fungerande prediktiva modeller.
+> En sannolikhetsmodell kan hjälpa oss att resonera om observationer, men vi måste ta hänsyn till hur data samlades in. Observationerna kan vara beroende av varandra eller inte vara representativa. Att tillämpa en statistisk metod gör inte i sig en förutsägelse tillförlitlig.
 
-För att se hur fördelningen av våra data ser ut kan vi rita ett diagram som kallas **histogram**. X-axeln innehåller ett antal olika viktintervall (så kallade **bins**), och Y-axeln visar antalet gånger vårt stickprov av slumpmässiga variabler hamnade inom ett givet intervall.
+För att se hur våra data är fördelade kan vi rita ett diagram som kallas **histogram**. På x-axeln visas olika viktintervall (så kallade **intervallklasser**), och den vertikala axeln visar hur många gånger stickprovsvariabeln hamnade inom ett visst intervall. 
 
-![Histogram av verkliga data](../../../../translated_images/sv/weight-histogram.bfd00caf7fc30b14.webp)
+![Histogram över verkliga data](../../../../translated_images/sv/weight-histogram.bfd00caf7fc30b14.webp)
 
-Från detta histogram kan du se att alla värden är centrerade runt ett visst medelvärde, och ju längre vi går från det medelvärdet - desto färre vikter av det värdet förekommer. Det vill säga, det är mycket osannolikt att vikten på en basebollspelare skulle skilja sig mycket från medelvikten. Variansen i vikterna visar i vilken utsträckning vikterna sannolikt skiljer sig från medelvärdet.
+Av histogrammet ser du att alla värden är centrerade kring en viss medelvikt, och ju längre bort från den vikten vi kommer, desto färre vikter av det värdet förekommer. Det vill säga, det är mycket osannolikt att en baseballspelares vikt skiljer sig mycket från medelvikten. Viktvariansen visar i vilken utsträckning vikterna sannolikt avviker från medelvärdet.
 
-> Om vi tar vikter från andra människor, inte från basebolligan, är det troligt att fördelningen är annorlunda. Formen på fördelningen kommer dock att vara densamma, men medelvärdet och variansen skulle förändras. Så, om vi tränar vår modell på basebollspelare, är det troligt att den ger felaktiga resultat när den tillämpas på universitetsstudenter, eftersom den underliggande fördelningen är annorlunda.
-
+> En annan population, till exempel universitetsstudenter, kan ha ett annat medelvärde, en annan varians **och en annan form**. En modell som tränats på baseballspelare passar inte automatiskt för den populationen. Det är en av anledningarna till att undersöka vilka som finns representerade i en datamängd.
+>
 ## Normalfördelning
 
-Fördelningen av vikter som vi har sett ovan är mycket typisk, och många mätningar från verkligheten följer samma typ av fördelning, men med olika medelvärden och varians. Denna fördelning kallas **normalfördelning**, och den spelar en mycket viktig roll inom statistiken.
+Viktfördelningen vi såg ovan är mycket typisk, och många mätvärden från verkligheten följer samma typ av fördelning, men med olika medelvärden och varianser. Den här fördelningen kallas **normalfördelning**, och spelar en mycket viktig roll inom statistik.
 
-Att använda normalfördelning är ett korrekt sätt att generera slumpmässiga vikter för potentiella basebollspelare. När vi väl känner till medelvikten `mean` och standardavvikelsen `std`, kan vi generera 1000 viktstickprov på följande sätt:
+Normalfördelningen är en användbar approximation för vissa mätvärden, inte en regel som alla mätvärden följer. När vi har kontrollerat att approximationen är rimlig kan vi simulera vikter med hjälp av det observerade medelvärdet och standardavvikelsen:
+
 ```python
 samples = np.random.normal(mean,std,1000)
 ``` 
 
-Om vi ritar histogrammet för de genererade stickproven kommer vi att se en bild mycket lik den som visas ovan. Och om vi ökar antalet stickprov och antalet bins, kan vi generera en bild av en normalfördelning som är närmare idealet:
+Om vi ritar ett histogram över de genererade stickproven får vi en bild som liknar den ovan. Om vi ökar antalet stickprov och antalet intervallklasser kan vi skapa en bild av en normalfördelning som ligger närmare den ideala:
 
-![Normalfördelning med medelvärde=0 och std.avvikelse=1](../../../../translated_images/sv/normal-histogram.dfae0d67c202137d.webp)
+![Normalfördelning med medelvärde=0 och standardavvikelse=1](../../../../translated_images/sv/normal-histogram.dfae0d67c202137d.webp)
 
-*Normalfördelning med medelvärde=0 och std.avvikelse=1*
+*Normalfördelning med medelvärde=0 och standardavvikelse=1*
 
 ## Konfidensintervall
 
-När vi pratar om vikter på basebollspelare antar vi att det finns en viss **slumpmässig variabel W** som motsvarar den ideala sannolikhetsfördelningen av vikter för alla basebollspelare (den så kallade **populationen**). Vår sekvens av vikter motsvarar ett delmängd av alla basebollspelare som vi kallar **stickprov**. En intressant fråga är, kan vi känna till parametrarna för fördelningen av W, det vill säga medelvärdet och variansen för populationen?
+När vi talar om baseballspelares vikter antar vi att det finns en viss **stokastisk variabel W** som motsvarar den ideala sannolikhetsfördelningen för alla baseballspelares vikter (så kallade **population**). Vår viktsekvens motsvarar en delmängd av alla baseballspelare som vi kallar **stickprov**. En intressant fråga är om vi kan känna till parametrarna för W:s fördelning, det vill säga populationens medelvärde och varians.
 
-Det enklaste svaret skulle vara att beräkna medelvärdet och variansen för vårt stickprov. Det kan dock hända att vårt slumpmässiga stickprov inte exakt representerar hela populationen. Därför är det meningsfullt att prata om **konfidensintervall**.
+Det enklaste svaret är att beräkna medelvärdet och variansen för vårt stickprov. Men det kan hända att vårt slumpmässiga stickprov inte återger hela populationen på ett korrekt sätt. Därför är det rimligt att tala om **konfidensintervall**.
 
-> **Konfidensintervall** är uppskattningen av det sanna medelvärdet för populationen givet vårt stickprov, vilket är korrekt med en viss sannolikhet (eller **konfidensnivå**).
+> Ett **95-procentigt konfidensintervall** skapas med en metod som, under metodens antaganden, omfattar det fasta populationsmedelvärdet i ungefär 95 % av upprepade oberoende stickprov. Det betyder inte att 95 % av spelarna ligger inom intervallet eller att ett redan beräknat intervall har 95 % sannolikhet att innehålla medelvärdet.
 
-Anta att vi har ett stickprov X...
+Mellan upprepade stickprov varierar stickprovsmedelvärdet och intervallgränserna; populationsmedelvärdet &mu; gör det inte. Vi behöver en representativ urvalsprocess och lämpliga antaganden om oberoende. Ett smalt intervall kan inte kompensera för ett snedvridet urval.
 
-1</sub>, ..., X<sub>n</sub> från vår fördelning. Varje gång vi drar ett stickprov från vår fördelning får vi ett annat medelvärde μ. Därför kan μ betraktas som en slumpvariabel. Ett **konfidensintervall** med konfidens p är ett par värden (L<sub>p</sub>,R<sub>p</sub>), sådana att **P**(L<sub>p</sub>≤μ≤R<sub>p</sub>) = p, det vill säga sannolikheten att det uppmätta medelvärdet ligger inom intervallet är lika med p.
+Notebook-filen använder ett **t-intervall enligt Student**. För oberoende normalfördelade observationer följer det standardiserade stickprovsmedelvärdet, beräknat med den skattade standardavvikelsen, Students t-fördelning. För andra populationer kan detta vara en approximation; undersök stickprovsstorlek, snedhet och beroenden.
 
-Det går utöver vår korta introduktion att i detalj diskutera hur dessa konfidensintervall beräknas. Mer information finns [på Wikipedia](https://en.wikipedia.org/wiki/Confidence_interval). Kort sagt definierar vi fördelningen av det beräknade stickprovsmedelvärdet i förhållande till populationens sanna medelvärde, vilket kallas **studentfördelning**.
+> **Intressant fakta**: Studentfördelningen är uppkallad efter matematikern William Sealy Gosset, som publicerade sin artikel under pseudonymen ”Student”. Han arbetade på Guinness-bryggeriet och enligt en version ville hans arbetsgivare inte att allmänheten skulle veta att de använde statistiska test för att kontrollera råvarornas kvalitet.
 
-> **Intressant fakta**: Studentfördelningen är uppkallad efter matematikern William Sealy Gosset, som publicerade sin artikel under pseudonymen "Student". Han arbetade på Guinness bryggeri, och enligt en version ville hans arbetsgivare inte att allmänheten skulle veta att de använde statistiska tester för att bestämma kvaliteten på råvarorna.
+För konfidensgraden p tar man den positiva `(1+p)/2` kvantilen A i Students t-fördelning med `n-1` frihetsgrader. Intervallet är X&pm;A*D/&radic;n, där X är stickprovsmedelvärdet och D är stickprovsstandardavvikelsen.
 
-Om vi vill uppskatta populationens medelvärde μ med konfidens p, behöver vi ta *(1-p)/2:e percentilen* av en studentfördelning A, som antingen kan hämtas från tabeller eller beräknas med inbyggda funktioner i statistisk programvara (t.ex. Python, R, etc.). Då ges intervallet för μ av X±A*D/√n, där X är det erhållna medelvärdet av stickprovet och D är standardavvikelsen.
+> **Obs**: Vi utelämnar också diskussionen om det viktiga begreppet [frihetsgrader](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), som är viktigt i samband med Students t-fördelning. Läs gärna mer utförliga statistikböcker för att få en djupare förståelse av begreppet.
 
-> **Notera**: Vi utelämnar också diskussionen om ett viktigt begrepp, [frihetsgrader](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), som är relevant för studentfördelningen. Du kan hänvisa till mer kompletta böcker om statistik för att förstå detta begrepp djupare.
+Ett exempel på hur man beräknar konfidensintervall för vikter och längder finns i de [tillhörande anteckningsböckerna](notebook.ipynb).
 
-Ett exempel på beräkning av konfidensintervall för vikter och längder ges i [medföljande anteckningsbok](notebook.ipynb).
-
-| p | Viktmedelvärde |
+| p | Medelvikt |
 |-----|-----------|
-| 0.85 | 201.73±0.94 |
-| 0.90 | 201.73±1.08 |
-| 0.95 | 201.73±1.28 |
+| 0.85 | 201.69±0.94 |
+| 0.90 | 201.69±1.08 |
+| 0.95 | 201.69±1.28 |
 
-Observera att ju högre konfidenssannolikheten är, desto bredare är konfidensintervallet.
+Vikter anges i pund och längder i tum. Den medföljande TSV-filen lagrar **längd före vikt**. Vi utelämnar den enda saknade vikten i stället för att hitta på ett värde utifrån den föregående spelaren; 1 033 observerade vikter bidrar till dessa intervall.
 
-## Hypotesprövning
+Observera att ju högre konfidensgrad, desto bredare blir konfidensintervallet. 
 
-I vår dataset med basebollspelare finns olika spelarroller, som kan sammanfattas nedan (se [medföljande anteckningsbok](notebook.ipynb) för att se hur denna tabell kan beräknas):
+## Hypotesprövning 
+
+I vårt dataset med basebollspelare finns det olika spelarroller, som sammanfattas nedan (titta i den [tillhörande anteckningsboken](notebook.ipynb) för att se hur den här tabellen kan beräknas):
 
 | Roll | Längd | Vikt | Antal |
 |------|--------|--------|-------|
@@ -152,120 +160,131 @@ I vår dataset med basebollspelare finns olika spelarroller, som kan sammanfatta
 | Starting_Pitcher | 74.719457 | 205.163636 | 221 |
 | Third_Baseman | 73.044444 | 200.955556 | 45 |
 
-Vi kan notera att medellängden för första basmän är högre än för andra basmän. Därför kan vi frestas att dra slutsatsen att **första basmän är längre än andra basmän**.
+Vi kan se att medellängden hos förstabasemen är högre än hos andrabasemen. Därför kan vi frestas att dra slutsatsen att **förstabasemen är längre än andrabasemen**.
 
-> Detta påstående kallas **en hypotes**, eftersom vi inte vet om det faktiskt är sant eller inte.
+> Detta påstående kallas **en hypotes**, eftersom vi inte vet om det faktiskt stämmer eller inte.
 
-Det är dock inte alltid uppenbart om vi kan dra denna slutsats. Från diskussionen ovan vet vi att varje medelvärde har ett tillhörande konfidensintervall, och därför kan denna skillnad bara vara ett statistiskt fel. Vi behöver ett mer formellt sätt att testa vår hypotes.
+Det är dock inte alltid uppenbart om vi kan dra den här slutsatsen. Av diskussionen ovan vet vi att varje medelvärde har ett tillhörande konfidensintervall, så skillnaden kan bero på ett statistiskt fel. Vi behöver ett mer formellt sätt att pröva hypotesen.
 
-Låt oss beräkna konfidensintervall separat för längderna hos första och andra basmän:
+Låt oss beräkna separata konfidensintervall för längderna hos första- och andrabasemen:
 
-| Konfidens | Första basmän | Andra basmän |
+| Konfidensgrad | Förstabasemen | Andrabasemen |
 |------------|---------------|----------------|
 | 0.85 | 73.62..74.38 | 71.04..71.69 |
 | 0.90 | 73.56..74.44 | 70.99..71.73 |
 | 0.95 | 73.47..74.53 | 70.92..71.81 |
 
-Vi kan se att under ingen konfidensnivå överlappar intervallen. Det bevisar vår hypotes att första basmän är längre än andra basmän.
+De visade intervallen överlappar inte, vilket tyder på en skillnad. Att jämföra separata intervall är inte detsamma som att pröva en skillnad, och inget av tillvägagångssätten bevisar ett påstående om varje spelare eller population.
 
-Mer formellt är problemet vi löser att se om **två sannolikhetsfördelningar är desamma**, eller åtminstone har samma parametrar. Beroende på fördelningen behöver vi använda olika tester för detta. Om vi vet att våra fördelningar är normala kan vi tillämpa **[Student t-test](https://en.wikipedia.org/wiki/Student%27s_t-test)**.
+Mer formellt är problemet vi försöker lösa att undersöka om **två sannolikhetsfördelningar är identiska**, eller åtminstone har samma parametrar. Beroende på fördelningen behöver vi använda olika test. Om vi vet att våra fördelningar är normalfördelade kan vi använda ett **[Students t-test](https://en.wikipedia.org/wiki/Student%27s_t-test)**. 
 
-I Student t-test beräknar vi den så kallade **t-värdet**, som indikerar skillnaden mellan medelvärdena med hänsyn till variansen. Det har visats att t-värdet följer **studentfördelningen**, vilket gör att vi kan få tröskelvärdet för en given konfidensnivå **p** (detta kan beräknas eller hittas i numeriska tabeller). Vi jämför sedan t-värdet med detta tröskelvärde för att godkänna eller förkasta hypotesen.
+Här använder vi **Welchs t-test för två stickprov**, som inte förutsätter lika populationsvarianser. Nollhypotesen är att de två populationernas medellängder är lika. t-statistikan uttrycker den observerade skillnaden mellan medelvärdena i förhållande till dess skattade standardfel.
 
-I Python kan vi använda **SciPy**-paketet, som inkluderar funktionen `ttest_ind` (förutom många andra användbara statistiska funktioner!). Den beräknar t-värdet åt oss och gör också den omvända uppslagningen av konfidens p-värde, så att vi bara kan titta på konfidensen för att dra slutsatsen.
+SciPy `ttest_ind(..., equal_var=False)` returnerar en t-statistika och ett tvåsidigt p-värde. p-värdet är sannolikheten, **givet nollhypotesen och testets antaganden,**, för ett resultat som är minst lika extremt som det observerade. Det är inte sannolikheten att nollhypotesen är sann. Välj en signifikansnivå före testet och redovisa skillnaden i tum tillsammans med p-värdet.
 
-Till exempel ger vår jämförelse mellan längderna hos första och andra basmän följande resultat: 
+Vår jämförelse av längderna hos första- och andrabasemen ger till exempel följande resultat: 
+
 ```python
 from scipy.stats import ttest_ind
 
-tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Designated_Hitter',['Height']],equal_var=False)
+tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Second_Baseman',['Height']],equal_var=False)
 print(f"T-value = {tval[0]:.2f}\nP-value: {pval[0]}")
 ```
-```
+
+```text
 T-value = 7.65
 P-value: 9.137321189738925e-12
 ```
-I vårt fall är p-värdet mycket lågt, vilket innebär att det finns starka bevis som stöder att första basmän är längre.
 
-Det finns också olika andra typer av hypoteser som vi kanske vill testa, till exempel:
-* Att bevisa att ett givet stickprov följer en viss fördelning. I vårt fall har vi antagit att längder är normalfördelade, men det behöver formell statistisk verifiering.
-* Att bevisa att medelvärdet av ett stickprov motsvarar ett fördefinierat värde.
-* Att jämföra medelvärdena för flera stickprov (t.ex. vad är skillnaden i lyckonivåer mellan olika åldersgrupper).
+Det låga p-värdet är ett tecken på att medellängderna inte är lika, givet testets antaganden. Förstabasemen i det här stickprovet är i genomsnitt ungefär 2,64 tum längre. Denna observationsbaserade jämförelse visar inte att spelpositionen orsakar en längdskillnad.
+
+Det finns också flera andra typer av hypoteser som vi kan vilja pröva, till exempel:
+
+* Att bedöma om observerade data är förenliga med en specificerad fördelning; att inte förkasta hypotesen bevisar inte att fördelningen gäller.
+* Att pröva ett populationsmedelvärde mot ett angivet värde
+* Att jämföra medelvärden för flera stickprov (t.ex. hur skiljer sig lyckonivåerna mellan olika åldersgrupper)
 
 ## Lagen om stora tal och centrala gränsvärdessatsen
 
-En av anledningarna till att normalfördelningen är så viktig är den så kallade **centrala gränsvärdessatsen**. Anta att vi har ett stort stickprov av oberoende N värden X<sub>1</sub>, ..., X<sub>N</sub>, tagna från en godtycklig fördelning med medelvärde μ och varians σ<sup>2</sup>. Då, för tillräckligt stort N (med andra ord, när N→∞), kommer medelvärdet Σ<sub>i</sub>X<sub>i</sub> att vara normalfördelat, med medelvärde μ och varians σ<sup>2</sup>/N.
+Den **centrala gränsvärdessatsen** förklarar varför normalapproximationer uppstår för medelvärden. För oberoende, likafördelade observationer med ändligt väntevärde &mu; och ändlig positiv varians &sigma;<sup>2</sup>, närmar sig det standardiserade stickprovsmedelvärdet en normalfördelning när N växer. För tillräckligt stort N är stickprovsmedelvärdet `(X₁ + ... + Xₙ)/N` ungefär normalfördelat med medelvärdet &mu; och variansen &sigma;<sup>2</sup>/N.
 
-> Ett annat sätt att tolka den centrala gränsvärdessatsen är att säga att oavsett fördelning, när du beräknar medelvärdet av summan av slumpvariabelvärden, slutar du med en normalfördelning.
+> Detta gäller fördelningen hos upprepade stickprovsmedelvärden, inte fördelningen hos de ursprungliga observationerna. Det gäller inte godtyckligt beroende observationer eller fördelningar med oändlig varians utan ytterligare villkor.
 
-Från den centrala gränsvärdessatsen följer också att, när N→∞, blir sannolikheten att stickprovsmedelvärdet är lika med μ lika med 1. Detta är känt som **lagen om stora tal**.
+Lagen om **stora tal** är ett separat resultat: under lämpliga antaganden kommer stickprovsmedelvärdet godtyckligt nära &mu; när stickprovsstorleken ökar. Den lovar inte exakt likhet för ett ändligt stickprov.
 
 ## Kovarians och korrelation
 
-En av de saker som Data Science gör är att hitta relationer mellan data. Vi säger att två sekvenser **korrelerar** när de uppvisar liknande beteende samtidigt, det vill säga de antingen stiger/faller samtidigt, eller att en sekvens stiger när en annan faller och vice versa. Med andra ord verkar det finnas någon relation mellan två sekvenser.
+En av sakerna datavetenskap gör är att hitta samband mellan data. Vi säger att två sekvenser **korrelerar** när de uppvisar liknande beteende samtidigt, det vill säga att de antingen ökar/eller minskar samtidigt, eller att den ena sekvensen ökar när den andra minskar och vice versa. Med andra ord verkar det finnas ett samband mellan sekvenserna.
 
-> Korrelation indikerar inte nödvändigtvis ett orsakssamband mellan två sekvenser; ibland kan båda variablerna bero på någon extern orsak, eller så kan det vara ren slump att de två sekvenserna korrelerar. Dock är stark matematisk korrelation en bra indikation på att två variabler på något sätt är kopplade.
+> Korrelation i sig visar inte att det finns ett orsakssamband. Störfaktorer, urvalseffekter och slumpen kan ge upphov till ett samband. Rita ett diagram över data och undersök hur de samlades in innan du tolkar en korrelation.
 
-Matematiskt är det huvudsakliga begreppet som visar relationen mellan två slumpvariabler **kovarians**, som beräknas så här: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Vi beräknar avvikelsen för båda variablerna från deras medelvärden och sedan produkten av dessa avvikelser. Om båda variablerna avviker tillsammans kommer produkten alltid att vara ett positivt värde, vilket ger en positiv kovarians. Om båda variablerna avviker osynkroniserat (dvs. en faller under medelvärdet när en annan stiger över medelvärdet) får vi alltid negativa tal, vilket ger en negativ kovarians. Om avvikelserna är oberoende kommer de att summera till ungefär noll.
+ Matematiskt är det centrala begreppet som visar sambandet mellan två stokastiska variabler **kovarians**, som beräknas så här: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Vi beräknar avvikelsen för båda variablerna från deras medelvärden och multiplicerar sedan avvikelserna. Om båda variablerna avviker åt samma håll blir produkten alltid positiv, vilket ger en positiv kovarians. Om variablerna avviker i otakt (det vill säga att den ena ligger under genomsnittet medan den andra ligger över genomsnittet), får vi alltid negativa tal, vilket ger en negativ kovarians. Om avvikelserna är oberoende av varandra summerar de till ungefär noll.
 
-Kovariansens absoluta värde säger inte mycket om hur stor korrelationen är, eftersom det beror på storleken av de faktiska värdena. För att normalisera det kan vi dela kovariansen med standardavvikelsen för båda variablerna för att få **korrelation**. Det bra är att korrelation alltid ligger i intervallet [-1,1], där 1 indikerar stark positiv korrelation mellan värden, -1 - stark negativ korrelation, och 0 - ingen korrelation alls (variablerna är oberoende).
+Kovariansen beror på måttenheterna. Om man dividerar med båda standardavvikelserna får man **Pearsons korrelation**, mellan -1 och 1 när båda variablerna har varians skild från noll. Värdena 1 och -1 anger perfekta positiva respektive negativa linjära samband; 0 betyder inget linjärt samband, **inte oberoende**. Till exempel kan X och X² ha nollkorrelation för en symmetrisk fördelning av X, trots att de är beroende.
 
-**Exempel**: Vi kan beräkna korrelationen mellan vikter och längder hos basebollspelare från datasetet som nämns ovan:
+**Exempel**: Vi kan beräkna korrelationen mellan vikter och längder hos basebollspelarna i datasetet som nämndes ovan:
+
 ```python
-print(np.corrcoef(weights,heights))
-```
-Som resultat får vi **korrelationsmatris** som denna:
-```
-array([[1.        , 0.52959196],
-       [0.52959196, 1.        ]])
+complete = df[['Weight', 'Height']].dropna()
+print(complete.corr().to_numpy())
 ```
 
-> Korrelationsmatrisen C kan beräknas för valfritt antal inmatningssekvenser S<sub>1</sub>, ..., S<sub>n</sub>. Värdet av C<sub>ij</sub> är korrelationen mellan S<sub>i</sub> och S<sub>j</sub>, och diagonalelementen är alltid 1 (vilket också är självkorrelationen för S<sub>i</sub>).
+Resultatet blir **en korrelationsmatris** som den här:
 
-I vårt fall indikerar värdet 0.53 att det finns viss korrelation mellan en persons vikt och längd. Vi kan också göra ett spridningsdiagram av ett värde mot det andra för att se relationen visuellt:
+```text
+[[1.         0.53188586]
+ [0.53188586 1.        ]]
+```
 
-![Relation mellan vikt och längd](../../../../translated_images/sv/weight-height-relationship.3f06bde4ca2aba99.webp)
+> I en korrelationsmatris C är C<sub>ij</sub> korrelationen mellan variablerna S<sub>i</sub> och S<sub>j</sub>. Diagonalelementen är 1 när variabeln har varians skild från noll och det finns tillräckligt många giltiga observationer. Kolumner som är konstanta eller har för få observationer kan i stället ge odefinierade (`NaN`) värden.
 
-> Fler exempel på korrelation och kovarians finns i [medföljande anteckningsbok](notebook.ipynb).
+I vårt fall visar värdet 0,53 att det finns en viss korrelation mellan en persons vikt och längd. Vi kan också göra ett spridningsdiagram med det ena värdet mot det andra för att se sambandet visuellt:
 
-## Slutsats
+![Samband mellan vikt och längd](../../../../translated_images/sv/weight-height-relationship.3f06bde4ca2aba99.webp)
 
-I denna sektion har vi lärt oss:
+> Fler exempel på korrelation och kovarians finns i den [tillhörande anteckningsboken](notebook.ipynb).
+
+## Sammanfattning
+
+I det här avsnittet har vi lärt oss:
 
 * grundläggande statistiska egenskaper hos data, såsom medelvärde, varians, typvärde och kvartiler
-* olika fördelningar av slumpvariabler, inklusive normalfördelning
+* olika fördelningar för stokastiska variabler, däribland normalfördelningen
 * hur man hittar korrelation mellan olika egenskaper
-* hur man använder matematiska och statistiska metoder för att bevisa vissa hypoteser
-* hur man beräknar konfidensintervall för en slumpvariabel givet ett stickprov
+* hur man använder statistiska test för att bedöma stöd för hypoteser utan att hävda att de är bevisade,
+* hur man beräknar konfidensintervall för en stokastisk variabel utifrån ett stickprov
 
-Även om detta definitivt inte är en uttömmande lista över ämnen inom sannolikhet och statistik, bör det vara tillräckligt för att ge dig en bra start i denna kurs.
+Det här är definitivt inte en fullständig lista över ämnen inom sannolikhetslära och statistik, men den bör räcka för att ge dig en bra start på kursen.
 
 ## 🚀 Utmaning
 
-Använd exempelkoden i anteckningsboken för att testa andra hypoteser:
-1. Första basmän är äldre än andra basmän
-2. Första basmän är längre än tredje basmän
-3. Shortstops är längre än andra basmän
+Använd exempelkoden i anteckningsboken för att pröva andra hypoteser: 
 
-## [Efterföreläsningsquiz](https://ff-quizzes.netlify.app/en/ds/quiz/7)
+1. Förstabasemen är äldre än andrabasemen
+2. Förstabasemen är längre än tredjebasemen
+3. Shortstopspelare är längre än andrabasemen
 
-## Granskning & Självstudier
+## [Kunskapskontroll efter föreläsningen](https://ff-quizzes.netlify.app/en/ds/quiz/7)
 
-Sannolikhet och statistik är ett så brett ämne att det förtjänar en egen kurs. Om du är intresserad av att fördjupa dig i teorin kan du fortsätta läsa några av följande böcker:
+## Repetition och självstudier
 
-1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) från New York University har utmärkta föreläsningsanteckningar [Probability and Statistics for Data Science](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (tillgängliga online)
-1. [Peter och Andrew Bruce. Practical Statistics for Data Scientists.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[exempelkod i R](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
-1. [James D. Miller. Statistics for Data Science](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[exempelkod i R](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
+Sannolikhetslära och statistik är ett så brett ämne att det förtjänar en egen kurs. Om du vill fördjupa dig i teorin kan du läsa några av följande böcker:
+
+1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) vid New York University har utmärkta föreläsningsanteckningar [Sannolikhet och statistik för datavetenskap](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (tillgänglig online)
+1. [Peter och Andrew Bruce. Praktisk statistik för dataforskare.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[exempelkod i R](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
+1. [James D. Miller. Statistik för datavetenskap](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[exempelkod i R](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
 
 ## Uppgift
 
 [Liten diabetesstudie](assignment.md)
 
-## Krediter
+## Tack
 
-Denna lektion har skapats med ♥️ av [Dmitry Soshnikov](http://soshnikov.com)
+Den här lektionen har skapats med ♥️ av [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiska översättningar kan innehålla fel eller inexaktheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

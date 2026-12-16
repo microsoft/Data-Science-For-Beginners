@@ -11,6 +11,7 @@
 ## [Quiz inför lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Vad är data?
+
 I vardagen omges vi ständigt av data. Texten du läser just nu är data. Listan med dina vänners telefonnummer i din smartphone är data, liksom den aktuella tiden som visas på din klocka. Som människor hanterar vi naturligt data genom att räkna pengarna vi har eller skriva brev till våra vänner.
 
 Data blev dock mycket viktigare när datorerna skapades. Datorernas främsta uppgift är att utföra beräkningar, men de behöver data att arbeta med. Därför behöver vi förstå hur datorer lagrar och bearbetar data.
@@ -33,6 +34,7 @@ Den här definitionen lyfter fram följande viktiga aspekter av datavetenskap:
 > En annan viktig aspekt av datavetenskap är att området undersöker hur data kan samlas in, lagras och bearbetas med hjälp av datorer. Statistik ger oss matematiska grunder, medan datavetenskap tillämpar matematiska begrepp för att faktiskt dra insikter ur data.
 
 Ett av sätten (som tillskrivs [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) att betrakta datavetenskapen är att se den som ett separat vetenskapligt paradigm:
+
 * **Empirisk**, där vi främst förlitar oss på observationer och experimentresultat
 * **Teoretisk**, där nya begrepp växer fram ur befintlig vetenskaplig kunskap
 * **Beräkningsbaserad**, där vi upptäcker nya principer genom beräkningsexperiment
@@ -45,51 +47,50 @@ Eftersom data finns överallt är datavetenskapen i sig också ett brett område
 <dl>
 <dt>Databaser</dt>
 <dd>
-En viktig fråga är <b>hur data ska lagras</b> det vill säga hur den ska struktureras så att den kan bearbetas snabbare. Det finns olika typer av databaser för lagring av strukturerade och ostrukturerade data, vilket <a href="../../2-Working-With-Data/README.md">vi går igenom i kursen</a>.
+En viktig faktor är <b>hur man lagrar</b> uppgifterna, det vill säga hur man strukturerar dem så att de kan bearbetas snabbare. Det finns olika typer av databaser som lagrar strukturerade och ostrukturerade data, som <a href="../../2-Working-With-Data/README.md">vi kommer att ta upp i vår kurs</a>.
 </dd>
 <dt>Big data</dt>
 <dd>
-Ofta behöver vi lagra och bearbeta mycket stora datamängder med en relativt enkel struktur. Det finns särskilda metoder och verktyg för att lagra sådana data distribuerat i ett datorkluster och bearbeta dem effektivt.
+Ofta behöver vi lagra och bearbeta mycket stora mängder data med en relativt enkel struktur. Det finns särskilda metoder och verktyg för att lagra dessa data distribuerat i ett datorkluster och bearbeta dem effektivt.
 </dd>
 <dt>Maskininlärning</dt>
 <dd>
-Ett sätt att förstå data är att <b>bygga en modell</b> som kan förutsäga ett önskat utfall. Att utveckla modeller utifrån data kallas <b>maskininlärning</b>. Du kan läsa mer i vår kursplan <a href="https://aka.ms/ml-beginners">Maskininlärning för nybörjare</a> .
+Ett sätt att förstå data är att <b>bygga en modell</b> som kan förutsäga ett önskat resultat. Att utveckla modeller utifrån data kallas <b>maskininlärning</b>. Du kanske vill ta en titt på vår <a href="https://aka.ms/ml-beginners">Kursplan i maskininlärning för nybörjare</a> för att lära dig mer om det.
 </dd>
 <dt>Artificiell intelligens</dt>
 <dd>
-Artificiell intelligens (AI) bygger också på data och omfattar konstruktion av mycket komplexa modeller som efterliknar mänskliga tankeprocesser. Maskininlärning är ett område inom AI. AI-metoder gör det ofta möjligt att omvandla ostrukturerade data (till exempel naturligt språk) till strukturerade insikter.
+Artificiell intelligens (AI) utvecklar system som utför uppgifter som resonemang, perception och språkbehandling. Vissa metoder använder inlärda modeller, andra använder explicita regler. Maskininlärning är ett område inom AI. Dessa system kan hjälpa till att extrahera strukturerad information från text eller bilder, men deras förutsägelser visar inte på mänsklig förståelse.
 </dd>
 <dt>Visualisering</dt>
 <dd>
-Stora datamängder är svåra för en människa att överblicka, men när vi skapar användbara visualiseringar av data blir det lättare att förstå den och dra slutsatser. Därför är det viktigt att känna till många sätt att visualisera information – något vi går igenom i <a href="../../3-Data-Visualization/README.md">avsnitt 3</a> av kursen. Närliggande områden omfattar också <b>infografik</b>, och <b>människa–datorinteraktion</b> i allmänhet. 
+Enorma mängder data är obegripliga för en människa, men när vi skapar användbara visualiseringar med hjälp av dessa data kan vi lättare förstå dem och dra slutsatser. Därför är det viktigt att känna till många sätt att visualisera information – något som vi går igenom i <a href="../../3-Data-Visualization/README.md">avsnitt 3</a> av vår kurs. Närliggande områden omfattar även <b>infografik</b>, och <b>människa–datorinteraktion</b> i allmänhet. 
 </dd>
 </dl>
 
 ## Datatyper
 
-Som vi redan har nämnt finns data överallt. Det gäller bara att samla in den på rätt sätt!  Det är användbart att skilja mellan **strukturerade** och **ostrukturerade** data. De förstnämnda representeras vanligtvis i en välstrukturerad form, ofta som en eller flera tabeller, medan de sistnämnda bara är en samling filer. Ibland talar vi också om **semistrukturerade** data, som har någon form av struktur, men den kan variera kraftigt.
+Som vi redan har nämnt finns data överallt. Det är användbart att skilja mellan **strukturerade** och **ostrukturerade** representationer. Strukturerade data följer ett definierat schema, ofta i form av en tabell eller en samling tabeller. Ostrukturerat innehåll, såsom löptext eller en bild, följer inte direkt ett tabellschema. **Semistrukturerade** data använder funktioner som namngivna fält eller taggar utan att nödvändigtvis följa en enda fast tabellayout. En fil kan innehålla vilken som helst av dessa representationer.
 
-| Strukturerade                                                                   | Semistrukturerade                                                                                | Ostrukturerade                            |
+| Strukturerad                                                                   | Semistrukturerad                                                                                | Ostrukturerad                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Lista över personer med deras telefonnummer                                      | Wikipedia-sidor med länkar                                                                     | Text från Encyclopædia Britannica        |
-| Temperaturen i byggnadens alla rum varje minut under de senaste 20 åren | Samling vetenskapliga artiklar i JSON-format med författare, publiceringsdatum och sammanfattning | Filkatalog med företagsdokument     |
-| Ålders- och könsuppgifter om alla personer som går in i byggnaden                  | Webbsidor                                                                                 | Oredigerad videoström från övervakningskamera |
+| Lista över personer med deras telefonnummer                                      | Wikipedia-sidor med länkar                                                                     | Text från Encyclopaedia Britannica        |
+| Temperatur i alla rum i en byggnad varje minut under de senaste 20 åren | Samling vetenskapliga artiklar i JSON-format med författare, publiceringsdatum och sammanfattning | Fildelning med företagsdokument     |
+| Antal besökare som går in i en byggnad per timme                              | Internetsidor                                                                                 | Bilder som används med tillstånd             |
 
 ## Var man hittar data
 
 Det finns många möjliga datakällor, och det går inte att räkna upp dem alla! Men låt oss nämna några vanliga ställen där du kan hitta data:
 
 * **Strukturerade**
-  - **Sakernas internet** (IoT), inklusive data från olika sensorer, till exempel temperatur- eller trycksensorer, ger mängder av användbar data. Om en kontorsbyggnad till exempel är utrustad med IoT-sensorer kan vi automatiskt styra uppvärmning och belysning för att minimera kostnaderna. 
-  - **Enkäter** som vi ber användare att fylla i efter ett köp eller efter ett besök på en webbplats.
-  - **Beteendeanalys** kan till exempel hjälpa oss att förstå hur långt en användare tar sig på en webbplats och varför användare vanligtvis lämnar den.
+  - **Sakernas internet** (IoT), inklusive data från olika sensorer, till exempel temperatur- eller trycksensorer, ger en mängd användbara data. Till exempel kan vi automatiskt styra uppvärmning och belysning för att minimera kostnaderna om en kontorsbyggnad är utrustad med IoT-sensorer. 
+  - **Enkäter** som vi ber användare att fylla i efter ett köp eller efter att ha besökt en webbplats.
+  - **Beteendeanalys** kan till exempel hjälpa oss att förstå hur långt en användare tar sig på en webbplats och vad som är den vanligaste anledningen till att lämna webbplatsen.
 * **Ostrukturerade**
-  - **Texter** kan vara en rik källa till insikter, till exempel en övergripande **sentimentpoäng**, eller utvinning av nyckelord och semantisk innebörd.
-  - **Bilder** eller **video**. En video från en övervakningskamera kan användas för att uppskatta trafikflödet på vägen och informera människor om möjliga trafikstockningar.
-  - Webbserverns **loggar** kan användas för att ta reda på vilka sidor på vår webbplats som besöks oftast och hur länge.
-* Semistrukturerade
-  - **Sociala nätverks** grafer kan vara utmärkta datakällor om användarnas personligheter och hur effektiva de kan vara på att sprida information.
-  - När vi har en samling foton från en fest kan vi försöka ta fram data om **gruppdynamik** genom att skapa en graf över vilka personer som fotograferar varandra.
+  - **Texter** kan vara en rik källa till insikter, till exempel en övergripande **sentimentpoäng**, eller utvinning av nyckelord och semantisk betydelse.
+  - **Bilder** eller **video**. En video från en övervakningskamera kan användas för att uppskatta trafiken på vägen och informera människor om eventuella trafikstockningar.
+* **Semistrukturerade**
+  - Webbserver **loggar**, såsom JSON-poster, kan hjälpa till att räkna förfrågningar till olika sidor. Enbart tidsstämpeln för en förfrågan säger oss inte hur länge någon läste en sida.
+  - **Poster från sociala nätverk** kan beskriva kontakter och interaktioner. De fastställer inte någons personlighet eller avsikter. Samla in och analysera personuppgifter endast när det finns ett lämpligt syfte och tillstånd.
 
 När du känner till olika möjliga datakällor kan du fundera på olika situationer där datavetenskapliga metoder kan användas för att bättre förstå läget och förbättra affärsprocesser. 
 
@@ -100,28 +101,28 @@ Inom datavetenskap fokuserar vi på följande steg i dataresan:
 <dl>
 <dt>1) Datainsamling</dt>
 <dd>
-Det första steget är att samla in data. I många fall är det en enkel process, till exempel när data från en webbapplikation hamnar i en databas. Ibland behöver vi dock använda särskilda metoder. Data från IoT-sensorer kan till exempel vara överväldigande stora mängder, och det är god praxis att använda buffrande slutpunkter, såsom IoT Hub, för att samla in alla data innan de bearbetas vidare.
+Det första steget är att samla in data. I många fall kan det vara en enkel process, till exempel när data skickas från en webbapplikation till en databas, men ibland behöver vi använda särskilda tekniker. Data från IoT-sensorer kan till exempel vara överväldigande stora mängder, och det är god praxis att använda bufferttjänster som IoT Hub för att samla in all data innan den bearbetas vidare.
 </dd>
 <dt>2) Datalagring</dt>
 <dd>
-Det kan vara en utmaning att lagra data, särskilt när det handlar om big data. När du bestämmer hur data ska lagras är det klokt att tänka på hur du vill kunna söka i den i framtiden. Det finns flera sätt att lagra data:
+Det kan vara en utmaning att lagra data, särskilt när det handlar om stordata. När vi bestämmer hur data ska lagras är det klokt att tänka på hur vi vill kunna söka i data i framtiden. Det finns flera sätt att lagra data:
 <ul>
-<li>En relationsdatabas lagrar en samling tabeller och använder ett särskilt språk, SQL, för att söka i dem. Tabellerna organiseras vanligtvis i olika grupper som kallas scheman. I många fall behöver vi omvandla data från ursprungsformatet så att den passar schemat.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">En NoSQL</a> -databas, till exempel <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, ställer inga krav på datascheman och tillåter lagring av mer komplexa data, till exempel hierarkiska JSON-dokument eller grafer. NoSQL-databaser har dock inte SQL:s omfattande sökfunktioner och kan inte upprätthålla referensintegritet, det vill säga regler för hur data struktureras i tabeller och hur relationerna mellan tabellerna hanteras.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Datalagring i datasjöar</a> används för stora samlingar data i rå, ostrukturerad form. Datasjöar används ofta med big data, där alla data inte ryms på en enda dator utan måste lagras och bearbetas av ett serverkluster. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> är ett dataformat som ofta används tillsammans med big data.</li> 
+<li>En relationsdatabas lagrar en samling tabeller och använder ett särskilt språk som kallas SQL för att söka i dem. Tabeller organiseras vanligtvis i olika grupper som kallas scheman. I många fall behöver vi omvandla data från dess ursprungliga format så att den passar schemat.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> system kan lagra dokument, nyckel-värde-par, grafer eller andra modeller. Azure Cosmos DB for NoSQL lagrar till exempel JSON-dokument och stöder SQL-liknande frågor. Validering av schema, kopplingar och begränsningar för relationer varierar mellan produkter; ett flexibelt schema eliminerar inte behovet av att validera data.</li>
+<li>En <a href="https://en.wikipedia.org/wiki/Data_lake">datasjö</a> kan innehålla strukturerade, semistrukturerade och ostrukturerade data i ursprunglig eller bearbetad form. Stora datamängder kan kräva distribuerad bearbetning. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, till exempel, är ett kolumnorienterat format för strukturerade tabelldata som ofta lagras i en datasjö.</li>
 </ul>
 </dd>
 <dt>3) Databearbetning</dt>
 <dd>
-Det här är den mest spännande delen av dataresan och handlar om att omvandla data från dess ursprungliga form till en form som kan användas för visualisering/och modellträning. När vi hanterar ostrukturerade data, till exempel text eller bilder, kan vi behöva använda AI-metoder för att utvinna <b>egenskaper</b> ur data och därmed omvandla den till strukturerad form.
+Det här är den mest spännande delen av dataresan och innebär att data omvandlas från sitt ursprungliga format till ett format som kan användas för visualisering/modellträning. När vi arbetar med ostrukturerade data, till exempel text eller bilder, kan vi behöva använda AI-tekniker för att extrahera <b>egenskaper</b> från data och därmed omvandla dem till strukturerad form.
 </dd>
 <dt>4) Visualisering / Mänskliga insikter</dt>
 <dd>
-Ofta behöver vi visualisera data för att förstå den. Med många olika visualiseringsmetoder i vår verktygslåda kan vi hitta rätt vy för att få en insikt. En datavetare behöver ofta ”leka med data”, visualisera den många gånger och leta efter samband. Vi kan också använda statistiska metoder för att testa en hypotes eller påvisa en korrelation mellan olika datauppgifter.   
+Ofta behöver vi visualisera data för att förstå den. Olika visualiseringar kan avslöja mönster, luckor eller överraskande värden. Statistiska tekniker hjälper till att bedöma hypoteser och kvantifiera samband, men en observerad korrelation visar inte att det finns ett orsakssamband.
 </dd>
-<dt>5) Träning av en prediktiv modell</dt>
+<dt>5) Träna en prediktiv modell</dt>
 <dd>
-Eftersom datavetenskapens yttersta mål är att kunna fatta beslut baserade på data kan vi vilja använda metoder inom <a href="http://github.com/microsoft/ml-for-beginners">maskininlärning</a> för att skapa en prediktiv modell. Sedan kan vi använda den för att göra förutsägelser utifrån nya datamängder med liknande struktur.
+Eftersom det yttersta målet med datavetenskap är att kunna fatta beslut baserade på data, kan vi vilja använda tekniker inom <a href="http://github.com/microsoft/ml-for-beginners">maskininlärning</a> för att bygga en prediktiv modell. Vi kan sedan använda den för att göra förutsägelser med nya datamängder med liknande struktur.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Vi kan börja med att fråga: ”Vad kan digitaliseras?” Det enklaste vore att
 
 När vi börjar analysera resultaten från flervalsprov kan vi försöka ta reda på vilka begrepp eleverna har svårt att förstå och använda den informationen för att förbättra innehållet. För att göra det behöver vi utforma proven så att varje fråga kopplas till ett visst begrepp eller kunskapsområde.
 
-Om vi vill göra analysen ännu mer avancerad kan vi jämföra tiden det tar att genomföra varje modul med elevernas ålderskategori. Vi kanske upptäcker att det tar orimligt lång tid att genomföra modulen för vissa ålderskategorier, eller att eleverna avbryter innan de har slutfört den. Det kan hjälpa oss att ge åldersrekommendationer för modulen och minska människors missnöje till följd av felaktiga förväntningar.
+Vi skulle också kunna jämföra mönster för slutförande under olika lärandeförhållanden, till exempel enhetstyp eller tillgång till en lugn studieplats, när den informationen kan samlas in på ett lämpligt sätt. Enbart tiden det tar att slutföra kursen mäter inte förmåga: tidigare erfarenhet, tillgänglighet, avbrott och uppkoppling kan alla påverka den. Kombinera mätningarna med frivillig återkoppling från deltagarna innan kursen ändras, i stället för att utesluta deltagare på grund av ålder eller någon annan demografisk kategori.
+
+## Lärandemål och förkunskaper
+
+Du kommer att beskriva datavetenskapsprocessen, skilja en observation från en välgrundad slutsats och följa ett texteexempel från insamling till visualisering. Inga förkunskaper i statistik krävs; grundläggande Python är till hjälp för den valfria notebooken. Använd den huvudsakliga [installationsguiden](../../INSTALLATION.md).
+
+Innan du samlar in data bör du fastställa syftet, behörigheterna och lagringstiden. En användbar analys kan stanna vid en tydlig visualisering eller ett beslut; det är inte alltid nödvändigt att träna en prediktiv modell.
 
 ## 🚀 Utmaning
+
+### Konfiguration och förväntat resultat
+
+Följ rotens [installationsguide](../../INSTALLATION.md) och installera dess beroenden innan du väljer kärna för din notebook. Kör varje notebook från sin egen katalog. Åtkomst till Wikipedia i realtid krävs som standard; notebooken förklarar hur du anger en sparad HTML-artikel med `WIKIPEDIA_HTML` när du är offline. En artikel som inte är tillgänglig innebär ett blockerat insamlingssteg, inte en tom analys som slutförts utan fel.
+
+Anteckningsboken skapar icke-tom artikeltext, nyckelordspoäng, ett stapeldiagram och ett ordmoln i `outputs` (eller `COURSE_OUTPUT_DIR`). Den skriver aldrig över den versionshanterade illustrationen. Den [referensanteckningsboken](solution/notebook.ipynb) analyserar maskininlärning; rangordningarna beror på den hämtade artikeln. Jämför minst tre fraser och förklara varför en nyckelordspoäng inte är en vetenskaplig slutsats.
 
 I den här utmaningen ska vi försöka hitta begrepp som är relevanta för datavetenskap genom att titta på texter. Vi hämtar en Wikipedia-artikel om datavetenskap, laddar ned och bearbetar texten och skapar sedan ett ordmoln som det här:
 

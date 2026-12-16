@@ -1,28 +1,38 @@
-# Uppgift för Databehandling i Python
+# Uppgift i databehandling med Python
 
-I denna uppgift kommer vi att be dig utveckla vidare på den kod vi har börjat skapa i våra utmaningar. Uppgiften består av två delar:
+I den här uppgiften ber vi dig vidareutveckla koden som vi har börjat utveckla i våra utmaningar. Uppgiften består av två delar:
 
-## Modellering av COVID-19 spridning
+## Modellering av spridningen av covid-19
 
- - [ ] Rita *R* grafer för 5-6 olika länder på en graf för jämförelse, eller använd flera grafer sida vid sida.
- - [ ] Undersök hur antalet dödsfall och tillfrisknade korrelerar med antalet smittade fall.
- - [ ] Ta reda på hur länge en typisk sjukdom varar genom att visuellt korrelera infektionshastighet och dödsfallshastighet och leta efter vissa avvikelser. Du kan behöva titta på olika länder för att ta reda på detta.
- - [ ] Beräkna dödlighetsgraden och hur den förändras över tid. *Du kanske vill ta hänsyn till sjukdomens längd i dagar för att förskjuta en tidsserie innan du gör beräkningar.*
+ - [ ] Rita notebookens fyradagarskvot för tillväxten av rapporterade fall för 5–6 länder under matchande datum; märk den som en proxy, inte som en validerad uppskattning av Rₜ
+ - [ ] Se hur antalet dödsfall och tillfrisknanden korrelerar med antalet smittade fall.
+ - [ ] Jämför förskjutna fallkurvor/dödskurvor och diskutera rapporteringsfördröjningar och avvikelser. Förklara varför aggregerade kurvor inte kan fastställa hur länge en enskild person är sjuk.
+ - [ ] Beräkna en beskrivande kvot mellan rapporterade dödsfall/rapporterade fall/med uttrycklig hantering av nollvärden och saknade värden. Förklara varför detta inte är en infektionsdödlighet och hur ofullständig upptäckt av fall och uppföljning påverkar den.
 
-## Analys av COVID-19 artiklar
+## Analys av covid-19-artiklar
 
-- [ ] Bygg en samförekomstmatris för olika mediciner och se vilka mediciner som ofta förekommer tillsammans (dvs. nämns i samma abstrakt). Du kan modifiera koden för att bygga en samförekomstmatris för mediciner och diagnoser.
-- [ ] Visualisera denna matris med hjälp av en värmekarta.
-- [ ] Som ett extra mål, visualisera samförekomsten av mediciner med hjälp av [chord diagram](https://en.wikipedia.org/wiki/Chord_diagram). [Detta bibliotek](https://pypi.org/project/chord/) kan hjälpa dig att rita ett chord diagram.
-- [ ] Som ett annat extra mål, extrahera doseringar av olika mediciner (såsom **400mg** i *ta 400mg klorokin dagligen*) med hjälp av reguljära uttryck, och bygg en dataframe som visar olika doseringar för olika mediciner. **Obs**: överväg numeriska värden som är i nära textuell närhet till medicinens namn.
+- [ ] Skapa en samförekomstmatris för olika läkemedel och se vilka läkemedel som ofta förekommer tillsammans (dvs. omnämns i samma sammanfattning). Du kan ändra koden för att skapa samförekomstmatriser för läkemedel och diagnoser.
+- [ ] Visualisera matrisen med ett värmekartediagram.
+- [ ] Som ett extra mål kan du visualisera samförekomsten av läkemedel med hjälp av ett [korddiagram](https://en.wikipedia.org/wiki/Chord_diagram). [Det här biblioteket](https://pypi.org/project/chord/) kan hjälpa dig att rita ett korddiagram.
+- [ ] Som ytterligare ett extra mål kan du extrahera doser av olika läkemedel (som **400 mg** i uttrycket *ta 400 mg klorokin dagligen*) med reguljära uttryck och skapa en dataframe som visar olika doser för olika läkemedel. **Obs!**: ta hänsyn till numeriska värden som förekommer nära läkemedlets namn i texten.
 
-## Bedömningskriterier
+## Bedömningsmatris
 
-Utmärkt | Tillräckligt | Behöver förbättras
+Utmärkt | Godkänd | Behöver förbättras
 --- | --- | -- |
-Alla uppgifter är slutförda, grafiskt illustrerade och förklarade, inklusive minst ett av två extra mål | Mer än 5 uppgifter är slutförda, inga extra mål är försökte, eller resultaten är inte tydliga | Mindre än 5 (men mer än 3) uppgifter är slutförda, visualiseringar hjälper inte att demonstrera poängen
+Genomför de fyra tidsserieuppgifterna och värmekartan över läkemedelssamförekomst/redovisar indataursprung och begränsningar samt kontrollerar meningsfulla invarianter | Genomför minst fyra kärnuppgifter med läsbara diagram och redovisar vissa begränsningar | Färre än fyra kärnuppgifter eller medicinska/kausala slutsatser som inte stöds av dessa data |
+
+De extra målen är valfria och behövs inte för full poäng. Arbeta med standardsammanfattningarna som är syntetiska eller med en uttryckligen identifierad verklig CORD-19-version; presentera aldrig syntetiska resultat som biomedicinska fynd.
+
+## Referenskontroller
+
+För läkemedels/samförekomst, skapa en binär närvaromatris `present = df[medications].gt(0).to_numpy(dtype=int)` och beräkna `present.T @ present`. Resultatet är 11 × 11, symmetriskt och icke-negativt, och diagonalen motsvarar antalet sammanfattningar som nämner varje läkemedel. Upprepade omnämnanden i en sammanfattning räknas bara en gång.
+
+För covid måste varje lands/datumaggregat vara lika med summan av dess provinsrader. Låt fönster med saknade tillväxtkvoter förbli saknade när nämnarna är noll eller rapporteringskorrigeringarna är negativa. Ange de faktiska ögonblicksbildsdatumen och skilj historiska rapporterade antal från nuvarande förhållanden. En bra förklaring av osäkerheten är viktigare än en visuellt jämn kurva.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

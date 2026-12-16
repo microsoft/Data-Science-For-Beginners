@@ -1,39 +1,39 @@
-# Användningsguide
+# Användarhandbok
 
-Den här guiden ger exempel och vanliga arbetsflöden för att använda läroplanen "Data Science for Beginners".
+Den här guiden innehåller exempel och vanliga arbetsflöden för hur du använder läroplanen Data Science for Beginners.
 
 ## Innehållsförteckning
 
-- [Hur man använder denna läroplan](../..)
-- [Arbeta med lektioner](../..)
-- [Arbeta med Jupyter Notebooks](../..)
-- [Använda quiz-applikationen](../..)
-- [Vanliga arbetsflöden](../..)
-- [Tips för självstudier](../..)
-- [Tips för lärare](../..)
+- [Så här använder du läroplanen](#how-to-use-this-curriculum)
+- [Arbeta med lektioner](#working-with-lessons)
+- [Arbeta med Jupyter-notebook-filer](#working-with-jupyter-notebooks)
+- [Använda frågeappen](#using-the-quiz-application)
+- [Vanliga arbetsflöden](#common-workflows)
+- [Tips för dig som studerar på egen hand](#tips-for-self-learners)
+- [Tips för lärare](#tips-for-teachers)
 
-## Hur man använder denna läroplan
+## Så här använder du läroplanen
 
-Denna läroplan är utformad för att vara flexibel och kan användas på flera sätt:
+Läroplanen är utformad för att vara flexibel och kan användas på flera sätt:
 
-- **Självstudier**: Arbeta igenom lektionerna självständigt i din egen takt
-- **Klassrumsundervisning**: Använd som en strukturerad kurs med handledning
+- **Studier i egen takt**: Arbeta självständigt med lektionerna i din egen takt
+- **Undervisning i klassrum**: Använd som en strukturerad kurs med lärarledd undervisning
 - **Studiegrupper**: Lär dig tillsammans med andra
-- **Workshop-format**: Intensiva kortsiktiga lärandesessioner
+- **Workshopformat**: Intensiva, korta utbildningssessioner
 
 ## Arbeta med lektioner
 
-Varje lektion följer en konsekvent struktur för att maximera lärandet:
+Varje lektion följer en enhetlig struktur för att maximera lärandet:
 
 ### Lektionens struktur
 
 1. **Förtest**: Testa dina befintliga kunskaper
-2. **Sketchnote** (Valfritt): Visuell sammanfattning av nyckelkoncept
+2. **Sketchnote** (Valfritt): Visuell sammanfattning av viktiga begrepp
 3. **Video** (Valfritt): Kompletterande videoinnehåll
-4. **Skriven lektion**: Kärnkoncept och förklaringar
-5. **Jupyter Notebook**: Praktiska kodövningar
+4. **Skriftlig lektion**: Grundläggande begrepp och förklaringar
+5. **Jupyter-notebook**: Praktiska kodövningar
 6. **Uppgift**: Öva på det du har lärt dig
-7. **Eftertest**: Förstärk din förståelse
+7. **Eftertest**: Befäst dina kunskaper
 
 ### Exempel på arbetsflöde för en lektion
 
@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -57,7 +57,7 @@ jupyter notebook
 # 7. Take the post-lesson quiz
 ```
 
-## Arbeta med Jupyter Notebooks
+## Arbeta med Jupyter-notebook-filer
 
 ### Starta Jupyter
 
@@ -68,16 +68,16 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
-### Köra celler i Notebook
+### Köra celler i en notebook
 
-1. **Kör en cell**: Tryck på `Shift + Enter` eller klicka på "Run"-knappen
-2. **Kör alla celler**: Välj "Cell" → "Run All" från menyn
-3. **Starta om kärnan**: Välj "Kernel" → "Restart" om du stöter på problem
+1. **Kör en cell**: Tryck på `Shift + Enter` eller klicka på knappen ”Run”
+2. **Kör alla celler**: I JupyterLab väljer du ”Run” → ”Run All Cells”
+3. **Starta om kerneln**: Välj ”Kernel” → ”Restart” om du stöter på problem
 
-### Exempel: Arbeta med data i en Notebook
+### Exempel: Arbeta med data i en notebook
 
 ```python
 # Import required libraries
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,22 +95,23 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
 ### Spara ditt arbete
 
 - Jupyter sparar automatiskt med jämna mellanrum
-- Spara manuellt: Tryck på `Ctrl + S` (eller `Cmd + S` på macOS)
-- Din framsteg sparas i `.ipynb`-filen
+- Spara manuellt: Tryck på `Ctrl + S` (eller `Cmd + S` i macOS)
+- Dina framsteg sparas i `.ipynb` filen
 
-## Använda quiz-applikationen
+## Använda frågeappen
 
-### Köra quiz-applikationen lokalt
+### Köra frågeappen lokalt
 
 ```bash
 # Navigate to quiz app directory
@@ -119,25 +120,25 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
-### Göra quiz
+### Göra frågetester
 
-1. Förtest är länkade högst upp i varje lektion
-2. Eftertest är länkade längst ner i varje lektion
-3. Varje quiz har 3 frågor
-4. Quiz är utformade för att förstärka lärandet, inte för att testa uttömmande
+1. Länkar till förtest finns högst upp i varje lektion
+2. Länkar till eftertest finns längst ned i varje lektion
+3. Varje frågetest har tre frågor
+4. Frågetesterna är till för att befästa dina kunskaper, inte för att testa allt uttömmande
 
-### Numrering av quiz
+### Numrering av frågetester
 
-- Quiz är numrerade 0-39 (totalt 40 quiz)
+- Frågetesterna är numrerade 0–39 (40 frågetester totalt)
 - Varje lektion har vanligtvis ett förtest och ett eftertest
-- Quiz-URL:er inkluderar quiznumret: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
+- Frågetesternas URL:er innehåller frågetestets nummer: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
 
 ## Vanliga arbetsflöden
 
-### Arbetsflöde 1: Komplett nybörjarväg
+### Arbetsflöde 1: Lärväg för nybörjare
 
 ```bash
 # 1. Set up your environment (see INSTALLATION.md)
@@ -155,7 +156,7 @@ cd 1-Introduction/01-defining-data-science
 # 4. Progress through all 20 lessons sequentially
 ```
 
-### Arbetsflöde 2: Ämnesspecifikt lärande
+### Arbetsflöde 2: Lära sig om ett specifikt ämne
 
 Om du är intresserad av ett specifikt ämne:
 
@@ -183,7 +184,7 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 # 3. Apply concepts to your own project
 ```
 
-### Arbetsflöde 4: Molnbaserad dataanalys
+### Arbetsflöde 4: Datavetenskap i molnet
 
 ```bash
 # Learn about cloud data science (Lessons 17-19)
@@ -191,12 +192,18 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
 
-## Tips för självstudier
+Det här spåret använder klassisk maskininlärning i Azure ML Studio och Azure ML
+SDK v2. Generativ AI är ett separat, valfritt ämne: använd
+[Generativ AI för nybörjare](https://github.com/microsoft/generative-ai-for-beginners)
+för en introduktion till generativ AI och Microsoft Foundry. Det är inget
+förkunskapskrav för att genomföra lektionerna.
 
-### Håll dig organiserad
+## Tips för dig som studerar på egen hand
+
+### Håll ordning
 
 ```bash
 # Create a learning journal
@@ -208,19 +215,18 @@ echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 
 ### Öva regelbundet
 
-- Avsätt dedikerad tid varje dag eller vecka
-- Slutför minst en lektion per vecka
-- Gå igenom tidigare lektioner regelbundet
+- Avsätt särskild tid varje dag eller vecka
+- Gå igenom minst en lektion per vecka
+- Repetera tidigare lektioner med jämna mellanrum
 
 ### Engagera dig i gemenskapen
 
-- Gå med i [Discord-gemenskapen](https://aka.ms/ds4beginners/discord)
-- Delta i #Data-Science-for-Beginners-kanalen på Discord [Discord-diskussioner](https://aka.ms/ds4beginners/discord)
+- Gå med i [den särskilda Discord-kanalen](https://aka.ms/foundry/discord)
 - Dela dina framsteg och ställ frågor
 
 ### Skapa egna projekt
 
-Efter att ha slutfört lektionerna, tillämpa koncepten på personliga projekt:
+När du har gått igenom lektionerna kan du tillämpa begreppen i egna projekt:
 
 ```python
 # Example: Analyze your own dataset
@@ -238,38 +244,38 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ## Tips för lärare
 
-### Klassrumsinställning
+### Förberedelser för klassrummet
 
-1. Granska [for-teachers.md](for-teachers.md) för detaljerad vägledning
-2. Ställ in en delad miljö (GitHub Classroom eller Codespaces)
-3. Etablera en kommunikationskanal (Discord, Slack eller Teams)
+1. Läs igenom [for-teachers.md](for-teachers.md) för detaljerad vägledning
+2. Välj en gemensam miljö, till exempel Codespaces, och ett verktyg för uppgiftshantering som stöds. GitHub Classroom avvecklades i augusti 2026; se [for-teachers.md](for-teachers.md).
+3. Skapa en kommunikationskanal (Discord, Slack eller Teams)
 
-### Lektionplanering
+### Lektionsplanering
 
-**Föreslagen 10-veckors schema:**
+**Förslag på schema för 10 veckor:**
 
-- **Vecka 1-2**: Introduktion (Lektioner 1-4)
-- **Vecka 3-4**: Arbeta med data (Lektioner 5-8)
-- **Vecka 5-6**: Datavisualisering (Lektioner 9-13)
-- **Vecka 7-8**: Livscykel för dataanalys (Lektioner 14-16)
-- **Vecka 9**: Molnbaserad dataanalys (Lektioner 17-19)
-- **Vecka 10**: Verkliga tillämpningar & slutprojekt (Lektion 20)
+- **Vecka 1–2**: Introduktion (Lektionerna 1–4)
+- **Vecka 3–4**: Arbeta med data (Lektionerna 5–8)
+- **Vecka 5–6**: Datavisualisering (Lektionerna 9–13)
+- **Vecka 7–8**: Datavetenskapens livscykel (Lektionerna 14–16)
+- **Vecka 9**: Datavetenskap i molnet (Lektionerna 17–19)
+- **Vecka 10**: Tillämpningar i verkligheten och slutprojekt (Lektion 20)
 
-### Köra Docsify för offlineåtkomst
+### Köra Docsify utan internetanslutning
 
 ```bash
 # Serve documentation locally for classroom use
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
 ### Bedömning av uppgifter
 
-- Granska studenters notebooks för slutförda övningar
-- Kontrollera förståelse genom quizresultat
-- Utvärdera slutprojekt med principer för dataanalysens livscykel
+- Granska elevernas notebook-filer för att se om övningarna är genomförda
+- Kontrollera förståelsen med hjälp av resultaten på frågetesterna
+- Utvärdera slutprojekten utifrån principerna för datavetenskapens livscykel
 
 ### Skapa uppgifter
 
@@ -297,7 +303,9 @@ Deliverables:
 
 ## Arbeta offline
 
-### Ladda ner resurser
+### Hämta resurser
+
+De medföljande lokala datamängderna och installerade Python-biblioteken kan användas utan nätverksanslutning. Dokumentationswebbplatsen hämtar fortfarande resurser från CDN, och fjärrbaserade notebook-filer, videor, frågetester som finns någon annanstans och Azure-övningar har separata nätverkskrav. Testa planerade klassrumsaktiviteter offline i förväg i stället för att anta att en klon innehåller alla resurser.
 
 ```bash
 # Clone the entire repository
@@ -307,7 +315,7 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Most datasets are included in the repository
 ```
 
-### Köra dokumentation lokalt
+### Köra dokumentationen lokalt
 
 ```bash
 # Serve with Docsify
@@ -316,16 +324,16 @@ docsify serve
 # Access at localhost:3000
 ```
 
-### Köra quiz-applikationen lokalt
+### Köra frågeappen lokalt
 
 ```bash
 cd quiz-app
 npm run serve
 ```
 
-## Åtkomst till översatt innehåll
+## Komma åt översatt innehåll
 
-Översättningar finns tillgängliga på 40+ språk:
+Översättningar finns på över 40 språk:
 
 ```bash
 # Access translated lessons
@@ -335,15 +343,23 @@ cd translations/de  # German
 # ... and many more
 ```
 
-Varje översättning behåller samma struktur som den engelska versionen.
+Varje översättning har samma struktur som den engelska versionen.
 
 ## Ytterligare resurser
 
+### Fortsätt med Microsofts läroplaner
+
+- [Maskininlärning för nybörjare](https://github.com/microsoft/ML-For-Beginners): fördjupa dig i klassisk regression, klassificering, klustring och modellutvärdering efter lektionerna om dataförberedelse.
+- [AI för nybörjare](https://github.com/microsoft/AI-For-Beginners): utforska neurala nätverk, datorseende och språkbehandling när du har förstått det grundläggande arbetsflödet för data.
+- [Webbutveckling för nybörjare](https://github.com/microsoft/Web-Dev-For-Beginners): utveckla dina kunskaper i HTML, CSS och JavaScript innan du vidareutvecklar den interaktiva visualiseringen i lektion 13.
+
+Det här är valfria nästa steg, inte förkunskapskrav för alla lektioner. Molnspåret i den här kursen fortsätter att använda **Azure Machine Learning** för klassisk ML med tabelldata, med aktuella Studio-arbetsflöden och SDK v2; det byter inte till någon annan AI-plattform.
+
 ### Fortsätt lära dig
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Ytterligare lärandespår
-- [Student Hub](https://docs.microsoft.com/learn/student-hub) - Resurser för studenter
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Gemenskapsforum
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - Ytterligare lärvägar
+- [Studenthubben](https://docs.microsoft.com/learn/student-hub) - Resurser för studenter
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - Valfritt AI-forum, separat från kursens spår för klassisk Azure ML
 
 ### Relaterade läroplaner
 
@@ -354,12 +370,14 @@ Varje översättning behåller samma struktur som den engelska versionen.
 
 ## Få hjälp
 
-- Kontrollera [TROUBLESHOOTING.md](TROUBLESHOOTING.md) för vanliga problem
+- Läs [TROUBLESHOOTING.md](TROUBLESHOOTING.md) om vanliga problem
 - Sök i [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
 - Gå med i vår [Discord](https://aka.ms/ds4beginners/discord)
-- Granska [CONTRIBUTING.md](CONTRIBUTING.md) för att rapportera problem eller bidra
+- Läs igenom [CONTRIBUTING.md](CONTRIBUTING.md) om du vill rapportera problem eller bidra
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

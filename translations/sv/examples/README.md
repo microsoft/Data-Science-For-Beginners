@@ -1,140 +1,176 @@
-# Nybörjarvänliga Exempel på Data Science
+# Exempel på datavetenskap för nybörjare
 
-Välkommen till exempelbiblioteket! Denna samling av enkla, välkommenterade exempel är utformad för att hjälpa dig komma igång med data science, även om du är helt nybörjare.
+Välkommen till exempelkatalogen! Den här samlingen med enkla, välkommenterade exempel är utformad för att hjälpa dig komma igång med datavetenskap, även om du är helt nybörjare.
 
-## 📚 Vad Du Hittar Här
+## 📚 Det här hittar du här
 
-Varje exempel är självständigt och inkluderar:
+Varje exempel är fristående och innehåller:
+
 - **Tydliga kommentarer** som förklarar varje steg
-- **Enkel, läsbar kod** som demonstrerar ett koncept i taget
-- **Verklighetsnära sammanhang** för att hjälpa dig förstå när och varför du ska använda dessa tekniker
-- **Förväntad output** så att du vet vad du ska leta efter
+- **Enkel och lättläst kod** som visar ett koncept i taget
+- **Verklighetsnära sammanhang** som hjälper dig förstå när och varför du ska använda dessa tekniker
+- **Förväntat resultat** så att du vet vad du kan förvänta dig
 
-## 🚀 Komma Igång
+## 🚀 Kom igång
 
 ### Förkunskaper
-Innan du kör dessa exempel, se till att du har:
-- Python 3.7 eller högre installerat
+
+Se till att du har följande innan du kör exemplen:
+
+- Miljön från [installationsguiden](../INSTALLATION.md): CPython 3.13.5 är den reproducerbara versionen som används i undervisningen, och Python 3.12 samt underhållna 3.13-versioner stöds också. Läs säkerhetsförbehållet i guiden innan du väljer den äldre, exakta versionen.
 - Grundläggande förståelse för hur man kör Python-skript
 
-### Installera Nödvändiga Bibliotek
+### Installera nödvändiga bibliotek
+
 ```bash
-pip install pandas numpy matplotlib
+# From the repository root, with the virtual environment active:
+python -m pip install -r requirements.txt
 ```
 
-## 📖 Översikt över Exempel
+### Kör exemplen
 
-### 1. Hello World - Data Science Style
+Skripten hittar medföljande datauppsättningar i förhållande till sina egna filer, så de fungerar både från arkivets rotkatalog och från `examples`. Till exempel:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python examples/03_simple_analysis.py
+python examples/04_basic_visualization.py --output-dir example-output
+python examples/05_real_world_example.py --output-dir example-output
+```
+
+Exempel 05 pausar efter att ha presenterat sina frågor. Använd `--no-pause` för att köra utan tillsyn. Exempel 04 och 05 skriver ut fyra honungsdiagram respektive två fågeldiagram; utan `--output-dir`, sparas bilderna i den aktuella katalogen. Lägg inte in genererade diagram i versionshanteringen. På en dator utan grafiskt gränssnitt anger du `MPLBACKEND=Agg` i ditt skal innan du kör skriptet.
+
+Förväntade kontrollpunkter: exempel 01 visar ett genomsnitt på **87.60** och Dianas högsta poäng på **95**; exempel 02 läser in **443 rader och 13 kolumner**; exempel 03 identifierar **ND** med **33 120 000 pund** år 2012. Exempel 05 identifierar knölsvanen som den tyngsta fågeln och vithövdad havsörn som fågeln med störst vingspann i den medföljande datauppsättningen. Det här är historiska resultat från datauppsättningen, inte aktuella uppskattningar av bestånd eller produktion.
+
+Kör `python -m unittest discover -s scripts -p "test_examples.py"` från arkivets rotkatalog för att kontrollera skripten, arbetskatalogerna, omdirigerad utdata och de genererade PNG-filerna.
+
+## 📖 Översikt över exemplen
+
+### 1. Hej världen – datavetenskaplig stil
+
 **Fil:** `01_hello_world_data_science.py`
 
-Ditt första data science-program! Lär dig att:
-- Ladda en enkel dataset
-- Visa grundläggande information om dina data
-- Skriva ut din första data science-output
+Ditt första datavetenskapliga program! Lär dig att:
 
-Perfekt för absoluta nybörjare som vill se sitt första data science-program i aktion.
+- Läsa in en enkel datauppsättning
+- Visa grundläggande information om dina data
+- Skriva ut ditt första datavetenskapliga resultat
+
+Perfekt för dig som är helt nybörjare och vill se sitt första datavetenskapliga program i praktiken.
 
 ---
 
-### 2. Ladda och Utforska Data
+### 2. Läsa in och utforska data
+
 **Fil:** `02_loading_data.py`
 
 Lär dig grunderna i att arbeta med data:
-- Läs data från CSV-filer
-- Visa de första raderna i din dataset
-- Få grundläggande statistik om dina data
+
+- Läsa data från CSV-filer
+- Visa de första raderna i din datauppsättning
+- Hämta grundläggande statistik om dina data
 - Förstå datatyper
 
-Detta är ofta det första steget i ett data science-projekt!
+Det här är ofta det första steget i ett datavetenskapligt projekt!
 
 ---
 
-### 3. Enkel Dataanalys
+### 3. Enkel dataanalys
+
 **Fil:** `03_simple_analysis.py`
 
-Utför din första dataanalys:
-- Beräkna grundläggande statistik (medelvärde, median, typvärde)
-- Hitta max- och minvärden
-- Räkna förekomster av värden
-- Filtrera data baserat på villkor
+Gör din första dataanalys:
 
-Se hur du kan besvara enkla frågor om dina data.
+- Beräkna grundläggande statistik (medelvärde, median, typvärde)
+- Hitta största och minsta värden
+- Räkna förekomster av värden
+- Filtrera data utifrån villkor
+
+Se hur du besvarar enkla frågor om dina data.
 
 ---
 
-### 4. Grundläggande Datavisualisering
+### 4. Grunderna i datavisualisering
+
 **Fil:** `04_basic_visualization.py`
 
 Skapa dina första visualiseringar:
-- Gör ett enkelt stapeldiagram
+
+- Skapa ett enkelt stapeldiagram
 - Skapa ett linjediagram
-- Generera ett cirkeldiagram
+- Skapa ett cirkeldiagram
 - Spara dina visualiseringar som bilder
 
-Lär dig att kommunicera dina resultat visuellt!
+Lär dig att förmedla dina resultat visuellt!
 
 ---
 
-### 5. Arbeta med Verkliga Data
+### 5. Arbeta med verkliga data
+
 **Fil:** `05_real_world_example.py`
 
-Sätt ihop allt med ett komplett exempel:
-- Ladda verkliga data från repositoryn
-- Rensa och förbered data
-- Utför analys
+Knyt ihop allt i ett komplett exempel:
+
+- Läs in verkliga data från arkivet
+- Granska saknade data och förklara lämpliga val för datarensning
+- Genomför en analys
 - Skapa meningsfulla visualiseringar
 - Dra slutsatser
 
-Detta exempel visar dig en komplett arbetsflöde från början till slut.
+Det här exemplet visar ett komplett arbetsflöde från början till slut.
 
 ---
 
-## 🎯 Hur Du Använder Dessa Exempel
+## 🎯 Så här använder du exemplen
 
-1. **Börja från början**: Exemplen är numrerade i svårighetsordning. Börja med `01_hello_world_data_science.py` och arbeta dig igenom.
-   
+1. **Börja från början**: Exemplen är numrerade i svårighetsordning. Börja med `01_hello_world_data_science.py` och arbeta dig vidare genom dem.
+
 2. **Läs kommentarerna**: Varje fil har detaljerade kommentarer som förklarar vad koden gör och varför. Läs dem noggrant!
 
-3. **Experimentera**: Försök att ändra koden. Vad händer om du ändrar ett värde? Bryt saker och fixa dem - det är så du lär dig!
+3. **Experimentera**: Prova att ändra koden. Vad händer om du ändrar ett värde? Förstör saker och laga dem – det är så du lär dig!
 
-4. **Kör koden**: Kör varje exempel och observera outputen. Jämför den med vad du förväntade dig.
+4. **Kör koden**: Kör varje exempel och observera resultatet. Jämför det med vad du förväntade dig.
 
-5. **Bygg vidare**: När du förstår ett exempel, försök att utöka det med dina egna idéer.
+5. **Bygg vidare**: När du förstår ett exempel kan du prova att bygga ut det med egna idéer.
 
-## 💡 Tips för Nybörjare
+## 💡 Tips för nybörjare
 
-- **Stressa inte**: Ta dig tid att förstå varje exempel innan du går vidare till nästa
-- **Skriv koden själv**: Kopiera inte bara och klistra in. Att skriva hjälper dig att lära och komma ihåg
-- **Sök upp okända koncept**: Om du ser något du inte förstår, sök efter det online eller i huvudlektionerna
-- **Ställ frågor**: Gå med i [diskussionsforumet](https://github.com/microsoft/Data-Science-For-Beginners/discussions) om du behöver hjälp
-- **Öva regelbundet**: Försök att koda lite varje dag istället för långa sessioner en gång i veckan
+- **Ta det lugnt**: Ta dig tid att förstå varje exempel innan du går vidare till nästa
+- **Skriv koden själv**: Kopiera och klistra inte bara in. När du skriver själv lär du dig och minns bättre
+- **Slå upp begrepp du inte känner till**: Om du stöter på något du inte förstår kan du söka efter det på nätet eller i huvudlektionerna
+- **Ställ frågor**: Gå med i [den särskilda Discord-kanalen](https://aka.ms/foundry/discord) om du behöver hjälp
+- **Öva regelbundet**: Försök att programmera lite varje dag i stället för att ha långa pass en gång i veckan
 
-## 🔗 Nästa Steg
+## 🔗 Nästa steg
 
-Efter att ha slutfört dessa exempel är du redo att:
-- Arbeta igenom huvudlektionerna i kursen
+När du har gått igenom de här exemplen är du redo att:
+
+- Arbeta dig igenom huvudkursens lektioner
 - Prova uppgifterna i varje lektionsmapp
-- Utforska Jupyter-notebooks för mer djupgående lärande
-- Skapa dina egna data science-projekt
+- Utforska Jupyter-anteckningsböckerna för att lära dig mer på djupet
+- Skapa egna datavetenskapliga projekt
 
-## 📚 Ytterligare Resurser
+## 📚 Ytterligare resurser
 
-- [Huvudkursen](../README.md) - Den kompletta kursen med 20 lektioner
-- [För Lärare](../for-teachers.md) - Använd denna kurs i klassrummet
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Gratis online-lärresurser
-- [Python-dokumentation](https://docs.python.org/3/) - Officiell Python-referens
+- [Huvudkursen](../README.md) – Den kompletta kursen med 20 lektioner
+- [För lärare](../for-teachers.md) – Använd den här kursplanen i ditt klassrum
+- [Microsoft Learn](https://docs.microsoft.com/learn/) – Kostnadsfria resurser för lärande online
+- [Python-dokumentation](https://docs.python.org/3/) – Officiell Python-referens
 
 ## 🤝 Bidra
 
-Hittade du ett fel eller har en idé för ett nytt exempel? Vi välkomnar bidrag! Se vår [Bidragsguide](../CONTRIBUTING.md).
+Har du hittat ett fel eller en idé till ett nytt exempel? Vi välkomnar bidrag! Se gärna vår [bidragsguide](../CONTRIBUTING.md).
 
 ---
 
 **Lycka till med lärandet! 🎉**
 
-Kom ihåg: Varje expert var en gång nybörjare. Ta det ett steg i taget och var inte rädd för att göra misstag - de är en del av lärandeprocessen!
+Kom ihåg: Alla experter har en gång varit nybörjare. Ta ett steg i taget och var inte rädd för att göra misstag – de är en del av lärandet!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

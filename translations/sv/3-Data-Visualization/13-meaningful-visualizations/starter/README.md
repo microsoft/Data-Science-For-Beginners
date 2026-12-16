@@ -1,32 +1,39 @@
 # Datavisualiseringsprojektet Dangerous Liaisons
 
-För att komma igång installerar du npm och Node.js **20.19+ or 22.12+**. Installera beroendena (`npm ci`) och kör sedan projektet lokalt (`npm run serve`).
+Använd en Node.js-version som stöds enligt den repoövergripande profilen i [INSTALLATION.md](../../../INSTALLATION.md), som också uppfyller appens versionskrav. npm ingår i Node.js. Kör följande kommandon från den `starter` här katalogen.
 
 ## Projektkonfiguration
-```
+
+```shell
 npm ci
 ```
 
 ### Kompilerar och laddar om automatiskt under utveckling
-```
+
+```shell
 npm run serve
 ```
 
 ### Kompilerar och minifierar för produktion
-```
+
+```shell
 npm run build
 ```
 
 ### Kontrollerar kod med ESLint
-```
+
+```shell
 npm run lint
 ```
 
 ### Anpassa konfigurationen
+
 Se [referensen för Vite-konfiguration](https://vite.dev/config/).
 Utvecklingsservern lyssnar endast på localhost. Produktionsfiler skrivs till `dist`.
 Vues kompatibilitetsbygge gör att lektionens `vue-d3-network`-komponent fungerar
 utan att behålla den föråldrade beroendekedjan för Vue CLI.
+
+`createLinks()` in `src/components/Nodes.vue` är avsiktligt ofärdig: startversionen visar 15 fristående teckennoder tills du implementerar den. Följ [lektionens identitetssäkra algoritm](../README.md); referenslösningen har 176 länkar. Se [instruktionerna för validering av lösningen](../solution/README.md#validate-the-graph) för kontroller av datauppsättningen och webbläsaren som delas av båda apparna.
 
 ---
 

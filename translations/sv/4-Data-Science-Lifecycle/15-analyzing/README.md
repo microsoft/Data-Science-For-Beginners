@@ -1,51 +1,63 @@
-# Livscykeln för datavetenskap: Analysera
+# Data Science-livscykeln: analysyzing
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/15-Analyzing.b501f3dbdc958f6f.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
-| Livscykeln för datavetenskap: Analysera - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
+| Data Science-livscykeln: analys – _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 
-## [Quiz före föreläsningen](https://ff-quizzes.netlify.app/en/ds/quiz/28)
+## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/28)
 
-Att analysera i datalivscykeln bekräftar att datan kan besvara de frågor som ställts eller lösa ett specifikt problem. Detta steg kan också fokusera på att säkerställa att en modell korrekt adresserar dessa frågor och problem. Den här lektionen handlar om Exploratory Data Analysis, eller EDA, som är tekniker för att definiera egenskaper och relationer inom datan och kan användas för att förbereda datan för modellering.
+## Lärandemål och förkunskaper
 
-Vi kommer att använda ett exempel på dataset från [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) för att visa hur detta kan tillämpas med Python och Pandas-biblioteket. Detta dataset innehåller en räknare för några vanliga ord som finns i e-postmeddelanden, där källorna till dessa e-postmeddelanden är anonyma. Använd [notebook](notebook.ipynb) i denna katalog för att följa med.
+Använd kursens Python-miljö och starta anteckningsboken i den här lektionens
+katalog. Med utgångspunkt i lektion 7 och lektion 14 sammanfattar, samplar och
+frågar du efter data, identifierar inkonsekvenser och förklarar varför mönster inte i sig
+fastställer orsakssamband eller representativitet.
 
-## Exploratory Data Analysis
+Analysfasen i datalivscykeln undersöker om de tillgängliga uppgifterna kan bidra till att besvara en fråga. Den kan visa att det behövs mer eller annan evidens. I det här steget kan man också utvärdera om en modell löser det avsedda problemet. Den här lektionen fokuserar på explorativ dataanalys (EDA): tekniker för att upptäcka egenskaper, samband och begränsningar innan modellering.
 
-Fasen för insamling i livscykeln är där datan samlas in samt problemen och frågorna identifieras, men hur vet vi att datan kan stödja slutresultatet? 
-Kom ihåg att en datavetare kan ställa följande frågor när de får tillgång till datan:
--   Har jag tillräckligt med data för att lösa detta problem?
--   Är datan av tillräcklig kvalitet för detta problem?
--   Om jag upptäcker ytterligare information genom denna data, bör vi överväga att ändra eller omdefiniera målen?
+ Vi använder ett exempel på en datamängd från [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) för att visa hur detta kan tillämpas med Python och biblioteket Pandas. Datamängden innehåller ett antal vanliga ord som förekommer i e-postmeddelanden, där källorna till meddelandena är anonyma. Använd [anteckningsboken](notebook.ipynb) i den här katalogen för att följa med.
 
-Exploratory Data Analysis är processen att lära känna datan och kan användas för att besvara dessa frågor, samt identifiera utmaningar med att arbeta med datasetet. Låt oss fokusera på några av de tekniker som används för att uppnå detta.
+## Explorativ dataanalys
 
-## Dataprofilering, beskrivande statistik och Pandas
-Hur utvärderar vi om vi har tillräckligt med data för att lösa detta problem? Dataprofilering kan sammanfatta och samla in viss generell information om vårt dataset genom tekniker för beskrivande statistik. Dataprofilering hjälper oss att förstå vad som finns tillgängligt för oss, och beskrivande statistik hjälper oss att förstå hur mycket som finns tillgängligt.
+I insamlingsfasen av livscykeln hämtas data in och de aktuella problemen och frågorna fastställs, men hur vet vi att data kan bidra till det önskade resultatet? 
+Kom ihåg att en data scientist kan ställa följande frågor när hen hämtar in data:
 
-I några av de tidigare lektionerna har vi använt Pandas för att tillhandahålla viss beskrivande statistik med funktionen [`describe()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html). Den ger antalet, max- och minvärden, medelvärde, standardavvikelse och kvantiler för den numeriska datan. Att använda beskrivande statistik som funktionen `describe()` kan hjälpa dig att bedöma hur mycket du har och om du behöver mer.
+-   Har jag tillräckligt med data för att lösa problemet?
+-   Är datakvaliteten tillräcklig för det här problemet?
+-   Om jag upptäcker ytterligare information genom dessa data, bör vi då överväga att ändra eller omdefiniera målen?
+Explorativ dataanalys är processen att lära känna data och kan användas för att besvara dessa frågor och identifiera utmaningarna med att arbeta med datamängden. Vi ska titta på några av teknikerna som används för detta.
 
-## Sampling och frågeställningar
-Att utforska allt i ett stort dataset kan vara mycket tidskrävande och är vanligtvis en uppgift som lämnas till en dator att utföra. Dock är sampling ett användbart verktyg för att förstå datan och ger oss en bättre förståelse för vad som finns i datasetet och vad det representerar. Med ett urval kan du tillämpa sannolikhet och statistik för att dra vissa generella slutsatser om din data. Även om det inte finns någon definierad regel för hur mycket data du bör sampla är det viktigt att notera att ju mer data du samplar, desto mer exakt kan du generalisera om datan.
+## Dataprofilering, deskriptiv statistik och Pandas
 
-Pandas har funktionen [`sample()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) där du kan ange hur många slumpmässiga prover du vill få och använda.
+Hur utvärderar vi om vi har tillräckligt med data för att lösa problemet? Dataprofilering kan sammanfatta och samla in generell information om vår datamängd med hjälp av deskriptiv statistik. Dataprofilering hjälper oss att förstå vad som finns tillgängligt, och deskriptiv statistik hjälper oss att förstå hur mycket som finns tillgängligt. 
 
-Generella frågeställningar om datan kan hjälpa dig att besvara vissa generella frågor och teorier du kan ha. Till skillnad från sampling tillåter frågor dig att ha kontroll och fokusera på specifika delar av datan som du har frågor om. 
-Funktionen [`query()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) i Pandas-biblioteket låter dig välja kolumner och få enkla svar om datan genom de rader som hämtas.
+I tidigare lektioner använde vi pandas [`describe()` metod](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html) för att sammanfatta numeriska kolumner. Den rapporterar antalet icke-saknade värden, minimi- och maximivärden, medelvärden, standardavvikelser och kvantiler. Sammanfattningarna hjälper dig att granska täckning och ovanliga värden, men fastställer inte i sig att data är tillräckliga eller representativa.
+
+## Sampling och frågor mot data
+
+Det kan vara tidskrävande att utforska en stor datamängd i sin helhet. Ett urval är en mindre del som hjälper oss att granska data. Ett större, väl utformat urval kan minska slumpmässig osäkerhet, men storleken i sig kan inte åtgärda urvalsbias. För att generalisera till en population måste man förstå hur observationerna valdes ut. Anteckningsboken använder `random_state=42` så att granskningen av tio rader kan upprepas; detta gör inte den underliggande e-postkällan representativ.
+Pandas har [`sample()` en funktion i biblioteket](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) där du kan ange hur många slumpmässiga urval du vill få och använda. 
+
+Allmänna frågor mot data kan hjälpa dig att besvara allmänna frågor och pröva teorier du kan ha. Till skillnad från sampling ger frågor mot data dig möjlighet att styra och fokusera på specifika delar av datan som du har frågor om. 
+Metoden [`query()` metod](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) filtrerar **rader** med ett villkor. I anteckningsboken `email_df.query("the < to")` väljer e-postmeddelanden där ”to” förekommer fler gånger än ”the”. Att välja kolumner är en separat åtgärd, till exempel `email_df[["the", "to"]]`.
 
 ## Utforska med visualiseringar
-Du behöver inte vänta tills datan är noggrant rengjord och analyserad för att börja skapa visualiseringar. Faktum är att ha en visuell representation medan du utforskar kan hjälpa till att identifiera mönster, relationer och problem i datan. Dessutom ger visualiseringar ett sätt att kommunicera med dem som inte är involverade i att hantera datan och kan vara en möjlighet att dela och klargöra ytterligare frågor som inte adresserades i insamlingsfasen. Se [avsnittet om visualiseringar](../../../../../../../../../3-Data-Visualization) för att lära dig mer om några populära sätt att utforska visuellt.
+
+Du behöver inte vänta tills data har rensats och analyserats grundligt för att börja skapa visualiseringar. Att ha en visuell representation medan du utforskar kan faktiskt hjälpa dig att identifiera mönster, samband och problem i data. Visualiseringar gör det dessutom möjligt att kommunicera med personer som inte ansvarar för att hantera data och kan ge tillfälle att dela och klargöra ytterligare frågor som inte togs upp under insamlingsfasen. Se [avsnittet om visualiseringar](../../3-Data-Visualization/README.md) om du vill läsa mer om några populära sätt att utforska data visuellt.
 
 ## Utforska för att identifiera inkonsekvenser
-Alla ämnen i denna lektion kan hjälpa till att identifiera saknade eller inkonsekventa värden, men Pandas tillhandahåller funktioner för att kontrollera några av dessa. [isna() eller isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) kan kontrollera saknade värden. En viktig del av att utforska dessa värden inom din data är att undersöka varför de hamnade så från början. Detta kan hjälpa dig att besluta om vilka [åtgärder som ska vidtas för att lösa dem](/2-Working-With-Data/08-data-preparation/notebook.ipynb).
 
-## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ds/quiz/29)
+Alla ämnen i den här lektionen kan hjälpa till att identifiera saknade eller inkonsekventa värden, men Pandas tillhandahåller funktioner för att kontrollera en del av detta. [isna() eller isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) kan användas för att kontrollera om värden saknas. När du utforskar sådana värden i dina data är det viktigt att undersöka varför de blev som de blev från början. Det kan hjälpa dig att avgöra vilka [åtgärder du ska vidta för att lösa dem](../../2-Working-With-Data/08-data-preparation/notebook.ipynb).
+
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/29)
 
 ## Uppgift
 
-[Utforska för svar](assignment.md)
+[Utforska för att hitta svar](assignment.md)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
