@@ -90,9 +90,10 @@
   },
   "11-Visualizing-Proportions.3e82f24af94d206e.webp": {
     "language_code": "my",
-    "original_hash": "e7f8f167d209a389c3100d3ac210b69d",
+    "original_hash": "1245ace841c3c5f181258acbb8968e5539efa3a2f29cc05b69d6151a95b7cb77",
     "source_file": "sketchnotes/11-Visualizing-Proportions.png",
-    "translation_date": "2026-01-16T21:37:33+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:51:02+00:00"
   },
   "12-Visualizing-Relationships.4466f9bd260f03dd.webp": {
     "language_code": "my",
@@ -103,15 +104,17 @@
   },
   "13-MeaningfulViz.4db6f1997e519908.webp": {
     "language_code": "my",
-    "original_hash": "6d0db913181bac3b1aebc649e843ddb3",
+    "original_hash": "b2ff40a8f5e0352185940cc677d5198e3e714c55fa7709f0ada1cff607c5f2c1",
     "source_file": "sketchnotes/13-MeaningfulViz.png",
-    "translation_date": "2026-01-16T21:41:32+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:46:41+00:00"
   },
   "14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp": {
     "language_code": "my",
-    "original_hash": "96cbd264a85530f5876c353b2e57956d",
+    "original_hash": "c7409e941dd1cd5af9c6035bbd2ee5c35411cb590476f9dbc72b7e3c27f35055",
     "source_file": "sketchnotes/14-DataScience-Lifecycle.png",
-    "translation_date": "2026-01-16T21:37:07+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:49:59+00:00"
   },
   "15-Analyzing.b501f3dbdc958f6f.webp": {
     "language_code": "my",
@@ -122,9 +125,10 @@
   },
   "16-Communicating.f1d29cd7984442a4.webp": {
     "language_code": "my",
-    "original_hash": "9a65542ddae4e103ab2a665fe65629ce",
+    "original_hash": "f553c2375e9fa6ad80e4ebe010c2e5d962ca350fa37d31266ef30bba33ae65c9",
     "source_file": "sketchnotes/16-Communicating.png",
-    "translation_date": "2026-01-16T21:32:33+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:47:07+00:00"
   },
   "17-DataScience-Cloud.0df76ac874805c14.webp": {
     "language_code": "my",

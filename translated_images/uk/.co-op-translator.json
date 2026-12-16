@@ -149,9 +149,10 @@
   },
   "20-DataScience-Humanities.1d1a155f4d12a667.webp": {
     "language_code": "uk",
-    "original_hash": "1458acca113e1f3c64fb18d6a434fb5c",
+    "original_hash": "245a6bf420274fe4e5f4546f33eb7effa2a5179fdc703dee1bb499ebc455277e",
     "source_file": "sketchnotes/20-DataScience-Humanities.png",
-    "translation_date": "2026-01-16T21:38:44+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:48:29+00:00"
   },
   "20-DataScience-RealWorld.976976229ee11342.webp": {
     "language_code": "uk",
@@ -1118,9 +1119,10 @@
   },
   "tdsp-lifecycle2.e19029d598e2e73d.webp": {
     "language_code": "uk",
-    "original_hash": "d1f838b6b0fd588b4ee6cd22cb578569",
+    "original_hash": "1f3b4e90a7624a2bd4944d37ccd6d94a3a226a0b2e20f56f3fd702fce7b5d117",
     "source_file": "4-Data-Science-Lifecycle/14-Introduction/images/tdsp-lifecycle2.png",
-    "translation_date": "2026-01-16T21:53:22+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:52:54+00:00"
   },
   "timeseries-1.80de678ab1cf727e.webp": {
     "language_code": "uk",

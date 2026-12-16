@@ -1,9 +1,10 @@
 {
   "00-Roadmap.4905d6567dff4753.webp": {
     "language_code": "lt",
-    "original_hash": "ecf8b739e8b862f9c4dac338bd614aa7",
+    "original_hash": "b470361abe269760e47e5e1d10a4daca1c40e520087e3cef083a0261c41ed48e",
     "source_file": "sketchnotes/00-Roadmap.png",
-    "translation_date": "2026-01-16T21:35:49+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:46:07+00:00"
   },
   "00-Title.8af36cd35da1ac55.webp": {
     "language_code": "lt",
@@ -117,9 +118,10 @@
   },
   "15-Analyzing.b501f3dbdc958f6f.webp": {
     "language_code": "lt",
-    "original_hash": "973333ac82d2472591675e2b93afc87e",
+    "original_hash": "c1dd45743329b43afcd7abe6ba8dd366ca12d565eded29d8d0f225adb0a67b6f",
     "source_file": "sketchnotes/15-Analyzing.png",
-    "translation_date": "2026-01-16T21:42:06+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:44:12+00:00"
   },
   "16-Communicating.f1d29cd7984442a4.webp": {
     "language_code": "lt",
@@ -167,9 +169,10 @@
   },
   "20-DataScience-Sustainability.d4097bc684431da6.webp": {
     "language_code": "lt",
-    "original_hash": "966e2a6eea920d7cb30a343e0bf5c856",
+    "original_hash": "2d98c93315a34be493cef05e1f279c619b4b6d6a0788a244472e607827bd60a3",
     "source_file": "sketchnotes/20-DataScience-Sustainability.png",
-    "translation_date": "2026-01-16T21:39:07+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:46:27+00:00"
   },
   "2D-wb.ae22fdd33936507a.webp": {
     "language_code": "lt",
@@ -320,9 +323,10 @@
   },
   "bad-chart-4.8872b2b881ffa96c.webp": {
     "language_code": "lt",
-    "original_hash": "99bbd8d60d515f46157ca3e284b6cbdd",
+    "original_hash": "68b1206c39031668073c5906c8a6962ed0e8a26d4809c17d43757b68b4641f6a",
     "source_file": "3-Data-Visualization/R/13-meaningful-vizualizations/images/bad-chart-4.jpg",
-    "translation_date": "2026-01-16T22:08:41+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:53:00+00:00"
   },
   "bee.0aa1d91132b12e3a.webp": {
     "language_code": "lt",
@@ -417,9 +421,10 @@
   },
   "cluster-1.b78cb630bb543729.webp": {
     "language_code": "lt",
-    "original_hash": "d938d671e7eabf7fbc012cf1987dc43f",
+    "original_hash": "abb5e0fba42eef6217506b1976aba6e36d5ba70dc0b33e969a47c7dd1afa6aa7",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/cluster-1.PNG",
-    "translation_date": "2026-01-16T21:48:41+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:52:43+00:00"
   },
   "cluster-2.ea30cdbc9f926bb9.webp": {
     "language_code": "lt",
@@ -744,9 +749,10 @@
   },
   "facet.6a34851dcd540050.webp": {
     "language_code": "lt",
-    "original_hash": "b1972d34a64eaf50b7f64de8455601d6",
+    "original_hash": "bb3772c85dce4564134fa69bb7674ec6718b311cba4c6ba4c9e2739bbe48e3fc",
     "source_file": "3-Data-Visualization/12-visualization-relationships/images/facet.png",
-    "translation_date": "2026-01-16T21:59:04+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:53:09+00:00"
   },
   "favicon.37b561214b36d454.webp": {
     "language_code": "lt",
@@ -1162,15 +1168,17 @@
   },
   "video-ds-python.245247dc811db8e4.webp": {
     "language_code": "lt",
-    "original_hash": "030eca02a7388a1428cf20faa215f2b9",
+    "original_hash": "85f314e55d2c3599ad6140f7c47b7c0ca1c36c88a4d75c038e581874a43c656b",
     "source_file": "2-Working-With-Data/07-python/images/video-ds-python.png",
-    "translation_date": "2026-01-16T21:54:23+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:53:16+00:00"
   },
   "video-prob-and-stats.e4282e5efa2f2543.webp": {
     "language_code": "lt",
-    "original_hash": "95894d8c6274697246b11c5ddf395c5f",
+    "original_hash": "256ed9e84042590f16daf8f6d5b54cd06485db67b95c25a42ddea6ef2dd32213",
     "source_file": "1-Introduction/04-stats-and-probability/images/video-prob-and-stats.png",
-    "translation_date": "2026-01-16T21:43:51+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:53:36+00:00"
   },
   "waffle.5455dbae4ccf17d5.webp": {
     "language_code": "lt",
@@ -1244,9 +1252,10 @@
   },
   "workspace-5.a6eb17e0a5e64200.webp": {
     "language_code": "lt",
-    "original_hash": "01b1c520e46b3fbd6fba0d54bb80bece",
+    "original_hash": "cc0e2efbfe17f0229d5c4f69ff4c6fb9056c75ee190d1294c14583bcc71557f5",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/workspace-5.PNG",
-    "translation_date": "2026-01-16T21:51:54+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T05:52:28+00:00"
   },
   "workspace-6.8dd81fe841797ee1.webp": {
     "language_code": "lt",
