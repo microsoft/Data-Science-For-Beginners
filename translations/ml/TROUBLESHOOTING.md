@@ -1,335 +1,310 @@
-# പ്രശ്നപരിഹാര ഗൈഡ്
+# ട്രബിൾഷൂട്ടിംഗ് ഗൈഡ്
 
-ഡാറ്റാ സയൻസ് ഫോർ ബിഗിനേഴ്സ് പാഠ്യപദ്ധതിയുമായി പ്രവർത്തിക്കുമ്പോൾ നിങ്ങൾക്ക് നേരിടാവുന്ന സാധാരണ പ്രശ്നങ്ങൾക്ക് ഈ ഗൈഡ് പരിഹാരങ്ങൾ നൽകുന്നു.
+Data Science for Beginners പാഠ്യപദ്ധതിയിൽ പ്രവർത്തിക്കുമ്പോൾ നിങ്ങൾക്ക് നേരിടാവുന്ന സാധാരണ പ്രശ്നങ്ങൾക്കുള്ള പരിഹാരങ്ങൾ ഈ ഗൈഡിൽ നൽകുന്നു.
 
-## ഉള്ളടക്ക പട്ടിക
+## ഉള്ളടക്കപ്പട്ടിക
 
-- [Python and Jupyter Issues](../..)
-- [Package and Dependency Issues](../..)
-- [Jupyter Notebook Issues](../..)
-- [Quiz Application Issues](../..)
-- [Git and GitHub Issues](../..)
-- [Docsify Documentation Issues](../..)
-- [Data and File Issues](../..)
-- [Performance Issues](../..)
-- [Getting Additional Help](../..)
+- [Python, Jupyter പ്രശ്നങ്ങൾ](#python-and-jupyter-issues)
+- [പാക്കേജ്, ഡിപൻഡൻസി പ്രശ്നങ്ങൾ](#package-and-dependency-issues)
+- [Jupyter Notebook പ്രശ്നങ്ങൾ](#jupyter-notebook-issues)
+- [ക്വിസ് ആപ്ലിക്കേഷൻ പ്രശ്നങ്ങൾ](#quiz-application-issues)
+- [Git, GitHub പ്രശ്നങ്ങൾ](#git-and-github-issues)
+- [Docsify ഡോക്യുമെന്റേഷൻ പ്രശ്നങ്ങൾ](#docsify-documentation-issues)
+- [ഡാറ്റ, ഫയൽ പ്രശ്നങ്ങൾ](#data-and-file-issues)
+- [പ്രകടന പ്രശ്നങ്ങൾ](#performance-issues)
+- [കൂടുതൽ സഹായം ലഭിക്കൽ](#getting-additional-help)
 
-## Python and Jupyter Issues
+## Python, Jupyter പ്രശ്നങ്ങൾ
 
-### Python കണ്ടെത്താനാകുന്നില്ല അല്ലെങ്കിൽ തെറ്റായ പതിപ്പ്
+### Python കണ്ടെത്താനായില്ല അല്ലെങ്കിൽ തെറ്റായ പതിപ്പാണ്
 
 **പ്രശ്നം:** `python: command not found` അല്ലെങ്കിൽ തെറ്റായ Python പതിപ്പ്
 
 **പരിഹാരം:**
 
 ```bash
-# പൈത്തൺ പതിപ്പ് പരിശോധിക്കുക
+# Check Python version
 python --version
 python3 --version
 
-# പൈത്തൺ 3 'python3' എന്ന പേരിൽ ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടെങ്കിൽ, ഒരു അലിയാസ് സൃഷ്ടിക്കുക
-# macOS/Linux-ൽ, ~/.bashrc അല്ലെങ്കിൽ ~/.zshrc-ലേക്ക് ചേർക്കുക:
+# If Python 3 is installed as 'python3', create an alias
+# On macOS/Linux, add to ~/.bashrc or ~/.zshrc:
 alias python=python3
 alias pip=pip3
 
-# അല്ലെങ്കിൽ python3 വ്യക്തമായി ഉപയോഗിക്കുക
+# Or use python3 explicitly
 python3 -m pip install jupyter
 ```
 
-**Windows പരിഹാരം:**
-1. [python.org](https://www.python.org/) ൽ നിന്ന് Python വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക
-2. ഇൻസ്റ്റലേഷൻ സമയത്ത് "Add Python to PATH" തിരഞ്ഞെടുക്കുക
-3. നിങ്ങളുടെ ടെർമിനൽ/കമാൻഡ് പ്രോംപ്റ്റ് റീസ്റ്റാർട്ട് ചെയ്യുക
+**Windows-നുള്ള പരിഹാരം:**
 
-### Virtual Environment സജീവമാക്കൽ പ്രശ്നങ്ങൾ
+1. ഇതിൽ നിന്ന് Python വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക [python.org](https://www.python.org/)
+2. ഇൻസ്റ്റാളേഷൻ സമയത്ത്, "Add Python to PATH" തിരഞ്ഞെടുക്കുക
+3. നിങ്ങളുടെ ടെർമിനൽ പുനരാരംഭിക്കുക/കമാൻഡ് പ്രോംപ്റ്റ്
 
-**പ്രശ്നം:** Virtual environment സജീവമാകുന്നില്ല
+### വെർച്വൽ എൻവയോൺമെന്റ് സജീവമാക്കുന്നതിലെ പ്രശ്നങ്ങൾ
+
+**പ്രശ്നം:** വെർച്വൽ എൻവയോൺമെന്റ് സജീവമാകുന്നില്ല
 
 **പരിഹാരം:**
 
 **Windows:**
-```bash
-# നിങ്ങൾക്ക് എക്സിക്യൂഷൻ നയം പിശക് ലഭിച്ചാൽ
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# പിന്നെ സജീവമാക്കുക
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# സജീവമാക്കുന്ന സ്ക്രിപ്റ്റ് പ്രവർത്തനക്ഷമമാണെന്ന് ഉറപ്പാക്കുക
-chmod +x venv/bin/activate
 
-# പിന്നീട് സജീവമാക്കുക
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**സജീവമാക്കൽ സ്ഥിരീകരിക്കുക:**
+**സജീവമായെന്ന് ഉറപ്പാക്കുക:**
+
 ```bash
-# നിങ്ങളുടെ പ്രോംപ്റ്റ് (venv) കാണിക്കണം
-# Python സ്ഥാനം പരിശോധിക്കുക
-which python  # venv കാണിക്കണം
+# Your prompt should show (venv)
+# Check Python location
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### Jupyter Kernel പ്രശ്നങ്ങൾ
+### Jupyter കേർണൽ പ്രശ്നങ്ങൾ
 
-**പ്രശ്നം:** "Kernel not found" അല്ലെങ്കിൽ "Kernel keeps dying"
+**പ്രശ്നം:** "കേർണൽ കണ്ടെത്താനായില്ല" അല്ലെങ്കിൽ "കേർണൽ തുടർച്ചയായി നിലയ്ക്കുന്നു"
 
 **പരിഹാരം:**
 
 ```bash
-# കർണൽ പുനഃസ്ഥാപിക്കുക
+# Reinstall kernel
 python -m ipykernel install --user --name=datascience --display-name="Python (Data Science)"
 
-# അല്ലെങ്കിൽ ഡിഫോൾട്ട് കർണൽ ഉപയോഗിക്കുക
+# Or use the default kernel
 python -m ipykernel install --user
 
-# ജുപിറ്റർ പുനരാരംഭിക്കുക
-jupyter notebook
+# Restart Jupyter
+jupyter lab
 ```
 
 **പ്രശ്നം:** Jupyter-ൽ തെറ്റായ Python പതിപ്പ്
 
 **പരിഹാരം:**
-```bash
-# നിങ്ങളുടെ വെർച്വൽ എൻവയോൺമെന്റിൽ Jupyter ഇൻസ്റ്റാൾ ചെയ്യുക
-source venv/bin/activate  # ആദ്യം സജീവമാക്കുക
-pip install jupyter ipykernel
 
-# കർണൽ രജിസ്റ്റർ ചെയ്യുക
+```bash
+# Install Jupyter in your virtual environment
+source venv/bin/activate  # Activate first
+python -m pip install -r requirements.txt
+
+# Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 
-# Jupyter-ൽ, Kernel -> Change kernel -> Python (venv) തിരഞ്ഞെടുക്കുക
+# In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## Package and Dependency Issues
+## പാക്കേജ്, ഡിപൻഡൻസി പ്രശ്നങ്ങൾ
 
-### Import Errors
+### ഇംപോർട്ട് പിശകുകൾ
 
 **പ്രശ്നം:** `ModuleNotFoundError: No module named 'pandas'` (അല്ലെങ്കിൽ മറ്റ് പാക്കേജുകൾ)
 
 **പരിഹാരം:**
 
 ```bash
-# വെർച്വൽ എൻവയോൺമെന്റ് സജീവമാക്കിയിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുക
-source venv/bin/activate  # മാക്‌ഒഎസ്/ലിനക്സ്
-venv\Scripts\activate     # വിൻഡോസ്
+# Ensure virtual environment is activated
+source venv/bin/activate  # macOS/Linux
+venv\Scripts\activate     # Windows
 
-# നഷ്ടമായ പാക്കേജ് ഇൻസ്റ്റാൾ ചെയ്യുക
+# Install missing package
 pip install pandas
 
-# എല്ലാ പൊതുവായ പാക്കേജുകളും ഇൻസ്റ്റാൾ ചെയ്യുക
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install all common packages
+python -m pip install -r requirements.txt
 
-# ഇൻസ്റ്റലേഷൻ സ്ഥിരീകരിക്കുക
+# Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Pip ഇൻസ്റ്റലേഷൻ പരാജയങ്ങൾ
+### Pip ഇൻസ്റ്റാളേഷൻ പരാജയങ്ങൾ
 
-**പ്രശ്നം:** `pip install` അനുമതി പിഴവുകളോടെ പരാജയപ്പെടുന്നു
+**പ്രശ്നം:** `pip install` അനുമതി പിശകുകളോടെ പരാജയപ്പെടുന്നു
 
 **പരിഹാരം:**
 
 ```bash
-# --user ഫ്ലാഗ് ഉപയോഗിക്കുക
+# Use --user flag
 pip install --user package-name
 
-# അല്ലെങ്കിൽ വിർച്വൽ എൻവയോൺമെന്റ് ഉപയോഗിക്കുക (ശുപാർശ ചെയ്യുന്നു)
+# Or use virtual environment (recommended)
 python -m venv venv
 source venv/bin/activate
 pip install package-name
 ```
 
-**പ്രശ്നം:** `pip install` SSL സർട്ടിഫിക്കറ്റ് പിഴവുകളോടെ പരാജയപ്പെടുന്നു
+**പ്രശ്നം:** `pip install` SSL സർട്ടിഫിക്കറ്റ് പിശകുകളോടെ പരാജയപ്പെടുന്നു
+
+**പരിഹാരം:**
+
+സിസ്റ്റം ക്ലോക്ക്, പ്രോക്സി ക്രമീകരണങ്ങൾ, സർട്ടിഫിക്കറ്റ് ശൃംഖല എന്നിവ പരിശോധിക്കുക. നിയന്ത്രിത നെറ്റ്‌വർക്കിലാണെങ്കിൽ, അംഗീകൃത പാക്കേജ് ക്രമീകരണവും CA സർട്ടിഫിക്കറ്റും നിങ്ങളുടെ അഡ്മിനിസ്ട്രേറ്ററോട് ചോദിക്കുക. സർട്ടിഫിക്കറ്റ് പരിശോധന സജീവമായി നിലനിർത്തുക; പരാജയപ്പെട്ട വിശ്വാസ പരിശോധന മറികടക്കാൻ `--trusted-host` ഉപയോഗിക്കരുത്. സ്വകാര്യ ഫീഡ് വിലാസങ്ങളോ ക്രെഡൻഷ്യലുകളോ കോഴ്‌സ് ഫയലുകളിൽ പകർത്തരുത്.
+
+### പാക്കേജ് പതിപ്പുകൾ തമ്മിലുള്ള പൊരുത്തക്കേടുകൾ
+
+**പ്രശ്നം:** പൊരുത്തമില്ലാത്ത പാക്കേജ് പതിപ്പുകൾ
 
 **പരിഹാരം:**
 
 ```bash
-# ആദ്യം പിപ്പ് അപ്ഡേറ്റ് ചെയ്യുക
-python -m pip install --upgrade pip
-
-# വിശ്വസനീയമായ ഹോസ്റ്റുമായി ഇൻസ്റ്റാൾ ചെയ്യാൻ ശ്രമിക്കുക (താൽക്കാലിക പരിഹാരം)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
-
-### പാക്കേജ് പതിപ്പ് പൊരുത്തക്കേട്
-
-**പ്രശ്നം:** പൊരുത്തക്കേടുള്ള പാക്കേജ് പതിപ്പുകൾ
-
-**പരിഹാരം:**
-
-```bash
-# പുതിയ വെർച്വൽ എൻവയോൺമെന്റ് സൃഷ്ടിക്കുക
+# Create fresh virtual environment
 python -m venv venv-new
-source venv-new/bin/activate  # അല്ലെങ്കിൽ Windows-ൽ venv-new\Scripts\activate
+source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# ആവശ്യമായെങ്കിൽ പ്രത്യേക പതിപ്പുകളുള്ള പാക്കേജുകൾ ഇൻസ്റ്റാൾ ചെയ്യുക
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# അല്ലെങ്കിൽ pip ആശ്രിതത്വങ്ങൾ പരിഹരിക്കട്ടെ
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## Jupyter Notebook Issues
+## Jupyter Notebook പ്രശ്നങ്ങൾ
 
-### Jupyter ആരംഭിക്കില്ല
+### Jupyter ആരംഭിക്കുന്നില്ല
 
-**പ്രശ്നം:** `jupyter notebook` കമാൻഡ് കണ്ടെത്താനാകുന്നില്ല
+**പ്രശ്നം:** `jupyter lab` കമാൻഡ് കണ്ടെത്താനായില്ല
 
 **പരിഹാരം:**
 
 ```bash
-# Jupyter ഇൻസ്റ്റാൾ ചെയ്യുക
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
-# അല്ലെങ്കിൽ python -m ഉപയോഗിക്കുക
-python -m jupyter notebook
-
-# ആവശ്യമെങ്കിൽ PATH-ലേക്ക് ചേർക്കുക (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+# Or use python -m
+python -m jupyter lab
 ```
 
-### Notebook ലോഡ് ചെയ്യാനോ സേവ് ചെയ്യാനോ കഴിയുന്നില്ല
+### നോട്ട്ബുക്ക് ലോഡ് ചെയ്യുകയോ സേവ് ചെയ്യുകയോ ചെയ്യുന്നില്ല
 
-**പ്രശ്നം:** "Notebook failed to load" അല്ലെങ്കിൽ സേവ് പിഴവുകൾ
+**പ്രശ്നം:** "നോട്ട്ബുക്ക് ലോഡ് ചെയ്യാനായില്ല" അല്ലെങ്കിൽ സേവ് ചെയ്യുന്നതിലെ പിശകുകൾ
 
 **പരിഹാരം:**
 
 1. ഫയൽ അനുമതികൾ പരിശോധിക്കുക
+
 ```bash
-# നിങ്ങൾക്ക് എഴുതാനുള്ള അനുമതികൾ ഉണ്ടെന്ന് ഉറപ്പാക്കുക
+# Make sure you have write permissions
 ls -l notebook.ipynb
-chmod 644 notebook.ipynb  # ആവശ്യമെങ്കിൽ
+chmod 644 notebook.ipynb  # If needed
 ```
 
-2. ഫയൽ കേടുപാടുകൾ പരിശോധിക്കുക
+2. ഫയൽ കേടായിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക
+
 ```bash
-# JSON ഘടന പരിശോധിക്കാൻ ടെക്സ്റ്റ് എഡിറ്ററിൽ തുറക്കാൻ ശ്രമിക്കുക
-# കേടുപാടായാൽ ഉള്ളടക്കം പുതിയ നോട്ട്‌ബുക്കിലേക്ക് പകർത്തുക
+# Try opening in text editor to check JSON structure
+# Copy content to new notebook if corrupted
 ```
 
-3. Jupyter കാഷെ ക്ലിയർ ചെയ്യുക
-```bash
-jupyter notebook --clear-cache
-```
+3. നിങ്ങളുടെ ജോലിയുടെ ഒരു പകർപ്പ് സേവ് ചെയ്ത ശേഷം JupyterLab അടച്ച് വീണ്ടും തുറക്കുക. ഫയൽ തന്നെ അസാധുവായ JSON ആണെങ്കിൽ, ബ്രൗസർ കാഷെ മായ്ക്കുന്നത് അത് ശരിയാക്കില്ല; സേവ് ചെയ്യാത്ത ജോലിയെ മാറ്റിസ്ഥാപിക്കാതെ യഥാർത്ഥ റിപ്പോസിറ്ററി പതിപ്പുമായി താരതമ്യം ചെയ്യുക.
 
-### സെൽ പ്രവർത്തിക്കില്ല
+### സെൽ പ്രവർത്തിക്കുന്നില്ല
 
-**പ്രശ്നം:** സെൽ "In [*]" എന്ന നിലയിൽ കുടുങ്ങി അല്ലെങ്കിൽ വളരെ സമയം എടുക്കുന്നു
+**പ്രശ്നം:** സെൽ "In [*]" എന്നതിൽ കുടുങ്ങിയിരിക്കുന്നു അല്ലെങ്കിൽ അനന്തമായി തുടരുന്നു
 
 **പരിഹാരം:**
 
-1. **Kernel ഇടപെടുക**: "Interrupt" ബട്ടൺ ക്ലിക്ക് ചെയ്യുക അല്ലെങ്കിൽ `I, I` അമർത്തുക
-2. **Kernel റീസ്റ്റാർട്ട് ചെയ്യുക**: Kernel മെനു → Restart
-3. നിങ്ങളുടെ കോഡിൽ അനന്ത ലൂപ്പുകൾ ഉണ്ടോ എന്ന് പരിശോധിക്കുക
-4. **ഔട്ട്പുട്ട് ക്ലിയർ ചെയ്യുക**: സെൽ → All Output → Clear
+1. **കേർണൽ തടയുക**: "Interrupt" ബട്ടൺ ക്ലിക്ക് ചെയ്യുക അല്ലെങ്കിൽ അമർത്തുക `I, I`
+2. **കേർണൽ പുനരാരംഭിക്കുക**: Kernel മെനു → Restart
+3. **അനന്തമായ ലൂപ്പുകൾ ഉണ്ടോ എന്ന് പരിശോധിക്കുക** നിങ്ങളുടെ കോഡിൽ
+4. **ഔട്ട്പുട്ട് മായ്ക്കുക**: Cell → All Output → Clear
 
-### പ്ലോട്ടുകൾ കാണിക്കുന്നില്ല
+### പ്ലോട്ടുകൾ പ്രദർശിപ്പിക്കുന്നില്ല
 
-**പ്രശ്നം:** `matplotlib` പ്ലോട്ടുകൾ നോട്ട്‌ബുക്കിൽ കാണിക്കുന്നില്ല
+**പ്രശ്നം:** `matplotlib` നോട്ട്ബുക്കിൽ പ്ലോട്ടുകൾ കാണുന്നില്ല
 
 **പരിഹാരം:**
 
 ```python
-# നോട്ട്‌ബുക്കിന്റെ മുകളിൽ മാജിക് കമാൻഡ് ചേർക്കുക
+# Add magic command at the top of notebook
 %matplotlib inline
 
 import matplotlib.pyplot as plt
 
-# പ്ലോട്ട് സൃഷ്ടിക്കുക
+# Create plot
 plt.plot([1, 2, 3, 4])
-plt.show()  # show() വിളിക്കുന്നത് ഉറപ്പാക്കുക
+plt.show()  # Make sure to call show()
 ```
 
-**ഇന്ററാക്ടീവ് പ്ലോട്ടുകൾക്കുള്ള ബദൽ:**
+**ഓപ്ഷണൽ ഇന്ററാക്ടീവ് പ്ലോട്ടുകൾ:** അനുയോജ്യമായത് ഇൻസ്റ്റാൾ ചെയ്യുക `ipympl` താഴെക്കൊടുത്തിരിക്കുന്ന നോട്ട്ബുക്ക്-മാത്രം മാജിക് ഉപയോഗിക്കുന്നതിന് മുമ്പ് നിങ്ങളുടെ എൻവയോൺമെന്റിൽ ബാക്കെൻഡ്. സാധാരണ കോഴ്‌സ് പരിശോധനകൾ സ്റ്റാറ്റിക് പ്ലോട്ടുകൾ ഉപയോഗിക്കുന്നു; ഇതിന്റെ ആവശ്യമില്ല.
+
 ```python
-%matplotlib notebook
-# അല്ലെങ്കിൽ
 %matplotlib widget
 ```
 
-## Quiz Application Issues
+## ക്വിസ് ആപ്ലിക്കേഷൻ പ്രശ്നങ്ങൾ
 
-### npm install പരാജയപ്പെടുന്നു
+### npm ci പരാജയപ്പെടുന്നു
 
-**പ്രശ്നം:** `npm install` സമയത്ത് പിഴവുകൾ
+**പ്രശ്നം:** ഇത് പ്രവർത്തിപ്പിക്കുമ്പോഴുള്ള പിശകുകൾ `npm ci`
 
 **പരിഹാരം:**
 
 ```bash
-# npm കാഷെ ക്ലിയർ ചെയ്യുക
-npm cache clean --force
-
-# node_modules ഉം package-lock.json ഉം നീക്കം ചെയ്യുക
-rm -rf node_modules package-lock.json
-
-# പുനഃസ്ഥാപിക്കുക
-npm install
-
-# ഇപ്പോഴും പരാജയപ്പെടുന്നുവെങ്കിൽ, legacy peer deps ഉപയോഗിച്ച് ശ്രമിക്കുക
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Quiz ആപ്പ് ആരംഭിക്കില്ല
+ചേർത്തിട്ടുള്ള ലോക്ക്ഫയൽ അതേപടി നിലനിർത്തുക. ഡിപൻഡൻസി പൊരുത്തക്കേട് മറച്ചുവെക്കാൻ അത് ഇല്ലാതാക്കുകയോ `--legacy-peer-deps` ഉപയോഗിക്കുകയോ ചെയ്യരുത്. പിശക് പ്രാമാണീകരണമോ നെറ്റ്‌വർക്കോ സംബന്ധിച്ചതാണെങ്കിൽ, നിങ്ങളുടെ സ്ഥാപനത്തിന്റെ അംഗീകൃത പാക്കേജ് സജ്ജീകരണം ഉപയോഗിക്കുക. സഹായം അഭ്യർത്ഥിക്കുമ്പോൾ കൃത്യമായ പിശകും റൺടൈം പതിപ്പുകളും ഉൾപ്പെടുത്തുക; എന്നാൽ ടോക്കണുകളും സ്വകാര്യ ഹോസ്റ്റ് വിവരങ്ങളും നീക്കം ചെയ്യുക.
+
+### ക്വിസ് ആപ്പ് ആരംഭിക്കുന്നില്ല
 
 **പ്രശ്നം:** `npm run serve` പരാജയപ്പെടുന്നു
 
 **പരിഹാരം:**
 
 ```bash
-# Node.js പതിപ്പ് പരിശോധിക്കുക
-node --version  # 12.x അല്ലെങ്കിൽ അതിനുമുകളിൽ ആയിരിക്കണം
+# Check Node.js version
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
-# ആശ്രിതങ്ങൾ വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക
+# Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
-# വ്യത്യസ്ത പോർട്ട് പരീക്ഷിക്കുക
-npm run serve -- --port 8081
+# Try different port
+npm run serve -- --port 5174
 ```
 
 ### പോർട്ട് ഇതിനകം ഉപയോഗത്തിലാണ്
 
-**പ്രശ്നം:** "Port 8080 is already in use"
+**പ്രശ്നം:** ക്വിസ് ആപ്പിന്റെ ഡിഫോൾട്ട് പോർട്ടായ 5173 ഇതിനകം ഉപയോഗത്തിലാണ്.
 
-**പരിഹാരം:**
+**പരിഹാരം:** Vite കാണിക്കുന്ന വിലാസം ഉപയോഗിക്കുക; അത് മറ്റൊരു പോർട്ട് തിരഞ്ഞെടുക്കാനിടയുണ്ട്. അല്ലെങ്കിൽ ഉപയോഗത്തിലില്ലാത്ത ഒരു പോർട്ട് വ്യക്തമായി തിരഞ്ഞെടുക്കുക. ഒരു പോർട്ട് ഒഴിവാക്കാൻ ബന്ധമില്ലാത്ത ആപ്ലിക്കേഷൻ അവസാനിപ്പിക്കരുത്.
 
 ```bash
-# 8080 പോർട്ടിൽ പ്രവർത്തിക്കുന്ന പ്രോസസ്സ് കണ്ടെത്തി നശിപ്പിക്കുക
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# അല്ലെങ്കിൽ വ്യത്യസ്തമായ ഒരു പോർട്ട് ഉപയോഗിക്കുക
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Quiz ലോഡ് ചെയ്യാനോ ശൂന്യ പേജ് കാണിക്കാനോ കഴിയുന്നില്ല
+### ക്വിസ് ലോഡ് ചെയ്യുന്നില്ല അല്ലെങ്കിൽ ശൂന്യമായ പേജ്
 
-**പ്രശ്നം:** Quiz ആപ്പ് ലോഡ് ആകുന്നു പക്ഷേ ശൂന്യ പേജ് കാണിക്കുന്നു
+**പ്രശ്നം:** ക്വിസ് ആപ്പ് ലോഡ് ചെയ്യുന്നു, പക്ഷേ ശൂന്യമായ പേജാണ് കാണിക്കുന്നത്
 
 **പരിഹാരം:**
 
-1. ബ്രൗസർ കോൺസോൾ പിഴവുകൾ പരിശോധിക്കുക (F12)
-2. ബ്രൗസർ കാഷെയും കുക്കികളും ക്ലിയർ ചെയ്യുക
-3. വേറെ ബ്രൗസർ പരീക്ഷിക്കുക
-4. ജാവാസ്ക്രിപ്റ്റ് സജീവമാണെന്ന് ഉറപ്പാക്കുക
-5. അഡ്ബ്ലോക്കറുകൾ തടസ്സം സൃഷ്ടിക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക
+1. പിശകുകൾക്കായി ബ്രൗസർ കൺസോൾ പരിശോധിക്കുക (F12)
+2. ബ്രൗസർ കാഷെയും കുക്കികളും മായ്ക്കുക
+3. മറ്റൊരു ബ്രൗസർ പരീക്ഷിക്കുക
+4. JavaScript പ്രവർത്തനക്ഷമമാണെന്ന് ഉറപ്പാക്കുക
+5. പരസ്യ തടയൽ ഉപകരണങ്ങൾ തടസ്സം സൃഷ്ടിക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക
 
 ```bash
-# ആപ്പ് പുനർനിർമ്മിക്കുക
+# Rebuild the app
 npm run build
 npm run serve
 ```
 
-## Git and GitHub Issues
+## Git, GitHub പ്രശ്നങ്ങൾ
 
 ### Git തിരിച്ചറിയുന്നില്ല
 
@@ -338,255 +313,263 @@ npm run serve
 **പരിഹാരം:**
 
 **Windows:**
-- [git-scm.com](https://git-scm.com/) ൽ നിന്ന് Git ഇൻസ്റ്റാൾ ചെയ്യുക
-- ഇൻസ്റ്റലേഷൻ കഴിഞ്ഞ് ടെർമിനൽ റീസ്റ്റാർട്ട് ചെയ്യുക
+
+- ഇതിൽ നിന്ന് Git ഇൻസ്റ്റാൾ ചെയ്യുക [git-scm.com](https://git-scm.com/)
+- ഇൻസ്റ്റാളേഷനുശേഷം ടെർമിനൽ പുനരാരംഭിക്കുക
 
 **macOS:**
 
-> **കുറിപ്പ്:** നിങ്ങൾക്ക് Homebrew ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ലെങ്കിൽ, ആദ്യം [https://brew.sh/](https://brew.sh/) ൽ നൽകിയ നിർദ്ദേശങ്ങൾ പാലിച്ച് അത് ഇൻസ്റ്റാൾ ചെയ്യുക.
+> **കുറിപ്പ്:** Homebrew ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ലെങ്കിൽ, അത് ഇൻസ്റ്റാൾ ചെയ്യുന്നതിന് ആദ്യം [https://brew.sh/](https://brew.sh/) ലുള്ള നിർദ്ദേശങ്ങൾ പിന്തുടരുക.
+
 ```bash
-# ഹോംബ്രൂ വഴി ഇൻസ്റ്റാൾ ചെയ്യുക
+# Install via Homebrew
 brew install git
 
-# അല്ലെങ്കിൽ Xcode കമാൻഡ് ലൈൻ ടൂളുകൾ ഇൻസ്റ്റാൾ ചെയ്യുക
+# Or install Xcode Command Line Tools
 xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
-sudo apt-get install git  # ഡെബിയൻ/ഉബുണ്ടു
-sudo dnf install git      # ഫെഡോറാ
+sudo apt-get install git  # Debian/Ubuntu
+sudo dnf install git      # Fedora
 ```
 
-### Clone പരാജയപ്പെടുന്നു
+### ക്ലോൺ ചെയ്യുന്നത് പരാജയപ്പെടുന്നു
 
-**പ്രശ്നം:** `git clone` ഓതന്റിക്കേഷൻ പിഴവുകളോടെ പരാജയപ്പെടുന്നു
+**പ്രശ്നം:** `git clone` പ്രാമാണീകരണ പിശകുകളോടെ പരാജയപ്പെടുന്നു
 
 **പരിഹാരം:**
 
 ```bash
-# HTTPS URL ഉപയോഗിക്കുക
+# Use HTTPS URL
 git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 
-# GitHub-ൽ 2FA സജ്ജമാക്കിയിട്ടുണ്ടെങ്കിൽ, Personal Access Token ഉപയോഗിക്കുക
-# ടോക്കൺ സൃഷ്ടിക്കുക: https://github.com/settings/tokens
-# ചോദിക്കുമ്പോൾ പാസ്‌വേഡായി ടോക്കൺ ഉപയോഗിക്കുക
+# If you have 2FA enabled on GitHub, use Personal Access Token
+# Create token at: https://github.com/settings/tokens
+# Use token as password when prompted
 ```
 
-### Permission Denied (publickey)
+### അനുമതി നിഷേധിച്ചു (publickey)
 
-**പ്രശ്നം:** SSH കീ ഓതന്റിക്കേഷൻ പരാജയപ്പെടുന്നു
+**പ്രശ്നം:** SSH കീ പ്രാമാണീകരണം പരാജയപ്പെടുന്നു
 
 **പരിഹാരം:**
 
 ```bash
-# SSH കീ ജനറേറ്റ് ചെയ്യുക
+# Generate SSH key
 ssh-keygen -t ed25519 -C "your_email@example.com"
 
-# കീ ssh-agent-ലേക്ക് ചേർക്കുക
+# Add key to ssh-agent
 eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
 
-# പബ്ലിക് കീ GitHub-ലേക്ക് ചേർക്കുക
-# കീ കോപ്പി ചെയ്യുക: cat ~/.ssh/id_ed25519.pub
-# ഇവിടെ ചേർക്കുക: https://github.com/settings/keys
+# Add public key to GitHub
+# Copy key: cat ~/.ssh/id_ed25519.pub
+# Add at: https://github.com/settings/keys
 ```
 
-## Docsify Documentation Issues
+## Docsify ഡോക്യുമെന്റേഷൻ പ്രശ്നങ്ങൾ
 
-### Docsify കമാൻഡ് കണ്ടെത്താനാകുന്നില്ല
+### Docsify കമാൻഡ് കണ്ടെത്താനായില്ല
 
 **പ്രശ്നം:** `docsify: command not found`
 
 **പരിഹാരം:**
 
 ```bash
-# ആഗോളമായി ഇൻസ്റ്റാൾ ചെയ്യുക
+# Install globally
 npm install -g docsify-cli
 
-# macOS/Linux-ൽ അനുമതി പിശക് ഉണ്ടെങ്കിൽ
+# If permission error on macOS/Linux
 sudo npm install -g docsify-cli
 
-# ഇൻസ്റ്റലേഷൻ സ്ഥിരീകരിക്കുക
+# Verify installation
 docsify --version
 
-# ഇപ്പോഴും കണ്ടെത്താനാകുന്നില്ലെങ്കിൽ, npm ആഗോള പാത ചേർക്കുക
-# npm ആഗോള പാത കണ്ടെത്തുക
+# If still not found, add npm global path
+# Find npm global path
 npm config get prefix
 
-# PATH-ലേക്ക് ചേർക്കുക (~/.bashrc അല്ലെങ്കിൽ ~/.zshrc-ലേക്ക് ചേർക്കുക)
+# Add to PATH (add to ~/.bashrc or ~/.zshrc)
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### ഡോക്യുമെന്റേഷൻ ലോഡ് ചെയ്യാനാകുന്നില്ല
+### ഡോക്യുമെന്റേഷൻ ലോഡ് ചെയ്യുന്നില്ല
 
-**പ്രശ്നം:** Docsify സർവ് ചെയ്യുന്നു പക്ഷേ ഉള്ളടക്കം ലോഡ് ചെയ്യുന്നില്ല
+**പ്രശ്നം:** Docsify പ്രവർത്തിക്കുന്നു, പക്ഷേ ഉള്ളടക്കം ലോഡ് ചെയ്യുന്നില്ല
 
 **പരിഹാരം:**
 
 ```bash
-# നിങ്ങൾ റിപോസിറ്ററി റൂട്ടിൽ ഉണ്ടെന്ന് ഉറപ്പാക്കുക
+# Ensure you're in the repository root
 cd Data-Science-For-Beginners
 
-# index.html പരിശോധിക്കുക
+# Check for index.html
 ls index.html
 
-# പ്രത്യേക പോർട്ടിൽ സർവ് ചെയ്യുക
+# Serve with specific port
 docsify serve --port 3000
 
-# ബ്രൗസർ കോൺസോളിൽ പിശകുകൾ പരിശോധിക്കുക (F12)
+# Check browser console for errors (F12)
 ```
 
-### ചിത്രങ്ങൾ കാണിക്കുന്നില്ല
+### ചിത്രങ്ങൾ പ്രദർശിപ്പിക്കുന്നില്ല
 
-**പ്രശ്നം:** ചിത്രങ്ങൾ തകരാറുള്ള ലിങ്ക് ഐക്കൺ കാണിക്കുന്നു
+**പ്രശ്നം:** ചിത്രങ്ങൾക്ക് പകരം തകർന്ന ലിങ്കിന്റെ ഐക്കൺ കാണുന്നു
 
 **പരിഹാരം:**
 
-1. ചിത്രം പാതകൾ സാപേക്ഷമാണെന്ന് പരിശോധിക്കുക
-2. ചിത്രം ഫയലുകൾ റിപ്പോസിറ്ററിയിൽ ഉണ്ടെന്ന് ഉറപ്പാക്കുക
-3. ബ്രൗസർ കാഷെ ക്ലിയർ ചെയ്യുക
-4. ഫയൽ എക്സ്റ്റൻഷനുകൾ പൊരുത്തപ്പെടുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക (ചില സിസ്റ്റങ്ങളിൽ കേസ് സെൻസിറ്റീവ്)
+1. ചിത്രങ്ങളുടെ പാതകൾ ആപേക്ഷികമാണെന്ന് ഉറപ്പാക്കുക
+2. ചിത്ര ഫയലുകൾ റിപ്പോസിറ്ററിയിലുണ്ടെന്ന് ഉറപ്പാക്കുക
+3. ബ്രൗസർ കാഷെ മായ്ക്കുക
+4. ഫയൽ എക്സ്റ്റൻഷനുകൾ പൊരുത്തപ്പെടുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക (ചില സിസ്റ്റങ്ങളിൽ അക്ഷരവലുപ്പം വ്യത്യാസമുള്ളതാണ്)
 
-## Data and File Issues
+## ഡാറ്റ, ഫയൽ പ്രശ്നങ്ങൾ
 
-### ഫയൽ കണ്ടെത്താനാകുന്നില്ല പിഴവുകൾ
+### ഫയൽ കണ്ടെത്താനായില്ല എന്ന പിശകുകൾ
 
-**പ്രശ്നം:** ഡാറ്റ ലോഡ് ചെയ്യുമ്പോൾ `FileNotFoundError`
+**പ്രശ്നം:** `FileNotFoundError` ഡാറ്റ ലോഡ് ചെയ്യുമ്പോൾ
 
 **പരിഹാരം:**
 
 ```python
 import os
 
-# നിലവിലെ പ്രവർത്തന ഡയറക്ടറി പരിശോധിക്കുക
+# Check current working directory
 print(os.getcwd())
 
-# പൂർണ്ണ പാത ഉപയോഗിക്കുക
+# Use absolute path
 data_path = os.path.join(os.getcwd(), 'data', 'filename.csv')
 df = pd.read_csv(data_path)
 
-# അല്ലെങ്കിൽ നോട്ട്‌ബുക്ക് സ്ഥിതിചെയ്യുന്ന സ്ഥലത്ത് നിന്ന് സാപേക്ഷ പാത ഉപയോഗിക്കുക
+# Or use relative path from notebook location
 df = pd.read_csv('../data/filename.csv')
 
-# ഫയൽ നിലവിലുണ്ടെന്ന് സ്ഥിരീകരിക്കുക
+# Verify file exists
 print(os.path.exists('data/filename.csv'))
 ```
 
-### CSV വായന പിഴവുകൾ
+### CSV വായിക്കുന്നതിലെ പിശകുകൾ
 
-**പ്രശ്നം:** CSV ഫയലുകൾ വായിക്കുമ്പോൾ പിഴവുകൾ
+**പ്രശ്നം:** CSV ഫയലുകൾ വായിക്കുന്നതിലെ പിശകുകൾ
 
 **പരിഹാരം:**
 
 ```python
 import pandas as pd
 
-# വ്യത്യസ്ത എൻകോഡിംഗുകൾ പരീക്ഷിക്കുക
+# Try different encodings
 df = pd.read_csv('file.csv', encoding='utf-8')
-# അല്ലെങ്കിൽ
+# or
 df = pd.read_csv('file.csv', encoding='latin-1')
-# അല്ലെങ്കിൽ
+# or
 df = pd.read_csv('file.csv', encoding='ISO-8859-1')
 
-# നഷ്ടപ്പെട്ട മൂല്യങ്ങൾ കൈകാര്യം ചെയ്യുക
+# Handle missing values
 df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 
-# കോമ അല്ലെങ്കിൽ ഡെലിമിറ്റർ വ്യക്തമാക്കുക
+# Specify delimiter if not comma
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### വലിയ ഡാറ്റാസെറ്റുകൾ ഉപയോഗിക്കുമ്പോൾ മെമ്മറി പിഴവുകൾ
+### വലിയ ഡാറ്റാസെറ്റുകളിലെ മെമ്മറി പിശകുകൾ
 
-**പ്രശ്നം:** വലിയ ഫയലുകൾ ലോഡ് ചെയ്യുമ്പോൾ `MemoryError`
+**പ്രശ്നം:** `MemoryError` വലിയ ഫയലുകൾ ലോഡ് ചെയ്യുമ്പോൾ
 
 **പരിഹാരം:**
 
 ```python
-# ചങ്കുകളായി വായിക്കുക
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # ചങ്ക് പ്രോസസ്സ് ചെയ്യുക
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
-# അല്ലെങ്കിൽ പ്രത്യേക കോളങ്ങൾ മാത്രം വായിക്കുക
+# Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
 
-# കൂടുതൽ കാര്യക്ഷമമായ ഡാറ്റാ ടൈപ്പുകൾ ഉപയോഗിക്കുക
+# Use more efficient data types
 df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 ```
 
-## Performance Issues
+## പ്രകടന പ്രശ്നങ്ങൾ
 
-### നോട്ട്‌ബുക്ക് പ്രകടനം മന്ദഗതിയിലാണ്
+### നോട്ട്ബുക്ക് മന്ദഗതിയിൽ പ്രവർത്തിക്കുന്നു
 
-**പ്രശ്നം:** നോട്ട്‌ബുക്കുകൾ വളരെ മന്ദഗതിയിലാണ് പ്രവർത്തിക്കുന്നത്
+**പ്രശ്നം:** നോട്ട്ബുക്കുകൾ വളരെ മന്ദഗതിയിലാണ് പ്രവർത്തിക്കുന്നത്
 
 **പരിഹാരം:**
 
-1. **Kernel റീസ്റ്റാർട്ട് ചെയ്ത് ഔട്ട്പുട്ട് ക്ലിയർ ചെയ്യുക**
+1. **കേർണൽ പുനരാരംഭിച്ച് ഔട്ട്പുട്ട് മായ്ക്കുക**
    - Kernel → Restart & Clear Output
 
-2. **ഉപയോഗിക്കാത്ത നോട്ട്‌ബുക്കുകൾ അടയ്ക്കുക**
+2. **ഉപയോഗിക്കാത്ത നോട്ട്ബുക്കുകൾ അടയ്ക്കുക**
 
 3. **കോഡ് ഒപ്റ്റിമൈസ് ചെയ്യുക:**
+
 ```python
-# ലൂപ്പുകൾക്ക് പകരം വെക്ടറൈസ്ഡ് ഓപ്പറേഷനുകൾ ഉപയോഗിക്കുക
-# മോശം:
+# Use vectorized operations instead of loops
+# Bad:
 result = []
 for x in data:
     result.append(x * 2)
 
-# നല്ലത്:
-result = data * 2  # NumPy/Pandas വെക്ടറൈസേഷൻ
+# Good:
+result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **വലിയ ഡാറ്റാസെറ്റുകൾ സാമ്പിൾ ചെയ്യുക:**
+4. **വലിയ ഡാറ്റാസെറ്റുകളുടെ സാമ്പിൾ ഉപയോഗിക്കുക:**
+
 ```python
-# വികസനത്തിനിടെ സാമ്പിളുമായി പ്രവർത്തിക്കുക
-df_sample = df.sample(n=1000)  # അല്ലെങ്കിൽ df.head(1000)
+# Work with sample during development
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### ബ്രൗസർ ക്രാഷ്
+### ബ്രൗസർ തകരുന്നു
 
-**പ്രശ്നം:** ബ്രൗസർ ക്രാഷ് ചെയ്യുന്നു അല്ലെങ്കിൽ പ്രതികരിക്കാതെ പോകുന്നു
+**പ്രശ്നം:** ബ്രൗസർ തകരുകയോ പ്രതികരിക്കാതാകുകയോ ചെയ്യുന്നു
 
 **പരിഹാരം:**
 
 1. ഉപയോഗിക്കാത്ത ടാബുകൾ അടയ്ക്കുക
-2. ബ്രൗസർ കാഷെ ക്ലിയർ ചെയ്യുക
-3. ബ്രൗസർ മെമ്മറി വർദ്ധിപ്പിക്കുക (Chrome: `chrome://settings/system`)
-4. JupyterLab ഉപയോഗിക്കുക:
+2. ബ്രൗസർ കാഷെ മായ്ക്കുക
+3. ബ്രൗസർ മെമ്മറി വർധിപ്പിക്കുക (Chrome: `chrome://settings/system`)
+4. പകരം JupyterLab ഉപയോഗിക്കുക:
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## Getting Additional Help
+## കൂടുതൽ സഹായം ലഭിക്കൽ
 
 ### സഹായം ചോദിക്കുന്നതിന് മുമ്പ്
 
-1. ഈ പ്രശ്നപരിഹാര ഗൈഡ് പരിശോധിക്കുക
-2. [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) തിരയുക
-3. [INSTALLATION.md](INSTALLATION.md) ഉം [USAGE.md](USAGE.md) ഉം അവലോകനം ചെയ്യുക
-4. പിഴവിന്റെ സന്ദേശം ഓൺലൈനിൽ തിരയാൻ ശ്രമിക്കുക
+1. ഈ ട്രബിൾഷൂട്ടിംഗ് ഗൈഡ് പരിശോധിക്കുക
+2. തിരയുക [GitHub പ്രശ്നങ്ങൾ](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. പരിശോധിക്കുക [INSTALLATION.md](INSTALLATION.md) യും [USAGE.md](USAGE.md)
+4. പിശക് സന്ദേശം ഓൺലൈനിൽ തിരയാൻ ശ്രമിക്കുക
 
-### സഹായം ചോദിക്കുന്ന വിധം
+### സഹായം എങ്ങനെ ചോദിക്കാം
 
-പ്രശ്നം സൃഷ്ടിക്കുമ്പോൾ അല്ലെങ്കിൽ സഹായം ചോദിക്കുമ്പോൾ ഉൾപ്പെടുത്തുക:
+ഒരു ഇഷ്യൂ സൃഷ്ടിക്കുമ്പോഴോ സഹായം ചോദിക്കുമ്പോഴോ, ഇവ ഉൾപ്പെടുത്തുക:
 
-1. **ഓപ്പറേറ്റിംഗ് സിസ്റ്റം**: Windows, macOS, അല്ലെങ്കിൽ Linux (ഏത് ഡിസ്‌ട്രിബ്യൂഷൻ)
-2. **Python പതിപ്പ്**: `python --version` ഓടിക്കുക
-3. **പിഴവ് സന്ദേശം**: പൂർണ്ണമായ പിഴവ് സന്ദേശം പകർത്തുക
-4. **പുനരാവർത്തനത്തിന് വേണ്ട ഘട്ടങ്ങൾ**: പിഴവ് സംഭവിക്കുന്നതിന് മുമ്പ് നിങ്ങൾ ചെയ്തത്
-5. **നിങ്ങൾ ശ്രമിച്ച കാര്യങ്ങൾ**: നിങ്ങൾ ഇതിനകം പരീക്ഷിച്ച പരിഹാരങ്ങൾ
+1. **ഓപ്പറേറ്റിംഗ് സിസ്റ്റം**: Windows, macOS, അല്ലെങ്കിൽ Linux (ഏത് വിതരണമാണ്)
+2. **Python പതിപ്പ്**: പ്രവർത്തിപ്പിക്കുക `python --version`
+3. **പിശക് സന്ദേശം**: പൂർണ്ണമായ പിശക് സന്ദേശം പകർത്തുക
+4. **പുനരാവർത്തിക്കാനുള്ള ഘട്ടങ്ങൾ**: പിശക് സംഭവിക്കുന്നതിന് മുമ്പ് നിങ്ങൾ ചെയ്തത്
+5. **നിങ്ങൾ പരീക്ഷിച്ച കാര്യങ്ങൾ**: നിങ്ങൾ ഇതിനകം പരീക്ഷിച്ച പരിഹാരങ്ങൾ
 
 **ഉദാഹരണം:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,27 +577,26 @@ jupyter lab
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
 ### കമ്മ്യൂണിറ്റി വിഭവങ്ങൾ
 
-- **GitHub Issues**: [Create an issue](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Join our community](https://aka.ms/ds4beginners/discord)
-- **Discussions**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [Q&A Forums](https://docs.microsoft.com/answers/)
+- **GitHub Issues**: [പുനരാവർത്തിക്കാവുന്ന പാഠത്തിലെയോ സാമ്പിളിലെയോ പിശക് റിപ്പോർട്ട് ചെയ്യുക](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [കോഴ്‌സിനെയോ സജ്ജീകരണത്തെയോ കുറിച്ചുള്ള ചോദ്യങ്ങൾ നിർദ്ദിഷ്ട ചാനലിൽ ചോദിക്കുക](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [ചോദ്യോത്തര ഫോറങ്ങൾ](https://docs.microsoft.com/answers/)
 
 ### ബന്ധപ്പെട്ട ഡോക്യുമെന്റേഷൻ
 
-- [INSTALLATION.md](INSTALLATION.md) - സെറ്റപ്പ് നിർദ്ദേശങ്ങൾ
-- [USAGE.md](USAGE.md) - പാഠ്യപദ്ധതി ഉപയോഗിക്കുന്ന വിധം
-- [CONTRIBUTING.md](CONTRIBUTING.md) - സംഭാവന ചെയ്യാനുള്ള മാർഗ്ഗങ്ങൾ
-- [README.md](README.md) - പ്രോജക്ട് അവലോകനം
+- [INSTALLATION.md](INSTALLATION.md) - സജ്ജീകരണ നിർദ്ദേശങ്ങൾ
+- [USAGE.md](USAGE.md) - പാഠ്യപദ്ധതി എങ്ങനെ ഉപയോഗിക്കാം
+- [CONTRIBUTING.md](CONTRIBUTING.md) - എങ്ങനെ സംഭാവന ചെയ്യാം
+- [README.md](README.md) - പ്രോജക്റ്റിന്റെ അവലോകനം
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാപത്രം**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, സ്വയം പ്രവർത്തിക്കുന്ന വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖയാണ് പ്രാമാണികമായ ഉറവിടം എന്ന് പരിഗണിക്കേണ്ടതാണ്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

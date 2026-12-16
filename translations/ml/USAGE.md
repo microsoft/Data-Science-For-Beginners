@@ -38,23 +38,23 @@
 ### ഒരു പാഠത്തിനുള്ള ഉദാഹരണ പ്രവൃത്തിപദ്ധതി
 
 ```bash
-# 1. പാഠം ഡയറക്ടറിയിലേക്ക് നാവിഗേറ്റ് ചെയ്യുക
+# 1. Navigate to the lesson directory
 cd 1-Introduction/01-defining-data-science
 
-# 2. README.md വായിക്കുക
-# README.md നിങ്ങളുടെ ബ്രൗസറിലോ എഡിറ്ററിലോ തുറക്കുക
+# 2. Read the README.md
+# Open README.md in your browser or editor
 
-# 3. പൂർവ്വപാഠം ക്വിസ് എടുക്കുക
-# README-യിലെ ക്വിസ് ലിങ്കിൽ ക്ലിക്ക് ചെയ്യുക
+# 3. Take the pre-lesson quiz
+# Click the quiz link in the README
 
-# 4. Jupyter നോട്ട്‌ബുക്ക് തുറക്കുക (ലഭ്യമായാൽ)
-jupyter notebook
+# 4. Open the Jupyter notebook (if available)
+jupyter lab
 
-# 5. നോട്ട്‌ബുക്കിലെ അഭ്യാസങ്ങൾ പൂർത്തിയാക്കുക
+# 5. Complete the exercises in the notebook
 
-# 6. അസൈൻമെന്റിൽ പ്രവർത്തിക്കുക
+# 6. Work on the assignment
 
-# 7. പാശ്ചാത്യപാഠം ക്വിസ് എടുക്കുക
+# 7. Take the post-lesson quiz
 ```
 
 ## ജുപിറ്റർ നോട്ട്‌ബുക്കുകളുമായി പ്രവർത്തിക്കൽ
@@ -62,43 +62,44 @@ jupyter notebook
 ### ജുപിറ്റർ ആരംഭിക്കൽ
 
 ```bash
-# നിങ്ങളുടെ വെർച്വൽ എൻവയോൺമെന്റ് സജീവമാക്കുക
-source venv/bin/activate  # മാക്‌ഓഎസ്/ലിനക്സിൽ
-# അല്ലെങ്കിൽ
-venv\Scripts\activate  # വിൻഡോസിൽ
+# Activate your virtual environment
+source venv/bin/activate  # On macOS/Linux
+# OR
+venv\Scripts\activate  # On Windows
 
-# റിപോസിറ്ററി റൂട്ടിൽ നിന്ന് ജുപിറ്റർ ആരംഭിക്കുക
-jupyter notebook
+# Start Jupyter from the repository root
+jupyter lab
 ```
 
 ### നോട്ട്‌ബുക്ക് സെല്ലുകൾ പ്രവർത്തിപ്പിക്കൽ
 
-1. **ഒരു സെൽ പ്രവർത്തിപ്പിക്കുക**: `Shift + Enter` അമർത്തുക അല്ലെങ്കിൽ "Run" ബട്ടൺ ക്ലിക്ക് ചെയ്യുക
-2. **എല്ലാ സെല്ലുകളും പ്രവർത്തിപ്പിക്കുക**: മെനുവിൽ നിന്ന് "Cell" → "Run All" തിരഞ്ഞെടുക്കുക
-3. **കേർണൽ പുനരാരംഭിക്കുക**: പ്രശ്നങ്ങൾ ഉണ്ടെങ്കിൽ "Kernel" → "Restart" തിരഞ്ഞെടുക്കുക
+1. **ഒരു സെൽ പ്രവർത്തിപ്പിക്കുക**: അമർത്തുക `Shift + Enter` അല്ലെങ്കിൽ "Run" ബട്ടൺ ക്ലിക്ക് ചെയ്യുക
+2. **എല്ലാ സെല്ലുകളും പ്രവർത്തിപ്പിക്കുക**: JupyterLab-ൽ, "Run" → "Run All Cells" തിരഞ്ഞെടുക്കുക
+3. **കേർണൽ പുനരാരംഭിക്കുക**: പ്രശ്നങ്ങൾ നേരിടുകയാണെങ്കിൽ "Kernel" → "Restart" തിരഞ്ഞെടുക്കുക
 
 ### ഉദാഹരണം: നോട്ട്‌ബുക്കിൽ ഡാറ്റയുമായി പ്രവർത്തിക്കൽ
 
 ```python
-# ആവശ്യമായ ലൈബ്രറികൾ ഇറക്കുമതി ചെയ്യുക
+# Import required libraries
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# ഒരു ഡാറ്റാസെറ്റ് ലോഡ് ചെയ്യുക
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
-# ഡാറ്റ പരിശോധിക്കുക
+# Explore the data
 df.head()
 df.info()
 df.describe()
 
-# ഒരു ദൃശ്യവൽക്കരണം സൃഷ്ടിക്കുക
+# Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
@@ -113,13 +114,13 @@ plt.show()
 ### ക്വിസ് ആപ്പ് ലോക്കലായി പ്രവർത്തിപ്പിക്കൽ
 
 ```bash
-# ക്വിസ് ആപ്പ് ഡയറക്ടറിയിലേക്ക് നാവിഗേറ്റ് ചെയ്യുക
+# Navigate to quiz app directory
 cd quiz-app
 
-# ഡെവലപ്പ്മെന്റ് സർവർ ആരംഭിക്കുക
+# Start the development server
 npm run serve
 
-# http://localhost:8080 ൽ ആക്‌സസ് ചെയ്യുക
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
 ### ക്വിസുകൾ എടുക്കൽ
@@ -186,13 +187,19 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 ### പ്രവൃത്തിപദ്ധതി 4: ക്ലൗഡ്-അധിഷ്ഠിത ഡാറ്റാ സയൻസ്
 
 ```bash
-# ക്ലൗഡ് ഡാറ്റ സയൻസ് പഠിക്കുക (പാഠങ്ങൾ 17-19)
+# Learn about cloud data science (Lessons 17-19)
 cd 5-Data-Science-In-Cloud
 
-# 17: ക്ലൗഡ് ഡാറ്റ സയൻസിലേക്ക് പരിചയം
-# 18: ലോ-കോഡ് എംഎൽ ടൂളുകൾ
-# 19: അസ്യൂർ മെഷീൻ ലേണിംഗ് സ്റ്റുഡിയോ
+# 17: Introduction to Cloud Data Science
+# 18: Low-Code ML Tools
+# 19: Azure Machine Learning SDK v2
 ```
+
+ഈ ട്രാക്കിൽ Azure ML Studio-യിലും Azure ML
+SDK v2-ലും ക്ലാസിക്കൽ മെഷീൻ ലേണിംഗ് ഉപയോഗിക്കുന്നു. ജനറേറ്റീവ് AI ഒരു വേറിട്ട, ഐച്ഛിക വിഷയമാണ്: ഉപയോഗിക്കുക
+[തുടക്കക്കാർക്കായുള്ള ജനറേറ്റീവ് AI](https://github.com/microsoft/generative-ai-for-beginners)
+ജനറേറ്റീവ് AI-യെയും Microsoft Foundry-യെയും കുറിച്ചുള്ള ഒരു ആമുഖത്തിനായി. ഇത് ഒരു
+ഈ പാഠങ്ങൾ പൂർത്തിയാക്കാനുള്ള മുൻവ്യവസ്ഥയല്ല.
 
 ## സ്വയം പഠിക്കുന്നവർക്കുള്ള ടിപ്പുകൾ
 
@@ -214,9 +221,8 @@ echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 
 ### സമൂഹവുമായി ഇടപഴകുക
 
-- [ഡിസ്‌കോർഡ് സമൂഹം](https://aka.ms/ds4beginners/discord)യിൽ ചേരുക
-- ഡിസ്‌കോർഡിലെ #Data-Science-for-Beginners ചാനലിൽ പങ്കെടുക്കുക [Discord Discussions](https://aka.ms/ds4beginners/discord)
-- നിങ്ങളുടെ പുരോഗതി പങ്കുവെക്കുകയും ചോദ്യങ്ങൾ ചോദിക്കുകയും ചെയ്യുക
+- ചേരൂ [പ്രത്യേക Discord ചാനൽ](https://aka.ms/foundry/discord)
+- നിങ്ങളുടെ പുരോഗതി പങ്കിടുകയും ചോദ്യങ്ങൾ ചോദിക്കുകയും ചെയ്യുക
 
 ### നിങ്ങളുടെ സ്വന്തം പ്രോജക്ടുകൾ നിർമ്മിക്കുക
 
@@ -240,8 +246,8 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ### ക്ലാസ്‌റൂം ക്രമീകരണം
 
-1. വിശദമായ മാർഗ്ഗനിർദ്ദേശങ്ങൾക്ക് [for-teachers.md](for-teachers.md) പരിശോധിക്കുക
-2. പങ്കുവെക്കുന്ന പരിസ്ഥിതി സജ്ജമാക്കുക (GitHub Classroom അല്ലെങ്കിൽ Codespaces)
+1. പരിശോധിക്കുക [for-teachers.md](for-teachers.md) വിശദമായ മാർഗനിർദേശങ്ങൾക്ക്
+2. Codespaces പോലുള്ള പങ്കിട്ട പരിതസ്ഥിതിയും പിന്തുണയ്ക്കുന്ന ഒരു അസൈൻമെന്റ് മാനേജ്മെന്റ് ഉപകരണവും തിരഞ്ഞെടുക്കുക. GitHub Classroom 2026 ഓഗസ്റ്റിൽ പ്രവർത്തനം നിർത്തി; കാണുക [for-teachers.md](for-teachers.md).
 3. ഒരു ആശയവിനിമയ ചാനൽ സ്ഥാപിക്കുക (Discord, Slack, അല്ലെങ്കിൽ Teams)
 
 ### പാഠം പദ്ധതിയിടൽ
@@ -258,11 +264,11 @@ my_data = pd.read_csv('my-project/data.csv')
 ### ഓഫ്‌ലൈൻ ആക്‌സസിനായി ഡോക്സിഫൈ പ്രവർത്തിപ്പിക്കൽ
 
 ```bash
-# ക്ലാസ് റൂം ഉപയോഗത്തിനായി ഡോക്യുമെന്റേഷൻ ലോക്കലായി സർവ് ചെയ്യുക
+# Serve documentation locally for classroom use
 docsify serve
 
-# വിദ്യാർത്ഥികൾ localhost:3000 ൽ പ്രവേശിക്കാം
-# പ്രാഥമിക ക്രമീകരണത്തിന് ശേഷം ഇന്റർനെറ്റ് ആവശ്യമില്ല
+# Students can access at localhost:3000
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
 ### അസൈൻമെന്റ് ഗ്രേഡിംഗ്
@@ -298,6 +304,8 @@ Deliverables:
 ## ഓഫ്‌ലൈൻ പ്രവർത്തനം
 
 ### വിഭവങ്ങൾ ഡൗൺലോഡ് ചെയ്യുക
+
+പാക്കേജിൽ ഉൾപ്പെടുത്തിയിരിക്കുന്ന പ്രാദേശിക ഡാറ്റാസെറ്റുകളും ഇൻസ്റ്റാൾ ചെയ്ത Python ലൈബ്രറികളും നെറ്റ്‌വർക്ക് കണക്ഷനില്ലാതെയും ഉപയോഗിക്കാം. ഡോക്യുമെന്റേഷൻ വെബ്‌സൈറ്റ് ഇപ്പോഴും CDN അസറ്റുകൾ ലോഡ് ചെയ്യുന്നു; മറ്റിടങ്ങളിൽ ഹോസ്റ്റ് ചെയ്തിരിക്കുന്ന റിമോട്ട് നോട്ട്ബുക്കുകൾ, വീഡിയോകൾ, ക്വിസുകൾ, Azure അഭ്യാസങ്ങൾ എന്നിവയ്ക്ക് പ്രത്യേക നെറ്റ്‌വർക്ക് ആവശ്യകതകളുണ്ട്. ഒരു ക്ലോണിൽ എല്ലാ വിഭവങ്ങളും ഉണ്ടാകുമെന്ന് കരുതാതെ, നിങ്ങൾ ആസൂത്രണം ചെയ്ത ക്ലാസ്‌റൂം പ്രവർത്തനങ്ങൾ ഓഫ്‌ലൈനായി മുൻകൂട്ടി പരീക്ഷിക്കുക.
 
 ```bash
 # മുഴുവൻ റിപ്പോസിറ്ററി ക്ലോൺ ചെയ്യുക
@@ -339,11 +347,19 @@ cd translations/de  # ജർമ്മൻ
 
 ## അധിക വിഭവങ്ങൾ
 
+### Microsoft പാഠ്യപദ്ധതികളുമായി തുടരുക
+
+- [തുടക്കക്കാർക്കായുള്ള മെഷീൻ ലേണിംഗ്](https://github.com/microsoft/ML-For-Beginners): ഡാറ്റ തയ്യാറാക്കൽ പാഠങ്ങൾക്ക് ശേഷം പരമ്പരാഗത റിഗ്രഷൻ, വർഗ്ഗീകരണം, ക്ലസ്റ്ററിംഗ്, മോഡൽ വിലയിരുത്തൽ എന്നിവയിൽ കൂടുതൽ ആഴത്തിൽ പഠിക്കുക.
+- [തുടക്കക്കാർക്കായുള്ള AI](https://github.com/microsoft/AI-For-Beginners): അടിസ്ഥാന ഡാറ്റാ പ്രവർത്തനക്രമം മനസ്സിലാക്കിയ ശേഷം ന്യൂറൽ നെറ്റ്‌വർക്കുകൾ, കമ്പ്യൂട്ടർ വിഷൻ, ഭാഷാ പ്രോസസ്സിംഗ് എന്നിവ പര്യവേക്ഷണം ചെയ്യുക.
+- [തുടക്കക്കാർക്കായുള്ള വെബ് ഡെവലപ്‌മെന്റ്](https://github.com/microsoft/Web-Dev-For-Beginners): പാഠം 13-ലെ ഇന്ററാക്ടീവ് ദൃശ്യവൽക്കരണം വിപുലീകരിക്കുന്നതിന് മുമ്പ് HTML, CSS, JavaScript കഴിവുകൾ വളർത്തിയെടുക്കുക.
+
+ഇവ എല്ലാ പാഠങ്ങൾക്കും നിർബന്ധമായ മുൻവ്യവസ്ഥകളല്ല, ഐച്ഛികമായ അടുത്ത ഘട്ടങ്ങളാണ്. ഈ കോഴ്സിലെ ക്ലൗഡ് ട്രാക്ക് ഇപ്പോഴും **Azure Machine Learning** ആണ്—പരമ്പരാഗത പട്ടികാധിഷ്ഠിത ML-നായി, നിലവിലെ Studio workflows-ഉം SDK v2-ഉം ഉപയോഗിച്ച്; ഇത് മറ്റൊരു AI പ്ലാറ്റ്ഫോമിലേക്ക് മാറുന്നില്ല.
+
 ### പഠനം തുടരുക
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - അധിക പഠന പാതകൾ
-- [Student Hub](https://docs.microsoft.com/learn/student-hub) - വിദ്യാർത്ഥികൾക്കുള്ള വിഭവങ്ങൾ
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - സമൂഹ ഫോറം
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - കൂടുതൽ പഠന പാതകൾ
+- [Student Hub](https://docs.microsoft.com/learn/student-hub) - വിദ്യാർത്ഥികൾക്കായുള്ള വിഭവങ്ങൾ
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - ഐച്ഛിക AI കമ്മ്യൂണിറ്റി ഫോറം, ഈ കോഴ്‌സിന്റെ പരമ്പരാഗത Azure ML ട്രാക്കിൽ നിന്ന് വേറിട്ടത്
 
 ### ബന്ധപ്പെട്ട പാഠ്യപദ്ധതികൾ
 
@@ -362,6 +378,6 @@ cd translations/de  # ജർമ്മൻ
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാപത്രം**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, യന്ത്രം ചെയ്ത വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖയാണ് പ്രാമാണികമായ ഉറവിടം എന്ന് കരുതേണ്ടതാണ്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ വ്യാഖ്യാനക്കേടുകൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

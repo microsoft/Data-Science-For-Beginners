@@ -2,27 +2,30 @@
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ml/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|അനുപാതങ്ങൾ ദൃശ്യവൽക്കരിക്കൽ - _സ്കെച്ച്നോട്ട് [@nitya](https://twitter.com/nitya) യിൽ നിന്നുള്ളത്_ |
+|അനുപാതങ്ങൾ ദൃശ്യവൽക്കരിക്കൽ - _സ്കെച്ച്നോട്ട് തയ്യാറാക്കിയത് [@nitya](https://twitter.com/nitya)_ |
 
-ഈ പാഠത്തിൽ, നിങ്ങൾ മഷ്‌റൂമുകളെക്കുറിച്ചുള്ള ഒരു dataset-ൽ വിവിധ തരത്തിലുള്ള ഫംഗികൾ എത്രമാത്രം ഉള്ളുവെന്ന് പോലുള്ള അനുപാതങ്ങൾ ദൃശ്യവൽക്കരിക്കാൻ പ്രകൃതിനിരീക്ഷണ dataset ഉപയോഗിക്കും. Audubon-ൽ നിന്നുള്ള 23 സ്പീഷീസുകളുള്ള Agaricus, Lepiota കുടുംബങ്ങളിലെ ഗില്ലഡ് മഷ്‌റൂമുകളുടെ വിവരങ്ങൾ ഉൾക്കൊള്ളുന്ന dataset ഉപയോഗിച്ച് ഈ രസകരമായ ഫംഗികൾ പരിശോധിക്കാം. നിങ്ങൾ പരീക്ഷിക്കാനിരിക്കുന്ന രുചികരമായ ദൃശ്യവൽക്കരണങ്ങൾ:
+ഈ പാഠത്തിൽ, നിങ്ങൾ ദൃശ്യവൽക്കരിക്കുക **അനുപാതങ്ങൾ**: ആകെ നിരീക്ഷണങ്ങളുടെ എണ്ണത്താൽ ഹരിച്ച വിഭാഗങ്ങളുടെ എണ്ണമാണ്. Agaricus/Lepiota കൂൺ ഡാറ്റാസെറ്റിൽ 23 നിരകളുള്ള 8,124 സാങ്കൽപ്പിക സാമ്പിളുകളുണ്ട്. നിരകളുടെ എണ്ണം വ്യത്യസ്ത ഇനങ്ങളുടെ എണ്ണമോ പ്രകൃതിയിലെ അവയുടെ വ്യാപ്തിയുടെ കണക്കുകൂട്ടലോ അല്ല.
+
+ഈ സാമ്പിളുകൾ ഡാറ്റാ വിശകലനം പഠിക്കാനുള്ളതാണ്; യഥാർത്ഥ കൂൺ ഭക്ഷിക്കാൻ സുരക്ഷിതമാണോ എന്ന് തീരുമാനിക്കാനുള്ളതല്ല. ഒരു സമഗ്രത്തിന്റെ ഭാഗങ്ങൾ പ്രദർശിപ്പിക്കുന്ന മൂന്ന് രീതികൾ നിങ്ങൾ താരതമ്യം ചെയ്യും:
 
 - പൈ ചാർട്ടുകൾ 🥧
 - ഡോണട്ട് ചാർട്ടുകൾ 🍩
 - വാഫിൾ ചാർട്ടുകൾ 🧇
 
-> 💡 Microsoft Research-ന്റെ [Charticulator](https://charticulator.com) എന്ന വളരെ രസകരമായ പ്രോജക്ട് ഡാറ്റാ ദൃശ്യവൽക്കരണങ്ങൾക്ക് സൗജന്യമായ ഡ്രാഗ് ആൻഡ് ഡ്രോപ്പ് ഇന്റർഫേസ് നൽകുന്നു. അവരുടെ ട്യൂട്ടോറിയലുകളിൽ ഒന്നിൽ ഈ മഷ്‌റൂം dataset-ഉം ഉപയോഗിക്കുന്നു! അതിനാൽ നിങ്ങൾക്ക് ഡാറ്റ പരിശോധിക്കാനും ലൈബ്രറി പഠിക്കാനും ഒരേ സമയം സാധിക്കും: [Charticulator tutorial](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 കൂൺ ഡാറ്റാസെറ്റ് പരിശോധിക്കാൻ ഈ പാഠത്തിലെ ggplot2 ഉദാഹരണങ്ങൾ ഉപയോഗിക്കുക. Microsoft-ന്റെ [Charticulator ശേഖരം](https://github.com/microsoft/charticulator) ആർക്കൈവ് ചെയ്തതാണ്; അതിലെ പഴയ ട്യൂട്ടോറിയലുകൾ നിർബന്ധമായോ പരിപാലിക്കപ്പെടുന്ന പഠനപാതയായോ ഇല്ല.
 
-## [പാഠം മുൻകൂർ ക്വിസ്](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+## [പാഠത്തിനു മുമ്പുള്ള ക്വിസ്](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-## നിങ്ങളുടെ മഷ്‌റൂമുകളെ പരിചയപ്പെടുക 🍄
+## നിങ്ങളുടെ കൂണുകളെ പരിചയപ്പെടൂ 🍄
 
-മഷ്‌റൂമുകൾ വളരെ രസകരമാണ്. അവ പഠിക്കാൻ ഒരു dataset ഇറക്കുമതി ചെയ്യാം:
+ഈ പാഠത്തിന്റെ ഡയറക്ടറിയിൽ R ആരംഭിക്കുക `ggplot2` കൂടാതെ `dplyr` മുൻകൂട്ടി ഇൻസ്റ്റാൾ ചെയ്തിരിക്കണം; കാണുക [R സജ്ജീകരണവും സാധൂകരണ മാർഗ്ഗനിർദ്ദേശവും](../README.md). ഈ സാങ്കൽപ്പിക കൂൺ സാമ്പിളുകൾ വിശകലനം പഠിപ്പിക്കാനാണ്; സുരക്ഷിതമായി തിരിച്ചറിയാനോ ഭക്ഷ്യയോഗ്യത നിർണയിക്കാനോ അല്ല. അവ ഇറക്കുമതി ചെയ്യാം:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-ഒരു പട്ടിക വിശകലനത്തിന് മികച്ച ഡാറ്റയോടുകൂടി പ്രിന്റ് ചെയ്യുന്നു:
+
+വിശകലനത്തിന് ഉപയോഗപ്രദമായ ചില ഡാറ്റകളുള്ള ഒരു പട്ടിക അച്ചടിക്കുന്നു:
 
 
 | class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
@@ -30,17 +33,17 @@ head(mushrooms)
 | Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
 | Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
 | Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
-| Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban 
-| Edible | Convex       |Smooth       | Green     | No Bruises| None   |Free            | Crowded       | Broad     | Black      | Tapering   | Equal      |  Smooth | Smooth                    | White                 | White                  | Partial    | White     | One         | Evanescent | Brown             | Abundant | Grasses
-|Edible  |  Convex      | Scaly   | Yellow         | Bruises  | Almond  | Free | Close  |   Broad   |   Brown  | Enlarging   |   Club                      | Smooth                  | Smooth    | White                 |  White                | Partial      | White    |  One  |  Pendant | Black   | Numerous | Grasses
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
       
-തുടക്കത്തിൽ, നിങ്ങൾ കാണും എല്ലാ ഡാറ്റയും വാചകരൂപത്തിലാണ്. ഈ ഡാറ്റ ഒരു ചാർട്ടിൽ ഉപയോഗിക്കാൻ കഴിയുന്നതായി മാറ്റേണ്ടതുണ്ട്. വാസ്തവത്തിൽ, ഡാറ്റയുടെ ഭൂരിഭാഗവും ഒരു ഒബ്ജക്റ്റായി പ്രതിനിധീകരിച്ചിരിക്കുന്നു:
+നിരകൾ വിഭാഗങ്ങളെ വാചകങ്ങളായി വിവരിക്കുന്നു. അനുപാതങ്ങൾ വരയ്ക്കാൻ, ഓരോ വിഭാഗത്തിലെയും നിരകൾ എണ്ണുക; വിഭാഗനാമങ്ങൾക്ക് ഇഷ്ടാനുസൃത സംഖ്യകൾ നൽകേണ്ടതില്ല. `names()` നിരകളുടെ പേരുകളാണ് കാണിക്കുന്നത്, അവയുടെ ഡാറ്റാ തരങ്ങളല്ല. സ്ഥിരസ്ഥിതിയായി, `read.csv()` നിരകളുടെ പേരിലെ ഹൈഫനുകൾ ഡോട്ടുകളാക്കി മാറ്റുന്നു; അതുകൊണ്ടാണ് കോഡ് ഉപയോഗിക്കുന്നത് `cap.color` അതിനുപകരം `cap-color`:
 
 ```r
 names(mushrooms)
 ```
 
-ഫലമായി:
+ഫലം ഇതാണ്:
 
 ```output
 [1] "class"                    "cap.shape"               
@@ -56,7 +59,8 @@ names(mushrooms)
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-ഈ ഡാറ്റ എടുത്ത് 'class' കോളം ഒരു category ആയി മാറ്റുക:
+
+നിരകളെ ഗ്രൂപ്പുചെയ്യുക `class` നിര, തുടർന്ന് ഉപയോഗിക്കുക `n()` ഓരോ ഗ്രൂപ്പിലെയും സാമ്പിളുകൾ എണ്ണാൻ:
 
 ```r
 library(dplyr)
@@ -66,9 +70,10 @@ grouped=mushrooms %>%
 ```
 
 
-ഇപ്പോൾ, മഷ്‌റൂം ഡാറ്റ പ്രിന്റ് ചെയ്താൽ, വിഷം ഉള്ള/ഭക്ഷ്യയോഗ്യമായ ക്ലാസുകൾ അനുസരിച്ച് വിഭാഗീകരിച്ചിട്ടുണ്ടെന്ന് കാണാം:
+പുതിയ സംഗ്രഹം അച്ചടിക്കുക `grouped`; യഥാർത്ഥ നിരകൾ `mushrooms` ലഭ്യമായി തുടരും:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
 
@@ -79,31 +84,36 @@ View(grouped)
 
 
 
-ഈ പട്ടികയിൽ നൽകിയ ക്രമം അനുസരിച്ച് നിങ്ങളുടെ ക്ലാസ് category ലേബലുകൾ സൃഷ്ടിച്ചാൽ, ഒരു പൈ ചാർട്ട് നിർമ്മിക്കാം. 
+ഈ പട്ടികയിൽ കാണിച്ച ക്രമം പിന്തുടർന്ന് നിങ്ങളുടെ ക്ലാസ് വിഭാഗ ലേബലുകൾ സൃഷ്ടിച്ചാൽ, ഒരു പൈ ചാർട്ട് നിർമ്മിക്കാം. 
 
 ## പൈ!
+
+ഒരു **പൈ ചാർട്ട്** എണ്ണങ്ങൾക്ക് ആനുപാതികമായി ഒരു വൃത്തത്തെ കഷണങ്ങളായി വിഭജിക്കുന്നു. രണ്ട് ക്ലാസുകളും ചേർന്ന് 8,124 സാമ്പിളുകളുടെ സമഗ്രമാണ്: 51.8% ഭക്ഷ്യയോഗ്യവും 48.2% വിഷമുള്ളതും. കഷണങ്ങളുടെ കോണുകളിൽ നിന്ന് മൂല്യങ്ങൾ ഊഹിക്കേണ്ടിവരാതിരിക്കാൻ പട്ടിക ചാർട്ടിനൊപ്പം വയ്ക്കുക.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-ഇവിടെ, ഈ ഡാറ്റയുടെ അനുപാതങ്ങൾ ഈ രണ്ട് മഷ്‌റൂം ക്ലാസുകൾ അനുസരിച്ച് കാണിക്കുന്ന ഒരു പൈ ചാർട്ട്. ലേബലുകളുടെ ക്രമം ശരിയാണെന്ന് ഉറപ്പാക്കുന്നത് വളരെ പ്രധാനമാണ്, പ്രത്യേകിച്ച് ഇവിടെ, അതിനാൽ ലേബൽ അറേ എങ്ങനെ നിർമ്മിക്കപ്പെടുന്നു എന്ന് പരിശോധിക്കുക!
 
-![pie chart](../../../../../translated_images/ml/pie1-wb.685df063673751f4.webp)
+ഇതാ, കൂണുകളുടെ ഈ രണ്ട് ക്ലാസുകൾ അനുസരിച്ച് ഡാറ്റയുടെ അനുപാതങ്ങൾ കാണിക്കുന്ന ഒരു പൈ ചാർട്ട്. ലേബലുകളുടെ ക്രമം ശരിയായിരിക്കേണ്ടത് വളരെ പ്രധാനമാണ്, പ്രത്യേകിച്ച് ഇവിടെ; അതിനാൽ ലേബൽ നിര നിർമ്മിച്ചിരിക്കുന്ന ക്രമം ഉറപ്പായും പരിശോധിക്കുക!
 
-## ഡോണട്ടുകൾ!
+![പൈ ചാർട്ട്](../../../../../translated_images/ml/pie1-wb.685df063673751f4.webp)
 
-കുറച്ച് കൂടുതൽ ദൃശ്യപരമായി ആകർഷകമായ പൈ ചാർട്ട് ഒരു ഡോണട്ട് ചാർട്ടാണ്, ഇത് മധ്യത്തിൽ ഒരു തുരുവുള്ള പൈ ചാർട്ടാണ്. ഈ രീതിയിൽ നമ്മുടെ ഡാറ്റ നോക്കാം.
+## ഡോണട്ട് ചാർട്ടുകൾ!
 
-മഷ്‌റൂമുകൾ വളരുന്ന വിവിധ ഹാബിറ്റാറ്റുകൾ നോക്കാം:
+കാഴ്ചയ്ക്ക് അൽപ്പം കൂടുതൽ ആകർഷകമായ പൈ ചാർട്ടാണ് ഡോണട്ട് ചാർട്ട്; നടുവിൽ ഒരു ദ്വാരമുള്ള പൈ ചാർട്ടാണിത്. ഈ രീതി ഉപയോഗിച്ച് നമ്മുടെ ഡാറ്റ നോക്കാം.
+
+കൂണുകൾ വളരുന്ന വിവിധ ആവാസവ്യവസ്ഥകൾ പരിശോധിക്കൂ:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-ഫലമായി:
+
+ഫലം ഇതാണ്:
+
 | habitat| count |
 | --------- | --------- |
 | Grasses    | 2148 |
@@ -115,63 +125,74 @@ View(habitat)
 | Wood| 3148 |
 
 
-ഇവിടെ, നിങ്ങൾ ഡാറ്റ ഹാബിറ്റാറ്റ് അനുസരിച്ച് ഗ്രൂപ്പ് ചെയ്യുന്നു. 7 ഹാബിറ്റാറ്റുകൾ പട്ടികപ്പെടുത്തിയിട്ടുണ്ട്, അതിനാൽ അവ ഡോണട്ട് ചാർട്ടിന്റെ ലേബലുകളായി ഉപയോഗിക്കുക:
+ഇവിടെ, ആവാസവ്യവസ്ഥ അനുസരിച്ചാണ് നിങ്ങളുടെ ഡാറ്റ ഗ്രൂപ്പുചെയ്യുന്നത്. പട്ടികയിൽ 7 വിഭാഗങ്ങളുണ്ട്; അവ ഡോണട്ട് ചാർട്ടിന്റെ ലേബലുകളായി ഉപയോഗിക്കുക:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
-![donut chart](../../../../../translated_images/ml/donut-wb.34e6fb275da9d834.webp)
+![ഡോണട്ട് ചാർട്ട്](../../../../../translated_images/ml/donut-wb.34e6fb275da9d834.webp)
 
-ഈ കോഡ് രണ്ട് ലൈബ്രറികൾ ഉപയോഗിക്കുന്നു - ggplot2, webr. webr ലൈബ്രറിയുടെ PieDonut ഫംഗ്ഷൻ ഉപയോഗിച്ച്, ഡോണട്ട് ചാർട്ട് എളുപ്പത്തിൽ സൃഷ്ടിക്കാം!
+ഈ കോഡ് ggplot2 മാത്രം ഉപയോഗിക്കുന്നു: സ്റ്റാക്ക് ചെയ്ത ഒരു കോളം ധ്രുവീയ കോർഡിനേറ്റുകളിൽ വളയമാകുന്നു. എണ്ണങ്ങളിലുള്ള അതേ ആവാസവ്യവസ്ഥ നിരയിൽ നിന്നാണ് ലേബലുകൾ ലഭിക്കുന്നത്.
 
-R-ൽ ഡോണട്ട് ചാർട്ടുകൾ ggplot2 ലൈബ്രറി മാത്രം ഉപയോഗിച്ച് ഉണ്ടാക്കാം. അതിനെക്കുറിച്ച് കൂടുതൽ അറിയാൻ [ഇവിടെ](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) കാണുക, സ്വയം പരീക്ഷിക്കാം.
+ഏഴ് വിഭാഗങ്ങൾക്കായി, കഷണങ്ങളെക്കാൾ ലേബലുകളുള്ള തിരശ്ചീന ബാർ ചാർട്ടിൽ താരതമ്യം ചെയ്യുന്നത് പലപ്പോഴും എളുപ്പമാണ്. നിറങ്ങളെ ആശ്രയിക്കാതെ മൂല്യങ്ങൾ ലഭ്യമാക്കാൻ ആവാസവ്യവസ്ഥകളുടെ എണ്ണപ്പട്ടിക ഏതെങ്കിലും ചാർട്ടിനൊപ്പം വയ്ക്കുക.
 
-ഇപ്പോൾ നിങ്ങൾക്ക് ഡാറ്റ ഗ്രൂപ്പ് ചെയ്ത് പൈ അല്ലെങ്കിൽ ഡോണട്ട് ആയി പ്രദർശിപ്പിക്കാമെന്ന് അറിയാം, മറ്റ് ചാർട്ട് തരങ്ങൾ പരീക്ഷിക്കാം. വാഫിൾ ചാർട്ട് പരീക്ഷിക്കുക, ഇത് അളവുകൾ പരിശോധിക്കുന്ന മറ്റൊരു രീതി മാത്രമാണ്.
-## വാഫിൾസ്!
+ഡാറ്റ ഗ്രൂപ്പുചെയ്ത് പൈ അല്ലെങ്കിൽ ഡോണട്ട് ചാർട്ടായി പ്രദർശിപ്പിക്കുന്നത് ഇപ്പോൾ നിങ്ങൾക്കറിയാം. ഇനി മറ്റ് ചാർട്ട് തരങ്ങളും പരീക്ഷിക്കാം. അളവ് പരിശോധിക്കാനുള്ള മറ്റൊരു രീതിയായ വാഫിൾ ചാർട്ട് പരീക്ഷിക്കുക.
 
-'വാഫിൾ' തരം ചാർട്ട് അളവുകൾ 2D ചതുരങ്ങളായി ദൃശ്യവൽക്കരിക്കുന്ന മറ്റൊരു രീതി ആണ്. ഈ dataset-ലെ മഷ്‌റൂം ക്യാപ് നിറങ്ങളുടെ വ്യത്യസ്ത അളവുകൾ ദൃശ്യവൽക്കരിക്കാൻ ശ്രമിക്കുക. ഇതിന്, [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) എന്ന സഹായക ലൈബ്രറി ഇൻസ്റ്റാൾ ചെയ്ത് ഉപയോഗിക്കണം:
+## വാഫിൾ ചാർട്ടുകൾ!
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
+ഒരു വാഫിൾ ചാർട്ട് അനുപാതങ്ങളെ ചതുരങ്ങളുടെ ഗ്രിഡായി കാണിക്കുന്നു. വിശകലനത്തിനിടെ മറ്റൊരു പാക്കേജ് ഇൻസ്റ്റാൾ ചെയ്യാതെ, ഇതിനകം ലോഡ് ചെയ്ത ggplot2 ഉപയോഗിച്ച് നമുക്കിത് നിർമ്മിക്കാം.
 
-ഡാറ്റയുടെ ഒരു സെഗ്മെന്റ് തിരഞ്ഞെടുക്കുക ഗ്രൂപ്പ് ചെയ്യാൻ:
+ഗ്രൂപ്പുചെയ്യാൻ നിങ്ങളുടെ ഡാറ്റയിലെ ഒരു വിഭാഗം തിരഞ്ഞെടുക്കുക:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-ലേബലുകൾ സൃഷ്ടിച്ച് ഡാറ്റ ഗ്രൂപ്പ് ചെയ്ത് വാഫിൾ ചാർട്ട് സൃഷ്ടിക്കുക:
+ലേബലുകൾ സൃഷ്ടിച്ചശേഷം ഡാറ്റ ഗ്രൂപ്പുചെയ്ത് ഒരു വാഫിൾ ചാർട്ട് ഉണ്ടാക്കുക:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-വാഫിൾ ചാർട്ട് ഉപയോഗിച്ച്, ഈ മഷ്‌റൂം dataset-ലെ ക്യാപ് നിറങ്ങളുടെ അനുപാതങ്ങൾ വ്യക്തമായി കാണാം. രസകരമായി, പച്ച ക്യാപ് ഉള്ള മഷ്‌റൂമുകൾ വളരെ കൂടുതലാണ്!
+ഏറ്റവും വലിയ ശേഷിപ്പിന്റെ രീതി ആദ്യം പൂർണ്ണ ടൈലുകൾ നൽകുകയും തുടർന്ന് ശേഷിക്കുന്ന ടൈലുകൾ ഏറ്റവും വലിയ ഭിന്നസംഖ്യകൾക്ക് അനുവദിക്കുകയും ചെയ്യുന്നു. 1,000 ടൈലുകളും ചേർന്ന് 100% ആകുന്നു; ഓരോ വിഭാഗത്തിന്റെയും മൂല്യം അതിന്റെ കൃത്യമായ വിഹിതത്തിൽ നിന്ന് ഒരു ടൈലിൽ താഴെ മാത്രമേ വ്യത്യാസപ്പെടൂ. നിറങ്ങളുടെ പേരുകൾ വിഭാഗങ്ങളുമായി ബന്ധിപ്പിച്ചിരിക്കുന്നു; കരുതിയെടുത്ത അടുക്കൽക്രമവുമായി അല്ല.
 
-![waffle chart](../../../../../translated_images/ml/waffle.aaa75c5337735a6e.webp)
+![വാഫിൾ ചാർട്ട്](../../../../../translated_images/ml/waffle.aaa75c5337735a6e.webp)
 
-ഈ പാഠത്തിൽ, നിങ്ങൾക്ക് അനുപാതങ്ങൾ ദൃശ്യവൽക്കരിക്കുന്ന മൂന്ന് മാർഗങ്ങൾ പഠിച്ചു. ആദ്യം, ഡാറ്റയെ വിഭാഗങ്ങളായി ഗ്രൂപ്പ് ചെയ്യണം, പിന്നെ ഡാറ്റ പ്രദർശിപ്പിക്കാൻ ഏറ്റവും നല്ല മാർഗം - പൈ, ഡോണട്ട്, അല്ലെങ്കിൽ വാഫിൾ - തിരഞ്ഞെടുക്കണം. എല്ലാം രുചികരവും ഉപയോക്താവിന് dataset-ന്റെ ഉടൻ ഒരു ദൃശ്യസംഗ്രഹം നൽകുന്നതുമാണ്.
+ഒരു സമഗ്രത്തിന്റെ ഭാഗങ്ങൾ പ്രദർശിപ്പിക്കുന്ന മൂന്ന് രീതികൾ നിങ്ങൾ പരിശീലിച്ചു. ഒന്ന് തിരഞ്ഞെടുക്കുന്നതിന് മുമ്പ്, വിഭാഗങ്ങൾ തമ്മിൽ അതിക്രമിക്കുന്നില്ലെന്നും അവയുടെ എണ്ണങ്ങൾ പറഞ്ഞിരിക്കുന്ന ആകെ തുകയാകുന്നുവെന്നും ഉറപ്പാക്കുക. കൃത്യമായ എണ്ണങ്ങൾ ലഭ്യമാക്കി വയ്ക്കുക; ഭാഗവും സമഗ്രവും കാണിക്കുന്ന കാഴ്ചയെക്കാൾ കൃത്യമായ താരതമ്യമാണ് പ്രധാനം എങ്കിൽ ബാർ ചാർട്ട് ഉപയോഗിക്കുക.
 
-## 🚀 ചലഞ്ച്
+## 🚀 വെല്ലുവിളി
 
-ഈ രുചികരമായ ചാർട്ടുകൾ [Charticulator](https://charticulator.com) ൽ പുനഃസൃഷ്ടിക്കാൻ ശ്രമിക്കുക.
-## [പാഠം ശേഷം ക്വിസ്](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+ഒരേ വിഭാഗങ്ങളുടെ എണ്ണങ്ങൾ പൈ ചാർട്ടിലും ബാർ ചാർട്ടിലും താരതമ്യം ചെയ്യാൻ ggplot2 ഉപയോഗിക്കുക. വിഭാഗ ലേബലുകളും നിറങ്ങളും ഒരേപോലെ നിലനിർത്തി, ചെറിയ വ്യത്യാസങ്ങൾ ഏത് ചാർട്ടിലാണ് എളുപ്പം താരതമ്യം ചെയ്യാനാകുന്നതെന്ന് വിശദീകരിക്കുക.
 
-## അവലോകനം & സ്വയം പഠനം
+## [പാഠത്തിനു ശേഷമുള്ള ക്വിസ്](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-പൈ, ഡോണട്ട്, വാഫിൾ ചാർട്ട് എപ്പോൾ ഉപയോഗിക്കണമെന്ന് എപ്പോഴും വ്യക്തമായിരിക്കില്ല. ഈ വിഷയത്തിൽ വായിക്കാനുള്ള ചില ലേഖനങ്ങൾ:
+## ആവർത്തനവും സ്വയംപഠനവും
+
+പൈ, ഡോണട്ട്, വാഫിൾ ചാർട്ടുകൾ എപ്പോൾ ഉപയോഗിക്കണമെന്ന് ചിലപ്പോൾ വ്യക്തമാകില്ല. ഈ വിഷയത്തിൽ വായിക്കാനുള്ള ചില ലേഖനങ്ങൾ ഇതാ:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -181,14 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-ഈ ബുദ്ധിമുട്ടുള്ള തീരുമാനത്തെക്കുറിച്ച് കൂടുതൽ വിവരങ്ങൾ കണ്ടെത്താൻ ഗവേഷണം ചെയ്യുക.
+ഈ തീരുമാനത്തെക്കുറിച്ച് കൂടുതൽ വിവരങ്ങൾ കണ്ടെത്താൻ ഗവേഷണം നടത്തുക.
+
 ## അസൈൻമെന്റ്
 
-[Excel-ൽ പരീക്ഷിക്കുക](assignment.md)
+[Excel-ൽ പരീക്ഷിച്ചുനോക്കൂ](../../11-visualization-proportions/assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാ**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചെങ്കിലും, സ്വയം പ്രവർത്തിക്കുന്ന വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖയാണ് പ്രാമാണികമായ ഉറവിടം എന്ന് പരിഗണിക്കേണ്ടതാണ്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
