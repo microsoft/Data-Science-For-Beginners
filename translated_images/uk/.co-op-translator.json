@@ -1,9 +1,10 @@
 {
   "00-Roadmap.4905d6567dff4753.webp": {
     "language_code": "uk",
-    "original_hash": "ecf8b739e8b862f9c4dac338bd614aa7",
+    "original_hash": "b470361abe269760e47e5e1d10a4daca1c40e520087e3cef083a0261c41ed48e",
     "source_file": "sketchnotes/00-Roadmap.png",
-    "translation_date": "2026-01-16T21:34:39+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:15:30+00:00"
   },
   "00-Title.8af36cd35da1ac55.webp": {
     "language_code": "uk",
@@ -49,9 +50,10 @@
   },
   "06-NoSQL.42a91ea0cd5769fe.webp": {
     "language_code": "uk",
-    "original_hash": "f5873c65a3a544e1b1a94417c5ee55c8",
+    "original_hash": "5229e2cfa815d7343f465058b4eb4ba3617b0832bf18fe3cf296bf59a2e82f09",
     "source_file": "sketchnotes/06-NoSQL.png",
-    "translation_date": "2026-01-16T21:36:13+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:15:59+00:00"
   },
   "07-WorkWithPython.8bf4a5013718bef9.webp": {
     "language_code": "uk",
@@ -90,9 +92,10 @@
   },
   "11-Visualizing-Proportions.3e82f24af94d206e.webp": {
     "language_code": "uk",
-    "original_hash": "e7f8f167d209a389c3100d3ac210b69d",
+    "original_hash": "1245ace841c3c5f181258acbb8968e5539efa3a2f29cc05b69d6151a95b7cb77",
     "source_file": "sketchnotes/11-Visualizing-Proportions.png",
-    "translation_date": "2026-01-16T21:37:43+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:22:42+00:00"
   },
   "12-Visualizing-Relationships.4466f9bd260f03dd.webp": {
     "language_code": "uk",
@@ -117,9 +120,10 @@
   },
   "15-Analyzing.b501f3dbdc958f6f.webp": {
     "language_code": "uk",
-    "original_hash": "973333ac82d2472591675e2b93afc87e",
+    "original_hash": "c1dd45743329b43afcd7abe6ba8dd366ca12d565eded29d8d0f225adb0a67b6f",
     "source_file": "sketchnotes/15-Analyzing.png",
-    "translation_date": "2026-01-16T21:42:00+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:09:55+00:00"
   },
   "16-Communicating.f1d29cd7984442a4.webp": {
     "language_code": "uk",
@@ -130,15 +134,17 @@
   },
   "17-DataScience-Cloud.0df76ac874805c14.webp": {
     "language_code": "uk",
-    "original_hash": "221a9e5d40e6f47fe793f175a8754ae0",
+    "original_hash": "c49877b89a38c6c77fa78206898cea957a851dbb033c97abf939aebdcf2a8d80",
     "source_file": "sketchnotes/17-DataScience-Cloud.png",
-    "translation_date": "2026-01-16T21:40:52+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:21:52+00:00"
   },
   "18-DataScience-Cloud.3a7292e8182b74eb.webp": {
     "language_code": "uk",
-    "original_hash": "c1094124ae2e325016c6ddcb95599c7a",
+    "original_hash": "25b06cb7c87caaf75aabc8f51abb7d34a73b2acdcad06f9538b283ef250a3f66",
     "source_file": "sketchnotes/18-DataScience-Cloud.png",
-    "translation_date": "2026-01-16T21:40:05+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:16:50+00:00"
   },
   "19-DataScience-Cloud.177b38fb86301fc6.webp": {
     "language_code": "uk",
@@ -156,21 +162,24 @@
   },
   "20-DataScience-RealWorld.976976229ee11342.webp": {
     "language_code": "uk",
-    "original_hash": "ff1861c005ea9fe7644777c4069008b9",
+    "original_hash": "2b4017bb37898ddb062ea7cbc47bf7f41067f93883168092847ac91ccc2120da",
     "source_file": "sketchnotes/20-DataScience-RealWorld.png",
-    "translation_date": "2026-01-16T21:36:36+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:24:05+00:00"
   },
   "20-DataScience-Research.da434814c51b4ef8.webp": {
     "language_code": "uk",
-    "original_hash": "c1d7c67564ad6767200da0cab95eeb52",
+    "original_hash": "64cfe2956d26c751512917c715dff655a7d846a4976e6a38db3c1ac57f56d1ce",
     "source_file": "sketchnotes/20-DataScience-Research.png",
-    "translation_date": "2026-01-16T21:38:08+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:19:45+00:00"
   },
   "20-DataScience-Sustainability.d4097bc684431da6.webp": {
     "language_code": "uk",
-    "original_hash": "966e2a6eea920d7cb30a343e0bf5c856",
+    "original_hash": "2d98c93315a34be493cef05e1f279c619b4b6d6a0788a244472e607827bd60a3",
     "source_file": "sketchnotes/20-DataScience-Sustainability.png",
-    "translation_date": "2026-01-16T21:39:03+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:15:46+00:00"
   },
   "2D-wb.ae22fdd33936507a.webp": {
     "language_code": "uk",

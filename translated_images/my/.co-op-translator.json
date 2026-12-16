@@ -1,9 +1,10 @@
 {
   "00-Roadmap.4905d6567dff4753.webp": {
     "language_code": "my",
-    "original_hash": "ecf8b739e8b862f9c4dac338bd614aa7",
+    "original_hash": "b470361abe269760e47e5e1d10a4daca1c40e520087e3cef083a0261c41ed48e",
     "source_file": "sketchnotes/00-Roadmap.png",
-    "translation_date": "2026-01-16T21:33:24+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:11:04+00:00"
   },
   "00-Title.8af36cd35da1ac55.webp": {
     "language_code": "my",
@@ -84,9 +85,10 @@
   },
   "10-Visualizing-Distributions.8097fd8abd7221a1.webp": {
     "language_code": "my",
-    "original_hash": "885512a64dcab7202c5a53cbde907da2",
+    "original_hash": "71729b4d2d3a0c27671f20fe511b508931774993b7ec30a944690b118109e585",
     "source_file": "sketchnotes/10-Visualizing-Distributions.png",
-    "translation_date": "2026-01-16T21:32:02+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:20:49+00:00"
   },
   "11-Visualizing-Proportions.3e82f24af94d206e.webp": {
     "language_code": "my",
@@ -132,9 +134,10 @@
   },
   "17-DataScience-Cloud.0df76ac874805c14.webp": {
     "language_code": "my",
-    "original_hash": "221a9e5d40e6f47fe793f175a8754ae0",
+    "original_hash": "c49877b89a38c6c77fa78206898cea957a851dbb033c97abf939aebdcf2a8d80",
     "source_file": "sketchnotes/17-DataScience-Cloud.png",
-    "translation_date": "2026-01-16T21:40:44+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:21:19+00:00"
   },
   "18-DataScience-Cloud.3a7292e8182b74eb.webp": {
     "language_code": "my",
@@ -145,27 +148,31 @@
   },
   "19-DataScience-Cloud.177b38fb86301fc6.webp": {
     "language_code": "my",
-    "original_hash": "78eb918c3512a018c0d99a217bc72038",
+    "original_hash": "0dec1455784fcfaf4bf7abd17e074bcc0666a46812aef8a4d56c37c6fac76050",
     "source_file": "sketchnotes/19-DataScience-Cloud.png",
-    "translation_date": "2026-01-16T21:39:29+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:17:37+00:00"
   },
   "20-DataScience-Humanities.1d1a155f4d12a667.webp": {
     "language_code": "my",
-    "original_hash": "1458acca113e1f3c64fb18d6a434fb5c",
+    "original_hash": "245a6bf420274fe4e5f4546f33eb7effa2a5179fdc703dee1bb499ebc455277e",
     "source_file": "sketchnotes/20-DataScience-Humanities.png",
-    "translation_date": "2026-01-16T21:38:38+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:18:12+00:00"
   },
   "20-DataScience-RealWorld.976976229ee11342.webp": {
     "language_code": "my",
-    "original_hash": "ff1861c005ea9fe7644777c4069008b9",
+    "original_hash": "2b4017bb37898ddb062ea7cbc47bf7f41067f93883168092847ac91ccc2120da",
     "source_file": "sketchnotes/20-DataScience-RealWorld.png",
-    "translation_date": "2026-01-16T21:36:27+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:23:30+00:00"
   },
   "20-DataScience-Research.da434814c51b4ef8.webp": {
     "language_code": "my",
-    "original_hash": "c1d7c67564ad6767200da0cab95eeb52",
+    "original_hash": "64cfe2956d26c751512917c715dff655a7d846a4976e6a38db3c1ac57f56d1ce",
     "source_file": "sketchnotes/20-DataScience-Research.png",
-    "translation_date": "2026-01-16T21:37:58+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:19:03+00:00"
   },
   "20-DataScience-Sustainability.d4097bc684431da6.webp": {
     "language_code": "my",
@@ -1233,9 +1240,10 @@
   },
   "workspace-2.ae7c486db8796147.webp": {
     "language_code": "my",
-    "original_hash": "9299f5ae459f0a153da6aaae9accc78d",
+    "original_hash": "2ef9c36f2980af5b12fe31b3e557c425eaf75831074ed233ab57cede8dc542f1",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/workspace-2.PNG",
-    "translation_date": "2026-01-16T21:48:47+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T06:24:46+00:00"
   },
   "workspace-3.398ca4a5858132cc.webp": {
     "language_code": "my",
