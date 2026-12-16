@@ -1,175 +1,191 @@
-# Vizualizuojant pasiskirstymus
+# Duomenų pasiskirstymo vaizdavimas
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/10-Visualizing-Distributions.png)|
+|![Sketchnote, apibendrinanti pasiskirstymus ir histogramas](../../../../../translated_images/lt/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Vizualizuojant pasiskirstymus - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Duomenų pasiskirstymo vaizdavimas – _Sketchnote autorius: [@nitya](https://twitter.com/nitya)_ |
 
-Ankstesnėje pamokoje sužinojote įdomių faktų apie Minesotos paukščių duomenų rinkinį. Aptikote klaidingus duomenis vizualizuodami išskirtis ir išnagrinėjote skirtumus tarp paukščių kategorijų pagal jų maksimalų ilgį.
+Ankstesnėje pamokoje tyrėte įtartinas sparnų ilgio reikšmes ir lyginote paukščių kategorijas pagal ilgį. Čia nagrinėsite, kaip matavimai pasiskirstę tarp išvardytų rūšių. Įtartiną reikšmę verta ištirti, tačiau išskirtinė reikšmė nebūtinai yra klaida.
 
-## [Prieš paskaitą vykdomas testas](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/18)
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ds/quiz/18)
+
 ## Tyrinėkite paukščių duomenų rinkinį
 
-Kitas būdas gilintis į duomenis yra pažvelgti į jų pasiskirstymą arba kaip duomenys yra organizuoti pagal ašį. Pavyzdžiui, galbūt norėtumėte sužinoti apie bendrą maksimalios sparnų amplitudės ar maksimalios kūno masės pasiskirstymą Minesotos paukščių duomenų rinkinyje.
+Kitas būdas gilintis į duomenis – nagrinėti jų pasiskirstymą, t. y. kaip duomenys išsidėstę pagal ašį. Pavyzdžiui, galbūt norėtumėte sužinoti, kaip šiame duomenų rinkinyje pasiskirstęs didžiausias Minesotos paukščių sparnų ilgis arba didžiausia kūno masė. 
 
-Atraskime keletą faktų apie šio duomenų rinkinio pasiskirstymus. Savo R konsolėje importuokite `ggplot2` ir duomenų bazę. Pašalinkite išskirtis iš duomenų bazės, kaip tai darėte ankstesnėje temoje.
+Šios pamokos kataloge paleiskite R su `ggplot2` jau įdiegtu (žr. [R parengimo ir patikros vadovą](../README.md)). Kūno masės histogramoms palikite visus paukščius: 09 pamokos filtras, atrenkantis tik pagal sparnų ilgį, kūno masei netaikomas.
 
 ```r
 library(ggplot2)
 
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 
-birds_filtered <- subset(birds, MaxWingspan < 500)
+birds_filtered <- birds
 head(birds_filtered)
 ```
-|      | Pavadinimas                  | MokslinisPavadinimas   | Kategorija            | Būrys        | Šeima    | Gentis      | ApsaugosStatusas    | MinIlgis | MaxIlgis | MinKūnoMasa | MaxKūnoMasa | MinSparnųAmplitudė | MaxSparnųAmplitudė |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | -----------------: | -----------------: |
-|    0 | Juodapilvė švilpiko antis    | Dendrocygna autumnalis | Antys/Žąsys/Vandensf. | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |                  76 |                  94 |
-|    1 | Rudapilvė švilpiko antis     | Dendrocygna bicolor    | Antys/Žąsys/Vandensf. | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |                  85 |                  93 |
-|    2 | Snieginė žąsis               | Anser caerulescens     | Antys/Žąsys/Vandensf. | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |                 135 |                 165 |
-|    3 | Rosso žąsis                  | Anser rossii           | Antys/Žąsys/Vandensf. | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |                 113 |                 116 |
-|    4 | Didžioji baltakaktė žąsis    | Anser albifrons        | Antys/Žąsys/Vandensf. | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |                 130 |                 165 |
 
-Apskritai, galite greitai pažvelgti į tai, kaip duomenys pasiskirstę, naudodami sklaidos diagramą, kaip tai darėme ankstesnėje pamokoje:
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Juodpilvė medinė antis | Dendrocygna autumnalis | Antys/Žąsys/Vandens paukščiai | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Geltonoji medinė antis       | Dendrocygna bicolor    | Antys/Žąsys/Vandens paukščiai | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snieginė žąsis                   | Anser caerulescens     | Antys/Žąsys/Vandens paukščiai | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Roso žąsis                 | Anser rossii           | Antys/Žąsys/Vandens paukščiai | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Didžioji baltakaktė žąsis  | Anser albifrons        | Antys/Žąsys/Vandens paukščiai | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Apskritai duomenų pasiskirstymą galima greitai apžvelgti naudojant sklaidos diagramą, kaip darėme ankstesnėje pamokoje:
 
 ```r
 ggplot(data=birds_filtered, aes(x=Order, y=MaxLength,group=1)) +
   geom_point() +
   ggtitle("Max Length per order") + coord_flip()
 ```
-![maksimalus ilgis pagal būrį](../../../../../translated_images/lt/max-length-per-order.e5b283d952c78c12.webp)
 
-Tai suteikia bendrą paukščių kūno ilgio pasiskirstymo pagal būrį apžvalgą, tačiau tai nėra optimalus būdas tikriems pasiskirstymams parodyti. Šią užduotį paprastai atlieka histograma.
+![didžiausias ilgis pagal būrį](../../../../../translated_images/lt/max-length-per-order.e5b283d952c78c12.webp)
+
+Kiekvienas taškas žymi vienos rūšies didžiausią ilgį centimetrais, sugrupuotą pagal biologinį būrį. Norėdami pamatyti, kiek rūšių patenka į kiekvieną matavimo intervalą, naudokite histogramą.
 
 ## Darbas su histogramomis
 
-`ggplot2` siūlo puikius būdus vizualizuoti duomenų pasiskirstymą naudojant histogramas. Šio tipo diagrama yra panaši į stulpelinę diagramą, kur pasiskirstymas matomas per stulpelių kilimą ir kritimą. Norint sukurti histogramą, reikia skaitinių duomenų. Histogramai sukurti galite nurodyti diagramos tipą kaip 'hist'. Ši diagrama rodo MaxBodyMass pasiskirstymą visame duomenų rinkinio skaitinių duomenų diapazone. Padalindama duomenų masyvą į mažesnius intervalus, ji gali parodyti duomenų reikšmių pasiskirstymą:
+A **histograma** skaitines reikšmes suskirsto į intervalus, vadinamus **intervalais**, ir suskaičiuoja stebėjimus kiekviename intervale. Skirtingai nuo stulpelinės diagramos, vaizduojančios įvardytas kategorijas, jos horizontaliojoje ašyje naudojama skaitinė skalė. ggplot2 šias juostas nubraižo naudodama `geom_histogram()` Šioje diagramoje kiekviena eilutė žymi vieną rūšį, o ne vieną atskirą paukštį.
 
 ```r
 ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=10)+ylab('Frequency')
+  geom_histogram(bins=10)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
-![pasiskirstymas visame duomenų rinkinyje](../../../../../translated_images/lt/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
 
-Kaip matote, dauguma iš 400+ paukščių šiame duomenų rinkinyje patenka į mažesnę nei 2000 Max Kūno Masės ribą. Gaukite daugiau įžvalgų apie duomenis, pakeisdami `bins` parametrą į didesnį skaičių, pavyzdžiui, 30:
+![visų duomenų rinkinio duomenų pasiskirstymas](../../../../../translated_images/lt/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
+
+Daugumos išvardytų rūšių didžiausia kūno masė nesiekia 2 000 g. Pabandykite vietoj 10 naudoti 30 intervalų, kad pamatytumėte smulkesnes detales. Intervalų parinkimas keičia vaizdą, bet ne pačius stebėjimus:
 
 ```r
-ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + geom_histogram(bins=30)+ylab('Frequency')
+ggplot(data = birds_filtered, aes(x = MaxBodyMass)) +
+  geom_histogram(bins=30)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![pasiskirstymas su 30 intervalų](../../../../../translated_images/lt/distribution-30bins.6a3921ea7a421bf7.webp)
+![pasiskirstymas-30-intervalų](../../../../../translated_images/lt/distribution-30bins.6a3921ea7a421bf7.webp)
 
-Ši diagrama rodo pasiskirstymą šiek tiek detaliau. Mažiau į kairę pasvirusią diagramą būtų galima sukurti užtikrinant, kad pasirinktumėte tik duomenis tam tikrame diapazone:
+Visas pasiskirstymas yra **dešiniškai asimetriškas**: dauguma stebėjimų yra ties mažesnėmis reikšmėmis, o ilga uodega tęsiasi link didesnių masių. Norėdami nagrinėti mažesnes rūšis, pasirinkite duomenų poaibį, tačiau aiškiai aprašykite filtrą, nes naujoji diagrama nebeatspindi visų rūšių.
 
-Filtruokite savo duomenis, kad gautumėte tik tuos paukščius, kurių kūno masė yra mažesnė nei 60, ir parodykite 30 `bins`:
+Filtruokite duomenis, kad liktų tik tie paukščiai, kurių didžiausia kūno masė yra didesnė nei 1 ir mažesnė nei 60 gramų, ir parodykite 40 `bins`:
 
 ```r
 birds_filtered_1 <- subset(birds_filtered, MaxBodyMass > 1 & MaxBodyMass < 60)
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=30)+ylab('Frequency')
+  geom_histogram(bins=40)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
 ![filtruota histograma](../../../../../translated_images/lt/filtered-histogram.6bf5d2bfd8253322.webp)
 
-✅ Išbandykite kitus filtrus ir duomenų taškus. Norėdami pamatyti visą duomenų pasiskirstymą, pašalinkite `['MaxBodyMass']` filtrą, kad parodytumėte pažymėtus pasiskirstymus.
+✅ Norėdami grįžti prie visų 443 rūšių, naudokite `data=birds` vietoj `data=birds_filtered_1`. Naudokite `aes(x=MaxBodyMass)` tam pačiam matavimui pasirinkti.
 
-Histograma taip pat siūlo gražius spalvų ir žymėjimo patobulinimus, kuriuos verta išbandyti:
+Histogramą taip pat galima patobulinti spalvomis ir žymomis:
 
-Sukurkite 2D histogramą, kad palygintumėte dviejų pasiskirstymų santykį. Palyginkime `MaxBodyMass` ir `MaxLength`. `ggplot2` siūlo įmontuotą būdą parodyti susiliejimą naudojant ryškesnes spalvas:
+Dvimatė **histograma** dvi skaitines ašis suskirsto į stačiakampius intervalus. Kiekvieno stačiakampio spalva rodo, kiek stebėjimų patenka į atitinkamą abiejų intervalų porą. Palyginkite didžiausią kūno masę gramais su didžiausiu ilgiu centimetrais:
 
 ```r
 ggplot(data=birds_filtered_1, aes(x=MaxBodyMass, y=MaxLength) ) +
   geom_bin2d() +scale_fill_continuous(type = "viridis")
 ```
-Atrodo, kad tarp šių dviejų elementų yra tikėtinas koreliavimas pagal numatomą ašį, su viena ypač stipria susiliejimo vieta:
 
-![2D diagrama](../../../../../translated_images/lt/2d-plot.c504786f439bd7eb.webp)
+Spalvų skalė rodo rūšių skaičių, o ne koreliacijos stiprumą. Pažiūrėkite, kur telkiasi stebėjimai, tada patikrinkite, ar tariamas ryšys išlieka pakeitus intervalų parinktis.
 
-Histogramų numatytasis veikimas gerai tinka skaitiniams duomenims. O kas, jei reikia pamatyti pasiskirstymus pagal tekstinius duomenis? 
-## Tyrinėkite duomenų rinkinį pagal tekstinius duomenis
+![2d diagrama](../../../../../translated_images/lt/2d-plot.c504786f439bd7eb.webp)
 
-Šiame duomenų rinkinyje taip pat yra geros informacijos apie paukščių kategoriją, jų gentį, rūšį, šeimą bei apsaugos statusą. Panagrinėkime šią apsaugos informaciją. Koks yra paukščių pasiskirstymas pagal jų apsaugos statusą?
+Pagal numatytąsias nuostatas histogramos puikiai tinka skaitiniams duomenims. O jei norite pamatyti tekstinių duomenų pasiskirstymą? 
 
-> ✅ Duomenų rinkinyje naudojami keli akronimai, apibūdinantys apsaugos statusą. Šie akronimai yra iš [IUCN Raudonojo sąrašo kategorijų](https://www.iucnredlist.org/), organizacijos, kataloguojančios rūšių būklę.
+## Tyrinėkite tekstinių duomenų pasiskirstymą duomenų rinkinyje 
+
+Šiame duomenų rinkinyje taip pat pateikiama vertingos informacijos apie paukščių kategoriją, gentį, rūšį ir šeimą, taip pat apie jų apsaugos būklę. Panagrinėkime šią informaciją apie apsaugą. Kaip paukščiai pasiskirstę pagal apsaugos būklę?
+
+> ✅ Duomenų rinkinyje apsaugos būklei apibūdinti naudojami keli trumpiniai. Jie paimti iš organizacijos [IUCN raudonojo sąrašo kategorijų](https://www.iucnredlist.org/), kuri registruoja rūšių būklę.
 > 
-> - CR: Kritiškai nykstantis
-> - EN: Nykstantis
-> - EX: Išnykęs
-> - LC: Mažiausiai susirūpinimą keliantis
-> - NT: Beveik nykstantis
-> - VU: Pažeidžiamas
+> - CR: kritiškai nykstanti
+> - EN: nykstanti
+> - EX: išnykusi
+> - LC: nekelianti susirūpinimo
+> - NT: arti grėsmės
+> - VU: pažeidžiama
 
-Kadangi tai yra tekstinės reikšmės, reikės atlikti transformaciją, kad sukurtumėte histogramą. Naudodami `filteredBirds` duomenų rėmelį, parodykite jo apsaugos statusą kartu su minimaliu sparnų amplitudės dydžiu. Ką pastebite?
+Sugrupuokite mažiausią sparnų ilgį pagal apsaugos būklę ir naudokite bendras intervalų ribas. Sudėtinė histograma vertikaliai sudeda skaičius, o persidengiančioje histogramoje viena ant kitos piešiamos permatomos juostos, jų aukščių nesudedant. Palikite pradinius būklės kodus, o žymas susiekite pagal pavadinimą, ne pagal atsitiktinę jų tvarką.
 
 ```r
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EX'] <- 'x1' 
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'CR'] <- 'x2'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EN'] <- 'x3'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'NT'] <- 'x4'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'VU'] <- 'x5'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'LC'] <- 'x6'
-
+status_labels <- c(EX="Extinct", CR="Critically Endangered", EN="Endangered",
+                   NT="Near Threatened", VU="Vulnerable", LC="Least Concern")
+status_colors <- c(EX="red", CR="orange", EN="gold", NT="green", VU="blue", LC="grey")
+bin_edges <- seq(min(birds_filtered_1$MinWingspan), max(birds_filtered_1$MinWingspan), length.out=21)
 ggplot(data=birds_filtered_1, aes(x = MinWingspan, fill = ConservationStatus)) +
-  geom_histogram(position = "identity", alpha = 0.4, bins = 20) +
-  scale_fill_manual(name="Conservation Status",values=c("red","green","blue","pink"),labels=c("Endangered","Near Threathened","Vulnerable","Least Concern"))
+  geom_histogram(position="stack", breaks=bin_edges) +
+  scale_fill_manual(name="Conservation status", values=status_colors, labels=status_labels) +
+  labs(x="Minimum wingspan (cm)", y="Number of species")
 ```
 
-![sparnų amplitudė ir apsaugos statusas](../../../../../translated_images/lt/wingspan-conservation-collation.4024e9aa6910866a.webp)
+![sparnų ilgio ir apsaugos būklės sugretinimas](../../../../../translated_images/lt/wingspan-conservation-collation.4024e9aa6910866a.webp)
 
-Atrodo, kad nėra gero koreliavimo tarp minimalaus sparnų amplitudės dydžio ir apsaugos statuso. Išbandykite kitus duomenų rinkinio elementus naudodami šį metodą. Taip pat galite išbandyti skirtingus filtrus. Ar pastebite kokį nors koreliavimą?
+193 rūšių poaibyje yra LC=179, NT=10, VU=3 ir EN=1. Neapdoroti skaičiai daugiausia atspindi LC grupę; jie neįrodo, kad sparnų ilgis leidžia numatyti apsaugos būklę. Istorinėse iliustracijose pateiktos ankstesnės versijos; naudokite dabartinio kodo bendrų intervalų žymas ir bendras sumas.
 
 ## Tankio diagramos
 
-Galbūt pastebėjote, kad iki šiol nagrinėtos histogramos yra „laiptinės“ ir nesudaro sklandžios kreivės. Norėdami parodyti sklandesnę tankio diagramą, galite išbandyti tankio diagramą.
+Branduolio **tankio įvertis ((KDE))** nubraižo glotnų skaitinio pasiskirstymo įvertį. Vertikalioji ašis rodo tikimybinį tankį, o ne skaičių: normalizuotos kreivės plotas lygus 1. Tai nesusiję su paukščių populiacijos tankiu, kuriam apskaičiuoti reikėtų atskirų paukščių skaičiaus ploto vienete.
 
-Dabar dirbkime su tankio diagramomis!
+Naudokite `geom_density()` mažiausio sparnų ilgio pasiskirstymui įvertinti:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MinWingspan)) + 
   geom_density()
 ```
+
 ![tankio diagrama](../../../../../translated_images/lt/density-plot.675ccf865b76c690.webp)
 
-Galite matyti, kaip ši diagrama atspindi ankstesnę minimalaus sparnų amplitudės duomenų diagramą; ji tiesiog šiek tiek sklandesnė. Jei norėtumėte peržiūrėti tą dantytą MaxBodyMass liniją antroje sukurtoje diagramoje, galėtumėte ją labai gerai išlyginti, naudodami šį metodą:
+Kreivė apibendrina tuos pačius mažiausio sparnų ilgio stebėjimus kaip ir histograma, tačiau jos aukščio negalima tiesiogiai lyginti su stulpelio skaičiumi. Glodinimas gali paslėpti struktūrą arba tęstis už galimų matavimo ribų. Dabar įvertinkite didžiausios kūno masės pasiskirstymą pagal jos stebėjimus:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density()
 ```
+
 ![kūno masės tankis](../../../../../translated_images/lt/bodymass-smooth.d31ce526d82b0a1f.webp)
 
-Jei norėtumėte sklandžios, bet ne per daug sklandžios linijos, redaguokite `adjust` parametrą:
+Glodinimo **juostos plotis** valdo glodinimą. Mažesnė reikšmė `adjust` atskleidžia daugiau vietinių svyravimų, o didesnė reikšmė glodina labiau. Nė viena parinktis savaime nėra tikslesnė:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density(adjust = 1/5)
 ```
-![mažiau sklandi kūno masė](../../../../../translated_images/lt/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-✅ Perskaitykite apie šio tipo diagramos parametrus ir eksperimentuokite!
+![mažiau glodinta kūno masė](../../../../../translated_images/lt/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-Šio tipo diagrama siūlo gražiai paaiškinančias vizualizacijas. Pavyzdžiui, su keliomis kodo eilutėmis galite parodyti maksimalios kūno masės tankį pagal paukščių būrį:
+✅ Perskaitykite apie šio tipo diagramai galimus parametrus ir paeksperimentuokite!
+
+Palyginkite kūno masės pasiskirstymą pagal biologinį būrį. Kiekvienos grupės kreivės plotas lygus 1, todėl lyginate jų formas, o ne grupių dydžius. Greta diagramos pateikite stebėjimų skaičių lentelę, kad būtų aišku, kiek duomenų pagrindžia kiekvieną kreivę:
 
 ```r
-ggplot(data=birds_filtered_1,aes(x = MaxBodyMass, fill = Order)) +
+density_groups <- split(birds_filtered_1, birds_filtered_1$Order)
+density_groups <- Filter(function(group) nrow(group) >= 5 &&
+                           length(unique(group$MaxBodyMass)) > 1, density_groups)
+density_birds <- do.call(rbind, density_groups)
+ggplot(data=density_birds,aes(x = MaxBodyMass, fill = Order)) +
   geom_density(alpha=0.5)
 ```
+
+Tankio kreivė braižoma tik toms grupėms, kuriose yra bent penki skirtingi stebėjimai. Ši mokomoji apsaugos priemonė neleidžia pritaikyti glotnios kreivės vienam stebėjimui; tai nėra statistinė garantija. Mažas grupes nagrinėkite naudodami taškus.
 ![kūno masė pagal būrį](../../../../../translated_images/lt/bodymass-per-order.9d2b065dd931b928.webp)
 
 ## 🚀 Iššūkis
 
-Histogramų naudojimas yra sudėtingesnis nei paprastų sklaidos diagramų, stulpelinių diagramų ar linijinių diagramų. Ieškokite internete gerų histogramų naudojimo pavyzdžių. Kaip jos naudojamos, ką jos parodo ir kokiose srityse ar tyrimų srityse jos dažniausiai naudojamos?
+Raskite histogramos taikymo pavyzdžių kitoje srityje. Koks matavimas vaizduojamas, ką skaičiuoja kiekvienas intervalas ir kaip intervalo plotis keičia pasakojimą? Sudėtingesnė diagrama nebūtinai naudingesnė.
 
-## [Po paskaitos vykdomas testas](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/19)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Šioje pamokoje naudojote `ggplot2` ir pradėjote kurti sudėtingesnes diagramas. Atlikite tyrimą apie `geom_density_2d()`, „nepertraukiamą tikimybės tankio kreivę vienoje ar keliose dimensijose“. Perskaitykite [dokumentaciją](https://ggplot2.tidyverse.org/reference/geom_density_2d.html), kad suprastumėte, kaip ji veikia.
+Naudojote `ggplot2` skaitinių pasiskirstymų palyginimui. Norėdami pasipraktikuoti, panagrinėkite `geom_density_2d()`, kuri dviejų skaitinių kintamųjų įvertintą tankį vaizduoja izolinijomis. Perskaitykite [dokumentaciją](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) ir palyginkite izolinijas su tų pačių stebėjimų sklaidos diagrama.
 
 ## Užduotis
 
-[Praktikuokite savo įgūdžius](assignment.md)
+[Pritaikykite savo įgūdžius](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

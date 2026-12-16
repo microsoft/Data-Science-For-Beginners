@@ -1,17 +1,18 @@
-# Papasakok istoriją
+# Papasakokite istoriją
 
 ## Instrukcijos
 
-Duomenų mokslas yra apie istorijų pasakojimą. Pasirinkite bet kokį duomenų rinkinį ir parašykite trumpą straipsnį apie istoriją, kurią galėtumėte papasakoti remdamiesi juo. Ką tikitės, kad jūsų duomenų rinkinys atskleis? Ką darysite, jei jo atskleisti dalykai pasirodys problemiški? Ką darysite, jei jūsų duomenys neatskleis savo paslapčių lengvai? Pagalvokite apie scenarijus, kuriuos jūsų duomenų rinkinys galėtų pateikti, ir užrašykite juos.
+Duomenų mokslas – tai pasakojimas. Pasirinkite bet kokį duomenų rinkinį ir parašykite trumpą darbą apie istoriją, kurią galėtumėte papasakoti remdamiesi šiais duomenimis. Ką tikitės sužinoti iš savo duomenų rinkinio? Ką darysite, jei paaiškės, kad atskleisti dalykai kelia problemų? O jei duomenų rinkinio paslapčių nebus lengva atskleisti? Apgalvokite galimus scenarijus, kuriuos gali atskleisti jūsų duomenų rinkinys, ir juos užrašykite.
 
 ## Vertinimo kriterijai
 
-Pavyzdinis | Tinkamas | Reikia patobulinimų
---- | --- | --- |
-
-Vieno puslapio esė pateikta .doc formatu, su paaiškintu, dokumentuotu ir priskirtu duomenų rinkiniu, bei nuosekliai papasakota istorija su išsamiais pavyzdžiais iš duomenų.| Trumpesnė esė pateikta mažiau detaliu formatu | Esė trūksta vienos iš aukščiau paminėtų detalių.
+Puikiai | Patenkinamai | Reikia tobulinti
+--- | --- | -- |
+Vieno puslapio istorija prieinamu Markdown, HTML, PDF arba Word formatu įvardija savo auditoriją, nurodo duomenų rinkinį, pateikia du konkrečius pastebėjimus ir vizualizaciją su žyma bei tekstine alternatyva, taip pat paaiškina neapibrėžtumą ir apribojimus. | Lengvai skaitomoje istorijoje nurodomas duomenų rinkinys ir pateikiamas bent vienas pagrįstas pastebėjimas, tačiau reikia patikslinti auditoriją arba apribojimus. | Istorijoje trūksta šaltinio nurodymo, prieinamo paaiškinimo arba teiginius pagrindžiančių įrodymų.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,50 +1,91 @@
 # AGENTS.md
 
-## ပရောဂျက်အကျဉ်းချုပ်
+## ပရောဂျက်အနှစ်ချုပ်
 
-Data Science for Beginners သည် Microsoft Azure Cloud Advocates မှဖန်တီးထားသော ၁၀ ပတ်၊ ၂၀ သင်ခန်းစာများပါဝင်သော အကျယ်အဝန်းရှိသင်ရိုးတစ်ခုဖြစ်သည်။ ဤ repository သည် Jupyter notebooks, interactive quizzes, နှင့် လက်တွေ့လုပ်ငန်းများပါဝင်သော project-based သင်ခန်းစာများမှတဆင့် အခြေခံ data science အယူအဆများကို သင်ကြားပေးသော သင်ယူရေးအရင်းအမြစ်တစ်ခုဖြစ်သည်။
+Data Science for Beginners သည် Microsoft Azure Cloud Advocates မှ ဖန်တီးထားသော ၁၀ ပတ်၊ သင်ခန်းစာ ၂၀ ပါဝင်သည့် ပြည့်စုံသော သင်ရိုးညွှန်းတမ်းဖြစ်သည်။ ဤ repository သည် Jupyter notebook များ၊ အပြန်အလှန်ဖြေဆိုနိုင်သော quiz များနှင့် လက်တွေ့လုပ်ဆောင်ရမည့် တာဝန်များအပါအဝင် ပရောဂျက်အခြေပြု သင်ခန်းစာများမှတစ်ဆင့် data science ၏ အခြေခံသဘောတရားများကို သင်ကြားပေးသည့် သင်ယူရေးအရင်းအမြစ်ဖြစ်သည်။
+
+သင်ယူသူ၏ သင်ယူမှုလမ်းကြောင်းအတွက် [study_guide.md](study_guide.md) ကို အသုံးပြုပါ၊
+[INSTALLATION.md](INSTALLATION.md) ပံ့ပိုးထားသော ပတ်ဝန်းကျင်များအတွက်၊
+[VALIDATION.md](VALIDATION.md) လက်ခံစစ်ဆေးမှုများအတွက်၊
+[CHANGELOG.md](CHANGELOG.md) အင်္ဂလိပ်ဘာသာ ပြန်လည်ပြင်ဆင်မှုမှတ်တမ်းအတွက်။
 
 **အဓိကနည်းပညာများ:**
-- **Jupyter Notebooks**: Python 3 ကိုအသုံးပြုသော အဓိကသင်ယူရေးအကောင်အထည်
-- **Python Libraries**: pandas, numpy, matplotlib ကို data analysis နှင့် visualization အတွက်အသုံးပြု
-- **Vue.js 2**: Quiz application (quiz-app folder)
-- **Docsify**: Offline access အတွက် documentation site generator
-- **Node.js/npm**: JavaScript components အတွက် package management
-- **Markdown**: သင်ခန်းစာအကြောင်းအရာနှင့် documentation အားလုံး
 
-**Architecture:**
-- ဘာသာစကားများစွာပါဝင်သော သင်ကြားရေး repository
-- သင်ခန်းစာ module များ (1-Introduction မှ 6-Data-Science-In-Wild အထိ) အဖြစ်ဖွဲ့စည်းထား
-- သင်ခန်းစာတစ်ခုစီတွင် README, notebooks, assignments, နှင့် quizzes ပါဝင်သည်
-- သင်ခန်းစာမတိုင်မီ/ပြီးနောက် စမ်းသပ်မှုများအတွက် standalone Vue.js quiz application
-- GitHub Codespaces နှင့် VS Code dev containers အထောက်အပံ့
+- **Jupyter Notebook များ**: Python 3 ကို အသုံးပြုသည့် အဓိကသင်ယူရေးနည်းလမ်း
+- **Python Library များ**: ဒေတာခွဲခြမ်းစိတ်ဖြာခြင်းနှင့် မြင်သာအောင်ဖော်ပြခြင်းအတွက် pandas, numpy, matplotlib
+- **Vue.js 3 နှင့် Vite**: Quiz အက်ပ် (quiz-app ဖိုလ်ဒါ)
+- **Docsify**: ဒေသတွင်း စာရွက်စာတမ်း hosting; CDN ပိုင်ဆိုင်မှုများအတွက် ကွန်ရက်ချိတ်ဆက်မှု လိုအပ်နေဆဲဖြစ်သည်
+- **Node.js/npm**: JavaScript အစိတ်အပိုင်းများအတွက် package စီမံခန့်ခွဲမှု
+- **Markdown**: သင်ခန်းစာအကြောင်းအရာနှင့် စာရွက်စာတမ်းအားလုံး
+- **R နှင့် SQL**: သီးခြား R နမူနာများနှင့် ဒေသတွင်း relational-data လေ့ကျင့်ခန်းများ
+- **Azure Machine Learning SDK v2**: ရိုးရာ tabular machine learning; သီးခြား Python ပတ်ဝန်းကျင်နှင့် live-service စစ်ဆေးမှု လိုအပ်သည်
 
-## Setup Commands
+**ဖွဲ့စည်းပုံ:**
 
-### Repository Setup
+- ဘာသာပြန်ချက်များစွာပါဝင်သော ပညာရေးဆိုင်ရာ repository
+- သင်ခန်းစာ module များအဖြစ် ဖွဲ့စည်းထားသည် (1-Introduction မှ 6-Data-Science-In-Wild အထိ)
+- သင်ခန်းစာတိုင်းတွင် README၊ notebook များ၊ တာဝန်များနှင့် quiz များ ပါဝင်သည်
+- သင်ခန်းစာမတိုင်မီ စစ်ဆေးရန် သီးခြား Vue.js quiz အက်ပ်/သင်ခန်းစာပြီးနောက် စစ်ဆေးမှုများ
+- မှတ်တမ်းတင်ထားသည့် စနစ်ထည့်သွင်းမှုအဆင့်များပြီးနောက် GitHub Codespaces ကို အသုံးပြုနိုင်သည်; repository တွင် Dev Container ဖွဲ့စည်းမှုပုံစံ မပါဝင်ပါ
+
+## အကျယ်အဝန်းနှင့် ဘေးကင်းရေး
+
+အင်္ဂလိပ်သင်ရိုးအတွက် အလုပ်လုပ်ရာတွင် ထုတ်လုပ်ထားသော
+ဘာသာပြန်များကို မဟုတ်ဘဲ မူရင်းရေးသားထားသည့် အရင်းအမြစ်များကို ပြင်ဆင်ပါ။ `scripts/english-manifest.json` သည် အရင်းအမြစ်စာရင်းကို သတ်မှတ်ပေးသည်။
+၎င်းတွင် `quiz-app/src/assets/translations/en` ကို
+ဘာသာပြန်ဖိုလ်ဒါများမှ ဖယ်ထုတ်ထားသည့် စည်းမျဉ်းအတွက် အထူးခြွင်းချက်အဖြစ် ထည့်သွင်းထားသည်။
+
+- အခြားဘာသာပြန်ဖိုလ်ဒါများ၊ ဒေသသုံး notebook များနှင့် ထုတ်လုပ်ထားသော
+  root စာရွက်စာတမ်းများရှိ CO-OP TRANSLATOR blocks များအားလုံးကို မပြောင်းလဲဘဲ ထိန်းသိမ်းပါ။
+- သင်ခန်းစာ ၂၀ ၏ အစီအစဉ်၊ quiz အမှတ်အသားများနှင့် ရည်ရွယ်ချက်ရှိရှိ ထည့်ထားသော သင်ယူသူ TODO များကို ထိန်းသိမ်းပါ။
+  စမ်းသပ်မှုအောင်မြင်စေရန် လေ့ကျင့်ခန်းကို ပြီးပြည့်စုံသော အဖြေအဖြစ် မပြောင်းပါနှင့်။
+- သင်ခန်းစာ 18-19 တွင် ရိုးရာ Azure Machine Learning ကို ထိန်းသိမ်းပါ။ ဆက်စပ်သော Foundry သို့မဟုတ်
+  generative-AI သင်ရိုးများသည် ရွေးချယ်နိုင်သော တိုးချဲ့မှုများသာဖြစ်ပြီး အစားထိုးပလက်ဖောင်းများ မဟုတ်ပါ။
+- အကောင့်အထူးသတ်မှတ်ချက်များပါဝင်သော စနစ်ထည့်သွင်းမှုများ၊ စမ်းသပ်မှုမှ ထုတ်လုပ်သော ဒေတာအစုများ၊
+  မော်ဒယ်ဒေါင်းလုဒ်များနှင့် လုပ်ဆောင်ပြီးသော notebook ရလဒ်များကို commit များတွင် မထည့်ပါနှင့်။
+- အတိအလင်း ခွင့်ပြုထားသော Azure ရင်းမြစ်များကိုသာ အသုံးပြုပါ။ Live စမ်းသပ်မှုမပြုမီ အကောင့်၊
+  subscription၊ region နှင့် ရင်းမြစ်ပိုင်ဆိုင်မှုတို့ကို ရွေးချယ်ပါ; အောင်မြင်စေရန် authentication၊ policy များ သို့မဟုတ် မျှဝေထားသော ရင်းမြစ်ဆက်တင်များကို
+  လျှော့ပေါ့မပြင်ဆင်ပါနှင့်။
+
+## စနစ်ထည့်သွင်းမှု အမိန့်များ
+
+### Repository စနစ်ထည့်သွင်းမှု
+
 ```bash
 # Clone the repository (if not already cloned)
 git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 cd Data-Science-For-Beginners
 ```
 
-### Python Environment Setup
-```bash
-# Create a virtual environment (recommended)
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+### Python ပတ်ဝန်းကျင် စနစ်ထည့်သွင်းမှု
 
-# Install common data science libraries (no requirements.txt exists)
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+ဒေသတွင်း သင်ကြားရေးပရိုဖိုင်သည် Python 3.12 နှင့် 3.13 ကို ပံ့ပိုးသည်။ CI သည်
+CPython 3.13.5 အခြေခံဗားရှင်းကိုလည်း အတိအကျ စစ်ဆေးသည်; ၎င်းသည် လုံခြုံရေးပြင်ဆင်ချက်အသစ်များကို ရှောင်ရှားရန် အကြံပြုချက်မဟုတ်ဘဲ
+ပြန်လည်ထုတ်လုပ်နိုင်မှုအတွက် သတ်မှတ်ထားသော ဗားရှင်းဟောင်းဖြစ်သည်။ ဒေသတွင်းနှင့် Azure ML မှီခိုမှု
+ပရိုဖိုင်များကို ရောနှောမသုံးပါနှင့်။
+
+PowerShell အတွက် activation policy ကို မပြောင်းဘဲ ပတ်ဝန်းကျင်ကို အသုံးပြုနိုင်သည်။
+
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m pip check
 ```
 
-### Quiz Application Setup
+အခြား shell များအတွက်၊ `INSTALLATION.md`.
+အောက်ပါအမိန့်များသည် ရည်ရွယ်ထားသော ပတ်ဝန်းကျင်ကို အသက်သွင်းထားသည်ဟု ယူဆထားသည်; မဟုတ်ပါက ၎င်း၏
+အပြည့်အစုံ interpreter လမ်းကြောင်းကို အသုံးပြုပါ။ `requirements.in` ကို တိုက်ရိုက်မှီခိုမှုဆိုင်ရာ
+သတ်မှတ်ချက်အဖြစ်၊ `requirements.txt` ကို ဖြေရှင်းပြီးသား ပရိုဖိုင်အဖြစ် သဘောထားပါ။ မှီခိုမှု
+ပြောင်းလဲမှုများကို စမ်းသပ်ပြီး အကန့်အသတ်မရှိသော `latest` တပ်ဆင်မှုများဖြင့် ဗားရှင်းကို ပုံသေသတ်မှတ်ထားမှုကို အစားမထိုးပါနှင့်။
+
+### Quiz အက်ပ် စနစ်ထည့်သွင်းမှု
+
 ```bash
 # Navigate to quiz app
 cd quiz-app
 
-# Install dependencies
-npm install
+# Restore the checked-in dependency versions
+npm ci
 
 # Start development server
 npm run serve
@@ -52,11 +93,19 @@ npm run serve
 # Build for production
 npm run build
 
-# Lint and fix files
+# Run automated quiz checks
+npm test
+
+# Run lint checks
 npm run lint
 ```
 
-### Docsify Documentation Server
+ပရောဂျက်၏ `engines` field ကို ပြည့်မီသော Node.js ဗားရှင်းကို အသုံးပြုပါ။ Vite
+ဖွံ့ဖြိုးရေး URL သည် ပုံမှန်အားဖြင့် `http://localhost:5173`ဖြစ်သည်; port ကို အခြားလုပ်ငန်းစဉ်က အသုံးပြုနေပါက server မှ ဖော်ပြသော လိပ်စာကို
+အသုံးပြုပါ။
+
+### Docsify စာရွက်စာတမ်း Server
+
 ```bash
 # Install Docsify globally
 npm install -g docsify-cli
@@ -67,14 +116,16 @@ docsify serve
 # Documentation will be available at localhost:3000
 ```
 
-### Visualization Projects Setup
-meaningful-visualizations (lesson 13) ကဲ့သို့သော visualization projects အတွက်:
-```bash
-# Navigate to starter or solution folder
-cd 3-Data-Visualization/13-meaningful-visualizations/starter
+### မြင်သာအောင်ဖော်ပြသည့် ပရောဂျက်များ စနစ်ထည့်သွင်းမှု
 
-# Install dependencies
-npm install
+meaningful-visualizations ကဲ့သို့သော မြင်သာအောင်ဖော်ပြသည့် ပရောဂျက်များအတွက် (သင်ခန်းစာ 13):
+
+```powershell
+# Navigate to starter or solution folder
+cd 3-Data-Visualization\13-meaningful-visualizations\starter
+
+# Restore dependencies
+npm ci
 
 # Start development server
 npm run serve
@@ -86,43 +137,60 @@ npm run build
 npm run lint
 ```
 
+သင်ခန်းစာ 13 တွင် လက်ရှိ graph
+အစိတ်အပိုင်းအတွက် Vue ၏ compatibility build ကို ရည်ရွယ်ချက်ရှိရှိ အသုံးပြုထားသည်။ `vue` နှင့် `@vue/compat` ဗားရှင်းများ ကိုက်ညီအောင်ထားပြီး မှီခိုမှု သို့မဟုတ် အစိတ်အပိုင်းပြောင်းလဲမှုများပြီးနောက် graph လုပ်ဆောင်မှု
+စမ်းသပ်မှုများကို လုပ်ဆောင်ပါ။
 
-## Development Workflow
+## ဖွံ့ဖြိုးရေး လုပ်ငန်းစဉ်
 
-### Jupyter Notebooks နှင့်အလုပ်လုပ်ခြင်း
-1. Repository root တွင် Jupyter ကိုစတင်ပါ: `jupyter notebook`
-2. လိုအပ်သော သင်ခန်းစာ folder သို့သွားပါ
-3. `.ipynb` ဖိုင်များကိုဖွင့်ပြီး လေ့ကျင့်မှုများကိုလုပ်ဆောင်ပါ
-4. Notebooks တွင် ရှင်းလင်းချက်များနှင့် code cells ပါဝင်ပြီး အပြည့်အစုံဖြစ်သည်
-5. notebooks များအများစုသည် pandas, numpy, နှင့် matplotlib ကိုအသုံးပြုသည် - ဤ library များကို install လုပ်ထားရန်သေချာပါ
+### Jupyter Notebook များနှင့် အလုပ်လုပ်ခြင်း
 
-### သင်ခန်းစာဖွဲ့စည်းမှု
-သင်ခန်းစာတစ်ခုစီတွင် အများအားဖြင့်:
-- `README.md` - သင်ခန်းစာအကြောင်းအရာအဓိကနှင့် သီအိုရီ၊ ဥပမာများ
-- `notebook.ipynb` - လက်တွေ့ Jupyter notebook လေ့ကျင့်မှုများ
-- `assignment.ipynb` သို့မဟုတ် `assignment.md` - လေ့ကျင့်မှုအလုပ်များ
-- `solution/` folder - ဖြေရှင်းချက် notebooks နှင့် code
-- `images/` folder - အထောက်အကူပြု visual materials
+1. repository root တွင် Jupyter ကို စတင်ပါ- `jupyter notebook`
+2. လိုချင်သော သင်ခန်းစာဖိုလ်ဒါသို့ သွားပါ
+3. လေ့ကျင့်ခန်းများ လုပ်ဆောင်ရန် `.ipynb` ဖိုင်များကို ဖွင့်ပါ
+4. notebook တွင် ဖော်ပြထားသော အလုပ်လုပ်မည့် ဖိုလ်ဒါနှင့် အထောက်အကူပြုဒေတာ လမ်းကြောင်းများကို လိုက်နာပါ
+5. notebook အများစုတွင် pandas၊ numpy နှင့် matplotlib ကို အသုံးပြုသည် - ၎င်းတို့ကို ထည့်သွင်းထားကြောင်း သေချာပါစေ
 
-### Quiz Application Development
-- Vue.js 2 application သည် hot-reload ဖြင့် development အတွင်းအလုပ်လုပ်သည်
-- Quizzes များကို `quiz-app/src/assets/translations/` တွင်သိမ်းဆည်းထားသည်
-- ဘာသာစကားတစ်ခုစီတွင် translation folder (en, fr, es, စသည်) ရှိသည်
-- Quiz အရေအတွက်သည် 0 မှစတင်ပြီး 39 အထိရှိသည် (စုစုပေါင်း 40 quizzes)
+### သင်ခန်းစာ ဖွဲ့စည်းပုံ
 
-### Translations ထည့်သွင်းခြင်း
-- Translations များကို repository root တွင် `translations/` folder တွင်ထား
-- ဘာသာစကားတစ်ခုစီသည် အင်္ဂလိပ်ဘာသာစကားမှ mirrored lesson structure ရှိသည်
-- GitHub Actions (co-op-translator.yml) မှတဆင့် automated translation
+သင်ခန်းစာတစ်ခုစီတွင် ပုံမှန်အားဖြင့် အောက်ပါတို့ ပါဝင်သည်-
 
-## Testing Instructions
+- `README.md` - သီအိုရီနှင့် နမူနာများပါဝင်သော အဓိကသင်ခန်းစာအကြောင်းအရာ
+- `notebook.ipynb` - လက်တွေ့လုပ်ဆောင်ရသော Jupyter notebook လေ့ကျင့်ခန်းများ
+- `assignment.ipynb` သို့မဟုတ် `assignment.md` - လေ့ကျင့်ရန် တာဝန်များ
+- `solution/` ဖိုလ်ဒါ - ဖြေရှင်းချက် notebook များနှင့် ကုဒ်
+- `images/` ဖိုလ်ဒါ - ပံ့ပိုးပေးသော မြင်ကွင်းဆိုင်ရာ အကြောင်းအရာများ
 
-### Quiz Application Testing
+### Quiz အက်ပ် ဖွံ့ဖြိုးတည်ဆောက်ခြင်း
+
+- ဖွံ့ဖြိုးရေးလုပ်နေစဉ် Vite hot-reload ပါဝင်သော Vue.js 3 အက်ပ်
+- တွင် သိမ်းဆည်းထားသော quiz များ `quiz-app/src/assets/translations/`
+- ဘာသာစကားတစ်ခုစီတွင် ကိုယ်ပိုင်ဘာသာပြန်ဖိုလ်ဒါ ရှိသည် (en, fr, es စသည်တို့)
+- Quiz နံပါတ်သည် 0 မှစ၍ 39 အထိ တိုးသွားသည် (စုစုပေါင်း quiz 40 ခု)
+
+### ဘာသာပြန်ချက်များ ထည့်ခြင်း
+
+- ဘာသာပြန်ချက်များကို `translations/` repository root ရှိ ဖိုလ်ဒါထဲတွင် ထည့်ပါ
+- ဘာသာစကားတစ်ခုစီတွင် အင်္ဂလိပ်ဖွဲ့စည်းပုံအတိုင်း သင်ခန်းစာတစ်ခုလုံးကို ထင်ဟပ်ထားသည်
+- ထည့်သွင်းထားသော Co-op Translator configuration သည်
+  `.github/PULL_REQUEST_TEMPLATE/co-op-translator.yml`တွင်ရှိပြီး၊ လက်ရှိအသုံးပြုနေသော workflow မဟုတ်ပါ။
+  အကြောင်းအရာများကို ပြန်လည်ထုတ်လုပ်ခြင်းမပြုမီ ထိန်းသိမ်းသူများ၏ ဘာသာပြန်လုပ်ငန်းစဉ်ကို အတည်ပြုပါ။
+- ဘာသာပြန်ပြောင်းလဲမှုများသည် သီးခြားတာဝန်ဖြစ်သည်- ထိုဘာသာစကား၏ `AGENTS.md`
+  ကို ဖတ်ရှုပြီး ထုတ်လုပ်ထားသော ဖွဲ့စည်းပုံကို ထိန်းသိမ်းပါ။ အင်္ဂလိပ်ဘာသာသီးသန့်
+  ပြန်လည်ပြင်ဆင်မှုတွင် ၎င်းတို့ကို မထည့်ပါနှင့်။
+
+## စမ်းသပ်မှု လမ်းညွှန်ချက်များ
+
+### Quiz အက်ပ် စမ်းသပ်ခြင်း
+
 ```bash
 cd quiz-app
 
 # Run lint checks
 npm run lint
+
+# Check quiz catalog, scoring and routing behavior
+npm test
 
 # Test build process
 npm run build
@@ -131,71 +199,153 @@ npm run build
 npm run serve
 ```
 
-### Notebook Testing
-- notebooks အတွက် automated test framework မရှိပါ
-- Manual validation: Cell အားလုံးကို အစဉ်လိုက် run လုပ်ပြီး error မရှိကြောင်းသေချာပါ
-- Data files များရရှိနိုင်မှုနှင့် output များ generate ဖြစ်ကြောင်းစစ်ဆေးပါ
-- Visualizations များမှန်ကန်စွာ render ဖြစ်ကြောင်းစစ်ဆေးပါ
+### Notebook စမ်းသပ်ခြင်း
 
-### Documentation Testing
-```bash
-# Verify Docsify renders correctly
-docsify serve
+- ကို `python scripts\validate_notebooks.py --execute --output-dir <absolute-artifact-directory>` repository root မှ လုပ်ဆောင်ပါ; output ဖိုလ်ဒါသည် checkout အပြင်ဘက်တွင် ရှိရမည်
+- အင်္ဂလိပ်ဘာသာ asset စာရင်းကို `scripts/python-assets.json` လက်ရှိအတိုင်း ထိန်းသိမ်းပါ
+- ရည်ရွယ်ချက်ရှိရှိ ထည့်ထားသော သင်ယူသူ TODO များနှင့် သင်ကြားရေးအတွက် သတ်မှတ်ထားသော ခြွင်းချက်အသေးစားများကို ထိန်းသိမ်းပါ
+- ဒေတာဖိုင်များကို ဝင်ရောက်အသုံးပြုနိုင်ပြီး ရလဒ်များကို မှန်ကန်စွာ ထုတ်လုပ်ကြောင်း စစ်ဆေးပါ
+- မြင်ကွင်းဖော်ပြချက်များ မှန်ကန်စွာ ပေါ်လာကြောင်း စစ်ဆေးပါ
+- ကို `python -m unittest discover -s scripts -p "test_*.py"` မိတ်ဆက်နမူနာများနှင့် runner ကာကွယ်မှုများအတွက် လုပ်ဆောင်ပါ
+- R၊ spreadsheet၊ browser နှင့် live Azure လမ်းကြောင်းများကို သီးခြားစီ စစ်ဆေးပါ; ကြည့်ရန် `VALIDATION.md`
+- ဒေသတွင်း notebook runner သည် သီးခြားပရိုဖိုင် လိုအပ်သည့် asset များကို လုပ်ဆောင်မည့်အစား ပိတ်ဆို့ထားသည်ဟု ဖော်ပြသည်။ ၎င်း၏ ပုံမှန်ဒေသတွင်းအကျယ်အဝန်းအောင်မြင်မှုသည်
+  သင်တန်းတစ်ခုလုံး အောင်မြင်သည်ဟု မဆိုလိုပါ။
+  ကို အသုံးပြုရန် `--require-all` လိုအပ်သော ပရိုဖိုင်အားလုံး
+  ရရှိနိုင်ရမည်။
 
-# Check for broken links manually by navigating through content
-# Verify all lesson links work in the rendered documentation
+### Spreadsheet နှင့် Database စမ်းသပ်ခြင်း
+
+ဒေသတွင်း database နှင့် spreadsheet အကူအညီဆိုင်ရာ regression စမ်းသပ်မှုများကို repository
+root မှ လုပ်ဆောင်ပါ-
+
+```console
+python -m unittest discover -s 2-Working-With-Data/tests -v
+python 2-Working-With-Data/tests/validate_spreadsheets.py
 ```
 
-### Code Quality Checks
+ဒုတိယအမိန့်အတွက် LibreOffice Calc နှင့် Poppler လိုအပ်သည်။ ၎င်းသည်
+ယာယီ workbook မိတ္တူများကို ပြန်လည်တွက်ချက်ပြီး ဇယားများကို ပုံဖော်သည်; လိုအပ်သော engine မရှိပါက အောင်မြင်သည်ဟု မသတ်မှတ်ဘဲ ပိတ်ဆို့ထားသည်ဟု ဖော်ပြသည်။
+အင်္ဂလိပ် workflow သည် ဤစစ်ဆေးမှုကို Linux ပရိုဖိုင်တစ်ခုတွင် လုပ်ဆောင်ပြီး
+၎င်း၏ အထောက်အထားကို သိမ်းဆည်းထားသည်။ Excel UI ဖြင့် လိုက်လံစစ်ဆေးခြင်းသည် သီးခြားစစ်ဆေးမှုဖြစ်သည်။
+
+Cosmos စစ်ဆေးမှုကို ရွေးချယ်မှသာ လုပ်ဆောင်ပြီး ဒေသတွင်း Python ပရိုဖိုင်နှင့် သီးခြားဖြစ်သည်။ ၎င်း၏
+အကူအညီပေးကိရိယာသည် Azure အကောင့်ကို ဖန်တီးပေးမည်မဟုတ်ပါ။ ရွေးချယ်ထားသော identity နှင့်
+သီးသန့်စမ်းသပ်မည့် ပစ်မှတ်ကို ဦးစွာစစ်ဆေးပါ၊ အနည်းဆုံးလိုအပ်သည့် scope ဖြင့် ဝင်ရောက်ခွင့်ကို အသုံးပြုပြီး
+သန့်ရှင်းရေးတာဝန်ကို အတိအကျ သတ်မှတ်ပါ။ ပုံမှန် pull request job များမှ အခကြေးငွေပေးရသော cloud စမ်းသပ်မှုများ သို့မဟုတ်
+portal sign-in လုပ်ငန်းစဉ်များကို မလုပ်ဆောင်ပါနှင့်။
+
+အင်တာနက်မလိုသော SDK job သည် ML နှင့် Cosmos ပရိုဖိုင်နှစ်ခုလုံးကို ထည့်သွင်းစစ်ဆေးပြီး authentication မလိုဘဲ ၎င်းတို့၏
+contract နှင့် isolation စမ်းသပ်မှုများကို လုပ်ဆောင်သည်။ Live ML serving တွင်
+သင်ခန်းစာ၏ scoring adapter ကို ပြန်လည်သုံးသပ်ပြီး ဗားရှင်းထိန်းချုပ်ထားသော remote ပတ်ဝန်းကျင်တွင် အသုံးပြုသည်;
+ဒေသတွင်း SDK ပရိုဖိုင်သည် ထို serving runtime မဟုတ်ပါ။ သန့်ရှင်းရေးမလုပ်မီ တကယ်ရရှိသော မှန်ကန်သည့်နှင့်
+မှားယွင်းသည့် HTTP တုံ့ပြန်ချက်များကို မှတ်တမ်းတင်ပါ၊ client-side exception များကိုသာ မှတ်တမ်းတင်ခြင်း မပြုပါနှင့်။
+
+### စာရွက်စာတမ်း စမ်းသပ်ခြင်း
+
+repository root မှ-
+
+```console
+npm ci
+npm run test:english
+npm run validate:english
+npm run test:markdown
+npm run validate:markdown
+npm run test:pdf
+```
+
+ဤစစ်ဆေးမှုများသည် အင်္ဂလိပ်စာရင်းကို အသုံးပြုကာ ထုတ်လုပ်ထားသော ဘာသာပြန် blocks များကို ထိန်းသိမ်းပြီး
+ဒေသတွင်း target များနှင့် anchor များကို စစ်ဆေးသည်။ Markdown စစ်ဆေးမှုများတွင်လည်း root
+`AGENTS.md`ပါဝင်သည်။ ပြင်ပ URL တိုင်း သို့မဟုတ် hosted service တိုင်း
+ရရှိနိုင်ကြောင်း ဤစစ်ဆေးမှုများက သက်သေမပြနိုင်ပါ။ အပြင်အဆင် သို့မဟုတ် အကြောင်းအရာကို အကြီးအကျယ်
+ပြောင်းလဲပြီးနောက် သင်ယူသူမြင်ရမည့် စာရွက်စာတမ်းကို render လုပ်ပြီး စစ်ဆေးပါ။
+
+ကို `npm run test:browser` တကယ့် website/အလွတ်
+browser စာမျက်နှာကိုသာမက quiz လုပ်ဆောင်မှုစဉ်ကိုပါ စမ်းသပ်ရန် အသုံးပြုပါ။ သင်ခန်းစာ 13 တွင် သီးခြား graph browser စမ်းသပ်မှုများ ရှိသည်။ သင့်လျော်သည့်အခါ
+ကို `PUPPETEER_EXECUTABLE_PATH` သို့မဟုတ်
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` ထည့်သွင်းထားပြီး ပံ့ပိုးသော browser ကို ရွေးချယ်ရန် အသုံးပြုပါ။
+၎င်း၏ sandbox ကို ဖွင့်ထားပါ၊ စမ်းသပ်မှုက ဖန်တီးထားသော process များကိုသာ ရပ်ပါ။
+
+### Pull Request အလိုအလျောက်လုပ်ဆောင်မှု
+
+`.github/workflows/english-curriculum-validation.yml` သည် အဓိက
+runtime များစွာအနှံ့ လက်ခံစစ်ဆေးသည့် workflow ဖြစ်သည်။ `.github/workflows/curriculum-build-validation.yml`
+နှင့် `.github/workflows/codeql.yml` တို့သည် ဖြည့်စွက် build/လုံခြုံရေးစစ်ဆေးမှုများကို ပံ့ပိုးပေးသည်။
+ဖြစ်နိုင်သည့်အခါ ကုန်ကျစရိတ်များသော စစ်ဆေးမှုများကို ထပ်တူမပြုလုပ်ဘဲ ရှိပြီးသား job များကို တိုးချဲ့ပါ။
+
+- ပုံမှန် pull request စစ်ဆေးမှုများကို ပြန်လည်လုပ်ဆောင်နိုင်အောင်၊ အထူးအခွင့်အရေးမလိုအောင်နှင့်
+  Azure အထောက်အထားများ သို့မဟုတ် အခကြေးငွေပေးရသော provision လုပ်မှုများ မလိုအောင် ထားပါ။
+- repository ၏ လက်ရှိကျင့်သုံးပုံအတိုင်း ပြင်ပအဖွဲ့၏ action များကို ဗားရှင်းသတ်မှတ်ပါ။
+  အခွင့်ထူးမြင့် `pull_request_target`
+  token ကို အသုံးပြုပြီး pull request ကုဒ်ကို မလုပ်ဆောင်ပါနှင့်။
+- အထောက်အထားများ သို့မဟုတ် ကိုယ်ပိုင်စနစ်ထည့်သွင်းမှု အသေးစိတ်များမပါဘဲ အသုံးဝင်သော အမှားရှာဖွေရေးအချက်အလက်များကို တင်ပါ။
+  ကျော်သွားသော သို့မဟုတ် ပိတ်ဆို့ထားသော runtime ကို အောင်မြင်သော runtime ဟု မသတ်မှတ်ပါနှင့်။
+- လုပ်ဆောင်ပုံကို ပြင်ဆင်သည့်အခါ တိုက်ရိုက်သက်ဆိုင်သော regression စမ်းသပ်မှုများ ထည့်ပါ။ စမ်းသပ်ထားသော
+  revision၊ ပတ်ဝန်းကျင်နှင့် အမိန့်ရလဒ်ကို အမှန်အတိုင်း ဖော်ပြပါ။
+
+### ကုဒ်အရည်အသွေး စစ်ဆေးမှုများ
+
 ```bash
 # Vue.js projects (quiz-app and visualization projects)
 cd quiz-app  # or visualization project folder
 npm run lint
 
-# Python notebooks - manual verification recommended
-# Ensure imports work and cells execute without errors
+# Python notebooks use the fresh-kernel runner and targeted assertions above.
+# Imports or syntax checks alone are not execution evidence.
 ```
 
+## ကုဒ်ရေးသားမှုပုံစံ လမ်းညွှန်ချက်များ
 
-## Code Style Guidelines
+### Python (Jupyter Notebook များ)
 
-### Python (Jupyter Notebooks)
-- Python code အတွက် PEP 8 style guidelines ကိုလိုက်နာပါ
-- အချက်အလက်ကိုရှင်းလင်းစွာဖော်ပြသော variable names ကိုအသုံးပြုပါ
-- Markdown cells တွင် code cells မတိုင်မီ ရှင်းလင်းချက်များထည့်ပါ
-- Code cells များကို concept တစ်ခုစီ သို့မဟုတ် operation တစ်ခုစီအတွက် အာရုံစိုက်ပါ
-- Data manipulation အတွက် pandas, visualization အတွက် matplotlib ကိုအသုံးပြုပါ
-- Import pattern အများအားဖြင့်:
+- Python ကုဒ်အတွက် PEP 8 ပုံစံလမ်းညွှန်ချက်များကို လိုက်နာပါ
+- ခွဲခြမ်းစိတ်ဖြာနေသော ဒေတာကို ရှင်းလင်းဖော်ပြနိုင်သည့် variable အမည်များကို အသုံးပြုပါ
+- ကုဒ် cell များမတိုင်မီ ရှင်းလင်းချက်ပါသော markdown cell များ ထည့်ပါ
+- ကုဒ် cell တစ်ခုစီကို အယူအဆ သို့မဟုတ် လုပ်ဆောင်ချက်တစ်ခုတည်းအပေါ် အာရုံစိုက်ထားပါ
+- ဒေတာစီမံခန့်ခွဲမှုအတွက် pandas၊ မြင်သာအောင်ဖော်ပြရန် matplotlib ကို အသုံးပြုပါ
+- အသုံးများသော import ပုံစံ-
   ```python
   import pandas as pd
   import numpy as np
   import matplotlib.pyplot as plt
   ```
 
-
 ### JavaScript/Vue.js
-- Vue.js 2 style guide နှင့် best practices ကိုလိုက်နာပါ
-- `quiz-app/package.json` တွင် ESLint configuration ရှိသည်
-- Vue single-file components (.vue files) ကိုအသုံးပြုပါ
-- Component-based architecture ကိုထိန်းသိမ်းပါ
-- Commit မလုပ်မီ `npm run lint` ကို run လုပ်ပါ
 
-### Markdown Documentation
-- ရှင်းလင်းသော headings hierarchy (# ## ### စသည်) ကိုအသုံးပြုပါ
-- Language specifiers ပါသော code blocks ထည့်ပါ
-- Images အတွက် alt text ထည့်ပါ
-- သက်ဆိုင်သော သင်ခန်းစာများနှင့် အရင်းအမြစ်များ link လုပ်ပါ
-- ဖတ်ရှုရလွယ်ကူစေရန် line lengths ကိုသင့်တင့်စွာထားပါ
+- ရှိပြီးသား Vue.js 3 အစိတ်အပိုင်းပုံစံများနှင့် အကောင်းဆုံးကျင့်သုံးမှုများကို လိုက်နာပါ
+- ရှိ ESLint configuration `quiz-app/eslint.config.js`
+- Vue single-file component များကို အသုံးပြုပါ (.vue ဖိုင်များ)
+- component အခြေပြု ဖွဲ့စည်းပုံကို ထိန်းသိမ်းပါ
+- ကို `npm run lint` ပြောင်းလဲမှုများ commit မလုပ်မီ လုပ်ဆောင်ပါ
 
-### File Organization
-- သင်ခန်းစာအကြောင်းအရာကို အမှတ်ပေးထားသော folders (01-defining-data-science စသည်) တွင်ထား
-- Solutions များကို `solution/` subfolders တွင်ထား
-- Translations များကို `translations/` folder တွင် အင်္ဂလိပ် structure ကို mirror လုပ်ထား
-- Data files များကို `data/` သို့မဟုတ် သင်ခန်းစာ-specific folders တွင်ထား
+### Markdown စာရွက်စာတမ်း
 
-## Build and Deployment
+- ခေါင်းစဉ်အဆင့်များကို ရှင်းလင်းစွာ အသုံးပြုပါ (# ## ### စသည်တို့)
+- ဘာသာစကားသတ်မှတ်ချက်ပါသော code block များ ထည့်ပါ
+- ပုံများအတွက် alt စာသား ထည့်ပါ
+- ဆက်စပ်သင်ခန်းစာများနှင့် အရင်းအမြစ်များသို့ လင့်ခ်ချိတ်ပါ
+- ဖတ်ရှုရလွယ်ကူစေရန် စာကြောင်းအရှည်ကို သင့်တင့်စွာထားပါ
+- နည်းပညာအသုံးအနှုန်းအသစ်များကို သတ်မှတ်ဖော်ပြပါ၊ နမူနာတစ်ခုက ဘာကြောင့်အရေးကြီးကြောင်း ရှင်းပြပြီး ၎င်းကို
+  ရှေ့တွင်ဖော်ပြခဲ့သော အယူအဆနှင့် ချိတ်ဆက်ပါ။ တိကျမှု သို့မဟုတ် ရလဒ်ကို အာမခံမည့် ကတိများထက် ရှင်းလင်းအားပေးသော
+  ဘာသာစကားကို ဦးစားပေးပါ။
+- သင်ယူရေးလမ်းညွှန်အသစ်များတွင် စာရင်းများ သို့မဟုတ် ကုဒ်မတိုင်မီ အပိုင်းများကို မိတ်ဆက်ပါ။ ကုဒ်နမူနာများကို
+  အခြေခံရိုးရှင်းသော အဆင့်မှ အကြံဉာဏ်တစ်ခု ထပ်ဖြည့်ပြီး ပြန်သုံးနိုင်သည့်
+  လုပ်ဆောင်ချက်အထိ တဖြည်းဖြည်းတိုးချဲ့ပါ; ရလဒ်နှင့် ဖြစ်နိုင်သည့်အမှားများကို ရှင်းပြပါ။
+- အသုံးဝင်သော ခေါင်းစဉ် anchor များကို ထိန်းသိမ်းပါ။ pseudocode နှင့် သမိုင်းဝင်အကြောင်းအရာများကို
+  ရှင်းလင်းစွာ အညွှန်းတပ်ပြီး ဇယားတန်းများကို ၎င်းတို့၏ column သတ်မှတ်ချက်များနှင့် ကိုက်ညီအောင်ထားပါ။
+- နှင့် `study_guide.md` တို့ကို `CHANGELOG.md` သင်ယူသူ၏ လမ်းကြောင်း သို့မဟုတ် ပံ့ပိုးထားသော သင်ယူမှုအတွေ့အကြုံကို ပြောင်းလဲသည့်အခါ
+  အပ်ဒိတ်လုပ်ပါ။
 
-### Quiz Application Deployment
+### ဖိုင်ဖွဲ့စည်းပုံ
+
+- နံပါတ်စဉ်ပါသော ဖိုလ်ဒါများအတွင်းရှိ သင်ခန်းစာအကြောင်းအရာ (01-defining-data-science စသည်တို့)
+- သီးသန့် `solution/` ဖိုလ်ဒါခွဲများအတွင်းရှိ အဖြေများ
+- ဘာသာပြန်ချက်များသည် အင်္ဂလိပ်ဖွဲ့စည်းပုံကို ထင်ဟပ်ထားပြီး `translations/` ဖိုလ်ဒါတွင် ရှိသည်
+- ဒေတာဖိုင်များကို `data/` သို့မဟုတ် သင်ခန်းစာအလိုက် ဖိုလ်ဒါများတွင် ထားပါ
+
+## Build နှင့် Deployment
+
+### Quiz အက်ပ် Deployment
+
 ```bash
 cd quiz-app
 
@@ -207,15 +357,24 @@ npm run build
 ```
 
 ### Azure Static Web Apps Deployment
-Quiz-app ကို Azure Static Web Apps တွင် deploy လုပ်နိုင်သည်:
-1. Azure Static Web App resource တစ်ခုဖန်တီးပါ
-2. GitHub repository ကိုချိတ်ဆက်ပါ
-3. Build settings ကို configure လုပ်ပါ:
-   - App location: `quiz-app`
-   - Output location: `dist`
-4. GitHub Actions workflow သည် push လုပ်သောအခါ auto-deploy လုပ်မည်
 
-### Documentation Site
+quiz-app ကို Azure Static Web Apps သို့ deploy လုပ်နိုင်သည်-
+
+1. Azure Static Web App ရင်းမြစ်တစ်ခု ဖန်တီးပါ
+2. GitHub repository နှင့် ချိတ်ဆက်ပါ
+3. build ဆက်တင်များကို ပြင်ဆင်ပါ-
+   - အက်ပ်တည်နေရာ- `quiz-app`
+   - output တည်နေရာ- `dist`
+4. hosting workflow ကို သီးခြားပြင်ဆင်ပြီး deploy လုပ်ထားသော deep link ကို စစ်ဆေးပါ
+
+စစ်ဆေးမှု workflow များသည် production hosting ကို ကိုယ်တိုင်ပြင်ဆင်ပေးခြင်း မရှိပါ။
+ကို `public/staticwebapp.config.json`အသုံးပြုပါ; အသုံးမပြုတော့သော `routes.json` သည် ပံ့ပိုးထားသော
+configuration မဟုတ်ပါ။ လက်ရှိထည့်သွင်းထားသော `quiz-app/dist` သည် ရည်ရွယ်ချက်ရှိရှိ ပြုလုပ်ထားသော
+ထုတ်လုပ်ထားသော output စည်းမျဉ်းမှ ခြွင်းချက်ဖြစ်သည်- နောက်ဆုံးအရင်းအမြစ်ပြောင်းလဲမှုများမှ ပြန်လည် build လုပ်ပါ၊
+အခြား branch တစ်ခုမှ hash ပါသော bundle ကို ဘယ်တော့မှ ကူးမယူပါနှင့်။
+
+### စာရွက်စာတမ်း ဝဘ်ဆိုက်
+
 ```bash
 # Build PDF from Docsify (optional)
 npm run convert
@@ -226,14 +385,16 @@ npm run convert
 ```
 
 ### GitHub Codespaces
-- Repository တွင် dev container configuration ပါဝင်သည်
-- Codespaces သည် Python နှင့် Node.js environment ကို auto-setup လုပ်သည်
-- GitHub UI မှတဆင့် repository ကို Codespace တွင်ဖွင့်ပါ
-- Dependencies အားလုံးကို auto-install လုပ်သည်
 
-## Pull Request Guidelines
+- ဤ repository တွင် dev container configuration မပါဝင်ပါ
+- ရှိ `INSTALLATION.md` ရရှိနိုင်သော Codespaces ပတ်ဝန်းကျင်တွင် လိုက်နာပါ
+- GitHub UI မှတစ်ဆင့် repository ကို Codespace တွင် ဖွင့်ပါ
+- သတ်မှတ်ထားသော Python နှင့် JavaScript မှီခိုမှုများကို အတိအလင်း ထည့်သွင်းပါ
 
-### Submit မလုပ်မီ
+## Pull Request လမ်းညွှန်ချက်များ
+
+### တင်သွင်းမီ
+
 ```bash
 # For Vue.js changes in quiz-app
 cd quiz-app
@@ -244,123 +405,149 @@ npm run build
 npm run serve
 ```
 
-### PR Title Format
-- ရှင်းလင်းသော၊ ဖော်ပြချက်ပေးသော title များကိုအသုံးပြုပါ
-- Format: `[Component] Brief description`
-- ဥပမာများ:
+### PR ခေါင်းစဉ်ပုံစံ
+
+- ရှင်းလင်းပြီး ဖော်ပြချက်ပြည့်စုံသော ခေါင်းစဉ်များကို အသုံးပြုပါ
+- ပုံစံ- `[Component] Brief description`
+- ဥပမာများ-
   - `[Lesson 7] Fix Python notebook import error`
   - `[Quiz App] Add German translation`
   - `[Docs] Update README with new prerequisites`
 
-### Required Checks
-- Code အားလုံး error မရှိကြောင်းသေချာပါ
-- Notebooks အားလုံးကို အပြည့်အစုံ run လုပ်ပါ
-- Vue.js apps များကို build လုပ်ပြီးအောင်မြင်ကြောင်းစစ်ဆေးပါ
-- Documentation links အားလုံးအလုပ်လုပ်ကြောင်းစစ်ဆေးပါ
-- Quiz application ကိုပြောင်းလဲထားပါက စမ်းသပ်ပါ
-- Translations များ structure တူညီမှုရှိကြောင်းအတည်ပြုပါ
+### လိုအပ်သော စစ်ဆေးမှုများ
 
-### Contribution Guidelines
-- ရှိပြီးသား code style နှင့် patterns ကိုလိုက်နာပါ
-- ရှုပ်ထွေးသော logic အတွက် ရှင်းလင်းချက် comment များထည့်ပါ
-- သက်ဆိုင်သော documentation ကို update လုပ်ပါ
-- သင်ခန်းစာ module များအနှံ့ စမ်းသပ်ပါ (သက်ဆိုင်ပါက)
-- CONTRIBUTING.md ဖိုင်ကိုကြည့်ပါ
+- ကုဒ်အားလုံး အမှားမရှိဘဲ လုပ်ဆောင်ကြောင်း သေချာပါစေ
+- ကိုးကားထားသော notebook များနှင့် ကြေညာထားသော လေ့ကျင့်ခန်း စနစ်ထည့်သွင်းမှု cell များကို လုပ်ဆောင်နိုင်ကြောင်း စစ်ဆေးပါ;
+  ရည်ရွယ်ချက်ရှိရှိ ထည့်ထားသော လေ့ကျင့်ခန်းများနှင့် သင်ကြားရေးအတွက် သတ်မှတ်ထားသော ခြွင်းချက်အသေးစားများကို ထိန်းသိမ်းပါ
+- Vue.js အက်ပ်များ အောင်မြင်စွာ build လုပ်နိုင်ကြောင်း အတည်ပြုပါ
+- စာရွက်စာတမ်းလင့်ခ်များ အလုပ်လုပ်ကြောင်း စစ်ဆေးပါ
+- ပြင်ဆင်ထားပါက quiz အက်ပ်ကို စမ်းသပ်ပါ
+- သက်ဆိုင်မှုမရှိသော/ထုတ်လုပ်ထားသည့် ဘာသာပြန်များ မပြောင်းလဲဘဲ ရှိကြောင်း အတည်ပြုပါ
+- သက်ဆိုင်ရာ R၊ database၊ spreadsheet၊ browser နှင့် cloud စစ်ဆေးမှုများကို သီးခြားစီ စစ်ဆေးပါ;
+  မရရှိနိုင်သော စစ်ဆေးမှုများကို မှတ်တမ်းတင်ပါ၊ အစိမ်းရောင်ဖြစ်သော ဒေသတွင်းလုပ်ဆောင်မှုက
+  သင်တန်းတစ်ခုလုံး အလုပ်လုပ်ကြောင်း သက်သေပြသည်ဟု မဆိုပါနှင့်
 
-## အပိုအချက်အလက်များ
+### ပံ့ပိုးကူညီမှု လမ်းညွှန်ချက်များ
 
-### Common Libraries Used
-- **pandas**: Data manipulation နှင့် analysis
-- **numpy**: Numerical computing
-- **matplotlib**: Data visualization နှင့် plotting
-- **seaborn**: Statistical data visualization (သင်ခန်းစာအချို့)
-- **scikit-learn**: Machine learning (အဆင့်မြင့်သင်ခန်းစာများ)
+- ရှိပြီးသား ကုဒ်ရေးသားမှုပုံစံနှင့် နည်းလမ်းများကို လိုက်နာပါ
+- ရှုပ်ထွေးသော logic အတွက် ရှင်းလင်းချက်မှတ်ချက်များ ထည့်ပါ
+- သက်ဆိုင်ရာ စာရွက်စာတမ်းများကို အပ်ဒိတ်လုပ်ပါ
+- သင့်လျော်ပါက သင်ခန်းစာ module များစွာတွင် ပြောင်းလဲမှုများကို စမ်းသပ်ပါ
+- CONTRIBUTING.md ဖိုင်ကို ပြန်လည်သုံးသပ်ပါ
 
-### Data Files နှင့်အလုပ်လုပ်ခြင်း
-- Data files များကို `data/` folder သို့မဟုတ် သင်ခန်းစာ-specific directories တွင်ထား
-- Notebooks များအများစုသည် relative paths တွင် data files များကိုမျှော်လင့်သည်
-- CSV files သည် primary data format ဖြစ်သည်
-- Non-relational data ဥပမာများအတွက် JSON ကိုသုံးသော သင်ခန်းစာအချို့ရှိသည်
+## အပိုမှတ်စုများ
 
-### Multilingual Support
-- Automated GitHub Actions မှတဆင့် 40+ ဘာသာစကား translation များ
-- Translation workflow ကို `.github/workflows/co-op-translator.yml` တွင်ထား
-- Translations များကို `translations/` folder တွင် language codes ဖြင့်ထား
-- Quiz translations များကို `quiz-app/src/assets/translations/` တွင်ထား
+### အသုံးများသော Library များ
 
-### Development Environment Options
-1. **Local Development**: Python, Jupyter, Node.js ကို locally install လုပ်ပါ
-2. **GitHub Codespaces**: Cloud-based instant development environment
-3. **VS Code Dev Containers**: Local container-based development
-4. **Binder**: Cloud တွင် notebooks များကို launch လုပ်ပါ (configure လုပ်ထားပါက)
+- **pandas**: ဒေတာကို စီမံခန့်ခွဲခြင်းနှင့် ခွဲခြမ်းစိတ်ဖြာခြင်း
+- **numpy**: ဂဏန်းဆိုင်ရာ တွက်ချက်မှုများ
+- **matplotlib**: ဒေတာမြင်ယောင်ဖော်ပြခြင်းနှင့် ပုံဆွဲခြင်း
+- **seaborn**: စာရင်းအင်းဆိုင်ရာ ဒေတာမြင်ယောင်ဖော်ပြခြင်း (သင်ခန်းစာအချို့)
+- **scikit-learn**: စက်သင်ယူမှု (အဆင့်မြင့်သင်ခန်းစာများ)
 
-### Lesson Content Guidelines
-- သင်ခန်းစာတစ်ခုစီသည် standalone ဖြစ်ပြီး အရင် concept များကိုအခြေခံထားသည်
-- Pre-lesson quizzes သည် အရင်အတန်းအကြောင်းအရာကိုစမ်းသပ်သည်
-- Post-lesson quizzes သည် သင်ယူမှုကို reinforcement လုပ်သည်
-- Assignments များသည် လက်တွေ့လေ့ကျင့်မှုများပေးသည်
-- Sketchnotes များသည် visual summaries ပေးသည်
+### ဒေတာဖိုင်များနှင့် အလုပ်လုပ်ခြင်း
 
-### Troubleshooting Common Issues
+- ဒေတာဖိုင်များသည် `data/` ဖိုလ်ဒါ သို့မဟုတ် သင်ခန်းစာအလိုက် ဖိုလ်ဒါများတွင် ရှိသည်
+- Notebook အများစုသည် ဒေတာဖိုင်များကို ဆွေမျိုးလမ်းကြောင်းများတွင် ရှိသည်ဟု ယူဆသည်
+- CSV ဖိုင်များသည် အဓိကဒေတာဖော်မတ်ဖြစ်သည်
+- အချို့သင်ခန်းစာများတွင် ဆက်စပ်ဒေတာမဟုတ်သော ဥပမာများအတွက် JSON ကို အသုံးပြုသည်
 
-**Jupyter Kernel Issues:**
+### ဘာသာစကားမျိုးစုံ ပံ့ပိုးမှု
+
+- Repository ရှိ Co-op Translator လမ်းညွှန်ချက်ဖြင့် ဘာသာစကား ၄၀ ကျော်သို့ ဘာသာပြန်ထားသည်
+- Co-op Translator YAML သည် နမူနာပုံစံတစ်ခုဖြစ်ပြီး/အောက်တွင် ကိုးကားထားသော
+  `.github/PULL_REQUEST_TEMPLATE/`နေရာမှ လုပ်ဆောင်ခြင်းမရှိပါ
+- ဘာသာပြန်များကို `translations/` ဘာသာစကားကုဒ်များပါသော ဖိုလ်ဒါတွင် ထားရှိသည်
+- ဉာဏ်စမ်းဘာသာပြန်များကို `quiz-app/src/assets/translations/`
+
+### ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင် ရွေးချယ်စရာများ
+
+1. **စက်တွင်း ဖွံ့ဖြိုးရေး**: Python၊ Jupyter၊ Node.js တို့ကို စက်တွင်းတွင် ထည့်သွင်းပါ
+2. **GitHub Codespaces**: သင်တန်းအတွက် သီးသန့်သတ်မှတ်ထားသော စနစ်တပ်ဆင်မှုဖြင့် ဘရောက်ဇာတွင် လက်ခံထားသော ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင်
+3. **စိတ်ကြိုက် ကွန်တိန်နာများ**: ပံ့ပိုးသူများက စီမံထားသော ပတ်ဝန်းကျင်များ၊ ပံ့ပိုးပေးထားသော Dev Container ဖွဲ့စည်းမှုမရှိပါ
+4. **အခြား Notebook လက်ခံပလက်ဖောင်းများ**: ကိုယ်ပိုင်မှီခိုမှုများနှင့် လုပ်ဆောင်မှု စစ်ဆေးချက်များ လိုအပ်သော ရွေးချယ်နိုင်သည့် ပတ်ဝန်းကျင်များ
+
+### သင်ခန်းစာအကြောင်းအရာ လမ်းညွှန်ချက်များ
+
+- သင်ခန်းစာတစ်ခုစီသည် သီးခြားရပ်တည်နိုင်သော်လည်း ယခင်သင်ယူခဲ့သော အယူအဆများအပေါ် ဆက်လက်တည်ဆောက်ထားသည်
+- သင်ခန်းစာမတိုင်မီ ဉာဏ်စမ်းများသည် ယခင်အသိပညာကို စစ်ဆေးသည်
+- သင်ခန်းစာပြီးနောက် ဉာဏ်စမ်းများသည် သင်ယူမှုကို အားဖြည့်ပေးသည်
+- လက်တွေ့လုပ်ဆောင်ချက်များသည် ကိုယ်တိုင်လက်တွေ့ လေ့ကျင့်ခွင့်ပေးသည်
+- Sketchnotes များသည် အမြင်ဆိုင်ရာ အနှစ်ချုပ်များကို ပေးသည်
+
+### အဖြစ်များသော ပြဿနာများကို ဖြေရှင်းခြင်း
+
+**Jupyter Kernel ပြဿနာများ:**
+
 ```bash
 # Ensure correct kernel is installed
 python -m ipykernel install --user --name=datascience
 ```
 
-**npm Install Failures:**
+**npm ထည့်သွင်းမှု မအောင်မြင်ခြင်း:**
+
 ```bash
-# Clear npm cache and retry
-npm cache clean --force
-rm -rf node_modules package-lock.json
-npm install
+# Verify the cache and restore the checked-in dependency versions
+npm cache verify
+npm ci
 ```
 
-**Import Errors in Notebooks:**
-- လိုအပ်သော library များအားလုံး install လုပ်ထားကြောင်းစစ်ဆေးပါ
-- Python version compatibility ကိုစစ်ဆေးပါ (Python 3.7+ recommend)
-- Virtual environment ကို activate လုပ်ထားကြောင်းသေချာပါ
+**Notebook များတွင် Import အမှားများ:**
 
-**Docsify Not Loading:**
-- Repository root မှ serve လုပ်နေကြောင်းစစ်ဆေးပါ
-- `index.html` ရှိကြောင်းစစ်ဆေးပါ
-- သင့် network access (port 3000) မှန်ကန်ကြောင်းစစ်ဆေးပါ
+- လိုအပ်သော စာကြည့်တိုက်အားလုံး ထည့်သွင်းထားကြောင်း စစ်ဆေးပါ
+- စက်တွင်းသင်တန်းပရိုဖိုင်အတွက် Python 3.12 သို့မဟုတ် 3.13 ကို အသုံးပြုပါ။ Azure ML တွင် သီးခြားမှီခိုမှု ပရိုဖိုင်ရှိသည်
+- Virtual environment ကို အသက်သွင်းထားကြောင်း သေချာပါစေ
 
-### Performance Considerations
-- အကြီးမားသော datasets များသည် notebooks တွင် load လုပ်ရန်အချိန်ယူနိုင်သည်
-- Visualization rendering သည် ရှုပ်ထွေးသော plots များအတွက်နှေးနိုင်သည်
-- Vue.js dev server သည် hot-reload ကို enable လုပ်သည်
-- Production builds များသည် optimized နှင့် minified ဖြစ်သည်
+**Docsify မဖွင့်နိုင်ခြင်း:**
 
-### Security Notes
-- Sensitive data သို့မဟုတ် credentials များကို commit မလုပ်ပါနှင့်
-- Cloud lessons များတွင် API keys အတွက် environment variables ကိုအသုံးပြုပါ
-- Azure သက်ဆိုင်သော သင်ခန်းစာများတွင် Azure account credentials လိုအပ်နိုင်သည်
-- Security patches အတွက် dependencies များကို update လုပ်ထားပါ
+- Repository အမြစ်လမ်းကြောင်းမှ ဝန်ဆောင်မှုပေးနေကြောင်း စစ်ဆေးပါ
+- ရှိမရှိ `index.html` စစ်ဆေးပါ
+- သင့်လျော်သော ကွန်ရက်ဝင်ရောက်ခွင့် ရှိကြောင်း သေချာပါစေ (port 3000)
 
-## Contributing to Translations
-- Automated translations များကို GitHub Actions မှစီမံခန့်ခွဲထားသည်
-- Translation accuracy အတွက် manual corrections များကိုကြိုဆိုပါသည်
-- ရှိပြီးသား translation folder structure ကိုလိုက်နာပါ
-- Quiz links များကို language parameter ပါအောင် update လုပ်ပါ: `?loc=fr`
-- Translated lessons များကို rendering မှန်ကန်ကြောင်းစမ်းသပ်ပါ
+### စွမ်းဆောင်ရည်ဆိုင်ရာ ထည့်သွင်းစဉ်းစားချက်များ
 
-## Related Resources
-- Main curriculum: https://aka.ms/datascience-beginners
-- Microsoft Learn: https://docs.microsoft.com/learn/
-- Student Hub: https://docs.microsoft.com/learn/student-hub
-- Discussion Forum: https://github.com/microsoft/Data-Science-For-Beginners/discussions
-- Other Microsoft curricula: ML for Beginners, AI for Beginners, Web Dev for Beginners
+- ဒေတာအစုကြီးများကို Notebook များတွင် ဖွင့်ရန် အချိန်ကြာနိုင်သည်
+- ရှုပ်ထွေးသော ပုံများအတွက် မြင်ယောင်ဖော်ပြမှုကို ပုံဖော်ရန် နှေးကွေးနိုင်သည်
+- Vue.js dev server သည် အမြန်ပြင်ဆင်စမ်းသပ်နိုင်ရန် hot-reload ကို ဖွင့်ပေးသည်
+- ထုတ်လုပ်ရေး build များကို အကောင်းဆုံးပြင်ဆင်ပြီး အရွယ်အစားလျှော့ချထားသည်
 
-## Project Maintenance
-- အကြောင်းအရာကို current ဖြစ်အောင် regular updates လုပ်ပါ
-- Community contributions များကိုကြိုဆိုပါသည်
-- GitHub တွင် issues များကို tracking လုပ်ပါ
-- PRs များကို curriculum maintainers မှ review လုပ်ပါ
-- Content များကို လစဉ် review နှင့် update လုပ်ပါ
+### လုံခြုံရေးဆိုင်ရာ မှတ်စုများ
+
+- အရေးကြီးသောဒေတာ သို့မဟုတ် အထောက်အထားများကို commit မလုပ်သင့်ပါ
+- မှတ်တမ်းတင်ထားသော သော့မဲ့ Azure အထောက်အထားစိစစ်မှုနည်းလမ်းကို ဦးစားပေးပါ။ မထည့်ပါနှင့်
+  အကောင့်အထောက်အထားများ၊ ဝင်ရောက်ခွင့်အချက်အလက်များ၊ သီးသန့် package ရင်းမြစ်များ သို့မဟုတ် ချိတ်ဆက်မှု
+  စာသားများကို ဥပမာများ၊ ဖန်သားပြင်ဓာတ်ပုံများ၊ Notebook အထွက်များ သို့မဟုတ် အများပြည်သူကြည့်ရှုနိုင်သော အစီရင်ခံစာများတွင် ထည့်သွင်းခြင်း
+- Azure နှင့်သက်ဆိုင်သော သင်ခန်းစာများတွင် Azure အကောင့် အထောက်အထားများ လိုအပ်နိုင်သည်
+- လုံခြုံရေးပြင်ဆင်ချက်များရရှိရန် မှီခိုမှုများကို အပ်ဒိတ်လုပ်ထားပါ
+
+## ဘာသာပြန်များတွင် ပါဝင်ကူညီခြင်း
+
+- ထိန်းသိမ်းသူများ၏ ဘာသာပြန်လုပ်ငန်းစဉ်ကို လိုက်နာပါ။ အင်္ဂလိပ်ဘာသာသီးသန့် အပ်ဒိတ်လုပ်စဉ်အတွင်း
+  ဘာသာပြန်အလိုအလျောက်စနစ်ကို အသက်သွင်းခြင်း သို့မဟုတ် ပြောင်းလဲခြင်း မလုပ်ပါနှင့်
+- ဘာသာပြန်တိကျမှန်ကန်စေရန် ကိုယ်တိုင်ပြင်ဆင်မှုများကို ကြိုဆိုပါသည်
+- ရှိပြီးသား ဘာသာပြန်ဖိုလ်ဒါ ဖွဲ့စည်းပုံကို လိုက်နာပါ
+- ဉာဏ်စမ်းလင့်ခ်များတွင် ဘာသာစကားသတ်မှတ်ချက်ကို ထည့်ရန် အပ်ဒိတ်လုပ်ပါ။ `?loc=fr`
+- ဘာသာပြန်ထားသော သင်ခန်းစာများကို မှန်ကန်စွာ ပုံဖော်ပြသနိုင်ကြောင်း စမ်းသပ်ပါ
+
+## ဆက်စပ်အရင်းအမြစ်များ
+
+- အဓိကသင်ရိုးညွှန်းတမ်း- https://aka.ms/datascience-beginners
+- Microsoft Learn- https://learn.microsoft.com/training/
+- ကျောင်းသားဗဟိုဌာန- https://learn.microsoft.com/training/student-hub/
+- သီးသန့် Discord ချန်နယ်- https://aka.ms/foundry/discord
+- အခြား Microsoft သင်ရိုးညွှန်းတမ်းများ- ML for Beginners၊ AI for Beginners၊ Web Dev for Beginners
+
+## ပရောဂျက် ထိန်းသိမ်းမှု
+
+- အကြောင်းအရာများကို ခေတ်မီစေရန် ပုံမှန်အပ်ဒိတ်လုပ်သည်
+- အသိုင်းအဝိုင်း၏ ပံ့ပိုးကူညီမှုများကို ကြိုဆိုပါသည်
+- ပြဿနာများကို GitHub တွင် မှတ်တမ်းတင်ထားသည်
+- PR များကို သင်ရိုးညွှန်းတမ်း ထိန်းသိမ်းသူများက ပြန်လည်သုံးသပ်သည်
+- လစဉ် အကြောင်းအရာများကို ပြန်လည်သုံးသပ်ပြီး အပ်ဒိတ်လုပ်သည်
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရားရှိသော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွဲအချော်များ သို့မဟုတ် အနားယူမှုမှားများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

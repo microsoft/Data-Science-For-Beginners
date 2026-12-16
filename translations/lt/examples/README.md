@@ -1,136 +1,176 @@
-# Pradedančiųjų duomenų mokslas: Pavyzdžiai
+# Pradedantiesiems skirti duomenų mokslo pavyzdžiai
 
-Sveiki atvykę į pavyzdžių katalogą! Ši paprastų, gerai paaiškintų pavyzdžių kolekcija sukurta tam, kad padėtų jums pradėti mokytis duomenų mokslo, net jei esate visiškas naujokas.
+Sveiki atvykę į pavyzdžių katalogą! Šis paprastų, išsamiai komentuotų pavyzdžių rinkinys padės pradėti mokytis duomenų mokslo, net jei esate visiškas pradedantysis.
 
-## 📚 Ką rasite čia
+## 📚 Ką čia rasite
 
-Kiekvienas pavyzdys yra savarankiškas ir apima:
-- **Aiškius komentarus**, paaiškinančius kiekvieną žingsnį
-- **Paprastą, lengvai skaitomą kodą**, kuris demonstruoja vieną koncepciją vienu metu
-- **Realią kontekstą**, padedantį suprasti, kada ir kodėl naudoti šiuos metodus
-- **Tikėtiną rezultatą**, kad žinotumėte, ko ieškoti
+Kiekvienas pavyzdys yra savarankiškas ir jame rasite:
 
-## 🚀 Pradžia
+- **Aiškius komentarus** paaiškinančius kiekvieną žingsnį
+- **Paprastą, lengvai skaitomą kodą** kuris vienu metu parodo vieną sąvoką
+- **Tikrovišką kontekstą** kad suprastumėte, kada ir kodėl taikyti šiuos metodus
+- **Numatomą rezultatą** kad žinotumėte, ko tikėtis
 
-### Reikalavimai
-Prieš paleisdami šiuos pavyzdžius, įsitikinkite, kad turite:
-- Įdiegtą Python 3.7 ar naujesnę versiją
-- Pagrindines žinias, kaip paleisti Python skriptus
+## 🚀 Kaip pradėti
 
-### Reikalingų bibliotekų įdiegimas
+### Būtinosios sąlygos
+
+Prieš paleisdami šiuos pavyzdžius įsitikinkite, kad turite:
+
+- Aplinką iš [diegimo vadovo](../INSTALLATION.md): CPython 3.13.5 yra atkuriama mokymosi bazinė versija, taip pat palaikomos Python 3.12 ir prižiūrimos 3.13 pataisų versijos. Prieš pasirinkdami senesnę tikslią pataisų versiją, perskaitykite vadove pateiktą įspėjimą dėl saugumo.
+- Pagrindinius įgūdžius, kaip paleisti Python scenarijus
+
+### Reikiamų bibliotekų diegimas
+
 ```bash
-pip install pandas numpy matplotlib
+# From the repository root, with the virtual environment active:
+python -m pip install -r requirements.txt
 ```
+
+### Paleiskite pavyzdžius
+
+Scenarijai susietus duomenų rinkinius randa pagal savo failų vietą, todėl veikia ir iš saugyklos šakninio katalogo, ir iš `examples`. Pavyzdžiui:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python examples/03_simple_analysis.py
+python examples/04_basic_visualization.py --output-dir example-output
+python examples/05_real_world_example.py --output-dir example-output
+```
+
+Pavyzdys 05 pristabdomas pateikus jame esančius klausimus. Jei norite paleisti be priežiūros, naudokite `--no-pause` atitinkamai sugeneruoja keturias medaus diagramas ir dvi paukščių diagramas; nenurodžius `--output-dir`, vaizdai įrašomi į dabartinį katalogą. Negalima įtraukti sugeneruotų diagramų į saugyklą. Jei naudojate kompiuterį be grafinės sąsajos, prieš paleisdami nustatykite `MPLBACKEND=Agg` savo apvalkale.
+
+Tikėtini kontroliniai rezultatai: 01 pavyzdys pateikia vidurkį **87.60** ir aukščiausią Dianos įvertinimą – **95**; 02 pavyzdys įkelia **443 eilutes ir 13 stulpelių**; 03 pavyzdys nustato, kad **ND** sudaro **33 120 000 svarų** 2012 m. Pavyzdyje 05, naudojant pridėtus duomenis, sunkiausiu paukščiu nustatoma nebylė gulbė, o didžiausią sparnų ilgį turinčiu – plikasis erelis. Tai istoriniai duomenų rinkinio rezultatai, o ne dabartiniai populiacijos ar gamybos įverčiai.
+
+Paleiskite `python -m unittest discover -s scripts -p "test_examples.py"` iš saugyklos šakninio katalogo, kad patikrintumėte scenarijus, darbinius katalogus, nukreiptą išvestį ir sugeneruotus PNG failus.
 
 ## 📖 Pavyzdžių apžvalga
 
-### 1. Sveikas pasauli - Duomenų mokslo stilius
+### 1. „Hello World“ – duomenų mokslo stiliumi
+
 **Failas:** `01_hello_world_data_science.py`
 
 Jūsų pirmoji duomenų mokslo programa! Sužinokite, kaip:
-- Įkelti paprastą duomenų rinkinį
-- Rodyti pagrindinę informaciją apie savo duomenis
-- Atspausdinti pirmąjį duomenų mokslo rezultatą
 
-Puikiai tinka visiškiems naujokams, norintiems pamatyti savo pirmąją duomenų mokslo programą veikiančią.
+- Įkelti paprastą duomenų rinkinį
+- Parodyti pagrindinę informaciją apie duomenis
+- Atspausdinti pirmąją duomenų mokslo išvestį
+
+Puikiai tinka visiškiems pradedantiesiems, norintiems pamatyti, kaip veikia jų pirmoji duomenų mokslo programa.
 
 ---
 
 ### 2. Duomenų įkėlimas ir tyrinėjimas
+
 **Failas:** `02_loading_data.py`
 
-Išmokite pagrindus, kaip dirbti su duomenimis:
+Išmokite darbo su duomenimis pagrindus:
+
 - Skaityti duomenis iš CSV failų
-- Peržiūrėti pirmas kelias duomenų rinkinio eilutes
-- Gauti pagrindinę statistiką apie savo duomenis
+- Peržiūrėti pirmąsias kelias duomenų rinkinio eilutes
+- Gauti pagrindinę duomenų statistiką
 - Suprasti duomenų tipus
 
-Tai dažnai yra pirmasis žingsnis bet kuriame duomenų mokslo projekte!
+Tai dažnai yra pirmasis bet kurio duomenų mokslo projekto žingsnis!
 
 ---
 
 ### 3. Paprasta duomenų analizė
+
 **Failas:** `03_simple_analysis.py`
 
-Atlikite savo pirmąją duomenų analizę:
-- Apskaičiuokite pagrindinę statistiką (vidurkį, medianą, modą)
-- Raskite maksimalias ir minimalias reikšmes
-- Suskaičiuokite reikšmių pasikartojimus
-- Filtruokite duomenis pagal sąlygas
+Atlikite pirmąją duomenų analizę:
+
+- Apskaičiuoti pagrindines statistines reikšmes (vidurkį, medianą, modą)
+- Rasti didžiausias ir mažiausias reikšmes
+- Suskaičiuoti reikšmių pasikartojimus
+- Filtruoti duomenis pagal sąlygas
 
 Sužinokite, kaip atsakyti į paprastus klausimus apie savo duomenis.
 
 ---
 
-### 4. Duomenų vizualizacijos pagrindai
+### 4. Duomenų vizualizavimo pagrindai
+
 **Failas:** `04_basic_visualization.py`
 
-Sukurkite savo pirmąsias vizualizacijas:
-- Sukurkite paprastą stulpelinę diagramą
-- Sukurkite linijinį grafiką
-- Sukurkite pyrago diagramą
-- Išsaugokite savo vizualizacijas kaip paveikslėlius
+Sukurkite pirmąsias vizualizacijas:
+
+- Sudaryti paprastą stulpelinę diagramą
+- Sukurti linijinę diagramą
+- Sugeneruoti skritulinę diagramą
+- Išsaugoti vizualizacijas kaip vaizdus
 
 Išmokite vizualiai perteikti savo išvadas!
 
 ---
 
 ### 5. Darbas su realiais duomenimis
+
 **Failas:** `05_real_world_example.py`
 
-Sujunkite viską į vieną pilną pavyzdį:
-- Įkelkite realius duomenis iš saugyklos
-- Išvalykite ir paruoškite duomenis
-- Atlikite analizę
-- Sukurkite prasmingas vizualizacijas
-- Padarykite išvadas
+Sujunkite viską į vieną visavertį pavyzdį:
 
-Šis pavyzdys parodo visą darbo eigą nuo pradžios iki pabaigos.
+- Įkelti realius duomenis iš saugyklos
+- Patikrinti trūkstamus duomenis ir paaiškinti tinkamus jų valymo būdus
+- Atlikti analizę
+- Sukurti prasmingas vizualizacijas
+- Padaryti išvadas
+
+Šiame pavyzdyje parodoma visa darbo eiga nuo pradžios iki pabaigos.
 
 ---
 
-## 🎯 Kaip naudotis šiais pavyzdžiais
+## 🎯 Kaip naudoti šiuos pavyzdžius
 
-1. **Pradėkite nuo pradžių**: Pavyzdžiai sunumeruoti pagal sudėtingumą. Pradėkite nuo `01_hello_world_data_science.py` ir eikite toliau.
-2. **Skaitykite komentarus**: Kiekviename faile yra išsamūs komentarai, paaiškinantys, ką kodas daro ir kodėl. Skaitykite juos atidžiai!
-3. **Eksperimentuokite**: Bandykite keisti kodą. Kas nutinka, jei pakeičiate reikšmę? Sugadinkite ir pataisykite - taip mokomasi!
-4. **Paleiskite kodą**: Vykdykite kiekvieną pavyzdį ir stebėkite rezultatą. Palyginkite jį su tuo, ko tikėjotės.
-5. **Plėskite**: Kai suprasite pavyzdį, bandykite jį praplėsti savo idėjomis.
+1. **Pradėkite nuo pradžių**: Pavyzdžiai sunumeruoti pagal sudėtingumą. Pradėkite nuo `01_hello_world_data_science.py` ir nuosekliai pereikite prie kitų.
+
+2. **Skaitykite komentarus**: Kiekviename faile pateikiami išsamūs komentarai, paaiškinantys, ką kodas daro ir kodėl. Atidžiai juos perskaitykite!
+
+3. **Eksperimentuokite**: Pabandykite keisti kodą. Kas nutiks, jei pakeisite reikšmę? Sugadinkite ir pataisykite – taip mokomasi!
+
+4. **Paleiskite kodą**: Paleiskite kiekvieną pavyzdį ir stebėkite išvestį. Palyginkite ją su tuo, ko tikėjotės.
+
+5. **Tobulinkite pavyzdį**: Kai suprasite pavyzdį, pabandykite jį papildyti savo idėjomis.
 
 ## 💡 Patarimai pradedantiesiems
 
-- **Neskubėkite**: Skirkite laiko suprasti kiekvieną pavyzdį prieš pereidami prie kito
-- **Rašykite kodą patys**: Nekopijuokite ir neįklijuokite. Rašymas padeda mokytis ir prisiminti
-- **Ieškokite nežinomų sąvokų**: Jei matote ką nors nesuprantamo, ieškokite informacijos internete arba pagrindinėse pamokose
-- **Klauskite**: Prisijunkite prie [diskusijų forumo](https://github.com/microsoft/Data-Science-For-Beginners/discussions), jei jums reikia pagalbos
-- **Praktikuokitės reguliariai**: Bandykite programuoti šiek tiek kiekvieną dieną, o ne ilgomis sesijomis kartą per savaitę
+- **Neskubėkite**: Prieš pereidami prie kito pavyzdžio, skirkite laiko kiekvienam iš jų suprasti
+- **Patys surinkite kodą**: Neapsiribokite kopijavimu ir įklijavimu. Rašydami kodą išmoksite ir geriau jį įsiminsite
+- **Pasidomėkite nepažįstamomis sąvokomis**: Jei pamatysite ką nors nesuprantamo, paieškokite informacijos internete arba pagrindinėse pamokose
+- **Užduokite klausimų**: Prisijunkite prie [specialaus „Discord“ kanalo](https://aka.ms/foundry/discord) jei prireiktų pagalbos
+- **Praktikuokitės reguliariai**: Stenkitės kasdien bent šiek tiek programuoti, užuot kartą per savaitę dirbę ilgą laiką
 
-## 🔗 Kiti žingsniai
+## 🔗 Tolesni žingsniai
 
-Baigę šiuos pavyzdžius, būsite pasiruošę:
-- Dirbti su pagrindinėmis mokymo programos pamokomis
-- Bandykite užduotis kiekviename pamokų aplanke
-- Tyrinėkite Jupyter užrašų knygeles, kad mokytumėtės giliau
-- Kurkite savo duomenų mokslo projektus
+Atlikę šiuos pavyzdžius, galėsite:
+
+- Mokytis pagal pagrindinės programos pamokas
+- Išbandyti užduotis kiekvienos pamokos aplanke
+- Nuodugniau mokytis naudojantis Jupyter bloknotais
+- Kurti savo duomenų mokslo projektus
 
 ## 📚 Papildomi ištekliai
 
-- [Pagrindinė mokymo programa](../README.md) - Pilnas 20 pamokų kursas
-- [Mokytojams](../for-teachers.md) - Kaip naudoti šią mokymo programą klasėje
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Nemokami internetiniai mokymosi ištekliai
-- [Python dokumentacija](https://docs.python.org/3/) - Oficialus Python vadovas
+- [Pagrindinė mokymo programa](../README.md) – visas 20 pamokų kursas
+- [Mokytojams](../for-teachers.md) – kaip naudoti šią mokymo programą klasėje
+- [„Microsoft Learn“](https://docs.microsoft.com/learn/) – nemokami internetiniai mokymosi ištekliai
+- [Python dokumentacija](https://docs.python.org/3/) – oficiali Python nuorodinė medžiaga
 
 ## 🤝 Prisidėjimas
 
-Radote klaidą ar turite idėją naujam pavyzdžiui? Mes laukiame jūsų indėlio! Prašome peržiūrėti mūsų [Prisidėjimo vadovą](../CONTRIBUTING.md).
+Radote klaidą arba turite idėją naujam pavyzdžiui? Kviečiame prisidėti! Žr. [prisidėjimo vadovą](../CONTRIBUTING.md).
 
 ---
 
-**Sėkmės mokantis! 🎉**
+**Sėkmingo mokymosi! 🎉**
 
-Prisiminkite: Kiekvienas ekspertas kadaise buvo pradedantysis. Ženkite po vieną žingsnį ir nebijokite daryti klaidų - jos yra mokymosi proceso dalis!
+Atminkite: kiekvienas ekspertas kadaise buvo pradedantysis. Ženkite po vieną žingsnį ir nebijokite klysti – klaidos yra mokymosi proceso dalis!
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus aiškinimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

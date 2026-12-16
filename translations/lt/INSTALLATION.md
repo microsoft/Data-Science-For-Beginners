@@ -1,55 +1,58 @@
 # Diegimo vadovas
 
-Šis vadovas padės jums paruošti aplinką darbui su pradedančiųjų duomenų mokslo mokymo programa.
+Šis vadovas padės paruošti aplinką darbui su pradedantiesiems skirta duomenų mokslo mokymo programa.
 
 ## Turinys
 
-- [Būtinos sąlygos](../..)
-- [Greito starto parinktys](../..)
-- [Vietinis diegimas](../..)
-- [Patikrinkite diegimą](../..)
+- [Būtinosios sąlygos](#prerequisites)
+- [Greitosios pradžios parinktys](#quick-start-options)
+- [Diegimas vietoje](#local-installation)
+- [Diegimo patikrinimas](#verify-your-installation)
 
-## Būtinos sąlygos
+## Būtinosios sąlygos
 
-Prieš pradėdami, turėtumėte:
+Prieš pradėdami turėtumėte turėti:
 
-- Turėti pagrindines žinias apie komandų eilutę/terminalą
-- Turėti GitHub paskyrą (nemokamą)
-- Stabilų interneto ryšį pradiniam nustatymui
+- Pagrindinius darbo komandinėje eilutėje/terminale įgūdžius
+- GitHub paskyrą (nemokamą)
+- Stabilų interneto ryšį pradiniam paruošimui
 
-## Greito starto parinktys
+## Greitosios pradžios parinktys
 
-### Parinktis 1: GitHub Codespaces (Rekomenduojama pradedantiesiems)
+### 1 parinktis: GitHub Codespaces
 
-Lengviausias būdas pradėti yra naudoti GitHub Codespaces, kuris suteikia pilną kūrimo aplinką jūsų naršyklėje.
+GitHub Codespaces suteikia naršyklėje veikiančią kūrimo aplinką. Šioje saugykloje nėra pateikta tinkinta „Dev Container“ konfigūracija, todėl atidarius Codespace ši saugykla **ne** įdiegia kurso priklausomybių.
 
-1. Eikite į [saugyklą](https://github.com/microsoft/Data-Science-For-Beginners)
-2. Spustelėkite **Code** išskleidžiamąjį meniu
+1. Atidarykite [saugyklą](https://github.com/microsoft/Data-Science-For-Beginners)
+2. Spustelėkite išskleidžiamąjį meniu **Code** („Kodas“)
 3. Pasirinkite **Codespaces** skirtuką
 4. Spustelėkite **Create codespace on main**
-5. Palaukite, kol aplinka bus inicializuota (2-3 minutės)
+5. Palaukite, kol aplinka bus paruošta, tada jos terminale atlikite toliau nurodytus 3–5 veiksmus.
 
-Jūsų aplinka paruošta su visomis iš anksto įdiegtomis priklausomybėmis!
+Patikrinkite savo paskyros Codespaces naudojimo limitą ir baigę darbą sustabdykite Codespace. Kurti naršyklėje patogu, tačiau už limitą viršijantį skaičiavimo išteklių naudojimą gali tekti mokėti.
 
-### Parinktis 2: Vietinis kūrimas
+### 2 parinktis: darbas vietoje
 
-Norėdami dirbti savo kompiuteryje, vadovaukitės išsamiais nurodymais žemiau.
+Jei dirbate savo kompiuteryje, vadovaukitės toliau pateiktomis išsamiomis instrukcijomis.
 
-## Vietinis diegimas
+## Diegimas vietoje
 
-### 1 žingsnis: Įdiekite Git
+### 1 veiksmas: įdiekite Git
 
-Git reikalingas saugyklos klonavimui ir pakeitimų sekimui.
+Git reikalinga saugyklai klonuoti ir atliktiems pakeitimams sekti.
 
 **Windows:**
+
 - Atsisiųskite iš [git-scm.com](https://git-scm.com/download/win)
-- Paleiskite diegimo programą su numatytaisiais nustatymais
+- Paleiskite diegimo programą su numatytaisiais parametrais
 
 **macOS:**
-- Įdiekite per Homebrew: `brew install git`
+
+- Įdiekite naudodami Homebrew: `brew install git`
 - Arba atsisiųskite iš [git-scm.com](https://git-scm.com/download/mac)
 
 **Linux:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -62,7 +65,7 @@ sudo dnf install git
 sudo pacman -S git
 ```
 
-### 2 žingsnis: Klonuokite saugyklą
+### 2 veiksmas: klonuokite saugyklą
 
 ```bash
 # Clone the repository
@@ -72,118 +75,143 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 cd Data-Science-For-Beginners
 ```
 
-### 3 žingsnis: Įdiekite Python ir Jupyter
+### 3 veiksmas: įdiekite Python ir Jupyter
 
-Duomenų mokslo pamokoms reikalinga Python 3.7 ar naujesnė versija.
+Atkuriama mokymo aplinka naudoja **CPython 3.13.5**. Kurso priklausomybių
+profilis taip pat palaiko Python 3.12 ir naujausias Python 3.13 priežiūros laidas;
+CI jas tikrina Linux ir Windows sistemose kartu su tikslia bazine versija.
+
+**Saugumo pastaba:** 3.13.5 yra senesnė pataisų laida, o ne naujausia saugumo
+laida. Nesumažinkite jau naudojamos prižiūrimos aplinkos versijos vien tam, kad galėtumėte sekti
+pamokas. Naujoms kasdienėms užduotims rinkitės naujausią palaikomą 3.13 pataisų laidą; naudokite
+atskirą 3.13.5 aplinką, kai reikia atkurti būtent šią mokymo bazinę aplinką.
+Oficialias diegimo programas rasite [3.13.5 laidos puslapyje](https://www.python.org/downloads/release/python-3135/)
+.
+
+Nesujunkite kurso priklausomybių su sena visuotine Python aplinka.
+Azure Machine Learning pamokoms reikalinga atskira aplinka ir leidimų
+patikros sąrašas, pateiktas [19 pamokoje](5-Data-Science-In-Cloud/19-Azure/README.md).
 
 **Windows:**
-1. Atsisiųskite Python iš [python.org](https://www.python.org/downloads/)
-2. Diegimo metu pažymėkite "Add Python to PATH"
-3. Patikrinkite diegimą:
+
+1. Atsisiųskite palaikomą Python 3.13 diegimo programą iš [python.org](https://www.python.org/downloads/)arba naudokite anksčiau nurodytą tikslią bazinę laidą.
+2. Diegdami pažymėkite „Add Python to PATH“
+3. Patikrinkite, ar įdiegta:
+
 ```bash
 python --version
 ```
 
 **macOS:**
+
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
-python3 --version
+python3.13 --version
 ```
 
 **Linux:**
+
 ```bash
-# Most Linux distributions come with Python pre-installed
+# Check your distribution's existing Python version
 python3 --version
-
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
-
-# Fedora
-sudo dnf install python3 python3-pip
 ```
 
-### 4 žingsnis: Sukurkite Python aplinką
+Jei versija nepatenka į palaikomą 3.12–/3.13 intervalą, įdiekite palaikomą interpretatorių
+vadovaudamiesi savo distribucijos instrukcijomis arba naudodami patvirtintą versijų tvarkytuvę.
+Nepakeiskite operacinės sistemos Python versijos. macOS ir/Linux sistemose naudokite
+patikrinto interpretatoriaus komandą (pavyzdžiui `python3.13`) o ne `python`
+toliau nurodytoms virtualiajai aplinkai sukurti skirtoms komandoms.
 
-Rekomenduojama naudoti virtualią aplinką, kad priklausomybės būtų izoliuotos.
+### 4 veiksmas: paruoškite Python aplinką
+
+Rekomenduojama naudoti virtualiąją aplinką, kad priklausomybės būtų atskirtos.
 
 ```bash
-# Create a virtual environment
+# From the repository root, create a virtual environment
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+**PowerShell:**
 
-# On macOS/Linux:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**Komandų eilutė:**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**macOS/Linux:**
+
+```bash
 source venv/bin/activate
 ```
 
-### 5 žingsnis: Įdiekite Python bibliotekas
+Jei jūsų organizacija riboja PowerShell aktyvinimą, nekeiskite jos politikos: tolesnėse komandose naudokite `.\venv\Scripts\python.exe` vietoj `python` .
 
-Įdiekite reikalingas duomenų mokslo bibliotekas:
+### 5 veiksmas: įdiekite Python paketus
+
+Įdiekite į virtualiąją aplinką saugykloje aprašytą priklausomybių profilį:
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### 6 žingsnis: Įdiekite Node.js ir npm (skirta viktorinos programai)
+`requirements.in` pateikia tiesiogines priklausomybes; `requirements.txt` įrašo nustatytas versijas. Organizacijos paketų konfigūraciją laikykite ne šioje saugykloje. Nekopijuokite prieigos raktų ar privačių registrų adresų į projekto failus. R pamokoms reikia atskiro R diegimo ir paketų, nurodytų jų [paruošimo vadove](3-Data-Visualization/R/README.md); įdiegus Python paketus R neįdiegiamas.
 
-Viktorinos programai reikalingi Node.js ir npm.
+### 6 veiksmas: įdiekite Node.js ir npm (Viktorinos programai)
+
+Naudokite **Node.js 22.24 arba naujesnę palaikomą LTS laidą, atitinkančią kiekvienos programos `engines` reikalavimą**, ir npm. Node reikalingas viktorinos programai, vizualizacijų žiniatinklio projektui ir PDF eksportui, bet ne įvadiniams Python scenarijams.
 
 **Windows/macOS:**
-- Atsisiųskite iš [nodejs.org](https://nodejs.org/) (rekomenduojama LTS versija)
+
+- Atsisiųskite iš [nodejs.org](https://nodejs.org/) (Rekomenduojama LTS versija)
 - Paleiskite diegimo programą
 
 **Linux:**
+Vadovaukitės [oficialiomis Node.js diegimo instrukcijomis](https://nodejs.org/en/download)
+savo distribucijai arba naudokite patvirtintą versijų tvarkytuvę. Patikrinkite, ar pasirinkta
+versija atitinka projekto `engines` reikalavimą; distribucijos numatytasis
+paketas gali būti senesnis. Neperduokite nepatikrinto atsisiuntimo privilegijuotai komandinei aplinkai.
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
 
-### 7 žingsnis: Įdiekite viktorinos programos priklausomybes
+### 7 veiksmas: įdiekite viktorinos programos priklausomybes
 
 ```bash
 # Navigate to quiz app directory
 cd quiz-app
 
-# Install dependencies
-npm install
+# Install the exact locked dependencies
+npm ci
 
 # Return to root directory
 cd ..
 ```
 
-### 8 žingsnis: Įdiekite Docsify (nebūtina)
+### 8 veiksmas: įdiekite Docsify (Pasirinktinai)
 
-Norėdami turėti dokumentaciją neprisijungus:
+Jei norite dokumentaciją pateikti vietoje:
 
 ```bash
 npm install -g docsify-cli
 ```
 
-## Patikrinkite diegimą
+Dokumentacijos talpinimas vietoje nereiškia, kad ji veiks neprisijungus prie interneto: Docsify CDN ištekliams, vaizdo įrašams, išorinėms nuorodoms ir debesijos paslaugoms vis tiek reikalingas tinklo ryšys.
 
-### Testuokite Python ir Jupyter
+## Diegimo patikrinimas
+
+### Patikrinkite Python ir Jupyter
 
 ```bash
 # Activate your virtual environment if not already activated
@@ -192,13 +220,23 @@ venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
 
-# Start Jupyter Notebook
-jupyter notebook
+# Start JupyterLab
+jupyter lab
 ```
 
-Jūsų naršyklė turėtų atsidaryti su Jupyter sąsaja. Dabar galite naršyti bet kurį pamokos `.ipynb` failą.
+Naršyklėje turėtų atsidaryti Jupyter sąsaja. Atidarykite pamokos `.ipynb` failą ir pasirinkite virtualiosios aplinkos Python branduolį. Prieš pasirinkdami **Run All**. vadovaukitės pamokos darbinio katalogo instrukcijomis: daugelyje bloknotų duomenys įkeliami pagal jų katalogo vietą.
 
-### Testuokite viktorinos programą
+Saugyklos šakniniame kataloge patikrinkite įvadinius pavyzdžius:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+Žr. [VALIDATION.md](VALIDATION.md) — jame aprašytos angliško bloknoto, R, žiniatinklio ir debesijos patikros ribos. Sėkmingas vietinis patikrinimas nereiškia, kad patikrintos mokamos Azure operacijos.
+
+### Patikrinkite viktorinos programą
 
 ```bash
 # Navigate to quiz app
@@ -208,9 +246,9 @@ cd quiz-app
 npm run serve
 ```
 
-Viktorinos programa turėtų būti pasiekiama adresu `http://localhost:8080` (arba kitu portu, jei 8080 užimtas).
+Atidarykite Vite nurodytą adresą, paprastai `http://localhost:5173`. Jei šis prievadas užimtas, Vite gali pasirinkti kitą.
 
-### Testuokite dokumentacijos serverį
+### Patikrinkite dokumentacijos serverį
 
 ```bash
 # From the root directory of the repository
@@ -219,34 +257,31 @@ docsify serve
 
 Dokumentacija turėtų būti pasiekiama adresu `http://localhost:3000`.
 
-## VS Code Dev Containers naudojimas
+## VS Code naudojimas
 
-Jei turite įdiegtą Docker, galite naudoti VS Code Dev Containers:
+Įdiekite VS Code Python ir Jupyter plėtinius, atidarykite saugyklą ir pasirinkite interpretatorių, esantį `venv`. Galite naudoti tas pačias komandas kaip ir anksčiau aprašyto diegimo vietoje metu.
 
-1. Įdiekite [Docker Desktop](https://www.docker.com/products/docker-desktop)
-2. Įdiekite [Visual Studio Code](https://code.visualstudio.com/)
-3. Įdiekite [Remote - Containers plėtinį](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-4. Atidarykite saugyklą VS Code
-5. Paspauskite `F1` ir pasirinkite "Remote-Containers: Reopen in Container"
-6. Palaukite, kol konteineris bus sukurtas (tik pirmą kartą)
+Šioje saugykloje nėra pateikta `.devcontainer` konfigūracija. Jei nuspręsite ją sukurti, įdiekite tą patį priklausomybių profilį ir patikrinkite jį prieš bendrindami su klase; vien „Reopen in Container“ nėra pakankamas kurso paruošimas.
 
-## Tolimesni žingsniai
+## Tolesni veiksmai
 
-- Peržiūrėkite [README.md](README.md) norėdami susipažinti su mokymo programa
-- Perskaitykite [USAGE.md](USAGE.md) apie dažniausiai naudojamus darbo procesus ir pavyzdžius
-- Patikrinkite [TROUBLESHOOTING.md](TROUBLESHOOTING.md), jei susiduriate su problemomis
-- Peržiūrėkite [CONTRIBUTING.md](CONTRIBUTING.md), jei norite prisidėti
+- Susipažinkite su [README.md](README.md) ir sužinokite apie mokymo programą
+- Perskaitykite [USAGE.md](USAGE.md) apie įprastus darbo procesus ir pavyzdžius
+- Jei kyla problemų, peržiūrėkite [TROUBLESHOOTING.md](TROUBLESHOOTING.md) vadovą
+- Jei norite prisidėti, peržiūrėkite [CONTRIBUTING.md](CONTRIBUTING.md) vadovą
 
-## Pagalbos gavimas
+## Kur kreiptis pagalbos
 
-Jei susiduriate su problemomis:
+Jei kyla problemų:
 
-1. Patikrinkite [TROUBLESHOOTING.md](TROUBLESHOOTING.md) vadovą
-2. Ieškokite esamų [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+1. Peržiūrėkite [TROUBLESHOOTING.md](TROUBLESHOOTING.md) vadovą
+2. Ieškokite esamų [GitHub problemų](https://github.com/microsoft/Data-Science-For-Beginners/issues)
 3. Prisijunkite prie mūsų [Discord bendruomenės](https://aka.ms/ds4beginners/discord)
-4. Sukurkite naują problemą su išsamia informacija apie jūsų situaciją
+4. Sukurkite naują problemą ir išsamiai aprašykite, su kokia problema susidūrėte
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus aiškinimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

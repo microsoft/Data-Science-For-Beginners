@@ -1,24 +1,24 @@
 # Trikčių šalinimo vadovas
 
-Šis vadovas pateikia sprendimus dažniausiai pasitaikančioms problemoms, su kuriomis galite susidurti dirbdami su „Data Science for Beginners“ mokymo programa.
+Šiame vadove pateikiami dažnai pasitaikančių problemų, su kuriomis galite susidurti naudodamiesi mokymo programa „Data Science for Beginners“, sprendimai.
 
 ## Turinys
 
-- [Python ir Jupyter problemos](../..)
-- [Paketų ir priklausomybių problemos](../..)
-- [Jupyter Notebook problemos](../..)
-- [Klausimynų programos problemos](../..)
-- [Git ir GitHub problemos](../..)
-- [Docsify dokumentacijos problemos](../..)
-- [Duomenų ir failų problemos](../..)
-- [Našumo problemos](../..)
-- [Papildomos pagalbos gavimas](../..)
+- [Python ir Jupyter problemos](#python-and-jupyter-issues)
+- [Paketų ir priklausomybių problemos](#package-and-dependency-issues)
+- [Jupyter Notebook problemos](#jupyter-notebook-issues)
+- [Testų programos problemos](#quiz-application-issues)
+- [Git ir GitHub problemos](#git-and-github-issues)
+- [Docsify dokumentacijos problemos](#docsify-documentation-issues)
+- [Duomenų ir failų problemos](#data-and-file-issues)
+- [Našumo problemos](#performance-issues)
+- [Kur kreiptis papildomos pagalbos](#getting-additional-help)
 
 ## Python ir Jupyter problemos
 
-### Python nerastas arba neteisinga versija
+### Python nerastas arba naudojama netinkama versija
 
-**Problema:** `python: command not found` arba neteisinga Python versija
+**Problema:** `python: command not found` arba naudojama netinkama Python versija
 
 **Sprendimas:**
 
@@ -36,40 +36,41 @@ alias pip=pip3
 python3 -m pip install jupyter
 ```
 
-**Sprendimas Windows:**
+**Sprendimas sistemoje Windows:**
+
 1. Iš naujo įdiekite Python iš [python.org](https://www.python.org/)
-2. Diegimo metu pažymėkite „Add Python to PATH“
-3. Perkraukite terminalą/komandinę eilutę
+2. Diegdami pažymėkite parinktį „Add Python to PATH“
+3. Paleiskite terminalą iš naujo/komandų eilutę
 
-### Virtualios aplinkos aktyvavimo problemos
+### Virtualiosios aplinkos aktyvinimo problemos
 
-**Problema:** Virtuali aplinka neaktyvuojama
+**Problema:** Nepavyksta aktyvinti virtualiosios aplinkos
 
 **Sprendimas:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**Patikrinkite aktyvavimą:**
+**Patikrinkite, ar aplinka aktyvinta:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
 ### Jupyter branduolio problemos
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**Problema:** Netinkama Python versija Jupyter
+**Problema:** Jupyter naudojama netinkama Python versija
 
 **Sprendimas:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -107,7 +109,7 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 
 ### Importavimo klaidos
 
-**Problema:** `ModuleNotFoundError: No module named 'pandas'` (arba kiti paketai)
+**Problema:** `ModuleNotFoundError: No module named 'pandas'` (arba kitų paketų)
 
 **Sprendimas:**
 
@@ -120,7 +122,7 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
@@ -146,13 +148,7 @@ pip install package-name
 
 **Sprendimas:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
-
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+Patikrinkite sistemos laikrodį, tarpinio serverio nustatymus ir sertifikatų grandinę. Jei naudojatės valdomu tinklu, paprašykite administratoriaus patvirtintos paketų konfigūracijos ir CA sertifikato. Sertifikatų tikrinimo neišjunkite; nenaudokite `--trusted-host` kad apeitumėte nepavykusį patikimumo patikrinimą. Nekopijuokite privačių paketų saugyklų adresų ar prisijungimo duomenų į mokymo programos failus.
 
 ### Paketų versijų konfliktai
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ## Jupyter Notebook problemos
 
-### Jupyter neįsijungia
+### Jupyter nepasileidžia
 
-**Problema:** `jupyter notebook` komanda nerasta
+**Problema:** `jupyter lab` komanda nerasta
 
 **Sprendimas:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Užrašų knygelė neįkeliama arba neišsaugoma
+### Užrašinė neįkeliama arba neišsaugoma
 
 **Problema:** „Notebook failed to load“ arba išsaugojimo klaidos
 
 **Sprendimas:**
 
-1. Patikrinkite failų leidimus
+1. Patikrinkite failo leidimus
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Patikrinkite, ar failas nėra sugadintas
+2. Patikrinkite, ar failas nepažeistas
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Išvalykite Jupyter talpyklą
-```bash
-jupyter notebook --clear-cache
-```
+3. Išsaugoję darbo kopiją uždarykite ir vėl atidarykite JupyterLab. Jei pats failas yra netinkamas JSON, naršyklės talpyklos išvalymas jo nepataisys; palyginkite jį su pradine saugyklos versija, neperrašydami neišsaugoto darbo.
 
-### Ląstelė neįvykdoma
+### Langelyje kodas nevykdomas
 
-**Problema:** Ląstelė užstringa „In [*]“ arba vykdymas trunka labai ilgai
+**Problema:** Langelyje vykdymas užstrigo ties „In [*]“ arba trunka amžinybę
 
 **Sprendimas:**
 
-1. **Nutraukite branduolį**: Spustelėkite „Interrupt“ mygtuką arba paspauskite `I, I`
-2. **Perkraukite branduolį**: Kernel meniu → Restart
+1. **Nutraukite branduolio darbą**: Spustelėkite mygtuką „Interrupt“ arba paspauskite `I, I`
+2. **Paleiskite branduolį iš naujo**: Meniu „Kernel“ → „Restart“
 3. **Patikrinkite, ar nėra begalinių ciklų** jūsų kode
-4. **Išvalykite išvestį**: Cell → All Output → Clear
+4. **Išvalykite išvestį**: „Cell“ → „All Output“ → „Clear“
 
 ### Grafikai nerodomi
 
-**Problema:** `matplotlib` grafikai nerodomi užrašų knygelėje
+**Problema:** `matplotlib` užrašinėje grafikai nerodomi
 
 **Sprendimas:**
 
@@ -244,36 +233,31 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternatyva interaktyviems grafikams:**
+**Pasirinktiniai interaktyvieji grafikai:** įdiekite suderinamą `ipympl` aplinką savo aplinkoje prieš naudodami toliau pateiktą tik užrašinėms skirtą magiją. Standartiniuose kurso patikrinimuose naudojami statiniai grafikai, todėl jos nereikia.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## Klausimynų programos problemos
+## Testų programos problemos
 
-### npm install nepavyksta
+### npm ci nepavyksta
 
-**Problema:** Klaidos vykdant `npm install`
+**Problema:** Klaidos vykdant `npm ci`
 
 **Sprendimas:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Klausimynų programa neįsijungia
+Palikite versijų fiksavimo failą saugykloje. Jo netrinkite ir nenaudokite `--legacy-peer-deps` priklausomybių konfliktui nuslėpti. Jei klaida susijusi su autentifikavimu arba tinklu, naudokite organizacijos patvirtintą paketų konfigūraciją. Kreipdamiesi pagalbos nurodykite tikslią klaidą ir vykdymo aplinkos versijas, tačiau pašalinkite prieigos raktus ir privačių serverių informaciją.
+
+### Testų programa nepasileidžia
 
 **Problema:** `npm run serve` nepavyksta
 
@@ -281,47 +265,38 @@ npm install --legacy-peer-deps
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Uostas jau naudojamas
+### Prievadas jau naudojamas
 
-**Problema:** „Port 8080 is already in use“
+**Problema:** Numatytasis testų programos prievadas 5173 jau naudojamas.
 
-**Sprendimas:**
+**Sprendimas:** Naudokite Vite nurodytą adresą, kuriame gali būti parinktas kitas prievadas, arba aiškiai nurodykite nenaudojamą prievadą. Nenutraukite nesusijusios programos darbo vien tam, kad atlaisvintumėte prievadą.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Klausimynas neįkeliamas arba tuščias puslapis
+### Testas neįkeliamas arba puslapis tuščias
 
-**Problema:** Klausimynų programa įsijungia, bet rodo tuščią puslapį
+**Problema:** Testų programa įkeliama, bet rodomas tuščias puslapis
 
 **Sprendimas:**
 
-1. Patikrinkite naršyklės konsolę dėl klaidų (F12)
+1. Patikrinkite, ar naršyklės konsolėje nėra klaidų (F12)
 2. Išvalykite naršyklės talpyklą ir slapukus
 3. Išbandykite kitą naršyklę
-4. Įsitikinkite, kad JavaScript įjungtas
-5. Patikrinkite, ar reklamos blokatoriai netrukdo
+4. Įsitikinkite, kad JavaScript įjungta
+5. Patikrinkite, ar netrukdo reklamų blokavimo priemonės
 
 ```bash
 # Rebuild the app
@@ -331,19 +306,21 @@ npm run serve
 
 ## Git ir GitHub problemos
 
-### Git nerastas
+### Git neatpažįstamas
 
 **Problema:** `git: command not found`
 
 **Sprendimas:**
 
 **Windows:**
+
 - Įdiekite Git iš [git-scm.com](https://git-scm.com/)
-- Po diegimo perkraukite terminalą
+- Įdiegę iš naujo paleiskite terminalą
 
 **macOS:**
 
-> **Pastaba:** Jei neturite Homebrew, sekite instrukcijas [https://brew.sh/](https://brew.sh/) norėdami jį įdiegti.
+> **Pastaba:** Jei nesate įdiegę Homebrew, vadovaukitės instrukcijomis, pateiktomis adresu [https://brew.sh/](https://brew.sh/) ir pirmiausia jį įdiekite.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,14 +330,15 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Klonavimas nepavyksta
+### Nepavyksta klonuoti
 
-**Problema:** `git clone` nepavyksta dėl autentifikacijos klaidų
+**Problema:** `git clone` nepavyksta dėl autentifikavimo klaidų
 
 **Sprendimas:**
 
@@ -373,9 +351,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### Leidimas atmestas (publickey)
+### Prieiga uždrausta (publickey)
 
-**Problema:** SSH raktų autentifikacija nepavyksta
+**Problema:** Nepavyksta autentifikuoti SSH raktu
 
 **Sprendimas:**
 
@@ -439,20 +417,20 @@ docsify serve --port 3000
 
 ### Vaizdai nerodomi
 
-**Problema:** Vaizdai rodo sugadinto nuorodos ikoną
+**Problema:** Vietoj vaizdų rodomos neveikiančios nuorodos piktogramos
 
 **Sprendimas:**
 
 1. Patikrinkite, ar vaizdų keliai yra santykiniai
-2. Įsitikinkite, kad vaizdų failai egzistuoja saugykloje
+2. Įsitikinkite, kad vaizdų failai yra saugykloje
 3. Išvalykite naršyklės talpyklą
-4. Patikrinkite, ar failų plėtiniai atitinka (kai kuriose sistemose skiriama didžiosios ir mažosios raidės)
+4. Patikrinkite, ar failų plėtiniai sutampa (kai kuriose sistemose skiriamos didžiosios ir mažosios raidės)
 
 ## Duomenų ir failų problemos
 
-### Failas nerastas
+### Klaidos „Failas nerastas“
 
-**Problema:** `FileNotFoundError` kraunant duomenis
+**Problema:** `FileNotFoundError` įkeliant duomenis
 
 **Sprendimas:**
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Atminties klaidos su dideliais duomenų rinkiniais
+### Didelių duomenų rinkinių atminties klaidos
 
-**Problema:** `MemoryError` kraunant didelius failus
+**Problema:** `MemoryError` įkeliant didelius failus
 
 **Sprendimas:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## Našumo problemos
 
-### Lėtas užrašų knygelės veikimas
+### Lėtai veikianti užrašinė
 
-**Problema:** Užrašų knygelės veikia labai lėtai
+**Problema:** Užrašinės veikia labai lėtai
 
 **Sprendimas:**
 
-1. **Perkraukite branduolį ir išvalykite išvestį**
-   - Kernel → Restart & Clear Output
+1. **Paleiskite branduolį iš naujo ir išvalykite išvestį**
+   - „Kernel“ → „Restart & Clear Output“
 
-2. **Uždarykite nenaudojamas užrašų knygeles**
+2. **Uždarykite nenaudojamas užrašines**
 
 3. **Optimizuokite kodą:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Pavyzdys su dideliais duomenų rinkiniais:**
+4. **Naudokite didelių duomenų rinkinių pavyzdžius:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
 ### Naršyklė užstringa
 
-**Problema:** Naršyklė užstringa arba tampa neatsakinga
+**Problema:** Naršyklė užstringa arba nebeatsako
 
 **Sprendimas:**
 
 1. Uždarykite nenaudojamus skirtukus
 2. Išvalykite naršyklės talpyklą
-3. Padidinkite naršyklės atmintį (Chrome: `chrome://settings/system`)
-4. Naudokite JupyterLab vietoje:
+3. Padidinkite naršyklei skirtą atmintį (Chrome: `chrome://settings/system`)
+4. Vietoj jos naudokite JupyterLab:
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## Papildomos pagalbos gavimas
+## Kur kreiptis papildomos pagalbos
 
-### Prieš prašant pagalbos
+### Prieš prašydami pagalbos
 
 1. Peržiūrėkite šį trikčių šalinimo vadovą
-2. Ieškokite [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+2. Paieška [GitHub problemų sąraše](https://github.com/microsoft/Data-Science-For-Beginners/issues)
 3. Peržiūrėkite [INSTALLATION.md](INSTALLATION.md) ir [USAGE.md](USAGE.md)
-4. Pabandykite ieškoti klaidos pranešimo internete
+4. Pabandykite internete ieškoti klaidos pranešimo
 
 ### Kaip prašyti pagalbos
 
-Kuriant problemą arba prašant pagalbos, įtraukite:
+Kurdami problemos pranešimą arba prašydami pagalbos nurodykite:
 
 1. **Operacinė sistema**: Windows, macOS arba Linux (kuri distribucija)
 2. **Python versija**: Vykdykite `python --version`
 3. **Klaidos pranešimas**: Nukopijuokite visą klaidos pranešimą
-4. **Veiksmai, kurie sukėlė klaidą**: Ką darėte prieš atsirandant klaidai
-5. **Ką jau bandėte**: Sprendimus, kuriuos jau išbandėte
+4. **Veiksmai klaidai atkartoti**: Ką darėte prieš atsirandant klaidai
+5. **Ką jau bandėte**: Kokius sprendimus jau išbandėte
 
 **Pavyzdys:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Kuriant problemą arba prašant pagalbos, įtraukite:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
 ### Bendruomenės ištekliai
 
-- **GitHub Issues**: [Sukurti problemą](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Prisijunkite prie mūsų bendruomenės](https://aka.ms/ds4beginners/discord)
-- **Diskusijos**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [Q&A forumai](https://docs.microsoft.com/answers/)
+- **GitHub problemų sąrašas**: [Praneškite apie atkuriamą pamokos arba pavyzdžio klaidą](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Kurso arba sąrankos klausimus užduokite tam skirtame kanale](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Klausimų ir atsakymų forumai](https://docs.microsoft.com/answers/)
 
 ### Susijusi dokumentacija
 
 - [INSTALLATION.md](INSTALLATION.md) - Diegimo instrukcijos
-- [USAGE.md](USAGE.md) - Kaip naudoti mokymo programą
+- [USAGE.md](USAGE.md) - Kaip naudotis mokymo programa
 - [CONTRIBUTING.md](CONTRIBUTING.md) - Kaip prisidėti
 - [README.md](README.md) - Projekto apžvalga
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

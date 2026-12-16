@@ -1,42 +1,48 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V0.0.5 BLOCK -->
+
 ## Saugumas
 
-„Microsoft“ rimtai žiūri į savo programinės įrangos produktų ir paslaugų saugumą, įskaitant visus šaltinio kodo saugyklas, valdomas per mūsų „GitHub“ organizacijas, tokias kaip [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin) ir [mūsų GitHub organizacijas](https://opensource.microsoft.com/).
+„Microsoft“ rimtai žiūri į savo programinės įrangos produktų ir paslaugų saugumą. Tai apima visas šaltinio kodo saugyklas, valdomas mūsų „GitHub“ organizacijose, tarp jų [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin), taip pat [mūsų „GitHub“ organizacijos](https://opensource.microsoft.com/).
 
-Jei manote, kad radote saugumo pažeidžiamumą bet kurioje „Microsoft“ valdomoje saugykloje, atitinkančioje [„Microsoft“ saugumo pažeidžiamumo apibrėžimą](https://docs.microsoft.com/en-us/previous-versions/tn-archive/cc751383(v=technet.10)), praneškite apie tai mums, kaip aprašyta toliau.
+Jei manote, kad aptikote saugumo pažeidžiamumą bet kurioje „Microsoft“ priklausančioje saugykloje, atitinkantį [„Microsoft“ saugumo pažeidžiamumo apibrėžtį](https://docs.microsoft.com/en-us/previous-versions/tn-archive/cc751383(v=technet.10)), praneškite mums toliau nurodytu būdu.
 
-## Saugumo problemų pranešimas
+## Pranešimas apie saugumo problemas
 
-**Prašome nepranešti apie saugumo pažeidžiamumus viešose „GitHub“ problemose.**
+**Prašome nepranešti apie saugumo pažeidžiamumus viešuose „GitHub“ klausimuose.**
 
-Vietoj to, praneškite apie juos „Microsoft Security Response Center“ (MSRC) adresu [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report).
+Vietoj to praneškite apie juos „Microsoft Security Response Center“ (MSRC) adresu [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report).
 
-Jei norite pateikti pranešimą neprisijungę, siųskite el. laišką adresu [secure@microsoft.com](mailto:secure@microsoft.com). Jei įmanoma, užšifruokite savo pranešimą naudodami mūsų PGP raktą; atsisiųskite jį iš [Microsoft Security Response Center PGP Key puslapio](https://www.microsoft.com/en-us/msrc/pgp-key-msrc).
+Jei norite pateikti pranešimą neprisijungę, siųskite el. laišką adresu [secure@microsoft.com](mailto:secure@microsoft.com). Jei įmanoma, užšifruokite pranešimą mūsų PGP raktu; atsisiųskite jį iš [„Microsoft Security Response Center“ PGP rakto puslapio](https://www.microsoft.com/en-us/msrc/pgp-key-msrc).
 
-Atsakymą turėtumėte gauti per 24 valandas. Jei dėl kokių nors priežasčių jo negaunate, susisiekite el. paštu dar kartą, kad įsitikintumėte, jog gavome jūsų pradinį pranešimą. Papildomos informacijos galite rasti [microsoft.com/msrc](https://www.microsoft.com/msrc).
+Atsakymą turėtumėte gauti per 24 valandas. Jei dėl kokių nors priežasčių atsakymo negausite, parašykite dar kartą el. paštu ir įsitikinkite, kad gavome jūsų pradinį pranešimą. Daugiau informacijos rasite adresu [microsoft.com/msrc](https://www.microsoft.com/msrc). 
 
-Prašome pateikti kuo daugiau žemiau išvardytos informacijos, kad padėtumėte mums geriau suprasti galimos problemos pobūdį ir mastą:
+Pateikite toliau nurodytą informaciją (kiek galite) kad padėtumėte mums geriau suprasti galimos problemos pobūdį ir mastą:
 
-  * Problemos tipas (pvz., buferio perpildymas, SQL injekcija, kryžminio svetainės scenarijaus vykdymas ir pan.)
-  * Pilni šaltinio failų keliai, susiję su problemos pasireiškimu
-  * Pažeisto šaltinio kodo vieta (žyma/šaka/įsipareigojimas arba tiesioginis URL)
+  * Problemos tipas (pvz., buferio perpildymas, SQL injekcija, kelių svetainių scenarijų vykdymas ir kt.)
+  * Visų šaltinio failų kelia(i) susiję su problemos pasireiškimu
+  * Paveikto šaltinio kodo vieta (žyma/šaka/įrašas arba tiesioginis URL)
   * Bet kokia speciali konfigūracija, reikalinga problemai atkurti
-  * Žingsnis po žingsnio instrukcijos, kaip atkurti problemą
-  * Įrodymo koncepcija arba išnaudojimo kodas (jei įmanoma)
-  * Problemos poveikis, įskaitant tai, kaip užpuolikas galėtų išnaudoti šią problemą
+  * Nuoseklios problemos atkūrimo instrukcijos
+  * Veikimo pavyzdys arba išnaudojimo kodas (jei įmanoma)
+  * Problemos poveikis, įskaitant tai, kaip užpuolikas galėtų ja pasinaudoti
 
 Ši informacija padės mums greičiau įvertinti jūsų pranešimą.
 
-Jei pranešate apie klaidą, siekdami gauti atlygį, išsamesni pranešimai gali prisidėti prie didesnio atlygio. Daugiau informacijos apie mūsų aktyvias programas rasite mūsų [„Microsoft Bug Bounty Program“](https://microsoft.com/msrc/bounty) puslapyje.
+Jei teikiate pranešimą dėl premijos už klaidų atskleidimą, išsamesnis pranešimas gali padėti gauti didesnę premiją. Daugiau informacijos apie šiuo metu vykdomas programas rasite mūsų [„Microsoft“ premijų už klaidų atskleidimą programos](https://microsoft.com/msrc/bounty) puslapyje.
 
 ## Pageidaujamos kalbos
 
-Pageidaujame, kad visa komunikacija būtų anglų kalba.
+Pageidaujame, kad visa komunikacija vyktų anglų kalba.
 
 ## Politika
 
-„Microsoft“ laikosi [Koordinuoto pažeidžiamumo atskleidimo principo](https://www.microsoft.com/en-us/msrc/cvd).
+„Microsoft“ laikosi principo [koordinuotas pažeidžiamumų atskleidimas](https://www.microsoft.com/en-us/msrc/cvd).
+
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

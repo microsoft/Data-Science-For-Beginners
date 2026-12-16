@@ -1,62 +1,70 @@
-# ဒေတာနှင့်အလုပ်လုပ်ခြင်း - မဟုတ်သောဆက်နွယ်မှုရှိသော ဒေတာ
+# ဒေတာနှင့် လုပ်ဆောင်ခြင်း: ဆက်နွယ်မှုမရှိသောl Data
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
-|NoSQL ဒေတာနှင့်အလုပ်လုပ်ခြင်း - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|NoSQL ဒေတာနှင့် လုပ်ဆောင်ခြင်း - _ပုံမှတ်စုရေးဆွဲသူ [@nitya](https://twitter.com/nitya)_ |
 
-## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/10)
+## [သင်ခန်းစာမတိုင်မီ စစ်ဆေးမေးခွန်း](https://ff-quizzes.netlify.app/en/ds/quiz/10)
 
-ဒေတာသည် ဆက်နွယ်မှုရှိသော ဒေတာဘေ့စ်များတွင်သာ ကန့်သတ်ထားခြင်းမရှိပါ။ ဒီသင်ခန်းစာမှာ မဟုတ်သောဆက်နွယ်မှုရှိသော ဒေတာကို အဓိကထားပြီး စာရင်းဇယားနှင့် NoSQL အခြေခံများကို လေ့လာပါမည်။
+ဒေတာများကို ဆက်နွယ်မှုရှိသော ဒေတာဘေ့စ်များတွင်သာ သိမ်းဆည်းရသည်မဟုတ်ပါ။ ဤသင်ခန်းစာတွင် ဆက်နွယ်မှုမရှိသော ဒေတာကို အဓိကထားပြီး စာရင်းဇယားများနှင့် NoSQL ၏ အခြေခံများကို လေ့လာမည်ဖြစ်သည်။
+
+## သင်ယူရမည့် ရည်မှန်းချက်များနှင့် ကြိုတင်လိုအပ်ချက်များ
+
+သင်ခန်းစာ 05 မှ သင်ယူထားသည်များကို အခြေခံ၍ ဇယားပုံစံ workbook များကို JSON စာရွက်စာတမ်းများနှင့် နှိုင်းယှဉ်ပါ၊ cell ရည်ညွှန်းချက်များကို အသုံးပြုပြီး အမြတ်ကို တွက်ချက်ပါ၊ ထို့နောက် စာရွက်စာတမ်း၏ အကွက်များကို စစ်ထုတ်ပါ။ စာရင်းဇယားလေ့ကျင့်ခန်းအတွက် Excel သို့မဟုတ် LibreOffice Calc လိုအပ်သည်။ ရွေးချယ်နိုင်သော ဒေသတွင်း Cosmos DB လေ့ကျင့်ခန်းအတွက် အောက်တွင် ပလက်ဖောင်းအလိုက် လိုအပ်ချက်များကို ဖော်ပြထားပြီး Azure စာရင်းသွင်းမှု မလိုအပ်ပါ။
 
 ## စာရင်းဇယားများ
 
-စာရင်းဇယားများသည် ဒေတာကို သိမ်းဆည်းရန်နှင့် ရှာဖွေရန် လူကြိုက်များသောနည်းလမ်းတစ်ခုဖြစ်ပြီး စတင်ရန်အလုပ်နည်းပါသည်။ ဒီသင်ခန်းစာမှာ စာရင်းဇယား၏ အခြေခံအစိတ်အပိုင်းများ၊ ဖော်မြူလာများနှင့် ဖင်ခွန်းများကို လေ့လာပါမည်။ ဥပမာများကို Microsoft Excel ဖြင့် ဖော်ပြမည်ဖြစ်ပြီး အခြားစာရင်းဇယားဆော့ဖ်ဝဲများနှင့် နှိုင်းယှဉ်ပါက အစိတ်အပိုင်းများနှင့် ခေါင်းစဉ်များသည် နာမည်နှင့် လုပ်ဆောင်မှုအဆင့်များမှာ ဆင်တူပါမည်။
+ဒေတာဘေ့စ်ကို ကြိုတင်မတည်ဆောက်ဘဲ ဒေတာများကို သိမ်းဆည်းလေ့လာရန် စာရင်းဇယားများကို အများအပြား ရင်းနှီးပြီးသားဖြစ်ကြသည်။ ဤသင်ခန်းစာတွင် ၎င်းတို့၏ အခြေခံအစိတ်အပိုင်းများ၊ ဖော်မြူလာများနှင့် လုပ်ဆောင်ချက်များကို လေ့လာမည်ဖြစ်သည်။ ဥပမာများတွင် Microsoft Excel ကို အသုံးပြုထားပြီး အခြားစာရင်းဇယားအက်ပ်များတွင်လည်း အလားတူလုပ်ဆောင်ချက်များကို မတူညီသောအမည်များဖြင့် တွေ့ရလေ့ရှိသည်။
 
-![An empty Microsoft Excel workbook with two worksheets](../../../../2-Working-With-Data/06-non-relational/images/parts-of-spreadsheet.png)
+![worksheet နှစ်ခုပါသော Microsoft Excel workbook အလွတ်](../../../../translated_images/my/parts-of-spreadsheet.120711c82aa18a45.webp)
 
-စာရင်းဇယားသည် ဖိုင်တစ်ခုဖြစ်ပြီး ကွန်ပျူတာ၊ စက်ပစ္စည်း၊ သို့မဟုတ် cloud-based ဖိုင်စနစ်၏ ဖိုင်စနစ်တွင် ဝင်ရောက်နိုင်ပါသည်။ ဆော့ဖ်ဝဲကို browser-based ဖြစ်နိုင်သလို ကွန်ပျူတာတွင် ထည့်သွင်းရမည့် application သို့မဟုတ် app အဖြစ် ဒေါင်းလုဒ်လုပ်ရမည်ဖြစ်နိုင်သည်။ Excel တွင် ဒီဖိုင်များကို **workbooks** ဟုလည်း သတ်မှတ်ထားပြီး ဒီသင်ခန်းစာတစ်ခုလုံးတွင် ဒီနာမည်ကို အသုံးပြုပါမည်။
+စာရင်းဇယားတစ်ခုသည် ဖိုင်တစ်ခုဖြစ်ပြီး ကွန်ပျူတာ၊ စက်ပစ္စည်း သို့မဟုတ် cloud အခြေပြု ဖိုင်စနစ်၏ ဖိုင်စနစ်အတွင်း ဝင်ရောက်အသုံးပြုနိုင်သည်။ ဆော့ဖ်ဝဲကို browser မှတစ်ဆင့် အသုံးပြုနိုင်သကဲ့သို့ ကွန်ပျူတာတွင် ထည့်သွင်းရမည့် သို့မဟုတ် အက်ပ်အဖြစ် ဒေါင်းလုဒ်လုပ်ရမည့် ပရိုဂရမ်လည်း ဖြစ်နိုင်သည်။ Excel တွင် ဤဖိုင်များကို **workbook များ** ဟုလည်း သတ်မှတ်ခေါ်ဆိုပြီး ဤသင်ခန်းစာ၏ ကျန်အပိုင်းတွင် ထိုဝေါဟာရကို အသုံးပြုမည်ဖြစ်သည်။
 
-Workbook တစ်ခုတွင် **worksheets** တစ်ခု သို့မဟုတ် အများအပြားပါဝင်ပြီး worksheet တစ်ခုစီကို tabs ဖြင့် အမည်ပေးထားသည်။ Worksheet အတွင်းတွင် **cells** ဟုခေါ်သော စတုရန်းများရှိပြီး ဒေတာကို ထည့်သွင်းထားသည်။ Cell သည် row နှင့် column တစ်ခု၏ ချိတ်ဆက်မှုဖြစ်ပြီး column များကို အက္ခရာများဖြင့် အမည်ပေးထားပြီး row များကို ကိန်းဂဏန်းများဖြင့် အမည်ပေးထားသည်။ စာရင်းဇယားတစ်ချို့တွင် cell အတွင်းရှိ ဒေတာကို ဖော်ပြရန် ပထမဆုံး row များတွင် headers ပါဝင်နိုင်သည်။
+workbook တစ်ခုတွင် **worksheet များ**, တစ်ခု သို့မဟုတ် တစ်ခုထက်ပို ပါဝင်ပြီး တစ်ခုစီကို tab ဖြင့် ခွဲခြားထားသည်။ worksheet တစ်ခုတွင် **cell များ**, ပါဝင်ပြီး ၎င်းတို့တွင် တန်ဖိုးများ သို့မဟုတ် ဖော်မြူလာများကို ထည့်သွင်းထားသည်။ cell တစ်ခုသည် အတန်းတစ်ခုနှင့် ကော်လံတစ်ခု ဆုံရာနေရာဖြစ်သည်။ ကော်လံများကို အက္ခရာများဖြင့်၊ အတန်းများကို ဂဏန်းများဖြင့် အမည်ပေးထားသည်။ ဥပမာ၊ `B3` သည် B ကော်လံ၊ 3 အတန်းရှိ cell ဖြစ်သည်။ ခေါင်းစီး cell များက အတန်း သို့မဟုတ် ကော်လံရှိ တန်ဖိုးများ၏ အဓိပ္ပာယ်ကို ရှင်းပြသည်။
 
-Excel workbook ၏ အခြေခံအစိတ်အပိုင်းများနှင့်အတူ [Microsoft Templates](https://templates.office.com/) မှ inventory ကို အခြေခံထားသော ဥပမာတစ်ခုကို အသုံးပြု၍ စာရင်းဇယား၏ အပိုင်းများကို ဆက်လက်လေ့လာပါမည်။
+ဤသဘောတရားများကို လေ့ကျင့်ရန် မူလက ဖြန့်ဝေပေးထားသော စာရင်းတွင်ပါဝင်သည့် inventory ဥပမာကို အသုံးပြုမည်ဖြစ်သည်။ ၎င်းကို [Microsoft Templates](https://templates.office.com/).
 
-### Inventory ကို စီမံခြင်း
+### စာရင်းပစ္စည်းများကို စီမံခန့်ခွဲခြင်း 
 
-"InventoryExample" ဟုခေါ်သော စာရင်းဇယားဖိုင်သည် inventory အတွင်းရှိ items များကို ဖော်ပြထားသော format စာရင်းဇယားဖြစ်ပြီး "Inventory List", "Inventory Pick List" နှင့် "Bin Lookup" ဟုခေါ်သော tabs များပါဝင်သော worksheets သုံးခုပါဝင်သည်။ Inventory List worksheet ၏ Row 4 သည် header ဖြစ်ပြီး header column အတွင်းရှိ cell တစ်ခုစီ၏ အဖွဲ့အစည်းကို ဖော်ပြသည်။
+"InventoryExample" အမည်ရှိ စာရင်းဇယားဖိုင်သည် inventory အတွင်းရှိ ပစ္စည်းများကို ဖော်ပြထားသော၊ ပုံစံချထားသည့် စာရင်းဇယားဖြစ်ပြီး worksheet သုံးခု ပါဝင်သည်။ tab များကို "Inventory List", "Inventory Pick List" နှင့် "Bin Lookup" ဟု အမည်ပေးထားသည်။ Inventory List worksheet ၏ အတန်း 4 သည် ခေါင်းစီးဖြစ်ပြီး ခေါင်းစီးကော်လံရှိ cell တစ်ခုစီ၏ တန်ဖိုးကို ရှင်းပြထားသည်။
 
-![A highlighted formula from an example inventory list in Microsoft Excel](../../../../2-Working-With-Data/06-non-relational/images/formula-excel.png)
+မိတ္တူတစ်ခုကို ဖွင့်ပါ `InventoryExample.xltm` Excel တွင် **macro များကို ပိတ်ထားပြီး**. ဖော်မြူလာဖတ်ရှုလေ့ကျင့်ခန်းအတွက် VBA မလိုအပ်ပါ။ LibreOffice Calc တွင် ဖော်မြူလာများကို စစ်ဆေးပါ၊ သို့သော် ပုံစံချထားမှု အနည်းငယ်ကွာခြားနိုင်သည်။ ဖိုင်ကို ဖွင့်ခြင်း သို့မဟုတ် သိမ်းဆည်းထားသော တန်ဖိုးကို ကြည့်ခြင်းသည် ပြန်လည်တွက်ချက်မှု ပြုလုပ်ထားကြောင်း အတည်ပြုခြင်း မဟုတ်ပါ။
 
-တစ်ခါတစ်ရံ cell တစ်ခုသည် ၎င်း၏တန်ဖိုးကို ဖော်ဆောင်ရန် အခြား cell များ၏ တန်ဖိုးများကို အခြေခံထားသည်။ Inventory List စာရင်းဇယားသည် inventory အတွင်းရှိ item တစ်ခုစီ၏ ကုန်ကျစရိတ်ကို ထိန်းသိမ်းထားသော်လည်း inventory အတွင်းရှိ အားလုံး၏တန်ဖိုးကို သိရန်လိုအပ်ပါက [**Formulas**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) သည် cell data တွင် လုပ်ဆောင်မှုများကို ဆောင်ရွက်ပြီး ဤဥပမာတွင် inventory ၏တန်ဖိုးကိုတွက်ရန် အသုံးပြုသည်။ ဤစာရင်းဇယားသည် Inventory Value column တွင် formula ကို အသုံးပြု၍ QTY header အောက်ရှိ အရေအတွက်နှင့် COST header အောက်ရှိ ကုန်ကျစရိတ်ကို များပြားစေခြင်းဖြင့် item တစ်ခုစီ၏တန်ဖိုးကိုတွက်ချက်သည်။ Cell ကို double click လုပ်ခြင်း သို့မဟုတ် highlight လုပ်ခြင်းဖြင့် formula ကို ကြည့်နိုင်သည်။ Formula များသည် အမှန်ခြင်းဖြင့် စတင်ပြီး calculation သို့မဟုတ် operation ကို ဆက်လက်လုပ်ဆောင်သည်။
+![Microsoft Excel ရှိ inventory စာရင်းဥပမာမှ အသားပေးဖော်ပြထားသော ဖော်မြူလာ](../../../../translated_images/my/formula-excel.ad1068c220892f5e.webp)
 
-![A highlighted function from an example inventory list in Microsoft Excel](../../../../2-Working-With-Data/06-non-relational/images/function-excel.png)
+cell တစ်ခု၏ တန်ဖိုးကို တွက်ချက်ရန် အခြား cell များ၏ တန်ဖိုးများအပေါ် မူတည်သည့် အခြေအနေများ ရှိသည်။ Inventory List စာရင်းဇယားသည် inventory ထဲရှိ ပစ္စည်းတိုင်း၏ ကုန်ကျစရိတ်ကို မှတ်တမ်းတင်ထားသည်။ သို့သော် inventory ထဲရှိ အရာအားလုံး၏ တန်ဖိုးကို သိလိုပါက မည်သို့လုပ်မည်နည်း။ [**ဖော်မြူလာများ**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) သည် cell ဒေတာများအပေါ် လုပ်ဆောင်မှုများ ပြုလုပ်ပြီး ဤဥပမာတွင် inventory ၏ ကုန်ကျစရိတ်ကို တွက်ချက်ရန် အသုံးပြုသည်။ ဤစာရင်းဇယားတွင် Inventory Value ကော်လံရှိ ပစ္စည်းတစ်ခုစီ၏ တန်ဖိုးကို တွက်ချက်ရန် ဖော်မြူလာတစ်ခုကို အသုံးပြုထားသည်။ QTY ခေါင်းစီးအောက်ရှိ အရေအတွက်နှင့် COST ခေါင်းစီးအောက်ရှိ cell များတွင် ဖော်ပြထားသော ကုန်ကျစရိတ်ကို မြှောက်ထားခြင်းဖြစ်သည်။ cell တစ်ခုကို နှစ်ချက်နှိပ်ခြင်း သို့မဟုတ် အသားပေးရွေးချယ်ခြင်းဖြင့် ဖော်မြူလာကို ပြသနိုင်သည်။ ဖော်မြူလာများသည် ညီမျှခြင်းသင်္ကေတဖြင့် စတင်ပြီးနောက် တွက်ချက်မှု သို့မဟုတ် လုပ်ဆောင်ချက်ကို ဖော်ပြထားသည်ကို တွေ့ရမည်။ 
 
-Inventory Value ၏တန်ဖိုးအားလုံးကို ပေါင်းပြီး ၎င်း၏စုစုပေါင်းတန်ဖိုးကို ရရှိရန် အခြား formula ကို အသုံးပြုနိုင်သည်။ ဤကို cell တစ်ခုစီကို ပေါင်းပြီး စုစုပေါင်းကို ရရှိရန်တွက်ချက်နိုင်သော်လည်း ၎င်းသည် အလုပ်များသောအလုပ်ဖြစ်နိုင်သည်။ Excel တွင် [**functions**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89) သို့မဟုတ် cell values တွင် calculation များကို ဆောင်ရွက်ရန် အကြိုသတ်မှတ်ထားသော formula များရှိသည်။ Functions တွင် arguments လိုအပ်ပြီး calculation များကို ဆောင်ရွက်ရန်လိုအပ်သောတန်ဖိုးများဖြစ်သည်။ Functions တွင် arguments အများအပြားလိုအပ်ပါက ၎င်းတို့ကို အတိအကျအစီအစဉ်ဖြင့် ရေးရန်လိုအပ်ပြီး function သည် တန်ဖိုးမှန်ကန်စွာတွက်ချက်မည်မဟုတ်ပါ။ ဤဥပမာတွင် SUM function ကို အသုံးပြုပြီး Inventory Value ၏တန်ဖိုးများကို argument အဖြစ်အသုံးပြု၍ row 3, column B (B3 ဟုလည်းခေါ်သည်) အောက်တွင် ဖော်ပြထားသောစုစုပေါင်းကို ရရှိသည်။
+![Microsoft Excel ရှိ inventory စာရင်းဥပမာမှ အသားပေးဖော်ပြထားသော function](../../../../translated_images/my/function-excel.be2ae4feddc10ca0.webp)
+
+Inventory Value ကော်လံ၏ စုစုပေါင်းကို တွက်ရန် Excel ၏ [**SUM function ကို**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89)အသုံးပြုပါ။ function ဆိုသည်မှာ အမည်ပေးထားသည့် တွက်ချက်မှုတစ်ခုဖြစ်ပြီး ၎င်း၏ **အာဂျူမင့်များ** မှာ ၎င်းအသုံးပြုသည့် တန်ဖိုးများ သို့မဟုတ် cell အပိုင်းအခြားများဖြစ်သည်။ ဥပမာ၊ `=SUM(D5:D10)` သည် D5 မှ D10 အထိရှိ cell များ၏ တန်ဖိုးများကို ပေါင်းထည့်သည်။ inventory ဥပမာတွင်၊ ၎င်း၏ စုစုပေါင်းထဲ ပါဝင်သည့် inventory တန်ဖိုး cell များကို ကြည့်ရန် `B3` ရှိ ဖော်မြူလာကို စစ်ဆေးပါ။
 
 ## NoSQL
 
-NoSQL သည် မဟုတ်သောဆက်နွယ်မှုရှိသော ဒေတာကို သိမ်းဆည်းရန် နည်းလမ်းများကို အုပ်စုဖွဲ့ထားသော စကားလုံးဖြစ်ပြီး "non-SQL", "non-relational" သို့မဟုတ် "not only SQL" ဟု အဓိပ္ပါယ်ဖွင့်ဆိုနိုင်သည်။ ဒီအမျိုးအစား database စနစ်များကို အမျိုးအစား ၄ မျိုးအဖြစ် အုပ်စုဖွဲ့နိုင်သည်။
+NoSQL သည် ဆက်နွယ်မှုမရှိသော ဒေတာကို သိမ်းဆည်းသည့် နည်းလမ်းအမျိုးမျိုးကို ခေါ်ဆိုသည့် ခြုံငုံဝေါဟာရဖြစ်ပြီး "non-SQL", "non-relational" သို့မဟုတ် "not only SQL" ဟု အဓိပ္ပာယ်ကောက်ယူနိုင်သည်။ ဤဒေတာဘေ့စ်စနစ်များကို အမျိုးအစား 4 မျိုး ခွဲခြားနိုင်သည်။
 
-![Graphical representation of a key-value data store showing 4 unique numerical keys that are associated with 4 various values](../../../../2-Working-With-Data/06-non-relational/images/kv-db.png)
-> Source from [Michał Białecki Blog](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
+![မတူညီသော တန်ဖိုး 4 ခုနှင့် ဆက်စပ်နေသော ဂဏန်းသီးသန့် key 4 ခုကို ပြသထားသည့် key-value ဒေတာသိမ်းဆည်းမှု ပုံဖော်ချက်](../../../../translated_images/my/kv-db.e8f2b75686bbdfcb.webp)
+> ရင်းမြစ် [Michał Białecki Blog](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
 
-[Key-value](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) databases တွင် unique keys များနှင့် value တစ်ခုနှင့်ချိတ်ဆက်ထားသော unique identifier များကို pair လုပ်ထားသည်။ ဤ pairs များကို [hash table](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) နှင့် သင့်လျော်သော hashing function ကို အသုံးပြု၍ သိမ်းဆည်းထားသည်။
+[Key-value](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) ဒေတာဘေ့စ်များတွင် တန်ဖိုးတစ်ခုနှင့် ဆက်စပ်ထားသော သီးခြားသတ်မှတ်ချက်ဖြစ်သည့် ထူးခြားသော key များကို အတွဲလိုက် သိမ်းဆည်းသည်။ ဤအတွဲများကို [hash table](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) တစ်ခုနှင့် သင့်လျော်သော hashing function ကို အသုံးပြု၍ သိမ်းဆည်းသည်။
 
-![Graphical representation of a graph data store showing the relationships between people, their interests and locations](../../../../2-Working-With-Data/06-non-relational/images/graph-db.png)
-> Source from [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-[Graph](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) databases တွင် ဒေတာအတွင်းရှိ ဆက်နွယ်မှုများကို ဖော်ပြပြီး nodes နှင့် edges များ၏စုစုပေါင်းအဖြစ် ဖော်ပြထားသည်။ Node သည် entity တစ်ခုကို ကိုယ်စားပြုပြီး ၎င်းသည် ကျောင်းသား သို့မဟုတ် ဘဏ်စာရင်းကဲ့သို့ အမှန်တကယ်ရှိသောအရာတစ်ခုဖြစ်သည်။ Edge များသည် entity နှစ်ခုအကြားရှိ ဆက်နွယ်မှုကို ကိုယ်စားပြုသည်။ Node နှင့် edge တစ်ခုစီတွင် node နှင့် edge တစ်ခုစီအကြောင်းအရာကို ပိုမိုသိရှိစေရန် properties များပါဝင်သည်။
+![လူများ၊ ၎င်းတို့၏ စိတ်ဝင်စားမှုများနှင့် တည်နေရာများအကြား ဆက်နွယ်မှုကို ပြသထားသည့် graph ဒေတာသိမ်းဆည်းမှု ပုံဖော်ချက်](../../../../translated_images/my/graph-db.d13629152f79a9da.webp)
+> ရင်းမြစ် [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-![Graphical representation of a columnar data store showing a customer database with two column families named Identity and Contact Info](../../../../2-Working-With-Data/06-non-relational/images/columnar-db.png)
+[Graph](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) ဒေတာဘေ့စ်များသည် ဒေတာအတွင်းရှိ ဆက်နွယ်မှုများကို ဖော်ပြပြီး node နှင့် edge များ စုစည်းထားသည့် ပုံစံဖြင့် ကိုယ်စားပြုသည်။ node တစ်ခုသည် ကျောင်းသား သို့မဟုတ် ဘဏ်စာရင်းရှင်းတမ်းကဲ့သို့ လက်တွေ့ကမ္ဘာတွင် ရှိနေသော အရာတစ်ခုဖြစ်သည့် entity ကို ကိုယ်စားပြုသည်။ edge များသည် entity နှစ်ခုအကြား ဆက်နွယ်မှုကို ကိုယ်စားပြုသည်။ node နှင့် edge တစ်ခုစီတွင် ၎င်းတို့နှင့်ပတ်သက်သည့် ထပ်ဆောင်းအချက်အလက်များကို ပေးသည့် property များ ရှိသည်။
 
-[Columnar](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) data stores တွင် ဒေတာကို columns နှင့် rows အဖြစ် စီစဉ်ထားပြီး relational data structure ကဲ့သို့ဖြစ်သော်လည်း column တစ်ခုစီကို column family ဟုခေါ်သော အုပ်စုများအဖြစ် ခွဲထားပြီး column တစ်ခုအောက်ရှိ ဒေတာအားလုံးသည် ဆက်နွယ်မှုရှိပြီး unit တစ်ခုအဖြစ် retrieve လုပ်နိုင်သည်။
+![Identity နှင့် Contact Info ဟူသော column family နှစ်ခုပါသည့် ဖောက်သည်ဒေတာဘေ့စ်ကို ပြသထားသော columnar ဒေတာသိမ်းဆည်းမှု ပုံဖော်ချက်](../../../../translated_images/my/columnar-db.ffcfe73c3e9063a8.webp)
 
-### Azure Cosmos DB နှင့် Document Data Stores
+[Columnar](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) ဒေတာသိမ်းဆည်းမှုများသည် ဆက်နွယ်မှုရှိသော ဒေတာတည်ဆောက်ပုံကဲ့သို့ ဒေတာများကို ကော်လံများနှင့် အတန်းများအဖြစ် စုစည်းထားသည်။ သို့သော် ကော်လံတစ်ခုစီကို column family ဟုခေါ်သည့် အုပ်စုများအဖြစ် ခွဲထားပြီး ကော်လံတစ်ခုအောက်ရှိ ဒေတာအားလုံးသည် ဆက်စပ်နေသဖြင့် တစ်စုတစ်စည်းတည်း ရယူခြင်းနှင့် ပြောင်းလဲခြင်းများ ပြုလုပ်နိုင်သည်။ 
 
-[Document](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) data stores တွင် key-value data store ၏အယူအဆကို အခြေခံထားပြီး fields နှင့် objects များ၏ စုစုပေါင်းဖြစ်သည်။ ဒီအပိုင်းတွင် Cosmos DB emulator ဖြင့် document databases များကို လေ့လာပါမည်။
 
-Cosmos DB database သည် "Not Only SQL" ဟု အဓိပ္ပါယ်ဖွင့်ဆိုနိုင်ပြီး Cosmos DB ၏ document database သည် SQL ကို အခြေခံထား၍ ဒေတာကို query လုပ်သည်။ [ယခင်သင်ခန်းစာ](../05-relational-databases/README.md) တွင် SQL ၏ အခြေခံများကို ဖော်ပြထားပြီး ဒီနေရာတွင် document database တွင် query များကို အသုံးပြုနိုင်ပါမည်။ Cosmos DB Emulator ကို အသုံးပြု၍ ကွန်ပျူတာတွင် locally document database တစ်ခုကို ဖန်တီးပြီး လေ့လာနိုင်ပါသည်။ Emulator အကြောင်းကို [ဒီနေရာ](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21) တွင် ပိုမိုလေ့လာနိုင်ပါသည်။
+### Azure Cosmos DB ဖြင့် စာရွက်စာတမ်းဒေတာသိမ်းဆည်းခြင်း 
 
-Document တစ်ခုသည် fields နှင့် object values များ၏ စုစုပေါင်းဖြစ်ပြီး fields များသည် object value ကို ကိုယ်စားပြုသည်။ အောက်တွင် document ၏ ဥပမာတစ်ခုကို ဖော်ပြထားသည်။
+[Document](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) ဒေတာသိမ်းဆည်းမှုများသည် key-value ဒေတာသိမ်းဆည်းမှု၏ သဘောတရားကို အခြေခံတည်ဆောက်ထားပြီး field များနှင့် object များ အစဉ်လိုက်ပါဝင်သည်။ ဤအပိုင်းတွင် Cosmos DB emulator ကို အသုံးပြု၍ document ဒေတာဘေ့စ်များကို လေ့လာမည်ဖြစ်သည်။ 
+
+Azure Cosmos DB for NoSQL သည် JSON document များကို သိမ်းဆည်းပြီး SQL နှင့် ဆင်တူသော query ဘာသာစကားကို ပံ့ပိုးပေးသည်။ `SELECT` နှင့် `WHERE` တို့သည် [ယခင်သင်ခန်းစာ](../05-relational-databases/README.md)တွင် သင်မြင်ခဲ့သည့်အရာများနှင့် ရင်းနှီးနေပေလိမ့်မည်၊ သို့သော် ဤသည်မှာ တူညီသော SQL dialect သို့မဟုတ် ဆက်နွယ်မှုပုံစံ မဟုတ်ပါ။ ဥပမာ၊ Cosmos DB ၏ join များသည် item တစ်ခုအတွင်းတွင်သာ လုပ်ဆောင်ပြီး relational join များကဲ့သို့ container များအကြား မလုပ်ဆောင်ပါ။ document များကို တင်သွင်းခြင်းနှင့် query များ လေ့ကျင့်ရန် ဒေသတွင်း Cosmos DB Emulator ကို အသုံးပြုမည်ဖြစ်သည်။
+
+document တစ်ခုသည် field များနှင့် object တန်ဖိုးများ စုစည်းထားသည့်အရာဖြစ်ပြီး field များက object တန်ဖိုးတစ်ခုစီ၏ ကိုယ်စားပြုအဓိပ္ပာယ်ကို ဖော်ပြသည်။ အောက်တွင် document ဥပမာတစ်ခုကို ပြထားသည်။
 
 ```json
 {
@@ -71,37 +79,39 @@ Document တစ်ခုသည် fields နှင့် object values မျာ
 }
 ```
 
-ဤ document ၏ အဓိက fields များမှာ `firstname`, `id`, နှင့် `age` ဖြစ်သည်။ Cosmos DB မှ ထုတ်လုပ်ထားသော underscores ပါဝင်သော fields များကိုလည်း တွေ့နိုင်သည်။
+ဤ document တွင် စိတ်ဝင်စားဖွယ် field များမှာ `firstname`, `id`နှင့် `age`ဖြစ်သည်။ အောက်ခြစ်ပါသော ကျန် field များကို Cosmos DB က ဖန်တီးထားသည်။
 
 #### Cosmos DB Emulator ဖြင့် ဒေတာကို လေ့လာခြင်း
 
-Windows အတွက် emulator ကို [ဒီနေရာ](https://aka.ms/cosmosdb-emulator) မှာ ဒေါင်းလုဒ်လုပ်ပြီး ထည့်သွင်းနိုင်သည်။ macOS နှင့် Linux အတွက် Emulator ကို run လုပ်ရန် [ဒီ documentation](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21#run-on-linux-macos) ကို ရည်ညွှန်းပါ။
+ဒေသတွင်းတွင် **Azure Cosmos DB for NoSQL** emulator ကို အသုံးပြုပါ၊ အခကြေးငွေပေးရသော Azure အကောင့်ကို မသုံးပါနှင့်။ [တရားဝင်တပ်ဆင်မှုလမ်းညွှန်](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-develop-emulator) တွင် Windows installer ပါဝင်သည် (64-bit Windows 10/11 သို့မဟုတ် Windows Server 2019၊ စီမံခန့်ခွဲသူအခွင့်အရေးဖြင့် တပ်ဆင်ခြင်း၊ RAM အနည်းဆုံး 2 GB နှင့် disk နေရာ 10 GB လိုအပ်သည်)။ ထိုလမ်းညွှန်အတိုင်း emulator ကို စတင်ပြီး ၎င်း၏ ဒေသတွင်း Data Explorer ကို ဖွင့်ပါ။ certificate များနှင့် firewall စည်းမျဉ်းများကို ပြောင်းလဲခွင့်ရှိသော စက်တွင်သာ တပ်ဆင်ပါ။
 
-Emulator သည် browser window တစ်ခုကို ဖွင့်ပြီး Explorer view တွင် documents များကို လေ့လာနိုင်သည်။
+Linux/macOS အသုံးပြုသူများသည် [emulator မျိုးကွဲများနှင့် ကန့်သတ်ချက်များ](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator) နှင့် [Linux emulator စာရွက်စာတမ်းများ](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux)ကို စစ်ဆေးသင့်ပြီး Windows အဆင့်များကို ပြင်ဆင်မှုမရှိဘဲ အသုံးပြုနိုင်သည်ဟု မယူဆသင့်ပါ။ မျိုးကွဲများအလိုက် ပလက်ဖောင်းနှင့် လုပ်ဆောင်ချက်ပံ့ပိုးမှု ကွာခြားသည်။ certificate တင်သွင်းမှု လမ်းညွှန်ချက်များကို လိုက်နာပါ။ TLS အတည်ပြုမှုကို မပိတ်ပါနှင့်။ ဤရင်းမြစ်လမ်းညွှန်ချက်များကို 2026 ခုနှစ် ဒီဇင်ဘာလတွင် ပြန်လည်စစ်ဆေးထားသော်လည်း ဤပြန်လည်သုံးသပ်မှုအတွင်း emulator UI ကို လက်တွေ့စမ်းသပ်ထားခြင်း မရှိပါ။
 
-![The Explorer view of the Cosmos DB Emulator](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-explorer.png)
+Emulator သည် browser ဝင်းဒိုးတစ်ခုကို ဖွင့်ပေးပြီး Explorer မြင်ကွင်းမှတစ်ဆင့် document များကို လေ့လာနိုင်သည်။
 
-သင်လိုက်နာနေပါက "Start with Sample" ကို click လုပ်ပြီး SampleDB ဟုခေါ်သော sample database ကို ဖန်တီးပါ။ Sample DB ကို arrow ဖြင့် expand လုပ်ပါက `Persons` ဟုခေါ်သော container တစ်ခုကို တွေ့နိုင်ပါမည်။ Container သည် items များ၏ စုစုပေါင်းကို ထိန်းသိမ်းထားပြီး ၎င်းသည် container အတွင်းရှိ documents များဖြစ်သည်။ `Items` အောက်ရှိ individual documents လေးခုကို လေ့လာနိုင်ပါသည်။
+![Cosmos DB Emulator ၏ Explorer မြင်ကွင်း](../../../../translated_images/my/cosmosdb-emulator-explorer.a1c80b1347206fe2.webp)
 
-![Exploring sample data in the Cosmos DB Emulator](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons.png)
+အမည် `SampleDB` ရှိသော ဒေသတွင်းဒေတာဘေ့စ်တစ်ခုနှင့် `Persons` ရှိသော container တစ်ခုကို ဖန်တီးပါ `/id`။ container တစ်ခုတွင် document များ ပါဝင်သည်။ ရလဒ်များကို ပြန်လည်ရရှိနိုင်စေရန် `PersonsData.json`, **မဟုတ်ဘဲ** ဗားရှင်းပေါ်မူတည်၍ ပြောင်းလဲနိုင်သော “Start with Sample” ဒေတာအစုကို အသုံးပြုပါ။ **New Item**, ကို အသုံးပြုပြီး object တစ်ခုစီကို တစ်ကြိမ်လျှင် တစ်ခုစီ ကူးထည့်ကာ ထူးခြားသော string တစ်ခု `id` (`"person-1"` မှ `"person-6"`)အထိ ဖြည့်ပြီး သိမ်းဆည်းပါ။ အပြင်ဘက် JSON array တစ်ခုလုံးကို item တစ်ခုတည်းအဖြစ် မကူးထည့်ပါနှင့်။ အစုလိုက်တင်သွင်းသည့် UI ကို အသုံးပြုပါက သီးခြား document ခြောက်ခုကို တင်သွင်းပြီး ထူးခြားသော string ID များကို ဖန်တီးပေးခြင်း သို့မဟုတ် မူလ ID များကို ထိန်းသိမ်းခြင်း ရှိကြောင်း စစ်ဆေးပါ။
 
-#### Cosmos DB Emulator ဖြင့် Document Data ကို Query လုပ်ခြင်း
+![Cosmos DB Emulator တွင် နမူနာဒေတာကို လေ့လာခြင်း](../../../../translated_images/my/cosmosdb-emulator-persons.bf640586a7077c89.webp)
 
-New SQL Query button (ဘယ်ဘက်မှ ဒုတိယ button) ကို click လုပ်ပြီး sample data ကို query လုပ်နိုင်ပါသည်။
+#### Cosmos DB Emulator ဖြင့် စာရွက်စာတမ်းဒေတာကို မေးမြန်းခြင်း
 
-`SELECT * FROM c` သည် container အတွင်းရှိ documents အားလုံးကို ပြန်ပေးသည်။ အောက်တွင် where clause ကို ထည့်ပြီး အသက် 40 ထက်ငယ်သောလူများကို ရှာဖွေပါ။
+SQL Query ခလုတ်အသစ်ကို နှိပ်ခြင်းဖြင့် နမူနာဒေတာကိုလည်း query လုပ်နိုင်သည် (ဘယ်ဘက်မှ ဒုတိယခလုတ်).
+
+`SELECT * FROM c` သည် container အတွင်းရှိ document အားလုံးကို ပြန်ပေးသည်။ where clause တစ်ခု ထည့်ပြီး အသက် 40 အောက်ရှိသူများကို ရှာကြည့်ရအောင်။
 
 `SELECT * FROM c where c.age < 40`
 
-![Running a SELECT query on sample data in the Cosmos DB Emulator to find documents that have an age field value that is less than 40](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons-query.png)
+ ![အသက်အကွက်တန်ဖိုး 40 ထက်နည်းသော document များကို ရှာရန် Cosmos DB Emulator ရှိ နမူနာဒေတာပေါ်တွင် SELECT query လုပ်ဆောင်ခြင်း](../../../../translated_images/my/cosmosdb-emulator-persons-query.6905ebb497e3cd04.webp)
 
-Query သည် documents နှစ်ခုကို ပြန်ပေးပြီး document တစ်ခုစီ၏ အသက်တန်ဖိုးသည် 40 ထက်ငယ်သည်ကို တွေ့နိုင်သည်။
+ထည့်သွင်းပေးထားသော လူခြောက်ဦးအတွက် query ရလဒ်မှာ **လေးခု** သော document များဖြစ်သည်။ Christophe, Prema, Arthur နှင့် Zoe တို့ဖြစ်သည်။ ပုံဟောင်းတွင် မတူညီသော နမူနာတစ်ခုကို ပြထားသည်။ သင့်ရလဒ်သည် ထည့်သွင်းပေးထားသော မှတ်တမ်းများနှင့် ကိုက်ညီသင့်သည်။
 
-#### JSON နှင့် Documents
+#### JSON နှင့် Document များ
 
-သင် JavaScript Object Notation (JSON) ကို သိရှိထားပါက documents များသည် JSON နှင့် ဆင်တူသည်ကို တွေ့နိုင်ပါသည်။ ဒီ directory တွင် `PersonsData.json` ဖိုင်တစ်ခုရှိပြီး ဒေတာများကို Emulator ၏ Persons container တွင် `Upload Item` button ဖြင့် upload လုပ်နိုင်ပါသည်။
+JSON သည် object များ၊ array များနှင့် primitive တန်ဖိုးများကို ကိုယ်စားပြုသည်။ `PersonsData.json` ဖိုင်တွင် အထက်တွင် အသုံးပြုခဲ့သော object ခြောက်ခု ပါဝင်သည်။ မတင်သွင်းမီ ထူးခြားသော string ID များနှင့် partition key ကို အတည်ပြုပါ။ JSON response တစ်ခုသည် ဒေတာဘေ့စ် item အဖြစ် အလိုအလျောက် အကျုံးဝင်သည်မဟုတ်ပါ။
 
-အများအားဖြင့် JSON ဒေတာကို ပြန်ပေးသော APIs များသည် document databases တွင် တိုက်ရိုက်လွှဲပြောင်းပြီး သိမ်းဆည်းနိုင်သည်။ အောက်တွင် document တစ်ခုကို ဖော်ပြထားပြီး ၎င်းသည် Microsoft Twitter account မှ tweets ကို Twitter API ကို အသုံးပြု၍ ရယူပြီး Cosmos DB တွင် ထည့်သွင်းထားသည်။
+API တစ်ခု၏ JSON response ကို ဒေတာဘေ့စ် item အဖြစ် အသုံးမပြုမီ ပြင်ဆင်ရန် လိုအပ်နိုင်သည်။ ၎င်း၏ ပုံစံ၊ identifier၊ partition key နှင့် သီးသန့်သတ်မှတ်ထားသော field များကို စစ်ဆေးပါ။ အောက်ပါ သမိုင်းဝင်ဥပမာတွင် Microsoft Twitter အကောင့်မှ ရယူပြီး document အဖြစ် သိမ်းဆည်းထားသော tweet တစ်ခုကို ပြထားသည်။
 
 ```json
 {
@@ -113,33 +123,72 @@ Query သည် documents နှစ်ခုကို ပြန်ပေးပ�
     "_etag": "\"00000000-0000-0000-9f84-a0958ad901d7\"",
     "_attachments": "attachments/",
     "_ts": 1630537000
+}
 ```
 
-ဤ document ၏ အဓိက fields များမှာ `created_at`, `id`, နှင့် `text` ဖြစ်သည်။
+ဤ document တွင် စိတ်ဝင်စားဖွယ် field များမှာ `created_at`, `id`နှင့် `text`.
+
+ဤသည်မှာ **2021 ခုနှစ်မှ သမိုင်းဝင် Twitter snapshot**, ဖြစ်ပြီး ယနေ့ X/Twitter API ကို ခေါ်ရန် ညွှန်ကြားချက် မဟုတ်ပါ။ API အကောင့် မလိုအပ်ပါ။ ပေးထားသော tweet object များကို တင်သွင်းသည့်အခါ ၎င်းတို့၏ string `id`, `text` နှင့် `created_at`တို့ကို ထိန်းသိမ်းထားပြီး Cosmos က ဖန်တီးသော `_rid`, `_self`, `_etag`, `_attachments` နှင့် `_ts` field များကို ချန်လှပ်ပါ။ emulator သည် ၎င်း၏ metadata ကို ကိုယ်တိုင်ဖန်တီးသည်။
 
 ## 🚀 စိန်ခေါ်မှု
 
-`TwitterData.json` ဖိုင်တစ်ခုကို SampleDB database တွင် upload လုပ်နိုင်ပါသည်။ ၎င်းကို သီးခြား container တွင် ထည့်သွင်းရန် အကြံပြုပါသည်။ ၎င်းကို လုပ်ဆောင်ရန်:
 
-1. အပေါ်ယံညာဘက်ရှိ new container button ကို click လုပ်ပါ
-1. ရှိပြီးသား database (SampleDB) ကို ရွေးချယ်ပြီး container id ကို ဖန်တီးပါ
-1. Partition key ကို `/id` အဖြစ် သတ်မှတ်ပါ
-1. OK ကို click လုပ်ပါ (ဤ view အတွင်းရှိ အခြားအချက်အလက်များကို မထည့်သွင်းလည်းရသည်၊ ဒါဟာ သင့်စက်တွင် locally run လုပ်နေသော dataset သေးငယ်တစ်ခုဖြစ်သည်)
-1. သင့် container အသစ်ကို ဖွင့်ပြီး Twitter Data ဖိုင်ကို `Upload Item` button ဖြင့် upload လုပ်ပါ
+သမိုင်းဝင်မှတ်တမ်း ဆယ်ခုကို သီးခြား container တစ်ခုတွင် အသုံးပြုပါ `TwitterData.json` ။
 
-Text field အတွင်း Microsoft ပါဝင်သော documents များကို ရှာဖွေရန် select queries အချို့ကို run လုပ်ကြည့်ပါ။ Hint: [LIKE keyword](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character) ကို အသုံးပြုရန် ကြိုးစားပါ။
+1. JSON ဖိုင်၏ အလုပ်လုပ်ရန် မိတ္တူတစ်ခုကို သီးခြားပြုလုပ်ပါ။ object တစ်ခုစီအတွက် `id`, `text` နှင့် `created_at`တို့ကို ထိန်းသိမ်းပြီး အထက်တွင် ဖော်ပြထားသော Cosmos က ဖန်တီးသည့် field များကို ဖယ်ရှားပါ။
+1. ကို ရွေးပြီး **New Container**, ကို ရွေးပါ။ ရှိပြီးသား `SampleDB` ဒေတာဘေ့စ်ကို ရွေးကာ container ကို အမည်ပေးပါ `Tweets`.
+1. ။ partition key ကို `/id`အဖြစ် သတ်မှတ်ပါ။ **ဒေသတွင်း emulator**, ကို အသုံးပြုနေကြောင်း အတည်ပြုပြီး အခကြေးငွေကျသင့်သော Azure အကောင့်ကို မသုံးပါနှင့်။
+1. ကို ဖွင့်ပြီး `Tweets` ကို အသုံးပြုပါ။ **Upload Item** ဖြင့် သန့်စင်ထားသော မိတ္တူကို တင်သွင်းပါ။ သင့် emulator မျိုးကွဲတွင် အစုလိုက်တင်သွင်းမှု မပါဝင်ပါက **New Item** ကို object တစ်ခုစီအတွက် အသုံးပြုပါ။
+1. ကို လုပ်ဆောင်ပြီး `SELECT * FROM c` သီးခြား item **ဆယ်ခုရှိကြောင်း စစ်ဆေးပါ။ item တစ်ခုစီတွင် မူလထူးခြားသော string**, ကို ပါဝင်စေပါ။ `id`အပြင်ဘက် array တစ်ခုလုံးကို item တစ်ခုတည်းအဖြစ် မသိမ်းဆည်းပါနှင့်။
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/11)
+စာသားအကွက်တွင် Microsoft ပါဝင်သော document များကို ရှာရန် select query အချို့ကို လုပ်ဆောင်ကြည့်ပါ။ အရိပ်အမြွက် - [LIKE keyword](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)
+
+ကို အသုံးပြုကြည့်ပါ။ ရည်ညွှန်း query- `SELECT c.id, c.text FROM c WHERE c.text LIKE '%Microsoft%'`။ ဤနေရာတွင် ပြထားသည့် စာလုံးအကြီးအသေးကို တိတိကျကျ ကိုက်ညီအောင် ရှာပါ။ ပေးထားသော tweet object ဆယ်ခုအနက် ခြောက်ခုတွင် `Microsoft`ပါဝင်သည်။ emulator မရရှိပါက JSON ကို စစ်ဆေးပြီး အလားတူ Python filter ကို အသုံးပြုကာ ဒေတာကို နားလည်နိုင်သော်လည်း ၎င်းက (`'Microsoft' in item['text']`) ဒေတာဘေ့စ် **query လုပ်ဆောင်မှုကို အတည်ပြုခြင်း** မဟုတ်ပါ။
+
+### ရွေးချယ်နိုင်သော runtime အတည်ပြုစစ်ဆေးမှု
+
+ထိန်းသိမ်းသူ၏ အကူအညီပရိုဂရမ် [`validate_cosmos.py`](../../../../2-Working-With-Data/tests/validate_cosmos.py) သည် လုပ်ဆောင်နေပြီးသား **NoSQL** endpoint တစ်ခုနှင့် ဤတင်သွင်းမှုများ၊ query များကို လုပ်ဆောင်စစ်ဆေးသည်။ emulator mode တွင် ထူးခြားသောအမည်ရှိသည့် အတည်ပြုစစ်ဆေးမှုဒေတာဘေ့စ်တစ်ခုကို ဖန်တီးကာ `/id` partition key များနှင့် document အသွားအပြန်လုပ်ဆောင်မှုများကို စစ်ဆေးပြီးနောက် ထိုဒေတာဘေ့စ်တစ်ခုတည်းကိုသာ ဖျက်သည်။ ထို့အပြင် ထပ်နေသော item ကို HTTP 409 ဖြင့် ပယ်ချကြောင်းနှင့် ပုံစံမမှန်သော query ကို HTTP 400 ဖြင့် ပယ်ချကြောင်း စစ်ဆေးသည်။ ၎င်းသည် emulator တပ်ဆင်ခြင်း၊ Azure အကောင့်ပြင်ဆင်ခြင်း သို့မဟုတ် Data Explorer UI ကို အတည်ပြုခြင်း မပြုလုပ်ပါ။
+
+repository ၏ ပင်ရင်းဖိုင်တွဲမှ သီးခြားပတ်ဝန်းကျင်တစ်ခုထဲသို့ ရွေးချယ်နိုင်သော dependency များကို တပ်ဆင်ပါ-
+
+```shell
+python -m pip install -r 2-Working-With-Data/tests/requirements-cosmos.txt
+python 2-Working-With-Data/tests/validate_cosmos.py --run
+```
+
+မလုပ်ဆောင်မီ `COSMOS_KEY` ကို သင့်ပတ်ဝန်းကျင်မှတစ်ဆင့် လုံခြုံစွာ ပေးသွင်းပြီး `COSMOS_ENDPOINT` ကို emulator ၏ HTTPS endpoint အဖြစ် သတ်မှတ်ပါ (မူလတန်ဖိုးမှာ `https://localhost:8081/`)ဖြစ်သည်။ တရားဝင် certificate တင်သွင်းမှု ညွှန်ကြားချက်များကို လိုက်နာပါ။ `COSMOS_CA_BUNDLE` သည် ယုံကြည်စိတ်ချရသော PEM certificate bundle တစ်ခုကို ညွှန်ပြနိုင်သည်။ TLS အတည်ပြုမှုကို ဘယ်တော့မှ မပိတ်ပါနှင့်၊ key များကို repository ထဲသို့ ဘယ်တော့မှ မတင်ပါနှင့်။ မျှော်မှန်းရလဒ်အရေအတွက်မှာ **လူ 6 ဦး၊ အသက် 40 အောက် 4 ဦး၊ tweet 10 ခုနှင့် စာလုံးအကြီးအသေးအလိုက် ကိုက်ညီသော Microsoft ရလဒ် 6 ခု**. Dependency သို့မဟုတ် configuration မရှိပါက စစ်ဆေးမှုကို ကျော်လွှားထားကြောင်း ဖော်ပြမည်ဖြစ်ပြီး အောင်မြင်သည်ဟု မဆိုလိုပါ။
+
+Cloud စမ်းသပ်ခြင်းသည် သီးခြားဖြစ်ပြီး၊ အတိအလင်း ခွင့်ပြုထားသော ထိန်းသိမ်းသူလမ်းကြောင်းတစ်ခုဖြစ်ကာ အသုံးပြုသည် **သော့မဲ့ Microsoft Entra အထောက်အထားစိစစ်ခြင်း**, မဟုတ်ဘဲ `COSMOS_KEY`သီးသန့် `dsbeg-validate-*` NoSQL အကောင့်တစ်ခု၊ `dsbeg-validation-*` ဒေတာဘေ့စ်တစ်ခုနှင့် ဗလာဖြစ်သော `Persons`/`Tweets` partition key ပါသည့် ကွန်တိန်နာများကို `/id` Azure ၏ စီမံခန့်ခွဲမှု API များမှတစ်ဆင့်။ Entra data-plane ခွင့်ပြုချက်များသည် ဒေတာဘေ့စ်များနှင့် ကွန်တိန်နာများ ဖန်တီးရန် လိုအပ်သော စီမံခန့်ခွဲမှုခွင့်ပြုချက်များကို အစားမထိုးပါ။ [Cosmos DB data-plane မူရင်း role လမ်းညွှန်ချက်](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control)ကို အသုံးပြုပြီး၊ built-in Data Contributor role ကို ထိုသီးသန့်ဒေတာဘေ့စ်အတွက်သာ ကန့်သတ်ပါ။
+
+လက်မှတ်ဝင်ထားသော CLI အထောက်အထားနှင့် subscription ကို အတည်ပြုပြီးနောက် endpoint ကို သီးသန့်ပေးကာ အောက်ပါအတိုင်း လုပ်ဆောင်ပါ။
+
+```shell
+python 2-Working-With-Data/tests/validate_cosmos.py --run --allow-cloud --entra --subscription "<verified-subscription>" --database "<dedicated-database>" --report "<report-path>"
+```
+
+ဤမုဒ်တွင် helper သည် ဒေတာကို တင်သွင်းခြင်းနှင့် မေးမြန်းခြင်းသာ ပြုလုပ်ပြီး၊ ပြင်ဆင်ထားသော ဒေတာဘေ့စ်ကို ဖန်တီးခြင်း သို့မဟုတ် ဖျက်ခြင်း မပြုပါ။ အရင်းအမြစ်ပိုင်ရှင်သည် သီးသန့်အကောင့်/အရင်းအမြစ်အုပ်စုကို ရှင်းလင်းရေးလုပ်ငန်းစဉ်တစ်ခုအတွင်း `finally` ဖျက်ပစ်ပြီး၊ အတည်ပြုခြင်း မအောင်မြင်သည့်အခါတွင်ပင် အရင်းအမြစ်မရှိတော့ကြောင်း သီးခြားအတည်ပြုရမည်။ API အောင်မြင်ကြောင်း အစီရင်ခံချက်သည် ရှင်းလင်းရေးလုပ်ဆောင်ပြီးကြောင်း အာမမခံပါ။ ဤစစ်ဆေးမှုအတွက် subscription တစ်ခုလုံးကို လွှမ်းခြုံသော ခွင့်ပြုချက်များကို ဘယ်တော့မှ မပေးပါနှင့်။
+
+Cloud စမ်းသပ်မှုများသည် ကုန်ကျစရိတ်ရှိနိုင်ပြီး၊ ၎င်း၏ရလဒ်သည် local emulator သို့မဟုတ် ၎င်း၏ UI အလုပ်လုပ်ကြောင်း သက်သေမပြပါ။ ပုံမှန် pull request များသည် cloud အရင်းအမြစ်များကို စီစဉ်တည်ဆောက်ခြင်း သို့မဟုတ် Azure အထောက်အထားများကို လက်ခံရယူခြင်း မပြုရပါ။ ၎င်းတို့သည် standard-library fixture နှင့် isolation စမ်းသပ်မှုများကို `python -m unittest discover -s 2-Working-With-Data/tests -p test_cosmos.py -v`.
+
+## [သင်ခန်းစာပြီးနောက် စာမေးပွဲ](https://ff-quizzes.netlify.app/en/ds/quiz/11)
+
+
 
 ## ပြန်လည်သုံးသပ်ခြင်းနှင့် ကိုယ်တိုင်လေ့လာခြင်း
 
-- ဒီသင်ခန်းစာမှာ မဖော်ပြထားသော အပို formatting နှင့် features များကို စာရင်းဇယားတွင် ထည့်သွင်းထားသည်။ Microsoft ၏ [Excel အတွက် documentation နှင့် ဗီဒီယိုများ](https://support.microsoft.com/excel) library ကြီးတစ်ခုရှိပြီး ပိုမိုလေ့လာလိုပါက ကြည့်ရှုနိုင်ပါသည်။
+- ဤသင်ခန်းစာတွင် မပါဝင်သော အပိုဖော်မတ်ချခြင်းနှင့် လုပ်ဆောင်ချက်အချို့ကို ဤ spreadsheet တွင် ထည့်သွင်းထားပါသည်။ Excel အကြောင်း Microsoft တွင် [စာရွက်စာတမ်းများနှင့် ဗီဒီယိုများစွာပါဝင်သော စုစည်းမှုကြီးတစ်ခု](https://support.microsoft.com/excel) ရှိပါသည်။ ပိုမိုလေ့လာလိုပါက ကြည့်ရှုနိုင်ပါသည်။
 
-- မဟုတ်သောဆက်နွယ်မှုရှိသော ဒေတာ၏ အမျိုးအစားများ၏ လက္ခဏာများကို ဖော်ပြထားသော ဒီ architectural documentation ကို ကြည့်ရှုပါ: [Non-relational Data and NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+- ဤဗိသုကာဆိုင်ရာ စာရွက်စာတမ်းတွင် non-relational ဒေတာအမျိုးအစားအမျိုးမျိုး၏ ဝိသေသလက္ခဏာများကို အသေးစိတ်ဖော်ပြထားသည်။ [Non-relational Data and NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
 
-- Cosmos DB သည် cloud-based non-rel
+- Cosmos DB သည် cloud အခြေပြု non-relational ဒေတာဘေ့စ်တစ်ခုဖြစ်ပြီး ဤသင်ခန်းစာတွင် ဖော်ပြထားသော NoSQL အမျိုးအစားအမျိုးမျိုးကိုလည်း သိမ်းဆည်းနိုင်သည်။ ဤအမျိုးအစားများအကြောင်း ပိုမိုလေ့လာရန် [Cosmos DB Microsoft Learn သင်ခန်းစာ](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)
+
+## တာဝန်
+
+[Soda Profits](assignment.md)
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းစာရွက်စာတမ်းကို ၎င်း၏ မူရင်းဘာသာစကားဖြင့် အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှု ဝန်ဆောင်မှုကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားယူမှုမှားများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,41 +1,41 @@
 # Naudojimo vadovas
 
-Šis vadovas pateikia pavyzdžius ir dažniausiai naudojamus darbo procesus, susijusius su „Duomenų mokslas pradedantiesiems“ mokymo programa.
+Šiame vadove pateikiami pavyzdžiai ir įprastos darbo eigos, kaip naudotis mokymo programa „Data Science for Beginners“.
 
 ## Turinys
 
-- [Kaip naudotis šia mokymo programa](../..)
-- [Darbas su pamokomis](../..)
-- [Darbas su Jupyter Notebook](../..)
-- [Naudojimasis viktorinos programa](../..)
-- [Dažniausiai naudojami darbo procesai](../..)
-- [Patarimai savarankiškai besimokantiems](../..)
-- [Patarimai mokytojams](../..)
+- [Kaip naudotis šia mokymo programa](#how-to-use-this-curriculum)
+- [Darbas su pamokomis](#working-with-lessons)
+- [Darbas su Jupyter užrašinėmis](#working-with-jupyter-notebooks)
+- [Viktorinų programos naudojimas](#using-the-quiz-application)
+- [Įprastos darbo eigos](#common-workflows)
+- [Patarimai savarankiškai besimokantiems](#tips-for-self-learners)
+- [Patarimai mokytojams](#tips-for-teachers)
 
 ## Kaip naudotis šia mokymo programa
 
-Ši mokymo programa yra lanksti ir gali būti naudojama įvairiais būdais:
+Ši mokymo programa sukurta taip, kad ją būtų galima lanksčiai naudoti įvairiais būdais:
 
-- **Savarankiškas mokymasis**: Pamokas atlikite savarankiškai savo tempu
-- **Pamokos klasėje**: Naudokite kaip struktūruotą kursą su mokytojo vadovavimu
-- **Studijų grupės**: Mokykitės bendradarbiaudami su kolegomis
-- **Seminarų formatas**: Intensyvios trumpalaikės mokymosi sesijos
+- **Savarankiškas mokymasis**: Savarankiškai mokykitės pamokų medžiagą jums tinkamu tempu
+- **Mokymas klasėje**: Naudokite kaip struktūruotą kursą su vadovaujamu mokymu
+- **Mokymosi grupės**: Mokykitės bendradarbiaudami su kitais
+- **Seminaro formatas**: Intensyvūs trumpalaikiai mokymosi užsiėmimai
 
 ## Darbas su pamokomis
 
-Kiekviena pamoka turi nuoseklią struktūrą, kad mokymasis būtų efektyvus:
+Kiekvienos pamokos struktūra vienoda, kad būtų lengviau mokytis:
 
 ### Pamokos struktūra
 
-1. **Prieš pamoką viktorina**: Patikrinkite savo esamas žinias
-2. **Sketchnote** (Pasirinktinai): Vizualinė pagrindinių sąvokų santrauka
-3. **Vaizdo įrašas** (Pasirinktinai): Papildomas vaizdo turinys
+1. **Prieš pamoką skirta viktorina**: Patikrinkite, ką jau žinote
+2. **Sketchnote** (Pasirenkama): pagrindinių sąvokų vizualinė santrauka
+3. **Vaizdo įrašas** (Pasirenkama): papildoma vaizdo medžiaga
 4. **Rašytinė pamoka**: Pagrindinės sąvokos ir paaiškinimai
-5. **Jupyter Notebook**: Praktiniai kodavimo pratimai
+5. **Jupyter užrašinė**: Praktinės programavimo užduotys
 6. **Užduotis**: Praktikuokite tai, ką išmokote
-7. **Po pamokos viktorina**: Sustiprinkite savo supratimą
+7. **Pamokos pabaigos viktorina**: Įtvirtinkite savo žinias
 
-### Pamokos darbo proceso pavyzdys
+### Pamokos pavyzdinė darbo eiga
 
 ```bash
 # 1. Navigate to the lesson directory
@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -57,7 +57,7 @@ jupyter notebook
 # 7. Take the post-lesson quiz
 ```
 
-## Darbas su Jupyter Notebook
+## Darbas su Jupyter užrašinėmis
 
 ### Jupyter paleidimas
 
@@ -68,16 +68,16 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
-### Notebook langelių vykdymas
+### Užrašinės langelių vykdymas
 
-1. **Vykdyti langelį**: Paspauskite `Shift + Enter` arba spustelėkite mygtuką „Run“
-2. **Vykdyti visus langelius**: Pasirinkite „Cell“ → „Run All“ iš meniu
-3. **Perkrauti branduolį**: Pasirinkite „Kernel“ → „Restart“, jei kyla problemų
+1. **Vykdyti langelį**: Paspauskite `Shift + Enter` arba spustelėkite mygtuką „Vykdyti“
+2. **Vykdyti visus langelius**: JupyterLab pasirinkite „Run“ → „Run All Cells“
+3. **Paleisti branduolį iš naujo**: Jei kyla problemų, pasirinkite „Kernel“ → „Restart“
 
-### Pavyzdys: Darbas su duomenimis Notebook
+### Pavyzdys: darbas su duomenimis užrašinėje
 
 ```python
 # Import required libraries
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,22 +95,23 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
-### Darbo išsaugojimas
+### Darbo įrašymas
 
-- Jupyter periodiškai automatiškai išsaugo
-- Rankinis išsaugojimas: Paspauskite `Ctrl + S` (arba `Cmd + S` macOS)
-- Jūsų pažanga išsaugoma `.ipynb` faile
+- Jupyter periodiškai įrašo automatiškai
+- Įrašykite rankiniu būdu: paspauskite `Ctrl + S` (arba `Cmd + S` naudojant macOS)
+- Jūsų darbas įrašomas į `.ipynb` failą
 
-## Naudojimasis viktorinos programa
+## Viktorinų programos naudojimas
 
-### Viktorinos programos paleidimas vietoje
+### Vietinis viktorinų programos paleidimas
 
 ```bash
 # Navigate to quiz app directory
@@ -119,25 +120,25 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
-### Viktorinos atlikimas
+### Viktorinų sprendimas
 
-1. Prieš pamoką viktorinos yra pateiktos pamokos pradžioje
-2. Po pamokos viktorinos yra pateiktos pamokos pabaigoje
-3. Kiekviena viktorina turi 3 klausimus
-4. Viktorinos skirtos mokymosi stiprinimui, o ne išsamiam testavimui
+1. Nuorodos į prieš pamoką skirtas viktorinas pateikiamos kiekvienos pamokos viršuje
+2. Nuorodos į pamokos pabaigos viktorinas pateikiamos kiekvienos pamokos apačioje
+3. Kiekvieną viktoriną sudaro 3 klausimai
+4. Viktorinos skirtos mokymuisi įtvirtinti, o ne išsamiai patikrinti žinias
 
-### Viktorinos numeracija
+### Viktorinų numeracija
 
-- Viktorinos numeruojamos nuo 0 iki 39 (iš viso 40 viktorinų)
-- Kiekviena pamoka paprastai turi prieš ir po pamokos viktoriną
-- Viktorinos URL apima viktorinos numerį: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
+- Viktorinos numeruojamos nuo 0 iki 39 (Iš viso 40 viktorinų)
+- Paprastai prie kiekvienos pamokos pateikiama viktorina prieš pamoką ir po jos
+- Viktorinų URL adresuose nurodomas viktorinos numeris: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
 
-## Dažniausiai naudojami darbo procesai
+## Įprastos darbo eigos
 
-### Darbo procesas 1: Pradedančiųjų kelias
+### 1 darbo eiga: kelias pradedantiesiems
 
 ```bash
 # 1. Set up your environment (see INSTALLATION.md)
@@ -155,7 +156,7 @@ cd 1-Introduction/01-defining-data-science
 # 4. Progress through all 20 lessons sequentially
 ```
 
-### Darbo procesas 2: Mokymasis pagal temą
+### 2 darbo eiga: mokymasis konkrečia tema
 
 Jei jus domina konkreti tema:
 
@@ -171,7 +172,7 @@ cd 3-Data-Visualization
 # - Lesson 13: Meaningful Visualizations
 ```
 
-### Darbo procesas 3: Mokymasis pagal projektą
+### 3 darbo eiga: mokymasis vykdant projektą
 
 ```bash
 # 1. Review the Data Science Lifecycle lessons (14-16)
@@ -183,7 +184,7 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 # 3. Apply concepts to your own project
 ```
 
-### Darbo procesas 4: Duomenų mokslas debesyje
+### 4 darbo eiga: duomenų mokslas debesijoje
 
 ```bash
 # Learn about cloud data science (Lessons 17-19)
@@ -191,12 +192,18 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
+
+Šiame mokymosi kelyje naudojamas klasikinis mašininis mokymasis „Azure ML Studio“ ir „Azure ML“
+SDK v2. Generatyvinis DI yra atskira, pasirenkama tema: naudokite
+[Generatyvinis DI pradedantiesiems](https://github.com/microsoft/generative-ai-for-beginners)
+kaip įvadą į generatyvinį DI ir „Microsoft Foundry“. Tai nėra
+būtina sąlyga šioms pamokoms užbaigti.
 
 ## Patarimai savarankiškai besimokantiems
 
-### Organizuokite savo mokymąsi
+### Planuokite mokymąsi
 
 ```bash
 # Create a learning journal
@@ -206,21 +213,20 @@ mkdir my-learning-journal
 echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 ```
 
-### Praktikuokite reguliariai
+### Reguliariai praktikuokitės
 
-- Skirkite tam skirtą laiką kiekvieną dieną ar savaitę
-- Atlikite bent vieną pamoką per savaitę
+- Kasdien arba kas savaitę skirkite tam laiko
+- Per savaitę užbaikite bent vieną pamoką
 - Periodiškai peržiūrėkite ankstesnes pamokas
 
-### Dalyvaukite bendruomenėje
+### Bendraukite su bendruomene
 
-- Prisijunkite prie [Discord bendruomenės](https://aka.ms/ds4beginners/discord)
-- Dalyvaukite #Data-Science-for-Beginners kanale Discord [Discord diskusijos](https://aka.ms/ds4beginners/discord)
-- Dalinkitės savo pažanga ir užduokite klausimus
+- Prisijunkite prie [specialaus „Discord“ kanalo](https://aka.ms/foundry/discord)
+- Pasidalykite savo pažanga ir užduokite klausimų
 
 ### Kurkite savo projektus
 
-Baigę pamokas, pritaikykite sąvokas asmeniniams projektams:
+Baigę pamokas, pritaikykite sąvokas asmeniniuose projektuose:
 
 ```python
 # Example: Analyze your own dataset
@@ -238,38 +244,38 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ## Patarimai mokytojams
 
-### Klasės paruošimas
+### Pasiruošimas darbui klasėje
 
-1. Peržiūrėkite [for-teachers.md](for-teachers.md) išsamiems nurodymams
-2. Sukurkite bendrą aplinką (GitHub Classroom arba Codespaces)
-3. Nustatykite komunikacijos kanalą (Discord, Slack arba Teams)
+1. Peržiūrėkite [for-teachers.md](for-teachers.md) — jame pateikiamos išsamios gairės
+2. Pasirinkite bendrą aplinką, pavyzdžiui, „Codespaces“, ir palaikomą užduočių valdymo įrankį. „GitHub Classroom“ veikla nutraukta 2026 m. rugpjūtį; žr. [for-teachers.md](for-teachers.md).
+3. Sukurkite komunikacijos kanalą („Discord“, „Slack“ arba „Teams“)
 
 ### Pamokų planavimas
 
 **Siūlomas 10 savaičių tvarkaraštis:**
 
-- **1-2 savaitė**: Įvadas (Pamokos 1-4)
-- **3-4 savaitė**: Darbas su duomenimis (Pamokos 5-8)
-- **5-6 savaitė**: Duomenų vizualizacija (Pamokos 9-13)
-- **7-8 savaitė**: Duomenų mokslo gyvavimo ciklas (Pamokos 14-16)
-- **9 savaitė**: Duomenų mokslas debesyje (Pamokos 17-19)
-- **10 savaitė**: Realūs pritaikymai ir baigiamieji projektai (Pamoka 20)
+- **1–2 savaitės**: Įvadas (1–4 pamokos)
+- **3–4 savaitės**: Darbas su duomenimis (5–8 pamokos)
+- **5–6 savaitės**: Duomenų vizualizavimas (9–13 pamokos)
+- **7–8 savaitės**: Duomenų mokslo ciklas (14–16 pamokos)
+- **9 savaitė**: Duomenų mokslas debesijoje (17–19 pamokos)
+- **10 savaitė**: Realiojo pasaulio taikymas ir baigiamieji projektai (20 pamoka)
 
-### Docsify paleidimas neprisijungus
+### Docsify paleidimas, kad dokumentacija būtų pasiekiama neprisijungus
 
 ```bash
 # Serve documentation locally for classroom use
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
 ### Užduočių vertinimas
 
-- Peržiūrėkite studentų Notebook užbaigtus pratimus
-- Patikrinkite supratimą pagal viktorinos rezultatus
-- Įvertinkite baigiamuosius projektus pagal duomenų mokslo gyvavimo ciklo principus
+- Peržiūrėkite mokinių užrašines ir patikrinkite, ar pratimai atlikti
+- Patikrinkite, kaip mokiniai suprato medžiagą, pagal viktorinų rezultatus
+- Įvertinkite baigiamuosius projektus, taikydami duomenų mokslo ciklo principus
 
 ### Užduočių kūrimas
 
@@ -297,7 +303,9 @@ Deliverables:
 
 ## Darbas neprisijungus
 
-### Atsisiųskite išteklius
+### Išteklių atsisiuntimas
+
+Prie tinklo neprisijungę galite naudoti įtrauktus vietinius duomenų rinkinius ir įdiegtas Python bibliotekas. Dokumentacijos svetainė vis tiek įkelia iš CDN pateikiamus išteklius, o nuotolinėms užrašinėms, vaizdo įrašams, kitur talpinamoms viktorinoms ir Azure pratimams reikia atskiro interneto ryšio. Iš anksto išbandykite numatytas veiklas klasėje neprisijungę, o ne manykite, kad klone yra visi ištekliai.
 
 ```bash
 # Clone the entire repository
@@ -316,16 +324,16 @@ docsify serve
 # Access at localhost:3000
 ```
 
-### Viktorinos programos paleidimas vietoje
+### Vietinis viktorinų programos paleidimas
 
 ```bash
 cd quiz-app
 npm run serve
 ```
 
-## Prieiga prie išversto turinio
+## Išverstų išteklių peržiūra
 
-Vertimai yra prieinami daugiau nei 40 kalbų:
+Vertimai pateikiami daugiau nei 40 kalbų:
 
 ```bash
 # Access translated lessons
@@ -335,31 +343,41 @@ cd translations/de  # German
 # ... and many more
 ```
 
-Kiekvienas vertimas išlaiko tokią pačią struktūrą kaip ir angliška versija.
+Kiekvieno vertimo struktūra tokia pati kaip angliškos versijos.
 
 ## Papildomi ištekliai
 
+### Tęskite mokymąsi naudodamiesi „Microsoft“ mokymo programomis
+
+- [Mašininis mokymasis pradedantiesiems](https://github.com/microsoft/ML-For-Beginners): gilinkite klasikinės regresijos, klasifikavimo, klasterizavimo ir modelių vertinimo žinias, įgiję duomenų paruošimo pagrindus.
+- [Dirbtinis intelektas pradedantiesiems](https://github.com/microsoft/AI-For-Beginners): susipažinkite su neuroniniais tinklais, kompiuterine rega ir kalbos apdorojimu, kai perprasite pagrindinę duomenų darbo eigą.
+- [Žiniatinklio kūrimas pradedantiesiems](https://github.com/microsoft/Web-Dev-For-Beginners): išmokite HTML, CSS ir JavaScript, kad galėtumėte išplėsti 13 pamokos interaktyvią vizualizaciją.
+
+Tai pasirenkami tolesnio mokymosi žingsniai, o ne būtinos sąlygos kiekvienai pamokai. Šio kurso mokymosi kelyje debesijoje ir toliau naudojama **„Azure Machine Learning“** klasikiniam lenteliniams duomenims taikomam mašininiam mokymuisi, naudojant dabartines „Studio“ darbo eigas ir SDK v2; nepereinama prie kitos DI platformos.
+
 ### Tęskite mokymąsi
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Papildomi mokymosi keliai
-- [Studentų centras](https://docs.microsoft.com/learn/student-hub) - Ištekliai studentams
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Bendruomenės forumas
+- [„Microsoft Learn“](https://docs.microsoft.com/learn/) - papildomi mokymosi keliai
+- [Mokinių centras](https://docs.microsoft.com/learn/student-hub) - mokiniams skirti ištekliai
+- [„Microsoft Foundry“](https://aka.ms/foundry/forum) - pasirenkamas DI bendruomenės forumas, nesusijęs su šio kurso klasikiniu Azure ML mokymosi keliu
 
 ### Susijusios mokymo programos
 
 - [Dirbtinis intelektas pradedantiesiems](https://aka.ms/ai-beginners)
 - [Mašininis mokymasis pradedantiesiems](https://aka.ms/ml-beginners)
-- [Web kūrimas pradedantiesiems](https://aka.ms/webdev-beginners)
-- [Generatyvus dirbtinis intelektas pradedantiesiems](https://aka.ms/genai-beginners)
+- [Žiniatinklio kūrimas pradedantiesiems](https://aka.ms/webdev-beginners)
+- [Generatyvinis DI pradedantiesiems](https://aka.ms/genai-beginners)
 
-## Pagalbos gavimas
+## Pagalba
 
-- Peržiūrėkite [TROUBLESHOOTING.md](TROUBLESHOOTING.md) dėl dažniausiai pasitaikančių problemų
-- Ieškokite [GitHub klausimų](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-- Prisijunkite prie mūsų [Discord](https://aka.ms/ds4beginners/discord)
-- Peržiūrėkite [CONTRIBUTING.md](CONTRIBUTING.md), kad praneštumėte apie problemas ar prisidėtumėte
+- Peržiūrėkite [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — jame aprašytos dažnos problemos
+- Ieškokite [„GitHub“ problemų skiltyje](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+- Prisijunkite prie mūsų [„Discord“](https://aka.ms/ds4beginners/discord)
+- Peržiūrėkite [CONTRIBUTING.md](CONTRIBUTING.md) norėdami pranešti apie problemas arba prisidėti prie projekto
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

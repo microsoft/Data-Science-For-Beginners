@@ -38,23 +38,23 @@
 ### သင်ခန်းစာ တစ်ခုအတွက် ဥပမာ လုပ်ငန်းစဉ်
 
 ```bash
-# ၁။ သင်ခန်းစာဖိုင်လမ်းကြောင်းသို့သွားပါ
+# 1. Navigate to the lesson directory
 cd 1-Introduction/01-defining-data-science
 
-# ၂။ README.md ဖိုင်ကိုဖတ်ပါ
-# README.md ကို သင့်ဘရောက်ဇာ သို့မဟုတ် စာရေးဆော့ဖ်ဝဲထဲတွင်ဖွင့်ပါ
+# 2. Read the README.md
+# Open README.md in your browser or editor
 
-# ၃။ သင်ခန်းစာမတိုင်မီ စစ်တမ်းကို ဖြေလိုက်ပါ
-# README ထဲရှိ စစ်တမ်းလင့်ခ်ကို နှိပ်ပါ
+# 3. Take the pre-lesson quiz
+# Click the quiz link in the README
 
-# ၄။ Jupyter notebook ကို ဖွင့်ပါ (ရရှိနိုင်ပါက)
-jupyter notebook
+# 4. Open the Jupyter notebook (if available)
+jupyter lab
 
-# ၅။ notebook ထဲရှိ လေ့ကျင့်ခန်းများကို ပြီးစီးပါ
+# 5. Complete the exercises in the notebook
 
-# ၆။ တာဝန်ယူမှုအပေါ် အလုပ်လုပ်ပါ
+# 6. Work on the assignment
 
-# ၇။ သင်ခန်းစာပြီးနောက် စစ်တမ်းကို ဖြေပါ
+# 7. Take the post-lesson quiz
 ```
 
 ## Jupyter Notebooks နှင့် လုပ်ဆောင်ခြင်း
@@ -62,43 +62,44 @@ jupyter notebook
 ### Jupyter စတင်ခြင်း
 
 ```bash
-# သင်၏ အကျဉ်းဖွဲ့ပတ်ဝန်းကျင်ကို ဖွင့်ပါ
-source venv/bin/activate  # macOS/Linux ပေါ်တွင်
-# ဒါမှမဟုတ်
-venv\Scripts\activate  # Windows ပေါ်တွင်
+# Activate your virtual environment
+source venv/bin/activate  # On macOS/Linux
+# OR
+venv\Scripts\activate  # On Windows
 
-# Jupyter ကို repository အမြစ်မှ စတင်ပါ
-jupyter notebook
+# Start Jupyter from the repository root
+jupyter lab
 ```
 
 ### Notebook Cells ကို ပြေးဆွဲခြင်း
 
-1. **cell ကို စစ်ဆင်တင်ခြင်း**: `Shift + Enter` ကိုနှိပ်ပါ ဒါမှမဟုတ် "Run" ခလုတ်ကို နှိပ်ပါ
-2. **အားလုံး cell များကို Run တင်ခြင်း**: မီနူးမှ "Cell" → "Run All" ကို ရွေးချယ်ပါ
-3. **kernel ကို ပြန်စတင်ခြင်း**: ပြဿနာတက်လာပါက "Kernel" → "Restart" ကို ရွေးချယ်ပါ
+1. **cell တစ်ခုကို လုပ်ဆောင်ရန်**: နှိပ်ပါ `Shift + Enter` သို့မဟုတ် "Run" ခလုတ်ကို နှိပ်ပါ
+2. **cell အားလုံးကို လုပ်ဆောင်ရန်**: JupyterLab တွင် "Run" → "Run All Cells" ကို ရွေးပါ
+3. **kernel ကို ပြန်လည်စတင်ရန်**: ပြဿနာများ ကြုံတွေ့ပါက "Kernel" → "Restart" ကို ရွေးပါ
 
 ### ဥပမာ: Notebook တွင် ဒေတာနှင့် လုပ်ဆောင်ခြင်း
 
 ```python
-# လိုအပ်သော စာကြည့်တိုက်များကို တင်သွင်းပါ
+# Import required libraries
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# ဒေတာစုစည်းမှုကို လွှင့်ယူပါ
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
-# ဒေတာကို နှိုင်းယှဉ် ကြည့်ရှုပါ
+# Explore the data
 df.head()
 df.info()
 df.describe()
 
-# ဂရပ်ဖစ် တစ်ခု ဖန်တီးပါ
+# Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
@@ -113,13 +114,13 @@ plt.show()
 ### Quiz App ကို မိမိကွန်ပျူတာတွင် ပြေးဆွဲခြင်း
 
 ```bash
-# quiz app ဖိုင်တည်နေရာသို့ သွားပါ
+# Navigate to quiz app directory
 cd quiz-app
 
-# ဖွံ့ဖြိုးတိုးတက်ရေး ဆာဗာကို စတင်ပါ
+# Start the development server
 npm run serve
 
-# http://localhost:8080 တွင် ဝင်ရောက်ကြည့်ရှုနိုင်ပါသည်
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
 ### စမ်းသပ်မေးခွန်းများ ပြုလုပ်ခြင်း
@@ -186,13 +187,19 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 ### လုပ်ငန်းစဉ် ၄: Cloud အခြေခံ ဒေတာ သိပ္ပံခြင်း
 
 ```bash
-# Cloud Data Science အကြောင်း သိရှိပါ (သင်ခန်းစာ ၁၇-၁၉)
+# Learn about cloud data science (Lessons 17-19)
 cd 5-Data-Science-In-Cloud
 
-# ၁၇: Cloud Data Science ခန့်မှန်းချက်
-# ၁၈: Low-Code ML ကိရိယာများ
-# ၁၉: Azure Machine Learning Studio
+# 17: Introduction to Cloud Data Science
+# 18: Low-Code ML Tools
+# 19: Azure Machine Learning SDK v2
 ```
+
+ဤသင်ခန်းစာလမ်းကြောင်းတွင် Azure ML Studio နှင့် Azure ML
+SDK v2 ကို အသုံးပြု၍ ရိုးရာစက်သင်ယူမှုကို လေ့လာသည်။ Generative AI သည် သီးခြားရွေးချယ်နိုင်သော ခေါင်းစဉ်တစ်ခုဖြစ်သည်။ မိတ်ဆက်လေ့လာရန်
+[အစပြုသူများအတွက် Generative AI](https://github.com/microsoft/generative-ai-for-beginners)
+ကို အသုံးပြုပြီး Generative AI နှင့် Microsoft Foundry အကြောင်း မိတ်ဆက်လေ့လာနိုင်သည်။ ၎င်းသည်
+ဤသင်ခန်းစာများကို ပြီးမြောက်ရန် လိုအပ်ချက်မဟုတ်ပါ။
 
 ## ကိုယ်တိုင်လေ့လာသူများအတွက် အကြံပြုချက်များ
 
@@ -214,9 +221,8 @@ echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 
 ### သိုင်းဘက်နှင့် ပူးပေါင်းဆောင်ရွက်ပါ
 
-- [Discord သိုင်းဘက်](https://aka.ms/ds4beginners/discord) တွင် ပါဝင်ဆက်သွယ်ပါ
-- Discord ၌ #Data-Science-for-Beginners ချန်နယ်တွင် ပါဝင်ဆွေးနွေးပါ [Discord Discussions](https://aka.ms/ds4beginners/discord)
-- သင်၏ တိုးတက်မှုများကို မျှဝေပြီး မေးခွန်း မေးရန် ရွှင်လန်းစွာ တော်ဆက်ပါ
+- ဝင်ရောက်ပါ [သီးသန့် Discord ချန်နယ်](https://aka.ms/foundry/discord)
+- သင်၏တိုးတက်မှုကို မျှဝေပြီး မေးခွန်းများ မေးမြန်းပါ
 
 ### ကိုယ်ပိုင် ပရောဂျက်များ တည်ဆောက်ပါ
 
@@ -240,9 +246,9 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ### တန်းခန်း စီစဉ်ခြင်း
 
-1. အသေးစိတ်လမ်းညွှန်ချက်များအတွက် [for-teachers.md](for-teachers.md) ကို ပြန်လည်သုံးသပ်ပါ
-2. မျှဝေပတ်ဝန်းကျင်တစ်ခုစီစဉ်ပါ (GitHub Classroom သို့မဟုတ် Codespaces)
-3. ဆက်သွယ်ရေး လမ်းကြောင်းတစ်ခု တည်ဆောက်ပါ (Discord, Slack သို့မဟုတ် Teams)
+1. ပြန်လည်သုံးသပ်ပါ [for-teachers.md](for-teachers.md) အသေးစိတ်လမ်းညွှန်ချက်များအတွက်
+2. Codespaces ကဲ့သို့ မျှဝေအသုံးပြုနိုင်သော ပတ်ဝန်းကျင်တစ်ခုနှင့် ပံ့ပိုးထားသော တာဝန်စီမံခန့်ခွဲမှုကိရိယာတစ်ခုကို ရွေးချယ်ပါ။ GitHub Classroom ကို ၂၀၂၆ ခုနှစ် ဩဂုတ်လတွင် ရပ်ဆိုင်းခဲ့သည်။ ကြည့်ပါ [for-teachers.md](for-teachers.md).
+3. ဆက်သွယ်ရေးချန်နယ်တစ်ခု ထူထောင်ပါ (Discord၊ Slack သို့မဟုတ် Teams)
 
 ### သင်ခန်းစာ စီမံခန့်ခွဲမှု
 
@@ -258,11 +264,11 @@ my_data = pd.read_csv('my-project/data.csv')
 ### Docsify ကို အော့ဖ်လိုင်း အသုံးပြုရန် ပြေးဆွဲခြင်း
 
 ```bash
-# သင်တန်းခန်းတွင်းအသုံးပြုရန် ဒေါက်မြင့်ကို ဒေသတွင်းမှ ပေးဆောင်သည်
+# Serve documentation locally for classroom use
 docsify serve
 
-# ကျောင်းသားများသည် localhost:3000 တွင် ဝင်ရောက်ကြည့်ရှုနိုင်ပါသည်
-# စတင်တပ်ဆင်ပြီးနောက် အင်တာနက်မလိုအပ်ပါ။
+# Students can access at localhost:3000
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
 ### တာဝန်ပေးမှု အမှတ်ပေးခြင်း
@@ -298,6 +304,8 @@ Deliverables:
 ## အော့ဖ်လိုင်းတွင် လုပ်ဆောင်ခြင်း
 
 ### အရင်းအမြစ်များကို ဒေါင်းလုပ်လုပ်ပါ
+
+ထည့်သွင်းပါရှိသော ဒေသတွင်းဒေတာအစုများနှင့် ထည့်သွင်းထားသော Python စာကြည့်တိုက်များကို ကွန်ရက်ချိတ်ဆက်မှုမရှိဘဲ အသုံးပြုနိုင်သည်။ သို့သော် စာရွက်စာတမ်းဝက်ဘ်ဆိုက်သည် CDN ပစ္စည်းများကို ဆက်လက်ဖွင့်ယူနေပြီး၊ အဝေးမှ notebook များ၊ အခြားနေရာတွင် လက်ခံထားသော ဗီဒီယိုများနှင့် ဉာဏ်စမ်းမေးခွန်းများ၊ Azure လေ့ကျင့်ခန်းများအတွက် သီးခြားကွန်ရက်လိုအပ်ချက်များ ရှိသည်။ မိတ္တူတစ်ခုတွင် အရင်းအမြစ်အားလုံး ပါဝင်သည်ဟု ယူဆမနေဘဲ၊ စာသင်ခန်းတွင် လုပ်ဆောင်ရန် စီစဉ်ထားသော လုပ်ငန်းများကို ကြိုတင်၍ အော့ဖ်လိုင်းဖြင့် စမ်းသပ်ပါ။
 
 ```bash
 # အမျိုးသားသိုလှောင်မှုကို အပြည့်အဝ ကလုန်းလုပ်ပါ
@@ -339,11 +347,19 @@ cd translations/de  # ဂျာမဏီ
 
 ## ထပ်ဆောင်း အရင်းအမြစ်များ
 
+### Microsoft သင်ရိုးညွှန်းတမ်းများဖြင့် ဆက်လက်လုပ်ဆောင်ပါ
+
+- [စတင်လေ့လာသူများအတွက် စက်သင်ယူမှု](https://github.com/microsoft/ML-For-Beginners): ဒေတာပြင်ဆင်မှုသင်ခန်းစာများပြီးနောက် ရိုးရာ ရီဂရက်ရှင်း၊ အမျိုးအစားခွဲခြားခြင်း၊ အစုဖွဲ့ခြင်းနှင့် မော်ဒယ်အကဲဖြတ်ခြင်းတို့ကို ပိုမိုနက်ရှိုင်းစွာ လေ့လာပါ။
+- [စတင်လေ့လာသူများအတွက် AI](https://github.com/microsoft/AI-For-Beginners): အခြေခံဒေတာလုပ်ငန်းစဉ်ကို နားလည်ပြီးနောက် အာရုံကြောကွန်ရက်များ၊ ကွန်ပျူတာမြင်ကွင်းနှင့် ဘာသာစကားဆိုင်ရာ လုပ်ဆောင်မှုများကို လေ့လာပါ။
+- [စတင်လေ့လာသူများအတွက် ဝဘ်ဖွံ့ဖြိုးတည်ဆောက်မှု](https://github.com/microsoft/Web-Dev-For-Beginners): သင်ခန်းစာ ၁၃ ၏ အပြန်အလှန်တုံ့ပြန်နိုင်သော မြင်ယောင်ဖော်ပြမှုကို တိုးချဲ့မလုပ်ဆောင်မီ HTML၊ CSS နှင့် JavaScript ကျွမ်းကျင်မှုများကို တည်ဆောက်ပါ။
+
+ဤအရာများသည် သင်ခန်းစာတိုင်းအတွက် မဖြစ်မနေလိုအပ်ချက်များမဟုတ်ဘဲ ရွေးချယ်နိုင်သော နောက်တစ်ဆင့်လုပ်ဆောင်မှုများဖြစ်သည်။ ဤသင်တန်း၏ cloud track သည် **Azure Machine Learning** လက်ရှိ Studio workflow များနှင့် SDK v2 ကို အသုံးပြု၍ classical tabular ML အတွက် ဆက်လက်အသုံးပြုထားပြီး၊ အခြား AI platform တစ်ခုသို့ ပြောင်းလဲခြင်းမရှိပါ။
+
 ### သင်ယူမှု ဆက်လက်လုပ်ဆောင်ရန်
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - အပို သင်ယူမှုလမ်းကြောင်းများ
-- [Student Hub](https://docs.microsoft.com/learn/student-hub) - သင်တန်းသားများအတွက် အရင်းအမြစ်များ
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - သိုင်းဘက်ဖိုရမ်
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - ထပ်ဆောင်းသင်ယူရေးလမ်းကြောင်းများ
+- [Student Hub](https://docs.microsoft.com/learn/student-hub) - ကျောင်းသားများအတွက် အရင်းအမြစ်များ
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - ဤသင်တန်း၏ ရိုးရာ Azure ML လမ်းကြောင်းနှင့် သီးခြားဖြစ်သော ရွေးချယ်နိုင်သည့် AI အသိုင်းအဝိုင်းဖိုရမ်
 
 ### ဆက်စပ် သင်ရိုးညွှန်းတမ်းများ
 

@@ -1,39 +1,20 @@
-# Užduotis: Duomenų mokslo scenarijai
+# Nuoroda: duomenų mokslo scenarijai
 
-Šioje pirmoje užduotyje prašome pagalvoti apie realaus gyvenimo procesą ar problemą skirtingose srityse ir kaip ją būtų galima pagerinti naudojant duomenų mokslo procesą. Pagalvokite apie šiuos klausimus:
+Tai galimi metodai, o ne nurodymai rinkti asmens duomenis. Naudingas atsakymas prasideda nuo klausimo ir renkami tik tie duomenys, kurių reikia į jį atsakyti.
 
-1. Kokius duomenis galite surinkti?
-1. Kaip juos surinktumėte?
-1. Kaip saugotumėte duomenis? Koks tikėtinas duomenų kiekis?
-1. Kokias įžvalgas galėtumėte gauti iš šių duomenų? Kokius sprendimus būtų galima priimti remiantis šiais duomenimis?
+| Sritis | Klausimas ir minimalūs duomenys | Duomenų rinkimas ir saugojimas | Galimos įžvalgos ir apribojimai | Apsaugos priemonės |
+|---|---|---|---|---|
+| Švietimas | Kurias sąvokas reikėtų paaiškinti aiškiau? Rinkite savanorišką anoniminį grįžtamąjį ryšį ir apibendrintus viktorinos klausimų rezultatus. | Pasiūlykite prieinamas grįžtamojo ryšio formas; apibendrintus skaičius saugokite ribotos prieigos lentelėje, o neapdorotus atsakymus ištrinkite juos peržiūrėję. | Nustatykite, kurios sąvokos sunkios, o ne kas yra „prasti mokiniai“. Vien lankomumas ir pažymiai negali parodyti priežasties; dalyvavimui įtakos gali turėti darbas, negalia ir priežiūros pareigos. | Nenaudokite veido atpažinimo, įrenginių sekimo ar viešų lankomumo reitingų. Venkite mažų grupių, kuriose galima nustatyti asmenų tapatybę; pasiūlykite ne skaitmeninį atsakymo būdą. |
+| Vakcinacija | Kuriuo laiku į kliniką registruojamasi rečiau? Naudokite apibendrintus duomenis apie registracijas, užimtumą ir laukimo laiką pakankamai didelėse vietovėse. | Naudokite įgaliotas klinikų suvestines; veiklos duomenis laikykite atskirai, apribokite prieigą prie jų ir nustatykite saugojimo terminą. | Koreguokite klinikų darbo laiką arba pasirūpinkite prieinamu transportu; mažas registracijų skaičius neįrodo, kad žmonės nenori skiepytis. | Neskelbkite individualių sveikatos įrašų ir nebauskite žmonių pagal numanomą skiepijimo statusą. Kartu su bendruomene įvertinkite kliūtis, trukdančias gauti paslaugas. |
+| Produktyvumas | Kada jaučiuosi geriausiai susikaupęs? Savanoriškai fiksuokite užduotims skirtą laiką ir apytikslį energingumo įvertinimą. | Asmeninė vietinė skaičiuoklė, peržiūrima kas savaitę ir ištrinama, kai nebereikalinga. | Palyginkite savo įpročius, neteigdamas, kad egzistuoja vienas visiems tinkamiausias grafikas ar priežastinis poveikis. | Nesekite bendradarbių ekranų, pranešimų ar įrenginių; nefiksuokite kitų žmonių duomenų. |
 
-Pabandykite apgalvoti 3 skirtingas problemas/procesus ir aprašykite kiekvieną iš aukščiau pateiktų punktų kiekvienai sričiai.
+## Vertinimas
 
-Štai keletas sričių ir problemų, kurios gali padėti pradėti mąstyti:
-
-1. Kaip galite naudoti duomenis, kad pagerintumėte vaikų mokymosi procesą mokyklose?
-1. Kaip galite naudoti duomenis, kad kontroliuotumėte vakcinaciją pandemijos metu?
-1. Kaip galite naudoti duomenis, kad užtikrintumėte savo produktyvumą darbe?
-
-## Instrukcijos
-
-Užpildykite šią lentelę (jei reikia, pakeiskite siūlomas sritis savo idėjomis):
-
-| Sritis | Problema | Kokius duomenis rinkti | Kaip saugoti duomenis | Kokias įžvalgas/sprendimus galime priimti | 
-|--------|----------|------------------------|-----------------------|------------------------------------------|
-| Švietimas | Universitete dažnai pastebimas mažas paskaitų lankomumas, ir turime hipotezę, kad studentai, kurie dažniau lankosi paskaitose, geriau laiko egzaminus. Norime paskatinti lankomumą ir patikrinti šią hipotezę. | Galime stebėti lankomumą naudodami saugumo kamerų nuotraukas klasėje arba sekdami studentų mobiliųjų telefonų „Bluetooth“/„Wi-Fi“ adresus klasėje. Egzaminų duomenys jau yra universiteto duomenų bazėje. | Jei stebime saugumo kamerų nuotraukas – turime saugoti kelias (5-10) nuotraukas paskaitos metu (nestruktūrizuoti duomenys), o tada naudoti AI, kad atpažintume studentų veidus (konvertuoti duomenis į struktūrizuotą formą). | Galime apskaičiuoti vidutinį kiekvieno studento lankomumą ir patikrinti, ar yra kokia nors koreliacija su egzaminų pažymiais. Daugiau apie koreliaciją kalbėsime [tikimybių ir statistikos](../../04-stats-and-probability/README.md) skyriuje. Norėdami paskatinti studentų lankomumą, galime skelbti savaitinius lankomumo reitingus universiteto portale ir rengti prizų traukimus tarp geriausiai lankančiųjų. |
-| Vakcinacija | | | | |
-| Produktyvumas | | | | |
-
-> *Pateikiame tik vieną atsakymą kaip pavyzdį, kad suprastumėte, ko tikimasi šioje užduotyje.*
-
-## Vertinimo kriterijai
-
-Pavyzdingas | Tinkamas | Reikia patobulinimų
---- | --- | -- |
-Gebėjo nustatyti pagrįstus duomenų šaltinius, duomenų saugojimo būdus ir galimus sprendimus/įžvalgas visoms sritims | Kai kurie sprendimo aspektai nėra detalizuoti, duomenų saugojimas neaptartas, aprašytos bent 2 sritys | Aprašytos tik dalys duomenų sprendimo, apsvarstyta tik viena sritis.
+Išsamiame atsakyme aptariamos trys sritys, pagrindžiamas duomenų rinkimas ir saugojimas, nurodoma, ko duomenys **negali** nustatyti, ir įtraukiami sutikimo, duomenų kiekio mažinimo, prieinamumo bei saugojimo trukmės aspektai. Tinka ir alternatyvūs sprendimai, jei paaiškinami jų kompromisai.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

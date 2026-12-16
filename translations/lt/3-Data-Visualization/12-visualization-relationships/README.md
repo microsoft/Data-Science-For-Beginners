@@ -1,24 +1,24 @@
-# Vizualizuojame ryšius: Viskas apie medų 🍯
+# Ryšių vizualizavimas: visa About Honey 🍯
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
+|![ Sketchnpastabą parengė [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Ryšių vizualizavimas - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Ryšių vizualizavimas – _Sketchnote parengė [@nitya](https://twitter.com/nitya)_ |
 
-Tęsdami gamtos tematiką mūsų tyrimuose, atraskime įdomius būdus vizualizuoti ryšius tarp įvairių medaus rūšių, remdamiesi duomenų rinkiniu, gautu iš [JAV Žemės ūkio departamento](https://www.nass.usda.gov/About_NASS/index.php).
+Tęsdami gamtos tematikos pavyzdžius, panagrinėkite ryšius tarp medaus gamybos, bičių šeimų skaičiaus, derlingumo ir kainos, naudodami duomenų rinkinį, sudarytą remiantis [Jungtinių Valstijų žemės ūkio departamentu](https://www.nass.usda.gov/About_NASS/index.php). Eilutėse nurodomos valstijos ir metai, o ne medaus rūšys.
 
-Šis maždaug 600 įrašų duomenų rinkinys rodo medaus gamybą įvairiose JAV valstijose. Pavyzdžiui, galite analizuoti kolonijų skaičių, derlių vienai kolonijai, bendrą gamybą, atsargas, kainą už svarą ir medaus vertę tam tikroje valstijoje nuo 1998 iki 2012 metų, kur kiekviena eilutė atitinka vienerius metus kiekvienoje valstijoje.
+Šiame istoriniame duomenų rinkinyje yra 626 stebėjimai iš 44 JAV valstijų 1998–2012 m.; kiekviena eilutė atitinka vienos valstijos ataskaitinius/metus. Duomenų aprėptis skiriasi pagal metus. Kainos nurodytos nominaliais JAV doleriais už svarą (neatsižvelgiant į infliaciją); gamyba matuojama svarais, o derlingumas – svarais vienai bičių šeimai. Šie stebėjimai gali parodyti sąsajas, tačiau neįrodo, kas sukėlė bičių sveikatos pokyčius, ir neapibūdina dabartinės padėties.
 
-Būtų įdomu vizualizuoti ryšį tarp tam tikros valstijos metinės gamybos ir, pavyzdžiui, medaus kainos toje valstijoje. Arba galite vizualizuoti ryšį tarp valstijų medaus derliaus vienai kolonijai. Šis laikotarpis apima niokojantį „kolonijų žlugimo sutrikimą“ (angl. Colony Collapse Disorder, CCD), pirmą kartą pastebėtą 2006 m. (http://npic.orst.edu/envir/ccd.html), todėl tai yra prasmingas duomenų rinkinys tyrimui. 🐝
+Galite nagrinėti, kaip gamyba ir kaina kinta vienoje valstijoje, arba palyginti derlingumą vienai bičių šeimai skirtingose valstijose. Šis laikotarpis sutampa su pranešimais apie [bičių šeimų nykimo sindromą](https://npic.orst.edu/envir/ccd.html), tačiau šiame duomenų rinkinyje nėra tiesioginių duomenų apie šį sindromą, ligas ar atskirų bičių sveikatą.
 
-## [Prieš paskaitą vykdomas testas](https://ff-quizzes.netlify.app/en/ds/quiz/22)
+## [Prieš paskaitą – testas](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-Šioje pamokoje galite naudoti Seaborn biblioteką, kurią jau naudojote anksčiau, kaip puikų įrankį vizualizuoti ryšius tarp kintamųjų. Ypač įdomi yra Seaborn funkcija `relplot`, leidžianti greitai kurti sklaidos diagramas ir linijines diagramas, skirtas '[statistiniams ryšiams](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)' vizualizuoti. Tai padeda duomenų mokslininkams geriau suprasti, kaip kintamieji yra susiję tarpusavyje.
+Šioje pamokoje galite naudoti anksčiau išbandytą biblioteką Seaborn, kuri puikiai tinka kintamųjų ryšiams vizualizuoti. Ypač įdomu tai, kad Seaborn turi `relplot` funkciją, leidžiančią greitai vizualizuoti „[statistinius ryšius](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)“ sklaidos ir linijinėmis diagramomis, padedančiomis duomenų analitikui geriau suprasti, kaip kintamieji susiję tarpusavyje.
 
 ## Sklaidos diagramos
 
-Naudokite sklaidos diagramą, kad parodytumėte, kaip medaus kaina keitėsi metai iš metų kiekvienoje valstijoje. Seaborn, naudodamas `relplot`, patogiai grupuoja valstijų duomenis ir rodo duomenų taškus tiek kategoriniams, tiek skaitiniams duomenims.
+Naudokite sklaidos diagramą, kad parodytumėte, kaip medaus kaina kito kiekvienais metais kiekvienoje valstijoje. Seaborn, naudodama `relplot`, patogiai sugrupuoja valstijų duomenis ir pateikia tiek kategorinių, tiek skaitinių duomenų taškus. 
 
-Pradėkime importuodami duomenis ir Seaborn:
+Pradėkime nuo duomenų ir Seaborn importavimo:
 
 ```python
 import pandas as pd
@@ -27,97 +27,106 @@ import seaborn as sns
 honey = pd.read_csv('../../data/honey.csv')
 honey.head()
 ```
-Pastebėsite, kad medaus duomenyse yra keletas įdomių stulpelių, įskaitant metus ir kainą už svarą. Išnagrinėkime šiuos duomenis, suskirstytus pagal JAV valstijas:
 
-| valstija | kolonijų skaičius | derlius vienai kolonijai | bendra gamyba | atsargos   | kaina už svarą | gamybos vertė | metai |
-| -------- | ----------------- | ------------------------ | ------------- | ---------- | -------------- | ------------- | ----- |
-| AL       | 16000            | 71                      | 1136000       | 159000     | 0.72           | 818000        | 1998  |
-| AZ       | 55000            | 60                      | 3300000       | 1485000    | 0.64           | 2112000       | 1998  |
-| AR       | 53000            | 65                      | 3445000       | 1688000    | 0.59           | 2033000       | 1998  |
-| CA       | 450000           | 83                      | 37350000      | 12326000   | 0.62           | 23157000      | 1998  |
-| CO       | 27000            | 72                      | 1944000       | 1594000    | 0.7            | 1361000       | 1998  |
+Matote, kad medaus duomenyse yra keli įdomūs stulpeliai, įskaitant metus ir kainą už svarą. Panagrinėkime šiuos duomenis, sugrupuotus pagal JAV valstiją:
 
-Sukurkite paprastą sklaidos diagramą, kad parodytumėte ryšį tarp medaus kainos už svarą ir jo kilmės valstijos. Padarykite `y` ašį pakankamai aukštą, kad būtų matomos visos valstijos:
+| state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
+| ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
+| AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
+| AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
+| AR    | 53000  | 65          | 3445000   | 1688000  | 0.59       | 2033000   | 1998 |
+| CA    | 450000 | 83          | 37350000  | 12326000 | 0.62       | 23157000  | 1998 |
+| CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
+
+
+Sukurkite paprastą sklaidos diagramą, kad parodytumėte ryšį tarp medaus kainos už svarą ir JAV valstijos, kurioje jis pagamintas. Nustatykite tokį `y` ašies aukštį, kad joje tilptų visos valstijos:
 
 ```python
 sns.relplot(x="priceperlb", y="state", data=honey, height=15, aspect=.5);
 ```
-![sklaidos diagrama 1](../../../../translated_images/lt/scatter1.5e1aa5fd6706c5d1.webp)
 
-Dabar parodykite tuos pačius duomenis su medaus spalvų schema, kad pavaizduotumėte, kaip kaina keitėsi per metus. Tai galite padaryti pridėdami 'hue' parametrą, kuris parodys pokyčius metai iš metų:
+![1 sklaidos diagrama](../../../../translated_images/lt/scatter1.5e1aa5fd6706c5d1.webp)
 
-> ✅ Sužinokite daugiau apie [spalvų paletes, kurias galite naudoti Seaborn](https://seaborn.pydata.org/tutorial/color_palettes.html) - išbandykite gražią vaivorykštės spalvų schemą!
+Dabar tuos pačius duomenis pateikite naudodami medaus spalvų schemą, kad parodytumėte, kaip kaina kito bėgant metams. Tam pridėkite parametrą „hue“, kuris rodys pokyčius kiekvienais metais:
+
+> ✅ Rikiuotoms reikšmėms, pavyzdžiui, metams, rinkitės nuoseklią paletę, kurioje spalvos aiškiai pereina nuo šviesių prie tamsių. Žr. [Seaborn spalvų palečių vadovą](https://seaborn.pydata.org/tutorial/color_palettes.html). Palikite legendą ir lentelės alternatyvą; spalva viena pati nėra prieinama kiekvienam skaitytojui.
 
 ```python
 sns.relplot(x="priceperlb", y="state", hue="year", palette="YlOrBr", data=honey, height=15, aspect=.5);
 ```
-![sklaidos diagrama 2](../../../../translated_images/lt/scatter2.c0041a58621ca702.webp)
 
-Naudodami šią spalvų schemą, galite pastebėti, kad medaus kaina už svarą akivaizdžiai didėja metai iš metų. Iš tiesų, jei patikrinsite duomenų pavyzdį (pavyzdžiui, Arizonos valstiją), galite pastebėti kainų didėjimo tendenciją su keliomis išimtimis:
+![2 sklaidos diagrama](../../../../translated_images/lt/scatter2.c0041a58621ca702.webp)
 
-| valstija | kolonijų skaičius | derlius vienai kolonijai | bendra gamyba | atsargos  | kaina už svarą | gamybos vertė | metai |
-| -------- | ----------------- | ------------------------ | ------------- | --------- | -------------- | ------------- | ----- |
-| AZ       | 55000            | 60                      | 3300000       | 1485000   | 0.64           | 2112000       | 1998  |
-| AZ       | 52000            | 62                      | 3224000       | 1548000   | 0.62           | 1999000       | 1999  |
-| AZ       | 40000            | 59                      | 2360000       | 1322000   | 0.73           | 1723000       | 2000  |
-| AZ       | 43000            | 59                      | 2537000       | 1142000   | 0.72           | 1827000       | 2001  |
-| AZ       | 38000            | 63                      | 2394000       | 1197000   | 1.08           | 2586000       | 2002  |
-| AZ       | 35000            | 72                      | 2520000       | 983000    | 1.34           | 3377000       | 2003  |
-| AZ       | 32000            | 55                      | 1760000       | 774000    | 1.11           | 1954000       | 2004  |
-| AZ       | 36000            | 50                      | 1800000       | 720000    | 1.04           | 1872000       | 2005  |
-| AZ       | 30000            | 65                      | 1950000       | 839000    | 0.91           | 1775000       | 2006  |
-| AZ       | 30000            | 64                      | 1920000       | 902000    | 1.26           | 2419000       | 2007  |
-| AZ       | 25000            | 64                      | 1600000       | 336000    | 1.26           | 2016000       | 2008  |
-| AZ       | 20000            | 52                      | 1040000       | 562000    | 1.45           | 1508000       | 2009  |
-| AZ       | 24000            | 77                      | 1848000       | 665000    | 1.52           | 2809000       | 2010  |
-| AZ       | 23000            | 53                      | 1219000       | 427000    | 1.55           | 1889000       | 2011  |
-| AZ       | 22000            | 46                      | 1012000       | 253000    | 1.79           | 1811000       | 2012  |
+Patikrinkite konkrečios valstijos faktines reikšmes, o ne pasikliaukite vien spalvomis. Nominali kaina Arizonoje laikotarpio pabaigoje didesnė nei pradžioje, tačiau ji kilo ne kiekvienais metais:
 
-Kitas būdas vizualizuoti šį progresą yra naudoti dydį, o ne spalvą. Spalvų neskiriantiems vartotojams tai gali būti geresnis pasirinkimas. Redaguokite savo vizualizaciją, kad kainos didėjimas būtų parodytas didėjančiu taško apskritimu:
+| state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
+| ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
+| AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
+| AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
+| AZ    | 40000  | 59          | 2360000   | 1322000 | 0.73       | 1723000   | 2000 |
+| AZ    | 43000  | 59          | 2537000   | 1142000 | 0.72       | 1827000   | 2001 |
+| AZ    | 38000  | 63          | 2394000   | 1197000 | 1.08       | 2586000   | 2002 |
+| AZ    | 35000  | 72          | 2520000   | 983000  | 1.34       | 3377000   | 2003 |
+| AZ    | 32000  | 55          | 1760000   | 774000  | 1.11       | 1954000   | 2004 |
+| AZ    | 36000  | 50          | 1800000   | 720000  | 1.04       | 1872000   | 2005 |
+| AZ    | 30000  | 65          | 1950000   | 839000  | 0.91       | 1775000   | 2006 |
+| AZ    | 30000  | 64          | 1920000   | 902000  | 1.26       | 2419000   | 2007 |
+| AZ    | 25000  | 64          | 1600000   | 336000  | 1.26       | 2016000   | 2008 |
+| AZ    | 20000  | 52          | 1040000   | 562000  | 1.45       | 1508000   | 2009 |
+| AZ    | 24000  | 77          | 1848000   | 665000  | 1.52       | 2809000   | 2010 |
+| AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
+| AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
+
+
+Metus galima vaizduoti ir taškų dydžiu, o ne spalva. Didesni taškai reiškia vėlesnius metus, o ne aukštesnes kainas; horizontali padėtis vis dar rodo kainą. Dydžių legenda padeda skaitytojams atskirti šiuos du vaizdavimo būdus:
 
 ```python
 sns.relplot(x="priceperlb", y="state", size="year", data=honey, height=15, aspect=.5);
 ```
-Galite pastebėti, kaip taškų dydis palaipsniui didėja.
 
-![sklaidos diagrama 3](../../../../translated_images/lt/scatter3.3c160a3d1dcb36b3.webp)
+Matote, kad taškai pamažu didėja.
 
-Ar tai paprastas pasiūlos ir paklausos atvejis? Dėl tokių veiksnių kaip klimato kaita ir kolonijų žlugimas, ar metai iš metų mažėja medaus pasiūla, todėl kaina kyla?
+![3 sklaidos diagrama](../../../../translated_images/lt/scatter3.3c160a3d1dcb36b3.webp)
 
-Norėdami atrasti koreliaciją tarp kai kurių šio duomenų rinkinio kintamųjų, panagrinėkime keletą linijinių diagramų.
+Ar gamybos pokyčiai galėtų padėti paaiškinti kainų tendencijas? Tai klausimas, kurį verta ištirti, o ne išvada. Vien iš šių įrašų neįmanoma atskirti pasiūlos, paklausos, infliacijos, ataskaitų teikimo pokyčių ar aplinkos poveikio. Pradėkite palygindami metines suvestines.
 
 ## Linijinės diagramos
 
-Klausimas: Ar yra aiškus medaus kainos už svarą kilimas metai iš metų? Tai galite lengviausiai pastebėti sukurdami vieną linijinę diagramą:
+Klausimas: ar medaus svaro kaina aiškiai kyla kiekvienais metais? Lengviausia tai išsiaiškinti sudarius vieną linijinę diagramą:
 
 ```python
-sns.relplot(x="year", y="priceperlb", kind="line", data=honey);
+annual = honey.groupby('year', as_index=False).agg(
+    mean_price=('priceperlb', 'mean'), totalprod=('totalprod', 'sum'),
+    numcol=('numcol', 'sum'), states=('state', 'nunique'))
+annual['yieldpercol'] = annual['totalprod'] / annual['numcol']
+sns.relplot(x='year', y='mean_price', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Mean state price (USD/lb)')
 ```
-Atsakymas: Taip, su keliomis išimtimis apie 2003 metus:
 
-![linijinė diagrama 1](../../../../translated_images/lt/line1.f36eb465229a3b1f.webp)
+Vidutinė valstijų kaina per visą laikotarpį paprastai kyla, bet ne kiekvienais metais. Pavyzdžiui, ji padidėja nuo maždaug $1.37/svaro 2002 m. iki $1.49/svaro 2003 m., o 2004 m. sumažėja iki $1.28/svaro. 2004 m. taip pat pasikeičia ataskaitas pateikusių valstijų skaičius – nuo 44 iki 41.
 
-✅ Kadangi Seaborn agreguoja duomenis aplink vieną liniją, jis rodo „kelis matavimus kiekvienoje x reikšmėje, braižydamas vidurkį ir 95% pasitikėjimo intervalą aplink vidurkį“. [Šaltinis](https://seaborn.pydata.org/tutorial/relational.html). Šį laikui imlų veiksmą galima išjungti pridėjus `ci=None`.
+![1 linijinė diagrama](../../../../translated_images/lt/line1.f36eb465229a3b1f.webp)
 
-Klausimas: Na, o 2003 metais, ar taip pat matome medaus pasiūlos šuolį? Ką, jei pažvelgtume į bendrą gamybą metai iš metų?
+✅ Prieš braižydami aiškiai apskaičiuojame suvestinius rodiklius: `mean_price` yra paprastas ataskaitas pateikusių valstijų kainų vidurkis, o ne pagal gamybos apimtį svertinė šalies kaina. `totalprod` ir `numcol` yra visų ataskaitas pateikusių valstijų bendros sumos. `yieldpercol` yra bendra gamyba, padalyta iš bendro bičių šeimų skaičiaus (svertinis pagal bičių šeimų skaičių derlingumas). `estimator=None, errorbar=None` padeda išvengti pakartotinio agregavimo arba pasikliautinio intervalo skaičiavimo taikant saviranką. Valstijų vidurkio intervalas neatspindėtų neapibrėžtumo dėl šalies bendros sumos. Žr. [Seaborn ryšių diagramų vadovą](https://seaborn.pydata.org/tutorial/relational.html).
+
+Ar 2002–2003 m. medaus gamyba ataskaitas pateikusiose valstijose padidėjo, ar sumažėjo? Palyginkite metines sumas:
 
 ```python
-sns.relplot(x="year", y="totalprod", kind="line", data=honey);
+sns.relplot(x='year', y='totalprod', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Reporting-state production (lb)')
 ```
 
-![linijinė diagrama 2](../../../../translated_images/lt/line2.a5b3493dc01058af.webp)
+![2 linijinė diagrama](../../../../translated_images/lt/line2.a5b3493dc01058af.webp)
 
-Atsakymas: Ne visai. Jei pažvelgsite į bendrą gamybą, ji iš tikrųjų atrodo padidėjusi tais metais, nors apskritai medaus gamyba mažėja per šiuos metus.
+Gamyba padidėjo nuo 171 265 000 svarų 2002 m. iki 181 372 000 svarų 2003 m.; abiem metais duomenis pateikė 44 valstijos. Per šį laikotarpį išaugo ir gamyba, ir vidutinė valstijų kaina, tad paprastas paaiškinimas „mažesnė gamyba reiškia didesnę kainą“ šio palyginimo neapibūdina.
 
-Klausimas: Tokiu atveju, kas galėjo sukelti medaus kainos šuolį apie 2003 metus?
+Šis palyginimas neatskleidžia kainos pokyčio priežasties. Toliau apžvelkite atskirų valstijų stebėjimus ir pažiūrėkite, kokius dėsningumus slepia metinės sumos.
 
-Norėdami tai išsiaiškinti, galite naudoti facet grid.
+## Skydelių tinkleliai
 
-## Facet grid
+A **skydelių tinklelis** atskiruose skydeliuose pakartoja tą pačią diagramą skirtingoms stebėjimų grupėms. Čia kiekviename skydelyje pateikiami vieni metai, naudojant tuos pačius ašių kintamuosius ir skales, todėl palyginti lengviau. Penkiolika metinių skydelių jau yra nemažai: venkite skaidyti ir pagal valstiją, ir pagal metus, nebent skaitytojai vis tiek galėtų suprasti pateiktus rezultatus.
 
-Facet grid leidžia pasirinkti vieną jūsų duomenų rinkinio aspektą (mūsų atveju galite pasirinkti 'metus', kad būtų išvengta per daug facetų). Seaborn tada gali sukurti diagramą kiekvienam iš šių aspektų, naudojant pasirinktus x ir y koordinates, kad būtų lengviau palyginti. Ar 2003 metai išsiskiria tokiame palyginime?
-
-Sukurkite facet grid, toliau naudodami `relplot`, kaip rekomenduoja [Seaborn dokumentacija](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid).
+Sukurkite skydelių tinklelį ir toliau naudokite `relplot` kaip rekomenduojama [Seaborn dokumentacijoje](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid). 
 
 ```python
 sns.relplot(
@@ -125,50 +134,50 @@ sns.relplot(
     x="yieldpercol", y="numcol",
     col="year", 
     col_wrap=3,
-    kind="line"
-    )
+    kind="scatter"
+    ).set_axis_labels('Yield per colony (lb)', 'Number of colonies')
 ```
-Šioje vizualizacijoje galite palyginti derlių vienai kolonijai ir kolonijų skaičių metai iš metų, šalia vienas kito, su wrap nustatytu 3 stulpeliams:
 
-![facet grid](../../../../translated_images/lt/facet.6a34851dcd540050.webp)
+Kiekvienas taškas žymi valstijos/ir metų stebėjimą. Nesujunkite skirtingų valstijų linija: šioje ašyje jos neturi natūralios tvarkos. Palyginkite kiekvienų metų derlingumą ir bičių šeimų skaičių, vienoje eilutėje pateikdami po tris skydelius:
 
-Šiame duomenų rinkinyje niekas ypatingai neišsiskiria, kalbant apie kolonijų skaičių ir jų derlių metai iš metų bei valstija iš valstijos. Ar yra kitas būdas ieškoti koreliacijos tarp šių dviejų kintamųjų?
+![skydelių tinklelis](../../../../translated_images/lt/facet.6a34851dcd540050.webp)
 
-## Dvigubos linijinės diagramos
+Ieškokite valstijų, kuriose bičių šeimų skaičius arba derlingumas neįprastai didelis, o dominančius taškus patikrinkite pagal lentelę. Panašiai atrodančios diagramos neįrodo, kad sąlygos nepakito.
 
-Išbandykite daugiagubą linijinę diagramą, uždėdami dvi linijines diagramas vieną ant kitos, naudodami Seaborn funkciją 'despine', kad pašalintumėte viršutines ir dešines ašis, ir naudodami `ax.twinx` [iš Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html). Twinx leidžia diagramai dalintis x ašimi ir rodyti dvi y ašis. Taigi, parodykite derlių vienai kolonijai ir kolonijų skaičių, uždėtus vieną ant kito:
+## Dvigubų ašių linijinės diagramos
+
+A **dvigubų ašių linijinė diagrama** naudoja vieną horizontaliąją ašį, bet kiekvienai duomenų sekai priskiria atskirą vertikaliąją skalę. Matplotlib [`ax.twinx()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html) leidžia palyginti bendrą bičių šeimų skaičių ir derlingumą vienai bičių šeimai, kurių matavimo vienetai skiriasi. Kiekvieną liniją skaitykite pagal jos atskirai pažymėtą ašį:
 
 ```python
 fig, ax = plt.subplots(figsize=(12,6))
-lineplot = sns.lineplot(x=honey['year'], y=honey['numcol'], data=honey, 
-                        label = 'Number of bee colonies', legend=False)
-sns.despine()
-plt.ylabel('# colonies')
-plt.title('Honey Production Year over Year');
+sns.lineplot(data=annual, x='year', y='numcol', ax=ax, estimator=None, errorbar=None,
+             label='Reporting-state colonies', legend=False)
+ax.set(xlabel='Year', ylabel='Total colonies', title='Honey production, 1998–2012')
 
 ax2 = ax.twinx()
-lineplot2 = sns.lineplot(x=honey['year'], y=honey['yieldpercol'], ax=ax2, color="r", 
-                         label ='Yield per colony', legend=False) 
-sns.despine(right=False)
-plt.ylabel('colony yield')
+sns.lineplot(data=annual, x='year', y='yieldpercol', ax=ax2, color='r',
+             estimator=None, errorbar=None, label='Colony-weighted yield', legend=False)
+ax2.set_ylabel('Yield per colony (lb)')
 ax.figure.legend();
 ```
-![superimposed plots](../../../../translated_images/lt/dual-line.a4c28ce659603fab.webp)
 
-Nors niekas akivaizdžiai neišsiskiria apie 2003 metus, tai leidžia mums užbaigti šią pamoką šiek tiek linksmesne nata: nors kolonijų skaičius apskritai mažėja, jų skaičius stabilizuojasi, net jei derlius vienai kolonijai mažėja.
+![uždėtos viena ant kitos diagramos](../../../../translated_images/lt/dual-line.a4c28ce659603fab.webp)
 
-Pirmyn, bitės, pirmyn!
+Dvigubų ašių skalės parenkamos nepriklausomai: linijų susikirtimas nereiškia nei vienodų reikšmių, nei priežastinio ryšio. Išbandykite atskiras vertikaliai sulygiuotas diagramas – jos mažiau dviprasmiškos. Aukščiau pateikti istoriniai vaizdai rodo ankstesnes versijas; vykdomuosiuose pavyzdžiuose dabar aiškiai nurodomos ataskaitas pateikusių valstijų sumos, svertinis derlingumas ir sklaidos diagramos su skydeliais. Interpretuokite tik 1998–2012 m. laikotarpį ir patikrinkite `annual['states']` aprėpties pokyčius.
+
+Pirmyn, bitės!!
 
 🐝❤️
+
 ## 🚀 Iššūkis
 
-Šioje pamokoje sužinojote daugiau apie sklaidos diagramų ir linijinių tinklų, įskaitant facet grid, naudojimą. Iššūkis sau: sukurkite facet grid naudodami kitą duomenų rinkinį, galbūt tą, kurį naudojote prieš šias pamokas. Atkreipkite dėmesį, kiek laiko užtrunka jų kūrimas ir kaip reikia būti atsargiems dėl to, kiek tinklų reikia piešti naudojant šiuos metodus.
+Šioje pamokoje daugiau sužinojote apie įvairius sklaidos diagramų ir linijinių grafikų tinklelių, įskaitant skydelių tinklelius, panaudojimo būdus. Išbandykite sukurti skydelių tinklelį naudodami kitą duomenų rinkinį, galbūt tą, kurį naudojote prieš šias pamokas. Atkreipkite dėmesį, kiek laiko užtrunka jį sukurti ir kodėl reikia gerai apgalvoti, kiek tinklelių sudaryti naudojant šiuos metodus.
 
-## [Po paskaitos vykdomas testas](https://ff-quizzes.netlify.app/en/ds/quiz/23)
+## [Po paskaitos – testas](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-## Peržiūra ir savarankiškas mokymasis
+## Apžvalga ir savarankiškas mokymasis
 
-Linijinės diagramos gali būti paprastos arba gana sudėtingos. Šiek tiek paskaitykite [Seaborn dokumentacijoje](https://seaborn.pydata.org/generated/seaborn.lineplot.html) apie įvairius būdus, kaip jas kurti. Pabandykite patobulinti linijines diagramas, kurias sukūrėte šioje pamokoje, naudodami kitus metodus, išvardytus dokumentacijoje.
+Linijinės diagramos gali būti paprastos arba gana sudėtingos. Paskaitykite [Seaborn dokumentaciją](https://seaborn.pydata.org/generated/seaborn.lineplot.html) apie įvairius jų sudarymo būdus. Išbandykite šioje pamokoje sukurtas linijines diagramas patobulinti kitais dokumentacijoje aprašytais metodais.
 
 ## Užduotis
 
@@ -176,5 +185,7 @@ Linijinės diagramos gali būti paprastos arba gana sudėtingos. Šiek tiek pask
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

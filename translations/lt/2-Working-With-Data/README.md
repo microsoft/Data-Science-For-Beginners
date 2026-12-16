@@ -1,22 +1,24 @@
 # Darbas su duomenimis
 
-![data love](../../../translated_images/lt/data-love.a22ef29e6742c852.webp)
-> Nuotrauka <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexander Sinn</a> iš <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+![meilė duomenims](../../../translated_images/lt/data-love.a22ef29e6742c852.webp)
+> Nuotraukos autorius: <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexander Sinn</a> publikuota <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-Šiose pamokose sužinosite, kaip galima valdyti, manipuliuoti ir naudoti duomenis programose. Susipažinsite su reliacinėmis ir nereliacinėmis duomenų bazėmis bei kaip jose galima saugoti duomenis. Išmoksite pagrindus, kaip naudotis Python valdant duomenis, ir atrasite daugybę būdų, kaip Python gali būti naudojamas duomenims valdyti ir analizuoti.
+Šiose pamokose sužinosite apie kai kuriuos būdus, kaip duomenis galima tvarkyti, apdoroti ir naudoti programose. Sužinosite apie reliacines ir nereliacines duomenų bazes bei apie tai, kaip jose galima saugoti duomenis. Išmoksite darbo su Python pagrindų, kad galėtumėte tvarkyti duomenis, ir susipažinsite su daugybe būdų, kaip naudojant Python galima tvarkyti duomenis ir iš jų gauti įžvalgų. 
 
-### Temos
+## Temos
 
 1. [Reliacinės duomenų bazės](05-relational-databases/README.md)
 2. [Nereliacinės duomenų bazės](06-non-relational/README.md)
 3. [Darbas su Python](07-python/README.md)
 4. [Duomenų paruošimas](08-data-preparation/README.md)
 
-### Autorystė
+## Padėkos
 
-Šios pamokos buvo parašytos su ❤️ [Christopher Harrison](https://twitter.com/geektrainer), [Dmitry Soshnikov](https://twitter.com/shwars) ir [Jasmine Greenaway](https://twitter.com/paladique).
+Šias pamokas su ❤️ parašė [Christopher Harrison](https://twitter.com/geektrainer), [Dmitry Soshnikov](https://twitter.com/shwars) ir [Jasmine Greenaway](https://twitter.com/paladique)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
