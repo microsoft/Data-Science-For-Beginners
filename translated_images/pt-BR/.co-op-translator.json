@@ -134,15 +134,17 @@
   },
   "17-DataScience-Cloud.0df76ac874805c14.webp": {
     "language_code": "pt-BR",
-    "original_hash": "221a9e5d40e6f47fe793f175a8754ae0",
+    "original_hash": "c49877b89a38c6c77fa78206898cea957a851dbb033c97abf939aebdcf2a8d80",
     "source_file": "sketchnotes/17-DataScience-Cloud.png",
-    "translation_date": "2026-01-16T13:06:29+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T12:33:11+00:00"
   },
   "18-DataScience-Cloud.3a7292e8182b74eb.webp": {
     "language_code": "pt-BR",
-    "original_hash": "c1094124ae2e325016c6ddcb95599c7a",
+    "original_hash": "25b06cb7c87caaf75aabc8f51abb7d34a73b2acdcad06f9538b283ef250a3f66",
     "source_file": "sketchnotes/18-DataScience-Cloud.png",
-    "translation_date": "2026-01-16T13:05:47+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T12:33:12+00:00"
   },
   "19-DataScience-Cloud.177b38fb86301fc6.webp": {
     "language_code": "pt-BR",
@@ -160,9 +162,10 @@
   },
   "20-DataScience-RealWorld.976976229ee11342.webp": {
     "language_code": "pt-BR",
-    "original_hash": "ff1861c005ea9fe7644777c4069008b9",
+    "original_hash": "2b4017bb37898ddb062ea7cbc47bf7f41067f93883168092847ac91ccc2120da",
     "source_file": "sketchnotes/20-DataScience-RealWorld.png",
-    "translation_date": "2026-01-16T13:02:08+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T12:33:12+00:00"
   },
   "20-DataScience-Research.da434814c51b4ef8.webp": {
     "language_code": "pt-BR",
@@ -173,9 +176,10 @@
   },
   "20-DataScience-Sustainability.d4097bc684431da6.webp": {
     "language_code": "pt-BR",
-    "original_hash": "966e2a6eea920d7cb30a343e0bf5c856",
+    "original_hash": "2d98c93315a34be493cef05e1f279c619b4b6d6a0788a244472e607827bd60a3",
     "source_file": "sketchnotes/20-DataScience-Sustainability.png",
-    "translation_date": "2026-01-16T13:04:32+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-16T12:33:12+00:00"
   },
   "2D-wb.ae22fdd33936507a.webp": {
     "language_code": "pt-BR",
