@@ -1,32 +1,35 @@
-# 関係の可視化: ハチミツについて 🍯
+# 関係の可視化：すべての About Honey 🍯
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ja/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|関係の可視化 - _スケッチノート by [@nitya](https://twitter.com/nitya)_ |
+|関係の可視化 - _スケッチノート： [@nitya](https://twitter.com/nitya)_ |
 
-私たちの研究の自然に焦点を当てたテーマを続け、さまざまな種類のハチミツ間の関係を示す興味深い可視化を探ってみましょう。このデータセットは[アメリカ合衆国農務省](https://www.nass.usda.gov/About_NASS/index.php)から得られたものです。
+自然をテーマにした例を続けて、 [米国農務省](https://www.nass.usda.gov/About_NASS/index.php)から作成されたデータセットを使い、蜂蜜の生産量、蜂群数、収量、価格の関係を調べてみましょう。各行は蜂蜜の品種ではなく、州と年を表します。
 
-約600項目のデータセットには、アメリカの多くの州でのハチミツ生産が表示されています。例えば、州ごとのコロニー数、コロニーあたりの収量、総生産量、在庫、1ポンドあたりの価格、そして1998年から2012年までの各州のハチミツ生産価値を年ごとに確認できます。
+このデータセットには、報告対象となった州ごとの/年の観測値が626件含まれています。列には、蜂群数、蜂群あたりの収量、総生産量、在庫、1ポンドあたりの価格、生産額が記録されています。すべての州が毎年掲載されているわけではありません。
 
-特定の州の年間生産量とその州のハチミツ価格の関係を可視化するのは興味深いでしょう。または、州ごとのコロニーあたりのハチミツ収量の関係を可視化することもできます。この期間には、2006年に初めて確認された「CCD（コロニー崩壊症候群）」(http://npic.orst.edu/envir/ccd.html)が含まれており、研究する価値のあるデータセットです。🐝
+州内で生産量と価格がどのように変化するか、あるいは州間で蜂群あたりの収量を比較することができます。この期間は、 [蜂群崩壊症候群](https://npic.orst.edu/envir/ccd.html)が報告された時期と重なりますが、このデータセットには同症候群、病気、個々のミツバチの健康状態を直接測定した値は含まれていません。
 
-## [講義前のクイズ](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/22)
+## [講義前クイズ](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-このレッスンでは、以前使用したことのあるggplot2を使って、変数間の関係を可視化する方法を学びます。特に興味深いのは、ggplot2の`geom_point`や`qplot`関数を使用して、散布図や折れ線グラフを作成し、データサイエンティストが変数間の関係をよりよく理解できるようにする「[統計的関係](https://ggplot2.tidyverse.org/)」を迅速に可視化することです。
+ggplot2の `geom_point()` と `geom_line()` を使って、 [統計的な関係](https://ggplot2.tidyverse.org/)を調べましょう。まず個々の観測値を確認し、次に年ごとの折れ線に必要な値を明示的に集計します。
 
 ## 散布図
 
-散布図を使用して、州ごとのハチミツ価格が年々どのように変化しているかを示します。ggplot2の`ggplot`と`geom_point`を使用すると、州ごとのデータを便利にグループ化し、カテゴリカルデータと数値データの両方のデータポイントを表示できます。
+散布図を使って、州ごとの蜂蜜価格が年ごとにどのように変化したかを示しましょう。ggplot2では、 `ggplot` と `geom_point`を使うと州のデータが簡単にグループ化され、カテゴリデータと数値データの両方のデータ点が表示されます。 
 
-まず、データとSeabornをインポートしましょう:
+まず、データをインポートしましょう。
+
+このレッスンのディレクトリでRを起動します。 `ggplot2` はインストール済みです。詳しくは [Rのセットアップと検証ガイド](../README.md)を参照してください。626件の観測値は、1998～2012年の44州を対象としていますが、年によって掲載状況は異なります。生産量はポンド、収量は蜂群あたりのポンド数、価格は1ポンドあたりの名目米ドルで示されています (インフレ調整前)です。この過去のデータセットから、ミツバチの健康状態の変化の原因を特定したり、現在の状況を説明したりすることはできません。
 
 ```r
-honey=read.csv('../../data/honey.csv')
+honey=read.csv('../../../data/honey.csv')
 head(honey)
 ```
-ハチミツデータには、年や1ポンドあたりの価格など、いくつか興味深い列が含まれています。これをアメリカの州ごとにグループ化して探索してみましょう:
 
-| state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
+蜂蜜のデータには、年や1ポンドあたりの価格など、興味深い列がいくつかあります。米国の州ごとにグループ化して、このデータを調べてみましょう。
+
+| 州 | 蜂群数 | 蜂群あたりの収量 | 総生産量 | 在庫   | 1ポンドあたりの価格 | 生産額 | 年 |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
 | AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
 | AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
@@ -35,28 +38,31 @@ head(honey)
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 | FL    | 230000 | 98          |22540000   | 4508000  | 0.64       | 14426000  | 1998 |
 
-ハチミツの1ポンドあたりの価格とその州の関係を示す基本的な散布図を作成しましょう。`y`軸を十分に高くしてすべての州を表示できるようにします:
+
+蜂蜜の1ポンドあたりの価格と生産元の米国の州との関係を示す、基本的な散布図を作成しましょう。すべての州を表示できるよう、 `y` 軸の高さを十分に確保します。
 
 ```r
 library(ggplot2)
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(colour = "blue")
 ```
-![scatterplot 1](../../../../../translated_images/ja/scatter1.86b8900674d88b26.webp)
 
-次に、ハチミツの色合いを使用して、価格が年々どのように変化しているかを示します。これを行うには、'scale_color_gradientn'パラメータを追加して、年ごとの変化を表示します:
+![散布図1](../../../../../translated_images/ja/scatter1.86b8900674d88b26.webp)
 
-> ✅ [scale_color_gradientn](https://www.rdocumentation.org/packages/ggplot2/versions/0.9.1/topics/scale_colour_gradientn)についてもっと学びましょう - 美しい虹色のカラースキームを試してみてください！
+次に、各観測値が記録された年を示すため、年を連続的なカラースケールに割り当てます。
+
+> ✅ 知覚的に均一な [viridisスケール](https://ggplot2.tidyverse.org/reference/scale_viridis.html)について学びましょう。一般的な色覚特性の違いがあっても使いやすいように設計されています。
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state, color=year)) +
-  geom_point()+scale_color_gradientn(colours = colorspace::heat_hcl(7))
+  geom_point()+scale_color_viridis_c(name="Year")
 ```
-![scatterplot 2](../../../../../translated_images/ja/scatter2.4d1cbc693bad20e2.webp)
 
-このカラースキームの変更により、ハチミツの1ポンドあたりの価格が年々明らかに進行していることがわかります。実際、データのサンプルセットを確認すると（例えばアリゾナ州を選択）、年々価格が上昇するパターンがいくつかの例外を除いて見られます:
+![散布図2](../../../../../translated_images/ja/scatter2.4d1cbc693bad20e2.webp)
 
-| state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
+色だけに頼らず、州の実際の値を確認しましょう。アリゾナ州の名目価格は期間の終わりに期間の初めより高くなっていますが、毎年上昇しているわけではありません。正確な値を確認できる、アクセスしやすい方法として、表もグラフと併せて掲載しておきましょう。
+
+| 州 | 蜂群数 | 蜂群あたりの収量 | 総生産量 | 在庫  | 1ポンドあたりの価格 | 生産額 | 年 |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
 | AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
 | AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
@@ -74,93 +80,114 @@ ggplot(honey, aes(x = priceperlb, y = state, color=year)) +
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-色ではなくサイズを使用してこの進行を可視化する方法もあります。色覚異常のユーザーにとっては、これがより良い選択肢かもしれません。価格の増加を点の円周の増加で示すように可視化を編集しましょう:
+
+年を表す別の方法として、点の大きさを使えます。大きい点は価格が高いことではなく、後の年を表します。横位置は引き続き価格を示します。これらの対応関係を見分けられるよう、サイズの凡例を残しましょう。
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(aes(size = year),colour = "blue") +
   scale_size_continuous(range = c(0.25, 3))
 ```
+
 点のサイズが徐々に大きくなっているのがわかります。
 
-![scatterplot 3](../../../../../translated_images/ja/scatter3.722d21e6f20b3ea2.webp)
+![散布図3](../../../../../translated_images/ja/scatter3.722d21e6f20b3ea2.webp)
 
-これは単純な需要と供給の問題でしょうか？気候変動やコロニー崩壊などの要因により、年々購入可能なハチミツが減少し、その結果価格が上昇しているのでしょうか？
-
-このデータセットの変数間の相関関係を発見するために、折れ線グラフを探索してみましょう。
+生産量の変化は、価格のパターンを説明する手がかりになるでしょうか。これは調査すべき問いであり、結論ではありません。これらの記録だけでは、供給、需要、インフレ、報告方法の変更、環境への影響を切り分けることはできません。まず年ごとの集計値を比較しましょう。
 
 ## 折れ線グラフ
 
-質問: ハチミツの1ポンドあたりの価格は年々明確に上昇しているのでしょうか？これを最も簡単に発見する方法は、単一の折れ線グラフを作成することです:
+問い：蜂蜜の1ポンドあたりの価格は、年を追って明確に上昇しているでしょうか。単一の折れ線グラフを作成すると、最も簡単に確認できます。
 
 ```r
-qplot(honey$year,honey$priceperlb, geom='smooth', span =0.5, xlab = "year",ylab = "priceperlb")
-```
-答え: はい、ただし2003年付近にはいくつかの例外があります:
-
-![line chart 1](../../../../../translated_images/ja/line1.299b576fbb2a59e6.webp)
-
-質問: では、2003年にはハチミツ供給の急増も見られるのでしょうか？年々の総生産量を見てみるとどうでしょう？
-
-```python
-qplot(honey$year,honey$totalprod, geom='smooth', span =0.5, xlab = "year",ylab = "totalprod")
+annual <- aggregate(cbind(totalprod, numcol) ~ year, honey, sum)
+prices <- aggregate(priceperlb ~ year, honey, mean)
+annual <- merge(annual, prices, by="year")
+annual$yieldpercol <- annual$totalprod / annual$numcol
+ggplot(annual, aes(year, priceperlb)) +
+  geom_line() + labs(x="Year", y="Mean state price (USD/lb)")
 ```
 
-![line chart 2](../../../../../translated_images/ja/line2.3b18fcda7176ceba.webp)
+`priceperlb` は、報告対象州の価格の単純平均であり、加重された全国価格ではありません。 `totalprod` と `numcol` は、報告対象州の合計値です。 `yieldpercol` は、総生産量を総蜂群数で割った値です。 `geom_line()` は、平滑化や信頼帯を用いずに、明示的に集計した年ごとの値を結びます。州平均の周りの区間は、全国合計の不確実性を表すものではありません。
 
-答え: 実際にはそうではありません。総生産量を見ると、特定の年には増加しているように見えますが、一般的にはこの期間中のハチミツ生産量は減少しているようです。
+州ごとの平均価格は期間全体ではおおむね上昇していますが、毎年上昇しているわけではありません。たとえば、2002年の約 $1.37/ドル/ポンドから2003年には $1.49/ドル/ポンドに上昇し、その後2004年には $1.28/ドル/ポンドに下落しています。報告対象州の数も2004年には44州から41州に変わっています。
 
-質問: その場合、2003年付近のハチミツ価格の急上昇の原因は何だったのでしょうか？
+![折れ線グラフ1](../../../../../translated_images/ja/line1.299b576fbb2a59e6.webp)
 
-これを発見するために、ファセットグリッドを探索してみましょう。
+報告対象州の蜂蜜生産量は、2002年から2003年にかけて増加したでしょうか、減少したでしょうか。年ごとの合計を比較しましょう。
+
+```r
+ggplot(annual, aes(year, totalprod)) +
+  geom_line() + labs(x="Year", y="Reporting-state production (lb)")
+```
+
+![折れ線グラフ2](../../../../../translated_images/ja/line2.3b18fcda7176ceba.webp)
+
+生産量は2002年の171,265,000ポンドから、2003年には181,372,000ポンドに増加しており、どちらの年も報告対象州は44州です。この期間には生産量と州ごとの平均価格の両方が上昇しました。「生産量が減ると価格が上がる」という単純な説明では、この比較を説明できません。
+
+この比較だけでは、価格変動の原因を特定できません。次に、州ごとの観測値を調べ、年ごとの合計では見えないパターンを確認しましょう。
 
 ## ファセットグリッド
 
-ファセットグリッドはデータセットの1つのファセット（この場合は「年」を選択して、生成されるファセットが多すぎないようにします）を取り、Seabornが選択したx座標とy座標のプロットを各ファセットごとに作成します。これにより、比較が容易になります。2003年はこのタイプの比較で際立っているでしょうか？
+「 <strong>ファセットグリッド</strong> は、観測値のグループごとに、同じグラフを別々のパネルに繰り返し表示します (ここでは、各パネルが1年です)。比較しやすくするため、軸の変数とスケールは同じにします。ggplot2では、各州の/年の観測値が点として表示されます。軸上で自然な順序がないため、異なる州を線で結ばないでください。
 
-[ggplot2のドキュメント](https://ggplot2.tidyverse.org/reference/facet_wrap.html)で推奨されているように、`facet_wrap`を使用してファセットグリッドを作成します。
-
-```r
-ggplot(honey, aes(x=yieldpercol, y = numcol,group = 1)) + 
-  geom_line() + facet_wrap(vars(year))
-```
-この可視化では、コロニーあたりの収量とコロニー数を年々比較し、列を3に設定して並べて表示します:
-
-![facet grid](../../../../../translated_images/ja/facet.491ad90d61c2a7cc.webp)
-
-このデータセットでは、州ごとのコロニー数とその収量に関して、年々特に際立ったものは見られません。これら2つの変数間の相関関係を見つける別の方法はあるでしょうか？
-
-## デュアルラインプロット
-
-Rの`par`と`plot`関数を使用して、2つの折れ線グラフを重ね合わせたマルチラインプロットを試してみましょう。x軸に年をプロットし、2つのy軸を表示します。コロニーあたりの収量とコロニー数を重ね合わせて表示します:
+推奨されている `facet_wrap` を使ってファセットグリッドを作成します。 [ggplot2のドキュメント](https://ggplot2.tidyverse.org/reference/facet_wrap.html). 
 
 ```r
-par(mar = c(5, 4, 4, 4) + 0.3)              
-plot(honey$year, honey$numcol, pch = 16, col = 2,type="l")              
-par(new = TRUE)                             
-plot(honey$year, honey$yieldpercol, pch = 17, col = 3,              
-     axes = FALSE, xlab = "", ylab = "",type="l")
-axis(side = 4, at = pretty(range(y2)))      
-mtext("colony yield", side = 4, line = 3)   
+ggplot(honey, aes(x=yieldpercol, y=numcol)) +
+  geom_point() + facet_wrap(vars(year), ncol=3) +
+  labs(x="Yield per colony (lb)", y="Number of colonies")
 ```
-![superimposed plots](../../../../../translated_images/ja/dual-line.fc4665f360a54018.webp)
 
-2003年付近で目立つものはありませんが、全体的にコロニー数が減少している一方で、コロニー数が安定していることがわかります。コロニーあたりの収量は減少しているものの、少し明るいニュースでこのレッスンを締めくくることができます。
+この可視化では、蜂群あたりの収量と蜂群数を年ごとに並べて比較できます。列数を3に設定して折り返しています。
 
-がんばれ、ミツバチたち！
+![ファセットグリッド](../../../../../translated_images/ja/facet.491ad90d61c2a7cc.webp)
+
+蜂群数や収量が特に高い州を探し、関心のある点があれば表で確認しましょう。パネルの見た目が似ていても、状況に変化がなかったことの証明にはなりません。
+
+## 2軸の折れ線グラフ
+
+「 **2軸の折れ線グラフ** は、横軸を共有しながら、系列ごとに異なる縦軸スケールを使います。Rの `par()` と `plot()` を使うと、単位の異なる総蜂群数と蜂群あたりの収量を比較できます。それぞれの線は、対応するラベル付きの軸で読み取ってください。
+
+
+```r
+old_par <- par(mar=c(5, 4, 4, 4) + 0.3)
+plot(annual$year, annual$numcol, col="blue", type="l",
+     xlab="Year", ylab="Reporting-state colonies")
+par(new=TRUE)
+plot(annual$year, annual$yieldpercol, col="red", type="l",
+     axes=FALSE, xlab="", ylab="")
+axis(side=4, at=pretty(range(annual$yieldpercol)))
+mtext("Colony-weighted yield (lb)", side=4, line=3)
+legend("topright", c("Total colonies", "Weighted yield"), col=c("blue", "red"), lty=1)
+par(old_par)
+```
+
+![重ね合わせたグラフ](../../../../../translated_images/ja/dual-line.fc4665f360a54018.webp)
+
+2軸グラフでは、それぞれ独立に選んだスケールを使用します。線の交差は、値が等しいことや因果関係を意味しません。代わりに、縦に揃えた別々のグラフも試してみましょう。上の過去の画像は、明示的な合計値や散布図のファセットが導入される前のものです。現在のコード、1998～2012年という期間、報告対象州の変動を踏まえて解釈し、今日のミツバチの健康状態について結論を出さないようにしてください。
+
+行け、ミツバチたち！!
 
 🐝❤️
+
 ## 🚀 チャレンジ
 
-このレッスンでは、散布図やライングリッドの他の用途について少し学びました。ファセットグリッドを使用して、以前のレッスンで使用したデータセットを使って挑戦してみましょう。これらの技術を使用してグリッドを作成する際の所要時間や注意点を確認してください。
-## [講義後のクイズ](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/23)
+このレッスンでは、散布図や折れ線グリッドの別の使い方として、ファセットグリッドについて学びました。これらのレッスンより前に使ったものなど、別のデータセットでファセットグリッドを作成してみましょう。作成にどれくらい時間がかかるか、また、こうした手法で描くグリッドの数に注意する必要があることも確認してください。
 
-## 復習と自己学習
+## [講義後クイズ](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-折れ線グラフはシンプルなものから非常に複雑なものまであります。[ggplot2のドキュメント](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together)を少し読んで、折れ線グラフを構築するさまざまな方法について学びましょう。このレッスンで作成した折れ線グラフを、ドキュメントに記載されている他の方法で強化してみてください。
+## 復習と自習
+
+折れ線グラフは単純なものからかなり複雑なものまであります。 [ggplot2のドキュメント](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) で、さまざまな作成方法について少し読んでみましょう。このレッスンで作成した折れ線グラフを、ドキュメントにある他の方法で拡張してみてください。
+
 ## 課題
 
-[ハチミツの巣に飛び込もう](assignment.md)
+[蜂の巣を探ろう](../../12-visualization-relationships/assignment.md)
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

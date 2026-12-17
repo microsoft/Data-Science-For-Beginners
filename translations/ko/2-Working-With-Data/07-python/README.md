@@ -9,9 +9,9 @@
 데이터베이스는 데이터를 저장하고 쿼리 언어로 조회하는 매우 효율적인 방법을 제공하지만, 가장 유연한 데이터 처리 방법은 데이터를 조작하는 자신만의 프로그램을 작성하는 것입니다. 많은 경우 데이터베이스 쿼리를 사용하는 것이 더 효과적일 수 있습니다. 하지만 더 복잡한 데이터 처리가 필요할 때는 SQL로 쉽게 처리할 수 없는 경우도 있습니다.
 데이터 처리는 어떤 프로그래밍 언어로도 할 수 있지만, 데이터 작업에 관해 더 높은 수준의 언어들이 있습니다. 데이터 과학자들은 일반적으로 다음 언어들 중 하나를 선호합니다:
 
-* **[Python](https://www.python.org/)**, 범용 프로그래밍 언어로, 단순성 때문에 초보자에게 가장 좋은 선택 중 하나로 여겨집니다. Python은 ZIP 아카이브에서 데이터를 추출하거나 이미지를 그레이스케일로 변환하는 등 많은 실용적인 문제를 해결하는 데 도움이 되는 추가 라이브러리가 많습니다. 데이터 과학뿐 아니라 웹 개발에도 자주 사용됩니다.
-* <strong>[R](https://www.r-project.org/)</strong>는 통계 데이터 처리에 중점을 두고 개발된 전통적인 도구 상자입니다. 라이브러리 저장소(CRAN)가 잘 갖춰져 있어 데이터 처리에 좋은 선택입니다. 그러나 R은 범용 프로그래밍 언어가 아니며, 데이터 과학 영역 밖에서는 거의 사용되지 않습니다.
-* <strong>[Julia](https://julialang.org/)</strong>는 데이터 과학을 위해 특별히 개발된 또 다른 언어입니다. Python보다 더 나은 성능을 제공하도록 설계되어 과학 실험에 탁월한 도구입니다.
+* **[Python](https://www.python.org/)**, 범용 프로그래밍 언어로, 단순성 덕분에 초보자에게 가장 좋은 선택지 중 하나로 여겨지는 경우가 많습니다. Python에는 ZIP 아카이브에서 데이터를 추출하거나 이미지를 회색조로 변환하는 등 다양한 실용적인 문제를 해결하는 데 도움이 되는 추가 라이브러리가 많이 있습니다. 데이터 과학뿐만 아니라 웹 개발에도 자주 사용됩니다. 
+* **[R](https://www.r-project.org/)** 통계 계산과 그래픽을 위해 설계된 프로그래밍 언어이자 환경입니다. CRAN 패키지 저장소는 분석을 위한 다양한 도구를 제공합니다.
+* **[Julia](https://julialang.org/)** 고성능 수치 계산을 위해 설계된 범용 언어입니다. 성능은 언어만이 아니라 구현 방식과 작업 부하에 따라 달라집니다.
 
 이 강의에서는 간단한 데이터 처리를 위해 Python 사용에 초점을 맞춥니다. 기본적인 언어 익숙도를 가정합니다. 파이썬을 더 깊이 배우고 싶다면 다음 리소스 중 하나를 참고할 수 있습니다:
 
@@ -28,24 +28,31 @@
 
 ## [강의 전 퀴즈](https://ff-quizzes.netlify.app/en/ds/quiz/12)
 
+## 학습 목표 및 선수 요건
+
+Series를 인덱스 기준으로 정렬하고, DataFrames를 필터링하고 그룹화하며, 시간 인덱스가 있는 개수를 처리하고, 간단한 용어 동시 출현을 추출합니다. 기본 Python 지식과 루트의 requirements가 선행 조건입니다. 이 강의 디렉터리에서 노트북을 실행하고, 선택적 외부 데이터를 시도하기 전에 로컬의 과거/합성 입력 데이터를 사용하세요.
+
 ## 표형 데이터와 데이터프레임
 
 관계형 데이터베이스에 대해 배울 때 이미 표형 데이터를 접했습니다. 데이터가 많고 여러 관련 테이블에 분산되어 있으면 SQL을 사용하는 것이 당연히 합리적입니다. 하지만 데이터가 하나의 테이블에 있고 분포, 값 간 상관관계 등 데이터를 <strong>이해</strong>하거나 <strong>통찰</strong>할 필요가 있는 경우가 많습니다. 데이터 과학에서는 원본 데이터를 변환하고 시각화하는 경우가 많으며, 이 두 단계 모두 파이썬으로 쉽게 수행할 수 있습니다.
 
 파이썬에서 표형 데이터를 다루는 데 가장 유용한 라이브러리 두 가지가 있습니다:
+
 * <strong>[Pandas](https://pandas.pydata.org/)</strong>는 관계형 테이블에 해당하는 <strong>데이터프레임</strong>을 조작할 수 있게 해줍니다. 이름 있는 열이 있고, 행, 열, 전체 데이터프레임에 대해 다양한 작업을 수행할 수 있습니다.
 * <strong>[Numpy](https://numpy.org/)</strong>는 다차원 <strong>텐서</strong> 즉, 다차원 <strong>배열</strong>을 다루는 라이브러리입니다. 배열은 동일한 타입 값을 가지며, 데이터프레임보다 간단하지만 더 많은 수학 연산을 지원하고 오버헤드가 적습니다.
 
 또한 알아두어야 할 몇 가지 라이브러리가 있습니다:
+
 * <strong>[Matplotlib](https://matplotlib.org/)</strong>는 데이터 시각화 및 그래프 그리기에 쓰이는 라이브러리입니다.
 * <strong>[SciPy](https://www.scipy.org/)</strong>는 추가 과학 함수들을 포함한 라이브러리로, 확률 및 통계에서 이미 소개한 바 있습니다.
 
 파이썬 프로그램 초반에 보통 아래 코드를 사용해 이들 라이브러리를 임포트합니다:
+
 ```python
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy import ... # 필요한 정확한 하위 패키지를 지정해야 합니다
+from scipy import stats
 ``` 
 
 Pandas는 몇 가지 기본 개념을 중심으로 설계되었습니다.
@@ -66,46 +73,58 @@ print(f"Length of index is {len(idx)}")
 items_sold = pd.Series(np.random.randint(25,50,size=len(idx)),index=idx)
 items_sold.plot()
 ```
+
 ![시계열 플롯](../../../../translated_images/ko/timeseries-1.80de678ab1cf727e.webp)
 
 이제 매주 친구들을 위한 파티를 열 때 간식용 아이스크림 10팩을 추가로 준비한다고 가정하겠습니다. 주 단위로 인덱싱된 또 다른 시리즈를 만들어 이를 보여줄 수 있습니다:
+
 ```python
 additional_items = pd.Series(10,index=pd.date_range(start_date,end_date,freq="W"))
 ```
+
 시리즈 둘을 합치면 총 판매량이 나옵니다:
+
 ```python
 total_items = items_sold.add(additional_items,fill_value=0)
 total_items.plot()
 ```
+
 ![시계열 플롯](../../../../translated_images/ko/timeseries-2.aae51d575c55181c.webp)
 
-> <strong>참고</strong>: 간단한 문법인 `total_items+additional_items`를 사용하지 않는 이유는 결과 시리즈에 많은 `NaN` (*숫자가 아님*) 값이 발생하기 때문입니다. `additional_items` 시리즈에는 일부 인덱스에 값이 없고, `NaN`과의 덧셈이 `NaN`을 만드는 특성 때문입니다. 그래서 덧셈 시에 `fill_value` 파라미터를 지정해야 합니다.
+> **유의하세요.** 이렇게 하면 `items_sold + additional_items` 다음 값이 생성됩니다: `NaN` (*숫자가 아님*) 에서 누락된 날짜에는 `additional_items`. pandas는 두 Series를 날짜 레이블을 기준으로 정렬합니다. 여기서는 `fill_value=0` 이 적절합니다. 주간 항목이 없다는 것은 판매량을 알 수 없다는 뜻이 아니라 추가 팩이 0개라는 뜻이기 때문입니다.
 
 시계열 데이터는 다른 시간 간격으로 <strong>재샘플링(resample)</strong>할 수도 있습니다. 예를 들어 월별 평균 판매량을 계산하고 싶으면 다음 코드를 사용합니다:
+
 ```python
-monthly = total_items.resample("1M").mean()
+monthly = total_items.resample("1ME").mean()
 ax = monthly.plot(kind='bar')
 ```
+
 ![월별 시계열 평균](../../../../translated_images/ko/timeseries-3.f3147cbc8c624881.webp)
 
 ### 데이터프레임(DataFrame)
 
 데이터프레임은 인덱스가 같은 여러 시리즈의 모음입니다. 여러 시리즈를 결합하여 데이터프레임을 만들 수 있습니다:
+
 ```python
 a = pd.Series(range(1,10))
-b = pd.Series(["I","like","to","play","games","and","will","not","change"],index=range(0,9))
+b = pd.Series(["I","like","to","use","Python","and","Pandas","very","much"],index=range(0,9))
 df = pd.DataFrame([a,b])
 ```
+
 이렇게 하면 다음과 같은 가로형 표가 만들어집니다:
+
 |     | 0   | 1    | 2   | 3   | 4      | 5   | 6      | 7    | 8    |
 | --- | --- | ---- | --- | --- | ------ | --- | ------ | ---- | ---- |
 | 0   | 1   | 2    | 3   | 4   | 5      | 6   | 7      | 8    | 9    |
 | 1   | I   | like | to  | use | Python | and | Pandas | very | much |
 
 시리즈를 열로 사용하고, 사전을 이용해 열 이름을 지정할 수도 있습니다:
+
 ```python
 df = pd.DataFrame({ 'A' : a, 'B' : b })
 ```
+
 이렇게 하면 다음과 같은 표가 만들어집니다:
 
 |     | A   | B      |
@@ -121,9 +140,11 @@ df = pd.DataFrame({ 'A' : a, 'B' : b })
 | 8   | 9   | much   |
 
 <strong>참고</strong> 이전 표를 전치(transpose)해서도 같은 배열을 만들 수 있습니다. 예를 들어
+
 ```python
 df = pd.DataFrame([a,b]).T.rename(columns={ 0 : 'A', 1 : 'B' })
 ```
+
 여기서 `.T`는 데이터프레임의 행과 열을 바꾸는 전치 연산이고, `rename`은 열 이름을 이전 예와 맞게 바꾸는 작업입니다.
 
 데이터프레임에서 수행할 수 있는 몇 가지 중요한 작업은 다음과 같습니다:
@@ -135,17 +156,22 @@ df = pd.DataFrame([a,b]).T.rename(columns={ 0 : 'A', 1 : 'B' })
 > <strong>참고</strong>: 필터링 방식은 다음과 같습니다. `df['A']<5`는 불리언 시리즈를 반환하며, 각 원소가 참인지 거짓인지 표시합니다. 불리언 시리즈는 인덱스로 사용되면 데이터프레임의 행 하위 집합을 반환합니다. 따라서 임의의 파이썬 불리언 표현식을 사용할 수 없습니다. 예를 들어 `df[df['A']>5 and df['A']<7]`은 잘못된 표현입니다. 대신 불리언 시리즈에 특수 연산자인 `&`를 사용해 `df[(df['A']>5) & (df['A']<7)]`라고 써야 합니다 (*괄호 필수*).
 
 **새 컴퓨팅 열 만들기**. 직관적 표현을 사용해 데이터프레임에 새 계산 열을 쉽게 추가할 수 있습니다:
+
 ```python
 df['DivA'] = df['A']-df['A'].mean() 
 ``` 
+
 이 예제는 `A`의 평균값과 편차를 계산합니다. 실제로는 시리즈를 계산한 후 좌변에 할당해 새 열을 만들기 때문에 시리즈와 호환되지 않는 연산은 사용할 수 없습니다. 아래 코드는 잘못된 예입니다:
+
 ```python
 # 잘못된 코드 -> df['ADescr'] = "Low" if df['A'] < 5 else "Hi"
 df['LenB'] = len(df['B']) # <- 잘못된 결과
 ``` 
+
 문법적으로는 맞지만 잘못된 결과를 냅니다. 모든 열 값에 시리즈 `B` 길이가 할당되며, 개별 원소 길이가 아닙니다.
 
 복잡한 표현식을 계산해야 할 때 `apply` 함수를 사용할 수 있습니다. 마지막 예는 다음과 같이 작성할 수 있습니다:
+
 ```python
 df['LenB'] = df['B'].apply(lambda x : len(x))
 # 또는
@@ -167,20 +193,25 @@ df['LenB'] = df['B'].apply(len)
 | 8   | 9   | much   | 4.0  | 4    |
 
 <strong>숫자로 행 선택하기</strong>는 `iloc` 구문을 사용합니다. 예를 들어 데이터프레임에서 처음 5개 행을 선택하려면:
+
 ```python
 df.iloc[:5]
 ```
 
 <strong>그룹화</strong>는 Excel의 <em>피벗 테이블</em>과 유사한 결과를 얻을 때 자주 사용됩니다. 예컨대 `LenB`별로 `A` 열 평균값을 계산하려면, 데이터프레임을 `LenB`로 그룹화하고 `mean`을 호출합니다:
+
 ```python
 df.groupby(by='LenB')[['A','DivA']].mean()
 ```
+
 평균과 그룹 내 원소 수를 함께 구하려면 더 복잡한 `aggregate` 함수를 사용할 수 있습니다:
+
 ```python
 df.groupby(by='LenB') \
  .aggregate({ 'DivA' : len, 'A' : lambda x: x.mean() }) \
  .rename(columns={ 'DivA' : 'Count', 'A' : 'Mean'})
 ```
+
 결과는 다음 표와 같습니다:
 
 | LenB | Count | Mean     |
@@ -193,11 +224,12 @@ df.groupby(by='LenB') \
 
 ### 데이터 가져오기
 
+Python 객체에서 Series와 DataFrame을 만드는 방법을 살펴보았습니다. 데이터는 CSV 파일에서도 가져올 수 있습니다. 이 강의 디렉터리에서 실행하여 번들로 제공된 honey 데이터셋을 다음과 같이 불러오세요:
 
-Python 객체로부터 Series와 DataFrame을 쉽게 구성할 수 있는 방법을 살펴보았습니다. 그러나 데이터는 보통 텍스트 파일이나 Excel 표의 형태로 제공됩니다. 다행히도, Pandas는 디스크에서 데이터를 불러오는 간단한 방법을 제공합니다. 예를 들어, CSV 파일을 읽는 것은 다음과 같이 간단합니다:
 ```python
-df = pd.read_csv('file.csv')
+df = pd.read_csv('../../data/honey.csv')
 ```
+
 "도전" 섹션에서 외부 웹사이트에서 데이터를 가져오는 것을 포함하여 더 많은 데이터 로드 예제를 볼 것입니다.
 
 
@@ -211,7 +243,7 @@ df = pd.read_csv('file.csv')
 
 ## 🚀 도전 1: COVID 확산 분석
 
-첫 번째 문제는 COVID-19의 전염병 확산 모델링에 집중합니다. 이를 위해 [Johns Hopkins University](https://jhu.edu/)의 [Center for Systems Science and Engineering](https://systems.jhu.edu/) (CSSE)이 제공하는 여러 국가별 감염자 수 데이터를 사용할 예정입니다. 데이터셋은 [이 GitHub 저장소](https://github.com/CSSEGISandData/COVID-19)에서 제공됩니다.
+먼저 **과거에 보고된 COVID-19 사례를 살펴보고**, 번들로 제공되는 Johns Hopkins CSSE 스냅샷을 사용해 다음 기간을 확인합니다: **2020년 1월 22일부터 6월 15일까지**. 해당 [상위 저장소](https://github.com/CSSEGISandData/COVID-19) 는 2023년 3월 10일에 일일 업데이트를 중단했습니다. 이 수치는 보고된 건수이지, 모든 감염 사례나 현재의 감시 결과를 나타내는 것은 아닙니다. 노트북은 날짜 범위를 출력하고 로컬 인구 조회 데이터를 읽으므로, 기본 분석은 오프라인에서도 작동합니다.
 
 데이터 처리를 어떻게 다루는지 보여주기 위해 [`notebook-covidspread.ipynb`](notebook-covidspread.ipynb) 파일을 열어 처음부터 끝까지 읽어보세요. 또한 셀을 실행하거나 마지막에 남겨둔 도전 문제들을 풀어볼 수도 있습니다.
 
@@ -223,17 +255,17 @@ df = pd.read_csv('file.csv')
 
 데이터는 대부분 표 형식으로 제공되지만, 경우에 따라 텍스트나 이미지 같은 덜 구조화된 데이터를 다뤄야 할 때가 있습니다. 이 경우 위에서 살펴본 데이터 처리 기법을 적용하려면 구조화된 데이터를 <strong>추출</strong>해야 합니다. 몇 가지 예시는 다음과 같습니다:
 
-* 텍스트에서 키워드를 추출하고, 이 키워드가 얼마나 자주 나타나는지 확인
-* 신경망을 사용하여 이미지 내 객체에 대한 정보 추출
-* 비디오 카메라 피드 속 인물의 감정 정보 추출
+* 텍스트에서 키워드를 추출하고 해당 키워드가 얼마나 자주 나타나는지 확인
+* 신경망을 사용해 이미지 속 객체에 대한 정보 추출
+* 권한과 불확실성을 확인하면서 이미지 크기 또는 객체 레이블 추출
 
 ## 🚀 도전 2: COVID 논문 분석
 
-이번 도전에서는 COVID 팬데믹 주제를 이어가며, 관련 과학 논문 처리에 집중합니다. 7000편 이상의 COVID 관련 논문이 포함된 [CORD-19 데이터셋](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge)이 있으며, 메타데이터와 초록이 제공됩니다(절반가량의 논문에는 전체 텍스트도 제공).
+텍스트 처리 연습에 사용할 여덟 편의 **가상 초록** 이 노트북에 포함되어 있습니다. 이 작고 저장소 라이선스가 적용된 테스트용 데이터는 대규모 다운로드 없이 기본 연습을 재현할 수 있게 해 줍니다. 실제 생의학 말뭉치가 아니며 치료 권고를 뒷받침할 수 없습니다.
 
-[Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health/?WT.mc_id=academic-77958-bethanycheum) 인지 서비스를 사용한 이 데이터셋 분석의 전체 예시는 [이 블로그 게시물](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/)에 설명되어 있습니다. 우리는 이 분석의 단순화된 버전을 다룰 것입니다.
+선택적 실제 데이터 경로에서는 과거의 [CORD-19 데이터셋](https://github.com/allenai/cord19)을 사용합니다. 마지막 릴리스 날짜는 **2022년 6월 2일**, 이었으며, 관리자가 밝힌 바에 따르면 색인된 논문이 100만 편을 넘습니다. 다운로드할 파일은 `metadata.csv` 공식 릴리스 안내 또는 Kaggle에서 받으세요 (등록이 필요할 수 있습니다), 데이터셋과 개별 논문의 라이선스를 검토한 뒤 `CORD19_METADATA` 를 로컬 CSV 경로로 설정하세요. 소스 URL, 릴리스 날짜, 바이트 크기 및 SHA-256 다이제스트를 기록하세요. 마지막 완전한 아카이브의 크기는 **18.7 GB**; 메타데이터만 얻기 위해 전체 텍스트를 다운로드하지 마세요. 외부 다운로드는 자동으로 수행되지 않습니다.
 
-> <strong>참고</strong>: 본 저장소에는 데이터셋 사본이 포함되어 있지 않습니다. 먼저 [이 Kaggle 데이터셋](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge)에서 [`metadata.csv`](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge?select=metadata.csv) 파일을 다운로드해야 할 수 있습니다. Kaggle 회원가입이 필요할 수 있습니다. 등록 없이 [여기](https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/historical_releases.html)에서 데이터셋을 다운로드할 수도 있지만, 메타데이터 파일뿐만 아니라 전체 텍스트도 포함됩니다.
+두 경로 모두 `abstract` 및 `publish_time` 열이 필요합니다. 초록이 없으면 빈 텍스트로 처리하고, 파싱할 수 없는 날짜는 보고한 뒤 날짜별 분석에서는 제외하지만 전체 용어 집계에서는 제외하지 않습니다. 노트북은 단어 전체가 일치하는 언급을 집계하고 **11 × 7 비음수 동시 출현 행렬**. 을 생성합니다. 함께 언급되었다고 해서 약물이 질환을 치료한다는 증거가 되는 것은 아닙니다. 부정 표현, 출판 편향, 출판량의 변화를 고려해야 합니다. 그래프를 더 매끄럽게 보이게 하려고 1월의 집계값을 지우지 않습니다.
 
 [`notebook-papers.ipynb`](notebook-papers.ipynb)를 열어 처음부터 끝까지 읽어보세요. 셀을 실행하거나 마지막에 남겨둔 도전을 풀어볼 수도 있습니다.
 
@@ -243,15 +275,13 @@ df = pd.read_csv('file.csv')
 
 최근 매우 강력한 AI 모델이 개발되어 이미지를 이해할 수 있게 되었습니다. 사전 학습된 신경망이나 클라우드 서비스를 사용하여 해결할 수 있는 작업은 많습니다. 몇 가지 예시는 다음과 같습니다:
 
-* **이미지 분류**, 이미지를 미리 정의된 클래스 중 하나로 분류하는 데 도움이 됩니다. [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum) 등의 서비스를 사용해 손쉽게 자신만의 이미지 분류기를 훈련할 수 있습니다.
-* **객체 감지**, 이미지 내 여러 객체를 감지합니다. [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum)과 같은 서비스는 여러 일반 객체를 감지하며, [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum) 모델을 훈련해 특정 관심 객체를 감지할 수도 있습니다.
-* **얼굴 감지**, 연령, 성별 및 감정 감지도 가능합니다. 이는 [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum)로 수행할 수 있습니다.
+* **이미지 분류** 이미지를 사전에 정의된 범주에 할당합니다.
+* **객체 탐지** 객체의 위치를 찾고 범주를 예측합니다.
+* **얼굴 탐지** 얼굴의 위치를 찾습니다. 이는 사람을 식별하는 것과 다르며, 감정, 성별 정체성 또는 나이를 판단하지 않습니다.
 
-이러한 모든 클라우드 서비스는 [Python SDK](https://docs.microsoft.com/samples/azure-samples/cognitive-services-python-sdk-samples/cognitive-services-python-sdk-samples/?WT.mc_id=academic-77958-bethanycheum)를 통해 호출할 수 있어 데이터 탐색 작업에 쉽게 통합됩니다.
+이는 클라우드 서비스를 프로비저닝해야 한다는 요구 사항이 아니라 선택적으로 다루는 개념입니다. [초보자를 위한 AI 컴퓨터 비전 강의](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/4-ComputerVision) 는 보충적인 개념 학습 경로를 제공합니다. 이 과정은 이후 클라우드 실습을 위해 전통적인 데이터 과학과 Azure Machine Learning을 유지합니다.
 
-이미지 데이터 소스 탐색 예시는 다음과 같습니다:
-* 블로그 글 [How to Learn Data Science without Coding](https://soshnikov.com/azure/how-to-learn-data-science-without-coding/)에서는 Instagram 사진을 탐색하며, 사람들이 어떤 사진에 더 많은 좋아요를 주는지 이해하려고 합니다. 먼저 [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum)를 사용해 사진에서 가능한 많은 정보를 추출한 다음, [Azure Machine Learning AutoML](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml/?WT.mc_id=academic-77958-bethanycheum)로 해석 가능한 모델을 구축합니다.
-* [Facial Studies Workshop](https://github.com/CloudAdvocacy/FaceStudies)에서는 [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum)를 사용해 이벤트에서 찍힌 사진 속 인물의 감정을 추출하여 사람들이 무엇에 행복을 느끼는지 이해하려고 합니다.
+**서비스 안내 (2026년 12월 검토):** Face API의 [특성 문서](https://learn.microsoft.com/en-us/azure/ai-services/face/concept-face-detection) 감정 및 성별 기능은 폐지되었으며 연령 관련 기능은 제한적이라고 명시합니다. 제한 없는 추론을 약속하는 오래된 워크숍은 따르지 마세요. 다음을 확인하세요 [현재 개요](https://learn.microsoft.com/en-us/azure/ai-services/face/overview-identity) 및 [제한된 액세스 정책](https://learn.microsoft.com/en-us/legal/cognitive-services/computer-vision/limited-access-identity) 생체 인식 서비스를 고려하기 전에. 인식 기능을 사용하려면 자격 요건을 충족하고 승인을 받아야 합니다. 적절한 동의를 얻고, 데이터 보존을 최소화하며, 외모를 근거로 사람의 내면 상태를 추론하지 마세요.
 
 ## 결론
 
@@ -262,13 +292,33 @@ df = pd.read_csv('file.csv')
 ## 복습 및 자기학습
 
 <strong>도서</strong>
+
 * [Wes McKinney. Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython](https://www.amazon.com/gp/product/1491957662)
 
 **온라인 자료**
-* 공식 [10 minutes to Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html) 튜토리얼
-* [Pandas 시각화에 관한 문서](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+
+* 공식 [판다스 10분 완성](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html) 튜토리얼
+* [판다스 시각화 문서](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+* [초보자를 위한 머신러닝: 회귀를 위한 데이터 준비](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression) 이 표와 그래프를 전통적인 예측 방법과 연결합니다. 이 자료는 보충 자료이며, 이 강의를 대체하지 않습니다.
+
+### 설정 및 참조 결과
+
+루트 [설치 가이드](../../INSTALLATION.md) 와 요구 사항을 확인한 다음, 이 강의 디렉터리에서 Python 노트북을 실행하세요. 노트북에서는 패키지를 설치하지 않습니다. 기본 그룹화 예제에서는 숫자형 `A` 및 `DivA` 열을 명시적으로 선택하고, 그룹별 개수의 합은 9입니다. `ME` 는 월말 리샘플링 빈도입니다. COVID 및 synthetic-papers 경로는 네트워크 연결이 필요하지 않습니다.
+
+선택 사항인 [R 노트북](R/notebook.ipynb) 은 R 커널과 `dplyr`, `ggplot2`, `lubridate`, `xts`, `stringr`, 그리고 `repr` 패키지를 사용합니다. 다음 위치에서 실행하세요: `R`; 생성된 데이터를 사용하며 Python 실행으로 검증되지 않았습니다. R 환경의 안내에 따라 노트북 외부에서 R 종속성을 설치하세요.
+
+다음과 함께 `Rscript` 그리고 해당 여섯 패키지도 이미 준비되어 있는 상태에서, 저장소 루트에서 설치 없이 검증 절차를 실행하세요:
+
+```shell
+python 2-Working-With-Data/tests/validate_r.py
+```
+
+실행기는 모든 R 코드 셀을 변경 없이 추출하는 데 Python 표준 라이브러리만 사용한 다음 실행합니다 `Rscript --vanilla` 이 노트북의 `R` 디렉터리를 작업 디렉터리로 사용합니다. 윤년 날짜, 일요일 52회 추가, 결측값 처리, 월별 평균, 그룹 평균/개수, 그리고 한 페이지짜리 PDF 플롯 5개를 확인합니다. 눈에 보이는 ggplot 표현식은 노트북의 표시 동작과 일치하도록 명시적으로 출력합니다. 연습 문제를 풀거나, 패키지를 설치하거나, 노트북을 수정하지 않습니다.
+
+아티팩트는 다음 아래의 고유한 디렉터리에 저장됩니다 `2-Working-With-Data/tests/artifacts`; 다른 아티팩트 루트를 선택하려면 `--output-dir <directory>` 를 사용하세요. R 또는 패키지가 누락되면 <strong>차단됨</strong> 이라고 보고되며 종료 상태는 0이 아니고, 통과가 아닙니다. 실행 시간 제한은 180초입니다. 구조 테스트는 R 없이도 다음을 사용해 실행할 수 있습니다 `python -m unittest discover -s 2-Working-With-Data/tests -p test_r_runner.py -v`, 하지만 구조 테스트는 R 예제가 실행됨을 <strong>입증하지</strong> 않습니다.
 
 **Python 학습**
+
 * [거북이 그래픽과 프랙탈로 재미있게 배우는 Python](https://github.com/shwars/pycourse)
 * [Python 기초 배우기](https://docs.microsoft.com/learn/paths/python-first-steps/?WT.mc_id=academic-77958-bethanycheum) - [Microsoft Learn](http://learn.microsoft.com/?WT.mc_id=academic-77958-bethanycheum)의 학습 경로
 

@@ -1,14 +1,18 @@
-# 実社会でのデータサイエンス
+# データサイエンスの現場
 
-業界全体におけるデータサイエンスの実際の応用例。
+さまざまな業界におけるデータサイエンスの実世界での活用例。
 
-### トピック
+## トピック
 
-1. [実社会でのデータサイエンス](20-Real-World-Examples/README.md)
+1. [現実世界におけるデータサイエンス](20-Real-World-Examples/README.md)
 
-### クレジット
+## クレジット
 
-❤️ を込めて執筆: [Nitya Narasimhan](https://twitter.com/nitya)
+❤️を込めて執筆： [Nitya Narasimhan](https://twitter.com/nitya)
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当社は責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

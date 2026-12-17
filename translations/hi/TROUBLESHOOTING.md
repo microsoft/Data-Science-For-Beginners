@@ -1,24 +1,24 @@
-# समस्या निवारण गाइड
+# समस्या निवारण मार्गदर्शिका
 
-यह गाइड आपको Data Science for Beginners पाठ्यक्रम के दौरान आने वाली सामान्य समस्याओं के समाधान प्रदान करता है।
+यह मार्गदर्शिका उन सामान्य समस्याओं के समाधान बताती है, जिनका सामना आपको शुरुआती लोगों के लिए डेटा साइंस पाठ्यक्रम के साथ काम करते समय हो सकता है।
 
-## सामग्री सूची
+## विषय-सूची
 
-- [Python और Jupyter समस्याएँ](../..)
-- [पैकेज और निर्भरता समस्याएँ](../..)
-- [Jupyter Notebook समस्याएँ](../..)
-- [क्विज़ एप्लिकेशन समस्याएँ](../..)
-- [Git और GitHub समस्याएँ](../..)
-- [Docsify दस्तावेज़ समस्याएँ](../..)
-- [डेटा और फ़ाइल समस्याएँ](../..)
-- [प्रदर्शन समस्याएँ](../..)
-- [अतिरिक्त सहायता प्राप्त करना](../..)
+- [Python और Jupyter से जुड़ी समस्याएँ](#python-and-jupyter-issues)
+- [पैकेज और निर्भरता से जुड़ी समस्याएँ](#package-and-dependency-issues)
+- [Jupyter Notebook से जुड़ी समस्याएँ](#jupyter-notebook-issues)
+- [क्विज़ ऐप्लिकेशन से जुड़ी समस्याएँ](#quiz-application-issues)
+- [Git और GitHub से जुड़ी समस्याएँ](#git-and-github-issues)
+- [Docsify दस्तावेज़ीकरण से जुड़ी समस्याएँ](#docsify-documentation-issues)
+- [डेटा और फ़ाइल से जुड़ी समस्याएँ](#data-and-file-issues)
+- [प्रदर्शन से जुड़ी समस्याएँ](#performance-issues)
+- [अतिरिक्त सहायता प्राप्त करना](#getting-additional-help)
 
-## Python और Jupyter समस्याएँ
+## Python और Jupyter से जुड़ी समस्याएँ
 
-### Python नहीं मिला या गलत संस्करण
+### Python नहीं मिला या गलत संस्करण है
 
-**समस्या:** `python: command not found` या गलत Python संस्करण
+**समस्या:** `python: command not found` या Python का गलत संस्करण
 
 **समाधान:**
 
@@ -36,45 +36,46 @@ alias pip=pip3
 python3 -m pip install jupyter
 ```
 
-**Windows समाधान:**
-1. [python.org](https://www.python.org/) से Python को पुनः इंस्टॉल करें।
-2. इंस्टॉलेशन के दौरान "Add Python to PATH" विकल्प चुनें।
-3. अपना टर्मिनल/कमांड प्रॉम्प्ट पुनः प्रारंभ करें।
+**Windows के लिए समाधान:**
+
+1. यहाँ से Python फिर से इंस्टॉल करें [python.org](https://www.python.org/)
+2. इंस्टॉल करते समय, "Add Python to PATH" चुनें
+3. अपना टर्मिनल रीस्टार्ट करें/कमांड प्रॉम्प्ट
 
 ### वर्चुअल एनवायरनमेंट सक्रिय करने में समस्या
 
-**समस्या:** वर्चुअल एनवायरनमेंट सक्रिय नहीं हो रहा है।
+**समस्या:** वर्चुअल एनवायरनमेंट सक्रिय नहीं हो रहा
 
 **समाधान:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**सक्रियता की पुष्टि करें:**
+**सक्रियण की पुष्टि करें:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### Jupyter Kernel समस्याएँ
+### Jupyter Kernel से जुड़ी समस्याएँ
 
-**समस्या:** "Kernel not found" या "Kernel keeps dying"
+**समस्या:** "Kernel नहीं मिला" या "Kernel बार-बार बंद हो रहा है"
 
 **समाधान:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**समस्या:** Jupyter में गलत Python संस्करण
+**समस्या:** Jupyter में Python का गलत संस्करण
 
 **समाधान:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,9 +105,9 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## पैकेज और निर्भरता समस्याएँ
+## पैकेज और निर्भरता से जुड़ी समस्याएँ
 
-### आयात त्रुटियाँ
+### इम्पोर्ट संबंधी त्रुटियाँ
 
 **समस्या:** `ModuleNotFoundError: No module named 'pandas'` (या अन्य पैकेज)
 
@@ -120,15 +122,15 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Pip इंस्टॉलेशन विफलता
+### Pip इंस्टॉल करने में विफलता
 
-**समस्या:** `pip install` अनुमति त्रुटियों के साथ विफल हो रहा है।
+**समस्या:** `pip install` अनुमति संबंधी त्रुटियों के साथ विफल होता है
 
 **समाधान:**
 
@@ -142,96 +144,83 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**समस्या:** `pip install` SSL प्रमाणपत्र त्रुटियों के साथ विफल हो रहा है।
+**समस्या:** `pip install` SSL प्रमाणपत्र संबंधी त्रुटियों के साथ विफल होता है
 
 **समाधान:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+सिस्टम की घड़ी, प्रॉक्सी सेटिंग और प्रमाणपत्र श्रृंखला जाँचें। प्रबंधित नेटवर्क पर, अपने व्यवस्थापक से अनुमोदित पैकेज कॉन्फ़िगरेशन और CA प्रमाणपत्र माँगें। प्रमाणपत्र सत्यापन चालू रखें; विफल हो रही भरोसा-जाँच को दरकिनार करने के लिए इसका उपयोग न करें। निजी फ़ीड पते या क्रेडेंशियल पाठ्यक्रम की फ़ाइलों में कॉपी न करें। `--trusted-host` पैकेज संस्करणों में टकराव
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+### समस्या
 
-### पैकेज संस्करण संघर्ष
+**असंगत पैकेज संस्करण:** समाधान
 
-**समस्या:** असंगत पैकेज संस्करण
-
-**समाधान:**
+**Jupyter Notebook से जुड़ी समस्याएँ:**
 
 ```bash
 # Create fresh virtual environment
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## Jupyter Notebook समस्याएँ
+## Jupyter शुरू नहीं होता
 
-### Jupyter प्रारंभ नहीं हो रहा है
+### समस्या
 
-**समस्या:** `jupyter notebook` कमांड नहीं मिला
+**कमांड नहीं मिला:** `jupyter lab` समाधान
 
-**समाधान:**
+**Notebook लोड या सेव नहीं होता:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook लोड या सेव नहीं हो रहा है
+### समस्या
 
-**समस्या:** "Notebook failed to load" या सेव त्रुटियाँ
+**"Notebook लोड नहीं हो पाया" या सेव करने में त्रुटियाँ:** समाधान
 
-**समाधान:**
+**फ़ाइल अनुमतियाँ जाँचें:**
 
-1. फ़ाइल अनुमतियों की जाँच करें।
+1. फ़ाइल में गड़बड़ी तो नहीं, जाँचें
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. फ़ाइल भ्रष्टाचार की जाँच करें।
+2. अपने काम की एक प्रति सेव करने के बाद JupyterLab बंद करके फिर खोलें। यदि फ़ाइल स्वयं अमान्य JSON है, तो ब्राउज़र कैश साफ़ करने से वह ठीक नहीं होगी; अपने बिना सेव किए काम को अधिलेखित किए बिना, उसकी तुलना मूल रिपॉज़िटरी संस्करण से करें।
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Jupyter कैश साफ़ करें।
-```bash
-jupyter notebook --clear-cache
-```
+3. सेल निष्पादित नहीं हो रहा
 
-### सेल निष्पादित नहीं हो रहा है
+### समस्या
 
-**समस्या:** सेल "In [*]" पर अटका हुआ है या बहुत समय ले रहा है।
+**सेल "In पर अटका हुआ है:** " या बहुत देर लगा रहा है [*]समाधान
 
-**समाधान:**
+**Kernel को रोकें:**
 
-1. **कर्नेल को बाधित करें:** "Interrupt" बटन पर क्लिक करें या `I, I` दबाएँ।
-2. **कर्नेल पुनः प्रारंभ करें:** Kernel मेनू → Restart।
-3. **कोड में अनंत लूप की जाँच करें।**
-4. **आउटपुट साफ़ करें:** Cell → All Output → Clear।
+1. **"Interrupt" बटन पर क्लिक करें या दबाएँ**: Kernel रीस्टार्ट करें `I, I`
+2. **Kernel मेनू → रीस्टार्ट**: अनंत लूप की जाँच करें
+3. **अपने कोड में** आउटपुट साफ़ करें
+4. **Cell → All Output → Clear**: प्लॉट दिखाई नहीं दे रहे
 
-### प्लॉट प्रदर्शित नहीं हो रहे हैं
+### समस्या
 
-**समस्या:** `matplotlib` प्लॉट नोटबुक में नहीं दिख रहे हैं।
+**प्लॉट Notebook में दिखाई नहीं देते:** `matplotlib` समाधान
 
-**समाधान:**
+**वैकल्पिक इंटरैक्टिव प्लॉट:**
 
 ```python
 # Add magic command at the top of notebook
@@ -244,84 +233,70 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**इंटरैक्टिव प्लॉट के लिए वैकल्पिक:**
+**उपयुक्त इंस्टॉल करें:** अगले Notebook-केवल मैजिक का उपयोग करने से पहले अपने एनवायरनमेंट में बैकएंड इंस्टॉल करें। पाठ्यक्रम की सामान्य जाँच में स्थिर प्लॉट इस्तेमाल होते हैं और इसके लिए इसकी आवश्यकता नहीं है। `ipympl` क्विज़ ऐप्लिकेशन से जुड़ी समस्याएँ
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## क्विज़ एप्लिकेशन समस्याएँ
+## npm ci विफल होता है
 
-### npm install विफल हो रहा है
+### समस्या
 
-**समस्या:** `npm install` के दौरान त्रुटियाँ
+**इसे चलाने के दौरान त्रुटियाँ:** समाधान `npm ci`
 
-**समाधान:**
+**रिपॉज़िटरी में शामिल लॉकफ़ाइल को बनाए रखें। निर्भरता के टकराव को छिपाने के लिए इसे मिटाएँ या इसका उपयोग न करें। यदि त्रुटि प्रमाणीकरण या नेटवर्क से जुड़ी है, तो अपने संगठन के अनुमोदित पैकेज सेटअप का उपयोग करें। सहायता अनुरोध में सटीक त्रुटि और रनटाइम संस्करण शामिल करें, लेकिन टोकन और निजी होस्ट की जानकारी हटा दें।:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### क्विज़ ऐप प्रारंभ नहीं हो रहा है
+क्विज़ ऐप शुरू नहीं होता `--legacy-peer-deps` समस्या
 
-**समस्या:** `npm run serve` विफल हो रहा है
+### विफल होता है
 
-**समाधान:**
+**समाधान:** `npm run serve` पोर्ट पहले से उपयोग में है
+
+**समस्या:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### पोर्ट पहले से उपयोग में है
+### क्विज़ ऐप का डिफ़ॉल्ट पोर्ट, 5173, पहले से उपयोग में है।
 
-**समस्या:** "Port 8080 is already in use"
+**समाधान:** Vite द्वारा दिखाया गया पता इस्तेमाल करें—यह कोई दूसरा पोर्ट चुन सकता है—या स्पष्ट रूप से कोई खाली पोर्ट चुनें। केवल पोर्ट खाली करने के लिए किसी असंबंधित ऐप्लिकेशन को बंद न करें।
 
-**समाधान:**
+**क्विज़ लोड नहीं हो रहा या खाली पृष्ठ दिख रहा है:** समस्या
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### क्विज़ लोड नहीं हो रहा है या खाली पेज दिखा रहा है
+### क्विज़ ऐप लोड होता है, लेकिन खाली पृष्ठ दिखाता है
 
-**समस्या:** क्विज़ ऐप लोड हो रहा है लेकिन खाली पेज दिखा रहा है।
+**समाधान:** त्रुटियों के लिए ब्राउज़र कंसोल जाँचें
 
-**समाधान:**
+**F12:**
 
-1. ब्राउज़र कंसोल में त्रुटियों की जाँच करें (F12 दबाएँ)।
-2. ब्राउज़र कैश और कुकीज़ साफ़ करें।
-3. अलग ब्राउज़र आज़माएँ।
-4. सुनिश्चित करें कि JavaScript सक्षम है।
-5. विज्ञापन ब्लॉकर के हस्तक्षेप की जाँच करें।
+1. ब्राउज़र कैश और कुकीज़ साफ़ करें (कोई दूसरा ब्राउज़र आज़माएँ)
+2. सुनिश्चित करें कि JavaScript सक्षम है
+3. जाँचें कि विज्ञापन अवरोधक बाधा तो नहीं डाल रहे
+4. Git और GitHub से जुड़ी समस्याएँ
+5. Git पहचाना नहीं जा रहा
 
 ```bash
 # Rebuild the app
@@ -329,21 +304,23 @@ npm run build
 npm run serve
 ```
 
-## Git और GitHub समस्याएँ
+## समस्या
 
-### Git मान्यता प्राप्त नहीं हो रहा है
+### समाधान
 
-**समस्या:** `git: command not found`
+**Windows:** `git: command not found`
 
-**समाधान:**
+**यहाँ से Git इंस्टॉल करें:**
 
-**Windows:**
-- [git-scm.com](https://git-scm.com/) से Git इंस्टॉल करें।
-- इंस्टॉलेशन के बाद टर्मिनल पुनः प्रारंभ करें।
+**git-scm.com:**
 
-**macOS:**
+- इंस्टॉलेशन के बाद टर्मिनल रीस्टार्ट करें [macOS](https://git-scm.com/)
+- ध्यान दें
 
-> **नोट:** यदि आपके पास Homebrew इंस्टॉल नहीं है, तो [https://brew.sh/](https://brew.sh/) पर दिए गए निर्देशों का पालन करें।
+**यदि Homebrew इंस्टॉल नहीं है, तो पहले उसे इंस्टॉल करने के निर्देश यहाँ दिए गए हैं:**
+
+> **Linux:** क्लोन विफल होता है [https://brew.sh/](https://brew.sh/) समस्या
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -352,17 +329,18 @@ brew install git
 xcode-select --install
 ```
 
-**Linux:**
+**प्रमाणीकरण संबंधी त्रुटियों के साथ विफल होता है:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Clone विफल हो रहा है
+### समाधान
 
-**समस्या:** `git clone` प्रमाणीकरण त्रुटियों के साथ विफल हो रहा है।
+**अनुमति अस्वीकृत:** `git clone` publickey
 
-**समाधान:**
+**समस्या:**
 
 ```bash
 # Use HTTPS URL
@@ -373,11 +351,11 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### अनुमति अस्वीकृत (publickey)
+### SSH कुंजी प्रमाणीकरण विफल होता है (समाधान)
 
-**समस्या:** SSH कुंजी प्रमाणीकरण विफल हो रहा है।
+**Docsify दस्तावेज़ीकरण से जुड़ी समस्याएँ:** Docsify कमांड नहीं मिला
 
-**समाधान:**
+**समस्या:**
 
 ```bash
 # Generate SSH key
@@ -392,13 +370,13 @@ ssh-add ~/.ssh/id_ed25519
 # Add at: https://github.com/settings/keys
 ```
 
-## Docsify दस्तावेज़ समस्याएँ
+## समाधान
 
-### Docsify कमांड नहीं मिला
+### दस्तावेज़ लोड नहीं हो रहे
 
 **समस्या:** `docsify: command not found`
 
-**समाधान:**
+**Docsify चलता है, लेकिन सामग्री लोड नहीं होती:**
 
 ```bash
 # Install globally
@@ -418,11 +396,11 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### दस्तावेज़ लोड नहीं हो रहा है
+### समाधान
 
-**समस्या:** Docsify सर्व कर रहा है लेकिन सामग्री लोड नहीं हो रही है।
+**छवियाँ दिखाई नहीं दे रही हैं:** समस्या
 
-**समाधान:**
+**छवियों के स्थान पर टूटा हुआ लिंक आइकन दिखाई देता है:**
 
 ```bash
 # Ensure you're in the repository root
@@ -437,24 +415,24 @@ docsify serve --port 3000
 # Check browser console for errors (F12)
 ```
 
-### चित्र प्रदर्शित नहीं हो रहे हैं
+### समाधान
 
-**समस्या:** चित्र टूटे हुए लिंक आइकन दिखा रहे हैं।
+**जाँचें कि छवियों के पथ सापेक्ष हैं:** सुनिश्चित करें कि छवि फ़ाइलें रिपॉज़िटरी में मौजूद हैं
 
-**समाधान:**
+**ब्राउज़र कैश साफ़ करें:**
 
-1. सुनिश्चित करें कि चित्र पथ सापेक्ष हैं।
-2. सुनिश्चित करें कि चित्र फ़ाइलें रिपॉजिटरी में मौजूद हैं।
-3. ब्राउज़र कैश साफ़ करें।
-4. फ़ाइल एक्सटेंशन का मिलान करें (कुछ सिस्टम पर केस-सेंसिटिव)।
+1. पुष्टि करें कि फ़ाइल एक्सटेंशन मेल खाते हैं
+2. कुछ सिस्टम में अक्षर大小-संवेदी
+3. डेटा और फ़ाइल से जुड़ी समस्याएँ
+4. फ़ाइल नहीं मिली संबंधी त्रुटियाँ (समस्या)
 
-## डेटा और फ़ाइल समस्याएँ
+## डेटा लोड करते समय
 
-### फ़ाइल नहीं मिली त्रुटियाँ
+### समाधान
 
-**समस्या:** `FileNotFoundError` डेटा लोड करते समय
+**CSV पढ़ने में त्रुटियाँ:** `FileNotFoundError` समस्या
 
-**समाधान:**
+**CSV फ़ाइलें पढ़ने में त्रुटियाँ:**
 
 ```python
 import os
@@ -473,11 +451,11 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### CSV पढ़ने में त्रुटियाँ
+### समाधान
 
-**समस्या:** CSV फ़ाइलें पढ़ने में त्रुटियाँ
+**बड़े डेटासेट के साथ मेमोरी संबंधी त्रुटियाँ:** समस्या
 
-**समाधान:**
+**बड़ी फ़ाइलें लोड करते समय:**
 
 ```python
 import pandas as pd
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### बड़े डेटा सेट के साथ मेमोरी त्रुटियाँ
+### समाधान
 
-**समस्या:** `MemoryError` बड़े फ़ाइलें लोड करते समय
+**प्रदर्शन से जुड़ी समस्याएँ:** `MemoryError` Notebook धीमा चल रहा है
 
-**समाधान:**
+**समस्या:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -518,20 +497,21 @@ df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
 df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 ```
 
-## प्रदर्शन समस्याएँ
+## Notebook बहुत धीमे चलते हैं
 
-### नोटबुक प्रदर्शन धीमा
+### समाधान
 
-**समस्या:** नोटबुक बहुत धीमी चल रही है।
+**Kernel रीस्टार्ट करें और आउटपुट साफ़ करें:** Kernel → Restart & Clear Output
 
-**समाधान:**
+**बिना उपयोग वाले Notebook बंद करें:**
 
-1. **कर्नेल पुनः प्रारंभ करें और आउटपुट साफ़ करें।**
-   - Kernel → Restart & Clear Output।
+1. **कोड को बेहतर बनाएँ**
+   - बड़े डेटासेट का नमूना लें
 
-2. **अनावश्यक नोटबुक बंद करें।**
+2. **ब्राउज़र क्रैश हो रहा है**
 
-3. **कोड को अनुकूलित करें:**
+3. **समस्या:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **बड़े डेटा सेट का नमूना लें:**
+4. **ब्राउज़र क्रैश हो जाता है या प्रतिक्रिया देना बंद कर देता है:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### ब्राउज़र क्रैश हो रहा है
+### समाधान
 
-**समस्या:** ब्राउज़र क्रैश हो रहा है या अनुत्तरदायी हो रहा है।
+**बिना उपयोग वाले टैब बंद करें:** ब्राउज़र कैश साफ़ करें
 
-**समाधान:**
+**ब्राउज़र की मेमोरी बढ़ाएँ:**
 
-1. अनावश्यक टैब बंद करें।
-2. ब्राउज़र कैश साफ़ करें।
-3. ब्राउज़र मेमोरी बढ़ाएँ (Chrome: `chrome://settings/system`)।
-4. JupyterLab का उपयोग करें:
+1. Chrome:
+2. इसके बजाय JupyterLab इस्तेमाल करें:
+3. अतिरिक्त सहायता प्राप्त करना (सहायता माँगने से पहले `chrome://settings/system`)
+4. इस समस्या निवारण मार्गदर्शिका को देखें
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## अतिरिक्त सहायता प्राप्त करना
+## खोजें
 
-### सहायता मांगने से पहले
+### GitHub Issues
 
-1. इस समस्या निवारण गाइड की जाँच करें।
-2. [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) पर खोजें।
-3. [INSTALLATION.md](INSTALLATION.md) और [USAGE.md](USAGE.md) की समीक्षा करें।
-4. त्रुटि संदेश को ऑनलाइन खोजने का प्रयास करें।
+1. INSTALLATION.md देखें
+2. और [USAGE.md](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. त्रुटि संदेश को ऑनलाइन खोजने की कोशिश करें [सहायता कैसे माँगें](INSTALLATION.md) समस्या दर्ज करते या सहायता माँगते समय, ये जानकारी शामिल करें: [ऑपरेटिंग सिस्टम](USAGE.md)
+4. Windows, macOS या Linux
 
-### सहायता कैसे मांगें
+### कौन-सा वितरण
 
-जब कोई समस्या बनाएं या सहायता मांगें, तो निम्नलिखित शामिल करें:
+Python संस्करण
 
-1. **ऑपरेटिंग सिस्टम**: Windows, macOS, या Linux (कौन सा वितरण)
-2. **Python संस्करण**: `python --version` चलाएँ।
-3. **त्रुटि संदेश**: पूरा त्रुटि संदेश कॉपी करें।
-4. **पुनरुत्पादन के चरण**: त्रुटि होने से पहले आपने क्या किया।
-5. **आपने क्या प्रयास किया है**: पहले से किए गए समाधान।
+1. **चलाएँ**: त्रुटि संदेश (पूरा त्रुटि संदेश कॉपी करें)
+2. **दोहराने के चरण**: त्रुटि होने से पहले आपने क्या किया `python --version`
+3. **आपने क्या-क्या आज़माया है**: वे समाधान जिन्हें आप पहले ही आज़मा चुके हैं
+4. **उदाहरण**: समुदाय के संसाधन
+5. **GitHub Issues**: दोहराई जा सकने वाली पाठ या नमूना संबंधी बग की रिपोर्ट करें
 
-**उदाहरण:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+**Discord:**
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ jupyter lab
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### सामुदायिक संसाधन
+### पाठ्यक्रम या सेटअप से जुड़े प्रश्न निर्धारित चैनल में पूछें
 
-- **GitHub Issues**: [समस्या बनाएं](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [हमारे समुदाय से जुड़ें](https://aka.ms/ds4beginners/discord)
-- **चर्चाएँ**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [Q&A फ़ोरम](https://docs.microsoft.com/answers/)
+- **Microsoft Learn**: [प्रश्नोत्तर फ़ोरम](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **संबंधित दस्तावेज़**: [INSTALLATION.md](https://aka.ms/foundry/discord)
+- **- सेटअप निर्देश**: [USAGE.md](https://docs.microsoft.com/answers/)
 
-### संबंधित दस्तावेज़
+### - पाठ्यक्रम का उपयोग कैसे करें
 
-- [INSTALLATION.md](INSTALLATION.md) - सेटअप निर्देश
-- [USAGE.md](USAGE.md) - पाठ्यक्रम का उपयोग कैसे करें
-- [CONTRIBUTING.md](CONTRIBUTING.md) - योगदान कैसे करें
-- [README.md](README.md) - प्रोजेक्ट का अवलोकन
+- [CONTRIBUTING.md](INSTALLATION.md) - योगदान कैसे करें
+- [README.md](USAGE.md) - परियोजना का परिचय
+- [README.md](CONTRIBUTING.md) - परियोजना का परिचय
+- [README.md](README.md) - परियोजना का परिचय
 
 ---
 
-**अस्वीकरण**:  
-यह दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके अनुवादित किया गया है। जबकि हम सटीकता सुनिश्चित करने का प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवाद में त्रुटियां या अशुद्धियां हो सकती हैं। मूल भाषा में उपलब्ध मूल दस्तावेज़ को प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+इस दस्तावेज़ का अनुवाद AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवादों में त्रुटियाँ या अशुद्धियाँ हो सकती हैं। मूल दस्तावेज़ अपनी मूल भाषा में ही प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
