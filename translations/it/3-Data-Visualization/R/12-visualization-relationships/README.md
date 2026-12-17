@@ -1,32 +1,35 @@
-# Visualizzare le Relazioni: Tutto sul Miele 🍯
+# Visualizzare le relazioni: tutto About Honey 🍯
 
-|![ Sketchnote di [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/it/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
+|![ Sketchnota di [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/it/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Visualizzare le Relazioni - _Sketchnote di [@nitya](https://twitter.com/nitya)_ |
+|Visualizzare le relazioni - _Appunti illustrati di [@nitya](https://twitter.com/nitya)_ |
 
-Continuando con il focus sulla natura della nostra ricerca, scopriamo visualizzazioni interessanti per mostrare le relazioni tra i vari tipi di miele, secondo un dataset derivato dal [Dipartimento dell'Agricoltura degli Stati Uniti](https://www.nass.usda.gov/About_NASS/index.php).
+Continuando con gli esempi incentrati sulla natura, esplora le relazioni tra produzione di miele, numero di colonie, resa e prezzo usando un set di dati ricavato dal [Dipartimento dell’Agricoltura degli Stati Uniti](https://www.nass.usda.gov/About_NASS/index.php). Le righe descrivono stati e anni, non varietà di miele.
 
-Questo dataset di circa 600 elementi mostra la produzione di miele in molti stati americani. Ad esempio, è possibile osservare il numero di colonie, la resa per colonia, la produzione totale, le scorte, il prezzo per libbra e il valore del miele prodotto in un determinato stato dal 1998 al 2012, con una riga per anno per ogni stato.
+Il set di dati contiene 626 osservazioni per stato/e anno, dal 1998 al 2012. Le colonne riportano il numero di colonie, la resa per colonia, la produzione totale, le scorte, il prezzo per libbra e il valore della produzione. Non tutti gli stati sono presenti in ogni anno.
 
-Sarà interessante visualizzare la relazione tra la produzione annuale di un determinato stato e, ad esempio, il prezzo del miele in quello stato. In alternativa, si potrebbe visualizzare la relazione tra la resa per colonia nei vari stati. Questo intervallo di anni copre il devastante 'CCD' o 'Colony Collapse Disorder', osservato per la prima volta nel 2006 (http://npic.orst.edu/envir/ccd.html), rendendo questo dataset particolarmente significativo da studiare. 🐝
+Puoi chiederti come variano produzione e prezzo all’interno di uno stato oppure confrontare la resa per colonia tra stati. Il periodo coincide con le segnalazioni della [sindrome dello spopolamento degli alveari](https://npic.orst.edu/envir/ccd.html), ma questo set di dati non contiene misure dirette di tale sindrome, delle malattie o della salute delle singole api.
 
-## [Quiz pre-lezione](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/22)
+## [Quiz prima della lezione](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-In questa lezione, puoi utilizzare ggplot2, che hai già usato in precedenza, come una buona libreria per visualizzare le relazioni tra variabili. Particolarmente interessante è l'uso delle funzioni `geom_point` e `qplot` di ggplot2, che permettono di creare grafici a dispersione e grafici a linee per visualizzare rapidamente le '[relazioni statistiche](https://ggplot2.tidyverse.org/)', consentendo al data scientist di comprendere meglio come le variabili si relazionano tra loro.
+Usa ggplot2 `geom_point()` e `geom_line()` per esplorare le [relazioni statistiche](https://ggplot2.tidyverse.org/). Inizia con le singole osservazioni, poi riepiloga esplicitamente i valori necessari per una linea annuale.
 
 ## Grafici a dispersione
 
-Utilizza un grafico a dispersione per mostrare come il prezzo del miele si è evoluto anno dopo anno, per stato. ggplot2, utilizzando `ggplot` e `geom_point`, raggruppa comodamente i dati per stato e visualizza i punti dati sia per dati categorici che numerici.
+Usa un grafico a dispersione per mostrare come è cambiato anno dopo anno il prezzo del miele per stato. ggplot2, usando `ggplot` e `geom_point`, raggruppa comodamente i dati per stato e visualizza i punti per dati sia categorici sia numerici. 
 
-Iniziamo importando i dati e Seaborn:
+Iniziamo importando i dati:
+
+Avvia R nella directory della lezione con `ggplot2` già installato; consulta la [guida alla configurazione e alla convalida di R](../README.md). Le 626 osservazioni riguardano 44 stati segnalanti nel periodo 1998–2012, con una copertura variabile di anno in anno. La produzione è misurata in libbre, la resa in libbre per colonia e i prezzi in USD nominali per libbra (non adeguati all’inflazione). Questo set di dati storico non consente di stabilire le cause dei cambiamenti nella salute delle api né di descrivere le condizioni attuali.
 
 ```r
-honey=read.csv('../../data/honey.csv')
+honey=read.csv('../../../data/honey.csv')
 head(honey)
 ```
-Noterai che i dati sul miele contengono diverse colonne interessanti, tra cui anno e prezzo per libbra. Esploriamo questi dati, raggruppati per stato americano:
 
-| stato | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | anno |
+Noterai che i dati sul miele includono diverse colonne interessanti, tra cui anno e prezzo per libbra. Esploriamo questi dati raggruppandoli per stato degli Stati Uniti:
+
+| stato | numero di colonie | resa per colonia | produzione totale | scorte   | prezzo per libbra | valore della produzione | anno |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
 | AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
 | AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
@@ -35,28 +38,31 @@ Noterai che i dati sul miele contengono diverse colonne interessanti, tra cui an
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 | FL    | 230000 | 98          |22540000   | 4508000  | 0.64       | 14426000  | 1998 |
 
-Crea un grafico a dispersione di base per mostrare la relazione tra il prezzo per libbra del miele e il suo stato di origine negli Stati Uniti. Fai in modo che l'asse `y` sia abbastanza alto da visualizzare tutti gli stati:
+
+Crea un semplice grafico a dispersione per mostrare la relazione tra il prezzo del miele per libbra e lo stato degli Stati Uniti da cui proviene. Rendi l’asse `y` abbastanza alto da mostrare tutti gli stati:
 
 ```r
 library(ggplot2)
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(colour = "blue")
 ```
-![scatterplot 1](../../../../../translated_images/it/scatter1.86b8900674d88b26.webp)
 
-Ora, mostra gli stessi dati con una scala di colori che richiami il miele per evidenziare come il prezzo si evolve nel corso degli anni. Puoi farlo aggiungendo un parametro 'scale_color_gradientn' per mostrare il cambiamento anno dopo anno:
+![grafico a dispersione 1](../../../../../translated_images/it/scatter1.86b8900674d88b26.webp)
 
-> ✅ Scopri di più su [scale_color_gradientn](https://www.rdocumentation.org/packages/ggplot2/versions/0.9.1/topics/scale_colour_gradientn) - prova uno schema di colori arcobaleno!
+Ora associa l’anno a una scala cromatica continua per indicare quando è stata registrata ciascuna osservazione:
+
+> ✅ Scopri le scale [viridis](https://ggplot2.tidyverse.org/reference/scale_viridis.html), progettate per rimanere efficaci nelle forme più comuni di deficit della visione dei colori.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state, color=year)) +
-  geom_point()+scale_color_gradientn(colours = colorspace::heat_hcl(7))
+  geom_point()+scale_color_viridis_c(name="Year")
 ```
-![scatterplot 2](../../../../../translated_images/it/scatter2.4d1cbc693bad20e2.webp)
 
-Con questo cambiamento di schema di colori, puoi vedere chiaramente una forte progressione nel corso degli anni in termini di prezzo del miele per libbra. Infatti, se guardi un sottoinsieme di dati per verificare (scegli uno stato, ad esempio l'Arizona), puoi osservare un pattern di aumento dei prezzi anno dopo anno, con poche eccezioni:
+![grafico a dispersione 2](../../../../../translated_images/it/scatter2.4d1cbc693bad20e2.webp)
 
-| stato | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | anno |
+Controlla i valori effettivi di uno stato, invece di affidarti soltanto ai colori. In Arizona, il prezzo nominale è più alto alla fine del periodo che all’inizio, ma non aumenta ogni anno. Affianca il grafico alla tabella, che consente di consultare i valori esatti in modo accessibile:
+
+| stato | numero di colonie | resa per colonia | produzione totale | scorte  | prezzo per libbra | valore della produzione | anno |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
 | AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
 | AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
@@ -74,95 +80,114 @@ Con questo cambiamento di schema di colori, puoi vedere chiaramente una forte pr
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-Un altro modo per visualizzare questa progressione è utilizzare la dimensione, anziché il colore. Per gli utenti daltonici, questa potrebbe essere un'opzione migliore. Modifica la tua visualizzazione per mostrare un aumento del prezzo attraverso un aumento della circonferenza dei punti:
+
+Un altro modo per codificare l’anno è usare la dimensione dei punti. I punti più grandi rappresentano gli anni più recenti, non prezzi più alti; la posizione orizzontale continua a indicare il prezzo. Mantieni la legenda delle dimensioni per distinguere queste codifiche.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(aes(size = year),colour = "blue") +
   scale_size_continuous(range = c(0.25, 3))
 ```
-Puoi vedere la dimensione dei punti aumentare gradualmente.
 
-![scatterplot 3](../../../../../translated_images/it/scatter3.722d21e6f20b3ea2.webp)
+Puoi vedere che i punti aumentano gradualmente di dimensione.
 
-È un semplice caso di domanda e offerta? A causa di fattori come il cambiamento climatico e il collasso delle colonie, c'è meno miele disponibile per l'acquisto anno dopo anno, e quindi il prezzo aumenta?
+![grafico a dispersione 3](../../../../../translated_images/it/scatter3.722d21e6f20b3ea2.webp)
 
-Per scoprire una correlazione tra alcune delle variabili in questo dataset, esploriamo alcuni grafici a linee.
+I cambiamenti nella produzione potrebbero contribuire a spiegare l’andamento dei prezzi? È una domanda da indagare, non una conclusione. Questi dati da soli non permettono di distinguere gli effetti di offerta, domanda, inflazione, cambiamenti nella raccolta dei dati o fattori ambientali. Inizia confrontando i riepiloghi annuali.
 
 ## Grafici a linee
 
-Domanda: C'è un chiaro aumento del prezzo del miele per libbra anno dopo anno? Puoi scoprirlo facilmente creando un singolo grafico a linee:
+Domanda: il prezzo del miele per libbra aumenta chiaramente di anno in anno? Il modo più semplice per scoprirlo è creare un unico grafico a linee:
 
 ```r
-qplot(honey$year,honey$priceperlb, geom='smooth', span =0.5, xlab = "year",ylab = "priceperlb")
-```
-Risposta: Sì, con alcune eccezioni intorno all'anno 2003:
-
-![line chart 1](../../../../../translated_images/it/line1.299b576fbb2a59e6.webp)
-
-Domanda: Bene, nel 2003 possiamo anche vedere un picco nella fornitura di miele? E se guardassimo la produzione totale anno dopo anno?
-
-```python
-qplot(honey$year,honey$totalprod, geom='smooth', span =0.5, xlab = "year",ylab = "totalprod")
+annual <- aggregate(cbind(totalprod, numcol) ~ year, honey, sum)
+prices <- aggregate(priceperlb ~ year, honey, mean)
+annual <- merge(annual, prices, by="year")
+annual$yieldpercol <- annual$totalprod / annual$numcol
+ggplot(annual, aes(year, priceperlb)) +
+  geom_line() + labs(x="Year", y="Mean state price (USD/lb)")
 ```
 
-![line chart 2](../../../../../translated_images/it/line2.3b18fcda7176ceba.webp)
+`priceperlb` è la media non ponderata dei prezzi degli stati segnalanti, non un prezzo nazionale ponderato. `totalprod` e `numcol` sono i totali degli stati segnalanti; `yieldpercol` è la produzione totale divisa per il numero totale di colonie. `geom_line()` collega questi riepiloghi annuali espliciti senza applicare smoothing né una banda di confidenza. Un intervallo attorno alle medie degli stati non misurerebbe l’incertezza relativa a un totale nazionale.
 
-Risposta: Non proprio. Se guardi la produzione totale, sembra effettivamente essere aumentata in quell'anno particolare, anche se generalmente la quantità di miele prodotta è in calo durante questi anni.
+Nel complesso, il prezzo medio degli stati aumenta nell’intero periodo, ma non ogni anno. Per esempio, passa da circa $1.37/per libbra nel 2002 a $1.49/per libbra nel 2003, per poi scendere a $1.28/per libbra nel 2004. Anche il numero di stati segnalanti passa da 44 a 41 nel 2004.
 
-Domanda: In tal caso, cosa potrebbe aver causato quel picco nel prezzo del miele intorno al 2003?
+![grafico a linee 1](../../../../../translated_images/it/line1.299b576fbb2a59e6.webp)
 
-Per scoprirlo, puoi esplorare una griglia di faccette.
-
-## Griglie di faccette
-
-Le griglie di faccette prendono una faccetta del tuo dataset (nel nostro caso, puoi scegliere 'anno' per evitare di produrre troppe faccette). Seaborn può quindi creare un grafico per ciascuna di queste faccette delle coordinate x e y scelte per un confronto visivo più semplice. Il 2003 si distingue in questo tipo di confronto?
-
-Crea una griglia di faccette utilizzando `facet_wrap` come raccomandato dalla [documentazione di ggplot2](https://ggplot2.tidyverse.org/reference/facet_wrap.html).
+La produzione di miele degli stati segnalanti è aumentata o diminuita dal 2002 al 2003? Confronta i totali annuali:
 
 ```r
-ggplot(honey, aes(x=yieldpercol, y = numcol,group = 1)) + 
-  geom_line() + facet_wrap(vars(year))
+ggplot(annual, aes(year, totalprod)) +
+  geom_line() + labs(x="Year", y="Reporting-state production (lb)")
 ```
-In questa visualizzazione, puoi confrontare la resa per colonia e il numero di colonie anno dopo anno, fianco a fianco con un wrap impostato a 3 per le colonne:
 
-![facet grid](../../../../../translated_images/it/facet.491ad90d61c2a7cc.webp)
+![grafico a linee 2](../../../../../translated_images/it/line2.3b18fcda7176ceba.webp)
 
-Per questo dataset, nulla di particolarmente evidente emerge riguardo al numero di colonie e alla loro resa, anno dopo anno e stato per stato. C'è un modo diverso per cercare una correlazione tra queste due variabili?
+La produzione aumenta da 171.265.000 lb nel 2002 a 181.372.000 lb nel 2003, con 44 stati segnalanti in entrambi gli anni. In quell’intervallo sono aumentate sia la produzione sia il prezzo medio degli stati; una semplice spiegazione del tipo «meno produzione significa prezzo più alto» non descrive questo confronto.
 
-## Grafici a linee doppie
+Questo confronto non identifica la causa della variazione del prezzo. Esamina ora le osservazioni a livello statale per vedere quali andamenti sono nascosti dai totali annuali.
 
-Prova un grafico multilinea sovrapponendo due grafici a linee uno sopra l'altro, utilizzando le funzioni `par` e `plot` di R. Tracceremo l'anno sull'asse x e visualizzeremo due assi y. Quindi, visualizza la resa per colonia e il numero di colonie, sovrapposti:
+## Griglie di facet
+
+Una **griglia di facet** ripete lo stesso grafico in pannelli separati per gruppi di osservazioni (in questo caso, un anno per pannello). Usa le stesse variabili e scale sugli assi per facilitare i confronti. ggplot2 rappresenta ogni osservazione di stato/e anno come un punto; non unire stati diversi con una linea, perché non hanno un ordine naturale lungo questo asse.
+
+Crea una griglia di facet usando `facet_wrap` come consigliato dalla [documentazione di ggplot2](https://ggplot2.tidyverse.org/reference/facet_wrap.html). 
 
 ```r
-par(mar = c(5, 4, 4, 4) + 0.3)              
-plot(honey$year, honey$numcol, pch = 16, col = 2,type="l")              
-par(new = TRUE)                             
-plot(honey$year, honey$yieldpercol, pch = 17, col = 3,              
-     axes = FALSE, xlab = "", ylab = "",type="l")
-axis(side = 4, at = pretty(range(y2)))      
-mtext("colony yield", side = 4, line = 3)   
+ggplot(honey, aes(x=yieldpercol, y=numcol)) +
+  geom_point() + facet_wrap(vars(year), ncol=3) +
+  labs(x="Yield per colony (lb)", y="Number of colonies")
 ```
-![superimposed plots](../../../../../translated_images/it/dual-line.fc4665f360a54018.webp)
 
-Sebbene nulla salti all'occhio intorno all'anno 2003, questo ci permette di concludere la lezione con una nota un po' più positiva: mentre il numero di colonie è generalmente in calo, sembra stabilizzarsi anche se la loro resa per colonia diminuisce.
+In questa visualizzazione puoi confrontare, fianco a fianco, la resa per colonia e il numero di colonie di anno in anno, impostando a 3 il numero di colonne prima di andare a capo:
+
+![griglia di facet](../../../../../translated_images/it/facet.491ad90d61c2a7cc.webp)
+
+Cerca gli stati con un numero di colonie o rese insolitamente elevati e verifica nella tabella i punti che ti interessano. Pannelli simili non dimostrano che le condizioni siano rimaste invariate.
+
+## Grafici a linee con doppio asse
+
+Un **grafico a linee con doppio asse** condivide un asse orizzontale, ma assegna a ciascuna serie una scala verticale separata. Le funzioni di R `par()` e `plot()` permettono di confrontare il numero totale di colonie con la resa per colonia, che hanno unità diverse. Leggi ciascuna linea usando il proprio asse etichettato:
+
+
+```r
+old_par <- par(mar=c(5, 4, 4, 4) + 0.3)
+plot(annual$year, annual$numcol, col="blue", type="l",
+     xlab="Year", ylab="Reporting-state colonies")
+par(new=TRUE)
+plot(annual$year, annual$yieldpercol, col="red", type="l",
+     axes=FALSE, xlab="", ylab="")
+axis(side=4, at=pretty(range(annual$yieldpercol)))
+mtext("Colony-weighted yield (lb)", side=4, line=3)
+legend("topright", c("Total colonies", "Weighted yield"), col=c("blue", "red"), lty=1)
+par(old_par)
+```
+
+![grafici sovrapposti](../../../../../translated_images/it/dual-line.fc4665f360a54018.webp)
+
+I doppi assi usano scale scelte indipendentemente; le intersezioni delle linee non implicano valori uguali né un rapporto di causalità. In alternativa, prova a disporre grafici separati uno sopra l’altro, allineandoli verticalmente. Le immagini storiche qui sopra precedono i totali espliciti e i grafici a dispersione suddivisi in facet: interpreta il codice attuale, il periodo 1998–2012 e la copertura variabile degli stati segnalanti, non la salute delle api oggi.
 
 Forza, api, forza!
 
 🐝❤️
+
 ## 🚀 Sfida
 
-In questa lezione, hai imparato un po' di più su altri usi dei grafici a dispersione e delle griglie a linee, incluse le griglie di faccette. Sfida te stesso a creare una griglia di faccette utilizzando un dataset diverso, magari uno che hai usato prima di queste lezioni. Nota quanto tempo impiegano a essere create e quanto devi essere attento al numero di griglie che devi disegnare utilizzando queste tecniche.
-## [Quiz post-lezione](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/23)
+In questa lezione hai imparato qualcosa in più sugli altri usi dei grafici a dispersione e delle griglie di grafici a linee, comprese le griglie di facet. Mettiti alla prova creando una griglia di facet con un set di dati diverso, magari uno già usato prima di queste lezioni. Nota quanto tempo occorre per crearla e fai attenzione al numero di griglie da disegnare con queste tecniche.
 
-## Revisione & Studio Autonomo
+## [Quiz dopo la lezione](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-I grafici a linee possono essere semplici o piuttosto complessi. Fai un po' di lettura nella [documentazione di ggplot2](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) sui vari modi in cui puoi costruirli. Prova a migliorare i grafici a linee che hai costruito in questa lezione con altri metodi elencati nei documenti.
+## Ripasso e studio autonomo
+
+I grafici a linee possono essere semplici o piuttosto complessi. Leggi qualcosa nella [documentazione di ggplot2](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) sui diversi modi per crearli. Prova ad arricchire i grafici a linee realizzati in questa lezione con altri metodi descritti nella documentazione.
+
 ## Compito
 
-[Immergiti nell'alveare](assignment.md)
+[Immergiti nell’alveare](../../12-visualization-relationships/assignment.md)
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche potrebbero contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si consiglia una traduzione professionale eseguita da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

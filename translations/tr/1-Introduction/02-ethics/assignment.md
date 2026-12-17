@@ -1,26 +1,34 @@
-## Veri Etiği Vaka Çalışması Yazın
+## Bir Veri Etiği Vaka Çalışması Yazın
 
 ## Talimatlar
 
-[Veri Etiği Zorlukları](README.md#2-ethics-challenges) hakkında çeşitli şeyler öğrendiniz ve gerçek dünya bağlamlarında veri etiği zorluklarını yansıtan bazı [Vaka Çalışmaları](README.md#3-case-studies) örneklerini gördünüz.
+çeşitli [Veri Etiği Zorlukları](README.md#2-ethics-challenges) ve bazı [Vaka Çalışmalarını](README.md#3-case-studies) gerçek dünya bağlamlarındaki veri etiği zorluklarını yansıtan.
 
-Bu ödevde, kendi deneyiminizden veya aşina olduğunuz ilgili bir gerçek dünya bağlamından bir veri etiği zorluğunu yansıtan kendi vaka çalışmanızı yazacaksınız. Sadece şu adımları izleyin:
+Bu ödevde, kendi deneyiminizden veya aşina olduğunuz uygun bir gerçek dünya bağlamından bir veri etiği zorluğunu yansıtan kendi vaka çalışmanızı yazacaksınız. Şu adımları uygulamanız yeterli:
 
-1. `Bir Veri Etiği Zorluğu Seçin`. [Ders örneklerine](README.md#2-ethics-challenges) bakın veya ilham almak için [Deon Checklist](https://deon.drivendata.org/examples/) gibi çevrimiçi örnekleri inceleyin.
+1. `Pick a Data Ethics Challenge`. Şunlara göz atın [ders örneklerine](README.md#2-ethics-challenges) veya şu örnekleri çevrimiçi olarak inceleyin: [Deon Checklist](https://deon.drivendata.org/examples/) ilham almak için.
 
-2. `Gerçek Dünya Örneğini Tanımlayın`. Bu belirli zorluğun meydana geldiği bir durumu düşünün (manşetler, araştırma çalışması vb.) veya yaşadığınız bir durumu (yerel topluluk). Bu zorlukla ilgili veri etiği sorularını düşünün - ve bu sorunun neden olduğu potansiyel zararları veya istenmeyen sonuçları tartışın. Bonus puan: Bu zorluğun olumsuz etkisini ortadan kaldırmaya veya hafifletmeye yardımcı olabilecek potansiyel çözümler veya süreçler hakkında düşünün.
+2. `Describe a Real World Example`. Etkilenen kişileri, toplanan verileri, kararları kimin verdiğini ve olası en az iki zararı belirleyin. Belgelenmiş olguları yorumunuzdan ayırın. Her zarar için bir azaltma önlemi, bunu kimin uygulayacağını ve işe yarayıp yaramadığını nasıl kontrol edeceğinizi önerin. Geriye kalan bir riski tartışın.
 
-3. `İlgili Kaynaklar Listesi Sağlayın`. Bunun gerçek bir dünya olayı olduğunu kanıtlamak için bir veya daha fazla kaynak paylaşın (bir makaleye bağlantı, kişisel blog yazısı veya görüntü, çevrimiçi araştırma makalesi vb.). Bonus puan: Olaydan kaynaklanan potansiyel zararları ve sonuçları gösteren veya tekrarını önlemek için alınan olumlu adımları vurgulayan kaynaklar paylaşın.
+3. `Provide a Related Resources list`. Bir veya daha fazla kaynak paylaşın (bir makaleye, kişisel blog gönderisine, görsele, çevrimiçi araştırma makalesine vb. bağlantılar) bunun gerçek dünyada yaşanmış bir olay olduğunu kanıtlamak için. Ek puan: olaydan kaynaklanan olası zararları ve sonuçları da gösteren ya da tekrarını önlemek için atılan olumlu adımları vurgulayan kaynaklar paylaşın.
 
 
 
-## Değerlendirme Ölçütü
+## Değerlendirme Ölçütleri
 
-Örnek Niteliğinde | Yeterli | Geliştirme Gerekiyor
+Bir tarih ve en az bir birincil kaynak ekleyin (örneğin, bir düzenleyici kurumun kararı veya bir kuruluşun yayımladığı rapor). Kendi deneyiminizden özel kişisel verileri dahil etmeyin.
+
+Üstün | Yeterli | Geliştirilmeli
 --- | --- | -- |
-Bir veya daha fazla veri etiği zorluğu tanımlanmıştır. <br/> <br/> Vaka çalışması, bu zorluğu yansıtan gerçek bir dünya olayını açıkça tanımlar ve neden olduğu istenmeyen sonuçları veya zararları vurgular. <br/><br/> Bunun gerçekleştiğini kanıtlamak için en az bir bağlantılı kaynak vardır. | Bir veri etiği zorluğu tanımlanmıştır. <br/><br/> En az bir ilgili zarar veya sonuç kısaca tartışılmıştır. <br/><br/> Ancak tartışma sınırlıdır veya gerçek dünya olayını kanıtlama açısından eksiktir. | Bir veri zorluğu tanımlanmıştır. <br/><br/> Ancak açıklama veya kaynaklar zorluğu yeterince yansıtmıyor veya bunun gerçek dünya olayını kanıtlamıyor. |
+Paydaşları, iki zararı, tarihli kanıtları, uygulanabilir iki azaltma önlemini ve kalan bir riski belirler; olguları yorumdan ayırır | Kanıtlarla desteklenen bir olayı ve paydaşları belirler; en az bir zararı ve uygulanabilir bir azaltma önlemini belirtir | Destekleyici kanıt, etkilenen kişiler veya uygulanabilir bir azaltma önlemi sunmaz |
+
+## Örnek kaynak gösterme yaklaşımı
+
+Dersin 2019 tarihli FTC-Facebook uzlaşması için, olayı daha sonra yaşanan bir veri ihlaline atfetmek yerine FTC kararına atıfta bulunun. Açıklanmayan veri paylaşımının ve etkisiz rızanın risklerini açıklayın; veri toplamayı sınırlandırmayı ve rıza sürecini bağımsız olarak denetlemeyi önerin. Denetim, uyumluluğu kontrol edebilir ancak tek başına kullanıcıların her sonucu anladığını göstermez.
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlama veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

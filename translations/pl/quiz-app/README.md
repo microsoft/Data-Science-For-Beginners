@@ -1,13 +1,14 @@
 # Quizy
 
 Quizy te są quizami przed wykładem i po nim, przeznaczonymi dla programu nauczania z zakresu data science w https://aka.ms/datascience-beginners
+
 ## Dodawanie przetłumaczonego zestawu quizów
 
-Dodaj tłumaczenie quizu, tworząc odpowiadające mu struktury quizów w `assets/translations` folderach. Oryginalne quizy znajdują się w `assets/translations/en`. Quizy są podzielone na kilka grup. Upewnij się, że numeracja jest zgodna z odpowiednią sekcją quizów. Program nauczania obejmuje łącznie 40 quizów, numerowanych od 0.
+Dodaj tłumaczenie quizu, tworząc odpowiadające mu struktury quizów w `src/assets/translations` folderach. Oryginalne quizy znajdują się w `src/assets/translations/en`. Quizy są podzielone na kilka grup. Pamiętaj, aby dopasować numerację do właściwej sekcji quizu. W tym programie nauczania są łącznie 40 quizy, a numeracja zaczyna się od 0.
 
 Po edycji tłumaczeń zmodyfikuj plik index.js w folderze tłumaczenia, aby zaimportować wszystkie pliki zgodnie z konwencjami opisanymi w `en`.
 
-Edytuj plik `index.js` w `assets/translations` , aby zaimportować nowe przetłumaczone pliki.
+Edytuj plik `index.js` w `src/assets/translations` , aby zaimportować nowe przetłumaczone pliki.
 
 Następnie edytuj listę rozwijaną w `App.vue` tej aplikacji, aby dodać swój język. Dopasuj lokalny skrót do nazwy folderu swojego języka.
 
@@ -17,8 +18,9 @@ Na koniec zmodyfikuj wszystkie linki do quizów w przetłumaczonych lekcjach, je
 
 ## Konfiguracja projektu
 
-Użyj Node.js w wersji 22.13.0 lub nowszej (22.x), 24+ (24.x), 26 lub nowszej oraz npm.
-Uruchom te polecenia z `quiz-app`:
+Użyj Node.js 22.22.2+ (22.x), 24.15.0+ (24.x), lub 26+ oraz npm.
+Wspólne kontrole procesu dostarczania przeprowadzono przy użyciu Node.js 22.24.0.
+Uruchom te polecenia w `quiz-app`:
 
 ```sh
 npm ci
@@ -26,13 +28,15 @@ npm ci
 
 ### Kompiluje i uruchamia ponownie aplikację po zmianach na potrzeby programowania
 
-```
+```sh
 npm run serve
 ```
 
+Otwórz adres wyświetlony przez Vite, zwykle `http://localhost:5173`.
+
 ### Kompiluje i minifikuje aplikację na potrzeby produkcji
 
-```
+```sh
 npm run build
 ```
 
@@ -51,7 +55,10 @@ npm test
 npm audit
 ```
 
-Testy obejmują routing quizów, wybór lokalizacji, informację zwrotną o odpowiedziach i ukończenie quizu.
+Testy weryfikują wszystkie 40 angielskich identyfikatorów quizów i kluczy odpowiedzi, a także dla każdego pytania
+obsługę błędnych odpowiedzi,/ponawianie prób,/zachowanie po ukończeniu, odzyskiwanie po nieprawidłowym ID, wybór języka,
+ponowne użycie tras i baz wdrożeniowych. Pytania są wyświetlane zgodnie z danymi każdego quizu,
+a nie według ustalonej na sztywno liczby pytań. Po ukończeniu quizu przyciski odpowiedzi są ukrywane.
 
 ### Dostosowywanie konfiguracji
 
@@ -60,99 +67,56 @@ Aplikacja korzysta z Vue 3, Vue Router 4, vue-i18n 11 i Vite. Zobacz
 już wymagane. Dane quizów nadal znajdują się w `src/assets/translations`; są renderowane
 jako zwykły tekst, a nie kompilowane jako szablony wiadomości vue-i18n.
 
-Domyślna publiczna ścieżka bazowa to `/`. Aby wdrożyć aplikację w podścieżce, uruchom
+Domyślną publiczną ścieżką bazową jest `/`. W przypadku wdrożenia w podścieżce uruchom
 `npm run build -- --base=/quizzes/` (lub `npm run serve -- --base=/quizzes/`
-na potrzeby programowania lokalnego). Historia routera i adresy URL zasobów korzystają z tej samej ścieżki bazowej.
-Skonfiguruj serwer tak, aby udostępniał `index.html` dla tras historii, takich jak `/quiz/0`;
-przy wdrożeniu w podścieżce skonfiguruj ten fallback również dla tej podścieżki.
-Istniejące pliki `public/routes.json` i favicon są kopiowane do `dist` bez zmian.
-Wdróż `dist`, a nie folder źródłowy. Śledzone pliki `dist` są generowane ponownie
-za pomocą `npm run build`; przebuduj aplikację po zmianach zależności lub kodu źródłowego.
+na potrzeby lokalnego developmentu). Historia routera i adresy URL zasobów korzystają z tej samej ścieżki bazowej.
+Skonfiguruj serwer tak, aby obsługiwał `index.html` dla tras historii, takich jak `/quiz/0`;
+w przypadku wdrożenia w podścieżce ogranicz ten mechanizm zapasowy również do podścieżki.
+`public/staticwebapp.config.json` zapewnia mechanizm zapasowy historii dla wdrożenia w katalogu głównym w Azure Static
+Web Apps; zasoby są wykluczone, więc brakujące pliki zwracają błąd 404.
+W przypadku wdrożenia w podścieżce zmień mechanizm zapasowy serwera na `/quizzes/index.html`.
+Przestarzała `routes.json` konfiguracja nie jest używana.
+Wdróż `dist`, a nie folder źródłowy. Śledzone `dist` pliki są ponownie generowane
+za pomocą `npm run build`; przebuduj projekt po zmianach zależności lub źródeł.
 
-`?loc=en`, `?loc=es`, a istniejące częściowe tłumaczenie `?loc=fr` nadal jest obsługiwane. Nieznane lub powtórzone parametry lokalizacji powodują przejście na język angielski.
-Linki do strony głównej i quizów zachowują wybraną lokalizację.
-Podziękowania: dziękujemy twórcom pierwotnej wersji tej aplikacji z quizami:
+`?loc=en`, `?loc=es`, a istniejące częściowe `?loc=fr` tłumaczenie nadal
+jest obsługiwane. Nieznane lub powtórzone parametry lokalizacji powodują powrót do języka angielskiego.
+Linki do strony głównej i quizu zachowują wybraną lokalizację.
+Nieprawidłowe identyfikatory quizów wyświetlają link umożliwiający powrót zamiast pustej karty quizu.
+
+Z katalogu głównego repozytorium, `npm run test:browser` tworzy odizolowane kopie produkcyjne
+dla `/` oraz `/quizzes/`, testuje bezpośrednie ładowanie i ponowne ładowanie w Chromium, a następnie
+sprawdza pasek boczny Docsify oraz obrazy lokalne. Usuwa swoje kopie kompilacji i
+zatrzymuje lokalny serwer nawet w razie niepowodzenia; nigdy nie zastępuje śledzonych `dist` plików.
+Część Docsify wymaga dostępu do przypiętych zasobów CDN w `index.html`.
 
 Wdrażanie w Azure https://github.com/arpan45/simple-quiz-vue
 
 ## Oto instrukcja krok po kroku, która pomoże Ci rozpocząć:
 
-Forkuj repozytorium GitHub
+Wdrożenie na platformie Azure jest opcjonalne; program nauczania i lokalne quizy nie wymagają
+płatnego zasobu w chmurze. Najpierw sprawdź wybrany plan, uprawnienia i koszty.
 
-1. Upewnij się, że kod statycznej aplikacji internetowej znajduje się w Twoim repozytorium GitHub. Utwórz fork tego repozytorium.
-Utwórz statyczną aplikację internetową w Azure
+Postępuj zgodnie z aktualnym [przewodnikiem szybkiego startu Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+aby połączyć repozytorium, nad którym masz kontrolę. Użyj następujących ustawień kompilacji dla tej aplikacji:
 
-2. Utwórz konto
-- i [konto Azure](http://azure.microsoft.com)
-- Przejdź do [portalu Azure](https://portal.azure.com) 
-- Kliknij „Utwórz zasób” i wyszukaj „Static Web App”.
-- Kliknij „Utwórz”.
+| Ustawienie | Wartość |
+| --- | --- |
+| Lokalizacja aplikacji | `quiz-app` |
+| Lokalizacja API | Pozostaw puste; ta aplikacja quizowa nie ma API |
+| Lokalizacja wyjściowa | `dist` |
+| Polecenie kompilacji | `npm run build` |
 
-3. Skonfiguruj statyczną aplikację internetową
-- Podstawowe informacje: Subskrypcja: wybierz swoją subskrypcję Azure.
-- Grupa zasobów: utwórz nową grupę zasobów lub użyj istniejącej.
-- Nazwa: podaj nazwę statycznej aplikacji internetowej.
-- Region: wybierz region położony najbliżej użytkowników.
+Przejrzyj przepływ pracy wygenerowany dla wdrożenia, zamiast kopiować stary
+szablon przepływu pracy. Przechowuj dane uwierzytelniające do wdrożenia w sekretach GitHub Actions, nigdy
+w plikach źródłowych ani wynikach notebooków. Użyj obsługiwanej wersji Node.js opisanej
+powyżej i instaluj zależności za pomocą `npm ci`.
 
-- #### Szczegóły wdrożenia:
-- Źródło: wybierz „GitHub”.
-- Konto GitHub: zezwól Azure na dostęp do swojego konta GitHub.
-- Organizacja: wybierz swoją organizację GitHub.
-- Repozytorium: wybierz repozytorium zawierające kod statycznej aplikacji internetowej.
-- Gałąź: wybierz gałąź, z której chcesz wdrażać aplikację.
-
-- #### Szczegóły kompilacji:
-- Ustawienia wstępne kompilacji: wybierz framework, w którym zbudowano aplikację (np. React, Angular, Vue itp.).
-- Lokalizacja aplikacji: określ folder zawierający kod aplikacji (np. / jeśli znajduje się w katalogu głównym).
-- Lokalizacja API: jeśli masz API, określ jego lokalizację (opcjonalnie).
-- Lokalizacja wynikowa: określ folder, w którym generowane są pliki wynikowe kompilacji (np. build lub dist).
-
-4. Sprawdź i utwórz
-Sprawdź ustawienia i kliknij „Utwórz”. Azure skonfiguruje wymagane zasoby i utworzy przepływ pracy GitHub Actions w Twoim repozytorium.
-
-5. Przepływ pracy GitHub Actions
-Azure automatycznie utworzy plik przepływu pracy GitHub Actions w Twoim repozytorium (.github/workflows/azure-static-web-apps-<name>.yml). Ten przepływ pracy będzie obsługiwać proces kompilacji i wdrażania.
-
-6. Monitorowanie wdrożenia
-Przejdź do karty „Actions” w swoim repozytorium GitHub.
-Powinien być widoczny uruchomiony przepływ pracy. Skompiluje on statyczną aplikację internetową i wdroży ją w Azure.
-Po zakończeniu przepływu pracy aplikacja będzie dostępna pod podanym adresem URL Azure.
-
-### Przykładowy plik przepływu pracy
-
-Oto przykład tego, jak może wyglądać plik przepływu pracy GitHub Actions:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Dodatkowe materiały
-- [Dokumentacja Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [Dokumentacja GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+Kompilacja kopiuje `public/staticwebapp.config.json` do `dist`. Zobacz aktualną
+[dokumentację konfiguracji](https://learn.microsoft.com/azure/static-web-apps/configuration)
+dotyczącą mechanizmu awaryjnego nawigacji i wdrożeń w podścieżkach. Po wdrożeniu otwórz i
+odśwież bezpośredni adres URL quizu, taki jak `/quiz/0?loc=en`; sprawdź, czy brakujące adresy URL zasobów
+zwracają kod 404 zamiast strony HTML będącej punktem wejścia.
 
 ---
 

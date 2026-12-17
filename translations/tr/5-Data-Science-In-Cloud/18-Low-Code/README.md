@@ -1,339 +1,418 @@
-# Bulutta Veri Bilimi: "Düşük Kod/Hiç Kod" Yöntemi
-
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
-|:---:|
-| Bulutta Veri Bilimi: Düşük Kod - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
-
-İçindekiler:
-
-- [Bulutta Veri Bilimi: "Düşük Kod/Hiç Kod" Yöntemi](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Ders Öncesi Test](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [1. Giriş](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.1 Azure Machine Learning Nedir?](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.2 Kalp Yetmezliği Tahmin Projesi:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.3 Kalp Yetmezliği Veri Seti:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [2. Azure ML Studio'da Düşük Kod/Hiç Kod ile Model Eğitimi](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.1 Azure ML Çalışma Alanı Oluşturma](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.2 Hesaplama Kaynakları](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.1 Hesaplama Kaynakları için Doğru Seçenekleri Belirleme](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.2 Hesaplama Kümesi Oluşturma](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.3 Veri Setini Yükleme](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.4 AutoML ile Düşük Kod/Hiç Kod Eğitimi](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [3. Düşük Kod/Hiç Kod Model Dağıtımı ve Uç Nokta Tüketimi](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.1 Model Dağıtımı](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.2 Uç Nokta Tüketimi](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [🚀 Zorluk](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Ders Sonrası Test](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Gözden Geçirme ve Kendi Kendine Çalışma](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Ödev](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ds/quiz/34)
-
-## 1. Giriş
-### 1.1 Azure Machine Learning Nedir?
-
-Azure bulut platformu, yeni çözümler geliştirmenize yardımcı olmak için tasarlanmış 200'den fazla ürün ve bulut hizmetinden oluşur. Veri bilimciler, verileri keşfetmek ve ön işlemek, çeşitli model eğitim algoritmalarını denemek ve doğru modeller üretmek için çok fazla çaba harcarlar. Bu görevler zaman alıcıdır ve genellikle pahalı hesaplama donanımını verimsiz bir şekilde kullanır.
-
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109), Azure'da makine öğrenimi çözümleri oluşturmak ve işletmek için bulut tabanlı bir platformdur. Veri bilimcilerin verileri hazırlamasına, modelleri eğitmesine, tahmin hizmetlerini yayınlamasına ve kullanımını izlemesine yardımcı olan çok çeşitli özellikler ve yetenekler içerir. En önemlisi, model eğitimiyle ilgili zaman alıcı görevlerin çoğunu otomatikleştirerek verimliliklerini artırır; ve yalnızca kullanıldığında maliyet oluşturan, büyük veri hacimlerini etkili bir şekilde işlemek için ölçeklenen bulut tabanlı hesaplama kaynaklarını kullanmalarını sağlar.
-
-Azure ML, geliştiriciler ve veri bilimciler için makine öğrenimi iş akışlarıyla ilgili tüm araçları sağlar. Bunlar şunları içerir:
-
-- **Azure Machine Learning Studio**: Model eğitimi, dağıtımı, otomasyonu, takibi ve varlık yönetimi için düşük kod ve hiç kod seçenekleri sunan bir web portalıdır. Studio, Azure Machine Learning SDK ile entegre bir deneyim sağlar.
-- **Jupyter Notebooks**: ML modellerini hızlı bir şekilde prototiplemek ve test etmek için kullanılır.
-- **Azure Machine Learning Designer**: Düşük kod ortamında deneyler oluşturmak ve ardından boru hatlarını dağıtmak için modülleri sürükleyip bırakmanıza olanak tanır.
-- **Otomatik Makine Öğrenimi Arayüzü (AutoML)**: Makine öğrenimi modeli geliştirme sürecindeki yinelemeli görevleri otomatikleştirir, yüksek ölçek, verimlilik ve üretkenlikle ML modelleri oluşturmanıza olanak tanır, model kalitesini korurken.
-- **Veri Etiketleme**: Verileri otomatik olarak etiketlemek için destekli bir ML aracıdır.
-- **Visual Studio Code için Makine Öğrenimi Uzantısı**: ML projeleri oluşturmak ve yönetmek için tam özellikli bir geliştirme ortamı sağlar.
-- **Makine Öğrenimi CLI**: Azure ML kaynaklarını komut satırından yönetmek için komutlar sağlar.
-- **PyTorch, TensorFlow, Scikit-learn gibi açık kaynaklı çerçevelerle entegrasyon**: Eğitim, dağıtım ve uçtan uca makine öğrenimi sürecini yönetmek için.
-- **MLflow**: Makine öğrenimi deneylerinizin yaşam döngüsünü yönetmek için açık kaynaklı bir kütüphanedir. **MLFlow Takibi**, deney ortamınızdan bağımsız olarak eğitim çalıştırma metriklerinizi ve model eserlerinizi kaydeden ve izleyen bir MLflow bileşenidir.
-
-### 1.2 Kalp Yetmezliği Tahmin Projesi:
-
-Projeler yapmak ve oluşturmak, becerilerinizi ve bilginizi test etmenin en iyi yoludur. Bu derste, Azure ML Studio'da kalp yetmezliği saldırılarını tahmin etmek için bir veri bilimi projesi oluşturmanın iki farklı yolunu keşfedeceğiz: Düşük Kod/Hiç Kod ve Azure ML SDK kullanarak. Aşağıdaki şemada gösterildiği gibi:
-
-![project-schema](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/project-schema.PNG)
-
-Her yöntemin kendi avantajları ve dezavantajları vardır. Düşük Kod/Hiç Kod yöntemi, bir GUI (Grafiksel Kullanıcı Arayüzü) ile etkileşim gerektirdiğinden, kod bilgisi olmadan başlamayı kolaylaştırır. Bu yöntem, projenin uygulanabilirliğini hızlı bir şekilde test etmeyi ve POC (Kavram Kanıtı) oluşturmayı sağlar. Ancak, proje büyüdükçe ve üretime hazır hale gelmesi gerektiğinde, GUI üzerinden kaynak oluşturmak uygun değildir. Kaynakların oluşturulmasından modelin dağıtımına kadar her şeyi programlı bir şekilde otomatikleştirmemiz gerekir. İşte bu noktada Azure ML SDK'yı nasıl kullanacağınızı bilmek kritik hale gelir.
-
-|                   | Düşük Kod/Hiç Kod | Azure ML SDK              |
-|-------------------|------------------|---------------------------|
-| Kod Bilgisi       | Gerekli değil    | Gerekli                  |
-| Geliştirme Süresi | Hızlı ve kolay   | Kod bilgisine bağlı       |
-| Üretime Hazır     | Hayır            | Evet                      |
-
-### 1.3 Kalp Yetmezliği Veri Seti:
-
-Kardiyovasküler hastalıklar (CVD'ler), dünya genelinde ölümlerin %31'ini oluşturarak, küresel olarak bir numaralı ölüm nedenidir. Tütün kullanımı, sağlıksız beslenme ve obezite, fiziksel hareketsizlik ve zararlı alkol kullanımı gibi çevresel ve davranışsal risk faktörleri, tahmin modelleri için özellik olarak kullanılabilir. Bir CVD gelişme olasılığını tahmin edebilmek, yüksek riskli kişilerde saldırıları önlemek için büyük bir fayda sağlayabilir.
-
-Kaggle, bu proje için kullanacağımız [Kalp Yetmezliği veri setini](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data) halka açık hale getirmiştir. Veri setini şimdi indirebilirsiniz. Bu, 13 sütun (12 özellik ve 1 hedef değişken) ve 299 satırdan oluşan bir tabular veri setidir.
-
-|    | Değişken Adı              | Tür             | Açıklama                                                | Örnek             |
-|----|---------------------------|-----------------|--------------------------------------------------------|-------------------|
-| 1  | age                       | sayısal         | Hastanın yaşı                                          | 25                |
-| 2  | anaemia                   | boolean         | Kırmızı kan hücreleri veya hemoglobin azalması         | 0 veya 1          |
-| 3  | creatinine_phosphokinase  | sayısal         | Kanda CPK enzimi seviyesi                              | 542               |
-| 4  | diabetes                  | boolean         | Hastanın diyabeti olup olmadığı                        | 0 veya 1          |
-| 5  | ejection_fraction         | sayısal         | Her kasılmada kalpten çıkan kan yüzdesi                | 45                |
-| 6  | high_blood_pressure       | boolean         | Hastanın hipertansiyonu olup olmadığı                  | 0 veya 1          |
-| 7  | platelets                 | sayısal         | Kanda bulunan trombositler                             | 149000            |
-| 8  | serum_creatinine          | sayısal         | Kanda serum kreatinin seviyesi                         | 0.5               |
-| 9  | serum_sodium              | sayısal         | Kanda serum sodyum seviyesi                            | jun               |
-| 10 | sex                       | boolean         | Kadın veya erkek                                       | 0 veya 1          |
-| 11 | smoking                   | boolean         | Hastanın sigara içip içmediği                          | 0 veya 1          |
-| 12 | time                      | sayısal         | Takip süresi (gün)                                     | 4                 |
-|----|---------------------------|-----------------|--------------------------------------------------------|-------------------|
-| 21 | DEATH_EVENT [Hedef]       | boolean         | Takip süresi boyunca hastanın ölüp ölmediği            | 0 veya 1          |
-
-Veri setini aldıktan sonra, Azure'da projeye başlayabiliriz.
-
-## 2. Azure ML Studio'da Düşük Kod/Hiç Kod ile Model Eğitimi
-### 2.1 Azure ML Çalışma Alanı Oluşturma
-Azure ML'de bir model eğitmek için önce bir Azure ML çalışma alanı oluşturmanız gerekir. Çalışma alanı, Azure Machine Learning için üst düzey bir kaynaktır ve Azure Machine Learning kullanırken oluşturduğunuz tüm eserlerle çalışmak için merkezi bir yer sağlar. Çalışma alanı, günlükler, metrikler, çıktı ve betiklerinizin bir anlık görüntüsü dahil olmak üzere tüm eğitim çalıştırmalarının geçmişini tutar. Bu bilgileri, hangi eğitim çalıştırmasının en iyi modeli ürettiğini belirlemek için kullanırsınız. [Daha fazla bilgi edinin](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-En güncel işletim sisteminizle uyumlu tarayıcıyı kullanmanız önerilir. Desteklenen tarayıcılar şunlardır:
-
-- Microsoft Edge (Yeni Microsoft Edge, en son sürüm. Microsoft Edge legacy değil)
-- Safari (en son sürüm, yalnızca Mac)
-- Chrome (en son sürüm)
-- Firefox (en son sürüm)
-
-Azure Machine Learning'i kullanmak için Azure aboneliğinizde bir çalışma alanı oluşturun. Daha sonra bu çalışma alanını, makine öğrenimi iş yüklerinizle ilgili veri, hesaplama kaynakları, kod, modeller ve diğer eserleri yönetmek için kullanabilirsiniz.
-
-> **_NOT:_** Azure aboneliğiniz, Azure Machine Learning çalışma alanı aboneliğinizde var olduğu sürece veri depolama için küçük bir miktar ücretlendirilir, bu nedenle Azure Machine Learning çalışma alanını artık kullanmadığınızda silmenizi öneririz.
-
-1. Microsoft kimlik bilgilerinizi kullanarak [Azure portalına](https://ms.portal.azure.com/) giriş yapın.
-2. **＋Kaynak Oluştur** seçeneğini seçin.
-   
-   ![workspace-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-1.PNG)
-
-   Machine Learning'i arayın ve Machine Learning kutucuğunu seçin.
-
-   ![workspace-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-2.PNG)
-
-   Oluştur düğmesine tıklayın.
-
-   ![workspace-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-3.PNG)
-
-   Ayarları şu şekilde doldurun:
-   - Abonelik: Azure aboneliğiniz
-   - Kaynak grubu: Bir kaynak grubu oluşturun veya seçin
-   - Çalışma alanı adı: Çalışma alanınız için benzersiz bir ad girin
-   - Bölge: Size en yakın coğrafi bölgeyi seçin
-   - Depolama hesabı: Çalışma alanınız için oluşturulacak varsayılan yeni depolama hesabını not edin
-   - Anahtar kasası: Çalışma alanınız için oluşturulacak varsayılan yeni anahtar kasasını not edin
-   - Uygulama içgörüleri: Çalışma alanınız için oluşturulacak varsayılan yeni uygulama içgörüleri kaynağını not edin
-   - Kapsayıcı kaydı: Yok (Bir model ilk kez bir kapsayıcıya dağıtıldığında otomatik olarak oluşturulacaktır)
-
-    ![workspace-4](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-4.PNG)
-
-   - İnceleme + oluştur düğmesine ve ardından oluştur düğmesine tıklayın.
-3. Çalışma alanınızın oluşturulmasını bekleyin (bu birkaç dakika sürebilir). Daha sonra Azure hizmetindeki Machine Learning üzerinden portaldan ona gidin.
-4. Çalışma alanınızın Genel Bakış sayfasında, Azure Machine Learning stüdyosunu başlatın (veya yeni bir tarayıcı sekmesi açarak https://ml.azure.com adresine gidin) ve Microsoft hesabınızı kullanarak Azure Machine Learning stüdyosuna giriş yapın. İstendiğinde, Azure dizininizi ve aboneliğinizi ve Azure Machine Learning çalışma alanınızı seçin.
-   
-![workspace-5](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-5.PNG)
-
-5. Azure Machine Learning stüdyosunda, arayüzdeki çeşitli sayfaları görüntülemek için sol üstteki ☰ simgesini değiştirin. Çalışma alanınızdaki kaynakları yönetmek için bu sayfaları kullanabilirsiniz.
-
-![workspace-6](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-6.PNG)
-
-Çalışma alanınızı Azure portalını kullanarak yönetebilirsiniz, ancak veri bilimciler ve Makine Öğrenimi operasyon mühendisleri için Azure Machine Learning Studio, çalışma alanı kaynaklarını yönetmek için daha odaklanmış bir kullanıcı arayüzü sağlar.
-
-### 2.2 Hesaplama Kaynakları
-
-Hesaplama Kaynakları, model eğitimi ve veri keşfi süreçlerini çalıştırabileceğiniz bulut tabanlı kaynaklardır. Oluşturabileceğiniz dört tür hesaplama kaynağı vardır:
-
-- **Hesaplama Örnekleri**: Veri bilimcilerin veri ve modellerle çalışmak için kullanabileceği geliştirme iş istasyonları. Bu, bir Sanal Makine (VM) oluşturmayı ve bir notebook örneği başlatmayı içerir. Daha sonra bir notebook'tan bir hesaplama kümesi çağırarak bir model eğitebilirsiniz.
-- **Hesaplama Kümeleri**: Deney kodunun talep üzerine işlenmesi için ölçeklenebilir VM kümeleri. Model eğitimi sırasında buna ihtiyacınız olacak. Hesaplama kümeleri ayrıca özel GPU veya CPU kaynaklarını da kullanabilir.
-- **Tahmin Kümeleri**: Eğitilmiş modellerinizi kullanan tahmin hizmetleri için dağıtım hedefleri.
-- **Bağlı Hesaplama**: Sanal Makineler veya Azure Databricks kümeleri gibi mevcut Azure hesaplama kaynaklarına bağlantılar.
-
-#### 2.2.1 Hesaplama Kaynaklarınız için Doğru Seçenekleri Seçmek
-
-Bir hesaplama kaynağı oluştururken dikkate alınması gereken bazı önemli faktörler vardır ve bu seçimler kritik kararlar olabilir.
-
-**CPU mu yoksa GPU mu gerekiyor?**
-
-CPU (Merkezi İşlem Birimi), bir bilgisayar programını oluşturan talimatları çalıştıran elektronik devredir. GPU (Grafik İşlem Birimi), grafikle ilgili kodları çok yüksek bir hızda çalıştırabilen özel bir elektronik devredir.
-
-CPU ve GPU mimarisi arasındaki temel fark, CPU'nun geniş bir görev yelpazesini hızlı bir şekilde (CPU saat hızı ile ölçülür) işlemek için tasarlanmış olmasıdır, ancak aynı anda çalıştırılabilecek görevlerin eşzamanlılığı sınırlıdır. GPU'lar paralel hesaplama için tasarlanmıştır ve bu nedenle derin öğrenme görevlerinde çok daha iyidir.
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| Daha ucuz                               | Daha pahalı                 |
-| Daha düşük eşzamanlılık seviyesi        | Daha yüksek eşzamanlılık seviyesi |
-| Derin öğrenme modellerini eğitmede daha yavaş | Derin öğrenme için ideal    |
-
-**Küme Boyutu**
-
-Daha büyük kümeler daha pahalıdır ancak daha iyi yanıt verebilirlik sağlar. Bu nedenle, zamanınız varsa ancak yeterli paranız yoksa, küçük bir küme ile başlamalısınız. Tersine, paranız varsa ancak fazla zamanınız yoksa, daha büyük bir küme ile başlamalısınız.
-
-**VM Boyutu**
-
-Zaman ve bütçe kısıtlamalarınıza bağlı olarak, RAM, disk, çekirdek sayısı ve saat hızının boyutunu değiştirebilirsiniz. Bu parametrelerin tümünü artırmak daha maliyetli olacaktır, ancak daha iyi performans sağlayacaktır.
-
-**Adanmış veya Düşük Öncelikli Örnekler?**
-
-Düşük öncelikli bir örnek, kesintiye uğrayabilir anlamına gelir: Temelde, Microsoft Azure bu kaynakları alıp başka bir göreve atayabilir ve böylece bir işi kesintiye uğratabilir. Adanmış bir örnek, yani kesintiye uğramaz, işin sizin izniniz olmadan asla sonlandırılmayacağı anlamına gelir. Bu, zaman ve para arasındaki başka bir değerlendirmedir, çünkü kesintiye uğrayabilir örnekler adanmış olanlardan daha ucuzdur.
-
-#### 2.2.2 Bir Hesaplama Kümesi Oluşturma
-
-Daha önce oluşturduğumuz [Azure ML çalışma alanına](https://ml.azure.com/) gidin, hesaplamaya tıklayın ve az önce tartıştığımız farklı hesaplama kaynaklarını (örneğin, hesaplama örnekleri, hesaplama kümeleri, çıkarım kümeleri ve bağlı hesaplama) görebilirsiniz. Bu proje için model eğitimi için bir hesaplama kümesine ihtiyacımız olacak. Studio'da "Hesaplama" menüsüne, ardından "Hesaplama kümesi" sekmesine tıklayın ve bir hesaplama kümesi oluşturmak için "+ Yeni" düğmesine tıklayın.
-
-![22](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-1.PNG)
-
-1. Seçeneklerinizi seçin: Adanmış mı yoksa Düşük öncelikli mi, CPU mu GPU mu, VM boyutu ve çekirdek sayısı (bu proje için varsayılan ayarları koruyabilirsiniz).
-2. İleri düğmesine tıklayın.
-
-![23](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-2.PNG)
-
-3. Küme için bir hesaplama adı verin.
-4. Seçeneklerinizi seçin: Minimum/Maksimum düğüm sayısı, ölçek küçültmeden önceki boşta geçen saniye, SSH erişimi. Minimum düğüm sayısı 0 ise, küme boşta olduğunda para tasarrufu yaparsınız. Maksimum düğüm sayısı ne kadar yüksek olursa, eğitim o kadar kısa olur. Önerilen maksimum düğüm sayısı 3'tür.  
-5. "Oluştur" düğmesine tıklayın. Bu adım birkaç dakika sürebilir.
-
-![29](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-3.PNG)
-
-Harika! Artık bir Hesaplama kümesine sahibiz, verileri Azure ML Studio'ya yüklememiz gerekiyor.
-
-### 2.3 Veri Kümesini Yükleme
-
-1. Daha önce oluşturduğumuz [Azure ML çalışma alanında](https://ml.azure.com/) sol menüde "Veri Kümeleri"ne tıklayın ve bir veri kümesi oluşturmak için "+ Veri Kümesi Oluştur" düğmesine tıklayın. Daha önce indirdiğimiz Kaggle veri kümesini seçerek "Yerel dosyalardan" seçeneğini seçin.
-   
-   ![24](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-1.PNG)
-
-2. Veri kümenize bir ad, tür ve açıklama verin. İleri'ye tıklayın. Verileri dosyalardan yükleyin. İleri'ye tıklayın.
-   
-   ![25](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-2.PNG)
-
-3. Şemada, aşağıdaki özellikler için veri türünü Boolean olarak değiştirin: anemi, diyabet, yüksek tansiyon, cinsiyet, sigara içme ve ÖLÜM_OLAYI. İleri'ye tıklayın ve Oluştur'a tıklayın.
-   
-   ![26](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-3.PNG)
-
-Harika! Artık veri kümesi yerinde ve hesaplama kümesi oluşturuldu, modelin eğitimine başlayabiliriz!
-
-### 2.4 Düşük Kod/Hiç Kod ile AutoML Eğitimi
-
-Geleneksel makine öğrenimi modeli geliştirme, kaynak yoğun, önemli alan bilgisi gerektiren ve düzinelerce modeli üretmek ve karşılaştırmak için zaman alan bir süreçtir. Otomatik makine öğrenimi (AutoML), makine öğrenimi modeli geliştirme sürecindeki zaman alıcı, yinelemeli görevleri otomatikleştirme sürecidir. Veri bilimcilerin, analistlerin ve geliştiricilerin yüksek ölçek, verimlilik ve üretkenlikle ML modelleri oluşturmasına olanak tanır ve model kalitesini korur. Üretime hazır ML modellerini elde etme süresini büyük ölçüde azaltır ve bunu büyük bir kolaylık ve verimlilikle yapar. [Daha fazla bilgi edinin](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. Daha önce oluşturduğumuz [Azure ML çalışma alanında](https://ml.azure.com/) sol menüde "Otomatik ML"ye tıklayın ve az önce yüklediğiniz veri kümesini seçin. İleri'ye tıklayın.
-
-   ![27](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-1.PNG)
-
-2. Yeni bir deney adı, hedef sütun (ÖLÜM_OLAYI) ve oluşturduğumuz hesaplama kümesini girin. İleri'ye tıklayın.
-   
-   ![28](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-2.PNG)
-
-3. "Sınıflandırma"yı seçin ve Bitir'e tıklayın. Bu adım, hesaplama kümenizin boyutuna bağlı olarak 30 dakika ile 1 saat arasında sürebilir.
-    
-    ![30](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-3.PNG)
-
-4. Çalışma tamamlandığında, "Otomatik ML" sekmesine tıklayın, çalışmanıza tıklayın ve "En iyi model özeti" kartındaki Algoritmaya tıklayın.
-    
-    ![31](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-4.PNG)
-
-Burada AutoML tarafından oluşturulan en iyi modelin ayrıntılı bir açıklamasını görebilirsiniz. Modeller sekmesinde oluşturulan diğer modları da keşfedebilirsiniz. Açıklamalar (önizleme düğmesi) bölümünde modelleri birkaç dakika inceleyin. Kullanmak istediğiniz modeli seçtikten sonra (burada AutoML tarafından seçilen en iyi modeli seçeceğiz), nasıl dağıtılacağını göreceğiz.
-
-## 3. Düşük Kod/Hiç Kod Model Dağıtımı ve Uç Nokta Tüketimi
-### 3.1 Model Dağıtımı
-
-Otomatik makine öğrenimi arayüzü, en iyi modeli birkaç adımda bir web hizmeti olarak dağıtmanıza olanak tanır. Dağıtım, modelin yeni verilere dayalı tahminler yapabilmesi ve potansiyel fırsat alanlarını belirleyebilmesi için entegrasyonudur. Bu proje için bir web hizmetine dağıtım, tıbbi uygulamaların modelden yararlanarak hastalarının kalp krizi riskini canlı olarak tahmin edebilmesini sağlar.
-
-En iyi model açıklamasında "Dağıt" düğmesine tıklayın.
-    
-![deploy-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-1.PNG)
-
-15. Bir ad, açıklama, hesaplama türü (Azure Container Instance), kimlik doğrulamasını etkinleştirin ve Dağıt'a tıklayın. Bu adım yaklaşık 20 dakika sürebilir. Dağıtım süreci, modeli kaydetme, kaynakları oluşturma ve web hizmeti için yapılandırmayı içerir. Dağıtım durumu altında bir durum mesajı görünür. Dağıtım durumunu kontrol etmek için periyodik olarak Yenile'yi seçin. Durum "Sağlıklı" olduğunda dağıtılmış ve çalışıyor demektir.
-
-![deploy-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-2.PNG)
-
-16. Dağıtım tamamlandığında, Uç Nokta sekmesine tıklayın ve az önce dağıttığınız uç noktaya tıklayın. Burada uç nokta hakkında bilmeniz gereken tüm ayrıntıları bulabilirsiniz.
-
-![deploy-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-3.PNG)
-
-Harika! Artık bir model dağıttık, uç noktanın tüketimine başlayabiliriz.
-
-### 3.2 Uç Nokta Tüketimi
-
-"Consume" sekmesine tıklayın. Burada tüketim seçeneğinde REST uç noktası ve bir Python betiği bulabilirsiniz. Python kodunu okumak için biraz zaman ayırın.
-
-Bu betik doğrudan yerel makinenizden çalıştırılabilir ve uç noktanızı tüketir.
-
-![35](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/consumption-1.PNG)
-
-Bu iki satır koda bir göz atın:
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
+# Bulutta Veri Bilimi: Az Kodlu/Kodsuz yaklaşım
+
+## Giriş
+
+Verileri yakalama, analiz etme ve iletme pratiği yaptınız. Şimdi bu
+aynı kararları **Azure Machine Learning Studio** kullanarak klasik bir
+tablosal AutoML deneyi yapılandırın. AutoML algoritmaları ve ayarları dener; siz yine de
+verilerin, hedefin ve değerlendirmenin uygun olup olmadığına karar verirsiniz.
+
+Yerel hazırlık, Azure hesabı olmadan tamamlanabilir. Eğitim ve
+isteğe bağlı dağıtım ücretli kaynakları kullanır ve açık yetkilendirme gerektirir.
+Veri oluşturma, sınırlandırılmış eğitim, sonuçları inceleme ve model kaydı
+tam bir tarayıcıda kontrol edildi. İsteğe bağlı sunum, SDK ve HTTPS kontrollerini geçti;
+ancak tarayıcının Test paneli bir ağ hatası bildirdi. Dağıtım ve
+doğrulama kaydı aşağıda bu sınırı açıklar. Arayüz etiketleri değişebilir; tahminde bulunup ücretli
+bir işlemi gerçekleştirmek yerine bağlantılı resmî kılavuzları izleyin ve farklılıkları
+kaydedin.
+
+[Ders öncesi sınav](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+
+## Öğrenme Hedefleri
+
+Bir sınıflandırma problemini açıklayacak, sürümlenmiş bir veri varlığını inceleyecek,
+küçük bir AutoML aramasını yapılandıracak ve doğrulama sonuçlarını yorumlayacaksınız. Bu
+beceriler, aynı platformda Ders 19'un Python SDK v2 iş akışına da aktarılabilir.
+
+Ayrıca eğitimi isteğe bağlı çıkarımdan ayırmayı ve bir
+temizlik kaydı tutmayı öğreneceksiniz. Arayüzde bir işlemin başarıyla tamamlanması, modelin
+önerilen topluluk için güvenli ya da yararlı olduğunun kanıtı değildir.
+
+## Kavramsal Temeller
+
+Bir **deney** ilişkili eğitim işlerini gruplandırır. Bir **iş** belirli bir çalıştırmadır,
+ve onun **alt işleri** farklı modelleri sınayan denemelerdir. Bir **veri
+varlığı** daha sonra girdileri izleyebilmeniz için bir veri kümesini ve sürümünü adlandırır.
+
+Örneğimizde geçmişe dayalı Heart Failure Clinical Records veri kümesi kullanılıyor.
+`DEATH_EVENT` takip süresi içinde ölüm anlamına gelir; hastalarda zaten kalp
+yetmezliği vardır. Bu, kalp krizi ya da kalp yetmezliğinin başlaması değildir. Bu yalnızca bir öğrenme
+alıştırmasıdır; tıbbi tahmin hizmeti değildir. Takip süreleri değişkendir,
+kohort küçüktür ve ikili sınıflandırma alıştırması, sağkalım
+analizinin veya klinik doğrulamanın yerini tutmaz.
+
+```text
+Define prediction time → validate data → separate final test rows
+→ configure AutoML → inspect validation results → record lineage
+→ optionally test HTTPS inference → verify cleanup
 ```
-`url` değişkeni, tüketim sekmesinde bulunan REST uç noktasıdır ve `api_key` değişkeni, tüketim sekmesinde bulunan birincil anahtardır (yalnızca kimlik doğrulamayı etkinleştirdiyseniz). Betik, uç noktayı bu şekilde tüketebilir.
 
-18. Betiği çalıştırdığınızda şu çıktıyı görmelisiniz:
-    ```python
-    b'"{\\"result\\": [true]}"'
-    ```
-Bu, verilen veriler için kalp yetmezliği tahmininin doğru olduğu anlamına gelir. Bu mantıklıdır çünkü betikte otomatik olarak oluşturulan verilere daha yakından bakarsanız, her şey varsayılan olarak 0 ve yanlış durumdadır. Verileri şu örnek girişle değiştirebilirsiniz:
+## 1. Verileri anlayın ve hazırlayın
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
+Tahmin yapılırken hangi bilgilerin mevcut olacağını belirleyerek başlayın. Bu
+alıştırmada başlangıç ölçümlerini kullanıyor ve takip süresini dışarıda bırakıyoruz `time`.
+Daha sonra öğrenilebilecek bir ölçümü dahil etmek, **tahmin zamanı
+veri sızıntısıdır**: gerçek bir tahmine katkı sağlamadan doğrulama sonuçlarını daha iyi gösterebilir.
+
+Orijinal CSV'de bu 13 sütun bulunur. Sayısal ikili sütunları 0/1;
+olarak bırakın; eğitim ve çıkarım arasında keyfî biçimde dizelere veya Boolean JSON değerlerine
+dönüştürmeyin.
+
+| Sütun | Anlamı / birimleri |
+| --- | --- |
+| `age` | Yaş, yıl cinsinden |
+| `anaemia` | Kırmızı kan hücrelerinde veya hemoglobinde azalma; 0 olarak kodlanır/1 |
+| `creatinine_phosphokinase` | CPK enzim düzeyi, mcg/Kaynak açıklamasında L |
+| `diabetes` | Diyabet göstergesi, 0/1 |
+| `ejection_fraction` | Her kasılmada kalpten çıkan kanın yüzdesi |
+| `high_blood_pressure` | Hipertansiyon göstergesi, 0/1 |
+| `platelets` | Trombositler, kilotrombosit/Kaynak açıklamasında mL |
+| `serum_creatinine` | Serum kreatinini, mg/dL |
+| `serum_sodium` | Serum sodyumu, mEq/L |
+| `sex` | Kaynağın ikili cinsiyet kodlaması; kapsamlı bir toplumsal cinsiyet tanımı çıkarsamayın |
+| `smoking` | Sigara kullanımı göstergesi, 0/1 |
+| `time` | Gün cinsinden takip süresi; başlangıç tahmin değişkenlerinden çıkarın |
+| `DEATH_EVENT` | Takip süresi içinde ölüm, 0/1; hedef, hiçbir zaman girdi özelliği değil |
+
+Şu kaynağı kullanın: [UCI veri kümesi](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+([ZIP dosyasını indirin](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+Şu [Kaggle yansısı](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+yalnızca CSV aşağıdaki sağlama toplamıyla eşleşiyorsa alternatif bir kaynaktır.
+Şu atıf bilgisini [CC BY 4.0 atıf bilgisi](https://creativecommons.org/licenses/by/4.0/)
+koruyun ve kaynağı belirtin: Chicco ve Jurman (2020), *Makine öğrenmesi,
+kalp yetmezliği olan hastaların sağkalımını yalnızca serum kreatinini ve ejeksiyon
+fraksiyonundan tahmin edebilir*. Orijinal klinik kohort, bağlantılı
+veri kümesi belgelerinde açıklanmıştır. Makalenin başlığı klinik bir onay değildir.
+
+Kontrol edilen kaynakta **299 satır, hedefte 203 sıfır ve 96 bir**. bulunuyor. CSV'nin
+SHA-256 değeri:
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+Şu kaynağı kullanın: [Ders 19'daki yerel hazırlık talimatları](../19-Azure/README.md#acquire-and-prepare-the-data)
+tam 239 satırlık eğitim ve/60 satırlık test bölmesini elde etmek için. Bu küçük yerel
+yardımcıyı çalıştırmak, bu az kodlu ders için isteğe bağlı bir hazırlıktır; Azure SDK eğitimi değildir.
+Tamamen arayüz üzerinden ilerlemeyi tercih eden öğrencilere eğitmen, hazırlanmış klasörleri ve bildirimi
+sağlayabilir. Doğrulanmamış bir veri kümesini sessizce
+başka bir veri kümesiyle değiştirmeyin.
+
+Yalnızca şu `artifacts/train` klasörü yükleyin. Klasörde `records.csv`bulunur; 11
+başlangıç tahmin değişkeni ve `DEATH_EVENT`ile bir `MLTable` dosyası. `MLTable` küçük bir
+okuma talimatları metin dosyasıdır: CSV dosyasının adını, ayırıcısını,
+kodlamasını, başlıklarını ve şu sütunun tamsayı türünü belirtir: `DEATH_EVENT`. CSV metni sütun türlerini içermez.
+Açık bir tamsayı dönüşümü yapılmazsa Studio, her değer 0 veya 1 olsa bile
+etiketleri ondalık olarak algılayıp sınıflandırma için reddedebilir.
+Studio'nun **Table (mltable)** iş akışı bu dosyanın verilerle birlikte bulunmasını gerektirir;
+yalnızca CSV'yi yüklemek yeterli değildir.
+
+Bu klasörde yalnızca bu iki dosyanın bulunduğunu ve `time` dosyasının CSV'den
+çıkarıldığını kontrol edin. Şu dosyaları `artifacts/test/records.csv` ve `request.json` yerel
+son değerlendirme için saklayın. Test kümesinde 19 pozitif örnek bulunur. Eğitim ve test satırlarını karıştıracak olan tüm
+artifacts klasörünü yüklemeyin.
+
+## 2. Studio'da küçük bir deney yapılandırın
+
+Studio'ya girmeden önce mevcut bir çalışma alanı, abonelik,/kaynak
+grubu, bölge, yönetici tarafından onaylanmış izinler, CPU kotası, parasal bütçe
+ve temizlik sorumlusu üzerinde anlaşın. Bir izin hatasını aşmak için çalışma alanı oluşturmayın veya geniş kapsamlı Sahip rolü
+istemeyin. Bir abonelik teklifi ya da kredi, bu deneyin ücretsiz olacağını
+garanti etmez.
+
+Oturum açın: [Azure Machine Learning Studio](https://ml.azure.com) yalnızca
+onay aldıktan sonra. Şu [resmî kodsuz öğreticide](https://learn.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?view=azureml-api-2)
+iş oluşturma ekranları açıklanıyor, ancak **farklı bir veri kümesi**. kullanılıyor. Bu sayfadaki dağıtım örneklerinin
+bazıları hâlâ ACI'yi açıklıyor:/kimlik doğrulaması devre dışı bırakılmış
+sunum; **bu ayarları burada kullanmayın**. İsteğe bağlı dağıtımımız bunun yerine
+güncel yönetilen MLflow uç noktası kılavuzunu izliyor.
+
+Etkileşimli oturum açmak için tam özellikli bir tarayıcı kullanın ve Windows Hello,
+güvenlik anahtarı veya çok faktörlü kimlik doğrulama istemlerini orada tamamlayın. Şu bölümleri kontrol edin: **Profil** ve **Dizin
+Değiştir** Böylece tarayıcıda onaylı hesap, dizin ve abonelik kullanılır.
+Azure CLI kimlik doğrulaması ayrıdır: çalışan bir CLI oturumu, Studio'nun
+hangi hesabı kullandığını doğrulamaz.
+
+1. Onaylı çalışma alanını seçin. Şuraya gidin: **Yazma → Otomatik ML → Yeni
+   Otomatik ML işi**. Kontrol edilen sihirbaz, ayarları şu başlıklar altında gruplandırıyor: **Eğitim
+   yöntemi**, **Temel ayarlar**, **Görev türü ve veriler**, **Görev ayarları**,
+   **İşlem** ve **Gözden geçir**. Yöntem seçmeniz istenirse otomatik eğitimi seçin.
+2. Şu bölümde: **Temel ayarlar**, şu örnekteki gibi bir deney adı girin: `heart-failure-education`
+   ve kaydedeceğiniz benzersiz bir iş adı verin.
+3. Şu bölümde: **Görev türü ve veriler**, şunu seçin: **Sınıflandırma**. Yeni bir varlık için
+   şunu seçin: **Oluştur** ve adını şu şekilde belirleyin: `heart-failure-baseline-studio`. Bu ad
+   zaten kullanılıyorsa iş sihirbazını açık bırakın ve başka bir tarayıcı sekmesinde çalışma alanının **Veriler**
+   listesini açın. Mevcut varlığı seçip
+   **Yeni sürüm** seçeneğini kullanın; aynı adla yinelenen bir varlık oluşturmayın. Her iki iş akışında da tür olarak
+   **Table (mltable)** seçin ve ardından **Yerel dosyalardan**.
+4. seçeneğini belirleyin. Onaylı veri deposunu seçin, ardından **Klasör yükle** seçeneğini kullanarak yalnızca
+   `artifacts/train`dosyasını seçin. Dosyanın `MLTable` şu dosyaya başvurması gerekir: `./records.csv` ; ayrıca virgül
+   ayırıcı, UTF-8 kodlaması, ilk satırda başlıklar ve şu sütun için tamsayı dönüşümü kullanılmalıdır:
+   `DEATH_EVENT`hazırlık yardımcısı bu ayarları yazar. Her iki
+   dosyanın yüklemesinin tamamlandığını ve
+   **Varsa üzerine yaz** seçeneğinin işaretli olmadığını doğrulayın. Bu iş akışında ayrı bir CSV biçimi ekranı yerine `MLTable`
+   okuma talimatları kullanılır.
+5. Varlığı gözden geçirip oluşturun. Yeni bir varlık sürüm `1`ile başlar; bir düzeltme yeni
+   bir sürüm oluşturur. Türünü, kimliğini ve sürümünü kaydedin. İş sihirbazına dönün,
+   Veriler listesini **Yenile** ve varlığı açıkça yeniden seçin:
+   yalnızca yenilemek, önceki seçimin korunmasına neden olabilir. Daha önceki bir sürümün dayandığı dosyaların üzerine yazmayın.
+   Farklı ad kullanmak, bu varlığın Ders 19'daki MLTable ile karıştırılmasını önler.
+   `heart-failure-baseline-train:1` Kaynak dosyanın 239 satır ve 12 sayısal sütun içerdiğini, iki hedef sınıfının da bulunduğunu ve
+   şu sütunun yer almadığını kontrol edin: `time`; ayrıca
+   eğitimden önce Studio'nun okuduğu sütunları inceleyin.
+6. Hedef olarak `DEATH_EVENT` seçin ve Studio'nun türü tamsayı olarak bildirdiğini,
+   şu şekilde değil: **Ondalık**. Birincil ölçüt olarak **AUCWeighted** seçin
+   (SDK'deki yazımı: `AUC_weighted`). Şunu seçin: **K katlı çapraz doğrulama** ve şunu ayarlayın:
+   **Çapraz doğrulama sayısı** şu değere: **3**. Veri seçimini değiştirmek bu alanı
+   sıfırlayabilir; bu yüzden göndermeden önce yeniden kontrol edin. Şunu **Test verileri** olarak
+   **Yok**; bırakın; model seçimi için ayrılmış test dosyasını kullanmayın.
+7. Şunu açın: **Ek yapılandırma ayarlarını görüntüle**. Seçimini kaldırın: **En iyi modeli açıkla
+   model** ve **Ensemble yığınlamayı etkinleştir**. Şunu kapatın: **Desteklenen tüm modelleri kullan
+   ardından**, altından şunları seçin: **LogisticRegression** ve **RandomForest** şu bölümde:
+   **İzin verilen modeller**. İsteğe bağlı **Pozitif sınıf etiketi** alanını boş bırakıp
+   otomatik seçime izin verin. Bu bir model ayarıdır, oturum açma alanı değil: parola yöneticisi önerilerini kapatın ve otomatik doldurulmuş hesap bilgilerini kaldırın.
+   Kaydedin. Arayüzünüz bunun yerine bir engelleme listesi sunuyorsa eşdeğer listeyi kaydedin.
+   Bu ayarları kaydedin. Arayüzünüz bunun yerine bir engelleme listesi sunuyorsa eşdeğer listeyi kaydedin.
+   bu seçeneği sunuyorsa.
+8. Şunu genişletin: **Sınırlar**. Şunu ayarlayın: **En fazla deneme** değerini **3**, **Eşzamanlı en fazla deneme**
+   değerini **1**, **En fazla düğüm** değerini **1**, **Deney zaman aşımı (dakika)** değerine **20**
+   ve **Yineleme zaman aşımı (dakika)** değerine ayarlayın. **15**. Kontrol edilen Studio arayüzü
+   15 dakikadan kısa yineleme zaman aşımlarını reddediyor; SDK örneğindeki beş dakikalık sınırı
+   bu alana kopyalamayın. Devam etmeden önce satır içi doğrulama iletilerini
+   kontrol edin.
+9. Onaylı bir CPU **işlem kümesi**, seçin; en az **0**, ve en fazla **1** düğüm sayısını belirleyin;
+   ardından **120 saniye** boşta kalma süresiyle ölçeği küçültün. Sürekli çalışan bir işlem örneği veya gözden geçirilmemiş sunucusuz varsayılanlar
+   kullanmayın. Gerçek SKU'yu ancak belleği, fiyatı, bölgesel kapasiteyi ve kotayı kontrol ettikten sonra seçin.
+   SKU'yu yalnızca bellek, fiyat, bölgesel kapasite ve kotayı kontrol ettikten sonra seçin.
+10. Göndermeden önce tüm ayarları gözden geçirin: **Eğitim işini gönder**. Mevcut arayüz
+    sınırları ifade edemiyorsa gönderimden önce durun ve sınırsız varsayılanları kabul etmek yerine Ders 19'daki açık SDK v2
+    yapılandırmasını kullanın.
+
+Kontrol edilen Studio arayüzünde bir yığınlama anahtarı bulunuyor, ancak ayrı bir oylama
+anahtarı yok. Her iki yöntem de eğitilmiş modelleri birleştirir; yalnızca yığınlamayı devre dışı bırakmak,
+oylamanın da devre dışı olduğunu kanıtlamaz. Oylama topluluğu işi,
+arama denemelerinden sonra ek işlem yapabilir. Ders 19'daki SDK profili her iki yöntemi de açıkça devre dışı bırakır ve
+beş dakikalık deneme zaman aşımları kullanır. İki yapılandırmayı aynı kabul etmek yerine onaylı
+bütçenize uygun profili seçin.
+
+İşi ve maliyeti izleyin. Duvar saati süresi 30 dakikaya ulaştığında, tamamlanmamış
+çalıştırmayı Studio'da iptal edin, iptalin gerçekleştiğini doğrulayın ve ardından kaynakları temizleyin. Arama zaman aşımları kesin bir
+harcama sınırı değildir: kaynak sağlama, açıklamalar ve diğer işlemler süreyi
+ve maliyeti artırabilir. Küçük bir bütçe, başarılı bir model elde edilemeden tükenebilir.
+
+## 3. Yalnızca sıralama tablosunu değil, sonucu inceleyin
+
+Üst iş **Tamamlandı**, durumuna ulaştıktan sonra şunu açın: **Modeller + alt işler** ve şu öğeyi inceleyin:
+seçilen denemenin **Ölçümler**. Üst ve alt iş kimliklerini, eğitim
+verisi sürümünü, çözümlenen ortam sürümünü, ölçütü ve doğrulama yöntemini kaydedin.
+AUC'nin yanı sıra karışıklık matrisini ve sınıfa özgü duyarlılığı da inceleyin.
+
+“En iyi”, bu ölçüte göre denenenler arasındaki en iyi demektir; mümkün olan en iyi,
+tarafsız veya klinik açıdan geçerli olduğu anlamına gelmez. Özellik açıklamaları, eğitilmiş modelin
+davranışını tanımlar; nedensel ilişkileri değil. Açıklama oluşturma isteğe bağlıdır ve
+ayrı bir bütçe gerektiren iştir.
+
+Seçilen alt işin **Çıktılar + günlükler**, bölümünde MLflow model klasörünü bulun:
+şunu içeren: `MLmodel`, imzasını, `conda.yaml`, `python_env.yaml`,
+`requirements.txt` ve kaydedilmiş modeli. Özellik adlarının yanı sıra
+çalışma zamanı meta verilerini de okuyun; eğitim çalışma zamanı yerel Python
+ortamınızdan ayrıdır.
+
+Alt iş araç çubuğunda şunu açın: **Diğer komutlar → Modeli kaydet**. Bu klasörü içeren adlandırılmış
+çıktıyı seçin, **MLflow** türünü onaylayın ve model
+adıyla sürümünü girin. Şunu seçmeden önce gözden geçirin: **Kaydet**. Başarı bağlantısını izleyin ve
+modelin türünün, sürümünün ve **Oluşturan iş** bağlantısının seçilen alt işle eşleştiğini kontrol edin.
+Yapıtlarda eksik varsa, başka bir model seçmek yerine işi araştırın.
+rastgele pickle&#46; Şununla karşılaştırın
+[resmî kayıt kılavuzunu](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+
+## 4&#46; İsteğe bağlı HTTPS dağıtımı ve temizleme
+
+Web hizmetini çalışır durumda bırakmadan eğitim dersini tamamlayabilirsiniz&#46;
+Dağıtım isteğe bağlıdır ve ayrı bir kota/izinleri/bütçe kontrolü vardır&#46;
+Yönetilen çevrimiçi örnekler, istek gelmediğinde de ücretlendirilir&#46;
+
+Çıkarımı denemek için **Uç noktalar → Gerçek zamanlı uç noktalar → Oluştur** seçeneğini kullanın ve
+kayıtlı MLflow modelini seçin&#46; Hemen **Diğer seçenekler&#39;i** seçin
+ve hızlı dağıtım panelini hemen göndermeyin&#58; varsayılan olarak üç örnek işaretliydi&#46;
+bölümünde **Uç Nokta**, benzersiz bir ad seçin, **Yönetilen** işlemeyi ve **Microsoft Entra
+belirteç tabanlı (Azure AD)** kimlik doğrulamasını (`aad_token`)seçin&#46; Oturum açmış
+kimliğin puanlama iznine sahip olduğunu doğrulayın&#46; Dağıtım ve işlem ayarlarını,
+göndermeden önce tam olarak bir onaylı sunum örneği bulunduğunu da doğrulayarak inceleyin&#46;
+
+MLflow kod gerektirmeyen dağıtımı, modelden bir puanlama ortamı oluşturabilir&#46;
+Derlemeye izin vermeden önce bağımlılıklarını ve kuruluşunuzun onaylı paket kaynaklarını
+inceleyin&#46; Bunun yerine Ders 19, çözülmüş ve Microsoft tarafından düzenlenmiş açık bir puanlama bağdaştırıcısına sahip
+bir ortam sağlar ve indirilen model yapılarını
+doğrular&#46;
+
+Gelişmiş sihirbazın **Kod &#43; ortam** adımında bir **Ortamı özelleştir
+ve puanlama betiği** anahtarı bulunur&#46; Bu açık yolu kullanmak için
+[Ders 19&#39;un puanlama bağdaştırıcısını](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) ve model için kaydedilmiş tam düzenlenmiş
+ortam sürümünü seçin&#46; Seçicideki en yeni sürümü onun yerine kullanmayın&#46; Kontrol edilen arayüzde
+şu sürüm `ai-ml-automl:65` listelenmişti, ancak
+modelin çözümlenmiş sürümüne göre filtreleme `41` sonuç vermedi&#46; Sürümlü
+kayıt defteri sayfası ve SDK başvurusu hâlâ kullanılabiliyordu&#46; Sihirbazda gerekli
+sürüm veya kimlik doğrulama ayarları yoksa,
+**Dağıt** seçeneğine basmadan önce durun ve onay alarak Ders 19&#39;daki açık SDK yapılandırmasını kullanın;
+kimlik doğrulamayı devre dışı bırakmayın veya incelenmemiş bir ortam derlemeyin&#46;
+
+Dağıtımın Studio üzerinden mi yoksa SDK ile mi oluşturulduğunu kaydedin&#46; Ardından
+gerçek sunum ortamını ve model imzasını 11 özellikli istekle karşılaştırın&#46; Dağıtımın
+durumunun **Başarılı**; olmasını bekleyin&#46; Kontrol edilen arayüzde dağıtım hâlâ oluşturulurken
+şu seçenek görünmüyordu&#58; **Test Et** Dağıtımı açın **Test Et&#39;i**,
+seçin, hedeflenen dağıtımı açıkça belirtin ve hazırladığınız isteği yapıştırın&#46; `request.json`.
+Bu daha kısa örnek, tek satırla aynı yapıyı gösterir&#58;
+
+```json
+{
+  "input_data": {
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
     ],
+    "index": [0],
+    "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
+  }
 }
 ```
-Betik şu sonucu döndürmelidir:
-    ```python
-    b'"{\\"result\\": [true, false]}"'
-    ```
 
-Tebrikler! Dağıtılan modeli tükettiniz ve Azure ML'de eğittiniz!
+Yukarıdaki satır sentetiktir ve yalnızca biçimi gösterir&#46; Hedefi
+veya takip süresini isteğe asla eklemeyin&#46; Bu `input_data` zarf, MLflow
+kodsuz sunumuyla ve Ders 19&#39;un bağdaştırıcısıyla eşleşir; diğer özel betikler farklı bir biçim gerektirebilir&#46;
+Şunları doğrulayın&#58;
+uç nokta URI&#39;si **HTTPS**, ile başlıyor, TLS doğrulaması açık ve asla
+kimlik bilgilerini kaydedilmiş bir not defterine yapıştırmıyorsunuz&#46;
 
-> **_NOT:_** Projeyi tamamladıktan sonra tüm kaynakları silmeyi unutmayın.
-## 🚀 Zorluk
+Seçin&#58; **Test Et** ve gerçek yanıtı inceleyin&#46; Panel
+**Network Error**, bildirirse, bu iletiyi tahmin olarak saymayın ve onu ortadan kaldırmak için
+kimlik doğrulamayı, TLS&#39;yi veya tarayıcı korumalarını değiştirmeyin&#46; Tarayıcı hatasını, yetkili SDK
+HTTPS kontrollerinden ayrı olarak kaydedin&#46; Doğrulama sırasında/tek satırlık bir istek, ayrılmış test kümesinden alınarak kimliği doğrulanmış
+HTTPS üzerinden başarıyla gönderildi, ancak aynı istek Studio&#39;da
+Failed to test model&#58; Network Error
+**olarak görüntülendi&#46;**.
 
-AutoML tarafından oluşturulan en iyi modeller için model açıklamalarına ve ayrıntılarına yakından bakın. En iyi modelin diğerlerinden neden daha iyi olduğunu anlamaya çalışın. Hangi algoritmalar karşılaştırıldı? Aralarındaki farklar nelerdir? Bu durumda en iyi model neden daha iyi performans gösteriyor?
+Her satır için bir sınıf etiketi bekleyin; bir `[true, false]` dizi garanti edilmez&#46; Sıfır
+değeri, eğitilmiş modelin “takip sırasında kaydedilmiş ölüm yok” sınıfını seçtiği anlamına gelir;
+kişinin güvende olduğunu veya kalp krizi geçirmeyeceğini kanıtlamaz&#46; Doğruluk, duyarlılık ve çoğunluk sınıfı
+temel çizgisini raporlamak için ayrılmış gerçek etiketleri bir kez kullanın&#46;
+Son test kümesine göre ayarlama yapmak yerine belirsizliği belgeleyin&#46;
 
-## [Ders sonrası test](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+Test ettikten sonra veya dağıtım başarısız olursa, yalnızca bu alıştırmaya ait **uç noktayı**
+ve dağıtımları silin&#46; Tamamlanmamış işleri iptal edin, özel eğitim kümesini silin
+ve durdurun;/ayrıca oluşturulmuş işlem örneklerini de silin&#46; Bu
+adların artık bulunmadığını ve çalışan düğüm olmadığını doğrulayın&#46; Temizleme kaydını saklayın&#46; Yüklenen
+veriler, model varlıkları, depolama, kayıt defteri görüntüleri ve günlükler ücretlendirilmeye devam edebilir;
+varlıkları arşivlemek, verilerini silmek değildir&#46; Tüm kaynak grubunu silmek için
+tüm kaynakların bu alıştırmaya ait olduğunun ayrıca onaylanması gerekir&#46;
+Azure ML&#39;nin geçici silme saklama süresi, kaldırılan bir çalışma alanı adını ayırabilir; sahibi olduğunuzu doğrulamadığınız bir çalışma alanını kurtarmak veya kalıcı olarak silmek yerine
+yeni, geçici bir alıştırma için yeni bir ad kullanın&#46;
+doğrulamış olmadığınız bir çalışma alanını&#46;
 
-## İnceleme ve Kendi Kendine Çalışma
+## Hepsini Bir Araya Getirme
 
-Bu derste, bulutta düşük kod/hiç kod yöntemiyle kalp yetmezliği riskini tahmin etmek için bir modeli nasıl eğiteceğinizi, dağıtacağınızı ve tüketeceğinizi öğrendiniz. Henüz yapmadıysanız, AutoML tarafından oluşturulan en iyi modeller için model açıklamalarına daha derinlemesine dalın ve en iyi modelin diğerlerinden neden daha iyi olduğunu anlamaya çalışın.
+Studio ve SDK v2, veri varlığı
+sihirbazları farklı olsa bile aynı ML kararlarını ifade eder&#46; Orijinal veri karmasını, hazırlanmış bölme bildirimini ve tam
+varlık kimliklerini,/sürümlerini, iş/ortamını,/model kimliklerini, değerlendirmeyi ve temizlemeyi birlikte tutun&#46;
 
-Düşük kod/hiç kod AutoML hakkında daha fazla bilgi edinmek için bu [belgeyi](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) okuyabilirsiniz.
+11 Aralık 2026&#39;da, tarayıcı üzerinden yapılan uçtan uca uygulamada hazırlanmış eğitim
+verileri yüklendi, düzeltilmiş bir tamsayı hedefli varlık sürümü oluşturuldu ve sınırlandırılmış tek bir
+Studio işi gönderildi&#46; İş yaklaşık 12 dakikada tamamlandı&#46; Liderlik tablosunda iki
+RandomForest denemesi ve çapraz doğrulama kullanan, kazanan bir VotingEnsemble
+vardı; ağırlıklı AUC değeri **0.7644**. 0&#46;7644&#39;tü&#46; Kazananın ölçümleri, MLflow dosyaları ve çalışma zamanı meta verileri
+Studio üzerinden kaydedilmeden önce incelendi&#46;
 
-## Ödev
+Ham karmaşıklık matrisi, üç doğrulama katını bir araya getirdi&#46; Satırlar gerçek
+etiketleri, sütunlar ise tahmin edilen etiketleri gösterir&#58;
 
-[Azure ML'de Düşük Kod/Hiç Kod Veri Bilimi Projesi](assignment.md)
+| Gerçek sınıf | Tahmin 0 | Tahmin 1 |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
+
+1&#46; sınıf için **duyarlılık,** gerçek pozitiflerin ne kadarının bulunduğunu gösteren orandır&#58;
+`38 / (39 + 38)`; yani **49.35%**. Bu, modeli yalnızca AUC&#39;ye göre
+değerlendirmemek için yararlı bir uyarıdır&#46; Bu sayılar, bekletilen 60 satırlık test kümesini değil, eğitim çapraz doğrulama satırlarını tanımlar&#46;
+Birleştirilmiş sayılardan hesaplanan oranlar, Studio&#39;nun kat başına ölçüm ortalamalarından da
+farklı olabilir&#46;
+
+Uç nokta sihirbazı ayrıca incelendi&#58; Entra kimlik doğrulaması ve özel bir
+puanlama betiği kullanılabiliyordu, ancak tam düzenlenmiş çalışma zamanı listelenmiyordu&#46;
+Onaylı SDK yedek seçeneği, Studio&#39;da kayıtlı modeli dersin
+bağdaştırıcısı ve tam çalışma zamanıyla dağıttı&#46; Hem SDK çağrısı hem de kimliği doğrulanmış HTTPS,
+bekletilen 60 test örneği için aynı tahminleri döndürdü&#46; Eksik sütun içeren ve fazla büyük tamsayı içeren istekler
+tahmin olarak sayılmadı; HTTP 424 ve model durumu 400 ile reddedildi&#46;
+
+Dokunulmamış bu bekletilmiş kümede doğruluk **71.67%**, %71&#46;67, **68.33%**
+çoğunluk sınıfı temel çizgisi ise %68&#46;33&#39;tü&#46; Ölüm sınıfı duyarlılığı **26.32%** (19 vakanın 5&#39;iydi;);
+ölüm olmayan sınıfın duyarlılığıysa **92.68%** (41 vakanın 38&#39;iydi)&#46; Bunlar yukarıdaki çapraz doğrulama sonuçlarından farklı satırlar ve
+ölçümlerdir&#46; Yalnızca sınıf etiketleri toplandığından, bekletilen küme için AUC hesaplanmadı&#46;
+bekletilen küme için AUC hesaplanmadı&#46;
+
+Dağıtımdan sonra yerel Test sekmesi incelendi&#46; Kullanıcının başlattığı bir istek
+şu hatayı **görüntüledi&#58;**, bu nedenle başarılı hizmet kontrollerine rağmen tarayıcıdan çıkarım
+doğrulanmamış durumda&#46; Bu, yalnızca arayüz üzerinden dağıtım yapıldığı veya uçtan uca arayüz başarısı elde edildiği iddiası değildir&#46; Farklı
+SDK ile eğitilmiş modelin sonuçları için Ders 19&#39;a bakın&#46; Kendi kotanızın, izinlerinizin, ortam
+uyumluluğunun, dağıtımın, maliyetin ve temizlemenin de doğrulanması gerekir; önceki bir kontrol
+garanti veya klinik doğrulama değildir&#46;
+garanti veya klinik doğrulama değildir&#46;
+
+## Alıştırma Zamanı
+
+ödevi [tamamlayın&#46; Bulut erişimi yoksa](assignment.md)canlı adımları açıkça engellenmiş olarak işaretleyerek bir veri sözleşmesi ve açıklamalı yapılandırma planı gönderin;
+ekran görüntüsü veya ölçüm uydurmayın&#46;
+ekran görüntüsü veya ölçüm uydurmayın&#46;
+
+Klasik makine öğrenimi hakkında daha fazla bilgi için Microsoft&#39;un
+[Yeni Başlayanlar İçin Makine Öğrenimi sınıflandırma müfredatına](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+bakın&#46; Bu müfredat, bu dersin platformunu değiştirmeden değerlendirme kavramlarını tamamlar&#46;
+
+Ayrı ve isteğe bağlı bir konu olarak Microsoft&#39;un
+[Yeni Başlayanlar İçin Üretken Yapay Zekâ](https://github.com/microsoft/generative-ai-for-beginners).
+içeriğini inceleyin&#46; Üretken yapay zekâ uygulaması dersleri, bu klasik Azure ML Studio deneyinin yerini almaz
+ve ödeve yeni gereksinimler eklemez&#46;
+
+## Çözümün Uygulamalı İncelemesi
+
+Yapılandırmanızı, tablodaki ayarlarla ve sınırlandırılmış iş ayarlarıyla
+[Ders 19&#39;da](../19-Azure/README.md)karşılaştırın&#46; Başvuru materyalinde yerel istek kontrolleri
+ve isteğe bağlı, korumalı bir Azure iş akışı bulunur&#46; Kazanan algoritmanın veya
+tahminin farklı olması tek başına hata değildir&#46;
+
+Bunun yerine hedefin ve/özelliklerin doğru olduğunu, test kümesinin ayrıldığını,
+ölçümlerin sonlu olduğunu, veri soyunun kaydedildiğini ve temizlemenin doğrulandığını kontrol edin&#46; Eksik kota
+veya başarısız eğitim çalıştırması dürüstçe belgelenmelidir&#46;
+
+## Bilgi Kontrolü
+
+1. Takip ölçümü, temel çizgi tahmininden neden çıkarılmalıdır?
+2. Yüksek bir doğrulama AUC&#39;si klinik yararlılığı neden göstermez?
+
+## Bölüm Özeti
+
+Veri kümesine ilişkin kararları Studio&#39;nun AutoML iş akışına bağladınız ve küçük bir eğitim deneyini
+operasyonel bir sistemden ayırt etmeyi öğrendiniz&#46; Bir sonraki derste
+aynı kararları desteklenen SDK v2&#39;yi kullanarak ifade edeceksiniz&#46;
+
+[Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+
+## Gözden Geçirme ve Kendi Kendine Çalışma
+
+11 Aralık 2026&#39;da gözden geçirilen kaynaklar&#58;
+
+- [AutoML&#39;yi yapılandırma](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2).
+- [Yönetilen MLflow uç noktaları ve girdi biçimi](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+- [Çevrimiçi uç noktaların kimliğini doğrulama](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2).
+- [UCI veri kümesi ve atıf bilgileri](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
+
+Depodaki eski ekran görüntüleri tarihsel örneklerdir; güncel arayüz davranışına kanıt oluşturmaz&#46;
+Azure Container Instances&#39;ın kullanımdan kaldırıldığı ima edilmemektedir;
+bu kursta artık kimliği doğrulanmış yönetilen uç noktalar tercih edilmektedir&#46;
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

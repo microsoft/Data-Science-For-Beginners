@@ -1,27 +1,35 @@
-# Cevapları Keşfetmek
+# Yanıtları keşfetme
 
-Bu, önceki dersin [ödevi](../14-Introduction/assignment.md) olan ve veri setine kısa bir bakış attığımız çalışmanın devamıdır. Şimdi veriye daha derinlemesine bir göz atacağız.
+Bu, önceki dersin [ödevinin](../14-Introduction/assignment.md)devamıdır; veri kümesine kısaca göz atmıştık. Şimdi verileri daha ayrıntılı inceleyeceğiz.
 
-Yine, müşterinin bilmek istediği soru şu: **New York City'deki sarı taksi yolcuları, kışın mı yoksa yazın mı sürücülere daha fazla bahşiş veriyor?**
+Müşterinin öğrenmek istediği soru yine şu: **New York City'deki sarı taksi yolcuları kışın mı yoksa yazın mı sürücülere daha fazla bahşiş veriyor??**
 
-Ekibiniz, Veri Bilimi Yaşam Döngüsü'nün [Analiz](README.md) aşamasında ve veri seti üzerinde keşifsel veri analizi yapmaktan sorumlusunuz. Ocak ve Temmuz 2019'a ait 200 taksi işlemini içeren bir defter ve veri seti size sağlanmıştır.
+Ekibiniz Veri Bilimi Yaşam Döngüsü'nün [Analiz](README.md) aşamasında; bu aşamada veri kümesi üzerinde keşifsel veri analizi yapmaktan sorumlusunuz. Size, Ocak ve Temmuz 2019'dan 200 taksi işlemi içeren bir not defteri ve veri kümesi verildi.
 
-## Talimatlar
+## Yönergeler
 
-Bu dizinde bir [defter](assignment.ipynb) ve [Taksi ve Limuzin Komisyonu](https://docs.microsoft.com/en-us/azure/open-datasets/dataset-taxi-yellow?tabs=azureml-opendatasets) tarafından sağlanan veriler bulunmaktadır. Veri hakkında daha fazla bilgi için [veri sözlüğüne](https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) ve [kullanıcı kılavuzuna](https://www1.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf) başvurabilirsiniz.
+Bu dizinde bir [not defteri](assignment.ipynb) ve [Taxi & Limousine Commission'dan](https://docs.microsoft.com/en-us/azure/open-datasets/dataset-taxi-yellow?tabs=azureml-opendatasets). Veriler hakkında daha fazla bilgi için [veri kümesinin sözlüğüne](https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) ve [kullanım kılavuzuna](https://www1.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf) başvurun.
 
-Bu dersteki bazı teknikleri kullanarak defterde kendi keşifsel veri analizinizi yapın (isterseniz hücreler ekleyin) ve aşağıdaki soruları yanıtlayın:
 
-- Veride bahşiş miktarını etkileyebilecek başka hangi faktörler olabilir?
-- Müşterinin sorularını yanıtlamak için büyük olasılıkla hangi sütunlara ihtiyaç duyulmayacak?
-- Şu ana kadar sağlanan verilere dayanarak, mevsimsel bahşiş davranışına dair herhangi bir kanıt var mı?
+Bu dersteki bazı teknikleri kullanarak not defterinde kendi keşifsel veri analizinizi yapın (isterseniz hücre ekleyin) ve aşağıdaki soruları yanıtlayın:
 
-## Değerlendirme Ölçütü
+- Verilerdeki başka hangi etkenler bahşiş miktarını etkileyebilir?
+- Müşterinin sorularını yanıtlamak için hangi sütunlara büyük olasılıkla ihtiyaç duyulmayacak?
+- Şimdiye kadar sağlananlara dayanarak, veriler mevsimsel bahşiş verme davranışına dair herhangi bir kanıt sunuyor gibi görünüyor mu?
 
-Örnek Niteliğinde | Yeterli | Geliştirme Gerekiyor
---- | --- | ---
+
+## Değerlendirme ölçütleri
+
+| Ölçüt | Üstün | Yeterli | Geliştirilmeli |
+| --- | --- | --- | --- |
+| Tekrarlanabilir inceleme | Not defteri bu dizinden çalışır; 200 satırı, tarihleri, eksik değerleri ve ölçü birimlerini kontrol eder, ayrıca tüm filtrelemeleri belgeler. | Kod çalışır ve temel özetleri içerir. | Sonuçlar tekrarlanamaz veya filtrelemeler açıklanmamıştır. |
+| Karşılaştırmalar | Ocak ve Temmuz'u özetler ve etiketli bir grafik kullanarak karşılaştırır; bahşiş miktarı ile bahşiş yüzdesini birbirinden ayırır ve sıfır ücretleri açıkça ele alır. | Uygun bir özet kullanarak etiketli bir karşılaştırma yapar. | Birbiriyle uyumsuz nicelikleri karşılaştırır veya ölçü birimlerini belirsiz bırakır. |
+| Yanlılık ve karıştırıcı etkenler | Ödeme türünü tartışır (nakit bahşişler kaydedilmez), ücretleri/yolculuk sürelerini ve küçük, temsili olmayan örneklemi. | İlgili en az bir karıştırıcı etkeni veya örnekleme sınırlamasını açıklar. | Korelasyonu, mevsimin bahşiş vermeye neden olduğunun kanıtı sayar. |
+| Yanıt | Her üç soruyu da kanıt ve belirsizlikleri belirterek yanıtlar; “yeterli kanıt yok” demek kabul edilebilir. | Soruları bazı kanıtlara dayanarak yanıtlar. | Kış/ya da yaz sonucunu destek olmadan dayatır. |
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Orijinal belgenin kendi dilindeki hali yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

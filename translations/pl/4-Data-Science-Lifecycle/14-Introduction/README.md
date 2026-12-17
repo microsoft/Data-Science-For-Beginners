@@ -1,108 +1,124 @@
-# Wprowadzenie do cyklu życia nauki o danych
+# Wprowadzenie do nauki o danych Lifecycle
 
 |![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
-| Wprowadzenie do cyklu życia nauki o danych - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
+| Wprowadzenie do cyklu życia nauki o danych – _Szkic autorstwa [@nitya](https://twitter.com/nitya)_ |
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ds/quiz/26)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ds/quiz/26)
 
-Na tym etapie prawdopodobnie zdajesz sobie sprawę, że nauka o danych to proces. Proces ten można podzielić na 5 etapów:
+## Cele edukacyjne i wymagania wstępne
 
-- Zbieranie
+Rozwijaj wiedzę z lekcji 1–8: rozróżniaj decyzje dotyczące pozyskiwania, przetwarzania i utrzymania danych;
+zadawaj interesariuszom pytania, na które można odpowiedzieć za pomocą mierzalnych danych; oceniaj, czy zbiór danych pozwala
+na udzielenie odpowiedzi. Zadanie wykorzystuje dołączony plik CSV z danymi o taksówkach oraz podstawy pandas z lekcji 7
+(lub przeglądarkę arkuszy kalkulacyjnych). Nie potrzebujesz konta w chmurze.
+
+Na tym etapie zapewne zdajesz sobie już sprawę, że nauka o danych to proces. Można go podzielić na 5 etapów:
+
+- Pozyskiwanie
 - Przetwarzanie
 - Analiza
 - Komunikacja
 - Utrzymanie
 
-Ta lekcja skupia się na 3 częściach cyklu życia: zbieraniu, przetwarzaniu i utrzymaniu.
 
-![Diagram cyklu życia nauki o danych](../../../../translated_images/pl/data-science-lifecycle.a1e362637503c4fb.webp)  
-> Zdjęcie autorstwa [Berkeley School of Information](https://ischoolonline.berkeley.edu/data-science/what-is-data-science/)
+Ta lekcja skupia się na 3 częściach cyklu życia: pozyskiwaniu, przetwarzaniu i utrzymaniu.
 
-## Zbieranie
+![Schemat cyklu życia nauki o danych](../../../../translated_images/pl/data-science-lifecycle.a1e362637503c4fb.webp)
+> Zdjęcie: [Berkeley School of Information](https://ischoolonline.berkeley.edu/data-science/what-is-data-science/)
 
-Pierwszy etap cyklu życia jest bardzo ważny, ponieważ kolejne etapy są od niego zależne. W praktyce łączy on dwa etapy w jeden: pozyskiwanie danych oraz definiowanie celu i problemów, które należy rozwiązać.  
-Definiowanie celów projektu wymaga głębszego zrozumienia problemu lub pytania. Najpierw musimy zidentyfikować i pozyskać osoby, które potrzebują rozwiązania swojego problemu. Mogą to być interesariusze w firmie lub sponsorzy projektu, którzy pomogą określić, kto lub co skorzysta na tym projekcie, a także co i dlaczego jest potrzebne. Dobrze zdefiniowany cel powinien być mierzalny i możliwy do określenia w kategoriach akceptowalnego wyniku.
+## Pozyskiwanie
 
-Pytania, które może zadać naukowiec danych:
-- Czy ten problem był już wcześniej rozwiązywany? Co odkryto?
-- Czy cel i zamierzenia są zrozumiałe dla wszystkich zaangażowanych?
-- Czy istnieje niejasność i jak ją zredukować?
-- Jakie są ograniczenia?
-- Jak może wyglądać końcowy rezultat?
-- Jakie zasoby (czas, ludzie, obliczenia) są dostępne?
+Przed rozpoczęciem zadania skorzystaj ze środowiska Python kursu i otwórz
+`notebook.ipynb` z tym katalogiem lekcji jako katalogiem roboczym. Konto Azure
+nie jest potrzebne: przykładowe dane o taksówkach są już dołączone do repozytorium.
 
-Następnie należy zidentyfikować, zebrać, a na końcu zbadać dane potrzebne do osiągnięcia zdefiniowanych celów. Na tym etapie pozyskiwania naukowcy danych muszą również ocenić ilość i jakość danych. Wymaga to pewnej eksploracji danych, aby potwierdzić, że zebrane dane pozwolą osiągnąć pożądany wynik.
+Pierwszy etap cyklu życia jest bardzo ważny, ponieważ od niego zależą kolejne etapy. W praktyce łączy dwa etapy: pozyskiwanie danych oraz określanie celu i problemów, które należy rozwiązać. 
+Określenie celów projektu wymaga dokładniejszego zrozumienia problemu lub pytania. Najpierw musimy ustalić, kto potrzebuje rozwiązania swojego problemu, i nawiązać z tymi osobami kontakt. Mogą to być interesariusze w firmie lub sponsorzy projektu, którzy pomogą ustalić, kto lub co skorzysta na projekcie, a także co jest potrzebne i dlaczego. Dobrze określony cel powinien być mierzalny i możliwy do wyrażenia ilościowo, aby można było zdefiniować akceptowalny rezultat. 
 
-Pytania, które może zadać naukowiec danych o dane:
-- Jakie dane są już dostępne?
-- Kto jest właścicielem tych danych?
-- Jakie są obawy dotyczące prywatności?
-- Czy mam wystarczająco dużo danych, aby rozwiązać ten problem?
-- Czy dane są wystarczającej jakości dla tego problemu?
-- Jeśli odkryję dodatkowe informacje w tych danych, czy powinniśmy rozważyć zmianę lub redefinicję celów?
+Pytania, które może zadać specjalista ds. danych:
+
+-	Czy wcześniej próbowano rozwiązać ten problem? Czego się wtedy dowiedziano?
+-	Czy wszyscy zaangażowani rozumieją cel i jego przeznaczenie?
+-	Czy występują niejasności i jak można je ograniczyć?
+-	Jakie są ograniczenia?
+-	Jak może wyglądać wynik końcowy?
+-	Jakie zasoby ((czas, ludzie, moc obliczeniowa)) są dostępne?
+
+Następnie należy zidentyfikować i zebrać dane potrzebne do osiągnięcia określonych celów, a na końcu je zbadać. Na tym etapie pozyskiwania danych specjaliści ds. danych muszą również ocenić ich ilość i jakość. Wymaga to wstępnego zbadania danych, aby potwierdzić, że pozyskane dane pomogą osiągnąć oczekiwany rezultat.  
+
+Pytania, które specjalista ds. danych może zadać na temat danych:
+
+-	Jakie dane są już dostępne?
+-	Kto jest właścicielem tych danych?
+-	Jakie kwestie dotyczące prywatności należy wziąć pod uwagę? 
+-	Czy mam wystarczająco dużo danych, aby rozwiązać ten problem?
+-	Czy jakość danych jest wystarczająca do rozwiązania tego problemu?
+-	Jeśli na podstawie tych danych odkryję dodatkowe informacje, czy powinniśmy rozważyć zmianę lub ponowne określenie celów?
 
 ## Przetwarzanie
 
-Etap przetwarzania w cyklu życia koncentruje się na odkrywaniu wzorców w danych oraz modelowaniu. Niektóre techniki stosowane na tym etapie wymagają metod statystycznych do odkrywania wzorców. Zazwyczaj byłoby to żmudne zadanie dla człowieka przy dużym zbiorze danych, dlatego wykorzystuje się komputery, aby przyspieszyć ten proces. Na tym etapie nauka o danych i uczenie maszynowe się przecinają. Jak dowiedziałeś się w pierwszej lekcji, uczenie maszynowe to proces budowania modeli w celu zrozumienia danych. Modele są reprezentacją relacji między zmiennymi w danych, które pomagają przewidywać wyniki.
+Etap przetwarzania w cyklu życia skupia się na odkrywaniu wzorców w danych oraz na modelowaniu. Niektóre techniki stosowane na tym etapie wymagają metod statystycznych, aby odkryć wzorce. Zazwyczaj byłoby to żmudne zadanie dla człowieka w przypadku dużego zbioru danych, dlatego ciężką pracę wykonują komputery, przyspieszając cały proces. Na tym etapie nauka o danych łączy się również z uczeniem maszynowym. Jak dowiedziałeś się w pierwszej lekcji, uczenie maszynowe polega na budowaniu modeli, które pomagają zrozumieć dane. Modele przedstawiają zależności między zmiennymi w danych i pomagają przewidywać wyniki.
 
-Typowe techniki stosowane na tym etapie są omówione w programie nauczania ML dla początkujących. Skorzystaj z poniższych linków, aby dowiedzieć się więcej:
+Typowe techniki wykorzystywane na tym etapie omawiamy w programie nauczania ML for Beginners. Skorzystaj z poniższych linków, aby dowiedzieć się więcej:
 
-- [Klasyfikacja](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): Organizowanie danych w kategorie dla bardziej efektywnego wykorzystania.
-- [Klasteryzacja](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering): Grupowanie danych w podobne grupy.
-- [Regresja](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): Określanie relacji między zmiennymi w celu przewidywania lub prognozowania wartości.
+- [Klasyfikacja](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): porządkowanie danych w kategorie w celu ich efektywniejszego wykorzystania.
+- [Grupowanie](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering): łączenie podobnych danych w grupy.
+- [Regresja](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): określanie zależności między zmiennymi w celu przewidywania lub prognozowania wartości.
 
 ## Utrzymanie
 
-Na diagramie cyklu życia mogłeś zauważyć, że utrzymanie znajduje się pomiędzy zbieraniem a przetwarzaniem. Utrzymanie to ciągły proces zarządzania, przechowywania i zabezpieczania danych w trakcie realizacji projektu i powinno być brane pod uwagę przez cały czas trwania projektu.
+Na schemacie cyklu życia możesz zauważyć, że utrzymanie znajduje się między pozyskiwaniem a przetwarzaniem. Utrzymanie to ciągły proces zarządzania danymi, ich przechowywania i zabezpieczania przez cały czas trwania projektu, który należy uwzględniać na każdym jego etapie. 
 
 ### Przechowywanie danych
 
-Sposób i miejsce przechowywania danych mogą wpływać na koszty ich przechowywania, a także na wydajność dostępu do danych. Decyzje tego typu nie są podejmowane wyłącznie przez naukowca danych, ale mogą one wpływać na sposób pracy z danymi w zależności od tego, jak są przechowywane.
+Decyzje dotyczące tego, jak i gdzie przechowywać dane, mogą wpływać zarówno na koszt ich przechowywania, jak i na szybkość dostępu do nich. Takie decyzje prawdopodobnie nie będą podejmowane wyłącznie przez specjalistę ds. danych, ale może on wybierać sposoby pracy z danymi w zależności od tego, jak są przechowywane.
 
-Oto kilka aspektów współczesnych systemów przechowywania danych, które mogą wpływać na te decyzje:
+Oto kilka aspektów nowoczesnych systemów przechowywania danych, które mogą wpływać na te wybory: 
 
-**Na miejscu vs poza miejscem vs chmura publiczna lub prywatna**
+**Lokalnie, poza siedzibą czy w chmurze publicznej lub prywatnej**
 
-Na miejscu oznacza zarządzanie danymi na własnym sprzęcie, np. posiadanie serwera z dyskami twardymi przechowującymi dane, podczas gdy poza miejscem oznacza korzystanie ze sprzętu, którego nie posiadasz, np. centrum danych. Chmura publiczna to popularny wybór do przechowywania danych, który nie wymaga wiedzy o tym, jak i gdzie dokładnie dane są przechowywane. Publiczna oznacza wspólną infrastrukturę, z której korzystają wszyscy użytkownicy chmury. Niektóre organizacje mają ścisłe polityki bezpieczeństwa, które wymagają pełnego dostępu do sprzętu, na którym przechowywane są dane, i korzystają z prywatnej chmury oferującej własne usługi chmurowe. Więcej o danych w chmurze dowiesz się w [późniejszych lekcjach](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/5-Data-Science-In-Cloud).
+**Lokalnie** oznacza przechowywanie i zarządzanie danymi na infrastrukturze znajdującej się w siedzibie organizacji; **poza siedzibą** oznacza przechowywanie ich w innym miejscu. Dostawcy chmur publicznych współdzielą podstawową infrastrukturę między klientów, jednocześnie logicznie oddzielając ich zasoby. Nadal trzeba wybrać odpowiednie regiony, mechanizmy kontroli dostępu, ustawienia przechowywania oraz środki ochrony danych; korzystanie z chmury nie zwalnia z tych obowiązków. Chmura prywatna obsługuje jedną organizację i może być hostowana lokalnie lub poza jej siedzibą. Możesz poznać te możliwości w [lekcjach o chmurze](../../5-Data-Science-In-Cloud/README.md).
 
-**Zimne vs gorące dane**
+**Dane rzadko i często używane**
 
-Podczas trenowania modeli możesz potrzebować więcej danych treningowych. Jeśli jesteś zadowolony z modelu, nowe dane będą napływać, aby model mógł spełniać swoje zadanie. W każdym przypadku koszty przechowywania i dostępu do danych będą rosły wraz z ich akumulacją. Oddzielenie rzadko używanych danych, znanych jako zimne dane, od często używanych gorących danych może być tańszą opcją przechowywania dzięki sprzętowi lub usługom programowym. Jeśli zimne dane muszą zostać uzyskane, może to zająć trochę więcej czasu w porównaniu do gorących danych.
+Podczas trenowania modeli możesz potrzebować większej ilości danych treningowych. Gdy uznasz, że model jest gotowy, nadal będą napływać dane potrzebne mu do realizacji jego zadań. W każdym przypadku koszt przechowywania danych i uzyskiwania do nich dostępu będzie rosnąć wraz z ich ilością. Oddzielenie rzadko używanych danych, zwanych danymi zimnymi, od często wykorzystywanych danych gorących może obniżyć koszty przechowywania dzięki zastosowaniu odpowiednich rozwiązań sprzętowych lub programowych. Dostęp do danych zimnych może wymagać nieco więcej czasu niż do danych gorących.
 
 ### Zarządzanie danymi
 
-Podczas pracy z danymi możesz odkryć, że niektóre z nich wymagają oczyszczenia za pomocą technik omówionych w lekcji dotyczącej [przygotowania danych](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/08-data-preparation), aby zbudować dokładne modele. Gdy pojawią się nowe dane, będą wymagały podobnych działań, aby zachować spójność jakości. Niektóre projekty będą wymagały użycia zautomatyzowanego narzędzia do oczyszczania, agregacji i kompresji przed przeniesieniem danych do ich ostatecznej lokalizacji. Przykładem takiego narzędzia jest Azure Data Factory.
+Pracując z danymi, możesz odkryć, że niektóre z nich wymagają oczyszczenia przy użyciu technik omawianych w lekcji poświęconej [przygotowywaniu danych](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/08-data-preparation) w celu budowania dokładnych modeli. Gdy pojawią się nowe dane, trzeba będzie zastosować podobne rozwiązania, aby utrzymać ich jakość na stałym poziomie. Niektóre projekty obejmują użycie zautomatyzowanego narzędzia do oczyszczania, agregowania i kompresowania danych przed przeniesieniem ich do miejsca docelowego. Przykładem takiego narzędzia jest Azure Data Factory.
 
 ### Zabezpieczanie danych
 
-Jednym z głównych celów zabezpieczania danych jest zapewnienie, że osoby pracujące z nimi mają kontrolę nad tym, co jest zbierane i w jakim kontekście jest używane. Utrzymanie bezpieczeństwa danych obejmuje ograniczenie dostępu tylko do osób, które go potrzebują, przestrzeganie lokalnych przepisów i regulacji oraz utrzymanie standardów etycznych, jak omówiono w lekcji dotyczącej [etyki](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/02-ethics).
+Jednym z głównych celów zabezpieczania danych jest zapewnienie, że osoby, które z nich korzystają, mają kontrolę nad tym, jakie dane są zbierane i w jakim kontekście są używane. Ochrona danych obejmuje ograniczenie dostępu wyłącznie do osób, które go potrzebują, przestrzeganie lokalnych przepisów i regulacji oraz utrzymywanie standardów etycznych, o których mowa w [lekcji o etyce](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/02-ethics). 
 
-Oto kilka działań, które zespół może podjąć, mając na uwadze bezpieczeństwo:
-- Upewnienie się, że wszystkie dane są zaszyfrowane
-- Informowanie klientów o tym, jak ich dane są wykorzystywane
-- Usuwanie dostępu do danych osobom, które opuściły projekt
-- Pozwolenie tylko wybranym członkom zespołu na modyfikowanie danych
+Oto kilka działań, które zespół może podjąć z myślą o bezpieczeństwie:
+
+- Potwierdź, że wszystkie dane są zaszyfrowane
+- Poinformuj klientów, w jaki sposób wykorzystywane są ich dane
+- Odbierz dostęp do danych osobom, które opuściły projekt 
+- Zezwól na modyfikowanie danych tylko wybranym członkom projektu
+
 
 ## 🚀 Wyzwanie
 
-Istnieje wiele wersji cyklu życia nauki o danych, gdzie każdy etap może mieć inne nazwy i liczbę etapów, ale zawiera te same procesy omówione w tej lekcji.
+Istnieje wiele wersji cyklu życia nauki o danych. Poszczególne etapy mogą mieć różne nazwy i różną liczbę faz, ale obejmują te same procesy, które omówiono w tej lekcji.
 
-Zapoznaj się z [cyklem życia procesu nauki o danych zespołu](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) oraz [standardowym procesem dla eksploracji danych w różnych branżach](https://www.datascience-pm.com/crisp-dm-2/). Wymień 3 podobieństwa i różnice między nimi.
+Zapoznaj się z [cyklem życia Team Data Science Process](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) oraz [międzybranżowym standardowym procesem eksploracji danych](https://www.datascience-pm.com/crisp-dm-2/). Wymień 3 podobieństwa i różnice między nimi.
 
-|Proces nauki o danych zespołu (TDSP)|Standardowy proces dla eksploracji danych (CRISP-DM)|
+|Team Data Science Process (TDSP)|Międzybranżowy standardowy proces eksploracji danych (CRISP-DM)|
 |--|--|
-|![Cykl życia nauki o danych zespołu](../../../../translated_images/pl/tdsp-lifecycle2.e19029d598e2e73d.webp) | ![Obraz procesu CRISP-DM](../../../../translated_images/pl/CRISP-DM.8bad2b4c66e62aa7.webp) |
-| Obraz autorstwa [Microsoft](https://docs.microsoft.comazure/architecture/data-science-process/lifecycle) | Obraz autorstwa [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
+|![Cykl życia nauki o danych](../../../../translated_images/pl/tdsp-lifecycle2.e19029d598e2e73d.webp) | ![Ilustracja Data Science Process Alliance](../../../../translated_images/pl/CRISP-DM.8bad2b4c66e62aa7.webp) |
+| Ilustracja: [Microsoft](https://learn.microsoft.com/azure/architecture/data-science-process/lifecycle) | Ilustracja: [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ds/quiz/27)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ds/quiz/27)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Zastosowanie cyklu życia nauki o danych obejmuje wiele ról i zadań, gdzie niektóre osoby mogą skupiać się na określonych częściach każdego etapu. Proces nauki o danych zespołu dostarcza kilka zasobów wyjaśniających rodzaje ról i zadań, jakie ktoś może mieć w projekcie.
+Zastosowanie cyklu życia nauki o danych obejmuje wiele ról i zadań, a niektóre z nich mogą koncentrować się na określonych częściach poszczególnych etapów. Team Data Science Process udostępnia kilka materiałów objaśniających rodzaje ról i zadań, które można pełnić w projekcie.
 
-* [Role i zadania w procesie nauki o danych zespołu](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)  
-* [Wykonywanie zadań nauki o danych: eksploracja, modelowanie i wdrażanie](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/execute-data-science-tasks)
+* [Role i zadania w Team Data Science Process](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)
+* [Wykonywanie zadań związanych z nauką o danych: eksploracja, modelowanie i wdrażanie](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/execute-data-science-tasks)
 
 ## Zadanie
 
@@ -110,5 +126,7 @@ Zastosowanie cyklu życia nauki o danych obejmuje wiele ról i zadań, gdzie nie
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

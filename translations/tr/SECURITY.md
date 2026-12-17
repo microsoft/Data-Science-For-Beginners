@@ -1,32 +1,34 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V0.0.5 BLOCK -->
+
 ## Güvenlik
 
-Microsoft, yazılım ürünlerimizin ve hizmetlerimizin güvenliğini ciddiye alır. Bu, [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin) ve [diğer GitHub organizasyonlarımız](https://opensource.microsoft.com/) dahil olmak üzere GitHub organizasyonlarımız aracılığıyla yönetilen tüm kaynak kodu depolarını kapsar.
+Microsoft, GitHub kuruluşlarımız aracılığıyla yönetilen ve aşağıdakileri de kapsayan tüm kaynak kodu depoları dahil olmak üzere yazılım ürünlerimizin ve hizmetlerimizin güvenliğini ciddiye alır: [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin)ve [GitHub kuruluşlarımız](https://opensource.microsoft.com/).
 
-Eğer Microsoft'a ait herhangi bir depoda [Microsoft'un güvenlik açığı tanımına](https://docs.microsoft.com/en-us/previous-versions/tn-archive/cc751383(v=technet.10)) uyan bir güvenlik açığı bulduğunuza inanıyorsanız, lütfen aşağıda açıklandığı şekilde bize bildirin.
+Microsoft'a ait herhangi bir depoda, aşağıdaki tanıma uyan bir güvenlik açığı bulduğunuzu düşünüyorsanız: [Microsoft'un güvenlik açığı tanımı](https://docs.microsoft.com/en-us/previous-versions/tn-archive/cc751383(v=technet.10)), lütfen aşağıda açıklandığı şekilde bize bildirin.
 
-## Güvenlik Sorunlarını Bildirme
+## Güvenlik Sorunlarının Bildirilmesi
 
-**Lütfen güvenlik açıklarını GitHub'daki herkese açık sorunlar üzerinden bildirmeyin.**
+**Lütfen güvenlik açıklarını herkese açık GitHub sorunları aracılığıyla bildirmeyin.**
 
-Bunun yerine, lütfen Microsoft Güvenlik Yanıt Merkezi'ne (MSRC) [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report) adresinden bildirin.
+Bunun yerine, lütfen bunları Microsoft Güvenlik Yanıt Merkezi'ne (MSRC) adresinden [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report).
 
-Eğer giriş yapmadan göndermeyi tercih ediyorsanız, [secure@microsoft.com](mailto:secure@microsoft.com) adresine e-posta gönderin. Mümkünse, mesajınızı PGP anahtarımızla şifreleyin; bunu [Microsoft Güvenlik Yanıt Merkezi PGP Anahtar Sayfası](https://www.microsoft.com/en-us/msrc/pgp-key-msrc) üzerinden indirebilirsiniz.
+Oturum açmadan bildirimde bulunmayı tercih ederseniz, şu adrese e-posta gönderin: [secure@microsoft.com](mailto:secure@microsoft.com). Mümkünse mesajınızı PGP anahtarımızla şifreleyin; lütfen anahtarı şu adresten indirin: [Microsoft Güvenlik Yanıt Merkezi PGP Anahtarı sayfası](https://www.microsoft.com/en-us/msrc/pgp-key-msrc).
 
-24 saat içinde bir yanıt almanız gerekir. Herhangi bir nedenle yanıt almazsanız, orijinal mesajınızın bize ulaştığından emin olmak için lütfen e-posta yoluyla tekrar iletişime geçin. Ek bilgiye [microsoft.com/msrc](https://www.microsoft.com/msrc) adresinden ulaşabilirsiniz.
+24 saat içinde yanıt almanız gerekir. Herhangi bir nedenle yanıt alamazsanız, ilk mesajınızı aldığımızdan emin olmak için lütfen e-posta yoluyla tekrar iletişime geçin. Ek bilgiye şu adresten ulaşabilirsiniz: [microsoft.com/msrc](https://www.microsoft.com/msrc). 
 
-Lütfen aşağıda listelenen bilgileri (mümkün olduğunca fazla) ekleyin, böylece olası sorunun doğasını ve kapsamını daha iyi anlayabiliriz:
+Lütfen aşağıda listelenen istenen bilgileri (sağlayabildiğiniz ölçüde) olası sorunun niteliğini ve kapsamını daha iyi anlamamıza yardımcı olmak için ekleyin:
 
-  * Sorunun türü (ör. tampon taşması, SQL enjeksiyonu, çapraz site betikleme, vb.)
-  * Sorunun ortaya çıktığı kaynak dosyalarının tam yolları
+  * Sorun türü (ör. arabellek taşması, SQL enjeksiyonu, siteler arası komut dosyası çalıştırma vb.)
+  * Sorunun ortaya çıkışıyla ilgili kaynak dosya(lar) tam yolları
   * Etkilenen kaynak kodunun konumu (etiket/dal/commit veya doğrudan URL)
-  * Sorunun yeniden üretilmesi için gereken özel yapılandırmalar
-  * Sorunu yeniden üretmek için adım adım talimatlar
-  * Kanıt niteliğinde konsept veya istismar kodu (mümkünse)
-  * Sorunun etkisi, bir saldırganın bu sorunu nasıl kullanabileceği dahil
+  * Sorunu yeniden oluşturmak için gereken özel yapılandırmalar
+  * Sorunu yeniden oluşturmak için adım adım talimatlar
+  * Kavram kanıtı veya açıklardan yararlanma kodu (mümkünse)
+  * Bir saldırganın sorundan nasıl yararlanabileceği de dahil olmak üzere sorunun etkisi
 
-Bu bilgiler, raporunuzu daha hızlı bir şekilde değerlendirmemize yardımcı olacaktır.
+Bu bilgiler, bildiriminizi daha hızlı değerlendirmemize yardımcı olacaktır.
 
-Eğer bir hata ödül programı için raporlama yapıyorsanız, daha eksiksiz raporlar daha yüksek ödüllerle sonuçlanabilir. Aktif programlarımız hakkında daha fazla bilgi için [Microsoft Hata Ödül Programı](https://microsoft.com/msrc/bounty) sayfamızı ziyaret edin.
+Bir hata ödül programı kapsamında bildirimde bulunuyorsanız, daha kapsamlı bildirimler daha yüksek bir ödül kazanmanızı sağlayabilir. Etkin programlarımız hakkında daha fazla bilgi için lütfen [Microsoft Hata Ödül Programı](https://microsoft.com/msrc/bounty) sayfamızı ziyaret edin.
 
 ## Tercih Edilen Diller
 
@@ -34,9 +36,13 @@ Tüm iletişimlerin İngilizce olmasını tercih ediyoruz.
 
 ## Politika
 
-Microsoft, [Koordine Edilmiş Güvenlik Açığı Bildirimi](https://www.microsoft.com/en-us/msrc/cvd) ilkesini takip eder.
+Microsoft, şu ilkeyi benimser: [Koordineli Güvenlik Açığı Bildirimi](https://www.microsoft.com/en-us/msrc/cvd).
+
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Orijinal belgenin kendi dilindeki hali yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlama veya yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

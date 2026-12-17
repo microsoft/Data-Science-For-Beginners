@@ -1,213 +1,261 @@
-# Cykl życia Data Science: Komunikacja
+# Cykl życia nauki o danych: Komunikacjaunication
 
 |![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/pl/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
-| Cykl życia Data Science: Komunikacja - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
+| Cykl życia nauki o danych: komunikacja – _notatka wizualna autorstwa [@nitya](https://twitter.com/nitya)_ |
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ds/quiz/30)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ds/quiz/30)
 
-Sprawdź swoją wiedzę na temat tego, co Cię czeka, rozwiązując powyższy quiz przed wykładem!
+Sprawdź swoją wiedzę na temat nadchodzących zagadnień, rozwiązując powyższy quiz przed lekcją!
 
-# Wprowadzenie
+## Cele nauczania i wymagania wstępne
+
+Wykorzystaj wiedzę z lekcji o wizualizacji oraz analizę z lekcji 15. W ramach zadania
+wybierz odbiorców, poprzyj jasny przekaz dowodami, przedstaw przystępne
+wizualne/i tekstowe wyjaśnienie oraz komunikuj niepewność, nie wyciągając zbyt daleko idących wniosków na podstawie
+danych. Do wykonania zadania wystarczy edytor dokumentów lub Markdowna.
+
+## Wprowadzenie
+
+Przykłady dotyczące Emersona przedstawione w tej lekcji to ilustracyjne scenariusze komunikacyjne,
+a nie dowody dotyczące rzeczywistej organizacji. Wykorzystaj je do ćwiczenia dopasowywania przekazu
+do odbiorców, a nie jako empiryczny zbiór danych do formułowania ogólnych wniosków.
+
+Opcjonalny [zeszyt ćwiczeń z grafikami do prezentacji](../../../../4-Data-Science-Lifecycle/16-communication/data-communication-emerson-presentation-graphic.xlsx)
+uzupełnia ten przykład. Otwórz go w programie Excel lub innym zgodnym arkuszu kalkulacyjnym,
+aby sprawdzić układ arkuszy i wykresów; makra nie są wymagane. Opisz
+przekaz zarówno tekstowo, jak i wizualnie. W zadaniu należy wykorzystać wybrany
+i podany w źródłach zbiór danych, a nie niezweryfikowane liczby z tej ilustracji.
 
 ### Czym jest komunikacja?
-Rozpocznijmy tę lekcję od zdefiniowania, czym jest komunikacja. **Komunikować się oznacza przekazywać lub wymieniać informacje.** Informacje mogą obejmować pomysły, myśli, uczucia, wiadomości, ukryte sygnały, dane – wszystko, co **_nadawca_** (osoba przekazująca informacje) chce, aby **_odbiorca_** (osoba odbierająca informacje) zrozumiał. W tej lekcji będziemy odnosić się do nadawców jako komunikatorów, a do odbiorców jako publiczności.
+
+Zacznijmy tę lekcję od zdefiniowania, co oznacza komunikowanie się. **Komunikować się to przekazywać lub wymieniać informacje.** Informacjami mogą być pomysły, myśli, uczucia, wiadomości, ukryte sygnały, dane – wszystko, co **_nadawca_** (osoba wysyłająca informacje) chce, aby **_odbiorca_** (osoba otrzymująca informacje) zrozumiał. W tej lekcji będziemy nazywać nadawców komunikatorami, a odbiorców – publicznością. 
 
 ### Komunikacja danych i opowiadanie historii
-Wiemy, że celem komunikacji jest przekazywanie lub wymiana informacji. Jednak w przypadku komunikacji danych celem nie powinno być jedynie przekazanie liczb odbiorcom. Celem powinno być opowiedzenie historii opartej na danych – skuteczna komunikacja danych i opowiadanie historii idą w parze. Twoja publiczność znacznie łatwiej zapamięta opowiedzianą historię niż podaną liczbę. W dalszej części tej lekcji omówimy kilka sposobów, jak wykorzystać opowiadanie historii, aby skuteczniej komunikować dane.
+
+Wiemy, że celem komunikacji jest przekazywanie lub wymienianie informacji. Jednak komunikując dane, nie powinniśmy po prostu przekazywać odbiorcom liczb. Naszym celem powinno być opowiedzenie historii opartej na danych – skuteczna komunikacja danych i opowiadanie historii idą w parze. Odbiorcy chętniej zapamiętają opowiedzianą historię niż podaną liczbę. W dalszej części tej lekcji omówimy kilka sposobów na skuteczniejsze komunikowanie danych za pomocą opowiadania historii. 
 
 ### Rodzaje komunikacji
-W trakcie tej lekcji omówimy dwa różne rodzaje komunikacji: komunikację jednokierunkową i dwukierunkową.
 
-**Komunikacja jednokierunkowa** ma miejsce, gdy nadawca przekazuje informacje odbiorcy bez oczekiwania na informację zwrotną lub odpowiedź. Przykłady komunikacji jednokierunkowej widzimy na co dzień – w masowych e-mailach, w wiadomościach informacyjnych, które przekazują najnowsze historie, czy w reklamach telewizyjnych, które informują o zaletach produktu. W takich przypadkach nadawca nie oczekuje wymiany informacji, a jedynie ich przekazania.
+W tej lekcji omówimy dwa rodzaje komunikacji: jednokierunkową i dwukierunkową.
 
-**Komunikacja dwukierunkowa** występuje, gdy wszystkie zaangażowane strony pełnią rolę zarówno nadawców, jak i odbiorców. Nadawca rozpoczyna komunikację, a odbiorca udziela informacji zwrotnej lub odpowiedzi. Komunikacja dwukierunkowa to to, co tradycyjnie rozumiemy przez komunikację – rozmowa twarzą w twarz, rozmowa telefoniczna, wymiana wiadomości w mediach społecznościowych czy SMS-y.
+**Komunikacja jednokierunkowa** ma miejsce, gdy nadawca wysyła informacje do odbiorcy bez żadnej informacji zwrotnej ani odpowiedzi. Codziennie widzimy przykłady komunikacji jednokierunkowej – na przykład masowe/wiadomości e-mail, gdy w wiadomościach przekazywane są najnowsze informacje, a nawet reklamy telewizyjne informujące, dlaczego dany produkt jest świetny. W żadnej z tych sytuacji nadawca nie oczekuje wymiany informacji. Chce jedynie przekazać informacje.
 
-W przypadku komunikacji danych zdarzą się sytuacje, w których będziesz korzystać z komunikacji jednokierunkowej (np. podczas prezentacji na konferencji lub przed dużą grupą, gdzie pytania nie będą zadawane bezpośrednio po wystąpieniu), oraz sytuacje, w których będziesz korzystać z komunikacji dwukierunkowej (np. przekonując kilku interesariuszy do swojego pomysłu lub próbując przekonać współpracownika do realizacji nowego projektu).
+**Komunikacja dwukierunkowa** ma miejsce, gdy wszystkie zaangażowane strony występują zarówno jako nadawcy, jak i odbiorcy. Nadawca zaczyna komunikować się z odbiorcą, a odbiorca przekazuje informację zwrotną lub odpowiada. To właśnie o komunikacji dwukierunkowej zwykle myślimy, mówiąc o komunikacji. Najczęściej wyobrażamy sobie ludzi prowadzących rozmowę – osobiście, przez telefon, w mediach społecznościowych lub za pomocą wiadomości tekstowych.
 
-# Skuteczna komunikacja
+Komunikując dane, czasem będziesz korzystać z komunikacji jednokierunkowej (na przykład podczas prezentacji na konferencji lub przed dużą grupą, której członkowie nie będą mogli od razu zadawać pytań,) a czasem z komunikacji dwukierunkowej (na przykład gdy wykorzystasz dane, by przekonać kilku interesariuszy do poparcia pomysłu albo przekonać członka zespołu, że warto poświęcić czas i wysiłek na stworzenie czegoś nowego).
 
-### Twoje obowiązki jako komunikatora
-Podczas komunikacji Twoim zadaniem jest upewnienie się, że odbiorcy wynoszą z niej informacje, które chcesz im przekazać. W przypadku komunikacji danych nie chodzi tylko o to, aby odbiorcy zapamiętali liczby – chodzi o to, aby zapamiętali historię opartą na Twoich danych. Dobry komunikator danych to dobry narrator.
+## Skuteczna komunikacja
 
-Jak opowiadać historię za pomocą danych? Istnieje nieskończona liczba sposobów, ale poniżej przedstawiamy 6, które omówimy w tej lekcji:
-1. Zrozum swoją publiczność, kanał i metodę komunikacji
-2. Zacznij od końca
-3. Podejdź do tego jak do prawdziwej historii
-4. Używaj znaczących słów i zwrotów
-5. Wykorzystaj emocje
+### Twoje obowiązki jako osoby komunikującej
 
-Każda z tych strategii zostanie szczegółowo omówiona poniżej.
+Komunikując się, musisz zadbać o to, aby twoi odbior(cy) wynieśli z rozmowy informacje, które chcesz im przekazać. Gdy komunikujesz dane, nie chcesz, aby odbiorcy zapamiętali jedynie liczby – chcesz, by zapamiętali historię opartą na danych. Osoba skutecznie komunikująca dane potrafi dobrze opowiadać historie.
 
-### 1. Zrozum swoją publiczność, kanał i metodę komunikacji
-Sposób, w jaki komunikujesz się z członkami rodziny, prawdopodobnie różni się od tego, jak rozmawiasz z przyjaciółmi. Używasz innych słów i zwrotów, które są bardziej zrozumiałe dla danej grupy. Podobne podejście powinieneś zastosować podczas komunikacji danych. Zastanów się, do kogo mówisz. Pomyśl o ich celach i kontekście, jaki mają w odniesieniu do sytuacji, którą im wyjaśniasz.
+Jak opowiadać historie za pomocą danych? Można to robić na wiele sposobów; poniżej omówimy pięć z nich.
 
-Większość swojej publiczności możesz prawdopodobnie zaklasyfikować do jednej z poniższych kategorii. W artykule _Harvard Business Review_ „[How to Tell a Story with Data](http://blogs.hbr.org/2013/04/how-to-tell-a-story-with-data/)” strateg Dell, Jim Stikeleather, wyróżnia pięć kategorii odbiorców:
+1.	Poznaj odbiorców, medium i sposób komunikacji
+2.	Zacznij od określenia celu
+3.	Podejdź do tego jak do prawdziwej historii
+4.	Używaj znaczących słów i zwrotów
+5.	Odwołuj się do emocji
 
-- **Nowicjusz**: pierwszy kontakt z tematem, ale nie chce nadmiernych uproszczeń
-- **Ogólnik**: zna temat, ale szuka ogólnego zrozumienia i głównych wątków
-- **Menedżer**: szczegółowe, praktyczne zrozumienie złożoności i powiązań z dostępem do szczegółów
-- **Ekspert**: bardziej zainteresowany eksploracją i odkrywaniem niż opowiadaniem historii, z dużą ilością szczegółów
-- **Dyrektor**: ma czas tylko na zrozumienie znaczenia i wniosków z danych
+Każda z tych strategii została szerzej omówiona poniżej. 
 
-Te kategorie mogą pomóc Ci dostosować sposób prezentacji danych do odbiorców.
+### 1. Poznaj odbiorców, kanał i sposób komunikacji
 
-Oprócz zrozumienia kategorii odbiorców, powinieneś również wziąć pod uwagę kanał, za pomocą którego będziesz się komunikować. Twoje podejście powinno się różnić w zależności od tego, czy piszesz notatkę lub e-mail, czy prowadzisz spotkanie lub prezentację na konferencji.
+Prawdopodobnie rozmawiasz z członkami rodziny inaczej niż ze znajomymi. Zapewne używasz innych słów i zwrotów, które rozmówcy łatwiej zrozumieją. Tak samo należy postępować, komunikując dane. Zastanów się, do kogo się zwracasz. Weź pod uwagę cele odbiorców i kontekst sytuacji, którą im wyjaśniasz.
 
-Na koniec, zrozumienie, czy będziesz korzystać z komunikacji jednokierunkowej, czy dwukierunkowej, jest również kluczowe.
+Odbiorców często można podzielić na ogólne kategorie. W artykule opublikowanym w _Harvard Business Review_ zatytułowanym „[Jak opowiadać historie za pomocą danych](https://hbr.org/2013/04/how-to-tell-a-story-with-data)” Jim Stikeleather, strateg kierowniczy w firmie Dell, wyróżnia pięć kategorii odbiorców.
 
-Jeśli komunikujesz się z publicznością składającą się głównie z nowicjuszy i korzystasz z komunikacji jednokierunkowej, musisz najpierw edukować odbiorców i dostarczyć im odpowiedni kontekst. Następnie przedstaw dane, wyjaśnij ich znaczenie i dlaczego są ważne. W takim przypadku powinieneś skupić się na jasności, ponieważ Twoja publiczność nie będzie mogła zadawać pytań.
+ - **Początkujący**: ma pierwszy kontakt z tematem, ale nie chce, by go
+   nadmiernie upraszczać
+ - **Osoba ogólnie zorientowana**: zna temat, ale szuka ogólnego zarysu
+   i głównych wątków
+ - **Kadra kierownicza**: potrzebuje dogłębnego, praktycznego zrozumienia szczegółów i
+   powiązań, z dostępem do detali
+ - **Ekspert**: chce zgłębiać temat i odkrywać nowe zagadnienia; mniej zależy mu na opowiadaniu historii, a bardziej na
+   szczegółach
+ - **Osoba na stanowisku kierowniczym**: ma czas jedynie na poznanie znaczenia i wniosków wynikających z
+   prawdopodobieństw z uwzględnieniem ich wagi
 
-Jeśli komunikujesz się z publicznością składającą się głównie z menedżerów i korzystasz z komunikacji dwukierunkowej, prawdopodobnie nie musisz edukować odbiorców ani dostarczać im zbyt wiele kontekstu. Możesz od razu przejść do omawiania danych i ich znaczenia. W takim przypadku powinieneś jednak skupić się na zarządzaniu czasem i kontrolowaniu prezentacji. W komunikacji dwukierunkowej (szczególnie z menedżerami, którzy szukają „praktycznego zrozumienia złożoności i powiązań”) mogą pojawić się pytania, które odciągną dyskusję od historii, którą próbujesz opowiedzieć. W takich sytuacjach możesz podjąć działania, aby skierować rozmowę z powrotem na właściwe tory.
+Te kategorie mogą pomóc w wyborze sposobu prezentowania danych odbiorcom. 
 
-### 2. Zacznij od końca
-Rozpoczęcie od końca oznacza zrozumienie, jakie wnioski chcesz, aby Twoja publiczność wyniosła, zanim zaczniesz się z nią komunikować. Przemyślenie tego, co chcesz przekazać, zanim zaczniesz, pomoże Ci stworzyć historię, którą Twoja publiczność będzie w stanie śledzić. Rozpoczęcie od końca jest odpowiednie zarówno dla komunikacji jednokierunkowej, jak i dwukierunkowej.
+Oprócz zastanowienia się nad kategorią odbiorców weź pod uwagę kanał, za pośrednictwem którego będziesz się z nimi komunikować. Twoje podejście powinno się nieco różnić w zależności od tego, czy piszesz notatkę lub e-mail, czy też uczestniczysz w spotkaniu albo prezentujesz na konferencji. 
 
-Jak zacząć od końca? Przed rozpoczęciem komunikacji danych zapisz swoje kluczowe wnioski. Następnie na każdym etapie przygotowywania historii, którą chcesz opowiedzieć, zadaj sobie pytanie: „Jak to wpisuje się w historię, którą opowiadam?”
+Oprócz poznania odbiorców ważne jest również ustalenie, w jaki sposób będziesz się z nimi komunikować (– jednokierunkowo czy dwukierunkowo –) co ma kluczowe znaczenie.
 
-Bądź świadomy – choć rozpoczęcie od końca jest idealne, nie powinieneś komunikować tylko tych danych, które wspierają Twoje wnioski. Takie podejście nazywa się „wybieraniem wisienek” (ang. Cherry-Picking) i polega na przedstawianiu tylko tych danych, które potwierdzają Twoją tezę, ignorując inne.
+Jeśli komunikujesz się głównie z początkującymi odbiorcami i korzystasz z komunikacji jednokierunkowej, najpierw musisz ich poinformować i zapewnić im odpowiedni kontekst. Następnie przedstaw im dane i wyjaśnij, co one oznaczają oraz dlaczego są ważne. W takiej sytuacji warto skupić się przede wszystkim na jasnym przekazie, ponieważ odbiorcy nie będą mogli zadać ci bezpośrednich pytań.
 
-Jeśli wszystkie zebrane dane jednoznacznie wspierają Twoje wnioski – świetnie. Ale jeśli są dane, które ich nie wspierają lub wręcz przemawiają przeciwko nim, powinieneś również je przedstawić. W takim przypadku bądź szczery wobec swojej publiczności i wyjaśnij, dlaczego mimo wszystko trzymasz się swojej historii.
+Jeśli komunikujesz się głównie z kadrą kierowniczą i korzystasz z komunikacji dwukierunkowej, prawdopodobnie nie musisz edukować odbiorców ani przedstawiać im obszernego kontekstu. Możesz od razu przejść do omówienia zebranych danych i wyjaśnienia, dlaczego są ważne. W takim przypadku warto jednak skupić się na pilnowaniu czasu i kontrolowaniu przebiegu prezentacji. Podczas komunikacji dwukierunkowej (zwłaszcza z kadrą kierowniczą, która oczekuje „praktycznego zrozumienia szczegółów i powiązań, z dostępem do detali”) w trakcie rozmowy mogą pojawić się pytania, które skierują ją na tory niezwiązane z opowiadaną historią. W takiej sytuacji możesz zareagować i przywrócić rozmowę na właściwy tor.
+
+
+### 2. Zacznij od określenia celu
+
+Zaczynając od określenia celu, zastanawiasz się, jakie wnioski odbiorcy powinni wyciągnąć, zanim zaczniesz się z nimi komunikować. Przemyślenie z wyprzedzeniem, co chcesz, aby odbiorcy zapamiętali, pomoże ci stworzyć historię, za którą będą mogli podążać. Określenie celu na początku sprawdza się zarówno w komunikacji jednokierunkowej, jak i dwukierunkowej.
+
+Jak zacząć od określenia celu? Zanim przedstawisz dane, zapisz najważniejsze wnioski. Następnie, na każdym etapie przygotowywania historii, którą chcesz opowiedzieć za pomocą danych, zadaj sobie pytanie: „Jak ten element wpisuje się w opowiadaną przeze mnie historię?”
+
+Uwaga – choć najlepiej jest zacząć od określenia celu, nie należy przedstawiać wyłącznie danych potwierdzających zamierzone wnioski. Nazywa się to cherry-pickingiem: osoba komunikująca przedstawia tylko te dane, które potwierdzają jej tezę, i pomija wszystkie pozostałe.
+
+Przedstaw dowody, które podważają zamierzone wnioski, tak samo jak te, które je potwierdzają. Gdy wymagają tego dowody, zmień lub zastrzeż swój wniosek i wyjaśnij, co pozostaje niepewne. To historia powinna wynikać z dowodów, a nie odwrotnie.
+
 
 ### 3. Podejdź do tego jak do prawdziwej historii
-Tradycyjna historia składa się z 5 faz. Możesz znać je jako Ekspozycja, Narastanie akcji, Punkt kulminacyjny, Opadanie akcji i Rozwiązanie. Albo w prostszej formie: Kontekst, Konflikt, Punkt kulminacyjny, Zakończenie, Wnioski. Podczas komunikacji danych i opowiadania historii możesz zastosować podobne podejście.
 
-Możesz zacząć od kontekstu, ustawić scenę i upewnić się, że Twoja publiczność jest na tej samej stronie. Następnie wprowadź konflikt. Dlaczego musiałeś zebrać te dane? Jakie problemy próbowałeś rozwiązać? Potem przejdź do punktu kulminacyjnego. Jakie są dane? Co one oznaczają? Jakie rozwiązania sugerują? Następnie przejdź do zakończenia, gdzie możesz powtórzyć problem i zaproponowane rozwiązania. Na koniec przedstaw wnioski, podsumowując kluczowe punkty i sugerując kolejne kroki.
+Tradycyjna historia składa się z pięciu faz. Być może znasz ich nazwy: ekspozycja, rozwój akcji, punkt kulminacyjny, opadanie akcji i rozwiązanie. Albo łatwiejsze do zapamiętania: kontekst, konflikt, punkt kulminacyjny, rozwiązanie i wniosek. Opowiadając historię na podstawie danych, możesz zastosować podobne podejście. 
+
+Możesz zacząć od kontekstu, nakreślić sytuację i upewnić się, że wszyscy odbiorcy mają tę samą wiedzę. Następnie przedstaw konflikt. Dlaczego trzeba było zebrać te dane? Jakie problemy próbowano rozwiązać? Potem przejdź do punktu kulminacyjnego. Czym są dane? Co oznaczają? Jakie rozwiązani(a), według danych, są potrzebne? Następnie dochodzisz do rozwiązania, gdzie możesz ponownie przedstawić problem i proponowane rozwiązanie. Na koniec podsumuj najważniejsze wnioski i kolejne kroki, które zalecasz zespołowi.
 
 ### 4. Używaj znaczących słów i zwrotów
-Jeśli powiedziałbym Ci: „Nasi użytkownicy potrzebują dużo czasu na rejestrację w naszej platformie”, jak długo byś oszacował, że to „dużo czasu”? Godzinę? Tydzień? Trudno powiedzieć. A co, jeśli powiedziałbym to całej publiczności? Każda osoba mogłaby mieć inną interpretację tego, ile czasu zajmuje rejestracja.
 
-A co, jeśli powiedziałbym: „Nasi użytkownicy potrzebują średnio 3 minut na rejestrację w naszej platformie”?
+Załóżmy, że pracujemy razem nad produktem, a ja mówię: „Naszym użytkownikom rejestracja na platformie zajmuje dużo czasu”. Jak długo, twoim zdaniem, trwa „dużo czasu”? Godzinę? Tydzień? Trudno powiedzieć. A co, jeśli powiem to całej grupie odbiorców? Każda osoba może inaczej wyobrażać sobie, ile czasu użytkownicy potrzebują na rozpoczęcie korzystania z naszej platformy. 
 
-To przekaz jest bardziej precyzyjny. Podczas komunikacji danych łatwo założyć, że wszyscy w Twojej publiczności myślą tak samo jak Ty. Ale to nie zawsze jest prawda. Jasność przekazu to jedno z Twoich zadań jako komunikatora. Jeśli dane lub Twoja historia nie są jasne, publiczność może mieć trudności z ich zrozumieniem, a Twoje kluczowe wnioski mogą zostać przeoczone.
+A gdybym zamiast tego powiedział: „Użytkownicy potrzebują średnio 3 minut, aby zarejestrować się na naszej platformie i rozpocząć z niej korzystać”?
 
-Możesz komunikować dane bardziej precyzyjnie, używając znaczących słów i zwrotów zamiast niejasnych. Oto kilka przykładów:
+Taki przekaz jest jaśniejszy. Komunikując dane, łatwo założyć, że wszyscy odbiorcy myślą tak samo jak ty. Nie zawsze tak jest. Jednym z twoich obowiązków jako osoby komunikującej jest zapewnienie jasności danych i wyjaśnienie ich znaczenia. Jeśli dane lub opowiadana historia nie są jasne, odbiorcom trudno będzie za nimi podążać i mniej prawdopodobne będzie, że zrozumieją najważniejsze wnioski. 
 
-- Mieliśmy *imponujący* rok!
-  - Jedna osoba może uznać, że imponujący rok oznacza wzrost przychodów o 2%-3%, a inna – o 50%-60%.
-- Wskaźniki sukcesu naszych użytkowników wzrosły *dramatycznie*.
-  - Jak duży wzrost oznacza „dramatyczny”?
-- To przedsięwzięcie wymaga *znacznego* wysiłku.
-  - Jak dużo wysiłku to „znaczny”?
+Dane można komunikować jaśniej, używając znaczących słów i zwrotów zamiast nieprecyzyjnych określeń. Poniżej znajdziesz kilka przykładów. 
 
-Niejasne słowa mogą być przydatne jako wprowadzenie do bardziej szczegółowych danych lub jako podsumowanie historii, którą właśnie opowiedziałeś. Ale postaraj się, aby każda część Twojej prezentacji była jasna dla publiczności.
+ - Mieliśmy *imponujący* rok! 
+	 - Jedna osoba może uznać, że imponujący rok oznacza wzrost przychodów o 2–3%, a inna – o 50–60%. 
+ - Wskaźniki sukcesu naszych użytkowników wzrosły *dramatycznie*.
+	 - Jak duży jest „dramatyczny” wzrost?
+ - To przedsięwzięcie będzie wymagać *znacznego* wysiłku.
+	 - Ile wysiłku to „znaczny” wysiłek?
 
-### 5. Wykorzystaj emocje
-Emocje są kluczowe w opowiadaniu historii. Są jeszcze ważniejsze, gdy opowiadasz historię za pomocą danych. Podczas komunikacji danych wszystko koncentruje się na wnioskach, które chcesz, aby Twoja publiczność wyniosła. Wywołanie emocji u odbiorców pomaga im się utożsamić z Twoją historią i zwiększa prawdopodobieństwo, że podejmą działania. Emocje również zwiększają szansę, że publiczność zapamięta Twój przekaz.
+Nieprecyzyjne określenia mogą się przydać jako wprowadzenie do kolejnych danych albo podsumowanie właśnie opowiedzianej historii. Warto jednak zadbać o to, by każdy element prezentacji był jasny dla odbiorców. 
+ 
 
-Być może zauważyłeś to w reklamach telewizyjnych. Niektóre reklamy są bardzo poważne i wykorzystują smutek, aby nawiązać więź z odbiorcami i podkreślić prezentowane dane. Inne są bardzo radosne i sprawiają, że kojarzysz ich dane z pozytywnymi emocjami.
+### 5. Odwołuj się do emocji
 
-Jak wykorzystać emocje podczas komunikacji danych? Oto kilka sposobów:
+Emocje są kluczowe w opowiadaniu historii, a gdy opowiadasz historię za pomocą danych, są jeszcze ważniejsze. Komunikując dane, skupiasz się na wnioskach, które odbiorcy mają wyciągnąć. Wywołanie emocji pomaga im wczuć się w sytuację i zwiększa prawdopodobieństwo, że podejmą działanie. Dzięki emocjom odbiorcy częściej też zapamiętują przekaz. 
 
-- Używaj świadectw i osobistych historii  
-  - Podczas zbierania danych staraj się gromadzić zarówno dane ilościowe, jak i jakościowe, i integruj oba rodzaje danych w swojej komunikacji. Jeśli Twoje dane są głównie ilościowe, poszukaj historii od osób, aby dowiedzieć się więcej o ich doświadczeniach związanych z tym, co pokazują Twoje dane.
-- Używaj obrazów  
-  - Obrazy pomagają publiczności wyobrazić sobie siebie w danej sytuacji. Dzięki nim możesz skierować odbiorców na emocje, które Twoim zdaniem powinni odczuwać w związku z Twoimi danymi.
-- Używaj kolorów  
-  - Różne kolory wywołują różne emocje. Popularne kolory i emocje, które wywołują, to:  
-    - Niebieski: spokój i zaufanie  
-    - Zielony: natura i środowisko  
-    - Czerwony: pasja i ekscytacja  
-    - Żółty: optymizm i szczęście  
+Być może zetknąłeś się z tym w reklamach telewizyjnych. Niektóre są bardzo poważne i odwołują się do smutku, by nawiązać więź z odbiorcami i sprawić, że przedstawiane dane mocniej zapadną w pamięć. Inne są pełne energii i radosne, dzięki czemu odbiorcy mogą kojarzyć przedstawiane dane z pozytywnymi uczuciami. 
 
-# Studium przypadku: Komunikacja
-Emerson jest menedżerem produktu aplikacji mobilnej. Zauważył, że klienci zgłaszają o 42% więcej skarg i błędów w weekendy. Emerson zauważył również, że klienci, których skargi pozostają bez odpowiedzi przez ponad 48 godzin, są o 32% bardziej skłonni do wystawienia aplikacji oceny 1 lub 2 w sklepie z aplikacjami.
+Jak odwoływać się do emocji podczas komunikowania danych? Oto kilka sposobów. 
 
-Po przeprowadzeniu badań Emerson ma kilka rozwiązań, które mogą rozwiązać problem. Organizuje 30-minutowe spotkanie z trzema liderami firmy, aby przedstawić dane i proponowane rozwiązania.
+ - Wykorzystuj rekomendacje i osobiste historie 
+	- Zbierając dane, staraj się gromadzić zarówno dane ilościowe, jak i jakościowe, a następnie wykorzystuj oba ich rodzaje w komunikacji. Jeśli twoje dane są głównie ilościowe, poszukaj historii konkretnych osób, aby lepiej poznać ich doświadczenia związane z tym, co pokazują dane.
+ - Wykorzystuj obrazy
+	 - Obrazy pomagają odbiorcom wyobrazić sobie siebie w danej sytuacji. Używając
+	   obrazów, możesz skłonić odbiorców do odczuwania emocji, które
+	   twoim zdaniem powinni wiązać z danymi.
+ - Używaj kolorów
+	 - Różne kolory wywołują różne emocje. Poniżej znajdziesz popularne kolory i emocje, które wywołują. Pamiętaj, że kolory mogą mieć różne znaczenia w różnych kulturach. 
+		 - Niebieski zwykle wywołuje poczucie spokoju i zaufania
+		 - Zielony zwykle kojarzy się z przyrodą i środowiskiem
+		 - Czerwony zwykle oznacza pasję i podekscytowanie
+		 - Żółty zwykle kojarzy się z optymizmem i radością
 
-Celem Emersona podczas tego spotkania jest przekonanie liderów firmy, że poniższe dwa rozwiązania mogą poprawić ocenę aplikacji, co prawdopodobnie przełoży się na wyższe przychody.
+## Studium przypadku: komunikacja
 
-**Rozwiązanie 1.** Zatrudnienie przedstawicieli obsługi klienta do pracy w weekendy  
+Emerson jest menedżerem produktu aplikacji mobilnej i chce sprawdzić, czy opóźnienia w odpowiedziach w weekend wiążą się z niższymi ocenami. Na potrzeby ćwiczenia z opowiadania historii ten fikcyjny scenariusz zakłada, że klienci, których skargi pozostają bez odpowiedzi przez ponad 48 godzin, o 32% częściej wystawiają ocenę 1 lub 2 niż klienci, których skargi otrzymują odpowiedź wcześniej. To założenie ma charakter ilustracyjny i nie jest wynikiem obliczeń na podstawie skoroszytu.
 
-**Rozwiązanie 2.** Zakup nowego systemu zgłoszeń obsługi klienta, który pozwoli przedstawicielom łatwo identyfikować zgłoszenia oczekujące najdłużej – aby mogli je priorytetyzować.  
+Pierwszy wykres w skoroszycie porównuje 142 skargi ze 100 pochwałami, a nie weekendy z dniami powszednimi. Nie potwierdza on twierdzenia, że w weekendy skarg jest o 42% więcej. Aby zbadać tę kwestię, Emerson potrzebowałby dat zgłoszeń, czasu odpowiedzi, ocen oraz odpowiedniego punktu odniesienia, na przykład liczby skarg na dzień lub na aktywnego klienta.
 
-Podczas spotkania Emerson poświęca 5 minut na wyjaśnienie, dlaczego niska ocena w sklepie z aplikacjami jest problemem, 10 minut na omówienie procesu badawczego i sposobu identyfikacji trendów, 10 minut na przeglądanie ostatnich skarg klientów, a ostatnie 5 minut na pobieżne omówienie dwóch potencjalnych rozwiązań.
-Czy to był skuteczny sposób komunikacji Emersona podczas tego spotkania?
+Po przeprowadzeniu badań Emerson ma kilka rozwiązań, które pozwolą zająć się problemem. Emerson organizuje 30-minutowe spotkanie z trzema osobami kierującymi firmą, aby przedstawić dane i proponowane rozwiązania.
 
-Podczas spotkania jeden z liderów firmy skupił się na 10 minutach skarg klientów, które Emerson omówił. Po spotkaniu te skargi były jedyną rzeczą, którą ten lider zapamiętał. Inny lider firmy skoncentrował się głównie na opisie procesu badawczego przez Emersona. Trzeci lider firmy pamiętał zaproponowane przez Emersona rozwiązania, ale nie był pewien, jak można je wdrożyć.
+Podczas spotkania Emerson chce wyjaśnić, w jaki sposób dwie proponowane zmiany mogłyby skrócić czas reakcji i poprawić obsługę klienta. Ich wpływ na oceny i przychody trzeba byłoby jeszcze przetestować.
 
-W powyższej sytuacji widać znaczną różnicę między tym, co Emerson chciał, aby liderzy zespołów wynieśli ze spotkania, a tym, co faktycznie wynieśli. Poniżej przedstawiono inną metodę, którą Emerson mógłby rozważyć.
+**Rozwiązanie 1.** Zatrudnienie pracowników obsługi klienta do pracy w weekendy
 
-Jak Emerson mógłby poprawić swoje podejście?  
-Kontekst, Konflikt, Kulminacja, Zakończenie, Wnioski  
-**Kontekst** - Emerson mógłby poświęcić pierwsze 5 minut na przedstawienie całej sytuacji i upewnienie się, że liderzy zespołów rozumieją, jak problemy wpływają na kluczowe dla firmy wskaźniki, takie jak przychody.
+**Rozwiązanie 2.** Zakup nowego systemu do obsługi zgłoszeń klientów, w którym pracownicy obsługi klienta mogą łatwo sprawdzić, które skargi czekają w kolejce najdłużej, i ustalić, którymi zająć się w pierwszej kolejności.
 
-Można to przedstawić w następujący sposób: "Obecnie ocena naszej aplikacji w sklepie z aplikacjami wynosi 2,5. Oceny w sklepie z aplikacjami są kluczowe dla optymalizacji w sklepie z aplikacjami, co wpływa na to, ilu użytkowników widzi naszą aplikację w wyszukiwarce i jak nasza aplikacja jest postrzegana przez potencjalnych użytkowników. Oczywiście liczba użytkowników jest bezpośrednio związana z przychodami."
+Podczas spotkania Emerson poświęca 5 minut na wyjaśnienie, dlaczego niska ocena w sklepie z aplikacjami jest niekorzystna, 10 minut na omówienie procesu badawczego i sposobu identyfikacji trendów, 10 minut na przejrzenie kilku niedawnych skarg klientów, a ostatnie 5 minut na pobieżne przedstawienie dwóch potencjalnych rozwiązań.
 
-**Konflikt** Emerson mógłby następnie poświęcić około 5 minut na omówienie konfliktu.
+Czy Emerson skutecznie komunikował się podczas tego spotkania?
 
-Można to ująć tak: „Użytkownicy zgłaszają o 42% więcej skarg i błędów w weekendy. Klienci, którzy zgłaszają skargę, która pozostaje bez odpowiedzi przez ponad 48 godzin, są o 32% mniej skłonni do wystawienia naszej aplikacji oceny powyżej 2 w sklepie z aplikacjami. Poprawa oceny naszej aplikacji w sklepie z aplikacjami do 4 zwiększyłaby naszą widoczność o 20-30%, co według moich prognoz zwiększyłoby przychody o 10%." Oczywiście Emerson powinien być przygotowany na uzasadnienie tych liczb.
+Podczas spotkania jedna z osób kierujących firmą skupiła się na 10 minutach, w których Emerson omawiał skargi klientów. Po spotkaniu ta osoba pamiętała już tylko o tych skargach. Druga osoba koncentrowała się głównie na opisie procesu badawczego przez Emersona. Trzecia pamiętała proponowane przez Emersona rozwiązania, ale nie wiedziała, jak można je wdrożyć. 
 
-**Kulminacja** Po przedstawieniu podstawowych informacji Emerson mógłby przejść do kulminacji na około 5 minut.
+W powyższej sytuacji widać znaczną różnicę między tym, co Emerson chciał, aby osoby kierujące firmą wyniosły ze spotkania, a tym, co rzeczywiście z niego zapamiętały. Poniżej przedstawiono inne podejście, które Emerson mógłby rozważyć.
 
-Emerson mógłby zaprezentować proponowane rozwiązania, wyjaśnić, w jaki sposób te rozwiązania rozwiążą przedstawione problemy, jak można je wdrożyć w istniejących procesach, ile kosztują, jaki będzie ich zwrot z inwestycji, a może nawet pokazać zrzuty ekranu lub makiety, jak te rozwiązania wyglądałyby po wdrożeniu. Emerson mógłby również podzielić się opiniami użytkowników, którzy czekali ponad 48 godzin na rozwiązanie swojej skargi, a także opinią obecnego przedstawiciela obsługi klienta w firmie, który mógłby skomentować obecny system zgłoszeń.
+Jak Emerson mógłby ulepszyć to podejście? 
+Kontekst, konflikt, punkt kulminacyjny, rozwiązanie, podsumowanie
+**Kontekst** - Emerson mógłby poświęcić pierwsze 5 minut na przedstawienie całej sytuacji i upewnienie się, że osoby kierujące firmą rozumieją, jak problemy wpływają na kluczowe dla firmy wskaźniki, takie jak przychody. 
 
-**Zakończenie** Teraz Emerson mógłby poświęcić 5 minut na ponowne przedstawienie problemów, z którymi boryka się firma, przypomnienie zaproponowanych rozwiązań i omówienie, dlaczego te rozwiązania są właściwe.
+Można to przedstawić w ten sposób: „Obecnie nasza aplikacja ma ocenę 2,5 w sklepie z aplikacjami. Oceny w sklepach z aplikacjami mają kluczowe znaczenie dla optymalizacji w App Store, która wpływa na to, ilu użytkowników zobaczy naszą aplikację w wynikach wyszukiwania i jak będą ją postrzegać potencjalni użytkownicy. Oczywiście liczba naszych użytkowników bezpośrednio przekłada się na przychody”.
 
-**Wnioski** Ponieważ jest to spotkanie z kilkoma interesariuszami, podczas którego będzie prowadzona dwustronna komunikacja, Emerson mógłby zaplanować pozostawienie 10 minut na pytania, aby upewnić się, że wszystko, co było niejasne dla liderów zespołów, zostało wyjaśnione przed zakończeniem spotkania.
+**Konflikt** Następnie Emerson mógłby poświęcić około 5 minut na omówienie konfliktu.
 
-Jeśli Emerson zastosowałby podejście nr 2, istnieje znacznie większe prawdopodobieństwo, że liderzy zespołów wyniosą ze spotkania dokładnie to, co Emerson chciał im przekazać – że sposób obsługi skarg i błędów można poprawić, a istnieją dwa rozwiązania, które można wdrożyć, aby dokonać tej poprawy. To podejście byłoby znacznie bardziej skuteczne w komunikowaniu danych i historii, którą Emerson chce przekazać.
+Można to ująć tak: „Zakładamy, że opóźnienia w odpowiedziach przyczyniają się do niższych ocen. W tym scenariuszu przyjęto, że prawdopodobieństwo otrzymania oceny 1 lub 2 jest o 32% wyższe, gdy skarga pozostaje bez odpowiedzi przez ponad 48 godzin. Musimy zweryfikować to porównanie i zbadać czas odpowiedzi w weekendy, zanim zarekomendujemy zmianę w obsadzie”. Wzrost względny o 32% nie oznacza wzrostu o 32 punkty procentowe. Każda prognoza dotycząca widoczności lub przychodów również wymagałaby poparcia dowodami i określenia poziomu niepewności.
 
-# Wnioski  
-### Podsumowanie głównych punktów  
-- Komunikacja to przekazywanie lub wymiana informacji.  
-- Podczas komunikowania danych celem nie powinno być jedynie przekazanie liczb odbiorcom. Celem powinno być opowiedzenie historii, która wynika z danych.  
-- Istnieją dwa rodzaje komunikacji: komunikacja jednostronna (informacje są przekazywane bez oczekiwania na odpowiedź) i komunikacja dwustronna (informacje są przekazywane w obie strony).  
-- Istnieje wiele strategii, które można wykorzystać do opowiadania historii za pomocą danych. 5 strategii, które omówiliśmy, to:  
-  - Zrozum swoją publiczność, medium i metodę komunikacji  
-  - Zacznij od końca  
-  - Podejdź do tego jak do prawdziwej historii  
-  - Używaj znaczących słów i zwrotów  
-  - Wykorzystaj emocje  
+**Punkt kulminacyjny** Po przygotowaniu gruntu Emerson mógłby poświęcić około 5 minut na omówienie punktu kulminacyjnego. 
 
-### Polecane zasoby do samodzielnej nauki  
-[The Five C's of Storytelling - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)  
+Emerson mógłby przedstawić proponowane rozwiązania i wyjaśnić, jak pozwolą one zaradzić opisanym problemom, jak można je wdrożyć w istniejących procesach pracy, ile będą kosztować i jaki przyniosą zwrot z inwestycji. Mógłby nawet pokazać zrzuty ekranu lub makiety przedstawiające wygląd rozwiązań po ich wdrożeniu. Emerson mógłby również udostępnić opinie użytkowników, których skargi rozpatrzono po ponad 48 godzinach, a także opinię obecnego pracownika obsługi klienta w firmie, który mógłby skomentować używany system zgłoszeń. 
 
-[1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)  
+**Rozwiązanie** Teraz Emerson może poświęcić 5 minut na ponowne przedstawienie problemów, z którymi mierzy się firma, przypomnienie proponowanych rozwiązań i omówienie, dlaczego są one właściwe. 
 
-[How to Tell a Story with Data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)  
+**Podsumowanie** Ponieważ jest to spotkanie z kilkoma interesariuszami, podczas którego komunikacja będzie dwukierunkowa, Emerson mógłby przeznaczyć 10 minut na pytania, aby wyjaśnić wszelkie kwestie niezrozumiałe dla osób kierujących firmą przed zakończeniem spotkania. 
 
-[Two-Way Communication: 4 Tips for a More Engaged Workplace (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)  
+Gdyby Emerson zastosował podejście #2, osoby kierujące firmą znacznie częściej wyniosłyby ze spotkania dokładnie to, co Emerson chciał im przekazać: sposób obsługi skarg i błędów można ulepszyć, a wdrożenie dwóch rozwiązań mogłoby to umożliwić. Takie podejście pozwoliłoby znacznie skuteczniej przedstawić dane i historię, którą Emerson chce opowiedzieć.  
 
-[6 succinct steps to great data storytelling - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)  
 
-[How to Tell a Story With Data | Lucidchart Blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)  
+## Podsumowanie
 
-[6 Cs of Effective Storytelling on Social Media | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)  
+### Podsumowanie głównych zagadnień
 
-[The Importance of Emotions In Presentations | Ethos3 - A Presentation Training and Design Agency](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)  
+ - Komunikować się oznacza przekazywać lub wymieniać informacje.
+ - Komunikując dane, nie należy ograniczać się do przekazywania odbiorcom liczb. Celem powinno być opowiedzenie historii opartej na danych. 
+ - Istnieją dwa rodzaje komunikacji: komunikacja jednokierunkowa (informacje są przekazywane bez oczekiwania na odpowiedź) oraz komunikacja dwukierunkowa (informacje są wymieniane w obie strony.)
+ - Istnieje wiele strategii opowiadania historii za pomocą danych. Omówiliśmy pięć z nich:
+	 - Poznaj odbiorców, kanał i sposób komunikacji
+	 - Zacznij od celu
+	 - Podejdź do tego jak do prawdziwej opowieści
+	 - Używaj znaczących słów i zwrotów
+	 - Odwołuj się do emocji
 
-[Data storytelling: linking emotions and rational decisions (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)  
+### Polecane materiały do samodzielnej nauki
 
-[Emotional Advertising: How Brands Use Feelings to Get People to Buy (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)  
+[Pięć zasad opowiadania historii — Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
 
-[Choosing Colors for Your Presentation Slides | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)  
+[1.4 Twoje obowiązki jako osoby komunikującej się — Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)
 
-[How To Present Data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)  
+[Jak opowiadać historię za pomocą danych (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)
 
-[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)  
+[Komunikacja dwukierunkowa: 4 wskazówki, jak zwiększyć zaangażowanie w miejscu pracy (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)
 
-[The Power of Story for Your Data (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)  
+[6 zwięzłych kroków do skutecznego opowiadania historii za pomocą danych — BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)
 
-[Common Mistakes in Data Presentation (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)  
+[Jak opowiadać historię za pomocą danych | Blog Lucidchart](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)
 
-[Infographic: Here are 15 Common Data Fallacies to Avoid (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)  
+[6 zasad skutecznego opowiadania historii w mediach społecznościowych | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)
 
-[Cherry Picking: When People Ignore Evidence that They Dislike – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)  
+[Znaczenie emocji w prezentacjach | Ethos3 — agencja szkoleniowa i projektowa specjalizująca się w prezentacjach](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
 
-[Tell Stories with Data: Communication in Data Science | by Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)  
+[Opowiadanie historii za pomocą danych: łączenie emocji i racjonalnych decyzji (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)
 
-[1. Communicating Data - Communicating Data with Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)  
+[Reklama odwołująca się do emocji: jak marki wykorzystują uczucia, by skłonić ludzi do zakupu (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ds/quiz/31)  
+[Dobór kolorów do slajdów prezentacji | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)
 
-Sprawdź, czego się nauczyłeś, korzystając z powyższego quizu po wykładzie!  
+[Jak prezentować dane [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)
 
-## Zadanie  
+[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)
 
-[Badania rynku](assignment.md)  
+[Siła opowieści o danych (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)
+
+[Częste błędy w prezentowaniu danych (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)
+
+[Infografika: 15 błędów w interpretacji danych, których należy unikać (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)
+
+[Wybiórcze dobieranie danych: gdy ludzie ignorują niewygodne dowody — Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)
+
+[Opowiadaj historie za pomocą danych: komunikacja w nauce o danych | autorstwa Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)
+
+[1. Komunikowanie danych — komunikowanie danych za pomocą Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)
+
+## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ds/quiz/31)
+
+Sprawdź w powyższym quizie po wykładzie, czego się właśnie nauczyłeś!
+
+
+## Zadanie
+
+[Opowiedz historię](assignment.md)
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

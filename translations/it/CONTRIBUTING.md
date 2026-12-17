@@ -1,65 +1,73 @@
 # Contribuire a Data Science for Beginners
 
-Grazie per il tuo interesse nel contribuire al curriculum di Data Science for Beginners! Accogliamo con piacere i contributi della comunità.
+Grazie per l’interesse dimostrato nel contribuire al curriculum Data Science for Beginners! Accogliamo con piacere i contributi della community.
 
 ## Indice
 
-- [Codice di Condotta](../..)
-- [Come Posso Contribuire?](../..)
-- [Per Iniziare](../..)
-- [Linee Guida per i Contributi](../..)
-- [Processo di Pull Request](../..)
-- [Linee Guida di Stile](../..)
-- [Accordo di Licenza per i Contributori](../..)
+- [Codice di condotta](#code-of-conduct)
+- [Come posso contribuire?](#how-can-i-contribute)
+- [Per iniziare](#getting-started)
+- [Linee guida per i contributi](#contribution-guidelines)
+- [Procedura per le pull request](#pull-request-process)
+- [Linee guida di stile](#style-guidelines)
+- [Accordo di licenza per i contributori](#contributor-license-agreement)
 
-## Codice di Condotta
+## Codice di condotta
 
-Questo progetto ha adottato il [Codice di Condotta Open Source di Microsoft](https://opensource.microsoft.com/codeofconduct/).  
-Per ulteriori informazioni, consulta le [FAQ sul Codice di Condotta](https://opensource.microsoft.com/codeofconduct/faq/)  
-o contatta [opencode@microsoft.com](mailto:opencode@microsoft.com) per eventuali domande o commenti.
+Questo progetto ha adottato il [Codice di condotta Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/).
+Per ulteriori informazioni, consulta le [FAQ sul Codice di condotta](https://opensource.microsoft.com/codeofconduct/faq/)
+oppure contatta [opencode@microsoft.com](mailto:opencode@microsoft.com) per ulteriori domande o commenti.
 
-## Come Posso Contribuire?
+## Come posso contribuire?
 
-### Segnalare Bug
+### Segnalare bug
 
-Prima di creare segnalazioni di bug, controlla i problemi esistenti per evitare duplicati. Quando crei una segnalazione di bug, includi il maggior numero di dettagli possibile:
+Per domande sul corso o sulla configurazione, chiedi nel
+[canale Discord dedicato](https://aka.ms/foundry/discord).
+Per segnalare un bug riproducibile in una lezione o in un esempio, controlla le
+[issue](https://github.com/microsoft/Data-Science-For-Beginners/issues) esistenti per evitare duplicati.
+Se non sai se il problema sia un bug, chiedi su Discord e descrivi i tentativi che hai fatto.
+Quando crei una segnalazione di bug, includi quanti più dettagli possibile:
 
 - **Usa un titolo chiaro e descrittivo**
 - **Descrivi i passaggi esatti per riprodurre il problema**
 - **Fornisci esempi specifici** (frammenti di codice, screenshot)
-- **Descrivi il comportamento osservato e quello atteso**
-- **Includi i dettagli del tuo ambiente** (OS, versione di Python, browser)
+- **Descrivi il comportamento osservato e quello che ti aspettavi**
+- **Includi i dettagli del tuo ambiente** (sistema operativo, versione di Python, browser)
 
-### Suggerire Miglioramenti
+Non includere credenziali o dati privati nelle segnalazioni o negli screenshot. Segnala eventuali vulnerabilità di
+sicurezza in privato, come descritto in [SECURITY.md](SECURITY.md).
 
-I suggerimenti per miglioramenti sono benvenuti! Quando suggerisci miglioramenti:
+### Proporre miglioramenti
+
+Le proposte di miglioramento sono benvenute! Quando proponi un miglioramento:
 
 - **Usa un titolo chiaro e descrittivo**
-- **Fornisci una descrizione dettagliata del miglioramento suggerito**
+- **Descrivi nel dettaglio il miglioramento proposto**
 - **Spiega perché questo miglioramento sarebbe utile**
-- **Elenca eventuali funzionalità simili in altri progetti, se applicabile**
+- **Se pertinente, indica eventuali funzionalità simili in altri progetti**
 
-### Contribuire alla Documentazione
+### Contribuire alla documentazione
 
 I miglioramenti alla documentazione sono sempre apprezzati:
 
-- **Correggi errori di battitura e grammaticali**
-- **Migliora la chiarezza delle spiegazioni**
-- **Aggiungi documentazione mancante**
-- **Aggiorna informazioni obsolete**
-- **Aggiungi esempi o casi d'uso**
+- **Correggi refusi ed errori grammaticali**
+- **Rendi le spiegazioni più chiare**
+- **Aggiungi la documentazione mancante**
+- **Aggiorna le informazioni non più attuali**
+- **Aggiungi esempi o casi d’uso**
 
-### Contribuire al Codice
+### Contribuire al codice
 
-Accogliamo contributi al codice, inclusi:
+Accogliamo contributi al codice, tra cui:
 
 - **Nuove lezioni o esercizi**
 - **Correzioni di bug**
 - **Miglioramenti ai notebook esistenti**
-- **Nuovi dataset o esempi**
-- **Miglioramenti all'applicazione dei quiz**
+- **Nuovi set di dati o esempi**
+- **Miglioramenti all’applicazione dei quiz**
 
-## Per Iniziare
+## Per iniziare
 
 ### Prerequisiti
 
@@ -67,28 +75,26 @@ Prima di contribuire, assicurati di avere:
 
 1. Un account GitHub
 2. Git installato sul tuo sistema
-3. Python 3.7+ e Jupyter installati
-4. Node.js e npm (per contributi all'app dei quiz)
+3. Python 3.12 o 3.13 e l’ambiente `requirements.txt` principale per le lezioni Python in locale
+4. Node.js e npm (per contribuire all’app dei quiz)
 5. Familiarità con la struttura del curriculum
 
 Consulta [INSTALLATION.md](INSTALLATION.md) per istruzioni dettagliate sulla configurazione.
 
-### Fork e Clone
+### Crea un fork e clonalo
 
-1. **Fai il fork del repository** su GitHub  
-2. **Clona il tuo fork** localmente:  
+1. **Crea un fork del repository** su GitHub
+2. **Clona il tuo fork** in locale:
    ```bash
    git clone https://github.com/YOUR-USERNAME/Data-Science-For-Beginners.git
    cd Data-Science-For-Beginners
    ```
-  
-3. **Aggiungi il remote upstream**:  
+3. **Aggiungi il remote upstream**:
    ```bash
    git remote add upstream https://github.com/microsoft/Data-Science-For-Beginners.git
    ```
-  
 
-### Crea un Branch
+### Crea un branch
 
 Crea un nuovo branch per il tuo lavoro:
 
@@ -97,48 +103,49 @@ git checkout -b feature/your-feature-name
 # or
 git checkout -b fix/your-bug-fix
 ```
-  
-Convenzioni per la denominazione dei branch:  
-- `feature/` - Nuove funzionalità o lezioni  
-- `fix/` - Correzioni di bug  
-- `docs/` - Modifiche alla documentazione  
-- `refactor/` - Refactoring del codice  
 
-## Linee Guida per i Contributi
+Convenzioni per i nomi dei branch:
 
-### Per il Contenuto delle Lezioni
+- `feature/` - Nuove funzionalità o lezioni
+- `fix/` - Correzioni di bug
+- `docs/` - Modifiche alla documentazione
+- `refactor/` - Refactoring del codice
 
-Quando contribuisci con lezioni o modifichi quelle esistenti:
+## Linee guida per i contributi
 
-1. **Segui la struttura esistente**:  
-   - README.md con il contenuto della lezione  
-   - Notebook Jupyter con esercizi  
-   - Compito (se applicabile)  
-   - Link ai quiz pre e post lezione  
+### Per i contenuti delle lezioni
 
-2. **Includi questi elementi**:  
-   - Obiettivi di apprendimento chiari  
-   - Spiegazioni passo-passo  
-   - Esempi di codice con commenti  
-   - Esercizi per la pratica  
-   - Link a risorse aggiuntive  
+Quando contribuisci a una lezione o ne modifichi una esistente:
 
-3. **Garantisci l'accessibilità**:  
-   - Usa un linguaggio chiaro e semplice  
-   - Fornisci testo alternativo per le immagini  
-   - Includi commenti nel codice  
-   - Considera diversi stili di apprendimento  
+1. **Segui la struttura esistente**:
+   - README.md con i contenuti della lezione
+   - Notebook Jupyter con esercizi
+   - Compito (se pertinente)
+   - Link ai quiz preliminari e successivi
 
-### Per i Notebook Jupyter
+2. **Includi questi elementi**:
+   - Obiettivi di apprendimento chiari
+   - Spiegazioni passo passo
+   - Esempi di codice commentati
+   - Esercizi pratici
+   - Link ad altre risorse
 
-1. **Cancella tutti gli output** prima di fare il commit:  
+3. **Assicurati che i contenuti siano accessibili**:
+   - Usa un linguaggio chiaro e semplice
+   - Aggiungi testo alternativo alle immagini
+   - Includi commenti nel codice
+   - Considera diversi stili di apprendimento
+
+### Per i notebook Jupyter
+
+1. **Cancella tutti gli output** prima di eseguire il commit:
    ```bash
    jupyter nbconvert --clear-output --inplace notebook.ipynb
    ```
-  
-2. **Includi celle markdown** con spiegazioni  
 
-3. **Usa una formattazione coerente**:  
+2. **Includi celle Markdown** con le spiegazioni
+
+3. **Usa una formattazione uniforme**:
    ```python
    # Import libraries at the top
    import pandas as pd
@@ -149,12 +156,13 @@ Quando contribuisci con lezioni o modifichi quelle esistenti:
    # Add comments for complex operations
    # Follow PEP 8 style guidelines
    ```
-  
-4. **Testa completamente il tuo notebook** prima di inviarlo  
 
-### Per il Codice Python
+4. **Verifica completamente il notebook** prima di inviarlo
 
-Segui le linee guida di stile [PEP 8](https://www.python.org/dev/peps/pep-0008/):  
+### Per il codice Python
+
+Segui le linee guida di stile [PEP 8](https://www.python.org/dev/peps/pep-0008/) :
+
 ```python
 # Good practices
 import pandas as pd
@@ -170,191 +178,195 @@ def calculate_mean(data):
     """
     return sum(data) / len(data)
 ```
-  
 
-### Per i Contributi all'App dei Quiz
+### Per i contributi all’app dei quiz
 
-Quando modifichi l'applicazione dei quiz:
+Quando modifichi l’applicazione dei quiz:
 
-1. **Testa localmente**:  
+1. **Esegui i test in locale**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
-  
-2. **Esegui il linter**:  
+
+2. **Esegui il linter**:
    ```bash
    npm run lint
    ```
-  
-3. **Compila con successo**:  
+
+3. **Verifica che la compilazione vada a buon fine**:
    ```bash
    npm run build
    ```
-  
-4. **Segui la guida di stile Vue.js** e i modelli esistenti  
 
-### Per le Traduzioni
+4. **Segui la guida di stile di Vue.js** e le convenzioni esistenti
+
+### Per le traduzioni
 
 Quando aggiungi o aggiorni traduzioni:
 
-1. Segui la struttura nella cartella `translations/`  
-2. Usa il codice della lingua come nome della cartella (es. `it` per italiano)  
-3. Mantieni la stessa struttura dei file della versione inglese  
-4. Aggiorna i link dei quiz per includere il parametro della lingua: `?loc=it`  
-5. Testa tutti i link e la formattazione  
+1. Segui la struttura della `translations/` cartella
+2. Usa il codice della lingua come nome della cartella (ad es., `fr` per il francese)
+3. Mantieni la stessa struttura di file della versione inglese
+4. Aggiorna i link dei quiz per includere il parametro della lingua: `?loc=fr`
+5. Verifica tutti i link e la formattazione
 
-## Processo di Pull Request
+## Procedura per le pull request
 
-### Prima di Inviare
+### Prima dell’invio
 
-1. **Aggiorna il tuo branch** con le modifiche più recenti:  
+1. **Aggiorna il tuo branch** con le modifiche più recenti:
    ```bash
    git fetch upstream
    git rebase upstream/main
    ```
-  
-2. **Testa le tue modifiche**:  
-   - Esegui tutti i notebook modificati  
-   - Testa l'app dei quiz se modificata  
-   - Verifica che tutti i link funzionino  
-   - Controlla errori di ortografia e grammatica  
 
-3. **Fai il commit delle tue modifiche**:  
+2. **Verifica le tue modifiche**:
+   - Esegui tutti i notebook modificati
+   - Verifica l’app dei quiz, se è stata modificata
+   - Controlla che tutti i link funzionino
+   - Controlla ortografia e grammatica
+
+3. **Esegui il commit delle modifiche**:
    ```bash
    git add .
    git commit -m "Brief description of changes"
    ```
-  
-   Scrivi messaggi di commit chiari:  
-   - Usa il tempo presente ("Aggiungi funzionalità" non "Aggiunta funzionalità")  
-   - Usa il modo imperativo ("Sposta il cursore su..." non "Sposta il cursore su...")  
-   - Limita la prima riga a 72 caratteri  
-   - Fai riferimento a problemi e pull request quando rilevante  
+   
+   Scrivi messaggi di commit chiari:
+   - Usa il presente ("Add feature" e non "Added feature")
+   - Usa l’imperativo ("Move cursor to..." e non "Moves cursor to...")
+   - Limita la prima riga a 72 caratteri
+   - Fai riferimento a issue e pull request, se pertinente
 
-4. **Fai il push al tuo fork**:  
+4. **Esegui il push sul tuo fork**:
    ```bash
    git push origin feature/your-feature-name
    ```
-  
 
-### Creare la Pull Request
+### Creare la pull request
 
-1. Vai al [repository](https://github.com/microsoft/Data-Science-For-Beginners)  
-2. Clicca su "Pull requests" → "New pull request"  
-3. Clicca su "compare across forks"  
-4. Seleziona il tuo fork e branch  
-5. Clicca su "Create pull request"  
+1. Vai al [repository](https://github.com/microsoft/Data-Science-For-Beginners)
+2. Fai clic su "Pull requests" → "New pull request"
+3. Fai clic su "compare across forks"
+4. Seleziona il tuo fork e il branch
+5. Fai clic su "Create pull request"
 
-### Formato del Titolo della PR
+### Formato del titolo della PR
 
-Usa titoli chiari e descrittivi seguendo questo formato:  
-```
+Usa titoli chiari e descrittivi, seguendo questo formato:
+
+```text
 [Component] Brief description
 ```
-  
-Esempi:  
-- `[Lesson 7] Fix errore di importazione notebook Python`  
-- `[Quiz App] Aggiungi traduzione in tedesco`  
-- `[Docs] Aggiorna README con nuovi prerequisiti`  
-- `[Fix] Correggi percorso dati nella lezione di visualizzazione`  
+
+Esempi:
+
+- `[Lesson 7] Fix Python notebook import error`
+- `[Quiz App] Add German translation`
+- `[Docs] Update README with new prerequisites`
+- `[Fix] Correct data path in visualization lesson`
 
 ### Descrizione della PR
 
-Includi nella descrizione della PR:  
+Includi nella descrizione della PR:
 
-- **Cosa**: Quali modifiche hai apportato?  
-- **Perché**: Perché queste modifiche sono necessarie?  
-- **Come**: Come hai implementato le modifiche?  
-- **Test**: Come hai testato le modifiche?  
-- **Screenshot**: Includi screenshot per modifiche visive  
-- **Problemi correlati**: Link ai problemi correlati (es. "Fixes #123")  
+- **Cosa**: Quali modifiche hai apportato?
+- **Perché**: Perché queste modifiche sono necessarie?
+- **Come**: Come hai implementato le modifiche?
+- **Test**: Come hai verificato le modifiche?
+- **Screenshot**: Includi screenshot per le modifiche visive
+- **Issue correlate**: Link alle issue correlate (ad es., "Fixes #123")
 
-### Processo di Revisione
+### Procedura di revisione
 
-1. **Controlli automatici** verranno eseguiti sulla tua PR  
-2. **I manutentori revisioneranno** il tuo contributo  
-3. **Rispondi al feedback** facendo commit aggiuntivi  
-4. Una volta approvata, un **manutentore unirà** la tua PR  
+1. **I controlli automatici** verranno eseguiti sulla tua PR
+2. **I responsabili del progetto esamineranno** il tuo contributo
+3. **Applica i suggerimenti** inviando ulteriori commit
+4. Una volta approvata, una persona responsabile del progetto **unirà** la tua PR
 
-### Dopo che la tua PR è stata Unita
+### Dopo l’unione della PR
 
-1. Elimina il tuo branch:  
+1. Elimina il tuo branch:
    ```bash
    git branch -d feature/your-feature-name
    git push origin --delete feature/your-feature-name
    ```
-  
-2. Aggiorna il tuo fork:  
+
+2. Aggiorna il tuo fork:
    ```bash
    git checkout main
    git pull upstream main
    git push origin main
    ```
-  
 
-## Linee Guida di Stile
+## Linee guida di stile
 
 ### Markdown
 
-- Usa livelli di intestazione coerenti  
-- Includi righe vuote tra le sezioni  
-- Usa blocchi di codice con specificatori di linguaggio:  
+- Usa livelli di intestazione coerenti
+- Inserisci righe vuote tra le sezioni
+- Usa blocchi di codice con l’indicazione del linguaggio:
   ````markdown
   ```python
   import pandas as pd
   ```
   ````
-  
-- Aggiungi testo alternativo alle immagini: `![Testo alternativo](../../translated_images/it/image.4ee84a82b5e4c9e6651b13fd27dcf615e427ec584929f2cef7167aa99151a77a.png)`  
-- Mantieni lunghezze di riga ragionevoli (circa 80-100 caratteri)  
+- Aggiungi testo alternativo alle immagini: `![Alt text](image.png)`
+- Mantieni una lunghezza ragionevole delle righe (circa 80-100 caratteri)
 
 ### Python
 
-- Segui la guida di stile PEP 8  
-- Usa nomi di variabili significativi  
-- Aggiungi docstring alle funzioni  
-- Includi suggerimenti di tipo dove appropriato:  
+- Segui la guida di stile PEP 8
+- Usa nomi di variabili significativi
+- Aggiungi docstring alle funzioni
+- Includi annotazioni di tipo quando opportuno:
   ```python
   def process_data(df: pd.DataFrame) -> pd.DataFrame:
       """Process the input dataframe."""
       return df
   ```
-  
 
 ### JavaScript/Vue.js
 
-- Segui la guida di stile Vue.js 2  
-- Usa la configurazione ESLint fornita  
-- Scrivi componenti modulari e riutilizzabili  
-- Aggiungi commenti per la logica complessa  
+- Segui le convenzioni esistenti per i componenti Vue.js 3
+- Usa la configurazione ESLint fornita
+- Scrivi componenti modulari e riutilizzabili
+- Aggiungi commenti per la logica complessa
 
-### Organizzazione dei File
+### Organizzazione dei file
 
-- Mantieni i file correlati insieme  
-- Usa nomi di file descrittivi  
-- Segui la struttura delle directory esistente  
-- Non fare commit di file non necessari (.DS_Store, .pyc, node_modules, ecc.)  
+- Tieni insieme i file correlati
+- Usa nomi di file descrittivi
+- Segui la struttura delle directory esistente
+- Non includere file non necessari nei commit (.DS_Store, .pyc, node_modules, ecc.)
 
-## Accordo di Licenza per i Contributori
+## Accordo di licenza per i contributori
 
-Questo progetto accoglie contributi e suggerimenti. La maggior parte dei contributi richiede che tu accetti un Accordo di Licenza per i Contributori (CLA) dichiarando che hai il diritto di, e effettivamente concedi, i diritti per utilizzare il tuo contributo. Per dettagli, visita  
+Questo progetto accoglie contributi e suggerimenti. Per la maggior parte dei contributi è necessario
+accettare un Contributor License Agreement (CLA) che dichiari di avere il diritto di
+e di concederci effettivamente i diritti di usare il tuo contributo. Per i dettagli, visita
 https://cla.microsoft.com.
 
-Quando invii una pull request, un bot CLA determinerà automaticamente se devi fornire un CLA e decorerà la PR di conseguenza (es. etichetta, commento). Segui semplicemente le istruzioni fornite dal bot. Dovrai farlo solo una volta per tutti i repository che utilizzano il nostro CLA.
+Quando invii una pull request, un bot CLA stabilirà automaticamente se devi
+fornire un CLA e contrassegnerà la PR di conseguenza (ad es., con un’etichetta o un commento). Ti basterà seguire le
+istruzioni fornite dal bot. Dovrai farlo una sola volta per tutti i repository che utilizzano il nostro CLA.
 
 ## Domande?
 
-- Controlla il nostro [Canale Discord #data-science-for-beginners](https://aka.ms/ds4beginners/discord)  
-- Unisciti alla nostra [comunità Discord](https://aka.ms/ds4beginners/discord)  
-- Consulta i [problemi esistenti](https://github.com/microsoft/Data-Science-For-Beginners/issues) e le [pull request](https://github.com/microsoft/Data-Science-For-Beginners/pulls)  
+Per ricevere aiuto sul corso o sulla configurazione, chiedi nel
+[canale Discord dedicato](https://aka.ms/foundry/discord).
+Consulta [SUPPORT.md](SUPPORT.md) per le guide alla configurazione e le
+istruzioni per segnalare bug riproducibili o richiedere funzionalità.
 
 ## Grazie!
 
-I tuoi contributi rendono questo curriculum migliore per tutti. Grazie per dedicare il tuo tempo a contribuire!
+I tuoi contributi migliorano questo curriculum per tutti. Grazie per aver dedicato del tempo a contribuire!
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

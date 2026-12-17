@@ -1,17 +1,18 @@
-# Bir Hikaye Anlat
+# Bir hikâye anlatın
 
 ## Talimatlar
 
-Veri Bilimi tamamen hikaye anlatımıyla ilgilidir. Herhangi bir veri seti seçin ve bu veri setiyle ilgili anlatabileceğiniz bir hikaye hakkında kısa bir yazı yazın. Veri setinizin neleri ortaya çıkarabileceğini umuyorsunuz? Eğer ortaya çıkardıkları sorunlu olursa ne yapacaksınız? Ya verileriniz kolayca sırlarını açığa çıkarmazsa? Veri setinizin sunabileceği senaryoları düşünün ve bunları yazın.
+Veri bilimi, tamamen hikâye anlatımıyla ilgilidir. İstediğiniz bir veri kümesini seçin ve bu veri kümesi hakkında anlatabileceğiniz bir hikâyeyi konu alan kısa bir makale yazın. Veri kümenizin neleri ortaya çıkarabileceğini umuyorsunuz? Ortaya çıkardıkları sorunlu olursa ne yapacaksınız? Verileriniz sırlarını kolayca açığa çıkarmazsa ne olacak? Veri kümenizin sunabileceği senaryoları düşünün ve bunları yazın.
 
-## Değerlendirme Kriterleri
+## Değerlendirme Ölçütleri
 
-Örnek Niteliğinde | Yeterli | Geliştirme Gerekiyor
---- | --- | --- |
-
-Bir sayfalık bir makale .doc formatında sunulmuş, veri seti açıklanmış, belgelenmiş, kaynak gösterilmiş ve verilerden detaylı örneklerle tutarlı bir hikaye anlatılmıştır. | Daha kısa bir makale daha az detaylı bir formatta sunulmuştur. | Makale yukarıdaki detaylardan birinde eksik bulunmuştur.
+Üstün | Yeterli | Geliştirilmesi Gerekiyor
+--- | --- | -- |
+Erişilebilir Markdown, HTML, PDF veya Word biçiminde hazırlanmış tek sayfalık bir hikâye; hedef kitlesini belirtir, veri kümesine atıfta bulunur, iki somut gözlem ve metin alternatifi bulunan etiketli bir görsel kullanır, ayrıca belirsizlikleri ve sınırlamaları açıklar. | Okunabilir bir hikâye veri kümesine atıfta bulunur ve en az bir kanıtla desteklenen gözlem kullanır; ancak hedef kitlenin veya sınırlamaların açıklığa kavuşturulması gerekir. | Hikâyede kaynak gösterimi, erişilebilir bir açıklama veya iddialarını destekleyen kanıtlar eksiktir.
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

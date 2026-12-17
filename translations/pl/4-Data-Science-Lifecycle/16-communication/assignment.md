@@ -2,14 +2,17 @@
 
 ## Instrukcje
 
-Data Science polega na opowiadaniu historii. Wybierz dowolny zestaw danych i napisz krótki tekst o historii, którą można z niego opowiedzieć. Co masz nadzieję, że Twój zestaw danych ujawni? Co zrobisz, jeśli jego odkrycia okażą się problematyczne? Co jeśli Twoje dane nie ujawnią łatwo swoich tajemnic? Pomyśl o scenariuszach, które Twój zestaw danych może przedstawić, i zapisz je.
+Nauka o danych polega na opowiadaniu historii. Wybierz dowolny zbiór danych i napisz krótki tekst o historii, którą można na jego podstawie opowiedzieć. Co masz nadzieję odkryć dzięki temu zbiorowi danych? Co zrobisz, jeśli jego odkrycia okażą się problematyczne? A jeśli dane nie odsłonią łatwo swoich tajemnic? Zastanów się, jakie scenariusze może przedstawić Twój zbiór danych, i zapisz je.
 
 ## Kryteria oceny
 
-Wzorowe | Wystarczające | Wymaga poprawy
+Wybitnie | Zadowalająco | Wymaga poprawy
 --- | --- | -- |
+Jednostronicowa historia w przystępnym formacie Markdown, HTML, PDF lub Word wskazuje odbiorców, podaje źródło zbioru danych, wykorzystuje dwie konkretne obserwacje i opatrzoną etykietą wizualizację z tekstem alternatywnym oraz omawia niepewność i ograniczenia. | Czytelna historia podaje źródło zbioru danych i wykorzystuje co najmniej jedną popartą dowodami obserwację, ale wymaga doprecyzowania odbiorców lub ograniczeń. | W historii brakuje wskazania źródła, przystępnego wyjaśnienia lub dowodów potwierdzających jej twierdzenia.
 
-Jednostronicowy esej jest przedstawiony w formacie .doc, zestaw danych jest wyjaśniony, udokumentowany, przypisany, a spójna historia jest zaprezentowana z szczegółowymi przykładami z danych.| Krótszy esej jest przedstawiony w mniej szczegółowej formie | Esej jest pozbawiony jednego z powyższych elementów.
+---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy mieć na uwadze, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

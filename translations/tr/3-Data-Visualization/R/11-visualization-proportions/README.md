@@ -2,45 +2,48 @@
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/tr/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Oranları Görselleştirme - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Oranları Görselleştirme - _Sketchnote: [@nitya](https://twitter.com/nitya)_ |
 
-Bu derste, mantarlarla ilgili bir veri seti kullanarak oranları görselleştireceksiniz. Örneğin, bir veri setinde kaç farklı mantar türü bulunduğunu inceleyebilirsiniz. Agaricus ve Lepiota ailelerine ait 23 tür lamelli mantar hakkında bilgiler içeren Audubon'dan alınmış bir veri setini keşfedeceğiz. Aşağıdaki gibi lezzetli görselleştirmelerle denemeler yapacaksınız:
+Bu derste **oranları**: kategori sayılarının toplam gözlem sayısına bölünmesiyle elde edilen değerleri görselleştireceksiniz. Agaricus/Lepiota mantar veri kümesi, 23 sütunlu 8.124 varsayımsal örnek içerir. Satır sayısı, farklı türlerin sayısını veya doğadaki bolluklarına ilişkin bir tahmini göstermez.
 
-- Pasta grafikleri 🥧
-- Donut grafikleri 🍩
-- Waffle grafikleri 🧇
+Bu örnekler veri analizini öğrenmek içindir; gerçek bir mantarın yenmesinin güvenli olup olmadığına karar vermek için değildir. Bir bütünün parçalarını göstermenin üç yolunu karşılaştıracaksınız:
 
-> 💡 Microsoft Research tarafından geliştirilen [Charticulator](https://charticulator.com) adlı çok ilginç bir proje, veri görselleştirmeleri için ücretsiz bir sürükle-bırak arayüzü sunuyor. Bu projede, mantar veri setini kullandıkları bir eğitim de var! Böylece hem veriyi keşfedebilir hem de kütüphaneyi öğrenebilirsiniz: [Charticulator eğitimi](https://charticulator.com/tutorials/tutorial4.html).
+- Pasta grafikler 🥧
+- Halka grafikler 🍩
+- Kareli grafikler 🧇
 
-## [Ders Öncesi Test](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+> 💡 Mantar veri kümesini incelemek için bu dersteki ggplot2 örneklerini kullanın. Microsoft'un [Charticulator deposu](https://github.com/microsoft/charticulator) arşivlenmiştir; depodaki tarihî öğreticiler zorunlu veya güncel bir öğrenme yolu değildir.
 
-## Mantarlarınızı Tanıyın 🍄
+## [Ders öncesi sınav](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-Mantarlar oldukça ilginçtir. Hadi bir veri seti içe aktararak onları inceleyelim:
+## Mantarlarınızı tanıyın 🍄
+
+Bu dersin dizininde R'ı şu komutla başlatın: `ggplot2` ve `dplyr` önceden yüklenmiş olmalıdır; bkz. [R kurulum ve doğrulama kılavuzu](../README.md). Bu varsayımsal mantar örnekleri, güvenli tanımlamayı veya yenilebilirliği değil, analizi öğretir. Haydi içe aktaralım:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-Bir tablo çıktı olarak basılır ve analiz için harika veriler içerir:
+
+Analiz için harika veriler içeren bir tablo yazdırılır:
 
 
-| sınıf     | şapka şekli | şapka yüzeyi | şapka rengi | morarma | koku    | lamel bağlantısı | lamel aralığı | lamel boyutu | lamel rengi | sap şekli | sap kökü | halka üstü sap yüzeyi | halka altı sap yüzeyi | halka üstü sap rengi | halka altı sap rengi | örtü türü | örtü rengi | halka sayısı | halka türü | spor baskı rengi | popülasyon | habitat |
+| sınıf     | şapka-şekli | şapka-yüzeyi | şapka-rengi | ezilme | koku    | lamel-bağlantısı | lamel-aralığı | lamel-boyutu | lamel-rengi | sap-şekli | sap-kökü | halka-üstü-sap-yüzeyi | halka-altı-sap-yüzeyi | halka-üstü-sap-rengi | halka-altı-sap-rengi | örtü-türü | örtü-rengi | halka-sayısı | halka-türü | spor-baskısı-rengi | popülasyon | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| Zehirli | Konveks    | Düz      | Kahverengi     | Morarma | Keskin | Serbest            | Yakın        | Dar    | Siyah      | Genişleyen   | Eşit      | Düz                   | Düz                   | Beyaz                  | Beyaz                  | Kısmi   | Beyaz      | Bir         | Sarkık   | Siyah             | Dağınık  | Şehir   |
-| Yenilebilir    | Konveks    | Düz      | Sarı    | Morarma | Badem  | Serbest            | Yakın        | Geniş     | Siyah      | Genişleyen   | Kulüp       | Düz                   | Düz                   | Beyaz                  | Beyaz                  | Kısmi   | Beyaz      | Bir         | Sarkık   | Kahverengi             | Çok   | Çimenlik |
-| Yenilebilir    | Çan      | Düz      | Beyaz     | Morarma | Anason   | Serbest            | Yakın        | Geniş     | Kahverengi      | Genişleyen   | Kulüp       | Düz                   | Düz                   | Beyaz                  | Beyaz                  | Kısmi   | Beyaz      | Bir         | Sarkık   | Kahverengi             | Çok   | Çayır |
-| Zehirli | Konveks    | Pullu       | Beyaz     | Morarma | Keskin | Serbest            | Yakın        | Dar    | Kahverengi      | Genişleyen   | Eşit      | Düz                   | Düz                   | Beyaz                  | Beyaz                  | Kısmi   | Beyaz      | Bir         | Sarkık   | Siyah             | Dağınık  | Şehir 
-| Yenilebilir | Konveks       |Düz       | Yeşil     | Morarma Yok| Yok   |Serbest            | Kalabalık       | Geniş     | Siyah      | Daralan   | Eşit      |  Düz | Düz                    | Beyaz                 | Beyaz                  | Kısmi    | Beyaz     | Bir         | Geçici | Kahverengi             | Bol | Çimenlik
-|Yenilebilir  |  Konveks      | Pullu   | Sarı         | Morarma  | Badem  | Serbest | Yakın  |   Geniş   |   Kahverengi  | Genişleyen   |   Kulüp                      | Düz                  | Düz    | Beyaz                 |  Beyaz                | Kısmi      | Beyaz    |  Bir  |  Sarkık | Siyah   | Çok | Çimenlik
+| Zehirli | Dışbükey    | Düzgün      | Kahverengi     | Ezilmiş | Keskin | Serbest            | Sık        | Dar    | Siyah      | Genişleyen   | Eşit      | Düzgün                   | Düzgün                   | Beyaz                  | Beyaz                  | Kısmi   | Beyaz      | Bir         | Sarkık   | Siyah             | Dağınık  | Kentsel   |
+| Yenilebilir    | Dışbükey    | Düzgün      | Sarı    | Ezilmiş | Badem  | Serbest            | Sık        | Geniş     | Siyah      | Genişleyen   | Topuz biçimli       | Düzgün                   | Düzgün                   | Beyaz                  | Beyaz                  | Kısmi   | Beyaz      | Bir         | Sarkık   | Kahverengi             | Çok sayıda   | Otlar |
+| Yenilebilir    | Çan biçimli      | Düzgün      | Beyaz     | Ezilmiş | Anason   | Serbest            | Sık        | Geniş     | Kahverengi      | Genişleyen   | Topuz biçimli       | Düzgün                   | Düzgün                   | Beyaz                  | Beyaz                  | Kısmi   | Beyaz      | Bir         | Sarkık   | Kahverengi             | Çok sayıda   | Çayırlar |
+| Zehirli | Dışbükey | Pullu | Beyaz | Ezilmiş | Keskin | Serbest | Sık | Dar | Kahverengi | Genişleyen | Eşit | Düzgün | Düzgün | Beyaz | Beyaz | Kısmi | Beyaz | Bir | Sarkık | Siyah | Dağınık | Kentsel |
+| Yenilebilir | Dışbükey | Düzgün | Yeşil | Ezilmemiş | Yok | Serbest | Sıkışık | Geniş | Siyah | Daralan | Eşit | Düzgün | Düzgün | Beyaz | Beyaz | Kısmi | Beyaz | Bir | Geçici | Kahverengi | Bol | Otlar |
+| Yenilebilir | Dışbükey | Pullu | Sarı | Ezilmiş | Badem | Serbest | Sık | Geniş | Kahverengi | Genişleyen | Topuz biçimli | Düzgün | Düzgün | Beyaz | Beyaz | Kısmi | Beyaz | Bir | Sarkık | Siyah | Çok sayıda | Otlar |
       
-Hemen fark ediyorsunuz ki tüm veriler metinsel. Bu verileri bir grafik oluşturmak için dönüştürmeniz gerekecek. Aslında, verilerin çoğu bir nesne olarak temsil ediliyor:
+Sütunlar, kategorileri metin kullanarak tanımlar. Oranları çizmek için her kategorideki satırları sayın; kategori adlarına gelişigüzel sayılar atamanız gerekmez. `names()` sütun adlarını listeler, veri türlerini değil. Varsayılan olarak, `read.csv()` sütun adlarındaki tireleri noktalarla değiştirir; bu nedenle kodda `cap.color` yerine `cap-color`:
 
 ```r
 names(mushrooms)
 ```
 
-Çıktı şu şekilde:
+Çıktı şöyledir:
 
 ```output
 [1] "class"                    "cap.shape"               
@@ -56,7 +59,8 @@ names(mushrooms)
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Bu verileri alın ve 'sınıf' sütununu bir kategoriye dönüştürün:
+
+Satırları `class` sütununa göre gruplayın, ardından her gruptaki örnekleri saymak için `n()` kullanın:
 
 ```r
 library(dplyr)
@@ -66,9 +70,10 @@ grouped=mushrooms %>%
 ```
 
 
-Şimdi, mantar verilerini yazdırırsanız, zehirli/yenilebilir sınıfına göre kategorilere ayrıldığını görebilirsiniz:
+Yeni özeti yazdırın `grouped`; özgün satırlar `mushrooms` içinde kullanılabilir durumda kalır:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
 
@@ -79,99 +84,115 @@ View(grouped)
 
 
 
-Bu tablodaki sırayı takip ederek sınıf kategori etiketlerinizi oluşturursanız, bir pasta grafiği oluşturabilirsiniz.
+Bu tabloda sunulan sırayı izleyerek sınıf kategorisi etiketlerinizi oluşturursanız pasta grafik hazırlayabilirsiniz. 
 
-## Pasta!
+## Pasta grafik!
+
+Bir **pasta grafik** bir daireyi, sayılarla orantılı dilimlere ayırır. İki sınıf, toplam 8.124 örneğin tamamını oluşturur: %51,8'i yenilebilir, %48,2'si zehirlidir. Okuyucuların değerleri dilim açılarına bakarak tahmin etmesine gerek kalmaması için tabloyu grafiğin yanında tutun.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-İşte, bu iki mantar sınıfına göre verilerin oranlarını gösteren bir pasta grafiği. Etiketlerin sırasını doğru almak oldukça önemlidir, özellikle burada, bu yüzden etiket dizisinin oluşturulma sırasını doğruladığınızdan emin olun!
 
-![pasta grafiği](../../../../../translated_images/tr/pie1-wb.685df063673751f4.webp)
+İşte bu! Bu iki mantar sınıfına göre verilerin oranlarını gösteren bir pasta grafik. Etiket sırasını doğru belirlemek özellikle burada oldukça önemlidir; bu nedenle etiket dizisinin hangi sırayla oluşturulduğunu doğrulamayı unutmayın!
 
-## Donutlar!
+![pasta grafik](../../../../../translated_images/tr/pie1-wb.685df063673751f4.webp)
 
-Biraz daha görsel olarak ilginç bir pasta grafiği, ortasında bir delik olan bir donut grafiğidir. Verilerimize bu yöntemle bakalım.
+## Halka grafikler!
 
-Mantarların büyüdüğü çeşitli habitatlara bir göz atın:
+Görsel açıdan biraz daha ilgi çekici bir pasta grafik türü olan halka grafiğin ortasında bir boşluk bulunur. Verilerimize bu yöntemle bakalım.
+
+Mantarların yetiştiği farklı habitatlara göz atın:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-Çıktı şu şekilde:
+
+Çıktı şöyledir:
+
 | habitat| sayı |
 | --------- | --------- |
-| Çimenlik    | 2148 |
+| Otlar    | 2148 |
 | Yapraklar| 832 |
 | Çayırlar    | 292 |
 | Yollar| 1144 |
-| Şehir    | 368 |
+| Kentsel    | 368 |
 | Atık| 192 |
-| Odun| 3148 |
+| Orman| 3148 |
 
 
-Burada, verilerinizi habitatlara göre grupluyorsunuz. 7 habitat listelenmiş, bu yüzden donut grafiğiniz için bunları etiket olarak kullanın:
+Burada verilerinizi habitata göre grupluyorsunuz. Listelenen 7 habitat var; bunları halka grafiğinizin etiketleri olarak kullanın:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
-![donut grafiği](../../../../../translated_images/tr/donut-wb.34e6fb275da9d834.webp)
+![halka grafik](../../../../../translated_images/tr/donut-wb.34e6fb275da9d834.webp)
 
-Bu kod iki kütüphaneyi kullanır - ggplot2 ve webr. webr kütüphanesinin PieDonut fonksiyonunu kullanarak kolayca bir donut grafiği oluşturabilirsiniz!
+Bu kod yalnızca ggplot2 kullanır: yığılmış bir sütun, polar koordinatlarda halkaya dönüşür. Etiketler de sayılarla aynı habitat sütunundan alınır.
 
-R'de donut grafikleri yalnızca ggplot2 kütüphanesi kullanılarak da yapılabilir. Daha fazla bilgi edinmek için [buraya](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) göz atabilir ve kendiniz deneyebilirsiniz.
+Yedi kategori için etiketli yatay çubuk grafik, dilimlerden daha kolay karşılaştırma yapmanızı sağlar. Değerlerin renklere bakarak tahmin edilmesine gerek kalmaması için habitat sayı tablosunu her iki grafiğin yanında tutun.
 
-Artık verilerinizi nasıl gruplandıracağınızı ve ardından pasta veya donut olarak nasıl göstereceğinizi bildiğinize göre, diğer grafik türlerini keşfedebilirsiniz. Waffle grafiğini deneyin, bu da miktarları keşfetmenin farklı bir yoludur.
-## Waffle!
+Verilerinizi gruplandırıp pasta veya halka grafik olarak göstermeyi öğrendiğinize göre artık başka grafik türlerini de inceleyebilirsiniz. Miktarları incelemenin farklı bir yolu olan kareli grafiği deneyin.
 
-'Waffle' türü bir grafik, miktarları karelerden oluşan 2D bir dizi olarak görselleştirmenin farklı bir yoludur. Bu veri setindeki mantar şapka renklerinin farklı miktarlarını görselleştirmeyi deneyin. Bunu yapmak için [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) adlı bir yardımcı kütüphane yüklemeniz ve görselleştirmenizi oluşturmak için kullanmanız gerekir:
+## Kareli grafikler!
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
+Kareli grafik, oranları karelerden oluşan bir ızgarayla gösterir. Analiz sırasında başka bir paket yüklemeden, önceden yüklenmiş ggplot2 ile oluşturabiliriz.
 
-Verilerinizden bir segment seçin ve gruplandırın:
+Gruplamak için verilerinizden bir bölüm seçin:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Etiketler oluşturup verilerinizi gruplandırarak bir waffle grafiği oluşturun:
+Etiketler oluşturup verilerinizi gruplayarak kareli grafik hazırlayın:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-Bir waffle grafiği kullanarak, bu mantar veri setindeki şapka renklerinin oranlarını açıkça görebilirsiniz. İlginç bir şekilde, birçok yeşil şapkalı mantar var!
+En büyük kalan yöntemi, önce tam kareleri oluşturur, ardından kalan kareleri kesirleri en büyük olan kategorilere dağıtır. 1.000 karenin toplamı %100'dür; her kategori, tam payından bir karenin altında bir miktar farklılık gösterir. Renk adları, varsayılan bir sıralamaya değil kategorilere bağlıdır.
 
-![waffle grafiği](../../../../../translated_images/tr/waffle.aaa75c5337735a6e.webp)
+![kareli grafik](../../../../../translated_images/tr/waffle.aaa75c5337735a6e.webp)
 
-Bu derste, oranları görselleştirmenin üç yolunu öğrendiniz. Öncelikle, verilerinizi kategorilere ayırmanız ve ardından verileri göstermek için en iyi yolu seçmeniz gerekiyor - pasta, donut veya waffle. Hepsi lezzetli ve kullanıcıya bir veri setinin anlık görüntüsünü sunar.
+Bir bütünün parçalarını göstermenin üç yolunu denediniz. Birini seçmeden önce kategorilerin örtüşmediğini ve sayılarının belirtilen toplama eşit olduğunu kontrol edin. Kesin sayıları erişilebilir tutun; parça-bütün görünümünden çok hassas karşılaştırmalar önemliyse çubuk grafik kullanın.
 
-## 🚀 Meydan Okuma
+## 🚀 Meydan okuma
 
-Bu lezzetli grafikleri [Charticulator](https://charticulator.com) ile yeniden oluşturmaya çalışın.
-## [Ders Sonrası Test](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+Aynı kategori sayılarını pasta grafik ve çubuk grafikle karşılaştırmak için ggplot2 kullanın. Kategori etiketlerini ve renklerini tutarlı kullanın; küçük farkları karşılaştırmayı hangi grafiğin kolaylaştırdığını açıklayın.
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Bazen pasta, donut veya waffle grafiği kullanmanın ne zaman uygun olduğu açık olmayabilir. Bu konuda okumak için bazı makaleler:
+## Gözden Geçirme ve Bireysel Çalışma
+
+Pasta, halka veya kareli grafiğin ne zaman kullanılacağı her zaman açık olmayabilir. Bu konuyla ilgili okuyabileceğiniz bazı makaleler:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -181,12 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Bu zor kararla ilgili daha fazla bilgi bulmak için araştırma yapın.
+Bu zor karar hakkında daha fazla bilgi edinmek için araştırma yapın.
+
 ## Ödev
 
-[Excel'de Deneyin](assignment.md)
+[Excel'de deneyin](../../11-visualization-proportions/assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlama veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

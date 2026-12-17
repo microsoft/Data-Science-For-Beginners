@@ -1,16 +1,20 @@
-# Becerilerinizi Uygulayın
+# Becerilerinizi uygulayın
 
 ## Talimatlar
 
-Şimdiye kadar, Minnesota kuşları veri setiyle çalışarak kuş miktarları ve nüfus yoğunluğu hakkında bilgi keşfettiniz. Bu teknikleri uygulama pratiği yapmak için [Kaggle](https://www.kaggle.com/) gibi bir kaynaktan farklı bir veri seti deneyin. Bu veri seti hakkında bir hikaye anlatan bir notebook oluşturun ve bunu tartışırken histogramlar kullanmayı unutmayın.
+Şimdiye kadar Minnesota kuşları veri kümesiyle çalışarak listelenen türlerin sayılarını ve vücut kütlesi ile kanat açıklığı gibi ölçümlerin dağılımlarını incelediniz. Bu kayıtlar kuş popülasyonu yoğunluğunu ölçmez; bunun için birim alan başına bireysel kuşların sayılması gerekir. Belki başka bir veri kümesiyle bu teknikleri uygulayabilirsiniz; örneğin, veri kümesini bulabileceğiniz bir platform olan [Kaggle](https://www.kaggle.com/). Veri kümesi hakkında bir hikâye anlatan bir not defteri oluşturun ve sayısal ölçümlerinin dağılımlarını açıklamak için histogramları kullanın.
+
+Her yatay ekseni ölçüm ve birimlerle, her dikey ekseni ise sayı veya olasılık yoğunluğu olarak etiketleyin. Kutu aralığı seçimlerinizi kaydedin. Grupları karşılaştırırken ortak kutu kenarları kullanın ve farklı örneklem büyüklüklerinin karşılaştırmayı etkileyip etkilemediğini açıklayın. Beş histogramınız farklı ölçümleri inceleyebilir veya kutu aralığı seçimlerinin aynı dağılımı nasıl değiştirdiğini gösterebilir.
 
 ## Değerlendirme Ölçütleri
 
-Örnek Niteliğinde | Yeterli | Geliştirme Gerekiyor
+Üstün | Yeterli | Geliştirilmesi Gerekli
 --- | --- | -- |
-Bu veri seti hakkında açıklamalar, kaynağı dahil olmak üzere, içeren bir notebook sunulur ve veri hakkında gerçekleri keşfetmek için en az 5 histogram kullanılır. | Eksik açıklamalar veya hatalar içeren bir notebook sunulur. | Açıklamalar olmadan ve hatalar içeren bir notebook sunulur.
+Veri kümesi ve kaynağı hakkında açıklamalar içeren bir not defteri sunulur ve verilerle ilgili gerçekleri keşfetmek için en az 5 histogram kullanılır. | Eksik açıklamalar veya hatalar içeren bir not defteri sunulur. | Açıklamalar içermeyen ve hatalar barındıran bir not defteri sunulur.
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Orijinal belgenin kendi dilindeki hali, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,66 +1,69 @@
-# Wizualizacja ilości
+# Wizualizacja wartości
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/09-Visualizing-Quantities.5c846edd805a5238.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Wizualizacja ilości - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
+| Wizualizacja wartości – _Szkic autorstwa [@nitya](https://twitter.com/nitya)_ |
 
-W tej lekcji dowiesz się, jak korzystać z jednej z wielu dostępnych bibliotek Pythona, aby tworzyć ciekawe wizualizacje związane z pojęciem ilości. Korzystając z oczyszczonego zestawu danych o ptakach z Minnesoty, możesz poznać wiele interesujących faktów o lokalnej faunie.
+W tej lekcji użyjesz języka Python do porównywania pomiarów i zliczania kategorii w zbiorze danych dotyczącym gatunków ptaków z Minnesoty. Każdy z 443 wierszy opisuje gatunek, a nie pojedynczego ptaka ani wyniki badania liczebności populacji. Zbadasz również podejrzane pomiary, zamiast zakładać, że przygotowany zbiór danych jest wolny od błędów.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ds/quiz/16)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-## Obserwacja rozpiętości skrzydeł za pomocą Matplotlib
+## Obserwowanie rozpiętości skrzydeł za pomocą Matplotlib
 
-Doskonałą biblioteką do tworzenia zarówno prostych, jak i zaawansowanych wykresów oraz diagramów różnego rodzaju jest [Matplotlib](https://matplotlib.org/stable/index.html). Ogólnie rzecz biorąc, proces tworzenia wykresów za pomocą tych bibliotek obejmuje identyfikację części ramki danych, które chcesz wykorzystać, przeprowadzenie niezbędnych transformacji danych, przypisanie wartości osi x i y, wybór rodzaju wykresu, a następnie jego wyświetlenie. Matplotlib oferuje szeroką gamę wizualizacji, ale w tej lekcji skupimy się na tych najbardziej odpowiednich do wizualizacji ilości: wykresach liniowych, wykresach punktowych i wykresach słupkowych.
+Doskonałą biblioteką do tworzenia zarówno prostych, jak i zaawansowanych wykresów różnego rodzaju jest [Matplotlib](https://matplotlib.org/stable/index.html). Ogólnie rzecz biorąc, wykreślanie danych za pomocą tych bibliotek obejmuje wskazanie części ramki danych, które chcesz wykorzystać, wykonanie niezbędnych przekształceń danych, przypisanie wartości do osi x i y, wybranie rodzaju wykresu, a następnie jego wyświetlenie. Matplotlib oferuje wiele rodzajów wizualizacji, ale w tej lekcji skupimy się na tych, które najlepiej nadają się do wizualizacji ilości: wykresach liniowych, punktowych i słupkowych.
 
-> ✅ Wybierz najlepszy typ wykresu, który pasuje do struktury Twoich danych i historii, którą chcesz opowiedzieć.  
-> - Aby analizować trendy w czasie: linia  
-> - Aby porównywać wartości: słupki, kolumny, koło, wykres punktowy  
-> - Aby pokazać, jak części odnoszą się do całości: koło  
-> - Aby pokazać rozkład danych: wykres punktowy, słupki  
-> - Aby pokazać trendy: linia, kolumny  
-> - Aby pokazać relacje między wartościami: linia, wykres punktowy, bąbelkowy  
+> ✅ Wybierz wykres odpowiedni do struktury danych i historii, którą chcesz opowiedzieć. 
+>
+> - Do analizy trendów w czasie: wykres liniowy
+> - Do porównywania wartości kategorii: wykres słupkowy lub kolumnowy
+> - Do pokazania, jak części składają się na całość: wykres kołowy
+> - Do pokazania rozkładu wartości liczbowych: histogram lub wykres pudełkowy
+> - Do pokazania zależności między dwoma pomiarami: wykres punktowy
 
-Jeśli masz zestaw danych i chcesz dowiedzieć się, ile danego elementu jest zawarte, jednym z pierwszych zadań będzie inspekcja jego wartości.
+Jeśli masz zbiór danych i chcesz ustalić, ile zawiera określonego elementu, jednym z pierwszych zadań będzie sprawdzenie jego wartości. 
 
-✅ Dostępne są bardzo dobre 'ściągi' dla Matplotlib [tutaj](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
+✅ Dostępne są bardzo dobre „ściągi” dotyczące Matplotlib [tutaj](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
 
-## Tworzenie wykresu liniowego dotyczącego rozpiętości skrzydeł ptaków
+## Utwórz wykres liniowy wartości rozpiętości skrzydeł ptaków
 
-Otwórz plik `notebook.ipynb` znajdujący się w głównym folderze tej lekcji i dodaj komórkę.
+Otwórz plik `notebook.ipynb` znajdujący się w katalogu głównym folderu tej lekcji i dodaj komórkę.
 
-> Uwaga: dane są przechowywane w głównym folderze tego repozytorium w katalogu `/data`.
+> Uwaga: dane są przechowywane w folderze `/data` w katalogu głównym tego repozytorium.
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
 birds = pd.read_csv('../../data/birds.csv')
 birds.head()
-```  
-Te dane to mieszanka tekstu i liczb:
+```
 
-|      | Nazwa                        | NazwaNaukowa           | Kategoria             | Rząd         | Rodzina  | Rodzaj      | StatusOchrony       | MinDługość | MaxDługość | MinMasaCiała | MaxMasaCiała | MinRozpiętość | MaxRozpiętość |
+Te dane zawierają zarówno tekst, jak i liczby:
+
+
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Czarnobrzuchy gwizduś        | Dendrocygna autumnalis | Kaczki/Gęsi/Wodne     | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Płowy gwizduś                | Dendrocygna bicolor    | Kaczki/Gęsi/Wodne     | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Gęś śnieżna                  | Anser caerulescens     | Kaczki/Gęsi/Wodne     | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Gęś Ross'a                   | Anser rossii           | Kaczki/Gęsi/Wodne     | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Gęś białoczelna              | Anser albifrons        | Kaczki/Gęsi/Wodne     | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Zacznijmy od wykreślenia niektórych danych liczbowych za pomocą podstawowego wykresu liniowego. Załóżmy, że chcesz zobaczyć maksymalną rozpiętość skrzydeł tych interesujących ptaków.
+Wykreślmy wartości maksymalnej rozpiętości skrzydeł. Ta pierwsza linia łączy wiersze w kolejności występowania w zbiorze danych, a nie w kolejności chronologicznej: łączące je odcinki służą jedynie do zademonstrowania wykresu i nie świadczą o trendzie. Długości i rozpiętości skrzydeł podano w centymetrach (cm), a masę ciała w gramach (g). Podejrzane wartości zbadamy poniżej.
 
 ```python
 wingspan = birds['MaxWingspan'] 
 wingspan.plot()
-```  
-![Max Rozpiętość](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-02.png)
-
-Co zauważasz od razu? Wydaje się, że jest co najmniej jeden odstający wynik - to całkiem imponująca rozpiętość skrzydeł! Rozpiętość skrzydeł wynosząca 2300 centymetrów to 23 metry - czy w Minnesocie latają pterodaktyle? Zbadajmy to.
-
-Chociaż możesz szybko posortować dane w Excelu, aby znaleźć te odstające wyniki, kontynuuj proces wizualizacji, pracując bezpośrednio z wykresem.
-
-Dodaj etykiety do osi x, aby pokazać, o jakie ptaki chodzi:
-
 ```
+
+![Maksymalna rozpiętość skrzydeł](../../../../translated_images/pl/max-wingspan-02.e79fd847b2640b89.webp)
+
+Co od razu rzuca się w oczy? Wygląda na to, że jest tu co najmniej jedna wartość odstająca — rozpiętość skrzydeł jest ogromna! Rozpiętość skrzydeł wynosząca 2300 centymetrów to 23 metry — czy po Minnesocie chodzą pterodaktyle? Sprawdźmy to.
+
+Możesz posortować pomiary w programie Excel, aby znaleźć nietypowe wartości. Tutaj kontynuuj ich badanie bezpośrednio na wykresie; nie poprawiaj ich bez sprawdzenia źródła i jednostek.
+
+Dodaj etykiety do osi x, aby wskazać, o jakie ptaki chodzi:
+
+```python
 plt.title('Max Wingspan in Centimeters')
 plt.ylabel('Wingspan (CM)')
 plt.xlabel('Birds')
@@ -71,10 +74,11 @@ y = birds['MaxWingspan']
 plt.plot(x, y)
 
 plt.show()
-```  
-![Rozpiętość z etykietami](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-labels-02.png)
+```
 
-Nawet przy obrocie etykiet o 45 stopni jest ich zbyt wiele, aby je odczytać. Spróbujmy innej strategii: oznacz tylko te odstające wyniki i umieść etykiety na wykresie. Możesz użyć wykresu punktowego, aby zrobić więcej miejsca na etykiety:
+![rozpiętość skrzydeł z etykietami](../../../../translated_images/pl/max-wingspan-labels-02.aa90e826ca49a9d1.webp)
+
+Nawet po obróceniu etykiet o 45 stopni jest ich zbyt wiele, by można je było odczytać. Spróbujmy innego rozwiązania: oznaczmy tylko wartości odstające i umieśćmy etykiety na wykresie. Wykres punktowy zapewni więcej miejsca na etykiety:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -89,16 +93,17 @@ for i in range(len(birds)):
         plt.text(x, y * (1 - 0.05), birds['Name'][i], fontsize=12)
     
 plt.show()
-```  
-Co tu się dzieje? Użyłeś `tick_params`, aby ukryć dolne etykiety, a następnie stworzyłeś pętlę nad zestawem danych o ptakach. Tworząc wykres z małymi okrągłymi niebieskimi punktami za pomocą `bo`, sprawdziłeś, czy którykolwiek ptak ma maksymalną rozpiętość skrzydeł większą niż 500 i wyświetliłeś jego etykietę obok punktu, jeśli tak. Przesunąłeś etykiety nieco na osi y (`y * (1 - 0.05)`) i użyłeś nazwy ptaka jako etykiety.
+```
 
-Co odkryłeś?
+Co tu się dzieje? Użyto `tick_params` do ukrycia etykiet u dołu, a następnie utworzono pętlę iterującą po zbiorze danych o ptakach. Wykres utworzono z małych, okrągłych, niebieskich punktów za pomocą `bo`, a następnie sprawdzono, czy któryś ptak ma maksymalną rozpiętość skrzydeł większą niż 500, i w takim przypadku wyświetlono jego etykietę obok punktu. Etykiety przesunięto nieco wzdłuż osi y (`y * (1 - 0.05)`) i jako etykiety użyto nazw ptaków.
 
-![Odstające wyniki](../../../../3-Data-Visualization/09-visualization-quantities/images/labeled-wingspan-02.png)
+Co udało Ci się odkryć?
 
-## Filtruj swoje dane
+![wartości odstające](../../../../translated_images/pl/labeled-wingspan-02.6110e2d2401cd523.webp)
 
-Zarówno Bielik amerykański, jak i Sokół preriowy, choć prawdopodobnie bardzo duże ptaki, wydają się być błędnie oznaczone, z dodatkowym `0` dodanym do ich maksymalnej rozpiętości skrzydeł. Mało prawdopodobne, że spotkasz Bielika z rozpiętością skrzydeł 25 metrów, ale jeśli tak, daj nam znać! Stwórzmy nową ramkę danych bez tych dwóch odstających wyników:
+## Filtruj dane
+
+Bielik amerykański i sokół preriowy mają nietypowo duże odnotowane rozpiętości skrzydeł. Wartość **odstająca** znacznie różni się od większości pozostałych wartości; może wynikać z pomylenia jednostek, błędu zapisu lub rzeczywistej obserwacji. Sam wykres nie pozwala stwierdzić, która z tych możliwości jest prawdziwa. Dla porównania utwórz wykres, tymczasowo pomijając te dwa gatunki:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -111,103 +116,107 @@ for i in range(len(birds)):
     if birds['Name'][i] not in ['Bald eagle', 'Prairie falcon']:
         plt.plot(x, y, 'bo')
 plt.show()
-```  
+```
 
-Po odfiltrowaniu odstających wyników, Twoje dane są teraz bardziej spójne i zrozumiałe.
+Ten wykres tymczasowo pomija dwie podejrzane wartości rozpiętości skrzydeł; nie zmienia `birds`. Przed poprawieniem pomiarów zweryfikuj jednostki w źródle. Przy zliczaniu i analizie długości uwzględnij wszystkie ptaki — te dane nie zależą od rozpiętości skrzydeł.
 
-![Wykres punktowy rozpiętości skrzydeł](../../../../3-Data-Visualization/09-visualization-quantities/images/scatterplot-wingspan-02.png)
+![wykres punktowy rozpiętości skrzydeł](../../../../translated_images/pl/scatterplot-wingspan-02.1c33790094ce36a7.webp)
 
-Teraz, gdy mamy czystszy zestaw danych przynajmniej pod względem rozpiętości skrzydeł, odkryjmy więcej o tych ptakach.
+Teraz, gdy łatwiej porównać pozostałe wartości rozpiętości skrzydeł, wróćmy do pełnego zbioru danych, aby zbadać inne zagadnienia.
 
-Podczas gdy wykresy liniowe i punktowe mogą przedstawiać informacje o wartościach danych i ich rozkładach, chcemy pomyśleć o wartościach zawartych w tym zestawie danych. Możesz tworzyć wizualizacje, aby odpowiedzieć na następujące pytania dotyczące ilości:
+Wykresy liniowe i punktowe mogą przedstawiać wartości danych oraz ich rozkłady, ale chcemy przyjrzeć się wartościom zawartym w tym zbiorze danych. Możesz utworzyć wizualizacje, które pomogą odpowiedzieć na następujące pytania dotyczące liczebności:
 
-> Ile kategorii ptaków istnieje i jakie są ich liczby?  
-> Ile ptaków jest wymarłych, zagrożonych, rzadkich lub pospolitych?  
-> Ile jest różnych rodzajów i rzędów w terminologii Linneusza?  
+> - Ile wymienionych gatunków należy do każdej kategorii ptaków?
+> - Ile wymienionych gatunków ma przypisany dany status ochrony?
+> - Ile wymienionych gatunków należy do każdego rodzaju lub rzędu (grupy klasyfikacji biologicznej)?
 
-## Eksploracja wykresów słupkowych
+## Poznaj wykresy słupkowe
 
-Wykresy słupkowe są praktyczne, gdy chcesz pokazać grupowanie danych. Zbadajmy kategorie ptaków, które istnieją w tym zestawie danych, aby zobaczyć, która jest najliczniejsza.
+Wykresy słupkowe są przydatne, gdy chcesz pokazać grupy danych. Przyjrzyjmy się kategoriom ptaków występującym w tym zbiorze danych i sprawdźmy, która z nich jest najliczniejsza pod względem liczby gatunków.
 
-W pliku notebooka stwórz podstawowy wykres słupkowy.
+W pliku notatnika utwórz podstawowy wykres słupkowy.
 
-✅ Uwaga, możesz albo odfiltrować dwa odstające ptaki, które zidentyfikowaliśmy w poprzedniej sekcji, poprawić błąd w ich rozpiętości skrzydeł, albo pozostawić je w tych ćwiczeniach, które nie zależą od wartości rozpiętości skrzydeł.
+✅ Do zliczania kategorii wykorzystaj wszystkie 443 rekordy gatunków. Podejrzana wartość rozpiętości skrzydeł nie unieważnia kategorii przypisanej gatunkowi.
 
-Jeśli chcesz stworzyć wykres słupkowy, możesz wybrać dane, na których chcesz się skupić. Wykresy słupkowe można tworzyć z surowych danych:
-
-```python
-birds.plot(x='Category',
-        kind='bar',
-        stacked=True,
-        title='Birds of Minnesota')
-
-```  
-![Pełne dane jako wykres słupkowy](../../../../3-Data-Visualization/09-visualization-quantities/images/full-data-bar-02.png)
-
-Ten wykres słupkowy jest jednak nieczytelny, ponieważ jest zbyt wiele niegrupowanych danych. Musisz wybrać tylko dane, które chcesz wykreślić, więc spójrzmy na długość ptaków w zależności od ich kategorii.
-
-Przefiltruj swoje dane, aby uwzględnić tylko kategorię ptaków.
-
-✅ Zauważ, że używasz Pandas do zarządzania danymi, a następnie pozwalasz Matplotlib na tworzenie wykresów.
-
-Ponieważ jest wiele kategorii, możesz wyświetlić ten wykres pionowo i dostosować jego wysokość, aby uwzględnić wszystkie dane:
+Wybierz jedną wielkość o jednoznacznej jednostce. Policz gatunki w każdej kategorii, zamiast układać warstwowo długości i masy, których nie można sensownie sumować:
 
 ```python
-category_count = birds.value_counts(birds['Category'].values, sort=True)
+category_count = birds['Category'].value_counts()
+category_count.plot.bar(title='Birds of Minnesota', ylabel='Number of species')
+
+```
+
+Wiele nazw kategorii tłoczy się na osi poziomej. Ustaw słupki poziomo, aby etykiety były łatwiejsze do odczytania, nie zmieniając liczebności.
+
+✅ Zwróć uwagę, że do zarządzania danymi używasz Pandas, a do tworzenia wykresu — Matplotlib.
+
+Ponieważ kategorii jest wiele, umieść ich etykiety na osi pionowej i użyj poziomych słupków:
+
+```python
+category_count = birds['Category'].value_counts()
 plt.rcParams['figure.figsize'] = [6, 12]
-category_count.plot.barh()
-```  
-![Kategoria i długość](../../../../3-Data-Visualization/09-visualization-quantities/images/category-counts-02.png)
+category_count.plot.barh(xlabel='Number of species', ylabel='Category')
+```
 
-Ten wykres słupkowy pokazuje dobry widok liczby ptaków w każdej kategorii. Na pierwszy rzut oka widzisz, że największa liczba ptaków w tym regionie należy do kategorii Kaczki/Gęsi/Wodne. Minnesota to 'kraina 10 000 jezior', więc to nie jest zaskakujące!
+![kategoria i długość](../../../../translated_images/pl/category-counts-02.0b9a0a4de42275ae.webp)
 
-✅ Spróbuj innych obliczeń na tym zestawie danych. Czy coś Cię zaskoczyło?
+Kategoria Ducks/Geese/Waterfowl ma najwięcej wymienionych gatunków: 45. Nie oznacza to, że w Minnesocie żyje najwięcej osobników z tej kategorii — zbiór danych nie mierzy liczebności populacji. Dołącz tabelę z liczebnościami kategorii obok wykresu, aby czytelnicy mogli sprawdzić dokładne wartości bez polegania na obrazie.
+
+✅ Spróbuj policzyć inne rzeczy w tym zbiorze danych. Czy coś Cię zaskakuje?
 
 ## Porównywanie danych
 
-Możesz spróbować różnych porównań grupowanych danych, tworząc nowe osie. Spróbuj porównać MaxDługość ptaka w zależności od jego kategorii:
+Możesz porównywać różne grupy danych, tworząc nowe osie. Spróbuj porównać MaxLength ptaków w poszczególnych kategoriach:
 
 ```python
-maxlength = birds['MaxLength']
-plt.barh(y=birds['Category'], width=maxlength)
+lengths = birds.groupby('Category').agg(MinLength=('MinLength', 'min'),
+                                       MaxLength=('MaxLength', 'max'))
+plt.barh(y=lengths.index, width=lengths['MaxLength'])
+plt.xlabel('Maximum length (cm)')
 plt.rcParams['figure.figsize'] = [6, 12]
 plt.show()
-```  
-![Porównywanie danych](../../../../3-Data-Visualization/09-visualization-quantities/images/category-length-02.png)
+```
 
-Nic tu nie zaskakuje: kolibry mają najmniejszą MaxDługość w porównaniu do pelikanów czy gęsi. Dobrze, gdy dane mają logiczny sens!
+![porównywanie danych](../../../../translated_images/pl/category-length-02.7304bf519375c980.webp)
 
-Możesz tworzyć bardziej interesujące wizualizacje wykresów słupkowych, nakładając dane. Nałóż Minimalną i Maksymalną Długość na daną kategorię ptaków:
+Porównaj wartości z własnymi oczekiwaniami dotyczącymi tych ptaków, ale przed zaakceptowaniem wyniku sprawdź tabelę. Wiarygodnie wyglądający wykres nie dowodzi, że pomiary źródłowe są poprawne.
+
+Możesz tworzyć ciekawsze wykresy słupkowe, nakładając na siebie dane. Nałóżmy na siebie minimalną i maksymalną długość ptaków w danej kategorii:
 
 ```python
-minLength = birds['MinLength']
-maxLength = birds['MaxLength']
-category = birds['Category']
+minLength = lengths['MinLength']
+maxLength = lengths['MaxLength']
+category = lengths.index
 
-plt.barh(category, maxLength)
-plt.barh(category, minLength)
+plt.barh(category, maxLength, label='Longest maximum')
+plt.barh(category, minLength, label='Shortest minimum')
+plt.xlabel('Length (cm)')
+plt.legend()
 
 plt.show()
-```  
-Na tym wykresie możesz zobaczyć zakres dla każdej kategorii ptaków w odniesieniu do Minimalnej i Maksymalnej Długości. Możesz śmiało powiedzieć, że na podstawie tych danych, im większy ptak, tym większy zakres jego długości. Fascynujące!
+```
 
-![Nakładanie wartości](../../../../3-Data-Visualization/09-visualization-quantities/images/superimposed-02.png)
+Dla każdej kategorii jeden słupek przedstawia największą wartość maksymalną, a drugi — najmniejszą wartość minimalną. Te skrajne wartości mogą dotyczyć różnych gatunków, więc różnica między nimi nie oznacza zakresu wzrostu pojedynczego ptaka. Starsze ilustracje przedstawiają wcześniejsze wersje; korzystaj z jawnie określonego sposobu agregacji i legendy w aktualnym kodzie.
+
+![nałożone wartości](../../../../translated_images/pl/superimposed-02.f03058536baeb2ed.webp)
 
 ## 🚀 Wyzwanie
 
-Ten zestaw danych o ptakach oferuje bogactwo informacji o różnych typach ptaków w określonym ekosystemie. Poszukaj w internecie innych zestawów danych związanych z ptakami. Ćwicz tworzenie wykresów i diagramów dotyczących tych ptaków, aby odkryć fakty, których wcześniej nie znałeś.
+Ten zbiór danych o ptakach zawiera wiele informacji o różnych typach ptaków żyjących w konkretnym ekosystemie. Poszukaj w internecie innych zbiorów danych dotyczących ptaków. Ćwicz tworzenie wykresów, aby odkrywać fakty, których wcześniej nie znałeś.
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ds/quiz/17)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Ta pierwsza lekcja dostarczyła Ci informacji o tym, jak korzystać z Matplotlib do wizualizacji ilości. Przeprowadź badania na temat innych sposobów pracy z zestawami danych w celu wizualizacji. [Plotly](https://github.com/plotly/plotly.py) to jedna z opcji, której nie omówimy w tych lekcjach, więc sprawdź, co może zaoferować.
+Ta pierwsza lekcja zawierała informacje o tym, jak używać Matplotlib do wizualizacji wartości. Poszukaj informacji o innych sposobach pracy ze zbiorami danych na potrzeby wizualizacji. [Plotly](https://github.com/plotly/plotly.py) to biblioteka, której nie omówimy w tych lekcjach, więc sprawdź, jakie możliwości oferuje.
 
 ## Zadanie
 
-[Linie, Punkty i Słupki](assignment.md)
+[Wykresy liniowe, punktowe i słupkowe](assignment.md)
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego języku źródłowym powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

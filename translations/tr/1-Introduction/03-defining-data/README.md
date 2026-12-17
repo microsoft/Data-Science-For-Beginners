@@ -4,42 +4,55 @@
 |:---:|
 |Veri Tanımlama - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
-Veri, keşif yapmak ve bilinçli kararlar almak için kullanılan gerçekler, bilgiler, gözlemler ve ölçümlerdir. Veri noktası, veri noktalarının bir koleksiyonu olan bir veri seti içindeki tek bir veri birimidir. Veri setleri farklı formatlarda ve yapılarda olabilir ve genellikle kaynağına veya verinin nereden geldiğine bağlıdır. Örneğin, bir şirketin aylık kazancı bir elektronik tabloda olabilir ancak bir akıllı saatten gelen saatlik kalp atış hızı verisi [JSON](https://stackoverflow.com/a/383699) formatında olabilir. Veri bilimcilerin bir veri seti içindeki farklı türde verilerle çalışması yaygındır. 
+Veriler, soruları araştırmak ve bilinçli kararları desteklemek için kullanılan olgulardan, gözlemlerden ve ölçümlerden oluşur. Bir **veri noktası** bir **veri kümesi**, içindeki tek bir gözlem veya değerdir; birbiriyle ilişkili verilerden oluşan bir koleksiyondur. Veri kümeleri, kaynaklarına ve amaçlarına bağlı olarak farklı biçimlere ve yapılara sahip olur. Örneğin aylık kazançlar bir elektronik tabloda yer alabilirken, bir akıllı saat kalp atış hızı ölçümlerini JavaScript Object Notation (**JSON**)biçiminde kaydedebilir; bu, adlandırılmış değerler ve iç içe nesneler için kullanılan bir metin biçimidir. Tek bir veri kümesi birkaç veri türü içerebilir.
 
 Bu ders, veriyi özellikleri ve kaynaklarına göre tanımlama ve sınıflandırmaya odaklanmaktadır.
 
+## Öğrenme hedefleri ve ön koşullar
+
+Giriş derslerinin ardından temsilleri sınıflandıracak, nicelikleri kategori kodlarından ayırt edecek ve bir araştırmacının bakış açısından birincil ve ikincil verileri açıklayacaksınız. Programlama gerekmez. Dosya uzantılarını ezberlemek yerine sınıflandırmanızı gerekçelendirme alıştırması yapın.
+
 ## [Ders Öncesi Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/4)
+
 ## Veri Nasıl Tanımlanır
 
 ### Ham Veri
-Ham veri, kaynağından alınmış, ilk halindeki ve henüz analiz edilmemiş veya düzenlenmemiş veridir. Bir veri setinde olan biteni anlamak için, verilerin insanlar ve onları analiz etmek için kullanabilecekleri teknolojiler tarafından anlaşılabilir bir formata organize edilmesi gerekir. Bir veri setinin yapısı, onun nasıl düzenlendiğini açıklar ve yapılandırılmış, yapılandırılmamış ve yarı yapılandırılmış olarak sınıflandırılabilir. Bu yapı türleri kaynağa bağlı olarak değişir ancak nihayetinde bu üç kategoriye uyar. 
+
+Ham veri, analizde kullanılan dönüşümler uygulanmadan önce toplandığı biçimde saklanan veridir. Zaten bir yapıya sahip olabilir: Bir sensörün özgün CSV dışa aktarımı da ham veridir. Değişiklik yapmadan önce kaynak biçimini, birimleri ve eksik değerleri inceleyin ve özgün bir kopyasını saklayın. Yapılandırılmış, yarı yapılandırılmış ve yapılandırılmamış terimleri verilerin düzenlenişini tanımlar; analiz edilip edilmediğini değil.
 
 ### Nicel Veri
+
 Nicel veri, bir veri setindeki sayısal gözlemlerdir ve tipik olarak analiz edilebilir, ölçülebilir ve matematiksel olarak kullanılabilir. Nicel veri örnekleri: bir ülkenin nüfusu, bir kişinin boyu veya bir şirketin üç aylık kazancı. Bazı ek analizlerle, nicel veriler Hava Kalitesi İndeksi'nin (AQI) mevsimsel trendlerini keşfetmek veya tipik bir iş günündeki yoğun saat trafiği olasılığını tahmin etmek için kullanılabilir.
 
 ### Nitel Veri
-Nitel veri, kategorik veri olarak da bilinir, nicel verinin gözlemleri gibi nesnel olarak ölçülemeyen verilerdir. Genellikle bir ürün veya sürecin kalitesini yakalayan çeşitli biçimlerde öznel veridir. Bazen nitel veri sayısaldır ve tipik olarak matematiksel olarak kullanılmaz, örneğin telefon numaraları veya zaman damgaları gibi. Nitel veri örnekleri: video yorumları, bir arabanın marka ve modeli veya en yakın arkadaşlarınızın favori rengi. Nitel veri, tüketicilerin en çok hangi ürünleri sevdiğini anlamak veya iş başvurusu özgeçmişlerinde popüler anahtar kelimeleri belirlemek için kullanılabilir.
+
+Nitel veriler, miktarlardan ziyade kategorileri veya nitelikleri tanımlar. Kategoriler nesnel olarak kaydedilebilir (bir arabanın modeli) veya öznel olabilir (bir kişinin görüşü). Telefon numarası bir tanımlayıcıdır, miktar değildir: telefon numaralarının ortalamasını almanın anlamlı bir yararı yoktur. Baştaki sıfırları ve uluslararası arama kodlarını korumak için tanımlayıcıları dizeler olarak saklayın. Zaman damgaları zamansal verilerdir: zaman damgaları arasındaki farklar süreleri ölçebilir. Serbest metin yorumları nitel içeriktir, ancak mutlaka sabit bir kategori kümesine ait olmaları gerekmez.
 
 ### Yapılandırılmış Veri
-Yapılandırılmış veri, satırlar ve sütunlar halinde düzenlenmiş verilerdir ve her satır aynı sütun setine sahip olur. Sütunlar belirli bir türden bir değeri temsil eder ve değerin neyi temsil ettiğini açıklayan bir isimle tanımlanır, satırlar ise gerçek değerleri içerir. Sütunlarda genellikle değerlerin doğru temsilini sağlamak için belirli kurallar veya kısıtlamalar bulunur. Örneğin, her satırda bir telefon numarası bulunması gereken ve telefon numaralarında asla harf bulunmayan bir müşteri elektronik tablosunu düşünün. Telefon numarası sütununda boş olmaması ve sadece sayı içermesi için kurallar uygulanabilir. 
+
+Yapılandırılmış veriler, genellikle satır ve sütunlardan oluşan, tanımlı bir şemayı izler. Her sütunun adlandırılmış bir anlamı ve beklenen bir türü vardır. Doğrulama kuralları, yararlı değerlerin sağlanmasına yardımcı olur: bir telefon numarası alanı uluslararası bir önek ve uygun sayıda rakam gerektirebilir; değeri, ... korumak için metin olarak saklamak `+` ve baştaki sıfırları. Bir kural, her ülkenin biçiminin aynı olduğunu varsaymak yerine amaca ve temsil edilen kişilere uygun olmalıdır.
 
 Yapılandırılmış verinin bir avantajı, diğer yapılandırılmış verilerle ilişkili olacak şekilde düzenlenebilmesidir. Ancak, veriler belirli bir şekilde düzenlenmek üzere tasarlandığı için, genel yapısında değişiklik yapmak büyük çaba gerektirebilir. Örneğin, müşteri elektronik tablosuna boş bırakılmaması gereken bir e-posta sütunu eklemek, bu değerlerin var olan müşteri satırlarına nasıl eklenebileceğini çözmek anlamına gelir. 
 
-Yapılandırılmış veri örnekleri: elektronik tablolar, ilişkisel veritabanları, telefon numaraları, banka hesap dökümleri
+Yapılandırılmış veri örnekleri: tutarlı bir tablo düzenine sahip elektronik tablo, ilişkisel tablo veya sabit bir şemaya göre dışa aktarılmış banka işlemleri. Telefon numarası bir alan değeridir, veri kümesi yapısı değildir; taranmış bir banka ekstresi, içeriği çıkarılana kadar tablo değil, bir görüntüdür.
 
 ### Yapılandırılmamış Veri
-Yapılandırılmamış veri genellikle satırlara veya sütunlara kategorize edilemez ve takip etmesi gereken bir format ya da kural seti yoktur. Yapılandırılmamış veride yapısal kısıtlamalar daha az olduğu için, yeni bilgi eklemek yapılandırılmış veri setine kıyasla daha kolaydır. Örneğin, her 2 dakikada bir barometrik basıncı ölçen bir sensör artık sıcaklığı da ölçüp kaydedebiliyorsa, yapılandırılmamış veri ise mevcut verileri değiştirmeye gerek yoktur. Ancak bu tür verinin analiz edilmesi veya incelenmesi daha uzun sürebilir. Örneğin, bir bilim insanı sensör verilerinden geçen ayın ortalama sıcaklığını bulmak ister ancak sensörün bazı verilerde kırık olduğunu belirtmek için "e" yazdığını keşfeder, bu da verilerin eksik olduğu anlamına gelir.
+
+Yapılandırılmamış içerik, sabit bir alanlar tablosuna doğrudan uymaz. Örnekler arasında müşteri yorumlarındaki düz yazılar, ses kayıtları veya fotoğraflar yer alır. Bu dosyaların yine de teknik biçimleri ve kodlama kuralları vardır; “yapılandırılmamış” demek “hiçbir yapısı yok” demek değildir.
+
+Bu içeriği tablo olarak analiz etmek için önce sözcük sayıları veya görsel boyutları gibi özellikleri çıkarabilirsiniz. Orijinal içeriği koruyun ve bu özelliklerin nasıl elde edildiğini belgeleyin. Adlandırılmış sıcaklık ve basınç alanları içeren bir sensör kaydı, bazı değerler eksik veya geçersiz olsa bile genellikle yapılandırılmış ya da yarı yapılandırılmıştır.
 
 Yapılandırılmamış veri örnekleri: metin dosyaları, kısa mesajlar, video dosyaları
 
 ### Yarı Yapılandırılmış Veri
+
 Yarı yapılandırılmış veri, yapılandırılmış ile yapılandırılmamış verinin birleşimi özellikler taşır. Genellikle satır ve sütun formatına uymasa da yapılandırılmış şekilde düzenlenmiş olup sabit format veya kurallar seti izleyebilir. Yapı, iyi tanımlanmış bir hiyerarşiden yeni bilgilerin kolayca entegre edilmesine izin veren daha esnek yapılara kadar kaynaklar arasında değişebilir. Meta veriler, verinin nasıl düzenlendiği ve saklandığını belirlemeye yardımcı olan göstergelerdir ve veri tipine göre farklı isimler taşıyabilir. Meta verilerin bazı yaygın isimleri etiketler, elementler, varlıklar ve niteliklerdir. Örneğin, tipik bir e-posta mesajının bir konusu, gövdesi ve alıcıları vardır ve kim tarafından ya da ne zaman gönderildiğine göre düzenlenebilir. 
 
-Yarı yapılandırılmış veri örnekleri: HTML, CSV dosyaları, JavaScript Nesne Gösterimi (JSON)
+Yarı yapılandırılmış veri örnekleri: HTML ve iç içe geçmiş JavaScript Nesne Gösterimi (JSON). Tutarlı sütunlara sahip bir CSV genellikle yapılandırılmış tablo verisidir; bir JSON belgesi katı bir şemaya da uyabilir. Yalnızca dosya uzantısını değil, gerçek gösterimi ve alanları sınıflandırın. Tek bir veri kümesi nicel miktarları, kategorik tanımlayıcıları ve yapılandırılmamış yorumları bir arada içerebilir.
 
 ## Veri Kaynakları 
 
-Veri kaynağı, verinin üretildiği ilk yerdir veya verinin "yaşadığı" yerdir ve ne zaman ve nasıl toplandığına göre değişir. Kullanıcıları tarafından üretilen veriler birincil veri olarak bilinirken, genel kullanım için veri toplayan kaynaktan gelen veriler ikincil veri olarak adlandırılır. Örneğin, bir grup bilim insanının bir yağmur ormanında yaptığı gözlemler birincil kabul edilir ve onları diğer bilim insanlarıyla paylaşırlarsa kullananlar için ikincil olur. 
+Veri kaynağı, verilerin üretildiği veya elde edildiği yerdir. **Birincil veri** araştırmacının mevcut çalışması için doğrudan toplanır; **ikincil veri** daha önce veya başka biri tarafından toplanmış ve yeniden kullanılır. Ayrım, verilerin bir API ya da dosya aracılığıyla gelip gelmediğine değil, soruyu kimin sorduğuna ve verilerin neden toplandığına bağlıdır. Yağmur ormanı gözlemleri, saha araştırma ekibi için birincil, bunları yeniden kullanan başka bir ekip için ikincil olabilir.
 
 Veritabanları yaygın bir kaynaktır ve veriyi barındırmak ve yönetmek için veritabanı yönetim sistemi gerektirir; kullanıcılar veriyi keşfetmek için sorgu adı verilen komutları kullanır. Dosyalar da ses, görüntü ve video dosyaları ile Excel gibi elektronik tablolar olabilir. İnternet kaynakları veri barındırma için yaygın yerlerdir; burada hem veritabanları hem de dosyalar bulunabilir. Uygulama programlama arayüzleri (API'ler), programcıların veriyi dış kullanıcılarla internet üzerinden paylaşmanın yollarını oluşturmasını sağlar, web kazıma ise bir web sayfasından veri çıkarır. [Veri ile Çalışma](../../../../../../../../../2-Working-With-Data) dersleri çeşitli veri kaynaklarının nasıl kullanılacağını anlatır. 
 
@@ -54,10 +67,10 @@ Bu derste şunları öğrendik:
 
 ## 🚀 Meydan Okuma
 
-Kaggle, açık veri setleri için mükemmel bir kaynaktır. [Veri seti arama aracını](https://www.kaggle.com/datasets) kullanarak ilginç veri setleri bulun ve 3-5 veri setini bu kriterlere göre sınıflandırın:
+Kaggle'ın [veri kümesi arama aracını](https://www.kaggle.com/datasets) 3–5 veri kümesi bulmak için kullanın. Her veri kümesinin lisansını ve erişim gerekliliklerini kontrol edin, ardından gerçek içeriğini sınıflandırın:
 
-- Veri nicel mi yoksa nitel mi?
-- Veri yapılandırılmış, yapılandırılmamış mı yoksa yarı yapılandırılmış mı?
+- Hangi alanlar nicel, nitel veya zamansaldır? Bir veri kümesi üçünü de içerebilir.
+- Veri yapılandırılmış, yapılandırılmamış veya yarı yapılandırılmış mı?
 
 ## [Ders Sonrası Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/5)
 

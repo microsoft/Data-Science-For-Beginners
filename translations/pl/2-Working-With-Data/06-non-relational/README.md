@@ -1,62 +1,70 @@
-# Praca z danymi: Dane nierelacyjne
+# Praca z danymi: nierelacyjnymil Data
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
-|Praca z danymi NoSQL - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Praca z danymi NoSQL – _Szkic: [@nitya](https://twitter.com/nitya)_ |
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ds/quiz/10)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ds/quiz/10)
 
-Dane nie ograniczają się tylko do relacyjnych baz danych. Ta lekcja skupia się na danych nierelacyjnych i obejmuje podstawy arkuszy kalkulacyjnych oraz NoSQL.
+Dane nie ograniczają się do relacyjnych baz danych. Ta lekcja skupia się na danych nierelacyjnych i omawia podstawy arkuszy kalkulacyjnych oraz NoSQL.
+
+## Cele nauki i wymagania wstępne
+
+Rozwiń wiedzę z lekcji 05, porównując skoroszyty tabelaryczne z dokumentami JSON, obliczając zysk za pomocą odwołań do komórek i filtrując pola dokumentów. Do ćwiczenia z arkuszem kalkulacyjnym potrzebny jest Excel lub LibreOffice Calc. Opcjonalne ćwiczenie z lokalnym Cosmos DB ma opisane poniżej wymagania zależne od platformy i nie wymaga subskrypcji Azure.
 
 ## Arkusze kalkulacyjne
 
-Arkusze kalkulacyjne są popularnym sposobem przechowywania i eksploracji danych, ponieważ wymagają mniej pracy przy konfiguracji i rozpoczęciu pracy. W tej lekcji poznasz podstawowe elementy arkusza kalkulacyjnego, a także formuły i funkcje. Przykłady będą ilustrowane za pomocą Microsoft Excel, ale większość części i tematów będzie miała podobne nazwy i kroki w porównaniu do innych programów do obsługi arkuszy kalkulacyjnych.
+Arkusze kalkulacyjne to znany sposób przechowywania i przeglądania danych bez konieczności wcześniejszego konfigurowania bazy danych. W tej lekcji poznasz ich podstawowe elementy, formuły i funkcje. Przykłady wykorzystują Microsoft Excel; inne aplikacje arkuszy kalkulacyjnych często oferują podobne funkcje pod innymi nazwami.
 
-![Pusty arkusz Microsoft Excel z dwoma arkuszami](../../../../2-Working-With-Data/06-non-relational/images/parts-of-spreadsheet.png)
+![Pusty skoroszyt programu Microsoft Excel z dwoma arkuszami](../../../../translated_images/pl/parts-of-spreadsheet.120711c82aa18a45.webp)
 
-Arkusz kalkulacyjny to plik, który będzie dostępny w systemie plików komputera, urządzenia lub w systemie plików opartym na chmurze. Samo oprogramowanie może być przeglądarkowe lub aplikacją, którą należy zainstalować na komputerze lub pobrać jako aplikację. W Excelu te pliki są również definiowane jako **zeszyty** i ta terminologia będzie używana w dalszej części lekcji.
+Arkusz kalkulacyjny to plik dostępny w systemie plików komputera, urządzenia lub w chmurowym systemie plików. Oprogramowanie może działać w przeglądarce albo być aplikacją instalowaną na komputerze lub pobieraną jako aplikacja. W programie Excel te pliki są również nazywane **skoroszytami** i tego określenia będziemy używać w dalszej części tej lekcji.
 
-Zeszyt zawiera jeden lub więcej **arkuszy**, z których każdy jest oznaczony zakładkami. W arkuszu znajdują się prostokąty zwane **komórkami**, które zawierają właściwe dane. Komórka to przecięcie wiersza i kolumny, gdzie kolumny są oznaczone literami alfabetu, a wiersze numerami. Niektóre arkusze kalkulacyjne zawierają nagłówki w pierwszych kilku wierszach, które opisują dane w komórce.
+Skoroszyt zawiera co najmniej jeden **arkusz**, oznaczony kartą. Arkusz zawiera **komórki**, przechowujące wartości lub formuły. Komórka znajduje się na przecięciu wiersza i kolumny: kolumny są oznaczone literami, a wiersze — numerami. Na przykład `B3` to komórka w kolumnie B, wierszu 3. Komórki nagłówków opisują znaczenie wartości w wierszu lub kolumnie.
 
-Z tymi podstawowymi elementami zeszytu Excel, użyjemy przykładu z [Microsoft Templates](https://templates.office.com/) dotyczącego inwentarza, aby przejść przez dodatkowe części arkusza kalkulacyjnego.
+Aby przećwiczyć te zagadnienia, skorzystamy z dołączonego przykładu inwentarza, pierwotnie udostępnionego w ramach [Szablonów Microsoft](https://templates.office.com/).
 
-### Zarządzanie inwentarzem
+### Zarządzanie inwentarzem 
 
-Plik arkusza kalkulacyjnego o nazwie "InventoryExample" to sformatowany arkusz kalkulacyjny przedmiotów w inwentarzu, który zawiera trzy arkusze, gdzie zakładki są oznaczone jako "Inventory List", "Inventory Pick List" i "Bin Lookup". Wiersz 4 arkusza Inventory List to nagłówek, który opisuje wartość każdej komórki w kolumnie nagłówka.
+Plik arkusza kalkulacyjnego o nazwie „InventoryExample” to sformatowany arkusz z pozycjami inwentarza. Zawiera trzy arkusze, których karty noszą nazwy „Inventory List”, „Inventory Pick List” i „Bin Lookup”. Wiersz 4 arkusza Inventory List to nagłówek opisujący znaczenie każdej komórki w kolumnie nagłówka.
 
-![Podświetlona formuła z przykładowej listy inwentarza w Microsoft Excel](../../../../2-Working-With-Data/06-non-relational/images/formula-excel.png)
+Otwórz kopię pliku `InventoryExample.xltm` w programie Excel z **wyłączonymi makrami**. Ćwiczenie z odczytywania formuł nie wymaga VBA. W LibreOffice Calc sprawdź formuły, ale pamiętaj, że formatowanie może się nieco różnić; samo wczytanie pliku ani wyświetlenie zapisanej wartości nie potwierdza ponownego przeliczenia.
 
-Są przypadki, gdy wartość komórki zależy od wartości innych komórek, aby wygenerować swoją wartość. Arkusz Inventory List śledzi koszt każdego przedmiotu w inwentarzu, ale co jeśli musimy znać wartość całego inwentarza? [**Formuły**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) wykonują operacje na danych w komórkach i są używane do obliczenia kosztu inwentarza w tym przykładzie. Ten arkusz kalkulacyjny użył formuły w kolumnie Inventory Value, aby obliczyć wartość każdego przedmiotu, mnożąc ilość pod nagłówkiem QTY przez koszty pod nagłówkiem COST. Podwójne kliknięcie lub podświetlenie komórki pokaże formułę. Zauważysz, że formuły zaczynają się od znaku równości, po którym następuje obliczenie lub operacja.
+![Zaznaczona formuła z przykładowej listy inwentarza w programie Microsoft Excel](../../../../translated_images/pl/formula-excel.ad1068c220892f5e.webp)
 
-![Podświetlona funkcja z przykładowej listy inwentarza w Microsoft Excel](../../../../2-Working-With-Data/06-non-relational/images/function-excel.png)
+Zdarza się, że wartość komórki zależy od wartości innych komórek. Arkusz Inventory List śledzi koszt każdej pozycji w inwentarzu, ale co zrobić, jeśli chcemy poznać wartość całego inwentarza? [**Formuły**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) wykonują działania na danych w komórkach i służą w tym przykładzie do obliczania wartości inwentarza. W tym arkuszu formuła w kolumnie Inventory Value oblicza wartość każdej pozycji, mnożąc ilość pod nagłówkiem QTY przez koszt z komórek pod nagłówkiem COST. Dwukrotne kliknięcie lub zaznaczenie komórki wyświetli formułę. Zauważysz, że formuły zaczynają się od znaku równości, po którym następuje obliczenie lub działanie. 
 
-Możemy użyć innej formuły, aby dodać wszystkie wartości kolumny Inventory Value i uzyskać jej całkowitą wartość. Można to obliczyć, dodając każdą komórkę, aby wygenerować sumę, ale może to być żmudne zadanie. Excel posiada [**funkcje**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89), czyli predefiniowane formuły do wykonywania obliczeń na wartościach komórek. Funkcje wymagają argumentów, czyli wartości potrzebnych do wykonania tych obliczeń. Gdy funkcje wymagają więcej niż jednego argumentu, muszą być wymienione w określonej kolejności, inaczej funkcja może nie obliczyć poprawnej wartości. W tym przykładzie użyto funkcji SUM, która wykorzystuje wartości z kolumny Inventory Value jako argument do dodania i wygenerowania sumy pod wierszem 3, kolumną B (znaną również jako B3).
+![Zaznaczona funkcja z przykładowej listy inwentarza w programie Microsoft Excel](../../../../translated_images/pl/function-excel.be2ae4feddc10ca0.webp)
+
+Aby zsumować kolumnę Inventory Value, użyj funkcji [**SUM**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89). Funkcja to nazwana operacja obliczeniowa; jej **argumenty** to wartości lub zakresy komórek, z których korzysta. Na przykład `=SUM(D5:D10)` sumuje wartości w komórkach od D5 do D10. W przykładzie inwentarza sprawdź formułę w komórce `B3` aby zobaczyć, które komórki z wartościami inwentarza składają się na sumę.
 
 ## NoSQL
 
-NoSQL to ogólny termin dla różnych sposobów przechowywania danych nierelacyjnych i może być interpretowany jako "non-SQL", "nierelacyjny" lub "nie tylko SQL". Tego typu systemy baz danych można podzielić na 4 kategorie.
+NoSQL to ogólne określenie różnych sposobów przechowywania danych nierelacyjnych. Można je rozumieć jako „nie-SQL”, „nierelacyjne” lub „nie tylko SQL”. Tego typu systemy baz danych można podzielić na 4 rodzaje.
 
-![Graficzna reprezentacja bazy danych klucz-wartość pokazująca 4 unikalne klucze numeryczne powiązane z 4 różnymi wartościami](../../../../2-Working-With-Data/06-non-relational/images/kv-db.png)
-> Źródło: [Blog Michała Białeckiego](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
+![Graficzne przedstawienie magazynu danych typu klucz-wartość: cztery unikatowe klucze liczbowe powiązane z różnymi wartościami](../../../../translated_images/pl/kv-db.e8f2b75686bbdfcb.webp)
+> Źródło: [blog Michała Białeckiego](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
 
-[Klucz-wartość](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) to bazy danych, które łączą unikalne klucze, będące unikalnym identyfikatorem, z wartością. Te pary są przechowywane za pomocą [tablicy mieszającej](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) z odpowiednią funkcją mieszającą.
+[Klucz-wartość](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) Bazy danych tego typu łączą unikatowe klucze, czyli niepowtarzalne identyfikatory, z wartościami. Pary te są przechowywane za pomocą [tablicy mieszającej](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) z odpowiednią funkcją skrótu.
 
-![Graficzna reprezentacja bazy danych grafowej pokazująca relacje między ludźmi, ich zainteresowaniami i lokalizacjami](../../../../2-Working-With-Data/06-non-relational/images/graph-db.png)
+
+![Graficzne przedstawienie grafowej składnicy danych, pokazujące relacje między ludźmi, ich zainteresowaniami i lokalizacjami](../../../../translated_images/pl/graph-db.d13629152f79a9da.webp)
 > Źródło: [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-[Bazy grafowe](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) opisują relacje w danych i są reprezentowane jako zbiór węzłów i krawędzi. Węzeł reprezentuje jednostkę, coś istniejącego w rzeczywistości, np. studenta lub wyciąg bankowy. Krawędzie reprezentują relacje między dwoma jednostkami. Każdy węzeł i krawędź mają właściwości, które dostarczają dodatkowych informacji o każdym węźle i krawędzi.
+[Grafowe](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) bazy danych opisują relacje w danych i są reprezentowane jako zbiór węzłów i krawędzi. Węzeł reprezentuje jednostkę — coś, co istnieje w rzeczywistym świecie, na przykład studenta lub wyciąg bankowy. Krawędzie przedstawiają relację między dwiema jednostkami. Każdy węzeł i każda krawędź mają właściwości dostarczające dodatkowych informacji o węzłach i krawędziach.
 
-![Graficzna reprezentacja bazy danych kolumnowej pokazująca bazę danych klientów z dwoma rodzinami kolumn nazwanymi Identity i Contact Info](../../../../2-Working-With-Data/06-non-relational/images/columnar-db.png)
+![Graficzne przedstawienie kolumnowej składnicy danych: baza klientów z dwiema rodzinami kolumn o nazwach Identity i Contact Info](../../../../translated_images/pl/columnar-db.ffcfe73c3e9063a8.webp)
 
-[Bazy danych kolumnowe](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) organizują dane w kolumny i wiersze, podobnie jak struktura relacyjna, ale każda kolumna jest podzielona na grupy zwane rodzinami kolumn, gdzie wszystkie dane pod jedną kolumną są powiązane i mogą być pobierane oraz zmieniane jako jedna jednostka.
+[Kolumnowe](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) składnice danych organizują dane w kolumny i wiersze, podobnie jak relacyjna struktura danych, ale każda kolumna jest podzielona na grupy zwane rodzinami kolumn. Wszystkie dane w ramach jednej kolumny są ze sobą powiązane i można je pobierać oraz modyfikować jako jedną całość. 
 
-### Bazy danych dokumentowe z Azure Cosmos DB
 
-[Bazy danych dokumentowe](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) opierają się na koncepcji bazy danych klucz-wartość i składają się z serii pól i obiektów. W tej sekcji zbadamy bazy danych dokumentowe za pomocą emulatora Cosmos DB.
+### Składnice danych dokumentowych w usłudze Azure Cosmos DB 
 
-Baza danych Cosmos DB pasuje do definicji "Nie tylko SQL", gdzie baza danych dokumentowa Cosmos DB opiera się na SQL do zapytań o dane. [Poprzednia lekcja](../05-relational-databases/README.md) dotycząca SQL obejmuje podstawy języka, a tutaj będziemy mogli zastosować niektóre z tych samych zapytań do bazy danych dokumentowej. Użyjemy emulatora Cosmos DB, który pozwala na tworzenie i eksplorację bazy danych dokumentowej lokalnie na komputerze. Przeczytaj więcej o emulatorze [tutaj](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21).
+[Dokumentowe](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) składnice danych opierają się na koncepcji magazynu danych klucz-wartość i składają się z szeregu pól oraz obiektów. W tej sekcji omówimy bazy danych dokumentów za pomocą emulatora Cosmos DB. 
 
-Dokument to zbiór pól i wartości obiektów, gdzie pola opisują, co reprezentuje wartość obiektu. Poniżej znajduje się przykład dokumentu.
+Azure Cosmos DB for NoSQL przechowuje dokumenty JSON i obsługuje język zapytań podobny do SQL. `SELECT` i `WHERE` będzie znajomy z [poprzedniej lekcji](../05-relational-databases/README.md), ale nie jest to ten sam dialekt SQL ani ten sam model relacyjny. Na przykład złączenia w Cosmos DB działają w obrębie elementu, a nie między kontenerami, jak złączenia relacyjne między tabelami. Do ćwiczenia importowania dokumentów i wykonywania zapytań użyjemy lokalnego emulatora Cosmos DB.
+
+Dokument to zbiór pól i wartości obiektów, w którym pola opisują, co reprezentuje dana wartość obiektu. Poniżej znajduje się przykład dokumentu.
 
 ```json
 {
@@ -71,37 +79,39 @@ Dokument to zbiór pól i wartości obiektów, gdzie pola opisują, co reprezent
 }
 ```
 
-Pola, które nas interesują w tym dokumencie, to: `firstname`, `id` i `age`. Pozostałe pola z podkreśleniami zostały wygenerowane przez Cosmos DB.
+Interesujące nas pola w tym dokumencie to: `firstname`, `id`oraz `age`. Pozostałe pola z podkreśleniami zostały wygenerowane przez Cosmos DB.
 
-#### Eksploracja danych za pomocą emulatora Cosmos DB
+#### Przeglądanie danych za pomocą emulatora Cosmos DB
 
-Możesz pobrać i zainstalować emulator [dla Windows tutaj](https://aka.ms/cosmosdb-emulator). Odnieś się do tej [dokumentacji](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21#run-on-linux-macos) w celu uzyskania opcji uruchomienia emulatora na macOS i Linux.
+Użyj lokalnie emulatora **Azure Cosmos DB for NoSQL** , a nie płatnego konta Azure. Oficjalny [przewodnik konfiguracji](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-develop-emulator) zawiera instalator dla systemu Windows (64-bitowy Windows 10/11 lub Windows Server 2019, uprawnienia administratora do instalacji, co najmniej 2 GB pamięci RAM i 10 GB miejsca na dysku). Postępuj zgodnie z tym przewodnikiem, aby uruchomić emulator i otworzyć lokalny Eksplorator danych. Instaluj go tylko na komputerze, na którym masz uprawnienia do modyfikowania certyfikatów i reguł zapory.
 
-Emulator uruchamia okno przeglądarki, gdzie widok Explorer pozwala na eksplorację dokumentów.
+Użytkownicy systemu Linux/i macOS powinni zapoznać się z [wariantami emulatora i ich ograniczeniami](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator) oraz z [dokumentacją emulatora dla systemu Linux](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux), zamiast zakładać, że instrukcje dla systemu Windows będą działać bez zmian. Warianty różnią się obsługą platform i funkcji. Postępuj zgodnie ze wskazówkami dotyczącymi importowania certyfikatów; nie wyłączaj weryfikacji TLS. Te instrukcje źródłowe sprawdzono w grudniu 2026 r.; podczas aktualizacji nie testowano interfejsu emulatora.
 
-![Widok Explorer emulatora Cosmos DB](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-explorer.png)
+Emulator otwiera okno przeglądarki, w którym widok Eksploratora pozwala przeglądać dokumenty.
 
-Jeśli podążasz za instrukcjami, kliknij "Start with Sample", aby wygenerować przykładową bazę danych o nazwie SampleDB. Jeśli rozwiniesz SampleDB, klikając strzałkę, znajdziesz kontener o nazwie `Persons`. Kontener przechowuje kolekcję elementów, które są dokumentami w kontenerze. Możesz eksplorować cztery indywidualne dokumenty w `Items`.
+![Widok Eksploratora emulatora Cosmos DB](../../../../translated_images/pl/cosmosdb-emulator-explorer.a1c80b1347206fe2.webp)
 
-![Eksploracja przykładowych danych w emulatorze Cosmos DB](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons.png)
+Utwórz lokalną bazę danych o nazwie `SampleDB` i kontener o nazwie `Persons` z kluczem partycji `/id`. Kontener przechowuje dokumenty. Aby wyniki były powtarzalne, użyj sześciu rekordów z `PersonsData.json`, **a nie** zestawu danych „Start with Sample”, którego zawartość zależy od wersji. Za pomocą **opcji New Item**, wklejaj po jednym obiekcie i dodaj unikatowy ciąg znaków `id` (`"person-1"` do `"person-6"`), a następnie zapisz. Nie wklejaj zewnętrznej tablicy JSON jako jednego elementu. Jeśli korzystasz z interfejsu do zbiorczego przesyłania, sprawdź, czy importuje sześć osobnych dokumentów i generuje lub zachowuje unikatowe identyfikatory będące ciągami znaków.
 
-#### Zapytania o dane dokumentowe za pomocą emulatora Cosmos DB
+![Przeglądanie przykładowych danych w emulatorze Cosmos DB](../../../../translated_images/pl/cosmosdb-emulator-persons.bf640586a7077c89.webp)
 
-Możemy również zapytać o przykładowe dane, klikając przycisk nowego zapytania SQL (drugi przycisk od lewej).
+#### Wykonywanie zapytań dotyczących danych dokumentów za pomocą emulatora Cosmos DB
 
-`SELECT * FROM c` zwraca wszystkie dokumenty w kontenerze. Dodajmy klauzulę where i znajdźmy wszystkich poniżej 40 roku życia.
+Możemy również wykonać zapytanie dotyczące przykładowych danych, klikając nowy przycisk SQL Query, (drugi przycisk od lewej).
+
+`SELECT * FROM c` który zwraca wszystkie dokumenty w kontenerze. Dodajmy klauzulę WHERE i znajdźmy wszystkie osoby poniżej 40. roku życia.
 
 `SELECT * FROM c where c.age < 40`
 
-![Uruchamianie zapytania SELECT na przykładowych danych w emulatorze Cosmos DB, aby znaleźć dokumenty, które mają wartość pola age mniejszą niż 40](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons-query.png)
+ ![Wykonywanie zapytania SELECT na przykładowych danych w emulatorze Cosmos DB w celu znalezienia dokumentów, których wartość pola age jest mniejsza niż 40](../../../../translated_images/pl/cosmosdb-emulator-persons-query.6905ebb497e3cd04.webp)
 
-Zapytanie zwraca dwa dokumenty, zauważ, że wartość age dla każdego dokumentu jest mniejsza niż 40.
+W przypadku sześciu dołączonych rekordów osób zapytanie zwraca **cztery** dokumenty: Christophe, Prema, Arthur i Zoe. Starszy zrzut ekranu przedstawia inny zestaw danych; wyniki powinny odpowiadać dołączonym rekordom.
 
 #### JSON i dokumenty
 
-Jeśli znasz JavaScript Object Notation (JSON), zauważysz, że dokumenty wyglądają podobnie do JSON. W tym katalogu znajduje się plik `PersonsData.json` z większą ilością danych, które możesz przesłać do kontenera Persons w emulatorze za pomocą przycisku `Upload Item`.
+JSON reprezentuje obiekty, tablice i wartości proste. Plik `PersonsData.json` zawiera sześć użytych powyżej obiektów. Przed importem sprawdź unikatowe identyfikatory będące ciągami znaków oraz klucz partycji; odpowiedź JSON nie jest automatycznie prawidłowym elementem bazy danych.
 
-W większości przypadków API zwracające dane JSON mogą być bezpośrednio przeniesione i przechowywane w bazach danych dokumentowych. Poniżej znajduje się kolejny dokument, który reprezentuje tweety z konta Microsoft na Twitterze, pobrane za pomocą API Twittera, a następnie wstawione do Cosmos DB.
+Odpowiedź JSON interfejsu API może wymagać przygotowania, zanim stanie się elementem bazy danych: sprawdź jej strukturę, identyfikator, klucz partycji i zarezerwowane pola. Poniższy historyczny przykład przedstawia tweeta pobranego z konta Microsoft na Twitterze i zapisanego jako dokument.
 
 ```json
 {
@@ -113,37 +123,72 @@ W większości przypadków API zwracające dane JSON mogą być bezpośrednio pr
     "_etag": "\"00000000-0000-0000-9f84-a0958ad901d7\"",
     "_attachments": "attachments/",
     "_ts": 1630537000
+}
 ```
 
-Pola, które nas interesują w tym dokumencie, to: `created_at`, `id` i `text`.
+Interesujące nas pola w tym dokumencie to: `created_at`, `id`oraz `text`.
+
+To **historyczny zrzut danych z Twittera z 2021 r.**, a nie instrukcja korzystania z obecnego interfejsu API X/Twittera. Konto API nie jest potrzebne. Importując dostarczone obiekty tweetów, zachowaj ich ciąg znaków `id`, `text` oraz `created_at`; pomiń generowane przez Cosmos `_rid`, `_self`, `_etag`, `_attachments` i `_ts` pola. Emulator generuje własne metadane.
 
 ## 🚀 Wyzwanie
 
-W katalogu znajduje się plik `TwitterData.json`, który możesz przesłać do bazy danych SampleDB. Zaleca się dodanie go do osobnego kontenera. Można to zrobić, wykonując następujące kroki:
 
-1. Kliknij przycisk nowego kontenera w prawym górnym rogu.
-1. Wybierz istniejącą bazę danych (SampleDB), tworząc identyfikator kontenera.
-1. Ustaw klucz partycji na `/id`.
-1. Kliknij OK (możesz zignorować resztę informacji w tym widoku, ponieważ jest to mały zestaw danych uruchamiany lokalnie na twoim komputerze).
-1. Otwórz nowy kontener i przesłaj plik Twitter Data za pomocą przycisku `Upload Item`.
+Użyj dziesięciu historycznych rekordów z pliku `TwitterData.json` w osobnym kontenerze:
 
-Spróbuj uruchomić kilka zapytań SELECT, aby znaleźć dokumenty, które mają Microsoft w polu text. Wskazówka: spróbuj użyć [słowa kluczowego LIKE](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character).
+1. Utwórz osobną kopię roboczą pliku JSON. W każdym obiekcie zachowaj `id`, `text` oraz `created_at`; usuń wymienione powyżej pola generowane przez Cosmos.
+1. Wybierz **New Container**, wybierz istniejącą `SampleDB` bazę danych i nadaj kontenerowi nazwę `Tweets`.
+1. Ustaw klucz partycji na `/id`. Upewnij się, że korzystasz z **lokalnego emulatora**, , a nie płatnego konta Azure.
+1. Otwórz `Tweets` i użyj opcji **Upload Item** aby zaimportować oczyszczoną kopię. Jeśli w Twoim wariancie emulatora nie ma funkcji zbiorczego przesyłania, użyj opcji **New Item** dla każdego obiektu.
+1. Uruchom `SELECT * FROM c` i sprawdź, czy jest **dziesięć osobnych elementów**, , z których każdy ma pierwotny unikatowy ciąg znaków `id`. Nie zapisuj zewnętrznej tablicy jako jednego elementu.
+
+Spróbuj uruchomić kilka zapytań SELECT, aby znaleźć dokumenty, których pole text zawiera Microsoft. Wskazówka: spróbuj użyć słowa kluczowego [LIKE](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)
+
+Przykładowe zapytanie: `SELECT c.id, c.text FROM c WHERE c.text LIKE '%Microsoft%'`. Zwróć uwagę na wielkość liter w podanym przykładzie: sześć z dziesięciu dostarczonych obiektów tweetów zawiera `Microsoft`. Jeśli emulator jest niedostępny, nadal możesz przejrzeć plik JSON i zastosować równoważny filtr w Pythonie (`'Microsoft' in item['text']`) aby zrozumieć dane, ale to **nie potwierdza** wykonania zapytania w Cosmos.
+
+### Opcjonalna walidacja w działającym środowisku
+
+Pomocniczy skrypt opiekuna repozytorium [`validate_cosmos.py`](../../../../2-Working-With-Data/tests/validate_cosmos.py) wykonuje te importy i zapytania wobec już działającego punktu końcowego **NoSQL** . W trybie emulatora tworzy unikatowo nazwaną bazę danych do walidacji, sprawdza `/id` klucze partycji i pełny cykl przesyłania dokumentów, a następnie usuwa tylko tę bazę danych. Sprawdza też, czy odrzucany jest zduplikowany element z odpowiedzią HTTP 409 oraz nieprawidłowe zapytanie z odpowiedzią HTTP 400. Nie instaluje emulatora, nie tworzy konta Azure ani nie weryfikuje interfejsu Eksploratora danych.
+
+W katalogu głównym repozytorium zainstaluj opcjonalne zależności w odizolowanym środowisku:
+
+```shell
+python -m pip install -r 2-Working-With-Data/tests/requirements-cosmos.txt
+python 2-Working-With-Data/tests/validate_cosmos.py --run
+```
+
+Przed uruchomieniem przekaż `COSMOS_KEY` poufnie przez środowisko i ustaw `COSMOS_ENDPOINT` na punkt końcowy HTTPS emulatora (domyślnie jest to `https://localhost:8081/`). Postępuj zgodnie z oficjalnymi instrukcjami importowania certyfikatu; `COSMOS_CA_BUNDLE` może wskazywać zaufany pakiet certyfikatów PEM. Nigdy nie wyłączaj weryfikacji TLS ani nie zatwierdzaj kluczy w repozytorium. Oczekiwane liczby to **6 osób, 4 osoby poniżej 40 lat, 10 tweetów i 6 wyników dopasowania „Microsoft” z uwzględnieniem wielkości liter**. Brakujące zależności lub konfiguracja oznaczają zablokowane sprawdzenie, a nie zaliczenie.
+
+Testowanie w chmurze to odrębna, wyraźnie autoryzowana ścieżka dla opiekunów i wykorzystuje **uwierzytelnianie Microsoft Entra bez klucza**, a nie `COSMOS_KEY`dedykowane `dsbeg-validate-*` konto NoSQL, `dsbeg-validation-*` bazę danych i puste `Persons`/`Tweets` kontenery z kluczem partycji `/id` za pośrednictwem interfejsów API zarządzania platformy Azure. Uprawnienia Entra do płaszczyzny danych nie zastępują uprawnień do zarządzania potrzebnych do tworzenia baz danych i kontenerów. Skorzystaj ze wskazówek dotyczących [natywnej roli płaszczyzny danych usługi Cosmos DB](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control), ograniczając wbudowaną rolę Współautora danych do tej dedykowanej bazy danych.
+
+Po potwierdzeniu tożsamości zalogowanej w interfejsie CLI i subskrypcji podaj prywatnie punkt końcowy i uruchom:
+
+```shell
+python 2-Working-With-Data/tests/validate_cosmos.py --run --allow-cloud --entra --subscription "<verified-subscription>" --database "<dedicated-database>" --report "<report-path>"
+```
+
+dedykowanej grupy zasobów konta/w ramach ścieżki `finally` czyszczenia oraz niezależnie sprawdzić, czy zasoby nie istnieją, nawet jeśli walidacja zakończy się niepowodzeniem. Pomyślny raport interfejsu API nie potwierdza, że czyszczenie zostało wykonane. Nigdy nie przyznawaj uprawnień obejmujących całą subskrypcję na potrzeby tej kontroli.
+
+Testowanie w chmurze może wiązać się z opłatami, a jego wynik nie dowodzi, że lokalny emulator lub jego interfejs użytkownika działa poprawnie. Zwykłe żądania ściągnięcia nie mogą tworzyć zasobów w chmurze ani otrzymywać poświadczeń platformy Azure. Mogą uruchamiać testy izolacji i testy oparte na wbudowanym module `python -m unittest discover -s 2-Working-With-Data/tests -p test_cosmos.py -v`.
 
 ## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ds/quiz/11)
 
-## Przegląd i samodzielna nauka
 
-- W tym arkuszu kalkulacyjnym dodano dodatkowe formatowanie i funkcje, które nie są omawiane w tej lekcji. Microsoft posiada [dużą bibliotekę dokumentacji i filmów](https://support.microsoft.com/excel) na temat Excela, jeśli chcesz dowiedzieć się więcej.
 
-- Ta dokumentacja architektoniczna szczegółowo opisuje cechy różnych typów danych nierelacyjnych: [Dane nierelacyjne i NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data).
+## Powtórka i samodzielna nauka
 
-- Cosmos DB to oparta na chmurze baza danych nierelacyjnych, która może również przechowywać różne typy NoSQL wspomniane w tej lekcji. Dowiedz się więcej o tych typach w tym [module Microsoft Learn dotyczącym Cosmos DB](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/).
+- W tym arkuszu dodano dodatkowe opcje formatowania i funkcje, których ta lekcja nie omawia. Firma Microsoft udostępnia [obszerną bibliotekę dokumentacji i filmów](https://support.microsoft.com/excel) dotyczących programu Excel, jeśli chcesz dowiedzieć się więcej.
+
+- Ta dokumentacja architektury opisuje cechy różnych typów danych nierelacyjnych: [Dane nierelacyjne i NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+
+- Cosmos DB to oparta na chmurze nierelacyjna baza danych, która może również przechowywać różne typy NoSQL omówione w tej lekcji. Więcej informacji o tych typach znajdziesz w tym [module Microsoft Learn dotyczącym Cosmos DB](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)
 
 ## Zadanie
 
-[Soda Profits](assignment.md)
+[Zyski ze sprzedaży napojów gazowanych](assignment.md)
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

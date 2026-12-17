@@ -1,48 +1,63 @@
-# Veri Bilimi Yaşam Döngüsü: Analiz Etme
+# Veri Bilimi Yaşam Döngüsü: Analizyzing
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
-| Veri Bilimi Yaşam Döngüsü: Analiz Etme - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Veri Bilimi Yaşam Döngüsü: Analiz - _Sketchnote: [@nitya](https://twitter.com/nitya)_ |
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ds/quiz/28)
+## [Ders Öncesi Kısa Sınav](https://ff-quizzes.netlify.app/en/ds/quiz/28)
 
-Veri yaşam döngüsünde analiz etme, verilerin önerilen soruları yanıtlayabileceğini veya belirli bir problemi çözebileceğini doğrular. Bu adım ayrıca bir modelin bu soruları ve problemleri doğru bir şekilde ele aldığını doğrulamaya odaklanabilir. Bu ders, verilerdeki özellikleri ve ilişkileri tanımlamak için kullanılan teknikler olan Keşifsel Veri Analizi (Exploratory Data Analysis veya EDA) üzerine odaklanmaktadır ve verileri modelleme için hazırlamak amacıyla kullanılabilir.
+## Öğrenme hedefleri ve ön koşullar
 
-Bu ders kapsamında, [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) sitesinden alınan bir örnek veri setini kullanarak Python ve Pandas kütüphanesi ile bu tekniklerin nasıl uygulanabileceğini göstereceğiz. Bu veri seti, e-postalarda bulunan bazı yaygın kelimelerin sayısını içerir ve bu e-postaların kaynakları anonimdir. Bu dizindeki [notebook](notebook.ipynb) dosyasını takip ederek uygulama yapabilirsiniz.
+Dersin Python ortamını kullanın ve bu dersteki not defterini
+dizininde başlatın. 7. ve 14. derslerde öğrendiklerinizi temel alarak verileri özetleyecek, örnekleyecek ve
+sorgulayacak; tutarsızlıkları belirleyecek ve örüntülerin neden tek başına nedenselliği veya temsil ediciliği kanıtlamadığını
+açıklayacaksınız.
+
+Veri yaşam döngüsünde analiz aşaması, mevcut verilerin bir soruya yanıt vermeyi destekleyip destekleyemeyeceğini araştırır. Daha fazla veya farklı kanıtlara ihtiyaç olduğunu ortaya çıkarabilir. Bu adım, bir modelin amaçlanan sorunu ele alıp almadığını da değerlendirebilir. Bu ders, modellemeden önce özellikleri, ilişkileri ve sınırlamaları keşfetmeye yönelik teknikler olan Keşifsel Veri Analizi (KVA): tekniklerine odaklanır.
+
+ Bunun Python ve Pandas kitaplığıyla nasıl uygulanabileceğini göstermek için [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) üzerinden alınmış örnek bir veri kümesi kullanacağız. Bu veri kümesi, e-postalarda bulunan bazı yaygın sözcüklerin sayısını içerir; bu e-postaların kaynakları anonimdir. Takip etmek için bu dizindeki [not defterini](notebook.ipynb) kullanın.
 
 ## Keşifsel Veri Analizi
 
-Yaşam döngüsünün veri toplama aşaması, verilerin elde edildiği ve mevcut problemler ile soruların belirlendiği aşamadır. Ancak, verilerin nihai sonucu destekleyip destekleyemeyeceğini nasıl anlayabiliriz? 
-Bir veri bilimci, verileri elde ettiğinde şu soruları sorabilir:
--   Bu problemi çözmek için yeterli veriye sahip miyim?
--   Bu problem için verinin kalitesi kabul edilebilir mi?
--   Bu veri aracılığıyla ek bilgiler keşfedersem, hedefleri değiştirmeyi veya yeniden tanımlamayı düşünmeli miyiz?
-Keşifsel Veri Analizi, veriyi tanıma sürecidir ve bu soruları yanıtlamak, ayrıca veri setiyle çalışmanın zorluklarını belirlemek için kullanılabilir. Şimdi bu hedeflere ulaşmak için kullanılan bazı tekniklere odaklanalım.
+Yaşam döngüsünün veri yakalama aşamasında veriler edinilir, ayrıca ele alınacak sorunlar ve sorular belirlenir. Peki verilerin nihai sonucu destekleyebileceğini nasıl anlarız? 
+Bir veri bilimcisinin verileri edinirken aşağıdaki soruları sorabileceğini hatırlayın:
 
-## Veri Profili Çıkartma, Tanımlayıcı İstatistikler ve Pandas
-Bu problemi çözmek için yeterli veriye sahip olup olmadığımızı nasıl değerlendirebiliriz? Veri profili çıkartma, tanımlayıcı istatistikler teknikleri aracılığıyla veri setimiz hakkında genel bilgiler özetleyebilir ve toplayabilir. Veri profili çıkartma, elimizde ne olduğunu anlamamıza yardımcı olurken, tanımlayıcı istatistikler elimizde ne kadar şey olduğunu anlamamıza yardımcı olur.
+-   Bu sorunu çözmek için yeterli verim var mı?
+-   Veri, bu sorun için kabul edilebilir kalitede mi?
+-   Bu veriler aracılığıyla ek bilgiler keşfedersem hedefleri değiştirmeyi veya yeniden tanımlamayı değerlendirmeli miyiz?
+Keşifsel Veri Analizi, verileri tanıma sürecidir. Bu soruları yanıtlamak ve veri kümesiyle çalışmanın zorluklarını belirlemek için kullanılabilir. Bunu başarmak için kullanılan bazı tekniklere odaklanalım.
 
-Önceki derslerden bazılarında, Pandas kullanarak [`describe()` fonksiyonu](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html) ile bazı tanımlayıcı istatistikler sağlamıştık. Bu fonksiyon, sayısal verilerdeki toplam, maksimum ve minimum değerler, ortalama, standart sapma ve çeyrek değerleri sağlar. `describe()` gibi tanımlayıcı istatistikler kullanmak, ne kadar veriye sahip olduğunuzu ve daha fazlasına ihtiyacınız olup olmadığını değerlendirmenize yardımcı olabilir.
+## Veri Profilleme, Tanımlayıcı İstatistikler ve Pandas
+
+Bu sorunu çözmek için yeterli veriye sahip olup olmadığımızı nasıl değerlendiririz? Veri profilleme, tanımlayıcı istatistik teknikleriyle veri kümemiz hakkında genel bilgileri özetleyip derleyebilir. Veri profilleme elimizde nelerin bulunduğunu, tanımlayıcı istatistikler ise bunlardan kaç tane bulunduğunu anlamamıza yardımcı olur. 
+
+Önceki derslerde pandas'ın [`describe()` yöntemini](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html) sayısal sütunları özetlemek için kullandık. Bu yöntem; eksik olmayan değerlerin sayısını, en küçük ve en büyük değerleri, ortalamaları, standart sapmaları ve kantilleri bildirir. Bu özetler kapsamı ve olağandışı değerleri incelemenize yardımcı olur, ancak tek başlarına verilerin yeterli veya temsil edici olduğunu kanıtlamaz.
 
 ## Örnekleme ve Sorgulama
-Büyük bir veri setindeki her şeyi keşfetmek çok zaman alıcı olabilir ve genellikle bir bilgisayara bırakılan bir görevdir. Ancak, örnekleme, veriyi anlamada yardımcı bir araçtır ve veri setinde ne olduğunu ve neyi temsil ettiğini daha iyi anlamamızı sağlar. Bir örnekleme ile olasılık ve istatistik uygulayarak veriniz hakkında genel sonuçlara ulaşabilirsiniz. Ne kadar veri örneklemeniz gerektiği konusunda kesin bir kural olmasa da, daha fazla veri örneklediğinizde, veri hakkında daha kesin genellemeler yapabilirsiniz. 
-Pandas kütüphanesi, [`sample()` fonksiyonunu](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) içerir ve bu fonksiyona kaç rastgele örnek almak istediğinizi belirtebilirsiniz.
 
-Verinin genel sorgulanması, sahip olduğunuz bazı genel soruları ve teorileri yanıtlamanıza yardımcı olabilir. Örneklemenin aksine, sorgular belirli veri bölümlerine odaklanmanıza ve kontrol sağlamanıza olanak tanır. Pandas kütüphanesindeki [`query()` fonksiyonu](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html), sütunları seçmenize ve satırlardan alınan veriler aracılığıyla basit yanıtlar almanıza olanak tanır.
+Büyük bir veri kümesinin tamamını incelemek zaman alabilir. Örneklem, verileri incelememize yardımcı olan daha küçük bir seçimdir. Daha büyük ve iyi tasarlanmış bir örneklem rastgele belirsizliği azaltabilir, ancak yalnızca boyutu artırmak seçim yanlılığını gidermez. Bir evrene genelleme yapmak, gözlemlerin nasıl seçildiğini anlamayı gerektirir. Not defteri, `random_state=42` on satırlık incelemenin tekrarlanabilir olması için bunu kullanır; bu, temel e-posta kaynağını temsil edici hâle getirmez.
+Pandas'ta [`sample()` işlevi bulunur;](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) bu işlevde kaç rastgele örnek almak istediğinizi belirten bir bağımsız değişken iletebilir ve işlevi kullanabilirsiniz. 
 
-## Görselleştirmelerle Keşfetme
-Veriler tamamen temizlenip analiz edilene kadar görselleştirme yapmayı beklemek zorunda değilsiniz. Aslında, keşif sırasında görsel bir temsil oluşturmak, verideki desenleri, ilişkileri ve problemleri belirlemeye yardımcı olabilir. Ayrıca, görselleştirmeler, veriyi yönetmeyen kişilerle iletişim kurmanın bir yolunu sağlar ve yakalama aşamasında ele alınmayan ek soruları paylaşma ve netleştirme fırsatı sunabilir. Görselleştirme ile ilgili daha fazla bilgi için [Görselleştirme Bölümüne](../../../../../../../../../3-Data-Visualization) göz atabilirsiniz.
+Verileri genel olarak sorgulamak, aklınızdaki bazı genel soruları ve varsayımları yanıtlamanıza yardımcı olabilir. Örneklemenin aksine sorgular, sorularınız olan verilerin belirli bölümlerine odaklanmanızı ve bunları denetlemenizi sağlar. 
+Pandas'ın [`query()` yöntemi](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) filtreler **satırları** bir koşula göre. Not defterinde, `email_df.query("the < to")` “to” sözcüğünün “the” sözcüğünden daha fazla geçtiği e-postaları seçer. Sütunları seçmek ise ayrı bir işlemdir; örneğin, `email_df[["the", "to"]]`.
 
-## Tutarsızlıkları Belirlemek İçin Keşfetme
-Bu dersteki tüm konular, eksik veya tutarsız değerleri belirlemeye yardımcı olabilir, ancak Pandas bazılarını kontrol etmek için fonksiyonlar sağlar. [isna() veya isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) eksik değerleri kontrol edebilir. Verinizdeki bu değerlerin neden bu şekilde oluştuğunu keşfetmek, bu değerleri çözmek için [hangi adımları atmanız gerektiğine karar vermenize](/2-Working-With-Data/08-data-preparation/notebook.ipynb) yardımcı olabilir.
+## Görselleştirmelerle Keşif
 
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ds/quiz/29)
+Görselleştirmeler oluşturmaya başlamak için veriler tamamen temizlenip analiz edilene kadar beklemeniz gerekmez. Hatta keşif sırasında verilerin görsel bir temsilini kullanmak, verilerdeki örüntüleri, ilişkileri ve sorunları belirlemeye yardımcı olabilir. Ayrıca görselleştirmeler, verileri yönetmeyen kişilerle iletişim kurmanın bir yolunu sunar ve yakalama aşamasında ele alınmamış ek soruları paylaşmak ve netleştirmek için bir fırsat olabilir. Görsel keşfetmenin bazı popüler yolları hakkında daha fazla bilgi edinmek için [Görselleştirmeler bölümüne](../../3-Data-Visualization/README.md) bakın.
+
+## Tutarsızlıkları belirlemek için keşif
+
+Bu dersteki tüm konular eksik veya tutarsız değerleri belirlemeye yardımcı olabilir, ancak pandas bunlardan bazılarını denetlemek için işlevler sunar. [isna() veya isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) eksik değerleri denetleyebilir. Verilerinizde bu değerleri araştırırken önemli olan noktalardan biri, en başta neden bu hâle geldiklerini araştırmaktır. Bu, bunları gidermek için hangi [adımları atacağınıza](../../2-Working-With-Data/08-data-preparation/notebook.ipynb).
+
+## [Ders Sonu Kısa Sınav](https://ff-quizzes.netlify.app/en/ds/quiz/29)
 
 ## Ödev
 
-[Cevaplar için Keşfetme](assignment.md)
+[Yanıtları keşfetme](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

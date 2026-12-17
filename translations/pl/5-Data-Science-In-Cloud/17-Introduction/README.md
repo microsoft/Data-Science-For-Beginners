@@ -1,101 +1,125 @@
-# Wprowadzenie do Data Science w Chmurze
+# Wprowadzenie do nauki o danych w the Cloud
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/17-DataScience-Cloud.0df76ac874805c14.webp)|
+|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
-| Data Science w Chmurze: Wprowadzenie - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Nauka o danych w chmurze: wprowadzenie — _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
 
-W tej lekcji poznasz podstawowe zasady działania chmury, dowiesz się, dlaczego warto korzystać z usług chmurowych w projektach związanych z data science, a także przyjrzymy się kilku przykładom projektów data science realizowanych w chmurze.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+W tej lekcji poznasz podstawowe zasady działania chmury, a następnie dowiesz się, dlaczego warto korzystać z usług chmurowych do realizacji projektów z zakresu nauki o danych. Przyjrzymy się też przykładom takich projektów realizowanych w chmurze. 
+
+
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+
 
 ## Czym jest chmura?
 
-Chmura, czyli Cloud Computing, to dostarczanie szerokiego zakresu usług obliczeniowych na zasadzie płatności za użycie, hostowanych na infrastrukturze dostępnej przez internet. Usługi te obejmują rozwiązania takie jak przechowywanie danych, bazy danych, sieci, oprogramowanie, analitykę i inteligentne usługi.
+Chmura, czyli przetwarzanie w chmurze, to szeroki zakres usług obliczeniowych udostępnianych przez Internet w modelu płatności za użycie i hostowanych na infrastrukturze. Usługi te obejmują między innymi pamięć masową, bazy danych, sieci, oprogramowanie, analitykę i usługi inteligentne. 
 
-Zazwyczaj rozróżniamy chmury publiczne, prywatne i hybrydowe w następujący sposób:
+Zwykle wyróżniamy chmury publiczne, prywatne i hybrydowe: 
 
-* Chmura publiczna: chmura publiczna jest własnością i jest zarządzana przez zewnętrznego dostawcę usług chmurowych, który udostępnia swoje zasoby obliczeniowe przez internet dla ogółu użytkowników.
-* Chmura prywatna: odnosi się do zasobów chmurowych używanych wyłącznie przez jedną firmę lub organizację, z usługami i infrastrukturą utrzymywanymi w prywatnej sieci.
-* Chmura hybrydowa: chmura hybrydowa to system łączący chmury publiczne i prywatne. Użytkownicy korzystają z lokalnego centrum danych, jednocześnie umożliwiając uruchamianie danych i aplikacji na jednej lub kilku chmurach publicznych.
+* Chmura publiczna: jest własnością zewnętrznego dostawcy usług chmurowych i jest przez niego obsługiwana. Dostawca udostępnia swoje zasoby obliczeniowe publicznie przez Internet. 
+* Chmura prywatna: zasoby przetwarzania w chmurze są używane wyłącznie przez jedną firmę lub organizację, a usługi i infrastruktura są utrzymywane w sieci prywatnej. 
+* Chmura hybrydowa: łączy infrastrukturę chmury prywatnej lub lokalną z usługami chmury publicznej, pozwalając organizacjom decydować, gdzie umieścić poszczególne obciążenia i dane.
 
-Większość usług chmurowych można podzielić na trzy kategorie: Infrastruktura jako Usługa (IaaS), Platforma jako Usługa (PaaS) i Oprogramowanie jako Usługa (SaaS).
+Większość usług przetwarzania w chmurze należy do jednej z trzech kategorii: infrastruktura jako usługa (IaaS), platforma jako usługa (PaaS) oraz oprogramowanie jako usługa (SaaS).
 
-* Infrastruktura jako Usługa (IaaS): użytkownicy wynajmują infrastrukturę IT, taką jak serwery, maszyny wirtualne (VM), przechowywanie danych, sieci, systemy operacyjne.
-* Platforma jako Usługa (PaaS): użytkownicy wynajmują środowisko do tworzenia, testowania, dostarczania i zarządzania aplikacjami. Nie muszą martwić się o konfigurację ani zarządzanie infrastrukturą serwerów, przechowywania danych, sieci i baz danych potrzebnych do rozwoju.
-* Oprogramowanie jako Usługa (SaaS): użytkownicy uzyskują dostęp do aplikacji oprogramowania przez internet, na żądanie i zazwyczaj na zasadzie subskrypcji. Nie muszą martwić się o hosting i zarządzanie aplikacją, infrastrukturą ani konserwację, taką jak aktualizacje oprogramowania czy poprawki bezpieczeństwa.
+* Infrastruktura jako usługa (IaaS): użytkownicy wynajmują infrastrukturę IT, taką jak serwery i maszyny wirtualne (VM), pamięć masową, sieci i systemy operacyjne 
+* Platforma jako usługa (PaaS): użytkownicy wynajmują środowisko do tworzenia, testowania, dostarczania i zarządzania aplikacjami. Nie muszą się martwić konfiguracją ani zarządzaniem podstawową infrastrukturą serwerów, pamięci masowej, sieci i baz danych potrzebnych do programowania. 
+* Oprogramowanie jako usługa (SaaS): użytkownicy uzyskują dostęp do aplikacji przez Internet, na żądanie i zazwyczaj w ramach subskrypcji. Nie muszą się martwić hostowaniem ani zarządzaniem aplikacją, podstawową infrastrukturą ani jej konserwacją, taką jak aktualizacje oprogramowania i instalowanie poprawek zabezpieczeń. 
 
-Niektórzy z największych dostawców usług chmurowych to Amazon Web Services, Google Cloud Platform i Microsoft Azure.
+Do największych dostawców usług chmurowych należą Amazon Web Services, Google Cloud Platform i Microsoft Azure.
 
-## Dlaczego warto wybrać chmurę dla Data Science?
+Odpowiedzialność jest współdzielona: nawet jeśli dostawca zarządza serwerami i aktualizacjami
+oprogramowania, nadal musisz odpowiednio zadbać o uprawnienia do danych, kontrolę dostępu,
+konfigurację i zasady przechowywania danych. Płatność za użycie nie oznacza limitu wydatków.
+Pamięć masowa i udostępniony punkt końcowy wnioskowania mogą generować opłaty, nawet gdy nie działa żadne
+zadanie trenowania.
 
-Programiści i specjaliści IT wybierają pracę z chmurą z wielu powodów, w tym:
+## Dlaczego warto korzystać z chmury w nauce o danych? 
 
-* Innowacja: możesz wzbogacić swoje aplikacje, integrując innowacyjne usługi stworzone przez dostawców chmurowych bezpośrednio w swoich aplikacjach.
-* Elastyczność: płacisz tylko za usługi, których potrzebujesz, i możesz wybierać spośród szerokiego zakresu usług. Zazwyczaj płacisz na bieżąco i dostosowujesz usługi do swoich zmieniających się potrzeb.
-* Budżet: nie musisz inwestować w zakup sprzętu i oprogramowania, konfigurację i prowadzenie lokalnych centrów danych – płacisz tylko za to, co wykorzystujesz.
-* Skalowalność: zasoby mogą być skalowane zgodnie z potrzebami projektu, co oznacza, że aplikacje mogą korzystać z większej lub mniejszej mocy obliczeniowej, przechowywania danych i przepustowości, dostosowując się do czynników zewnętrznych w dowolnym momencie.
-* Produktywność: możesz skupić się na swojej działalności, zamiast tracić czas na zadania, które mogą być zarządzane przez kogoś innego, takie jak zarządzanie centrami danych.
-* Niezawodność: Cloud Computing oferuje różne sposoby ciągłego tworzenia kopii zapasowych danych i umożliwia tworzenie planów odzyskiwania danych po awarii, aby utrzymać działalność i usługi nawet w czasach kryzysu.
-* Bezpieczeństwo: możesz korzystać z polityk, technologii i mechanizmów kontrolnych, które wzmacniają bezpieczeństwo Twojego projektu.
+Programiści i specjaliści IT wybierają pracę z chmurą z wielu powodów, między innymi:
 
-To tylko niektóre z najczęstszych powodów, dla których ludzie decydują się na korzystanie z usług chmurowych. Teraz, gdy lepiej rozumiemy, czym jest chmura i jakie są jej główne korzyści, przyjrzyjmy się bardziej szczegółowo pracy naukowców zajmujących się danymi oraz programistów pracujących z danymi, a także temu, jak chmura może pomóc im w rozwiązywaniu różnych wyzwań:
+* Innowacyjność: możesz wzbogacić swoje aplikacje, integrując z nimi innowacyjne usługi oferowane przez dostawców chmury.
+* Elastyczność: płacisz tylko za potrzebne usługi i możesz wybierać spośród szerokiej oferty. Zazwyczaj płacisz za użycie i dostosowujesz usługi do zmieniających się potrzeb. 
+* Budżet: nie musisz ponosić początkowych kosztów zakupu sprzętu i oprogramowania ani konfigurowania i utrzymywania lokalnych centrów danych — płacisz tylko za to, z czego korzystasz. 
+* Skalowalność: zasoby można skalować zgodnie z potrzebami projektu. Oznacza to, że aplikacje mogą w dowolnym momencie korzystać z większej lub mniejszej mocy obliczeniowej, przestrzeni dyskowej i przepustowości, dostosowując się do zmieniających się warunków. 
+* Produktywność: możesz skupić się na swojej działalności, zamiast poświęcać czas na zadania, którymi może zająć się ktoś inny, takie jak zarządzanie centrami danych. 
+* Niezawodność: przetwarzanie w chmurze oferuje różne sposoby ciągłego tworzenia kopii zapasowych danych. Możesz też przygotować plany odzyskiwania po awarii, aby zapewnić ciągłość działania firmy i usług, nawet w kryzysowych sytuacjach.
+* Bezpieczeństwo: możesz korzystać z zasad, technologii i mechanizmów kontroli, które zwiększają bezpieczeństwo projektu. 
 
-* Przechowywanie dużych ilości danych: zamiast kupować, zarządzać i chronić duże serwery, możesz przechowywać dane bezpośrednio w chmurze, korzystając z rozwiązań takich jak Azure Cosmos DB, Azure SQL Database i Azure Data Lake Storage.
-* Integracja danych: integracja danych jest kluczowym elementem Data Science, który pozwala przejść od zbierania danych do podejmowania działań. Dzięki usługom integracji danych oferowanym w chmurze możesz zbierać, przekształcać i integrować dane z różnych źródeł w jednym magazynie danych, korzystając z Data Factory.
-* Przetwarzanie danych: przetwarzanie ogromnych ilości danych wymaga dużej mocy obliczeniowej, a nie każdy ma dostęp do wystarczająco wydajnych maszyn. Dlatego wiele osób decyduje się na wykorzystanie ogromnej mocy obliczeniowej chmury do uruchamiania i wdrażania swoich rozwiązań.
-* Korzystanie z usług analityki danych: usługi chmurowe, takie jak Azure Synapse Analytics, Azure Stream Analytics i Azure Databricks, pomagają przekształcić dane w użyteczne informacje.
-* Korzystanie z usług uczenia maszynowego i inteligencji danych: zamiast zaczynać od zera, możesz korzystać z algorytmów uczenia maszynowego oferowanych przez dostawcę chmurowego, takich jak AzureML. Możesz również korzystać z usług kognitywnych, takich jak zamiana mowy na tekst, tekst na mowę, analiza obrazu i wiele innych.
+ Oto niektóre z najczęstszych powodów, dla których ludzie korzystają z usług chmurowych. Skoro wiemy już więcej o tym, czym jest chmura i jakie są jej główne zalety, przyjrzyjmy się konkretniej zadaniom naukowców zajmujących się danymi oraz programistów pracujących z danymi, a także temu, jak chmura może pomóc im sprostać różnym wyzwaniom: 
 
-## Przykłady Data Science w Chmurze
+* Przechowywanie dużych ilości danych: zamiast kupować, zarządzać i zabezpieczać duże serwery, możesz przechowywać dane bezpośrednio w chmurze, korzystając z rozwiązań takich jak Azure Cosmos DB, Azure SQL Database i Azure Data Lake Storage.
+* Integracja danych: jest niezbędnym elementem nauki o danych, który pozwala przejść od zbierania danych do podejmowania działań. Usługi integracji danych dostępne w chmurze, takie jak Data Factory, umożliwiają zbieranie, przekształcanie i łączenie danych z różnych źródeł w jednym magazynie danych. 
+* Przetwarzanie danych: przetwarzanie ogromnych ilości danych wymaga dużej mocy obliczeniowej, a nie każdy ma dostęp do wystarczająco wydajnych maszyn. Dlatego wiele osób korzysta bezpośrednio z ogromnej mocy obliczeniowej chmury, aby uruchamiać i wdrażać swoje rozwiązania. 
+* Korzystanie z usług analitycznych: usługi chmurowe, takie jak Azure Synapse Analytics, Azure Stream Analytics i Azure Databricks, pomagają przekształcać dane w praktyczne wnioski. 
+* Korzystanie z usług uczenia maszynowego i analizy danych: zamiast zaczynać od zera, możesz użyć algorytmów uczenia maszynowego udostępnianych przez dostawcę chmury, na przykład za pośrednictwem AzureML. Możesz też korzystać z usług kognitywnych, takich jak zamiana mowy na tekst, zamiana tekstu na mowę, wizja komputerowa i inne.
 
-Przyjrzyjmy się kilku scenariuszom, aby zobaczyć, jak to działa w praktyce.
+## Cele nauki i wymagania wstępne
 
+Wykorzystaj cykl życia danych, aby wyjaśnić, kiedy zdalne zasoby obliczeniowe i/pamięć masowa są przydatne,
+porównaj zakres odpowiedzialności za usługi chmurowe i ich koszty oraz określ, kiedy wystarczy analiza lokalna. To lekcja poświęcona czytaniu i
+poszukiwaniu informacji: nie potrzebujesz konta, wdrażania/ani płatnych zasobów. Dwie kolejne lekcje będą dotyczyć uczenia maszynowego Azure
+i klasycznego uczenia maszynowego na danych tabelarycznych.
+Przykłady nauki o danych w chmurze
+
+## Przykłady nauki o danych w chmurze 
+
+Aby lepiej to zobrazować, przyjrzyjmy się kilku scenariuszom. 
+ 
 ### Analiza nastrojów w mediach społecznościowych w czasie rzeczywistym
 
-Zacznijmy od scenariusza często analizowanego przez osoby rozpoczynające naukę uczenia maszynowego: analiza nastrojów w mediach społecznościowych w czasie rzeczywistym.
+To historyczna ilustracja architektury, a nie ćwiczenie do uruchomienia. Według stanu na
+przegląd kursu z dnia (11 grudnia 2026 r.)serwisu X/dane z Twittera wymagają odrębnego
+zweryfikowanego dostępu do API, uwzględnienia warunków korzystania, prywatności,/zgody i cen. Zasoby przesyłania strumieniowego Azure
+również mogą generować koszty. Nie udostępniaj ich na potrzeby zadania badawczego z tej lekcji; do omówienia projektu
+użyj odpowiednio licencjonowanej próbki statycznej.
 
-Załóżmy, że prowadzisz stronę internetową z wiadomościami i chcesz wykorzystać dane na żywo, aby zrozumieć, jakie treści mogą zainteresować Twoich czytelników. Aby dowiedzieć się więcej, możesz stworzyć program, który przeprowadza analizę nastrojów w czasie rzeczywistym na podstawie danych z publikacji na Twitterze dotyczących tematów istotnych dla Twoich czytelników.
+Zaczniemy od scenariusza często omawianego przez osoby rozpoczynające przygodę z uczeniem maszynowym: analizy nastrojów w mediach społecznościowych w czasie rzeczywistym. 
 
-Kluczowe wskaźniki, na które będziesz zwracać uwagę, to liczba tweetów na określone tematy (hashtagi) oraz nastrój, który jest określany za pomocą narzędzi analitycznych przeprowadzających analizę nastrojów wokół określonych tematów.
+Załóżmy, że prowadzisz serwis informacyjny i chcesz wykorzystać dane na żywo, aby dowiedzieć się, jakie treści mogą zainteresować czytelników. Możesz w tym celu stworzyć program analizujący w czasie rzeczywistym nastroje wyrażane w postach na Twitterze dotyczących tematów istotnych dla odbiorców. 
 
-Kroki potrzebne do stworzenia tego projektu są następujące:
+Najważniejsze wskaźniki, które będziesz obserwować, to liczba tweetów dotyczących określonych tematów (hashtagów) oraz nastroje, ustalane za pomocą narzędzi analitycznych analizujących sentyment związany z wybranymi tematami. 
 
-* Utwórz centrum zdarzeń do strumieniowego przesyłania danych, które będzie zbierać dane z Twittera.
-* Skonfiguruj i uruchom aplikację klienta Twittera, która będzie korzystać z Twitter Streaming APIs.
-* Utwórz zadanie Stream Analytics.
-* Określ dane wejściowe i zapytanie dla zadania.
-* Utwórz miejsce docelowe dla danych wyjściowych i określ dane wyjściowe zadania.
-* Uruchom zadanie.
+Aby zrealizować ten projekt, należy wykonać następujące kroki: 
 
-Aby zobaczyć pełny proces, sprawdź [dokumentację](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
+* Utwórz centrum zdarzeń do strumieniowego przesyłania danych wejściowych, które będzie zbierać dane z Twittera 
+* Skonfiguruj i uruchom aplikację kliencką Twittera, która będzie wywoływać interfejsy API Twitter Streaming 
+* Utwórz zadanie Stream Analytics 
+* Określ dane wejściowe i zapytanie zadania 
+* Utwórz ujście wyjściowe i określ dane wyjściowe zadania 
+* Uruchom zadanie 
 
-### Analiza prac naukowych
+Aby zobaczyć cały proces, zapoznaj się z [dokumentacją](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
 
-Przyjrzyjmy się innemu przykładowi projektu stworzonego przez [Dmitry Soshnikova](http://soshnikov.com), jednego z autorów tego programu nauczania.
+### Analiza publikacji naukowych
 
-Dmitry stworzył narzędzie do analizy prac naukowych dotyczących COVID. Przeglądając ten projekt, zobaczysz, jak można stworzyć narzędzie, które wydobywa wiedzę z prac naukowych, uzyskuje wgląd w dane i pomaga badaczom efektywnie poruszać się po dużych zbiorach prac.
+Przyjrzyjmy się kolejnemu przykładowi projektu stworzonego przez [Dmitrija Soshnikova](http://soshnikov.com), jednego z autorów tego programu nauczania. 
 
-Zobaczmy różne kroki użyte w tym projekcie:
+Dmitrij stworzył narzędzie do analizowania publikacji naukowych dotyczących COVID-19. Analizując ten projekt, zobaczysz, jak stworzyć narzędzie, które wydobywa wiedzę z publikacji naukowych, dostarcza wniosków i pomaga badaczom sprawnie poruszać się po dużych zbiorach artykułów.
 
-* Wydobywanie i wstępne przetwarzanie informacji za pomocą [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Korzystanie z [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) do równoległego przetwarzania danych.
-* Przechowywanie i zapytania do danych za pomocą [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Tworzenie interaktywnego dashboardu do eksploracji i wizualizacji danych za pomocą Power BI.
+Oto kolejne etapy tego procesu: 
 
-Aby zobaczyć pełny proces, odwiedź [blog Dmitry’ego](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/).
+* Wyodrębnianie i wstępne przetwarzanie informacji za pomocą [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Użycie [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) do równoległego przetwarzania
+* Przechowywanie i wyszukiwanie informacji za pomocą [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Utworzenie interaktywnego pulpitu nawigacyjnego do eksploracji i wizualizacji danych za pomocą Power BI
 
-Jak widać, usługi chmurowe można wykorzystać na wiele sposobów do realizacji projektów Data Science.
+Aby poznać cały proces, odwiedź [bloga Dmitrija](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
+ 
+Jak widać, usługi chmurowe można wykorzystać na wiele sposobów do realizacji zadań z zakresu nauki o danych. 
 
-## Przypisy
+## Przypis
 
 Źródła:
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  
 
-## Quiz po wykładzie
+## Quiz po lekcji
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ds/quiz/33)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ds/quiz/33)
 
 ## Zadanie
 
@@ -103,5 +127,7 @@ Jak widać, usługi chmurowe można wykorzystać na wiele sposobów do realizacj
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,339 +1,418 @@
-# Data Science w chmurze: Podejście "Low code/No code"
-
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
-|:---:|
-| Data Science w chmurze: Low Code - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
-
-Spis treści:
-
-- [Data Science w chmurze: Podejście "Low code/No code"](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Quiz przed wykładem](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [1. Wprowadzenie](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.1 Co to jest Azure Machine Learning?](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.2 Projekt przewidywania niewydolności serca:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.3 Zbiór danych dotyczących niewydolności serca:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [2. Trenowanie modelu w Azure ML Studio metodą Low code/No code](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.1 Tworzenie przestrzeni roboczej Azure ML](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.2 Zasoby obliczeniowe](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.1 Wybór odpowiednich opcji dla zasobów obliczeniowych](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.2 Tworzenie klastra obliczeniowego](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.3 Ładowanie zbioru danych](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.4 Trenowanie metodą Low code/No code z AutoML](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [3. Wdrażanie modelu metodą Low code/No code i korzystanie z punktu końcowego](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.1 Wdrażanie modelu](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.2 Korzystanie z punktu końcowego](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [🚀 Wyzwanie](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Quiz po wykładzie](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Przegląd i samodzielna nauka](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Zadanie domowe](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ds/quiz/34)
-
-## 1. Wprowadzenie
-### 1.1 Co to jest Azure Machine Learning?
-
-Platforma chmurowa Azure to ponad 200 produktów i usług chmurowych zaprojektowanych, aby pomóc w tworzeniu nowych rozwiązań. Data scientist poświęcają dużo czasu na eksplorację i wstępne przetwarzanie danych oraz testowanie różnych algorytmów trenowania modeli, aby uzyskać dokładne modele. Te zadania są czasochłonne i często nieefektywnie wykorzystują drogie zasoby obliczeniowe.
-
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) to platforma chmurowa do budowania i obsługi rozwiązań uczenia maszynowego w Azure. Oferuje szeroki zakres funkcji i możliwości, które pomagają data scientist w przygotowywaniu danych, trenowaniu modeli, publikowaniu usług predykcyjnych i monitorowaniu ich użycia. Najważniejsze jest to, że zwiększa efektywność pracy, automatyzując wiele czasochłonnych zadań związanych z trenowaniem modeli, oraz umożliwia korzystanie z zasobów obliczeniowych w chmurze, które skutecznie skalują się, obsługując duże ilości danych, przy kosztach ponoszonych tylko w momencie ich użycia.
-
-Azure ML dostarcza wszystkie narzędzia potrzebne programistom i data scientist do ich przepływów pracy związanych z uczeniem maszynowym. Obejmują one:
-
-- **Azure Machine Learning Studio**: portal internetowy w Azure Machine Learning oferujący opcje low-code i no-code dla trenowania modeli, wdrażania, automatyzacji, śledzenia i zarządzania zasobami. Studio integruje się z Azure Machine Learning SDK, zapewniając płynne doświadczenie.
-- **Jupyter Notebooks**: szybkie prototypowanie i testowanie modeli ML.
-- **Azure Machine Learning Designer**: umożliwia przeciąganie i upuszczanie modułów w celu budowania eksperymentów i wdrażania pipeline'ów w środowisku low-code.
-- **Automatyzowane UI uczenia maszynowego (AutoML)**: automatyzuje iteracyjne zadania związane z rozwojem modeli uczenia maszynowego, pozwalając na budowanie modeli ML na dużą skalę, z efektywnością i produktywnością, przy jednoczesnym utrzymaniu jakości modelu.
-- **Etykietowanie danych**: narzędzie wspomagane ML do automatycznego etykietowania danych.
-- **Rozszerzenie uczenia maszynowego dla Visual Studio Code**: zapewnia pełne środowisko programistyczne do budowania i zarządzania projektami ML.
-- **CLI uczenia maszynowego**: oferuje polecenia do zarządzania zasobami Azure ML z poziomu wiersza poleceń.
-- **Integracja z frameworkami open-source**, takimi jak PyTorch, TensorFlow, Scikit-learn i wiele innych, do trenowania, wdrażania i zarządzania procesem uczenia maszynowego od początku do końca.
-- **MLflow**: biblioteka open-source do zarządzania cyklem życia eksperymentów uczenia maszynowego. **MLFlow Tracking** to komponent MLflow, który rejestruje i śledzi metryki treningowe oraz artefakty modelu, niezależnie od środowiska eksperymentu.
-
-### 1.2 Projekt przewidywania niewydolności serca:
-
-Nie ma wątpliwości, że tworzenie projektów to najlepszy sposób na sprawdzenie swoich umiejętności i wiedzy. W tej lekcji będziemy eksplorować dwa różne sposoby budowania projektu data science dotyczącego przewidywania ataków niewydolności serca w Azure ML Studio: metodą Low code/No code oraz za pomocą Azure ML SDK, jak pokazano na poniższym schemacie:
-
-![schemat-projektu](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/project-schema.PNG)
-
-Każda metoda ma swoje zalety i wady. Podejście Low code/No code jest łatwiejsze na początek, ponieważ polega na interakcji z GUI (Graficzny Interfejs Użytkownika) i nie wymaga wcześniejszej znajomości kodu. Ta metoda umożliwia szybkie testowanie wykonalności projektu i tworzenie POC (Proof Of Concept). Jednakże, gdy projekt się rozwija i musi być gotowy do produkcji, tworzenie zasobów za pomocą GUI staje się niepraktyczne. Wtedy konieczne jest programowe zautomatyzowanie wszystkiego, od tworzenia zasobów po wdrażanie modelu. Właśnie wtedy znajomość Azure ML SDK staje się kluczowa.
-
-|                   | Low code/No code | Azure ML SDK              |
-|-------------------|------------------|---------------------------|
-| Znajomość kodu    | Nie wymagana     | Wymagana                  |
-| Czas rozwoju      | Szybki i łatwy   | Zależy od znajomości kodu |
-| Gotowość produkcyjna | Nie               | Tak                       |
-
-### 1.3 Zbiór danych dotyczących niewydolności serca:
-
-Choroby sercowo-naczyniowe (CVD) są główną przyczyną zgonów na świecie, odpowiadając za 31% wszystkich zgonów globalnie. Czynniki ryzyka środowiskowe i behawioralne, takie jak używanie tytoniu, niezdrowa dieta i otyłość, brak aktywności fizycznej oraz szkodliwe używanie alkoholu, mogą być używane jako cechy w modelach estymacyjnych. Możliwość oszacowania prawdopodobieństwa rozwoju CVD może być bardzo przydatna w zapobieganiu atakom u osób wysokiego ryzyka.
-
-Kaggle udostępniło [zbiór danych dotyczący niewydolności serca](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data), który będziemy używać w tym projekcie. Możesz pobrać zbiór danych już teraz. Jest to zbiór danych tabelarycznych z 13 kolumnami (12 cech i 1 zmienna docelowa) oraz 299 wierszami.
-
-|    | Nazwa zmiennej            | Typ             | Opis                                                     | Przykład          |
-|----|---------------------------|-----------------|----------------------------------------------------------|-------------------|
-| 1  | age                       | numeryczny      | wiek pacjenta                                            | 25                |
-| 2  | anaemia                   | logiczny        | Zmniejszenie liczby czerwonych krwinek lub hemoglobiny   | 0 lub 1           |
-| 3  | creatinine_phosphokinase  | numeryczny      | Poziom enzymu CPK we krwi                                | 542               |
-| 4  | diabetes                  | logiczny        | Czy pacjent ma cukrzycę                                  | 0 lub 1           |
-| 5  | ejection_fraction         | numeryczny      | Procent krwi opuszczającej serce przy każdym skurczu     | 45                |
-| 6  | high_blood_pressure       | logiczny        | Czy pacjent ma nadciśnienie                              | 0 lub 1           |
-| 7  | platelets                 | numeryczny      | Płytki krwi                                              | 149000            |
-| 8  | serum_creatinine          | numeryczny      | Poziom kreatyniny w surowicy we krwi                     | 0.5               |
-| 9  | serum_sodium              | numeryczny      | Poziom sodu w surowicy we krwi                           | jun               |
-| 10 | sex                       | logiczny        | kobieta lub mężczyzna                                    | 0 lub 1           |
-| 11 | smoking                   | logiczny        | Czy pacjent pali                                         | 0 lub 1           |
-| 12 | time                      | numeryczny      | okres obserwacji (dni)                                   | 4                 |
-|----|---------------------------|-----------------|----------------------------------------------------------|-------------------|
-| 21 | DEATH_EVENT [Target]      | logiczny        | czy pacjent zmarł w okresie obserwacji                   | 0 lub 1           |
-
-Po pobraniu zbioru danych możemy rozpocząć projekt w Azure.
-
-## 2. Trenowanie modelu w Azure ML Studio metodą Low code/No code
-### 2.1 Tworzenie przestrzeni roboczej Azure ML
-Aby trenować model w Azure ML, najpierw musisz utworzyć przestrzeń roboczą Azure ML. Przestrzeń robocza to zasób najwyższego poziomu w Azure Machine Learning, zapewniający centralne miejsce do pracy ze wszystkimi artefaktami tworzonymi podczas korzystania z Azure Machine Learning. Przestrzeń robocza przechowuje historię wszystkich uruchomień treningowych, w tym logi, metryki, wyniki i migawkę skryptów. Używasz tych informacji, aby określić, które uruchomienie treningowe produkuje najlepszy model. [Dowiedz się więcej](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-Zaleca się korzystanie z najnowszej wersji przeglądarki kompatybilnej z Twoim systemem operacyjnym. Obsługiwane są następujące przeglądarki:
-
-- Microsoft Edge (Nowy Microsoft Edge, najnowsza wersja. Nie Microsoft Edge legacy)
-- Safari (najnowsza wersja, tylko Mac)
-- Chrome (najnowsza wersja)
-- Firefox (najnowsza wersja)
-
-Aby korzystać z Azure Machine Learning, utwórz przestrzeń roboczą w swojej subskrypcji Azure. Następnie możesz używać tej przestrzeni roboczej do zarządzania danymi, zasobami obliczeniowymi, kodem, modelami i innymi artefaktami związanymi z obciążeniami uczenia maszynowego.
-
-> **_UWAGA:_** Twoja subskrypcja Azure będzie obciążona niewielką opłatą za przechowywanie danych, dopóki przestrzeń robocza Azure Machine Learning istnieje w Twojej subskrypcji, dlatego zalecamy usunięcie przestrzeni roboczej Azure Machine Learning, gdy nie będziesz już z niej korzystać.
-
-1. Zaloguj się do [portalu Azure](https://ms.portal.azure.com/) używając danych logowania Microsoft powiązanych z Twoją subskrypcją Azure.
-2. Wybierz **＋Utwórz zasób**
-   
-   ![workspace-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-1.PNG)
-
-   Wyszukaj Machine Learning i wybierz kafelek Machine Learning
-
-   ![workspace-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-2.PNG)
-
-   Kliknij przycisk utwórz
-
-   ![workspace-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-3.PNG)
-
-   Wypełnij ustawienia w następujący sposób:
-   - Subskrypcja: Twoja subskrypcja Azure
-   - Grupa zasobów: Utwórz lub wybierz grupę zasobów
-   - Nazwa przestrzeni roboczej: Wprowadź unikalną nazwę dla swojej przestrzeni roboczej
-   - Region: Wybierz najbliższy region geograficzny
-   - Konto magazynu: Zauważ domyślne nowe konto magazynu, które zostanie utworzone dla Twojej przestrzeni roboczej
-   - Key vault: Zauważ domyślny nowy key vault, który zostanie utworzony dla Twojej przestrzeni roboczej
-   - Application insights: Zauważ domyślny nowy zasób Application Insights, który zostanie utworzony dla Twojej przestrzeni roboczej
-   - Rejestr kontenerów: Brak (zostanie utworzony automatycznie przy pierwszym wdrożeniu modelu do kontenera)
-
-    ![workspace-4](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-4.PNG)
-
-   - Kliknij przycisk utwórz + przegląd, a następnie przycisk utwórz
-3. Poczekaj, aż Twoja przestrzeń robocza zostanie utworzona (może to potrwać kilka minut). Następnie przejdź do niej w portalu. Możesz ją znaleźć poprzez usługę Machine Learning w Azure.
-4. Na stronie Przegląd dla Twojej przestrzeni roboczej uruchom Azure Machine Learning studio (lub otwórz nową kartę przeglądarki i przejdź do https://ml.azure.com), i zaloguj się do Azure Machine Learning studio używając swojego konta Microsoft. Jeśli zostaniesz poproszony, wybierz swój katalog Azure, subskrypcję oraz przestrzeń roboczą Azure Machine Learning.
-   
-![workspace-5](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-5.PNG)
-
-5. W Azure Machine Learning studio, przełącz ikonę ☰ w lewym górnym rogu, aby zobaczyć różne strony w interfejsie. Możesz używać tych stron do zarządzania zasobami w swojej przestrzeni roboczej.
-
-![workspace-6](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-6.PNG)
-
-Możesz zarządzać swoją przestrzenią roboczą za pomocą portalu Azure, ale dla data scientist i inżynierów operacji uczenia maszynowego, Azure Machine Learning Studio oferuje bardziej skoncentrowany interfejs użytkownika do zarządzania zasobami przestrzeni roboczej.
-
-### 2.2 Zasoby obliczeniowe
-
-Zasoby obliczeniowe to zasoby chmurowe, na których możesz uruchamiać procesy trenowania modeli i eksploracji danych. Istnieją cztery rodzaje zasobów obliczeniowych, które możesz utworzyć:
-
-- **Compute Instances**: Stacje robocze dla data scientist do pracy z danymi i modelami. Obejmuje to tworzenie maszyny wirtualnej (VM) i uruchamianie instancji notebooka. Możesz następnie trenować model, wywołując klaster obliczeniowy z notebooka.
-- **Compute Clusters**: Skalowalne klastry VM do przetwarzania kodu eksperymentu na żądanie. Będziesz ich potrzebować podczas trenowania modelu. Compute Clusters mogą również korzystać ze specjalistycznych zasobów GPU lub CPU.
-- **Inference Clusters**: Cele wdrożeniowe dla usług predykcyjnych wykorzystujących Twoje wytrenowane modele.
-- **Attached Compute**: Łącza do istniejących zasobów obliczeniowych Azure, takich jak maszyny wirtualne czy klastry Azure Databricks.
-
-#### 2.2.1 Wybór odpowiednich opcji dla zasobów obliczeniowych
-
-Przy tworzeniu zasobu obliczeniowego należy wziąć pod uwagę kilka kluczowych czynników, które mogą być istotne dla podjęcia decyzji.
-
-**Potrzebujesz CPU czy GPU?**
-
-CPU (Central Processing Unit) to układ elektroniczny wykonujący instrukcje składające się na program komputerowy. GPU (Graphics Processing Unit) to wyspecjalizowany układ elektroniczny, który może wykonywać kod związany z grafiką w bardzo szybkim tempie.
-
-Główna różnica między architekturą CPU a GPU polega na tym, że CPU jest zaprojektowane do szybkiego wykonywania szerokiego zakresu zadań (mierzonego prędkością zegara CPU), ale ma ograniczoną równoległość zadań, które mogą być wykonywane jednocześnie. GPU są zaprojektowane do obliczeń równoległych, dzięki czemu znacznie lepiej nadają się do zadań związanych z uczeniem głębokim.
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| Tańsze                                  | Droższe                    |
-| Niższy poziom równoległości             | Wyższy poziom równoległości |
-| Wolniejsze w trenowaniu modeli uczenia głębokiego | Optymalne dla uczenia głębokiego |
-
-**Rozmiar klastra**
-
-Większe klastry są droższe, ale zapewniają lepszą responsywność. Dlatego, jeśli masz czas, ale ograniczony budżet, powinieneś zacząć od małego klastra. Z kolei, jeśli masz środki finansowe, ale mało czasu, powinieneś zacząć od większego klastra.
-
-**Rozmiar maszyny wirtualnej (VM)**
-
-W zależności od ograniczeń czasowych i budżetowych możesz zmieniać rozmiar pamięci RAM, dysku, liczbę rdzeni i prędkość zegara. Zwiększenie tych parametrów będzie kosztowniejsze, ale zapewni lepszą wydajność.
-
-**Dedykowane czy instancje o niskim priorytecie?**
-
-Instancja o niskim priorytecie oznacza, że jest przerywalna: Microsoft Azure może przejąć te zasoby i przypisać je do innego zadania, przerywając pracę. Instancja dedykowana, czyli nieprzerywalna, oznacza, że zadanie nigdy nie zostanie zakończone bez Twojej zgody. To kolejny aspekt wyboru między czasem a kosztami, ponieważ instancje przerywalne są tańsze niż dedykowane.
-
-#### 2.2.2 Tworzenie klastra obliczeniowego
-
-W [Azure ML workspace](https://ml.azure.com/), który utworzyliśmy wcześniej, przejdź do sekcji Compute, gdzie zobaczysz różne zasoby obliczeniowe, o których właśnie rozmawialiśmy (tj. instancje obliczeniowe, klastry obliczeniowe, klastry inferencyjne i podłączone zasoby obliczeniowe). W tym projekcie będziemy potrzebować klastra obliczeniowego do trenowania modelu. W Studio kliknij menu "Compute", następnie zakładkę "Compute cluster" i kliknij przycisk "+ New", aby utworzyć klaster obliczeniowy.
-
-![22](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-1.PNG)
-
-1. Wybierz opcje: Dedykowane vs Niski priorytet, CPU lub GPU, rozmiar VM i liczbę rdzeni (możesz zachować domyślne ustawienia dla tego projektu).
-2. Kliknij przycisk Next.
-
-![23](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-2.PNG)
-
-3. Nadaj klastrowi nazwę obliczeniową.
-4. Wybierz opcje: Minimalna/maksymalna liczba węzłów, czas bezczynności przed skalowaniem w dół, dostęp SSH. Zauważ, że jeśli minimalna liczba węzłów wynosi 0, zaoszczędzisz pieniądze, gdy klaster jest bezczynny. Zauważ, że im wyższa maksymalna liczba węzłów, tym krótszy czas trenowania. Zalecana maksymalna liczba węzłów to 3.  
-5. Kliknij przycisk "Create". Ten krok może zająć kilka minut.
-
-![29](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-3.PNG)
-
-Świetnie! Teraz, gdy mamy klaster obliczeniowy, musimy załadować dane do Azure ML Studio.
-
-### 2.3 Ładowanie zestawu danych
-
-1. W [Azure ML workspace](https://ml.azure.com/), który utworzyliśmy wcześniej, kliknij "Datasets" w lewym menu i kliknij przycisk "+ Create dataset", aby utworzyć zestaw danych. Wybierz opcję "From local files" i wybierz zestaw danych Kaggle, który wcześniej pobraliśmy.
-   
-   ![24](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-1.PNG)
-
-2. Nadaj zestawowi danych nazwę, typ i opis. Kliknij Next. Prześlij dane z plików. Kliknij Next.
-   
-   ![25](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-2.PNG)
-
-3. W sekcji Schema zmień typ danych na Boolean dla następujących cech: anaemia, diabetes, high blood pressure, sex, smoking i DEATH_EVENT. Kliknij Next, a następnie Create.
-   
-   ![26](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-3.PNG)
-
-Świetnie! Teraz, gdy zestaw danych jest gotowy, a klaster obliczeniowy utworzony, możemy rozpocząć trenowanie modelu!
-
-### 2.4 Trenowanie z AutoML w trybie Low code/No code
-
-Tradycyjny rozwój modeli uczenia maszynowego jest zasobożerny, wymaga znaczącej wiedzy dziedzinowej i czasu na stworzenie oraz porównanie dziesiątek modeli. Automatyczne uczenie maszynowe (AutoML) to proces automatyzacji czasochłonnych, iteracyjnych zadań związanych z rozwojem modeli uczenia maszynowego. Pozwala naukowcom danych, analitykom i programistom budować modele ML na dużą skalę, efektywnie i produktywnie, jednocześnie utrzymując wysoką jakość modeli. Skraca czas potrzebny na uzyskanie modeli ML gotowych do produkcji, zapewniając łatwość i efektywność. [Dowiedz się więcej](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. W [Azure ML workspace](https://ml.azure.com/), który utworzyliśmy wcześniej, kliknij "Automated ML" w lewym menu i wybierz zestaw danych, który właśnie przesłałeś. Kliknij Next.
-
-   ![27](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-1.PNG)
-
-2. Wprowadź nazwę nowego eksperymentu, kolumnę docelową (DEATH_EVENT) oraz klaster obliczeniowy, który utworzyliśmy. Kliknij Next.
-   
-   ![28](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-2.PNG)
-
-3. Wybierz "Classification" i kliknij Finish. Ten krok może zająć od 30 minut do 1 godziny, w zależności od rozmiaru klastra obliczeniowego.
-    
-    ![30](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-3.PNG)
-
-4. Po zakończeniu uruchomienia kliknij zakładkę "Automated ML", kliknij swoje uruchomienie, a następnie kliknij algorytm w karcie "Best model summary".
-    
-    ![31](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-4.PNG)
-
-Tutaj możesz zobaczyć szczegółowy opis najlepszego modelu wygenerowanego przez AutoML. Możesz również eksplorować inne modele w zakładce Models. Poświęć kilka minut na zapoznanie się z modelami w sekcji Explanations (przycisk preview). Po wybraniu modelu, który chcesz użyć (tutaj wybierzemy najlepszy model wybrany przez AutoML), zobaczymy, jak można go wdrożyć.
-
-## 3. Wdrożenie modelu i konsumpcja punktu końcowego w trybie Low code/No code
-### 3.1 Wdrożenie modelu
-
-Interfejs automatycznego uczenia maszynowego pozwala na wdrożenie najlepszego modelu jako usługi internetowej w kilku krokach. Wdrożenie to integracja modelu, aby mógł dokonywać prognoz na podstawie nowych danych i identyfikować potencjalne obszary możliwości. W tym projekcie wdrożenie jako usługi internetowej oznacza, że aplikacje medyczne będą mogły korzystać z modelu, aby dokonywać prognoz na żywo dotyczących ryzyka zawału serca u pacjentów.
-
-W opisie najlepszego modelu kliknij przycisk "Deploy".
-    
-![deploy-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-1.PNG)
-
-15. Nadaj nazwę, opis, typ obliczeń (Azure Container Instance), włącz uwierzytelnianie i kliknij Deploy. Ten krok może zająć około 20 minut. Proces wdrożenia obejmuje kilka kroków, w tym rejestrację modelu, generowanie zasobów i ich konfigurację dla usługi internetowej. Pod wiadomością o statusie wdrożenia pojawi się komunikat. Wybierz Refresh, aby okresowo sprawdzać status wdrożenia. Model jest wdrożony i działa, gdy status to "Healthy".
-
-![deploy-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-2.PNG)
-
-16. Po wdrożeniu kliknij zakładkę Endpoint i wybierz punkt końcowy, który właśnie wdrożyłeś. Znajdziesz tutaj wszystkie szczegóły dotyczące punktu końcowego.
-
-![deploy-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-3.PNG)
-
-Niesamowite! Teraz, gdy mamy wdrożony model, możemy rozpocząć konsumpcję punktu końcowego.
-
-### 3.2 Konsumpcja punktu końcowego
-
-Kliknij zakładkę "Consume". Tutaj znajdziesz punkt końcowy REST oraz skrypt w Pythonie w opcji konsumpcji. Poświęć chwilę na przeczytanie kodu w Pythonie.
-
-Ten skrypt można uruchomić bezpośrednio z lokalnego komputera i będzie konsumował Twój punkt końcowy.
-
-![35](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/consumption-1.PNG)
-
-Zwróć uwagę na te dwie linie kodu:
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
+# Nauka o danych w chmurze: podejście low-code/i no-code
+
+## Wprowadzenie
+
+Ćwiczyłeś(-aś) już przechwytywanie, analizowanie i przekazywanie danych. Teraz zastosuj te
+same decyzje w **Azure Machine Learning Studio** aby skonfigurować klasyczny eksperyment AutoML dla
+danych tabelarycznych. AutoML testuje algorytmy i ustawienia; nadal
+to Ty decydujesz, czy dane, zmienna docelowa i ocena są odpowiednie.
+
+Przygotowanie lokalne można wykonać bez konta Azure. Trenowanie i
+opcjonalne wdrożenie korzystają z płatnych zasobów i wymagają wyraźnej autoryzacji.
+Tworzenie danych, ograniczone trenowanie, sprawdzanie wyników i rejestrowanie modelu
+zostały sprawdzone w pełnej przeglądarce. Opcjonalne udostępnianie przeszło kontrole SDK i HTTPS,
+ale panel Test w przeglądarce zgłosił błąd sieci. Wdrożenie i
+zapis walidacji poniżej wyjaśniają to ograniczenie. Etykiety interfejsu mogą się różnić; korzystaj z
+powiązanych oficjalnych przewodników i odnotowuj różnice, zamiast zgadywać podczas
+płatnej operacji.
+
+[Test przed lekcją](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+
+## Cele nauczania
+
+Opiszesz problem klasyfikacji, sprawdzisz wersjonowany zasób danych,
+skonfigurujesz niewielkie wyszukiwanie AutoML i zinterpretujesz jego wyniki walidacji. Te
+umiejętności można wykorzystać w procesie pracy z Python SDK v2 na tej samej platformie, opisanym w lekcji 19.
+
+Nauczysz się także oddzielać trenowanie od opcjonalnego wnioskowania oraz prowadzić
+zapis czyszczenia zasobów. Pomyślne wykonanie czynności w interfejsie nie dowodzi, że model jest
+bezpieczny ani przydatny dla proponowanej populacji.
+
+## Podstawy koncepcyjne
+
+„ **Eksperyment** ” grupuje powiązane zadania trenowania. „ **Zadanie** ” to konkretne uruchomienie,
+a jego **zadania podrzędne** to próby testujące różne modele. „ **Zasób
+danych** ” określa zbiór danych i jego wersję, aby później można było prześledzić dane wejściowe.
+
+W naszym przykładzie używamy historycznego zbioru danych Heart Failure Clinical Records.
+`DEATH_EVENT` to zgon podczas obserwacji pacjentów, u których wcześniej wystąpiła niewydolność serca
+— nie zawał serca ani początek niewydolności serca. To wyłącznie ćwiczenie edukacyjne,
+a nie usługa prognozowania medycznego. Okresy obserwacji są różne, kohorta jest niewielka, a
+ćwiczenie z klasyfikacji binarnej nie zastępuje analizy przeżycia
+ani walidacji klinicznej.
+
+```text
+Define prediction time → validate data → separate final test rows
+→ configure AutoML → inspect validation results → record lineage
+→ optionally test HTTPS inference → verify cleanup
 ```
-Zmienna `url` to punkt końcowy REST znaleziony w zakładce consume, a zmienna `api_key` to klucz główny również znaleziony w zakładce consume (tylko w przypadku, gdy włączyłeś uwierzytelnianie). Tak właśnie skrypt konsumuje punkt końcowy.
 
-18. Po uruchomieniu skryptu powinieneś zobaczyć następujący wynik:
-    ```python
-    b'"{\\"result\\": [true]}"'
-    ```
-Oznacza to, że prognoza dotycząca niewydolności serca dla podanych danych jest prawdziwa. To ma sens, ponieważ jeśli przyjrzysz się bliżej danym automatycznie wygenerowanym w skrypcie, wszystko jest ustawione na 0 i false domyślnie. Możesz zmienić dane na następujący przykład wejściowy:
+## 1. Zrozumienie i przygotowanie danych
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
+Zacznij od ustalenia, jakie informacje byłyby dostępne w chwili dokonywania prognozy. W tym
+ćwiczeniu używamy pomiarów początkowych i wykluczamy czas obserwacji `time`.
+Uwzględnienie pomiaru, który staje się znany dopiero później, to **wyciek
+danych**: może sprawić, że walidacja będzie wyglądać lepiej, nie poprawiając rzeczywistej prognozy.
+
+Oryginalny plik CSV ma te 13 kolumn. Zachowaj liczbowe kolumny binarne jako 0/1;
+lub 1; nie konwertuj ich arbitralnie na ciągi znaków ani wartości logiczne JSON między
+trenowaniem a wnioskowaniem.
+
+| Kolumna | Znaczenie / jednostki |
+| --- | --- |
+| `age` | Wiek w latach |
+| `anaemia` | Zmniejszenie liczby czerwonych krwinek lub stężenia hemoglobiny, kodowane jako 0/1 |
+| `creatinine_phosphokinase` | Poziom enzymu CPK, mcg/L w opisie źródłowym |
+| `diabetes` | Wskaźnik cukrzycy, 0/1 |
+| `ejection_fraction` | Odsetek krwi wypychanej z serca przy każdym skurczu |
+| `high_blood_pressure` | Wskaźnik nadciśnienia, 0/1 |
+| `platelets` | Płytki krwi, kilopłytki/mL w opisie źródłowym |
+| `serum_creatinine` | Kreatynina w surowicy, mg/dL |
+| `serum_sodium` | Sód w surowicy, mEq/L |
+| `sex` | Binarne kodowanie płci zastosowane w źródle; nie należy traktować go jako pełnej definicji płci |
+| `smoking` | Wskaźnik palenia, 0/1 |
+| `time` | Okres obserwacji w dniach; wyklucz go z predyktorów początkowych |
+| `DEATH_EVENT` | Zgon podczas obserwacji, 0/1; zmienna docelowa, nigdy cecha wejściowa |
+
+Użyj [zbioru danych UCI](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+([pliku ZIP do pobrania](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+Lustro [Kaggle](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+jest alternatywnym źródłem tylko wtedy, gdy plik CSV ma sumę kontrolną podaną poniżej.
+Zachowaj informację o [licencji CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+i podaj źródło: Chicco i Jurman (2020), *Uczenie maszynowe może przewidywać
+przeżycie pacjentów z niewydolnością serca wyłącznie na podstawie kreatyniny w surowicy i frakcji
+wyrzutowej*. Oryginalna kohorta kliniczna została opisana w powiązanej
+dokumentacji zbioru danych. Tytuł artykułu nie stanowi rekomendacji klinicznej.
+
+Sprawdzony zbiór źródłowy zawiera **299 wierszy: 203 z wartością docelową 0 i 96 z wartością 1**. Suma kontrolna SHA-256 pliku CSV
+to:
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+Skorzystaj z [lokalnych instrukcji przygotowania danych z lekcji 19](../19-Azure/README.md#acquire-and-prepare-the-data)
+aby uzyskać dokładny podział na 239 wierszy treningowych i/60 wierszy testowych. Uruchomienie tego niewielkiego lokalnego
+skryptu pomocniczego jest opcjonalnym przygotowaniem do tej lekcji low-code, a nie trenowaniem za pomocą Azure SDK.
+Instruktor może udostępnić przygotowane foldery i manifest osobom uczącym się, które
+wolą korzystać wyłącznie z interfejsu. Nie zastępuj po cichu
+niezweryfikowanego zbioru danych.
+
+Prześlij tylko `artifacts/train` folder `records.csv`, który zawiera
+z 11 `DEATH_EVENT`predyktorami początkowymi oraz `MLTable` plik `MLTable` to niewielki
+plik tekstowy z instrukcjami odczytu: podaje nazwę pliku CSV i określa jego separator,
+kodowanie, nagłówki oraz typ całkowity kolumny `DEATH_EVENT`. Tekst CSV nie zawiera
+typów kolumn. Bez jawnej konwersji na liczby całkowite Studio może odczytać
+etykiety jako dziesiętne i odrzucić je podczas klasyfikacji, nawet jeśli każda wartość wynosi 0 lub 1.
+Proces **Tabela (mltable)** w Studio wymaga tego pliku obok danych;
+samo przesłanie pliku CSV nie wystarczy.
+
+Sprawdź, czy folder zawiera tylko te dwa pliki i czy `time` został
+usunięty z pliku CSV. Zachowaj pliki `artifacts/test/records.csv` i `request.json` lokalnie
+do końcowej oceny. W zbiorze testowym jest 19 przypadków pozytywnych. Nie przesyłaj całego folderu
+artefaktów, bo połączyłby wiersze treningowe i testowe.
+
+## 2. Konfigurowanie niewielkiego eksperymentu w Studio
+
+Przed otwarciem Studio uzgodnij użycie istniejącego obszaru roboczego, subskrypcji i/grupy
+zasobów, regionu, uprawnień zatwierdzonych przez administratora, limitu procesora, budżetu pieniężnego
+oraz osoby odpowiedzialnej za czyszczenie zasobów. Nie twórz obszaru roboczego ani nie proś o szeroką rolę Właściciela
+tylko po to, by ominąć problem z uprawnieniami. Oferta subskrypcji ani środki na koncie nie
+gwarantują, że ten eksperyment będzie bezpłatny.
+
+Zaloguj się do [Azure Machine Learning Studio](https://ml.azure.com) dopiero po uzyskaniu
+zgody. W [oficjalnym samouczku no-code](https://learn.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?view=azureml-api-2)
+opisano ekrany tworzenia zadań, ale użyto w nim **innego zbioru danych**. Część
+przykładów wdrażania na tej stronie nadal opisuje usługę ACI z/wyłączonym uwierzytelnianiem
+; **nie używaj tutaj tych ustawień**. Nasze opcjonalne wdrożenie korzysta natomiast z
+aktualnego przewodnika dotyczącego zarządzanego punktu końcowego MLflow.
+
+Do interaktywnego logowania użyj pełnej przeglądarki i dokończ w niej wszystkie monity Windows Hello,
+klucza bezpieczeństwa lub uwierzytelniania wieloskładnikowego. Sprawdź sekcje **Profil** i **Przełącz
+katalog** tak, aby przeglądarka używała zatwierdzonego konta, katalogu i subskrypcji.
+Uwierzytelnianie w Azure CLI jest odrębne: działająca sesja CLI nie potwierdza,
+z którego konta korzysta Studio.
+
+1. Wybierz zatwierdzony obszar roboczy. Przejdź do **Tworzenie → Automatyczne uczenie maszynowe → Nowe
+   zadanie automatycznego uczenia maszynowego**. W sprawdzonym kreatorze ustawienia są pogrupowane w sekcjach **Metoda
+   trenowania**, **Ustawienia podstawowe**, **Typ zadania i dane**, **Ustawienia zadania**,
+   **Obliczenia** i **Przegląd**. Jeśli pojawi się pytanie o metodę, wybierz trenowanie automatyczne.
+2. W sekcji **Ustawienia podstawowe**, nazwij eksperyment, na przykład `heart-failure-education`
+   i nadaj zadaniu unikatową nazwę, którą zapiszesz.
+3. W sekcji **Typ zadania i dane**, wybierz **Klasyfikacja**. W przypadku nowego zasobu
+   wybierz **Utwórz** i nazwij go `heart-failure-baseline-studio`. Jeśli ta nazwa
+   już istnieje, pozostaw otwarty kreator zadania i otwórz listę **Dane**
+   obszaru roboczego w innej karcie przeglądarki. Wybierz istniejący zasób i kliknij
+   **Nowa wersja** zamiast tworzyć duplikat nazwy. W obu przypadkach zachowaj typ
+   **Tabela (mltable)** a następnie wybierz **Z plików lokalnych**.
+4. Wybierz zatwierdzony magazyn danych, a następnie **Prześlij folder** i wybierz tylko
+   `artifacts/train`. Jego plik `MLTable` musi wskazywać na `./records.csv` z separatorem przecinka,
+   kodowaniem UTF-8, nagłówkami w pierwszym wierszu i konwersją na liczby całkowite dla
+   `DEATH_EVENT`; te ustawienia zapisuje skrypt pomocniczy do przygotowania danych. Potwierdź przesłanie obu
+   plików, pozostawiając opcję
+   **Zastąp, jeśli już istnieje** wyłączoną. Ten proces korzysta z `MLTable`
+   instrukcji odczytu, a nie z osobnego ekranu formatu CSV.
+5. Sprawdź ustawienia i utwórz zasób. Nowy zasób zaczyna się od wersji `1`; poprawka
+   tworzy nową wersję. Zapisz typ zasobu, jego identyfikator i wersję. Wróć do kreatora zadania,
+   kliknij **Odśwież** listę danych i jawnie ponownie wybierz zasób:
+   samo odświeżenie może pozostawić wcześniejszy wybór. Nie nadpisuj plików
+   stanowiących podstawę wcześniejszej wersji. Odrębna nazwa zapobiega pomyleniu z zasobem z lekcji 19
+   `heart-failure-baseline-train:1` MLTable. Sprawdź, czy plik źródłowy ma 239 wierszy
+   i 12 kolumn numerycznych, obie klasy docelowe oraz nie zawiera `time`, a następnie sprawdź
+   kolumny odczytane przez Studio przed rozpoczęciem trenowania.
+6. Wybierz `DEATH_EVENT` jako zmienną docelową i sprawdź, czy Studio rozpoznaje typ całkowity,
+   a nie **Dziesiętny**. Jako metrykę podstawową wybierz **AUCWeighted** . Wybierz
+   (Nazwa w SDK: `AUC_weighted`). Wybierz **walidację krzyżową k-krotną** i ustaw wartość
+   **Liczba walidacji krzyżowych** na **3**. Zmiana wyboru danych może
+   zresetować to pole, więc sprawdź je ponownie przed wysłaniem. Pozostaw opcję **Dane testowe** ustawioną na
+   **Brak**; i nie używaj odłożonego pliku testowego do wyboru modelu.
+7. Otwórz **Wyświetl dodatkowe ustawienia konfiguracji**. Wyłącz **Wyjaśnij najlepszy
+   model** i **Włącz łączenie zespołów**. Wyłącz opcję **Użyj wszystkich obsługiwanych
+   modeli**, a następnie wybierz **LogisticRegression** i **RandomForest** w sekcji
+   **Dozwolone modele**. Pozostaw opcjonalne pole **Etykieta klasy pozytywnej** puste, aby
+   wybrać ją automatycznie. To ustawienie modelu, a nie pole logowania: zamknij
+   podpowiedzi menedżera haseł i usuń automatycznie wstawione dane konta.
+   Zapisz te ustawienia. Zapisz równoważną listę blokowanych modeli, jeśli interfejs
+   oferuje taką możliwość.
+8. Rozwiń sekcję **Limity**. Ustaw **Maksymalną liczbę prób** na **3**, **Maksymalną liczbę prób równoczesnych**
+   na **1**, **Maksymalną liczbę węzłów** na **1**, **Limit czasu eksperymentu (minut)** na **20**
+   a **limit czasu iteracji (minut)** na **15**. Sprawdzony interfejs Studio
+   odrzuca limity czasu iteracji krótsze niż 15 minut; nie wpisuj w to pole pięciominutowego limitu z przykładu SDK.
+   Przed kontynuowaniem sprawdź, czy nie pojawiły się komunikaty walidacyjne w polach
+   .
+9. Wybierz zatwierdzony klaster obliczeniowy CPU **obliczeniowy**, z minimalną liczbą węzłów **0**, i maksymalną liczbą **1** węzłów,
+   z **120 sekundami** bezczynności przed zmniejszeniem skali. Nie używaj stale działającej
+   instancji obliczeniowej ani niezweryfikowanych ustawień bezserwerowych. Wybierz rzeczywistą jednostkę SKU
+   dopiero po sprawdzeniu pamięci, ceny, dostępności w regionie i limitu.
+10. Przed **wysłaniem zadania trenowania**. sprawdź wszystkie ustawienia. Jeśli bieżący interfejs nie pozwala
+    ustawić tych limitów, zatrzymaj się przed wysłaniem i użyj jawnej konfiguracji SDK v2
+    z lekcji 19, zamiast akceptować nieograniczone ustawienia domyślne.
+
+Sprawdzony interfejs Studio udostępnia przełącznik łączenia modeli, ale nie osobny przełącznik głosowania.
+Obie metody łączą wytrenowane modele; samo wyłączenie łączenia modeli nie
+dowodzi, że głosowanie jest wyłączone. Zadanie z zespołem głosującym może dodać pracę po
+próbach wyszukiwania. Profil SDK z lekcji 19 jawnie wyłącza obie metody i
+ustawia pięciominutowe limity czasu prób. Wybierz profil odpowiedni dla zatwierdzonego
+budżetu, zamiast uznawać te dwie konfiguracje za identyczne.
+
+Monitoruj zadanie i koszty. Po upływie limitu 30 minut czasu zegarowego anuluj niedokończone
+uruchomienie w Studio, potwierdź anulowanie, a następnie wyczyść zasoby. Limity czasu wyszukiwania nie są
+sztywnym limitem wydatków: aprowizacja, objaśnienia i inne operacje mogą zwiększyć czas
+i koszt. Niewielki budżet może zgodnie z założeniami nie wystarczyć na uzyskanie działającego modelu.
+
+## 3. Sprawdź wyniki, a nie tylko tabelę liderów
+
+Gdy zadanie nadrzędne osiągnie stan **Ukończono**, otwórz sekcję **Modele i zadania podrzędne** i sprawdź
+metryki wybranej próby w sekcji **Metryki**. Zapisz identyfikatory zadań nadrzędnego i podrzędnego, wersję danych
+treningowych, rozwiązaną wersję środowiska, metrykę i metodę walidacji.
+Oprócz AUC sprawdź macierz pomyłek i czułość dla poszczególnych klas.
+
+„Najlepszy” oznacza najlepszy spośród prób wykonanych według tej metryki — nie najlepszy z możliwych,
+bezstronny ani klinicznie prawidłowy. Objaśnienia cech opisują zachowanie dopasowanego modelu,
+a nie związki przyczynowe. Generowanie objaśnień jest opcjonalnym
+zadaniem z osobnym budżetem.
+
+W sekcji **Dane wyjściowe i dzienniki**, wybranego zadania podrzędnego znajdź folder modelu MLflow
+zawierający `MLmodel`, jego sygnaturę, `conda.yaml`, `python_env.yaml`,
+`requirements.txt` i zapisany model. Oprócz nazw cech sprawdź metadane środowiska wykonawczego:
+środowisko użyte do trenowania jest odrębne od lokalnego środowiska
+Python.
+
+Na pasku narzędzi zadania podrzędnego otwórz **Więcej poleceń → Zarejestruj model**. Wybierz nazwane
+dane wyjściowe zawierające ten folder, potwierdź typ **MLflow** i podaj nazwę oraz wersję
+modelu. Przed rejestracją sprawdź ustawienia **Zarejestruj**. Skorzystaj z łącza potwierdzającego pomyślne wykonanie i sprawdź
+typ oraz wersję modelu, a także łącze **Utworzono przez zadanie** odnoszące się do wybranego zadania podrzędnego.
+Jeśli brakuje artefaktów, zbadaj zadanie zamiast wybierać
+losowy plik pickle&#46; Porównaj z
+[oficjalnym przewodnikiem rejestracji](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+
+## 4&#46; Opcjonalne wdrożenie HTTPS i czyszczenie zasobów
+
+Możesz ukończyć lekcję szkoleniową bez pozostawiania uruchomionej usługi sieciowej&#46;
+Wdrożenie jest opcjonalne i podlega osobnym limitom/uprawnień/i budżetu&#46;
+Zarządzane instancje online mogą generować opłaty, nawet gdy nie otrzymują żądań&#46;
+
+Aby wypróbować wnioskowanie, użyj **Punkty końcowe → Punkty końcowe czasu rzeczywistego → Utwórz** i wybierz
+zarejestrowany model MLflow&#46; Wybierz **Więcej opcji** zamiast od razu
+przesyłać panel szybkiego wdrażania&#58; domyślnie zaznaczone były trzy instancje&#46;
+W sekcji **Punkt końcowy**, wybierz unikatową nazwę, **Zarządzane** zasoby obliczeniowe i **Microsoft Entra
+uwierzytelnianie oparte na tokenach (Azure AD)** uwierzytelnianie (`aad_token`)&#46; Sprawdź, czy zalogowana
+tożsamość ma uprawnienia do oceniania&#46; Przed przesłaniem przejrzyj ustawienia wdrożenia i zasobów obliczeniowych,
+w tym upewnij się, że zatwierdzono dokładnie jedną instancję obsługującą model&#46;
+
+Wdrożenie bez kodu w MLflow może wygenerować środowisko oceniania na podstawie modelu&#46;
+Przed zezwoleniem na kompilację przejrzyj jego zależności i zatwierdzone źródła pakietów swojej organizacji&#46;
+Lekcja 19 udostępnia natomiast rozwiązane środowisko wyselekcjonowane przez Microsoft
+z jawnym adapterem oceniania i weryfikuje pobrane artefakty
+modelu&#46;
+
+W kroku **Kod &#43; środowisko** zaawansowanego kreatora znajduje się przełącznik **Dostosuj środowisko
+i skrypt oceniania** &#46; Wybierając tę jawną ścieżkę, wybierz
+[adapter oceniania z lekcji 19](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) oraz dokładną wyselekcjonowaną
+wersję środowiska zarejestrowaną dla modelu&#46; Nie zastępuj jej najnowszą wersją dostępną w selektorze&#46; W sprawdzonym interfejsie
+widniała wersja `ai-ml-automl:65` , ale
+filtrowanie według rozwiązanej wersji modelu `41` nie zwróciło wyników&#46; Nadal dostępne były strona rejestru z wersjami
+i dokumentacja SDK&#46; Jeśli w kreatorze brakuje wymaganej
+wersji lub ustawień uwierzytelniania, zatrzymaj się przed kliknięciem
+**Wdróż** i za zgodą użyj jawnej konfiguracji SDK z lekcji 19; nie
+wyłączaj uwierzytelniania ani nie twórz niezweryfikowanego środowiska zastępczego&#46;
+
+Zapisz, czy wdrożenie utworzono za pomocą Studio, czy SDK&#46; Następnie sprawdź
+rzeczywiste środowisko obsługujące model oraz sygnaturę modelu pod kątem żądania z 11 cechami&#46; Poczekaj, aż wdrożenie osiągnie stan
+Powodzenie **— w sprawdzonym interfejsie**; nie było widać przycisku
+Testuj **w trakcie tworzenia wdrożenia&#46; Otwórz** Testuj **, jawnie wybierz docelowe wdrożenie i wklej przygotowane**,
+To krótszy przykład przedstawiający tę samą strukturę dla jednego wiersza&#58; `request.json`.
+Powyższy wiersz jest syntetyczny i pokazuje wyłącznie format&#46; Nigdy nie umieszczaj w żądaniu wartości docelowej
+
+```json
+{
+  "input_data": {
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
     ],
+    "index": [0],
+    "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
+  }
 }
 ```
-Skrypt powinien zwrócić:
-    ```python
-    b'"{\\"result\\": [true, false]}"'
-    ```
 
-Gratulacje! Właśnie skonsumowałeś wdrożony model i wytrenowałeś go na Azure ML!
+ani czasu obserwacji&#46; Ta
+otoczka `input_data` jest zgodna z obsługą bez kodu MLflow
+i adapterem z lekcji 19; inne niestandardowe skrypty mogą wymagać innego formatu&#46; Sprawdź, czy
+identyfikator URI punktu końcowego zaczyna się od
+HTTPS **, weryfikacja TLS jest włączona i nigdy nie**, wklejaj danych uwierzytelniających do zapisanego notesu&#46;
+Wybierz
 
-> **_NOTE:_** Po zakończeniu projektu nie zapomnij usunąć wszystkich zasobów.
-## 🚀 Wyzwanie
+Testuj **i sprawdź rzeczywistą odpowiedź&#46; Jeśli panel zgłasza** Błąd sieci
+**, nie traktuj tego komunikatu jako predykcji ani nie zmieniaj**, uwierzytelniania, TLS lub zabezpieczeń przeglądarki, aby go usunąć&#46; Zapisz
+błąd przeglądarki oddzielnie od wszelkich autoryzowanych testów SDK przez
+HTTPS&#46; Podczas/weryfikacji jednożądaniowy test z zarezerwowanego zbioru testowego zakończył się powodzeniem przez
+uwierzytelnione HTTPS, ale to samo żądanie w Studio wyświetliło komunikat
+Nie udało się przetestować modelu&#58; Błąd sieci
+**Oczekuj jednej etykiety klasy dla każdego wiersza, a nie gwarantowanej**.
 
-Przyjrzyj się dokładnie wyjaśnieniom modelu i szczegółom, które AutoML wygenerował dla najlepszych modeli. Spróbuj zrozumieć, dlaczego najlepszy model jest lepszy od innych. Jakie algorytmy były porównywane? Jakie są różnice między nimi? Dlaczego najlepszy model działa lepiej w tym przypadku?
+sekwencji&#46; Wartość zero `[true, false]` oznacza, że dopasowany model wybrał klasę „brak odnotowanego zgonu w okresie obserwacji”;
+nie potwierdza, że dana osoba jest bezpieczna ani że nie dozna zawału serca&#46; Użyj
+rzeczywistych etykiet ze zbioru odłożonego na bok tylko raz, aby obliczyć dokładność, czułość i punkt odniesienia dla klasy większościowej&#46; Udokumentuj niepewność, zamiast dostrajać model do końcowego zbioru testowego&#46;
+Po testach — lub po nieudanym wdrożeniu — usuń
+wyłącznie punkt końcowy i wdrożenia utworzone na potrzeby tego ćwiczenia&#46; Anuluj niezakończone zadania, usuń dedykowany klaster szkoleniowy i zatrzymaj
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+usuń każdą instancję obliczeniową utworzoną osobno&#46; Sprawdź, czy tych nazw już nie ma i czy nie działają żadne węzły&#46; Zapisz potwierdzenie czyszczenia&#46; Przesłane dane, zasoby modelu, pamięć masowa, obrazy rejestru i dzienniki mogą nadal generować opłaty; **archiwizacja zasobów nie oznacza usunięcia przechowywanych danych&#46; Usunięcie całej grupy zasobów**
+wymaga osobnego potwierdzenia, że wszystkie zasoby należą do tego ćwiczenia&#46; Okres przechowywania po miękkim usunięciu w Azure ML może zarezerwować usuniętą nazwę obszaru roboczego; przy nowym jednorazowym ćwiczeniu użyj
+nowej nazwy, zamiast odzyskiwać lub trwale usuwać obszar roboczy, którego właściciela nie udało Ci się zweryfikować&#46;/Zbieranie całości
+Studio i SDK v2 odzwierciedlają te same decyzje dotyczące uczenia maszynowego, nawet jeśli kreatory zasobów danych różnią się między sobą&#46; Zachowaj oryginalny skrót danych, przygotowany manifest podziału i dokładne
+identyfikatory zasobów
+oraz wersje, zadanie,
+środowisko,
+identyfikatory modeli, wyniki oceny i informacje o czyszczeniu razem&#46;
+11 grudnia 2026 r&#46; w pełnym przebiegu w przeglądarce przesłano przygotowane dane szkoleniowe, utworzono poprawioną wersję zasobu z całkowitoliczbową wartością docelową i przesłano jedno ograniczone zadanie
+Studio&#46; Zakończyło się po około 12 minutach&#46; Tabela wyników zawierała dwie próby RandomForest i jeden zwycięski VotingEnsemble, z walidacją krzyżową i
 
-## Przegląd i samodzielna nauka
+## ważonym AUC
 
-W tej lekcji nauczyłeś się, jak trenować, wdrażać i konsumować model do przewidywania ryzyka niewydolności serca w trybie Low code/No code w chmurze. Jeśli jeszcze tego nie zrobiłeś, zagłęb się w wyjaśnienia modelu wygenerowane przez AutoML dla najlepszych modeli i spróbuj zrozumieć, dlaczego najlepszy model jest lepszy od innych.
+&#46; Przed zarejestrowaniem zwycięskiego modelu w Studio sprawdzono jego metryki, pliki MLflow i metadane środowiska uruchomieniowego&#46;
+Surowa macierz pomyłek łączyła trzy fałdy walidacyjne&#46; Wiersze to etykiety rzeczywiste, a kolumny — etykiety przewidziane&#58;
+Klasa rzeczywista/Przewidziane 0/Przewidziane 1/Dla klasy 1
 
-Możesz zgłębić temat Low code/No code AutoML, czytając tę [dokumentację](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+czułość
+to odsetek rzeczywistych przypadków pozytywnych, które wykryto&#58;
+albo
+&#46; To przydatne ostrzeżenie przed ocenianiem
+modelu wyłącznie na podstawie AUC&#46; Te liczby opisują wiersze walidacji krzyżowej ze zbioru treningowego, **0.7644**. a nie 60&#45;wierszowy zbiór testowy odłożony na bok&#46; Współczynniki obliczone na podstawie połączonych zliczeń mogą się też
+różnić od średnich Studio dla metryk obliczanych osobno dla każdego fałdu&#46;
 
-## Zadanie
+Kreator punktu końcowego sprawdzono osobno&#58; dostępne były uwierzytelnianie Entra i niestandardowy
+skrypt oceniania, ale na liście nie było dokładnego wyselekcjonowanego środowiska uruchomieniowego&#46;
 
-[Projekt Data Science w trybie Low code/No code na Azure ML](assignment.md)
+| Zatwierdzona alternatywa oparta na SDK wdrożyła model zarejestrowany w Studio z adapterem kursu | i dokładnym środowiskiem uruchomieniowym&#46; Zarówno wywołanie przez SDK, jak i uwierzytelnione HTTPS zwróciły | te same 60 predykcji dla zbioru odłożonego na bok&#46; Żądania z brakującymi kolumnami i zbyt dużymi liczbami całkowitymi |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
+
+zostały odrzucone z kodem HTTP 424 i statusem modelu 400, a nie uznane za predykcje&#46; **Na nietkniętym zbiorze odłożonym na bok dokładność wyniosła** w porównaniu z wartością dla
+`38 / (39 + 38)`klasy większościowej&#46; Czułość dla klasy zgonu wyniosła **49.35%**. &#40;5 z 19 przypadków&#41;; czułość dla klasy bez zgonu wyniosła
+&#40;38 z 41&#41;&#46; To inne wiersze i
+metryki niż wyniki walidacji krzyżowej powyżej&#46; Zebrano wyłącznie etykiety klas, więc nie obliczono AUC dla zbioru odłożonego na bok&#46;
+Po wdrożeniu sprawdzono natywną kartę Test&#46; Żądanie wywołane przez użytkownika
+
+wyświetliło komunikat
+Nie udało się przetestować modelu&#58; Błąd sieci
+, dlatego wnioskowanie w przeglądarce pozostaje
+niezweryfikowane, mimo pomyślnych testów usługi&#46; Nie oznacza to, że wdrożenie wykonano wyłącznie przez interfejs ani że cały proces w interfejsie zakończył się powodzeniem&#46; Odmienne wyniki modelu wytrenowanego przez SDK opisano w lekcji 19&#46; Nadal trzeba zweryfikować własny limit, uprawnienia,
+zgodność środowiska, wdrożenie, koszty i czyszczenie zasobów; wcześniejsze sprawdzenie nie stanowi gwarancji ani walidacji klinicznej&#46;
+Czas na ćwiczenia
+
+Ukończ **71.67%**, zadanie **68.33%**
+&#46; Jeśli dostęp do chmury jest niedostępny, prześlij **26.32%** (kontrakt danych i opatrzony komentarzami plan konfiguracji, wyraźnie oznaczając kroki wymagające działania na żywo jako zablokowane; nie wymyślaj zrzutów ekranu ani metryk&#46;);
+Więcej informacji o klasycznym uczeniu maszynowym znajdziesz w kursie firmy Microsoft&#58; **92.68%** (program nauczania klasyfikacji ML for Beginners)&#46; Uzupełnia on wiedzę o ocenie modeli, nie zmieniając platformy używanej w tej lekcji&#46;
+Jako osobny, opcjonalny temat poznaj
+Generative AI for Beginners firmy Microsoft
+
+&#46; Lekcje o aplikacjach generatywnej AI nie zastępują tego eksperymentu w klasycznym Azure ML Studio ani nie dodają wymagań do zadania&#46;
+Omówienie rozwiązania **Porównaj swoją konfigurację z tabelą i ograniczonymi ustawieniami zadania w**, lekcji 19
+&#46; Materiał referencyjny zawiera sprawdzanie żądań lokalnych
+oraz opcjonalny, zabezpieczony przepływ pracy w Azure&#46; Inny zwycięski algorytm lub
+predykcja sama w sobie nie oznacza błędu&#46;
+Zamiast tego sprawdź, czy cechy docelowe
+są poprawne, zbiór testowy został odłożony na bok,
+
+## metryki są skończone, pochodzenie zostało zapisane, a czyszczenie zasobów zweryfikowane&#46; Brak limitu
+
+lub nieudane zadanie szkoleniowe należy uczciwie udokumentować&#46; [Sprawdzenie wiedzy](assignment.md)Dlaczego pomiaru kontrolnego nie należy uwzględniać w predykcji bazowej?
+Dlaczego wysokie AUC walidacyjne nie dowodzi użyteczności klinicznej?
+Podsumowanie rozdziału
+
+Powiązano decyzje dotyczące zbioru danych z przepływem pracy AutoML w Studio i nauczono się odróżniać mały eksperyment edukacyjny od systemu operacyjnego&#46; W
+[następnej lekcji te same decyzje zostaną wyrażone za pomocą obsługiwanego SDK v2&#46;](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+Quiz po wykładzie
+
+Powtórka i samodzielna nauka
+[Źródła przejrzane 11 grudnia 2026 r&#46;&#58;](https://github.com/microsoft/generative-ai-for-beginners).
+Konfigurowanie AutoML
+Zarządzane punkty końcowe MLflow i format danych wejściowych
+
+## Uwierzytelnianie punktów końcowych online
+
+Zbiór danych UCI i przypisanie autorstwa
+[Starsze zrzuty ekranu z repozytorium to historyczne ilustracje, a nie dowód obecnego działania interfejsu&#46; Nie sugeruje się wycofania Azure Container Instances;](../19-Azure/README.md)w tym kursie wybrano teraz zarządzane punkty końcowe z uwierzytelnianiem&#46;
+losowy plik pickle&#46; Porównaj z
+oficjalnym przewodnikiem rejestracji
+
+4&#46; Opcjonalne wdrożenie HTTPS i czyszczenie zasobów/Możesz ukończyć lekcję szkoleniową bez pozostawiania uruchomionej usługi sieciowej&#46;
+Wdrożenie jest opcjonalne i podlega osobnym limitom
+uprawnień
+
+## i budżetu&#46;
+
+1. Zarządzane instancje online mogą generować opłaty, nawet gdy nie otrzymują żądań&#46;
+2. Aby wypróbować wnioskowanie, użyj
+
+## Punkty końcowe → Punkty końcowe czasu rzeczywistego → Utwórz
+
+i wybierz
+zarejestrowany model MLflow&#46; Wybierz
+Więcej opcji
+
+[zamiast od razu](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+
+## przesyłać panel szybkiego wdrażania&#58; domyślnie zaznaczone były trzy instancje&#46;
+
+W sekcji
+
+- [Punkt końcowy](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2).
+- [wybierz unikatową nazwę,](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+- [Zarządzane](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2).
+- [zasoby obliczeniowe i](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
+
+Microsoft Entra
+uwierzytelnianie oparte na tokenach
+Azure AD
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

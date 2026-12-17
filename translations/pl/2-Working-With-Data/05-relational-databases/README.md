@@ -1,80 +1,80 @@
-# Praca z danymi: bazy danych relacyjne
+# Praca z danymi: relacyjne bazy dantabases
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/05-RelationalData.af50f5a3e50f7456.webp)|
+|![ Sketchnote bych [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
-| Praca z danymi: bazy danych relacyjne - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
+| Praca z danymi: relacyjne bazy danych – _Ilustracja autorstwa [@nitya](https://twitter.com/nitya)_ |
 
-Prawdopodobnie w przeszłości korzystałeś z arkusza kalkulacyjnego do przechowywania informacji. Miałeś zestaw wierszy i kolumn, gdzie wiersze zawierały informacje (lub dane), a kolumny opisywały te informacje (czasem nazywane metadanymi). Baza danych relacyjnych opiera się na tej podstawowej zasadzie kolumn i wierszy w tabelach, pozwalając na rozproszenie informacji na wiele tabel. Umożliwia to pracę z bardziej złożonymi danymi, unikanie duplikacji oraz elastyczność w eksploracji danych. Przyjrzyjmy się koncepcjom bazy danych relacyjnych.
+Prawdopodobnie w przeszłości używałeś arkusza kalkulacyjnego do przechowywania informacji. Miał on zestaw wierszy i kolumn, gdzie wiersze zawierały informacje (lub dane), a kolumny opisywały informacje (czasami nazywane metadanymi). Relacyjna baza danych opiera się na tej podstawowej zasadzie kolumn i wierszy w tabelach, umożliwiając przechowywanie informacji w wielu tabelach. Pozwala to pracować z bardziej złożonymi danymi, unikać duplikowania i elastycznie analizować dane. Przyjrzyjmy się pojęciom związanym z relacyjnymi bazami danych.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ds/quiz/8)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ds/quiz/8)
 
 ## Wszystko zaczyna się od tabel
 
-Baza danych relacyjnych opiera się na tabelach. Podobnie jak w arkuszu kalkulacyjnym, tabela to zbiór kolumn i wierszy. Wiersz zawiera dane lub informacje, z którymi chcemy pracować, takie jak nazwa miasta czy ilość opadów. Kolumny opisują przechowywane dane.
+Podstawowym elementem relacyjnej bazy danych są tabele. Podobnie jak arkusz kalkulacyjny, tabela składa się z kolumn i wierszy. Wiersz zawiera dane lub informacje, na których chcemy pracować, takie jak nazwa miasta lub ilość opadów. Kolumny opisują przechowywane dane.
 
-Zacznijmy naszą eksplorację od utworzenia tabeli do przechowywania informacji o miastach. Możemy zacząć od ich nazwy i kraju. Można to przechować w tabeli w następujący sposób:
+Zacznijmy od utworzenia tabeli do przechowywania informacji o miastach. Możemy zacząć od ich nazw i krajów. Można je zapisać w tabeli w następujący sposób:
 
-| Miasto   | Kraj          |
+| Miasto     | Kraj       |
 | -------- | ------------- |
-| Tokyo    | Japonia       |
+| Tokio    | Japonia         |
 | Atlanta  | Stany Zjednoczone |
-| Auckland | Nowa Zelandia |
+| Auckland | Nowa Zelandia   |
 
-Zauważ, że nazwy kolumn **Miasto**, **Kraj** i **Populacja** opisują przechowywane dane, a każdy wiersz zawiera informacje o jednym mieście.
+Zwróć uwagę, że nazwy kolumn **Miasto** i **Kraj** opisują przechowywane dane, a każdy wiersz zawiera informacje o jednym mieście.
 
-## Wady podejścia z jedną tabelą
+## Wady podejścia opartego na jednej tabeli
 
-Prawdopodobnie powyższa tabela wydaje się Ci dość znajoma. Dodajmy teraz dodatkowe dane do naszej rozwijającej się bazy danych - roczne opady (w milimetrach). Skupimy się na latach 2018, 2019 i 2020. Gdybyśmy dodali je dla Tokio, mogłoby to wyglądać tak:
+Prawdopodobnie powyższa tabela wydaje Ci się dość znajoma. Dodajmy do naszej rozwijającej się bazy danych kolejne informacje – roczne opady (w milimetrach). Skupimy się na latach 2018, 2019 i 2020. Gdybyśmy dodali te dane dla Tokio, mogłoby to wyglądać tak:
 
-| Miasto | Kraj    | Rok  | Ilość  |
-| ------ | ------- | ---- | ------ |
-| Tokyo  | Japonia | 2020 | 1690   |
-| Tokyo  | Japonia | 2019 | 1874   |
-| Tokyo  | Japonia | 2018 | 1445   |
+| Miasto  | Kraj | Rok | Wartość |
+| ----- | ------- | ---- | ------ |
+| Tokio | Japonia   | 2020 | 1690   |
+| Tokio | Japonia   | 2019 | 1874   |
+| Tokio | Japonia   | 2018 | 1445   |
 
-Co zauważasz w naszej tabeli? Możesz zauważyć, że powielamy nazwę i kraj miasta wielokrotnie. To może zajmować sporo miejsca i jest w dużej mierze niepotrzebne, aby mieć wiele kopii. W końcu Tokio ma tylko jedną nazwę, która nas interesuje.
+Co zauważasz w naszej tabeli? Możesz zauważyć, że wciąż powtarzamy nazwę miasta i kraju. Zajmuje to sporo miejsca, a przechowywanie wielu kopii jest w dużej mierze niepotrzebne. W końcu interesuje nas tylko jedna nazwa Tokio.
 
-OK, spróbujmy czegoś innego. Dodajmy nowe kolumny dla każdego roku:
+Dobrze, spróbujmy inaczej. Dodajmy nową kolumnę dla każdego roku:
 
-| Miasto   | Kraj          | 2018 | 2019 | 2020 |
+| Miasto     | Kraj       | 2018 | 2019 | 2020 |
 | -------- | ------------- | ---- | ---- | ---- |
-| Tokyo    | Japonia       | 1445 | 1874 | 1690 |
+| Tokio    | Japonia         | 1445 | 1874 | 1690 |
 | Atlanta  | Stany Zjednoczone | 1779 | 1111 | 1683 |
-| Auckland | Nowa Zelandia | 1386 | 942  | 1176 |
+| Auckland | Nowa Zelandia   | 1386 | 942  | 1176 |
 
-Chociaż unika to powielania wierszy, wprowadza kilka innych wyzwań. Musielibyśmy modyfikować strukturę tabeli za każdym razem, gdy pojawia się nowy rok. Dodatkowo, gdy nasze dane rosną, posiadanie lat jako kolumn utrudni pobieranie i obliczanie wartości.
+To pozwala uniknąć powielania wierszy, ale powoduje kilka innych problemów. Za każdym razem, gdy pojawi się nowy rok, musielibyśmy zmieniać strukturę tabeli. Ponadto, gdy nasze dane będą się rozrastać, przechowywanie lat w kolumnach utrudni pobieranie i obliczanie wartości.
 
-Dlatego potrzebujemy wielu tabel i relacji. Dzieląc dane, możemy uniknąć duplikacji i mieć większą elastyczność w pracy z danymi.
+Dlatego potrzebujemy wielu tabel i relacji. Rozdzielenie danych pozwala uniknąć duplikatów i zapewnia większą elastyczność w pracy z danymi.
 
-## Koncepcje relacji
+## Pojęcie relacji
 
-Wróćmy do naszych danych i zdecydujmy, jak chcemy je podzielić. Wiemy, że chcemy przechowywać nazwę i kraj naszych miast, więc najlepiej będzie to w jednej tabeli.
+Wróćmy do naszych danych i zastanówmy się, jak je podzielić. Wiemy, że chcemy przechowywać nazwy miast i krajów, więc najlepiej umieścić je w jednej tabeli.
 
-| Miasto   | Kraj          |
+| Miasto     | Kraj       |
 | -------- | ------------- |
-| Tokyo    | Japonia       |
+| Tokio    | Japonia         |
 | Atlanta  | Stany Zjednoczone |
-| Auckland | Nowa Zelandia |
+| Auckland | Nowa Zelandia   |
 
-Ale zanim utworzymy kolejną tabelę, musimy ustalić, jak odwołać się do każdego miasta. Potrzebujemy jakiegoś identyfikatora, ID lub (w technicznych terminach baz danych) klucza głównego. Klucz główny to wartość używana do identyfikacji jednego konkretnego wiersza w tabeli. Chociaż może to być oparty na samej wartości (na przykład nazwa miasta), powinien to być prawie zawsze numer lub inny identyfikator. Nie chcemy, aby id kiedykolwiek się zmieniło, ponieważ złamałoby to relację. W większości przypadków klucz główny lub id będzie automatycznie generowanym numerem.
+Zanim jednak utworzymy następną tabelę, musimy ustalić, jak odwoływać się do poszczególnych miast. Potrzebujemy pewnego rodzaju identyfikatora, ID lub (w terminologii baz danych) klucza głównego. Klucz główny to wartość służąca do identyfikacji konkretnego wiersza w tabeli. Choć można by oprzeć go na samej wartości (na przykład użyć nazwy miasta), prawie zawsze powinien być liczbą lub innym identyfikatorem. Nie chcemy, aby identyfikator kiedykolwiek się zmienił, ponieważ zerwałoby to relację. W większości przypadków klucz główny, czyli ID, jest generowany automatycznie jako liczba.
 
-> ✅ Klucz główny jest często skracany jako PK
+> ✅ Klucz główny jest często określany skrótem PK
 
 ### cities
 
-| city_id | Miasto   | Kraj          |
+| city_id | Miasto     | Kraj       |
 | ------- | -------- | ------------- |
-| 1       | Tokyo    | Japonia       |
+| 1       | Tokio    | Japonia         |
 | 2       | Atlanta  | Stany Zjednoczone |
-| 3       | Auckland | Nowa Zelandia |
+| 3       | Auckland | Nowa Zelandia   |
 
-> ✅ Zauważysz, że w trakcie lekcji używamy zamiennie terminów "id" i "klucz główny". Koncepcje te odnoszą się również do DataFrame'ów, które poznasz później. DataFrame'y nie używają terminologii "klucz główny", ale zauważysz, że zachowują się podobnie.
+> ✅ W tych tabelach każda wartość `city_id` jest kluczem głównym: musi być unikatowa i nie może mieć wartości null. Indeks pandas DataFrame, przedstawiony później, nie jest automatycznie kluczem głównym; pandas dopuszcza powtarzające się etykiety indeksu, chyba że zostaną sprawdzone lub ograniczone.
 
-Po utworzeniu tabeli miast, przechowajmy dane o opadach. Zamiast powielać pełne informacje o mieście, możemy użyć id. Powinniśmy również upewnić się, że nowo utworzona tabela ma kolumnę *id*, ponieważ wszystkie tabele powinny mieć id lub klucz główny.
+Po utworzeniu tabeli miast zapiszmy dane o opadach. Zamiast powtarzać pełny opis każdego miasta, możemy odwołać się do jego ID. Tutaj każdy rekord dotyczący opadów otrzymuje `rainfall_id` klucz główny. Klucz główny może też składać się z kilku kolumn: w przypadku jednego rocznego pomiaru dla każdego miasta `(city_id, year)` unikatową kombinację.
 
 ### rainfall
 
-| rainfall_id | city_id | Rok  | Ilość  |
+| rainfall_id | city_id | Rok | Wartość |
 | ----------- | ------- | ---- | ------ |
 | 1           | 1       | 2018 | 1445   |
 | 2           | 1       | 2019 | 1874   |
@@ -86,16 +86,16 @@ Po utworzeniu tabeli miast, przechowajmy dane o opadach. Zamiast powielać pełn
 | 8           | 3       | 2019 | 942    |
 | 9           | 3       | 2020 | 1176   |
 
-Zauważ kolumnę **city_id** w nowo utworzonej tabeli **rainfall**. Ta kolumna zawiera wartości, które odwołują się do ID w tabeli **cities**. W technicznych terminach relacyjnych danych nazywa się to **kluczem obcym**; jest to klucz główny z innej tabeli. Możesz myśleć o tym jako o odniesieniu lub wskaźniku. **city_id** 1 odnosi się do Tokio.
+Zwróć uwagę na **city_id** kolumnę w nowo utworzonej tabeli **rainfall** . Ta kolumna zawiera wartości odwołujące się do ID w tabeli **cities** . W terminologii relacyjnych baz danych nazywa się ją **kluczem obcym**; to klucz główny z innej tabeli. Możesz po prostu traktować go jako odwołanie lub wskaźnik. **city_id** 1 odwołuje się do Tokio.
 
 > [!NOTE] 
-> Klucz obcy jest często skracany jako FK
+> Klucz obcy jest często określany skrótem FK
 
 ## Pobieranie danych
 
-Mając dane podzielone na dwie tabele, możesz się zastanawiać, jak je pobrać. Jeśli używamy bazy danych relacyjnej takiej jak MySQL, SQL Server czy Oracle, możemy użyć języka zwanego Structured Query Language lub SQL. SQL (czasem wymawiany jako sequel) to standardowy język używany do pobierania i modyfikowania danych w bazie danych relacyjnej.
+Gdy dane są rozdzielone między dwie tabele, możesz się zastanawiać, jak je pobrać. Jeśli korzystamy z relacyjnej bazy danych, takiej jak MySQL, SQL Server lub Oracle, możemy użyć języka zwanego Structured Query Language, czyli SQL. SQL (czasami wymawiany jak angielskie słowo „sequel”) to standardowy język służący do pobierania i modyfikowania danych w relacyjnej bazie danych.
 
-Aby pobrać dane, używasz polecenia `SELECT`. W swojej istocie **wybierasz** kolumny, które chcesz zobaczyć, **z** tabeli, w której się znajdują. Jeśli chcesz wyświetlić tylko nazwy miast, możesz użyć następującego zapytania:
+Aby pobrać dane, używa się polecenia `SELECT`. Zasadniczo **wybierasz** kolumny, które chcesz zobaczyć **z** tabeli, w której się znajdują. Jeśli chcesz wyświetlić tylko nazwy miast, możesz użyć następującego zapytania:
 
 ```sql
 SELECT city
@@ -107,12 +107,12 @@ FROM cities;
 -- Auckland
 ```
 
-`SELECT` to miejsce, gdzie wymieniasz kolumny, a `FROM` to miejsce, gdzie wymieniasz tabele.
+`SELECT` to miejsce, w którym podajesz kolumny, a `FROM` to miejsce, w którym podajesz tabele.
 
 > [!NOTE] 
-> Składnia SQL jest nieczuła na wielkość liter, co oznacza, że `select` i `SELECT` znaczą to samo. Jednak w zależności od typu bazy danych, której używasz, kolumny i tabele mogą być czułe na wielkość liter. W związku z tym najlepszą praktyką jest traktowanie wszystkiego w programowaniu jak czułego na wielkość liter. Podczas pisania zapytań SQL powszechną konwencją jest pisanie słów kluczowych wielkimi literami.
+> W składni SQL wielkość liter nie ma znaczenia, więc `select` i `SELECT` oznaczają to samo. Jednak w zależności od używanego typu bazy danych nazwy kolumn i tabel mogą rozróżniać wielkość liter. Dlatego najlepiej zawsze traktować wszystkie elementy w programowaniu tak, jakby wielkość liter miała znaczenie. Zgodnie z powszechną konwencją słowa kluczowe w zapytaniach SQL zapisuje się wielkimi literami.
 
-Powyższe zapytanie wyświetli wszystkie miasta. Załóżmy, że chcemy wyświetlić tylko miasta w Nowej Zelandii. Potrzebujemy jakiegoś filtra. Słowem kluczowym SQL do tego jest `WHERE`, czyli "gdzie coś jest prawdziwe".
+Powyższe zapytanie wyświetli wszystkie miasta. Załóżmy, że chcemy wyświetlić tylko miasta w Nowej Zelandii. Potrzebujemy pewnego rodzaju filtra. Słowem kluczowym SQL służącym do tego jest `WHERE`, czyli „gdzie coś jest prawdą”.
 
 ```sql
 SELECT city
@@ -123,31 +123,35 @@ WHERE country = 'New Zealand';
 -- Auckland
 ```
 
+## Cele nauki i wymagania wstępne
+
+Korzystając z przedstawionych wyżej tabel, będziesz wybierać kolumny, filtrować wiersze i łączyć rekordy za pomocą kluczy. Do lektury nie potrzebujesz konta ani serwera bazy danych. Do zadania użyj dołączonego pliku SQLite oraz lokalnego klienta SQLite; przykładowe zapytania objaśniają oczekiwane liczby rekordów i te, które nie mają dopasowania.
+
 ## Łączenie danych
 
-Do tej pory pobieraliśmy dane z jednej tabeli. Teraz chcemy połączyć dane z obu tabel: **cities** i **rainfall**. Robi się to przez *łączenie* ich razem. W praktyce tworzysz połączenie między dwiema tabelami i dopasowujesz wartości z kolumny z każdej tabeli.
+Do tej pory pobieraliśmy dane z jednej tabeli. Teraz chcemy połączyć dane z tabel **cities** i **rainfall**. Robimy to, *łącząc* je ze sobą. W praktyce utworzymy połączenie między dwiema tabelami i dopasujemy do siebie wartości z kolumn w każdej z nich.
 
-W naszym przykładzie dopasujemy kolumnę **city_id** w tabeli **rainfall** do kolumny **city_id** w tabeli **cities**. To dopasuje wartość opadów do odpowiedniego miasta. Typ łączenia, który wykonamy, nazywa się *inner* join, co oznacza, że jeśli jakieś wiersze nie mają dopasowania w drugiej tabeli, nie zostaną wyświetlone. W naszym przypadku każde miasto ma dane o opadach, więc wszystko zostanie wyświetlone.
+W naszym przykładzie dopasujemy kolumnę **city_id** w tabeli **rainfall** do kolumny **city_id** w tabeli **cities**. Dzięki temu wartość opadów zostanie dopasowana do odpowiedniego miasta. Użyjemy rodzaju połączenia zwanego *wewnętrznym* połączeniem, co oznacza, że wiersze, które nie mają odpowiednika w drugiej tabeli, nie zostaną wyświetlone. W naszym przypadku każde miasto ma dane o opadach, więc zobaczymy wszystkie dane.
 
-Pobierzmy opady za rok 2019 dla wszystkich naszych miast.
+Pobierzmy dane o opadach w 2019 roku dla wszystkich naszych miast.
 
-Zrobimy to krok po kroku. Pierwszym krokiem jest połączenie danych, wskazując kolumny do połączenia - **city_id**, jak wcześniej podkreślono.
+Zrobimy to w kilku krokach. Najpierw połączymy dane, wskazując kolumny tworzące połączenie — **city_id** jak zaznaczono wcześniej.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
-    INNER JOIN rainfall ON cities.city_id = rainfall.city_id
+    INNER JOIN rainfall ON cities.city_id = rainfall.city_id;
 ```
 
-Podkreśliliśmy dwie kolumny, które chcemy, oraz fakt, że chcemy połączyć tabele przez **city_id**. Teraz możemy dodać instrukcję `WHERE`, aby przefiltrować tylko rok 2019.
+Zaznaczyliśmy dwie kolumny, które chcemy wyświetlić, oraz wskazaliśmy, że chcemy połączyć tabele na podstawie **city_id**. Teraz możemy dodać instrukcję `WHERE` filtrującą wyniki tak, aby uwzględniały tylko rok 2019.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
     INNER JOIN rainfall ON cities.city_id = rainfall.city_id
-WHERE rainfall.year = 2019
+WHERE rainfall.year = 2019;
 
 -- Output
 
@@ -160,31 +164,29 @@ WHERE rainfall.year = 2019
 
 ## Podsumowanie
 
-Bazy danych relacyjne opierają się na dzieleniu informacji na wiele tabel, które następnie są łączone do wyświetlania i analizy. Zapewnia to dużą elastyczność w wykonywaniu obliczeń i manipulacji danymi. Poznałeś podstawowe koncepcje bazy danych relacyjnych oraz jak wykonać łączenie między dwiema tabelami.
+Relacyjne bazy danych opierają się na podziale informacji między wiele tabel, które następnie łączy się w celu ich wyświetlania i analizowania. Zapewnia to dużą elastyczność w wykonywaniu obliczeń i innych operacjach na danych. Poznałeś podstawowe pojęcia dotyczące relacyjnych baz danych oraz sposób łączenia dwóch tabel.
 
 ## 🚀 Wyzwanie
 
-Istnieje wiele baz danych relacyjnych dostępnych w internecie. Możesz eksplorować dane, korzystając z umiejętności, które poznałeś powyżej.
+W internecie dostępnych jest wiele relacyjnych baz danych. Możesz analizować dane, wykorzystując zdobyte wyżej umiejętności.
 
-## Quiz po wykładzie
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ds/quiz/9)
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ds/quiz/9)
+## Powtórka i samodzielna nauka
 
-## Przegląd i samodzielna nauka
+Dostępnych jest kilka materiałów na stronie [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) które pozwolą Ci dalej zgłębiać SQL i pojęcia związane z relacyjnymi bazami danych
 
-Na [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) dostępnych jest kilka zasobów, które pozwolą Ci kontynuować eksplorację SQL i koncepcji baz danych relacyjnych
-
-- [Opis koncepcji danych relacyjnych](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
-- [Pierwsze kroki z zapytaniami Transact-SQL](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Transact-SQL to wersja SQL)
-- [Zawartość SQL na Microsoft Learn](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
+- [Opisz pojęcia związane z danymi relacyjnymi](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
+- [Pierwsze kroki w wykonywaniu zapytań w Transact-SQL](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Transact-SQL to odmiana SQL)
+- [Materiały dotyczące SQL w Microsoft Learn](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
 
 ## Zadanie
 
-[Wyświetlanie danych lotnisk](assignment.md)
+[Wyświetlanie danych lotniskowych](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zastrzeżenie**:  
-Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mimo że dokładamy starań, aby tłumaczenie było jak najbardziej precyzyjne, prosimy mieć na uwadze, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w języku źródłowym powinien być uznawany za źródło autorytatywne. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

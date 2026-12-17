@@ -1,16 +1,20 @@
-# Becerilerinizi Uygulayın
+# Becerilerinizi uygulayın
 
-## Talimatlar
+## Yönergeler
 
-Şimdiye kadar, Minnesota kuşları veri setiyle çalışarak kuş miktarları ve nüfus yoğunluğu hakkında bilgi keşfettiniz. Bu teknikleri uygulama pratiği yapmak için [Kaggle](https://www.kaggle.com/) gibi bir kaynaktan farklı bir veri seti deneyin. Bu veri seti hakkında bir hikaye anlatan bir R scripti oluşturun ve bunu tartışırken histogramlar kullanmayı unutmayın.
+Şimdiye kadar Minnesota kuşları veri kümesiyle çalışarak listelenen türlerin sayılarını ve vücut kütlesi ile kanat açıklığı gibi ölçümlerin dağılımlarını incelediniz. Bu kayıtlar kuş popülasyon yoğunluğunu ölçmez; bunun için birim alan başına bireysel kuş sayımlarının yapılması gerekir. Bu teknikleri farklı bir veri kümesiyle, belki de [Kaggle](https://www.kaggle.com/)gibi bir kaynaktan alınmış bir veri kümesiyle uygulayın. Veri kümesi hakkında bir hikâye anlatan bir R betiği oluşturun ve sayısal ölçümlerin dağılımlarını açıklamak için histogramlar kullanın.
+
+Her yatay ekseni ölçümün adı ve birimiyle, her dikey ekseni ise sayı veya olasılık yoğunluğu olarak etiketleyin. Seçtiğiniz bin aralıklarını kaydedin. Grupları karşılaştırırken ortak bin sınırları kullanın ve farklı örneklem büyüklüklerinin karşılaştırmayı etkileyip etkilemediğini açıklayın. Beş histogramınız farklı ölçümleri inceleyebilir veya bin seçimlerinin aynı dağılımı nasıl değiştirdiğini gösterebilir.
 
 ## Değerlendirme Ölçütleri
 
-Örnek Niteliğinde | Yeterli | Geliştirme Gerekiyor
---- | --- | --- |
-Bu veri seti hakkında açıklamalar, kaynağı dahil olmak üzere sunulan bir script ve veriler hakkında bilgi keşfetmek için en az 5 histogram kullanılmıştır. | Eksik açıklamalar veya hatalar içeren bir script sunulmuştur. | Açıklamalar olmadan ve hatalar içeren bir script sunulmuştur.
+Üstün | Yeterli | Geliştirilmeli
+--- | --- | -- |
+Bu veri kümesiyle ilgili, kaynağını da içeren açıklama notları bulunan bir betik sunulmuş ve veriler hakkındaki gerçekleri keşfetmek için en az 5 histogram kullanılmıştır. | Eksik açıklama notları veya hatalar içeren bir betik sunulmuştur. | Açıklama notları bulunmayan ve hatalar içeren bir betik sunulmuştur.
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, bağlayıcı ve nihai kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel bir insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

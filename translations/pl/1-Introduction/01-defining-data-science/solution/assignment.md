@@ -1,37 +1,20 @@
-# Zadanie: Scenariusze Data Science
+# Źródło: Scenariusze nauki o danych
 
-W tym pierwszym zadaniu prosimy Cię, abyś zastanowił się nad rzeczywistym procesem lub problemem w różnych obszarach tematycznych i jak można go ulepszyć, korzystając z procesu Data Science. Pomyśl o następujących kwestiach:
+To możliwe podejścia, a nie instrukcje zbierania danych osobowych. Dobra odpowiedź zaczyna się od pytania i polega na zbieraniu tylko tych danych, które są potrzebne, by na nie odpowiedzieć.
 
-1. Jakie dane możesz zebrać?
-1. Jak byś je zbierał?
-1. Jak byś przechowywał dane? Jak duże prawdopodobnie będą te dane?
-1. Jakie wnioski można wyciągnąć z tych danych? Jakie decyzje można podjąć na ich podstawie?
+| Dziedzina | Pytanie i minimalny zakres danych | Zbieranie i przechowywanie | Możliwe wnioski i ograniczenia | Zabezpieczenia |
+|---|---|---|---|---|
+| Edukacja | Które pojęcia wymagają jaśniejszych wyjaśnień? Zbieraj opcjonalne, anonimowe opinie oraz zagregowane wyniki dotyczące poszczególnych pytań quizowych. | Udostępnij dostępne formularze opinii; przechowuj zagregowane wyniki w tabeli z ograniczonym dostępem i usuwaj surowe odpowiedzi po ich przeanalizowaniu. | Wskaż trudne pojęcia, a nie „słabych uczniów”. Sama frekwencja i wyniki nie pozwalają ustalić przyczyny; na udział mogą wpływać praca, niepełnosprawność i obowiązki opiekuńcze. | Nie używaj rozpoznawania twarzy, śledzenia urządzeń ani publicznych rankingów frekwencji. Unikaj małych grup, w których można rozpoznać poszczególne osoby; zapewnij możliwość udzielenia odpowiedzi w inny sposób niż cyfrowy. |
+| Szczepienia | W jakich godzinach wizyty w przychodni są trudno dostępne? Korzystaj z zagregowanych danych o rezerwacjach, dostępności i czasie oczekiwania, pogrupowanych według odpowiednio dużych obszarów. | Korzystaj z autoryzowanych zestawień przychodni; przechowuj dane operacyjne osobno, z ograniczonym dostępem i określonym okresem przechowywania. | Dostosuj godziny pracy przychodni lub zapewnij dostępny transport; niska liczba rezerwacji nie dowodzi niechęci do szczepień. | Nie publikuj indywidualnych dokumentacji medycznych ani nie karz osób na podstawie domniemanego statusu szczepienia. Wspólnie ze społecznością przeanalizuj bariery w dostępie. |
+| Produktywność | Kiedy najłatwiej mi się skupić? Dobrowolnie zapisuj czas wykonywania zadań i ogólną ocenę poziomu energii. | Osobisty arkusz kalkulacyjny przechowywany lokalnie, analizowany co tydzień i usuwany, gdy przestanie być przydatny. | Porównuj własne schematy, nie twierdząc, że istnieje jeden najlepszy harmonogram dla wszystkich ani że zaobserwowany związek oznacza przyczynowość. | Nie monitoruj ekranów, wiadomości ani urządzeń współpracowników; unikaj zapisywania informacji o innych osobach. |
 
-Spróbuj pomyśleć o 3 różnych problemach/procesach i opisać każdy z powyższych punktów dla każdego obszaru tematycznego.
+## Ocena
 
-Oto niektóre obszary tematyczne i problemy, które mogą Cię zainspirować:
+Kompletna odpowiedź obejmuje trzy dziedziny, uzasadnia zbieranie i przechowywanie danych oraz określa, czego dane **nie mogą** ustalić, a także uwzględnia zgodę, minimalizację danych, dostępność i okres przechowywania. Inne rozwiązania są mile widziane, jeśli wyjaśniono związane z nimi kompromisy.
 
-1. Jak można wykorzystać dane, aby poprawić proces edukacji dzieci w szkołach?
-1. Jak można wykorzystać dane do kontrolowania szczepień podczas pandemii?
-1. Jak można wykorzystać dane, aby upewnić się, że jesteś produktywny w pracy?
+---
 
-## Instrukcje
-
-Wypełnij poniższą tabelę (zastąp sugerowane obszary tematyczne swoimi własnymi, jeśli to konieczne):
-
-| Obszar tematyczny | Problem | Jakie dane zebrać | Jak przechowywać dane | Jakie wnioski/decyzje można wyciągnąć | 
-|--------------------|---------|-------------------|-----------------------|--------------------------------------|
-| Edukacja | Na uniwersytecie zazwyczaj mamy niską frekwencję na wykładach, a mamy hipotezę, że studenci, którzy regularnie uczestniczą w wykładach, osiągają lepsze wyniki na egzaminach. Chcemy zwiększyć frekwencję i przetestować tę hipotezę. | Możemy śledzić frekwencję za pomocą zdjęć wykonanych przez kamerę bezpieczeństwa w sali lub poprzez śledzenie adresów bluetooth/wifi telefonów komórkowych studentów w sali. Dane z egzaminów są już dostępne w bazie danych uniwersytetu. | W przypadku śledzenia zdjęć z kamer bezpieczeństwa - musimy przechowywać kilka (5-10) fotografii wykonanych podczas zajęć (dane niestrukturalne), a następnie użyć AI do identyfikacji twarzy studentów (konwersja danych na formę strukturalną). | Możemy obliczyć średnią frekwencję dla każdego studenta i sprawdzić, czy istnieje korelacja z wynikami egzaminów. Więcej o korelacji będziemy mówić w sekcji [prawdopodobieństwo i statystyka](../../04-stats-and-probability/README.md). Aby zwiększyć frekwencję studentów, możemy publikować cotygodniowy ranking frekwencji na portalu uczelni i losować nagrody wśród tych z najwyższą frekwencją. |
-| Szczepienia | | | | |
-| Produktywność | | | | |
-
-> *Podajemy tylko jedną odpowiedź jako przykład, abyś mógł zrozumieć, czego oczekuje się w tym zadaniu.*
-
-## Kryteria oceny
-
-Wzorowe | Wystarczające | Wymaga poprawy
---- | --- | -- |
-Osoba była w stanie zidentyfikować rozsądne źródła danych, sposoby ich przechowywania oraz możliwe decyzje/wnioski dla wszystkich obszarów tematycznych | Niektóre aspekty rozwiązania nie są szczegółowo opisane, przechowywanie danych nie zostało omówione, przynajmniej 2 obszary tematyczne są opisane | Opisano tylko części rozwiązania dotyczącego danych, rozważono tylko jeden obszar tematyczny.
-
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy mieć na uwadze, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

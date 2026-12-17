@@ -1,213 +1,261 @@
-# Il Ciclo di Vita della Data Science: Comunicazione
+# Il ciclo di vita della data science: comunicazioneunication
 
 |![ Sketchnote di [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/it/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
-| Ciclo di Vita della Data Science: Comunicazione - _Sketchnote di [@nitya](https://twitter.com/nitya)_ |
+| Ciclo di vita della data science: comunicazione - _Sketchnote di [@nitya](https://twitter.com/nitya)_ |
 
-## [Quiz Pre-Lezione](https://ff-quizzes.netlify.app/en/ds/quiz/30)
+## [Quiz pre-lezione](https://ff-quizzes.netlify.app/en/ds/quiz/30)
 
-Metti alla prova le tue conoscenze su ciò che verrà trattato con il Quiz Pre-Lezione sopra!
+Metti alla prova le tue conoscenze sugli argomenti che seguiranno con il quiz pre-lezione qui sopra!
 
-# Introduzione
+## Obiettivi di apprendimento e prerequisiti
 
-### Cosa significa comunicare?
-Iniziamo questa lezione definendo cosa significa comunicare. **Comunicare significa trasmettere o scambiare informazioni.** Le informazioni possono essere idee, pensieri, emozioni, messaggi, segnali nascosti, dati – qualsiasi cosa che un **_mittente_** (chi invia le informazioni) voglia che un **_destinatario_** (chi riceve le informazioni) comprenda. In questa lezione, ci riferiremo ai mittenti come comunicatori e ai destinatari come pubblico.
+Partendo dalle lezioni sulla visualizzazione e dalla tua analisi nella lezione 15,
+sceglierai un pubblico, sosterrai un messaggio chiaro con prove, presenterai una spiegazione accessibile
+visiva/testuale e comunicherai l'incertezza senza sopravvalutare
+i dati. Per l'esercitazione è sufficiente un editor di documenti o Markdown.
 
-### Comunicazione dei dati e narrazione
-Sappiamo che, quando comunichiamo, l'obiettivo è trasmettere o scambiare informazioni. Ma quando si comunicano dati, l'obiettivo non dovrebbe essere semplicemente quello di passare numeri al pubblico. L'obiettivo dovrebbe essere comunicare una storia informata dai dati: una comunicazione efficace dei dati e la narrazione vanno di pari passo. Il tuo pubblico ricorderà più facilmente una storia che racconti rispetto a un numero che fornisci. Più avanti in questa lezione, esamineremo alcuni modi per utilizzare la narrazione e comunicare i tuoi dati in modo più efficace.
+## Introduzione
+
+Gli esempi relativi a Emerson in questa lezione sono scenari di comunicazione illustrativi,
+non prove riguardanti un'organizzazione reale. Usali per esercitarti ad adattare un messaggio
+a un pubblico, non come dataset empirico da cui trarre conclusioni generali.
+
+La [cartella di lavoro facoltativa con i grafici per la presentazione](../../../../4-Data-Science-Lifecycle/16-communication/data-communication-emerson-presentation-graphic.xlsx)
+integra quell'esempio. Aprila in Excel o in un altro visualizzatore di fogli di calcolo compatibile
+per esaminare la disposizione del foglio di lavoro e dei grafici; non servono macro. Descrivi il
+messaggio sia a parole sia visivamente. L'esercitazione usa un dataset che scegli
+e citi tu, non dati non verificati tratti da questa illustrazione.
+
+### Che cos'è la comunicazione?
+
+Iniziamo questa lezione definendo che cosa significa comunicare. **Comunicare significa trasmettere o scambiare informazioni.** Le informazioni possono essere idee, pensieri, sentimenti, messaggi, segnali nascosti, dati: qualsiasi cosa che un **_mittente_** (chi invia informazioni) voglia far comprendere a un **_destinatario_** (chi riceve informazioni) In questa lezione chiameremo i mittenti comunicatori e i destinatari pubblico. 
+
+### Comunicazione dei dati e storytelling
+
+Sappiamo che comunicare significa trasmettere o scambiare informazioni. Ma quando comunichi dati, il tuo obiettivo non dovrebbe essere semplicemente trasmettere numeri al pubblico. Dovresti raccontare una storia fondata sui tuoi dati: una comunicazione efficace dei dati e lo storytelling vanno di pari passo. Il pubblico ricorderà più facilmente una storia che racconti rispetto a un numero che fornisci. Più avanti nella lezione esamineremo alcuni modi per usare lo storytelling e comunicare i dati in modo più efficace. 
 
 ### Tipi di comunicazione
-In questa lezione verranno discussi due tipi di comunicazione: Comunicazione Unidirezionale e Comunicazione Bidirezionale.
 
-**La comunicazione unidirezionale** avviene quando un mittente invia informazioni a un destinatario senza ricevere alcun feedback o risposta. Vediamo esempi di comunicazione unidirezionale ogni giorno: nelle email di massa, quando il telegiornale trasmette le ultime notizie, o quando uno spot pubblicitario in TV ti informa sui vantaggi di un prodotto. In ognuno di questi casi, il mittente non cerca uno scambio di informazioni, ma solo di trasmettere o fornire informazioni.
+In questa lezione parleremo di due tipi di comunicazione: unidirezionale e bidirezionale.
 
-**La comunicazione bidirezionale**, invece, avviene quando tutte le parti coinvolte agiscono sia come mittenti che come destinatari. Un mittente inizia comunicando con un destinatario, e il destinatario fornisce un feedback o una risposta. La comunicazione bidirezionale è ciò che tradizionalmente pensiamo quando parliamo di comunicazione: una conversazione, sia di persona, sia tramite una telefonata, social media o messaggi di testo.
+**La comunicazione unidirezionale** avviene quando un mittente invia informazioni a un destinatario senza ricevere feedback o risposte. Ne vediamo esempi ogni giorno: nell'invio di email in blocco/email di massa, nei notiziari che riportano le ultime notizie o negli spot televisivi che spiegano perché un prodotto è eccellente. In ciascuno di questi casi, il mittente non cerca uno scambio di informazioni, ma vuole soltanto trasmetterle o comunicarle.
 
-Quando comunichi dati, ci saranno casi in cui utilizzerai la comunicazione unidirezionale (ad esempio, durante una presentazione a una conferenza o a un grande gruppo dove non ci saranno domande immediate) e casi in cui utilizzerai la comunicazione bidirezionale (ad esempio, per convincere alcuni stakeholder a sostenere un progetto o per persuadere un collega a investire tempo e risorse in una nuova iniziativa).
+**La comunicazione bidirezionale** avviene quando tutte le parti coinvolte agiscono sia come mittenti sia come destinatari. Un mittente inizia comunicando con un destinatario, che fornisce un feedback o una risposta. La comunicazione bidirezionale è ciò a cui pensiamo tradizionalmente quando parliamo di comunicazione: persone impegnate in una conversazione, di persona, al telefono, sui social media o tramite messaggi.
 
-# Comunicazione Efficace
+Quando comunichi dati, in alcuni casi userai la comunicazione unidirezionale (pensa a una presentazione a una conferenza o a un gruppo numeroso, senza domande subito dopo) e in altri userai la comunicazione bidirezionale (pensa all'uso dei dati per ottenere il consenso di alcuni stakeholder o per convincere un membro del team a dedicare tempo e impegno alla creazione di qualcosa di nuovo).
+
+## Comunicazione efficace
 
 ### Le tue responsabilità come comunicatore
-Quando comunichi, è tua responsabilità assicurarti che il tuo pubblico comprenda le informazioni che vuoi trasmettere. Quando comunichi dati, non vuoi che il tuo pubblico si limiti a ricordare numeri, ma che comprenda una storia informata dai tuoi dati. Un buon comunicatore di dati è anche un buon narratore.
 
-Come si racconta una storia con i dati? Ci sono infiniti modi, ma in questa lezione ne discuteremo sei:
-1. Comprendi il tuo pubblico, il tuo canale e il tuo metodo di comunicazione
-2. Parti dalla fine
-3. Approccia la comunicazione come una vera storia
-4. Usa parole e frasi significative
-5. Usa le emozioni
+Quando comunichi, il tuo compito è assicurarti che il destinatario(o i destinatari) comprendano le informazioni che vuoi trasmettere. Quando comunichi dati, non vuoi che il pubblico ricordi solo i numeri, ma una storia fondata sui dati. Un buon comunicatore di dati è un buon narratore.
 
-Ognuna di queste strategie sarà spiegata in dettaglio di seguito.
+Come si racconta una storia con i dati? Esistono molti approcci; di seguito ne esploreremo cinque.
 
-### 1. Comprendi il tuo pubblico, il tuo canale e il tuo metodo di comunicazione
-Il modo in cui comunichi con i membri della tua famiglia è probabilmente diverso dal modo in cui comunichi con i tuoi amici. Probabilmente usi parole e frasi diverse che le persone con cui stai parlando sono più propense a comprendere. Dovresti adottare lo stesso approccio quando comunichi dati. Pensa a chi stai comunicando. Rifletti sui loro obiettivi e sul contesto che hanno rispetto alla situazione che stai spiegando.
+1.	Comprendere il pubblico, il mezzo e il metodo di comunicazione
+2.	Cominciare avendo in mente il risultato finale
+3.	Affrontare la comunicazione come una vera storia
+4.	Usare parole ed espressioni significative
+5.	Usare le emozioni
 
-Puoi probabilmente classificare la maggior parte del tuo pubblico in una categoria. In un articolo della _Harvard Business Review_, “[How to Tell a Story with Data](http://blogs.hbr.org/2013/04/how-to-tell-a-story-with-data/)” (Come raccontare una storia con i dati), Jim Stikeleather, stratega di Dell, identifica cinque categorie di pubblico:
+Ciascuna di queste strategie è spiegata più dettagliatamente di seguito. 
 
-- **Principiante**: primo approccio all'argomento, ma non vuole semplificazioni eccessive
-- **Generalista**: consapevole dell'argomento, ma cerca una comprensione generale e dei temi principali
-- **Manageriale**: comprensione approfondita e operativa delle complessità e delle interrelazioni, con accesso ai dettagli
-- **Esperto**: più interessato all'esplorazione e alla scoperta che alla narrazione, con grande attenzione ai dettagli
-- **Esecutivo**: ha tempo solo per cogliere il significato e le conclusioni delle probabilità ponderate
+### 1. Comprendi il pubblico, il canale e il metodo di comunicazione
 
-Queste categorie possono guidarti nel modo in cui presenti i dati al tuo pubblico.
+Il modo in cui comunichi con i familiari è probabilmente diverso da quello che usi con gli amici. Probabilmente usi parole ed espressioni che le persone a cui parli hanno maggiori probabilità di capire. Dovresti adottare lo stesso approccio quando comunichi dati. Pensa a chi ti rivolgi, ai suoi obiettivi e alle informazioni che possiede sulla situazione che stai spiegando.
 
-Oltre a considerare la categoria del tuo pubblico, dovresti anche riflettere sul canale che utilizzerai per comunicare. Il tuo approccio sarà leggermente diverso se stai scrivendo un memo o un'email rispetto a quando hai una riunione o stai presentando a una conferenza.
+Spesso puoi raggruppare il pubblico in categorie generali. In un articolo della _Harvard Business Review_ intitolato «[Come raccontare una storia con i dati](https://hbr.org/2013/04/how-to-tell-a-story-with-data)», Jim Stikeleather, Executive Strategist di Dell, individua cinque categorie di pubblico.
 
-Inoltre, è fondamentale sapere se utilizzerai una comunicazione unidirezionale o bidirezionale.
+ - **Principiante**: è al primo contatto con l'argomento, ma non vuole
+   eccessive semplificazioni
+ - **Generalista**: conosce l'argomento, ma cerca una comprensione
+   generale e i temi principali
+ - **Manager**: vuole una comprensione approfondita e utilizzabile degli aspetti complessi e
+   delle interrelazioni, con accesso ai dettagli
+ - **Esperto**: vuole più esplorazione e scoperta e meno narrazione, con
+   un alto livello di dettaglio
+ - **Dirigente**: ha tempo solo per cogliere il significato e le conclusioni di
+   probabilità ponderate
 
-Se stai comunicando con un pubblico prevalentemente Principiante e utilizzi una comunicazione unidirezionale, devi prima educare il pubblico e fornire il contesto adeguato. Poi devi presentare i tuoi dati, spiegare cosa significano e perché sono importanti. In questo caso, dovresti concentrarti sulla chiarezza, poiché il tuo pubblico non potrà farti domande dirette.
+Queste categorie possono aiutarti a scegliere come presentare i dati al pubblico. 
 
-Se stai comunicando con un pubblico prevalentemente Manageriale e utilizzi una comunicazione bidirezionale, probabilmente non avrai bisogno di educare il pubblico o fornire molto contesto. Potresti passare direttamente alla discussione sui dati raccolti e sul loro significato. In questo scenario, però, dovresti concentrarti sul controllo del tempo e della presentazione. Con una comunicazione bidirezionale (soprattutto con un pubblico Manageriale che cerca una "comprensione operativa delle complessità e delle interrelazioni con accesso ai dettagli"), potrebbero emergere domande che potrebbero deviare la discussione dalla storia che stai cercando di raccontare. In questi casi, puoi intervenire per riportare la discussione sulla tua narrazione.
+Oltre alla categoria del pubblico, considera anche il canale che usi per comunicare. Il tuo approccio dovrebbe essere leggermente diverso a seconda che tu scriva un promemoria o un'email, partecipi a una riunione o faccia una presentazione a una conferenza. 
 
-### 2. Parti dalla fine
-Partire dalla fine significa comprendere quali sono i messaggi chiave che vuoi trasmettere al tuo pubblico prima di iniziare a comunicare. Riflettere in anticipo su ciò che vuoi che il tuo pubblico ricordi ti aiuterà a costruire una storia che possano seguire. Partire dalla fine è utile sia per la comunicazione unidirezionale che per quella bidirezionale.
+Oltre a conoscere il pubblico, è fondamentale sapere come comunicherai con esso (usando una comunicazione unidirezionale o bidirezionale) È altrettanto importante.
 
-Come si parte dalla fine? Prima di comunicare i tuoi dati, scrivi i tuoi messaggi chiave. Poi, in ogni fase della preparazione della storia che vuoi raccontare, chiediti: "Come si integra questo nella storia che sto raccontando?"
+Se comunichi con un pubblico composto per lo più da principianti e usi una comunicazione unidirezionale, devi prima istruirlo e fornire un contesto adeguato. Poi devi presentare i dati e spiegare che cosa significano e perché sono importanti. In questo caso, è opportuno concentrarsi al massimo sulla chiarezza, perché il pubblico non potrà farti domande dirette.
 
-Attenzione – Anche se partire dalla fine è ideale, non dovresti comunicare solo i dati che supportano i tuoi messaggi chiave. Questo si chiama Cherry-Picking, ovvero selezionare solo i dati che supportano il punto che vuoi dimostrare, ignorando tutti gli altri.
+Se comunichi con un pubblico composto per lo più da manager e usi una comunicazione bidirezionale, probabilmente non avrai bisogno di istruirlo o di fornire molto contesto. Potresti passare direttamente alla discussione dei dati raccolti e della loro importanza. In questo scenario, però, dovresti concentrarti sulla gestione dei tempi e della presentazione. Nella comunicazione bidirezionale (soprattutto con un pubblico di manager che cerca una «comprensione utilizzabile degli aspetti complessi e delle interrelazioni, con accesso ai dettagli») durante l'interazione possono emergere domande che portano la discussione in una direzione estranea alla storia che stai cercando di raccontare. Quando accade, puoi intervenire e riportare la discussione sui binari della tua storia.
 
-Se tutti i dati raccolti supportano chiaramente i tuoi messaggi chiave, ottimo. Ma se ci sono dati che non li supportano, o addirittura li contraddicono, dovresti comunicarli comunque. In questi casi, sii trasparente con il tuo pubblico e spiega perché scegli di mantenere la tua narrazione nonostante i dati non la supportino completamente.
 
-### 3. Approccia la comunicazione come una vera storia
-Una storia tradizionale si sviluppa in 5 fasi. Potresti averle sentite descritte come Esposizione, Azione Crescente, Climax, Azione Discendente e Denouement. Oppure, in modo più semplice, come Contesto, Conflitto, Climax, Chiusura, Conclusione. Quando comunichi i tuoi dati e la tua storia, puoi adottare un approccio simile.
+### 2. Comincia avendo in mente il risultato finale
 
-Puoi iniziare con il contesto, impostare la scena e assicurarti che il tuo pubblico sia sulla stessa lunghezza d'onda. Poi introduci il conflitto: perché hai raccolto questi dati? Quali problemi cercavi di risolvere? Successivamente, il climax: quali sono i dati? Cosa significano? Quali soluzioni suggeriscono? Poi arriva la chiusura, dove puoi ribadire il problema e le soluzioni proposte. Infine, la conclusione, dove puoi riassumere i messaggi chiave e i prossimi passi che raccomandi.
+Cominciare avendo in mente il risultato finale significa capire quali messaggi vuoi che il pubblico ricordi prima di iniziare a comunicare. Rifletterci in anticipo può aiutarti a costruire una storia che il pubblico riesca a seguire. Questo approccio è adatto sia alla comunicazione unidirezionale sia a quella bidirezionale.
 
-### 4. Usa parole e frasi significative
-Se stessimo lavorando insieme a un prodotto e ti dicessi: "I nostri utenti impiegano molto tempo per registrarsi sulla nostra piattaforma," quanto tempo stimeresti che sia "molto tempo"? Un'ora? Una settimana? È difficile da dire. E se lo dicessi a un intero pubblico? Ognuno potrebbe avere un'idea diversa di quanto tempo impieghino gli utenti.
+Come si comincia avendo in mente il risultato finale? Prima di comunicare i dati, annota i messaggi chiave. Poi, a ogni passo della preparazione della storia che vuoi raccontare con i dati, chiediti: «Come si integra questo elemento nella storia che sto raccontando?»
 
-Invece, cosa succederebbe se dicessi: "I nostri utenti impiegano, in media, 3 minuti per registrarsi e completare l'onboarding sulla nostra piattaforma."
+Attenzione: sebbene sia ideale partire dal risultato finale, non devi comunicare solo i dati che sostengono i messaggi che intendi trasmettere. Questo comportamento è detto cherry-picking e si verifica quando un comunicatore presenta solo i dati che sostengono la propria tesi, ignorando tutti gli altri.
 
-Questo messaggio è più chiaro. Quando comunichi dati, è facile pensare che tutti nel tuo pubblico stiano pensando come te. Ma non è sempre così. Garantire chiarezza sui tuoi dati e sul loro significato è una delle tue responsabilità come comunicatore. Se i dati o la tua storia non sono chiari, il tuo pubblico avrà difficoltà a seguirti e sarà meno probabile che comprenda i tuoi messaggi chiave.
+Comunica sia le prove che mettono in discussione i messaggi che intendi trasmettere sia quelle che li sostengono. Rivedi o circoscrivi la conclusione quando le prove lo richiedono e spiega che cosa rimane incerto. La storia deve seguire le prove, non il contrario.
 
-Puoi comunicare i dati in modo più chiaro utilizzando parole e frasi significative, invece di termini vaghi. Ecco alcuni esempi:
 
-- Abbiamo avuto un anno *impressionante*!
-  - Una persona potrebbe pensare che un anno impressionante significhi un aumento del 2%-3% delle entrate, mentre un'altra potrebbe pensare che significhi un aumento del 50%-60%.
-- I tassi di successo dei nostri utenti sono aumentati *drammaticamente*.
-  - Quanto grande è un aumento drammatico?
-- Questo progetto richiederà uno sforzo *significativo*.
-  - Quanto è significativo lo sforzo richiesto?
+### 3. Affronta la comunicazione come una vera storia
 
-L'uso di parole vaghe potrebbe essere utile come introduzione a dati più dettagliati o come sintesi della storia che hai appena raccontato. Tuttavia, considera di assicurarti che ogni parte della tua presentazione sia chiara per il tuo pubblico.
+Una storia tradizionale si svolge in cinque fasi, che potresti conoscere come esposizione, sviluppo dell'azione, culmine, scioglimento e conclusione. Oppure, più semplicemente, contesto, conflitto, culmine, chiusura e conclusione. Puoi adottare un approccio simile quando comunichi i tuoi dati e la tua storia. 
+
+Puoi iniziare dal contesto, preparare la scena e assicurarti che tutto il pubblico abbia le stesse informazioni. Poi introduci il conflitto. Perché hai dovuto raccogliere questi dati? Quali problemi cercavi di risolvere? Segue il culmine. Quali sono i dati? Che cosa significano? Di quali soluzioni indicano la necessità? Arrivi poi alla chiusura, in cui puoi ribadire il problema e la soluzione proposta(o le soluzioni proposte). Infine, nella conclusione puoi riassumere i messaggi chiave e i passi successivi che consigli al team di intraprendere.
+
+### 4. Usa parole ed espressioni significative
+
+Se lavorassimo insieme a un prodotto e ti dicessi «I nostri utenti impiegano molto tempo a completare l'onboarding sulla piattaforma», quanto stimeresti che sia questo «molto tempo»? Un'ora? Una settimana? È difficile saperlo. E se lo dicessi a un intero pubblico? Ogni persona potrebbe farsi un'idea diversa del tempo necessario agli utenti per completare l'onboarding sulla piattaforma. 
+
+E se invece dicessi «I nostri utenti impiegano in media 3 minuti per registrarsi e completare l'onboarding sulla piattaforma»?
+
+Questo messaggio è più chiaro. Quando comunichi dati, è facile pensare che tutto il pubblico ragioni come te, ma non è sempre così. Fare chiarezza sui dati e sul loro significato è una delle tue responsabilità come comunicatore. Se i dati o la storia non sono chiari, il pubblico farà fatica a seguirti e sarà meno probabile che comprenda i messaggi chiave. 
+
+Puoi comunicare i dati più chiaramente usando parole ed espressioni significative anziché vaghe. Ecco alcuni esempi. 
+
+ - Abbiamo avuto un anno *straordinario* per l'azienda! 
+	 - Una persona potrebbe pensare che un anno straordinario significhi un aumento dei ricavi del 2%-3%, un'altra che significhi un aumento del 50%-60%. 
+ - I tassi di successo dei nostri utenti sono aumentati *enormemente*.
+	 - Quanto è grande un aumento enorme?
+ - Questa iniziativa richiederà un impegno *notevole* da parte nostra.
+	 - Quanto impegno è notevole?
+
+Le parole vaghe possono essere utili per introdurre altri dati o per riassumere la storia appena raccontata. Assicurati però che ogni parte della presentazione sia chiara per il pubblico. 
+ 
 
 ### 5. Usa le emozioni
-L'emozione è fondamentale nella narrazione. È ancora più importante quando racconti una storia con i dati. Quando comunichi dati, tutto ruota attorno ai messaggi chiave che vuoi trasmettere al tuo pubblico. Evocare un'emozione aiuta il pubblico a empatizzare e lo rende più propenso ad agire. Inoltre, l'emozione aumenta la probabilità che il pubblico ricordi il tuo messaggio.
 
-Probabilmente hai già sperimentato questo con gli spot pubblicitari. Alcuni spot sono molto malinconici e usano emozioni tristi per connettersi con il pubblico e far risaltare i dati che presentano. Altri spot, invece, sono molto allegri e felici, e ti fanno associare i loro dati a una sensazione positiva.
+Le emozioni sono fondamentali nello storytelling e lo sono ancora di più quando racconti una storia con i dati. Quando comunichi dati, tutto ruota attorno ai messaggi che vuoi lasciare al pubblico. Suscitare un'emozione aiuta il pubblico a immedesimarsi e lo rende più propenso ad agire. Le emozioni aumentano anche la probabilità che il pubblico ricordi il messaggio. 
 
-Come si usano le emozioni nella comunicazione dei dati? Ecco alcuni modi:
+Potresti averlo già notato negli spot televisivi. Alcuni sono molto cupi e usano la tristezza per creare un legame con il pubblico e mettere in risalto i dati presentati. Altri, invece, sono molto allegri e vivaci e possono indurti ad associare i loro dati a una sensazione di felicità. 
 
-- Usa testimonianze e storie personali
-  - Quando raccogli dati, cerca di raccogliere sia dati quantitativi che qualitativi e integra entrambi i tipi di dati nella tua comunicazione. Se i tuoi dati sono principalmente quantitativi, cerca storie individuali per approfondire l'esperienza che i tuoi dati raccontano.
-- Usa immagini
-  - Le immagini aiutano il pubblico a immedesimarsi in una situazione. Quando usi immagini, puoi indirizzare il pubblico verso l'emozione che ritieni debba provare riguardo ai tuoi dati.
-- Usa i colori
-  - I colori evocano emozioni diverse. Ecco alcuni colori comuni e le emozioni che evocano. Tieni presente che i colori possono avere significati diversi in culture diverse.
-    - Il blu di solito evoca emozioni di pace e fiducia
-    - Il verde è spesso associato alla natura e all'ambiente
-    - Il rosso è legato alla passione e all'eccitazione
-    - Il giallo trasmette ottimismo e felicità
+Come si usano le emozioni quando si comunicano dati? Ecco alcuni modi. 
 
-# Caso di Studio sulla Comunicazione
-Emerson è un Product Manager per un'app mobile. Emerson ha notato che i clienti inviano il 42% in più di reclami e segnalazioni di bug durante il fine settimana. Emerson ha anche osservato che i clienti che inviano un reclamo che rimane senza risposta per oltre 48 ore hanno il 32% di probabilità in più di dare all'app una valutazione di 1 o 2 stelle nello store.
+ - Usa testimonianze e storie personali 
+	- Quando raccogli dati, cerca di raccogliere sia dati quantitativi sia qualitativi e integrali entrambi nella comunicazione. Se i tuoi dati sono principalmente quantitativi, cerca le storie delle persone per capire meglio la loro esperienza rispetto a ciò che i dati descrivono.
+ - Usa le immagini
+	 - Le immagini aiutano il pubblico a immaginarsi in una situazione. Quando usi
+	   immagini, puoi orientare il pubblico verso l'emozione che ritieni
+	   dovrebbe provare rispetto ai tuoi dati.
+ - Usa i colori
+	 - Colori diversi evocano emozioni diverse. Di seguito trovi alcuni colori comuni e le emozioni che evocano. Tieni presente che i colori possono avere significati diversi nelle diverse culture. 
+		 - Il blu evoca solitamente pace e fiducia
+		 - Il verde è solitamente legato alla natura e all'ambiente
+		 - Il rosso rappresenta solitamente passione ed entusiasmo
+		 - Il giallo rappresenta solitamente ottimismo e felicità
 
-Dopo aver condotto delle ricerche, Emerson ha individuato alcune soluzioni per affrontare il problema. Organizza una riunione di 30 minuti con i 3 responsabili aziendali per comunicare i dati e le soluzioni proposte.
+## Caso di studio sulla comunicazione
 
-Durante questa riunione, l'obiettivo di Emerson è far comprendere ai responsabili aziendali che le 2 soluzioni seguenti possono migliorare la valutazione dell'app, il che probabilmente si tradurrà in un aumento delle entrate.
+Emerson è Product Manager di un'app mobile e vuole indagare se i ritardi nelle risposte durante il fine settimana siano associati a valutazioni più basse. Per esercitarsi nello storytelling, questo scenario fittizio ipotizza che i clienti i cui reclami restano senza risposta dopo 48 ore abbiano una probabilità maggiore del 32% di assegnare una valutazione di 1 o 2 rispetto ai clienti che ricevono una risposta prima. Si tratta di un'ipotesi illustrativa, non di un risultato calcolato dalla cartella di lavoro.
 
-**Soluzione 1.** Assumere rappresentanti del servizio clienti per lavorare nei fine settimana
+Il primo grafico della cartella di lavoro confronta 142 reclami con 100 complimenti, non i fine settimana con i giorni feriali. Non può quindi sostenere l'affermazione secondo cui nei fine settimana i reclami aumentano del 42%. Per indagare questa domanda, Emerson avrebbe bisogno di reclami datati, tempi di risposta, valutazioni e un confronto appropriato, ad esempio dei reclami per giorno o per cliente attivo.
 
-**Soluzione 2.** Acquistare un nuovo sistema di gestione dei ticket per il servizio clienti, che consenta ai rappresentanti di identificare facilmente quali reclami sono in coda da più tempo – in modo da sapere quali affrontare con maggiore urgenza.
+Dopo aver svolto alcune ricerche, Emerson individua un paio di soluzioni per affrontare il problema. Organizza una riunione di 30 minuti con i tre responsabili aziendali per illustrare i dati e le soluzioni proposte.
 
-Durante la riunione, Emerson dedica 5 minuti a spiegare perché avere una bassa valutazione nello store è un problema, 10 minuti a illustrare il processo di ricerca e come sono state identificate le tendenze, 10 minuti a esaminare alcuni dei reclami recenti dei clienti e gli ultimi 5 minuti a trattare superficialmente le 2 soluzioni proposte.
+Durante la riunione, l’obiettivo di Emerson è spiegare in che modo le due modifiche proposte potrebbero migliorare i tempi di risposta e l’esperienza dei clienti. I loro effetti sulle valutazioni e sui ricavi dovrebbero comunque essere verificati.
+
+**Soluzione 1.** Assumere addetti al servizio clienti che lavorino nei fine settimana
+
+**Soluzione 2.** Acquistare un nuovo sistema di gestione dei ticket del servizio clienti che permetta agli addetti di individuare facilmente i reclami rimasti in coda più a lungo, così da capire quali richiedano un intervento più immediato.
+
+Durante la riunione, Emerson dedica 5 minuti a spiegare perché avere una valutazione bassa nell’app store è un problema, 10 minuti a illustrare il processo di ricerca e il modo in cui sono state individuate le tendenze, 10 minuti a esaminare alcuni reclami recenti dei clienti e gli ultimi 5 minuti a sorvolare sulle due possibili soluzioni.
+
 È stato un modo efficace per Emerson di comunicare durante questa riunione?
 
-Durante la riunione, un responsabile aziendale si è concentrato esclusivamente sui 10 minuti di reclami dei clienti che Emerson ha esaminato. Dopo la riunione, questi reclami sono stati l'unica cosa che questo responsabile ha ricordato. Un altro responsabile aziendale si è concentrato principalmente sulla descrizione del processo di ricerca da parte di Emerson. Il terzo responsabile aziendale ha ricordato le soluzioni proposte da Emerson, ma non era sicuro di come queste soluzioni potessero essere implementate.
+Durante la riunione, uno dei responsabili aziendali si è soffermato sui 10 minuti dedicati da Emerson ai reclami dei clienti. Dopo la riunione, era l’unica cosa che ricordava. Un altro responsabile si è concentrato soprattutto sulla descrizione del processo di ricerca fatta da Emerson. Il terzo ha ricordato le soluzioni proposte da Emerson, ma non era sicuro di come si potessero attuare. 
 
-Nella situazione sopra descritta, si può vedere che c'è stato un divario significativo tra ciò che Emerson voleva che i responsabili aziendali comprendessero e ciò che effettivamente hanno tratto dalla riunione. Di seguito è riportato un altro approccio che Emerson potrebbe considerare.
+Nella situazione descritta sopra, si nota una notevole differenza tra ciò che Emerson voleva che i responsabili aziendali capissero e ciò che hanno effettivamente ricavato dalla riunione. Di seguito viene illustrato un altro approccio che Emerson potrebbe prendere in considerazione.
 
-Come potrebbe Emerson migliorare questo approccio?  
-Contesto, Conflitto, Climax, Chiusura, Conclusione  
-**Contesto** - Emerson potrebbe dedicare i primi 5 minuti a introdurre l'intera situazione e assicurarsi che i responsabili aziendali comprendano come i problemi influenzano metriche critiche per l'azienda, come il fatturato.
+Come potrebbe Emerson migliorare questo approccio? 
+Contesto, conflitto, culmine, chiusura, conclusione
+**Contesto** - Emerson potrebbe dedicare i primi 5 minuti a presentare l’intera situazione e assicurarsi che i responsabili aziendali capiscano in che modo i problemi influiscono su metriche fondamentali per l’azienda, come i ricavi. 
 
-Potrebbe essere presentato in questo modo: "Attualmente, la valutazione della nostra app nello store è di 2.5. Le valutazioni nello store sono fondamentali per l'ottimizzazione dello store, che influisce su quanti utenti vedono la nostra app nelle ricerche e su come la nostra app viene percepita dai potenziali utenti. E, naturalmente, il numero di utenti che abbiamo è direttamente legato al fatturato."
+Si potrebbe impostare così: «Al momento, la valutazione della nostra app nell’app store è 2,5. Le valutazioni nell’app store sono fondamentali per l’ottimizzazione dell’app store, che influisce sul numero di utenti che vedono la nostra app nei risultati di ricerca e sulla percezione che i potenziali utenti hanno della nostra app. E, naturalmente, il numero di utenti è direttamente collegato ai ricavi».
 
-**Conflitto** Emerson potrebbe poi dedicare i successivi 5 minuti circa a parlare del conflitto.
+**Conflitto** Emerson potrebbe poi dedicare i 5 minuti successivi circa a parlare del conflitto.
 
-Potrebbe essere presentato così: "Gli utenti inviano il 42% in più di reclami e segnalazioni di bug nei fine settimana. I clienti che inviano un reclamo che rimane senza risposta per oltre 48 ore sono il 32% meno propensi a dare alla nostra app una valutazione superiore a 2 nello store. Migliorare la valutazione della nostra app nello store a 4 aumenterebbe la visibilità del 20-30%, il che, secondo le mie proiezioni, incrementerebbe il fatturato del 10%." Naturalmente, Emerson dovrebbe essere pronto a giustificare questi numeri.
+Potrebbe dire: «La nostra ipotesi è che i ritardi nelle risposte contribuiscano a valutazioni più basse. Lo scenario ipotizza una probabilità maggiore del 32% di ricevere una valutazione pari a 1 o 2 quando un reclamo resta senza risposta per oltre 48 ore. Dobbiamo verificare questo confronto e analizzare i tempi di risposta nei fine settimana prima di consigliare un cambiamento nell’organico». Un aumento relativo del 32% non equivale a un aumento di 32 punti percentuali. Anche qualsiasi previsione sulla visibilità o sui ricavi richiederebbe prove e un’indicazione dell’incertezza.
 
-**Climax** Dopo aver stabilito le basi, Emerson potrebbe passare al Climax per circa 5 minuti.
+**Culmine** Dopo aver posto le basi, Emerson potrebbe dedicare circa 5 minuti al culmine. 
 
-Emerson potrebbe introdurre le soluzioni proposte, spiegare come queste soluzioni affrontano i problemi evidenziati, come potrebbero essere integrate nei flussi di lavoro esistenti, quanto costano, quale sarebbe il ROI delle soluzioni e magari mostrare alcuni screenshot o wireframe di come apparirebbero se implementate. Emerson potrebbe anche condividere testimonianze di utenti che hanno aspettato oltre 48 ore per ricevere una risposta al loro reclamo, e persino una testimonianza di un attuale rappresentante del servizio clienti dell'azienda che commenta il sistema di ticketing attuale.
+Dopo aver posto le basi, Emerson potrebbe presentare le soluzioni proposte e spiegare come affronterebbero i problemi descritti, come potrebbero essere integrate nei flussi di lavoro esistenti, quanto costerebbero e quale sarebbe il loro ROI. Potrebbe anche mostrare alcune schermate o bozze dell’aspetto delle soluzioni una volta implementate. Potrebbe inoltre condividere le testimonianze di utenti che hanno dovuto attendere oltre 48 ore prima che il loro reclamo venisse gestito e quella di un addetto al servizio clienti dell’azienda che possa esprimere un parere sull’attuale sistema di gestione dei ticket. 
 
-**Chiusura** Ora Emerson può dedicare 5 minuti a ribadire i problemi affrontati dall'azienda, rivedere le soluzioni proposte e spiegare perché queste soluzioni sono quelle giuste.
+**Chiusura** A questo punto, Emerson può dedicare 5 minuti a riassumere i problemi dell’azienda, riprendere le soluzioni proposte e spiegare perché sono quelle giuste. 
 
-**Conclusione** Poiché si tratta di una riunione con pochi stakeholder in cui verrà utilizzata una comunicazione bidirezionale, Emerson potrebbe pianificare di lasciare 10 minuti per le domande, per assicurarsi che qualsiasi cosa confusa per i responsabili aziendali venga chiarita prima della fine della riunione.
+**Conclusione** Poiché si tratta di una riunione con alcuni portatori di interesse, in cui ci sarà uno scambio di comunicazioni, Emerson potrebbe riservare 10 minuti alle domande, per chiarire eventuali dubbi dei responsabili aziendali prima della fine della riunione. 
 
-Se Emerson adottasse l'approccio #2, è molto più probabile che i responsabili aziendali trarrebbero dalla riunione esattamente ciò che Emerson intendeva comunicare: che il modo in cui vengono gestiti i reclami e i bug potrebbe essere migliorato, e che ci sono 2 soluzioni che potrebbero essere implementate per realizzare questo miglioramento. Questo approccio sarebbe un modo molto più efficace per comunicare i dati e la storia che Emerson vuole trasmettere.
+Se Emerson adottasse l’approccio #2, sarebbe molto più probabile che i responsabili aziendali ricavassero dalla riunione proprio ciò che Emerson intendeva trasmettere: che la gestione dei reclami e dei bug potrebbe essere migliorata e che esistono due soluzioni applicabili per riuscirci. Questo approccio sarebbe molto più efficace per comunicare i dati e la storia che Emerson vuole raccontare.  
 
-# Conclusione  
-### Riepilogo dei punti principali  
-- Comunicare significa trasmettere o scambiare informazioni.  
-- Quando si comunicano dati, l'obiettivo non dovrebbe essere semplicemente trasmettere numeri al pubblico. L'obiettivo dovrebbe essere comunicare una storia informata dai dati.  
-- Esistono 2 tipi di comunicazione: Comunicazione Unidirezionale (informazioni comunicate senza intenzione di una risposta) e Comunicazione Bidirezionale (informazioni comunicate in modo interattivo).  
-- Ci sono molte strategie che si possono utilizzare per raccontare una storia con i dati. Le 5 strategie che abbiamo esaminato sono:  
-  - Comprendere il proprio pubblico, il proprio mezzo e il proprio metodo di comunicazione  
-  - Iniziare con la fine in mente  
-  - Approcciare il tutto come una vera e propria storia  
-  - Usare parole e frasi significative  
-  - Usare emozioni  
 
-### Risorse consigliate per studio autonomo  
-[The Five C's of Storytelling - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)  
+## Conclusione
 
-[1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)  
+### Riepilogo dei punti principali
 
-[How to Tell a Story with Data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)  
+ - Comunicare significa trasmettere o scambiare informazioni.
+ - Quando comunichi dei dati, il tuo obiettivo non dovrebbe essere semplicemente quello di presentare dei numeri al pubblico. Dovresti invece raccontare una storia basata sui tuoi dati. 
+ - Esistono due tipi di comunicazione: la comunicazione unidirezionale (in cui le informazioni vengono comunicate senza aspettarsi una risposta) e la comunicazione bidirezionale (in cui le informazioni vengono scambiate in entrambe le direzioni.)
+ - Esistono molte strategie per raccontare una storia con i dati. Le cinque strategie che abbiamo esaminato sono:
+	 - Conosci il tuo pubblico, il tuo mezzo e il tuo metodo di comunicazione
+	 - Parti dal risultato che vuoi ottenere
+	 - Impostala come una vera storia
+	 - Usa parole ed espressioni significative
+	 - Suscita emozioni
 
-[Two-Way Communication: 4 Tips for a More Engaged Workplace (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)  
+### Risorse consigliate per lo studio autonomo
 
-[6 succinct steps to great data storytelling - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)  
+[I cinque elementi della narrazione persuasiva - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
 
-[How to Tell a Story With Data | Lucidchart Blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)  
+[1.4 Le tue responsabilità come comunicatore – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)
 
-[6 Cs of Effective Storytelling on Social Media | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)  
+[Come raccontare una storia con i dati (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)
 
-[The Importance of Emotions In Presentations | Ethos3 - A Presentation Training and Design Agency](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)  
+[Comunicazione bidirezionale: 4 consigli per un ambiente di lavoro più coinvolgente (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)
 
-[Data storytelling: linking emotions and rational decisions (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)  
+[6 passaggi sintetici per raccontare i dati in modo efficace - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)
 
-[Emotional Advertising: How Brands Use Feelings to Get People to Buy (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)  
+[Come raccontare una storia con i dati | Blog di Lucidchart](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)
 
-[Choosing Colors for Your Presentation Slides | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)  
+[I 6 elementi di una narrazione efficace sui social media | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)
 
-[How To Present Data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)  
+[L’importanza delle emozioni nelle presentazioni | Ethos3 - Agenzia di formazione e progettazione di presentazioni](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
 
-[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)  
+[Data storytelling: collegare emozioni e decisioni razionali (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)
 
-[The Power of Story for Your Data (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)  
+[Pubblicità emozionale: come i brand sfruttano i sentimenti per convincere le persone ad acquistare (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)
 
-[Common Mistakes in Data Presentation (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)  
+[Scegliere i colori per le diapositive della presentazione | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)
 
-[Infographic: Here are 15 Common Data Fallacies to Avoid (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)  
+[Come presentare i dati [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)
 
-[Cherry Picking: When People Ignore Evidence that They Dislike – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)  
+[Microsoft Word - Istruzioni per persuadere.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)
 
-[Tell Stories with Data: Communication in Data Science | by Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)  
+[Il potere della narrazione per i tuoi dati (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)
 
-[1. Communicating Data - Communicating Data with Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)  
+[Errori comuni nella presentazione dei dati (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)
 
-## [Quiz post-lezione](https://ff-quizzes.netlify.app/en/ds/quiz/31)  
+[Infografica: 15 fallacie comuni sui dati da evitare (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)
 
-Rivedi ciò che hai appena imparato con il quiz post-lezione sopra!  
+[Cherry picking: quando si ignorano le prove sgradite – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)
 
-## Compito  
+[Raccontare storie con i dati: comunicazione nella data science | di Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)
 
-[Market Research](assignment.md)  
+[1. Comunicare i dati - Comunicare i dati con Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)
+
+## [Quiz dopo la lezione](https://ff-quizzes.netlify.app/en/ds/quiz/31)
+
+Ripassa ciò che hai appena imparato con il quiz dopo la lezione qui sopra!
+
+
+## Compito
+
+[Racconta una storia](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si consiglia una traduzione professionale eseguita da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

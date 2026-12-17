@@ -1,39 +1,20 @@
-# Assegnazione: Scenari di Data Science
+# Riferimento: Scenari di data science
 
-In questo primo compito, ti chiediamo di riflettere su un processo o problema reale in diversi ambiti e su come puoi migliorarlo utilizzando il processo di Data Science. Pensa ai seguenti punti:
+Questi sono possibili approcci, non istruzioni per raccogliere dati personali. Una risposta utile parte da una domanda e raccoglie solo ciò che serve per rispondervi.
 
-1. Quali dati puoi raccogliere?
-1. Come li raccoglieresti?
-1. Come conserveresti i dati? Quanto grandi potrebbero essere i dati?
-1. Quali intuizioni potresti ottenere da questi dati? Quali decisioni potremmo prendere basandoci sui dati?
+| Ambito | Domanda e dati minimi | Raccolta e archiviazione | Possibili conclusioni e limiti | Misure di tutela |
+|---|---|---|---|---|
+| Istruzione | Quali concetti richiedono spiegazioni più chiare? Raccogliere feedback anonimi facoltativi e risultati aggregati delle singole domande dei quiz. | Offrire moduli di feedback accessibili; archiviare i conteggi aggregati in una tabella ad accesso limitato ed eliminare le risposte grezze dopo averle esaminate. | Individuare i concetti difficili, non gli «studenti poco capaci». La sola frequenza o i soli voti non permettono di stabilirne la causa; il lavoro, la disabilità e le responsabilità di cura possono influire sulla partecipazione. | Non usare il riconoscimento facciale, il tracciamento dei dispositivi o classifiche pubbliche delle presenze. Evitare gruppi così piccoli da rivelare le identità; offrire un metodo di risposta non digitale. |
+| Vaccinazione | Quali orari degli appuntamenti in ambulatorio sono poco utilizzati? Usare dati aggregati sulle prenotazioni, sulla disponibilità e sui tempi di attesa, suddivisi per aree sufficientemente ampie. | Usare riepiloghi autorizzati degli ambulatori; conservare separatamente i dati operativi, con accesso limitato e un periodo di conservazione definito. | Modificare gli orari degli ambulatori o offrire trasporti accessibili; un basso numero di prenotazioni non dimostra una mancata volontà di vaccinarsi. | Non pubblicare cartelle cliniche individuali né penalizzare le persone sulla base di uno stato vaccinale dedotto. Esaminare insieme alla comunità gli ostacoli all'accesso. |
+| Produttività | Quando mi sento più in grado di concentrarmi? Registrare volontariamente la durata delle attività e un'indicazione approssimativa del livello di energia. | Un foglio di calcolo personale in locale, da rivedere ogni settimana e cancellare quando non è più utile. | Confrontare i miei schemi personali senza sostenere che esista un orario migliore per tutti o che vi sia un nesso causale. | Non monitorare gli schermi, i messaggi o i dispositivi dei colleghi; evitare di registrare informazioni su altre persone. |
 
-Prova a pensare a 3 diversi problemi/processi e descrivi ciascuno dei punti sopra per ogni ambito.
+## Valutazione
 
-Ecco alcuni ambiti e problemi che possono aiutarti a iniziare a riflettere:
-
-1. Come puoi utilizzare i dati per migliorare il processo educativo per i bambini nelle scuole?
-1. Come puoi utilizzare i dati per controllare la vaccinazione durante una pandemia?
-1. Come puoi utilizzare i dati per assicurarti di essere produttivo al lavoro?
-
-## Istruzioni
-
-Compila la seguente tabella (sostituisci gli ambiti suggeriti con i tuoi, se necessario):
-
-| Ambito | Problema | Quali dati raccogliere | Come conservare i dati | Quali intuizioni/decisioni possiamo prendere | 
-|--------|----------|------------------------|------------------------|---------------------------------------------|
-| Educazione | All'università, abbiamo tipicamente una bassa frequenza alle lezioni, e abbiamo l'ipotesi che gli studenti che frequentano le lezioni in media ottengano risultati migliori agli esami. Vogliamo stimolare la frequenza e testare l'ipotesi. | Possiamo monitorare la frequenza attraverso foto scattate dalla telecamera di sicurezza in aula, o tracciando gli indirizzi bluetooth/wifi dei telefoni cellulari degli studenti in aula. I dati degli esami sono già disponibili nel database dell'università. | Nel caso in cui tracciamo le immagini delle telecamere di sicurezza, dobbiamo conservare alcune (5-10) fotografie durante la lezione (dati non strutturati), e poi utilizzare l'AI per identificare i volti degli studenti (convertendo i dati in forma strutturata). | Possiamo calcolare i dati medi di frequenza per ogni studente e verificare se c'è una correlazione con i voti degli esami. Parleremo di più sulla correlazione nella sezione [probabilità e statistica](../../04-stats-and-probability/README.md). Per stimolare la frequenza degli studenti, possiamo pubblicare la classifica settimanale delle presenze sul portale della scuola e sorteggiare premi tra coloro con la frequenza più alta. |
-| Vaccinazione | | | | |
-| Produttività | | | | |
-
-> *Forniamo solo una risposta come esempio, in modo che tu possa avere un'idea di ciò che ci si aspetta in questo compito.*
-
-## Griglia di Valutazione
-
-Esemplare | Adeguato | Da Migliorare
---- | --- | -- |
-Si è stati in grado di identificare fonti di dati ragionevoli, modi per conservare i dati e possibili decisioni/intuizioni per tutti gli ambiti | Alcuni aspetti della soluzione non sono dettagliati, la conservazione dei dati non è discussa, almeno 2 ambiti sono descritti | Solo parti della soluzione basata sui dati sono descritte, è considerato solo un ambito.
+Una risposta completa tratta tre ambiti, giustifica la raccolta e l'archiviazione, indica cosa i dati **non possono** stabilire e include consenso, minimizzazione, accessibilità e conservazione. Sono benvenute soluzioni alternative, purché se ne spieghino i compromessi.
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche potrebbero contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si consiglia una traduzione professionale eseguita da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

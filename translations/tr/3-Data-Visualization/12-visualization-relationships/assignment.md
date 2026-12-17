@@ -1,16 +1,22 @@
-# Arı Kovanına Dalış
+# Arı kovanının derinliklerine dalın
 
-## Talimatlar
+## Yönergeler
 
-Bu derste, arıların ve bal üretiminin belirli bir zaman dilimindeki verilerini incelemeye başladınız. Bu dönem, genel olarak arı kolonisi nüfusundaki kayıpları da içeriyor. Bu veri setini daha derinlemesine inceleyin ve eyalet bazında ve yıl bazında arı nüfusunun sağlığını anlatan bir not defteri oluşturun. Bu veri seti hakkında ilginç bir şey keşfediyor musunuz?
+Bu derste, 1998–2012 dönemine ait bildirilen bal üretimini ve koloni sayılarını incelediniz. Eyaletleri ve yılları en az üç farklı grafik türüyle karşılaştıran bir not defteri oluşturun. R izlemindeki öğrenciler, aynı grafik ve açıklamaları içeren açıklamalı bir R betiği kullanabilir.
 
-## Değerlendirme Ölçütleri
+Eksik eyalet/yıl kapsamını toplamları karşılaştırmadan önce kontrol edin.
 
-| Örnek Niteliğinde                                                                                                                                    | Yeterli                                 | Geliştirme Gerekiyor                     |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------- |
-| Veri setinin eyalet bazında ve yıl bazında farklı yönlerini gösteren en az üç farklı grafikle açıklamalı bir hikaye sunan bir not defteri hazırlanmıştır | Not defteri bu unsurlardan birini eksik sunuyor | Not defteri bu unsurlardan ikisini eksik sunuyor |
+Bir bulguya ve bir sınırlamaya yer verin. Koloni sayıları ve bal verimi, arıların bireysel sağlığının, hastalıkların veya koloni çöküşü bozukluğunun doğrudan ölçümleri değildir. Bir ilişkiyi nedenin kanıtı olarak tanımlamayın veya bu tarihsel kayıtları günümüze genellemeyin.
+
+## Değerlendirme ölçütleri
+
+| Üstün                                                                                                                                               | Yeterli                                 | Geliştirilmeli                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| Veri kümesinin farklı yönlerini eyaletler arasında ve yıllar içinde gösteren en az üç farklı grafikle desteklenmiş, anlatı içeren bir not defteri sunulmuş | Not defterinde bu öğelerden biri eksik | Not defterinde bu öğelerden ikisi eksik |
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlama veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

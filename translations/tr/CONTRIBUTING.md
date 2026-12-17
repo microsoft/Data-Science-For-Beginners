@@ -1,90 +1,100 @@
-# Veri Bilimine Giriş için Katkıda Bulunma
+# Yeni Başlayanlar İçin Veri Bilimine Katkıda Bulunma
 
-Veri Bilimine Giriş müfredatına katkıda bulunma ilginiz için teşekkür ederiz! Topluluktan gelen katkıları memnuniyetle karşılıyoruz.
+Yeni Başlayanlar İçin Veri Bilimi müfredatına katkıda bulunmakla ilgilendiğiniz için teşekkür ederiz! Topluluğun katkılarını memnuniyetle karşılıyoruz.
 
 ## İçindekiler
 
-- [Davranış Kuralları](../..)
-- [Nasıl Katkıda Bulunabilirim?](../..)
-- [Başlarken](../..)
-- [Katkı Kuralları](../..)
-- [Pull Request Süreci](../..)
-- [Stil Kuralları](../..)
-- [Katkıda Bulunma Lisans Anlaşması](../..)
+- [Davranış Kuralları](#code-of-conduct)
+- [Nasıl Katkıda Bulunabilirim?](#how-can-i-contribute)
+- [Başlarken](#getting-started)
+- [Katkı Kuralları](#contribution-guidelines)
+- [Çekme İsteği Süreci](#pull-request-process)
+- [Biçem Kuralları](#style-guidelines)
+- [Katılımcı Lisans Sözleşmesi](#contributor-license-agreement)
 
 ## Davranış Kuralları
 
-Bu proje [Microsoft Açık Kaynak Davranış Kuralları](https://opensource.microsoft.com/codeofconduct/) benimsemiştir. Daha fazla bilgi için [Davranış Kuralları SSS](https://opensource.microsoft.com/codeofconduct/faq/) bölümüne bakabilir veya ek sorularınız ya da yorumlarınız için [opencode@microsoft.com](mailto:opencode@microsoft.com) adresine e-posta gönderebilirsiniz.
+Bu proje, [Microsoft Açık Kaynak Davranış Kuralları'nı](https://opensource.microsoft.com/codeofconduct/).
+Daha fazla bilgi için [Davranış Kuralları SSS'sine](https://opensource.microsoft.com/codeofconduct/faq/)
+veya şu adrese [opencode@microsoft.com](mailto:opencode@microsoft.com) ek sorularınızı veya yorumlarınızı iletebilirsiniz.
 
 ## Nasıl Katkıda Bulunabilirim?
 
-### Hata Bildirme
+### Hataları Bildirme
 
-Hata raporları oluşturmadan önce, mevcut sorunları kontrol ederek yinelenen raporları önleyin. Hata raporu oluştururken mümkün olduğunca fazla ayrıntı ekleyin:
+Kurs veya kurulumla ilgili sorularınızı
+[özel Discord kanalında](https://aka.ms/foundry/discord).
+Yeniden oluşturulabilir bir ders veya örnek hatası için yinelenen bildirimlerden kaçınmak üzere mevcut
+[sorunları](https://github.com/microsoft/Data-Science-For-Beginners/issues) kontrol edin.
+Sorunun hata olup olmadığından emin değilseniz Discord'da sorun ve neler denediğinizi paylaşın.
+Hata bildirimi oluştururken mümkün olduğunca fazla ayrıntı ekleyin:
 
 - **Açık ve açıklayıcı bir başlık kullanın**
-- **Sorunu yeniden oluşturmak için gereken adımları ayrıntılı olarak açıklayın**
-- **Spesifik örnekler sağlayın** (kod parçacıkları, ekran görüntüleri)
+- **Sorunu yeniden oluşturmak için gereken adımları tam olarak açıklayın**
+- **Belirli örnekler verin** (kod parçacıkları, ekran görüntüleri)
 - **Gözlemlediğiniz davranışı ve beklediğiniz sonucu açıklayın**
-- **Ortam detaylarınızı ekleyin** (işletim sistemi, Python sürümü, tarayıcı)
+- **Ortamınızla ilgili ayrıntıları ekleyin** (İşletim sistemi, Python sürümü, tarayıcı)
+
+Bildirime veya ekran görüntülerine kimlik bilgilerini ya da özel verileri eklemeyin. Şüphelendiğiniz
+güvenlik açıklarını, açıklandığı şekilde özel olarak bildirin: [SECURITY.md](SECURITY.md).
 
 ### İyileştirme Önerileri
 
-İyileştirme önerileri memnuniyetle karşılanır! Öneri yaparken:
+İyileştirme önerilerinizi memnuniyetle karşılıyoruz! İyileştirme önerirken:
 
 - **Açık ve açıklayıcı bir başlık kullanın**
 - **Önerilen iyileştirmeyi ayrıntılı olarak açıklayın**
-- **Bu iyileştirmenin neden faydalı olacağını açıklayın**
-- **Diğer projelerdeki benzer özellikleri listeleyin (varsa)**
+- **Bu iyileştirmenin neden yararlı olacağını açıklayın**
+- **Uygunsa diğer projelerdeki benzer özellikleri listeleyin**
 
-### Dokümantasyona Katkıda Bulunma
+### Belgelere Katkıda Bulunma
 
-Dokümantasyon iyileştirmeleri her zaman takdir edilir:
+Belgelere yönelik iyileştirmeler her zaman memnuniyetle karşılanır:
 
-- **Yazım hatalarını ve dilbilgisi hatalarını düzeltin**
-- **Açıklamaların netliğini artırın**
-- **Eksik dokümantasyonu ekleyin**
-- **Güncel olmayan bilgileri güncelleyin**
-- **Örnekler veya kullanım durumları ekleyin**
+- **Yazım ve dilbilgisi hatalarını düzeltin**
+- **Açıklamaların anlaşılırlığını artırın**
+- **Eksik belgeleri ekleyin**
+- **Güncelliğini yitirmiş bilgileri güncelleyin**
+- **Örnekler veya kullanım senaryoları ekleyin**
 
-### Kod Katkıları
+### Koda Katkıda Bulunma
 
-Kod katkıları memnuniyetle karşılanır, örneğin:
+Aşağıdakiler dahil kod katkılarını memnuniyetle karşılıyoruz:
 
 - **Yeni dersler veya alıştırmalar**
 - **Hata düzeltmeleri**
 - **Mevcut not defterlerinde iyileştirmeler**
-- **Yeni veri setleri veya örnekler**
-- **Quiz uygulaması iyileştirmeleri**
+- **Yeni veri kümeleri veya örnekler**
+- **Sınav uygulamasında iyileştirmeler**
 
 ## Başlarken
 
 ### Ön Koşullar
 
-Katkıda bulunmadan önce aşağıdakilere sahip olduğunuzdan emin olun:
+Katkıda bulunmadan önce şunlara sahip olduğunuzdan emin olun:
 
 1. Bir GitHub hesabı
-2. Sisteminizde yüklü Git
-3. Python 3.7+ ve Jupyter yüklü
-4. Node.js ve npm (quiz uygulaması katkıları için)
+2. Sisteminizde Git'in yüklü olması
+3. Python 3.12 veya 3.13 ve kök dizindeki `requirements.txt` yerel Python dersleri ortamı
+4. Node.js ve npm (sınav uygulamasına katkı için)
 5. Müfredat yapısına aşinalık
 
 Ayrıntılı kurulum talimatları için [INSTALLATION.md](INSTALLATION.md) dosyasına bakın.
 
-### Fork ve Klonlama
+### Çatallama ve Klonlama
 
-1. GitHub'da **deponun fork'unu oluşturun**
-2. Fork'unuzu yerel olarak **klonlayın**:
+1. **Depoyu çatallayın** GitHub'da
+2. **Çatalladığınız depoyu klonlayın** yerel olarak:
    ```bash
    git clone https://github.com/YOUR-USERNAME/Data-Science-For-Beginners.git
    cd Data-Science-For-Beginners
    ```
-3. **Upstream remote ekleyin**:
+3. **Üst depo uzak kaynağını ekleyin**:
    ```bash
    git remote add upstream https://github.com/microsoft/Data-Science-For-Beginners.git
    ```
 
-### Bir Dal Oluşturun
+### Dal Oluşturma
 
 Çalışmanız için yeni bir dal oluşturun:
 
@@ -95,44 +105,45 @@ git checkout -b fix/your-bug-fix
 ```
 
 Dal adlandırma kuralları:
+
 - `feature/` - Yeni özellikler veya dersler
 - `fix/` - Hata düzeltmeleri
-- `docs/` - Dokümantasyon değişiklikleri
+- `docs/` - Belge değişiklikleri
 - `refactor/` - Kod yeniden düzenleme
 
 ## Katkı Kuralları
 
 ### Ders İçeriği İçin
 
-Yeni dersler eklerken veya mevcut olanları değiştirirken:
+Derslere katkıda bulunurken veya mevcut dersleri değiştirirken:
 
-1. **Mevcut yapıyı takip edin**:
-   - README.md ile ders içeriği
+1. **Mevcut yapıyı izleyin**:
+   - Ders içeriğini içeren README.md
    - Alıştırmalar içeren Jupyter not defteri
-   - Ödev (varsa)
-   - Ön ve son quiz bağlantıları
+   - Ödev (uygunsa)
+   - Ön ve son sınavlara bağlantı
 
 2. **Şu öğeleri ekleyin**:
    - Açık öğrenme hedefleri
    - Adım adım açıklamalar
-   - Yorumlarla birlikte kod örnekleri
-   - Pratik için alıştırmalar
+   - Açıklamalı kod örnekleri
+   - Uygulama alıştırmaları
    - Ek kaynaklara bağlantılar
 
 3. **Erişilebilirliği sağlayın**:
-   - Açık, basit bir dil kullanın
-   - Görseller için alt metin sağlayın
-   - Kod yorumları ekleyin
-   - Farklı öğrenme stillerini göz önünde bulundurun
+   - Açık ve basit bir dil kullanın
+   - Görseller için alternatif metin sağlayın
+   - Kod açıklamaları ekleyin
+   - Farklı öğrenme biçimlerini göz önünde bulundurun
 
 ### Jupyter Not Defterleri İçin
 
-1. **Tüm çıktıları temizleyin**:
+1. **Tüm çıktıları temizleyin** değişiklikleri kaydetmeden önce:
    ```bash
    jupyter nbconvert --clear-output --inplace notebook.ipynb
    ```
 
-2. **Açıklamalar içeren markdown hücreleri ekleyin**
+2. **Markdown hücreleri ekleyin** açıklamalarla birlikte
 
 3. **Tutarlı biçimlendirme kullanın**:
    ```python
@@ -146,11 +157,11 @@ Yeni dersler eklerken veya mevcut olanları değiştirirken:
    # Follow PEP 8 style guidelines
    ```
 
-4. **Not defterinizi tamamen test edin** ve ardından gönderin
+4. **Not defterinizi** göndermeden önce tamamen test edin
 
 ### Python Kodu İçin
 
-[PEP 8](https://www.python.org/dev/peps/pep-0008/) stil kurallarını takip edin:
+Şu standardı izleyin: [PEP 8](https://www.python.org/dev/peps/pep-0008/) biçem kuralları:
 
 ```python
 # Good practices
@@ -168,113 +179,114 @@ def calculate_mean(data):
     return sum(data) / len(data)
 ```
 
-### Quiz Uygulaması Katkıları İçin
+### Sınav Uygulamasına Katkı İçin
 
-Quiz uygulamasını değiştirirken:
+Sınav uygulamasını değiştirirken:
 
 1. **Yerel olarak test edin**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
 
-2. **Linter çalıştırın**:
+2. **Linter'ı çalıştırın**:
    ```bash
    npm run lint
    ```
 
-3. **Başarıyla derleyin**:
+3. **Derlemenin başarılı olduğunu doğrulayın**:
    ```bash
    npm run build
    ```
 
-4. **Vue.js stil rehberini** ve mevcut desenleri takip edin
+4. **Vue.js biçem kılavuzunu izleyin** ve mevcut kalıplara uyun
 
 ### Çeviriler İçin
 
-Çeviriler eklerken veya güncellerken:
+Çeviri eklerken veya güncellerken:
 
-1. `translations/` klasöründeki yapıyı takip edin
-2. Dil kodunu klasör adı olarak kullanın (ör. Fransızca için `fr`)
+1. klasöründeki yapıyı izleyin `translations/` klasör
+2. Klasör adı olarak dil kodunu kullanın (ör. `fr` Fransızca için)
 3. İngilizce sürümle aynı dosya yapısını koruyun
-4. Quiz bağlantılarını dil parametresiyle güncelleyin: `?loc=fr`
+4. Sınav bağlantılarını dil parametresini içerecek şekilde güncelleyin: `?loc=fr`
 5. Tüm bağlantıları ve biçimlendirmeyi test edin
 
-## Pull Request Süreci
+## Çekme İsteği Süreci
 
 ### Göndermeden Önce
 
-1. **Dalınızı en son değişikliklerle güncelleyin**:
+1. **Dalınızı** en son değişikliklerle güncelleyin:
    ```bash
    git fetch upstream
    git rebase upstream/main
    ```
 
 2. **Değişikliklerinizi test edin**:
-   - Değiştirilen tüm not defterlerini çalıştırın
-   - Quiz uygulamasını test edin (değiştirildiyse)
+   - Değişiklik yaptığınız tüm not defterlerini çalıştırın
+   - Değişiklik yaptıysanız sınav uygulamasını test edin
    - Tüm bağlantıların çalıştığını doğrulayın
    - Yazım ve dilbilgisi hatalarını kontrol edin
 
-3. **Değişikliklerinizi commit edin**:
+3. **Değişikliklerinizi kaydedin**:
    ```bash
    git add .
    git commit -m "Brief description of changes"
    ```
    
-   Açık commit mesajları yazın:
-   - Şimdiki zaman kullanın ("Özellik ekle" değil "Özellik eklendi")
-   - Emir kipinde yazın ("İmleci taşı..." değil "İmleç taşınıyor...")
+   Açık kayıt iletileri yazın:
+   - Şimdiki zaman kullanın ("Özellik ekle", "Özellik eklendi" değil)
+   - Emir kipi kullanın ("İmleci taşı...", "İmleci taşır..." değil)
    - İlk satırı 72 karakterle sınırlayın
-   - İlgili sorunları ve pull request'leri referans gösterin
+   - İlgili olduğunda sorunlara ve çekme isteklerine atıfta bulunun
 
-4. **Fork'unuza push yapın**:
+4. **Çatalladığınız depoya gönderin**:
    ```bash
    git push origin feature/your-feature-name
    ```
 
-### Pull Request Oluşturma
+### Çekme İsteği Oluşturma
 
-1. [Depoya](https://github.com/microsoft/Data-Science-For-Beginners) gidin
+1. Şuraya gidin: [depo](https://github.com/microsoft/Data-Science-For-Beginners)
 2. "Pull requests" → "New pull request" seçeneğine tıklayın
 3. "compare across forks" seçeneğine tıklayın
-4. Fork ve dalınızı seçin
+4. Çatalladığınız depoyu ve dalı seçin
 5. "Create pull request" seçeneğine tıklayın
 
-### PR Başlık Formatı
+### Çekme İsteği Başlık Biçimi
 
-Açık, açıklayıcı başlıklar kullanın ve şu formatı takip edin:
+Şu biçime uygun, açık ve açıklayıcı başlıklar kullanın:
 
-```
+```text
 [Component] Brief description
 ```
 
 Örnekler:
-- `[Ders 7] Python not defteri import hatasını düzelt`
-- `[Quiz Uygulaması] Almanca çeviri ekle`
-- `[Dokümanlar] README'yi yeni ön koşullarla güncelle`
-- `[Düzeltme] Görselleştirme dersindeki veri yolunu düzelt`
 
-### PR Açıklaması
+- `[Lesson 7] Fix Python notebook import error`
+- `[Quiz App] Add German translation`
+- `[Docs] Update README with new prerequisites`
+- `[Fix] Correct data path in visualization lesson`
 
-PR açıklamanıza şunları ekleyin:
+### Çekme İsteği Açıklaması
+
+Çekme isteği açıklamanıza şunları ekleyin:
 
 - **Ne**: Hangi değişiklikleri yaptınız?
 - **Neden**: Bu değişiklikler neden gerekli?
 - **Nasıl**: Değişiklikleri nasıl uyguladınız?
 - **Test**: Değişiklikleri nasıl test ettiniz?
-- **Ekran Görüntüleri**: Görsel değişiklikler için ekran görüntüleri ekleyin
-- **İlgili Sorunlar**: İlgili sorunlara bağlantı verin (ör. "Fixes #123")
+- **Ekran görüntüleri**: Görsel değişiklikler için ekran görüntüleri ekleyin
+- **İlgili Sorunlar**: İlgili sorunlara bağlantı verin (ör. "Düzeltir #123")
 
 ### İnceleme Süreci
 
-1. **Otomatik kontroller** PR'nizde çalıştırılacak
-2. **Bakıcılar katkınızı inceleyecek**
-3. **Geri bildirimi ele alın** ve ek commit'ler yapın
-4. Onaylandıktan sonra, bir **bakıcı PR'nizi birleştirecek**
+1. **Otomatik denetimler** çekme isteğinizde çalıştırılır
+2. **Bakım sorumluları** katkınızı inceleyecektir
+3. **Geri bildirimleri ele alın** ek kayıtlar oluşturarak
+4. Onaylandıktan sonra bir **bakım sorumlusu çekme isteğinizi birleştirir** çekme isteğinizi
 
-### PR'niz Birleştirildikten Sonra
+### Çekme İsteğiniz Birleştirildikten Sonra
 
 1. Dalınızı silin:
    ```bash
@@ -282,34 +294,34 @@ PR açıklamanıza şunları ekleyin:
    git push origin --delete feature/your-feature-name
    ```
 
-2. Fork'unuzu güncelleyin:
+2. Çatalladığınız depoyu güncelleyin:
    ```bash
    git checkout main
    git pull upstream main
    git push origin main
    ```
 
-## Stil Kuralları
+## Biçem Kuralları
 
 ### Markdown
 
-- Tutarlı başlık seviyeleri kullanın
-- Bölümler arasında boş satırlar ekleyin
-- Dil belirticileriyle kod blokları kullanın:
+- Tutarlı başlık düzeyleri kullanın
+- Bölümler arasında boş satırlar bırakın
+- Dil belirteçleriyle kod blokları kullanın:
   ````markdown
   ```python
   import pandas as pd
   ```
   ````
-- Görseller için alt metin ekleyin: `![Alt metin](../../translated_images/tr/image.4ee84a82b5e4c9e6651b13fd27dcf615e427ec584929f2cef7167aa99151a77a.png)`
+- Görsellere alternatif metin ekleyin: `![Alt text](image.png)`
 - Satır uzunluklarını makul tutun (yaklaşık 80-100 karakter)
 
 ### Python
 
-- PEP 8 stil rehberini takip edin
+- PEP 8 biçem kılavuzuna uyun
 - Anlamlı değişken adları kullanın
-- Fonksiyonlara docstring ekleyin
-- Uygun yerlerde tür ipuçları ekleyin:
+- İşlevlere docstring ekleyin
+- Uygun olduğunda tür ipuçları ekleyin:
   ```python
   def process_data(df: pd.DataFrame) -> pd.DataFrame:
       """Process the input dataframe."""
@@ -318,35 +330,43 @@ PR açıklamanıza şunları ekleyin:
 
 ### JavaScript/Vue.js
 
-- Vue.js 2 stil rehberini takip edin
+- Mevcut Vue.js 3 bileşen kalıplarını izleyin
 - Sağlanan ESLint yapılandırmasını kullanın
-- Modüler, yeniden kullanılabilir bileşenler yazın
-- Karmaşık mantık için yorumlar ekleyin
+- Modüler ve yeniden kullanılabilir bileşenler yazın
+- Karmaşık mantık için açıklamalar ekleyin
 
-### Dosya Organizasyonu
+### Dosya Düzeni
 
 - İlgili dosyaları bir arada tutun
 - Açıklayıcı dosya adları kullanın
-- Mevcut dizin yapısını takip edin
-- Gereksiz dosyaları commit etmeyin (.DS_Store, .pyc, node_modules, vb.)
+- Mevcut dizin yapısını izleyin
+- Gereksiz dosyaları kaydetmeyin (.DS_Store, .pyc, node_modules, vb.)
 
-## Katkıda Bulunma Lisans Anlaşması
+## Katılımcı Lisans Sözleşmesi
 
-Bu proje katkıları ve önerileri memnuniyetle karşılar. Çoğu katkı, bize katkınızı kullanma hakkını verdiğinizi ve bu hakkı gerçekten verdiğinizi beyan eden bir Katkıda Bulunma Lisans Anlaşması (CLA) kabul etmenizi gerektirir. Ayrıntılar için https://cla.microsoft.com adresini ziyaret edin.
+Bu proje katkıları ve önerileri memnuniyetle karşılar. Çoğu katkı için
+bir Katılımcı Lisans Sözleşmesi'ni kabul etmeniz gerekir (CLA) katkınızı kullanma haklarına sahip olduğunuzu
+ve bu hakları bize gerçekten verdiğinizi beyan ederek. Ayrıntılar için şu adresi ziyaret edin:
+https://cla.microsoft.com.
 
-Bir pull request gönderdiğinizde, bir CLA-bot otomatik olarak bir CLA sağlayıp sağlamanız gerekip gerekmediğini belirleyecek ve PR'yi uygun şekilde işaretleyecektir (ör. etiket, yorum). Bot tarafından sağlanan talimatları takip etmeniz yeterlidir. Bu işlemi, CLA kullanan tüm depolar için yalnızca bir kez yapmanız gerekecek.
+Bir çekme isteği gönderdiğinizde CLA-bot, aşağıdakileri sağlayıp sağlamanız gerek
+tiğini otomatik olarak belirler ve çekme isteğinizi uygun şekilde işaretler (ör. etiket, yorum). Bot tarafından sağlanan
+talimatları uygulamanız yeterlidir. CLA'yı kullanan tüm depolarda bu işlemi yalnızca bir kez yapmanız gerekir.
 
-## Sorular?
+## Sorularınız mı var?
 
-- [Discord Kanalımız #data-science-for-beginners](https://aka.ms/ds4beginners/discord) adresine göz atın
-- [Discord topluluğumuza](https://aka.ms/ds4beginners/discord) katılın
-- Mevcut [sorunları](https://github.com/microsoft/Data-Science-For-Beginners/issues) ve [pull request'leri](https://github.com/microsoft/Data-Science-For-Beginners/pulls) inceleyin
+Kurs veya kurulum yardımı için
+[özel Discord kanalında](https://aka.ms/foundry/discord).
+Şuraya bakın: [SUPPORT.md](SUPPORT.md) kurulum kılavuzları ve
+yeniden oluşturulabilir hataları bildirme veya özellik isteğinde bulunma talimatları için.
 
 ## Teşekkürler!
 
-Katkılarınız bu müfredatı herkes için daha iyi hale getiriyor. Katkıda bulunmak için zaman ayırdığınız için teşekkür ederiz!
+Katkılarınız bu müfredatı herkes için daha iyi hale getiriyor. Katkıda bulunmaya zaman ayırdığınız için teşekkür ederiz!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul edilmez.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

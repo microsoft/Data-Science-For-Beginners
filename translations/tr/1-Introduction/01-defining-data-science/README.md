@@ -11,6 +11,7 @@
 ## [Ders öncesi testi](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Veri Nedir?
+
 Günlük yaşamımızda sürekli verilerle çevriliyiz. Şu anda okuduğunuz metin veridir. Akıllı telefonunuzdaki arkadaşlarınızın telefon numaraları listesi de saatinizde gösterilen güncel saat de veridir. İnsanlar olarak paramızı sayarken veya arkadaşlarımıza mektup yazarken doğal olarak verilerle çalışırız.
 
 Ancak bilgisayarların ortaya çıkmasıyla veri çok daha önemli hale geldi. Bilgisayarların temel görevi hesaplamalar yapmaktır, ancak çalışmak için verilere ihtiyaç duyarlar. Bu nedenle bilgisayarların verileri nasıl sakladığını ve işlediğini anlamamız gerekir.
@@ -33,6 +34,7 @@ Bu tanım, veri biliminin şu önemli yönlerini vurgular:
 > Veri biliminin bir diğer önemli yönü, verilerin bilgisayarlarla nasıl toplanabileceğini, saklanabileceğini ve işlenebileceğini incelemesidir. İstatistik bize matematiksel temeller sunarken veri bilimi, verilerden gerçek içgörüler elde etmek için matematiksel kavramları uygular.
 
 Veri bilimine bakmanın yollardan biri (bu yaklaşım [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) ile ilişkilendirilir; veri bilimini ayrı bir bilim paradigması olarak görmektir:
+
 * **Ampirik**, çoğunlukla gözlemlere ve deney sonuçlarına dayanır
 * **Teorik**, mevcut bilimsel bilgilerden yeni kavramlar ortaya çıkar
 * **Hesaplamalı**, hesaplamalı deneylere dayanarak yeni ilkeler keşfederiz
@@ -45,51 +47,50 @@ Veri her yerde bulunduğundan, veri biliminin kendisi de birçok disiplinle kesi
 <dl>
 <dt>Veritabanları</dt>
 <dd>
-Önemli bir konu, verilerin <b>nasıl saklanacağıdır</b> yani daha hızlı işlemeye olanak sağlayacak şekilde nasıl yapılandırılacağıdır. Yapılandırılmış ve yapılandırılmamış verileri saklayan farklı veritabanı türleri vardır; bunları <a href="../../2-Working-With-Data/README.md">kursumuzda inceleyeceğiz</a>.
+Kritik bir husus <b>verilerin nasıl depolanacağıdır</b> yani daha hızlı işlemeye olanak tanıyacak şekilde nasıl yapılandırılacağıdır. Yapılandırılmış ve yapılandırılmamış verileri depolayan farklı veritabanı türleri vardır; bunları <a href="../../2-Working-With-Data/README.md">dersimizde ele alacağız</a>.
 </dd>
 <dt>Büyük Veri</dt>
 <dd>
-Çoğu zaman nispeten basit bir yapıya sahip çok büyük miktarda veriyi saklamamız ve işlememiz gerekir. Bu verileri bir bilgisayar kümesinde dağıtık biçimde saklamak ve verimli bir şekilde işlemek için özel yaklaşımlar ve araçlar vardır.
+Çoğu zaman, görece basit bir yapıya sahip çok büyük miktarda veriyi depolamamız ve işlememiz gerekir. Bu verileri bir bilgisayar kümesinde dağıtık biçimde depolamak ve verimli bir şekilde işlemek için özel yaklaşımlar ve araçlar vardır.
 </dd>
-<dt>Makine Öğrenmesi</dt>
+<dt>Makine Öğrenimi</dt>
 <dd>
-Verileri anlamanın bir yolu, istenen bir sonucu tahmin edebilecek bir <b>model oluşturmaktır</b> Verilerden model geliştirmeye <b>makine öğrenmesi</b>denir. Daha fazla bilgi edinmek için şu müfredatımıza göz atabilirsiniz: <a href="https://aka.ms/ml-beginners">Yeni Başlayanlar için Makine Öğrenmesi</a> müfredatı.
+Verileri anlamanın bir yolu <b>bir model oluşturmaktır</b> ; böylece model istenen bir sonucu tahmin edebilir. Verilerden model geliştirmeye <b>makine öğrenimi</b>denir. Bu konuda daha fazla bilgi edinmek için <a href="https://aka.ms/ml-beginners">Yeni Başlayanlar İçin Makine Öğrenimi</a> Müfredatımıza göz atabilirsiniz.
 </dd>
 <dt>Yapay Zekâ</dt>
 <dd>
-Yapay zekâ (YZ) da verilere dayanır ve insan düşünce süreçlerini taklit eden yüksek karmaşıklıkta modeller oluşturmayı içerir. Makine öğrenmesi, yapay zekânın bir alanıdır. Yapay zekâ yöntemleri çoğu zaman yapılandırılmamış verileri (örneğin doğal dili) yapılandırılmış içgörülere dönüştürmemizi sağlar.
+Yapay zekâ (YZ) akıl yürütme, algılama ve dil işleme gibi görevleri yerine getiren sistemler geliştirir. Bazı yaklaşımlar öğrenilmiş modeller kullanırken, diğerleri açık kurallardan yararlanır. Makine öğrenimi, yapay zekânın bir alanıdır. Bu sistemler metinlerden veya görüntülerden yapılandırılmış bilgiler çıkarmaya yardımcı olabilir, ancak tahminleri insana benzer bir anlayışa sahip olduklarını göstermez.
 </dd>
 <dt>Görselleştirme</dt>
 <dd>
-Çok büyük miktarda veri insanlar için anlaşılması güçtür; ancak bu verileri kullanarak yararlı görselleştirmeler oluşturduğumuzda onları daha iyi anlayabilir ve bazı sonuçlar çıkarabiliriz. Bu nedenle bilgileri görselleştirmenin birçok yolunu bilmek önemlidir; bu konuyu kursumuzun şu bölümünde ele alacağız: <a href="../../3-Data-Visualization/README.md">3. Bölüm</a> İlgili alanlar arasında <b>İnfografikler</b>ve <b>İnsan-Bilgisayar Etkileşimi</b> de genel olarak yer alır. 
+İnsanlar için çok büyük miktarda veriyi anlamak zordur; ancak bu verileri kullanarak yararlı görselleştirmeler oluşturduğumuzda verileri daha iyi anlayabilir ve bazı sonuçlara varabiliriz. Bu nedenle, bilgileri görselleştirmenin birçok yolunu bilmek önemlidir; bunları dersimizin <a href="../../3-Data-Visualization/README.md">3. Bölüm</a> 'ünde ele alacağız. İlgili alanlar arasında <b>infografikler</b>ve <b>genel olarak İnsan-Bilgisayar Etkileşimi</b> de bulunur. 
 </dd>
 </dl>
 
 ## Veri Türleri
 
-Daha önce de belirttiğimiz gibi veri her yerdedir. Yalnızca onu doğru şekilde yakalamamız gerekir!  Şu veri türleri arasında ayrım yapmak yararlıdır: **yapılandırılmış** ve **yapılandırılmamış** veriler. İlki genellikle iyi yapılandırılmış bir biçimde, çoğunlukla bir tablo veya tablolar dizisi olarak temsil edilirken ikincisi yalnızca bir dosya koleksiyonudur. Bazen **yarı yapılandırılmış** verilerden de söz edebiliriz; bunlar, büyük farklılıklar gösterebilen bir tür yapıya sahiptir.
+Daha önce de belirttiğimiz gibi, veriler her yerde bulunur. Şu iki tür arasında ayrım yapmak yararlıdır: **yapılandırılmış** ve **yapılandırılmamış** temsil biçimleri. Yapılandırılmış veriler, genellikle bir tablo veya tablo koleksiyonu biçiminde, tanımlanmış bir şemayı izler. Düzyazı veya görsel gibi yapılandırılmamış içerikler doğrudan tablo biçiminde bir şemayı izlemez. **Yarı yapılandırılmış** veriler, mutlaka tek bir sabit tablo düzenini paylaşmaksızın adlandırılmış alanlar veya etiketler gibi özelliklerden yararlanır. Bir dosya bu temsil biçimlerinden herhangi birini içerebilir.
 
 | Yapılandırılmış                                                                   | Yarı yapılandırılmış                                                                                | Yapılandırılmamış                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
 | Telefon numaralarıyla birlikte kişi listesi                                      | Bağlantılar içeren Wikipedia sayfaları                                                                     | Encyclopedia Britannica metni        |
-| Son 20 yıl boyunca bir binanın tüm odalarındaki her dakikaya ait sıcaklık değerleri | Yazar, yayın tarihi ve özet bilgilerini içeren JSON biçiminde bilimsel makale koleksiyonu | Kurumsal belgeleri içeren dosya paylaşımı     |
-| Binaya giren tüm kişilerin yaş ve cinsiyet verileri                  | İnternet sayfaları                                                                                 | Güvenlik kamerasından alınan ham video akışı |
+| Son 20 yılda her dakika bir binanın tüm odalarındaki sıcaklık | Yazarları, yayın tarihi ve özetiyle birlikte JSON biçiminde bilimsel makale koleksiyonu | Kurumsal belgelerin bulunduğu dosya paylaşımı     |
+| Bir binaya saat başına giren ziyaretçi sayısı                              | İnternet sayfaları                                                                                 | İzin alınarak kullanılan görseller             |
 
 ## Veri Nereden Elde Edilir?
 
 Çok sayıda olası veri kaynağı vardır ve bunların tümünü listelemek imkânsızdır! Bununla birlikte, veri elde edebileceğiniz yaygın kaynaklardan bazılarını sayalım:
 
 * **Yapılandırılmış**
-  - **Nesnelerin İnterneti** (IoT)sıcaklık veya basınç sensörleri gibi farklı sensörlerden gelen veriler de dahil olmak üzere çok sayıda yararlı veri sağlar. Örneğin bir ofis binası IoT sensörleriyle donatılmışsa maliyetleri en aza indirmek için ısıtmayı ve aydınlatmayı otomatik olarak kontrol edebiliriz. 
-  - **Anketler** kullanıcılardan bir satın alma işleminden veya bir web sitesini ziyaret ettikten sonra doldurmalarını istediğimiz anketlerdir.
-  - **Davranış analizi** örneğin bir kullanıcının bir sitede ne kadar ilerlediğini ve siteden ayrılmasının yaygın nedenini anlamamıza yardımcı olabilir.
+  - **Nesnelerin İnterneti** (IoT), sıcaklık veya basınç sensörleri gibi farklı sensörlerden gelen veriler de dahil olmak üzere, pek çok yararlı veri sağlar. Örneğin, bir ofis binasına IoT sensörleri yerleştirilmişse maliyetleri en aza indirmek için ısıtma ve aydınlatmayı otomatik olarak kontrol edebiliriz. 
+  - **Anketler** kullanıcılardan satın alma işleminden sonra veya bir web sitesini ziyaret ettikten sonra doldurmalarını istediğimiz.
+  - **Davranış analizi** örneğin, bir kullanıcının bir sitede ne kadar ilerlediğini ve siteden ayrılmasının tipik nedeninin ne olduğunu anlamamıza yardımcı olabilir.
 * **Yapılandırılmamış**
-  - **Metinler** genel bir duygu puanı elde etmek veya anahtar kelimeleri ve anlamsal anlamı çıkarmak gibi amaçlar için zengin bir içgörü kaynağı olabilir; örneğin: **duygu puanı**, ya da anahtar kelimelerin ve anlamsal anlamın çıkarılması.
-  - **Görüntüler** veya **Video**. Bir güvenlik kamerası videosu, yoldaki trafiği tahmin etmek ve insanları olası trafik sıkışıklıkları hakkında bilgilendirmek için kullanılabilir.
-  - Web sunucusu **günlükleri** sitemizin hangi sayfalarının en sık ve ne kadar süreyle ziyaret edildiğini anlamak için kullanılabilir.
-* Yarı yapılandırılmış
-  - **Sosyal ağ** grafikleri, kullanıcıların kişilikleri ve bilgi yaymadaki olası etkinlikleri hakkında harika veri kaynakları olabilir.
-  - Bir partiden çok sayıda fotoğrafımız varsa birbirleriyle fotoğraf çektiren kişilerin grafiğini oluşturarak **grup dinamikleri** verilerini çıkarmaya çalışabiliriz.
+  - **Metinler** zengin bir içgörü kaynağı olabilir; örneğin genel bir **duygu puanı**, veya anahtar sözcükleri ve anlamsal anlamı çıkarma.
+  - **Görüntüler** veya **Videolar**. Bir güvenlik kamerasından alınan video, yoldaki trafiği tahmin etmek ve insanları olası trafik sıkışıklıkları hakkında bilgilendirmek için kullanılabilir.
+* **Yarı yapılandırılmış**
+  - Web sunucusu **günlükleri**, JSON kayıtları gibi, farklı sayfalara yapılan isteklerin sayısını belirlemeye yardımcı olabilir. Tek başına bir istek zaman damgası, bir kişinin bir sayfayı ne kadar süreyle okuduğunu göstermez.
+  - **Sosyal ağ kayıtları** bağlantıları ve etkileşimleri açıklayabilir. Bir kişinin kişiliğini veya niyetlerini ortaya koymazlar. Kişisel verileri yalnızca uygun bir amaç ve izin dahilinde toplayıp analiz edin.
 
 Olası farklı veri kaynaklarını bilerek, durumu daha iyi anlamak ve iş süreçlerini iyileştirmek için veri bilimi tekniklerinin uygulanabileceği farklı senaryolar düşünebilirsiniz. 
 
@@ -98,30 +99,30 @@ Olası farklı veri kaynaklarını bilerek, durumu daha iyi anlamak ve iş süre
 Veri biliminde, verinin yolculuğunun şu adımlarına odaklanırız:
 
 <dl>
-<dt>1) Veri Edinimi</dt>
+<dt>1) Veri Toplama</dt>
 <dd>
-İlk adım verileri toplamaktır. Çoğu durumda bu, bir web uygulamasından veritabanına veri gelmesi gibi basit bir süreç olsa da bazen özel teknikler kullanmamız gerekir. Örneğin IoT sensörlerinden gelen veriler çok yoğun olabilir ve daha fazla işlem yapmadan önce tüm verileri toplamak için IoT Hub gibi ara belleğe alma uç noktalarını kullanmak iyi bir uygulamadır.
+İlk adım verileri toplamaktır. Bu, çoğu durumda web uygulamasından veritabanına veri aktarılması gibi basit bir süreç olsa da bazen özel teknikler kullanmamız gerekir. Örneğin IoT sensörlerinden gelen veriler çok fazla olabilir ve daha fazla işleme geçmeden önce tüm verileri toplamak için IoT Hub gibi tamponlama uç noktalarını kullanmak iyi bir uygulamadır.
 </dd>
 <dt>2) Veri Depolama</dt>
 <dd>
-Özellikle büyük veriden söz ediyorsak verileri saklamak zor olabilir. Verileri nasıl saklayacağımıza karar verirken gelecekte onları nasıl sorgulamak isteyeceğimizi öngörmek mantıklıdır. Veriler çeşitli şekillerde saklanabilir:
+Verileri depolamak, özellikle büyük veriden söz ediyorsak zorlayıcı olabilir. Verilerin nasıl depolanacağına karar verirken, gelecekte verileri nasıl sorgulamak isteyeceğinizi öngörmek mantıklıdır. Veriler çeşitli şekillerde depolanabilir:
 <ul>
-<li>İlişkisel bir veritabanı, tablo koleksiyonlarını saklar ve bunları sorgulamak için SQL adlı özel bir dil kullanır. Tablolar genellikle şema adı verilen farklı gruplar halinde düzenlenir. Çoğu durumda verileri şemaya uyacak şekilde özgün biçiminden dönüştürmemiz gerekir.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Bir NoSQL</a> veritabanı, örneğin <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>verilere şema zorunluluğu getirmez ve hiyerarşik JSON belgeleri veya grafikler gibi daha karmaşık verilerin saklanmasına olanak tanır. Ancak NoSQL veritabanları SQL'in zengin sorgulama özelliklerine sahip değildir ve başvuru bütünlüğünü, yani verilerin tablolarda nasıl yapılandırılacağını ve tablolar arasındaki ilişkileri belirleyen kuralları zorunlu kılamaz.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Veri Gölü</a> depolaması, ham ve yapılandırılmamış biçimdeki büyük veri koleksiyonları için kullanılır. Veri gölleri çoğunlukla tüm verilerin tek bir makineye sığmadığı ve bir sunucu kümesinde saklanıp işlenmesi gerektiği büyük veri senaryolarında kullanılır. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> büyük verilerle birlikte sıklıkla kullanılan bir veri biçimidir.</li> 
+<li>İlişkisel veritabanı, tablolardan oluşan bir koleksiyonu depolar ve bu tabloları sorgulamak için SQL adlı özel bir dil kullanır. Tablolar genellikle şema adı verilen farklı gruplar halinde düzenlenir. Çoğu durumda verileri, şemaya uyacak şekilde özgün biçiminden dönüştürmemiz gerekir.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> sistemleri belgeleri, anahtar-değer çiftlerini, grafikleri veya başka modelleri depolayabilir. Örneğin Azure Cosmos DB for NoSQL, JSON belgelerini depolar ve SQL benzeri sorguları destekler. Şema doğrulama, birleştirmeler ve ilişki kısıtlamaları ürüne göre değişir; esnek bir şema, verileri doğrulama gereksinimini ortadan kaldırmaz.</li>
+<li>Bir <a href="https://en.wikipedia.org/wiki/Data_lake">veri gölü</a> yapılandırılmış, yarı yapılandırılmış ve yapılandırılmamış verileri özgün ya da işlenmiş biçimlerinde barındırabilir. Büyük koleksiyonlar dağıtık işleme gerektirebilir. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>örneğin, veri gölünde sıklıkla depolanan yapılandırılmış tablo verileri için sütun odaklı bir biçimdir.</li>
 </ul>
 </dd>
 <dt>3) Veri İşleme</dt>
 <dd>
-Bu, verilerin özgün biçiminden görselleştirme için kullanılabilecek bir biçime dönüştürülmesini içeren veri yolculuğunun en heyecan verici bölümüdür/model eğitimi. Metin veya görüntü gibi yapılandırılmamış verilerle çalışırken verilerden <b>özellikler</b> çıkarmak ve böylece verileri yapılandırılmış biçime dönüştürmek için bazı yapay zekâ tekniklerini kullanmamız gerekebilir.
+Bu, veri yolculuğunun en heyecan verici kısmıdır; verilerin özgün biçimlerinden görselleştirme/model eğitimi için kullanılabilecek bir biçime dönüştürülmesini içerir. Metin veya görsel gibi yapılandırılmamış verilerle çalışırken, verilerden <b>özellikleri</b> çıkarmak ve böylece verileri yapılandırılmış biçime dönüştürmek için bazı yapay zekâ tekniklerini kullanmamız gerekebilir.
 </dd>
 <dt>4) Görselleştirme / İnsan İçgörüleri</dt>
 <dd>
-Verileri anlamak için çoğu zaman onları görselleştirmemiz gerekir. Araçlarımız arasında birçok farklı görselleştirme tekniği bulunduğunda, bir içgörü elde etmek için doğru görünümü bulabiliriz. Bir veri bilimcinin çoğu zaman verileri defalarca görselleştirip ilişkiler arayarak "verilerle oynaması" gerekir. Ayrıca bir hipotezi test etmek veya farklı veri parçaları arasındaki korelasyonu kanıtlamak için istatistiksel teknikler kullanabiliriz.   
+Verileri anlamak için çoğu zaman onları görselleştirmemiz gerekir. Farklı görselleştirmeler örüntüleri, boşlukları veya şaşırtıcı değerleri ortaya çıkarabilir. İstatistiksel teknikler hipotezleri değerlendirmeye ve ilişkileri nicelendirmeye yardımcı olur; ancak gözlemlenen bir korelasyon, nedenselliği kanıtlamaz.
 </dd>
-<dt>5) Tahmine dayalı bir model eğitme</dt>
+<dt>5) Tahmine Dayalı Model Eğitimi</dt>
 <dd>
-Veri biliminin nihai amacı verilere dayalı kararlar verebilmek olduğundan, tahmine dayalı bir model oluşturmak için şu teknikleri kullanabiliriz: <a href="http://github.com/microsoft/ml-for-beginners">Makine Öğrenmesi</a> Böylece bu modeli, benzer yapılara sahip yeni veri kümelerini kullanarak tahminlerde bulunmak için kullanabiliriz.
+Veri biliminin nihai amacı verilere dayanarak karar verebilmek olduğundan, <a href="http://github.com/microsoft/ml-for-beginners">Makine Öğrenimi</a> tekniklerini kullanarak tahmine dayalı bir model oluşturmak isteyebiliriz. Daha sonra benzer yapılara sahip yeni veri kümeleriyle tahminler yapmak için bu modeli kullanabiliriz.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Bir örnek ele alalım. Bir veri bilimi kursumuz olduğunu varsayalım (bu kurs 
 
 Çoktan seçmeli testlerin sonuçlarını analiz etmeye başladığımızda, öğrencilerin hangi kavramları anlamakta zorlandığını belirlemeye çalışabilir ve içeriği iyileştirmek için bu bilgileri kullanabiliriz. Bunu yapmak için testleri, her soru belirli bir kavrama veya bilgi parçasına karşılık gelecek şekilde tasarlamamız gerekir.
 
-Daha da karmaşık bir analiz yapmak istersek, her modül için harcanan süreyi öğrencilerin yaş kategorilerine göre grafik üzerinde gösterebiliriz. Bazı yaş kategorilerindeki öğrencilerin modülü tamamlamasının uygunsuz derecede uzun sürdüğünü veya öğrencilerin modülü tamamlamadan ayrıldığını görebiliriz. Bu, modül için yaş önerileri sunmamıza ve yanlış beklentilerden kaynaklanan memnuniyetsizliği en aza indirmemize yardımcı olabilir.
+Uygun şekilde toplanabildiği durumlarda cihaz türü veya sessiz bir çalışma alanına erişim gibi öğrenme koşulları arasında tamamlama örüntülerini de karşılaştırabiliriz. Tamamlama süresi tek başına yeterliliği ölçmez: önceki deneyim, erişilebilirlik, kesintiler ve bağlantı sorunları bu süreyi etkileyebilir. Kursu değiştirmeden önce ölçümleri, öğrenenlerden gönüllü olarak alınan geri bildirimlerle birlikte değerlendirin; öğrenenleri yaşlarına veya başka bir demografik kategorilerine göre dışlamayın.
+
+## Öğrenme hedefleri ve ön koşullar
+
+Veri bilimi sürecini açıklayacak, bir gözlemi gerekçelendirilmiş bir sonuçtan ayırt edecek ve bir metin örneğini edinimden görselleştirmeye kadar izleyeceksiniz. Önceden istatistik bilgisi gerekmez; isteğe bağlı not defteri için temel Python bilgisi yardımcı olur. Kök [kurulum kılavuzu](../../INSTALLATION.md).
+
+Veri toplamadan önce bir amaç, izinler ve saklama süresi belirleyin. Yararlı bir analiz, net bir görselleştirme veya kararla sona erebilir; tahmine dayalı bir model eğitmek her zaman gerekli değildir.
 
 ## 🚀 Meydan Okuma
+
+### Kurulum ve beklenen sonuç
+
+Kök [kurulum kılavuzunu takip edin](../../INSTALLATION.md) ve not defteri çekirdeğinizi seçmeden önce gereksinimlerini yükleyin. Her not defterini kendi dizininden çalıştırın. Varsayılan olarak canlı Wikipedia erişimi gerekir; not defteri, çevrimdışı olduğunuzda kaydedilmiş bir HTML makalesini `WIKIPEDIA_HTML` ile nasıl sağlayacağınızı açıklar. Erişilemeyen bir makale, boş ama başarılı bir analiz değil, engellenmiş bir edinim adımıdır.
+
+Not defteri, altında boş olmayan makale metni, anahtar kelime puanları, bir çubuk grafik ve bir kelime bulutu üretir `outputs` (veya `COURSE_OUTPUT_DIR`). İzlenen çizimin üzerine hiçbir zaman yazmaz. [referans not defteri](solution/notebook.ipynb) Makine Öğrenimini analiz eder; sıralamalar alınan makaleye bağlıdır. En az üç ifadeyi karşılaştırın ve bir anahtar kelime puanının neden bilimsel bir sonuç olmadığını açıklayın.
 
 Bu meydan okumada, metinleri inceleyerek Veri Bilimi alanıyla ilgili kavramları bulmaya çalışacağız. Veri Bilimi hakkındaki bir Wikipedia makalesini indirip metni işleyecek, ardından aşağıdaki gibi bir kelime bulutu oluşturacağız:
 

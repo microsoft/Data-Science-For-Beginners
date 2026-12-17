@@ -1,54 +1,63 @@
-# Il ciclo di vita della Data Science: Analisi
+# Il ciclo di vita della scienza dei dati: analyzing
 
-|![ Sketchnote di [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/it/15-Analyzing.b501f3dbdc958f6f.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/it/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
-| Ciclo di vita della Data Science: Analisi - _Sketchnote di [@nitya](https://twitter.com/nitya)_ |
+| Ciclo di vita della scienza dei dati: analisi - _Schizzo di [@nitya](https://twitter.com/nitya)_ |
 
 ## [Quiz pre-lezione](https://ff-quizzes.netlify.app/en/ds/quiz/28)
 
-L'analisi nel ciclo di vita dei dati conferma che i dati possono rispondere alle domande proposte o risolvere un problema specifico. Questo passaggio si concentra anche sul verificare che un modello affronti correttamente queste domande e problemi. Questa lezione è incentrata sull'Analisi Esplorativa dei Dati (EDA), che comprende tecniche per definire caratteristiche e relazioni all'interno dei dati e può essere utilizzata per preparare i dati alla modellazione.
+## Obiettivi di apprendimento e prerequisiti
 
-Utilizzeremo un dataset di esempio proveniente da [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) per mostrare come applicare queste tecniche con Python e la libreria Pandas. Questo dataset contiene un conteggio di alcune parole comuni trovate nelle email, le fonti di queste email sono anonime. Usa il [notebook](notebook.ipynb) in questa directory per seguire la lezione.
+Usa l'ambiente Python del corso e avvia il notebook nella
+directory. Partendo dalle lezioni 7 e 14, riassumerai, campionerai e
+interrogherai i dati; individuerai incongruenze e spiegherai perché gli schemi non
+dimostrano di per sé un nesso causale né la rappresentatività.
 
-## Analisi Esplorativa dei Dati
+La fase di analisi del ciclo di vita dei dati verifica se i dati disponibili possono fornire una risposta a una domanda. Potrebbe rivelare che sono necessarie prove aggiuntive o diverse. Questa fase può anche valutare se un modello affronta il problema previsto. Questa lezione si concentra sull'analisi esplorativa dei dati (EDA): tecniche per individuare caratteristiche, relazioni e limiti prima della modellazione.
 
-La fase di acquisizione del ciclo di vita è quella in cui i dati vengono raccolti insieme ai problemi e alle domande da affrontare, ma come possiamo sapere se i dati possono supportare il risultato finale? 
-Ricorda che un data scientist potrebbe porsi le seguenti domande quando acquisisce i dati:
--   Ho abbastanza dati per risolvere questo problema?
--   I dati sono di qualità accettabile per questo problema?
--   Se scopro ulteriori informazioni attraverso questi dati, dovremmo considerare di cambiare o ridefinire gli obiettivi?
+ Useremo un set di dati di esempio tratto da [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) per mostrare come applicare queste tecniche con Python e la libreria Pandas. Il set di dati contiene il conteggio di alcune parole comuni presenti nelle email, le cui fonti sono anonime. Usa il [notebook](notebook.ipynb) in questa directory per seguire la lezione.
 
-L'Analisi Esplorativa dei Dati è il processo di conoscenza dei dati e può essere utilizzata per rispondere a queste domande, oltre a identificare le sfide nel lavorare con il dataset. Concentriamoci su alcune delle tecniche utilizzate per raggiungere questi obiettivi.
+## Analisi esplorativa dei dati
 
-## Profilazione dei Dati, Statistiche Descrittive e Pandas
+Nella fase di acquisizione del ciclo di vita, i dati vengono raccolti e si definiscono i problemi e le domande da affrontare. Ma come facciamo a sapere se i dati possono contribuire al risultato finale? 
+Ricorda che, quando acquisisce i dati, un data scientist può porsi le seguenti domande:
 
-Come possiamo valutare se abbiamo abbastanza dati per risolvere questo problema? La profilazione dei dati può riassumere e raccogliere alcune informazioni generali sul nostro dataset attraverso tecniche di statistiche descrittive. La profilazione dei dati ci aiuta a capire cosa abbiamo a disposizione, mentre le statistiche descrittive ci aiutano a comprendere quante cose sono disponibili.
+-   Ho dati sufficienti per risolvere questo problema?
+-   La qualità dei dati è adeguata a questo problema?
+-   Se grazie a questi dati scopro ulteriori informazioni, dovremmo valutare di modificare o ridefinire gli obiettivi?
+L'analisi esplorativa dei dati è il processo che permette di conoscere i dati e può essere usata per rispondere a queste domande e individuare le difficoltà legate all'uso del set di dati. Vediamo alcune delle tecniche utilizzate a questo scopo.
 
-In alcune delle lezioni precedenti, abbiamo utilizzato Pandas per fornire alcune statistiche descrittive con la funzione [`describe()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html). Questa funzione fornisce il conteggio, i valori massimi e minimi, la media, la deviazione standard e i quantili sui dati numerici. Utilizzare statistiche descrittive come la funzione `describe()` può aiutarti a valutare quanto hai e se hai bisogno di più dati.
+## Profilazione dei dati, statistiche descrittive e Pandas
 
-## Campionamento e Query
+Come valutiamo se abbiamo dati sufficienti per risolvere questo problema? La profilazione dei dati può riassumere e raccogliere informazioni generali sul nostro set di dati mediante tecniche di statistica descrittiva. La profilazione ci aiuta a capire quali dati abbiamo a disposizione, mentre le statistiche descrittive ci aiutano a capire in che quantità sono disponibili. 
 
-Esplorare tutto in un grande dataset può richiedere molto tempo ed è un compito che di solito viene lasciato a un computer. Tuttavia, il campionamento è uno strumento utile per comprendere i dati e ci permette di avere una migliore comprensione di ciò che è presente nel dataset e di cosa rappresenta. Con un campione, puoi applicare probabilità e statistiche per arrivare a conclusioni generali sui tuoi dati. Sebbene non ci sia una regola definita su quanto campionare, è importante notare che più dati campioni prendi, più precisa sarà la generalizzazione che puoi fare sui dati.
+Nelle lezioni precedenti abbiamo usato il metodo di pandas [`describe()` metodo](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html) per riassumere le colonne numeriche. Riporta il numero di valori non mancanti, i valori minimi e massimi, le medie, le deviazioni standard e i quantili. Questi riepiloghi aiutano a esaminare la copertura e i valori insoliti, ma non dimostrano di per sé che i dati siano sufficienti o rappresentativi.
 
-Pandas ha la funzione [`sample()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) nella sua libreria, dove puoi passare un argomento per indicare quanti campioni casuali desideri ricevere e utilizzare.
+## Campionamento e interrogazione
 
-Le query generali sui dati possono aiutarti a rispondere a domande e teorie generali che potresti avere. A differenza del campionamento, le query ti permettono di avere controllo e concentrarti su parti specifiche dei dati su cui hai domande. La funzione [`query()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) nella libreria Pandas ti consente di selezionare colonne e ottenere risposte semplici sui dati attraverso le righe recuperate.
+Esaminare tutto un set di dati di grandi dimensioni può richiedere molto tempo. Un campione è una selezione più ridotta che ci aiuta a esaminare i dati. Un campione più ampio e ben progettato può ridurre l'incertezza casuale, ma la sola dimensione non può correggere una distorsione di selezione. Per generalizzare a una popolazione, è necessario capire come sono state selezionate le osservazioni. Il notebook usa `random_state=42` così che l'ispezione di dieci righe sia ripetibile; questo non rende rappresentativa la fonte delle email sottostante.
+Pandas include la [`sample()` funzione nella propria libreria](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) a cui puoi passare un argomento che specifica quanti campioni casuali vuoi ottenere e utilizzare. 
 
-## Esplorazione con Visualizzazioni
+Le interrogazioni generali dei dati possono aiutarti a rispondere ad alcune domande e verificare alcune ipotesi. A differenza del campionamento, le interrogazioni permettono di controllare e concentrarsi su parti specifiche dei dati che suscitano domande. 
+Il [`query()` metodo](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) filtra **le righe** usando una condizione. Nel notebook, `email_df.query("the < to")` seleziona le email in cui le occorrenze di “to” sono più numerose di quelle di “the”. La selezione delle colonne è un'operazione distinta, ad esempio `email_df[["the", "to"]]`.
 
-Non è necessario aspettare che i dati siano completamente puliti e analizzati per iniziare a creare visualizzazioni. Infatti, avere una rappresentazione visiva durante l'esplorazione può aiutare a identificare modelli, relazioni e problemi nei dati. Inoltre, le visualizzazioni forniscono un mezzo di comunicazione con coloro che non sono coinvolti nella gestione dei dati e possono essere un'opportunità per condividere e chiarire ulteriori domande che non sono state affrontate nella fase di acquisizione. Consulta la [sezione sulle Visualizzazioni](../../../../../../../../../3-Data-Visualization) per saperne di più su alcuni modi popolari per esplorare visivamente.
+## Esplorare con le visualizzazioni
 
-## Esplorazione per identificare incoerenze
+Non devi aspettare che i dati siano completamente ripuliti e analizzati per iniziare a creare visualizzazioni. Anzi, una rappresentazione visiva durante l'esplorazione può aiutare a individuare schemi, relazioni e problemi nei dati. Inoltre, le visualizzazioni permettono di comunicare con chi non si occupa della gestione dei dati e offrono l'occasione di condividere e chiarire ulteriori domande che non sono state affrontate nella fase di acquisizione. Consulta la [sezione sulle visualizzazioni](../../3-Data-Visualization/README.md) per scoprire alcuni metodi molto diffusi di esplorazione visiva.
 
-Tutti gli argomenti trattati in questa lezione possono aiutare a identificare valori mancanti o incoerenti, ma Pandas fornisce funzioni per controllare alcuni di questi. [isna() o isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) possono verificare la presenza di valori mancanti. Un aspetto importante dell'esplorazione di questi valori nei tuoi dati è capire perché si sono verificati in primo luogo. Questo può aiutarti a decidere quali [azioni intraprendere per risolverli](/2-Working-With-Data/08-data-preparation/notebook.ipynb).
+## Esplorare per individuare incongruenze
+
+Tutti gli argomenti di questa lezione possono aiutare a individuare valori mancanti o incoerenti, ma pandas fornisce funzioni per verificare alcuni di questi casi. [isna() o isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) consentono di verificare la presenza di valori mancanti. Quando esplori questi valori nei dati, è importante indagare innanzitutto perché si sono presentati. Questo può aiutarti a decidere quali [azioni intraprendere per risolvere il problema](../../2-Working-With-Data/08-data-preparation/notebook.ipynb).
 
 ## [Quiz post-lezione](https://ff-quizzes.netlify.app/en/ds/quiz/29)
 
 ## Compito
 
-[Esplorare per risposte](assignment.md)
+[Esplorare per trovare risposte](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche potrebbero contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si consiglia una traduzione professionale eseguita da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

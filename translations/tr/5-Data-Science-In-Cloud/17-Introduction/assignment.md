@@ -2,15 +2,17 @@
 
 ## Talimatlar
 
-Bu derste, birkaç önemli bulut sağlayıcısının olduğunu öğrendiniz. Veri Bilimciler için her birinin neler sunabileceğini keşfetmek üzere pazar araştırması yapın. Sunulan hizmetler karşılaştırılabilir mi? Üç veya daha fazla bulut sağlayıcısının sunduğu hizmetleri açıklayan bir makale yazın.
+Bu derste birkaç önemli bulut sağlayıcısı olduğunu öğrendiniz. Tarihli resmi hizmet ve fiyatlandırma kaynaklarını kullanarak üç veya daha fazla sağlayıcıyı karşılaştırın. Depolama, eğitim, çıkarım, veri aktarımı, erişim denetimleri ve kaynakların temizlenmesi dâhil aynı iş yükü ve bölge varsayımlarını karşılaştırın. Paylaşılan sorumluluğu açıklayın: Hangi görevler sağlayıcıya aittir, hangileri sizin sorumluluğunuzda kalır? Yalnızca araştırma yapın; hesap oluşturmanız veya ücretli kaynakları kullanıma açmanız gerekmez.
 
 ## Değerlendirme Ölçütleri
 
-Örnek Niteliğinde | Yeterli | Geliştirmeye İhtiyaç Var
+Üstün | Yeterli | Geliştirilmeli
 --- | --- | -- |
-Bir sayfalık makale, üç bulut sağlayıcısının veri bilimi hizmetlerini açıklar ve aralarındaki farkları belirtir. | Daha kısa bir makale sunulur | Analiz tamamlanmadan bir makale sunulur
+Bir sayfalık karşılaştırma en az üç sağlayıcıyı kapsar, tarihli resmi kaynaklara atıfta bulunur ve iş yükü/bölge varsayımlarını belirtir; maliyet, gizlilik ve operasyonel ödünleşimleri açıklar. | Kaynaklarla birlikte üç sağlayıcıyı karşılaştırır, ancak bazı varsayımları veya sorumlulukları belirsiz bırakır. | Sağlayıcıları, kaynakları veya aynı koşullardaki karşılaştırmayı içermez.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel bir insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

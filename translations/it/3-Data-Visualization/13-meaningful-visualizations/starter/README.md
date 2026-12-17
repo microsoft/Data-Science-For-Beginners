@@ -1,32 +1,39 @@
 # Progetto di visualizzazione dei dati di Relazioni pericolose
 
-Per iniziare, installa npm e Node.js **20.19+ o 22.12+**. Installa le dipendenze (`npm ci`) e poi esegui il progetto in locale (`npm run serve`).
+Usa una versione supportata di Node.js indicata nel profilo dell'intero repository in [INSTALLATION.md](../../../INSTALLATION.md), che soddisfa anche il requisito del motore di questa app. npm è incluso in Node.js. Esegui i seguenti comandi da questa `starter` directory.
 
 ## Configurazione del progetto
-```
+
+```shell
 npm ci
 ```
 
 ### Compilazione e ricaricamento automatico per lo sviluppo
-```
+
+```shell
 npm run serve
 ```
 
 ### Compilazione e minificazione per la produzione
-```
+
+```shell
 npm run build
 ```
 
 ### Controllo del codice con ESLint
-```
+
+```shell
 npm run lint
 ```
 
 ### Personalizzazione della configurazione
+
 Consulta il [riferimento alla configurazione di Vite](https://vite.dev/config/).
 Il server di sviluppo è in ascolto solo su localhost. I file di produzione vengono scritti in `dist`.
 La build di compatibilità di Vue mantiene funzionante il componente `vue-d3-network` della lezione
 senza mantenere la catena di dipendenze obsoleta di Vue CLI.
+
+`createLinks()` in `src/components/Nodes.vue` è intenzionalmente incompleto: il codice iniziale visualizza 15 nodi di caratteri isolati finché non lo implementi. Segui l' [algoritmo della lezione che preserva l'identità](../README.md); la soluzione di riferimento contiene 176 link. Consulta le [istruzioni per la convalida della soluzione](../solution/README.md#validate-the-graph) per i controlli del dataset e del browser condivisi da entrambe le app.
 
 ---
 
