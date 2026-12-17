@@ -932,9 +932,10 @@
   },
   "max-wingspan.0b8d0858436414aa.webp": {
     "language_code": "sv",
-    "original_hash": "020b2994ef28037b86c2e215771a0bf5",
+    "original_hash": "ead7d601454319d7f1f2460a5f6230e0b9ca6c5c42a635d74cbe67ca43938036",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/max-wingspan.png",
-    "translation_date": "2026-01-16T15:38:23+00:00"
+    "status": "succeeded",
+    "translation_date": "2026-12-17T00:14:07+00:00"
   },
   "multi.56548caa9eae8d0f.webp": {
     "language_code": "sv",
