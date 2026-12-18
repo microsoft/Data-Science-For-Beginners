@@ -1,48 +1,75 @@
-# Algajatele sobivad andmeteaduse näited
+# Andmeteaduse näited algajatele
 
-Tere tulemast näidete kataloogi! See lihtsate ja hästi kommenteeritud näidete kogumik on loodud selleks, et aidata sul alustada andmeteadusega, isegi kui oled täiesti algaja.
+Tere tulemast näidete kataloogi! See lihtsate ja põhjalikult kommenteeritud näidete kogu aitab sul andmeteadusega algust teha, isegi kui oled täielik algaja.
 
 ## 📚 Mida siit leiad
 
-Iga näide on iseseisev ja sisaldab:
-- **Selgeid kommentaare**, mis selgitavad iga sammu
-- **Lihtsat ja loetavat koodi**, mis demonstreerib ühte kontseptsiooni korraga
-- **Reaalse elu konteksti**, et aidata mõista, millal ja miks neid tehnikaid kasutada
-- **Oodatavat väljundit**, et teaksid, mida otsida
+Iga näide on iseseisev ja sisaldab järgmist:
+
+- **Selged kommentaarid** mis selgitavad iga sammu
+- **Lihtne ja loetav kood** mis tutvustab korraga üht mõistet
+- **Seos tegeliku eluga** et mõistaksid, millal ja miks neid võtteid kasutada
+- **Oodatav väljund** et teaksid, mida oodata
 
 ## 🚀 Alustamine
 
 ### Eeltingimused
-Enne näidete käivitamist veendu, et sul oleks:
-- Paigaldatud Python 3.7 või uuem versioon
-- Põhiline arusaam, kuidas Python skripte käivitada
+
+Enne nende näidete käivitamist veendu, et sul on olemas:
+
+- keskkond, mida kirjeldab [paigaldusjuhend](../INSTALLATION.md): CPython 3.13.5 on korratavate õppetundide jaoks soovitatav baasversioon; toetatud on ka Python 3.12 ja hooldatavad 3.13 paigad. Enne vanema kindla paigaversiooni valimist loe juhendi turvalisust puudutavat hoiatust.
+- Põhiteadmised Pythoni skriptide käivitamisest
 
 ### Vajalike teekide paigaldamine
+
 ```bash
-pip install pandas numpy matplotlib
+# From the repository root, with the virtual environment active:
+python -m pip install -r requirements.txt
 ```
+
+### Käivita näited
+
+Skriptid leiavad komplekti kuuluvad andmestikud oma failide asukoha põhjal, nii et need töötavad nii hoidla juurkataloogist kui ka `examples`. Näiteks:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python examples/03_simple_analysis.py
+python examples/04_basic_visualization.py --output-dir example-output
+python examples/05_real_world_example.py --output-dir example-output
+```
+
+Näide 05 peatub pärast küsimuste tutvustamist. Kasuta `--no-pause` järelevalveta käivitamiseks. Näited 04 ja 05 loovad vastavalt neli meekookide diagrammi ja kaks linnudiagrammi; kui `--output-dir`, salvestatakse pildid aktiivsesse kataloogi. Ära lisa loodud diagramme versioonihaldusse. Ilma graafilise kasutajaliideseta arvutis määra enne käivitamist shellis `MPLBACKEND=Agg` .
+
+Oodatavad kontrolltulemused: näide 01 kuvab keskmiseks **87.60** ja Diana parimaks tulemuseks **95**; näide 02 laadib **443 rida ja 13 veergu**; näide 03 tuvastab, et **ND** on **33 120 000 naela** 2012. aastal. Näites 05 on komplekti kuuluva andmestiku järgi kõige raskem lind kühmnokk-luik ja suurima tiibade siruulatusega kaljukotkas. Need on ajaloolise andmestiku tulemused, mitte praegused rahvaarvu- või tootmisnäitajad.
+
+Käivita `python -m unittest discover -s scripts -p "test_examples.py"` hoidla juurkataloogist, et kontrollida skripte, töökatalooge, ümbersuunatud väljundit ja loodud PNG-faile.
 
 ## 📖 Näidete ülevaade
 
-### 1. Tere maailm - andmeteaduse stiilis
+### 1. Tere maailm – andmeteaduse moodi
+
 **Fail:** `01_hello_world_data_science.py`
 
-Sinu esimene andmeteaduse programm! Õpi:
-- Kuidas laadida lihtsat andmekogumit
-- Kuvada põhiinfot oma andmete kohta
+Sinu esimene andmeteaduse programm! Õpid, kuidas:
+
+- Laadida lihtne andmestik
+- Kuvada oma andmete põhiteavet
 - Väljastada oma esimene andmeteaduse tulemus
 
-Ideaalne täiesti algajatele, kes tahavad näha oma esimest andmeteaduse programmi töös.
+Sobib suurepäraselt täiesti algajatele, kes soovivad näha oma esimest andmeteaduse programmi töös.
 
 ---
 
 ### 2. Andmete laadimine ja uurimine
+
 **Fail:** `02_loading_data.py`
 
 Õpi andmetega töötamise põhialuseid:
-- Andmete lugemine CSV-failidest
-- Vaadata oma andmekogumi esimesi ridu
-- Saada põhilisi statistilisi andmeid oma andmete kohta
+
+- Loe andmeid CSV-failidest
+- Vaata andmestiku esimesi ridu
+- Hangi oma andmete kohta põhistatistikat
 - Mõista andmetüüpe
 
 See on sageli iga andmeteaduse projekti esimene samm!
@@ -50,91 +77,100 @@ See on sageli iga andmeteaduse projekti esimene samm!
 ---
 
 ### 3. Lihtne andmeanalüüs
+
 **Fail:** `03_simple_analysis.py`
 
-Teosta oma esimene andmeanalüüs:
-- Arvuta põhilisi statistilisi näitajaid (keskmine, mediaan, mood)
-- Leia maksimaalsed ja minimaalsed väärtused
+Tee oma esimene andmeanalüüs:
+
+- Arvuta põhistatistikuid (aritmeetiline keskmine, mediaan, mood)
+- Leia suurimad ja väikseimad väärtused
 - Loenda väärtuste esinemiskordi
 - Filtreeri andmeid tingimuste alusel
 
-Vaata, kuidas vastata lihtsatele küsimustele oma andmete kohta.
+Vaata, kuidas oma andmete kohta lihtsatele küsimustele vastata.
 
 ---
 
-### 4. Andmete visualiseerimise põhialused
+### 4. Andmete visualiseerimise alused
+
 **Fail:** `04_basic_visualization.py`
 
 Loo oma esimesed visualiseeringud:
-- Tee lihtne tulpdiagramm
-- Loo joongraafik
-- Genereeri sektordiagramm
-- Salvesta oma visualiseeringud piltidena
 
-Õpi, kuidas oma tulemusi visuaalselt edastada!
+- Koosta lihtne tulpdiagramm
+- Loo joondiagramm
+- Koosta sektordiagramm
+- Salvesta visualiseeringud piltidena
+
+Õpi tulemusi visuaalselt esitama!
 
 ---
 
-### 5. Töö pärisandmetega
+### 5. Tegelike andmetega töötamine
+
 **Fail:** `05_real_world_example.py`
 
 Pane kõik kokku terviklikus näites:
-- Laadi pärisandmed repositooriumist
-- Puhasta ja ettevalmista andmed
-- Teosta analüüs
-- Loo tähendusrikkad visualiseeringud
+
+- Laadi hoidlast tegelikud andmed
+- Uuri puuduvaid andmeid ja selgita sobivaid puhastusvalikuid
+- Tee analüüs
+- Loo tähenduslikke visualiseeringuid
 - Tee järeldusi
 
-See näide näitab sulle täielikku töövoogu algusest lõpuni.
+See näide tutvustab sulle terviklikku töövoogu algusest lõpuni.
 
 ---
 
 ## 🎯 Kuidas neid näiteid kasutada
 
-1. **Alusta algusest**: Näited on järjestatud raskusastme järgi. Alusta failist `01_hello_world_data_science.py` ja liigu järjest edasi.
+1. **Alusta algusest**: Näited on raskusastme järgi nummerdatud. Alusta näitega `01_hello_world_data_science.py` ja liigu järjest edasi.
 
-2. **Loe kommentaare**: Igas failis on üksikasjalikud kommentaarid, mis selgitavad, mida kood teeb ja miks. Loe neid hoolikalt!
+2. **Loe kommentaare**: Igas failis on üksikasjalikud kommentaarid, mis selgitavad, mida kood teeb ja miks. Loe need hoolikalt läbi!
 
-3. **Katseta**: Proovi koodi muuta. Mis juhtub, kui muudad mõnda väärtust? Katseta ja paranda - nii õpid!
+3. **Katseta**: Proovi koodi muuta. Mis juhtub, kui muudad mõnda väärtust? Tee asjad katki ja paranda need ära – nii õpidki!
 
 4. **Käivita kood**: Käivita iga näide ja jälgi väljundit. Võrdle seda oma ootustega.
 
-5. **Arenda edasi**: Kui oled näitest aru saanud, proovi seda oma ideedega täiendada.
+5. **Arenda edasi**: Kui oled näitest aru saanud, proovi seda oma ideede abil täiendada.
 
-## 💡 Näpunäited algajatele
+## 💡 Nõuandeid algajatele
 
-- **Ära kiirusta**: Võta aega, et iga näidet mõista, enne kui järgmise juurde liigud
-- **Kirjuta kood ise**: Ära lihtsalt kopeeri-kleebi. Koodi kirjutamine aitab sul õppida ja meelde jätta
-- **Uuri tundmatuid mõisteid**: Kui näed midagi, millest aru ei saa, otsi infot internetist või põhikursuse materjalidest
-- **Esita küsimusi**: Liitu [arutelufoorumiga](https://github.com/microsoft/Data-Science-For-Beginners/discussions), kui vajad abi
-- **Harjuta regulaarselt**: Proovi iga päev natuke koodi kirjutada, selle asemel et teha pikki sessioone kord nädalas
+- **Ära kiirusta**: Enne järgmise näite juurde liikumist võta aega, et igast näitest aru saada
+- **Kirjuta kood ise**: Ära lihtsalt kopeeri ja kleebi. Koodi ise sisestades õpid ja jätad selle paremini meelde
+- **Otsi tundmatute mõistete kohta teavet**: Kui kohtad midagi, millest sa aru ei saa, otsi selle kohta teavet internetist või põhikursuse materjalidest
+- **Esita küsimusi**: Liitu [selleks mõeldud Discordi kanaliga](https://aka.ms/foundry/discord) kui vajad abi
+- **Harjuta regulaarselt**: Püüa iga päev natuke koodi kirjutada, selle asemel et kord nädalas pikalt harjutada
 
 ## 🔗 Järgmised sammud
 
-Kui oled need näited lõpetanud, oled valmis:
-- Töötama läbi põhikursuse materjalid
-- Proovima ülesandeid iga õppetunni kaustas
-- Uurima Jupyteri märkmikke sügavamaks õppimiseks
-- Looma oma andmeteaduse projekte
+Pärast nende näidete läbimist oled valmis järgmiseks:
 
-## 📚 Täiendavad ressursid
+- Töötama läbi põhikursuse õppetunnid
+- Proovima iga õppetunni kaustas olevaid ülesandeid
+- Tutvuma Jupyteri märkmikega, et õppida põhjalikumalt
+- Loome oma andmeteaduse projekte
 
-- [Põhikursus](../README.md) - Täielik 20-õppetunni kursus
-- [Õpetajatele](../for-teachers.md) - Kuidas seda kursust klassiruumis kasutada
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Tasuta veebipõhised õppematerjalid
-- [Python dokumentatsioon](https://docs.python.org/3/) - Ametlik Python'i viide
+## 📚 Lisamaterjalid
 
-## 🤝 Kaasaaitamine
+- [Põhikursus](../README.md) - Täielik 20 õppetunnist koosnev kursus
+- [Õpetajatele](../for-teachers.md) - Kuidas seda õppekava klassiruumis kasutada
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - Tasuta veebiõppematerjalid
+- [Pythoni dokumentatsioon](https://docs.python.org/3/) - Ametlik Pythoni teatmematerjal
 
-Kas leidsid vea või on sul idee uue näite jaoks? Me tervitame panustamist! Palun vaata meie [Kaasaaitamise juhendit](../CONTRIBUTING.md).
+## 🤝 Kaasavõitlemine
+
+Leidsid vea või sul on idee uue näite jaoks? Ootame sinu panust! Vaata palun meie [kaasamisjuhendit](../CONTRIBUTING.md).
 
 ---
 
 **Head õppimist! 🎉**
 
-Pea meeles: Iga ekspert on kunagi olnud algaja. Võta üks samm korraga ja ära karda vigu teha - need on osa õppimisprotsessist!
+Pea meeles: iga ekspert on kunagi olnud algaja. Liigu sammhaaval edasi ja ära karda eksida – vead on osa õppimisest!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsuse, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

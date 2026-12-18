@@ -4,9 +4,12 @@
 |:---:|
 | Data Science for Cloud: Introduction - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
+
 For dis lesson, you go learn di basic principles of Cloud, den you go see why e fit make sense for you to use Cloud services to run your data science projects. We go also look some examples of data science projects wey dem dey run for Cloud. 
 
+
 ## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+
 
 ## Wetin be Cloud?
 
@@ -14,9 +17,9 @@ Cloud, or Cloud Computing, na di way wey dem dey deliver plenty pay-as-you-go co
 
 We dey usually divide Cloud into three types: Public, Private, and Hybrid clouds:
 
-* Public cloud: Public cloud na di one wey third-party cloud service provider dey own and operate, and dem dey deliver di computing resources through internet to di public. 
-* Private cloud: Dis one na cloud computing resources wey only one business or organization dey use, and di services plus infrastructure dey for private network. 
-* Hybrid cloud: Hybrid cloud na system wey join public and private clouds together. Users fit use on-premises datacenter, but still allow data and applications to run for one or more public clouds. 
+* Public cloud: public cloud na wetin third-party cloud service provider own and dey operate, wey dey provide im computing resources to everybody through Internet. 
+* Private cloud: e mean cloud computing resources wey na only one business or organization dey use, with services and infrastructure wey dem dey maintain for private network. 
+* Hybrid cloud: e connect private-cloud or on-premises infrastructure with public-cloud services, so organizations fit choose where different workloads and data go dey.
 
 Most cloud computing services dey fall under three categories: Infrastructure as a Service (IaaS), Platform as a Service (PaaS), and Software as a Service (SaaS).
 
@@ -26,9 +29,15 @@ Most cloud computing services dey fall under three categories: Infrastructure as
 
 Some of di biggest Cloud providers na Amazon Web Services, Google Cloud Platform, and Microsoft Azure.
 
+Responsibility dey shared: even when provider dey manage servers and software
+updates, you still need correct data permissions, access controls,
+configuration and retention decisions. Pay-as-you-go no be spending cap.
+Storage and a provisioned inference endpoint fit still dey charge you when no training
+job dey run.
+
 ## Why You Go Choose Cloud for Data Science?
 
-Developers and IT professionals dey choose Cloud for plenty reasons, like:
+Developers and IT professionals dey choose to work with the Cloud for plenty reasons, including these ones:
 
 * Innovation: You fit power your apps by adding innovative services wey Cloud providers don already create. 
 * Flexibility: You go only pay for di services wey you need, and you fit choose from plenty options. You dey pay as you go and fit adjust di services as your needs dey change. 
@@ -46,11 +55,26 @@ Dis na some of di common reasons why people dey use Cloud services. Now wey we d
 * Using data analytics services: Cloud services like Azure Synapse Analytics, Azure Stream Analytics, and Azure Databricks fit help you turn your data into useful insights. 
 * Using Machine Learning and data intelligence services: Instead of starting from scratch, you fit use machine learning algorithms wey di Cloud provider don already create, like AzureML. You fit also use cognitive services like speech-to-text, text-to-speech, computer vision, and more.
 
+## Wetín you go learn and wetín you need sabi before
+
+Use wetin we don learn about data lifecycle to explain when remote compute/storage dey useful,
+compare who dey responsible for wetin for cloud services and the costs, and identify when local
+analysis don do. This na reading/research lesson: no account, deployment
+or paid resources dey needed. The next two lessons go stay on Azure Machine
+Learning for classical tabular ML.
+
 ## Examples of Data Science for Cloud
 
 Make we look some examples to understand am better.
-
+ 
 ### Real-time social media sentiment analysis
+
+Dis na historical architecture illustration, e no be exercise wey person fit run. As at
+this review of the course (11 December 2026), live X/Twitter data need separate
+verified API access, terms, privacy/decisions about consent and pricing. Azure streaming
+resources fit still cost money. No provision them for this lesson's research
+assignment; use static sample wey get the correct licence to discuss the design.
+
 We go start with one common example for machine learning: real-time social media sentiment analysis.
 
 Imagine say you dey run one news media website and you wan use live data to know wetin your readers go like. You fit build program wey go analyze Twitter data in real-time to know di topics wey dey interest your readers. 
@@ -69,6 +93,7 @@ Steps to create dis project:
 To see di full process, check di [documentation](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
 
 ### Scientific papers analysis
+
 Another example na project wey [Dmitry Soshnikov](http://soshnikov.com) create.
 
 Dmitry build tool wey dey analyze COVID papers. Dis tool dey help researchers extract knowledge from scientific papers, gain insights, and navigate large collections of papers easily.
@@ -81,12 +106,13 @@ Steps for di project:
 * Create interactive dashboard for data exploration and visualization with Power BI
 
 To see di full process, visit [Dmitry’s blog](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/).
-
+ 
 As you see, Cloud services fit help us do plenty things for Data Science.
 
 ## Footnote
 
 Sources:
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  
@@ -102,6 +128,6 @@ Sources:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make e accurate, abeg sabi say automated translations fit get mistake or no correct well. Di original document for di native language na di main correct source. For important information, e better make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

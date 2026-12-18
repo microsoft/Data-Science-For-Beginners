@@ -1,33 +1,34 @@
 # Koguste visualiseerimine
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/09-Visualizing-Quantities.5c846edd805a5238.webp)|
+|![ Sketšinoodi autor [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Koguste visualiseerimine - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Koguste visualiseerimine – _Sketšinoodi autor [@nitya](https://twitter.com/nitya)_ |
 
-Selles tunnis uurid, kuidas kasutada ühte paljudest Python'i teekidest, et õppida looma huvitavaid visualiseeringuid koguste kontseptsiooni ümber. Kasutades puhastatud andmekogumit Minnesota lindude kohta, saad teada palju huvitavaid fakte kohaliku eluslooduse kohta.  
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/16)
+Selles õppetunnis kasutad Pythonit, et võrrelda mõõtmisi ja loendada kategooriaid Minnesota linnuliikide andmestikus. Kõik 443 rida kirjeldavad liiki, mitte üksikut lindu ega populatsiooniuuringut. Uurid ka kahtlasi mõõtmisi, selle asemel et eeldada, et ettevalmistatud andmestik on veatu.
 
-## Tiivaulatuse vaatlemine Matplotlibiga
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-Suurepärane teek erinevate lihtsate ja keerukate graafikute ning diagrammide loomiseks on [Matplotlib](https://matplotlib.org/stable/index.html). Üldiselt hõlmab andmete visualiseerimise protsess nende teekide abil andmekogumi osade tuvastamist, mida soovid sihtida, vajalike andmetransformatsioonide tegemist, x- ja y-telje väärtuste määramist, graafiku tüübi valimist ja graafiku kuvamist. Matplotlib pakub laia valikut visualiseeringuid, kuid selles tunnis keskendume kõige sobivamatele koguste visualiseerimiseks: joondiagrammid, hajusdiagrammid ja tulpdiagrammid.
+## Tiibade siruulatuse uurimine Matplotlibiga
 
-> ✅ Kasuta graafikut, mis sobib kõige paremini sinu andmete struktuuri ja loo jutustamiseks.  
-> - Trendide analüüsimiseks ajas: joon  
-> - Väärtuste võrdlemiseks: tulp, veerg, sektordiagramm, hajusdiagramm  
-> - Osade ja terviku suhte näitamiseks: sektordiagramm  
-> - Andmete jaotuse näitamiseks: hajusdiagramm, tulp  
-> - Trendide näitamiseks: joon, veerg  
-> - Väärtustevaheliste seoste näitamiseks: joon, hajusdiagramm, mull  
+Suurepärane teek mitmesuguste lihtsate ja keerukate jooniste ning diagrammide loomiseks on [Matplotlib](https://matplotlib.org/stable/index.html). Üldjoontes hõlmab andmete joonistamine nende teekide abil andmeraami vajalike osade määramist, nende andmete vajalikku teisendamist, x- ja y-telje väärtuste määramist, joonise tüübi valimist ning seejärel joonise kuvamist. Matplotlib pakub laia valikut visualiseeringuid, kuid selles õppetunnis keskendume koguste visualiseerimiseks kõige sobivamatele: joondiagrammidele, hajuvusdiagrammidele ja tulpdiagrammidele.
 
-Kui sul on andmekogum ja soovid teada saada, kui palju mingit konkreetset eset sisaldub, on üks esimesi ülesandeid selle väärtuste uurimine.
+> ✅ Vali andmete struktuuri ja edasiantava sõnumiga sobivaim diagramm. 
+>
+> - Ajaliste trendide analüüsimiseks: joon
+> - Kategooriate väärtuste võrdlemiseks: tulp- või veergdiagramm
+> - Terviku osade omavahelise suhte näitamiseks: sektordiagramm
+> - Arvandmete jaotuse näitamiseks: histogramm või kastdiagramm
+> - Kahe mõõtmise vahelise seose näitamiseks: hajuvusdiagramm
 
-✅ Matplotlibi jaoks on saadaval väga head 'spikrid' [siin](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
+Kui sul on andmestik ja pead kindlaks tegema, kui palju mingit asja see sisaldab, on üks esimesi ülesandeid selle väärtuste uurimine. 
 
-## Loo joondiagramm lindude tiivaulatuse väärtuste kohta
+✅ Matplotlibi jaoks on saadaval väga head spikrid [siin](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
 
-Ava `notebook.ipynb` fail selle tunni kausta juurest ja lisa lahter.
+## Koosta lindude tiibade siruulatuse väärtustest joondiagramm
 
-> Märkus: andmed on salvestatud selle repo juures `/data` kaustas.
+Ava `notebook.ipynb` selle õppetunni kaustas asuv fail ja lisa lahter.
+
+> Märkus: andmed on selle hoidla juurkaustas `/data` kaustas.
 
 ```python
 import pandas as pd
@@ -35,31 +36,34 @@ import matplotlib.pyplot as plt
 birds = pd.read_csv('../../data/birds.csv')
 birds.head()
 ```
-Need andmed on segu tekstist ja numbritest:
 
-|      | Nimi                         | TeaduslikNimi          | Kategooria            | Selts        | Sugukond | Perekond    | Kaitsestaatus        | MinPikkus | MaxPikkus | MinKehakaal | MaxKehakaal | MinTiivaulatus | MaxTiivaulatus |
+Need andmed koosnevad nii tekstist kui ka arvudest:
+
+
+|      | Nimi                         | Teaduslik nimi         | Kategooria              | Selts        | Sugukond   | Perekond       | Kaitsestaatus | Minimaalne pikkus | Maksimaalne pikkus | Minimaalne kehamass | Maksimaalne kehamass | Minimaalne tiibade siruulatus | Maksimaalne tiibade siruulatus |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Mustkõht-vilepart            | Dendrocygna autumnalis | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Kollakas-vilepart            | Dendrocygna bicolor    | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Lumepart                     | Anser caerulescens     | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Rossi hani                   | Anser rossii           | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Suur-valgeots-hani           | Anser albifrons        | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | Mustkõht-vilepart | Dendrocygna autumnalis | Pardid/Haned/Veelinnud | Hanelised | Pardlased | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Pardid/Haned/Veelinnud | Hanelised | Pardlased | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Lumihani                   | Anser caerulescens     | Pardid/Haned/Veelinnud | Hanelised | Pardlased | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Rossi hani                 | Anser rossii           | Pardid/Haned/Veelinnud | Hanelised | Pardlased | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Suur-laukhani  | Anser albifrons        | Pardid/Haned/Veelinnud | Hanelised | Pardlased | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Alustame mõne numbrilise andmeosa visualiseerimist, kasutades lihtsat joondiagrammi. Oletame, et soovid vaadata nende huvitavate lindude maksimaalset tiivaulatust.
+Joonistame maksimaalse tiibade siruulatuse väärtused. See esimene joon ühendab read andmestikus oleva järjestuse, mitte ajalise järjestuse järgi: ühenduslõigud on joonistamise demonstratsioon, mitte tõend trendi kohta. Pikkusi ja tiibade siruulatust käsitletakse sentimeetrites (cm), kehamassi aga grammides (g), allpool uurime ka kahtlasi väärtusi.
 
 ```python
 wingspan = birds['MaxWingspan'] 
 wingspan.plot()
 ```
-![Max Tiivaulatus](../../../../translated_images/et/max-wingspan-02.e79fd847b2640b89.webp)
 
-Mida sa kohe märkad? Tundub, et on vähemalt üks erand - see on päris suur tiivaulatus! 2300 sentimeetri tiivaulatus võrdub 23 meetriga - kas Minnesotas rändavad pterodaktülid? Uurime lähemalt.
+![Maksimaalne tiibade siruulatus](../../../../translated_images/et/max-wingspan-02.e79fd847b2640b89.webp)
 
-Kuigi sa võiksid Excelis kiiresti sorteerida, et leida need erandid, jätkame visualiseerimisprotsessi graafiku sees töötades.
+Mida märkad kohe? Näib, et leidub vähemalt üks erandlik väärtus – see on päris suur tiibade siruulatus! 2300 sentimeetri suurune tiibade siruulatus võrdub 23 meetriga – kas Minnesotas uitavad ringi pterodaktülid? Uurime asja.
+
+Nende ebatavaliste väärtuste leidmiseks võid mõõtmised Excelis sortida. Jätka siin nende uurimist otse joonisel; ära paranda neid enne, kui oled allika ja ühikud üle kontrollinud.
 
 Lisa x-teljele sildid, et näidata, millistest lindudest jutt käib:
 
-```
+```python
 plt.title('Max Wingspan in Centimeters')
 plt.ylabel('Wingspan (CM)')
 plt.xlabel('Birds')
@@ -71,9 +75,10 @@ plt.plot(x, y)
 
 plt.show()
 ```
-![tiivaulatus koos siltidega](../../../../translated_images/et/max-wingspan-labels-02.aa90e826ca49a9d1.webp)
 
-Isegi kui siltide pööramine on seatud 45 kraadi, on neid liiga palju, et lugeda. Proovime teistsugust strateegiat: märgime ainult erandid ja seame sildid graafiku sisse. Võid kasutada hajusdiagrammi, et siltidele rohkem ruumi teha:
+![tiibade siruulatus koos siltidega](../../../../translated_images/et/max-wingspan-labels-02.aa90e826ca49a9d1.webp)
+
+Isegi kui sildid on pööratud 45 kraadi, on neid lugemiseks liiga palju. Proovime teist lahendust: märgistame ainult erandlikud väärtused ja paigutame sildid joonise sisse. Siltidele rohkem ruumi tegemiseks saad kasutada hajuvusdiagrammi:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -89,14 +94,16 @@ for i in range(len(birds)):
     
 plt.show()
 ```
-Mis siin toimub? Kasutasid `tick_params`, et peita alumised sildid, ja seejärel lõid tsükli oma lindude andmekogumi üle. Graafiku kuvamiseks väikeste siniste punktidega, kasutades `bo`, kontrollisid iga lindu, mille maksimaalne tiivaulatus ületas 500, ja kuvati nende silt punkti kõrval, kui see nii oli. Nihutasid sildid veidi y-teljel (`y * (1 - 0.05)`) ja kasutasid linnu nime sildina.
 
-Mida sa avastasid?
+Mis siin toimub? Kasutasid `tick_params` alumiste siltide peitmiseks ja seejärel tegid lindude andmestikus tsükli. Joonistasid diagrammi väikeste ümarate siniste täppidega, kasutades `bo`, kontrollisid, kas mõne linnu maksimaalne tiibade siruulatus ületab 500, ning lisasid vajaduse korral selle linnu sildi täpi kõrvale. Nihutasid silte y-teljel veidi (`y * (1 - 0.05)`) ja kasutasid sildina linnu nime.
 
-![erandid](../../../../translated_images/et/labeled-wingspan-02.6110e2d2401cd523.webp)
-## Filtreeri oma andmeid
+Mida avastasid?
 
-Nii kiilaskotkas kui ka preeriapistrik, kuigi tõenäoliselt väga suured linnud, tunduvad olevat valesti märgistatud, nende maksimaalse tiivaulatuse juurde on lisatud ekstra `0`. On ebatõenäoline, et kohtad kiilaskotkast 25-meetrise tiivaulatusega, aga kui nii, siis anna meile teada! Loome uue andmekogumi ilma nende kahe erandita:
+![erandlikud väärtused](../../../../translated_images/et/labeled-wingspan-02.6110e2d2401cd523.webp)
+
+## Filtreeri andmeid
+
+Valgepea-merikotka ja preeriapistriku registreeritud tiibade siruulatused on ebatavaliselt suured. Erandlik **väärtus** on enamikust muudest väärtustest kaugel; see võib viidata ühikute segiajamisele, kirjaveale või tõelisele vaatlusele. Üksnes diagrammi põhjal ei saa öelda, milline neist. Võrdluseks koosta joonis, kus need kaks liiki on ajutiselt välja jäetud:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -111,99 +118,105 @@ for i in range(len(birds)):
 plt.show()
 ```
 
-Erandite filtreerimisega on sinu andmed nüüd ühtsemad ja arusaadavamad.
+Sellel joonisel on ajutiselt välja jäetud kaks kahtlast tiibade siruulatust; see ei muuda `birds`. Enne mõõtmiste parandamist kontrolli ühikuid algallikast. Loendustes ja pikkuste analüüsis kasuta kõiki linde, sest need ei sõltu nendest tiibade siruulatustest.
 
-![hajusdiagramm tiivaulatustest](../../../../translated_images/et/scatterplot-wingspan-02.1c33790094ce36a7.webp)
+![tiibade siruulatuse hajuvusdiagramm](../../../../translated_images/et/scatterplot-wingspan-02.1c33790094ce36a7.webp)
 
-Nüüd, kui meil on vähemalt tiivaulatuse osas puhtam andmekogum, uurime rohkem nende lindude kohta.
+Nüüd, kus ülejäänud tiibade siruulatusi on lihtsam võrrelda, pöördu teiste küsimuste uurimiseks tagasi täieliku andmestiku juurde.
 
-Kuigi joon- ja hajusdiagrammid võivad kuvada teavet andmeväärtuste ja nende jaotuse kohta, tahame mõelda selle andmekogumi sisemistele väärtustele. Võiksid luua visualiseeringuid, et vastata järgmistele koguste kohta käivatele küsimustele:
+Kuigi joondiagrammid ja hajuvusdiagrammid võivad näidata andmeväärtusi ja nende jaotust, tahame mõelda selles andmestikus sisalduvate koguste peale. Võid luua visualiseeringuid, et vastata järgmistele kogustega seotud küsimustele:
 
-> Kui palju linnukategooriaid on ja millised on nende arvud?  
-> Kui palju linde on välja surnud, ohustatud, haruldased või tavalised?  
-> Kui palju on erinevaid perekondi ja seltside arvu Linnaeuse terminoloogias?  
-## Uuri tulpdiagramme
+> - Mitu loetletud liiki kuulub igasse linnukategooriasse?
+> - Mitu loetletud liiki on iga registreeritud kaitsestaatusega?
+> - Mitu loetletud liiki kuulub igasse perekonda või seltsi (bioloogilise klassifikatsiooni rühma)?
 
-Tulpdiagrammid on praktilised, kui pead näitama andmete rühmitusi. Uurime, millised linnukategooriad selles andmekogumis eksisteerivad, et näha, milline on kõige levinum.
+## Tutvu tulpdiagrammidega
+
+Tulpdiagrammid sobivad hästi andmerühmade näitamiseks. Uurime selles andmestikus leiduvaid linnukategooriaid, et selgitada välja, milline neist on liikide arvu poolest kõige levinum.
 
 Loo märkmikufailis lihtne tulpdiagramm.
 
-✅ Märkus: võid kas filtreerida välja kaks erandlindu, mida tuvastasime eelmises osas, parandada nende tiivaulatuse viga või jätta need sisse, kuna need harjutused ei sõltu tiivaulatuse väärtustest.
+✅ Kasuta kategooriate loendamiseks kõiki 443 liigikirjet. Kahtlane tiibade siruulatus ei muuda liigi kategooriat kehtetuks.
 
-Kui soovid luua tulpdiagrammi, saad valida andmed, millele keskenduda. Tulpdiagramme saab luua toorandmetest:
+Vali kogus, millel on üks selge ühik. Loenda igas kategoorias olevad liigid, selle asemel et liita kokku pikkusi ja kehamasse, mida ei saa sisukalt liita:
 
 ```python
-birds.plot(x='Category',
-        kind='bar',
-        stacked=True,
-        title='Birds of Minnesota')
+category_count = birds['Category'].value_counts()
+category_count.plot.bar(title='Birds of Minnesota', ylabel='Number of species')
 
 ```
-![kogu andmed tulpdiagrammina](../../../../translated_images/et/full-data-bar-02.aaa3fda71c63ed56.webp)
 
-See tulpdiagramm on aga loetamatu, kuna seal on liiga palju rühmitamata andmeid. Pead valima ainult andmed, mida soovid kuvada, nii et vaatame lindude pikkust nende kategooria põhjal.
+Paljud kategoorianimed ei mahu horisontaalteljele. Pööra tulbad horisontaalseks, et silte oleks lihtsam lugeda, ilma et loendused muutuksid.
 
-Filtreeri oma andmed, et sisaldada ainult linnu kategooriat.
+✅ Pane tähele, et kasutad andmete haldamiseks Pandast ja jätad diagrammi joonistamise Matplotlibi hooleks.
 
-✅ Pane tähele, et kasutad Pandast andmete haldamiseks ja lased Matplotlibil graafiku koostada.
-
-Kuna kategooriaid on palju, saad kuvada selle diagrammi vertikaalselt ja kohandada selle kõrgust, et arvestada kõigi andmetega:
+Kuna kategooriaid on palju, paiguta nende sildid vertikaalteljele ja kasuta horisontaalseid tulpi:
 
 ```python
-category_count = birds.value_counts(birds['Category'].values, sort=True)
+category_count = birds['Category'].value_counts()
 plt.rcParams['figure.figsize'] = [6, 12]
-category_count.plot.barh()
+category_count.plot.barh(xlabel='Number of species', ylabel='Category')
 ```
+
 ![kategooria ja pikkus](../../../../translated_images/et/category-counts-02.0b9a0a4de42275ae.webp)
 
-See tulpdiagramm näitab head ülevaadet lindude arvust igas kategoorias. Ühe pilguga näed, et suurim arv linde selles piirkonnas kuulub Pardid/Haned/Vesilinnud kategooriasse. Minnesota on '10 000 järve maa', nii et see pole üllatav!
+Pardid/Haned/Veelindude kategoorias on kõige rohkem loetletud liike: 45. See ei tähenda, et Minnesotas oleks seal kõige rohkem üksiklinde; andmestik ei mõõda lindude arvukust. Lisa diagrammi kõrvale kategooriate loendustabel, et lugejad saaksid täpsed väärtused teada ilma ainult pildile toetumata.
 
-✅ Proovi selle andmekogumiga mõnda muud loendust. Kas miski üllatab sind?
+✅ Proovi selle andmestiku põhjal ka muid loendusi. Kas miski üllatab sind?
 
 ## Andmete võrdlemine
 
-Võid proovida erinevaid rühmitatud andmete võrdlusi, luues uusi telgi. Proovi võrdlust linnu MaxPikkuse kohta, lähtudes selle kategooriast:
+Rühmitatud andmete võrdlemiseks saad luua uued teljestikud. Proovi võrrelda linnu MaxLength-väärtust selle kategooria alusel:
 
 ```python
-maxlength = birds['MaxLength']
-plt.barh(y=birds['Category'], width=maxlength)
+lengths = birds.groupby('Category').agg(MinLength=('MinLength', 'min'),
+                                       MaxLength=('MaxLength', 'max'))
+plt.barh(y=lengths.index, width=lengths['MaxLength'])
+plt.xlabel('Maximum length (cm)')
 plt.rcParams['figure.figsize'] = [6, 12]
 plt.show()
 ```
+
 ![andmete võrdlemine](../../../../translated_images/et/category-length-02.7304bf519375c980.webp)
 
-Siin pole midagi üllatavat: koolibrid on kõige väiksema MaxPikkusega võrreldes pelikani või hanega. On hea, kui andmed on loogilised!
+Võrdle väärtusi sellega, mida nende lindude kohta ootad, kuid kontrolli tulemust enne kinnitamist tabelist. Usutavana näiv diagramm ei tõesta, et algsed mõõtmised on õiged.
 
-Võid luua huvitavamaid tulpdiagramme, superimposeerides andmeid. Superimposeerime Minimaalne ja Maksimaalne Pikkus antud linnukategooria kohta:
+Tulpdiagrammidest saab luua huvitavamaid visualiseeringuid andmeid üksteise peale kandes. Kanname ühe linnukategooria puhul üksteise peale minimaalse ja maksimaalse pikkuse:
 
 ```python
-minLength = birds['MinLength']
-maxLength = birds['MaxLength']
-category = birds['Category']
+minLength = lengths['MinLength']
+maxLength = lengths['MaxLength']
+category = lengths.index
 
-plt.barh(category, maxLength)
-plt.barh(category, minLength)
+plt.barh(category, maxLength, label='Longest maximum')
+plt.barh(category, minLength, label='Shortest minimum')
+plt.xlabel('Length (cm)')
+plt.legend()
 
 plt.show()
 ```
-Selles graafikus näed iga linnukategooria Minimaalne Pikkus ja Maksimaalne Pikkus vahemikku. Võid kindlalt öelda, et nende andmete põhjal, mida suurem lind, seda suurem on selle pikkuse vahemik. Põnev!
 
-![superimposeeritud väärtused](../../../../translated_images/et/superimposed-02.f03058536baeb2ed.webp)
+Igal kategoorial on üks tulp suurima maksimumi ja teine väikseima miinimumi jaoks. Need äärmused võivad pärineda eri liikidelt, seega ei näita nende vahe üksiku linnu kasvupiire. Ajaloolistel piltidel on varasemad versioonid; kasuta praeguses koodis selgesõnalist koondamist ja tingmärke.
+
+![üksteise peale kantud väärtused](../../../../translated_images/et/superimposed-02.f03058536baeb2ed.webp)
 
 ## 🚀 Väljakutse
 
-See linnuandmekogum pakub rikkalikku teavet erinevat tüüpi lindude kohta konkreetses ökosüsteemis. Otsi internetist ja vaata, kas leiad muid linnuandmekogumeid. Harjuta graafikute ja diagrammide koostamist nende lindude kohta, et avastada fakte, mida sa ei teadnud.
+See linnuandmestik sisaldab rohkelt teavet konkreetse ökosüsteemi eri linnuliikide kohta. Otsi internetist teisi lindudega seotud andmestikke. Harjuta nende lindude kohta diagrammide ja graafikute koostamist, et avastada fakte, mida sa varem ei teadnud.
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/17)
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-See esimene tund andis sulle teavet, kuidas kasutada Matplotlibi koguste visualiseerimiseks. Uuri teisi viise andmekogumitega töötamiseks visualiseerimise eesmärgil. [Plotly](https://github.com/plotly/plotly.py) on üks, mida me nendes tundides ei käsitle, nii et vaata, mida see pakkuda võib.  
+See esimene õppetund tutvustas Matplotlibi kasutamist koguste visualiseerimiseks. Uuri teisi võimalusi andmestike visualiseerimiseks. [Plotly](https://github.com/plotly/plotly.py) on üks teek, mida me nendes õppetundides ei käsitle, seega vaata, mida see pakub.
+
 ## Ülesanne
 
-[Joondiagrammid, hajusdiagrammid ja tulpdiagrammid](assignment.md)
+[Jooned, hajuvusdiagrammid ja tulbad](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algkeeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

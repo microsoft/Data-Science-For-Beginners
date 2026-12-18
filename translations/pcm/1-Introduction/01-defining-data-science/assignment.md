@@ -2,10 +2,11 @@
 
 For dis first assignment, we wan make you think about some real-life process or wahala for different problem areas, and how you fit take improve am using Data Science process. Think about dis things:
 
-1. Which data you fit collect?
-1. How you go take collect am?
-1. How you go store di data? How big di data fit be?
-1. Which insight you fit get from di data? Which decision we fit take based on di data?
+1. Wetin be the data wey you fit collect?
+1. How you go collect am?
+1. How you go store the data? How big the data fit be?
+1. Which insights you fit get from this data? Which decisions we fit make based on the data?
+1. Wetin be the least data we need, who fit give consent, who fit access am, and when una go delete am? How the decision wey dem propose fit put person for disadvantage?
 
 Try make you think about 3 different wahala/processes and describe each of di points wey dey above for each problem area.
 
@@ -27,13 +28,15 @@ Fill di table wey dey below (if you wan change di suggested problem areas to you
 
 ## Rubric
 
-Exemplary | Adequate | Needs Improvement
+Top-notch | E don do | E need improvement
 --- | --- | -- |
-Person fit identify correct data sources, ways to store data and possible decisions/insights for all di problem areas | Some parts of di solution no dey detailed, data storage no dey discussed, at least 2 problem areas dey described | Only small part of di data solution dey described, only one problem area dey considered.
+Three areas get question, way to collect data, and storage/plan for how long to keep am, insight wey person fit defend, consent, and way to reduce harm | At least two areas get data and decisions wey fit work, but privacy or how to interpret am no complete | Na only one area, or dem no justify data collection and decisions |
+
+Check di [reference scenarios](solution/assignment.md) after you don draft your own. You no need collect any real personal data.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu wey you dey see so na AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) translate am. Even though we dey try make sure say e correct, abeg no forget say machine translation fit get mistake or no too accurate. Di original docu for di language wey dem first write am na di main correct one. If na important matter, e go better make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

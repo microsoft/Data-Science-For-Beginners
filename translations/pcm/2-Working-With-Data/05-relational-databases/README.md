@@ -1,18 +1,18 @@
-# Working with Data: Relational Databases
+# Work wit Data: Relational Database
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pcm/05-RelationalData.af50f5a3e50f7456.webp)|
+|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pcm/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
-| Working With Data: Relational Databases - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Work wit Data: Relational Database - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 
-Chances be say you don use spreadsheet before to store information. You get set of rows and columns, wey rows get the information (or data), and columns dey describe the information (sometimes dem dey call am metadata). Relational database na based on this main principle of columns and rows for tables, e dey allow you to get information wey spread for many tables. Dis one dey allow you work with more complex data, avoid duplication, and get flexibility for how you go explore the data. Make we explore the concepts of relational database.
+E fit be say you don use spreadsheet before to store information. You get rows and columns, where the rows hold the information (or data), and the columns describe the information (wey dem sometimes dey call metadata). Relational database dey build on top this main idea of columns and rows inside tables, wey allow you make your information dey across plenty tables. This one make you fit work wit data wey complex pass, avoid repetition, and get more freedom for how you dey explore the data. Make we explore the ideas wey relate to relational database.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/8)
+## [Quiz before lesson](https://ff-quizzes.netlify.app/en/ds/quiz/8)
 
-## E all dey start with tables
+## Everything start wit tables
 
-Relational database get tables for inside am. Just like spreadsheet, table na collection of columns and rows. Row get the data or information we want work with, like the name of city or how much rain fall. Columns dey describe the data wey dem store.
+Tables dey the heart of relational database. Just like spreadsheet, table na collection of columns and rows. Row hold the data or information wey we wan work wit, like name of city or how much rain fall. The columns describe the data wey dem store.
 
-Make we start our exploration by starting table to store information about cities. We fit start with their name and country. You fit store am for table like this:
+Make we start our exploration by creating table to store information about cities. We fit start wit their name and country. You fit store am for table like this:
 
 | City     | Country       |
 | -------- | ------------- |
@@ -20,11 +20,11 @@ Make we start our exploration by starting table to store information about citie
 | Atlanta  | United States |
 | Auckland | New Zealand   |
 
-You go notice say the column names **city**, **country** and **population** dey describe the data wey dem dey store, and each row get information about one city.
+Notice say the column names **City** and **Country** dey describe the data wey dem store, and each row get information about one city.
 
-## The shortcomings of a single table approach
+## Wetin one-table method no fit do well
 
-Chances be say, the table wey dey above dey look familiar to you. Make we start add some more data to our growing database - annual rainfall (for millimeters). We go focus on years 2018, 2019 and 2020. If we wan add am for Tokyo, e fit look like this:
+E fit be say the table above look familiar to you. Make we start add some more data to the database wey we dey build - yearly rainfall (for millimeters). We go focus on 2018, 2019 and 2020. If we add am for Tokyo, e fit look something like this:
 
 | City  | Country | Year | Amount |
 | ----- | ------- | ---- | ------ |
@@ -32,9 +32,9 @@ Chances be say, the table wey dey above dey look familiar to you. Make we start 
 | Tokyo | Japan   | 2019 | 1874   |
 | Tokyo | Japan   | 2018 | 1445   |
 
-Wetin you notice for our table? You fit notice say we dey duplicate the name and country of the city again and again. That one fit take plenty storage, and e no really necessary to get many copies. After all, Tokyo get only one name wey we dey interested in.
+Wetin you notice about our table? You fit notice say we dey repeat the city name and country again and again. This fit use plenty storage, and e no really necessary to get plenty copies. After all, Tokyo get only one name wey we dey interested in.
 
-OK, make we try another way. Make we add new columns for each year:
+Okay, make we try another thing. Make we add new columns for each year:
 
 | City     | Country       | 2018 | 2019 | 2020 |
 | -------- | ------------- | ---- | ---- | ---- |
@@ -42,13 +42,13 @@ OK, make we try another way. Make we add new columns for each year:
 | Atlanta  | United States | 1779 | 1111 | 1683 |
 | Auckland | New Zealand   | 1386 | 942  | 1176 |
 
-Even though this one no dey duplicate rows, e get some other wahala. We go need change the structure of our table anytime new year show. Plus, as our data dey grow, to get years as columns go make am hard to retrieve and calculate values.
+Even though this one stop row repetition, e bring some other wahala. We go need change how our table dey arranged every time new year come. Plus, as our data dey grow, putting years as columns go make am harder to find and calculate values.
 
-Na why we need many tables and relationships. If we break our data, we fit avoid duplication and get more flexibility for how we go work with our data.
+Na why we need plenty tables and relationships. If we divide our data, we fit avoid repetition and get more freedom for how we dey work wit am.
 
-## The concepts of relationships
+## Ideas about relationships
 
-Make we go back to our data and decide how we wan split am. We sabi say we wan store name and country for our cities, so this one go best for one table.
+Make we return to our data and decide how we wan divide am. We know say we wan store name and country for our cities, so e go make sense to put dem for one table.
 
 | City     | Country       |
 | -------- | ------------- |
@@ -56,9 +56,9 @@ Make we go back to our data and decide how we wan split am. We sabi say we wan s
 | Atlanta  | United States |
 | Auckland | New Zealand   |
 
-But before we create next table, we need find how to reference each city. We need some kind identifier, ID or (for technical database talk) primary key. Primary key na value wey dem use identify one specific row for table. Even though e fit be based on value itself (like city name), e suppose almost always be number or other identifier. We no want id to change because e go spoil the relationship. For most cases, primary key or id go be auto-generated number.
+But before we create the next table, we need work out how to refer to each city. We need some kind of identifier, ID or (for database technical language) primary key. Primary key na value wey dem use identify one particular row for table. Although e fit come from a value itself (for example, we fit use the city name), e almost always suppose be number or another identifier. We no want the id to ever change because e go break the relationship. For most cases, you go see say dem dey automatically create the primary key or id as number.
 
-> ✅ Primary key dey often short as PK
+> ✅ Dem dey often shorten primary key to PK
 
 ### cities
 
@@ -68,9 +68,9 @@ But before we create next table, we need find how to reference each city. We nee
 | 2       | Atlanta  | United States |
 | 3       | Auckland | New Zealand   |
 
-> ✅ You go notice say we dey use "id" and "primary key" to mean the same thing for this lesson. The concepts here dey apply to DataFrames, wey you go explore later. DataFrames no dey use "primary key" term, but you go see say dem dey behave the same way.
+> ✅ For these tables, each `city_id` na primary key: e gats dey unique and no fit be null. pandas DataFrame index, wey we go introduce later, no automatically be primary key; pandas dey allow duplicate index labels unless you check or restrict dem.
 
-With our cities table ready, make we store rainfall. Instead of duplicating full info about city, we fit use the id. We also need make sure the new table get *id* column too, because all tables suppose get id or primary key.
+Now we don create our cities table, make we store the rainfall. Instead of repeating full description of each city, we fit refer to its ID. Here, we give each rainfall record one `rainfall_id` primary key. Primary key fit also contain several columns: if na one yearly measurement for each city, `(city_id, year)` fit be one unique combination.
 
 ### rainfall
 
@@ -86,16 +86,16 @@ With our cities table ready, make we store rainfall. Instead of duplicating full
 | 8           | 3       | 2019 | 942    |
 | 9           | 3       | 2020 | 1176   |
 
-You go notice the **city_id** column inside the new **rainfall** table. This column get values wey dey reference the IDs for **cities** table. For technical relational data talk, this one na **foreign key**; na primary key from another table. You fit just think am as reference or pointer. **city_id** 1 dey reference Tokyo.
+Notice the **city_id** column inside the new **rainfall** table. This column get values wey refer to the IDs inside the **cities** table. For technical relational data language, dem dey call am **foreign key**; na primary key from another table. You fit just think of am as reference or pointer. **city_id** 1 dey refer to Tokyo.
 
 > [!NOTE] 
-> Foreign key dey often short as FK
+> Dem dey often shorten foreign key to FK
 
-## Retrieving the data
+## How to retrieve the data
 
-With our data split into two tables, you fit dey wonder how we go take retrieve am. If we dey use relational database like MySQL, SQL Server or Oracle, we fit use language wey dem dey call Structured Query Language or SQL. SQL (sometimes dem dey pronounce am sequel) na standard language wey dem dey use to retrieve and change data for relational database.
+Now say our data dey separate for two tables, you fit dey wonder how we go retrieve am. If we dey use relational database like MySQL, SQL Server or Oracle, we fit use language wey dem dey call Structured Query Language or SQL. SQL (wey some people dey pronounce as sequel) na standard language wey dem dey use retrieve and change data inside relational database.
 
-To retrieve data you go use command `SELECT`. For inside, you **select** the columns wey you want see **from** the table wey dem dey. If you want show only the names of cities, you fit use this one:
+To retrieve data, use the command `SELECT`. For the main part, you **select** the columns wey you wan see **from** the table wey dem dey inside. If you wan show only the names of the cities, you fit use this:
 
 ```sql
 SELECT city
@@ -107,12 +107,12 @@ FROM cities;
 -- Auckland
 ```
 
-`SELECT` na where you list the columns, and `FROM` na where you list the tables.
+`SELECT` na where you go list the columns, and `FROM` na where you go list the tables.
 
 > [!NOTE] 
-> SQL syntax no dey case-sensitive, meaning `select` and `SELECT` mean the same thing. But, depending on the type of database you dey use, columns and tables fit dey case sensitive. So, e good make you always treat everything for programming as if e dey case sensitive. When you dey write SQL queries, common way na to put keywords for all upper-case letters.
+> SQL syntax no dey mind whether letters na capital or small, meaning say `select` and `SELECT` mean the same thing. But depending on the kind database wey you dey use, the columns and tables fit mind whether letters na capital or small. So, e good make you always treat everything for programming as if letters dey matter. When you dey write SQL queries, common practice na to write keywords with capital letters only.
 
-The query wey dey above go show all cities. Make we imagine say we want show only cities for New Zealand. We need some kind filter. The SQL keyword for this na `WHERE`, or "where something dey true".
+The query above go show all cities. Make we imagine say na only cities for New Zealand we wan show. We need some kind filter. The SQL keyword for this na `WHERE`, or “where something dey true”.
 
 ```sql
 SELECT city
@@ -123,31 +123,35 @@ WHERE country = 'New Zealand';
 -- Auckland
 ```
 
+## Learning goals and wetin you need before you start
+
+Using the tables wey we introduce above, you go select columns, filter rows and join records by keys. You no need account or database server to read this. For the assignment, use the SQLite file wey come wit am and local SQLite client; the reference queries explain the counts wey you suppose get and rows wey no match.
+
 ## Joining data
 
-Until now, we don dey retrieve data from one table. Now we want join data from both **cities** and **rainfall**. This one na *joining* them together. You go create seam between the two tables, and match values from column from each table.
+Up till now, we don retrieve data from one table. Now we wan bring data together from both **cities** and **rainfall**. Dem dey do this by *joining* dem together. You go basically create connection between the two tables, and match values from one column in each table.
 
-For our example, we go match **city_id** column for **rainfall** with **city_id** column for **cities**. This one go match rainfall value with the correct city. The kind join we go do na *inner* join, meaning if any rows no match anything from the other table, dem no go show am. For our case, every city get rainfall, so everything go show.
+For our example, we go match the **city_id** column inside **rainfall** wit the **city_id** column inside **cities**. This go match the rainfall value wit the city wey e belong to. The kind join we go do na wetin dem dey call *inner* join, wey mean say if any row no match wit anything from the other table, dem no go show am. For our case, every city get rainfall, so dem go show everything.
 
-Make we retrieve rainfall for 2019 for all our cities.
+Make we retrieve the rainfall for 2019 for all our cities.
 
-We go do am step by step. First step na to join data together by showing the columns for the seam - **city_id** as we highlight before.
+We go do this step by step. The first step na to join the data together by showing the columns wey dey connect dem - **city_id** as we don highlight before.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
-    INNER JOIN rainfall ON cities.city_id = rainfall.city_id
+    INNER JOIN rainfall ON cities.city_id = rainfall.city_id;
 ```
 
-We don highlight the two columns we want, and say we want join tables together by **city_id**. Now we fit add `WHERE` statement to filter only year 2019.
+We don highlight the two columns we wan, and show say we wan join the tables together by the **city_id**. Now we fit add the `WHERE` statement to filter make na only 2019 show.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
     INNER JOIN rainfall ON cities.city_id = rainfall.city_id
-WHERE rainfall.year = 2019
+WHERE rainfall.year = 2019;
 
 -- Output
 
@@ -160,31 +164,29 @@ WHERE rainfall.year = 2019
 
 ## Summary
 
-Relational databases dey focus on dividing information between many tables wey dem go bring back together for display and analysis. This one dey give plenty flexibility to do calculations and manipulate data. You don see the main concepts of relational database, and how to do join between two tables.
+Relational databases dey focus on dividing information between plenty tables, then bringing am together again to show and analyze. This one give plenty freedom to do calculations and change data in other ways. You don see the main ideas behind relational database, and how to join two tables.
 
 ## 🚀 Challenge
 
-Plenty relational databases dey internet. You fit explore data by using the skills wey you don learn above.
+Plenty relational databases dey available for internet. You fit explore the data by using the skills wey you don learn above.
 
-## Post-Lecture Quiz
+## [Quiz after lesson](https://ff-quizzes.netlify.app/en/ds/quiz/9)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/9)
+## Review and study by yourself
 
-## Review & Self Study
+Plenty resources dey available for [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) make you continue to explore SQL and relational database ideas
 
-Plenty resources dey for [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) to help you continue your exploration of SQL and relational database concepts
-
-- [Describe concepts of relational data](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
-- [Get Started Querying with Transact-SQL](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Transact-SQL na version of SQL)
-- [SQL content on Microsoft Learn](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
+- [Describe ideas about relational data](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
+- [Start to Query wit Transact-SQL](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Transact-SQL na one version of SQL)
+- [SQL materials for Microsoft Learn](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
 
 ## Assignment
 
-[Displaying airport data](assignment.md)
+[Show airport data](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am correct, abeg sabi say automated translation fit get some errors or mistakes. Di original document wey dey im own language na di correct one. If na serious matter, e better make human professional translate am. We no go responsible for any misunderstanding or wrong meaning wey fit come from dis translation.
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

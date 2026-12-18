@@ -2,15 +2,19 @@
 
 ## Juhised
 
-Siiani oled töötanud Minnesota lindude andmestikuga, et avastada teavet lindude arvukuse ja populatsiooni tiheduse kohta. Harjuta nende tehnikate rakendamist, proovides mõnda teist andmestikku, näiteks [Kaggle](https://www.kaggle.com/) lehelt. Koosta R-skript, et jutustada lugu sellest andmestikust, ja kasuta kindlasti histogramme, kui seda arutad.
+Seni oled kasutanud Minnesota lindude andmestikku, et uurida loetletud liikide arvu ning mõõtmiste, näiteks kehamassi ja tiibade siruulatuse, jaotusi. Need andmed ei mõõda lindude populatsioonitihedust: selleks tuleks loendada üksikud linnud pindalaühiku kohta. Harjuta neid võtteid mõne teise andmestikuga, mille võid leida näiteks saidilt [Kaggle](https://www.kaggle.com/). Koosta R-i skript, mis jutustab andmestikust loo, ja kasuta histogramme selle arvuliste mõõtmiste jaotuste selgitamiseks.
+
+Märgista iga horisontaaltelg mõõtmise ja ühikutega ning iga vertikaaltelg sõnaga „arv” või „tõenäosustihedus”. Pane kirja valitud histogrammivahemike arv. Rühmi võrreldes kasuta samu vahemikupiire ja selgita, kas valimite erinev suurus mõjutab võrdlust. Sinu viis histogrammi võivad uurida eri mõõtmisi või näidata, kuidas vahemike valik muudab sama jaotust.
 
 ## Hindamiskriteeriumid
 
-Silmapaistev | Piisav | Vajab parandamist
+Suurepärane | Piisav | Vajab parandamist
 --- | --- | -- |
-Esitatakse skript koos annotatsioonidega selle andmestiku kohta, sealhulgas selle allikas, ja kasutatakse vähemalt 5 histogrammi, et avastada andmete kohta fakte. | Esitatakse skript, mille annotatsioonid on puudulikud või sisaldavad vigu. | Esitatakse skript ilma annotatsioonideta ja sisaldab vigu.
+Esitatud on skript koos selle andmestiku, sealhulgas selle allika, kirjeldustega, ning andmete kohta faktide leidmiseks kasutatakse vähemalt viit histogrammi. | Esitatud on skript, mille kirjeldused on puudulikud või milles esineb vigu. | Esitatud on kirjeldusteta skript, milles esineb vigu.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

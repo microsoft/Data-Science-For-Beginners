@@ -1,13 +1,14 @@
 # Viktoriinid
 
 Need viktoriinid on andmeteaduse õppekava loengueelsed ja -järgsed viktoriinid, mis on mõeldud https://aka.ms/datascience-beginners
+
 ## Tõlgitud viktoriinikomplekti lisamine
 
-Lisa viktoriini tõlge, luues kaustades `assets/translations` vastavad viktoriinistruktuurid. Algupärased viktoriinid asuvad kaustas `assets/translations/en`. Viktoriinid on jagatud mitmeks rühmaks. Jälgi, et numeratsioon vastaks õigele viktoriini jaotisele. Õppekavas on kokku 40 viktoriini ja loendamine algab nullist.
+Lisa viktoriini tõlge, luues vastavad viktoriinistruktuurid `src/assets/translations` kaustades. Algupärased viktoriinid asuvad `src/assets/translations/en`-s. Viktoriinid on jaotatud mitmesse rühma. Veendu, et nummerdus vastaks õigele viktoriini jaotisele. Selles õppekavas on kokku 40 viktoriini ja loendamine algab nullist.
 
 Pärast tõlgete muutmist muuda tõlkekaustas faili index.js, et importida kõik failid, järgides `en`.
 
-Muuda faili `index.js` asukohas `assets/translations` , et importida uued tõlgitud failid.
+Muuda `index.js` faili kaustas `src/assets/translations` et importida uued tõlgitud failid.
 
 Seejärel muuda selles rakenduses rippmenüüd `App.vue` , et lisada oma keel. Vii lokaliseeritud lühend vastavusse oma keele kausta nimega.
 
@@ -17,8 +18,9 @@ Lõpuks lisa tõlgitud õppetundides kõigile viktoriinilinkidele, kui neid leid
 
 ## Projekti seadistamine
 
-Kasuta Node.js-i versiooni 22.13.0+ (22.x), 24+ (24.x), või versiooni 26+ ja npm-i.
-Käivita need käsud asukohast `quiz-app`:
+Kasutage Node.js 22.22.2+ (22.x), 24.15.0+ (24.x), või 26+ ja npm.
+Ühised tarnekontrollid käivitati Node.js 22.24.0-ga.
+Käivitage need käsud asukohast `quiz-app`:
 
 ```sh
 npm ci
@@ -26,13 +28,15 @@ npm ci
 
 ### Kompileerib ja laeb arenduseks kuumalt uuesti
 
-```
+```sh
 npm run serve
 ```
 
+Ava Vite’i kuvatud aadress, tavaliselt `http://localhost:5173`.
+
 ### Kompileerib ja minimeerib tootmiskeskkonna jaoks
 
-```
+```sh
 npm run build
 ```
 
@@ -51,7 +55,10 @@ npm test
 npm audit
 ```
 
-Testid hõlmavad viktoriinide suunamist, lokaadi valimist, vastuse tagasisidet ja lõpetamist.
+Testid kontrollivad kõiki 40 ingliskeelse viktoriini ID-d ja vastusevõtmeid ning iga küsimuse
+vale vastuse/uuesti proovimise/ja lõpetamise käitumist, vigase ID taastamist, keele valimist,
+Küsimused liiguvad edasi iga viktoriini andmete järgi, mitte kõvakodeeritud küsimuste arvu põhjal.
+Lõpetamisel peidetakse vastuse nupud.
 
 ### Kohanda konfiguratsiooni
 
@@ -60,99 +67,56 @@ Rakendus kasutab Vue 3, Vue Router 4, vue-i18n 11 ja Vite'i. Vaata
 pole enam vaja. Viktoriiniandmed asuvad endiselt failis `src/assets/translations`; see kuvatakse
 lihttekstina, mitte ei kompileerita vue-i18n-i sõnumimallidena.
 
-Avalik vaikebaas on `/`. Alamtee juurutamiseks käivita
+Vaikimisi avalik baasaadress on `/`.
 `npm run build -- --base=/quizzes/` (või `npm run serve -- --base=/quizzes/`
-kohalikuks arenduseks). Ruuteri ajalugu ja varade URL-id kasutavad sama baasi.
-Seadista host teenindama `index.html` ajaloo marsruutide (nt `/quiz/0`;
-alamtee juurutamisel piira see varuvariant samuti alamteega.
-Olemasolevad `public/routes.json` ja veebisaidi ikoon kopeeritakse asukohta `dist` muutmata.
-Juuruta `dist`, mitte lähtekausta. Jälgitavad `dist` failid luuakse uuesti
-käsuga `npm run build`; sõltuvuste või lähtekoodi muutmise järel loo uus järk.
+kohalikuks arenduseks). Ruuteri ajalooteed ja varade URL-id kasutavad sama baasaadressi.
+Seadistage host nii, et see teenindaks `index.html` ajalooruutidele, näiteks `/quiz/0`;
+alamteele juurutamisel piirake see varuvariant samuti alamteega.
+`public/staticwebapp.config.json` tagab juurjuurutuse Azure Static
+Web Appsi ajaloo varuvariandi; varad jäetakse välja, nii et puuduvate failide korral tagastatakse 404.
+Alamteele juurutamisel muutke hosti varuvariant väärtuseks `/quizzes/index.html`.
+Aegunud `routes.json` seadistust ei kasutata.
+Juurutage `dist`, mitte lähtekataloog. Jälgitavad `dist` failid luuakse uuesti
+abil `npm run build`; ehitage uuesti pärast sõltuvuste või lähtekoodi muutmist.
 
-`?loc=en`, `?loc=es`ning olemasolev osaline `?loc=fr` tõlge on endiselt
-toetatud. Tundmatute või korduvate lokaadiparameetrite korral kasutatakse inglise keelt.
+`?loc=en`, `?loc=es`, ning olemasolev osaline `?loc=fr` tõlge jääb
+toetatuks. Tundmatute või korduvate lokaadiparameetrite korral kasutatakse vaikimisi inglise keelt.
 Avalehe- ja viktoriinilingid säilitavad valitud lokaadi.
+Vigaste viktoriini ID-de korral kuvatakse tühja viktoriinikaardi asemel taastelink.
+
+Hoidla juurkataloogist, `npm run test:browser` loob eraldatud tootmise
+koopiad järgmiste jaoks `/` ja `/quizzes/`, testib Chromiumis otse laadimist ja uuesti laadimist ning
+kontrollib Docsify külgriba ja kohalikke pilte. See eemaldab oma järgu koopiad ja
+peatab kohaliku serveri isegi tõrke korral; see ei asenda kunagi jälgitavaid `dist` faile.
+Docsify osa jaoks on vaja juurdepääsu fikseeritud CDN-i varadele asukohas `index.html`.
 
 Tänusõnad: täname selle viktoriinirakenduse algversiooni autoreid: https://github.com/arpan45/simple-quiz-vue
 
 ## Azure'i juurutamine
 
-Siin on samm-sammuline juhend alustamiseks:
+Azure'i juurutamine on valikuline; õppekava ja kohalikud viktoriinid ei nõua
+tasulist pilveressurssi. Vaadake valitud plaan, õigused ja kulud kõigepealt üle.
 
-1. Tee GitHubi hoidlast fork
-Veendu, et sinu staatilise veebirakenduse kood asub sinu GitHubi hoidlas. Tee sellest hoidlast fork.
+Järgi ajakohast [Azure Static Web Appsi kiirjuhendit](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+et ühendada enda hallatav hoidla. Kasuta selle rakenduse jaoks järgmisi koostesätteid:
 
-2. Azure'i staatilise veebirakenduse loomine
-- Loo ja [Azure'i konto](http://azure.microsoft.com)
-- Ava [Azure'i portaal](https://portal.azure.com) 
-- Klõpsa „Loo ressurss” ja otsi „Static Web App”.
-- Klõpsa „Loo”.
+| Seadistus | Väärtus |
+| --- | --- |
+| Rakenduse asukoht | `quiz-app` |
+| API asukoht | Jäta tühjaks; sellel viktoriinirakendusel pole API-t |
+| Väljundi asukoht | `dist` |
+| Koostamiskäsk | `npm run build` |
 
-3. Staatilise veebirakenduse seadistamine
-- Põhiseaded: tellimus: vali oma Azure'i tellimus.
-- Ressursirühm: loo uus ressursirühm või kasuta olemasolevat.
-- Nimi: sisesta oma staatilise veebirakenduse nimi.
-- Piirkond: vali kasutajatele lähim piirkond.
+Vaadake üle juurutamise jaoks loodud töövoog, selle asemel et kopeerida vana
+töövoomalli. Hoidke juurutamise mandaadid GitHub Actionsi saladustes, mitte
+lähtefailides ega märkmiku väljundites. Kasutage eespool kirjeldatud toetatud Node.js-i versiooni
+ja installige sõltuvused käsuga `npm ci`.
 
-- #### Juurutuse üksikasjad:
-- Allikas: vali „GitHub”.
-- GitHubi konto: anna Azure'ile luba oma GitHubi kontole juurde pääseda.
-- Organisatsioon: vali oma GitHubi organisatsioon.
-- Hoidla: vali staatilist veebirakendust sisaldav hoidla.
-- Haru: vali haru, kust soovid juurutada.
-
-- #### Järgu üksikasjad:
-- Järgu eelseadistused: vali raamistik, millega su rakendus on loodud (nt React, Angular, Vue jne.).
-- Rakenduse asukoht: määra rakenduse koodi sisaldav kaust (nt / kui see asub juurkaustas).
-- API asukoht: kui sul on API, määra selle asukoht (valikuline).
-- Väljundi asukoht: määra kaust, kuhu järgu väljund luuakse (nt build või dist).
-
-4. Vaata üle ja loo
-Vaata seaded üle ja klõpsa „Loo”. Azure seadistab vajalikud ressursid ja loob sinu hoidlasse GitHub Actionsi töövoo.
-
-5. GitHub Actionsi töövoog
-Azure loob automaatselt sinu hoidlasse GitHub Actionsi töövoofaili (.github/workflows/azure-static-web-apps-<name>.yml). See töövoog haldab järgu loomist ja juurutamist.
-
-6. Juurutuse jälgimine
-Ava oma GitHubi hoidlas vahekaart „Actions”.
-Seal peaks töötama töövoog. See töövoog loob sinu staatilisest veebirakendusest järgu ja juurutab selle Azure'i.
-Kui töövoog on lõpetanud, on sinu rakendus antud Azure'i URL-il kättesaadav.
-
-### Töövoofaili näide
-
-Siin on näide sellest, milline GitHub Actionsi töövoofail võiks välja näha:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Lisamaterjalid
-- [Azure'i staatiliste veebirakenduste dokumentatsioon](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [GitHub Actionsi dokumentatsioon](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+Koostamisprotsess kopeerib `public/staticwebapp.config.json` kausta `dist`. Vaadake kehtivat
+[konfiguratsioonijuhendit](https://learn.microsoft.com/azure/static-web-apps/configuration)
+navigeerimise varulahenduse ja alamteedele juurutamise kohta. Pärast juurutamist avage ja
+laadige uuesti otsene viktoriini URL, näiteks `/quiz/0?loc=en`; veenduge, et puuduvate ressursside URL-id
+tagastavad 404, mitte HTML-i sisenemispunkti.
 
 ---
 

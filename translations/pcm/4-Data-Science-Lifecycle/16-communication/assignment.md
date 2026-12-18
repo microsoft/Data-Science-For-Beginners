@@ -6,14 +6,13 @@ Data Science na di work wey dey about storytelling. Choose any dataset and write
 
 ## Rubric
 
-Exemplary | Adequate | Needs Improvement
+E pass well well | E don do reach | E need more work
 --- | --- | -- |
-
-One-page essay dey for .doc format, di dataset dey explain well, e get document, e get credit, and di story wey dem talk about am dey make sense with plenty example from di data.| Short essay dey but e no get plenty detail | Di essay no get one of di things wey dem mention above.
+One-page story for accessible Markdown, HTML, PDF or Word dey name who e dey for, cite the dataset, use two clear observations and one visual wey get label plus text alternative, and explain wetin no sure and the limitations. | Story wey easy to read dey cite the dataset and use at least one observation wey get support, but dem need make the audience or limitations clear pass. | The story no get attribution, explanation wey accessible, or evidence to support wetin e claim.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go fit trust. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

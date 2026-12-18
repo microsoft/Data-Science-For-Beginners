@@ -1,213 +1,261 @@
-# Andmeteaduse elutsükkel: Kommunikatsioon
+# Andmeteaduse elutsükkel: kommunikatsioon
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/et/16-Communicating.f1d29cd7984442a4.webp)|
+|![ Visandmärkme autor [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/et/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
-| Andmeteaduse elutsükkel: Kommunikatsioon - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Andmeteaduse elutsükkel: kommunikatsioon – _Visandmärkme autor [@nitya](https://twitter.com/nitya)_ |
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/30)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/30)
 
-Testi oma teadmisi eelloengu viktoriiniga!
+Pane oma teadmised proovile ülal oleva loengueelse viktoriiniga!
 
-# Sissejuhatus
+## Õpieesmärgid ja eeldused
+
+Lähtu visualiseerimise õppetundidest ja 15. õppetunnis tehtud analüüsist. Sa
+valid sihtrühma, toetad selget sõnumit tõenditega, esitad ligipääsetava
+visuaalse/tekstilise selgituse ning annad ebakindlusest teada andmeid üle tähtsustamata.
+Ülesande jaoks piisab dokumendi- või Markdowni redaktorist.
+
+## Sissejuhatus
+
+Selle õppetunni Emersoni näited on illustratiivsed suhtlusstsenaariumid,
+mitte tõendid päris organisatsiooni kohta. Kasuta neid sõnumi sihtrühmale kohandamise
+harjutamiseks, mitte empiirilise andmestikuna üldiste järelduste tegemiseks.
+
+Valikuline [esitluse graafika töövihik](../../../../4-Data-Science-Lifecycle/16-communication/data-communication-emerson-presentation-graphic.xlsx)
+toetab seda näidet. Ava see Excelis või mõnes muus ühilduvas tabelarvutusprogrammis
+ning vaata selle töölehe ja diagrammi paigutust; makrosid pole vaja. Kirjelda
+sõnumit nii tekstis kui ka visuaalselt. Ülesandes kasutad enda valitud ja
+viidatud andmestikku, mitte selle näite kontrollimata arve.
 
 ### Mis on kommunikatsioon?
-Alustame seda õppetundi, määratledes, mida tähendab kommunikeerimine. **Kommunikeerimine tähendab teabe edastamist või vahetamist.** Teave võib olla ideed, mõtted, tunded, sõnumid, varjatud signaalid, andmed – kõik, mida **_saatja_** (keegi, kes teavet edastab) soovib, et **_vastuvõtja_** (keegi, kes teavet vastu võtab) mõistaks. Selles õppetunnis viidatakse saatjatele kui suhtlejatele ja vastuvõtjatele kui publikule.
 
-### Andmete kommunikeerimine ja lugude jutustamine
-Me mõistame, et kommunikatsiooni eesmärk on teabe edastamine või vahetamine. Kuid andmete kommunikeerimisel ei tohiks eesmärk olla lihtsalt numbrite edastamine publikule. Eesmärk peaks olema edastada lugu, mis on andmetega informeeritud – tõhus andmete kommunikeerimine ja lugude jutustamine käivad käsikäes. Publik mäletab suurema tõenäosusega lugu, mida te räägite, kui numbrit, mida te annate. Hiljem selles õppetunnis käsitleme mõningaid viise, kuidas saate lugude jutustamist kasutada oma andmete tõhusamaks kommunikeerimiseks.
+Alustame seda õppetundi kommunikatsiooni tähenduse määratlemisega. **Kommunikeerimine tähendab teabe edastamist või vahetamist.** Teave võib olla idee, mõte, tunne, sõnum, varjatud signaal, andmed – ükskõik mis, mida **_saatja_** (teabe edastaja) soovib, et **_vastuvõtja_** (teabe saaja) mõistaks. Selles õppetunnis nimetame saatjaid suhtlejateks ja vastuvõtjaid sihtrühmaks. 
+
+### Andmekommunikatsioon ja lugude jutustamine
+
+Mõistame, et suhtlemise eesmärk on teavet edastada või vahetada. Andmetest rääkides ei tohiks aga sinu eesmärk olla lihtsalt arvude edastamine sihtrühmale. Eesmärk peaks olema jutustada lugu, mis põhineb sinu andmetel – tõhus andmekommunikatsioon ja lugude jutustamine käivad käsikäes. Sihtrühm mäletab tõenäolisemalt sinu jutustatud lugu kui talle esitatud arvu. Selle õppetunni hilisemas osas käsitleme mõningaid viise, kuidas saad oma andmeid lugude jutustamise abil tõhusamalt edasi anda. 
 
 ### Kommunikatsiooni tüübid
-Selles õppetunnis käsitletakse kahte erinevat tüüpi kommunikatsiooni: ühesuunalist ja kahesuunalist kommunikatsiooni.
 
-**Ühesuunaline kommunikatsioon** toimub siis, kui saatja edastab teavet vastuvõtjale ilma tagasiside või vastuseta. Näeme ühesuunalise kommunikatsiooni näiteid iga päev – massimeilides, uudistes, mis edastavad viimaseid lugusid, või isegi siis, kui televiisori reklaam räägib, miks nende toode on suurepärane. Nendes olukordades ei otsi saatja teabevahetust, vaid ainult teabe edastamist.
+Selles õppetunnis käsitletakse kahte eri tüüpi kommunikatsiooni: ühepoolset ja kahepoolset kommunikatsiooni.
 
-**Kahesuunaline kommunikatsioon** toimub siis, kui kõik osapooled tegutsevad nii saatjate kui vastuvõtjatena. Saatja alustab suhtlemist vastuvõtjaga, ja vastuvõtja annab tagasisidet või vastuse. Kahesuunaline kommunikatsioon on see, mida me traditsiooniliselt mõtleme, kui räägime suhtlemisest. Tavaliselt mõtleme vestlustele – kas isiklikult, telefonikõnes, sotsiaalmeedias või tekstisõnumites.
+**Ühepoolne kommunikatsioon** toimub siis, kui saatja edastab teabe vastuvõtjale ilma tagasiside või vastuseta. Näeme ühepoolse kommunikatsiooni näiteid iga päev – näiteks mass/e-kirjade saatmisel, uudistes värskeimate lugude edastamisel või telereklaamis, mis selgitab, miks mõni toode on suurepärane. Kõigil neil juhtudel ei taotle saatja teabevahetust, vaid soovib teavet üksnes edastada.
 
-Andmete kommunikeerimisel on olukordi, kus kasutate ühesuunalist kommunikatsiooni (näiteks konverentsil esinedes või suurele grupile, kus küsimusi ei esitata otsekohe) ja olukordi, kus kasutate kahesuunalist kommunikatsiooni (näiteks andmete kasutamine, et veenda mõnda osapoolt investeerima või veenda meeskonnakaaslast, et tasub midagi uut ehitada).
+**Kahepoolne kommunikatsioon** toimub siis, kui kõik osapooled tegutsevad nii saatjate kui ka vastuvõtjatena. Saatja alustab suhtlust vastuvõtjaga ning vastuvõtja annab tagasisidet või vastab. Tavaliselt peamegi kommunikatsioonist rääkides silmas kahepoolset suhtlust. Mõtleme enamasti vestlevatele inimestele – kas silmast silma, telefonitsi, sotsiaalmeedias või tekstisõnumite teel.
 
-# Tõhus kommunikatsioon
+Andmeid edastades tuleb ette olukordi, kus kasutad ühepoolset kommunikatsiooni (näiteks konverentsil või suurele rühmale esinedes, kui kohe pärast ettekannet otse küsimusi ei esitata) ja olukordi, kus kasutad kahepoolset kommunikatsiooni (näiteks kui püüad veenda mõnda sidusrühma andmeid kasutades sinu ettepanekut toetama või kolleegi selles, et millegi uue loomisele tasub aega ja vaeva kulutada).
 
-### Teie vastutus suhtlejana
-Suhtlemisel on teie ülesanne tagada, et vastuvõtjad võtaksid vastu teabe, mida te soovite, et nad võtaksid. Andmete kommunikeerimisel ei taha te, et vastuvõtjad võtaksid vastu ainult numbreid, vaid et nad võtaksid vastu loo, mis on teie andmetega informeeritud. Hea andmete kommunikeerija on hea lugude jutustaja.
+## Tõhus kommunikatsioon
 
-Kuidas jutustada lugu andmetega? Viise on lõputult – kuid allpool on 6, mida me selles õppetunnis käsitleme.
-1. Tunne oma publikut, kanalit ja kommunikatsioonimeetodit
-2. Alusta lõpp-eesmärgist
-3. Lähenemine nagu päris loole
-4. Kasuta tähendusrikkaid sõnu ja fraase
-5. Kasuta emotsioone
+### Sinu kohustused suhtlejana
 
-Iga strateegia on allpool üksikasjalikumalt selgitatud.
+Suheldes on sinu ülesanne tagada, et sinu sõnumi vastuvõtj(ad) saaksid kaasa just selle teabe, mida soovid neile edastada. Andmetest rääkides ei taha sa, et vastuvõtjad jätaksid meelde ainult arvud; soovid, et nad võtaksid kaasa sinu andmetel põhineva loo. Hea andmesuhtleja oskab hästi lugusid jutustada.
 
-### 1. Tunne oma publikut, kanalit ja kommunikatsioonimeetodit
-Viis, kuidas suhtled pereliikmetega, on tõenäoliselt erinev sellest, kuidas suhtled sõpradega. Sa kasutad tõenäoliselt erinevaid sõnu ja fraase, mida inimesed, kellega räägid, tõenäolisemalt mõistavad. Sama lähenemist tuleks kasutada andmete kommunikeerimisel. Mõtle, kellega sa suhtled. Mõtle nende eesmärkidele ja kontekstile, mis neil on olukorra kohta, mida sa neile selgitad.
+Kuidas jutustada lugu andmete abil? Selleks on palju võimalusi; allpool uurime viit lähenemist.
 
-Sa võid tõenäoliselt jagada oma publiku enamiku liikmeid kategooriatesse. _Harvard Business Review_ artiklis "[Kuidas jutustada lugu andmetega](http://blogs.hbr.org/2013/04/how-to-tell-a-story-with-data/)" määratleb Dell Executive Strategist Jim Stikeleather viis publiku kategooriat.
+1.	Tunne oma sihtrühma, suhtluskanalit ja suhtlusviisi
+2.	Alusta eesmärgist
+3.	Lähene sellele nagu päris loole
+4.	Kasuta tähendusrikkaid sõnu ja väljendeid
+5.	Kasuta emotsiooni
 
- - **Algaja**: esimene kokkupuude teemaga, kuid ei soovi ülemäärast lihtsustamist
- - **Üldistaja**: teadlik teemast, kuid otsib ülevaadet ja peamisi teemasid
- - **Juhtkond**: põhjalik, rakendatav arusaam keerukustest ja seostest koos juurdepääsuga detailidele
- - **Ekspert**: rohkem uurimist ja avastamist, vähem lugude jutustamist, suure detailiga
- - **Juht**: on aega ainult olulisuse ja kaalutud tõenäosuste järelduste mõistmiseks
+Kõiki neid strateegiaid selgitatakse allpool põhjalikumalt. 
 
-Need kategooriad võivad aidata sul otsustada, kuidas oma andmeid publikule esitada.
+### 1. Tunne oma sihtrühma, kanalit ja suhtlusviisi
 
-Lisaks publiku kategooria arvestamisele peaksid kaaluma ka kanalit, mida kasutad oma publikuga suhtlemiseks. Sinu lähenemine peaks olema veidi erinev, kui kirjutad memo või e-kirja, võrreldes koosoleku pidamise või konverentsil esinemisega.
+Tõenäoliselt suhtled pereliikmetega teisiti kui sõpradega. Kasutad ilmselt erinevaid sõnu ja väljendeid, millest sinu vestluskaaslased paremini aru saavad. Toimi samamoodi ka andmeid edastades. Mõtle, kellega suhtled. Arvesta nende eesmärkide ja kontekstiga, mis neil sinu selgitatava olukorra kohta on.
 
-Peale publiku mõistmise on oluline teada, kuidas sa nendega suhtled (kas ühesuunalise või kahesuunalise kommunikatsiooni kaudu).
+Sageli saab sihtrühma jagada üldistesse kategooriatesse. Ajakirja _Harvard Business Review_ artiklis „[Kuidas jutustada lugu andmete abil](https://hbr.org/2013/04/how-to-tell-a-story-with-data)“ toob Delli juhtivstrateeg Jim Stikeleather välja viis sihtrühma kategooriat.
 
-Kui suhtled peamiselt algajate publikuga ja kasutad ühesuunalist kommunikatsiooni, pead esmalt publikut harima ja andma neile õige konteksti. Seejärel pead neile oma andmed esitama, selgitama, mida need andmed tähendavad ja miks need olulised on. Sellises olukorras peaksid keskenduma selguse saavutamisele, kuna publik ei saa sulle otse küsimusi esitada.
+ - **Algaja**: puutub teemaga esimest korda kokku, kuid ei soovi
+   liigset lihtsustamist
+ - **Üldteadlik**: on teemaga kursis, kuid soovib saada ülevaadet
+   ning mõista põhiteemasid
+ - **Juht**: soovib põhjalikult ja praktilisel viisil mõista nüansse ning
+   nendevahelisi seoseid ja saada ligipääsu üksikasjadele
+ - **Ekspert**: soovib rohkem uurida ja avastada ning vähem lugude jutustamist, ent
+   väga üksikasjalikult
+ - **Juhtkond**: leiab aega vaid olulisuse ja järelduste mõistmiseks ning
+   kaalutud tõenäosuste hindamiseks
 
-Kui suhtled peamiselt juhtkonna publikuga ja kasutad kahesuunalist kommunikatsiooni, ei pruugi sul olla vaja publikut harida ega neile palju konteksti anda. Võid tõenäoliselt otse asuda arutama kogutud andmeid ja nende tähtsust. Sellises olukorras peaksid keskenduma ajastamisele ja oma esituse kontrollimisele. Kahesuunalise kommunikatsiooni korral (eriti juhtkonna publikuga, kes otsib "rakendatavat arusaama keerukustest ja seostest koos juurdepääsuga detailidele") võivad küsimused tekkida vestluse käigus, mis võivad viia arutelu suunda, mis ei ole seotud looga, mida sa üritad jutustada. Kui see juhtub, saad võtta meetmeid ja suunata arutelu tagasi oma loo juurde.
+Need kategooriad aitavad otsustada, kuidas andmeid sihtrühmale esitada. 
 
-### 2. Alusta lõpp-eesmärgist
-Lõpp-eesmärgist alustamine tähendab, et mõistad oma kavandatud võtmeteemasid publikule enne, kui hakkad nendega suhtlema. Ettevaatlik mõtlemine selle üle, mida sa tahad, et publik võtaks, aitab sul koostada loo, mida nad suudavad jälgida. Lõpp-eesmärgist alustamine sobib nii ühesuunalise kui kahesuunalise kommunikatsiooni jaoks.
+Lisaks sihtrühma kategooriale mõtle ka sellele, millist kanalit kasutad sihtrühmaga suhtlemiseks. Lähenemine peaks olema veidi erinev olenevalt sellest, kas kirjutad memo või e-kirja, pead koosolekut või esined konverentsil. 
 
-Kuidas alustada lõpp-eesmärgist? Enne oma andmete kommunikeerimist kirjuta üles oma võtmeteemad. Seejärel, iga sammu juures, kui valmistad ette lugu, mida tahad oma andmetega jutustada, küsi endalt: "Kuidas see integreerub loosse, mida ma jutustan?"
+Lisaks sihtrühma mõistmisele on oluline teada, kuidas kavatsed nendega suhelda: (kas ühepoolselt või kahepoolselt) .
 
-Ole teadlik – kuigi lõpp-eesmärgist alustamine on ideaalne, ei tohiks sa kommunikeerida ainult andmeid, mis toetavad sinu kavandatud võtmeteemasid. Seda nimetatakse kirsside korjamiseks, mis juhtub siis, kui suhtleja edastab ainult andmeid, mis toetavad tema seisukohta, ja ignoreerib kõiki teisi andmeid.
+Kui suhtled peamiselt algajatest koosneva sihtrühmaga ühepoolselt, pead esmalt neid harima ja andma neile vajalikku taustteavet. Seejärel esita andmed ning selgita, mida need tähendavad ja miks need olulised on. Sel juhul keskendu eelkõige selgusele, sest sihtrühm ei saa sulle otse küsimusi esitada.
 
-Kui kõik kogutud andmed selgelt toetavad sinu kavandatud võtmeteemasid, suurepärane. Kuid kui on andmeid, mis ei toeta sinu võtmeteemasid või isegi toetavad argumenti sinu võtmeteemade vastu, peaksid sa need andmed samuti kommunikeerima. Kui see juhtub, ole publikuga aus ja selgita, miks sa otsustad jääda oma loo juurde, kuigi kõik andmed seda tingimata ei toeta.
+Kui suhtled peamiselt juhtidest koosneva sihtrühmaga kahepoolselt, pole ilmselt vaja neid harida ega palju taustteavet anda. Võid kohe asuda kogutud andmeid ja nende olulisust arutama. Sel juhul peaksid aga keskenduma ajakasutusele ja esitluse juhtimisele. Kahepoolse suhtluse puhul (eriti juhtidega, kes soovivad „mõista põhjalikult ja praktilisel viisil nüansse ning nendevahelisi seoseid ja saada ligipääsu üksikasjadele“) võivad vestluse käigus tekkida küsimused, mis viivad arutelu sinu jutustatava looga seostumatule rajale. Sellisel juhul saad arutelu taas loo juurde suunata.
 
-### 3. Lähenemine nagu päris loole
-Traditsiooniline lugu toimub 5 faasis. Võid olla kuulnud neid faase väljendatuna kui Ekspositsioon, Tõusev tegevus, Kliimaks, Langev tegevus ja Lahendus. Või lihtsamini meeldejäävana kui Kontekst, Konflikt, Kliimaks, Lahendus, Kokkuvõte. Andmete ja loo kommunikeerimisel võid kasutada sarnast lähenemist.
 
-Sa võid alustada kontekstiga, seada lava ja veenduda, et publik on samal leheküljel. Seejärel tutvusta konflikti. Miks oli vaja neid andmeid koguda? Milliseid probleeme sa üritasid lahendada? Pärast seda, kliimaks. Mis on andmed? Mida need andmed tähendavad? Milliseid lahendusi andmed meile ütlevad, et vajame? Seejärel jõuad lahenduseni, kus saad probleemi ja pakutud lahendusi uuesti rõhutada. Lõpuks jõuame kokkuvõtteni, kus saad kokku võtta oma võtmeteemad ja soovitatud järgmised sammud, mida meeskond peaks astuma.
+### 2. Alusta eesmärgist
 
-### 4. Kasuta tähendusrikkaid sõnu ja fraase
-Kui me töötaksime koos toote kallal ja ma ütleksin sulle: "Meie kasutajatel kulub meie platvormile registreerumiseks kaua aega," kui kaua sa arvaksid, et "kaua aega" tähendab? Tund? Nädal? Raske öelda. Mis siis, kui ma ütleksin seda tervele publikule? Igaüks publikust võib jõuda erineva arusaamani, kui kaua kasutajatel kulub meie platvormile registreerumiseks.
+Eesmärgist alustamine tähendab seda, et mõtled enne suhtluse alustamist läbi, mida soovid, et sihtrühm meelde jätaks. Kui kaalud eelnevalt hoolikalt, mida tahad sihtrühmale edastada, saad koostada loo, mida on lihtne jälgida. Eesmärgist alustamine sobib nii ühe- kui ka kahepoolseks suhtluseks.
 
-Aga mis siis, kui ma ütleksin: "Meie kasutajatel kulub keskmiselt 3 minutit, et registreeruda ja meie platvormile sisse logida."
+Kuidas eesmärgist alustada? Enne andmete edastamist kirjuta üles põhisõnumid, mida soovid edasi anda. Seejärel küsi loo ettevalmistamise igas etapis endalt: „Kuidas sobitub see jutustatavasse loosse?“
 
-See sõnum on selgem. Andmete kommunikeerimisel võib olla lihtne arvata, et kõik publikust mõtlevad täpselt nagu sina. Kuid see ei ole alati nii. Selguse saavutamine oma andmete ja nende tähenduse osas on üks sinu vastutustest suhtlejana. Kui andmed või lugu ei ole selged, on publikul raske jälgida ja vähem tõenäoline, et nad mõistavad sinu võtmeteemasid.
+Pane tähele – kuigi ideaalne on eesmärgist alustada, ei tohiks edastada ainult neid andmeid, mis sinu soovitud sõnumeid toetavad. Seda nimetatakse tõendite valikuliseks esitamiseks: suhtleja edastab ainult oma väidet toetavaid andmeid ja eirab kõiki teisi.
 
-Sa saad andmeid selgemalt kommunikeerida, kui kasutad tähendusrikkaid sõnu ja fraase, mitte ebamääraseid. Allpool on mõned näited.
+Esita nii tõendeid, mis seavad sinu soovitud sõnumid kahtluse alla, kui ka neid, mis neid toetavad. Muuda või täpsusta oma järeldust, kui tõendid seda nõuavad, ning selgita, mis jääb ebakindlaks. Lugu peaks lähtuma tõenditest, mitte vastupidi.
 
- - Meil oli *muljetavaldav* aasta!
-	 - Üks inimene võib arvata, et muljetavaldav aasta tähendab 2% - 3% tulude kasvu, ja teine inimene võib arvata, et see tähendab 50% - 60% kasvu.
- - Meie kasutajate edukuse määrad kasvasid *märkimisväärselt*.
-	 - Kui suur kasv on märkimisväärne kasv?
- - See ettevõtmine nõuab *märkimisväärset* pingutust.
-	 - Kui palju pingutust on märkimisväärne?
 
-Ebamääraste sõnade kasutamine võib olla kasulik sissejuhatusena tulevatele andmetele või loo kokkuvõttena, mida sa just jutustasid. Kuid kaalu, et iga osa sinu esitlusest oleks publikule selge.
+### 3. Lähene sellele nagu päris loole
 
-### 5. Kasuta emotsioone
-Emotsioon on lugude jutustamisel võtmetähtsusega. See on veelgi olulisem, kui jutustad lugu andmetega. Andmete kommunikeerimisel on kõik keskendunud võtmeteemadele, mida sa tahad, et publik võtaks. Kui sa äratad publikule emotsiooni, aitab see neil empaatiat tunda ja muudab nad tõenäolisemaks tegutsema. Emotsioon suurendab ka tõenäosust, et publik mäletab sinu sõnumit.
+Traditsiooniline lugu koosneb viiest etapist. Võib-olla oled kuulnud neid nimetatavat sissejuhatuseks, pinge kasvuks, haripunktiks, pinge languseks ja lõpplahenduseks. Või lihtsamini meeldejäävate nimetustega: kontekst, konflikt, haripunkt, lahendus ja kokkuvõte. Andmeid ja nende põhjal jutustatavat lugu esitades võid kasutada samasugust lähenemist. 
 
-Sa võid olla seda kogenud näiteks TV-reklaamidega. Mõned reklaamid on väga kurvad ja kasutavad kurba emotsiooni, et publikuga ühendust luua ja esitatavad andmed tõeliselt esile tuua. Või mõned reklaamid on väga rõõmsad ja õnnelikud, mis võivad panna sind seostama nende andmeid õnneliku tundega.
+Alusta kontekstist, loo taust ja veendu, et sihtrühmal oleks teemast ühine arusaam. Seejärel tutvusta konflikti. Miks oli vaja neid andmeid koguda? Milliseid probleeme soovisid lahendada? Järgneb haripunkt. Millised on andmed? Mida need tähendavad? Milliseid lahendusi näitavad need meile? Seejärel jõuad lahenduseni, kus saad probleemi ja pakutud lahendu(sed). Viimaks jõuame kokkuvõtteni, kus saad esitada peamised sõnumid ja soovitada meeskonna järgmisi samme.
 
-Kuidas kasutada emotsioone andmete kommunikeerimisel? Allpool on mõned viisid.
+### 4. Kasuta tähendusrikkaid sõnu ja väljendeid
 
- - Kasuta tunnistusi ja isiklikke lugusid
-	- Andmeid kogudes proovi koguda nii kvantitatiivseid kui kvalitatiivseid andmeid ning integreeri mõlemad tüübid, kui kommunikeerid. Kui sinu andmed on peamiselt kvantitatiivsed, otsi lugusid üksikisikutelt, et rohkem teada saada nende kogemustest seoses sellega, mida sinu andmed räägivad.
+Kui töötaksime koos mõne toote kallal ja ütleksin sulle: „Meie kasutajatel võtab platvormiga liitumine kaua aega“, kui pikaks hindaksid selle „pika aja“? Tunniks? Nädalaks? Raske öelda. Aga kui ütleksin seda tervele sihtrühmale? Igaüks neist võib arvata, et meie platvormiga liitumine võtab kasutajatel erineva aja. 
+
+Aga kui ütleksin selle asemel: „Meie kasutajatel kulub platvormile registreerumiseks ja sellega liitumiseks keskmiselt 3 minutit.“
+
+See sõnum on selgem. Andmeid edastades võib olla lihtne eeldada, et kõik sihtrühma liikmed mõtlevad nagu sina, kuid see pole alati nii. Andmete ja nende tähenduse selgitamine on üks sinu kohustustest suhtlejana. Kui andmed või lugu pole selged, on sihtrühmal raske järge pidada ja põhisõnumite mõistmine on vähem tõenäoline. 
+
+Andmeid saab selgemalt edasi anda, kui kasutad ebamääraste sõnade asemel tähendusrikkaid sõnu ja väljendeid. Allpool on toodud mõned näited. 
+
+ - Meil oli *muljetavaldav* aasta! 
+	 - Üks inimene võib pidada muljetavaldavaks aasta tulude 2–3% kasvu, teine aga 50–60% kasvu. 
+ - Meie kasutajate edumäärad kasvasid *märkimisväärselt*.
+	 - Kui suur on märkimisväärne kasv?
+ - See ettevõtmine nõuab *märkimisväärseid* jõupingutusi.
+	 - Kui palju jõupingutusi on märkimisväärne hulk?
+
+Ebamääraste sõnade kasutamine võib sobida sissejuhatuseks täpsematele andmetele või äsja jutustatud loo kokkuvõtteks. Mõtle siiski, kuidas muuta esitluse iga osa sihtrühmale selgeks. 
+ 
+
+### 5. Kasuta emotsiooni
+
+Emotsioon on lugude jutustamisel võtmetähtsusega. Andmete põhjal loo jutustamisel on see veelgi olulisem. Andmeid edastades keskendud sellele, mida soovid, et sihtrühm meelde jätaks. Kui tekitad sihtrühmas emotsiooni, aitab see neil kaasa tunda ja suurendab tõenäosust, et nad tegutsevad. Emotsioon suurendab ka tõenäosust, et sihtrühm sinu sõnumit mäletab. 
+
+Võib-olla oled seda märganud telereklaamides. Mõned reklaamid on väga sünged ja kasutavad sihtrühmaga suhestumiseks kurbust, mis aitab esitatud andmetel tõeliselt esile tõusta. Teised reklaamid on rõõmsameelsed ja võivad panna sind seostama nende andmeid rõõmsa tundega. 
+
+Kuidas kasutada andmeid edastades emotsiooni? Allpool on toodud mõned võimalused. 
+
+ - Kasuta tunnistusi ja isiklikke lugusid 
+	- Andmeid kogudes püüa koguda nii kvantitatiivseid kui ka kvalitatiivseid andmeid ning kasuta suhtlemisel mõlemat liiki. Kui sinu andmed on peamiselt kvantitatiivsed, kogu inimestelt lugusid, et saada rohkem teada nende kogemustest seoses sellega, mida sinu andmed näitavad.
  - Kasuta kujutisi
-	 - Kujutised aitavad publikul näha end olukorras. Kui kasutad kujutisi, saad suunata publiku emotsiooni, mida sa tunned, et nad peaksid sinu andmete suhtes tundma.
+	 - Pildid aitavad sihtrühmal end olukorras ette kujutada. Kui kasutad
+	   pilte, saad suunata sihtrühma tundma seda emotsiooni, mis sinu arvates
+	   neil sinu andmetega seoses olema peaks.
  - Kasuta värve
-	 - Erinevad värvid äratavad erinevaid emotsioone. Populaarsed värvid ja emotsioonid, mida nad äratavad, on allpool. Ole teadlik, et värvid võivad erinevates kultuurides tähendada erinevaid asju.
-		 - Sinine äratab tavaliselt rahu ja usalduse emotsioone
-		 - Roheline on tavaliselt seotud looduse ja keskkonnaga
-		 - Punane on tavaliselt kirg ja põnevus
-		 - Kollane on tavaliselt optimism ja õnn
+	 - Erinevad värvid tekitavad erinevaid emotsioone. Allpool on toodud levinud värvid ja emotsioonid, mida need esile kutsuvad. Pea meeles, et eri kultuurides võivad värvid tähendada erinevaid asju. 
+		 - Sinine tekitab tavaliselt rahu- ja usaldustunnet
+		 - Rohelist seostatakse tavaliselt looduse ja keskkonnaga
+		 - Punast seostatakse tavaliselt kire ja põnevusega
+		 - Kollast seostatakse tavaliselt optimismi ja rõõmuga
 
-# Kommunikatsiooni juhtumiuuring
-Emerson on mobiilirakenduse tootejuht. Emerson on märganud, et kliendid esitavad nädalavahetustel 42% rohkem kaebusi ja veateateid. Emerson märkas ka, et kliendid, kes esitavad kaebuse, mis jääb vastamata üle 48 tunni, on 32% tõenäolisemalt valmis andma rakendusele hinnangu 1 või 2 rakenduse poes.
+## Kommunikatsiooni juhtumiuuring
 
-Pärast uurimistööd on Emersonil paar lahendust, mis lahendavad probleemi. Emerson korraldab 30-minutilise kohtumise ettevõtte kolme juhiga, et kommunikeerida andmeid ja pakutud lahendusi.
+Emerson on mobiilirakenduse tootejuht, kes soovib uurida, kas nädalavahetustel esinevad viivitused vastamisel on seotud madalamate hinnangutega. Lugude jutustamise harjutamiseks eeldatakse selles väljamõeldud näites, et kliendid, kelle kaebusele ei vastata 48 tunni jooksul, annavad 1 või 2 punkti tõenäolisemalt (32%) kui need, kelle kaebusele vastatakse varem. See on illustreeriv eeldus, mitte töövihikust arvutatud tulemus.
 
-Selle kohtumise ajal on Emersoni eesmärk, et ettevõtte juhid mõistaksid, et allpool toodud kaks lahendust võivad parandada rakenduse hinnangut, mis tõenäoliselt tõlgendub suuremaks tuluks.
+Töövihiku esimeses diagrammis võrreldakse 142 kaebust 100 kiitusega, mitte nädalavahetusi tööpäevadega. See ei tõenda, et nädalavahetusel esitatakse 42% rohkem kaebusi. Selle küsimuse uurimiseks vajaks Emerson kuupäevaga kaebusi, vastamisaegu, hinnanguid ning sobivat võrdlust, näiteks kaebuste arvu päevas või aktiivse kliendi kohta.
 
-**Lahendus 1.** Palgata klienditeeninduse esindajad, kes töötavad nädalavahetustel
+Pärast uurimistööd on Emersonil paar lahendust, mis aitaksid probleemi lahendada. Emerson lepib ettevõtte kolme juhiga kokku 30-minutilise kohtumise, et tutvustada andmeid ja väljapakutud lahendusi.
 
-**Lahendus 2.** Osta uus klienditeeninduse piletisüsteem, kus klienditeeninduse esindajad saavad hõlpsasti tuvastada, millised kaebused on järjekorras olnud kõige kauem – et nad saaksid teada, milliseid lahendada kõige kiiremini.
+Kohtumisel soovib Emerson selgitada, kuidas kaks kavandatud muudatust võiksid parandada reageerimisaega ja kliendikogemust. Nende mõju hinnangutele ja tuludele tuleks siiski veel katsetada.
 
-Kohtumisel kulutab Emerson 5 minutit selgitamaks, miks madal hinnang rakenduse poes on halb, 10 minutit selgitamaks uurimisprotsessi ja kuidas trendid tuvastati, 10 minutit mõningate hiljutiste kliendikaebuste läbivaatamiseks ja viimased 5 minutit kahe potentsiaalse lahenduse pealiskaudseks käsitlemiseks.
-Kas see oli tõhus viis, kuidas Emerson kohtumise ajal suhtles?
+**Lahendus 1.** Palgata nädalavahetustel töötavad klienditeenindajad
 
-Kohtumise ajal keskendus üks ettevõtte juht 10-minutilisele kliendikaebuste arutelule, mille Emerson läbi viis. Pärast kohtumist olid need kaebused ainus asi, mida see tiimijuht mäletas. Teine ettevõtte juht keskendus peamiselt Emersoni kirjeldatud uurimisprotsessile. Kolmas ettevõtte juht mäletas küll Emersoni pakutud lahendusi, kuid polnud kindel, kuidas neid lahendusi saaks rakendada.
+**Lahendus 2.** Osta uus klienditeeninduse pöördumiste haldussüsteem, mille abil saavad klienditeenindajad hõlpsasti kindlaks teha, millised kaebused on järjekorras kõige kauem oodanud – nii saavad nad otsustada, millistega tuleb kõige kiiremini tegeleda.
 
-Ülaltoodud olukorras on näha, et Emersoni soovitud sõnum ja see, mida tiimijuhid kohtumisest tegelikult kaasa võtsid, ei ühtinud. Allpool on välja toodud teine lähenemisviis, mida Emerson võiks kaaluda.
+Kohtumisel kulutab Emerson 5 minutit selle selgitamisele, miks rakendusepoe madal hinnang on halb, 10 minutit uurimisprotsessi selgitamisele ja suundumuste tuvastamise kirjeldamisele, 10 minutit hiljutiste kliendikaebuste läbivaatamisele ning viimased 5 minutit kahe võimaliku lahenduse kiirele tutvustamisele.
 
-Kuidas saaks Emerson seda lähenemist parandada?  
-Kontekst, Konflikt, Kliimaks, Lõpetus, Kokkuvõte  
-**Kontekst** - Emerson võiks kulutada esimesed 5 minutit kogu olukorra tutvustamisele ja veenduda, et tiimijuhid mõistavad, kuidas probleemid mõjutavad ettevõtte jaoks kriitilisi mõõdikuid, nagu näiteks tulu.
+Kas Emerson suhtles sellel kohtumisel tõhusalt?
 
-See võiks olla esitatud järgmiselt: "Praegu on meie rakenduse hinnang rakenduse poes 2,5. Rakenduse poe hinnangud on kriitilised rakenduse poe optimeerimise jaoks, mis mõjutab seda, kui palju kasutajaid meie rakendust otsingus näevad ja kuidas potentsiaalsed kasutajad meie rakendust tajuvad. Ja loomulikult on kasutajate arv otseselt seotud tuluga."
+Kohtumise ajal keskendus üks ettevõtte juht neist 10 minutist, mille Emerson kulutas kliendikaebuste käsitlemisele. Pärast kohtumist olid need kaebused ainus asi, mis sellele juhile meelde jäi. Teine ettevõtte juht keskendus peamiselt Emersoni uurimisprotsessi kirjeldusele. Kolmas ettevõtte juht küll mäletas Emersoni pakutud lahendusi, kuid polnud kindel, kuidas neid rakendada. 
 
-**Konflikt** Emerson võiks seejärel kulutada järgmised 5 minutit konflikti kirjeldamisele.
+Eeltoodud olukorrast nähtub, et selle vahel, mida Emerson soovis, et juhid meelde jätaksid, ja selle vahel, mida nad kohtumiselt tegelikult kaasa võtsid, oli märkimisväärne lõhe. Allpool on veel üks lähenemisviis, mida Emerson võiks kaaluda.
 
-See võiks kõlada nii: "Kasutajad esitavad nädalavahetustel 42% rohkem kaebusi ja veateateid. Kliendid, kes esitavad kaebuse, millele ei vastata 48 tunni jooksul, on 32% vähem tõenäolised, et annavad meie rakendusele rakenduse poes hinnangu üle 2. Rakenduse hinnangu tõstmine rakenduse poes 4-ni parandaks meie nähtavust 20–30%, mis minu hinnangul suurendaks tulu 10% võrra." Loomulikult peaks Emerson olema valmis neid numbreid põhjendama.
+Kuidas saaks Emerson seda lähenemisviisi täiustada? 
+Kontekst, konflikt, kulminatsioon, lahendus, järeldus
+**Kontekst** - Emerson võiks kulutada esimesed 5 minutit kogu olukorra tutvustamisele ning veenduda, et juhid mõistavad, kuidas probleemid mõjutavad ettevõtte jaoks olulisi näitajaid, näiteks tulusid. 
 
-**Kliimaks** Pärast tausta loomist võiks Emerson liikuda kliimaksini ja kulutada sellele umbes 5 minutit.
+Seda võiks sõnastada nii: „Praegu on meie rakenduse hinnang rakendusepoes 2,5. Hinnangud rakendusepoes on rakenduse poe optimeerimise jaoks olulised, sest need mõjutavad seda, kui paljud kasutajad näevad meie rakendust otsingutulemustes ja millise mulje see jätab potentsiaalsetele kasutajatele. Ja loomulikult on kasutajate arv otseselt seotud tuludega.”
 
-Emerson võiks tutvustada pakutud lahendusi, selgitada, kuidas need lahendused lahendavad kirjeldatud probleeme, kuidas neid lahendusi saaks olemasolevatesse töövoogudesse integreerida, kui palju need lahendused maksavad, milline oleks nende lahenduste ROI ning võib-olla isegi näidata ekraanipilte või visandeid, kuidas lahendused rakendatuna välja näeksid. Emerson võiks jagada ka kasutajate kommentaare, kes pidid ootama üle 48 tunni, et nende kaebus lahendataks, ja isegi praeguse klienditeeninduse esindaja kommentaare ettevõtte sees, kes jagaks oma mõtteid praeguse piletisüsteemi kohta.
+**Konflikt** Seejärel võiks Emerson rääkida konfliktist umbes järgmised 5 minutit.
 
-**Lõpetus** Nüüd võiks Emerson kulutada 5 minutit ettevõtte ees seisvate probleemide kordamisele, pakutud lahenduste ülevaatamisele ja selgitamisele, miks need lahendused on õiged.
+See võiks kõlada nii: „Meie hüpotees on, et viivitused vastamisel aitavad kaasa madalamatele hinnangutele. Selle stsenaariumi eeldus on, et kui kaebusele ei vastata 48 tunni jooksul, on ühe- või kahepunktilise hinnangu andmise tõenäosus 32% suurem. Enne personalimuudatuse soovitamist peame seda võrdlust kontrollima ja uurima nädalavahetuse reageerimisaegu.” Suhteline kasv 32% ei tähenda 32 protsendipunkti suurust kasvu. Ka kõik prognoosid nähtavuse või tulude kohta vajaksid tõendeid ning selgelt väljendatud ebakindlust.
 
-**Kokkuvõte** Kuna tegemist on kohtumisega, kus osalevad mõned sidusrühmad ja kasutatakse kahepoolset suhtlust, võiks Emerson jätta 10 minutit küsimustele, et veenduda, et kõik, mis tiimijuhtidele segaseks jäi, saaks enne kohtumise lõppu selgeks.
+**Kulminatsioon** Pärast vajaliku tausta loomist võiks Emerson liikuda umbes viieks minutiks kulminatsiooni juurde. 
 
-Kui Emerson kasutaks lähenemist #2, oleks palju tõenäolisem, et tiimijuhid võtaksid kohtumisest kaasa täpselt selle, mida Emerson soovis – et kaebuste ja vigade käsitlemist saaks parandada ning et on olemas 2 lahendust, mida saaks selle paranduse elluviimiseks rakendada. See lähenemine oleks palju tõhusam viis andmete ja loo edastamiseks, mida Emerson soovib kommunikeerida.
+Emerson võiks tutvustada väljapakutud lahendusi, selgitada, kuidas need käsitlevad kirjeldatud probleeme ja kuidas neid saaks olemasolevatesse töövoogudesse rakendada, kui palju need maksavad ning milline oleks nende investeeringutasuvus. Võib-olla võiks ta näidata ka kuvatõmmiseid või eskiise sellest, millised lahendused rakendatuna välja näeksid. Emerson võiks jagada ka nende kasutajate tagasisidet, kelle kaebuse lahendamine võttis üle 48 tunni, ning ettevõtte praeguse klienditeenindaja arvamust praeguse pöördumiste haldussüsteemi kohta. 
 
-# Kokkuvõte  
-### Peamiste punktide kokkuvõte  
-- Suhtlemine tähendab teabe edastamist või vahetamist.  
-- Andmete edastamisel ei tohiks eesmärk olla lihtsalt numbrite jagamine publikuga. Eesmärk peaks olema andmetest lähtuva loo edastamine.  
-- Suhtlemisel on 2 tüüpi: ühepoolne suhtlus (teave edastatakse ilma vastuse ootamiseta) ja kahepoolne suhtlus (teave edastatakse edasi-tagasi).  
-- Andmetest loo jutustamiseks on palju strateegiaid, 5 strateegiat, mida me käsitlesime, on:  
-  - Mõista oma publikut, meediumit ja suhtlusmeetodit  
-  - Alusta lõpptulemusest  
-  - Lähenemine nagu päris loole  
-  - Kasuta tähendusrikkaid sõnu ja fraase  
-  - Kasuta emotsioone  
+**Lahendus** Nüüd saab Emerson kulutada 5 minutit ettevõtte probleemide ümbersõnastamisele, väljapakutud lahenduste juurde naasmisele ja selgitamisele, miks need lahendused on sobivad. 
 
-### Soovitatud ressursid iseseisvaks õppimiseks  
-[The Five C's of Storytelling - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)  
+**Järeldus** Kuna tegemist on kohtumisega, kus osaleb mitu sidusrühma ning kasutatakse kahepoolset suhtlust, võiks Emerson jätta küsimusteks 10 minutit, et juhid saaksid kõik segaseks jäänu enne kohtumise lõppu selgeks teha. 
 
-[1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)  
+Kui Emerson kasutaks lähenemisviisi #2, võtaksid juhid kohtumiselt palju tõenäolisemalt kaasa täpselt selle, mida Emerson soovis – et kaebuste ja vigade käsitlemist saaks parandada ning selleks on kaks võimalikku lahendust. See lähenemisviis aitaks Emersonil palju tõhusamalt edastada andmeid ja lugu, mida ta soovib jagada.  
 
-[How to Tell a Story with Data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)  
 
-[Two-Way Communication: 4 Tips for a More Engaged Workplace (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)  
+## Kokkuvõte
 
-[6 succinct steps to great data storytelling - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)  
+### Põhipunktide kokkuvõte
 
-[How to Tell a Story With Data | Lucidchart Blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)  
+ - Suhtlemine tähendab teabe edastamist või vahetamist.
+ - Andmeid edastades ei peaks eesmärk olema lihtsalt arvude publikule edastamine. Eesmärk peaks olema jutustada andmetel põhinev lugu. 
+ - Suhtlemist on kahte tüüpi: ühepoolne suhtlus (teavet edastatakse vastust ootamata) ja kahepoolne suhtlus (teavet vahetatakse mõlemas suunas.)
+ - Andmete abil loo jutustamiseks saab kasutada paljusid võtteid. Vaatasime läbi viis neist:
+	 - Tunne oma publikut, suhtluskanalit ja suhtlusviisi
+	 - Alusta lõppeesmärgist
+	 - Käsitle seda nagu päris lugu
+	 - Kasuta tähendusrikkaid sõnu ja fraase
+	 - Kasuta emotsioone
 
-[6 Cs of Effective Storytelling on Social Media | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)  
+### Soovituslikud materjalid iseseisvaks õppimiseks
 
-[The Importance of Emotions In Presentations | Ethos3 - A Presentation Training and Design Agency](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)  
+[Jutuvestmise viis C-d – Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
 
-[Data storytelling: linking emotions and rational decisions (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)  
+[1.4 Suhtleja kohustused – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)
 
-[Emotional Advertising: How Brands Use Feelings to Get People to Buy (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)  
+[Kuidas jutustada lugu andmete abil (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)
 
-[Choosing Colors for Your Presentation Slides | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)  
+[Kahepoolne suhtlus: 4 nõuannet kaasavama töökoha loomiseks (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)
 
-[How To Present Data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)  
+[6 lühikest sammu andmete abil suurepärase loo jutustamiseks – BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)
 
-[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)  
+[Kuidas jutustada lugu andmete abil | Lucidcharti ajaveeb](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)
 
-[The Power of Story for Your Data (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)  
+[Tõhusa jutuvestmise 6 C-d sotsiaalmeedias | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)
 
-[Common Mistakes in Data Presentation (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)  
+[Emotsioonide tähtsus ettekannetes | Ethos3 – ettekannete koolitus- ja kujundusagentuur](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
 
-[Infographic: Here are 15 Common Data Fallacies to Avoid (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)  
+[Andmete abil loo jutustamine: emotsioonide ja ratsionaalsete otsuste sidumine (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)
 
-[Cherry Picking: When People Ignore Evidence that They Dislike – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)  
+[Emotsionaalne reklaam: kuidas kaubamärgid kasutavad tundeid, et panna inimesi ostma (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)
 
-[Tell Stories with Data: Communication in Data Science | by Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)  
+[Värvide valimine esitluse slaidide jaoks | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)
 
-[1. Communicating Data - Communicating Data with Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)  
+[Andmete esitlemine [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)
 
-## [Järel-loengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/31)  
+[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)
 
-Vaata üle, mida just õppisid, ülaltoodud järel-loengu viktoriiniga!  
+[Loo jõud andmete esitamisel (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)
 
-## Ülesanne  
+[Levinud vead andmete esitlemisel (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)
 
-[Turuuuring](assignment.md)  
+[Infograafik: 15 levinud andmetega seotud eksitust, mida vältida (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)
+
+[Valikulise tõendusmaterjali kasutamine: kui inimesed eiravad tõendeid, mis neile ei meeldi – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)
+
+[Jutusta andmete abil lugusid: andmeteaduse kommunikatsioon | Sonali Verghese’i autorlusel | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)
+
+[1. Andmete edastamine – andmete edastamine Tableau abil [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)
+
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ds/quiz/31)
+
+Korda äsja õpitut, tehes ülaloleva loengujärgse testi!
+
+
+## Ülesanne
+
+[Jutusta lugu](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

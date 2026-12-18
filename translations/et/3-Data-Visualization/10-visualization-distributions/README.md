@@ -1,17 +1,18 @@
 # Jaotuste visualiseerimine
 
-|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
+|![ Visuaalmärkme autor [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Jaotuste visualiseerimine - _Sketchnote autorilt [@nitya](https://twitter.com/nitya)_ |
+| Jaotuste visualiseerimine – _Visuaalmärkme autor [@nitya](https://twitter.com/nitya)_ |
 
-Eelmises õppetükis õppisite huvitavaid fakte Minnesota lindude andmestiku kohta. Leidsite vigaseid andmeid, visualiseerides kõrvalekaldeid, ja uurisite lindude kategooriate erinevusi nende maksimaalse pikkuse järgi.
+Eelmises õppetunnis uurisid kahtlasi tiibade siruulatuse väärtusi ja võrdlesid linnurühmi pikkuse järgi. Siin uurid, kuidas mõõtmised loetletud liikide vahel jaotuvad. Kahtlane väärtus väärib uurimist; erandlik väärtus ei ole automaatselt viga.
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/18)
-## Uurime lindude andmestikku
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-Üks viis andmete uurimiseks on vaadata nende jaotust ehk seda, kuidas andmed on teljel jaotunud. Võib-olla soovite näiteks teada saada, milline on selle andmestiku üldine jaotus Minnesota lindude maksimaalse tiivaulatuse või maksimaalse kehamassi osas.
+## Tutvu lindude andmestikuga
 
-Avastame mõned faktid selle andmestiku jaotuste kohta. Failis _notebook.ipynb_, mis asub selle õppetüki kaustas, importige Pandas, Matplotlib ja oma andmed:
+Teine viis andmetesse süveneda on vaadata nende jaotust ehk seda, kuidas andmed telje ulatuses paiknevad. Näiteks võid soovida teada, milline on selles andmestikus Minnesota lindude suurima tiibade siruulatuse või suurima kehamassi üldine jaotus. 
+
+Avastame selle andmestiku andmete jaotuste kohta mõned faktid. Selle õppetunni kausta juurkaustas olevas failis _notebook.ipynb_ impordi Pandas, Matplotlib ja oma andmed:
 
 ```python
 import pandas as pd
@@ -20,15 +21,16 @@ birds = pd.read_csv('../../data/birds.csv')
 birds.head()
 ```
 
-|      | Nimi                         | TeaduslikNimi          | Kategooria            | Selts        | Sugukond | Perekond    | Kaitsestaatus       | MinPikkus | MaxPikkus | MinKehamass | MaxKehamass | MinTiivaulatus | MaxTiivaulatus |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | -------------: | -------------: |
-|    0 | Mustkõht-vilepart            | Dendrocygna autumnalis | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |             76 |             94 |
-|    1 | Pruun-vilepart               | Dendrocygna bicolor    | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |             85 |             93 |
-|    2 | Lumelind                     | Anser caerulescens     | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |            135 |            165 |
-|    3 | Rossi hani                   | Anser rossii           | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |            113 |            116 |
-|    4 | Suur valge-laup-hani         | Anser albifrons        | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |            130 |            165 |
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Üldiselt saate andmete jaotust kiiresti vaadata hajuvusdiagrammi abil, nagu tegime eelmises õppetükis:
+
+Üldiselt saad andmete jaotust kiiresti vaadata hajuvusdiagrammi abil, nagu tegime eelmises õppetunnis:
 
 ```python
 birds.plot(kind='scatter',x='MaxLength',y='Order',figsize=(12,8))
@@ -39,43 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
-![maksimaalne pikkus seltsi kohta](../../../../translated_images/et/scatter-wb.9d98b0ed7f0388af.webp)
 
-See annab ülevaate kehapikkuse üldisest jaotusest lindude seltsi kohta, kuid see ei ole kõige optimaalsem viis tõeliste jaotuste kuvamiseks. Selle ülesande jaoks kasutatakse tavaliselt histogrammi.
-## Töötamine histogrammidega
+![suurim pikkus seltside kaupa](../../../../translated_images/et/scatter-wb.9d98b0ed7f0388af.webp)
 
-Matplotlib pakub väga häid viise andmete jaotuse visualiseerimiseks histogrammide abil. Seda tüüpi diagramm sarnaneb tulpdiagrammiga, kus jaotust saab näha tulbade tõusu ja languse kaudu. Histogrammi loomiseks on vaja numbrilisi andmeid. Histogrammi loomiseks saate joonistada diagrammi, määrates tüübi 'hist' (histogramm). See diagramm näitab MaxBodyMass jaotust kogu andmestiku numbriliste andmete ulatuses. Jagades antud andmemassiivi väiksemateks osadeks, saab kuvada andmete väärtuste jaotuse:
+Iga punkt tähistab ühe liigi suurimat pikkust sentimeetrites, rühmitatuna bioloogilise seltsi järgi. Et näha, kui palju liike mõõtmisvahemikku jääb, kasuta histogrammi.
+
+## Histogrammidega töötamine
+
+Üks **histogramm** jagab arvväärtused intervallideks, mida nimetatakse **klassideks**, ning loendab seejärel igas intervallis olevad vaatlused. Erinevalt nimetatud kategooriate tulpdiagrammist järgib selle horisontaaltelg arvulist skaalat. Siin `kind='hist'` joonistab suurima kehamassi histogrammi; iga rida loendab üht liiki, mitte üht lindu.
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
+
 ![jaotus kogu andmestikus](../../../../translated_images/et/dist1-wb.0d0cac82e2974fbb.webp)
 
-Nagu näete, jääb enamik selle andmestiku 400+ linnust oma maksimaalse kehamassi osas alla 2000. Saate andmetest rohkem aimu, muutes `bins` parameetri suuremaks, näiteks 30:
+Enamiku loetletud liikide suurim kehamass jääb alla 2000 g. Peenema detailsuse nägemiseks proovi 10 asemel 30 klassi. Klasside valik muudab kuva, mitte algseid vaatlusi:
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![jaotus kogu andmestikus suuremate bin-parameetritega](../../../../translated_images/et/dist2-wb.2c0a7a3499b2fbf5.webp)
 
-See diagramm näitab jaotust veidi detailsemalt. Vähem vasakule kalduvat diagrammi saab luua, kui valida andmed ainult teatud vahemikus:
+![jaotus kogu andmestikus suurema klasside arvuga](../../../../translated_images/et/dist2-wb.2c0a7a3499b2fbf5.webp)
 
-Filtreerige oma andmed nii, et valikusse jääksid ainult need linnud, kelle kehamass on alla 60, ja näidake 40 `bins`:
+Kogu jaotus on **paremale kaldu**: enamik vaatlusi paikneb väiksemate väärtuste juures ning suuremate masside suunas ulatub pikk saba. Väiksemate liikide uurimiseks vali alamhulk, kuid kirjelda filtrit selgelt, sest uus diagramm ei esinda enam kõiki liike.
+
+Vali liigid, kelle suurim kehamass on üle 1 g ja alla 60 g, ning kasuta 40 klassi:
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
+
 ![filtreeritud histogramm](../../../../translated_images/et/dist3-wb.64b88db7f9780200.webp)
 
-✅ Proovige teisi filtreid ja andmepunkte. Andmete täieliku jaotuse nägemiseks eemaldage `['MaxBodyMass']` filter, et kuvada märgistatud jaotusi.
+✅ Kogu jaotuse juurde naasmiseks joonista `birds['MaxBodyMass']` mitte `filteredBirds['MaxBodyMass']`. Veeru valimine ja ridade filtreerimine on erinevad toimingud.
 
-Histogramm pakub ka mõningaid toredaid värvi- ja märgistustäiustusi, mida proovida:
+Histogrammi puhul saad proovida ka mõningaid toredaid värvi- ja silditäiustusi:
 
-Looge 2D-histogramm, et võrrelda kahe jaotuse vahelist seost. Võrrelgem `MaxBodyMass` ja `MaxLength`. Matplotlib pakub sisseehitatud viisi, kuidas näidata koondumist heledamate värvide abil:
+Kahemõõtmeline **histogramm** jagab kaks arvulist telge ristkülikukujulisteks klassideks. Iga ristküliku värv näitab, mitu vaatlust jääb vastavasse vahemike paari. Võrdle suurimat kehamassi grammides ja suurimat pikkust sentimeetrites:
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -83,59 +93,56 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-Tundub, et nende kahe elemendi vahel on oodatud telje ulatuses korrelatsioon, kusjuures üks eriti tugev koondumispunkt paistab silma:
 
-![2D diagramm](../../../../translated_images/et/2D-wb.ae22fdd33936507a.webp)
+Värviriba näitab liikide arvu, mitte korrelatsiooni tugevust. Vaata, kuhu vaatlused koonduvad, ja kontrolli seejärel, kas näiline seos püsib erinevate klasside valikute korral.
 
-Histogrammid töötavad vaikimisi hästi numbriliste andmetega. Aga mis siis, kui peate nägema jaotusi tekstiliste andmete järgi? 
-## Uurime andmestikku jaotuste osas tekstiliste andmete abil 
+![2D-diagramm](../../../../translated_images/et/2D-wb.ae22fdd33936507a.webp)
 
-See andmestik sisaldab ka head teavet lindude kategooria, perekonna, liigi ja sugukonna kohta, samuti nende kaitsestaatust. Uurime seda kaitsestaatuse teavet. Milline on lindude jaotus nende kaitsestaatuse järgi?
+Histogrammid sobivad arvandmete puhul vaikimisi hästi. Aga mis siis, kui soovid näha jaotusi tekstandmete alusel? 
 
-> ✅ Andmestikus kasutatakse mitmeid lühendeid kaitsestaatuse kirjeldamiseks. Need lühendid pärinevad [IUCN punasest nimekirjast](https://www.iucnredlist.org/), mis kataloogib liikide staatust.
+## Uuri tekstandmete jaotusi andmestikus 
+
+See andmestik sisaldab ka head teavet lindude kategooria, perekonna, liigi ja sugukonna ning kaitsestaatuse kohta. Süveneme sellesse kaitsega seotud teabesse. Milline on lindude jaotus kaitsestaatuse järgi?
+
+> ✅ Andmestikus kasutatakse kaitsestaatuse kirjeldamiseks mitut lühendit. Need lühendid pärinevad organisatsiooni [IUCNi ohustatud liikide punase nimestiku kategooriatest](https://www.iucnredlist.org/), mis kataloogib liikide staatust.
 > 
-> - CR: Kriitiliselt ohustatud
-> - EN: Ohustatud
-> - EX: Väljasurnud
-> - LC: Väikseim mure
-> - NT: Ohulähedane
-> - VU: Haavatav
+> - CR: kriitilises ohus
+> - EN: ohustatud
+> - EX: väljasurnud
+> - LC: soodsas seisundis
+> - NT: ohulähedane
+> - VU: ohualdis
 
-Need on tekstipõhised väärtused, seega peate histogrammi loomiseks tegema teisenduse. Kasutades filteredBirds andmeraamistikku, kuvage selle kaitsestaatus koos minimaalse tiivaulatusega. Mida te näete?
+Rühmita tiibade siruulatuse arvulised miinimumväärtused kaitsestaatuse järgi. Kasuta igas rühmas samu klassipiire, et loendused oleksid võrreldavad. Siin me **ladume** loendused üksteise peale: kogukõrgus näitab kõigi sellesse klassi jäävate liikide arvu. Seevastu **üksteise peale asetatud**, tulpade puhul joonistatakse läbipaistvad tulbad üksteise peale, ilma nende kõrgusi liitmata. Y-telg näitab loendust, mitte tiibade siruulatust ega massi.
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
-![tiivaulatus ja kaitsestaatuse koondamine](../../../../translated_images/et/histogram-conservation-wb.3c40450eb072c14d.webp)
+![tiibade siruulatuse ja kaitsestaatuse koondvaade](../../../../translated_images/et/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-Tundub, et minimaalne tiivaulatus ja kaitsestaatus ei ole omavahel hästi korrelatsioonis. Testige selle meetodiga andmestiku teisi elemente. Võite proovida ka erinevaid filtreid. Kas leiate mingeid korrelatsioone?
+Filtreeritud valimis on 179 LC-, 10 NT-, 3 VU- ja 1 EN-liiki; EX- ja CR-staatusega vaatlusi pole. Seetõttu peegeldavad toorarvud enamasti LC-rühma, mitte tõendit selle kohta, et tiibade siruulatus ennustab kaitsestaatust. Enne järelduse tegemist võrdle osakaale või kasuta muid filtreid. Ülaltoodud ajalooline illustratsioon eelneb ühiste klassipiiride ja kuhjatud versiooni kasutuselevõtule; sinu praegusel diagrammil peaksid olema koodis määratud sildid ja arvud.
 
-## Tiheduse graafikud
+## Tihedusdiagrammid
 
-Võib-olla olete märganud, et seni vaadatud histogrammid on "astmelised" ja ei voola sujuvalt kaares. Sujuvama tiheduse graafiku näitamiseks võite proovida tiheduse graafikut.
+Tuumatiheduse hinnang ehk **tuumatiheduse hinnang (KDE)** joonistab arvjaotuse sujuva hinnangu. Selle vertikaaltelg näitab tõenäosustihedust, mitte loendust: normaliseeritud kõvera alune pindala on 1. See ei ole seotud lindude asustustihedusega, mille arvutamiseks oleks vaja teada lindude arvu pindalaühiku kohta.
 
-Tiheduse graafikutega töötamiseks tutvuge uue joonistamisraamatukoguga, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
+Tihedusdiagrammidega töötamiseks tutvu uue diagrammide joonistamise teegiga, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
-Laadige Seaborn ja proovige lihtsat tiheduse graafikut:
+Laadi Seaborn ja proovi lihtsat tihedusdiagrammi:
 
 ```python
 import seaborn as sns
@@ -143,59 +150,73 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
-![Tiheduse graafik](../../../../translated_images/et/density1.8801043bd4af2567.webp)
 
-Näete, kuidas graafik kordab eelmist minimaalsete tiivaulatuste andmete graafikut; see on lihtsalt veidi sujuvam. Seaborni dokumentatsiooni kohaselt "võrreldes histogrammiga võib KDE (tuuma tiheduse hinnang) toota graafiku, mis on vähem segane ja kergemini tõlgendatav, eriti mitme jaotuse joonistamisel. Kuid see võib põhjustada moonutusi, kui aluseks olev jaotus on piiratud või mitte sujuv. Nagu histogrammi puhul, sõltub ka esitluse kvaliteet heade silumisseadete valikust." [allikas](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) Teisisõnu, kõrvalekalded, nagu alati, võivad teie graafikuid halvasti mõjutada.
+![Tihedusdiagramm](../../../../translated_images/et/density1.8801043bd4af2567.webp)
 
-Kui soovite uuesti vaadata seda sakilist MaxBodyMass joont teises loodud graafikus, saate selle väga hästi siluda, luues selle meetodi abil uuesti:
+Kõver võtab kokku samad tiibade siruulatuse miinimumväärtused nagu histogramm, kuid selle kõrgus ei ole vahetult võrreldav loendust näitava tulbaga. Nagu [Seaborni dokumentatsioonis](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) selgitatakse, võib silumine struktuuri varjata või ulatuda väljapoole kehtivaid piire. Ebatavalised vaatlused annavad põhjust andmeid uurida, mitte neid automaatselt eemaldada.
+
+Hinda nüüd suurima kehamassi jaotust. See hindab tihedust algsete vaatluste põhjal ega silu olemasoleva histogrammi tulpi:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
-![sile kehamassi joon](../../../../translated_images/et/density2.8e7647257060ff54.webp)
 
-Kui soovite sujuvat, kuid mitte liiga sujuvat joont, muutke `bw_adjust` parameetrit:
+![kehamassi vähem silutud kõver](../../../../translated_images/et/density2.8e7647257060ff54.webp)
+
+Silumislaius ehk **silumislaius** määrab silumise. Väiksem `bw_adjust` toob esile rohkem kohalikke erinevusi; suurem väärtus silub rohkem. Kumbki seadistus pole automaatselt täpsem:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
-![vähem sile kehamassi joon](../../../../translated_images/et/density3.84ae27da82f31e6b.webp)
 
-✅ Lugege selle tüüpi graafiku jaoks saadaolevate parameetrite kohta ja katsetage!
+![kehamassi veel vähem silutud kõver](../../../../translated_images/et/density3.84ae27da82f31e6b.webp)
 
-Seda tüüpi graafik pakub kaunilt selgitavaid visualiseeringuid. Näiteks mõne koodirea abil saate näidata maksimaalset kehamassi tihedust lindude seltsi kohta:
+✅ Loe selle diagrammitüübi saadaolevate parameetrite kohta ja katseta!
+
+Võrdle kehamassi jaotusi bioloogiliste seltside kaupa. Kuna `common_norm=False`iga rühma kõvera alune pindala on 1, saad võrrelda kujusid, mitte rühmade suurusi. Lisa diagrammi kõrvale loendustabel, mis näitab, kui palju andmeid iga kõvera aluseks on:
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
 ```
 
-![kehamass seltsi kohta](../../../../translated_images/et/density4.e9d6c033f15c500f.webp)
+![kehamass seltside kaupa](../../../../translated_images/et/density4.e9d6c033f15c500f.webp)
 
-Samuti saate ühes graafikus kaardistada mitme muutuja tiheduse. Võrrelge linnu MaxLength ja MinLength nende kaitsestaatusega:
+Võid võrrelda ka kahte muutujat. Tuumatiheduse hinnangu ehk (KDE) jaoks on vaja piisavalt varieeruvaid vaatlusi. Jäta kõik liigid punktidena alles, kuid hinda tihedust ainult rühmades, kus on vähemalt viis vaatlust ja mittesingulaarne kovariatsioonimaatriks (mõlemas suunas varieeruvus). See õppematerjali piirang ei taga statistilist usaldusväärsust.
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
-![mitu tihedust, üksteise peal](../../../../translated_images/et/multi.56548caa9eae8d0f.webp)
+![mitu üksteise peale asetatud tihedusdiagrammi](../../../../translated_images/et/multi.56548caa9eae8d0f.webp)
 
-Võib-olla tasub uurida, kas 'Haavatavate' lindude klaster nende pikkuste järgi on tähendusrikas või mitte.
+Kolm ohualti liigi vaatlust ja üks ohustatud liigi vaatlus jäävad nähtavaks punktidena, mitte ebausaldusväärsete tiheduskontuuridena. Enne nähtava rühmitumise tõlgendamist uuri, kas suurem valim seda toetaks.
 
 ## 🚀 Väljakutse
 
-Histogrammid on keerukamad diagrammitüübid kui lihtsad hajuvusdiagrammid, tulpdiagrammid või joondiagrammid. Otsige internetist häid näiteid histogrammide kasutamise kohta. Kuidas neid kasutatakse, mida need näitavad ja millistes valdkondades või uurimisvaldkondades neid tavaliselt kasutatakse?
+Leia näiteid histogrammide kasutamisest mõnes muus valdkonnas. Millist mõõdikut kujutatakse, mida iga klass loendab ja kuidas mõjutab klassi laius tõlgendust? Keerukam diagramm pole automaatselt kasulikum.
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/19)
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
 ## Ülevaade ja iseseisev õppimine
 
-Selles õppetükis kasutasite Matplotlibi ja hakkasite töötama Seaborniga, et luua keerukamaid diagramme. Tehke veidi uurimistööd Seaborni `kdeplot` kohta, mis on "pidev tõenäosuse tiheduse kõver ühes või mitmes dimensioonis". Lugege läbi [dokumentatsioon](https://seaborn.pydata.org/generated/seaborn.kdeplot.html), et mõista, kuidas see töötab.
+Selles õppetunnis kasutasid Matplotlibi ja hakkasid kasutama Seaborni keerukamate diagrammide loomiseks. Uuri lähemalt, mida tähendab `kdeplot` Seabornis „pidev tõenäosustiheduskõver ühes või mitmes mõõtmes“. Loe [dokumentatsiooni](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) et mõista, kuidas see töötab.
 
 ## Ülesanne
 
@@ -203,5 +224,7 @@ Selles õppetükis kasutasite Matplotlibi ja hakkasite töötama Seaborniga, et 
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algkeeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

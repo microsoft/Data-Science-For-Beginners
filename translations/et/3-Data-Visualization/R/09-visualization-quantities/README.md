@@ -1,69 +1,74 @@
 # Koguste visualiseerimine
-|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
+
+|![Sketšmärkme kokkuvõte koguste visualiseerimise viisidest](../../../../../translated_images/et/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Koguste visualiseerimine - _Sketchnote autorilt [@nitya](https://twitter.com/nitya)_ |
+| Koguste visualiseerimine – _Sketšmärkme autor [@nitya](https://twitter.com/nitya)_ |
 
-Selles õppetükis uurid, kuidas kasutada mitmeid R-i pakettide teeke, et õppida looma huvitavaid visualiseeringuid, mis keskenduvad koguste kontseptsioonile. Kasutades puhastatud andmestikku Minnesota lindude kohta, saad teada palju huvitavaid fakte kohaliku eluslooduse kohta.  
-## [Eelloengu viktoriin](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+Selles õppetükis kasutad R-i, et võrrelda mõõtmisi ja loendada kategooriaid Minnesota linnuliikide andmestikus. Kõik 443 rida kirjeldavad liike, mitte üksikuid linde ega populatsiooniuuringu tulemusi. Uurid ka kahtlaseid mõõtmistulemusi, selle asemel et eeldada, et ettevalmistatud andmestik on vigadeta.
 
-## Tiivaulatuse vaatlemine ggplot2 abil
-Suurepärane teek erinevate lihtsate ja keerukate graafikute ning diagrammide loomiseks on [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Üldiselt hõlmab andmete graafikute loomise protsess nende teekide abil andmestiku osade tuvastamist, mida soovid sihtida, vajalike andmetransformatsioonide tegemist, x- ja y-telje väärtuste määramist, graafiku tüübi valimist ja graafiku kuvamist.
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-`ggplot2` on süsteem graafikute loomiseks deklaratiivselt, tuginedes graafikute grammatikale (The Grammar of Graphics). [Graafikute grammatika](https://en.wikipedia.org/wiki/Ggplot2) on üldine skeem andmete visualiseerimiseks, mis jagab graafikud semantilisteks komponentideks, nagu skaalad ja kihid. Teisisõnu, `ggplot2` muudab univariantsete või multivariantsete andmete graafikute ja diagrammide loomise vähese koodiga lihtsaks, mistõttu on see R-i visualiseerimisteekide seas kõige populaarsem. Kasutaja määrab, kuidas `ggplot2` peaks muutujad esteetikaga siduma, milliseid graafilisi primitiive kasutada, ja `ggplot2` hoolitseb ülejäänu eest.
+## Tiibade siruulatuse vaatlemine ggplot2 abil
 
-> ✅ Graafik = Andmed + Esteetika + Geomeetria  
-> - Andmed viitavad andmestikule  
-> - Esteetika näitab uuritavaid muutujaid (x- ja y-muutujad)  
-> - Geomeetria viitab graafiku tüübile (joongraafik, tulpdiagramm jne)  
+Suurepärane teek eri tüüpi lihtsate ja keerukate jooniste ning diagrammide loomiseks on [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Üldjoontes hõlmab nende teekide abil andmete joonistamine soovitud andmeraami osade tuvastamist, vajalike teisenduste tegemist, x- ja y-telje väärtuste määramist, joonise tüübi valimist ning seejärel joonise kuvamist.
 
-Vali oma andmete ja loo järgi, mida soovid graafiku kaudu jutustada, parim geomeetria (graafiku tüüp).  
+`ggplot2` järgib [graafika grammatikat](https://en.wikipedia.org/wiki/Ggplot2): viis kirjeldada diagrammi andmete, visuaalsete vastenduste ja kihtide kaudu. **Esteetiline vastendus** seob veeru visuaalse omadusega, näiteks horisontaalse asukoha või värviga. **Geomeetria** määrab joonistatavad märgid, näiteks punktid, jooned või tulbad.
 
-> - Trendide analüüsimiseks: joon, tulp  
-> - Väärtuste võrdlemiseks: tulp, sektordiagramm, hajusdiagramm  
-> - Osade ja terviku suhte näitamiseks: sektordiagramm  
-> - Andmete jaotuse näitamiseks: hajusdiagramm, tulp  
-> - Väärtustevaheliste suhete näitamiseks: joon, hajusdiagramm, mullidiagramm  
+> ✅ Joonis = andmed + esteetika + geomeetria
+>
+> - Andmed viitavad andmestikule
+> - Esteetika näitab uuritavaid muutujaid (x- ja y-muutujad)
+> - Geomeetria viitab joonise tüübile (joon-, tulpdiagramm jne)
+
+Vali sobiv geomeetria (joonise tüübile) vastavalt oma andmetele ja loole, mida soovid joonise abil jutustada. 
+
+> - Ajas toimuvate suundumuste analüüsimiseks: joondiagramm
+> - Kategooriate väärtuste võrdlemiseks: tulp- või veerudiagramm
+> - Osade tervikuga seoste näitamiseks: sektordiagramm
+> - Arvulise jaotuse näitamiseks: histogramm või kastdiagramm
+> - Kahe mõõtmise vaheliste seoste näitamiseks: hajuvusdiagramm
 
 ✅ Vaata ka seda kirjeldavat [spikrit](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) ggplot2 kohta.
 
-## Loo joongraafik lindude tiivaulatuse väärtuste kohta
+## Loo lindude tiibade siruulatuse väärtustest joondiagramm
 
-Ava R-i konsool ja impordi andmestik.  
-> Märkus: Andmestik asub selle repo juurikas `/data` kaustas.
+Ava R-i konsool nii, et selle õppetüki kataloog oleks töökataloog, ja impordi andmestik. Enne alustamist valmista R ette, kasutades `ggplot2` ja `dplyr` oma asutuse heakskiidetud paketiallikat. Ükski näide ei installi pakette; vaata [R-i valideerimisjuhiseid](../README.md).
+> Märkus. Andmestik asub selle repositooriumi juurkataloogi `/data` kaustas.
 
-Impordime andmestiku ja vaatame andmete algust (esimesed 5 rida).
+Impordime andmestiku ja vaatame selle esimesi ridu. R-i `head()` kuvab vaikimisi kuus rida; allolev tabel on viierealine väljavõte.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
 ```
-Andmete alguses on segu tekstist ja numbritest:
 
-|      | Nimi                          | Teaduslik nimi         | Kategooria            | Selts        | Sugukond | Perekond    | Kaitsestaatus        | MinPikkus | MaxPikkus | MinKehakaal | MaxKehakaal | MinTiivaulatus | MaxTiivaulatus |
-| ---: | :---------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :------------------ | --------: | --------: | ----------: | ----------: | -------------: | -------------: |
-|    0 | Mustkõht-vilepart             | Dendrocygna autumnalis | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Dendrocygna | LC                  |        47 |        56 |         652 |        1020 |             76 |             94 |
-|    1 | Kollakas-vilepart             | Dendrocygna bicolor    | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Dendrocygna | LC                  |        45 |        53 |         712 |        1050 |             85 |             93 |
-|    2 | Lumepart                      | Anser caerulescens     | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Anser       | LC                  |        64 |        79 |        2050 |        4050 |            135 |            165 |
-|    3 | Rossi part                    | Anser rossii           | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Anser       | LC                  |      57.3 |        64 |        1066 |        1567 |            113 |            116 |
-|    4 | Suur-valgefrondivalgehan      | Anser albifrons        | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Anser       | LC                  |        64 |        81 |        1930 |        3310 |            130 |            165 |
+Andmete alguses on nii teksti kui ka arve:
 
-Alustame mõne numbrilise andme graafikule kandmisega, kasutades lihtsat joongraafikut. Oletame, et soovid vaadata nende huvitavate lindude maksimaalset tiivaulatust.
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Mustkõht-vilepart | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Kollakaspruun vilepart       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Lumehani                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross'i hani                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Suur-laukhan  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Joonistame maksimaalse tiibade siruulatuse väärtused. Pikkusi ja tiibade siruulatust käsitletakse sentimeetrites (cm)ning kehamassi grammides (g), kahtlasi väärtusi uurime allpool.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
 ```
-Siin installid `ggplot2` paketi ja impordid selle tööruumi, kasutades käsku `library("ggplot2")`. Graafiku loomiseks ggplotis kasutatakse funktsiooni `ggplot()`, kus määrad andmestiku, x- ja y-muutujad atribuutidena. Antud juhul kasutame funktsiooni `geom_line()`, kuna eesmärk on luua joongraafik.
+
+Siin laadid juba installitud `ggplot2` paketi käsuga `library("ggplot2")`. `ggplot()` määrab andmestiku ja telgede muutujad; `geom_line()` lisab joone. Lindude nimed ei moodusta aegrida, seega on see esimene joonis väärtuste uurimiseks, mitte tõend suundumuse kohta.
 
 ![MaxWingspan-lineplot](../../../../../translated_images/et/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-Mida märkad kohe? Tundub, et on vähemalt üks kõrvalekalle - see on päris suur tiivaulatus! 2000+ sentimeetrine tiivaulatus võrdub rohkem kui 20 meetriga - kas Minnesotas rändavad pterodaktülid? Uurime lähemalt.
+Mida kohe märkad? Näib, et vähemalt üks väärtus on erandlik – see on ikka päris suur tiibade siruulatus! Üle 2000 sentimeetri suurune tiibade siruulatus on üle 20 meetri – kas Minnesotas lendavad ringi pterodaktüülid? Uurime asja.
 
-Kuigi võid Excelis kiiresti sorteerida, et leida need kõrvalekalded, mis tõenäoliselt on kirjavead, jätkame visualiseerimisprotsessi graafiku seest töötades.
+Võiksid need ebatavalised väärtused Excelis mõõtmisi sortides üles leida. Jätkame siin nende uurimist otse joonisel; ära paranda väärtusi enne, kui oled allika ja ühikud üle kontrollinud.
 
-Lisa x-teljele sildid, et näidata, millised linnud on küsimuse all:
+Lisa x-teljele sildid, et näha, milliste lindudega on tegu:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -73,21 +78,23 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
 ```
-Määrame nurga `theme` sees ja määrame x- ja y-telje sildid `xlab()` ja `ylab()` abil. `ggtitle()` annab graafikule/diagrammile nime.
+
+Määrame nurga käsuga `theme` ning x- ja y-telje sildid käskudega `xlab()` ja `ylab()` vastavalt. Käsk `ggtitle()` annab graafikule nime/joonis.
 
 ![MaxWingspan-lineplot-improved](../../../../../translated_images/et/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
 
-Isegi kui siltide pööramine on seatud 45 kraadi, on neid liiga palju, et lugeda. Proovime teistsugust strateegiat: märgistame ainult kõrvalekalded ja määrame sildid graafiku sisse. Võid kasutada hajusdiagrammi, et siltidele rohkem ruumi teha:
+Isegi kui siltide pöördenurk on 45 kraadi, on neid lugemiseks liiga palju. Proovime teist lähenemist: märgistame ainult erandlikud väärtused ja paigutame sildid diagrammi sisse. Siltide jaoks ruumi tegemiseks saad kasutada hajuvusdiagrammi:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
+  ggtitle("Max Wingspan in Centimeters")
 ```
-Mis siin toimub? Kasutasid funktsiooni `geom_point()`, et graafikule hajuspunkte lisada. Sellega lisasid sildid lindudele, kelle `MaxWingspan > 500`, ja peitsid x-telje sildid, et graafikut vähem segada.
+
+Mis siin toimub? Kasutasid funktsiooni `geom_point()` hajuvusdiagrammi punktide joonistamiseks. Nii lisasid sildid lindudele, kellel oli `MaxWingspan > 500` ning peitsid ka x-telje sildid, et joonis oleks selgem. 
 
 Mida avastad?
 
@@ -95,7 +102,7 @@ Mida avastad?
 
 ## Filtreeri oma andmeid
 
-Nii kiilaskotkas kui ka preeriapistrik, kuigi tõenäoliselt väga suured linnud, tunduvad olevat valesti märgistatud, maksimaalse tiivaulatuse väärtusele on lisatud üks null. On ebatõenäoline, et kohtad kiilaskotkast 25-meetrise tiivaulatusega, aga kui siiski, siis anna meile teada! Loome uue andmestiku ilma nende kahe kõrvalekalleta:
+Valgepea-merikotkal ja preeriapistrikul on kirjas ebatavaliselt suur tiibade siruulatus. **Erandlik väärtus** on väärtus, mis erineb enamikust teistest väärtustest; põhjuseks võib olla ühikute mittevastavus, üleskirjutusviga või tõeline vaatlustulemus. Ainult diagrammi põhjal ei saa öelda, milline neist. Loo eraldi andmeraam, kus tiibade siruulatus on alla 500 cm, et ülejäänud väärtusi võrrelda:
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -108,92 +115,75 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
 ```
-Lõime uue andmestiku `birds_filtered` ja seejärel joonistasime hajusdiagrammi. Kõrvalekallete filtreerimisega on sinu andmed nüüd ühtsemad ja arusaadavamad.
+
+Lõime tiibade siruulatuse näite jaoks eraldi andmeraami `birds_filtered` . Jäta algne `birds` andmestik alles loenduste ja muude mõõtmiste jaoks: kahtlane tiibade siruulatus ei muuda linnu kategooriat ega kehamassi kehtetuks. Kontrolli ühikuid allika põhjal, enne kui vaatlust parandad või eemaldad.
 
 ![MaxWingspan-scatterplot-improved](../../../../../translated_images/et/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Nüüd, kui meil on vähemalt tiivaulatuse osas puhtam andmestik, avastame rohkem nende lindude kohta.
+Nüüd, kui ülejäänud tiibade siruulatusi on lihtsam võrrelda, pöördu muude küsimuste uurimiseks tagasi täieliku andmestiku juurde.
 
-Kuigi joon- ja hajusdiagrammid võivad kuvada teavet andmeväärtuste ja nende jaotuste kohta, tahame mõelda selle andmestiku sisemistele väärtustele. Võid luua visualiseeringuid, et vastata järgmistele kogustega seotud küsimustele:
+Joondiagrammid ja hajuvusdiagrammid aitavad küll kuvada andmeväärtusi ja nende jaotusi, kuid soovime mõelda ka sellele, milliseid väärtusi see andmestik sisaldab. Kogustega seotud küsimustele vastamiseks võiksid koostada järgmised visualiseeringud:
 
-> Kui palju linnukategooriaid on ja millised on nende arvud?  
-> Kui palju linde on välja surnud, ohustatud, haruldased või tavalised?  
-> Kui palju on erinevaid perekondi ja seltside arvu Linnaeuse terminoloogias?  
+> - Mitu loetletud liiki kuulub igasse linnukategooriasse?
+> - Mitu loetletud liiki on iga registreeritud kaitsestaatusega?
+> - Mitu loetletud liiki kuulub igasse perekonda või seltsi (bioloogilise klassifikatsiooni rühma)?
+
 ## Uuri tulpdiagramme
 
-Tulpdiagrammid on praktilised, kui pead näitama andmete rühmitusi. Uurime, millised linnukategooriad selles andmestikus eksisteerivad, et näha, milline on kõige levinum arvuliselt.  
-Loome tulpdiagrammi filtreeritud andmete põhjal.
+Tulpdiagrammid sobivad hästi andmerühmade kuvamiseks. Uurime selles andmestikus olevaid linnukategooriaid, et näha, milline neist on arvuliselt kõige levinum.
+Loendame algses andmestikus liike. Ära liida kokku pikkusi, kehamasse ja tiibade siruulatusi: nende ühikuid ei saa mõttekalt kokku liita.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
-
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
-
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
 ```
-Järgmises koodilõigus installime [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) ja [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0) paketid, et aidata andmeid manipuleerida ja rühmitada, et joonistada virnastatud tulpdiagramm. Kõigepealt rühmitad andmed linnu `Category` järgi ja seejärel summeerid `MinLength`, `MaxLength`, `MinBodyMass`, `MaxBodyMass`, `MinWingspan`, `MaxWingspan` veerud. Seejärel joonistad tulpdiagrammi, kasutades `ggplot2` paketti, määrates erinevate kategooriate värvid ja sildid.
 
-![Virnastatud tulpdiagramm](../../../../../translated_images/et/stacked-bar-chart.0c92264e89da7b39.webp)
+Paketi [dplyr `count()` funktsioon](https://dplyr.tidyverse.org/reference/count.html) tagastab iga kategooria kohta ühe rea. `geom_col()` kasutab neid loendusi tulpade kõrgustena. Nende summa on kõigi 443 liigi arv.
 
-See tulpdiagramm on aga loetamatu, kuna seal on liiga palju rühmitamata andmeid. Pead valima ainult andmed, mida soovid graafikule kanda, seega vaatame lindude pikkust nende kategooria põhjal.
+Kategooriate nimed ei mahu horisontaalteljele. Saame neid loetavamaks muuta loendusi muutmata.
 
-Filtreeri oma andmed, et lisada ainult linnu kategooria.
-
-Kuna kategooriaid on palju, võid kuvada selle diagrammi vertikaalselt ja kohandada selle kõrgust, et mahutada kõik andmed:
+Kuna kategooriaid on palju, paigutame nende sildid vertikaalteljele ja kasutame horisontaalseid tulpi:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
 ```
-Kõigepealt loendad unikaalsed väärtused `Category` veerus ja seejärel sorteerid need uude andmestikku `birds_count`. See sorteeritud andmestik on seejärel samal tasemel faktoreeritud, et see graafikul sorteeritud kujul kuvataks. Kasutades `ggplot2`, joonistad andmed tulpdiagrammi. `coord_flip()` kuvab horisontaalsed tulbad.
 
-![kategooria-pikkus](../../../../../translated_images/et/category-length.7e34c296690e85d6.webp)
+`count()` loendab iga kategooria read ja `sort = TRUE` järjestab loendused suurimast väikseimani. Faktoritasemete määramine säilitab selle kategooriate järjestuse diagrammil. `coord_flip()` vahetab telgede kohad, et moodustada horisontaalsed tulbad.
 
-See tulpdiagramm annab hea ülevaate lindude arvust igas kategoorias. Ühe pilguga näed, et suurim arv linde selles piirkonnas kuulub Pardid/Haned/Vesilinnud kategooriasse. Minnesota on "10 000 järve maa", seega pole see üllatav!
+![category-length](../../../../../translated_images/et/category-length.7e34c296690e85d6.webp)
 
-✅ Proovi selle andmestiku põhjal mõnda muud loendust. Kas miski üllatab sind?
+Pardiliste/haneliste/ja veelindude kategoorias on kõige rohkem loetletud liike: 45. See ei tähenda, et selles kategoorias oleks Minnesotas kõige rohkem üksikuid linde; andmestik ei mõõda arvukust. Lisa `birds_count` diagrammi kõrvale tabel, et lugejad saaksid täpsed väärtused teada ilma pilti usaldamata.
+
+✅ Proovi selle andmestiku põhjal ka teisi loendusi. Kas miski üllatab sind?
 
 ## Andmete võrdlemine
 
-Võid proovida erinevaid rühmitatud andmete võrdlusi, luues uusi telgi. Proovi võrdlust linnu maksimaalse pikkuse kohta, lähtudes selle kategooriast:
+Rühmitatud andmeid saad võrrelda eri telgi luues. Proovi võrrelda linnu MaxLength-väärtust selle kategooria alusel:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
 ```
-Rühmitame `birds_filtered` andmed `Category` järgi ja seejärel joonistame tulpdiagrammi.
+
+Koondame algse `birds` andmestiku `Category`: iga kategooria suurima pikkuse maksimumi ja väikseima pikkuse miinimumi sentimeetrites. Need kaks äärmusväärtust võivad pärineda eri liikidelt; need ei näita ühe linnu pikkusvahemikku.
 
 ![andmete võrdlemine](../../../../../translated_images/et/comparingdata.f486a450d61c7ca5.webp)
 
-Siin pole midagi üllatavat: koolibrid on maksimaalse pikkuse poolest kõige väiksemad võrreldes pelikani või hanega. On hea, kui andmed on loogilised!
+Võrdle väärtusi sellega, mida nende lindude kohta ootad, kuid kontrolli tulemust enne selle usaldamist tabelist. Usutavana näiv diagramm ei tõesta, et algsed mõõtmised on õiged.
 
-Võid luua huvitavamaid tulpdiagramme, superimposeerides andmeid. Superimposeerime minimaalse ja maksimaalse pikkuse antud linnukategooria kohta:
+Tulpdiagrammidest saab huvitavamaid visualiseeringuid luua andmeid üksteise peale asetades. Asetame linnukategooria kohta kõrvuti miinimum- ja maksimumpikkuse:
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
@@ -201,21 +191,28 @@ ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
 ```
-![superimposeeritud väärtused](../../../../../translated_images/et/superimposed-values.5363f0705a1da416.webp)
+
+![Üksteise peale asetatud väärtused](../../../../../translated_images/et/superimposed-values.5363f0705a1da416.webp)
+
+Sinine tulp näitab kategooria suurimat registreeritud maksimumpikkust; oranž näitab selle väikseimat registreeritud miinimumpikkust. Need tulbad on üksteise peal, mitte liidetud. Esita need väärtused tabelis ja selgita värve, et lugejad ei peaks ise arvama, mida tulbad tähendavad.
 
 ## 🚀 Väljakutse
 
-See linnuandmestik pakub rikkalikku teavet erinevat tüüpi lindude kohta konkreetses ökosüsteemis. Otsi internetist ja vaata, kas leiad muid linnuandmestikke. Harjuta graafikute ja diagrammide loomist nende lindude kohta, et avastada fakte, mida sa ei teadnud.  
-## [Järelloengu viktoriin](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+See linnuandmestik pakub rohkelt teavet eri tüüpi lindude kohta konkreetses ökosüsteemis. Otsi internetist teisi lindudega seotud andmestikke. Harjuta nende lindude kohta diagrammide ja jooniste loomist ning avasta fakte, mida sa varem ei teadnud.
 
-## Ülevaade ja iseseisev õppimine
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-See esimene õppetund andis sulle teavet selle kohta, kuidas kasutada `ggplot2` koguste visualiseerimiseks. Tee uurimistööd teiste viiside kohta, kuidas andmestikke visualiseerimiseks kasutada. Uuri ja otsi andmestikke, mida saaksid visualiseerida, kasutades teisi pakette nagu [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) ja [Plotly](https://github.com/plotly/plotly.R#readme).
+## Kordamine ja iseseisev õpe
+
+Oled kasutanud `ggplot2` koguste visualiseerimiseks. Soovi korral tutvu harjutamiseks mõne teise visualiseerimisteegiga, näiteks [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) või [Plotly](https://github.com/plotly/plotly.R#readme), ja võrdle, kuidas see samu andmeid esitab.
 
 ## Ülesanne
-[Joongraafikud, hajusdiagrammid ja tulpdiagrammid](assignment.md)
+
+[Jooned, hajuvusdiagrammid ja tulbad](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

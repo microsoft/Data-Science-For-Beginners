@@ -1,28 +1,31 @@
 # Visualizing Proportions
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/pcm/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Sketchnote wey [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/pcm/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Visualizing Proportions - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Visualizing Proportions - _Sketchnote wey [@nitya](https://twitter.com/nitya)_ |
 
-For dis lesson, you go use one dataset wey dey focus on nature to show proportions, like how many different types of fungi dey inside one dataset about mushrooms. Make we check dis fungi wey dey interesting well-well using one dataset wey Audubon provide, wey get details about 23 species of gilled mushrooms for Agaricus and Lepiota families. You go try some sweet visualizations like:
+For dis lesson, you go visualize **proportions**: the number of items for each category divided by the total number of observations. The Agaricus/Lepiota mushroom dataset get 8,124 hypothetical samples with 23 columns. The number of rows no mean say na different species, and e no be estimate of how plenty dem dey for nature.
+
+Dis samples na for learning data analysis, no be to decide whether real mushroom safe to chop. You go compare three ways to show parts of one whole:
 
 - Pie charts 🥧
 - Donut charts 🍩
 - Waffle charts 🧇
 
-> 💡 One project wey dey very interesting na [Charticulator](https://charticulator.com) wey Microsoft Research do. E dey free and e get drag and drop interface for data visualizations. For one of their tutorials, dem use dis mushroom dataset! So you fit explore the data and learn the library at the same time: [Charticulator tutorial](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 Use the ggplot2 examples for dis lesson to explore the mushroom dataset. Microsoft's [Charticulator repository](https://github.com/microsoft/charticulator) don archive am; the old tutorials no be required learning path, and dem no dey maintain am.
 
-## [Pre-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+## [Quiz before lecture](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-## Know your mushrooms 🍄
+## Make you sabi your mushrooms 🍄
 
-Mushrooms dey very interesting. Make we import one dataset to study dem:
+Start R for this lesson directory with `ggplot2` and `dplyr` wey don already install; check [R setup and validation guide](../README.md). Dis hypothetical mushroom samples teach analysis, no be safe identification or whether e fit chop. Make we import dem:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-One table go show with some correct data for analysis:
+
+Dem print one table wey get some fine data for analysis:
 
 
 | class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
@@ -30,17 +33,17 @@ One table go show with some correct data for analysis:
 | Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
 | Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
 | Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
-| Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban 
-| Edible | Convex       |Smooth       | Green     | No Bruises| None   |Free            | Crowded       | Broad     | Black      | Tapering   | Equal      |  Smooth | Smooth                    | White                 | White                  | Partial    | White     | One         | Evanescent | Brown             | Abundant | Grasses
-|Edible  |  Convex      | Scaly   | Yellow         | Bruises  | Almond  | Free | Close  |   Broad   |   Brown  | Enlarging   |   Club                      | Smooth                  | Smooth    | White                 |  White                | Partial      | White    |  One  |  Pendant | Black   | Numerous | Grasses
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
       
-As you dey look am, you go notice say all the data na text. You go need change dis data so you fit use am for chart. Most of the data sef, na object:
+The columns dey describe categories with text. To plot proportions, count the rows for each category; you no need give category names any random numbers. `names()` dey show the column names, no be their data types. By default, `read.csv()` dey change hyphens for column names to dots, na why the code dey use `cap.color` instead of `cap-color`:
 
 ```r
 names(mushrooms)
 ```
 
-The output na:
+The result na:
 
 ```output
 [1] "class"                    "cap.shape"               
@@ -56,7 +59,8 @@ The output na:
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Take dis data and change the 'class' column to category:
+
+Group the rows by the `class` column, then use `n()` to count the samples for each group:
 
 ```r
 library(dplyr)
@@ -66,9 +70,10 @@ grouped=mushrooms %>%
 ```
 
 
-Now, if you print the mushrooms data, you go see say dem don group am into categories based on the poisonous/edible class:
+Print the new summary `grouped`; the original rows inside `mushrooms` still dey available:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
 
@@ -79,31 +84,36 @@ View(grouped)
 
 
 
-If you follow the order wey dey for dis table to create your class category labels, you fit make pie chart. 
+If you follow the order wey this table show to create your class category labels, you fit build pie chart. 
 
-## Pie!
+## Pie charts!
+
+One **pie chart** dey divide circle into slices according to the counts. The two classes make one whole of 8,124 samples: 51.8% fit chop and 48.2% poisonous. Keep the table beside the chart so readers no go need guess values from the slice angles.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Voila, one pie chart wey dey show the proportions of dis data based on dis two classes of mushrooms. E dey very important to arrange the labels well, especially for here, so make sure say you check the order wey you take build the label array!
+
+Voilà, pie chart wey dey show the proportions for dis data according to the two mushroom classes. E important well well to put the labels in the correct order, especially for dis example, so make sure say you check the order wey dem use build the label array!
 
 ![pie chart](../../../../../translated_images/pcm/pie1-wb.685df063673751f4.webp)
 
 ## Donuts!
 
-One pie chart wey dey more interesting na donut chart, wey be pie chart wey get hole for middle. Make we check our data with dis method.
+One pie chart wey get small more visual interest na donut chart, wey be pie chart with hole for the middle. Make we use dis method look our data.
 
-Look the different habitats wey mushrooms dey grow:
+Look the different places wey mushrooms dey grow:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-The output na:
+
+The result na:
+
 | habitat| count |
 | --------- | --------- |
 | Grasses    | 2148 |
@@ -115,63 +125,74 @@ The output na:
 | Wood| 3148 |
 
 
-For here, you dey group your data by habitat. Dem get 7 listed, so use dem as labels for your donut chart:
+For here, you dey group your data by habitat. Dem list 7, so use dem as labels for your donut chart:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
 ![donut chart](../../../../../translated_images/pcm/donut-wb.34e6fb275da9d834.webp)
 
-Dis code dey use two libraries- ggplot2 and webr. With the PieDonut function for webr library, e easy to create donut chart!
+Dis code use only ggplot2: stacked column turn to ring for polar coordinates. The labels come from the same habitat column as the counts.
 
-You fit also make donut charts for R using only ggplot2 library. You fit learn more about am [here](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) and try am yourself.
+For seven categories, horizontal bar chart with labels dey often make am easier to compare than slices. Keep the habitat count table beside either chart so the values still dey available without depending on color.
 
-Now wey you sabi how to group your data and show am as pie or donut, you fit try other types of charts. Try waffle chart, wey be another way to show quantity.
+Now wey you don sabi how to group your data and show am as pie or donut, you fit explore other chart types. Try waffle chart, wey na another way to explore quantity.
+
 ## Waffles!
 
-Waffle chart na another way to show quantities as 2D array of squares. Try show the different quantities of mushroom cap colors for dis dataset. To do dis, you go need install one helper library wey dem call [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) and use am to make your visualization:
+Waffle chart dey show proportions as grid of squares. We fit build am with ggplot2 wey don already load, without installing another package while we dey analyze.
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
-
-Select one part of your data to group:
+Choose one segment of your data to group:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Make waffle chart by creating labels and then grouping your data:
+Create waffle chart by making labels and then grouping your data:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-With waffle chart, you fit see the proportions of cap colors for dis mushrooms dataset. E dey interesting say plenty mushrooms get green cap!
+The largest-remainder method start with whole tiles, then give the remaining tiles to the biggest fractions. The 1,000 tiles add up to 100%; each category dey differ from its exact share by less than one tile. Color names dey match the categories, no be any assumed sort order.
 
 ![waffle chart](../../../../../translated_images/pcm/waffle.aaa75c5337735a6e.webp)
 
-For dis lesson, you don learn three ways to show proportions. First, you go need group your data into categories and then decide the best way to show the data - pie, donut, or waffle. All of dem dey sweet and dey give the user quick snapshot of one dataset.
+You don practice three ways to show parts of one whole. Before you choose one, check say the categories no overlap and their counts add up to the stated total. Keep the exact counts available, and use bar chart when precise comparisons matter pass showing parts of a whole.
 
 ## 🚀 Challenge
 
-Try make dis sweet charts for [Charticulator](https://charticulator.com).
-## [Post-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+Use ggplot2 to compare the same category counts with pie chart and bar chart. Make the category labels and colors consistent, and explain which chart dey make small differences easier to compare.
 
-## Review & Self Study
+## [Quiz after lecture](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Sometimes e no dey clear when to use pie, donut, or waffle chart. Here be some articles wey you fit read about dis matter:
+## Review and self-study
+
+Sometimes e no clear when to use pie, donut, or waffle chart. Here be some articles to read about this matter:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -181,14 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Do some research to find more information about dis decision wey dey hard.
+Do some research to find more information about this difficult decision.
+
 ## Assignment
 
-[Try am for Excel](assignment.md)
+[Try am for Excel](../../11-visualization-proportions/assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make you sabi say automatik transleshion fit get mistake or no dey correct well. Di original dokyument for im native language na di one wey you go take as di main source. For important mata, e good make you use professional human transleshion. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -4,9 +4,10 @@
 |:---:|
 | Visualizing Distributions - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
-For di last lesson, you don learn some interestin tins about one dataset wey dey talk about di birds wey dey Minnesota. You don find some wrong data by using outliers to visualize am, and you don check di difference wey dey between di bird categories based on dia maximum length.
+For the lesson wey pass, you check suspicious wingspan values and compare bird groups by length. For here, you go explore how measurements spread across the species wey dem list. Make you investigate any value wey look suspicious; an outlier no mean say na mistake automatically.
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/18)
+
 ## Explore di birds dataset
 
 Another way wey you fit take dig into data na to look how e dey spread, or how di data dey arrange along one axis. Maybe, for example, you wan sabi di general distribution for dis dataset, of di maximum wingspan or maximum body mass for di birds wey dey Minnesota.
@@ -28,6 +29,7 @@ birds.head()
 |    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
 |    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
+
 Normally, you fit quick look how di data dey spread by using scatter plot like we do for di last lesson:
 
 ```python
@@ -39,43 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
+
 ![max length per order](../../../../translated_images/pcm/scatter-wb.9d98b0ed7f0388af.webp)
 
-Dis one dey give overview of di general distribution of body length per bird Order, but e no be di best way to show true distributions. Di work wey dey fit dis one na to create Histogram.
+Each point dey represent the maximum length of one species, measured in centimeters, grouped by biological order. To see how many species dey fall inside each measurement range, use histogram.
+
 ## Working with histograms
 
-Matplotlib get better ways to show data distribution using Histograms. Dis type of chart be like bar chart wey di distribution go show as di bars dey rise and fall. To build histogram, you need numeric data. To build Histogram, you fit plot chart wey you go define di kind as 'hist' for Histogram. Dis chart dey show di distribution of MaxBodyMass for di whole dataset range of numeric data. By dividing di array of data wey e get into smaller bins, e fit show di distribution of di data values:
+Wan **histogram** dey divide numeric values into intervals wey dem dey call **bins**, den dey count wetin dem observe for each interval. E no be like bar chart wey get named categories; im horizontal axis follow numeric scale. For here, `kind='hist'` dey draw histogram of maximum body mass; each row dey count one species, no be one individual bird.
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
+
 ![distribution over the entire dataset](../../../../translated_images/pcm/dist1-wb.0d0cac82e2974fbb.webp)
 
-As you fit see, most of di 400+ birds wey dey dis dataset dey fall for di range wey dey under 2000 for dia Max Body Mass. You fit get more insight for di data by changing di `bins` parameter to higher number, like 30:
+Most of the species wey dem list get maximum body mass wey dey below 2,000 g. Try 30 bins instead of 10 make you see finer details. Choice of bins dey change wetin display show, e no dey change the observations wey dey underneath:
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
+
 ![distribution over the entire dataset with larger bins param](../../../../translated_images/pcm/dist2-wb.2c0a7a3499b2fbf5.webp)
 
-Dis chart dey show di distribution in more detailed way. You fit create chart wey no go dey too skewed to di left by making sure say you only select data wey dey inside one given range:
+Di full distribution na **skew to the right**: plenty observations dey near the low end, with one long tail wey dey reach toward bigger masses. To study smaller species, choose one subset—but describe the filter well, because the new chart no longer represent all species.
 
-Filter your data make e only show birds wey dia body mass dey under 60, and show 40 `bins`:
+Choose species wey dia maximum body mass pass 1 g but no reach 60 g, and use 40 bins:
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
+
 ![filtered histogram](../../../../translated_images/pcm/dist3-wb.64b88db7f9780200.webp)
 
-✅ Try some other filters and data points. To see di full distribution of di data, remove di `['MaxBodyMass']` filter to show labeled distributions.
+✅ To go back to the full distribution, plot `birds['MaxBodyMass']` instead of `filteredBirds['MaxBodyMass']`. To select a column and filter rows na different operations.
 
 Di histogram get some nice color and labeling enhancements wey you fit try too:
 
-Create 2D histogram to compare di relationship wey dey between two distributions. Make we compare `MaxBodyMass` vs. `MaxLength`. Matplotlib get built-in way to show convergence using brighter colors:
+A **2D histogram** dey divide two numeric axes into rectangular bins. The color of each rectangle dey show how many observations fall inside that pair of ranges. Compare maximum body mass in grams with maximum length in centimeters:
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -83,12 +93,16 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-E be like say di correlation wey dey between dis two elements dey follow di expected axis, with one strong point of convergence:
+
+Color bar dey show count of species, no be how strong correlation be. Check where observations gather, then see whether the relationship wey you notice still dey when you choose different bins.
 
 ![2D plot](../../../../translated_images/pcm/2D-wb.ae22fdd33936507a.webp)
 
 Histograms dey work well by default for numeric data. Wetin you go do if you wan see distributions based on text data? 
+
 ## Explore di dataset for distributions using text data 
 
 Dis dataset get better information about di bird category and dia genus, species, and family as well as dia conservation status. Make we dig into dis conservation information. Wetin be di distribution of di birds based on dia conservation status?
@@ -102,36 +116,29 @@ Dis dataset get better information about di bird category and dia genus, species
 > - NT: Near Threatened
 > - VU: Vulnerable
 
-Dis na text-based values so you go need to do transform to create histogram. Using di filteredBirds dataframe, show dia conservation status alongside dia Minimum Wingspan. Wetin you see? 
+Group di numeric minimum wingspans according to conservation status. Use di same bin edges for every group so say di counts go fit compare. Na here we **stack** di counts: di total height dey count all di species wey dey inside dat bin. An **overlay**, for contrast, dey draw transparent bars one on top di oda without adding dia heights. Di y-axis na count, no be wingspan or mass.
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
 ![wingspan and conservation collation](../../../../translated_images/pcm/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-E no dey look like say good correlation dey between minimum wingspan and conservation status. Test other elements of di dataset using dis method. You fit try different filters too. You see any correlation?
+Di filtered sample get 179 LC, 10 NT, 3 VU and 1 EN species; EX and CR no get any observation. So raw counts mostly reflect di LC group, e no mean say wingspan dey predict conservation status. Compare proportions or use other filters before you make any claim. Di historical illustration wey dey above come before di shared-bin, stacked version; your current chart suppose get di labels and counts wey dem specify for di code.
 
 ## Density plots
 
-You fit don notice say di histograms wey we don look so far dey 'stepped' and e no dey flow smooth for arc. To show smoother density chart, you fit try density plot.
+Wan **kernel density estimate (KDE)** dey show one smooth estimate of how numeric values dey spread. Its vertical axis na probability density, no be count: area under one normalized curve na 1. Dis one no get anything to do with bird population density, wey go need counts of individual birds per unit area.
 
 To work with density plots, make you sabi one new plotting library, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
@@ -143,33 +150,38 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
+
 ![Density plot](../../../../translated_images/pcm/density1.8801043bd4af2567.webp)
 
-You fit see how di plot dey resemble di previous one for Minimum Wingspan data; e just dey smoother small. According to Seaborn documentation, "Relative to a histogram, KDE fit produce plot wey no go dey too crowded and e go dey easy to understand, especially when you dey draw multiple distributions. But e fit introduce distortions if di underlying distribution dey bounded or e no smooth. Like histogram, di quality of di representation still depend on di selection of good smoothing parameters." [source](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) In other words, outliers as usual go make your charts misbehave.
+Di curve dey summarize di same minimum-wingspan values wey histogram get, but e height no fit compare directly wit count bar. As di [Seaborn documentation](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) talk am say, smoothing fit hide structure or extend pass valid boundaries. Strange observations na reason to investigate di data, no be to remove dem automatically.
 
-If you wan revisit dat jagged MaxBodyMass line for di second chart wey you build, you fit smooth am well by recreating am using dis method:
+Now estimate how maximum body mass dey distribute. This one dey estimate density from the original observations; e no dey smooth the heights of histogram wey don already dey:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
+
 ![smooth bodymass line](../../../../translated_images/pcm/density2.8e7647257060ff54.webp)
 
-If you wan smooth line wey no go too smooth, edit di `bw_adjust` parameter: 
+Di **bandwidth** dey control smoothing. Smaller `bw_adjust` dey show more variation for nearby areas; bigger value dey smooth pass. No setting dey automatically more accurate:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
+
 ![less smooth bodymass line](../../../../translated_images/pcm/density3.84ae27da82f31e6b.webp)
 
 ✅ Read about di parameters wey dey available for dis type of plot and experiment!
 
-Dis type of chart dey offer better explanatory visualizations. With few lines of code, for example, you fit show di max body mass density per bird Order:
+Make we compare how body mass dey spread by biological order. With `common_norm=False`, each group curve get area wey equal 1, so you dey compare shapes, no be group sizes. Keep one count table beside the plot to show how much data support each curve:
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
@@ -177,19 +189,28 @@ sns.kdeplot(
 
 ![bodymass per order](../../../../translated_images/pcm/density4.e9d6c033f15c500f.webp)
 
-You fit also map di density of plenty variables for one chart. Test di MaxLength and MinLength of bird compared to dia conservation status:
+You fit compare two variables too. A kernel density estimate (KDE) need enough observations wey get variation. Keep all species as points, but estimate density only for groups wey get at least five observations and covariance wey no be singular (variation for both directions). Dis teaching safeguard no be guarantee say statistical reliability dey.
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
 ![multiple densities, superimposed](../../../../translated_images/pcm/multi.56548caa9eae8d0f.webp)
 
-Maybe e go make sense to research whether di cluster of 'Vulnerable' birds based on dia lengths dey meaningful or not.
+Di three Vulnerable observations and di one Endangered observation still dey visible as points, no be unreliable density contours. Make research check whether bigger sample go support di grouping wey dey show before you interpret am.
 
 ## 🚀 Challenge
 
-Histograms na more advanced type of chart compared to basic scatterplots, bar charts, or line charts. Go search for di internet to find better examples of how dem dey use histograms. How dem dey use am, wetin dem dey show, and for which fields or areas dem dey use am well?
+Finda eksampul bilong histogram we dem dey yus for anoda field. Wetin dem measure wey dem plot, wetin each bin dey count, and how bin width dey affect the story? Chart wey complex pass no mean say e go useful pass.
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
@@ -204,6 +225,6 @@ For dis lesson, you don use Matplotlib and you don start to work with Seaborn to
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shon service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shon. Even as we dey try make am accurate, abeg make you sabi say transle-shon wey machine do fit get mistake or no correct well. Di original dokyument for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human transle-shon. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shon.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

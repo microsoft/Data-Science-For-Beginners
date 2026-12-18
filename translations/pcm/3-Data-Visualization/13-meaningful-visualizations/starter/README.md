@@ -1,32 +1,39 @@
 # Dangerous Liaisons project to visualize data
 
-To start, install npm and Node.js **20.19+ or 22.12+**. Install the dependencies (`npm ci`) and then run the project for your local machine (`npm run serve`).
+Use one Node.js release wey repository-wide profile support dey for [INSTALLATION.md](../../../INSTALLATION.md), wey still meet this app engine requirement. npm dey inside Node.js. Run these commands from this `starter` directory.
 
 ## Set up di project
-```
+
+```shell
 npm ci
 ```
 
 ### E dey compile and reload quick for development
-```
+
+```shell
 npm run serve
 ```
 
 ### E dey compile and make di files smaller for production
-```
+
+```shell
 npm run build
 ```
 
 ### E dey check code with ESLint
-```
+
+```shell
 npm run lint
 ```
 
 ### Customize di configuration
+
 See di [Vite configuration reference](https://vite.dev/config/).
 Di development server dey listen only on localhost. E dey write production files inside `dist`.
 Vue compatibility build dey make di lesson's `vue-d3-network` component work
 without keeping di old Vue CLI dependency chain.
+
+`createLinks()` in `src/components/Nodes.vue` no finish am on purpose: di starter dey show 15 character nodes wey stand alone until you implement am. Follow di [lesson algorithm wey dey preserve identity](../README.md); di reference solution get 176 links. See di [instructions for validating di solution](../solution/README.md#validate-the-graph) for dataset and browser checks wey both apps dey share.
 
 ---
 

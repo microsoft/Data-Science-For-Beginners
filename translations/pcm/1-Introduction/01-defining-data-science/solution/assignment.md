@@ -1,41 +1,20 @@
-# Assignment: Data Science Scenarios
+# Referens: Data Science situations
 
-For dis first assignment, we wan make you think about some real-life process or problem for different problem area, and how you fit take Data Science process improve am. Think about dis:
+Dis na possible ways, no be instructions to gather personal data. Better answer dey start with question and gather only wetin dem need to answer am.
 
-1. Which data you fit collect?
-1. How you go collect am?
-1. How you go store di data? How big di data fit be?
-1. Which insight you fit get from di data? Which decision we fit take based on di data?
+| Area | Question and di least data | How to collect and store am | Wetin you fit learn and di limitations | Ways to protect people |
+|---|---|---|---|---|
+| Education | Which concepts need make dem explain am clearer? Collect optional feedback wey no get name, and combine results for each quiz question. | Provide feedback forms wey everybody fit use; keep combined counts for table wey only authorized people fit access, and delete raw responses after review. | Find out which concepts hard, no label students as “poor students.” Attendance and scores by demself no fit show di cause; work, disability and caring responsibilities fit affect participation. | No use face recognition, device tracking or public attendance rankings. Avoid small groups wey fit reveal who people be; provide a way to respond without using digital tools. |
+| Vaccination | Which clinic appointment times no dey get enough service? Use combined bookings, availability and waiting times for areas wey big enough. | Use authorized clinic summaries; keep operational data separate, restrict who fit access am, and set how long to keep am. | Change clinic hours or provide transport wey people with access needs fit use; low booking rates no prove say people no wan vaccinate. | No publish anybody’s health records or punish people based on guessed vaccination status. Talk with di community to review barriers to access. |
+| Productivity | When I dey feel most able to focus? Keep task durations wey I record by choice and a rough rating of my energy. | A personal spreadsheet wey stay on my device, check am every week and delete am when e no dey useful again. | Compare my own patterns without claiming say one schedule dey best for everybody or say e cause a particular result. | No monitor coworkers’ screens, messages or devices; avoid recording details about other people. |
 
-Try think about 3 different problems/processes and describe each of di points wey dey above for each problem area.
+## Asesment
 
-Here be some problem area and problems wey fit help you start to think:
-
-1. How you fit use data take improve di education process for pikin dem for school?
-1. How you fit use data take control vaccination during di pandemic?
-1. How you fit use data take make sure say you dey productive for work?
-
-## Instructions
-
-Fill di table wey dey below (if you wan change di suggested problem area to your own, you fit do am):
-
-| Problem Domain | Problem | Which data to collect | How to store the data | Which insights/decisions we can make | 
-|----------------|---------|-----------------------|-----------------------|--------------------------------------|
-| Education | For university, we dey see say lecture attendance dey low, and we get di hypothesis say students wey dey attend lectures well dey do better for exams. We wan encourage attendance and test di hypothesis. | We fit track attendance through pictures wey security camera dey take for class, or by tracking bluetooth/wifi addresses of student mobile phones for class. Exam data dey already for di university database. | If we dey track security camera images - we go need store some (5-10) pictures during class (unstructured data), and then use AI to identify di faces of students (convert di data to structured form). | We fit calculate average attendance data for each student, and check if e get any correlation with exam grades. We go talk more about correlation for [probability and statistics](../../04-stats-and-probability/README.md) section. To encourage student attendance, we fit publish di weekly attendance rating for school portal, and do raffle draw among di students wey get di highest attendance. |
-| Vaccination | | | | |
-| Productivity | | | | |
-
-> *We don provide just one answer as example, so you fit get idea of wetin we dey expect for dis assignment.*
-
-## Rubric
-
-Exemplary | Adequate | Needs Improvement
---- | --- | -- |
-Person fit identify correct data sources, ways to store data and possible decisions/insights for all problem area | Some parts of di solution no dey detailed, data storage no dey discussed, at least 2 problem area dey described | Only some parts of di data solution dey described, only one problem area dey considered.
+One complete response cover three areas, explain why dem collect and store the data, and state wetin the data **no fit** establish, plus e include consent, collecting only the data wey dem need, accessibility and how long dem go keep am. Other solutions dey welcome if dem explain the trade-offs.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu don dey translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am correct, abeg sabi say automatic translation fit get mistake or no dey accurate well. Di original docu for im native language na di main correct source. For important information, e good make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

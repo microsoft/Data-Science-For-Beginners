@@ -1,113 +1,132 @@
 # Sissejuhatus andmeteaduse elutsüklisse
 
-|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
+|![ Visuaalse märkme autor [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
-| Sissejuhatus andmeteaduse elutsüklisse - _Sketchnote autorilt [@nitya](https://twitter.com/nitya)_ |
+| Sissejuhatus andmeteaduse elutsüklisse – _Visuaalse märkme autor [@nitya](https://twitter.com/nitya)_ |
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/26)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/26)
 
-Praeguseks olete ilmselt mõistnud, et andmeteadus on protsess. Seda protsessi saab jagada viieks etapiks:
+## Õpieesmärgid ja eeldused
+
+Lähtu 1.–8. õppetunnist: erista andmete kogumise, töötlemise ja hooldamisega seotud otsuseid;
+esita sidusrühmadele mõõdetavaid küsimusi ning hinda, kas andmestik võimaldab neile
+vastata. Ülesandes kasutatakse kaasasolevat taksosõitude CSV-faili ja 7. õppetunnis käsitletud pandas’e põhialuseid
+(või arvutustabeli vaaturit). Pilvekontot pole vaja.
+
+Selleks hetkeks oled ilmselt mõistnud, et andmeteadus on protsess. Selle protsessi võib jaotada viieks etapiks:
 
 - Andmete kogumine
 - Töötlemine
 - Analüüs
-- Kommunikatsioon
-- Hooldus
+- Teabevahetus
+- Hooldamine
 
-See õppetund keskendub elutsükli kolmele osale: andmete kogumine, töötlemine ja hooldus.
+
+Selles õppetunnis keskendutakse elutsükli kolmele osale: andmete kogumisele, töötlemisele ja hooldamisele.
 
 ![Andmeteaduse elutsükli diagramm](../../../../translated_images/et/data-science-lifecycle.a1e362637503c4fb.webp)
-> Foto autor [Berkeley School of Information](https://ischoolonline.berkeley.edu/data-science/what-is-data-science/)
+> Foto autor [Berkeley infoteaduste kool](https://ischoolonline.berkeley.edu/data-science/what-is-data-science/)
 
 ## Andmete kogumine
 
-Elutsükli esimene etapp on väga oluline, kuna järgmised etapid sõltuvad sellest. Tegelikult on see nagu kaks etappi ühes: andmete hankimine ja eesmärkide ning lahendamist vajavate probleemide määratlemine. Projekti eesmärkide määratlemine nõuab sügavamat konteksti probleemi või küsimuse kohta. Kõigepealt peame tuvastama ja hankima need, kelle probleem vajab lahendamist. Need võivad olla ettevõtte osapooled või projekti sponsorid, kes aitavad tuvastada, kes või mis sellest projektist kasu saab, samuti mida ja miks nad seda vajavad. Hästi määratletud eesmärk peaks olema mõõdetav ja kvantifitseeritav, et määratleda aktsepteeritav tulemus.
+Enne ülesandega alustamist kasuta kursuse Pythoni keskkonda ja ava
+`notebook.ipynb` selle õppetunni kaust töökataloogina. Azure’i
+kontot pole vaja: taksosõitude näidisandmed on juba repositooriumis olemas.
 
-Küsimused, mida andmeteadlane võib küsida:
-- Kas seda probleemi on varem käsitletud? Mida avastati?
-- Kas kõik osapooled mõistavad eesmärki ja sihti?
-- Kas on ebaselgust ja kuidas seda vähendada?
-- Millised on piirangud?
-- Milline võiks olla lõpptulemus?
-- Kui palju ressursse (aeg, inimesed, arvutusvõimsus) on saadaval?
+Elutsükli esimene etapp on väga oluline, sest järgnevad etapid sõltuvad sellest. See koosneb sisuliselt kahest ühendatud etapist: andmete hankimisest ning lahendamist vajavate eesmärkide ja probleemide määratlemisest. 
+Projekti eesmärkide määratlemine nõuab probleemi või küsimuse põhjalikumat mõistmist. Kõigepealt tuleb leida need, kelle probleemi soovitakse lahendada, ja kaasata nad. Need võivad olla ettevõtte sidusrühmad või projekti rahastajad, kes aitavad välja selgitada, kes või mis projektist kasu saab ning mida ja miks neil vaja on. Hästi määratletud eesmärk peaks olema mõõdetav ja kvantifitseeritav, et saaks määrata vastuvõetava tulemuse. 
 
-Järgmine samm on vajalike andmete tuvastamine, kogumine ja lõpuks nende uurimine, et saavutada määratletud eesmärgid. Sellel hankimise etapil peavad andmeteadlased hindama ka andmete hulka ja kvaliteeti. See nõuab mõningast andmete uurimist, et kinnitada, et saadud andmed toetavad soovitud tulemuse saavutamist.
+Küsimused, mida andmeteadlane võib esitada:
 
-Küsimused, mida andmeteadlane võib andmete kohta küsida:
-- Millised andmed on mulle juba kättesaadavad?
-- Kes omab neid andmeid?
-- Millised on privaatsusprobleemid?
-- Kas mul on piisavalt andmeid selle probleemi lahendamiseks?
-- Kas andmete kvaliteet on selle probleemi jaoks piisav?
-- Kui ma avastan nende andmete kaudu täiendavat teavet, kas peaksime kaaluma eesmärkide muutmist või ümbermõtestamist?
+-	Kas seda probleemi on varem käsitletud? Mida avastati?
+-	Kas kõik asjaosalised mõistavad eesmärki ja sihti?
+-	Kas esineb mitmetimõistetavust ja kuidas seda vähendada?
+-	Millised on piirangud?
+-	Milline võib lõpptulemus välja näha?
+-	Kui palju ressursse ((aega, inimesi, arvutusvõimsust)) on saadaval?
+
+Järgmisena tuleb kindlaks teha, koguda ja lõpuks uurida nende määratletud eesmärkide saavutamiseks vajalikke andmeid. Selles hankimise etapis peavad andmeteadlased hindama ka andmete hulka ja kvaliteeti. Selleks tuleb andmeid uurida, et kontrollida, kas hangitud andmed aitavad soovitud tulemuseni jõuda.  
+
+Küsimused, mida andmeteadlane võib andmete kohta esitada:
+
+-	Millised andmed on mulle juba kättesaadavad?
+-	Kellele need andmed kuuluvad?
+-	Millised on privaatsusega seotud probleemid? 
+-	Kas mul on selle probleemi lahendamiseks piisavalt andmeid?
+-	Kas andmete kvaliteet on selle probleemi jaoks piisav?
+-	Kui avastan nende andmete põhjal lisateavet, kas peaksime kaaluma eesmärkide muutmist või uuesti määratlemist?
 
 ## Töötlemine
 
-Elutsükli töötlemise etapp keskendub mustrite avastamisele andmetes ja modelleerimisele. Mõned tehnikad, mida töötlemise etapis kasutatakse, nõuavad statistilisi meetodeid mustrite avastamiseks. Tavaliselt oleks see inimese jaoks suurte andmekogumite puhul tülikas ülesanne, mistõttu kasutatakse arvuteid, et protsessi kiirendada. See etapp on ka koht, kus andmeteadus ja masinõpe lõikuvad. Nagu esimeses õppetunnis õppisite, on masinõpe protsess, mille käigus luuakse mudeleid andmete mõistmiseks. Mudelid on andmete muutujate vaheliste suhete esitus, mis aitavad prognoosida tulemusi.
+Elutsükli töötlemisetapis keskendutakse andmetes mustrite avastamisele ja modelleerimisele. Mõned töötlemisetapis kasutatavad tehnikad vajavad mustrite leidmiseks statistilisi meetodeid. Tavaliselt oleks suure andmestiku käsitsi töötlemine inimesele tüütu ülesanne ning protsessi kiirendamiseks kasutatakse arvuteid, mis teevad ära suurema osa tööst. Selles etapis puutuvad kokku ka andmeteadus ja masinõpe. Nagu esimeses õppetunnis õppisid, on masinõpe andmete mõistmiseks mudelite loomise protsess. Mudelid kujutavad andmetes olevate muutujate vahelisi seoseid ja aitavad tulemusi ennustada.
 
-Levinud tehnikad, mida selles etapis kasutatakse, on kaetud ML algajatele mõeldud õppekavas. Järgige linke, et neist rohkem teada saada:
+Selles etapis kasutatavaid levinud tehnikaid käsitletakse algajatele mõeldud masinõppe õppekavas. Lisateabe saamiseks järgi linke:
 
-- [Klassifikatsioon](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): Andmete organiseerimine kategooriatesse tõhusamaks kasutamiseks.
-- [Klasterdamine](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering): Andmete rühmitamine sarnastesse gruppidesse.
-- [Regressioon](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): Muutujate vaheliste suhete määramine väärtuste prognoosimiseks või ennustamiseks.
+- [Klassifitseerimine](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): andmete korraldamine kategooriatesse, et neid tõhusamalt kasutada.
+- [Klasterdamine](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering): andmete rühmitamine sarnastesse rühmadesse.
+- [Regressioon](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): muutujatevaheliste seoste kindlakstegemine väärtuste ennustamiseks või prognoosimiseks.
 
-## Hooldus
+## Hooldamine
 
-Elutsükli diagrammil võisite märgata, et hooldus asub andmete kogumise ja töötlemise vahel. Hooldus on pidev protsess, mis hõlmab andmete haldamist, salvestamist ja turvalisuse tagamist kogu projekti vältel ning seda tuleks arvestada kogu projekti jooksul.
+Elutsükli diagrammil võisid märgata, et hooldamine asub andmete kogumise ja töötlemise vahel. Hooldamine on pidev andmete haldamise, säilitamise ja turvamise protsess kogu projekti vältel ning sellega tuleks arvestada projekti kõigis etappides. 
 
-### Andmete salvestamine
+### Andmete säilitamine
 
-Andmete salvestamise viis ja koht võivad mõjutada salvestamise kulusid ning andmete juurdepääsu kiirust. Sellised otsused ei pruugi olla ainult andmeteadlase tehtud, kuid nad võivad leida end tegemas valikuid, kuidas andmetega töötada, lähtudes sellest, kuidas need on salvestatud.
+Andmete säilitamise viisi ja koha valikud võivad mõjutada nii säilitamise maksumust kui ka andmetele juurdepääsu kiirust. Tõenäoliselt ei tee neid otsuseid ainult andmeteadlane, kuid ta võib teha valikuid andmetega töötamise kohta nende säilitamisviisi põhjal.
 
-Siin on mõned kaasaegsete andmesalvestussüsteemide aspektid, mis võivad neid valikuid mõjutada:
+Siin on mõned tänapäevaste andmesalvestussüsteemide omadused, mis võivad neid valikuid mõjutada: 
 
-**Kohapealne vs kaugsalvestus vs avalik või privaatne pilv**
+**Kohapealne vs väljaspool asukohta vs avalik või privaatne pilv**
 
-Kohapealne salvestus tähendab andmete haldamist oma seadmetel, näiteks serveril, mille kõvaketastel andmed asuvad, samas kui kaugsalvestus tugineb seadmetele, mida te ei oma, näiteks andmekeskusele. Avalik pilv on populaarne valik andmete salvestamiseks, mis ei nõua teadmisi selle kohta, kuidas või kus täpselt andmed on salvestatud, kusjuures avalik viitab ühtsele infrastruktuurile, mida jagavad kõik pilve kasutajad. Mõned organisatsioonid järgivad rangeid turvapoliitikaid, mis nõuavad täielikku juurdepääsu seadmetele, kus andmed on salvestatud, ja kasutavad privaatset pilve, mis pakub oma pilveteenuseid. Pilvesalvestuse kohta õpite rohkem [hilisemates õppetundides](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/5-Data-Science-In-Cloud).
+**Kohapealne** tähendab andmete majutamist ja haldamist teie organisatsiooni asukohas asuval taristul; **väljaspool asukohta** tähendab nende majutamist mujal. Avaliku pilve teenusepakkujad jagavad klientide vahel aluseks olevat taristut, eraldades samal ajal nende ressursid loogiliselt. Sobivad piirkonnad, juurdepääsuõigused, säilitusseaded ja andmekaitsemeetmed tuleb siiski ise valida; pilve kasutamine ei vabasta neist kohustustest. Privaatne pilv teenindab ühte organisatsiooni ja võib asuda kas kohapeal või mujal. Nende valikutega tutvud lähemalt [pilveõppetundides](../../5-Data-Science-In-Cloud/README.md).
 
-**Külmad vs kuumad andmed**
+**Külmad ja kuumad andmed**
 
-Mudelite treenimisel võib teil vaja minna rohkem treeningandmeid. Kui olete oma mudeliga rahul, saabub rohkem andmeid, et mudel saaks oma eesmärki täita. Igal juhul suureneb andmete salvestamise ja neile juurdepääsu maksumus, kui neid koguneb rohkem. Harva kasutatavate andmete, mida nimetatakse külmadeks andmeteks, eraldamine sageli kasutatavatest kuumadest andmetest võib olla odavam andmete salvestamise võimalus riistvara või tarkvarateenuste kaudu. Kui külmi andmeid on vaja, võib nende kättesaamine võtta veidi kauem aega kui kuumade andmete puhul.
+Mudelitel treenimisel võib vaja minna rohkem treeningandmeid. Kui oled oma mudeliga rahul, saabub edaspidigi andmeid, mida mudel kasutab oma eesmärgi täitmiseks. Igal juhul suurenevad andmete säilitamise ja neile juurdepääsu kulud andmehulga kasvades. Harva kasutatavate külmade andmete eraldamine sageli kasutatavatest kuumadest andmetest võib olla riistvara- või tarkvarateenuste abil soodsam viis andmeid säilitada. Kui külmadele andmetele on vaja juurde pääseda, võib nende hankimine võtta kuumade andmetega võrreldes veidi kauem aega.
 
 ### Andmete haldamine
 
-Andmetega töötades võite avastada, et osa andmetest vajab puhastamist, kasutades mõningaid tehnikaid, mis on kaetud õppetunnis, mis keskendub [andmete ettevalmistamisele](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/08-data-preparation), et luua täpseid mudeleid. Kui saabuvad uued andmed, vajavad need samu rakendusi, et säilitada kvaliteedi järjepidevust. Mõned projektid hõlmavad automatiseeritud tööriista kasutamist andmete puhastamiseks, koondamiseks ja tihendamiseks enne nende lõplikku asukohta viimist. Azure Data Factory on näide ühest sellisest tööriistast.
+Andmetega töötades võid avastada, et osa neist tuleb puhastada, kasutades mõnda õppetunnis käsitletud tehnikat, mis keskendus [andmete ettevalmistamisele](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/08-data-preparation) täpsete mudelite loomiseks. Uute andmete saabumisel tuleb nende kvaliteedi ühtluse säilitamiseks kasutada mõningaid samu meetodeid. Mõne projekti puhul kasutatakse automaatset tööriista andmete puhastamiseks, koondamiseks ja tihendamiseks enne nende lõplikku asukohta viimist. Üks selline tööriist on Azure Data Factory.
 
-### Andmete turvalisus
+### Andmete turvamine
 
-Andmete turvalisuse tagamise peamine eesmärk on tagada, et need, kes andmetega töötavad, kontrolliksid, mida kogutakse ja millises kontekstis seda kasutatakse. Andmete turvalisuse tagamine hõlmab juurdepääsu piiramist ainult neile, kes seda vajavad, kohalike seaduste ja regulatsioonide järgimist ning eetiliste standardite säilitamist, nagu on käsitletud [eetika õppetunnis](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/02-ethics).
+Andmete turvamise üks peamisi eesmärke on tagada, et andmetega töötajad saaksid kontrollida, mida kogutakse ja millises kontekstis seda kasutatakse. Andmete turvalisuse tagamiseks tuleb piirata juurdepääs ainult neile, kes seda vajavad, järgida kohalikke seadusi ja määrusi ning hoida kinni eetikanormidest, nagu käsitletakse [eetikaõppetunnis](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/02-ethics). 
 
-Siin on mõned asjad, mida meeskond võib teha turvalisuse tagamiseks:
-- Kinnitada, et kõik andmed on krüpteeritud
-- Anda klientidele teavet selle kohta, kuidas nende andmeid kasutatakse
-- Eemaldada andmetele juurdepääs neilt, kes projektist lahkuvad
-- Lubada ainult teatud projektiliikmetel andmeid muuta
+Siin on mõned asjad, mida meeskond saab turvalisust silmas pidades teha:
+
+- Veenduda, et kõik andmed on krüptitud
+- Teavitada kliente sellest, kuidas nende andmeid kasutatakse
+- Eemaldada projektist lahkunud inimestelt juurdepääs andmetele 
+- Lubada andmeid muuta ainult teatud projektiga seotud liikmetel
+
 
 ## 🚀 Väljakutse
 
-Andmeteaduse elutsükli versioone on palju, kus iga etapp võib kanda erinevaid nimesid ja sisaldada erinevat arvu etappe, kuid sisaldab samu protsesse, mis on selles õppetunnis mainitud.
+Andmeteaduse elutsüklist on palju versioone. Etappidel võivad olla erinevad nimed ja neid võib olla erinev arv, kuid need sisaldavad samu protsesse, mida selles õppetunnis mainiti.
 
-Uurige [Team Data Science Process elutsüklit](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) ja [Cross-industry standard process for data mining](https://www.datascience-pm.com/crisp-dm-2/). Nimetage 3 sarnasust ja erinevust nende kahe vahel.
+Tutvu [meeskonna andmeteaduse protsessi elutsükliga](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) ja [andmekaeve valdkondadevahelise standardprotsessiga](https://www.datascience-pm.com/crisp-dm-2/). Nimeta kolm sarnasust ja erinevust nende kahe vahel.
 
-|Team Data Science Process (TDSP)|Cross-industry standard process for data mining (CRISP-DM)|
+|Meeskonna andmeteaduse protsess (TDSP)|Andmekaeve valdkondadevaheline standardprotsess (CRISP-DM)|
 |--|--|
-|![Team Data Science Lifecycle](../../../../translated_images/et/tdsp-lifecycle2.e19029d598e2e73d.webp) | ![Data Science Process Alliance Image](../../../../translated_images/et/CRISP-DM.8bad2b4c66e62aa7.webp) |
-| Pilt autorilt [Microsoft](https://docs.microsoft.comazure/architecture/data-science-process/lifecycle) | Pilt autorilt [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
+|![Andmeteaduse elutsükkel](../../../../translated_images/et/tdsp-lifecycle2.e19029d598e2e73d.webp) | ![Andmeteaduse protsessiliidu pilt](../../../../translated_images/et/CRISP-DM.8bad2b4c66e62aa7.webp) |
+| Pildi autor [Microsoft](https://learn.microsoft.com/azure/architecture/data-science-process/lifecycle) | Pildi autor [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/27)
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/27)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-Andmeteaduse elutsükli rakendamine hõlmab mitmeid rolle ja ülesandeid, kus mõned keskenduvad konkreetsetele osadele igas etapis. Team Data Science Process pakub mõningaid ressursse, mis selgitavad, milliseid rolle ja ülesandeid keegi projektis võib täita.
+Andmeteaduse elutsükli rakendamine hõlmab mitmesuguseid rolle ja ülesandeid, millest osa võib keskenduda konkreetsetele etappidele. Meeskonna andmeteaduse protsess pakub mitmeid materjale, mis selgitavad projektis ette tulevaid rolle ja ülesandeid.
 
-* [Team Data Science Process rollid ja ülesanded](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)
+* [Meeskonna andmeteaduse protsessi rollid ja ülesanded](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)
 * [Andmeteaduse ülesannete täitmine: uurimine, modelleerimine ja juurutamine](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/execute-data-science-tasks)
 
 ## Ülesanne
 
-[Andmekogumi hindamine](assignment.md)
+[Andmestiku hindamine](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,24 @@
 # Andmetega töötamine
 
-![andmete armastus](../../../translated_images/et/data-love.a22ef29e6742c852.webp)
-> Foto autorilt <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexander Sinn</a> lehel <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+![armastus andmete vastu](../../../translated_images/et/data-love.a22ef29e6742c852.webp)
+> Foto autor: <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexander Sinn</a> saidil <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-Nendes tundides õpid erinevaid viise, kuidas andmeid hallata, manipuleerida ja rakendustes kasutada. Saad teada relatsiooniliste ja mitte-relatsiooniliste andmebaaside kohta ning kuidas andmeid nendes salvestada. Õpid Pythoniga töötamise põhialuseid andmete haldamiseks ning avastad mitmeid viise, kuidas Pythoniga andmeid hallata ja analüüsida.
+Nendes õppetundides saad teada, kuidas andmeid rakendustes hallata, töödelda ja kasutada. Õpid tundma relatsioonilisi ja mitterelatsioonilisi andmebaase ning seda, kuidas neis andmeid talletada. Saad selgeks Pythoniga andmete haldamise põhialused ning avastad paljusid võimalusi, kuidas Pythoniga andmeid hallata ja neist teadmisi ammutada. 
 
-### Teemad
+## Teemad
 
 1. [Relatsioonilised andmebaasid](05-relational-databases/README.md)
-2. [Mitte-relatsioonilised andmebaasid](06-non-relational/README.md)
+2. [Mitterelatsioonilised andmebaasid](06-non-relational/README.md)
 3. [Pythoniga töötamine](07-python/README.md)
 4. [Andmete ettevalmistamine](08-data-preparation/README.md)
 
-### Autorid
+## Tänuavaldused
 
-Need tunnid on kirjutatud ❤️ poolt [Christopher Harrison](https://twitter.com/geektrainer), [Dmitry Soshnikov](https://twitter.com/shwars) ja [Jasmine Greenaway](https://twitter.com/paladique)
+Need õppetunnid on ❤️-ga kirjutanud [Christopher Harrison](https://twitter.com/geektrainer), [Dmitry Soshnikov](https://twitter.com/shwars) ja [Jasmine Greenaway](https://twitter.com/paladique)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,173 +1,171 @@
-# Tähendusrikaste visualisatsioonide loomine
+# Tähenduslike visualiseeringute loomine
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/et/13-MeaningfulViz.4db6f1997e519908.webp)|
+|![ Visandmärkme autor [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/et/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Tähendusrikkad visualisatsioonid - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Tähenduslikud visualiseeringud – _Visandmärkme autor [@nitya](https://twitter.com/nitya)_ |
 
-> "Kui piinad andmeid piisavalt kaua, tunnistavad need kõike" -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> „Kui andmeid piisavalt kaua piinata, tunnistavad need mida tahes” — [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-Üks andmeteadlase põhilisi oskusi on võime luua tähendusrikkaid andmevisualisatsioone, mis aitavad vastata küsimustele, mis sul võivad tekkida. Enne andmete visualiseerimist tuleb veenduda, et need on puhastatud ja ette valmistatud, nagu tegid varasemates tundides. Pärast seda saad hakata otsustama, kuidas andmeid kõige paremini esitada.
+Andmeteadlase üks põhioskusi on oskus luua tähenduslik andmete visualiseering, mis aitab vastata küsimustele, mis sul võivad tekkida. Enne andmete visualiseerimist tuleb veenduda, et need on puhastatud ja ette valmistatud, nagu tegid varasemates õppetundides. Seejärel saad hakata otsustama, kuidas andmeid kõige paremini esitada.
 
-Selles tunnis vaatame üle:
+Selles õppetunnis vaatad üle järgmise:
 
-1. Kuidas valida õige diagrammitüüp
+1. Kuidas valida sobiv diagrammitüüp
 2. Kuidas vältida eksitavaid diagramme
-3. Kuidas kasutada värve
-4. Kuidas kujundada diagramme loetavuse parandamiseks
-5. Kuidas luua animeeritud või 3D diagrammilahendusi
-6. Kuidas luua loovaid visualisatsioone
+3. Kuidas värvidega töötada
+4. Kuidas kujundada diagramme nii, et neid oleks lihtne lugeda
+5. Millal animatsioon või 3D aitab ning millal see andmeid varjab
+6. Kuidas luua loominguline visualiseering
 
-## [Eeltesti küsimustik](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
-## Valige õige diagrammitüüp
+## Vali sobiv diagrammitüüp
 
-Eelnevates tundides katsetasite erinevate huvitavate andmevisualisatsioonide loomist, kasutades Matplotlibi ja Seabornit diagrammide jaoks. Üldiselt saate valida [õige diagrammitüübi](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) vastavalt küsimusele, mida soovite lahendada, kasutades järgmist tabelit:
+Varasemates õppetundides kasutasid diagrammide loomiseks ggplot2 ja R-i baastööriistu. Vali [sobiv diagrammitüüp](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) esitatava küsimuse jaoks, kasutades seda tabelit:
 
-| Vajadus:                   | Kasutage:                      |
-| -------------------------- | ------------------------------ |
-| Näidata andmete trende ajas | Joon                          |
-| Kategooriate võrdlemine     | Tulp, Sektordiagramm           |
-| Kogusummade võrdlemine      | Sektordiagramm, Virntulp       |
-| Näidata seoseid             | Hajuvdiagramm, Joon, Facet, Kahe joone diagramm |
-| Näidata jaotusi             | Hajuvdiagramm, Histogramm, Kastdiagramm |
-| Näidata proportsioone       | Sektordiagramm, Donut, Waffle |
+| Sul on vaja:               | Kasuta:                 |
+| -------------------------- | ------------------------------- |
+| Näidata andmete muutumist ajas | Joondiagrammi                            |
+| Võrrelda kategooriaid         | Nullist algava teljega tulpdiagrammi        |
+| Võrrelda kogusummasid ja nende osi   | Tulpdiagrammi või virnastatud tulpdiagrammi                |
+| Näidata seoseid         | Punktdiagrammi; kasuta rühmade võrdlemiseks tahke |
+| Näidata jaotusi         | Histogrammi, kastdiagrammi või viiuldiagrammi          |
+| Näidata osakaale           | Tulpdiagrammi; ühe terviku väheste osade puhul sektordiagrammi, rõngasdiagrammi või vahvlidiagrammi |
 
-> ✅ Sõltuvalt andmete olemusest võib olla vajalik teisendada tekstiline andmestik numbriliseks, et diagramm seda toetaks.
+> ✅ Teisenda tekstina esitatud arvud enne joonistamist numbriteks ning kontrolli ühikuid ja puuduvaid väärtusi. Kasuta joondiagrammi ainult siis, kui vaatluste ühendamisel on tähendus, näiteks ajajärjestuse puhul; kategooriate nimed ei moodusta automaatselt pidevat skaalat.
 
-## Vältige eksitamist
+## Väldi eksitamist
 
-Isegi kui andmeteadlane valib õige diagrammi õigete andmete jaoks, on palju viise, kuidas andmeid saab esitada viisil, mis tõestab teatud seisukohta, sageli andmete enda arvelt. Eksitavate diagrammide ja infograafikate näiteid on palju!
+Isegi kui andmeteadlane valib hoolikalt õigete andmete jaoks sobiva diagrammi, on andmeid võimalik esitada mitmel moel nii, et need toetaksid kindlat väidet, sageli andmete endi arvelt. Eksitavaid diagramme ja infograafikuid on palju näiteid!
 
-[![Kuidas diagrammid valetavad, autor Alberto Cairo](../../../../../translated_images/et/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "Kuidas diagrammid valetavad")
+[![Alberto Cairo „Kuidas diagrammid valetavad”](../../../../../translated_images/et/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 Klõpsake ülaltoodud pildil, et vaadata konverentsi ettekannet eksitavate diagrammide kohta
+> 🎥 Klõpsa ülaloleval pildil, et vaadata eksitavaid diagramme käsitlevat konverentsiettekannet
 
-See diagramm pöörab X-telje ümber, et näidata tõe vastandit, tuginedes kuupäevadele:
+Selle diagrammi X-telg on pööratud vastupidiseks, et kuupäevade põhjal näidata tõele vastupidist:
 
 ![halb diagramm 1](../../../../../translated_images/et/bad-chart-1.596bc93425a8ac30.webp)
 
-[See diagramm](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) on veelgi eksitavam, kuna silm tõmmatakse paremale, et järeldada, et aja jooksul on COVID-i juhtumid erinevates maakondades vähenenud. Tegelikult, kui vaatate kuupäevi lähemalt, leiate, et need on ümber korraldatud, et anda eksitav langustrend.
+[See diagramm](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) on veelgi eksitavam, sest pilk liigub paremale ja järeldab, et COVID-i juhtumite arv on eri maakondades aja jooksul vähenenud. Tegelikult selgub kuupäevi lähemalt uurides, et need on eksitava langustrendi loomiseks ümber järjestatud.
 
 ![halb diagramm 2](../../../../../translated_images/et/bad-chart-2.62edf4d2f30f4e51.webp)
 
-See kurikuulus näide kasutab värvi JA pööratud Y-telge eksitamiseks: selle asemel, et järeldada, et relvadega seotud surmad kasvasid pärast relvasõbraliku seadusandluse vastuvõtmist, petab silm, et arvata vastupidist:
+Selles näites kasutatakse värve ja ümberpööratud vertikaaltelge: suuremad surmajuhtumite arvud paistavad lehe alaosas. Nii võib tõus näida langusena. Seaduse kehtestamise aeg diagrammil ei tõesta iseenesest, et seadus muutuse põhjustas:
 
 ![halb diagramm 3](../../../../../translated_images/et/bad-chart-3.e201e2e915a230bc.webp)
 
-See kummaline diagramm näitab, kuidas proportsioone saab manipuleerida, naljakal moel:
+See kummaline diagramm näitab, kuidas osakaaludega saab manipuleerida, lausa naeruväärse tulemuseni:
 
 ![halb diagramm 4](../../../../../translated_images/et/bad-chart-4.8872b2b881ffa96c.webp)
 
-Võrdlemine, mis ei ole võrreldav, on veel üks kahtlane trikk. On olemas [suurepärane veebisait](https://tylervigen.com/spurious-correlations), mis käsitleb 'juhuslikke korrelatsioone', näidates 'fakte', mis seostavad näiteks Maine'i lahutuste määra ja margariini tarbimist. Redditi grupp kogub ka [andmete koledaid kasutusviise](https://www.reddit.com/r/dataisugly/top/?t=all).
+Näiline **korrelatsioon** on statistiline seos, mis ei tõesta tähenduslikku põhjuslikku seost. [Näilised korrelatsioonid](https://tylervigen.com/spurious-correlations) illustreerib seda omavahel seostamata aegridadega, näiteks lahutuste arvu ja margariini tarbimisega. Redditi grupp kogub samuti [eksitavaid või segadust tekitavaid diagramme](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-Oluline on mõista, kui kergesti silm võib eksitavate diagrammide poolt petta saada. Isegi kui andmeteadlase kavatsus on hea, võib halva diagrammitüübi valik, näiteks sektordiagramm, mis näitab liiga palju kategooriaid, olla eksitav.
+Oluline on mõista, kui kergesti võivad eksitavad diagrammid pilku petta. Isegi heade kavatsustega andmeteadlane võib eksitada, valides sobimatu diagrammitüübi, näiteks esitades liiga palju kategooriaid sektordiagrammil.
 
-## Värv
+## Värvid
 
-Nagu nägite ülaltoodud 'Florida relvavägivalla' diagrammis, võib värv lisada diagrammidele täiendava tähenduskihi, eriti kui need ei ole loodud selliste raamatukogude abil nagu ggplot2 ja RColorBrewer, mis sisaldavad erinevaid kontrollitud värviraamatukogusid ja palette. Kui teete diagrammi käsitsi, uurige veidi [värviteooriat](https://colormatters.com/color-and-design/basic-color-theory).
+Eespool olevast „Florida relvavägivalla” diagrammist nägid, kuidas värv võib anda diagrammidele lisatähenduse, eriti juhul, kui need pole loodud teekidega, nagu ggplot2 ja RColorBrewer, millega on kaasas mitmesugused kontrollitud värviteegid ja paletid. Kui koostad diagrammi käsitsi, uuri veidi [värviteooriat](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Olge teadlik, et diagrammide kujundamisel on juurdepääsetavus oluline aspekt visualiseerimisel. Mõned teie kasutajad võivad olla värvipimedad - kas teie diagramm on visuaalsete häiretega kasutajatele hästi nähtav?
+> ✅ Ära toetu ainult värvile. Lisa otse diagrammile sildid, eristatavad markerikujud või joone stiilid, piisav kontrastsus ning tekstiline kokkuvõte või andmetabel. Kohtspikrid peaksid teavet täiendama, mitte asendama teavet, mis on kättesaadav ka hiirega osutamata.
 
-Olge ettevaatlik, kui valite diagrammi jaoks värve, kuna värv võib edastada tähendust, mida te ei pruugi kavatseda. Ülaltoodud 'roosad daamid' 'kõrguse' diagrammis edastavad selgelt 'naiselikku' tähendust, mis lisab diagrammi iseärasusele.
+Värvide tähendused erinevad kultuuriti ja kontekstiti; punane ei tähenda alati ohtu ega roheline alati edu. Selgita värvide tähendust siltidega, mitte ära eelda, et lugejad selle ise ära arvavad.
 
-Kuigi [värvide tähendus](https://colormatters.com/color-symbolism/the-meanings-of-colors) võib olla erinev maailma eri osades ja kipub muutuma vastavalt nende varjundile, on üldiselt värvide tähendused järgmised:
+Vali palett vastavalt muutuja tüübile:
 
-| Värv   | Tähendus            |
-| ------ | ------------------- |
-| punane | jõud                |
-| sinine | usaldus, lojaalsus  |
-| kollane| õnn, ettevaatlikkus |
-| roheline| ökoloogia, õnn, kadedus |
-| lilla  | õnn                 |
-| oranž  | elujõulisus         |
+| Muutuja | Palett | Näide |
+| --- | --- | --- |
+| Järjestamata kategooriad | Eristuvad värvid, mis ei viita järjestusele | Linnuliigid |
+| Järjestatud arvväärtused | Järjestikpalett: selge üleminek heledast tumedani | Toodang väikesest suureni |
+| Väärtused tähendusliku keskpunkti ümber | Lahkneva palett: kaks suunda neutraalsest keskpunktist eemale | Muutus alla või üle nulli |
 
-Kui teil on ülesandeks luua diagramm kohandatud värvidega, veenduge, et teie diagrammid oleksid nii juurdepääsetavad kui ka värv, mida valite, vastaks tähendusele, mida soovite edastada.
+## Diagrammide kujundamine loetavuse huvides
 
-## Diagrammide kujundamine loetavuse parandamiseks
+Diagrammid pole tähenduslikud, kui neid pole võimalik lugeda. Vali suurus, mille puhul sildid jäävad loetavaks. Kui kategoorilisel muutujal on palju pikki silte, näiteks osariikide nimed, kasuta horisontaalseid tulpasid või jaga diagramm väiksemateks paneelideks.
 
-Diagrammid ei ole tähendusrikkad, kui need ei ole loetavad! Võtke hetk, et kaaluda diagrammi laiuse ja kõrguse kujundamist, et see sobiks hästi teie andmetega. Kui üks muutuja (näiteks kõik 50 osariiki) tuleb kuvada, näidake neid vertikaalselt Y-teljel, kui võimalik, et vältida horisontaalselt keritavat diagrammi.
+Lisa telgedele sildid, vajaduse korral legend ning andmete paremaks mõistmiseks kohtspikrid.
 
-Märgistage oma teljed, lisage vajadusel legend ja pakkuge tööriistavihjeid andmete paremaks mõistmiseks.
+Kui sildid on pikad, proovi need enne pööramist mitmele reale murda. Valikuline [plot3D pakett](https://cran.r-project.org/web/packages/plot3D/index.html) võimaldab kujutada kolmemõõtmelisi andmeid, kuid perspektiiv võib punkte varjata ja võrdlusi moonutada. Eelista kahemõõtmelist vaadet või väikeseid paneele, välja arvatud juhul, kui kolmas mõõde aitab su küsimusele vastata. Selle õppetunni jaoks pole vaja paketti plot3D installida.
 
-Kui teie andmed on tekstilised ja X-teljel pikad, saate teksti nurga alla pöörata, et parandada loetavust. [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) pakub 3D-plotimist, kui teie andmed seda toetavad. Selle abil saab luua keerukaid andmevisualisatsioone.
+![3D-diagrammid](../../../../../translated_images/et/3d.db1734c151eee87d.webp)
 
-![3D diagrammid](../../../../../translated_images/et/3d.db1734c151eee87d.webp)
+## Animatsioon ja 3D-diagrammid
 
-## Animatsioon ja 3D diagrammi kuvamine
+Animatsioon võib aidata lugejatel muutust jälgida, kuid võib ka tähelepanu hajutada või muuta võrdlused raskemini meeldejäävaks. Animeeritud diagrammi kujundamisel lisa pausimisnupud, arvesta vähendatud liikumise eelistustega ning paku staatilist kokkuvõtet.
 
-Mõned parimad tänapäeva andmevisualisatsioonid on animeeritud. Shirley Wu on loonud hämmastavaid visualisatsioone D3 abil, näiteks '[filmililled](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', kus iga lill on filmi visualisatsioon. Teine näide Guardianile on 'bussed out', interaktiivne kogemus, mis ühendab visualisatsioone Greensocki ja D3-ga ning scrollytelling artikli formaati, et näidata, kuidas NYC lahendab kodutute probleemi, saates inimesi linnast välja.
+Ajaloolise näitena võib tuua Guardiani artikli *Bussed Out*, mis ühendab interaktiivsed kaardid ja diagrammid keritava artikliga, et uurida programme, mille käigus viiakse kodutuid inimesi ümber Ameerika Ühendriikide. Käsitle seda jutustava visualiseerimise näitena, mitte ajakohase teegipaigaldamise juhendina.
 
-![busing](../../../../../translated_images/et/busing.8157cf1bc89a3f65.webp)
+![kodutute bussiga ümberpaigutamine](../../../../../translated_images/et/busing.8157cf1bc89a3f65.webp)
 
-> "Bussed Out: Kuidas Ameerika liigutab oma kodutuid" [Guardianist](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Visualisatsioonid: Nadieh Bremer & Shirley Wu
+> „Bussed Out: Kuidas Ameerika kodutuid ümber paigutab” väljaandest [The Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Visualiseeringute autorid: Nadieh Bremer ja Shirley Wu
 
-Kuigi see tund ei ole piisav, et süvitsi õpetada neid võimsaid visualiseerimisraamatukogusid, proovige D3-d Vue.js rakenduses, kasutades raamatukogu, et kuvada visualisatsiooni raamatust "Ohtlikud suhted" kui animeeritud sotsiaalvõrgustikku.
+Kuigi selles õppetunnis pole võimalik neid võimsaid visualiseerimisteeke põhjalikult õpetada, proovi D3 kasutamist Vue.js-i rakenduses, kasutades teeki raamatu „Ohtlikud suhted” animeeritud suhtlusvõrgustikuna kujutamiseks.
 
-> "Les Liaisons Dangereuses" on epistolaarne romaan ehk romaan, mis on esitatud kirjade seeriana. Kirjutatud 1782. aastal Choderlos de Laclos'i poolt, jutustab see loo kahest Prantsuse aristokraatia peategelasest 18. sajandi lõpus, Vicomte de Valmontist ja Marquise de Merteuilist, kes mõlemad lõpuks hukkuvad, kuid mitte enne, kui nad on põhjustanud palju sotsiaalset kahju. Romaan areneb kirjade seeriana, mis on kirjutatud erinevatele inimestele nende ringkondades, kättemaksu kavandamiseks või lihtsalt probleeme tekitamiseks. Looge nende kirjade visualisatsioon, et avastada narratiivi peamised tegelased visuaalselt.
+> *Les Liaisons Dangereuses* (1782), Choderlos de Laclose’i teos, on **epistolaarromaan**: ehk kirjade kaudu jutustatud lugu. Selle tegelaste hulka kuuluvad vikont de Valmont ja markiis de Merteuil. Saatjate ja saajate kaardistamine võimaldab uurida, kes kellega suhtleb, käsitlemata graafi loo täieliku ülevaatena.
 
-Te lõpetate veebirakenduse, mis kuvab animeeritud vaate sellest sotsiaalvõrgustikust. See kasutab raamatukogu, mis loodi [võrgustiku visualiseerimiseks](https://github.com/emiliorizzo/vue-d3-network) Vue.js ja D3 abil. Kui rakendus töötab, saate ekraanil sõlmi liigutada, et andmeid ümber paigutada.
+Lood veebirakenduse, kasutades [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3 ja Vue ühilduvusjärku. Üks **sõlm** esindab tegelast; üks **link**, ehk serv esindab kirja. Jõusimulatsioon paigutab sõlmed loetavasse paigutusse. Sõlmede lohistamine muudab nende asukohti, mitte kirjavahetuse alusandmeid. Kaugused on paigutuse valikud, mitte sõpruse või tähtsuse mõõdikud.
+
+Vanemat graafikomponenti kasutatakse selles harjutuses, mitte Vue 3 loomuliku teostusena. Kasuta projekti sisse salvestatud sõltuvusi, selle asemel et asendada need välise õpetuse versioonidega. Animeeritud vaade ei paku täielikku ligipääsetavat alternatiivi: teiste jaoks kohandamisel lisa saatja-saaja tabel ja tekstiline kokkuvõte.
 
 ![liaisons](../../../../../translated_images/et/liaisons.90ce7360bcf84765.webp)
 
-## Projekt: Looge diagramm, mis näitab võrgustikku D3.js abil
+## Projekt: loo D3.js-i abil võrku kujutav diagramm
 
-> Selle tunni kaust sisaldab `solution` kausta, kus leiate lõpetatud projekti, mida saate kasutada viitena.
+> Selle R-i õpperaja puhul kasutatakse JavaScripti õpperajaga samu [stardifaile](../../13-meaningful-visualizations/starter/README.md) ja [lahendust](../../13-meaningful-visualizations/solution/README.md) ; eraldi kohalikke veebirakendusi pole.
 
-1. Järgige juhiseid README.md failis starter-kausta juurfailis. Veenduge, et teil oleks NPM ja Node.js teie masinas töötamas, enne kui installite projekti sõltuvused.
+1. Järgi ülal lingitud ühise stardiprojekti README-faili juhiseid. Enne projekti sõltuvuste installimist veendu, et sul on npm ja toetatud Node.js-i versioon.
 
-2. Avage `starter/src` kaust. Leiate `assets` kausta, kus on .json fail kõigi romaani kirjadega, nummerdatud, koos 'to' ja 'from' annotatsioonidega.
+2. Ava `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Selle kaust sisaldab kirju, mis on nummerdatud ning mille juures on märgitud „kellele” ja „kellelt”. `assets` kaust sisaldab kirju, mis on nummerdatud ning mille juures on märgitud „kellele” ja „kellelt”.
 
-3. Täiendage koodi `components/Nodes.vue` failis, et võimaldada visualiseerimist. Otsige meetodit nimega `createLinks()` ja lisage järgmine pesastatud tsükkel.
+3. Täida `createLinks()` failis `components/Nodes.vue` allolevat otsingutabelit kasutades. Nimed peavad täpselt kattuma; mõlemad andmestikud kasutavad järjekindlalt kirjapilti `Cécile Volanges` (sealhulgas kirja 1 puhul, mille algne kirjapilt oli `Cécile de Volanges`).
 
-Tsüklige läbi .json objekti, et koguda kirjade 'to' ja 'from' andmed ning koostada `links` objekt, mida visualiseerimisraamatukogu saab kasutada:
+Koosta tegelaste nimedest sõlmede ID-dele vastendav otsingutabel, seejärel loo massiivi `links` iga kirja jaoks üks kirje. Tundmatud nimed tuleb tagasi lükata, mitte ühendada kirja vaikselt vale tegelasega:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Käivitage oma rakendus terminalist (npm run serve) ja nautige visualiseerimist!
+Kontrolli kuuluvust, kasutades `Map.has`: sõlme ID `0` on kehtiv, kuid tundmatu nimi peab põhjustama vea, mitte kasutama uuesti eelmise kirja otspunkte. Massiivi uuesti koostamisel asendatakse see, mitte ei dubleerita servi. Graafi regressioonikäsu ja 15 sõlme ning 176 lingi eeldatava arvu kohta vaata [ühist õppetundi](../../13-meaningful-visualizations/README.md) .
+
+Käivita `npm run serve` ühise stardiprojekti kataloogist ja uuri graafi. Võrdle enne võrgustiku tõlgendamist mitut linki kirjetega.
 
 ## 🚀 Väljakutse
 
-Tehke internetis ringkäik, et avastada eksitavaid visualisatsioone. Kuidas autor kasutajat petab ja kas see on tahtlik? Proovige visualisatsioone parandada, et näidata, kuidas need peaksid välja nägema.
+Avasta internetis ringi vaadates eksitavaid visualiseeringuid. Kuidas autor kasutajat eksitab ja kas see on tahtlik? Proovi visualiseeringuid parandada, et näidata, millised need peaksid olema.
 
-## [Järeltesti küsimustik](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-Siin on mõned artiklid eksitavate andmevisualisatsioonide kohta:
+Siin on mõned artiklid, mida lugeda eksitava andmete visualiseerimise kohta:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Vaadake neid huvitavaid visualisatsioone ajalooliste varade ja artefaktide kohta:
+Uuri neid ajalooliste esemete ja artefaktide visualiseeringuid:
 
 https://handbook.pubpub.org/
 
-Lugege seda artiklit, kuidas animatsioon võib teie visualisatsioone täiustada:
+Loe seda artiklit selle kohta, kuidas animatsioon võib visualiseeringuid täiustada:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## Ülesanne
 
-[Loo oma kohandatud visualisatsioon](assignment.md)
+[Loo oma kohandatud visualiseering](../../13-meaningful-visualizations/assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

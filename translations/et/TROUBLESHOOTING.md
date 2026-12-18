@@ -1,24 +1,24 @@
 # Tõrkeotsingu juhend
 
-See juhend pakub lahendusi levinud probleemidele, millega võite kokku puutuda Data Science for Beginners õppekava kasutamisel.
+See juhend pakub lahendusi levinud probleemidele, millega võite kokku puutuda Data Science for Beginnersi õppekava kasutamisel&#46;
 
 ## Sisukord
 
-- [Python ja Jupyter probleemid](../..)
-- [Pakettide ja sõltuvuste probleemid](../..)
-- [Jupyter Notebooki probleemid](../..)
-- [Viktoriinirakenduse probleemid](../..)
-- [Git ja GitHubi probleemid](../..)
-- [Docsify dokumentatsiooni probleemid](../..)
-- [Andmete ja failide probleemid](../..)
-- [Jõudlusprobleemid](../..)
-- [Lisaküsimuste korral abi saamine](../..)
+- [Pythoni ja Jupyteri probleemid](#python-and-jupyter-issues)
+- [Pakettide ja sõltuvustega seotud probleemid](#package-and-dependency-issues)
+- [Jupyteri märkmiku probleemid](#jupyter-notebook-issues)
+- [Viktoriinirakenduse probleemid](#quiz-application-issues)
+- [Giti ja GitHubi probleemid](#git-and-github-issues)
+- [Docsify dokumentatsiooni probleemid](#docsify-documentation-issues)
+- [Andmete ja failidega seotud probleemid](#data-and-file-issues)
+- [Jõudlusprobleemid](#performance-issues)
+- [Täiendava abi saamine](#getting-additional-help)
 
-## Python ja Jupyter probleemid
+## Pythoni ja Jupyteri probleemid
 
-### Python puudub või vale versioon
+### Pythonit ei leita või kasutatakse valet versiooni
 
-**Probleem:** `python: command not found` või vale Python versioon
+**Probleem:** `python: command not found` või kasutatakse valet Pythoni versiooni
 
 **Lahendus:**
 
@@ -37,44 +37,45 @@ python3 -m pip install jupyter
 ```
 
 **Windowsi lahendus:**
-1. Installige Python uuesti [python.org](https://www.python.org/) lehelt
-2. Installimise ajal märkige "Add Python to PATH"
-3. Taaskäivitage terminal/käsurida
 
-### Virtuaalse keskkonna aktiveerimise probleemid
+1. Installige Python uuesti saidilt [python.org](https://www.python.org/)
+2. Märkige installimise ajal ruut „Add Python to PATH”
+3. Taaskäivitage terminal/või käsuviip
 
-**Probleem:** Virtuaalset keskkonda ei saa aktiveerida
+### Virtuaalkeskkonna aktiveerimise probleemid
+
+**Probleem:** Virtuaalkeskkond ei aktiveeru
 
 **Lahendus:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**Aktiveerimise kontroll:**
+**Aktiveerimise kontrollimine:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### Jupyter kerneli probleemid
+### Jupyteri kerneli probleemid
 
-**Probleem:** "Kernel not found" või "Kernel keeps dying"
+**Probleem:** „Kernelit ei leitud” või „Kernel jookseb pidevalt kokku”
 
 **Lahendus:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**Probleem:** Vale Python versioon Jupyteri keskkonnas
+**Probleem:** Jupyteris kasutatakse valet Pythoni versiooni
 
 **Lahendus:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,11 +105,11 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## Pakettide ja sõltuvuste probleemid
+## Pakettide ja sõltuvustega seotud probleemid
 
 ### Importimisvead
 
-**Probleem:** `ModuleNotFoundError: No module named 'pandas'` (või muud paketid)
+**Probleem:** `ModuleNotFoundError: No module named 'pandas'` (või muude pakettidega)
 
 **Lahendus:**
 
@@ -120,15 +122,15 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Pip installimise vead
+### Pipi installimistõrked
 
-**Probleem:** `pip install` ebaõnnestub õiguste probleemide tõttu
+**Probleem:** `pip install` nurjub õiguste puudumise tõttu
 
 **Lahendus:**
 
@@ -142,19 +144,13 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Probleem:** `pip install` ebaõnnestub SSL sertifikaadi vigade tõttu
+**Probleem:** `pip install` nurjub SSL&#45;sertifikaadi vigade tõttu
 
 **Lahendus:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+Kontrollige süsteemi kella, puhverserveri seadeid ja sertifikaadiahelat&#46; Hallatavas võrgus küsige administraatorilt heakskiidetud paketikinnitust ja CA&#45;sertifikaati&#46; Hoidke sertifikaadi kontrollimine lubatuna; ärge kasutage `--trusted-host` ebaõnnestunud usalduskontrolli vältimiseks&#46; Ärge kopeerige kursuse failidesse privaatsete paketihoidlate aadresse ega mandaatandmeid&#46;
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
-
-### Pakettide versioonide konfliktid
+### Pakettide versioonikonfliktid
 
 **Probleem:** Ühildumatud pakettide versioonid
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## Jupyter Notebooki probleemid
+## Jupyteri märkmiku probleemid
 
 ### Jupyter ei käivitu
 
-**Probleem:** `jupyter notebook` käsk ei tööta
+**Probleem:** `jupyter lab` käsku ei leita
 
 **Lahendus:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook ei lae ega salvesta
+### Märkmik ei laadi või ei salvesta
 
-**Probleem:** "Notebook failed to load" või salvestamise vead
+**Probleem:** „Märkmiku laadimine nurjus” või salvestusvead
 
 **Lahendus:**
 
-1. Kontrollige failide õigusi
+1. Kontrollige failiõigusi
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Kontrollige failide rikutust
+2. Kontrollige, kas fail on rikutud
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Tühjendage Jupyteri vahemälu
-```bash
-jupyter notebook --clear-cache
-```
+3. Pärast töö koopia salvestamist sulgege JupyterLab ja avage see uuesti&#46; Kui fail ise pole korrektne JSON, ei paranda brauseri vahemälu tühjendamine seda; võrrelge faili algse hoidlas oleva versiooniga nii, et te ei kirjuta salvestamata tööd üle&#46;
 
-### Lahter ei täitu
+### Lahter ei käivitu
 
-**Probleem:** Lahter jääb "In [*]" olekusse või täitmine võtab kaua aega
+**Probleem:** Lahter takerdub olekusse „In [*]&#42;” või töötab lõputult
 
 **Lahendus:**
 
-1. **Katkestage kernel**: Klõpsake "Interrupt" nuppu või vajutage `I, I`
-2. **Taaskäivitage kernel**: Kernel menüü → Restart
-3. **Kontrollige koodis lõputuid tsükleid**
+1. **Katkestage kerneli töö**: Klõpsake nuppu „Interrupt” või vajutage klahvi `I, I`
+2. **Taaskäivitage kernel**: Menüü Kernel → Restart
+3. **Kontrollige, ega tegu pole lõputu tsükliga** oma koodis
 4. **Tühjendage väljund**: Cell → All Output → Clear
 
-### Graafikud ei kuvata
+### Graafikuid ei kuvata
 
-**Probleem:** `matplotlib` graafikud ei ilmu notebookis
+**Probleem:** `matplotlib` märkmikus graafikuid ei kuvata
 
 **Lahendus:**
 
@@ -244,84 +233,70 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternatiiv interaktiivsete graafikute jaoks:**
+**Interaktiivsed graafikud &#40;valikuline&#41;:** installige ühilduv `ipympl` taustaprogramm oma keskkonda enne alloleva, ainult märkmikus kasutatava maagilise käsu rakendamist&#46; Kursuse tavapärased kontrollid kasutavad staatilisi graafikuid ega vaja seda&#46;
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
 ## Viktoriinirakenduse probleemid
 
-### npm install ebaõnnestub
+### npm ci nurjub
 
-**Probleem:** Veateated `npm install` käivitamisel
+**Probleem:** Tõrked käsu käivitamisel `npm ci`
 
 **Lahendus:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
+
+Säilitage hoidlas olev lukustusfail&#46; Ärge kustutage seda ega kasutage `--legacy-peer-deps` sõltuvuskonflikti varjamiseks&#46; Kui tõrge on seotud autentimise või võrguga, kasutage oma organisatsiooni heakskiidetud paketihaldust&#46; Lisage abipalvele täpne tõrketeade ja käituskeskkonna versioonid, kuid eemaldage tokenid ja privaatsete hostide andmed&#46;
 
 ### Viktoriinirakendus ei käivitu
 
-**Probleem:** `npm run serve` ebaõnnestub
+**Probleem:** `npm run serve` nurjub
 
 **Lahendus:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
 ### Port on juba kasutusel
 
-**Probleem:** "Port 8080 is already in use"
+**Probleem:** Viktoriinirakenduse vaikeport 5173 on juba kasutusel&#46;
 
-**Lahendus:**
+**Lahendus:** Kasutage Vite&#39;i kuvatud aadressi, mis võib valida teise pordi, või määrake selgesõnaliselt vaba port&#46; Ärge lõpetage pordi vabastamiseks mõne sõltumatu rakenduse tööd&#46;
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Viktoriin ei lae või näitab tühja lehte
+### Viktoriin ei laadi või kuvatakse tühi leht
 
-**Probleem:** Viktoriinirakendus laeb, kuid kuvab tühja lehe
+**Probleem:** Viktoriinirakendus laadib, kuid kuvab tühja lehe
 
 **Lahendus:**
 
-1. Kontrollige brauseri konsooli vigade osas (F12)
+1. Kontrollige brauseri konsoolist tõrkeid (F12)
 2. Tühjendage brauseri vahemälu ja küpsised
 3. Proovige teist brauserit
-4. Veenduge, et JavaScript on lubatud
-5. Kontrollige, kas reklaamiblokeerijad segavad
+4. Veenduge, et JavaScript oleks lubatud
+5. Kontrollige, ega reklaamiblokeerijad tööd ei sega
 
 ```bash
 # Rebuild the app
@@ -329,21 +304,23 @@ npm run build
 npm run serve
 ```
 
-## Git ja GitHubi probleemid
+## Giti ja GitHubi probleemid
 
-### Git ei ole tuvastatud
+### Gitit ei tuvastata
 
 **Probleem:** `git: command not found`
 
 **Lahendus:**
 
 **Windows:**
-- Installige Git [git-scm.com](https://git-scm.com/) lehelt
-- Taaskäivitage terminal pärast installimist
+
+- Installige Git saidilt [git-scm.com](https://git-scm.com/)
+- Pärast installimist taaskäivitage terminal
 
 **macOS:**
 
-> **Märkus:** Kui Homebrew pole installitud, järgige juhiseid [https://brew.sh/](https://brew.sh/) lehel, et see esmalt paigaldada.
+> **Märkus:** Kui teil pole Homebrew&#39;d installitud, järgige esmalt juhiseid aadressil [https://brew.sh/](https://brew.sh/) selle installimiseks&#46;
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,14 +330,15 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Kloonimine ebaõnnestub
+### Kloonimine nurjub
 
-**Probleem:** `git clone` ebaõnnestub autentimisvigade tõttu
+**Probleem:** `git clone` nurjub autentimisvigade tõttu
 
 **Lahendus:**
 
@@ -373,9 +351,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### Luba keelatud (publickey)
+### Juurdepääs keelatud (publickey)
 
-**Probleem:** SSH võtme autentimine ebaõnnestub
+**Probleem:** SSH&#45;võtmega autentimine nurjub
 
 **Lahendus:**
 
@@ -394,7 +372,7 @@ ssh-add ~/.ssh/id_ed25519
 
 ## Docsify dokumentatsiooni probleemid
 
-### Docsify käsk ei tööta
+### Docsify käsku ei leita
 
 **Probleem:** `docsify: command not found`
 
@@ -418,9 +396,9 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### Dokumentatsioon ei lae
+### Dokumentatsiooni ei laadita
 
-**Probleem:** Docsify server töötab, kuid sisu ei lae
+**Probleem:** Docsify server töötab, kuid sisu ei laadi
 
 **Lahendus:**
 
@@ -437,20 +415,20 @@ docsify serve --port 3000
 # Check browser console for errors (F12)
 ```
 
-### Pildid ei kuvata
+### Pilti ei kuvata
 
-**Probleem:** Pildid näitavad katkise lingi ikooni
+**Probleem:** Piltide asemel kuvatakse katkise lingi ikoon
 
 **Lahendus:**
 
 1. Kontrollige, et pilditeed oleksid suhtelised
-2. Veenduge, et pildifailid eksisteerivad repositooriumis
+2. Veenduge, et pildifailid oleksid hoidlas olemas
 3. Tühjendage brauseri vahemälu
-4. Kontrollige, et faililaiendid vastavad (mõnel süsteemil tõstutundlik)
+4. Kontrollige, et faililaiendid kattuksid (mõnes süsteemis on suur&#45; ja väiketähed olulised)
 
-## Andmete ja failide probleemid
+## Andmete ja failidega seotud probleemid
 
-### Faili ei leitud vead
+### Faili ei leita
 
 **Probleem:** `FileNotFoundError` andmete laadimisel
 
@@ -473,9 +451,9 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### CSV lugemise vead
+### CSV&#45;failide lugemise tõrked
 
-**Probleem:** Veateated CSV failide lugemisel
+**Probleem:** CSV&#45;failide lugemisel tekivad tõrked
 
 **Lahendus:**
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Mäluvead suurte andmekogumitega
+### Suurte andmekogumite mäluprobleemid
 
 **Probleem:** `MemoryError` suurte failide laadimisel
 
 **Lahendus:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## Jõudlusprobleemid
 
-### Notebooki aeglane jõudlus
+### Märkmik töötab aeglaselt
 
-**Probleem:** Notebookid töötavad väga aeglaselt
+**Probleem:** Märkmikud töötavad väga aeglaselt
 
 **Lahendus:**
 
 1. **Taaskäivitage kernel ja tühjendage väljund**
    - Kernel → Restart & Clear Output
 
-2. **Sulgege kasutamata notebookid**
+2. **Sulgege kasutamata märkmikud**
 
 3. **Optimeerige koodi:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Proovige suuri andmekogumeid osaliselt:**
+4. **Kasutage suurte andmekogumite näidiseid:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Brauseri kokkujooksmine
+### Brauser jookseb kokku
 
-**Probleem:** Brauser jookseb kokku või muutub reageerimatuks
+**Probleem:** Brauser jookseb kokku või ei reageeri
 
 **Lahendus:**
 
 1. Sulgege kasutamata vahelehed
 2. Tühjendage brauseri vahemälu
-3. Suurendage brauseri mälu (Chrome: `chrome://settings/system`)
-4. Kasutage JupyterLabi:
+3. Suurendage brauseri mälumahtu (Chrome: `chrome://settings/system`)
+4. Kasutage selle asemel JupyterLabi&#58;
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## Lisaküsimuste korral abi saamine
+## Täiendava abi saamine
 
 ### Enne abi küsimist
 
-1. Kontrollige seda tõrkeotsingu juhendit
-2. Otsige [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) lehelt
+1. Vaadake seda tõrkeotsingu juhendit
+2. Otsige [GitHubi probleemidest](https://github.com/microsoft/Data-Science-For-Beginners/issues)
 3. Vaadake üle [INSTALLATION.md](INSTALLATION.md) ja [USAGE.md](USAGE.md)
-4. Proovige otsida veateadet internetist
+4. Proovige otsida tõrketeadet veebist
 
 ### Kuidas abi küsida
 
-Kui loote probleemi või palute abi, lisage:
+Probleemist teatades või abi küsides lisage järgmine teave&#58;
 
 1. **Operatsioonisüsteem**: Windows, macOS või Linux (milline distributsioon)
-2. **Python versioon**: Käivitage `python --version`
-3. **Veateade**: Kopeerige täielik veateade
-4. **Sammud vea kordamiseks**: Mida tegite enne vea ilmnemist
-5. **Mida olete proovinud**: Lahendused, mida olete juba katsetanud
+2. **Pythoni versioon**: Käivitage `python --version`
+3. **Tõrketeade**: Kopeerige kogu tõrketeade
+4. **Tõrke taasesitamise juhised**: Mida tegite enne tõrke ilmnemist
+5. **Mida olete proovinud**: Lahendused, mida olete juba proovinud
 
 **Näide:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Kui loote probleemi või palute abi, lisage:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### Kogukonna ressursid
+### Kogukonna abikanalid
 
-- **GitHub Issues**: [Loo probleem](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Liitu meie kogukonnaga](https://aka.ms/ds4beginners/discord)
-- **Arutelud**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
+- **GitHubi probleemid**: [Teatage korratavast õppetunni&#45; või näidisveast](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Küsige kursuse või seadistamise kohta spetsiaalses kanalis](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [Küsimuste ja vastuste foorumid](https://docs.microsoft.com/answers/)
 
 ### Seotud dokumentatsioon
 
-- [INSTALLATION.md](INSTALLATION.md) - Paigaldusjuhised
-- [USAGE.md](USAGE.md) - Kuidas õppekava kasutada
-- [CONTRIBUTING.md](CONTRIBUTING.md) - Kuidas panustada
-- [README.md](README.md) - Projekti ülevaade
+- [INSTALLATION.md](INSTALLATION.md) &#45; Seadistusjuhised
+- [USAGE.md](USAGE.md) &#45; Õppekava kasutamine
+- [CONTRIBUTING.md](CONTRIBUTING.md) &#45; Kuidas kaasa aidata
+- [README.md](README.md) &#45; Projekti ülevaade
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

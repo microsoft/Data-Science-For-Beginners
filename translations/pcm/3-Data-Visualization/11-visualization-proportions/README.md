@@ -4,13 +4,15 @@
 |:---:|
 |Visualizing Proportions - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
-For dis lesson, you go use one dataset wey dey focus on nature to show proportions, like how many different types of fungi dey inside one dataset about mushrooms. Make we check dis fungi wey dey interesting well-well using one dataset wey Audubon provide, wey get details about 23 species of gilled mushrooms for Agaricus and Lepiota families. You go try some sweet visualizations like:
+For dis lesson, you go use picture show **proportion dem**: how many dey each category divided by di total number of observations. Di Agaricus/Lepiota mushroom dataset get 8,124 hypothetical samples wit 23 columns. Di number of rows no be count of different species or estimate of how plenty dem dey for nature.
+
+Dis samples na for learning data analysis, no be for deciding whether real mushroom dey safe to chop. You go compare three ways to show parts of one whole:
 
 - Pie charts 🥧
 - Donut charts 🍩
 - Waffle charts 🧇
 
-> 💡 One project wey dey very interesting na [Charticulator](https://charticulator.com) wey Microsoft Research do. E dey free and e get drag and drop interface for data visualizations. For one of their tutorials, dem use dis mushroom dataset! So you fit check the data and learn the library at the same time: [Charticulator tutorial](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 Use di Matplotlib and PyWaffle examples for this lesson to explore di mushroom dataset. Microsoft's [Charticulator repository](https://github.com/microsoft/charticulator) don archive am; im old tutorials no be required learning path, and dem no dey maintain am.
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
@@ -24,6 +26,7 @@ import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
 ```
+
 One table go show with some correct data for analysis:
 
 
@@ -34,7 +37,7 @@ One table go show with some correct data for analysis:
 | Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
 | Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
 
-As you dey look am, you go notice say all the data na text. You go need change dis data so you fit use am for chart. Most of the data sef dey as object:
+Di columns dey describe categories wit text. To plot proportions, count di rows for each category; you no need assign anyhow numbers to category names. For di course pandas 2.3 teaching profile, these text columns dey use di `object` dtype (data type):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
@@ -51,7 +54,8 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
 ```
-Take dis data and change the 'class' column to category:
+
+Newer pandas versions fit infer one dedicated string dtype instead, so the list wey dey above fit different. The optional conversion wey follow dey change the text columns dem detect to pandas' `category` dtype; the counting steps work with either text or categorical columns.
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
@@ -59,29 +63,33 @@ mushrooms[cols] = mushrooms[cols].astype('category')
 ```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
 ```
 
-Now, if you print the mushrooms data, you go see say e don group into categories based on the poisonous/edible class:
+`edibleclass` na new summary wey dem group by whether dem fit chop am/or whether e get poison; the original rows wey dey inside `mushrooms` still dey available. `count()` dey count entries wey no dey missing for each column. For here, the counts match because the columns wey dem use for these charts no get any missing entries.
 
 
-|           | cap-shape | cap-surface | cap-color | bruises | odor | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | ... | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
-| --------- | --------- | ----------- | --------- | ------- | ---- | --------------- | ------------ | --------- | ---------- | ----------- | --- | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| class     |           |             |           |         |      |                 |              |           |            |             |     |                          |                        |                        |           |            |             |           |                   |            |         |
-| Edible    | 4208      | 4208        | 4208      | 4208    | 4208 | 4208            | 4208         | 4208      | 4208       | 4208        | ... | 4208                     | 4208                   | 4208                   | 4208      | 4208       | 4208        | 4208      | 4208              | 4208       | 4208    |
-| Poisonous | 3916      | 3916        | 3916      | 3916    | 3916 | 3916            | 3916         | 3916      | 3916       | 3916        | ... | 3916                     | 3916                   | 3916                   | 3916      | 3916       | 3916        | 3916      | 3916              | 3916       | 3916    |
+| Klas | Number of samples | Percent of 8,124 samples |
+| --- | ---: | ---: |
+| Fit chop | 4,208 | 51.8% |
+| Get poison | 3,916 | 48.2% |
+
+Dis small table dey summarize di counts wey dem use for wetin follow. Di `population` column get category labels like “Scattered”; `edibleclass['population']` dey hold di **number of entries wey no get value**, wey no be population of mushroom wey dem measure.
 
 If you follow the order wey dey for dis table to create your class category labels, you fit build one pie chart:
 
 ## Pie!
 
+One **pie chart** dey divide circle into slices wey size follow the counts. Use categories wey no overlap and wey together make up the whole wey you state. Keep table of counts beside the chart so readers no go need to estimate values from the slice angles.
+
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
 ```
+
 Voila, one pie chart wey dey show the proportions of dis data based on dis two classes of mushrooms. E dey very important to arrange the labels well, especially for here, so make sure say you check the order wey you take build the label array!
 
 ![pie chart](../../../../translated_images/pcm/pie1-wb.e201f2fcc3354131.webp)
@@ -93,13 +101,14 @@ One pie chart wey dey look more interesting na donut chart, wey be pie chart wey
 Look the different habitats wey mushrooms dey grow:
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
 ```
+
 For here, you dey group your data by habitat. Dem get 7 listed, so use dem as labels for your donut chart:
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -116,7 +125,7 @@ plt.show()
 
 ![donut chart](../../../../translated_images/pcm/donut-wb.be3c12a22712302b.webp)
 
-Dis code dey draw one chart and one center circle, then e go add dat center circle for the chart. You fit change the width of the center circle by editing `0.40` to another value.
+Dis code dey add one white circle for center of the pie. Change `0.40` am so you fit adjust the hole radius, no be the proportions underneath. For seven categories, horizontal bar chart wey get labels dey often easier to compare pass slices.
 
 Donut charts fit change in different ways to make the labels dey clear. The labels fit dey highlighted to make dem easy to read. Learn more for the [docs](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
@@ -124,53 +133,49 @@ Now wey you sabi how to group your data and show am as pie or donut, you fit try
 
 ## Waffles!
 
-Waffle chart na another way to show quantities as 2D array of squares. Try show the different quantities of mushroom cap colors for dis dataset. To do dis, you go need install one helper library wey dem call [PyWaffle](https://pypi.org/project/pywaffle/) and use Matplotlib:
-
-```python
-pip install pywaffle
-```
+A 'waffle' chart dey show proportions as grid of squares. Use [PyWaffle](https://pywaffle.readthedocs.io/) from di [shared course environment](../../INSTALLATION.md); set am up before you open di notebook instead of installing packages inside analysis cells.
 
 Select one part of your data to group:
 
 ```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
 ```
 
 Create one waffle chart by creating labels and then grouping your data:
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
 ```
 
-With waffle chart, you fit see the proportions of cap colors for dis mushrooms dataset. E dey interesting say plenty green-capped mushrooms dey!
+Each of di 1,000 tiles dey represent approximately 0.1% of di observations. To round down di exact quotas and give di remaining tiles to di biggest fractional remainders dey make di total remain exactly 1,000; each category differ from im exact share by less than one tile. Labels and colors dey follow di same category index, so dem no fit quietly drift apart. These hypothetical samples na for analysis, no be advice on whether mushroom safe to chop.
 
 ![waffle chart](../../../../translated_images/pcm/waffle.5455dbae4ccf17d5.webp)
 
-✅ Pywaffle dey support icons inside the charts wey fit use any icon wey dey [Font Awesome](https://fontawesome.com/). Try experiment to create one more interesting waffle chart wey go use icons instead of squares.
+✅ PyWaffle dey support icons from di Font Awesome resources wey dem bundle am with; di icons wey dey available depend on di version wey you install. If you try icons, make dem all get di same size, and show counts or percentages for text instead of relying on color alone.
 
-For dis lesson, you don learn three ways to show proportions. First, you go group your data into categories, then decide the best way to show the data - pie, donut, or waffle. All of dem dey sweet and dey give the user quick snapshot of the dataset.
+You don practise three ways to show parts of one whole. Before you choose one, check say the categories no overlap and say their counts add up to the total wey dem state. Keep the exact counts handy, and use bar chart when precise comparisons matter pass showing parts of one whole.
 
 ## 🚀 Challenge
 
-Try recreate dis sweet charts for [Charticulator](https://charticulator.com).
+Use Matplotlib make you compare the same counts for each category with pie chart and bar chart. Make the category labels and colors stay the same, and explain which chart make small differences easier to compare.
+
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
 ## Review & Self Study
@@ -194,6 +199,6 @@ Do some research to find more information about dis decision wey dey sticky.
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no correct well. Di original dokyument for im native language na di main source wey you go trust. For important mata, na beta make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
