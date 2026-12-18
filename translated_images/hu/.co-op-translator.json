@@ -1232,10 +1232,11 @@
     "translation_date": "2026-12-18T22:24:35+00:00"
   },
   "workspace-1.ac8694d60b073ed1.webp": {
-    "language_code": "hu",
-    "original_hash": "5e9f3153bfd5af7d8b6adcb09c08cabd",
+    "original_hash": "1d5207737e48857bbb66c80dba0baa2fce403be97b85d9c73c6cef942a2ce18c",
+    "translation_date": "2026-12-18T22:53:11+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/workspace-1.PNG",
-    "translation_date": "2026-01-16T19:01:10+00:00"
+    "language_code": "hu",
+    "status": "succeeded"
   },
   "workspace-2.ae7c486db8796147.webp": {
     "language_code": "hu",
