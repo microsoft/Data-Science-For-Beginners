@@ -1,70 +1,74 @@
-# 視覺化數量
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
+# 數量視覺化
+
+|![概述數量視覺化方式的素描筆記](../../../../../translated_images/zh-TW/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| 視覺化數量 - _由 [@nitya](https://twitter.com/nitya) 繪製的手繪筆記_ |
+| 數量視覺化 - _素描筆記由 [@nitya](https://twitter.com/nitya)_ |
 
-在本課程中，您將探索如何使用一些可用的 R 套件庫，學習如何圍繞數量概念創建有趣的視覺化。使用有關明尼蘇達州鳥類的清理後數據集，您可以了解許多有趣的本地野生動物事實。
+在本課程中，你將使用 R 比較明尼蘇達州鳥類物種資料集中的測量值並計算類別數量。443 列資料中的每一列都描述一個物種，而非單一鳥隻或族群調查。你也會調查可疑的測量值，而不是假設已整理好的資料集毫無錯誤。
 
-## [課前測驗](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
 ## 使用 ggplot2 觀察翼展
-一個非常出色的庫是 [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html)，它可以用來創建各種簡單或複雜的圖表和圖形。一般來說，使用這些庫繪製數據的過程包括：識別您想要處理的數據框部分，對數據進行必要的轉換，分配其 x 和 y 軸值，決定要顯示的圖表類型，然後顯示圖表。
 
-`ggplot2` 是一個基於圖形語法（Grammar of Graphics）聲明性創建圖形的系統。[圖形語法](https://en.wikipedia.org/wiki/Ggplot2) 是一種通用的數據視覺化方案，它將圖形分解為語義組件，例如比例和層次。換句話說，使用少量代碼即可輕鬆為單變量或多變量數據創建圖表和圖形，使得 `ggplot2` 成為 R 中最受歡迎的視覺化套件。使用者告訴 `ggplot2` 如何將變量映射到美學屬性、使用哪些圖形元素，然後 `ggplot2` 負責其餘部分。
+要建立各種類型的簡單或精緻圖表，優秀的函式庫是 [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html)。一般而言，使用這些函式庫繪製資料的流程包括：找出資料框中要處理的部分、對資料進行所需的轉換、指定 x 軸與 y 軸的值、決定要呈現哪種圖表，然後顯示圖表。
 
-> ✅ 圖表 = 數據 + 美學 + 幾何
-> - 數據指的是數據集
-> - 美學表示要研究的變量（x 和 y 變量）
-> - 幾何指的是圖表類型（折線圖、柱狀圖等）
+`ggplot2` 遵循 [圖形文法](https://en.wikipedia.org/wiki/Ggplot2)：一種將圖表描述為資料、視覺對應與圖層的方式。 <strong>美學對應</strong> 會將資料欄連結至視覺屬性，例如水平位置或顏色。 <strong>幾何物件</strong> 則指定要繪製的標記，例如點、線或長條。
 
-根據您的數據和希望通過圖表講述的故事，選擇最佳的幾何（圖表類型）。
+> ✅ 圖表 = 資料 + 美學 + 幾何物件
+>
+> - 資料指的是資料集
+> - 美學表示要研究的變數 (x 與 y 變數)
+> - 幾何物件指的是圖表類型 (折線圖、長條圖等。)
 
-> - 分析趨勢：折線圖、柱狀圖
-> - 比較數值：條形圖、柱狀圖、餅圖、散點圖
-> - 顯示部分與整體的關係：餅圖
-> - 顯示數據分佈：散點圖、柱狀圖
-> - 顯示數值之間的關係：折線圖、散點圖、氣泡圖
+根據你的資料和想透過圖表傳達的訊息， (選擇最合適的圖表) 類型。 
 
-✅ 您也可以查看這份描述性的 [ggplot2 速查表](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf)。
+> - 分析隨時間變化的趨勢：折線圖
+> - 比較類別數值：長條圖或直條圖
+> - 顯示各部分與整體的關係：圓餅圖
+> - 顯示數值分布：直方圖或盒鬚圖
+> - 顯示兩個測量值之間的關係：散佈圖
+
+✅ 你也可以參考這份關於 ggplot2 的說明 [速查表](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) 。
 
 ## 建立鳥類翼展值的折線圖
 
-打開 R 控制台並導入數據集。
-> 注意：數據集存儲在此 repo 的 `/data` 文件夾中。
+將本課程目錄設為工作目錄，開啟 R 主控台並匯入資料集。開始之前，先使用 `ggplot2` 和 `dplyr` ，透過你所屬機構核准的套件來源準備好 R。本範例不會安裝套件；請參閱 [R 驗證說明](../README.md).
+> 注意：資料集存放在此儲存庫的根目錄中的 `/data` 資料夾。
 
-讓我們導入數據集並觀察數據的頭部（前 5 行）。
+接著匯入資料集並檢視前幾列。R 的 `head()` 預設會顯示六列；下表摘錄其中五列。
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
 ```
-數據的頭部包含文本和數字的混合：
 
-|      | 名稱                         | 學名                   | 類別                  | 目          | 科       | 屬         | 保育狀態             | 最小長度 | 最大長度 | 最小體重   | 最大體重   | 最小翼展   | 最大翼展   |
+資料開頭的內容混合了文字與數字：
+
+|      | 名稱                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | 黑腹樹鴨                     | Dendrocygna autumnalis | 鴨/鵝/水禽            | 雁形目       | 鴨科     | 樹鴨屬     | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | 棕樹鴨                       | Dendrocygna bicolor    | 鴨/鵝/水禽            | 雁形目       | 鴨科     | 樹鴨屬     | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | 雪鵝                         | Anser caerulescens     | 鴨/鵝/水禽            | 雁形目       | 鴨科     | 雁屬       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | 羅斯鵝                       | Anser rossii           | 鴨/鵝/水禽            | 雁形目       | 鴨科     | 雁屬       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | 大白額雁                     | Anser albifrons        | 鴨/鵝/水禽            | 雁形目       | 鴨科     | 雁屬       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | 黑腹樹鴨 | Dendrocygna autumnalis | 鴨/雁/水禽 | 雁形目 | 鴨科 | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | 黃褐樹鴨       | Dendrocygna bicolor    | 鴨/雁/水禽 | 雁形目 | 鴨科 | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | 雪雁                   | Anser caerulescens     | 鴨/雁/水禽 | 雁形目 | 鴨科 | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | 羅斯雁                 | Anser rossii           | 鴨/雁/水禽 | 雁形目 | 鴨科 | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | 白額雁  | Anser albifrons        | 鴨/雁/水禽 | 雁形目 | 鴨科 | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-讓我們開始使用基本折線圖繪製一些數值數據。假設您想查看這些有趣鳥類的最大翼展。
+讓我們繪製最大翼展值。長度與翼展以公分 (公分)為單位，體重則以公克 (公克)為單位；下文會調查可疑的數值。
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
 ```
-在這裡，您安裝了 `ggplot2` 套件，然後使用 `library("ggplot2")` 命令將其導入工作空間。要在 ggplot 中繪製任何圖表，使用 `ggplot()` 函數並指定數據集、x 和 y 變量作為屬性。在此情況下，我們使用 `geom_line()` 函數，因為我們的目標是繪製折線圖。
 
-![MaxWingspan-lineplot](../../../../../translated_images/zh-TW/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
+在這裡，載入已安裝的 `ggplot2` 套件，並使用 `library("ggplot2")`. `ggplot()` 指定資料集和座標軸變數； `geom_line()` 則會新增一條線。鳥類名稱並非時間序列，因此這條折線只是探索數值，並不代表趨勢。
 
-您立即注意到什麼？似乎至少有一個異常值——那是一個相當大的翼展！2000+ 公分的翼展超過 20 公尺——明尼蘇達州有翼龍在漫遊嗎？讓我們調查一下。
+![最大翼展折線圖](../../../../../translated_images/zh-TW/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-雖然您可以在 Excel 中快速排序以找到這些可能是錯誤的異常值，但請繼續從圖表內部進行視覺化處理。
+你立刻注意到什麼？似乎至少有一個離群值——翼展相當驚人! 翼展超過 2000 公分，相當於 20 公尺以上——明尼蘇達州有翼龍出沒嗎？我們來調查看看。
 
-為 x 軸添加標籤以顯示涉及哪些鳥類：
+你可以在 Excel 中排序測量值，找出這些異常數值。在這裡，請繼續直接從圖表中調查；未查核來源與單位前，請勿修正這些數值。
+
+在 x 軸新增標籤，顯示相關鳥類的種類：
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -74,29 +78,31 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
 ```
-我們在 `theme` 中指定角度，並分別在 `xlab()` 和 `ylab()` 中指定 x 和 y 軸標籤。`ggtitle()` 為圖表/圖形命名。
 
-![MaxWingspan-lineplot-improved](../../../../../translated_images/zh-TW/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+我們在 `theme` 中指定角度，並在 `xlab()` 和 `ylab()` 中分別指定 x 軸與 y 軸標籤。 `ggtitle()` 則會為圖表/指定名稱。
 
-即使將標籤旋轉設置為 45 度，仍然有太多標籤無法閱讀。讓我們嘗試另一種策略：僅標記那些異常值並在圖表內設置標籤。您可以使用散點圖來為標籤留出更多空間：
+![改善後的最大翼展折線圖](../../../../../translated_images/zh-TW/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+
+即使將標籤旋轉 45 度，數量仍然太多，難以閱讀。讓我們試試不同的策略：只標示離群值，並將標籤放在圖表內。你可以使用散佈圖，騰出更多空間放置標籤：
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
+  ggtitle("Max Wingspan in Centimeters")
 ```
-這裡發生了什麼？您使用 `geom_point()` 函數繪製散點。通過這個，您為 `MaxWingspan > 500` 的鳥類添加了標籤，並隱藏了 x 軸上的標籤以減少圖表的混亂。
 
-您發現了什麼？
+這裡發生了什麼事？你使用了 `geom_point()` 函式來繪製散佈點，並為 `MaxWingspan > 500` 的鳥類加上標籤，同時隱藏 x 軸標籤，讓圖表不那麼雜亂。 
 
-![MaxWingspan-scatterplot](../../../../../translated_images/zh-TW/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
+你發現了什麼？
 
-## 篩選數據
+![最大翼展散佈圖](../../../../../translated_images/zh-TW/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
 
-禿鷹和草原隼，雖然可能是非常大的鳥類，但似乎被錯誤標記了，其最大翼展多加了一個 0。遇到翼展 25 公尺的禿鷹的可能性不大，但如果有，請告訴我們！讓我們創建一個新的數據框，去掉這兩個異常值：
+## 篩選資料
+
+白頭海鵰和草原隼的翼展紀錄異常大。 <strong>離群值</strong> 是指遠離大多數其他數值的值；這可能反映了單位不一致、記錄錯誤，或是真實觀察結果。單靠圖表無法判斷原因。請建立一個只包含翼展小於 500 公分資料的獨立資料框，以比較其餘數值：
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -109,94 +115,75 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
 ```
-我們創建了一個新的數據框 `birds_filtered`，然後繪製了一個散點圖。通過篩選掉異常值，您的數據現在更加一致且易於理解。
 
-![MaxWingspan-scatterplot-improved](../../../../../translated_images/zh-TW/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
+我們為這個翼展範例建立了一個獨立資料框 `birds_filtered` 。計數與其他測量值仍應使用原始 `birds` 資料：可疑的翼展不會使鳥類的類別或體重資料失效。修正或移除觀測值之前，請先根據來源調查單位。
 
-現在我們至少在翼展方面有了一個更乾淨的數據集，讓我們進一步了解這些鳥類。
+![改善後的最大翼展散佈圖](../../../../../translated_images/zh-TW/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-雖然折線圖和散點圖可以顯示有關數據值及其分佈的信息，但我們希望思考這個數據集中固有的數值。您可以創建視覺化來回答以下有關數量的問題：
+現在其餘翼展比較起來更容易了，接著回到完整資料集，探討其他問題。
 
-> 有多少類別的鳥類？它們的數量是多少？
-> 有多少鳥類是滅絕、瀕危、稀有或常見的？
-> 根據林奈的術語，有多少屬和目？
+折線圖與散佈圖能呈現資料值及其分布，但我們也想了解這個資料集中各項數值所代表的意義。你可以建立視覺化圖表，回答以下數量相關問題：
 
-## 探索條形圖
+> - 列出的物種中，每個鳥類類別各有多少種？
+> - 列出的物種中，每種已記錄的保育狀態各有多少種？
+> - 列出的物種中，每個屬或目各有多少種 (生物分類群)?
 
-當您需要顯示數據分組時，條形圖非常實用。讓我們探索這個數據集中存在的鳥類類別，看看哪一類最常見。
+## 探索長條圖
 
-讓我們在篩選後的數據上創建一個條形圖。
+需要呈現資料分組時，長條圖很實用。讓我們探索此資料集中有哪些鳥類類別，看看哪一類的物種數量最多。
+讓我們計算原始資料集中的物種數量。請勿將長度、體重與翼展堆疊在一起：它們的單位不同，無法有意義地相加。
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
-
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
-
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
 ```
-在以下代碼片段中，我們安裝了 [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) 和 [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0) 套件，以幫助操作和分組數據以繪製堆疊條形圖。首先，您按鳥類的 `Category` 分組數據，然後總結 `MinLength`、`MaxLength`、`MinBodyMass`、`MaxBodyMass`、`MinWingspan`、`MaxWingspan` 列。接著，使用 `ggplot2` 套件繪製條形圖並指定不同類別的顏色和標籤。
 
-![Stacked bar chart](../../../../../translated_images/zh-TW/stacked-bar-chart.0c92264e89da7b39.webp)
+使用 [dplyr `count()` 函式](https://dplyr.tidyverse.org/reference/count.html) 會以每個類別為單位傳回一列。 `geom_col()` 會以這些計數作為長條高度。所有長條的總和為 443 個物種。
 
-然而，這個條形圖因為有太多未分組的數據而難以閱讀。您需要選擇要繪製的數據，因此讓我們看看基於鳥類類別的鳥類長度。
+類別名稱擠滿了水平軸。我們可以讓標籤更容易閱讀，而不改變計數。
 
-篩選您的數據以僅包含鳥類的類別。
-
-由於有許多類別，您可以垂直顯示此圖表並調整其高度以容納所有數據：
+由於類別很多，請將標籤放在垂直軸，並使用橫向長條：
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
 ```
-您首先計算 `Category` 列中的唯一值，然後將它們排序到新的數據框 `birds_count` 中。這些排序後的數據在相同層次中進行分級，以便按排序方式繪製。使用 `ggplot2`，您接著繪製條形圖。`coord_flip()` 繪製水平條形圖。
 
-![category-length](../../../../../translated_images/zh-TW/category-length.7e34c296690e85d6.webp)
+`count()` 會計算每個類別的資料列數，而 `sort = TRUE` 會依計數從大到小排序。設定因子層級可在圖表中保留此類別順序。 `coord_flip()` 會交換座標軸，產生橫向長條。
 
-此條形圖清楚地顯示了每個類別中鳥類的數量。一眼就能看出，在這個地區，鴨/鵝/水禽類別的鳥類數量最多。明尼蘇達州是“萬湖之地”，所以這並不令人驚訝！
+![類別長度](../../../../../translated_images/zh-TW/category-length.7e34c296690e85d6.webp)
 
-✅ 嘗試對此數據集進行其他計數。是否有任何結果令您驚訝？
+鴨、/雁與/水禽類別的列出物種數量最多，共 45 種。這不代表明尼蘇達州這個類別的個體鳥類數量最多；此資料集並未測量個體數量。請將 `birds_count` 以表格形式與圖表並列，讓讀者不必依賴圖片也能查得確切數值。
 
-## 比較數據
+✅ 試試這個資料集中的其他計數。有哪些結果讓你感到意外？
 
-您可以通過創建新的軸嘗試不同的分組數據比較。嘗試比較基於鳥類類別的最大長度：
+## 比較資料
+
+你可以建立新的座標軸，嘗試比較不同的分組資料。試著依鳥類類別比較 MaxLength：
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
 ```
-我們按 `Category` 分組 `birds_filtered` 數據，然後繪製條形圖。
 
-![comparing data](../../../../../translated_images/zh-TW/comparingdata.f486a450d61c7ca5.webp)
+我們根據原始 `birds` 資料進行摘要， `Category`：以公分為單位，列出每個類別中最大與最小的最大長度。這兩個極值可能屬於不同物種，並非同一隻鳥的長度範圍。
 
-這裡沒有什麼令人驚訝的：蜂鳥的最大長度比鵜鶘或鵝要小得多。當數據符合邏輯時，這是件好事！
+![比較資料](../../../../../translated_images/zh-TW/comparingdata.f486a450d61c7ca5.webp)
 
-您可以通過疊加數據創建更有趣的條形圖視覺化。讓我們在給定的鳥類類別上疊加最小和最大長度：
+將這些數值與你對這些鳥類的預期相比，但在接受結果之前，請先查核表格。圖表看起來合理，不代表底層測量值正確。
+
+你可以將資料疊加，製作更有趣的長條圖。讓我們在同一鳥類類別中疊加最小與最大長度：
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
@@ -204,20 +191,28 @@ ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
 ```
-![super-imposed values](../../../../../translated_images/zh-TW/superimposed-values.5363f0705a1da416.webp)
+
+![疊加的數值](../../../../../translated_images/zh-TW/superimposed-values.5363f0705a1da416.webp)
+
+藍色長條顯示該類別中記錄的最大長度；橘色則顯示記錄的最小長度。兩者是重疊呈現，而非相加。請在表格中提供這些數值，並說明顏色代表的意義，讓讀者不必自行推測兩種長條的含義。
 
 ## 🚀 挑戰
 
-這個鳥類數據集提供了大量有關特定生態系統中不同類型鳥類的信息。在網上搜索，看看是否能找到其他與鳥類相關的數據集。練習圍繞這些鳥類構建圖表和圖形，發現您之前未曾意識到的事實。
+這個鳥類資料集提供了豐富資訊，涵蓋特定生態系中的不同鳥類。上網搜尋其他以鳥類為主題的資料集，並練習以這些鳥類建立圖表，發掘你原本不知道的事實。
 
-## [課後測驗](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## 回顧與自學
+## 複習與自學
 
-本課程的第一課向您介紹了如何使用 `ggplot2` 視覺化數量。進一步研究其他方法來處理數據集進行視覺化。研究並尋找可以使用其他套件（如 [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) 和 [Plotly](https://github.com/plotly/plotly.R#readme)）進行視覺化的數據集。
+你已使用 `ggplot2` 來呈現數量。若想選擇性練習，可以探索其他視覺化函式庫，例如 [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) 或 [Plotly](https://github.com/plotly/plotly.R#readme)，並比較它們呈現相同資料的方式。
 
 ## 作業
-[折線圖、散點圖和條形圖](assignment.md)
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不精確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+[折線圖、散佈圖與長條圖](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

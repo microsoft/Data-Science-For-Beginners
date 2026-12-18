@@ -1,341 +1,418 @@
-# 雲端中的數據科學：「低代碼/無代碼」方式
-
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速記筆記](../../../../translated_images/zh-MO/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
-|:---:|
-| 雲端中的數據科學：低代碼 - _由 [@nitya](https://twitter.com/nitya) 繪製的速記筆記_ |
-
-目錄：
-
-- [雲端中的數據科學：「低代碼/無代碼」方式](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [課前測驗](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [1. 介紹](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.1 什麼是 Azure Machine Learning？](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.2 心臟衰竭預測項目：](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.3 心臟衰竭數據集：](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [2. 在 Azure ML Studio 中進行低代碼/無代碼模型訓練](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.1 創建 Azure ML 工作區](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.2 計算資源](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.1 選擇適合的計算資源選項](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.2 創建計算集群](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.3 加載數據集](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.4 使用 AutoML 進行低代碼/無代碼訓練](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [3. 低代碼/無代碼模型部署及端點使用](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.1 模型部署](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.2 端點使用](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [🚀 挑戰](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [課後測驗](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [回顧與自學](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [作業](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  
-## [課前測驗](https://ff-quizzes.netlify.app/en/ds/quiz/34)
-
-## 1. 介紹
-### 1.1 什麼是 Azure Machine Learning？
-
-Azure 雲平台包含超過 200 種產品和雲服務，旨在幫助您實現創新解決方案。數據科學家通常需要花費大量精力來探索和預處理數據，並嘗試各種模型訓練算法以生成準確的模型。這些任務耗時且可能導致昂貴的計算硬件使用效率低下。
-
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) 是一個基於雲的平臺，用於在 Azure 中構建和運行機器學習解決方案。它提供了多種功能和能力，幫助數據科學家準備數據、訓練模型、發布預測服務並監控其使用情況。最重要的是，它通過自動化許多與模型訓練相關的耗時任務來提高效率；並且它能夠使用可擴展的雲端計算資源來處理大量數據，僅在實際使用時產生成本。
-
-Azure ML 提供了開發者和數據科學家所需的所有工具，用於機器學習工作流程，包括：
-
-- **Azure Machine Learning Studio**：一個基於網頁的 Azure Machine Learning 平臺，提供低代碼和無代碼選項，用於模型訓練、部署、自動化、跟蹤和資產管理。該 Studio 與 Azure Machine Learning SDK 集成，提供無縫體驗。
-- **Jupyter Notebooks**：快速原型設計和測試 ML 模型。
-- **Azure Machine Learning Designer**：允許通過拖放模塊來構建實驗，並在低代碼環境中部署管道。
-- **自動化機器學習界面 (AutoML)**：自動化機器學習模型開發的迭代任務，能夠以高效和高生產力的方式構建 ML 模型，同時保持模型質量。
-- **數據標籤**：一種輔助 ML 工具，用於自動標籤數據。
-- **Visual Studio Code 的機器學習擴展**：提供完整的開發環境，用於構建和管理 ML 項目。
-- **機器學習 CLI**：提供命令行管理 Azure ML 資源的命令。
-- **與開源框架集成**：如 PyTorch、TensorFlow、Scikit-learn 等，用於訓練、部署和管理端到端的機器學習過程。
-- **MLflow**：一個開源庫，用於管理機器學習實驗的生命周期。**MLFlow Tracking** 是 MLflow 的一個組件，用於記錄和跟蹤訓練運行的指標和模型工件，無論實驗環境如何。
-
-### 1.2 心臟衰竭預測項目：
-
-毫無疑問，製作和構建項目是檢驗技能和知識的最佳方式。在本課程中，我們將探索兩種不同的方法來構建心臟衰竭攻擊預測的數據科學項目，分別是通過低代碼/無代碼方式和通過 Azure ML SDK，如下圖所示：
-
-![項目架構](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/project-schema.PNG)
-
-每種方法都有其優缺點。低代碼/無代碼方式更容易入門，因為它涉及與 GUI（圖形用戶界面）交互，無需事先了解代碼。此方法能快速測試項目的可行性並創建 POC（概念驗證）。然而，隨著項目規模的擴大並需要進入生產階段，僅通過 GUI 創建資源是不切實際的。我們需要以編程方式自動化所有內容，從資源創建到模型部署。這時，了解如何使用 Azure ML SDK 就變得至關重要。
-
-|                   | 低代碼/無代碼 | Azure ML SDK              |
-|-------------------|------------------|---------------------------|
-| 代碼專業知識      | 不需要          | 需要                      |
-| 開發時間          | 快速且簡單      | 取決於代碼專業知識         |
-| 生產準備          | 否              | 是                        |
-
-### 1.3 心臟衰竭數據集：
-
-心血管疾病（CVDs）是全球死亡的首要原因，占全球所有死亡的 31%。環境和行為風險因素，如吸煙、不健康飲食和肥胖、缺乏運動以及有害的酒精使用，可以用作估算模型的特徵。能夠估算 CVD 發展的概率對於預防高風險人群的攻擊非常有用。
-
-Kaggle 提供了一個[心臟衰竭數據集](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)，我們將在此項目中使用。您現在可以下載該數據集。這是一個包含 13 列（12 個特徵和 1 個目標變量）和 299 行的表格數據集。
-
-|    | 變量名稱                  | 類型            | 描述                                                     | 示例               |
-|----|---------------------------|-----------------|---------------------------------------------------------|-------------------|
-| 1  | age                       | 數值型          | 患者年齡                                                | 25                |
-| 2  | anaemia                   | 布爾型          | 紅細胞或血紅蛋白減少                                    | 0 或 1            |
-| 3  | creatinine_phosphokinase  | 數值型          | 血液中 CPK 酶的水平                                     | 542               |
-| 4  | diabetes                  | 布爾型          | 患者是否有糖尿病                                        | 0 或 1            |
-| 5  | ejection_fraction         | 數值型          | 每次心臟收縮時血液排出的百分比                          | 45                |
-| 6  | high_blood_pressure       | 布爾型          | 患者是否有高血壓                                        | 0 或 1            |
-| 7  | platelets                 | 數值型          | 血液中的血小板                                          | 149000            |
-| 8  | serum_creatinine          | 數值型          | 血液中的血清肌酐水平                                    | 0.5               |
-| 9  | serum_sodium              | 數值型          | 血液中的血清鈉水平                                      | jun               |
-| 10 | sex                       | 布爾型          | 女性或男性                                              | 0 或 1            |
-| 11 | smoking                   | 布爾型          | 患者是否吸煙                                            | 0 或 1            |
-| 12 | time                      | 數值型          | 隨訪期（天）                                            | 4                 |
-|----|---------------------------|-----------------|---------------------------------------------------------|-------------------|
-| 21 | DEATH_EVENT [目標]        | 布爾型          | 患者是否在隨訪期內死亡                                  | 0 或 1            |
-
-獲取數據集後，我們就可以在 Azure 中開始項目了。
-
-## 2. 在 Azure ML Studio 中進行低代碼/無代碼模型訓練
-### 2.1 創建 Azure ML 工作區
-要在 Azure ML 中訓練模型，首先需要創建一個 Azure ML 工作區。工作區是 Azure 機器學習的頂級資源，提供了一個集中式位置，用於管理您使用 Azure 機器學習創建的所有工件。工作區保留所有訓練運行的歷史記錄，包括日誌、指標、輸出以及腳本的快照。您可以使用這些信息來確定哪次訓練運行生成了最佳模型。[了解更多](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-建議使用與您的操作系統兼容的最新瀏覽器。支持以下瀏覽器：
-
-- Microsoft Edge（最新版本的新 Microsoft Edge，不是 Microsoft Edge 遺留版）
-- Safari（最新版本，僅限 Mac）
-- Chrome（最新版本）
-- Firefox（最新版本）
-
-要使用 Azure 機器學習，請在您的 Azure 訂閱中創建工作區。然後，您可以使用此工作區來管理與機器學習工作負載相關的數據、計算資源、代碼、模型和其他工件。
-
-> **_注意：_** 您的 Azure 訂閱將因數據存儲而產生少量費用，只要 Azure 機器學習工作區存在於您的訂閱中。因此，我們建議在不再使用工作區時刪除它。
-
-1. 使用與您的 Azure 訂閱相關聯的 Microsoft 賬戶登錄 [Azure 入口網站](https://ms.portal.azure.com/)。
-2. 選擇 **＋創建資源**
-   
-   ![工作區-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-1.PNG)
-
-   搜索 Machine Learning 並選擇 Machine Learning 磚塊
-
-   ![工作區-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-2.PNG)
-
-   點擊創建按鈕
-
-   ![工作區-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-3.PNG)
-
-   按以下方式填寫設置：
-   - 訂閱：您的 Azure 訂閱
-   - 資源組：創建或選擇一個資源組
-   - 工作區名稱：輸入工作區的唯一名稱
-   - 地區：選擇距您最近的地理區域
-   - 存儲帳戶：注意將為您的工作區創建的默認新存儲帳戶
-   - 密鑰保管庫：注意將為您的工作區創建的默認新密鑰保管庫
-   - 應用洞察：注意將為您的工作區創建的默認新應用洞察資源
-   - 容器註冊表：無（第一次將模型部署到容器時會自動創建）
-
-    ![工作區-4](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-4.PNG)
-
-   - 點擊創建 + 查看，然後點擊創建按鈕
-3. 等待您的工作區創建完成（這可能需要幾分鐘）。然後在入口網站中找到它。您可以通過 Machine Learning Azure 服務找到它。
-4. 在工作區的概覽頁面，啟動 Azure Machine Learning Studio（或打開新的瀏覽器標籤並導航到 https://ml.azure.com），並使用您的 Microsoft 賬戶登錄 Azure Machine Learning Studio。如果提示，選擇您的 Azure 目錄和訂閱，以及您的 Azure 機器學習工作區。
-   
-![工作區-5](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-5.PNG)
-
-5. 在 Azure Machine Learning Studio 中，切換左上角的 ☰ 圖標以查看界面中的各個頁面。您可以使用這些頁面來管理工作區中的資源。
-
-![工作區-6](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-6.PNG)
-
-您可以使用 Azure 入口網站管理您的工作區，但對於數據科學家和機器學習運營工程師來說，Azure Machine Learning Studio 提供了一個更專注的用戶界面，用於管理工作區資源。
-
-### 2.2 計算資源
-
-計算資源是基於雲的資源，您可以在其上運行模型訓練和數據探索過程。您可以創建四種類型的計算資源：
-
-- **計算實例**：數據科學家用於處理數據和模型的開發工作站。這涉及創建虛擬機（VM）並啟動筆記本實例。然後，您可以通過筆記本調用計算集群來訓練模型。
-- **計算集群**：可擴展的虛擬機集群，用於按需處理實驗代碼。訓練模型時需要使用計算集群。計算集群還可以使用專門的 GPU 或 CPU 資源。
-- **推理集群**：用於部署使用您訓練模型的預測服務的目標。
-- **附加計算資源**：連結至現有的 Azure 計算資源，例如虛擬機器或 Azure Databricks 叢集。
-
-#### 2.2.1 為您的計算資源選擇合適的選項
-
-在建立計算資源時需要考慮一些關鍵因素，這些選擇可能是至關重要的決策。
-
-**您需要 CPU 還是 GPU？**
-
-CPU（中央處理器）是執行計算機程式指令的電子電路。GPU（圖形處理器）是一種專門的電子電路，可以以非常高的速度執行與圖形相關的程式碼。
-
-CPU 和 GPU 架構的主要區別在於，CPU 設計用於快速處理多種任務（以 CPU 時鐘速度衡量），但在同時執行的任務數量上有限。GPU 則設計用於平行計算，因此在深度學習任務中表現更佳。
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| 價格較低                                | 價格較高                   |
-| 並行度較低                              | 並行度較高                 |
-| 深度學習模型訓練速度較慢                | 深度學習的最佳選擇         |
-
-**叢集大小**
-
-較大的叢集成本較高，但響應速度更快。因此，如果您有時間但預算有限，應該選擇小型叢集開始。相反，如果您有預算但時間有限，應該選擇大型叢集。
-
-**虛擬機器大小**
-
-根據您的時間和預算限制，您可以調整 RAM、磁碟、核心數量和時鐘速度的大小。增加這些參數會提高成本，但性能也會更好。
-
-**專用或低優先級實例？**
-
-低優先級實例意味著它是可中斷的：基本上，Microsoft Azure 可以將這些資源分配給其他任務，從而中斷作業。專用實例（不可中斷）則意味著作業不會在未經您允許的情況下被終止。
-這是另一個時間與金錢的考量，因為可中斷實例比專用實例便宜。
-
-#### 2.2.2 建立計算叢集
-
-在我們之前建立的 [Azure ML 工作區](https://ml.azure.com/) 中，進入計算資源頁面，您將能看到我們剛剛討論的不同計算資源（例如計算實例、計算叢集、推理叢集和附加計算資源）。在這個專案中，我們需要一個計算叢集來進行模型訓練。在 Studio 中，點擊 "Compute" 菜單，然後選擇 "Compute cluster" 標籤，點擊 "+ New" 按鈕以建立計算叢集。
-
-![22](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-1.PNG)
-
-1. 選擇您的選項：專用 vs 低優先級、CPU 或 GPU、虛擬機器大小和核心數量（您可以保留此專案的預設設定）。
-2. 點擊 "Next" 按鈕。
-
-![23](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-2.PNG)
-
-3. 為叢集命名。
-4. 選擇您的選項：最小/最大節點數量、閒置秒數後縮減、SSH 存取。請注意，如果最小節點數量為 0，當叢集閒置時您可以節省成本。請注意，最大節點數量越高，訓練時間越短。建議的最大節點數量為 3。
-5. 點擊 "Create" 按鈕。此步驟可能需要幾分鐘。
-
-![29](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-3.PNG)
-
-太棒了！現在我們已經有了一個計算叢集，接下來需要將數據加載到 Azure ML Studio。
-
-### 2.3 加載數據集
-
-1. 在我們之前建立的 [Azure ML 工作區](https://ml.azure.com/) 中，點擊左側菜單中的 "Datasets"，然後點擊 "+ Create dataset" 按鈕以建立數據集。選擇 "From local files" 選項並選擇我們之前下載的 Kaggle 數據集。
-
-   ![24](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-1.PNG)
-
-2. 為您的數據集命名、選擇類型並添加描述。點擊 "Next"。從文件中上傳數據。點擊 "Next"。
-
-   ![25](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-2.PNG)
-
-3. 在 Schema 中，將以下特徵的數據類型更改為布林值：anaemia、diabetes、高血壓、性別、吸煙和 DEATH_EVENT。點擊 "Next" 並點擊 "Create"。
-
-   ![26](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-3.PNG)
-
-太棒了！現在數據集已經準備好，計算叢集也已建立，我們可以開始訓練模型了！
-
-### 2.4 使用 AutoML 進行低代碼/無代碼訓練
-
-傳統的機器學習模型開發需要大量資源，並且需要豐富的領域知識和時間來生成和比較多個模型。
-自動化機器學習（AutoML）是一種自動化機器學習模型開發中耗時且迭代任務的過程。它使數據科學家、分析師和開發者能夠以高效和生產力的方式構建 ML 模型，同時保持模型質量。它減少了生成可投入生產的 ML 模型所需的時間，並且操作簡便高效。[了解更多](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. 在我們之前建立的 [Azure ML 工作區](https://ml.azure.com/) 中，點擊左側菜單中的 "Automated ML"，選擇您剛剛上傳的數據集。點擊 "Next"。
-
-   ![27](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-1.PNG)
-
-2. 輸入新的實驗名稱、目標列（DEATH_EVENT）以及我們建立的計算叢集。點擊 "Next"。
-
-   ![28](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-2.PNG)
-
-3. 選擇 "Classification" 並點擊 "Finish"。此步驟可能需要 30 分鐘到 1 小時，具體取決於您的計算叢集大小。
-
-   ![30](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-3.PNG)
-
-4. 一旦運行完成，點擊 "Automated ML" 標籤，點擊您的運行，然後在 "Best model summary" 卡片中點擊算法。
-
-   ![31](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-4.PNG)
-
-在這裡，您可以看到 AutoML 生成的最佳模型的詳細描述。您還可以在 "Models" 標籤中探索其他模型。花幾分鐘時間探索 "Explanations (preview)" 按鈕中的模型。一旦您選擇了要使用的模型（在此我們選擇 AutoML 選擇的最佳模型），接下來我們將了解如何部署它。
-
-## 3. 低代碼/無代碼模型部署及端點使用
-### 3.1 模型部署
-
-自動化機器學習界面允許您將最佳模型部署為網絡服務，僅需幾個步驟。部署是模型的整合，使其能夠根據新數據進行預測並識別潛在的機會領域。對於此專案，部署到網絡服務意味著醫療應用程序將能夠使用模型來即時預測患者的心臟病風險。
-
-在最佳模型描述中，點擊 "Deploy" 按鈕。
-
-![deploy-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-1.PNG)
-
-15. 為其命名、添加描述、選擇計算類型（Azure Container Instance），啟用身份驗證並點擊 "Deploy"。此步驟可能需要約 20 分鐘完成。部署過程包括註冊模型、生成資源並配置它們以供網絡服務使用。部署狀態下會顯示狀態消息。定期點擊 "Refresh" 檢查部署狀態。當狀態顯示 "Healthy" 時，表示已部署並正在運行。
-
-![deploy-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-2.PNG)
-
-16. 部署完成後，點擊 "Endpoint" 標籤並點擊您剛剛部署的端點。在這裡，您可以找到有關端點的所有詳細信息。
-
-![deploy-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-3.PNG)
-
-太棒了！現在我們已經部署了模型，可以開始使用端點。
-
-### 3.2 端點使用
-
-點擊 "Consume" 標籤。在這裡，您可以找到 REST 端點以及消費選項中的 Python 腳本。花些時間閱讀 Python 代碼。
-
-此腳本可以直接從您的本地機器運行，並將使用您的端點。
-
-![35](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/consumption-1.PNG)
-
-花些時間檢查以下兩行代碼：
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
+# 雲端資料科學：低程式碼/無程式碼的方式
+
+## 引言
+
+你已練習擷取、分析和傳達資料。現在，請將這些
+相同的決策應用於 **Azure Machine Learning Studio** 以設定傳統的
+表格 AutoML 實驗。AutoML 會嘗試不同的演算法和設定；你仍須
+判斷資料、目標和評估是否合適。
+
+本機準備工作無須 Azure 帳戶即可完成。訓練和
+可選的部署會使用付費資源，並須明確授權。
+資料建立、有限度的訓練、結果檢視和模型註冊均已
+在完整瀏覽器中檢查。可選的服務功能已通過 SDK 和 HTTPS 檢查，
+但瀏覽器的 Test 面板回報網絡錯誤。下文的部署和
+驗證紀錄說明了這項限制。介面標籤可能有所不同；請使用
+連結的官方指南，並記錄差異，不要對付費操作
+靠猜測進行。
+
+[課前測驗](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+
+## 學習目標
+
+你將描述分類問題、檢視有版本的資料資產、
+設定小型 AutoML 搜尋，並解讀其驗證結果。這些
+技能可應用於第 19 課在同一平台上的 Python SDK v2 工作流程。
+
+你亦會學習區分訓練和可選的推論，並保留
+清理紀錄。成功執行介面操作，不代表模型對其擬用群體而言
+安全或有用。
+
+## 概念基礎
+
+一個 <strong>實驗</strong> 會將相關的訓練工作分組。一個 <strong>工作</strong> 是一次特定的執行，
+而其 <strong>子工作</strong> 則是用來測試不同模型的試驗。 **資料
+資產** 會為資料集和版本命名，方便你日後追蹤輸入資料。
+
+我們的示例使用歷史心臟衰竭臨床紀錄資料集。
+`DEATH_EVENT` 是已患有心臟
+衰竭的患者在隨訪期間死亡，而不是心臟病發作，也不是心臟衰竭發病。這只是學習
+練習，並非醫療預測服務。隨訪期各有不同，
+群體規模較小，而二元分類練習不能取代生存
+分析或臨床驗證。
+
+```text
+Define prediction time → validate data → separate final test rows
+→ configure AutoML → inspect validation results → record lineage
+→ optionally test HTTPS inference → verify cleanup
 ```
-`url` 變數是消費標籤中找到的 REST 端點，而 `api_key` 變數是消費標籤中找到的主密鑰（僅在啟用了身份驗證的情況下）。這就是腳本如何使用端點。
 
-18. 運行腳本，您應該看到以下輸出：
-    ```python
-    b'"{\\"result\\": [true]}"'
-    ```
-這意味著給定數據的心臟衰竭預測為真。這是合理的，因為如果您仔細查看腳本中自動生成的數據，所有值默認為 0 和 false。您可以使用以下輸入樣本更改數據：
+## 1. 了解和準備資料
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
+首先，判斷作出預測時會有哪些資料可用。就本次
+練習而言，我們使用基線測量值，並排除隨訪期 `time`.
+納入只會在較後時間才得知的測量值，便屬於 **預測時點
+資料洩漏**: 這可能令驗證結果看似更好，卻無助於實際預測。
+
+原始 CSV 有以下 13 個欄位。數值型二元欄位請保留為 0/1;
+切勿在訓練和推論之間任意將它們轉換為字串或布林 JSON 值。
+。
+
+| 欄位 | 含義 / 單位 |
+| --- | --- |
+| `age` | 年齡，以年為單位 |
+| `anaemia` | 紅血球或血紅蛋白減少，編碼為 0/1 |
+| `creatinine_phosphokinase` | CPK 酵素水平，微克/來源說明中的 L |
+| `diabetes` | 糖尿病指標，0/1 |
+| `ejection_fraction` | 每次收縮時離開心臟的血液百分比 |
+| `high_blood_pressure` | 高血壓指標，0/1 |
+| `platelets` | 血小板，千個血小板/來源說明中的 mL |
+| `serum_creatinine` | 血清肌酸酐，mg/dL |
+| `serum_sodium` | 血清鈉，mEq/L |
+| `sex` | 來源的二元性別編碼；不要將其推斷為全面的性別定義 |
+| `smoking` | 吸煙指標，0/1 |
+| `time` | 隨訪期，以日為單位；從基線預測因子中排除 |
+| `DEATH_EVENT` | 隨訪期間死亡，0/1；目標，絕不可作為輸入特徵 |
+
+使用 [UCI 資料集](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+([下載 ZIP](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+這個 [Kaggle 鏡像](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+僅當 CSV 的校驗和符合下文所列時，才可作為替代來源。
+保留 [CC BY 4.0 署名](https://creativecommons.org/licenses/by/4.0/)
+並引用來源：Chicco 和 Jurman (2020), *機器學習可單憑血清肌酸酐和射血
+分數，預測心臟衰竭患者的
+生存情況*. 原始臨床群體的說明載於連結的
+資料集文件中。論文標題並不代表臨床認可。
+
+經檢查的來源包含 **299 行，其中目標值 0 有 203 個，1 有 96 個**. 其 CSV 的
+SHA-256 為：
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+使用 [第 19 課的本機準備指示](../19-Azure/README.md#acquire-and-prepare-the-data)
+以取得準確的 239 行訓練/集和 60 行測試集。執行這個小型本機
+輔助程式是本低程式碼課程的可選準備工作，並非 Azure SDK 訓練。
+教師可向偏好全程使用介面的學員提供已準備好的資料夾和資訊清單。
+不要悄悄改用未經驗證的
+資料集。
+
+只上載 `artifacts/train` 資料夾。當中包含 `records.csv`，有 11 個
+基線預測因子和 `DEATH_EVENT`，以及一個 `MLTable` 檔案。 `MLTable` 是小型
+說明文字檔，列明 CSV 的名稱、分隔符號、
+編碼、標題列，以及 `DEATH_EVENT`的整數類型。CSV 文字不包含
+欄位類型。若未明確轉換為整數，Studio 可能會推斷標籤為小數，
+並因而拒絕用於分類，即使所有值都是 0 或 1。
+Studio 的 **表格 (mltable)** 工作流程要求資料旁邊有這個檔案；
+單獨上載 CSV 並不足夠。
+
+請檢查此資料夾只包含這兩個檔案，並確認 `time` 已從 CSV 中
+移除。保留 `artifacts/test/records.csv` 和 `request.json` 本機檔案
+作最終評估。測試集中有 19 個正例。不要上載整個
+artifacts 資料夾，以免訓練和測試資料列混在一起。
+
+## 2. 設定小型 Studio 實驗
+
+進入 Studio 之前，先確認現有的工作區、訂用帳戶/資源
+群組、區域、管理員批准的權限、CPU 配額、預算
+和負責清理的人員。不要只為繞過權限錯誤而建立工作區，或要求廣泛的擁有者角色。
+訂用帳戶方案或抵免額不
+保證這項實驗免費。
+
+登入 [Azure Machine Learning Studio](https://ml.azure.com) 之前，先取得
+批准。 [官方無程式碼教學課程](https://learn.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?view=azureml-api-2)
+介紹建立工作所需的畫面，但使用 <strong>不同的資料集</strong>. 。該頁面上的部分
+部署示例仍介紹 ACI/停用驗證的
+服務功能； **此處不要使用那些設定。**. 我們的可選部署改用
+現行的託管 MLflow 端點指南。
+
+請使用完整瀏覽器進行互動式登入，並在其中完成任何 Windows Hello、
+安全金鑰或多重驗證提示。請檢查 <strong>個人資料</strong> 和 **切換
+目錄** ，確保瀏覽器使用已批准的帳戶、目錄和訂用帳戶。
+Azure CLI 驗證是獨立的：CLI 工作階段正常，並不能確認
+Studio 正在使用哪個帳戶。
+
+1. 選取已批准的工作區。前往 **製作 → 自動化 ML → 新建
+   自動化 ML 工作<strong>. 經檢查的精靈會將設定分為以下類別： </strong>訓練
+   方法<strong>, </strong>基本設定<strong>, </strong>工作類型與資料<strong>, </strong>工作設定**,
+   <strong>計算</strong> 以及 <strong>檢閱</strong>. 如系統提示選擇方法，請選擇自動化訓練。
+2. 在 <strong>基本設定</strong>, 中，為實驗命名，例如 `heart-failure-education`
+   ，並為工作指定一個獨有名稱，然後記錄下來。
+3. 在 <strong>工作類型與資料</strong>, 中，選擇 <strong>分類</strong>. 建立新資產時，
+   選擇 <strong>建立</strong> 並將其命名為 `heart-failure-baseline-studio`。如果該名稱
+   已存在，請保持工作精靈開啟，並在另一個瀏覽器分頁中開啟工作區的 <strong>資料</strong>
+   清單。選取現有資產並選擇
+   <strong>新版本</strong> ，不要建立同名的重複項目。無論使用哪種流程，請保留
+   **表格 (mltable)** 作為其類型，然後選擇 <strong>從本機檔案</strong>.
+4. 選取已批准的資料存放區，然後選擇 <strong>上載資料夾</strong> 並只選取
+   `artifacts/train`。其 `MLTable` 必須參照 `./records.csv` ，並使用逗號
+   分隔符號、UTF-8 編碼、首列標題，以及將
+   `DEATH_EVENT`轉換為整數；準備輔助程式會寫入這些設定。確認兩個
+   檔案都已完成上載，並且
+   **覆寫（如已存在）** 保持關閉。此流程使用 `MLTable`
+   說明檔，而不是獨立的 CSV 格式畫面。
+5. 檢閱並建立資產。新資產的版本由 `1`開始；修正資料
+   會建立新版本。記錄其類型、ID 和版本。返回工作
+   精靈， <strong>重新整理</strong> 資料清單，並再次明確選取資產：
+   只重新整理可能仍會保留先前的選取項目。不要覆寫
+   先前版本所用的檔案。使用不同名稱可避免與第 19 課的
+   `heart-failure-baseline-train:1` MLTable 混淆。請檢查來源檔案有 239 行
+   和 12 個數值欄位，包含兩個目標類別且不含 `time`，並檢查 Studio 在訓練前讀取的
+   欄位。
+6. 選取 `DEATH_EVENT` 作為目標，並確認 Studio 顯示其類型為整數，
+   而非 <strong>小數</strong>. 選擇 **AUCWeighted** 作為主要指標
+   (SDK 拼法： `AUC_weighted`)。選取 **K 折交叉驗證** 並將
+   <strong>交叉驗證次數</strong> 設為 **3**. 更改資料選取項目可能會
+   重設此欄位，因此提交前請再次檢查。將 <strong>測試資料</strong> 保留為
+   <strong>無</strong>; 不要使用留出的測試檔案來選擇模型。
+7. 開啟 <strong>檢視其他組態設定</strong>. 清除 **解釋最佳
+   模型<strong> 和 </strong>啟用集成堆疊<strong>. 關閉 </strong>使用所有支援的
+   模型<strong>, 然後在 </strong>允許的模型<strong> 下選取 </strong>LogisticRegression** 和
+   **RandomForest**. 將可選的 <strong>正類標籤</strong> 留空，使用
+   自動選取。這是模型設定，不是登入欄位：請關閉密碼管理程式建議，並移除任何自動填入的帳戶資料。
+   。
+   儲存這些設定。如果你的介面
+   提供相反的選項，請記錄相應的封鎖清單。
+8. 展開 <strong>限制</strong>. 將 <strong>試驗次數上限</strong> 設為 **3**, <strong>並行試驗次數上限</strong>
+   設為 **1**, <strong>節點數上限</strong> 設為 **1**, **實驗逾時 (分鐘)** 設為 **20**
+   以及 **反覆運算逾時 (分鐘)** 設為 **15**. 經檢查的 Studio 介面
+   不接受低於 15 分鐘的反覆運算逾時；不要將 SDK 示例中的
+   五分鐘限制照搬到此欄位。繼續操作前，請檢查內嵌的驗證訊息。
+   。
+9. 選取已批准的 CPU <strong>計算叢集</strong>, 最小 **0**, 最大 **1** 節點，
+   並設定 **120 秒** 的閒置縮減時間。不要使用長期運行的
+   計算執行個體或未經審查的無伺服器預設設定。只有在檢查記憶體、價格、區域容量和配額後，才選擇實際 SKU。
+   。
+10. 提交前檢閱所有設定 <strong>提交訓練工作</strong>. 如果目前的介面無法
+    設定這些限制，請在提交前停止，改用第 19 課中的明確 SDK v2
+    設定，而不要接受不受限制的預設值。
+
+經檢查的 Studio 介面提供堆疊切換選項，但沒有獨立的投票
+切換選項。兩種方法都會組合已訓練的模型；單是停用堆疊並不能
+證明投票已停用。投票集成工作可能會在
+搜尋試驗後增加工作量。第 19 課的 SDK 設定檔會明確停用兩種方法，並
+使用五分鐘的試驗逾時。請選擇符合已批准
+預算的設定檔，不要將兩種設定視為相同。
+
+監察工作和成本。如果執行 30 分鐘後仍未完成，請在 Studio 中取消
+尚未完成的執行，確認已取消，然後進行清理。搜尋逾時並非
+嚴格的開支上限：佈建、解釋和其他操作可能會增加所需時間
+和成本。小額預算有可能無法產生成功模型。
+
+## 3. 檢視結果，而不只是排行榜
+
+父工作狀態變為 <strong>已完成</strong>, 後，開啟 **模型 + 子工作** 並檢視
+所選試驗的 <strong>指標</strong>. 記錄父工作和子工作 ID、訓練
+資料版本、已解析的環境版本、指標和驗證方法。
+除了 AUC，也要檢視混淆矩陣和各類別的召回率。
+
+「最佳」是指在此指標下，所有已嘗試的試驗中表現最好，並不代表可能的最佳結果、
+沒有偏差，或在臨床上有效。特徵解釋描述的是已擬合模型的
+行為，而非因果關係。產生解釋是可選的，
+並須另行編列預算。
+
+在所選子工作中的 **輸出 + 記錄**, 內，找到包含
+的 MLflow 模型資料夾 `MLmodel`、其簽章、 `conda.yaml`, `python_env.yaml`,
+`requirements.txt` 以及已儲存的模型。除了特徵名稱，也要閱讀執行階段中繼資料；
+訓練執行階段與你的本機 Python
+環境是分開的。
+
+開啟子工作工具列中的 **更多命令 → 註冊模型**. 選取包含該資料夾的已命名
+輸出，確認其 **MLflow** 類型，並輸入模型
+名稱和版本。註冊前請先檢閱 <strong>註冊</strong>. 按成功連結前往，並檢查
+模型的類型、版本和 <strong>建立者工作</strong> 連結是否與所選子工作相符。
+如果缺少成品，請調查該工作，而不要選取其中一個
+隨機抽取一筆資料。與
+[官方註冊指南](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+
+## 4. 可選的 HTTPS 部署與清理
+
+你可以完成訓練課程，而無須讓網絡服務繼續運行。
+部署屬可選項目，並有獨立的配額/權限/預算限制。
+即使沒有收到任何要求，受管理的線上執行個體仍可能產生費用。
+
+如要試用推論，請使用 **端點 → 即時端點 → 建立** 並選取
+已註冊的 MLflow 模型。請選擇 <strong>更多選項</strong> 而非立即
+提交快速部署面板：其預設已勾選三個執行個體。
+在 <strong>端點</strong>, 選擇一個唯一名稱、 <strong>受管理的</strong> 計算資源和 **Microsoft Entra
+以權杖為基礎的 (Azure AD)** 驗證 (`aad_token`)。確認已登入的
+身分具有評分權限。在提交前，請檢查部署和計算設定，
+包括只使用一個已批准的服務執行個體。
+
+MLflow 無程式碼部署可根據模型產生評分環境。
+在允許建置之前，請先檢查其相依項目及貴組織已批准的套件來源。
+第 19 課則提供已解析的 Microsoft 精選
+環境，其中包含明確的評分介接器，並會驗證下載的模型
+成品。
+
+進階精靈的 **程式碼 + 環境** 步驟設有 **自訂環境
+和評分指令碼** 切換選項。若要採用這條明確路徑，請選取
+[第 19 課的評分介接器](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) 以及為模型記錄的精確精選
+環境版本。請勿以選擇器中的
+在已檢查的介面中， `ai-ml-automl:65` 有列出，但
+篩選模型已解析的版本時， `41` 沒有傳回任何結果。
+版本化的登錄頁面和 SDK 參考仍可使用。如果精靈中沒有所需的
+版本或驗證設定，請在
+<strong>部署</strong> 之前停止，並在獲得批准後使用第 19 課明確的 SDK 設定；請勿
+停用驗證或建置未經審查的替代環境。
+
+記錄部署是透過 Studio 還是 SDK 建立。然後檢查
+實際的服務環境，以及模型簽章是否符合 11 個特徵的
+要求。等待部署狀態變為 <strong>成功</strong>; 已檢查的介面
+並未顯示 <strong>測試</strong> ，當時部署仍在建立中。開啟 <strong>測試</strong>,
+明確選取預期的部署，並貼上已準備好的 `request.json`.
+以下較短的範例以一列資料展示相同結構：
+
+```json
+{
+  "input_data": {
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
     ],
+    "index": [0],
+    "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
+  }
 }
 ```
-腳本應返回：
-    ```python
-    b'"{\\"result\\": [true, false]}"'
-    ```
 
-恭喜！您剛剛使用 Azure ML 訓練並部署了模型，並成功使用了端點！
+上方的資料列是合成資料，只用來示範格式。切勿在要求中加入目標
+或後續追蹤時長。此 `input_data` 格式符合 MLflow
+無程式碼服務和第 19 課的介接器；其他自訂指令碼可能需要不同格式。請驗證
+端點 URI 是否以
+HTTPS <strong>開頭</strong>, ，保持 TLS 驗證啟用，並切勿
+將認證資料貼到已儲存的筆記本中。
 
-> **_注意：_** 完成專案後，請記得刪除所有資源。
-## 🚀 挑戰
+選取 <strong>測試</strong> 並檢查實際回應。如果面板顯示
+<strong>網絡錯誤</strong>, ，請勿將該訊息視為預測結果，也不要更改
+驗證、TLS 或瀏覽器保護設定來令訊息消失。請將
+瀏覽器故障與任何獲授權的 SDK/HTTPS 檢查分開記錄。在
+驗證期間，保留測試集中的一列要求透過已驗證的 HTTPS 成功送出，但相同要求在 Studio 中顯示
+模型測試失敗：網絡錯誤
+**預期每列會有一個類別標籤，而非保證必然出現某個**.
 
-仔細查看 AutoML 為頂級模型生成的模型解釋和詳細信息。嘗試理解為什麼最佳模型比其他模型更好。比較了哪些算法？它們之間有什麼差異？為什麼最佳模型在這種情況下表現更佳？
+序列。零 `[true, false]` 表示已擬合的模型選取了「後續追蹤期間沒有記錄死亡」類別；
+這並不能證明某人安全或不會心臟病發作。請使用實際的保留標籤一次，報告準確率、召回率和多數類別
+基準。記錄不確定性，而不要根據最終測試集調整模型。
+記錄不確定性，而不要根據最終測試集調整模型。
+記錄不確定性，而不要根據最終測試集調整模型。
 
-## [課後測驗](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+測試完成後，或部署失敗後，請只刪除 <strong>本練習的</strong>
+端點和部署。取消未完成的工作、刪除專用訓練叢集，並停止
+刪除任何另外建立的計算執行個體。確認相關/名稱已不存在，且沒有節點正在運行。記錄清理收據。已上載的
+資料、模型資產、儲存空間、登錄映像和記錄檔仍可能產生費用；
+封存資產並不會刪除其資料。刪除整個資源群組前，
+須另外確認所有資源均屬於本練習。
+刪除整個資源群組前，須另外確認所有資源均屬於本練習。
+Azure ML 的軟刪除保留期可能會保留已移除的工作區名稱；若要進行新的
+一次性練習，請使用新名稱，而不要復原或清除
+尚未確認擁有權的工作區。
 
-## 回顧與自學
+## 綜合運用
 
-在本課中，您學習了如何在雲端以低代碼/無代碼方式訓練、部署和使用模型來預測心臟衰竭風險。如果您尚未完成，請深入研究 AutoML 為頂級模型生成的模型解釋，並嘗試理解為什麼最佳模型比其他模型更好。
+即使資料資產精靈有所不同，Studio 和 SDK v2 表達的 ML 決策仍然相同。請將原始資料雜湊值、已準備的分割清單、精確的
+資產 ID
+版本、工作/環境、/模型 ID、評估結果和清理記錄一併保存。/模型 ID、評估結果和清理記錄一併保存。
 
-您可以通過閱讀此 [文件](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) 進一步了解低代碼/無代碼 AutoML。
+2026 年 12 月 11 日，在完整的瀏覽器操作流程中，上載了已準備的訓練
+資料、建立了更正後的整數目標資產版本，並提交了一個有界限的
+Studio 工作。工作約 12 分鐘後完成。其排行榜包含兩個
+RandomForest 試驗，以及一個勝出的 VotingEnsemble，並採用交叉驗證
+加權 AUC **0.7644**. 。檢查勝出模型的指標、MLflow 檔案和執行階段中繼資料
+後，透過 Studio 註冊了該模型。
 
-## 作業
+原始混淆矩陣合併了三個驗證折。列代表真實
+標籤，欄代表預測標籤：
 
-[基於 Azure ML 的低代碼/無代碼數據科學專案](assignment.md)
+| 真實類別 | 預測為 0 | 預測為 1 |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
+
+對於類別 1， <strong>召回率</strong> 是找到的實際正例所佔的比例：
+`38 / (39 + 38)`，即 **49.35%**. 這提醒我們不應只根據 AUC
+評判模型。這些計數描述的是訓練交叉驗證資料列，
+而非保留的 60 列測試集。根據合併計數計算的比率，也可能
+與 Studio 計算的各折指標平均值不同。
+
+另外檢查了端點精靈：其中提供 Entra 驗證和自訂
+評分指令碼，但未列出精確的精選執行階段。
+獲批准的 SDK 備用方案使用課程介接器和精確的執行階段，部署了 Studio
+已註冊的模型。SDK 調用和經驗證的 HTTPS 均傳回相同的 60 個保留集預測。
+缺少欄位和超大整數的要求
+遭拒，分別傳回 HTTP 424 和模型狀態 400，並未計作預測結果。
+
+在這個未經觸碰的保留集上，準確率為 **71.67%**, ，並以 **68.33%**
+多數類別基準作比較。死亡類別的召回率為 **26.32%** (19 個個案中有 5 個);
+非死亡類別的召回率為 **92.68%** (41 個個案中有 38 個)。這些數值所屬的資料列和
+指標，與上述交叉驗證結果不同。收集的只有類別標籤，
+因此沒有計算保留集 AUC。
+
+部署後檢查了原生的「測試」索引標籤。由使用者觸發的要求
+顯示 **模型測試失敗：網絡錯誤**, 因此，儘管服務檢查成功，瀏覽器推論仍
+未經驗證。這並不表示只透過 UI 部署，也不代表 UI 端對端操作成功。
+SDK 訓練模型的不同結果，請參閱第 19 課。你仍須驗證自己的配額、權限、環境
+相容性、部署、成本和清理情況；先前的檢查
+並非保證，也不構成臨床驗證。
+並非保證，也不構成臨床驗證。
+
+## 練習時間
+
+完成 [作業](assignment.md)。如無法使用雲端，請提交
+資料合約和附有註釋的設定計劃，並明確標示未能進行的即時操作；
+請勿虛構螢幕截圖或指標。
+
+如欲了解更多傳統機器學習背景，請參閱 Microsoft 的
+[初學者機器學習分類課程](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+該課程補充評估概念，但不會改變本課的平台。
+
+如欲另行選修其他主題，可探索 Microsoft 的
+[初學者生成式 AI](https://github.com/microsoft/generative-ai-for-beginners).
+其中有關生成式 AI 應用的課程不會取代本課的傳統 Azure ML
+Studio 實驗，也不會為作業增加要求。
+
+## 解決方案演示
+
+請將你的設定與
+[第 19 課](../19-Azure/README.md)中的表格和有界限的工作設定作比較。其參考內容包括本機要求檢查
+和可選的受保護 Azure 工作流程。勝出的演算法或
+預測結果不同，本身並不代表出錯。
+
+請改為檢查目標和/特徵是否正確、測試集是否獨立保留、
+指標是否為有限值、資料沿革是否有記錄，以及是否已確認清理完成。缺少配額
+或訓練未能成功，都應如實記錄。
+
+## 知識測驗
+
+1. 為甚麼基準預測不應納入後續追蹤測量？
+2. 為甚麼較高的驗證 AUC 並不能證明模型具臨床用途？
+
+## 章節回顧
+
+你已將資料集決策連繫至 Studio 的 AutoML 工作流程，並學會
+區分小型教育實驗與實際運作系統。在
+下一課，你將使用受支援的 SDK v2 表達相同的決策。
+
+[課後測驗](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+
+## 複習與自學
+
+查閱資料日期：2026 年 12 月 11 日：
+
+- [設定 AutoML](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2).
+- [受管理的 MLflow 端點和輸入格式](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+- [驗證線上端點](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2).
+- [UCI 資料集及署名](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
+
+儲存庫中較舊的螢幕截圖僅供歷史說明之用，並非目前 UI 行為的證據。
+這並不表示 Azure Container Instances 即將停止服務；
+本課程現時選用經驗證的受管理端點。
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

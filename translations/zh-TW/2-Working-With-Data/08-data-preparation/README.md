@@ -1,37 +1,50 @@
-# 資料處理：資料準備
+# 資料處理：資料準備ion
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-TW/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
-|資料準備 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|資料準備 - _圖解筆記由 [@nitya](https://twitter.com/nitya)_ |
 
 ## [課前測驗](https://ff-quizzes.netlify.app/en/ds/quiz/14)
 
-根據資料來源，原始資料可能包含一些不一致性，這些問題會對分析和建模造成挑戰。換句話說，這些資料可以被歸類為「髒資料」，需要進行清理。本課程重點介紹清理和轉換資料的技術，以處理缺失、不準確或不完整的資料。本課程涵蓋的主題將使用 Python 和 Pandas 庫，並在本目錄中的[筆記本](../../../../2-Working-With-Data/08-data-preparation/notebook.ipynb)中進行演示。
+
+
+依據來源不同，原始資料可能包含一些不一致之處，為分析和建模帶來挑戰。換句話說，這些資料可歸類為「髒資料」，需要清理。本課將介紹清理和轉換資料的技巧，以處理遺漏、不正確或不完整資料所帶來的挑戰。本課將使用 Python 和 Pandas 程式庫，並透過 [筆記本示範](notebook.ipynb) （位於此目錄中）。
+
+使用根目錄的 Python 需求套件，並從本課目錄執行。筆記本會刻意在加總包含 `TypeError` 的陣列時引發 `None`；請閱讀說明，再繼續執行下一個儲存格。這個單一儲存格標記為 `raises-exception` ，用於有限範圍的驗證。只有註解的練習儲存格和最後的 TODO 仍是學生的作業，不是已完成的解答。
+
+明確指定填補後的欄位，例如 `df['age'] = df['age'].fillna(df['age'].median())`。請勿使用 `df['age'].fillna(..., inplace=True)`：修改選取的 Series 並不能可靠地更新其所屬的物件，尤其是在 pandas 的 Copy-on-Write 機制下。向前/和向後填補會使用 `.ffill()` 和 `.bfill()`；只有在列順序具有實際關聯時才使用。
+
+對於近似重複項目， `.str.strip()` 只會修剪前後兩端； `.str.replace(r'\s+', ' ', regex=True).str.strip()` 也會合併內部的空白字元。名稱相符的項目可列為待審查候選項目， **而非唯一的個人 ID**. 筆記本會標示候選項目，並保留不同的 ID 和購買紀錄，而不是在未告知的情況下刪除人員。
+
+## 學習目標與先備知識
+
+完成第 07 課後，你將能檢查遺漏值、選擇並說明清理策略，並區分重複紀錄與可能相同的姓名。根目錄的 Python 環境已提供所需程式庫；不需要服務帳戶。請保留原始值並說明每項轉換，讓其他人能檢視你的決策。
 
 ## 清理資料的重要性
 
-- **使用和重用的便利性**：當資料被妥善組織和標準化後，搜尋、使用和與他人共享資料會更加容易。
+- <strong>易於使用和重複利用</strong>: 妥善整理並正規化資料後，會更容易搜尋、使用及與他人分享。
 
-- **一致性**：資料科學通常需要處理多個資料集，來自不同來源的資料集需要合併在一起。確保每個資料集都有共同的標準化，能確保合併後的資料仍然有用。
+- <strong>一致性</strong>: 資料科學工作經常需要處理多個資料集，並將不同來源的資料集合併。確保每個資料集都採用一致的標準化方式，才能讓它們合併為單一資料集後仍然有用。
 
-- **模型準確性**：清理過的資料能提高依賴該資料的模型的準確性。
+- <strong>模型品質</strong>: 適當的清理可以提升模型品質；未經充分理由就進行插補或刪除，也可能引入偏差。只在訓練資料上擬合學得的前處理步驟，並評估其效果，而不要假設每個清理步驟都有幫助。
 
-## 常見的清理目標和策略
+## 常見的清理目標與策略
 
-- **探索資料集**：資料探索（在[後續課程](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/4-Data-Science-Lifecycle/15-analyzing)中會介紹）可以幫助你發現需要清理的資料。透過視覺化觀察資料集中的值，可以設置對其餘部分的期望，或提供解決問題的思路。探索可以包括基本查詢、視覺化和抽樣。
+- <strong>探索資料集</strong>: 資料探索（將在 [後續課程](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/4-Data-Science-Lifecycle/15-analyzing) 中介紹）可以幫助你找出需要清理的資料。視覺檢視資料集中的值，能讓你對其他資料的樣貌建立預期，或了解可以解決哪些問題。探索可以包含基本查詢、視覺化和抽樣。
 
-- **格式化**：根據來源，資料可能在呈現方式上存在不一致性。這可能導致搜尋和表示值時出現問題，雖然在資料集中可以看到，但在視覺化或查詢結果中未正確表示。常見的格式化問題包括解決空白、日期和資料類型。解決格式化問題通常由使用資料的人來決定。例如，日期和數字的表示方式可能因國家而異。
+-  <strong>格式設定</strong>: 依據來源不同，資料的呈現方式可能不一致。這會造成搜尋和呈現資料值的問題：資料集內雖然有這些值，卻未在視覺化或查詢結果中正確呈現。常見的格式問題包括處理空白字元、日期和資料型別。通常由資料使用者負責解決格式問題。例如，日期和數字的呈現標準可能因國家而異。 
 
-- **重複資料**：重複出現的資料可能會產生不準確的結果，通常應該移除。這在合併兩個或多個資料集時很常見。然而，有些情況下，合併資料集中的重複部分可能提供額外資訊，需要保留。
+- <strong>重複資料</strong>: 重複的列可能來自意外的重複匯入、合理的重複事件，或一對多的合併。在移除任何資料之前，先定義一筆紀錄代表什麼。檢查識別碼和總計，以區分重複紀錄與重複值。
 
-- **缺失資料**：缺失資料可能導致不準確以及結果偏弱或偏差。有時可以通過重新加載資料、使用 Python 等程式計算填補缺失值，或者直接移除該值及其相關資料來解決。資料缺失的原因有很多，解決缺失值的方式可能取決於它們缺失的原因和方式。
+- <strong>遺漏資料</strong>: 遺漏資料可能造成不準確的結果，也可能導致結果品質不佳或產生偏差。有時可以透過「重新載入」資料、使用 Python 等程式和運算填補遺漏值，或直接移除該值及相關資料來解決。資料遺漏的原因很多，採取何種方式處理，可能取決於資料最初為何以及如何遺漏。 
 
 ## 探索 DataFrame 資訊
-> **學習目標**：完成本小節後，你應該能夠熟練地查找存儲在 pandas DataFrame 中的資料的一般資訊。
+>
+> **學習目標:** 完成本小節後，你應該能熟練地找出 pandas DataFrame 所儲存資料的一般資訊。
 
-當你將資料載入 pandas 後，它通常會以 DataFrame 的形式存在（參考之前的[課程](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/07-python#dataframe)了解詳細概述）。然而，如果你的 DataFrame 中的資料集有 60,000 行和 400 列，你該如何開始了解你正在處理的內容？幸運的是，[pandas](https://pandas.pydata.org/) 提供了一些方便的工具，可以快速查看 DataFrame 的整體資訊以及前幾行和後幾行。
+將資料載入 pandas 後，很可能會以 DataFrame 的形式呈現(請參閱先前的 [課程](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/07-python#dataframe) 以了解詳細概述)。然而，如果 DataFrame 中的資料集有 60,000 列和 400 欄，你該如何開始了解自己處理的是什麼資料？幸好， [pandas](https://pandas.pydata.org/) 提供了一些便利工具，除了查看開頭和結尾的幾列資料，也能快速檢視 DataFrame 的整體資訊。
 
-為了探索這些功能，我們將導入 Python 的 scikit-learn 庫並使用一個經典的資料集：**Iris 資料集**。
+為了探索這項功能，我們將匯入 Python 的 scikit-learn 程式庫，並使用一個經典資料集： <strong>鳶尾花資料集</strong>.
 
 ```python
 import pandas as pd
@@ -40,7 +53,8 @@ from sklearn.datasets import load_iris
 iris = load_iris()
 iris_df = pd.DataFrame(data=iris['data'], columns=iris['feature_names'])
 ```
-|                                        |sepal length (cm)|sepal width (cm)|petal length (cm)|petal width (cm)|
+
+|                                        |萼片長度 (公分)|萼片寬度 (公分)|花瓣長度 (公分)|花瓣寬度 (公分)|
 |----------------------------------------|-----------------|----------------|-----------------|----------------|
 |0                                       |5.1              |3.5             |1.4              |0.2             |
 |1                                       |4.9              |3.0             |1.4              |0.2             |
@@ -48,11 +62,13 @@ iris_df = pd.DataFrame(data=iris['data'], columns=iris['feature_names'])
 |3                                       |4.6              |3.1             |1.5              |0.2             |
 |4                                       |5.0              |3.6             |1.4              |0.2             |
 
-- **DataFrame.info**：首先，`info()` 方法用於列印 `DataFrame` 中內容的摘要。讓我們看看這個資料集的內容：
+- **DataFrame.info**: 首先，使用 `info()` 方法列印 `DataFrame`中所含內容的摘要。來看看這個資料集，了解其中有哪些資料：
+
 ```python
 iris_df.info()
 ```
-```
+
+```text
 RangeIndex: 150 entries, 0 to 149
 Data columns (total 4 columns):
  #   Column             Non-Null Count  Dtype  
@@ -64,13 +80,16 @@ Data columns (total 4 columns):
 dtypes: float64(4)
 memory usage: 4.8 KB
 ```
-從中我們知道 *Iris* 資料集有 150 筆資料，分布在四個欄位中，且沒有空值。所有資料都以 64 位浮點數存儲。
 
-- **DataFrame.head()**：接下來，為了檢查 `DataFrame` 的實際內容，我們使用 `head()` 方法。讓我們看看 `iris_df` 的前幾行：
+從中我們得知， <em>鳶尾花</em> 資料集有 150 筆資料，分布在四個欄位中，而且沒有空值。所有資料都以 64 位元浮點數儲存。
+
+- **DataFrame.head()**: 接著，若要檢查 `DataFrame`的實際內容，我們會使用 `head()` 方法。來看看 `iris_df` 的前幾列資料：
+
 ```python
 iris_df.head()
 ```
-```
+
+```text
    sepal length (cm)  sepal width (cm)  petal length (cm)  petal width (cm)
 0                5.1               3.5                1.4               0.2
 1                4.9               3.0                1.4               0.2
@@ -78,11 +97,14 @@ iris_df.head()
 3                4.6               3.1                1.5               0.2
 4                5.0               3.6                1.4               0.2
 ```
-- **DataFrame.tail()**：相反地，為了檢查 `DataFrame` 的最後幾行，我們使用 `tail()` 方法：
+
+- **DataFrame.tail()**: 相反地，若要檢查 `DataFrame`的最後幾列資料，我們會使用 `tail()` 方法：
+
 ```python
 iris_df.tail()
 ```
-```
+
+```text
      sepal length (cm)  sepal width (cm)  petal length (cm)  petal width (cm)
 145                6.7               3.0                5.2               2.3
 146                6.3               2.5                5.0               1.9
@@ -90,52 +112,60 @@ iris_df.tail()
 148                6.2               3.4                5.4               2.3
 149                5.9               3.0                5.1               1.8
 ```
-> **重點**：僅僅通過查看 DataFrame 的元數據或前幾行和後幾行的值，你就可以立即了解你正在處理的資料的大小、形狀和內容。
 
-## 處理缺失資料
-> **學習目標**：完成本小節後，你應該知道如何替換或移除 DataFrame 中的空值。
+> **重點整理:** 只要查看 DataFrame 的中繼資料，或其中開頭和結尾的幾個值，就能立即了解所處理資料的大小、形狀和內容。
 
-大多數情況下，你想使用（或必須使用）的資料集中都會有缺失值。如何處理缺失資料涉及微妙的權衡，可能會影響最終分析和實際結果。
+## 處理遺漏資料
+>
+> **學習目標:** 完成本小節後，你應該知道如何取代或移除 DataFrame 中的空值。
 
-Pandas 以兩種方式處理缺失值。第一種方式你之前已經見過：`NaN`，即非數值（Not a Number）。這實際上是一個特殊值，是 IEEE 浮點規範的一部分，僅用於表示缺失的浮點值。
+許多資料集都含有遺漏值。處理方式會影響分析結果，以及根據分析所做出的決策。
 
-對於浮點數以外的缺失值，pandas 使用 Python 的 `None` 對象。雖然你可能會覺得遇到兩種不同的值來表示基本相同的事情有些混亂，但這種設計選擇有其合理的程式設計原因，實際上，這種方式為大多數情況提供了良好的折衷。不過，`None` 和 `NaN` 都有一些限制，需注意它們的使用方式。
+你已經看過的一種標記是 `NaN`，也就是 Not a Number（非數值）。這是一種特殊的浮點數值，pandas 常用來表示遺漏的數值觀測值。
 
-在[筆記本](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/4-Data-Science-Lifecycle/15-analyzing/notebook.ipynb)中了解更多關於 `NaN` 和 `None` 的資訊！
+遺漏值標記會依資料型別而異：浮點數欄位通常使用 `NaN`，日期時間欄位使用 `NaT`，而 pandas 的可空型別可以使用 `pd.NA`。Python 的 `None` 也可能出現在物件欄位中，或轉換為該欄位的遺漏值標記。請使用 `isna()`/`notna()` 而不要直接將值與這些標記比較，並在選擇操作之前先檢查資料型別。
 
-- **檢測空值**：在 `pandas` 中，`isnull()` 和 `notnull()` 方法是檢測空資料的主要方法。兩者都返回布林掩碼。接下來我們將使用 `numpy` 處理 `NaN` 值：
+請在本課的 `NaN` 和 `None` 中探索 [筆記本](notebook.ipynb)。刻意設計的 `TypeError` 示範的是 NumPy 物件陣列，而不是所有 pandas 彙總運算的行為。
+
+- <strong>偵測空值</strong>: 在 `pandas`中， `isnull()` 和 `notnull()` 是偵測空值的主要方法。兩者都會對資料傳回布林遮罩。我們將使用 `numpy` 來處理 `NaN` 值：
+
 ```python
 import numpy as np
 
 example1 = pd.Series([0, np.nan, '', None])
 example1.isnull()
 ```
-```
+
+```text
 0    False
 1     True
 2    False
 3     True
 dtype: bool
 ```
-仔細查看輸出。是否有任何結果讓你感到驚訝？雖然 `0` 是一個算術空值，但它仍然是一個完全有效的整數，pandas 將其視為整數。`''` 則稍微微妙一些。雖然我們在第一部分中使用它來表示空字串值，但它仍然是一個字串對象，而不是 pandas 所認為的空值。
 
-現在，讓我們反過來以更實際的方式使用這些方法。你可以直接將布林掩碼用作 ``Series`` 或 ``DataFrame`` 的索引，這在處理孤立的缺失（或存在）值時非常有用。
+仔細查看輸出。零是有效數字，不是遺漏值。此處也會將空字串 `''` 視為已存在的值。如果你的資料來源以空字串表示「未知」，請記錄這項慣例，並在分析前明確地將其轉換為遺漏值標記。
 
-> **重點**：`isnull()` 和 `notnull()` 方法在 `DataFrame` 中的使用結果相似：它們顯示結果及其索引，這對於處理資料時非常有幫助。
+接著，讓我們反過來使用這些方法，以更接近實際應用的方式操作。你可以直接將布林遮罩用作 ``Series`` 或 ``DataFrame`` 索引，這在嘗試處理個別遺漏值 (或已存在的) 值時很有用。
 
-- **移除空值**：除了識別缺失值，pandas 還提供了一種方便的方法來移除 `Series` 和 `DataFrame` 中的空值。（特別是在大型資料集上，通常更建議直接移除缺失值，而不是以其他方式處理它們。）讓我們回到 `example1`：
+> <strong>重點整理</strong>: 使用 `isnull()` 和 `notnull()` 方法時，在 `DataFrame`中會產生類似的結果：它們會顯示結果及其索引，在你處理資料時能提供很大的幫助。
+
+- <strong>移除空值</strong>: pandas 可以從 `Series` 中移除遺漏項目，也可以從 `DataFrame`中移除列或欄。不能只因資料集規模大就刪除資料：請先考慮資料遺漏的原因，以及移除資料是否會使結果產生偏差。若要查看此操作，請回到 `example1`:
+
 ```python
 example1 = example1.dropna()
 example1
 ```
-```
+
+```text
 0    0
 2     
 dtype: object
 ```
-注意，這應該與你的 `example3[example3.notnull()]` 輸出相似。不同之處在於，`dropna` 移除了 `Series` `example1` 中的缺失值，而不是僅僅索引掩碼值。
 
-由於 `DataFrame` 是二維的，它提供了更多選項來移除資料。
+在將結果指定回變數之前， `example1.dropna()` 會選取與 `example1[example1.notnull()]`相同的值。指定結果會以篩選後的 Series 取代原變數；剩餘的索引標籤仍為 0 和 2。
+
+由於 `DataFrame`是二維的，因此提供了更多移除資料的選項。
 
 ```python
 example2 = pd.DataFrame([[1,      np.nan, 7], 
@@ -143,63 +173,75 @@ example2 = pd.DataFrame([[1,      np.nan, 7],
                          [np.nan, 6,      9]])
 example2
 ```
+
 |      | 0 | 1 | 2 |
 |------|---|---|---|
 |0     |1.0|NaN|7  |
 |1     |2.0|5.0|8  |
 |2     |NaN|6.0|9  |
 
-（你是否注意到 pandas 將兩列提升為浮點數以容納 `NaN`？）
+(你有注意到 pandas 將其中兩欄的型別向上轉型為浮點數，以容納 `NaN`嗎？)
 
-你無法從 `DataFrame` 中移除單個值，因此必須移除整行或整列。根據你的需求，你可能需要移除其中之一，pandas 提供了兩者的選項。由於在資料科學中，列通常代表變數，行代表觀測值，因此你更可能移除資料行；`dropna()` 的預設設置是移除所有包含任何空值的行：
+你無法從 `DataFrame`中移除單一值，因此必須移除整列或整欄。根據你的作業內容，可能會想移除其中一種，因此 pandas 同時提供這兩種選項。在資料科學中，欄通常代表變數，而列代表觀測值，因此你更可能移除資料列； `dropna()` 的預設設定是移除包含任何空值的所有列：
 
 ```python
 example2.dropna()
 ```
-```
+
+```text
 	0	1	2
 1	2.0	5.0	8
 ```
-如果需要，你可以移除列中的 NA 值。使用 `axis=1` 來完成：
+
+如有需要，你也可以移除欄中的 NA 值。使用 `axis=1` 即可：
+
 ```python
 example2.dropna(axis='columns')
 ```
-```
+
+```text
 	2
 0	7
 1	8
 2	9
 ```
-注意，這可能會移除你可能想保留的大量資料，特別是在較小的資料集中。如果你只想移除包含多個甚至所有空值的行或列，可以在 `dropna` 中使用 `how` 和 `thresh` 參數指定這些設置。
 
-預設情況下，`how='any'`（如果你想自己檢查或查看該方法的其他參數，可以在程式碼單元中運行 `example4.dropna?`）。你也可以指定 `how='all'`，以便僅移除包含所有空值的行或列。讓我們擴展我們的示例 `DataFrame` 來看看這一點。
+請注意，這可能會移除許多你原本想保留的資料，尤其是在較小的資料集中。如果你只想移除含有多個，甚至全部都是空值的列或欄，該怎麼做？你可以在 `dropna` 中使用 `how` 和 `thresh` 參數來指定設定。
+
+預設情況下， `how='any'`。使用 `help(example2.dropna)` 檢視可用選項。設定 `how='all'` 後，只會移除值全部都是遺漏值的列或欄。讓我們在範例中新增一個完全缺失的欄：
 
 ```python
 example2[3] = np.nan
 example2
 ```
+
 |      |0  |1  |2  |3  |
 |------|---|---|---|---|
 |0     |1.0|NaN|7  |NaN|
 |1     |2.0|5.0|8  |NaN|
 |2     |NaN|6.0|9  |NaN|
 
-`thresh` 參數提供了更細緻的控制：你可以設置行或列需要保留的*非空*值數量：
+此處的 `thresh` 參數能提供更細緻的控制：你可以設定列或欄至少需要有多少個 <em>非空值</em> 才會保留：
+
 ```python
 example2.dropna(axis='rows', thresh=3)
 ```
-```
+
+```text
 	0	1	2	3
 1	2.0	5.0	8	NaN
 ```
-在這裡，第一行和最後一行被移除，因為它們僅包含兩個非空值。
 
-- **填充空值**：根據你的資料集，有時用有效值填充空值比移除它們更合理。你可以使用 `isnull` 直接進行填充，但這可能很繁瑣，特別是當你有很多值需要填充時。由於這是資料科學中非常常見的任務，pandas 提供了 `fillna`，它返回一個 `Series` 或 `DataFrame` 的副本，將缺失值替換為你選擇的值。讓我們創建另一個示例 `Series` 來看看這在實際中的運作方式。
+在這裡，第一列和最後一列都已被移除，因為它們各自只有兩個非空值。
+
+- <strong>填補空值</strong>: 視您的資料集而定，有時以有效值填補空值，會比刪除它們更合理。您可以使用 `isnull` 就地完成這項操作，但這可能很費工，尤其是需要填補許多值時。由於這在資料科學中十分常見，pandas 提供了 `fillna`，它會傳回一份 `Series` 或 `DataFrame` 的副本，並將缺失值替換為您選擇的值。讓我們再建立一個範例 `Series` ，看看實際上如何運作。
+
 ```python
 example3 = pd.Series([1, np.nan, 2, None, 3], index=list('abcde'))
 example3
 ```
-```
+
+```text
 a    1.0
 b    NaN
 c    2.0
@@ -207,11 +249,14 @@ d    NaN
 e    3.0
 dtype: float64
 ```
-你可以用單一值（例如 `0`）填充所有空值：
+
+您可以用單一值填補所有空值，例如 `0`:
+
 ```python
 example3.fillna(0)
 ```
-```
+
+```text
 a    1.0
 b    0.0
 c    2.0
@@ -219,11 +264,14 @@ d    0.0
 e    3.0
 dtype: float64
 ```
-你可以**向前填充**空值，即使用最後一個有效值填充空值：
+
+您可以 <strong>向前填補</strong> 空值，也就是使用前一個有效值來填補空值：
+
 ```python
-example3.fillna(method='ffill')
+example3.ffill()
 ```
-```
+
+```text
 a    1.0
 b    1.0
 c    2.0
@@ -231,11 +279,14 @@ d    2.0
 e    3.0
 dtype: float64
 ```
-你也可以**向後填充**，即向後傳播下一個有效值以填充空值：
+
+您也可以 <strong>向後填補</strong> ，將下一個有效值往回傳遞，以填補空值：
+
 ```python
-example3.fillna(method='bfill')
+example3.bfill()
 ```
-```
+
+```text
 a    1.0
 b    2.0
 c    2.0
@@ -243,31 +294,41 @@ d    3.0
 e    3.0
 dtype: float64
 ```
-如你所料，這對 `DataFrame` 也適用，但你還可以指定沿著哪個 `axis` 填充空值。再次使用之前的 `example2`：
+
+對於一個 `DataFrame`，您可以指定一個 `axis` ，沿著該方向填補缺失值。再次使用 `example2` ：
+
 ```python
-example2.fillna(method='ffill', axis=1)
+example2.ffill(axis=1)
 ```
-```
+
+```text
 	0	1	2	3
 0	1.0	1.0	7.0	7.0
 1	2.0	5.0	8.0	8.0
 2	NaN	6.0	9.0	9.0
 ```
-注意，當前一個值不可用進行向前填充時，空值仍然保留。
-> **重點提示：** 處理數據集中缺失值的方法有很多種。具體採用哪種策略（刪除、替換，甚至是如何替換）應該根據該數據的具體情況來決定。隨著你處理和分析數據集的經驗增長，你將對如何處理缺失值有更好的理解。
+
+請注意，如果向前填補時沒有可用的前一個值，空值就會保留下來。
+
+這只是機械式的示範，並非建議將不相關欄位的值複製過來。用相鄰的族群欄位填補缺失的溫度毫無意義。只有在觀測資料的順序與意義都合理時，才使用向前填補。
+
+> **重點:** 處理資料集中缺失值的方法有很多種。您採用的具體策略 (無論是移除缺失值、替換缺失值，甚至是如何替換) 都應由資料本身的特性決定。您處理和檢視資料集的次數越多，就越能掌握如何處理缺失值。
+
 ## 移除重複資料
 
-> **學習目標：** 在本小節結束後，您應該能夠熟練地識別並移除 `DataFrame` 中的重複值。
+> **學習目標:** 完成本小節後，您應能熟練地識別並移除 DataFrame 中的重複值。
 
-除了遺漏資料外，您在真實世界的數據集中也經常會遇到重複的資料。幸運的是，`pandas` 提供了一種簡單的方法來檢測和移除重複的項目。
+除了缺失資料之外，您也常會在真實世界的資料集中遇到重複資料。幸運的是， `pandas` 提供了簡便的方法來偵測及移除重複項目。
 
-- **識別重複項：`duplicated`**：您可以使用 pandas 的 `duplicated` 方法輕鬆地找到重複值。該方法會返回一個布林遮罩，指示 `DataFrame` 中某個項目是否是之前項目的重複。讓我們創建另一個範例 `DataFrame` 來看看它的運作方式。
+- **識別重複項目： `duplicated`**: 您可以使用 pandas 中的 `duplicated` 方法輕鬆找出重複值。此方法會傳回布林遮罩，指出某個 `DataFrame` 是否與先前的項目重複。讓我們再建立一個範例 `DataFrame` 來看看實際效果。
+
 ```python
 example4 = pd.DataFrame({'letters': ['A','B'] * 2 + ['B'],
                          'numbers': [1, 2, 1, 3, 3]})
 example4
 ```
-|      |letters|numbers|
+
+|      |字母|數字|
 |------|-------|-------|
 |0     |A      |1      |
 |1     |B      |2      |
@@ -278,7 +339,8 @@ example4
 ```python
 example4.duplicated()
 ```
-```
+
+```text
 0    False
 1    False
 2     True
@@ -286,51 +348,59 @@ example4.duplicated()
 4     True
 dtype: bool
 ```
-- **移除重複項：`drop_duplicates`**：此方法會返回一份數據副本，其中所有 `duplicated` 值均為 `False`：
+
+- **移除重複項目： `drop_duplicates`:** 會直接傳回一份副本，其中所有 `duplicated` 值都已 `False`:
+
 ```python
 example4.drop_duplicates()
 ```
-```
+
+```text
 	letters	numbers
 0	A	1
 1	B	2
 3	B	3
 ```
-`duplicated` 和 `drop_duplicates` 預設會考慮所有列，但您可以指定它們僅檢查 `DataFrame` 中的部分列：
+
+和 `duplicated` 預設都會檢查所有欄位，但您可以指定只檢查 `drop_duplicates` 中的部分欄位。 `DataFrame`:
+
 ```python
 example4.drop_duplicates(['letters'])
 ```
-```
+
+```text
 letters	numbers
 0	A	1
 1	B	2
 ```
 
-> **重點：** 移除重複資料是幾乎每個數據科學項目中的重要部分。重複的資料可能會影響分析結果，導致不準確的結論！
+> **重點:** 移除重複資料前，請先調查重複記錄。重複的交易、測量值或相同名稱可能都是合理的。請先定義記錄的鍵值並確認對總計的影響；也請記錄任何被移除的資料列。
 
 
 ## 🚀 挑戰
 
-所有討論過的材料都提供在 [Jupyter Notebook](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/2-Working-With-Data/08-data-preparation/notebook.ipynb) 中。此外，每個部分後面都有練習題，試著完成它們吧！
+所有討論過的教材都提供為 [Jupyter Notebook](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/2-Working-With-Data/08-data-preparation/notebook.ipynb)。此外，每個章節後都有練習，試著做做看!
 
 ## [課後測驗](https://ff-quizzes.netlify.app/en/ds/quiz/15)
 
 
 
-## 回顧與自學
+## 複習與自學
 
-有許多方法可以探索並準備您的數據進行分析和建模，而清理數據是一個需要親自動手的步驟。試試 Kaggle 上的這些挑戰，探索本課未涵蓋的技術。
+探索資料分析與建模前的資料準備方法有很多，而清理資料是重要的一步，必須親自動手操作。試試 Kaggle 的下列挑戰，探索本課未涵蓋的技巧。
 
-- [數據清理挑戰：解析日期](https://www.kaggle.com/rtatman/data-cleaning-challenge-parsing-dates/)
+- [資料清理挑戰：解析日期](https://www.kaggle.com/rtatman/data-cleaning-challenge-parsing-dates/)
 
-- [數據清理挑戰：數據縮放與標準化](https://www.kaggle.com/rtatman/data-cleaning-challenge-scale-and-normalize-data)
+- [資料清理挑戰：縮放與正規化資料](https://www.kaggle.com/rtatman/data-cleaning-challenge-scale-and-normalize-data)
 
 
 ## 作業
 
-[評估表單中的數據](assignment.md)
+[評估表單資料](assignment.md)
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

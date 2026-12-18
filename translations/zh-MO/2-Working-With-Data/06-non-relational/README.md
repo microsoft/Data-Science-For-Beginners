@@ -1,62 +1,70 @@
-# 使用資料：非關聯式資料
+# 使用資料：非關聯式l Data
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的速記筆記](../../../../translated_images/zh-MO/06-NoSQL.42a91ea0cd5769fe.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-MO/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
-|使用 NoSQL 資料 - _速記筆記由 [@nitya](https://twitter.com/nitya) 提供_ |
+|使用 NoSQL 資料 - _Sketchnote 繪圖： [@nitya](https://twitter.com/nitya)_ |
 
 ## [課前測驗](https://ff-quizzes.netlify.app/en/ds/quiz/10)
 
-資料並不限於關聯式資料庫。本課程聚焦於非關聯式資料，並將涵蓋試算表和 NoSQL 的基礎知識。
+資料不只限於關聯式資料庫。本課將介紹非關聯式資料，並涵蓋試算表和 NoSQL 的基礎知識。
+
+## 學習目標及先備知識
+
+以第 05 課為基礎，比較表格式活頁簿與 JSON 文件、使用儲存格參照計算利潤，以及篩選文件欄位。試算表練習需要 Excel 或 LibreOffice Calc。以下列出可選的本機 Cosmos DB 練習對平台的特定要求，而且不需要 Azure 訂閱。
 
 ## 試算表
 
-試算表是一種流行的資料存儲和探索方式，因為它需要較少的設置工作即可開始使用。在本課程中，您將學習試算表的基本組成部分，以及公式和函數。範例將以 Microsoft Excel 為例，但大多數部分和主題在其他試算表軟體中名稱和步驟相似。
+試算表是一種熟悉的資料儲存和探索方式，無需事先設定資料庫。本課將介紹試算表的基本組成、公式和函數。範例使用 Microsoft Excel；其他試算表應用程式通常也提供類似功能，但名稱可能有所不同。
 
-![一個空的 Microsoft Excel 工作簿，包含兩個工作表](../../../../2-Working-With-Data/06-non-relational/images/parts-of-spreadsheet.png)
+![含有兩張工作表的空白 Microsoft Excel 活頁簿](../../../../translated_images/zh-MO/parts-of-spreadsheet.120711c82aa18a45.webp)
 
-試算表是一個檔案，可以在電腦、設備或基於雲端的檔案系統中存取。軟體本身可能是基於瀏覽器的，或者需要安裝在電腦上的應用程式，或下載為應用程式。在 Excel 中，這些檔案也被定義為 **工作簿**，本課程將使用此術語。
+試算表是一個檔案，可在電腦、裝置或雲端檔案系統的檔案系統中使用。軟件本身可以在瀏覽器中執行，也可以是必須安裝在電腦上或下載為應用程式的軟件。在 Excel 中，這些檔案亦稱為 <strong>活頁簿</strong> 本課餘下部分將使用這個術語。
 
-工作簿包含一個或多個 **工作表**，每個工作表都以標籤命名。在工作表中有稱為 **儲存格** 的矩形，這些儲存格包含實際的資料。儲存格是行和列的交叉點，其中列以字母標記，行以數字標記。一些試算表會在前幾行中包含標題，以描述儲存格中的資料。
+一個活頁簿包含一張或多張 <strong>工作表</strong>, 每張工作表由一個分頁識別。工作表包含 <strong>儲存格</strong>, 用來存放數值或公式。儲存格是資料列與欄的交叉位置：欄以字母標示，列以數字標示。例如， `B3` 是第 B 欄、第 3 列的儲存格。標題儲存格會說明某一列或某一欄中的數值代表甚麼。
 
-了解了 Excel 工作簿的這些基本元素後，我們將使用 [Microsoft Templates](https://templates.office.com/) 中的範例，專注於庫存管理，來進一步了解試算表的其他部分。
+為了練習這些概念，我們會使用隨附的庫存範例，該範例最初由 [Microsoft 範本](https://templates.office.com/).
 
-### 管理庫存
+### 管理庫存 
 
-名為 "InventoryExample" 的試算表檔案是一個格式化的庫存項目試算表，包含三個工作表，標籤分別為 "Inventory List"、"Inventory Pick List" 和 "Bin Lookup"。Inventory List 工作表的第 4 行是標題，描述了標題列中每個儲存格的值。
+名為「InventoryExample」的試算表檔案是一份格式化的庫存項目清單，內含三張工作表，分頁標籤分別為「Inventory List」、「Inventory Pick List」和「Bin Lookup」。Inventory List 工作表的第 4 列是標題列，說明標題欄中每個儲存格的值代表甚麼。
 
-![Microsoft Excel 庫存清單範例中高亮顯示的公式](../../../../2-Working-With-Data/06-non-relational/images/formula-excel.png)
+在 Excel 中開啟 `InventoryExample.xltm` 的副本，並 <strong>停用巨集</strong>. 讀取公式的練習不需要 VBA。在 LibreOffice Calc 中，請檢視公式，但預期格式可能有所不同；載入檔案或檢視快取值均不能證明公式已重新計算。
 
-有些情況下，儲存格的值依賴於其他儲存格的值來生成。在此範例中，Inventory List 試算表追蹤庫存中每個項目的成本，但如果我們需要知道整個庫存的價值呢？[**公式**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) 用於對儲存格資料執行操作，並在此範例中計算庫存的成本。此試算表在 Inventory Value 列中使用公式，通過將 QTY 標題下的數量與 COST 標題下的成本相乘來計算每個項目的價值。雙擊或高亮顯示儲存格即可查看公式。您會注意到公式以等號開頭，後面是計算或操作。
+![Microsoft Excel 範例庫存清單中醒目顯示的公式](../../../../translated_images/zh-MO/formula-excel.ad1068c220892f5e.webp)
 
-![Microsoft Excel 庫存清單範例中高亮顯示的函數](../../../../2-Working-With-Data/06-non-relational/images/function-excel.png)
+有些儲存格的值取決於其他儲存格的值。Inventory List 試算表會記錄庫存中每件物品的成本，但如果我們想知道庫存中所有物品的總值，該怎麼辦？ [<strong>公式</strong>](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) 會對儲存格資料執行操作；在這個範例中，公式用來計算庫存價值。這份試算表在 Inventory Value 欄使用公式，將 QTY 標題下的數量乘以 COST 標題下的成本，計算每件物品的價值。按兩下或選取儲存格即可查看公式。你會注意到，公式以等號開頭，後面接著計算或運算。 
 
-我們可以使用另一個公式將所有 Inventory Value 的值相加，來獲得其總價值。這可以通過逐一相加每個儲存格來計算，但這可能是一項繁瑣的任務。Excel 提供了 [**函數**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89)，即預定義的公式，用於對儲存格值進行計算。函數需要參數，即執行這些計算所需的值。如果函數需要多個參數，則需要按特定順序列出，否則函數可能無法計算正確的值。此範例使用 SUM 函數，並使用 Inventory Value 的值作為參數，生成列於第 3 行、第 B 列（也稱為 B3）的總值。
+![Microsoft Excel 範例庫存清單中醒目顯示的函數](../../../../translated_images/zh-MO/function-excel.be2ae4feddc10ca0.webp)
+
+若要計算 Inventory Value 欄的總和，請使用 Excel 的 [**SUM 函數**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89)。函數是具名的計算；其 <strong>引數</strong> 是函數所使用的值或儲存格範圍。例如， `=SUM(D5:D10)` 會將 D5 至 D10 儲存格中的值相加。在庫存範例中，請檢視 `B3` 中的公式，了解哪些庫存價值儲存格會計入總和。
 
 ## NoSQL
 
-NoSQL 是一個涵蓋非關聯式資料存儲方式的術語，可以解釋為 "非 SQL"、"非關聯式" 或 "不僅僅是 SQL"。這類型的資料庫系統可以分為四種類型。
+NoSQL 是一個總稱，涵蓋儲存非關聯式資料的不同方式，可以解讀為「非 SQL」、「非關聯式」或「不只 SQL」。這類資料庫系統可分為 4 種類型。
 
-![鍵值資料存儲的圖形表示，顯示 4 個唯一的數字鍵與 4 個不同的值相關聯](../../../../2-Working-With-Data/06-non-relational/images/kv-db.png)
-> 來源：[Michał Białecki Blog](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
+![鍵值資料儲存區的圖示，展示 4 個不同的數字鍵及其對應的 4 個不同值](../../../../translated_images/zh-MO/kv-db.e8f2b75686bbdfcb.webp)
+> 來源： [Michał Białecki Blog](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
 
-[鍵值](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) 資料庫將唯一鍵（唯一識別符）與值配對。這些配對使用 [哈希表](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) 和適當的哈希函數存儲。
+[鍵值](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) 資料庫會將唯一鍵與值配對；唯一鍵是與某個值相關聯的唯一識別碼。這些配對會使用 [雜湊表](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) 儲存，並配合適當的雜湊函數。
 
-![圖形資料存儲的圖形表示，顯示人、興趣和地點之間的關係](../../../../2-Working-With-Data/06-non-relational/images/graph-db.png)
-> 來源：[Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-[圖形](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) 資料庫描述資料中的關係，並以節點和邊的集合表示。節點表示實體，即現實世界中存在的事物，例如學生或銀行對帳單。邊表示兩個實體之間的關係。每個節點和邊都有屬性，提供有關節點和邊的額外資訊。
+![圖形資料儲存區的圖示，展示人物、其興趣和所在地點之間的關係](../../../../translated_images/zh-MO/graph-db.d13629152f79a9da.webp)
+> 來源： [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-![列式資料存儲的圖形表示，顯示一個客戶資料庫，包含兩個列族，分別為 Identity 和 Contact Info](../../../../2-Working-With-Data/06-non-relational/images/columnar-db.png)
+[圖形](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) 資料庫會描述資料中的關係，並以節點和邊的集合表示。節點代表一個實體，即現實世界中存在的事物，例如學生或銀行結單。邊代表兩個實體之間的關係。每個節點和邊都有屬性，提供有關節點和邊的額外資料。
 
-[列式](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) 資料存儲將資料組織為列和行，類似於關聯式資料結構，但每列被分為稱為列族的群組，其中一列下的所有資料是相關的，可以作為一個單元檢索和更改。
+![欄式資料儲存區的圖示，展示一個客戶資料庫，其中有兩個欄系列，分別名為 Identity 和 Contact Info](../../../../translated_images/zh-MO/columnar-db.ffcfe73c3e9063a8.webp)
 
-### 使用 Azure Cosmos DB 的文件資料存儲
+[欄式](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) 資料儲存區會像關聯式資料結構一樣，將資料整理成欄和列，但每一欄會分成稱為欄系列的群組。同一欄下的所有資料彼此相關，並可作為一個單位擷取和變更。 
 
-[文件](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) 資料存儲基於鍵值資料存儲的概念，由一系列欄位和物件組成。本節將使用 Cosmos DB 模擬器探索文件資料庫。
 
-Cosmos DB 資料庫符合 "不僅僅是 SQL" 的定義，其中 Cosmos DB 的文件資料庫依賴 SQL 來查詢資料。[前一課程](../05-relational-databases/README.md) 涵蓋了 SQL 的基礎知識，我們將能夠在此處將一些相同的查詢應用於文件資料庫。我們將使用 Cosmos DB 模擬器，它允許我們在電腦上本地創建和探索文件資料庫。更多關於模擬器的資訊請參閱[此處](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21)。
+### 使用 Azure Cosmos DB 的文件資料儲存區 
 
-文件是由欄位和物件值組成的集合，其中欄位描述物件值的含義。以下是一個文件範例。
+[文件](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) 資料儲存區以鍵值資料儲存區的概念為基礎，由一系列欄位和物件組成。本節將透過 Cosmos DB 模擬器探索文件資料庫。 
+
+Azure Cosmos DB for NoSQL 會儲存 JSON 文件，並支援類似 SQL 的查詢語言。 `SELECT` 而 `WHERE` 會讓人聯想到 [上一課](../05-relational-databases/README.md)，但這並非相同的 SQL 方言或關聯式模型。例如，Cosmos DB 聯結會在項目內進行，而非像關聯式聯結在資料表之間進行。我們會使用本機 Cosmos DB Emulator 練習匯入文件和執行查詢。
+
+文件由一組欄位和物件值構成，其中的欄位會說明物件值代表甚麼。以下是文件範例。
 
 ```json
 {
@@ -71,37 +79,39 @@ Cosmos DB 資料庫符合 "不僅僅是 SQL" 的定義，其中 Cosmos DB 的文
 }
 ```
 
-此文件中的主要欄位包括：`firstname`、`id` 和 `age`。其餘帶有下劃線的欄位是由 Cosmos DB 自動生成的。
+這份文件中值得留意的欄位有： `firstname`, `id`，以及 `age`。其餘帶有底線的欄位由 Cosmos DB 產生。
 
-#### 使用 Cosmos DB 模擬器探索資料
+#### 使用 Cosmos DB Emulator 探索資料
 
-您可以[在此處下載並安裝 Windows 版模擬器](https://aka.ms/cosmosdb-emulator)。如果您使用 macOS 或 Linux，請參閱[此文件](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21#run-on-linux-macos)了解如何運行模擬器。
+請在本機使用 **Azure Cosmos DB for NoSQL** 模擬器，而非付費 Azure 帳戶。 [官方設定指南](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-develop-emulator) 提供 Windows 安裝程式 (64 位元 Windows 10/11 或 Windows Server 2019、具備管理員權限的安裝、至少 2 GB RAM 和 10 GB 磁碟空間)。依照該指南啟動模擬器並開啟其本機資料總管。只可在你有權變更憑證和防火牆規則的電腦上安裝。
 
-模擬器啟動後會打開一個瀏覽器窗口，其中的 Explorer 視圖允許您探索文件。
+Linux/macOS 使用者應參閱 [模擬器版本及限制](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator) 以及 [Linux 模擬器文件](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux)，而不要假設 Windows 步驟可原封不動地使用。不同版本的平台和功能支援各有差異。請依照憑證匯入指引操作；不要停用 TLS 驗證。本來源指引於 2026 年 12 月檢視；本次更新期間並未實際操作模擬器介面。
 
-![Cosmos DB 模擬器的 Explorer 視圖](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-explorer.png)
+模擬器會開啟瀏覽器視窗，當中的 Explorer 檢視可讓你探索文件。
 
-如果您正在跟隨操作，請點擊 "Start with Sample" 生成一個名為 SampleDB 的範例資料庫。展開 SampleDB，您會看到一個名為 `Persons` 的容器。容器包含一系列項目，即容器內的文件。您可以探索 `Items` 下的四個單獨文件。
+![Cosmos DB Emulator 的 Explorer 檢視](../../../../translated_images/zh-MO/cosmosdb-emulator-explorer.a1c80b1347206fe2.webp)
 
-![在 Cosmos DB 模擬器中探索範例資料](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons.png)
+建立一個名為 `SampleDB` 的本機資料庫，以及一個名為 `Persons` 、分區索引鍵為 `/id`的容器。容器會存放文件。為確保結果可重現，請使用來自 `PersonsData.json`, <strong>而非</strong> 會因版本而異的「Start with Sample」資料集。使用 **New Item**, 一次貼上一個物件，並新增一個唯一字串 `id` (`"person-1"` 至 `"person-6"`)，然後儲存。不要將外層 JSON 陣列複製到單一項目中。如果使用大量上載介面，請確認它會匯入六份獨立文件，並產生或保留唯一字串 ID。
 
-#### 使用 Cosmos DB 模擬器查詢文件資料
+![在 Cosmos DB Emulator 中探索範例資料](../../../../translated_images/zh-MO/cosmosdb-emulator-persons.bf640586a7077c89.webp)
 
-我們還可以通過點擊 "New SQL Query" 按鈕（左側第二個按鈕）來查詢範例資料。
+#### 使用 Cosmos DB Emulator 查詢文件資料
 
-`SELECT * FROM c` 返回容器中的所有文件。讓我們添加一個 where 子句，查找年齡小於 40 的人。
+我們亦可按一下新的 SQL Query 按鈕，查詢範例資料 (由左數起的第二個按鈕).
+
+`SELECT * FROM c` 會傳回容器中的所有文件。現在加入 where 子句，找出所有未滿 40 歲的人。
 
 `SELECT * FROM c where c.age < 40`
 
-![在 Cosmos DB 模擬器中運行 SELECT 查詢，查找年齡欄位值小於 40 的文件](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons-query.png)
+ ![在 Cosmos DB Emulator 中執行 SELECT 查詢，找出 age 欄位值小於 40 的範例資料文件](../../../../translated_images/zh-MO/cosmosdb-emulator-persons-query.6905ebb497e3cd04.webp)
 
-查詢返回了兩個文件，注意每個文件的年齡值都小於 40。
+使用隨附的六個人物資料時，查詢會傳回 <strong>四份</strong> 文件：Christophe、Prema、Arthur 和 Zoe。舊版截圖使用了不同的範例；你的結果應以隨附記錄為準。
 
 #### JSON 與文件
 
-如果您熟悉 JavaScript Object Notation (JSON)，您會注意到文件看起來與 JSON 類似。此目錄中有一個 `PersonsData.json` 檔案，包含更多資料，您可以通過模擬器中的 `Upload Item` 按鈕上傳到 Persons 容器。
+JSON 用來表示物件、陣列和基本值。 `PersonsData.json` 檔案包含上述使用的六個物件。匯入前，請確認字串 ID 唯一，並確認分區索引鍵；JSON 回應不會自動成為有效的資料庫項目。
 
-在大多數情況下，返回 JSON 資料的 API 可以直接轉移並存儲到文件資料庫中。以下是另一個文件範例，它表示從 Microsoft Twitter 帳戶檢索的推文，這些推文是通過 Twitter API 獲取後插入到 Cosmos DB 中的。
+API 的 JSON 回應可能需要先整理，才能成為資料庫項目：請檢查其結構、識別碼、分區索引鍵和保留欄位。以下的歷史範例代表從 Microsoft Twitter 帳戶擷取並儲存為文件的一則推文。
 
 ```json
 {
@@ -113,37 +123,72 @@ Cosmos DB 資料庫符合 "不僅僅是 SQL" 的定義，其中 Cosmos DB 的文
     "_etag": "\"00000000-0000-0000-9f84-a0958ad901d7\"",
     "_attachments": "attachments/",
     "_ts": 1630537000
+}
 ```
 
-此文件中的主要欄位包括：`created_at`、`id` 和 `text`。
+這份文件中值得留意的欄位有： `created_at`, `id`，以及 `text`.
+
+這是一份 **2021 年的歷史 Twitter 快照**, 而非要求你呼叫現今 X/Twitter API 的指示。你不需要 API 帳戶。匯入隨附的推文物件時，請保留其字串 `id`, `text` 和 `created_at`；省略由 Cosmos 產生的 `_rid`, `_self`, `_etag`, `_attachments` 和 `_ts` 欄位。模擬器會自行產生中繼資料。
 
 ## 🚀 挑戰
 
-目錄中有一個 `TwitterData.json` 檔案，您可以上傳到 SampleDB 資料庫。建議您將其添加到一個單獨的容器中。操作步驟如下：
 
-1. 點擊右上角的 "New Container" 按鈕
-1. 選擇現有資料庫 (SampleDB)，為容器創建一個容器 ID
-1. 將分區鍵設置為 `/id`
-1. 點擊 OK（可以忽略此視圖中的其他資訊，因為這是一個小型資料集，運行於您的本地機器）
-1. 打開新容器，使用 `Upload Item` 按鈕上傳 Twitter Data 檔案
+將這十筆歷史記錄 `TwitterData.json` 放入另一個容器中：
 
-嘗試運行一些 SELECT 查詢，查找 `text` 欄位中包含 Microsoft 的文件。提示：嘗試使用 [LIKE 關鍵字](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)。
+1. 建立 JSON 檔案的獨立工作副本。對每個物件，保留 `id`, `text` 和 `created_at`；移除上文列出的 Cosmos 產生欄位。
+1. 選取 **New Container**, 選擇現有的 `SampleDB` 資料庫，並將容器命名為 `Tweets`.
+1. 將分區索引鍵設為 `/id`。確認你使用的是 <strong>本機模擬器</strong>, 而非需要付費的 Azure 帳戶。
+1. 開啟 `Tweets` 並使用 **Upload Item** 匯入已清理的副本。如果你的模擬器版本不支援大量上載，請對每個物件使用 **New Item** 。
+1. 執行 `SELECT * FROM c` 並確認有 <strong>十個獨立項目</strong>, 每個項目都保留其原有的唯一字串 `id`。不要將外層陣列儲存為單一項目。
+
+嘗試執行幾個 select 查詢，找出 text 欄位中含有 Microsoft 的文件。提示：試用 [LIKE 關鍵字](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)
+
+參考查詢： `SELECT c.id, c.text FROM c WHERE c.text LIKE '%Microsoft%'`。請使用此處顯示的大小寫：隨附的十個推文物件中，有六個含有 `Microsoft`。如果無法使用模擬器，你仍可檢視 JSON，並套用等效的 Python 篩選 (`'Microsoft' in item['text']`) 來了解資料，但這 <strong>不能驗證</strong> Cosmos 查詢是否能執行。
+
+### 可選的執行階段驗證
+
+維護者提供的輔助程式 [`validate_cosmos.py`](../../../../2-Working-With-Data/tests/validate_cosmos.py) 會在已執行的 **NoSQL** 端點上執行這些匯入和查詢。在模擬器模式下，它會建立一個名稱唯一的驗證資料庫，檢查 `/id` 分區索引鍵和文件往返情況，然後只刪除該資料庫。它亦會檢查重複項目是否會以 HTTP 409 拒絕，以及格式錯誤的查詢是否會以 HTTP 400 拒絕。它不會安裝模擬器、佈建 Azure 帳戶或驗證 Data Explorer 介面。
+
+在儲存庫根目錄中，將可選相依項目安裝至隔離環境：
+
+```shell
+python -m pip install -r 2-Working-With-Data/tests/requirements-cosmos.txt
+python 2-Working-With-Data/tests/validate_cosmos.py --run
+```
+
+執行前，請私下提供 `COSMOS_KEY` 並將 `COSMOS_ENDPOINT` 設為模擬器的 HTTPS 端點 (預設值為 `https://localhost:8081/`)。請遵循官方憑證匯入指引； `COSMOS_CA_BUNDLE` 可指向受信任的 PEM 憑證套件。切勿停用 TLS 驗證或提交金鑰。預期數量為 **6 個人物、4 個未滿 40 歲、10 則推文，以及 6 則大小寫相符的 Microsoft 配對**. 缺少相依項目或設定時，檢查結果會標示為受阻，而非通過。
+
+雲端測試是一條獨立且需明確授權的維護者路徑，並使用 **無金鑰的 Microsoft Entra 驗證**, 而非 `COSMOS_KEY`。獲授權的維護者必須先準備專用的 `dsbeg-validate-*` 個 NoSQL 帳戶、一個 `dsbeg-validation-*` 資料庫，以及空的 `Persons`/`Tweets` 容器，並設定分割區索引鍵 `/id` 透過 Azure 的管理 API 建立。Entra 資料平面權限不能取代建立資料庫和容器所需的管理權限。請使用 [原生 Cosmos DB 資料平面角色指引](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control)，將內置的資料參與者角色限制在該專用資料庫。
+
+確認已登入的 CLI 身分和訂用帳戶後，私下提供端點並執行：
+
+```shell
+python 2-Working-With-Data/tests/validate_cosmos.py --run --allow-cloud --entra --subscription "<verified-subscription>" --database "<dedicated-database>" --report "<report-path>"
+```
+
+在此模式下，輔助工具只會匯入和查詢資料；它不會建立或刪除已準備好的資料庫。資源擁有者必須在/資源群組中，透過一個 `finally` 清理流程刪除專用帳戶，並獨立確認資源已不存在，即使驗證失敗亦然。API 回報成功並不能證明清理已完成。此檢查絕不可授予訂用帳戶範圍的權限。
+
+雲端測試可能產生費用，而且測試結果不能證明本機模擬器或其使用者介面正常運作。一般的提取要求不得佈建雲端資源，也不得取得 Azure 憑證。這些要求可以使用 `python -m unittest discover -s 2-Working-With-Data/tests -p test_cosmos.py -v`.
 
 ## [課後測驗](https://ff-quizzes.netlify.app/en/ds/quiz/11)
 
-## 回顧與自學
 
-- 試算表中還有一些額外的格式和功能，本課程未涵蓋。如果您有興趣了解更多，Microsoft 提供了[大量的 Excel 文件和影片](https://support.microsoft.com/excel)。
 
-- 此架構文件詳細說明了不同類型非關聯式資料的特徵：[非關聯式資料與 NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)。
+## 複習及自學
 
-- Cosmos DB 是一個基於雲端的非關聯式資料庫，也可以存儲本課程中提到的不同 NoSQL 類型。了解更多請參閱此 [Cosmos DB Microsoft Learn 模組](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)。
+- 此試算表還加入了一些本課未涵蓋的格式設定和功能。如果你有興趣進一步了解，Microsoft 提供了 [大量文件和影片](https://support.microsoft.com/excel) 介紹 Excel。
+
+- 這份架構文件詳細說明了不同類型非關聯式資料的特性： [非關聯式資料和 NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+
+- Cosmos DB 是一種以雲端為基礎的非關聯式資料庫，也可以儲存本課提及的不同 NoSQL 類型。你可以在這個 [Cosmos DB Microsoft Learn 模組](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)
 
 ## 作業
 
-[Soda Profits](assignment.md)
+[汽水利潤](assignment.md)
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

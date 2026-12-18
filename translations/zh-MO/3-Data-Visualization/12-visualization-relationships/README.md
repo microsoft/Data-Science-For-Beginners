@@ -1,24 +1,24 @@
-# 視覺化關係：蜂蜜的故事 🍯
+# 視覺化關係：全部 About Honey 🍯
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-MO/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|視覺化關係 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|視覺化關係 - _圖解筆記： [@nitya](https://twitter.com/nitya)_ |
 
-延續我們研究的自然主題，讓我們探索一些有趣的視覺化方式，來展示不同種類蜂蜜之間的關係。這些數據集來自[美國農業部](https://www.nass.usda.gov/About_NASS/index.php)。
+延續以大自然為主題的例子，使用一個取自 [美國農業部](https://www.nass.usda.gov/About_NASS/index.php)的資料集，探索蜂蜜產量、蜂群數量、每群產量與價格之間的關係。各列描述的是州份和年份，而非蜂蜜品種。
 
-這個包含約600項的數據集展示了美國多個州的蜂蜜生產情況。例如，您可以查看每個州在1998年至2012年間的蜂群數量、每群產量、總產量、庫存、每磅價格以及蜂蜜的生產價值，每年每州一行數據。
+這個歷史資料集涵蓋 1998 至 2012 年期間美國 44 個州的 626 筆觀測資料，每列代表一個申報州份及/年份。各年份的涵蓋範圍不一。價格為每磅名義美元 (未經通脹調整)；產量以磅計，每群產量則以每個蜂群的磅數計。這些觀測資料可以顯示相關性，但無法確定蜜蜂健康狀況變化的成因，也不能反映當今的情況。
 
-我們可以視覺化某州每年的生產量與該州蜂蜜價格之間的關係。或者，您也可以視覺化各州每群蜂蜜產量之間的關係。這段時間涵蓋了2006年首次出現的毀滅性「蜂群崩潰症候群 (CCD)」（http://npic.orst.edu/envir/ccd.html），因此這是一個值得研究的數據集。🐝
+你可以了解同一州份內產量和價格如何變化，或比較不同州份的每群產量。這段期間與有關 [蜂群崩潰症候群](https://npic.orst.edu/envir/ccd.html)的報告時間重疊，但此資料集並無直接記錄該症候群、疾病或個別蜜蜂健康狀況的數據。
 
 ## [課前測驗](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-在本課中，您可以使用之前使用過的 Seaborn 庫，這是一個很好的工具來視覺化變數之間的關係。特別有趣的是使用 Seaborn 的 `relplot` 函數，它可以快速生成散點圖和折線圖，視覺化「[統計關係](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)」，幫助數據科學家更好地理解變數之間的關聯。
+在本課中，你可以使用之前學過的 Seaborn，這是一個很適合用來視覺化變數之間關係的程式庫。Seaborn 的 `relplot` 函數尤其值得留意，它可快速將散佈圖和折線圖視覺化，以呈現「[統計關係](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)」，讓資料科學家更容易了解變數之間的關聯。
 
-## 散點圖
+## 散佈圖
 
-使用散點圖展示蜂蜜價格如何隨年份在各州演變。Seaborn 的 `relplot` 可以方便地將州的數據分組，並顯示分類和數值數據的數據點。
+使用散佈圖顯示各州蜂蜜價格逐年變化的情況。Seaborn 使用 `relplot`可以方便地按州份分組資料，並同時顯示類別資料和數值資料的資料點。 
 
-首先，導入數據和 Seaborn：
+先匯入資料和 Seaborn：
 
 ```python
 import pandas as pd
@@ -27,9 +27,10 @@ import seaborn as sns
 honey = pd.read_csv('../../data/honey.csv')
 honey.head()
 ```
-您會注意到蜂蜜數據中有幾個有趣的列，包括年份和每磅價格。讓我們按美國州分組來探索這些數據：
 
-| 州   | 蜂群數量 | 每群產量 | 總產量   | 庫存     | 每磅價格 | 生產價值 | 年份 |
+你會看到蜂蜜資料有幾個有趣的欄位，包括年份和每磅價格。讓我們按美國州份分組，探索這些資料：
+
+| state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
 | AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
 | AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
@@ -37,25 +38,28 @@ honey.head()
 | CA    | 450000 | 83          | 37350000  | 12326000 | 0.62       | 23157000  | 1998 |
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 
-創建一個基本的散點圖，展示每磅蜂蜜價格與其來源州之間的關係。讓 `y` 軸足夠高以顯示所有州：
+
+建立基本散佈圖，顯示蜂蜜每磅價格與其美國原產州份之間的關係。將 `y` 軸的高度設得足夠，以顯示所有州份：
 
 ```python
 sns.relplot(x="priceperlb", y="state", data=honey, height=15, aspect=.5);
 ```
-![scatterplot 1](../../../../translated_images/zh-MO/scatter1.5e1aa5fd6706c5d1.webp)
 
-接下來，使用蜂蜜色系展示價格如何隨年份演變。您可以通過添加 'hue' 參數來顯示年份的變化：
+![散佈圖 1](../../../../translated_images/zh-MO/scatter1.5e1aa5fd6706c5d1.webp)
 
-> ✅ 了解更多關於 [Seaborn 可用的色彩調色板](https://seaborn.pydata.org/tutorial/color_palettes.html) - 試試美麗的彩虹色系！
+現在使用蜂蜜色系顯示相同資料，以呈現價格多年來的變化。你可以加入「hue」參數，顯示逐年的變化：
+
+> ✅ 對於年份等有序數值，請選用明確由淺至深漸變的連續色盤。請參閱 [Seaborn 色盤指南](https://seaborn.pydata.org/tutorial/color_palettes.html)。保留圖例，並提供表格作為替代；單靠顏色並非所有讀者都能理解。
 
 ```python
 sns.relplot(x="priceperlb", y="state", hue="year", palette="YlOrBr", data=honey, height=15, aspect=.5);
 ```
-![scatterplot 2](../../../../translated_images/zh-MO/scatter2.c0041a58621ca702.webp)
 
-使用這種色彩方案，您可以清楚地看到蜂蜜每磅價格在多年來的明顯增長趨勢。事實上，如果您查看數據中的樣本集（例如選擇一個州，亞利桑那州），您會發現價格每年都有增長，只有少數例外：
+![散佈圖 2](../../../../translated_images/zh-MO/scatter2.c0041a58621ca702.webp)
 
-| 州   | 蜂群數量 | 每群產量 | 總產量   | 庫存     | 每磅價格 | 生產價值 | 年份 |
+請查看某州份的實際數值，不要只依賴顏色。亞利桑那州的名義價格在這段期間末比開始時高，但並非每年都上升：
+
+| state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
 | AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
 | AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
@@ -73,51 +77,56 @@ sns.relplot(x="priceperlb", y="state", hue="year", palette="YlOrBr", data=honey,
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-另一種視覺化這種進展的方法是使用大小而非顏色。對於色盲用戶，這可能是一個更好的選擇。編輯您的視覺化，通過點的圓周大小來展示價格的增長：
+
+另一種表示年份的方法是以點的大小代替顏色。較大的點代表較後期的年份，而非較高的價格；水平位置仍表示價格。加入大小圖例有助讀者分辨兩種編碼：
 
 ```python
 sns.relplot(x="priceperlb", y="state", size="year", data=honey, height=15, aspect=.5);
 ```
-您可以看到點的大小逐漸增大。
 
-![scatterplot 3](../../../../translated_images/zh-MO/scatter3.3c160a3d1dcb36b3.webp)
+你可以看到點逐漸變大。
 
-這是否只是供需的簡單案例？由於氣候變化和蜂群崩潰等因素，是否每年可供購買的蜂蜜減少，因此價格上漲？
+![散佈圖 3](../../../../translated_images/zh-MO/scatter3.3c160a3d1dcb36b3.webp)
 
-為了探索數據集中某些變數之間的相關性，讓我們來看看一些折線圖。
+產量變化是否有助解釋價格模式？這是值得探究的問題，而不是結論。單憑這些紀錄，無法區分供應、需求、通脹、申報方式變化或環境影響。先比較各年的摘要。
 
 ## 折線圖
 
-問題：蜂蜜每磅價格是否每年都有明顯上漲？您可以通過創建一個單一折線圖來最容易地發現這一點：
+問題：蜂蜜每磅價格是否逐年明顯上升？建立一張折線圖，最容易看出答案：
 
 ```python
-sns.relplot(x="year", y="priceperlb", kind="line", data=honey);
+annual = honey.groupby('year', as_index=False).agg(
+    mean_price=('priceperlb', 'mean'), totalprod=('totalprod', 'sum'),
+    numcol=('numcol', 'sum'), states=('state', 'nunique'))
+annual['yieldpercol'] = annual['totalprod'] / annual['numcol']
+sns.relplot(x='year', y='mean_price', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Mean state price (USD/lb)')
 ```
-答案：是的，除了2003年左右有一些例外：
 
-![line chart 1](../../../../translated_images/zh-MO/line1.f36eb465229a3b1f.webp)
+整段期間內各州平均價格大致上升，但並非每年都上升。例如，價格由 2002 年每磅約 $1.37/美元升至 $1.49/美元（2003 年），之後於 2004 年跌至 $1.28/美元。2004 年的申報州份數目亦由 44 個變為 41 個。
 
-✅ 由於 Seaborn 將數據聚合到一條線上，它通過繪製均值和均值周圍的95%置信區間來顯示「每個 x 值的多個測量值」。[來源](https://seaborn.pydata.org/tutorial/relational.html)。這種耗時的行為可以通過添加 `ci=None` 禁用。
+![折線圖 1](../../../../translated_images/zh-MO/line1.f36eb465229a3b1f.webp)
 
-問題：那麼，在2003年，我們是否也能看到蜂蜜供應的激增？如果您查看每年的總產量呢？
+✅ 我們先明確地彙總資料，再繪圖： `mean_price` 是申報州份價格的未加權平均值，並非按產量加權的全國價格。 `totalprod` 和 `numcol` 是各申報州份的總計。 `yieldpercol` 是總產量除以蜂群總數 (按蜂群數加權的每群產量). `estimator=None, errorbar=None` 可避免再次彙總，或產生自助法信賴帶。各州平均值的區間並不能表示全國總量的不確定性。請參閱 [Seaborn 關係圖教學](https://seaborn.pydata.org/tutorial/relational.html).
+
+2002 至 2003 年間，申報州份的蜂蜜產量是增加還是減少？比較各年的總量：
 
 ```python
-sns.relplot(x="year", y="totalprod", kind="line", data=honey);
+sns.relplot(x='year', y='totalprod', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Reporting-state production (lb)')
 ```
 
-![line chart 2](../../../../translated_images/zh-MO/line2.a5b3493dc01058af.webp)
+![折線圖 2](../../../../translated_images/zh-MO/line2.a5b3493dc01058af.webp)
 
-答案：並不完全。如果您查看總產量，實際上在那一年似乎有所增加，儘管總體而言，蜂蜜的生產量在這些年中呈下降趨勢。
+產量由 2002 年的 171,265,000 磅增至 2003 年的 181,372,000 磅，兩年均有 44 個申報州份。在這段期間，產量和各州平均價格均上升；單純以「產量減少令價格上升」來解釋，並不適用於這個比較。
 
-問題：在這種情況下，2003年蜂蜜價格的激增可能是什麼原因？
+這項比較無法確定價格變動的原因。接下來檢視各州的觀測資料，看看年度總量掩蓋了哪些模式。
 
-為了探索這一點，您可以使用 Facet Grid。
+## 分面網格
 
-## Facet Grids
+一個 <strong>分面網格</strong> 會按觀測資料的群組，在不同面板中重複顯示同一圖表。在此，每個面板代表一個年份，並使用相同的座標變數和刻度，令比較更容易。十五個年度面板已經很多：除非讀者仍能理解結果，否則避免同時按州份和年份拆分。
 
-Facet Grid 可以選擇數據集的一個面（在我們的例子中，您可以選擇「年份」以避免生成過多的面）。Seaborn 可以為您選擇的 x 和 y 坐標生成每個面的圖表，方便比較。2003年是否在這種比較中顯得突出？
-
-繼續使用 Seaborn 的 `relplot` 創建 Facet Grid，正如 [Seaborn 文檔](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid) 所推薦的。
+繼續使用 `relplot` 建立分面網格，這是 [Seaborn 文件](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid). 
 
 ```python
 sns.relplot(
@@ -125,55 +134,58 @@ sns.relplot(
     x="yieldpercol", y="numcol",
     col="year", 
     col_wrap=3,
-    kind="line"
-    )
+    kind="scatter"
+    ).set_axis_labels('Yield per colony (lb)', 'Number of colonies')
 ```
-在這個視覺化中，您可以比較每年的每群產量和蜂群數量，並將列的包裹設置為3：
 
-![facet grid](../../../../translated_images/zh-MO/facet.6a34851dcd540050.webp)
+每個點代表一個州份的/年份觀測值。不要用線連接不同州份，因為它們在此座標軸上並無自然次序。比較每年的每群產量和蜂群數量，每列顯示三個分面：
 
-對於這個數據集，關於蜂群數量和每群產量，按年份和州比較並沒有特別突出的地方。是否有其他方式來尋找這兩個變數之間的相關性？
+![分面網格](../../../../translated_images/zh-MO/facet.6a34851dcd540050.webp)
+
+留意蜂群數量或每群產量異常高的州份，並對照表格核實感興趣的資料點。面板看起來相似，並不能證明情況沒有變化。
 
 ## 雙折線圖
 
-嘗試使用多折線圖，通過將兩個折線圖疊加在一起，使用 Seaborn 的 'despine' 移除其上方和右側的框架，並使用 `ax.twinx` [源自 Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html)。Twins 允許圖表共享 x 軸並顯示兩個 y 軸。因此，疊加顯示每群產量和蜂群數量：
+一張 <strong>雙座標軸折線圖</strong> 共用一條水平軸，但為每個資料系列設定各自的垂直刻度。Matplotlib 的 [`ax.twinx()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html) 讓你比較蜂群總數與每群產量，兩者的單位不同。請按各自標示的座標軸讀取每條線：
 
 ```python
 fig, ax = plt.subplots(figsize=(12,6))
-lineplot = sns.lineplot(x=honey['year'], y=honey['numcol'], data=honey, 
-                        label = 'Number of bee colonies', legend=False)
-sns.despine()
-plt.ylabel('# colonies')
-plt.title('Honey Production Year over Year');
+sns.lineplot(data=annual, x='year', y='numcol', ax=ax, estimator=None, errorbar=None,
+             label='Reporting-state colonies', legend=False)
+ax.set(xlabel='Year', ylabel='Total colonies', title='Honey production, 1998–2012')
 
 ax2 = ax.twinx()
-lineplot2 = sns.lineplot(x=honey['year'], y=honey['yieldpercol'], ax=ax2, color="r", 
-                         label ='Yield per colony', legend=False) 
-sns.despine(right=False)
-plt.ylabel('colony yield')
+sns.lineplot(data=annual, x='year', y='yieldpercol', ax=ax2, color='r',
+             estimator=None, errorbar=None, label='Colony-weighted yield', legend=False)
+ax2.set_ylabel('Yield per colony (lb)')
 ax.figure.legend();
 ```
-![superimposed plots](../../../../translated_images/zh-MO/dual-line.a4c28ce659603fab.webp)
 
-雖然在2003年沒有明顯的異常，但這讓我們以一個稍微樂觀的結論結束這節課：儘管蜂群數量總體上在下降，但蜂群數量正在穩定，即使每群產量在減少。
+![重疊圖](../../../../translated_images/zh-MO/dual-line.a4c28ce659603fab.webp)
 
-加油，蜜蜂們，加油！
+雙座標軸的刻度各自設定：線條交叉並不代表數值相等或存在因果關係。你可以嘗試使用垂直對齊的獨立圖表，這種方式較不易引起誤解。上方的歷史圖片展示較早期的版本；現時可執行的範例則明確顯示申報州份總量、加權每群產量及散佈圖分面。解讀時只涵蓋 1998 至 2012 年期間，並留意 `annual['states']` 涵蓋範圍的變化。
+
+加油，蜜蜂，加油!
 
 🐝❤️
+
 ## 🚀 挑戰
 
-在本課中，您學到了更多關於散點圖和折線圖，包括 Facet Grid 的其他用途。挑戰自己使用不同的數據集創建 Facet Grid，也許是您之前使用過的數據集。注意它們的生成時間以及如何小心選擇需要繪製的網格數量。
+在本課中，你進一步學習了散佈圖和折線圖網格的其他用途，包括分面網格。挑戰自己使用另一個資料集建立分面網格，也許可以選用之前課程中用過的資料集。留意建立圖表需要多久，並小心考慮使用這些技巧時需要繪製多少個網格。
 
 ## [課後測驗](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-## 回顧與自學
+## 複習及自學
 
-折線圖可以很簡單，也可以非常複雜。閱讀 [Seaborn 文檔](https://seaborn.pydata.org/generated/seaborn.lineplot.html) 中的各種構建方法。嘗試使用文檔中列出的其他方法來增強您在本課中構建的折線圖。
+折線圖可以很簡單，也可以相當複雜。閱讀一下 [Seaborn 文件](https://seaborn.pydata.org/generated/seaborn.lineplot.html) 中介紹的各種繪製方式。試用文件中列出的其他方法，改進本課建立的折線圖。
+
 ## 作業
 
 [深入蜂巢](assignment.md)
 
 ---
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而產生的任何誤解或錯誤解讀概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

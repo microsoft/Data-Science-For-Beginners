@@ -1,171 +1,171 @@
-# 製作有意義的視覺化圖表
+# 製作有意義的視覺化
 
-|![ 由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記 ](../../../../../translated_images/zh-TW/13-MeaningfulViz.4db6f1997e519908.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/zh-TW/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| 有意義的視覺化圖表 - _手繪筆記由 [@nitya](https://twitter.com/nitya) 提供_ |
+| 有意義的視覺化 - _Sketchnote 繪製者 [@nitya](https://twitter.com/nitya)_ |
 
-> 「如果你對數據施加足夠的壓力，它會承認任何事情。」-- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> 「只要把資料折磨得夠久，它就會招認任何事」—— [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-作為一名數據科學家，基本技能之一就是能夠創建有意義的數據視覺化，幫助回答你可能有的問題。在進行數據視覺化之前，你需要確保數據已經像之前課程中那樣被清理和準備好。之後，你就可以開始決定如何最好地呈現數據。
+資料科學家的基本技能之一，是能夠建立有意義的資料視覺化，協助回答你可能有的問題。在將資料視覺化之前，你需要先確認資料已經清理並準備妥當，就像你在先前的課程中所做的一樣。完成後，你就可以開始決定如何呈現資料最合適。
 
-在本課中，你將學習：
+在本課程中，你將複習：
 
-1. 如何選擇正確的圖表類型  
-2. 如何避免誤導性的圖表  
-3. 如何使用顏色  
-4. 如何設計圖表以提高可讀性  
-5. 如何構建動畫或3D圖表解決方案  
-6. 如何創建有創意的視覺化  
+1. 如何選擇正確的圖表類型
+2. 如何避免誤導性的圖表
+3. 如何運用色彩
+4. 如何設定圖表樣式，提升易讀性
+5. 動畫或 3D 何時有幫助，何時會遮蔽資料
+6. 如何製作富有創意的視覺化
 
-## [課前測驗](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
 ## 選擇正確的圖表類型
 
-在之前的課程中，你已經嘗試使用 Matplotlib 和 Seaborn 創建各種有趣的數據視覺化。通常，你可以根據這張表格選擇[合適的圖表類型](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/)來回答你的問題：
+在先前的課程中，你使用 ggplot2 和 base R 建立圖表。請根據你提出的問題，選擇 [合適的圖表類型](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) 並參考這張表：
 
-| 你的需求：               | 你應該使用：                 |
+| 你需要：               | 建議使用：                 |
 | -------------------------- | ------------------------------- |
-| 展示隨時間變化的數據趨勢 | 折線圖                         |
-| 比較類別                 | 條形圖、圓餅圖                 |
-| 比較總量                 | 圓餅圖、堆疊條形圖             |
-| 展示關係                 | 散點圖、折線圖、分面圖、雙折線圖 |
-| 展示分佈                 | 散點圖、直方圖、箱形圖         |
-| 展示比例                 | 圓餅圖、甜甜圈圖、華夫圖       |
+| 呈現隨時間變化的資料趨勢 | 折線圖                            |
+| 比較類別         | 以零為基準的長條圖        |
+| 比較總量與部分   | 長條圖、堆疊長條圖                |
+| 呈現關係         | 散佈圖；使用分面比較群組 |
+| 呈現分布         | 直方圖、盒鬚圖、小提琴圖          |
+| 呈現比例           | 長條圖；若整體中的部分不多，可使用圓餅圖、甜甜圈圖或華夫圖 |
 
-> ✅ 根據數據的組成，你可能需要將其從文本轉換為數值，才能支持某些圖表。
+> ✅ 繪圖前先將文字形式的數值轉換為數字，並檢查單位與缺漏值。只有在連接觀測值具有意義時才使用折線，例如時間序列；類別名稱並不會自動形成連續尺度。
 
 ## 避免誤導
 
-即使數據科學家謹慎地為數據選擇了正確的圖表類型，數據仍然可能以某種方式被展示來證明某個觀點，往往以犧牲數據本身為代價。有許多關於誤導性圖表和信息圖的例子！
+即使資料科學家謹慎地為資料選擇了正確的圖表，仍有許多方法可以呈現資料來證明某個論點，而往往會損害資料本身的可信度。誤導性的圖表和資訊圖表有許多例子!
 
-[![Alberto Cairo 的《圖表如何說謊》](../../../../../translated_images/zh-TW/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "圖表如何說謊")
+[![Alberto Cairo 著《How Charts Lie》](../../../../../translated_images/zh-TW/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 點擊上方圖片觀看關於誤導性圖表的會議演講
+> 🎥 點選上方圖片，觀看一場探討誤導性圖表的研討會演講
 
-這張圖表反轉了 X 軸，根據日期顯示了與事實相反的內容：
+這張圖依日期反轉 X 軸，呈現與事實相反的趨勢：
 
-![壞圖表 1](../../../../../translated_images/zh-TW/bad-chart-1.596bc93425a8ac30.webp)
+![錯誤圖表 1](../../../../../translated_images/zh-TW/bad-chart-1.596bc93425a8ac30.webp)
 
-[這張圖表](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) 更加誤導，因為視線被吸引到右側，讓人得出結論：隨著時間推移，各縣的 COVID 病例數量下降了。事實上，如果仔細查看日期，你會發現它們被重新排列以製造這種誤導性的下降趨勢。
+[這張圖表](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) 更具誤導性，因為視線會被引向右方，讓人得出 COVID 病例數隨時間在各郡都減少的結論。事實上，只要仔細查看日期，就會發現日期被重新排列，造成這種誤導性的下降趨勢。
 
-![壞圖表 2](../../../../../translated_images/zh-TW/bad-chart-2.62edf4d2f30f4e51.webp)
+![錯誤圖表 2](../../../../../translated_images/zh-TW/bad-chart-2.62edf4d2f30f4e51.webp)
 
-這個臭名昭著的例子使用了顏色和反轉的 Y 軸來誤導：與其得出槍支友好立法通過後槍支死亡人數激增的結論，事實上視線被誤導以為情況正好相反：
+這個例子運用了色彩和反轉的垂直軸：死亡人數較多的資料點出現在頁面較下方的位置。這可能會讓增加看起來像是減少。圖表中法律實施的時間，本身並不能證明該法律造成了變化：
 
-![壞圖表 3](../../../../../translated_images/zh-TW/bad-chart-3.e201e2e915a230bc.webp)
+![錯誤圖表 3](../../../../../translated_images/zh-TW/bad-chart-3.e201e2e915a230bc.webp)
 
-這張奇怪的圖表展示了比例如何被操縱，效果令人啼笑皆非：
+這張奇特的圖表展示了比例如何被操弄，效果令人捧腹：
 
-![壞圖表 4](../../../../../translated_images/zh-TW/bad-chart-4.8872b2b881ffa96c.webp)
+![錯誤圖表 4](../../../../../translated_images/zh-TW/bad-chart-4.8872b2b881ffa96c.webp)
 
-比較無法比較的事物是另一種陰險的手段。有一個[精彩的網站](https://tylervigen.com/spurious-correlations)專門展示「虛假的相關性」，顯示像緬因州離婚率與人造黃油消耗量這樣的「事實」。Reddit 上也有一個群組收集了[數據的醜陋用法](https://www.reddit.com/r/dataisugly/top/?t=all)。
+虛 <strong>假相關</strong> 是表面上存在的統計關聯，但無法證明兩者具有有意義的因果關係。 [《Spurious Correlations》](https://tylervigen.com/spurious-correlations) 以彼此無關的時間序列說明這點，例如離婚率與人造奶油消費量。Reddit 上也有一個社群蒐集 [容易誤導或令人困惑的圖表](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-了解視線如何容易被誤導性圖表欺騙是很重要的。即使數據科學家的意圖是好的，選擇一個不合適的圖表類型（例如顯示過多類別的圓餅圖）也可能具有誤導性。
+了解視覺很容易被誤導性圖表欺騙，這一點非常重要。即使資料科學家的出發點是好的，選擇不恰當的圖表類型，例如用圓餅圖呈現過多類別，也可能造成誤導。
 
-## 顏色
+## 色彩
 
-從上面「佛羅里達槍支暴力」的圖表中可以看到，顏色可以為圖表提供額外的意義層次，特別是那些不是使用 ggplot2 和 RColorBrewer 等庫設計的圖表，這些庫自帶經過驗證的顏色庫和調色板。如果你是手動製作圖表，可以稍微學習一下[色彩理論](https://colormatters.com/color-and-design/basic-color-theory)。
+你可以從上方的「佛羅里達州槍枝暴力」圖表看到，色彩能為圖表增添一層意義，尤其是使用 ggplot2 和 RColorBrewer 等未內建多種經過審核的色彩函式庫與調色盤的函式庫所製作的圖表。如果你要手動製作圖表，不妨花點時間了解 [色彩理論](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ 在設計圖表時，請注意無障礙性是視覺化的一個重要方面。你的一些用戶可能是色盲——你的圖表是否對視覺障礙用戶友好？
+> ✅ 不要只依賴色彩。請加入直接標籤、容易區分的標記形狀或線條樣式、足夠的對比，以及文字摘要或資料表。工具提示應作為補充，而非取代無須滑鼠懸停即可取得的資訊。
 
-選擇圖表顏色時要小心，因為顏色可能傳達你未曾預料的含義。上面「身高」圖表中的「粉紅女士」傳遞了一種明顯的「女性化」意義，這增加了圖表本身的怪異感。
+色彩所代表的意義會因文化和情境而異；紅色不一定代表危險，綠色也不一定代表成功。請用標籤說明對應關係，不要期待讀者自行推斷。
 
-雖然[顏色的意義](https://colormatters.com/color-symbolism/the-meanings-of-colors)可能因地區而異，並且根據色調的不同而改變，但一般來說，顏色的意義包括：
+請依變數類型選擇調色盤：
 
-| 顏色  | 意義                 |
-| ------ | ------------------- |
-| 紅色  | 力量               |
-| 藍色  | 信任、忠誠         |
-| 黃色  | 快樂、警告         |
-| 綠色  | 生態、幸運、嫉妒   |
-| 紫色  | 快樂               |
-| 橙色  | 活力               |
+| 變數 | 調色盤 | 範例 |
+| --- | --- | --- |
+| 無序類別 | 不暗示排序的不同色彩 | 鳥類物種 |
+| 有序數值 | 連續漸層：清楚呈現由淺至深的變化 | 由低至高的產量 |
+| 以有意義的中點為中心的數值 | 發散色階：從中性色向兩個方向延伸 | 低於或高於零的變化 |
 
-如果你需要為圖表設置自定義顏色，請確保你的圖表既無障礙又符合你想要傳達的意義。
+## 調整圖表樣式以提升易讀性
 
-## 設計圖表以提高可讀性
+如果圖表無法讀取，就沒有意義。請選擇適當的尺寸，確保標籤清晰易讀。如果類別變數有許多較長的標籤，例如州名，可以使用水平長條圖，或將圖表拆分成較小的面板。
 
-如果圖表不可讀，那它就沒有意義！花點時間考慮調整圖表的寬度和高度，使其能夠與數據良好匹配。如果需要顯示一個變量（例如所有 50 個州），盡量將它們垂直顯示在 Y 軸上，以避免水平滾動的圖表。
+為座標軸加上標籤，必要時提供圖例，並提供工具提示，以利理解資料。
 
-標記你的軸，必要時提供圖例，並提供工具提示以便更好地理解數據。
-
-如果你的數據在 X 軸上是文本且冗長，可以將文本傾斜以提高可讀性。[plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) 提供了 3D 繪圖功能，如果你的數據支持的話，可以使用它來製作更高級的數據視覺化。
+如果標籤很長，可以先嘗試換行，再旋轉標籤。選用的 [plot3D 套件](https://cran.r-project.org/web/packages/plot3D/index.html) 可以繪製三維資料，但透視效果可能會遮住資料點並扭曲比較結果。除非第三個維度能回答你的問題，否則建議使用二維視圖或多個小面板。本課程不需要安裝 plot3D。
 
 ![3D 圖表](../../../../../translated_images/zh-TW/3d.db1734c151eee87d.webp)
 
-## 動畫和 3D 圖表展示
+## 動畫與 3D 圖表呈現
 
-當今一些最好的數據視覺化是動畫化的。Shirley Wu 使用 D3 創作了許多令人驚嘆的作品，例如「[電影之花](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)」，每朵花都是一部電影的視覺化。另一個例子是《衛報》的「Bussed Out」，這是一個結合了 Greensock 和 D3 的互動體驗，並採用滾動敘事的文章格式，展示了紐約市如何通過將無家可歸者送出城市來處理這一問題。
+動畫可以幫助讀者理解變化過程，但也可能分散注意力，或讓人更難記住比較結果。設計動畫圖表時，請提供暫停控制、尊重減少動態效果的偏好，並提供靜態摘要。
 
-![Bussed Out](../../../../../translated_images/zh-TW/busing.8157cf1bc89a3f65.webp)
+一個歷史案例是《衛報》的 *Bussed Out*, 該作品結合互動地圖與圖表，以及可捲動的文章，探討將無家可歸者遷移至美國各地的計畫。請將此視為敘事範例，而非目前的函式庫設定指南。
 
-> 「Bussed Out: How America Moves its Homeless」來自[衛報](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study)。視覺化由 Nadieh Bremer 和 Shirley Wu 創作。
+![以巴士遷移](../../../../../translated_images/zh-TW/busing.8157cf1bc89a3f65.webp)
 
-雖然本課不足以深入教授這些強大的視覺化庫，但你可以嘗試在 Vue.js 應用中使用 D3，通過一個庫來展示《危險關係》這本書的動畫化社交網絡視覺化。
+> 《Bussed Out: How America Moves its Homeless》，來自 [《衛報》](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study)。視覺化由 Nadieh Bremer 與 Shirley Wu 製作
 
-> 《危險關係》是一部書信體小說，或以一系列信件形式呈現的小說。由 Choderlos de Laclos 於 1782 年創作，講述了 18 世紀末法國貴族中兩位主角 Vicomte de Valmont 和 Marquise de Merteuil 的惡毒、道德淪喪的社交操縱故事。最終兩人都走向毀滅，但在此之前造成了巨大的社會破壞。小說以他們寫給圈內各人的信件形式展開，策劃復仇或僅僅是製造麻煩。創建這些信件的視覺化，來發現敘事中的主要關鍵人物。
+本課程無法深入教學這些強大的視覺化函式庫，不過你可以在 Vue.js 應用程式中使用函式庫嘗試 D3，將《危險關係》這本書的視覺化呈現為動畫社交網路。
 
-你將完成一個網頁應用，展示這個社交網絡的動畫化視圖。它使用了一個基於 Vue.js 和 D3 的庫來創建[網絡視覺化](https://github.com/emiliorizzo/vue-d3-network)。應用運行時，你可以在屏幕上拖動節點來重新排列數據。
+> *《危險關係》* (1782)由 Choderlos de Laclos 所著，是一部 <strong>書信體小說</strong>: 以書信呈現的故事。書中角色包括 Valmont 子爵與 Merteuil 侯爵夫人。將寄件者與收件者繪製成圖，可讓你探索人物之間的通信關係，但不要因此將圖表視為故事的完整呈現。
 
-![危險關係](../../../../../translated_images/zh-TW/liaisons.90ce7360bcf84765.webp)
+你將使用以下工具完成一個網頁應用程式： [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network)、D3 和 Vue 的相容性建置版本。 <strong>節點</strong> 代表一個角色； <strong>連結</strong>, 或邊，代表一封信件。力導向模擬會移動節點，以產生易讀的版面配置。拖曳節點會改變其位置，不會改變底層的通信資料。距離是版面配置的選擇，不是友情或重要性的衡量方式。
 
-## 專案：使用 D3.js 構建一個展示網絡的圖表
+這個較舊的圖表元件保留供本練習使用，並非原生的 Vue 3 實作。請使用專案中已簽入的相依套件，不要以外部教學中的版本取代。動畫視圖沒有提供完整的無障礙替代內容：若要改作他用，請加入寄件者與收件者表格及文字摘要。
 
-> 本課文件夾中包含一個 `solution` 文件夾，你可以在其中找到完整的專案作為參考。
+![《危險關係》](../../../../../translated_images/zh-TW/liaisons.90ce7360bcf84765.webp)
 
-1. 按照起始文件夾根目錄中的 README.md 文件中的指示進行操作。在安裝專案依賴項之前，確保你的機器上已運行 NPM 和 Node.js。
+## 專案：使用 D3.js 建立網路圖表
 
-2. 打開 `starter/src` 文件夾。你會發現一個 `assets` 文件夾，其中有一個 .json 文件，包含小說中的所有信件，按編號排列，並帶有「to」和「from」的註釋。
+> 這個 R 學習路徑與 JavaScript 學習路徑共用 [入門範本](../../13-meaningful-visualizations/starter/README.md) 和 [解答](../../13-meaningful-visualizations/solution/README.md) ；沒有獨立的本機網頁應用程式。
 
-3. 完成 `components/Nodes.vue` 中的代碼以啟用視覺化。找到名為 `createLinks()` 的方法，並添加以下嵌套循環。
+1. 請按照上方連結的共用入門範本 README 中的指示操作。安裝專案的相依套件前，請確認你已安裝 npm 和受支援的 Node.js 版本。
 
-遍歷 .json 對象以捕獲信件的「to」和「from」數據，並構建 `links` 對象，以便視覺化庫可以使用它：
+2. 開啟 `3-Data-Visualization/13-meaningful-visualizations/starter/src`。其 `assets` 資料夾內有編號的信件，並標註了「收件者」和「寄件者」。
+
+3. 在 `createLinks()` 中完成 `components/Nodes.vue` ，並使用下方的查找表。名稱必須完全相符；兩個資料集都一致使用 `Cécile Volanges` (包括原本拼法為 `Cécile de Volanges`).
+
+的第 1 封信。建立一個從角色名稱對應至節點 ID 的查找表，然後在 `links` 陣列中為每封信建立一個項目。遇到無法辨識的名稱時應拒絕處理，不要默默地將信件連到錯誤的角色：
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-從終端運行你的應用（npm run serve），享受視覺化的樂趣！
+使用 `Map.has`檢查是否包含：節點 ID `0` 有效，但遇到未知名稱時必須報錯，不可沿用前一封信的端點。重新建立時應取代陣列，而不是重複新增邊。請參閱 [共用課程](../../13-meaningful-visualizations/README.md) 中的圖表回歸指令，以及預期的 15 個節點和 176 條連結。
+
+從共用入門範本目錄執行 `npm run serve` 並檢查圖表。解讀網路之前，請先將幾條連結與信件記錄進行比對。
 
 ## 🚀 挑戰
 
-在互聯網上探索誤導性的視覺化圖表。作者是如何欺騙用戶的，這是有意的嗎？嘗試修正這些圖表，展示它們應有的樣子。
+瀏覽網路，找出誤導性的視覺化。作者如何誤導讀者？這是刻意的嗎？試著修正這些視覺化，呈現它們原本應有的樣貌。
 
-## [課後測驗](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-## 回顧與自學
+## 複習與自學
 
-以下是一些關於誤導性數據視覺化的文章：
+以下是一些關於誤導性資料視覺化的延伸閱讀：
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-看看這些有趣的歷史資產和文物視覺化：
+探索這些歷史資產與文物的視覺化：
 
 https://handbook.pubpub.org/
 
-閱讀這篇文章，了解動畫如何增強你的視覺化效果：
+閱讀這篇文章，了解動畫如何增進視覺化效果：
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## 作業
 
-[創建你自己的自定義視覺化](assignment.md)
+[建立自己的自訂視覺化](../../13-meaningful-visualizations/assignment.md)
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

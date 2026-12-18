@@ -1,26 +1,26 @@
 # 疑難排解指南
 
-本指南提供了解決在使用《初學者的數據科學》課程時可能遇到的常見問題的方法。
+本指南為您提供解決方案，協助處理使用「初學者資料科學」課程時可能遇到的常見問題。
 
 ## 目錄
 
-- [Python 和 Jupyter 問題](../..)
-- [套件和依賴問題](../..)
-- [Jupyter Notebook 問題](../..)
-- [測驗應用程式問題](../..)
-- [Git 和 GitHub 問題](../..)
-- [Docsify 文件問題](../..)
-- [數據和文件問題](../..)
-- [性能問題](../..)
-- [尋求額外幫助](../..)
+- [Python 和 Jupyter 問題](#python-and-jupyter-issues)
+- [套件和相依性問題](#package-and-dependency-issues)
+- [Jupyter Notebook 問題](#jupyter-notebook-issues)
+- [測驗應用程式問題](#quiz-application-issues)
+- [Git 和 GitHub 問題](#git-and-github-issues)
+- [Docsify 文件問題](#docsify-documentation-issues)
+- [資料和檔案問題](#data-and-file-issues)
+- [效能問題](#performance-issues)
+- [取得更多協助](#getting-additional-help)
 
 ## Python 和 Jupyter 問題
 
-### 找不到 Python 或版本錯誤
+### 找不到 Python 或版本不正確
 
-**問題：** `python: command not found` 或 Python 版本錯誤
+**問題:** `python: command not found` 或 Python 版本不正確
 
-**解決方法：**
+**解決方案:**
 
 ```bash
 # Check Python version
@@ -36,47 +36,48 @@ alias pip=pip3
 python3 -m pip install jupyter
 ```
 
-**Windows 解決方法：**
-1. 從 [python.org](https://www.python.org/) 重新安裝 Python
-2. 安裝過程中勾選 "Add Python to PATH"
-3. 重啟終端/命令提示符
+**Windows 解決方案:**
 
-### 虛擬環境啟動問題
+1. 從以下位置重新安裝 Python： [python.org](https://www.python.org/)
+2. 安裝時，勾選「Add Python to PATH」
+3. 重新啟動終端機/命令提示字元
 
-**問題：** 虛擬環境無法啟動
+### 虛擬環境啟用問題
 
-**解決方法：**
+**問題:** 無法啟用虛擬環境
 
-**Windows：**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+**解決方案:**
 
-# Then activate
-venv\Scripts\activate
+**Windows:**
+
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
-**macOS/Linux：**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
+**macOS/Linux:**
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**驗證啟動：**
+**確認是否已啟用:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
 ### Jupyter 核心問題
 
-**問題：** "Kernel not found" 或 "Kernel keeps dying"
+**問題:** 「找不到核心」或「核心不斷停止」
 
-**解決方法：**
+**解決方案:**
 
 ```bash
 # Reinstall kernel
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**問題：** Jupyter 中的 Python 版本錯誤
+**問題:** Jupyter 中的 Python 版本不正確
 
-**解決方法：**
+**解決方案:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,13 +105,13 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## 套件和依賴問題
+## 套件和相依性問題
 
 ### 匯入錯誤
 
-**問題：** `ModuleNotFoundError: No module named 'pandas'`（或其他套件）
+**問題:** `ModuleNotFoundError: No module named 'pandas'` (或其他套件)
 
-**解決方法：**
+**解決方案:**
 
 ```bash
 # Ensure virtual environment is activated
@@ -120,7 +122,7 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
@@ -128,9 +130,9 @@ python -c "import pandas; print(pandas.__version__)"
 
 ### Pip 安裝失敗
 
-**問題：** `pip install` 因權限錯誤失敗
+**問題:** `pip install` 因權限錯誤而失敗
 
-**解決方法：**
+**解決方案:**
 
 ```bash
 # Use --user flag
@@ -142,96 +144,83 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**問題：** `pip install` 因 SSL 憑證錯誤失敗
+**問題:** `pip install` 因 SSL 憑證錯誤而失敗
 
-**解決方法：**
+**解決方案:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
-
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+檢查系統時鐘、Proxy 設定和憑證鏈。在受管理的網絡上，請向管理員索取核准使用的套件設定和 CA 憑證。請保持啟用憑證驗證；不要使用 `--trusted-host` 來略過失敗的信任檢查。請勿將私人套件來源網址或認證資料複製到課程檔案中。
 
 ### 套件版本衝突
 
-**問題：** 套件版本不兼容
+**問題:** 套件版本不相容
 
-**解決方法：**
+**解決方案:**
 
 ```bash
 # Create fresh virtual environment
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ## Jupyter Notebook 問題
 
 ### Jupyter 無法啟動
 
-**問題：** 找不到 `jupyter notebook` 命令
+**問題:** `jupyter lab` 找不到命令
 
-**解決方法：**
+**解決方案:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook 無法加載或保存
+### Notebook 無法載入或儲存
 
-**問題：** "Notebook failed to load" 或保存錯誤
+**問題:** 「Notebook 載入失敗」或儲存錯誤
 
-**解決方法：**
+**解決方案:**
 
-1. 檢查文件權限
+1. 檢查檔案權限
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. 檢查文件是否損壞
+2. 檢查檔案是否損毀
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. 清除 Jupyter 緩存
-```bash
-jupyter notebook --clear-cache
-```
+3. 先儲存一份工作副本，然後關閉並重新開啟 JupyterLab。如果檔案本身不是有效的 JSON，清除瀏覽器快取也無法修復；請將檔案與原始儲存庫版本比較，且不要覆寫尚未儲存的工作。
 
-### 單元格無法執行
+### 儲存格無法執行
 
-**問題：** 單元格卡在 "In [*]" 或執行時間過長
+**問題:** 儲存格停留在「In [*]」或執行很久
 
-**解決方法：**
+**解決方案:**
 
-1. **中斷核心：** 點擊 "Interrupt" 按鈕或按 `I, I`
-2. **重啟核心：** 核心菜單 → Restart
-3. **檢查代碼中的無限循環**
-4. **清除輸出：** Cell → All Output → Clear
+1. <strong>中斷核心</strong>: 按一下「Interrupt」按鈕，或按下 `I, I`
+2. <strong>重新啟動核心</strong>: 核心選單 → 重新啟動
+3. <strong>檢查是否有無限迴圈</strong> 在您的程式碼中
+4. <strong>清除輸出</strong>: 儲存格 → 所有輸出 → 清除
 
-### 圖表無法顯示
+### 圖表未顯示
 
-**問題：** `matplotlib` 圖表未在 Notebook 中顯示
+**問題:** `matplotlib` 圖表沒有在 Notebook 中顯示
 
-**解決方法：**
+**解決方案:**
 
 ```python
 # Add magic command at the top of notebook
@@ -244,84 +233,70 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**互動式圖表的替代方法：**
+**互動式圖表（選用）:** 請安裝相容的 `ipympl` 後端，再使用以下僅限 Notebook 使用的 magic 命令。課程的標準檢查使用靜態圖表，不需要此項目。
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
 ## 測驗應用程式問題
 
-### npm install 失敗
+### npm ci 失敗
 
-**問題：** `npm install` 過程中出現錯誤
+**問題:** 執行期間發生錯誤 `npm ci`
 
-**解決方法：**
+**解決方案:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
+
+保留已納入版本控制的鎖定檔。請勿刪除它，也不要使用 `--legacy-peer-deps` 來掩蓋相依性衝突。如果錯誤與驗證或網絡有關，請使用組織核准的套件設定。提出支援請求時，請提供確切錯誤訊息和執行環境版本，但請移除權杖和私人主機詳細資料。
 
 ### 測驗應用程式無法啟動
 
-**問題：** `npm run serve` 失敗
+**問題:** `npm run serve` 執行失敗
 
-**解決方法：**
+**解決方案:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### 端口已被佔用
+### 連接埠已被使用
 
-**問題：** "Port 8080 is already in use"
+**問題:** 測驗應用程式的預設連接埠 5173 已被使用。
 
-**解決方法：**
+**解決方案:** 使用 Vite 顯示的網址；它可能會改用其他連接埠。您也可以明確選擇未被使用的連接埠。不要只為了騰出連接埠而終止無關的應用程式。
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### 測驗無法加載或顯示空白頁面
+### 測驗無法載入或頁面空白
 
-**問題：** 測驗應用程式加載但顯示空白頁面
+**問題:** 測驗應用程式已載入，但畫面空白
 
-**解決方法：**
+**解決方案:**
 
-1. 檢查瀏覽器控制台中的錯誤（F12）
-2. 清除瀏覽器緩存和 Cookie
-3. 嘗試使用其他瀏覽器
-4. 確保 JavaScript 已啟用
-5. 檢查是否有廣告攔截器干擾
+1. 檢查瀏覽器主控台是否有錯誤 (F12)
+2. 清除瀏覽器快取和 Cookie
+3. 試用其他瀏覽器
+4. 確認已啟用 JavaScript
+5. 檢查是否有廣告封鎖程式造成干擾
 
 ```bash
 # Rebuild the app
@@ -331,19 +306,21 @@ npm run serve
 
 ## Git 和 GitHub 問題
 
-### Git 未被識別
+### 無法辨識 Git
 
-**問題：** `git: command not found`
+**問題:** `git: command not found`
 
-**解決方法：**
+**解決方案:**
 
-**Windows：**
-- 從 [git-scm.com](https://git-scm.com/) 安裝 Git
-- 安裝後重啟終端
+**Windows:**
 
-**macOS：**
+- 從以下位置安裝 Git： [git-scm.com](https://git-scm.com/)
+- 安裝後重新啟動終端機
 
-> **注意：** 如果尚未安裝 Homebrew，請按照 [https://brew.sh/](https://brew.sh/) 的指示先進行安裝。
+**macOS:**
+
+> **注意:** 如果尚未安裝 Homebrew，請按照以下位置的指示 [https://brew.sh/](https://brew.sh/) 先安裝 Homebrew。
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -352,17 +329,18 @@ brew install git
 xcode-select --install
 ```
 
-**Linux：**
+**Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### 克隆失敗
+### 複製儲存庫失敗
 
-**問題：** `git clone` 因身份驗證錯誤失敗
+**問題:** `git clone` 因驗證錯誤而失敗
 
-**解決方法：**
+**解決方案:**
 
 ```bash
 # Use HTTPS URL
@@ -373,11 +351,11 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### 許可權被拒絕（publickey）
+### 拒絕存取 (publickey)
 
-**問題：** SSH 密鑰身份驗證失敗
+**問題:** SSH 金鑰驗證失敗
 
-**解決方法：**
+**解決方案:**
 
 ```bash
 # Generate SSH key
@@ -394,11 +372,11 @@ ssh-add ~/.ssh/id_ed25519
 
 ## Docsify 文件問題
 
-### Docsify 命令未找到
+### 找不到 Docsify 命令
 
-**問題：** `docsify: command not found`
+**問題:** `docsify: command not found`
 
-**解決方法：**
+**解決方案:**
 
 ```bash
 # Install globally
@@ -418,11 +396,11 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### 文件無法加載
+### 文件未載入
 
-**問題：** Docsify 啟動但內容無法加載
+**問題:** Docsify 伺服器已啟動，但內容未載入
 
-**解決方法：**
+**解決方案:**
 
 ```bash
 # Ensure you're in the repository root
@@ -437,24 +415,24 @@ docsify serve --port 3000
 # Check browser console for errors (F12)
 ```
 
-### 圖片無法顯示
+### 圖片未顯示
 
-**問題：** 圖片顯示為斷鏈圖標
+**問題:** 圖片顯示為損毀連結圖示
 
-**解決方法：**
+**解決方案:**
 
-1. 檢查圖片路徑是否為相對路徑
-2. 確保圖片文件存在於倉庫中
-3. 清除瀏覽器緩存
-4. 驗證文件擴展名是否匹配（某些系統對大小寫敏感）
+1. 確認圖片路徑為相對路徑
+2. 確認儲存庫中有圖片檔案
+3. 清除瀏覽器快取
+4. 確認檔案副檔名相符 (部分系統會區分大小寫)
 
-## 數據和文件問題
+## 資料和檔案問題
 
-### 文件未找到錯誤
+### 找不到檔案錯誤
 
-**問題：** 加載數據時出現 `FileNotFoundError`
+**問題:** `FileNotFoundError` 載入資料時
 
-**解決方法：**
+**解決方案:**
 
 ```python
 import os
@@ -475,9 +453,9 @@ print(os.path.exists('data/filename.csv'))
 
 ### CSV 讀取錯誤
 
-**問題：** 讀取 CSV 文件時出現錯誤
+**問題:** 讀取 CSV 檔案時發生錯誤
 
-**解決方法：**
+**解決方案:**
 
 ```python
 import pandas as pd
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### 大型數據集的內存錯誤
+### 大型資料集的記憶體錯誤
 
-**問題：** 加載大型文件時出現 `MemoryError`
+**問題:** `MemoryError` 載入大型檔案時
 
-**解決方法：**
+**解決方案:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -518,20 +497,21 @@ df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
 df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 ```
 
-## 性能問題
+## 效能問題
 
-### Notebook 性能緩慢
+### Notebook 執行緩慢
 
-**問題：** Notebook 運行速度非常慢
+**問題:** Notebook 執行速度非常慢
 
-**解決方法：**
+**解決方案:**
 
-1. **重啟核心並清除輸出**
-   - 核心 → Restart & Clear Output
+1. <strong>重新啟動核心並清除輸出</strong>
+   - 核心 → 重新啟動並清除輸出
 
 2. **關閉未使用的 Notebook**
 
-3. **優化代碼：**
+3. **最佳化程式碼:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **抽樣大型數據集：**
+4. **抽樣大型資料集:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### 瀏覽器崩潰
+### 瀏覽器當機
 
-**問題：** 瀏覽器崩潰或無響應
+**問題:** 瀏覽器當機或沒有回應
 
-**解決方法：**
+**解決方案:**
 
-1. 關閉未使用的標籤
-2. 清除瀏覽器緩存
-3. 增加瀏覽器內存（Chrome：`chrome://settings/system`）
-4. 使用 JupyterLab 替代：
+1. 關閉未使用的分頁
+2. 清除瀏覽器快取
+3. 增加瀏覽器記憶體 (Chrome： `chrome://settings/system`)
+4. 改用 JupyterLab：
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## 尋求額外幫助
+## 取得更多協助
 
-### 在尋求幫助之前
+### 提出求助前
 
-1. 檢查本疑難排解指南
-2. 搜索 [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. 查看 [INSTALLATION.md](INSTALLATION.md) 和 [USAGE.md](USAGE.md)
-4. 嘗試在線搜索錯誤信息
+1. 查看本疑難排解指南
+2. 搜尋 [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. 查閱 [INSTALLATION.md](INSTALLATION.md) 和 [USAGE.md](USAGE.md)
+4. 嘗試在網上搜尋錯誤訊息
 
-### 如何尋求幫助
+### 如何提出求助
 
-在創建問題或尋求幫助時，請提供以下信息：
+建立 Issue 或提出求助時，請提供：
 
-1. **操作系統：** Windows、macOS 或 Linux（哪個發行版）
-2. **Python 版本：** 運行 `python --version`
-3. **錯誤信息：** 複製完整的錯誤信息
-4. **重現步驟：** 錯誤發生前的操作
-5. **已嘗試的解決方法：** 您已經嘗試過的解決方案
+1. <strong>作業系統</strong>: Windows、macOS 或 Linux (使用哪個發行版)
+2. **Python 版本**: 執行 `python --version`
+3. <strong>錯誤訊息</strong>: 複製完整錯誤訊息
+4. <strong>重現步驟</strong>: 錯誤發生前您執行了甚麼操作
+5. <strong>您已嘗試的方法</strong>: 您已嘗試過的解決方案
 
-**範例：**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+**範例:**
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ jupyter lab
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
 ### 社群資源
 
-- **GitHub Issues：** [創建問題](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord：** [加入我們的社群](https://aka.ms/ds4beginners/discord)
-- **討論區：** [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn：** [問答論壇](https://docs.microsoft.com/answers/)
+- **GitHub Issues**: [回報可重現的課程或範例錯誤](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [在指定頻道提出課程或設定問題](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [問答論壇](https://docs.microsoft.com/answers/)
 
 ### 相關文件
 
-- [INSTALLATION.md](INSTALLATION.md) - 安裝指南
-- [USAGE.md](USAGE.md) - 如何使用課程
-- [CONTRIBUTING.md](CONTRIBUTING.md) - 如何貢獻
-- [README.md](README.md) - 項目概述
+- [INSTALLATION.md](INSTALLATION.md) - 設定指示
+- [USAGE.md](USAGE.md) - 如何使用課程內容
+- [CONTRIBUTING.md](CONTRIBUTING.md) - 如何作出貢獻
+- [README.md](README.md) - 專案概覽
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而產生的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

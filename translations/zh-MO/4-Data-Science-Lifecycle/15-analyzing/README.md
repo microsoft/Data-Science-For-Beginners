@@ -1,55 +1,63 @@
-# 數據科學生命周期：分析
+# 數據科學生命週期：分析yzing
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-MO/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
-| 數據科學生命周期：分析 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| 數據科學生命週期：分析 - _手繪筆記由 [@nitya](https://twitter.com/nitya)_ |
 
 ## [課前測驗](https://ff-quizzes.netlify.app/en/ds/quiz/28)
 
-在數據生命周期中的分析階段，確認數據是否能回答所提出的問題或解決特定問題。這一步驟也可以用來確認模型是否正確地解決了這些問題。本課程專注於探索性數據分析（Exploratory Data Analysis，EDA），這是一種用於定義數據特徵和關係的技術，並可用於為建模準備數據。
+## 學習目標和先備知識
 
-我們將使用 [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) 的示例數據集，展示如何使用 Python 和 Pandas 庫來應用這些技術。該數據集包含一些常見單詞在電子郵件中的出現次數，這些電子郵件的來源是匿名的。使用此目錄中的 [notebook](notebook.ipynb) 來跟隨學習。
+使用課程的 Python 環境，並啟動本課程的筆記本
+目錄。承接第 7 課和第 14 課，您將總結、抽樣並
+查詢數據；識別不一致之處；並解釋為何模式本身並不能證明因果關係或代表性。
+本身並不能證明因果關係或代表性。
+
+數據生命週期中的分析階段，旨在探究現有數據能否支持某個問題的答案。分析可能會揭示我們需要更多或不同的證據。此階段亦可評估模型是否解決了預期問題。本課程聚焦於探索性數據分析 (EDA)：在建模前用來發掘特徵、關係和局限的技巧。
+
+ 我們會使用一個來自 [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) 的範例數據集，示範如何使用 Python 和 Pandas 程式庫進行分析。此數據集記錄了電郵中一些常見詞語的出現次數，這些電郵的來源不詳。請使用 [筆記本](notebook.ipynb) 來自這個目錄的筆記本跟着操作。
 
 ## 探索性數據分析
 
-在生命周期的捕獲階段，數據被獲取，同時也確定了問題和相關問題，但我們如何知道數據能否支持最終結果呢？  
-回想一下，數據科學家在獲取數據時可能會問以下問題：
--   我是否有足夠的數據來解決這個問題？
--   這些數據的質量是否足以解決這個問題？
--   如果通過這些數據發現了額外的信息，我們是否應該考慮改變或重新定義目標？
+在生命週期的數據收集階段，我們會取得數據，並了解當前的問題和疑問；但我們如何知道這些數據能否支持最終成果？ 
+請回想數據科學家取得數據時可能會提出以下問題：
 
-探索性數據分析是一個了解數據的過程，可以用來回答這些問題，並識別處理數據集時可能面臨的挑戰。讓我們來看看一些用於實現這些目標的技術。
+-   我有足夠的數據來解決這個問題嗎？
+-   數據的質素是否足以應付這個問題？
+-   如果我從這些數據中發現額外資訊，我們是否應考慮更改或重新界定目標？
+探索性數據分析是了解數據的過程，可用來回答這些問題，並識別處理該數據集時會遇到的挑戰。讓我們看看其中一些常用技巧。
 
-## 數據剖析、描述性統計和 Pandas
+## 數據分析、描述性統計和 Pandas
 
-我們如何評估是否有足夠的數據來解決這個問題？數據剖析可以通過描述性統計技術來總結和收集數據集的一些整體信息。數據剖析幫助我們了解可用的數據，而描述性統計幫助我們了解數據的數量。
+我們如何評估是否有足夠的數據來解決這個問題？數據分析可透過描述性統計技巧，概括並收集數據集的一些整體概況。數據分析有助我們了解有哪些數據可用，而描述性統計則有助我們了解各項數據的數量。 
 
-在之前的一些課程中，我們使用 Pandas 的 [`describe()` 函數](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html) 提供了一些描述性統計。它可以提供數據的計數、最大值和最小值、平均值、標準差以及分位數。使用像 `describe()` 函數這樣的描述性統計可以幫助你評估數據的數量以及是否需要更多數據。
+在之前的課程中，我們使用了 pandas 的 [`describe()` 方法](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html) 來概括數值欄。它會提供非缺失值的數量、最小值和最大值、平均值、標準差及分位數。這些摘要有助您檢視數據涵蓋範圍和異常值，但單憑這些資料並不能證明數據足夠或具代表性。
 
 ## 抽樣和查詢
 
-探索大型數據集中的所有內容可能非常耗時，通常是由計算機完成的任務。然而，抽樣是一種理解數據的有用工具，能幫助我們更好地了解數據集中的內容及其代表的意義。通過抽樣，你可以應用概率和統計來對數據得出一些一般性的結論。雖然沒有明確的規則規定應該抽取多少數據，但需要注意的是，抽取的數據越多，對數據的概括就越精確。
+探索大型數據集中的所有資料可能相當耗時。樣本是較小的一部分數據，有助我們檢視資料。規模較大且設計妥善的樣本可以減少隨機不確定性，但單靠樣本大小無法消除選擇偏差。要將結果推廣至整個群體，就必須了解觀察資料的選取方式。筆記本使用 `random_state=42` ，以確保檢視的十行資料可重複取得；但這並不代表原始電郵來源具有代表性。
+Pandas 程式庫中有一個 [`sample()` 函數](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) 可讓您傳入想要取得的隨機樣本數量。 
 
-Pandas 提供了 [`sample()` 函數](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html)，你可以傳遞參數來指定希望獲取的隨機樣本數量。
+一般數據查詢有助您回答一些一般問題和驗證想法。與抽樣不同，查詢可讓您控制並聚焦於您想了解的特定數據部分。 
+這個 [`query()` 方法](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) 會篩選 <strong>資料列</strong> ，並套用條件。在筆記本中， `email_df.query("the < to")` 會選取「to」出現次數多於「the」的電郵。選取欄位則是另一項操作，例如 `email_df[["the", "to"]]`.
 
-對數據進行一般性查詢可以幫助你回答一些普遍的問題和假設。與抽樣相比，查詢允許你控制並專注於數據中你感興趣的特定部分。  
-Pandas 庫中的 [`query()` 函數](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) 允許你選擇列並通過檢索的行獲得關於數據的簡單答案。
+## 透過視覺化進行探索
 
-## 使用可視化進行探索
+您不必等到數據徹底清理和分析完畢才開始建立視覺化圖表。事實上，在探索期間以視覺方式呈現數據，有助識別其中的模式、關係和問題。此外，視覺化亦能讓沒有參與數據管理的人了解情況，並提供機會分享和釐清在數據收集階段未有處理的其他問題。請參閱 [視覺化一節](../../3-Data-Visualization/README.md) 了解一些常見的視覺化探索方法。
 
-你不必等到數據完全清理和分析後再開始創建可視化。事實上，在探索過程中使用可視化可以幫助識別數據中的模式、關係和問題。此外，可視化為那些未參與數據管理的人提供了一種溝通方式，並且可以是一個分享和澄清捕獲階段未解決問題的機會。請參考 [可視化部分](../../../../../../../../../3-Data-Visualization) 了解一些流行的可視化探索方法。
+## 探索並識別不一致之處
 
-## 探索以識別不一致
-
-本課程中的所有主題都可以幫助識別缺失或不一致的值，但 Pandas 提供了一些函數來檢查這些問題。[isna() 或 isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) 可以檢查缺失值。探索這些值在數據中出現的原因是一個重要的步驟，這可以幫助你決定應採取哪些 [措施來解決它們](/2-Working-With-Data/08-data-preparation/notebook.ipynb)。
+本課程涵蓋的所有主題都有助識別缺失值或不一致的值，而 pandas 亦提供一些函數來檢查這些情況。 [isna() 或 isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) 可用來檢查缺失值。探索數據中的這些值時，一個重要環節是查明它們最初為何會變成這樣。這有助您決定應採取哪些 [措施來解決這些問題](../../2-Working-With-Data/08-data-preparation/notebook.ipynb).
 
 ## [課後測驗](https://ff-quizzes.netlify.app/en/ds/quiz/29)
 
 ## 作業
 
-[探索答案](assignment.md)
+[探索並尋找答案](assignment.md)
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
