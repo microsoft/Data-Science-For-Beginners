@@ -1,17 +1,18 @@
-# Simulia Hadithi
+# Simulia hadithi
 
 ## Maelekezo
 
-Sayansi ya Takwimu inahusu kusimulia hadithi. Chagua seti yoyote ya data na andika karatasi fupi kuhusu hadithi unayoweza kusimulia kuhusu hiyo. Unatarajia seti yako ya data kufichua nini? Utafanya nini ikiwa matokeo yake yatakuwa na changamoto? Je, itakuwaje ikiwa data yako haitafichua siri zake kwa urahisi? Fikiria hali ambazo seti yako ya data inaweza kuwasilisha na ziandike.
+Sayansi ya Data inahusu kusimulia hadithi. Chagua seti yoyote ya data na uandike makala fupi kuhusu hadithi unayoweza kusimulia kuihusu. Unatarajia seti yako ya data itafichua nini? Utafanya nini ikiwa mambo itakayofichua yatathibitika kuwa yenye matatizo? Je, ikiwa data yako haitafichua siri zake kwa urahisi? Fikiria hali ambazo seti yako ya data inaweza kuibua na uziandike.
 
-## Rubric
+## Vigezo vya tathmini
 
-Bora Zaidi | Inayotosheleza | Inahitaji Kuboresha
+Bora kabisa | Inatosha | Inahitaji kuboreshwa
 --- | --- | -- |
-
-Insha ya ukurasa mmoja imewasilishwa katika muundo wa .doc ikiwa na seti ya data imeelezwa, imeandikwa, imetolewa sifa, na hadithi yenye mshikamano imewasilishwa kuhusu hiyo ikiwa na mifano ya kina kutoka kwa data.| Insha fupi imewasilishwa kwa muundo usio na maelezo mengi | Insha inakosa mojawapo ya maelezo yaliyo hapo juu.
+Hadithi ya ukurasa mmoja iliyoandikwa kwa Markdown, HTML, PDF au Word inayoeleweka hutaja hadhira yake, inanukuu seti ya data, hutumia uchunguzi mahususi miwili na taswira yenye lebo pamoja na maelezo mbadala ya maandishi, na kueleza kutokuwa na uhakika na vikwazo. | Hadithi inayoeleweka inanukuu seti ya data na kutumia angalau uchunguzi mmoja unaoungwa mkono na ushahidi, lakini hadhira au vikwazo vinahitaji kufafanuliwa. | Hadithi haina maelezo ya chanzo, maelezo yanayofikika au ushahidi wa kuunga mkono madai yake.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

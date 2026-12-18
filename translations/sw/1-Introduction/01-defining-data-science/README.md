@@ -11,6 +11,7 @@
 ## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Data ni Nini?
+
 Katika maisha yetu ya kila siku, tunazungukwa na data kila wakati. Maandishi unayosoma sasa ni data. Orodha ya nambari za simu za marafiki zako kwenye simu yako janja ni data, kama ilivyo saa inayoonyeshwa kwenye saa yako. Kama binadamu, kwa kawaida tunatumia data tunapohesabu pesa tulizo nazo au kuwaandikia marafiki zetu barua.
 
 Hata hivyo, data ilizidi kuwa muhimu sana kompyuta zilipoundwa. Kazi kuu ya kompyuta ni kufanya hesabu, lakini zinahitaji data ili kufanya kazi. Kwa hiyo, tunahitaji kuelewa jinsi kompyuta zinavyohifadhi na kuchakata data.
@@ -33,6 +34,7 @@ Ufafanuzi huu unaangazia vipengele muhimu vifuatavyo vya sayansi ya data:
 > Kipengele kingine muhimu cha Sayansi ya Data ni kwamba huchunguza jinsi data inavyoweza kukusanywa, kuhifadhiwa na kushughulikiwa kwa kutumia kompyuta. Ingawa takwimu hutupatia misingi ya kihisabati, sayansi ya data hutumia dhana za kihisabati kupata uelewa kutoka kwa data.
 
 Mojawapo ya njia (inayohusishwa na [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) za kuiangalia sayansi ya data ni kuichukulia kuwa mfumo tofauti wa kisayansi:
+
 * **Kitegemea uchunguzi**, ambapo tunategemea zaidi uchunguzi na matokeo ya majaribio
 * **Kinadharia**, ambapo dhana mpya hutokana na maarifa ya kisayansi yaliyopo
 * **Kikokotozi**, ambapo tunagundua kanuni mpya kwa kutegemea majaribio ya kikokotozi
@@ -45,51 +47,50 @@ Kwa kuwa data ipo kila mahali, sayansi ya data yenyewe pia ni fani pana inayohus
 <dl>
 <dt>Hifadhidata</dt>
 <dd>
-Jambo muhimu la kuzingatia ni <b>jinsi ya kuhifadhi</b> data, yaani jinsi ya kuipanga ili iweze kuchakatwa haraka zaidi. Kuna aina mbalimbali za hifadhidata zinazohifadhi data iliyopangwa na isiyopangwa, ambazo <a href="../../2-Working-With-Data/README.md">tutazichunguza katika kozi yetu</a>.
+Jambo muhimu la kuzingatia ni <b>jinsi ya kuhifadhi</b> data, yaani jinsi ya kuipanga ili kuruhusu uchakataji wa haraka zaidi. Kuna aina tofauti za hifadhidata zinazohifadhi data iliyopangwa na data isiyopangwa, ambazo <a href="../../2-Working-With-Data/README.md">tutazijadili katika kozi yetu</a>.
 </dd>
 <dt>Data Kubwa</dt>
 <dd>
-Mara nyingi tunahitaji kuhifadhi na kuchakata kiasi kikubwa sana cha data yenye muundo rahisi kwa kadiri. Kuna mbinu na zana maalumu za kuhifadhi data hiyo kwa kuisambaza katika kundi la kompyuta, na kuichakata kwa ufanisi.
+Mara nyingi tunahitaji kuhifadhi na kuchakata kiasi kikubwa sana cha data chenye muundo rahisi kiasi. Kuna mbinu na zana maalum za kuhifadhi data hiyo kwa njia iliyosambazwa kwenye klasta ya kompyuta, na kuichakata kwa ufanisi.
 </dd>
-<dt>Mafunzo ya Mashine</dt>
+<dt>Kujifunza kwa Mashine</dt>
 <dd>
-Njia moja ya kuelewa data ni <b>kuunda modeli</b> itakayoweza kutabiri matokeo yanayohitajika. Kuunda modeli kutokana na data huitwa <b>mafunzo ya mashine</b>. Unaweza kutaka kuangalia <a href="https://aka.ms/ml-beginners">Mafunzo ya Mashine kwa Wanaoanza</a> katika mtaala wetu ili kujifunza zaidi kuihusu.
+Njia moja ya kuelewa data ni <b>kuunda modeli</b> itakayoweza kutabiri matokeo yanayotakiwa. Kutengeneza modeli kutokana na data huitwa <b>kujifunza kwa mashine</b>. Unaweza kutaka kuangalia <a href="https://aka.ms/ml-beginners">Kujifunza kwa Mashine kwa Wanaoanza</a> Mtaala wetu ili ujifunze zaidi kuhusu jambo hilo.
 </dd>
 <dt>Akili Bandia</dt>
 <dd>
-Akili bandia (AI) pia hutegemea data, na inahusisha kuunda modeli tata sana zinazoiga michakato ya kufikiri ya binadamu. Mafunzo ya mashine ni mojawapo ya maeneo ya AI. Mbinu za AI mara nyingi hutuwezesha kubadilisha data isiyopangwa (k.m. lugha ya kawaida) kuwa uelewa uliopangwa.
+Akili bandia (AI) huunda mifumo inayotekeleza kazi kama vile kufikiri, kutambua na kuchakata lugha. Baadhi ya mbinu hutumia modeli zilizojifunza; nyingine hutumia kanuni zilizo wazi. Kujifunza kwa mashine ni eneo moja la AI. Mifumo hii inaweza kusaidia kutoa taarifa zilizopangwa kutoka kwenye maandishi au picha, lakini utabiri wake hauthibitishi kwamba ina uelewa unaofanana na wa binadamu.
 </dd>
-<dt>Uwasilishaji wa Kimuonekano</dt>
+<dt>Uwakilishaji kwa Taswira</dt>
 <dd>
-Kiasi kikubwa sana cha data ni vigumu kwa binadamu kukielewa, lakini tunapounda mawasilisho muhimu ya kimuonekano kwa kutumia data hiyo, tunaweza kuielewa vizuri zaidi na kufikia hitimisho. Kwa hiyo, ni muhimu kujua njia nyingi za kuwasilisha taarifa kimuonekano - jambo ambalo tutalishughulikia katika <a href="../../3-Data-Visualization/README.md">Sehemu ya 3</a> ya kozi yetu. Fani zinazohusiana pia zinajumuisha <b>Infografia</b>, na <b>Mwingiliano wa Binadamu na Kompyuta</b> kwa ujumla. 
+Kiasi kikubwa cha data hakiwezi kueleweka na binadamu, lakini tunapotengeneza taswira zenye manufaa kwa kutumia data hiyo, tunaweza kuielewa vizuri zaidi na kufikia baadhi ya hitimisho. Kwa hiyo, ni muhimu kujua njia nyingi za kuwasilisha taarifa kwa taswira—jambo tutakalojadili katika <a href="../../3-Data-Visualization/README.md">Sehemu ya 3</a> ya kozi yetu. Nyanja zinazohusiana pia zinajumuisha <b>Infografiki</b>, na <b>Mwingiliano wa Binadamu na Kompyuta</b> kwa ujumla. 
 </dd>
 </dl>
 
 ## Aina za Data
 
-Kama tulivyokwisha kutaja, data ipo kila mahali. Tunahitaji tu kuikusanya kwa njia sahihi!  Ni muhimu kutofautisha kati ya data **iliyopangwa** na **isiyopangwa** Aina ya kwanza kwa kawaida huwakilishwa katika muundo uliopangwa vizuri, mara nyingi kama jedwali moja au majedwali kadhaa, ilhali ya pili ni mkusanyiko tu wa faili. Wakati mwingine tunaweza pia kuzungumzia data **iliyopangwa kwa kiasi** ambayo ina aina fulani ya muundo unaoweza kutofautiana sana.
+Kama tulivyotaja tayari, data iko kila mahali. Ni muhimu kutofautisha kati ya aina **zilizopangwa** na **zisizopangwa** za uwakilishi. Data iliyopangwa hufuata skima iliyobainishwa, mara nyingi kama jedwali au mkusanyiko wa majedwali. Maudhui yasiyopangwa, kama vile nathari au picha, hayafuati moja kwa moja skima ya jedwali. **Nusu-muundo** data hutumia vipengele kama vile sehemu zenye majina au lebo bila lazima kushiriki mpangilio mmoja usiobadilika wa jedwali. Faili inaweza kuwa na uwakilishi wowote kati ya hii.
 
-| Iliyopangwa                                                                   | Iliyopangwa kwa kiasi                                                                                | Isiyopangwa                            |
+| Yenye muundo                                                                   | Yenye muundo kiasi                                                                                | Isiyo na muundo                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Orodha ya watu na nambari zao za simu                                      | Kurasa za Wikipedia zenye viungo                                                                     | Maandishi ya Encyclopedia Britannica        |
-| Halijoto katika vyumba vyote vya jengo kwa kila dakika katika miaka 20 iliyopita | Mkusanyiko wa makala za kisayansi katika umbizo la JSON zenye waandishi, tarehe ya uchapishaji na muhtasari | Mahali pa kushiriki faili zenye nyaraka za kampuni     |
-| Data ya umri na jinsia ya watu wote wanaoingia kwenye jengo                  | Kurasa za Intaneti                                                                                 | Video ghafi kutoka kwa kamera ya ufuatiliaji |
+| Orodha ya watu pamoja na nambari zao za simu                                      | Kurasa za Wikipedia zenye viungo                                                                     | Maandishi ya Encyclopedia Britannica        |
+| Joto katika vyumba vyote vya jengo kila dakika kwa miaka 20 iliyopita | Mkusanyiko wa makala za kisayansi katika umbizo la JSON wenye waandishi, tarehe ya kuchapishwa na muhtasari | Hifadhi ya faili zinazoshirikiwa yenye nyaraka za kampuni     |
+| Idadi ya wageni wanaoingia katika jengo kwa saa                              | Kurasa za mtandao                                                                                 | Picha zilizotumiwa kwa ruhusa             |
 
 ## Mahali pa Kupata Data
 
 Kuna vyanzo vingi vinavyowezekana vya data, na haitawezekana kuviorodhesha vyote! Hata hivyo, hebu tutaje baadhi ya maeneo ya kawaida ambapo unaweza kupata data:
 
-* **Iliyopangwa**
-  - **Intaneti ya Vitu** (IoT), ikijumuisha data kutoka kwa vihisi mbalimbali, kama vile vihisi vya halijoto au shinikizo, hutoa data nyingi muhimu. Kwa mfano, ikiwa jengo la ofisi lina vihisi vya IoT, tunaweza kudhibiti joto na mwanga kiotomatiki ili kupunguza gharama. 
-  - **Tafiti** tunazowaomba watumiaji wajaze baada ya kununua au kutembelea tovuti.
-  - **Uchanganuzi wa tabia** unaweza, kwa mfano, kutusaidia kuelewa mtumiaji anafikia wapi ndani ya tovuti, na sababu ya kawaida ya kuondoka kwenye tovuti hiyo.
-* **Isiyopangwa**
-  - **Maandishi** yanaweza kuwa chanzo kikubwa cha uelewa, kama vile **alama ya jumla ya hisia**, au kupata maneno muhimu na maana ya kisemantiki.
-  - **Picha** au **Video**. Video kutoka kwa kamera ya ufuatiliaji inaweza kutumika kukadiria trafiki barabarani na kuwajulisha watu kuhusu uwezekano wa msongamano.
-  - Seva ya wavuti **Kumbukumbu** zinaweza kutumika kuelewa ni kurasa zipi za tovuti yetu zinazotembelewa mara nyingi zaidi, na kwa muda gani.
-* Iliyopangwa kwa kiasi
-  - **Mtandao wa Kijamii** grafu zake zinaweza kuwa vyanzo vizuri vya data kuhusu haiba za watumiaji na uwezo wao wa kusambaza taarifa kwa ufanisi.
-  - Tunapokuwa na picha nyingi kutoka kwenye sherehe, tunaweza kujaribu kupata **Mienendo ya Kikundi** kama data kwa kuunda grafu ya watu wanaopigana picha.
+* **Zenye muundo**
+  - **Mtandao wa Vitu** (IoT), ikijumuisha data kutoka kwa vihisi mbalimbali, kama vile vihisi vya halijoto au shinikizo, hutoa data nyingi muhimu. Kwa mfano, ikiwa jengo la ofisi lina vihisi vya IoT, tunaweza kudhibiti kiotomatiki upashaji joto na mwangaza ili kupunguza gharama. 
+  - **Tafiti** tunazowaomba watumiaji wajaze baada ya kufanya ununuzi au kutembelea tovuti.
+  - **Uchambuzi wa tabia** unaweza, kwa mfano, kutusaidia kuelewa jinsi mtumiaji anavyotumia tovuti kwa kina na sababu ya kawaida ya kuondoka kwenye tovuti.
+* **Zisizo na muundo**
+  - **Maandishi** yanaweza kuwa chanzo kikubwa cha maarifa, kama vile alama ya jumla ya **hisia**, au kutoa maneno muhimu na maana ya kisemantiki.
+  - **Picha** au **Video**. Video kutoka kwa kamera ya uangalizi inaweza kutumiwa kukadiria msongamano wa magari barabarani na kuwafahamisha watu kuhusu uwezekano wa foleni za magari.
+* **Zenye muundo kiasi**
+  - Seva za wavuti **kumbukumbu**, kama vile rekodi za JSON, zinaweza kusaidia kuhesabu maombi yaliyotumwa kwa kurasa mbalimbali. Muda wa ombi pekee hautuelezi mtu alisoma ukurasa kwa muda gani.
+  - **Rekodi za mitandao ya kijamii** zinaweza kueleza miunganisho na mwingiliano. Hazithibitishi utu au nia za mtu. Kusanya na kuchambua data za kibinafsi tu kwa madhumuni yanayofaa na kwa ruhusa.
 
 Kwa kujua vyanzo mbalimbali vinavyowezekana vya data, unaweza kujaribu kufikiria hali mbalimbali ambapo mbinu za sayansi ya data zinaweza kutumika kuelewa hali vizuri zaidi na kuboresha michakato ya biashara. 
 
@@ -100,28 +101,28 @@ Katika Sayansi ya Data, tunazingatia hatua zifuatazo za safari ya data:
 <dl>
 <dt>1) Ukusanyaji wa Data</dt>
 <dd>
-Hatua ya kwanza ni kukusanya data. Ingawa katika hali nyingi mchakato huu unaweza kuwa rahisi, kama data inayoingia kwenye hifadhidata kutoka kwa programu ya wavuti, wakati mwingine tunahitaji kutumia mbinu maalumu. Kwa mfano, data kutoka kwa vihisi vya IoT inaweza kuwa nyingi kupita kiasi, na ni vyema kutumia vituo vya kuipokea na kuihifadhi kwa muda kama IoT Hub ili kukusanya data yote kabla ya kuichakata zaidi.
+Hatua ya kwanza ni kukusanya data. Mara nyingi mchakato huu huwa rahisi, kama data inayotoka kwenye programu ya wavuti na kuingia kwenye hifadhidata, lakini wakati mwingine tunahitaji kutumia mbinu maalum. Kwa mfano, data kutoka kwa vitambuzi vya IoT inaweza kuwa nyingi mno, hivyo ni vyema kutumia sehemu za kupokea data kwa muda kama vile IoT Hub ili kukusanya data yote kabla ya kuichakata zaidi.
 </dd>
 <dt>2) Uhifadhi wa Data</dt>
 <dd>
-Kuhifadhi data kunaweza kuwa changamoto, hasa tunapozungumzia data kubwa. Unapoamua jinsi ya kuhifadhi data, ni vyema kutarajia jinsi utakavyotaka kuitafuta baadaye. Kuna njia kadhaa za kuhifadhi data:
+Kuhifadhi data kunaweza kuwa changamoto, hasa tunapozungumzia data kubwa. Tunapoamua jinsi ya kuhifadhi data, ni vyema kutabiri jinsi tutakavyotaka kuuliza data hiyo baadaye. Kuna njia kadhaa za kuhifadhi data:
 <ul>
-<li>Hifadhidata ya kimahusiano huhifadhi mkusanyiko wa majedwali na kutumia lugha maalumu iitwayo SQL kuyaulizia. Kwa kawaida, majedwali hupangwa katika vikundi mbalimbali vinavyoitwa skima. Katika hali nyingi tunahitaji kubadilisha data kutoka umbizo lake la asili ili ilingane na skima.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Hifadhidata ya NoSQL</a> kama vile <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, hailazimishi matumizi ya skima kwenye data, na inaruhusu kuhifadhi data changamano zaidi, kwa mfano, nyaraka za JSON zenye ngazi au grafu. Hata hivyo, hifadhidata za NoSQL hazina uwezo mpana wa kuulizia data kama SQL, na haziwezi kuhakikisha uadilifu wa marejeleo, yaani sheria za jinsi data inavyopangwa katika majedwali na zinazosimamia uhusiano kati ya majedwali.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> ni hifadhi inayotumika kwa mikusanyiko mikubwa ya data katika hali ghafi isiyopangwa. Data lake mara nyingi hutumiwa na data kubwa, ambapo data yote haiwezi kutoshea kwenye mashine moja, na lazima ihifadhiwe na kuchakatwa na kundi la seva. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> ni umbizo la data linalotumiwa mara nyingi pamoja na data kubwa.</li> 
+<li>Hifadhidata ya uhusiano huhifadhi mkusanyiko wa majedwali na hutumia lugha maalum inayoitwa SQL kuyauliza. Kwa kawaida, majedwali hupangwa katika makundi tofauti yanayoitwa skima. Mara nyingi tunahitaji kubadilisha data kutoka umbo lake la awali ili ilingane na skima.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> mifumo inaweza kuhifadhi hati, jozi za ufunguo-thamani, grafu au miundo mingine. Kwa mfano, Azure Cosmos DB for NoSQL huhifadhi hati za JSON na kutumia maswali yanayofanana na ya SQL. Uthibitishaji wa skima, uunganishaji wa majedwali na vizuizi vya uhusiano hutofautiana kulingana na bidhaa; skima inayoweza kubadilika haiondoi haja ya kuthibitisha data.</li>
+<li>Ziwa la <a href="https://en.wikipedia.org/wiki/Data_lake">data</a> linaweza kuhifadhi data yenye muundo, yenye muundo wa kiasi au isiyo na muundo katika hali yake ya awali au iliyochakatwa. Mkusanyiko mkubwa unaweza kuhitaji uchakataji uliosambazwa. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, kwa mfano, ni umbizo la safu wima la data ya jedwali yenye muundo, ambalo mara nyingi huhifadhiwa kwenye ziwa la data.</li>
 </ul>
 </dd>
 <dt>3) Uchakataji wa Data</dt>
 <dd>
-Hii ndiyo sehemu ya kusisimua zaidi ya safari ya data, inayohusisha kubadilisha data kutoka umbizo lake la asili hadi umbizo linaloweza kutumika kwa uwasilishaji wa kimuonekano/kufundisha modeli. Tunaposhughulikia data isiyopangwa kama maandishi au picha, huenda tukahitaji kutumia mbinu fulani za AI kupata <b>sifa</b> kutoka kwa data, na hivyo kuibadilisha kuwa umbizo lililopangwa.
+Hii ndiyo sehemu ya kusisimua zaidi ya safari ya data, inayohusisha kubadilisha data kutoka umbo lake la awali kuwa umbo linaloweza kutumiwa kwa taswira/au mafunzo ya modeli. Tunaposhughulikia data isiyo na muundo kama vile maandishi au picha, huenda tukahitaji kutumia baadhi ya mbinu za AI ili kutoa <b>vipengele</b> kutoka kwenye data, na hivyo kuibadilisha kuwa umbo lenye muundo.
 </dd>
-<dt>4) Uwasilishaji wa Kimuonekano / Uelewa wa Binadamu</dt>
+<dt>4) Taswira / Maarifa ya Kibinadamu</dt>
 <dd>
-Mara nyingi, ili kuelewa data, tunahitaji kuiwasilisha kimuonekano. Kwa kuwa na mbinu nyingi tofauti za uwasilishaji wa kimuonekano, tunaweza kupata mwonekano unaofaa ili kupata uelewa. Mara nyingi, mwanasayansi wa data anahitaji "kuchezea data", akiiwasilisha kimuonekano mara nyingi na kutafuta uhusiano fulani. Pia tunaweza kutumia mbinu za kitakwimu kupima dhana au kuthibitisha uwiano kati ya vipande tofauti vya data.   
+Mara nyingi, ili kuelewa data, tunahitaji kuiwasilisha kwa njia ya taswira. Taswira tofauti zinaweza kufichua mifumo, mapengo au thamani za kushangaza. Mbinu za takwimu husaidia kutathmini dhana na kupima uhusiano, lakini ulinganifu unaoonekana hauthibitishi chanzo.
 </dd>
-<dt>5) Kufundisha modeli ya utabiri</dt>
+<dt>5) Kufunza modeli ya utabiri</dt>
 <dd>
-Kwa kuwa lengo kuu la sayansi ya data ni kuweza kufanya maamuzi kwa kutegemea data, tunaweza kutaka kutumia mbinu za <a href="http://github.com/microsoft/ml-for-beginners">Mafunzo ya Mashine</a> kuunda modeli ya utabiri. Kisha tunaweza kuitumia kufanya utabiri kwa kutumia seti mpya za data zenye miundo inayofanana.
+Kwa kuwa lengo kuu la sayansi ya data ni kuweza kufanya maamuzi yanayotegemea data, tunaweza kutaka kutumia mbinu za <a href="http://github.com/microsoft/ml-for-beginners">Kujifunza kwa Mashine</a> kujenga modeli ya utabiri. Kisha tunaweza kuitumia kutoa utabiri kwa kutumia seti mpya za data zenye miundo inayofanana.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Tunaweza kuanza kwa kuuliza "Ni nini kinachoweza kuwekwa katika mfumo wa kidijit
 
 Tunapoanza kuchanganua matokeo ya mitihani ya maswali ya kuchagua, tunaweza kujaribu kubaini ni dhana zipi ambazo wanafunzi wanapata ugumu kuzielewa, na kutumia taarifa hiyo kuboresha maudhui. Ili kufanya hivyo, tunahitaji kubuni mitihani kwa namna ambayo kila swali linahusiana na dhana au kipande fulani cha maarifa.
 
-Tukitaka kufanya mambo yawe changamano zaidi, tunaweza kuchora grafu ya muda uliotumika kwa kila moduli dhidi ya kundi la umri la wanafunzi. Tunaweza kugundua kwamba kwa baadhi ya makundi ya umri inachukua muda mrefu kupita kiasi kukamilisha moduli, au kwamba wanafunzi huacha kabla ya kuikamilisha. Hili linaweza kutusaidia kutoa mapendekezo ya umri kwa moduli, na kupunguza kutoridhika kwa watu kunakotokana na matarajio yasiyo sahihi.
+Tunaweza pia kulinganisha mifumo ya ukamilishaji katika hali tofauti za kujifunza, kama vile aina ya kifaa au upatikanaji wa sehemu tulivu ya kujisomea, pale ambapo taarifa hizo zinaweza kukusanywa kwa njia inayofaa. Muda wa kukamilisha pekee haupimi uwezo: uzoefu wa awali, ufikivu, kukatizwa na muunganisho wa intaneti vyote vinaweza kuuathiri. Changanya vipimo hivyo na maoni ya hiari ya wanafunzi kabla ya kubadilisha kozi, badala ya kuwatenga wanafunzi kwa msingi wa umri au kategoria nyingine ya demografia.
+
+## Malengo ya kujifunza na masharti ya awali
+
+Utaeleza mchakato wa sayansi ya data, kutofautisha uchunguzi na hitimisho lenye msingi, na kufuatilia mfano wa maandishi kuanzia upatikanaji wake hadi uwasilishaji wake kwa taswira. Hakuna maarifa ya awali ya takwimu yanayohitajika; ujuzi wa msingi wa Python utasaidia kutumia notebook ya hiari. Tumia [mwongozo wa usakinishaji](../../INSTALLATION.md).
+
+Kabla ya kukusanya data, bainisha madhumuni, ruhusa na muda wa kuhifadhi data. Uchambuzi wenye manufaa unaweza kuishia kwenye taswira inayoeleweka au uamuzi; si lazima kila mara kufunza modeli ya utabiri.
 
 ## 🚀 Changamoto
+
+### Usanidi na matokeo yanayotarajiwa
+
+Fuata mwongozo wa [usakinishaji wa mzizi](../../INSTALLATION.md) na usakinishe mahitaji yake kabla ya kuchagua kernel ya daftari lako. Endesha kila daftari kutoka kwenye saraka yake. Kwa chaguomsingi, ufikiaji wa Wikipedia ya moja kwa moja unahitajika; daftari linaeleza jinsi ya kutoa makala ya HTML iliyohifadhiwa kwa kutumia `WIKIPEDIA_HTML` ukiwa nje ya mtandao. Makala isiyopatikana ni hatua ya upataji iliyozuiwa, si uchanganuzi uliofaulu bila data.
+
+Daftari hutengeneza maandishi ya makala yasiyo tupu, alama za maneno muhimu, chati ya pau na wingu la maneno ndani ya `outputs` (au `COURSE_OUTPUT_DIR`). Halibadilishi kamwe kielelezo kinachofuatiliwa. Daftari la [marejeleo](solution/notebook.ipynb) huchanganua ujifunzaji wa mashine; nafasi hutegemea makala iliyopatikana. Linganisha angalau vifungu vitatu na ueleze kwa nini alama ya neno muhimu si hitimisho la kisayansi.
 
 Katika changamoto hii, tutajaribu kupata dhana zinazohusiana na uga wa Sayansi ya Data kwa kuchunguza maandishi. Tutachukua makala ya Wikipedia kuhusu Sayansi ya Data, kupakua na kuchakata maandishi, kisha tutaunda wingu la maneno kama hili:
 

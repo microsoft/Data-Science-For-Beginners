@@ -1,24 +1,24 @@
-# Hibakeresési útmutató
+# Hibaelhárítási útmutató
 
-Ez az útmutató megoldásokat kínál a Data Science for Beginners tananyag használata során felmerülő gyakori problémákra.
+Ez az útmutató megoldásokat kínál azokra a gyakori problémákra, amelyekkel a Data Science for Beginners tananyag használata során találkozhatsz.
 
 ## Tartalomjegyzék
 
-- [Python és Jupyter problémák](../..)
-- [Csomag- és függőségi problémák](../..)
-- [Jupyter Notebook problémák](../..)
-- [Kvíz alkalmazás problémák](../..)
-- [Git és GitHub problémák](../..)
-- [Docsify dokumentáció problémák](../..)
-- [Adat- és fájlproblémák](../..)
-- [Teljesítményproblémák](../..)
-- [További segítség kérése](../..)
+- [Python- és Jupyter-problémák](#python-and-jupyter-issues)
+- [Csomagokkal és függőségekkel kapcsolatos problémák](#package-and-dependency-issues)
+- [Jupyter Notebook-problémák](#jupyter-notebook-issues)
+- [Kvízalkalmazással kapcsolatos problémák](#quiz-application-issues)
+- [Git- és GitHub-problémák](#git-and-github-issues)
+- [Docsify-dokumentációval kapcsolatos problémák](#docsify-documentation-issues)
+- [Adat- és fájlproblémák](#data-and-file-issues)
+- [Teljesítményproblémák](#performance-issues)
+- [További segítség kérése](#getting-additional-help)
 
-## Python és Jupyter problémák
+## Python- és Jupyter-problémák
 
-### Python nem található vagy rossz verzió
+### A Python nem található, vagy nem megfelelő verzió van telepítve
 
-**Probléma:** `python: command not found` vagy rossz Python verzió
+**Probléma:** `python: command not found` vagy nem megfelelő Python-verzió
 
 **Megoldás:**
 
@@ -36,45 +36,46 @@ alias pip=pip3
 python3 -m pip install jupyter
 ```
 
-**Windows megoldás:**
-1. Telepítse újra a Pythont a [python.org](https://www.python.org/) weboldalról
-2. A telepítés során jelölje be az "Add Python to PATH" opciót
-3. Indítsa újra a terminált/parancssort
+**Windows-megoldás:**
 
-### Virtuális környezet aktiválási problémák
+1. Telepítsd újra a Pythont innen: [python.org](https://www.python.org/)
+2. Telepítés közben jelöld be az „Add Python to PATH” lehetőséget
+3. Indítsd újra a terminált/parancssort
 
-**Probléma:** A virtuális környezet nem aktiválódik
+### Problémák a virtuális környezet aktiválásával
+
+**Probléma:** A virtuális környezet nem aktiválható
 
 **Megoldás:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**Aktiválás ellenőrzése:**
+**Az aktiválás ellenőrzése:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### Jupyter kernel problémák
+### Jupyter-kernellel kapcsolatos problémák
 
-**Probléma:** "Kernel nem található" vagy "Kernel folyamatosan leáll"
+**Probléma:** „A kernel nem található” vagy „A kernel folyamatosan leáll”
 
 **Megoldás:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**Probléma:** Rossz Python verzió a Jupyterben
+**Probléma:** Nem megfelelő Python-verzió a Jupyterben
 
 **Megoldás:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,7 +105,7 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## Csomag- és függőségi problémák
+## Csomagokkal és függőségekkel kapcsolatos problémák
 
 ### Importálási hibák
 
@@ -120,15 +122,15 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Pip telepítési hibák
+### A pip telepítése sikertelen
 
-**Probléma:** `pip install` engedélyezési hibákkal leáll
+**Probléma:** `pip install` jogosultsági hibákkal leáll
 
 **Megoldás:**
 
@@ -142,21 +144,15 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Probléma:** `pip install` SSL tanúsítvány hibákkal leáll
+**Probléma:** `pip install` SSL-tanúsítványhibákkal leáll
 
 **Megoldás:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+Ellenőrizd a rendszerórát, a proxybeállításokat és a tanúsítványláncot. Felügyelt hálózaton kérd el a rendszergazdától a jóváhagyott csomagbeállítást és a CA-tanúsítványt. Hagyd bekapcsolva a tanúsítvány-ellenőrzést; ne használd `--trusted-host` a sikertelen megbízhatósági ellenőrzés megkerülésére. Ne másolj privát csomagforrás-címeket vagy hitelesítő adatokat a kurzus fájljaiba.
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+### Csomagverzió-ütközések
 
-### Csomag verzióütközések
-
-**Probléma:** Összeférhetetlen csomagverziók
+**Probléma:** Nem kompatibilis csomagverziók
 
 **Megoldás:**
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## Jupyter Notebook problémák
+## Jupyter Notebook-problémák
 
-### Jupyter nem indul
+### A Jupyter nem indul el
 
-**Probléma:** `jupyter notebook` parancs nem található
+**Probléma:** `jupyter lab` parancs nem található
 
 **Megoldás:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook nem töltődik be vagy nem menthető
+### A notebook nem töltődik be vagy nem menthető
 
-**Probléma:** "Notebook nem sikerült betölteni" vagy mentési hibák
+**Probléma:** „A notebook betöltése sikertelen” vagy mentési hibák
 
 **Megoldás:**
 
-1. Ellenőrizze a fájlengedélyeket
+1. Ellenőrizd a fájl jogosultságait
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Ellenőrizze a fájl sérülését
+2. Ellenőrizd, hogy nem sérült-e a fájl
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Törölje a Jupyter gyorsítótárát
-```bash
-jupyter notebook --clear-cache
-```
+3. Mentsd el a munkád egy másolatát, majd zárd be és nyisd meg újra a JupyterLabet. Ha maga a fájl érvénytelen JSON, a böngésző gyorsítótárának törlése nem javítja meg; a mentetlen munkád felülírása nélkül hasonlítsd össze az eredeti adattárban lévő verzióval.
 
-### Cellák nem futnak
+### A cella nem fut le
 
-**Probléma:** Cellák "In [*]" állapotban ragadnak vagy túl sokáig tartanak
+**Probléma:** A cella „In [*]” állapotban ragadt vagy nagyon sokáig fut
 
 **Megoldás:**
 
-1. **Megszakítsa a kernelt**: Kattintson az "Interrupt" gombra vagy nyomja meg `I, I`
-2. **Indítsa újra a kernelt**: Kernel menü → Restart
-3. **Ellenőrizze a végtelen ciklusokat** a kódjában
-4. **Törölje a kimenetet**: Cell → All Output → Clear
+1. **Szakítsd meg a kernel futását**: Kattints az „Interrupt” gombra, vagy nyomd meg a `I, I`
+2. **Indítsd újra a kernelt**: Kernel menü → Újraindítás
+3. **Ellenőrizd, hogy nincs-e végtelen ciklus** a kódodban
+4. **Töröld a kimenetet**: Cella → Összes kimenet → Kimenet törlése
 
-### Diagramok nem jelennek meg
+### A diagramok nem jelennek meg
 
-**Probléma:** `matplotlib` diagramok nem jelennek meg a notebookban
+**Probléma:** `matplotlib` a diagramok nem jelennek meg a notebookban
 
 **Megoldás:**
 
@@ -244,84 +233,70 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternatíva interaktív diagramokhoz:**
+**Interaktív diagramok (nem kötelező):** telepítsd a kompatibilis `ipympl` háttérrendszert a környezetedbe az alábbi, kizárólag notebookban használható magic parancs alkalmazása előtt. A kurzus szokásos ellenőrzései statikus diagramokat használnak, és nincs szükségük erre.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## Kvíz alkalmazás problémák
+## A kvízalkalmazással kapcsolatos problémák
 
-### npm install hibák
+### Az npm ci nem fut le
 
-**Probléma:** Hibák az `npm install` során
+**Probléma:** Hibák a futtatás során `npm ci`
 
 **Megoldás:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Kvíz alkalmazás nem indul
+Tartsd meg a verziókezelésben tárolt zárolófájlt. Ne töröld, és ne használd a `--legacy-peer-deps` függőségi ütközés elrejtésére. Ha a hiba hitelesítéssel vagy hálózattal kapcsolatos, használd a szervezeted által jóváhagyott csomagbeállítást. Segítségkéréskor add meg a pontos hibaüzenetet és a futtatókörnyezet verzióit, de távolítsd el a tokeneket és a privát gépekre utaló adatokat.
 
-**Probléma:** `npm run serve` leáll
+### A kvízalkalmazás nem indul el
+
+**Probléma:** `npm run serve` nem fut le
 
 **Megoldás:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Port már használatban
+### A port már használatban van
 
-**Probléma:** "Port 8080 már használatban van"
+**Probléma:** A kvízalkalmazás alapértelmezett portja, az 5173-as, már használatban van.
 
-**Megoldás:**
+**Megoldás:** Használd a Vite által megjelenített címet, amelyhez másik portot is választhat, vagy válassz ki kifejezetten egy szabad portot. Ne állíts le egy másik alkalmazást csak azért, hogy felszabadíts egy portot.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Kvíz nem töltődik be vagy üres oldal
+### A kvíz nem töltődik be, vagy üres az oldal
 
-**Probléma:** A kvíz alkalmazás betöltődik, de üres oldalt mutat
+**Probléma:** A kvízalkalmazás betöltődik, de üres oldalt jelenít meg
 
 **Megoldás:**
 
-1. Ellenőrizze a böngésző konzolt hibákért (F12)
-2. Törölje a böngésző gyorsítótárát és sütiket
-3. Próbáljon ki egy másik böngészőt
-4. Győződjön meg róla, hogy a JavaScript engedélyezve van
-5. Ellenőrizze, hogy az adblockerek nem zavarják-e
+1. Ellenőrizd a böngésző konzolját, hogy van-e benne hiba (F12)
+2. Töröld a böngésző gyorsítótárát és a cookie-kat
+3. Próbálj ki egy másik böngészőt
+4. Ellenőrizd, hogy engedélyezve van-e a JavaScript
+5. Ellenőrizd, hogy nem akadályozzák-e hirdetésblokkolók a működést
 
 ```bash
 # Rebuild the app
@@ -329,21 +304,23 @@ npm run build
 npm run serve
 ```
 
-## Git és GitHub problémák
+## Git- és GitHub-problémák
 
-### Git nem ismerhető fel
+### A Git nem ismerhető fel
 
 **Probléma:** `git: command not found`
 
 **Megoldás:**
 
 **Windows:**
-- Telepítse a Gitet a [git-scm.com](https://git-scm.com/) weboldalról
-- Indítsa újra a terminált a telepítés után
+
+- Telepítsd a Gitet innen: [git-scm.com](https://git-scm.com/)
+- A telepítés után indítsd újra a terminált
 
 **macOS:**
 
-> **Megjegyzés:** Ha nincs telepítve a Homebrew, kövesse az utasításokat a [https://brew.sh/](https://brew.sh/) oldalon a telepítéshez.
+> **Megjegyzés:** Ha nincs telepítve a Homebrew, először kövesd az itt található útmutatót: [https://brew.sh/](https://brew.sh/) a telepítéséhez.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,14 +330,15 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Klónozás sikertelen
+### A klónozás sikertelen
 
-**Probléma:** `git clone` hitelesítési hibákkal leáll
+**Probléma:** `git clone` hitelesítési hibával leáll
 
 **Megoldás:**
 
@@ -375,7 +353,7 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 
 ### Hozzáférés megtagadva (publickey)
 
-**Probléma:** SSH kulcs hitelesítés sikertelen
+**Probléma:** Az SSH-kulcsos hitelesítés sikertelen
 
 **Megoldás:**
 
@@ -392,9 +370,9 @@ ssh-add ~/.ssh/id_ed25519
 # Add at: https://github.com/settings/keys
 ```
 
-## Docsify dokumentáció problémák
+## Docsify-dokumentációval kapcsolatos problémák
 
-### Docsify parancs nem található
+### A Docsify parancs nem található
 
 **Probléma:** `docsify: command not found`
 
@@ -418,9 +396,9 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### Dokumentáció nem töltődik be
+### A dokumentáció nem töltődik be
 
-**Probléma:** Docsify elindul, de a tartalom nem töltődik be
+**Probléma:** A Docsify kiszolgál, de a tartalom nem töltődik be
 
 **Megoldás:**
 
@@ -437,22 +415,22 @@ docsify serve --port 3000
 # Check browser console for errors (F12)
 ```
 
-### Képek nem jelennek meg
+### A képek nem jelennek meg
 
-**Probléma:** Képek törött link ikont mutatnak
+**Probléma:** A képek helyén hibás hivatkozást jelző ikon látható
 
 **Megoldás:**
 
-1. Ellenőrizze, hogy a képek elérési útjai relatívak-e
-2. Győződjön meg róla, hogy a képfájlok léteznek a repóban
-3. Törölje a böngésző gyorsítótárát
-4. Ellenőrizze, hogy a fájlkiterjesztések egyeznek-e (érzékeny lehet a kis- és nagybetűkre bizonyos rendszereken)
+1. Ellenőrizd, hogy a kép elérési útja relatív-e
+2. Győződj meg arról, hogy a képfájlok megtalálhatók az adattárban
+3. Töröld a böngésző gyorsítótárát
+4. Ellenőrizd, hogy a fájlkiterjesztések egyeznek-e (egyes rendszereken megkülönböztetik a kis- és nagybetűket)
 
 ## Adat- és fájlproblémák
 
-### Fájl nem található hibák
+### Fájl nem található hiba
 
-**Probléma:** `FileNotFoundError` adat betöltésekor
+**Probléma:** `FileNotFoundError` adatok betöltésekor
 
 **Megoldás:**
 
@@ -473,9 +451,9 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### CSV olvasási hibák
+### CSV-beolvasási hibák
 
-**Probléma:** Hibák CSV fájlok olvasásakor
+**Probléma:** Hibák a CSV-fájlok beolvasásakor
 
 **Megoldás:**
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Memóriahibák nagy adathalmazokkal
+### Memóriahibák nagy adathalmazok esetén
 
 **Probléma:** `MemoryError` nagy fájlok betöltésekor
 
 **Megoldás:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## Teljesítményproblémák
 
-### Lassú notebook teljesítmény
+### Lassú notebook-működés
 
-**Probléma:** Notebookok nagyon lassan futnak
+**Probléma:** A notebookok nagyon lassan futnak
 
 **Megoldás:**
 
-1. **Indítsa újra a kernelt és törölje a kimenetet**
-   - Kernel → Restart & Clear Output
+1. **Indítsd újra a kernelt, és töröld a kimenetet**
+   - Kernel → Újraindítás és kimenet törlése
 
-2. **Zárja be a nem használt notebookokat**
+2. **Zárd be a nem használt notebookokat**
 
-3. **Optimalizálja a kódot:**
+3. **Optimalizáld a kódot:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,22 +523,24 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Mintavételezzen nagy adathalmazokat:**
+4. **Használj mintát a nagy adathalmazokból:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Böngésző összeomlik
+### A böngésző összeomlik
 
-**Probléma:** Böngésző összeomlik vagy nem válaszol
+**Probléma:** A böngésző összeomlik vagy nem reagál
 
 **Megoldás:**
 
-1. Zárja be a nem használt lapokat
-2. Törölje a böngésző gyorsítótárát
-3. Növelje a böngésző memóriáját (Chrome: `chrome://settings/system`)
-4. Használja a JupyterLabot helyette:
+1. Zárd be a nem használt lapokat
+2. Töröld a böngésző gyorsítótárát
+3. Növeld a böngésző számára elérhető memóriát (Chrome: `chrome://settings/system`)
+4. Használd inkább a JupyterLabet:
+
 ```bash
 pip install jupyterlab
 jupyter lab
@@ -566,27 +548,28 @@ jupyter lab
 
 ## További segítség kérése
 
-### Mielőtt segítséget kérne
+### Mielőtt segítséget kérsz
 
-1. Ellenőrizze ezt a hibakeresési útmutatót
-2. Keressen a [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) között
-3. Nézze át az [INSTALLATION.md](INSTALLATION.md) és [USAGE.md](USAGE.md) fájlokat
-4. Próbálja meg online keresni a hibaüzenetet
+1. Nézd át ezt a hibaelhárítási útmutatót
+2. Keress rá a [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Ellenőrizd az [INSTALLATION.md](INSTALLATION.md) és a [USAGE.md](USAGE.md)
+4. Próbálj rákeresni a hibaüzenetre az interneten
 
-### Hogyan kérjen segítséget
+### Hogyan kérj segítséget
 
-Amikor hibát jelent vagy segítséget kér, adja meg:
+Hiba bejelentésekor vagy segítségkéréskor add meg a következőket:
 
-1. **Operációs rendszer**: Windows, macOS vagy Linux (melyik disztribúció)
-2. **Python verzió**: Futtassa a `python --version` parancsot
-3. **Hibaüzenet**: Másolja be a teljes hibaüzenetet
-4. **Reprodukálási lépések**: Mit tett a hiba előtt
-5. **Mit próbált már**: Az eddig kipróbált megoldások
+1. **Operációs rendszer**: Windows, macOS vagy Linux (és a disztribúció)
+2. **Python-verzió**: Futtasd ezt: `python --version`
+3. **Hibaüzenet**: Másold be a teljes hibaüzenetet
+4. **A hiba előidézésének lépései**: Mit csináltál a hiba bekövetkezése előtt
+5. **Amit már megpróbáltál**: Az eddig kipróbált megoldások
 
 **Példa:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Amikor hibát jelent vagy segítséget kér, adja meg:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
 ### Közösségi források
 
-- **GitHub Issues**: [Hozzon létre egy hibajelentést](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Csatlakozzon a közösségünkhöz](https://aka.ms/ds4beginners/discord)
-- **Discussions**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [Q&A Fórumok](https://docs.microsoft.com/answers/)
+- **GitHub Issues**: [Jelents be egy reprodukálható tananyag- vagy példakódhibát](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Tedd fel a kurzussal vagy a beállítással kapcsolatos kérdéseidet a megfelelő csatornán](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Kérdések és válaszok fórumai](https://docs.microsoft.com/answers/)
 
 ### Kapcsolódó dokumentáció
 
 - [INSTALLATION.md](INSTALLATION.md) - Telepítési útmutató
 - [USAGE.md](USAGE.md) - A tananyag használata
-- [CONTRIBUTING.md](CONTRIBUTING.md) - Hogyan járulhat hozzá
-- [README.md](README.md) - Projekt áttekintése
+- [CONTRIBUTING.md](CONTRIBUTING.md) - Közreműködés a projektben
+- [README.md](README.md) - A projekt áttekintése
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével került lefordításra. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

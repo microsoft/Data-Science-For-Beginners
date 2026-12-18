@@ -1,108 +1,124 @@
-# Utangulizi wa Mzunguko wa Maisha wa Sayansi ya Takwimu
+# Utangulizi wa Mzunguko wa Maisha ya Sayansi ya Data
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
+|![ Sketchnote ya [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
-| Utangulizi wa Mzunguko wa Maisha wa Sayansi ya Takwimu - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
+| Utangulizi wa Mzunguko wa Maisha ya Sayansi ya Data - _Sketchnote ya [@nitya](https://twitter.com/nitya)_ |
 
 ## [Jaribio la Kabla ya Somo](https://ff-quizzes.netlify.app/en/ds/quiz/26)
 
-Hadi kufikia hatua hii, labda umebaini kuwa sayansi ya takwimu ni mchakato. Mchakato huu unaweza kugawanywa katika hatua tano:
+## Malengo ya kujifunza na mahitaji ya awali
 
-- Kukusanya
-- Kuchakata
-- Kuchambua
-- Kuwasiliana
-- Kudumisha
+Jenga juu ya masomo ya 1–8: tofautisha maamuzi ya ukusanyaji, uchakataji na utunzaji;
+uliza wadau maswali yanayoweza kupimwa; na tathmini kama seti ya data inawawezesha
+kuyajibu. Kazi hii inatumia faili ya CSV ya teksi iliyojumuishwa na misingi ya pandas kutoka somo la 7
+(au kitazamaji cha lahajedwali). Huhitaji akaunti ya huduma ya wingu.
 
-Somo hili linazingatia sehemu tatu za mzunguko wa maisha: kukusanya, kuchakata, na kudumisha.
+Kufikia hapa, huenda umetambua kuwa sayansi ya data ni mchakato. Mchakato huu unaweza kugawanywa katika hatua 5:
 
-![Mchoro wa mzunguko wa maisha wa sayansi ya takwimu](../../../../translated_images/sw/data-science-lifecycle.a1e362637503c4fb.webp)  
-> Picha na [Berkeley School of Information](https://ischoolonline.berkeley.edu/data-science/what-is-data-science/)
+- Ukusanyaji
+- Uchakataji
+- Uchambuzi
+- Mawasiliano
+- Utunzaji
 
-## Kukusanya
 
-Hatua ya kwanza ya mzunguko wa maisha ni muhimu sana kwani hatua zinazofuata zinategemea hatua hii. Kimsingi, ni hatua mbili zilizojumuishwa kuwa moja: kupata data na kufafanua madhumuni na matatizo yanayohitaji kushughulikiwa.  
-Kufafanua malengo ya mradi kutahitaji muktadha wa kina zaidi kuhusu tatizo au swali. Kwanza, tunahitaji kutambua na kupata wale wanaohitaji tatizo lao kutatuliwa. Hawa wanaweza kuwa wadau wa biashara au wafadhili wa mradi, ambao wanaweza kusaidia kutambua nani au nini kitafaidika na mradi huu pamoja na kile wanachohitaji na kwa nini wanakihitaji. Lengo lililofafanuliwa vizuri linapaswa kuwa linaloweza kupimika na kuhesabika ili kufafanua matokeo yanayokubalika.
+Somo hili linazingatia sehemu 3 za mzunguko wa maisha: ukusanyaji, uchakataji na utunzaji.
 
-Maswali ambayo mtaalamu wa takwimu anaweza kuuliza:
-- Je, tatizo hili limewahi kushughulikiwa hapo awali? Nini kiligunduliwa?
-- Je, madhumuni na lengo vinaeleweka na wote wanaohusika?
-- Kuna ukosefu wa uwazi? Tunawezaje kuupunguza?
-- Ni vizuizi gani vilivyopo?
-- Matokeo ya mwisho yanaweza kuonekana vipi?
-- Kuna rasilimali kiasi gani (muda, watu, kompyuta) zinazopatikana?
+![Mchoro wa mzunguko wa maisha ya sayansi ya data](../../../../translated_images/sw/data-science-lifecycle.a1e362637503c4fb.webp)
+> Picha na [Shule ya Habari ya Berkeley](https://ischoolonline.berkeley.edu/data-science/what-is-data-science/)
 
-Hatua inayofuata ni kutambua, kukusanya, na hatimaye kuchunguza data inayohitajika kufanikisha malengo haya yaliyofafanuliwa. Katika hatua hii ya upatikanaji, wataalamu wa takwimu wanapaswa pia kutathmini wingi na ubora wa data. Hii inahitaji uchunguzi wa data ili kuthibitisha kuwa data iliyopatikana itasaidia kufikia matokeo yanayotarajiwa.
+## Ukusanyaji
 
-Maswali ambayo mtaalamu wa takwimu anaweza kuuliza kuhusu data:
-- Ni data gani tayari ninayo?
-- Nani mmiliki wa data hii?
-- Kuna masuala gani ya faragha?
-- Je, nina data ya kutosha kutatua tatizo hili?
-- Je, data ni ya ubora unaokubalika kwa tatizo hili?
-- Ikiwa nitagundua taarifa za ziada kupitia data hii, je, tunapaswa kufikiria kubadilisha au kufafanua upya malengo?
+Kabla ya kuanza kazi, tumia mazingira ya Python ya kozi na ufungue
+`notebook.ipynb` ukiwa na saraka ya somo hili kama saraka ya kufanya kazi. Huhitaji akaunti ya Azure
+: sampuli ya teksi tayari imejumuishwa kwenye hifadhi ya msimbo.
 
-## Kuchakata
+Hatua ya kwanza ya mzunguko wa maisha ni muhimu sana kwa kuwa hatua zinazofuata hutegemea hatua hii. Kwa kweli, ni hatua mbili zilizounganishwa kuwa moja: kupata data na kubainisha madhumuni na matatizo yanayohitaji kushughulikiwa. 
+Kubainisha malengo ya mradi kutahitaji ufahamu wa kina zaidi kuhusu tatizo au swali. Kwanza, tunahitaji kuwatambua na kuwapata wale wanaohitaji tatizo lao kutatuliwa. Hawa wanaweza kuwa wadau katika biashara au wafadhili wa mradi, ambao wanaweza kusaidia kubainisha nani au nini kitafaidika na mradi huu, pamoja na kile kinachohitajika na sababu yake. Lengo lililobainishwa vizuri linapaswa kupimika na kuhesabika ili kufafanua matokeo yanayokubalika. 
 
-Hatua ya kuchakata katika mzunguko wa maisha inazingatia kugundua mifumo katika data pamoja na uundaji wa mifano. Baadhi ya mbinu zinazotumika katika hatua ya kuchakata zinahitaji mbinu za takwimu ili kufichua mifumo. Kwa kawaida, hii ingekuwa kazi ngumu kwa binadamu kufanya na seti kubwa ya data, hivyo kompyuta hutegemewa kufanya kazi nzito ili kuharakisha mchakato. Hatua hii pia ni mahali ambapo sayansi ya takwimu na ujifunzaji wa mashine (machine learning) hukutana. Kama ulivyojifunza katika somo la kwanza, ujifunzaji wa mashine ni mchakato wa kujenga mifano ili kuelewa data. Mifano ni uwakilishi wa uhusiano kati ya vigezo katika data vinavyosaidia kutabiri matokeo.
+Maswali ambayo mwanasayansi wa data anaweza kuuliza:
 
-Mbinu za kawaida zinazotumika katika hatua hii zimefunikwa katika mtaala wa ML kwa Kompyuta. Fuata viungo ili kujifunza zaidi kuhusu mbinu hizi:
+-	Je, tatizo hili liliwahi kushughulikiwa hapo awali? Nini kiligunduliwa?
+-	Je, madhumuni na lengo vinaeleweka kwa wote wanaohusika?
+-	Je, kuna utata na tunawezaje kuupunguza?
+-	Vikwazo ni vipi?
+-	Matokeo ya mwisho yanaweza kuonekanaje?
+-	Rasilimali kiasi gani ((muda, watu, uwezo wa kompyuta)) zinapatikana?
 
-- [Uainishaji (Classification)](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): Kupanga data katika makundi kwa matumizi bora zaidi.
-- [Kugawanya (Clustering)](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering): Kuweka data katika vikundi vinavyofanana.
-- [Urejeshaji (Regression)](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): Kuamua uhusiano kati ya vigezo ili kutabiri au kutabiri thamani.
+Kinachofuata ni kutambua na kukusanya data, kisha hatimaye kuichunguza ili kufikia malengo haya yaliyobainishwa. Katika hatua hii ya upatikanaji, wanasayansi wa data lazima pia watathmini kiasi na ubora wa data. Hili linahitaji uchunguzi wa data ili kuthibitisha kuwa data iliyopatikana itasaidia kufikia matokeo yanayotarajiwa.  
 
-## Kudumisha
+Maswali ambayo mwanasayansi wa data anaweza kuuliza kuhusu data:
 
-Katika mchoro wa mzunguko wa maisha, unaweza kuwa umeona kuwa kudumisha kunakaa kati ya kukusanya na kuchakata. Kudumisha ni mchakato unaoendelea wa kusimamia, kuhifadhi, na kulinda data wakati wote wa mchakato wa mradi na inapaswa kuzingatiwa katika kipindi chote cha mradi.
+-	Ni data gani ambayo tayari ninayo?
+-	Nani anamiliki data hii?
+-	Kuna masuala gani ya faragha? 
+-	Je, nina data ya kutosha kutatua tatizo hili?
+-	Je, ubora wa data unakubalika kwa tatizo hili?
+-	Nikigundua maelezo ya ziada kupitia data hii, je, tunapaswa kufikiria kubadilisha au kufafanua upya malengo?
+
+## Uchakataji
+
+Hatua ya uchakataji katika mzunguko wa maisha inalenga kugundua ruwaza katika data na pia kuunda modeli. Baadhi ya mbinu zinazotumiwa katika hatua ya uchakataji huhitaji mbinu za kitakwimu ili kufichua ruwaza. Kwa kawaida, kazi hii ingekuwa ya kuchosha kwa binadamu kuifanya kwa seti kubwa ya data, hivyo kompyuta hutumika kufanya kazi nzito ili kuharakisha mchakato. Katika hatua hii pia ndipo sayansi ya data na ujifunzaji wa mashine hukutana. Kama ulivyojifunza katika somo la kwanza, ujifunzaji wa mashine ni mchakato wa kuunda modeli ili kuelewa data. Modeli ni uwakilishi wa uhusiano kati ya vigeu katika data unaosaidia kutabiri matokeo.
+
+Mbinu za kawaida zinazotumiwa katika hatua hii zimeelezwa kwenye mtaala wa ML for Beginners. Fuata viungo ili kujifunza zaidi kuzihusu:
+
+- [Uainishaji](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): Kupanga data katika kategoria ili itumike kwa ufanisi zaidi.
+- [Uwekaji katika makundi](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering): Kuweka data katika makundi yanayofanana.
+- [Urejeshi](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): Kubaini uhusiano kati ya vigeu ili kutabiri au kukadiria thamani.
+
+## Utunzaji
+
+Katika mchoro wa mzunguko wa maisha, huenda umeona kuwa utunzaji uko kati ya ukusanyaji na uchakataji. Utunzaji ni mchakato unaoendelea wa kusimamia, kuhifadhi na kulinda data katika kipindi chote cha mradi, na unapaswa kuzingatiwa katika mradi mzima. 
 
 ### Kuhifadhi Data
 
-Mambo ya kuzingatia kuhusu jinsi na wapi data inahifadhiwa yanaweza kuathiri gharama ya uhifadhi wake pamoja na utendaji wa jinsi data inavyoweza kupatikana haraka. Maamuzi kama haya hayatafanywa na mtaalamu wa takwimu peke yake, lakini wanaweza kujikuta wakifanya chaguo kuhusu jinsi ya kufanya kazi na data kulingana na jinsi inavyohifadhiwa.
+Mambo ya kuzingatia kuhusu namna na mahali data inapohifadhiwa yanaweza kuathiri gharama ya hifadhi yake na kasi ya kuifikia. Maamuzi kama haya huenda yasifanywe na mwanasayansi wa data peke yake, lakini anaweza kufanya uchaguzi kuhusu namna ya kufanya kazi na data kulingana na jinsi ilivyohifadhiwa.
 
-Hapa kuna vipengele vya mifumo ya kisasa ya uhifadhi wa data vinavyoweza kuathiri chaguo hizi:
+Haya ni baadhi ya mambo kuhusu mifumo ya kisasa ya kuhifadhi data yanayoweza kuathiri uchaguzi huu: 
 
-**Kwenye eneo (on-premise) dhidi ya nje ya eneo (off-premise) dhidi ya wingu la umma au la kibinafsi**
+**Ndani ya eneo lako dhidi ya nje ya eneo lako dhidi ya wingu la umma au la faragha**
 
-Kwenye eneo inahusu kuhifadhi na kusimamia data kwenye vifaa vyako mwenyewe, kama vile kumiliki seva yenye diski ngumu zinazohifadhi data, wakati nje ya eneo hutegemea vifaa ambavyo huvimiliki, kama kituo cha data. Wingu la umma ni chaguo maarufu kwa kuhifadhi data linalohitaji maarifa kidogo kuhusu jinsi au wapi data inahifadhiwa, ambapo umma inahusu miundombinu ya msingi inayoshirikiwa na wote wanaotumia wingu. Mashirika mengine yana sera kali za usalama zinazohitaji kuwa na ufikiaji kamili wa vifaa ambapo data inahifadhiwa na hutegemea wingu la kibinafsi linalotoa huduma zake za wingu. Utajifunza zaidi kuhusu data katika wingu katika [masomo yajayo](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/5-Data-Science-In-Cloud).
+**Ndani ya eneo lako** humaanisha kupangisha na kusimamia data kwenye miundombinu iliyo katika eneo la shirika lako; **nje ya eneo lako** humaanisha kuipangisha mahali pengine. Watoa huduma za wingu la umma hushiriki miundombinu ya msingi kati ya wateja huku wakitenganisha rasilimali zao kimantiki. Bado unahitaji kuchagua maeneo yanayofaa, vidhibiti vya ufikiaji, mipangilio ya muda wa kuhifadhi data na hatua za ulinzi wa data; kutumia wingu hakuondoi majukumu hayo. Wingu la faragha huhudumia shirika moja na linaweza kupangishwa ndani au nje ya eneo lako. Utachunguza chaguo hizi katika [masomo ya wingu](../../5-Data-Science-In-Cloud/README.md).
 
 **Data baridi dhidi ya data moto**
 
-Unapofundisha mifano yako, unaweza kuhitaji data zaidi ya mafunzo. Ikiwa unaridhika na mfano wako, data zaidi itafika ili mfano utimize lengo lake. Kwa hali yoyote, gharama ya kuhifadhi na kufikia data itaongezeka kadri unavyokusanya zaidi. Kutenganisha data inayotumika mara chache, inayojulikana kama data baridi, kutoka kwa data inayofikiwa mara kwa mara, inayojulikana kama data moto, inaweza kuwa chaguo la bei nafuu la uhifadhi wa data kupitia vifaa au huduma za programu. Ikiwa data baridi inahitaji kufikiwa, inaweza kuchukua muda mrefu kidogo kuipata ikilinganishwa na data moto.
+Unapofunza modeli zako, huenda ukahitaji data zaidi ya mafunzo. Ukiridhika na modeli yako, data zaidi itaendelea kupatikana ili modeli itimize madhumuni yake. Kwa vyovyote vile, gharama ya kuhifadhi na kufikia data itaongezeka kadiri unavyoikusanya zaidi. Kutenganisha data inayotumiwa mara chache, inayojulikana kama data baridi, na data inayofikiwa mara kwa mara, inayojulikana kama data moto, kunaweza kuwa chaguo nafuu zaidi la kuhifadhi data kupitia huduma za maunzi au programu. Data baridi ikihitajika kufikiwa, inaweza kuchukua muda mrefu kidogo kuipata ikilinganishwa na data moto.
 
 ### Kusimamia Data
 
-Unapofanya kazi na data, unaweza kugundua kuwa baadhi ya data inahitaji kusafishwa kwa kutumia baadhi ya mbinu zilizofunikwa katika somo linalozingatia [maandalizi ya data](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/08-data-preparation) ili kujenga mifano sahihi. Wakati data mpya inapofika, itahitaji baadhi ya matumizi sawa ili kudumisha uthabiti wa ubora. Baadhi ya miradi itahusisha matumizi ya zana ya kiotomatiki kwa kusafisha, kujumlisha, na kubana kabla ya data kuhamishwa kwenye eneo lake la mwisho. Azure Data Factory ni mfano wa moja ya zana hizi.
+Unapofanya kazi na data, unaweza kugundua kuwa baadhi yake inahitaji kusafishwa kwa kutumia baadhi ya mbinu zilizojadiliwa katika somo linalohusu [utayarishaji wa data](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/08-data-preparation) ili kuunda modeli sahihi. Data mpya inapowasili, baadhi ya taratibu hizohizo zitahitajika ili kudumisha ubora unaolingana. Baadhi ya miradi itahusisha kutumia zana ya kiotomatiki kusafisha, kujumlisha na kubana data kabla ya kuihamisha hadi mahali pake pa mwisho. Azure Data Factory ni mfano wa mojawapo ya zana hizi.
 
 ### Kulinda Data
 
-Moja ya malengo makuu ya kulinda data ni kuhakikisha kuwa wale wanaofanya kazi nayo wanadhibiti kile kinachokusanywa na muktadha ambao kinatumika. Kuweka data salama kunahusisha kupunguza ufikiaji kwa wale tu wanaohitaji, kufuata sheria na kanuni za ndani, pamoja na kudumisha viwango vya maadili, kama ilivyofunikwa katika [somo la maadili](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/02-ethics).
+Mojawapo ya malengo makuu ya kulinda data ni kuhakikisha kuwa wale wanaoifanyia kazi wana udhibiti wa kile kinachokusanywa na muktadha wa matumizi yake. Kulinda data kunahusisha kupunguza ufikiaji kwa wale tu wanaouhitaji, kufuata sheria na kanuni za eneo husika, na kudumisha viwango vya maadili, kama ilivyoelezwa katika [somo la maadili](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/02-ethics). 
 
-Hapa kuna baadhi ya mambo ambayo timu inaweza kufanya kwa kuzingatia usalama:
-- Kuhakikisha kuwa data yote imefichwa (encrypted)
-- Kuwapa wateja taarifa kuhusu jinsi data yao inavyotumika
-- Kuondoa ufikiaji wa data kwa wale waliomaliza mradi
-- Kuruhusu wanachama fulani wa mradi pekee kubadilisha data
+Haya ni baadhi ya mambo ambayo timu inaweza kufanya kwa kuzingatia usalama:
+
+- Thibitisha kuwa data yote imesimbwa kwa njia fiche
+- Wape wateja maelezo kuhusu jinsi data yao inavyotumika
+- Ondoa ufikiaji wa data kwa wale walioondoka kwenye mradi 
+- Ruhusu washiriki fulani tu wa mradi kubadilisha data
+
 
 ## 🚀 Changamoto
 
-Kuna matoleo mengi ya Mzunguko wa Maisha wa Sayansi ya Takwimu, ambapo kila hatua inaweza kuwa na majina tofauti na idadi ya hatua lakini itajumuisha michakato sawa iliyotajwa ndani ya somo hili.
+Kuna matoleo mengi ya Mzunguko wa Maisha ya Sayansi ya Data, ambapo kila hatua inaweza kuwa na majina na idadi tofauti ya hatua, lakini yote yanajumuisha michakato ileile iliyotajwa katika somo hili.
 
-Chunguza [Mzunguko wa Maisha wa Mchakato wa Timu ya Sayansi ya Takwimu](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) na [Mchakato wa Kawaida wa Viwanda kwa Uchimbaji wa Takwimu](https://www.datascience-pm.com/crisp-dm-2/). Taja mambo matatu yanayofanana na tofauti kati ya miwili.
+Chunguza [mzunguko wa maisha wa Mchakato wa Sayansi ya Data wa Timu](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) na [mchakato sanifu wa sekta mbalimbali wa uchimbaji data](https://www.datascience-pm.com/crisp-dm-2/). Taja mambo 3 yanayofanana na tofauti kati ya hiyo miwili.
 
-|Mchakato wa Timu ya Sayansi ya Takwimu (TDSP)|Mchakato wa Kawaida wa Viwanda kwa Uchimbaji wa Takwimu (CRISP-DM)|
+|Mchakato wa Sayansi ya Data wa Timu (TDSP)|Mchakato sanifu wa sekta mbalimbali wa uchimbaji data (CRISP-DM)|
 |--|--|
-|![Mzunguko wa Maisha wa Timu ya Sayansi ya Takwimu](../../../../translated_images/sw/tdsp-lifecycle2.e19029d598e2e73d.webp) | ![Picha ya Mchakato wa Sayansi ya Takwimu](../../../../translated_images/sw/CRISP-DM.8bad2b4c66e62aa7.webp) |
-| Picha na [Microsoft](https://docs.microsoft.comazure/architecture/data-science-process/lifecycle) | Picha na [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
+|![Mzunguko wa Maisha wa Sayansi ya Data wa Timu](../../../../translated_images/sw/tdsp-lifecycle2.e19029d598e2e73d.webp) | ![Picha ya Muungano wa Mchakato wa Sayansi ya Data](../../../../translated_images/sw/CRISP-DM.8bad2b4c66e62aa7.webp) |
+| Picha na [Microsoft](https://learn.microsoft.com/azure/architecture/data-science-process/lifecycle) | Picha na [Muungano wa Mchakato wa Sayansi ya Data](https://www.datascience-pm.com/crisp-dm-2/) |
 
 ## [Jaribio la Baada ya Somo](https://ff-quizzes.netlify.app/en/ds/quiz/27)
 
 ## Mapitio na Kujisomea
 
-Kutumia Mzunguko wa Maisha wa Sayansi ya Takwimu kunahusisha majukumu na kazi nyingi, ambapo baadhi ya watu wanaweza kuzingatia sehemu fulani za kila hatua. Mchakato wa Timu ya Sayansi ya Takwimu hutoa rasilimali chache zinazofafanua aina za majukumu na kazi ambazo mtu anaweza kuwa nazo katika mradi.
+Kutumia Mzunguko wa Maisha ya Sayansi ya Data kunahusisha majukumu na kazi nyingi, ambapo baadhi ya watu wanaweza kuzingatia sehemu mahususi za kila hatua. Mchakato wa Sayansi ya Data wa Timu unatoa nyenzo kadhaa zinazoeleza aina za majukumu na kazi ambazo mtu anaweza kuwa nazo katika mradi.
 
-* [Majukumu na kazi za Mchakato wa Timu ya Sayansi ya Takwimu](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)  
-* [Tekeleza kazi za sayansi ya takwimu: uchunguzi, uundaji wa mifano, na utekelezaji](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/execute-data-science-tasks)
+* [Majukumu na kazi za Mchakato wa Sayansi ya Data wa Timu](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)
+* [Tekeleza kazi za sayansi ya data: uchunguzi, uundaji wa modeli na uwekaji](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/execute-data-science-tasks)
 
 ## Kazi
 
@@ -110,5 +126,7 @@ Kutumia Mzunguko wa Maisha wa Sayansi ya Takwimu kunahusisha majukumu na kazi ny
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia tafsiri ya kitaalamu ya binadamu. Hatutawajibika kwa maelewano mabaya au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

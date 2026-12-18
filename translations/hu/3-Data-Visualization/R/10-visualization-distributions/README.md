@@ -1,175 +1,191 @@
-# Az eloszlások vizualizálása
+# Az eloszlások ábrázolása
 
-|![ Sketchnote készítette: [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/10-Visualizing-Distributions.png)|
+|![Az eloszlásokat és hisztogramokat összefoglaló sketchnote](../../../../../translated_images/hu/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Az eloszlások vizualizálása - _Sketchnote készítette: [@nitya](https://twitter.com/nitya)_ |
+| Az eloszlások ábrázolása – _A sketchnote készítője: [@nitya](https://twitter.com/nitya)_ |
 
-Az előző leckében érdekes tényeket tanultál a Minnesotában élő madarakról szóló adathalmazról. Hibás adatokat találtál a kiugró értékek vizualizálásával, és megvizsgáltad a madárkategóriák közötti különbségeket a maximális hosszúságuk alapján.
+Az előző leckében gyanús szárnyfesztávolság-értékeket vizsgáltál, és a madárkategóriákat hosszúság szerint hasonlítottad össze. Itt azt vizsgálod meg, hogyan oszlanak el a mérések a felsorolt fajok között. Egy gyanús értéket érdemes megvizsgálni; a kiugró érték nem feltétlenül hiba.
 
-## [Előadás előtti kvíz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/18)
-## Fedezd fel a madarak adathalmazát
+## [Lecke előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-Egy másik módja az adatok mélyebb megértésének, ha megvizsgáljuk azok eloszlását, vagyis azt, hogy az adatok hogyan rendeződnek el egy tengely mentén. Például szeretnéd megtudni, hogy milyen az általános eloszlás ebben az adathalmazban a Minnesotában élő madarak maximális szárnyfesztávolsága vagy maximális testtömege alapján.
+## Fedezd fel a madarakat tartalmazó adatkészletet
 
-Fedezzünk fel néhány tényt az adatok eloszlásáról ebben az adathalmazban. Az R konzolban importáld a `ggplot2` csomagot és az adatbázist. Távolítsd el a kiugró értékeket az adatbázisból, ahogy az előző témában is tetted.
+Az adatok mélyebb vizsgálatának egy másik módja az eloszlásuk megtekintése, vagyis annak vizsgálata, hogyan rendeződnek az adatok egy tengely mentén. Például szeretnéd megismerni a minnesotai madarak maximális szárnyfesztávolságának vagy maximális testtömegének általános eloszlását ebben az adatkészletben. 
+
+Indítsd el az R-t ennek a leckének a könyvtárában úgy, hogy `ggplot2` már telepítve van (lásd az [R telepítési és ellenőrzési útmutatóját](../README.md)). A testtömeg-hisztogramoknál tartsd meg az összes madarat: a 09. lecke csak a szárnyfesztávolságra vonatkozó szűrője a testtömegre nem érvényes.
 
 ```r
 library(ggplot2)
 
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 
-birds_filtered <- subset(birds, MaxWingspan < 500)
+birds_filtered <- birds
 head(birds_filtered)
 ```
-|      | Név                          | TudományosNév          | Kategória             | Rend         | Család   | Nemzetség   | TermészetvédelmiStátusz | MinHossz | MaxHossz | MinTestTömeg | MaxTestTömeg | MinSzárnyfesztáv | MaxSzárnyfesztáv |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :---------------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Feketehasú sípoló kacsa      | Dendrocygna autumnalis | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Dendrocygna | LC                     |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Fulvous sípoló kacsa         | Dendrocygna bicolor    | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Dendrocygna | LC                     |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Hóliba                       | Anser caerulescens     | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Anser       | LC                     |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Ross-liba                    | Anser rossii           | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Anser       | LC                     |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Nagy fehérhomlokú lúd        | Anser albifrons        | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Anser       | LC                     |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Általánosságban gyorsan megvizsgálhatod az adatok eloszlását egy szórásdiagram segítségével, ahogy az előző leckében is tettük:
+|      | Név                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Általánosságban gyorsan áttekintheted az adatok eloszlását egy szórásdiagrammal, ahogyan az előző leckében tettük:
 
 ```r
 ggplot(data=birds_filtered, aes(x=Order, y=MaxLength,group=1)) +
   geom_point() +
   ggtitle("Max Length per order") + coord_flip()
 ```
-![max hosszúság rendenként](../../../../../translated_images/hu/max-length-per-order.e5b283d952c78c12.webp)
 
-Ez egy áttekintést ad a madarak testhosszának eloszlásáról rendenként, de nem a legoptimálisabb módja az igazi eloszlások megjelenítésének. Ezt a feladatot általában hisztogramokkal oldják meg.
+![maximális hosszúság rendenként](../../../../../translated_images/hu/max-length-per-order.e5b283d952c78c12.webp)
+
+Minden pont egy faj maximális hosszúságát jelöli centiméterben, biológiai rend szerint csoportosítva. Ha azt szeretnéd látni, hány faj esik egy mérési tartományba, használj hisztogramot.
 
 ## Hisztogramok használata
 
-A `ggplot2` kiváló eszközöket kínál az adatok eloszlásának vizualizálására hisztogramok segítségével. Ez a fajta diagram hasonlít az oszlopdiagramhoz, ahol az eloszlás a sávok emelkedésén és csökkenésén keresztül látható. Hisztogram készítéséhez numerikus adatokra van szükség. Hisztogram létrehozásához a diagram típusát 'hist'-ként kell megadni. Ez a diagram megmutatja az adathalmaz MaxTestTömeg értékeinek eloszlását az egész numerikus adat tartományban. Az adatok tömbjét kisebb bin-ekre osztva megjeleníti az értékek eloszlását:
+Egy **hisztogram** a numerikus értékeket rekeszeknek nevezett intervallumokra osztja, és **rekeszeknek**, majd megszámolja az egyes intervallumokba eső megfigyeléseket. A megnevezett kategóriák oszlopdiagramjától eltérően a vízszintes tengelye numerikus skálát követ. A ggplot2-ben a `geom_histogram()` rajzolja meg ezeket az oszlopokat. Itt minden sor egy fajt számol, nem egy egyedet.
 
 ```r
 ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=10)+ylab('Frequency')
+  geom_histogram(bins=10)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
-![eloszlás az egész adathalmazon](../../../../../translated_images/hu/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
 
-Ahogy látható, a több mint 400 madár többsége ebben az adathalmazban 2000 alatti MaxTestTömeg tartományba esik. Mélyebb betekintést nyerhetsz az adatokba, ha a `bins` paramétert magasabb számra, például 30-ra állítod:
+![a teljes adatkészlet eloszlása](../../../../../translated_images/hu/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
+
+A felsorolt fajok többségének maximális testtömege 2000 g alatt van. Próbálj ki 10 helyett 30 rekeszt, hogy részletesebben lásd az eloszlást. A rekeszek megválasztása az ábrát módosítja, nem az alapul szolgáló megfigyeléseket:
 
 ```r
-ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + geom_histogram(bins=30)+ylab('Frequency')
+ggplot(data = birds_filtered, aes(x = MaxBodyMass)) +
+  geom_histogram(bins=30)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![eloszlás 30 bin-nel](../../../../../translated_images/hu/distribution-30bins.6a3921ea7a421bf7.webp)
+![eloszlás 30 rekesszel](../../../../../translated_images/hu/distribution-30bins.6a3921ea7a421bf7.webp)
 
-Ez a diagram kicsit részletesebb módon mutatja az eloszlást. Egy kevésbé balra torzított diagramot hozhatsz létre, ha csak egy adott tartományon belüli adatokat választasz ki:
+A teljes eloszlás **jobbra ferde,**: a legtöbb megfigyelés az alsó értéktartományban található, a nagyobb tömegek felé pedig hosszú farok húzódik. A kisebb fajok vizsgálatához válassz ki egy részhalmazt, de egyértelműen írd le a szűrőt, mert az új ábra már nem az összes fajt mutatja.
 
-Szűrd az adatokat úgy, hogy csak azok a madarak maradjanak, amelyek testtömege 60 alatt van, és állítsd be a `bins` értékét 30-ra:
+Szűrd az adatokat azokra a madarakra, amelyek maximális testtömege 1 grammnál nagyobb és 60 grammnál kisebb, majd jeleníts meg 40 `bins`:
 
 ```r
 birds_filtered_1 <- subset(birds_filtered, MaxBodyMass > 1 & MaxBodyMass < 60)
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=30)+ylab('Frequency')
+  geom_histogram(bins=40)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
 ![szűrt hisztogram](../../../../../translated_images/hu/filtered-histogram.6bf5d2bfd8253322.webp)
 
-✅ Próbálj ki más szűrőket és adatpontokat. Az adatok teljes eloszlásának megtekintéséhez távolítsd el a `['MaxBodyMass']` szűrőt, hogy címkézett eloszlásokat mutass.
+✅ Mind a 443 faj megjelenítéséhez használd a `data=birds` helyett `data=birds_filtered_1`. Tartsd meg a `aes(x=MaxBodyMass)` értéket ugyanannak a mérésnek a kiválasztásához.
 
-A hisztogram további színezési és címkézési lehetőségeket is kínál:
+A hisztogram színét és feliratait is továbbfejlesztheted:
 
-Hozz létre egy 2D hisztogramot, hogy összehasonlítsd két eloszlás kapcsolatát. Hasonlítsuk össze a `MaxBodyMass` és a `MaxLength` értékeket. A `ggplot2` beépített módot kínál a konvergencia megjelenítésére élénkebb színek használatával:
+Egy **2D-s hisztogram** a két numerikus tengelyt téglalap alakú rekeszekre osztja. Minden téglalap színe azt mutatja, hány megfigyelés esik az adott értéktartomány-párba. Hasonlítsd össze a maximális testtömeget grammban a maximális hosszúsággal centiméterben:
 
 ```r
 ggplot(data=birds_filtered_1, aes(x=MaxBodyMass, y=MaxLength) ) +
   geom_bin2d() +scale_fill_continuous(type = "viridis")
 ```
-Úgy tűnik, hogy van egy várható korreláció a két elem között egy előre látható tengely mentén, egy különösen erős konvergencia ponttal:
 
-![2d diagram](../../../../../translated_images/hu/2d-plot.c504786f439bd7eb.webp)
+A színskála fajok számát mutatja, nem a korreláció erősségét. Vizsgáld meg, hol sűrűsödnek a megfigyelések, majd ellenőrizd, hogy a látszólagos kapcsolat különböző rekeszbeállítások mellett is fennáll-e.
 
-A hisztogramok alapértelmezés szerint jól működnek numerikus adatokkal. Mi van akkor, ha szöveges adatok szerint szeretnéd látni az eloszlásokat? 
-## Az adathalmaz eloszlásának vizsgálata szöveges adatok alapján 
+![2D-s ábra](../../../../../translated_images/hu/2d-plot.c504786f439bd7eb.webp)
 
-Ez az adathalmaz jó információkat tartalmaz a madárkategóriáról, nemzetségről, fajról és családról, valamint természetvédelmi státuszáról. Nézzük meg közelebbről ezt a természetvédelmi információt. Mi a madarak eloszlása természetvédelmi státuszuk szerint?
+A hisztogramok numerikus adatok esetén alapértelmezés szerint jól működnek. Mi a teendő, ha szöveges adatok szerinti eloszlásokat szeretnél látni? 
 
-> ✅ Az adathalmazban több rövidítés található a természetvédelmi státusz leírására. Ezek a rövidítések az [IUCN Vörös Lista Kategóriákból](https://www.iucnredlist.org/) származnak, amely egy szervezet, amely a fajok státuszát katalogizálja.
+## Vizsgáld meg a szöveges adatok szerinti eloszlásokat az adatkészletben 
+
+Az adatkészlet a madarak kategóriájáról, nemzetségéről, fajáról és családjáról, valamint természetvédelmi státuszáról is hasznos információkat tartalmaz. Nézzük meg közelebbről ezeket a természetvédelmi adatokat. Hogyan oszlanak meg a madarak a természetvédelmi státuszuk szerint?
+
+> ✅ Az adatkészletben több rövidítés jelöli a természetvédelmi státuszt. Ezek a rövidítések az alábbi szervezet által használt kategóriákból származnak: [az IUCN Vörös Listájának kategóriái](https://www.iucnredlist.org/), amely a fajok státuszát tartja nyilván.
 > 
-> - CR: Kritikus veszélyeztetett
+> - CR: Súlyosan veszélyeztetett
 > - EN: Veszélyeztetett
 > - EX: Kihalt
-> - LC: Legkevésbé aggasztó
-> - NT: Közel fenyegetett
+> - LC: Nem fenyegetett
+> - NT: Mérsékelten fenyegetett
 > - VU: Sebezhető
 
-Ezek szöveges értékek, így transzformációra lesz szükséged a hisztogram létrehozásához. Használva a szűrtBirds adatkeretet, jelenítsd meg a természetvédelmi státuszt a Minimális Szárnyfesztáv mellett. Mit látsz? 
+Csoportosítsd a minimális szárnyfesztávolságokat természetvédelmi státusz szerint, közös rekeszhatárokat használva. A halmozott hisztogram függőlegesen adja össze a darabszámokat; az egymásra rajzolt átlátszó oszlopok magasságát viszont nem adja össze. Őrizd meg az eredeti státuszkódokat, a címkéket pedig név szerint rendeld hozzájuk, ne a véletlenszerű sorrendjük alapján.
 
 ```r
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EX'] <- 'x1' 
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'CR'] <- 'x2'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EN'] <- 'x3'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'NT'] <- 'x4'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'VU'] <- 'x5'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'LC'] <- 'x6'
-
+status_labels <- c(EX="Extinct", CR="Critically Endangered", EN="Endangered",
+                   NT="Near Threatened", VU="Vulnerable", LC="Least Concern")
+status_colors <- c(EX="red", CR="orange", EN="gold", NT="green", VU="blue", LC="grey")
+bin_edges <- seq(min(birds_filtered_1$MinWingspan), max(birds_filtered_1$MinWingspan), length.out=21)
 ggplot(data=birds_filtered_1, aes(x = MinWingspan, fill = ConservationStatus)) +
-  geom_histogram(position = "identity", alpha = 0.4, bins = 20) +
-  scale_fill_manual(name="Conservation Status",values=c("red","green","blue","pink"),labels=c("Endangered","Near Threathened","Vulnerable","Least Concern"))
+  geom_histogram(position="stack", breaks=bin_edges) +
+  scale_fill_manual(name="Conservation status", values=status_colors, labels=status_labels) +
+  labs(x="Minimum wingspan (cm)", y="Number of species")
 ```
 
-![szárnyfesztáv és természetvédelmi státusz](../../../../../translated_images/hu/wingspan-conservation-collation.4024e9aa6910866a.webp)
+![szárnyfesztávolság és természetvédelmi státusz összevetése](../../../../../translated_images/hu/wingspan-conservation-collation.4024e9aa6910866a.webp)
 
-Úgy tűnik, hogy nincs jó korreláció a minimális szárnyfesztáv és a természetvédelmi státusz között. Tesztelj más elemeket az adathalmazból ezzel a módszerrel. Próbálj ki különböző szűrőket is. Találsz bármilyen korrelációt?
+A 193 fajból álló részhalmazban LC=179, NT=10, VU=3 és EN=1. A nyers darabszámok többnyire az LC csoportot tükrözik; ezek nem bizonyítják, hogy a szárnyfesztávolság előre jelzi a természetvédelmi státuszt. A korábbi verziókról készült képernyőképek már elavultak; használd az aktuális kód közös rekeszcímkéit és összesítéseit.
 
 ## Sűrűségdiagramok
 
-Észrevehetted, hogy az eddig vizsgált hisztogramok "lépcsőzetesek", és nem folynak simán ívben. Ha simább sűrűségi diagramot szeretnél, próbálj ki egy sűrűségdiagramot.
+A **kernel-sűrűségbecslés ((KDE))** egy numerikus eloszlás simított becslését rajzolja meg. A függőleges tengely valószínűségi sűrűséget, nem darabszámot mutat: a normalizált görbe alatti terület 1. Ennek semmi köze a madárpopuláció sűrűségéhez, amelyhez az egységnyi területre jutó egyedek számát kellene ismerni.
 
-Most dolgozzunk sűrűségdiagramokkal!
+Használd a `geom_density()` minimális szárnyfesztávolság eloszlásának becsléséhez:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MinWingspan)) + 
   geom_density()
 ```
+
 ![sűrűségdiagram](../../../../../translated_images/hu/density-plot.675ccf865b76c690.webp)
 
-Láthatod, hogy a diagram visszatükrözi a korábbi Minimális Szárnyfesztáv adatokat; csak egy kicsit simább. Ha szeretnéd újraalkotni a második diagramon látott MaxTestTömeg "szaggatott" vonalat, nagyon jól kisimíthatod ezt a módszert használva:
+A görbe ugyanazokat a minimális szárnyfesztávolságra vonatkozó megfigyeléseket foglalja össze, mint a hisztogram, de a magassága nem hasonlítható közvetlenül egy oszlop darabszámához. A simítás elrejtheti az adatok szerkezetét, vagy túlnyúlhat a mérhető értékek érvényes tartományán. Most becsüld meg a maximális testtömeg eloszlását a megfigyelései alapján:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density()
 ```
-![testtömeg sűrűség](../../../../../translated_images/hu/bodymass-smooth.d31ce526d82b0a1f.webp)
 
-Ha sima, de nem túl sima vonalat szeretnél, szerkeszd az `adjust` paramétert: 
+![testtömeg-sűrűség](../../../../../translated_images/hu/bodymass-smooth.d31ce526d82b0a1f.webp)
+
+A **sávszélesség** szabályozza a simítást. A kisebb `adjust` érték több helyi változatosságot mutat meg; a nagyobb érték jobban simít. Egyik beállítás sem pontosabb automatikusan a másiknál:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density(adjust = 1/5)
 ```
-![kevésbé sima testtömeg](../../../../../translated_images/hu/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-✅ Olvass utána az elérhető paramétereknek ehhez a diagramtípushoz, és kísérletezz!
+![kevésbé simított testtömeg](../../../../../translated_images/hu/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-Ez a diagramtípus gyönyörűen magyarázó vizualizációkat kínál. Például néhány kódsorral megmutathatod a madarak rendenkénti maximális testtömeg sűrűségét:
+✅ Olvasd el az ilyen típusú diagramhoz rendelkezésre álló paraméterekről szóló leírást, és kísérletezz velük!
+
+Hasonlítsd össze a testtömeg-eloszlásokat biológiai rend szerint. Minden csoport görbéje alatti terület 1, ezért az alakjukat, nem pedig a csoportok méretét hasonlítod össze. A görbéket alátámasztó adatmennyiség bemutatásához tegyél a diagram mellé egy darabszámokat tartalmazó táblázatot:
 
 ```r
-ggplot(data=birds_filtered_1,aes(x = MaxBodyMass, fill = Order)) +
+density_groups <- split(birds_filtered_1, birds_filtered_1$Order)
+density_groups <- Filter(function(group) nrow(group) >= 5 &&
+                           length(unique(group$MaxBodyMass)) > 1, density_groups)
+density_birds <- do.call(rbind, density_groups)
+ggplot(data=density_birds,aes(x = MaxBodyMass, fill = Order)) +
   geom_density(alpha=0.5)
 ```
+
+Sűrűséggörbe csak azokhoz a csoportokhoz készül, amelyekben legalább öt, egymástól különböző megfigyelés van. Ez az oktatási célú óvintézkedés elkerüli, hogy egyetlen megfigyelésre simított görbét illesszünk; statisztikai garanciát azonban nem jelent. A kis csoportokat inkább pontokkal vizsgáld.
 ![testtömeg rendenként](../../../../../translated_images/hu/bodymass-per-order.9d2b065dd931b928.webp)
 
 ## 🚀 Kihívás
 
-A hisztogramok kifinomultabb diagramtípusok, mint az alapvető szórásdiagramok, oszlopdiagramok vagy vonaldiagramok. Keress jó példákat az interneten a hisztogramok használatára. Hogyan használják őket, mit mutatnak be, és milyen területeken vagy kutatási területeken alkalmazzák őket?
+Keress példákat más területeken használt hisztogramokra. Milyen mérést ábrázolnak, mit számolnak az egyes rekeszek, és hogyan befolyásolja a rekesz szélessége az adatok értelmezését? Egy összetettebb diagram nem feltétlenül hasznosabb.
 
-## [Előadás utáni kvíz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/19)
+## [Lecke utáni kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-Ebben a leckében a `ggplot2` csomagot használtad, és elkezdtél kifinomultabb diagramokat készíteni. Kutass a `geom_density_2d()` funkcióról, amely "folyamatos valószínűségi sűrűség görbét mutat egy vagy több dimenzióban". Olvasd el [a dokumentációt](https://ggplot2.tidyverse.org/reference/geom_density_2d.html), hogy megértsd, hogyan működik.
+A `ggplot2` numerikus eloszlások összehasonlítására használtad. További gyakorlásként fedezd fel a `geom_density_2d()`diagramot, amely két numerikus változó becsült sűrűségét szintvonalakkal ábrázolja. Olvasd el [a dokumentációt](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) és hasonlítsd össze a szintvonalakat ugyanazon megfigyelések szórásdiagramjával.
 
 ## Feladat
 
-[Alkalmazd a tudásod](assignment.md)
+[Alkalmazd a készségeidet](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget az ebből a fordításból eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

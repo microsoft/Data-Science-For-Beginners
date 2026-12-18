@@ -2,25 +2,33 @@
 
 ## Útmutató
 
-Már megismerkedtél különböző [Adatetikai Kihívásokkal](README.md#2-ethics-challenges), és láttál néhány példát [Esettanulmányokra](README.md#3-case-studies), amelyek valós kontextusban mutatják be az adatetikával kapcsolatos problémákat.
+Megismerkedtél különféle [adattetikai kihívásokkal](README.md#2-ethics-challenges) és láttál néhány példát [esettanulmányokra](README.md#3-case-studies) amelyek valós helyzetekben mutatják be az adatetikai kihívásokat.
 
-Ebben a feladatban saját esettanulmányt fogsz írni, amely egy adatetikai kihívást tükröz, akár a saját tapasztalataidból, akár egy olyan valós kontextusból, amelyet ismersz. Csak kövesd az alábbi lépéseket:
+Ebben a feladatban írj saját esettanulmányt egy olyan adatetikai kihívásról, amellyel saját tapasztalataid során találkoztál, vagy egy számodra ismerős, releváns valós helyzetből merít. Csak kövesd az alábbi lépéseket:
 
-1. `Válassz egy Adatetikai Kihívást`. Nézd meg [az órai példákat](README.md#2-ethics-challenges), vagy keress online példákat, például [a Deon Checklistet](https://deon.drivendata.org/examples/), hogy inspirációt szerezz.
+1. `Pick a Data Ethics Challenge`. Tekintsd meg [a leckében szereplő példákat](README.md#2-ethics-challenges) vagy nézz meg online példákat, például a [Deon Checklistet](https://deon.drivendata.org/examples/) inspirációért.
 
-2. `Írj le egy Valós Példát`. Gondolj egy olyan helyzetre, amelyről hallottál (hírek, kutatási tanulmány stb.) vagy amelyet átéltél (helyi közösség), ahol ez a konkrét kihívás felmerült. Gondold át az adatetikával kapcsolatos kérdéseket, amelyek a kihíváshoz kapcsolódnak – és beszélj azokról a lehetséges károkról vagy nem szándékolt következményekről, amelyek ebből az ügyből adódnak. Bónuszpontok: gondolj lehetséges megoldásokra vagy folyamatokra, amelyek segíthetnek csökkenteni vagy megszüntetni ennek a kihívásnak a káros hatásait.
+2. `Describe a Real World Example`. Azonosítsd az érintetteket, az összegyűjtött adatokat, a döntéshozókat és legalább két lehetséges kárt. Válaszd külön a dokumentált tényeket az értelmezésedtől. Javasolj minden kárra egy enyhítő intézkedést, nevezd meg, ki hajtaná végre, és írd le, hogyan ellenőriznéd, hogy segít-e. Térj ki egy fennmaradó kockázatra is.
 
-3. `Adj meg Kapcsolódó Forrásokat`. Ossz meg egy vagy több forrást (például egy cikk linkjét, személyes blogbejegyzést vagy képet, online kutatási anyagot stb.), hogy bizonyítsd, hogy ez egy valós eset volt. Bónuszpontok: ossz meg olyan forrásokat, amelyek bemutatják az esetből eredő károkat és következményeket, vagy kiemelik azokat a pozitív lépéseket, amelyeket az ismétlődés megakadályozása érdekében tettek.
+3. `Provide a Related Resources list`. Ossz meg egy vagy több forrást (hivatkozásokat például egy cikkre, személyes blogbejegyzésre, képre, online kutatási tanulmányra stb.) annak igazolására, hogy valós eset történt. Bónuszpont jár, ha olyan forrásokat is megosztasz, amelyek bemutatják az eset lehetséges kárait és következményeit, vagy kiemelik a megismétlődés megelőzésére tett pozitív lépéseket.
 
 
 
-## Értékelési Szempontok
+## Értékelési szempontok
 
-Kiváló | Megfelelő | Fejlesztésre Szorul
+Tüntess fel dátumot és legalább egy elsődleges forrást (például egy szabályozó hatóság határozatát vagy egy szervezet közzétett jelentését). Saját tapasztalataidból ne ossz meg bizalmas személyes adatokat.
+
+Kiváló | Megfelelő | Fejlesztendő
 --- | --- | -- |
-Egy vagy több adatetikai kihívás azonosítva van. <br/><br/> Az esettanulmány világosan leír egy valós eseményt, amely tükrözi ezt a kihívást, és kiemeli az általa okozott nem kívánt következményeket vagy károkat. <br/><br/> Legalább egy hivatkozott forrás bizonyítja, hogy az eset valóban megtörtént. | Egy adatetikai kihívás azonosítva van. <br/><br/> Legalább egy releváns kár vagy következmény röviden meg van említve. <br/><br/> Azonban a leírás korlátozott, vagy hiányzik a valós esemény bizonyítása. | Egy adatetikai kihívás azonosítva van. <br/><br/> Azonban a leírás vagy a források nem megfelelően tükrözik a kihívást, vagy nem bizonyítják annak valós előfordulását. |
+Azonosítja az érintetteket, két kárt, dátummal ellátott bizonyítékot, két megvalósítható enyhítő intézkedést és egy fennmaradó kockázatot; különválasztja a tényeket az értelmezéstől | Bizonyítékokkal alátámasztott esetet, érintetteket, legalább egy kárt és megvalósítható enyhítő intézkedést azonosít | Hiányzik az alátámasztó bizonyíték, az érintettek megnevezése vagy a megvalósítható enyhítő intézkedés |
+
+## Példa a hivatkozási módra
+
+A lecke 2019-es FTC–Facebook-megállapodása esetén az FTC határozatára hivatkozz, ne egy későbbi adatszivárgásnak tulajdonítsd az esetet. Mutasd be a nem nyilvánosságra hozott adatmegosztás és a nem hatékony hozzájárulás kockázatait; javasolj adatgyűjtési korlátozásokat és függetlenül auditált hozzájárulási folyamatot. Az audit ellenőrizheti a megfelelést, de önmagában nem bizonyítja, hogy a felhasználók minden következményt megértenek.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

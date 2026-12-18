@@ -1,32 +1,48 @@
-## Pro pedagogy
+## Pro učitele
 
-Chcete použít tento vzdělávací program ve své třídě? Klidně to udělejte!
+Chcete tyto osnovy použít ve své třídě? Neváhejte!
 
-Ve skutečnosti ho můžete použít přímo na GitHubu pomocí GitHub Classroom.
+Odkazy na lekce můžete sdílet prostřednictvím webových stránek svého kurzu a úložiště GitHub použít
+k distribuci úvodního kódu a odevzdávání prací studentů. Ponechte celé osnovy
+pohromadě, nebo připravte menší šablonu pro jednu lekci; samostatné úložiště pro
+každou lekci není nutné.
 
-K tomu si tento repozitář forkněte. Budete potřebovat vytvořit repozitář pro každou lekci, takže budete muset extrahovat každou složku do samostatného repozitáře. Tímto způsobem může [GitHub Classroom](https://classroom.github.com/classrooms) zpracovat každou lekci zvlášť.
+Služba GitHub Classroom byla 28. srpna 2026 ukončena. Stávající úložiště a organizace
+nejsou dotčeny, ale nové kurzy by neměly spoléhat na její službu zadávání úkolů. Před výběrem nástroje pro správu úkolů si přečtěte
+[oznámení GitHubu o ukončení služby a informace o podporovaných alternativách](https://docs.github.com/education/manage-coursework-with-github-classroom)
+jinak.
 
-Tyto [podrobné instrukce](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vám poskytnou představu, jak nastavit svou třídu.
+## Použití úložiště beze změn
 
-## Použití repozitáře tak, jak je
+Pokud chcete toto úložiště používat přímo, sdělte studentům, kterou lekci si mají otevřít a který
+úkol mají vypracovat. Lekci si mohou přečíst online nebo pracovat s místní kopií.
 
-Pokud chcete použít tento repozitář v jeho aktuální podobě, bez použití GitHub Classroom, je to také možné. Budete muset komunikovat se svými studenty, kterou lekci mají společně projít.
+Při online výuce využijte oddělené místnosti k diskusi o otázkách v kvízech a požádejte studenty,
+aby vysvětlili své uvažování. K týmové diskusi můžete použít issues, ale
+nezveřejňujte veřejně známky ani soukromé údaje studentů.
 
-V online formátu (Zoom, Teams nebo jiném) můžete vytvořit breakout místnosti pro kvízy a mentorovat studenty, aby se připravili na učení. Poté pozvěte studenty ke kvízům a požádejte je, aby své odpovědi odevzdali jako 'issues' v určitém čase. Totéž můžete udělat s úkoly, pokud chcete, aby studenti pracovali společně veřejně.
+Pokud dáváte přednost soukromému řešení, požádejte studenty, aby vytvořili soukromá úložiště s vlastní prací a
+požadovanými studijními materiály a zachovali jejich licenci. Veřejné úložiště
+nelze jednoduše změnit na soukromé. Přizvěte potřebné spolupracovníky, aby studenti mohli
+sdílet úkoly, aniž by svou práci zveřejnili.
 
-Pokud preferujete více soukromý formát, požádejte studenty, aby si forknuli vzdělávací program, lekci po lekci, do svých vlastních soukromých repozitářů na GitHubu a dali vám přístup. Poté mohou kvízy a úkoly dokončit soukromě a odevzdat je vám prostřednictvím issues na vašem třídním repozitáři.
+Existuje mnoho způsobů, jak to zařídit v prostředí online výuky. Dejte nám vědět, co se vám osvědčilo!
 
-Existuje mnoho způsobů, jak tento formát přizpůsobit online výuce. Dejte nám prosím vědět, co vám nejlépe vyhovuje!
+## Tyto osnovy obsahují:
 
-## Co je součástí tohoto vzdělávacího programu:
+20 lekcí, 40 kvízů a 20 úkolů. Lekce doprovázejí sketchnoty určené vizuálním typům studentů. Mnoho lekcí je dostupných v Pythonu i R a lze je absolvovat pomocí notebooků Jupyter ve VS Code. Zjistěte více o nastavení učebny pro používání této sady technologií: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
-20 lekcí, 40 kvízů a 20 úkolů. Lekce jsou doplněny sketchnotes pro vizuální studenty. Mnoho lekcí je dostupných jak v Pythonu, tak v R a lze je dokončit pomocí Jupyter notebooků ve VS Code. Další informace o tom, jak nastavit svou třídu pro použití této technologické sady, najdete zde: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+Všechny sketchnoty, včetně plakátu ve velkém formátu, najdete v [této složce](../../sketchnotes).
 
-Všechny sketchnotes, včetně velkoformátového plakátu, najdete v [této složce](../../sketchnotes).
+Psané lekce můžete také lokálně zpřístupnit pomocí [Docsify](https://docsify.js.org/#/).
+[Nainstalujte Docsify](https://docsify.js.org/#/quickstart), poté spusťte `docsify serve`
+z kořenového adresáře úložiště.
 
-Tento vzdělávací program můžete také spustit jako samostatný, offline přátelský web pomocí [Docsify](https://docsify.js.org/#/). [Nainstalujte Docsify](https://docsify.js.org/#/quickstart) na svůj lokální počítač, poté v kořenové složce vaší lokální kopie tohoto repozitáře zadejte `docsify serve`. Web bude spuštěn na portu 3000 na vašem localhostu: `localhost:3000`.
+Otevřete místně hostované osnovy na adrese http://localhost:3000. Prostředky CDN, videa a cloudové aktivity stále vyžadují připojení k síti; samotný místní server nezajistí plně offline provoz webu.
 
-Offline verze vzdělávacího programu se otevře jako samostatná webová stránka: https://localhost:3000
+Před výukou postupujte podle návodů k [instalaci](INSTALLATION.md) a [ověření](VALIDATION.md) v čistém prostředí. Zkontrolujte ukázku nebo úkol, který chcete použít, včetně pracovního adresáře a očekávaného výstupu. Oddělujte studentské úkoly TODO od referenčních řešení pro vyučující. Otevřené analýzy hodnoťte podle důkazů, předpokladů, omezení a srozumitelnosti, nikoli podle toho, zda mají studenti stejné grafy nebo závěry.
+
+Pro navazující studium [Strojové učení pro začátečníky](https://github.com/microsoft/ML-For-Beginners) rozvíjí znalosti klasického modelování a vyhodnocování, zatímco [Tvorba webu pro začátečníky](https://github.com/microsoft/Web-Dev-For-Beginners) pomáhá studentům pokračovat v práci na interaktivním projektu vizualizace. Jde o volitelná rozšíření, nikoli náhradu kurzu zaměřeného na Azure Machine Learning.
 
 Lekce jsou rozděleny do 6 částí:
 
@@ -41,9 +57,9 @@ Lekce jsou rozděleny do 6 částí:
     - 7: Python
     - 8: Příprava dat
 - 3: Vizualizace dat
-    - 9: Vizualizace množství
-    - 10: Vizualizace rozložení
-    - 11: Vizualizace proporcí
+    - 9: Vizualizace hodnot
+    - 10: Vizualizace rozdělení
+    - 11: Vizualizace podílů
     - 12: Vizualizace vztahů
     - 13: Smysluplné vizualizace
 - 4: Životní cyklus datové vědy
@@ -52,16 +68,20 @@ Lekce jsou rozděleny do 6 částí:
     - 16: Komunikace
 - 5: Datová věda v cloudu
     - 17: Úvod
-    - 18: Možnosti s nízkým kódem
+    - 18: Možnosti bez programování
     - 19: Azure
 - 6: Datová věda v praxi
     - 20: Přehled
 
-## Prosíme, dejte nám vědět své názory!
+## Podělte se s námi o své názory!!
 
-Chceme, aby tento vzdělávací program fungoval pro vás a vaše studenty. Prosíme, dejte nám zpětnou vazbu na diskusních fórech! Klidně vytvořte na diskusních fórech prostor pro svou třídu.
+Chceme, aby tyto osnovy vyhovovaly vám i vašim studentům. Podělte se prosím o
+zpětnou vazbu ke kurzu v [vyhrazeném kanálu Discordu](https://aka.ms/foundry/discord).
+Soukromé práce a známky studentů uchovávejte v soukromém prostoru své učebny.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o co největší přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Za autoritativní zdroj by měl být považován původní dokument v jeho původním jazyce. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

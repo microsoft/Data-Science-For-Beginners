@@ -11,6 +11,7 @@
 ## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Co jsou data?
+
 V každodenním životě jsme neustále obklopeni daty. Text, který právě čtete, je datem. Data představuje také seznam telefonních čísel vašich přátel ve smartphonu i aktuální čas zobrazený na hodinkách. Jako lidé s daty přirozeně pracujeme, když počítáme peníze, které máme, nebo píšeme dopisy přátelům.
 
 S příchodem počítačů však data nabyla mnohem většího významu. Hlavním úkolem počítačů je provádět výpočty, ale k tomu potřebují data. Musíme tedy porozumět tomu, jak počítače data ukládají a zpracovávají.
@@ -33,6 +34,7 @@ Tato definice zdůrazňuje následující důležité aspekty datové vědy:
 > Dalším důležitým aspektem datové vědy je studium toho, jak lze pomocí počítačů data shromažďovat, ukládat a zpracovávat. Statistika nám poskytuje matematické základy, zatímco datová věda uplatňuje matematické koncepty k získávání poznatků z dat.
 
 Jedním ze způsobů (připisovaných [Jimu Grayovi](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) jak nahlížet na datovou vědu, je považovat ji za samostatné vědecké paradigma:
+
 * **Empirické**, při němž se opíráme především o pozorování a výsledky experimentů
 * **Teoretické**, při němž nové koncepty vycházejí ze stávajících vědeckých poznatků
 * **Výpočetní**, při němž objevujeme nové principy na základě výpočetních experimentů
@@ -45,51 +47,50 @@ Protože jsou data všudypřítomná, je i datová věda širokým oborem, kter�
 <dl>
 <dt>Databáze</dt>
 <dd>
-Zásadní je zvážit, <b>jak data ukládat</b> tedy jak je uspořádat tak, aby se dala rychleji zpracovávat. Existují různé typy databází pro ukládání strukturovaných i nestrukturovaných dat, které <a href="../../2-Working-With-Data/README.md">probereme v tomto kurzu</a>.
+Zásadní otázkou je <b>jak ukládat</b> data, tedy jak je strukturovat způsobem, který umožňuje rychlejší zpracování. Existují různé typy databází, které ukládají strukturovaná i nestrukturovaná data a které <a href="../../2-Working-With-Data/README.md">probereme v našem kurzu</a>.
 </dd>
 <dt>Velká data</dt>
 <dd>
-Často potřebujeme ukládat a zpracovávat velmi velké objemy dat s poměrně jednoduchou strukturou. K ukládání těchto dat distribuovaným způsobem v počítačovém clusteru a k jejich efektivnímu zpracování se používají speciální přístupy a nástroje.
+Často potřebujeme ukládat a zpracovávat velmi velké objemy dat s poměrně jednoduchou strukturou. Existují speciální přístupy a nástroje, které umožňují tato data ukládat distribuovaně v počítačovém clusteru a efektivně je zpracovávat.
 </dd>
 <dt>Strojové učení</dt>
 <dd>
-Jedním ze způsobů, jak porozumět datům, je <b>vytvořit model,</b> který dokáže předpovídat požadovaný výsledek. Tvorba modelů z dat se nazývá <b>strojové učení</b>. Můžete se podívat na náš studijní program <a href="https://aka.ms/ml-beginners">Strojové učení pro začátečníky</a> a dozvědět se o něm více.
+Jedním ze způsobů, jak porozumět datům, je <b>vytvořit model</b> který dokáže předpovídat požadovaný výsledek. Tvorba modelů z dat se nazývá <b>strojové učení</b>. Možná se budete chtít podívat na naše <a href="https://aka.ms/ml-beginners">Strojové učení pro začátečníky</a> osnovy, kde se o něm dozvíte více.
 </dd>
 <dt>Umělá inteligence</dt>
 <dd>
-Umělá inteligence (AI) také využívá data a zahrnuje tvorbu velmi složitých modelů, které napodobují lidské myšlenkové procesy. Strojové učení je jednou z oblastí AI. Metody AI nám často umožňují převést nestrukturovaná data, (například přirozený jazyk,) na strukturované poznatky.
+Umělá inteligence (AI) vyvíjí systémy, které plní úkoly, jako je uvažování, vnímání a zpracování jazyka. Některé přístupy využívají naučené modely, jiné explicitní pravidla. Strojové učení je jednou z oblastí AI. Tyto systémy mohou pomáhat získávat strukturované informace z textu nebo obrázků, jejich předpovědi však nedokládají porozumění podobné lidskému.
 </dd>
 <dt>Vizualizace</dt>
 <dd>
-Obrovskému množství dat člověk nedokáže porozumět, ale když z nich vytvoříme užitečné vizualizace, můžeme jim lépe porozumět a vyvodit závěry. Je proto důležité znát mnoho způsobů vizualizace informací – tomu se budeme věnovat v <a href="../../3-Data-Visualization/README.md">3. části</a> našeho kurzu. Mezi související oblasti patří také <b>infografika</b>a <b>interakce člověka s počítačem</b> obecně. 
+Obrovské množství dat je pro člověka nesrozumitelné, ale když na jejich základě vytvoříme užitečné vizualizace, můžeme jim lépe porozumět a vyvozovat z nich závěry. Proto je důležité znát mnoho způsobů vizualizace informací – tomu se budeme věnovat v <a href="../../3-Data-Visualization/README.md">části 3</a> našeho kurzu. Mezi související oblasti patří také <b>infografika</b>, a <b>interakce člověka s počítačem</b> obecně. 
 </dd>
 </dl>
 
 ## Typy dat
 
-Jak už jsme zmínili, data jsou všude. Jen je musíme správně zachytit.!  Je užitečné rozlišovat mezi **strukturovanými** a **nestrukturovanými** daty. První zmíněná bývají obvykle uspořádána do přehledné podoby, často jako jedna či více tabulek, zatímco druhá představují jen soubor souborů. Někdy také můžeme mluvit o **polostrukturovaných** datech, která mají určitou strukturu, ta se však může značně lišit.
+Jak jsme již zmínili, data jsou všude. Je užitečné rozlišovat mezi **strukturovanými** a **nestrukturovanými** reprezentacemi. Strukturovaná data se řídí definovaným schématem, často podobou tabulky nebo souboru tabulek. Nestrukturovaný obsah, například próza nebo obrázek, se přímo neřídí tabulárním schématem. **Polostrukturovaná** data využívají prvky, jako jsou pojmenovaná pole nebo značky, aniž by nutně měla jednotné pevné rozvržení tabulky. Soubor může obsahovat kteroukoli z těchto reprezentací.
 
-| Strukturovaná                                                                   | Polostrukturovaná                                                                                | Nestrukturovaná                            |
+| Strukturovaná                                                                   | Částečně strukturovaná                                                                                | Nestrukturovaná                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Seznam lidí s jejich telefonními čísly                                      | Stránky Wikipedie s odkazy                                                                     | Text z Encyclopædia Britannica        |
-| Teploty ve všech místnostech budovy zaznamenávané každou minutu po dobu posledních 20 let | Soubor vědeckých článků ve formátu JSON s autory, datem vydání a abstraktem | Sdílené úložiště souborů s firemními dokumenty     |
-| Údaje o věku a pohlaví všech lidí vstupujících do budovy                  | Internetové stránky                                                                                 | Nezpracovaný obrazový záznam z bezpečnostní kamery |
+| Seznam lidí s jejich telefonními čísly                                      | Stránky Wikipedie s odkazy                                                                     | Text Encyclopedie Britannica        |
+| Teplota ve všech místnostech budovy každou minutu za posledních 20 let | Sbírka vědeckých článků ve formátu JSON s autory, datem vydání a abstraktem | Sdílené úložiště s firemními dokumenty     |
+| Počty návštěvníků vstupujících do budovy za hodinu                              | Internetové stránky                                                                                 | Obrázky použité se svolením             |
 
 ## Kde získávat data
 
 Existuje mnoho možných zdrojů dat a nebylo by možné vyjmenovat je všechny.! Zmíníme však několik typických míst, kde lze data získat:
 
-* **Strukturovaná**
-  - **Internet věcí** (IoT), včetně údajů z různých senzorů, například teplotních nebo tlakových, poskytuje mnoho užitečných dat. Pokud je například kancelářská budova vybavena senzory IoT, můžeme automaticky řídit vytápění a osvětlení a minimalizovat tak náklady. 
-  - **Průzkumy** které žádáme uživatele vyplnit po nákupu nebo návštěvě webu.
-  - **Analýza chování** nám může například pomoci zjistit, jak hluboko uživatel prochází webem a jaký bývá obvyklý důvod jeho odchodu.
-* **Nestrukturovaná**
-  - **Texty** mohou být bohatým zdrojem poznatků, například celkového **skóre sentimentu**, nebo extrahovaných klíčových slov a sémantického významu.
-  - **Obrázky** nebo **video**. Záznam z bezpečnostní kamery lze využít k odhadu hustoty provozu na silnici a k upozornění lidí na možnou dopravní zácpu.
-  - Protokoly **webového serveru** nám mohou pomoci zjistit, které stránky našeho webu se navštěvují nejčastěji a jak dlouho na nich lidé zůstávají.
-* Polostrukturovaná
-  - **Grafy sociálních sítí** mohou být skvělým zdrojem informací o osobnostech uživatelů a o potenciální účinnosti šíření informací.
-  - Když máme sadu fotografií z večírku, můžeme se pokusit získat údaje o **skupinové dynamice** vytvořením grafu lidí, kteří se navzájem fotografují.
+* **Strukturovaná data**
+  - **Internet věcí** (IoT), včetně údajů z různých senzorů, například teplotních nebo tlakových senzorů, poskytuje mnoho užitečných údajů. Například pokud je kancelářská budova vybavena senzory IoT, můžeme automaticky ovládat vytápění a osvětlení, abychom minimalizovali náklady. 
+  - **Dotazníky** které žádáme uživatele, aby vyplnili po nákupu nebo po návštěvě webu.
+  - **Analýza chování** může například pomoci pochopit, jak hluboko uživatel prochází webem a jaký je obvyklý důvod, proč web opouští.
+* **Nestrukturovaná data**
+  - **Texty** mohou být bohatým zdrojem poznatků, jako je **celkové skóre sentimentu**, nebo extrakce klíčových slov a sémantického významu.
+  - **Obrázky** nebo **videa**. Video z monitorovací kamery lze použít k odhadu hustoty provozu na silnici a informovat lidi o možných dopravních zácpách.
+* **Polostrukturovaná data**
+  - Webserverové **protokoly**, například záznamy JSON, mohou pomoci spočítat požadavky na různé stránky. Samotné časové razítko požadavku nám neříká, jak dlouho někdo četl stránku.
+  - **Záznamy ze sociálních sítí** mohou popisovat spojení a interakce. Neprokazují něčí osobnost ani záměry. Osobní údaje shromažďujte a analyzujte pouze pro náležitý účel a se souhlasem.
 
 Když budete znát různé možné zdroje dat, můžete si představit různé situace, v nichž lze pomocí metod datové vědy lépe porozumět danému prostředí a zlepšit obchodní procesy. 
 
@@ -100,28 +101,28 @@ V datové vědě se zaměřujeme na následující kroky práce s daty:
 <dl>
 <dt>1) Získávání dat</dt>
 <dd>
-Prvním krokem je sběr dat. V mnoha případech jde o jednoduchý proces, například když data z webové aplikace přicházejí do databáze. Někdy ale musíme použít speciální techniky. Například data ze senzorů IoT mohou přicházet v obrovském množství, proto je vhodné před dalším zpracováním shromažďovat všechna data pomocí vyrovnávacích koncových bodů, jako je IoT Hub.
+Prvním krokem je shromáždit data. V mnoha případech to může být přímočarý proces, například když data přicházejí do databáze z webové aplikace, někdy však potřebujeme použít speciální techniky. Data z IoT senzorů mohou být například zahlcující, a proto je vhodné je před dalším zpracováním shromažďovat pomocí vyrovnávacích koncových bodů, jako je IoT Hub.
 </dd>
 <dt>2) Ukládání dat</dt>
 <dd>
-Ukládání dat může být náročné, zejména pokud jde o velká data. Při rozhodování o způsobu ukládání je vhodné předvídat, jaká data budeme chtít v budoucnu vyhledávat. Data lze ukládat několika způsoby:
+Ukládání dat může být náročné, zejména pokud mluvíme o velkých datech. Při rozhodování, jak data ukládat, má smysl předem zvážit, jakým způsobem je budete chtít v budoucnu dotazovat. Data lze ukládat několika způsoby:
 <ul>
-<li>Relační databáze ukládá soubor tabulek a k jejich dotazování používá speciální jazyk SQL. Tabulky se obvykle uspořádávají do různých skupin zvaných schémata. V mnoha případech je třeba převést data z původní podoby tak, aby odpovídala schématu.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Databáze NoSQL</a> jako například <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>nevyžaduje dodržování schémat a umožňuje ukládat složitější data, například hierarchické dokumenty JSON nebo grafy. Databáze NoSQL však nemají tak rozsáhlé možnosti dotazování jako SQL a nedokážou vynucovat referenční integritu, tedy pravidla určující uspořádání dat v tabulkách a vztahy mezi nimi.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Úložiště datových jezer</a> se používá pro rozsáhlé soubory dat v nezpracované, nestrukturované podobě. Datová jezera se často využívají pro velká data, která se nevejdou na jeden počítač a musí se ukládat a zpracovávat v clusteru serverů. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> je formát dat, který se často používá v souvislosti s velkými daty.</li> 
+<li>Relační databáze ukládá kolekci tabulek a k jejich dotazování používá speciální jazyk zvaný SQL. Tabulky jsou obvykle uspořádány do různých skupin zvaných schémata. V mnoha případech je třeba převést data z původní podoby tak, aby odpovídala schématu.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> systémy mohou ukládat dokumenty, páry klíč–hodnota, grafy nebo jiné modely. Například Azure Cosmos DB for NoSQL ukládá dokumenty JSON a podporuje dotazy podobné SQL. Ověřování schématu, spojování tabulek a omezení vztahů se liší podle produktu; flexibilní schéma neznamená, že není nutné data ověřovat.</li>
+<li>Datové <a href="https://en.wikipedia.org/wiki/Data_lake">jezero</a> může obsahovat strukturovaná, částečně strukturovaná i nestrukturovaná data v původní nebo zpracované podobě. Velké kolekce mohou vyžadovat distribuované zpracování. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, například, je sloupcově orientovaný formát pro strukturovaná tabulková data, která se často ukládají do datového jezera.</li>
 </ul>
 </dd>
 <dt>3) Zpracování dat</dt>
 <dd>
-Toto je nejzajímavější část práce s daty. Zahrnuje převod dat z původní podoby do podoby vhodné pro vizualizaci/nebo trénování modelu. Při práci s nestrukturovanými daty, jako jsou texty nebo obrázky, možná budeme muset použít některé techniky AI k extrakci <b>příznaků</b> z dat, čímž je převedeme do strukturované podoby.
+Tohle je nejzajímavější část cesty dat, která zahrnuje převod dat z jejich původní podoby do podoby, kterou lze použít k vizualizaci/trénování modelu. Při práci s nestrukturovanými daty, jako jsou texty nebo obrázky, možná budeme muset použít některé techniky umělé inteligence k extrakci <b>příznaků</b> z dat, čímž je převedeme do strukturované podoby.
 </dd>
-<dt>4) Vizualizace / Poznatky pro člověka</dt>
+<dt>4) Vizualizace / Lidské poznatky</dt>
 <dd>
-Abychom datům porozuměli, často si je potřebujeme vizualizovat. Když máme k dispozici mnoho různých vizualizačních technik, můžeme najít vhodný způsob zobrazení a získat z něj poznatky. Datový vědec si často musí s daty „pohrát“: opakovaně je vizualizovat a hledat v nich souvislosti. K ověření hypotézy nebo prokázání korelace mezi různými soubory dat můžeme také použít statistické metody.   
+Často potřebujeme data vizualizovat, abychom jim porozuměli. Různé vizualizace mohou odhalit vzorce, mezery nebo překvapivé hodnoty. Statistické metody pomáhají posuzovat hypotézy a kvantifikovat souvislosti, ale pozorovaná korelace neprokazuje příčinnou souvislost.
 </dd>
 <dt>5) Trénování prediktivního modelu</dt>
 <dd>
-Protože konečným cílem datové vědy je umožnit rozhodování na základě dat, můžeme využít techniky <a href="http://github.com/microsoft/ml-for-beginners">strojového učení</a> k vytvoření prediktivního modelu. Poté jej můžeme použít k předpovídání na základě nových datových sad s podobnou strukturou.
+Protože konečným cílem datové vědy je umožnit rozhodování na základě dat, můžeme chtít využít techniky <a href="http://github.com/microsoft/ml-for-beginners">strojového učení</a> k vytvoření prediktivního modelu. Ten pak můžeme použít k předpovědím na základě nových datových sad s podobnou strukturou.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Můžeme začít otázkou: „Co lze digitalizovat?“ Nejjednodušší by bylo 
 
 Když začneme analyzovat výsledky testů s výběrem z několika možností, můžeme se pokusit určit, kterým pojmům studenti obtížně rozumějí, a tyto informace využít ke zlepšení obsahu. Abychom toho dosáhli, musíme testy navrhnout tak, aby každá otázka odpovídala určitému pojmu nebo části znalostí.
 
-Pokud chceme být ještě podrobnější, můžeme vykreslit dobu potřebnou k dokončení každého modulu v závislosti na věkové kategorii studentů. Můžeme zjistit, že dokončení modulu trvá některým věkovým kategoriím nepřiměřeně dlouho nebo že studenti před jeho dokončením odcházejí. To nám může pomoci určit doporučený věk pro modul a minimalizovat nespokojenost lidí způsobenou nesprávnými očekáváními.
+Můžeme také porovnat vzorce dokončování v různých podmínkách učení, například podle typu zařízení nebo možnosti využívat klidné místo ke studiu, pokud lze tyto informace vhodným způsobem získat. Samotná doba dokončení nevypovídá o schopnostech: může ji ovlivnit předchozí zkušenost, přístupnost, vyrušování i připojení. Než kurz změníte, vyhodnoťte naměřené údaje společně s dobrovolnou zpětnou vazbou od studujících; nevylučujte je na základě věku ani jiné demografické kategorie.
+
+## Cíle učení a předpoklady
+
+Popíšete proces datové vědy, rozlišíte pozorování od odůvodněného závěru a budete sledovat textový příklad od získání po vizualizaci. Předchozí znalost statistiky není vyžadována; základní znalost Pythonu pomůže s volitelným notebookem. Použijte hlavní [instalační příručku](../../INSTALLATION.md).
+
+Před shromažďováním dat určete účel, oprávnění a dobu uchovávání. Užitečná analýza může skončit jasnou vizualizací nebo rozhodnutím; trénování prediktivního modelu není vždy nutné.
 
 ## 🚀 Výzva
+
+### Nastavení a očekávaný výsledek
+
+Postupujte podle [instalační příručky v kořenovém adresáři](../../INSTALLATION.md) a nainstalujte jeho závislosti před výběrem jádra notebooku. Každý notebook spouštějte z jeho vlastního adresáře. Ve výchozím nastavení je vyžadován přístup k Wikipedii v reálném čase; notebook vysvětluje, jak zadat uložený článek ve formátu HTML pomocí `WIKIPEDIA_HTML` v režimu offline. Nedostupný článek představuje zablokovaný krok získávání, nikoli prázdnou úspěšnou analýzu.
+
+Notebook vytváří neprázdný text článku, skóre klíčových slov, sloupcový graf a slovní mrak v `outputs` (nebo `COURSE_OUTPUT_DIR`). Nikdy nepřepisuje sledovanou ilustraci. Tento [referenční notebook](solution/notebook.ipynb) analyzuje strojové učení; pořadí závisí na načteném článku. Porovnejte alespoň tři fráze a vysvětlete, proč skóre klíčových slov není vědeckým závěrem.
 
 V této výzvě se pokusíme v textech najít pojmy související s oborem datové vědy. Stáhneme článek z Wikipedie o datové vědě, zpracujeme jeho text a pak vytvoříme slovní mrak, jako je tento:
 

@@ -1,69 +1,74 @@
-# Kuonyesha Kiasi
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
+# Kutazama Kiasi kwa Picha
+
+|![Sketchnoti inayofupisha njia za kutazama kiasi kwa picha](../../../../../translated_images/sw/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Kuonyesha Kiasi - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
+| Kutazama Kiasi kwa Picha - _Sketchnoti ya [@nitya](https://twitter.com/nitya)_ |
 
-Katika somo hili, utachunguza jinsi ya kutumia baadhi ya maktaba za R zilizopo ili kujifunza jinsi ya kuunda taswira za kuvutia zinazohusiana na dhana ya kiasi. Kwa kutumia seti ya data iliyosafishwa kuhusu ndege wa Minnesota, unaweza kujifunza mambo mengi ya kuvutia kuhusu wanyama wa porini wa eneo hilo.  
-## [Jaribio la kabla ya somo](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+Katika somo hili, utatumia R kulinganisha vipimo na kuhesabu kategoria katika seti ya data ya spishi za ndege wa Minnesota. Kila moja ya safu 443 inaelezea spishi, si ndege mmoja mmoja wala utafiti wa idadi ya ndege. Pia utachunguza vipimo vinavyotiliwa shaka badala ya kudhani kuwa seti ya data iliyoandaliwa haina makosa.
 
-## Angalia upana wa mabawa kwa ggplot2
-Maktaba bora ya kuunda michoro rahisi na ya kisasa ya aina mbalimbali ni [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Kwa ujumla, mchakato wa kuchora data kwa kutumia maktaba hizi unajumuisha kutambua sehemu za dataframe unazotaka kulenga, kufanya mabadiliko yoyote yanayohitajika kwenye data hiyo, kuainisha thamani za x na y, kuamua aina ya mchoro wa kuonyesha, na kisha kuonyesha mchoro huo.
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-`ggplot2` ni mfumo wa kuunda michoro kwa njia ya maelezo, kulingana na The Grammar of Graphics. [Grammar of Graphics](https://en.wikipedia.org/wiki/Ggplot2) ni mpango wa jumla wa taswira ya data ambao unagawanya grafu katika vipengele vya maana kama vile mizani na tabaka. Kwa maneno mengine, urahisi wa kuunda michoro na grafu kwa data ya univariate au multivariate kwa kutumia msimbo mdogo hufanya `ggplot2` kuwa kifurushi maarufu zaidi kinachotumika kwa taswira katika R. Mtumiaji huambia `ggplot2` jinsi ya kuunganisha vigezo na aesthetics, primitives za kielelezo za kutumia, na `ggplot2` hushughulikia kilichobaki.
+## Chunguza upana wa mabawa kwa kutumia ggplot2
 
-> ✅ Mchoro = Data + Aesthetics + Geometry  
-> - Data inahusu seti ya data  
-> - Aesthetics inaonyesha vigezo vya kuchunguzwa (vigezo vya x na y)  
-> - Geometry inahusu aina ya mchoro (mchoro wa mstari, mchoro wa bar, n.k.)  
+Maktaba bora ya kuunda michoro na chati rahisi na changamano za aina mbalimbali ni [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Kwa ujumla, mchakato wa kuchora data kwa kutumia maktaba hizi unahusisha kutambua sehemu za dataframe yako unazotaka kulenga, kufanya mabadiliko yoyote yanayohitajika kwenye data hiyo, kuipa thamani za mhimili wa x na y, kuamua aina ya mchoro wa kuonyesha, kisha kuonyesha mchoro huo.
 
-Chagua geometry bora (aina ya mchoro) kulingana na data yako na hadithi unayotaka kusimulia kupitia mchoro huo.  
+`ggplot2` hufuata [Sarufi ya Michoro](https://en.wikipedia.org/wiki/Ggplot2): njia ya kuelezea chati kama data, uwasilishaji wa kuona na tabaka. U **uunganishaji wa sifa za kuona** huunganisha safu wima na sifa ya kuona, kama vile nafasi ya mlalo au rangi. Aina ya **jiometri** hufafanua alama za kuchora, kama vile nukta, mistari au pau.
 
-> - Kuchambua mwenendo: mstari, safu  
-> - Kulinganisha thamani: bar, safu, pie, scatterplot  
-> - Kuonyesha jinsi sehemu zinavyohusiana na jumla: pie  
-> - Kuonyesha usambazaji wa data: scatterplot, bar  
-> - Kuonyesha uhusiano kati ya thamani: mstari, scatterplot, bubble  
+> ✅ Mchoro = Data + Sifa za Kuona + Jiometri
+>
+> - Data inarejelea seti ya data
+> - Sifa za kuona huonyesha vigezo vitakavyochunguzwa (vigezo vya x na y)
+> - Jiometri inarejelea aina ya mchoro (mchoro wa mstari, mchoro wa pau, n.k.)
 
-✅ Unaweza pia kuangalia [cheatsheet](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) hii ya maelezo kwa ggplot2.
+Chagua jiometri inayofaa zaidi (aina ya mchoro) kulingana na data yako na simulizi unalotaka kueleza kupitia mchoro huo. 
 
-## Unda mchoro wa mstari kuhusu thamani za upana wa mabawa ya ndege
+> - Kuchanganua mienendo kwa muda: mstari
+> - Kulinganisha thamani za kategoria: pau au safu wima
+> - Kuonyesha jinsi sehemu zinavyohusiana na kitu kizima: duara
+> - Kuonyesha usambazaji wa thamani za nambari: histogramu au mchoro wa kisanduku
+> - Kuonyesha uhusiano kati ya vipimo viwili: mchoro wa mtawanyiko
 
-Fungua console ya R na uingize seti ya data.  
-> Kumbuka: Seti ya data imehifadhiwa katika mzizi wa repo hii kwenye folda ya `/data`.
+✅ Unaweza pia kutazama [karatasi ya marejeo ya haraka](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) hii ya ggplot2.
 
-Hebu tuingize seti ya data na tuangalie kichwa (mistari 5 ya juu) ya data.
+## Unda mchoro wa mstari wa thamani za upana wa mabawa ya ndege
+
+Fungua koni ya R huku saraka ya somo hili ikiwa saraka yako ya kufanya kazi, kisha leta seti ya data. Kabla ya kuanza, tayarisha R kwa kutumia `ggplot2` na `dplyr` kutoka kwenye chanzo cha vifurushi kilichoidhinishwa na taasisi yako. Hakuna mfano unaosakinisha vifurushi; tazama [maelekezo ya uthibitishaji wa R](../README.md).
+> Dokezo: Seti ya data imehifadhiwa kwenye mzizi wa repo hii, ndani ya folda ya `/data` folda.
+
+Tulete seti ya data na tukague safu zake za kwanza. Kazi ya R ya `head()` huonyesha safu sita kwa chaguomsingi; jedwali lililo hapa chini ni dondoo la safu tano.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
-```  
-Kichwa cha data kina mchanganyiko wa maandishi na namba:
+```
 
-|      | Jina                          | Jina la Kisayansi      | Kategoria             | Order        | Family   | Genus       | Hali ya Uhifadhi   | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
-| ---: | :---------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+Sehemu ya mwanzo ya data ina mchanganyiko wa maandishi na nambari:
+
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
 |    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
 |    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
 |    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
 |    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
 |    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Hebu tuanze kwa kuchora baadhi ya data ya namba kwa kutumia mchoro wa mstari wa msingi. Tuseme unataka mtazamo wa upana wa mabawa wa juu zaidi kwa ndege hawa wa kuvutia.
+Tuchore thamani za upana wa juu zaidi wa mabawa. Urefu na upana wa mabawa hupimwa kwa sentimita (cm), na uzito wa mwili kwa gramu (g), huku thamani zinazotiliwa shaka zikichunguzwa hapa chini.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
-```  
-Hapa, unasakinisha kifurushi cha `ggplot2` na kisha unakileta kwenye workspace kwa kutumia amri `library("ggplot2")`. Ili kuchora mchoro wowote katika ggplot, kazi ya `ggplot()` inatumika na unataja seti ya data, vigezo vya x na y kama sifa. Katika kesi hii, tunatumia kazi ya `geom_line()` kwa kuwa tunalenga kuchora mchoro wa mstari.
+```
 
-![MaxWingspan-lineplot](../../../../../translated_images/sw/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
+Hapa, unapakia kifurushi ambacho tayari kimesakinishwa cha `ggplot2` kwa kutumia `library("ggplot2")`. `ggplot()` hufafanua seti ya data na vigezo vya mihimili; `geom_line()` huongeza mstari. Majina ya ndege si mfuatano wa wakati, kwa hiyo mstari huu wa kwanza ni uchunguzi wa thamani, si ushahidi wa mwelekeo.
 
-Unagundua nini mara moja? Inaonekana kuna angalau kipengele kimoja cha nje - huo ni upana wa mabawa wa ajabu! Upana wa mabawa wa zaidi ya sentimita 2000 ni zaidi ya mita 20 - kuna Pterodactyls wanaozunguka Minnesota? Hebu tuchunguze.
+![Mchoro wa mstari wa MaxWingspan](../../../../../translated_images/sw/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-Ingawa unaweza kufanya upangaji wa haraka katika Excel ili kupata vipengele vya nje, ambavyo labda ni makosa ya kuandika, endelea na mchakato wa taswira kwa kufanya kazi kutoka ndani ya mchoro.
+Unaona nini mara moja? Inaonekana kuna angalau thamani moja isiyo ya kawaida—huo ni upana mkubwa wa mabawa! Upana wa mabawa wa zaidi ya sentimita 2000 ni zaidi ya mita 20—je, Pterodactyl wanazurura Minnesota? Hebu tuchunguze.
 
-Ongeza lebo kwenye mhimili wa x ili kuonyesha aina gani ya ndege zinahusika:
+Unaweza kupanga vipimo katika Excel ili kupata thamani hizi zisizo za kawaida. Hapa, endelea kuzichunguza moja kwa moja kwenye mchoro; usizirekebishe bila kukagua chanzo na vipimo.
+
+Ongeza lebo kwenye mhimili wa x ili kuonyesha aina ya ndege husika:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -72,30 +77,32 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   xlab("Birds") +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
-```  
-Tunataja pembe katika `theme` na tunataja lebo za mhimili wa x na y katika `xlab()` na `ylab()` mtawalia. `ggtitle()` inatoa jina kwa grafu/mchoro.
+```
 
-![MaxWingspan-lineplot-improved](../../../../../translated_images/sw/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+Tunabainisha pembe katika `theme` na kubainisha lebo za mihimili ya x na y katika `xlab()` na `ylab()` mtawalia. Kifungu cha `ggtitle()` hutoa jina kwa grafu/mchoro.
 
-Hata kwa mzunguko wa lebo uliowekwa kwa digrii 45, kuna nyingi sana kusoma. Hebu jaribu mkakati tofauti: lebo tu kwa vipengele vya nje na weka lebo ndani ya mchoro. Unaweza kutumia mchoro wa scatter ili kutoa nafasi zaidi kwa kuweka lebo:
+![Mchoro wa mstari ulioboreshwa wa MaxWingspan](../../../../../translated_images/sw/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+
+Hata lebo zikiwa zimezungushwa kwa digrii 45, bado ni nyingi mno kusomeka. Tujaribu mbinu tofauti: weka lebo kwa thamani zisizo za kawaida pekee na uziweke ndani ya chati. Unaweza kutumia mchoro wa mtawanyiko ili kupata nafasi zaidi ya kuweka lebo:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
-```  
-Nini kinaendelea hapa? Ulitumia kazi ya `geom_point()` kuchora alama za scatter. Kwa hili, uliongeza lebo kwa ndege ambao walikuwa na `MaxWingspan > 500` na pia ulificha lebo kwenye mhimili wa x ili kupunguza msongamano wa mchoro.
+  ggtitle("Max Wingspan in Centimeters")
+```
 
-Unagundua nini?
+Kuna nini hapa? Umetumia `geom_point()` function kuchora nukta za mtawanyiko. Kwa hili, umeongeza lebo za ndege ambao walikuwa na `MaxWingspan > 500` na pia umeficha lebo kwenye mhimili wa x ili kurahisisha mchoro. 
 
-![MaxWingspan-scatterplot](../../../../../translated_images/sw/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
+Umegundua nini?
+
+![Mchoro wa mtawanyiko wa MaxWingspan](../../../../../translated_images/sw/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
 
 ## Chuja data yako
 
-Bald Eagle na Prairie Falcon, ingawa labda ni ndege wakubwa sana, inaonekana wamepewa lebo vibaya, na sifuri ya ziada imeongezwa kwenye upana wao wa mabawa wa juu zaidi. Haiwezekani kukutana na Bald Eagle mwenye upana wa mabawa wa mita 25, lakini ikiwa ni hivyo, tafadhali tujulishe! Hebu tuunde dataframe mpya bila vipengele hivyo vya nje:
+Tai mwenye upara na falcon wa nyanda za juu wana vipimo vya upana wa mabawa vilivyoripotiwa kuwa vikubwa isivyo kawaida. Thamani **isiyo ya kawaida** ni thamani iliyo mbali na nyingi ya thamani nyingine; huenda ikatokana na kutolingana kwa vipimo, kosa la kurekodi au uchunguzi halisi. Chati pekee haiwezi kutuambia ni lipi. Unda dataframe tofauti yenye upana wa mabawa chini ya sentimita 500 ili kulinganisha thamani zilizosalia:
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -107,116 +114,105 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   ggtitle("Max Wingspan in Centimeters") + 
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
-```  
-Tulitengeneza dataframe mpya `birds_filtered` na kisha tukachora mchoro wa scatter. Kwa kuchuja vipengele vya nje, data yako sasa ni ya mshikamano zaidi na inayoeleweka.
+```
 
-![MaxWingspan-scatterplot-improved](../../../../../translated_images/sw/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
+Tumeunda dataframe tofauti `birds_filtered` kwa mfano huu wa upana wa mabawa. Hifadhi data ya `birds` asili kwa ajili ya hesabu na vipimo vingine: upana wa mabawa unaotiliwa shaka haubatilishi kategoria au uzito wa ndege. Chunguza vipimo kwa kulinganisha na chanzo kabla ya kurekebisha au kuondoa uchunguzi.
 
-Sasa kwa kuwa tuna seti ya data safi angalau kwa suala la upana wa mabawa, hebu tujifunze zaidi kuhusu ndege hawa.
+![Mchoro wa mtawanyiko ulioboreshwa wa MaxWingspan](../../../../../translated_images/sw/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Ingawa michoro ya mstari na scatter inaweza kuonyesha taarifa kuhusu thamani za data na usambazaji wake, tunataka kufikiria kuhusu thamani zilizomo katika seti hii ya data. Unaweza kuunda taswira ili kujibu maswali yafuatayo kuhusu kiasi:
+Sasa kwa kuwa ni rahisi kulinganisha upana wa mabawa uliosalia, rudi kwenye seti kamili ya data kwa maswali mengine.
 
-> Kuna kategoria ngapi za ndege, na idadi yao ni ngapi?  
-> Kuna ndege wangapi waliopotea, walio hatarini, adimu, au wa kawaida?  
-> Kuna idadi gani ya genus na order mbalimbali katika terminolojia ya Linnaeus?  
-## Chunguza michoro ya bar
+Ingawa michoro ya mistari na ya mtawanyiko inaweza kuonyesha taarifa kuhusu thamani na usambazaji wa data, tunataka kufikiria kuhusu thamani zilizomo katika seti hii ya data. Unaweza kuunda vielelezo vinavyojibu maswali yafuatayo kuhusu kiasi:
 
-Michoro ya bar ni ya vitendo unapohitaji kuonyesha makundi ya data. Hebu tuchunguze kategoria za ndege zilizopo katika seti hii ya data ili kuona ni ipi iliyo ya kawaida zaidi kwa idadi.  
-Hebu tuunde mchoro wa bar kwenye data iliyochujwa.
+> - Ni spishi ngapi zilizoorodheshwa katika kila kategoria ya ndege?
+> - Ni spishi ngapi zilizoorodheshwa zenye kila hali ya uhifadhi iliyorekodiwa?
+> - Ni spishi ngapi zilizoorodheshwa katika kila jenasi au oda (makundi ya uainishaji wa kibayolojia)?
+
+## Chunguza chati za pau
+
+Chati za pau zinafaa unapohitaji kuonyesha makundi ya data. Hebu tuchunguze kategoria za ndege zilizopo katika seti hii ya data ili kuona ni ipi inayopatikana zaidi kulingana na idadi.
+Tuhesabu spishi katika seti ya data asili. Usijumlishe urefu, uzito na upana wa mabawa pamoja: vipimo vyake tofauti haviwezi kujumlishwa kwa maana.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
+```
 
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
+Kazi ya [dplyr `count()` hurejesha](https://dplyr.tidyverse.org/reference/count.html) safu moja kwa kila kategoria. `geom_col()` hutumia hesabu hizi kuweka urefu wa pau. Jumla yake ni spishi zote 443.
 
-```  
-Katika kipande kinachofuata, tunasakinisha vifurushi vya [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) na [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0) ili kusaidia kudhibiti na kuunda data kwa lengo la kuchora mchoro wa bar uliojaa. Kwanza, unagawanya data kwa `Category` ya ndege na kisha unatoa muhtasari wa safu za `MinLength`, `MaxLength`, `MinBodyMass`, `MaxBodyMass`, `MinWingspan`, `MaxWingspan`. Kisha, unachora mchoro wa bar kwa kutumia kifurushi cha `ggplot2` na kutaja rangi kwa kategoria tofauti na lebo.
+Majina ya kategoria yamebanana kwenye mhimili wa mlalo. Tunaweza kuyafanya yasomeke kwa urahisi zaidi bila kubadilisha hesabu.
 
-![Stacked bar chart](../../../../../translated_images/sw/stacked-bar-chart.0c92264e89da7b39.webp)
-
-Hata hivyo, mchoro huu wa bar hauwezi kusomeka kwa sababu kuna data nyingi isiyogawanywa. Unahitaji kuchagua tu data unayotaka kuchora, kwa hivyo hebu tuangalie urefu wa ndege kulingana na kategoria yao.
-
-Chuja data yako ili kujumuisha tu kategoria ya ndege.
-
-Kwa kuwa kuna kategoria nyingi, unaweza kuonyesha mchoro huu kwa wima na kurekebisha urefu wake ili kuzingatia data yote:
+Kwa kuwa kuna kategoria nyingi, weka lebo zake kwenye mhimili wima na utumie pau za mlalo:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
-```  
-Kwanza unahesabu thamani za kipekee katika safu ya `Category` na kisha unazipanga katika dataframe mpya `birds_count`. Data hii iliyopangwa kisha inafanywa kuwa ya kiwango sawa ili iweze kuchorwa kwa mpangilio uliopangwa. Kwa kutumia `ggplot2` unachora data katika mchoro wa bar. `coord_flip()` inachora bar wima.
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
+```
 
-![category-length](../../../../../translated_images/sw/category-length.7e34c296690e85d6.webp)
+`count()` huhesabu safu za kila kategoria, na `sort = TRUE` hupanga hesabu kuanzia kubwa zaidi hadi ndogo zaidi. Kuweka viwango vya factor hudumisha mpangilio huu wa kategoria kwenye chati. `coord_flip()` hubadilisha mihimili ili kutoa pau za mlalo.
 
-Mchoro huu wa bar unaonyesha mtazamo mzuri wa idadi ya ndege katika kila kategoria. Kwa haraka, unaona kwamba idadi kubwa ya ndege katika eneo hili wako katika kategoria ya Ducks/Geese/Waterfowl. Minnesota ni 'ardhi ya maziwa 10,000' kwa hivyo hili si la kushangaza!
+![Urefu wa kategoria](../../../../../translated_images/sw/category-length.7e34c296690e85d6.webp)
 
-✅ Jaribu hesabu nyingine kwenye seti hii ya data. Kuna kitu kinachokushangaza?
+Kategoria ya Bata/Bukini/na Ndege wa majini ndiyo yenye spishi nyingi zaidi zilizoorodheshwa: 45. Hii haimaanishi kuwa ina ndege wengi zaidi mmoja mmoja huko Minnesota; seti ya data haipimi wingi wa ndege. Jumuisha `birds_count` kama jedwali kando ya chati ili wasomaji waweze kupata thamani halisi bila kutegemea picha.
+
+✅ Jaribu hesabu nyingine kwenye seti hii ya data. Kuna jambo lolote linalokushangaza?
 
 ## Kulinganisha data
 
-Unaweza kujaribu kulinganisha tofauti za data iliyogawanywa kwa kuunda axes mpya. Jaribu kulinganisha MaxLength ya ndege, kulingana na kategoria yake:
+Unaweza kujaribu ulinganisho tofauti wa data iliyowekwa katika makundi kwa kuunda mihimili mipya. Jaribu kulinganisha MaxLength ya ndege kulingana na kategoria yake:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
-```  
-Tunagawanya data ya `birds_filtered` kwa `Category` na kisha tunachora mchoro wa bar.
+```
 
-![comparing data](../../../../../translated_images/sw/comparingdata.f486a450d61c7ca5.webp)
+Tunatoa muhtasari wa data ya `birds` asili kwa `Category`: urefu wa juu zaidi na urefu wa chini zaidi katika kila kategoria, kwa sentimita. Thamani hizi mbili za mwisho zinaweza kuwa za spishi tofauti; si kipimo cha masafa ya ndege mmoja.
 
-Hakuna la kushangaza hapa: hummingbirds wana MaxLength ndogo zaidi ikilinganishwa na Pelicans au Geese. Ni vizuri wakati data ina mantiki!
+![kulinganisha data](../../../../../translated_images/sw/comparingdata.f486a450d61c7ca5.webp)
 
-Unaweza kuunda taswira za kuvutia zaidi za michoro ya bar kwa kuweka data juu ya nyingine. Hebu tuweke Minimum na Maximum Length kwenye kategoria fulani ya ndege:
+Linganisha thamani hizo na matarajio yako kuhusu ndege hawa, lakini kagua jedwali kabla ya kukubali matokeo. Chati inayoonekana kuwa ya kuaminika si uthibitisho kwamba vipimo vya msingi ni sahihi.
+
+Unaweza kuunda vielelezo vya kuvutia zaidi vya chati za pau kwa kuweka data juu ya data nyingine. Hebu tuweke Urefu wa Chini na Urefu wa Juu pamoja kwa kategoria fulani ya ndege:
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MaxLength), stat="identity", position ="identity",  fill='blue') +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
-```  
-![super-imposed values](../../../../../translated_images/sw/superimposed-values.5363f0705a1da416.webp)
+```
+
+![thamani zilizowekwa juu ya nyingine](../../../../../translated_images/sw/superimposed-values.5363f0705a1da416.webp)
+
+Pau ya buluu inaonyesha urefu wa juu zaidi uliorekodiwa katika kategoria hiyo; rangi ya chungwa inaonyesha urefu wa chini zaidi uliorekodiwa. Zimewekwa juu ya nyingine, hazijajumlishwa. Weka thamani hizi kwenye jedwali na ueleze rangi hizo ili wasomaji wasilazimike kukisia maana ya pau hizo mbili.
 
 ## 🚀 Changamoto
 
-Seti hii ya data ya ndege inatoa utajiri wa taarifa kuhusu aina tofauti za ndege ndani ya mfumo fulani wa ikolojia. Tafuta mtandaoni na uone kama unaweza kupata seti nyingine za data zinazohusiana na ndege. Fanya mazoezi ya kujenga michoro na grafu kuhusu ndege hawa ili kugundua ukweli ambao hukujua.
+Seti hii ya data ya ndege ina taarifa nyingi kuhusu aina mbalimbali za ndege katika mfumo fulani wa ikolojia. Tafuta kwenye intaneti uone kama unaweza kupata seti nyingine za data zinazohusu ndege. Jizoeze kutengeneza chati na grafu za ndege hawa ili ugundue mambo ambayo hukuyajua.
 
-## [Jaribio la baada ya somo](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
 ## Mapitio na Kujisomea
 
-Somo hili la kwanza limekupa taarifa kuhusu jinsi ya kutumia `ggplot2` kuonyesha kiasi. Fanya utafiti kuhusu njia nyingine za kufanya kazi na seti za data kwa taswira. Tafuta na angalia seti za data ambazo unaweza kuonyesha kwa kutumia vifurushi vingine kama [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) na [Plotly](https://github.com/plotly/plotly.R#readme).
+Umetumia `ggplot2` kutazama kiasi kwa picha. Kwa mazoezi ya hiari, chunguza maktaba nyingine ya vielelezo, kama vile [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) au [Plotly](https://github.com/plotly/plotly.R#readme), kisha linganisha jinsi inavyowasilisha data hiyo hiyo.
 
-## Kazi  
-[Lines, Scatters, and Bars](assignment.md)  
+## Kazi ya nyumbani
+
+[Mistari, Michoro ya Mtawanyiko na Pau](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

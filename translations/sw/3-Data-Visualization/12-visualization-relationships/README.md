@@ -1,24 +1,24 @@
 # Kuonyesha Mahusiano: Yote Kuhusu Asali 🍯
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
+|![ Mchoro wa sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Kuonyesha Mahusiano - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
+|Kuonyesha Mahusiano - _Mchoro wa sketchnote na [@nitya](https://twitter.com/nitya)_ |
 
-Tukiendelea na mtazamo wa asili katika utafiti wetu, hebu tujifunze njia za kuvutia za kuonyesha mahusiano kati ya aina mbalimbali za asali, kulingana na seti ya data iliyotolewa na [Idara ya Kilimo ya Marekani](https://www.nass.usda.gov/About_NASS/index.php).
+Tukiendelea na mifano yetu inayolenga mazingira ya asili, chunguza mahusiano kati ya uzalishaji wa asali, idadi ya makundi ya nyuki, mavuno na bei kwa kutumia mkusanyiko wa data uliotokana na [Idara ya Kilimo ya Marekani](https://www.nass.usda.gov/About_NASS/index.php). Safu zinaeleza majimbo na miaka, si aina za asali.
 
-Seti hii ya data yenye takriban vitu 600 inaonyesha uzalishaji wa asali katika majimbo mengi ya Marekani. Kwa mfano, unaweza kuangalia idadi ya makoloni, mavuno kwa kila koloni, uzalishaji wa jumla, akiba, bei kwa pauni, na thamani ya asali iliyozalishwa katika jimbo fulani kuanzia mwaka 1998-2012, na safu moja kwa kila mwaka kwa kila jimbo.
+Mkusanyiko huu wa data wa kihistoria una rekodi 626 kutoka majimbo 44 ya Marekani kati ya 1998–2012, ukiwa na safu moja kwa kila jimbo lililoripoti kwa kila/mwaka. Kiasi cha data kinatofautiana kulingana na mwaka. Bei ni USD za kawaida kwa kila pauni (hazijarekebishwa kulingana na mfumuko wa bei); uzalishaji hupimwa kwa pauni na mavuno kwa pauni kwa kila kundi la nyuki. Rekodi hizi zinaweza kuonyesha uhusiano, lakini haziwezi kuthibitisha kilichosababisha mabadiliko katika afya ya nyuki wala kueleza hali za sasa.
 
-Itakuwa ya kuvutia kuonyesha mahusiano kati ya uzalishaji wa jimbo fulani kwa mwaka na, kwa mfano, bei ya asali katika jimbo hilo. Vinginevyo, unaweza kuonyesha mahusiano kati ya mavuno ya asali kwa kila koloni katika majimbo mbalimbali. Kipindi hiki cha miaka kinajumuisha tukio la kusikitisha la 'CCD' au 'Colony Collapse Disorder' lililoonekana kwa mara ya kwanza mwaka 2006 (http://npic.orst.edu/envir/ccd.html), kwa hivyo ni seti ya data yenye umuhimu wa kipekee wa kusoma. 🐝
+Unaweza kuuliza jinsi uzalishaji na bei zinavyotofautiana ndani ya jimbo, au kulinganisha mavuno kwa kila kundi la nyuki kati ya majimbo. Kipindi hiki kinaingiliana na ripoti za [ugonjwa wa kuporomoka kwa makundi ya nyuki](https://npic.orst.edu/envir/ccd.html), lakini mkusanyiko huu wa data hauna vipimo vya moja kwa moja vya ugonjwa huo, magonjwa, au afya ya nyuki mmoja mmoja.
 
 ## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-Katika somo hili, unaweza kutumia Seaborn, ambayo umewahi kuitumia hapo awali, kama maktaba nzuri ya kuonyesha mahusiano kati ya vigezo. Jambo la kuvutia hasa ni matumizi ya kipengele cha `relplot` cha Seaborn ambacho huruhusu grafu za alama na grafu za mistari kuonyesha haraka '[mahusiano ya takwimu](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)', ambayo humsaidia mtaalamu wa data kuelewa vyema jinsi vigezo vinavyohusiana.
+Katika somo hili, unaweza kutumia Seaborn, ambayo umewahi kutumia, kama maktaba nzuri ya kuonyesha mahusiano kati ya vigeu. Kinachovutia hasa ni matumizi ya `relplot` kitendaji kinachowezesha michoro ya mtawanyiko na michoro ya mistari kuonyesha haraka “[mahusiano ya kitakwimu](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)”, yanayomwezesha mwanasayansi wa data kuelewa vizuri zaidi jinsi vigeu vinavyohusiana.
 
-## Grafu za Alama
+## Michoro ya mtawanyiko
 
-Tumia grafu ya alama kuonyesha jinsi bei ya asali imebadilika, mwaka hadi mwaka, kwa kila jimbo. Seaborn, kwa kutumia `relplot`, huweka data ya majimbo pamoja na kuonyesha alama za data kwa data ya kategoria na ya namba.
+Tumia mchoro wa mtawanyiko kuonyesha jinsi bei ya asali ilivyobadilika mwaka baada ya mwaka katika kila jimbo. Seaborn, kwa kutumia `relplot`, hupanga data za majimbo kwa urahisi na kuonyesha nukta za data za data za kategoria na za nambari. 
 
-Hebu tuanze kwa kuingiza data na Seaborn:
+Tuanze kwa kuleta data na Seaborn:
 
 ```python
 import pandas as pd
@@ -27,7 +27,8 @@ import seaborn as sns
 honey = pd.read_csv('../../data/honey.csv')
 honey.head()
 ```
-Unagundua kuwa data ya asali ina safu kadhaa za kuvutia, zikiwemo mwaka na bei kwa pauni. Hebu tuchunguze data hii, iliyopangwa kwa majimbo ya Marekani:
+
+Unaona kuwa data za asali zina safu kadhaa zinazovutia, zikiwemo mwaka na bei kwa kila pauni. Tuchunguze data hizi, zikiwa zimepangwa kulingana na jimbo la Marekani:
 
 | state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
@@ -37,23 +38,26 @@ Unagundua kuwa data ya asali ina safu kadhaa za kuvutia, zikiwemo mwaka na bei k
 | CA    | 450000 | 83          | 37350000  | 12326000 | 0.62       | 23157000  | 1998 |
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 
-Unda grafu ya msingi ya alama kuonyesha mahusiano kati ya bei kwa pauni ya asali na jimbo la asili. Fanya mhimili wa `y` uwe mrefu vya kutosha kuonyesha majimbo yote:
+
+Unda mchoro wa msingi wa mtawanyiko ili kuonyesha uhusiano kati ya bei kwa kila pauni ya asali na jimbo la asili la Marekani. Fanya `y` mhimili uwe mrefu vya kutosha kuonyesha majimbo yote:
 
 ```python
 sns.relplot(x="priceperlb", y="state", data=honey, height=15, aspect=.5);
 ```
-![scatterplot 1](../../../../translated_images/sw/scatter1.5e1aa5fd6706c5d1.webp)
 
-Sasa, onyesha data hiyo hiyo kwa mpangilio wa rangi ya asali ili kuonyesha jinsi bei inavyobadilika mwaka hadi mwaka. Unaweza kufanya hivi kwa kuongeza kipengele cha 'hue' kuonyesha mabadiliko, mwaka hadi mwaka:
+![mchoro wa mtawanyiko 1](../../../../translated_images/sw/scatter1.5e1aa5fd6706c5d1.webp)
 
-> ✅ Jifunze zaidi kuhusu [paleti za rangi unazoweza kutumia katika Seaborn](https://seaborn.pydata.org/tutorial/color_palettes.html) - jaribu mpangilio mzuri wa rangi za upinde wa mvua!
+Sasa, onyesha data zilezile kwa mpangilio wa rangi za asali ili kuonyesha jinsi bei inavyobadilika kadiri miaka inavyopita. Unaweza kufanya hivi kwa kuongeza kigezo cha ‘hue’ ili kuonyesha mabadiliko ya mwaka hadi mwaka:
+
+> ✅ Kwa thamani zilizopangwa kama miaka, chagua ubao wa rangi mfululizo wenye mabadiliko yaliyo wazi kutoka rangi nyepesi hadi nyeusi. Tazama [mwongozo wa Seaborn wa ubao wa rangi](https://seaborn.pydata.org/tutorial/color_palettes.html). Weka ufunguo wa rangi na mbadala wa jedwali; rangi pekee haifikiki kwa kila msomaji.
 
 ```python
 sns.relplot(x="priceperlb", y="state", hue="year", palette="YlOrBr", data=honey, height=15, aspect=.5);
 ```
-![scatterplot 2](../../../../translated_images/sw/scatter2.c0041a58621ca702.webp)
 
-Kwa mabadiliko haya ya mpangilio wa rangi, unaweza kuona wazi kuwa kuna mwelekeo wa ongezeko la bei kwa pauni ya asali mwaka hadi mwaka. Kwa kweli, ukichunguza seti ya sampuli katika data ili kuthibitisha (chagua jimbo fulani, Arizona kwa mfano) unaweza kuona mwelekeo wa ongezeko la bei mwaka hadi mwaka, isipokuwa kwa baadhi ya miaka:
+![mchoro wa mtawanyiko 2](../../../../translated_images/sw/scatter2.c0041a58621ca702.webp)
+
+Kagua thamani halisi za jimbo badala ya kutegemea rangi pekee. Bei ya kawaida ya Arizona ni ya juu zaidi mwishoni mwa kipindi kuliko mwanzoni, lakini haiongezeki kila mwaka:
 
 | state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
@@ -73,51 +77,56 @@ Kwa mabadiliko haya ya mpangilio wa rangi, unaweza kuona wazi kuwa kuna mwelekeo
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-Njia nyingine ya kuonyesha mwelekeo huu ni kutumia ukubwa badala ya rangi. Kwa watumiaji wenye matatizo ya kuona rangi, hii inaweza kuwa chaguo bora. Hariri grafu yako ili kuonyesha ongezeko la bei kwa ongezeko la mduara wa alama:
+
+Njia nyingine ya kuwakilisha mwaka ni kutumia ukubwa wa nukta badala ya rangi. Nukta kubwa zaidi zinawakilisha miaka ya baadaye, si bei za juu zaidi; nafasi ya mlalo bado inaonyesha bei. Ufunguo wa ukubwa huwasaidia wasomaji kutofautisha njia hizi mbili za uwasilishaji:
 
 ```python
 sns.relplot(x="priceperlb", y="state", size="year", data=honey, height=15, aspect=.5);
 ```
-Unaweza kuona ukubwa wa alama ukiongezeka hatua kwa hatua.
 
-![scatterplot 3](../../../../translated_images/sw/scatter3.3c160a3d1dcb36b3.webp)
+Unaweza kuona ukubwa wa nukta ukiongezeka hatua kwa hatua.
 
-Je, hili ni suala rahisi la mahitaji na usambazaji? Kutokana na mambo kama mabadiliko ya hali ya hewa na kuporomoka kwa makoloni, je, kuna asali kidogo inayopatikana kwa ununuzi mwaka hadi mwaka, na hivyo bei kuongezeka?
+![mchoro wa mtawanyiko 3](../../../../translated_images/sw/scatter3.3c160a3d1dcb36b3.webp)
 
-Ili kugundua uhusiano kati ya baadhi ya vigezo katika seti hii ya data, hebu tuchunguze grafu za mistari.
+Je, mabadiliko ya uzalishaji yanaweza kusaidia kueleza mifumo ya bei? Hili ni swali la kuchunguza, si hitimisho. Rekodi hizi pekee haziwezi kutenganisha athari za ugavi, mahitaji, mfumuko wa bei, mabadiliko ya kuripoti, au mazingira. Anza kwa kulinganisha muhtasari wa kila mwaka.
 
-## Grafu za Mistari
+## Chati za mistari
 
-Swali: Je, kuna ongezeko dhahiri la bei ya asali kwa pauni mwaka hadi mwaka? Unaweza kugundua hili kwa urahisi kwa kuunda grafu moja ya mstari:
-
-```python
-sns.relplot(x="year", y="priceperlb", kind="line", data=honey);
-```
-Jibu: Ndiyo, isipokuwa kwa baadhi ya miaka kama 2003:
-
-![line chart 1](../../../../translated_images/sw/line1.f36eb465229a3b1f.webp)
-
-✅ Kwa sababu Seaborn inakusanya data kuzunguka mstari mmoja, inaonyesha "vipimo vingi kwa kila thamani ya x kwa kuonyesha wastani na kipimo cha kujiamini cha 95% kuzunguka wastani". [Chanzo](https://seaborn.pydata.org/tutorial/relational.html). Tabia hii inayochukua muda inaweza kuzimwa kwa kuongeza `ci=None`.
-
-Swali: Vema, mwaka 2003 tunaweza pia kuona ongezeko la usambazaji wa asali? Je, ukitazama uzalishaji wa jumla mwaka hadi mwaka?
+Swali: Je, kuna ongezeko dhahiri la bei ya asali kwa kila pauni mwaka baada ya mwaka? Njia rahisi zaidi ya kubaini hilo ni kuunda chati moja ya mstari:
 
 ```python
-sns.relplot(x="year", y="totalprod", kind="line", data=honey);
+annual = honey.groupby('year', as_index=False).agg(
+    mean_price=('priceperlb', 'mean'), totalprod=('totalprod', 'sum'),
+    numcol=('numcol', 'sum'), states=('state', 'nunique'))
+annual['yieldpercol'] = annual['totalprod'] / annual['numcol']
+sns.relplot(x='year', y='mean_price', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Mean state price (USD/lb)')
 ```
 
-![line chart 2](../../../../translated_images/sw/line2.a5b3493dc01058af.webp)
+Bei ya wastani ya majimbo kwa ujumla huongezeka katika kipindi chote, lakini si kila mwaka. Kwa mfano, huongezeka kutoka takriban $1.37/pauni mwaka 2002 hadi $1.49/pauni mwaka 2003, kisha hushuka hadi $1.28/pauni mwaka 2004. Idadi ya majimbo yaliyoripoti pia hubadilika kutoka 44 hadi 41 mwaka 2004.
 
-Jibu: Sio kweli. Ukitazama uzalishaji wa jumla, inaonekana kuwa uliongezeka katika mwaka huo, ingawa kwa ujumla uzalishaji wa asali unaonekana kupungua katika miaka hiyo.
+![chati ya mstari 1](../../../../translated_images/sw/line1.f36eb465229a3b1f.webp)
 
-Swali: Katika hali hiyo, ni nini kingeweza kusababisha ongezeko la bei ya asali karibu na mwaka 2003?
+✅ Tunajumlisha data kwa uwazi kabla ya kuchora: `mean_price` ni wastani usio na uzani wa bei za majimbo yaliyoripoti, si bei ya kitaifa yenye uzani wa uzalishaji. `totalprod` na `numcol` ni jumla za majimbo yaliyoripoti. `yieldpercol` ni jumla ya uzalishaji iliyogawanywa kwa jumla ya makundi ya nyuki (mavuno yenye uzani wa idadi ya makundi ya nyuki). `estimator=None, errorbar=None` huzuia ujumlishaji wa pili au bendi ya kujiamini ya bootstrap. Kipindi kinachozunguka wastani wa majimbo hakitaonyesha kutokuwa na uhakika kuhusu jumla ya kitaifa. Tazama [mafunzo ya Seaborn kuhusu mahusiano](https://seaborn.pydata.org/tutorial/relational.html).
 
-Ili kugundua hili, unaweza kuchunguza gridi ya vipengele.
+Je, uzalishaji wa asali katika majimbo yaliyoripoti uliongezeka au ulipungua kutoka 2002 hadi 2003? Linganisha jumla za kila mwaka:
 
-## Gridi ya Vipengele
+```python
+sns.relplot(x='year', y='totalprod', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Reporting-state production (lb)')
+```
 
-Gridi ya vipengele huchukua kipengele kimoja cha seti yako ya data (katika hali yetu, unaweza kuchagua 'mwaka' ili kuepuka kuzalisha vipengele vingi sana). Seaborn inaweza kisha kutengeneza grafu kwa kila kipengele cha x na y unazochagua kwa kulinganisha kwa urahisi. Je, mwaka 2003 unajitokeza katika aina hii ya kulinganisha?
+![chati ya mstari 2](../../../../translated_images/sw/line2.a5b3493dc01058af.webp)
 
-Unda gridi ya vipengele kwa kuendelea kutumia `relplot` kama inavyopendekezwa na [hati za Seaborn](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid).
+Uzalishaji unaongezeka kutoka pauni 171,265,000 mwaka 2002 hadi pauni 181,372,000 mwaka 2003, huku majimbo 44 yakiripoti katika miaka yote miwili. Uzalishaji na bei ya wastani ya majimbo viliongezeka katika kipindi hicho; maelezo rahisi ya kwamba “uzalishaji mdogo husababisha bei ya juu” hayaelezi ulinganisho huu.
+
+Ulinganisho huu hautambui chanzo cha mabadiliko ya bei. Kisha, kagua rekodi za kila jimbo ili kuona mifumo inayofichwa na jumla za mwaka.
+
+## Gridi za vipengele
+
+A **gridi ya vipengele** hurudia chati ileile katika paneli tofauti za vikundi vya rekodi. Hapa, kila paneli inaonyesha mwaka mmoja kwa kutumia vigeu na mizani ileile ya shoka, hivyo kurahisisha ulinganisho. Paneli 15 za kila mwaka tayari ni nyingi: epuka kugawa kwa jimbo na mwaka kwa pamoja isipokuwa wasomaji bado wanaweza kufuatilia matokeo.
+
+Unda gridi ya vipengele kwa kuendelea kutumia `relplot` kama ilivyopendekezwa na [nyaraka za Seaborn](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid). 
 
 ```python
 sns.relplot(
@@ -125,56 +134,58 @@ sns.relplot(
     x="yieldpercol", y="numcol",
     col="year", 
     col_wrap=3,
-    kind="line"
-    )
+    kind="scatter"
+    ).set_axis_labels('Yield per colony (lb)', 'Number of colonies')
 ```
-Katika grafu hii, unaweza kulinganisha mavuno kwa kila koloni na idadi ya makoloni mwaka hadi mwaka, sambamba na mpangilio wa safu 3:
 
-![facet grid](../../../../translated_images/sw/facet.6a34851dcd540050.webp)
+Kila nukta ni rekodi ya jimbo ya/mwaka. Usiunganishe majimbo tofauti kwa mstari: hayana mpangilio wa asili kwenye mhimili huu. Linganisha mavuno na idadi ya makundi ya nyuki kwa kila mwaka, kwa kutumia vipengele vitatu kwa kila safu:
 
-Kwa seti hii ya data, hakuna kitu kinachojitokeza hasa kuhusu idadi ya makoloni na mavuno yao, mwaka hadi mwaka na jimbo hadi jimbo. Je, kuna njia tofauti ya kutazama uhusiano kati ya vigezo hivi viwili?
+![gridi ya vipengele](../../../../translated_images/sw/facet.6a34851dcd540050.webp)
 
-## Grafu za Mistari Mbili
+Tafuta majimbo yenye idadi ya makundi ya nyuki au mavuno yasiyo ya kawaida kwa wingi, na uthibitishe nukta yoyote inayokuvutia kwa kutumia jedwali. Paneli zinazoonekana kufanana hazithibitishi kuwa hali hazikubadilika.
 
-Jaribu grafu ya mistari mingi kwa kuweka grafu mbili za mistari juu ya kila mmoja, kwa kutumia 'despine' ya Seaborn kuondoa miiba ya juu na ya kulia, na kutumia `ax.twinx` [iliyotokana na Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html). Twinx huruhusu grafu kushiriki mhimili wa x na kuonyesha mihimili miwili ya y. Kwa hivyo, onyesha mavuno kwa kila koloni na idadi ya makoloni, juu ya kila mmoja:
+## Chati za Mistari zenye Mihimili Miwili
+
+Chati ya **mstari yenye mihimili miwili** hutumia mhimili mmoja wa mlalo lakini kila mfululizo una kipimo chake cha mhimili wima. Kazi ya Matplotlib ya [`ax.twinx()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html) inakuruhusu kulinganisha jumla ya idadi ya makundi ya nyuki na mavuno kwa kila kundi, ambavyo vina vipimo tofauti. Soma kila mstari kwa kutumia mhimili wake wenye lebo:
 
 ```python
 fig, ax = plt.subplots(figsize=(12,6))
-lineplot = sns.lineplot(x=honey['year'], y=honey['numcol'], data=honey, 
-                        label = 'Number of bee colonies', legend=False)
-sns.despine()
-plt.ylabel('# colonies')
-plt.title('Honey Production Year over Year');
+sns.lineplot(data=annual, x='year', y='numcol', ax=ax, estimator=None, errorbar=None,
+             label='Reporting-state colonies', legend=False)
+ax.set(xlabel='Year', ylabel='Total colonies', title='Honey production, 1998–2012')
 
 ax2 = ax.twinx()
-lineplot2 = sns.lineplot(x=honey['year'], y=honey['yieldpercol'], ax=ax2, color="r", 
-                         label ='Yield per colony', legend=False) 
-sns.despine(right=False)
-plt.ylabel('colony yield')
+sns.lineplot(data=annual, x='year', y='yieldpercol', ax=ax2, color='r',
+             estimator=None, errorbar=None, label='Colony-weighted yield', legend=False)
+ax2.set_ylabel('Yield per colony (lb)')
 ax.figure.legend();
 ```
-![superimposed plots](../../../../translated_images/sw/dual-line.a4c28ce659603fab.webp)
 
-Ingawa hakuna kitu kinachojitokeza kwa macho karibu na mwaka 2003, inaturuhusu kumaliza somo hili kwa maelezo ya furaha kidogo: ingawa kuna idadi inayopungua ya makoloni, idadi ya makoloni inastabilisha hata kama mavuno yao kwa kila koloni yanapungua.
+![michoro iliyowekwa juu ya nyingine](../../../../translated_images/sw/dual-line.a4c28ce659603fab.webp)
 
-Endeleeni nyuki, endeleeni!
+Mihimili miwili ina mizani iliyochaguliwa kivyake: mistari kuvukana hakumaanishi kuwa thamani ni sawa au kuna uhusiano wa kisababishi. Jaribu chati tofauti zilizopangwa wima kama mbadala usioleta utata mwingi. Picha za kihistoria hapo juu zinaonyesha matoleo ya awali; mifano inayoweza kutekelezwa sasa inaonyesha jumla zilizo wazi za majimbo yaliyoripoti, mavuno yenye uzani, na vipengele vya mtawanyiko. Tafsiri kipindi cha 1998–2012 pekee na kagua `annual['states']` mabadiliko ya wigo wa data.
+
+Nendeni, nyuki, nendeni!!
 
 🐝❤️
+
 ## 🚀 Changamoto
 
-Katika somo hili, umejifunza zaidi kuhusu matumizi mengine ya grafu za alama na gridi za mistari, ikiwemo gridi za vipengele. Jipatie changamoto ya kuunda gridi ya vipengele kwa kutumia seti tofauti ya data, labda moja uliyoitumia kabla ya masomo haya. Angalia muda wanaochukua kuunda na jinsi unavyohitaji kuwa makini kuhusu idadi ya gridi unazohitaji kuchora kwa kutumia mbinu hizi.
+Katika somo hili, umejifunza zaidi kuhusu matumizi mengine ya michoro ya mtawanyiko na gridi za mistari, zikiwemo gridi za vipengele. Jipe changamoto ya kuunda gridi ya vipengele kwa kutumia mkusanyiko tofauti wa data, labda ulioutumia kabla ya masomo haya. Angalia muda unaochukua kuziunda na uzingatie idadi ya gridi unazohitaji kuchora kwa kutumia mbinu hizi.
 
 ## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-## Mapitio na Kujisomea
+## Marudio na Kujisomea
 
-Grafu za mistari zinaweza kuwa rahisi au ngumu sana. Fanya usomaji kidogo katika [hati za Seaborn](https://seaborn.pydata.org/generated/seaborn.lineplot.html) kuhusu njia mbalimbali unazoweza kuzitumia kuzijenga. Jaribu kuboresha grafu za mistari ulizojenga katika somo hili kwa kutumia mbinu nyingine zilizoorodheshwa katika hati.
+Michoro ya mistari inaweza kuwa rahisi au changamano sana. Soma kidogo katika [nyaraka za Seaborn](https://seaborn.pydata.org/generated/seaborn.lineplot.html) kuhusu njia mbalimbali za kuiunda. Jaribu kuboresha chati za mistari ulizounda katika somo hili kwa kutumia mbinu nyingine zilizoorodheshwa kwenye nyaraka.
 
-## Kazi
+## Kazi ya nyumbani
 
-[Chunguza mzinga wa nyuki](assignment.md)
+[Ingia ndani ya mzinga](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia huduma ya tafsiri ya kitaalamu ya binadamu. Hatutawajibika kwa maelewano mabaya au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

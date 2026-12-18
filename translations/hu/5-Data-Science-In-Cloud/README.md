@@ -1,26 +1,49 @@
 # Adattudomány a felhőben
 
-![cloud-picture](../../../translated_images/hu/cloud-picture.f5526de3c6c6387b.webp)
+![felhőkép](../../../translated_images/hu/cloud-picture.f5526de3c6c6387b.webp)
 
-> Fotó: [Jelleke Vanooteghem](https://unsplash.com/@ilumire) az [Unsplash](https://unsplash.com/s/photos/cloud?orientation=landscape) oldaláról
+> Fénykép: [Jelleke Vanooteghem](https://unsplash.com/@ilumire) innen [Unsplash](https://unsplash.com/s/photos/cloud?orientation=landscape)
 
-Amikor nagy adathalmazokkal végzünk adattudományi munkát, a felhő igazi fordulópont lehet. A következő három leckében megnézzük, mi is az a felhő, és miért lehet rendkívül hasznos. Emellett megvizsgálunk egy szívelégtelenséggel kapcsolatos adathalmazt, és készítünk egy modellt, amely segít felmérni valakinek a szívelégtelenség valószínűségét. A felhő erejét fogjuk használni a modell betanítására, telepítésére és használatára két különböző módon. Az egyik módszer kizárólag a felhasználói felületet használja egy Low code/No code megközelítésben, a másik pedig az Azure Machine Learning Software Developer Kit (Azure ML SDK) segítségével történik.
+Ha az adatok vagy a tanítási feladatok kinövik a laptopot, a felhő erőforrásai segíthetnek.
+Ez a három lecke bemutatja a felhőt, majd a klasszikus táblázatos
+osztályozást vizsgálja az Azure Machine Learning Studio és a támogatott Python SDK
+v2 (`azure-ai-ml`). A történeti szívelégtelenség-adatkészlet rögzíti **a halálozást a
+szívelégtelenségben szenvedő betegek követése során**, nem pedig a szívrohamokat vagy a
+szívelégtelenség kialakulását. Ez oktatási példa, nem klinikai döntéstámogató eszköz.
+
+Mindkét megközelítés ugyanazt az adat/sémaszerződést és opcionális felügyelt HTTPS-telepítést használja.
+A helyi előkészítéshez és az SDK-objektumok ellenőrzéséhez nincs szükség Azure-fiókra. Az éles tanításhoz
+és üzembe helyezéshez kifejezett munkaterület, jogosultságok, kvóta és költségkeret-jóváhagyás szükséges; ezeket
+az offline ellenőrzések során **nem** validálták.
 
 ![project-schema](../../../translated_images/hu/project-schema.420e56d495624541.webp)
 
-### Témakörök
+## Témakörök
 
 1. [Miért használjunk felhőt az adattudományhoz?](17-Introduction/README.md)
-2. [Adattudomány a felhőben: A "Low code/No code" megközelítés](18-Low-Code/README.md)
-3. [Adattudomány a felhőben: Az "Azure ML SDK" megközelítés](19-Azure/README.md)
+2. [Adattudomány a felhőben: a „Low code/No code” módszer ](18-Low-Code/README.md)
+3. [Adattudomány a felhőben: az „Azure ML SDK” módszer ](19-Azure/README.md)
 
-### Köszönetnyilvánítás
-Ezek a leckék ☁️-vel és 💕-vel készültek [Maud Levy](https://twitter.com/maudstweets) és [Tiffany Souterre](https://twitter.com/TiffanySouterre) által.
+## További opcionális tanulási lehetőségek
 
-A Szívelégtelenség előrejelzési projekt adatai [
-Larxel](https://www.kaggle.com/andrewmvd) jóvoltából származnak a [Kaggle](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data) oldaláról. Az adatok a [Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) licenc alatt érhetők el.
+A Microsoft [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+című programja a generatív MI-alkalmazások fejlesztését mutatja be. Ez egy különálló, opcionális tanulási
+útvonal – nem előfeltétele és nem helyettesítője a modul klasszikus táblázatos gépi tanulással foglalkozó részének,
+amely az Azure Machine Learning Studio és az SDK v2 használatával dolgozik.
+
+## Köszönetnyilvánítás
+
+Ezeket a leckéket ☁️-vel és 💕-vel írta [Maud Levy](https://twitter.com/maudstweets) és [Tiffany Souterre](https://twitter.com/TiffanySouterre)
+
+A felhőpéldák a következőt használják: [UCI Heart failure clinical records dataset](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records),
+licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+A 19. lecke pontosan megadja a mindkét felhőlecke által használt forrásfájlt és ellenőrzőösszeget. Az adatkészletnek van egy
+Larxel által megosztott Kaggle-tükörpéldánya [Kaggle-tükörpéldány, amelyet Larxel osztott meg](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data);
+ne helyettesítsd észrevétlenül a tükörpéldány bájtjait az ellenőrzött forrás bájtjaival.
 
 ---
 
-**Felelősségkizárás**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével készült. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt a professzionális, emberi fordítás igénybevétele. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

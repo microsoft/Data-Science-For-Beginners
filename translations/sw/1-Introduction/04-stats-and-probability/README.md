@@ -1,146 +1,154 @@
 # Utangulizi Mfupi wa Takwimu na Uwezekano
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/04-Statistics-Probability.cfc569d84a9f1867.webp)|
+|![ Mchoro wa muhtasari uliochorwa na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
-| Takwimu na Uwezekano - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
+| Takwimu na Uwezekano - _Mchoro wa muhtasari uliochorwa na [@nitya](https://twitter.com/nitya)_ |
 
-Nadharia ya Takwimu na Uwezekano ni maeneo mawili yanayohusiana sana ya Hisabati ambayo ni muhimu sana kwa Sayansi ya Data. Inawezekana kufanya kazi na data bila uelewa wa kina wa hisabati, lakini ni bora kujua angalau dhana za msingi. Hapa tutatoa utangulizi mfupi ambao utakusaidia kuanza.
+Nadharia ya Takwimu na Uwezekano ni maeneo mawili ya Hisabati yanayohusiana sana na yanayotumika sana katika Sayansi ya Data. Inawezekana kufanya kazi na data bila kuwa na uelewa wa kina wa hisabati, lakini bado ni bora kujua angalau dhana za msingi. Hapa tutatoa utangulizi mfupi utakaokusaidia kuanza.
 
 [![Video ya Utangulizi](../../../../translated_images/sw/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
 
-## [Jaribio la Kabla ya Somo](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
-## Uwezekano na Mabadiliko ya Kawaida
+## Malengo ya kujifunza na masharti ya awali
 
-**Uwezekano** ni namba kati ya 0 na 1 inayoonyesha uwezekano wa tukio fulani kutokea. Inafafanuliwa kama idadi ya matokeo chanya (yanayopelekea tukio hilo), ikigawanywa na jumla ya matokeo, kwa sharti kwamba matokeo yote yana uwezekano sawa. Kwa mfano, tunapopiga kete, uwezekano wa kupata namba shufwa ni 3/6 = 0.5.
+Tumia wastani na grafu kufupisha data, tafsiri vipindi vya kujiamini na thamani za p kwa uangalifu, na tofautisha uhusiano wa mstari na sababu. Kufahamu somo la 03 na hesabu za msingi kunatosha kwa usomaji huu. Kwa mazoezi ya Python, fuata [mwongozo wa usakinishaji](../../INSTALLATION.md) na uendeshe daftari kuu kutoka kwenye saraka hii (kazi ya rejea kutoka `solution`).
 
-Tunapozungumzia matukio, tunatumia **mabadiliko ya kawaida**. Kwa mfano, mabadiliko ya kawaida yanayowakilisha namba inayopatikana tunapopiga kete yatakuwa na thamani kati ya 1 hadi 6. Seti ya namba kutoka 1 hadi 6 inaitwa **nafasi ya sampuli**. Tunaweza kuzungumzia uwezekano wa mabadiliko ya kawaida kuchukua thamani fulani, kwa mfano P(X=3)=1/6.
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
-Mabadiliko ya kawaida katika mfano uliopita yanaitwa **ya kidhahiri**, kwa sababu yana nafasi ya sampuli inayohesabika, yaani kuna thamani tofauti zinazoweza kuorodheshwa. Kuna matukio ambapo nafasi ya sampuli ni safu ya namba halisi, au seti nzima ya namba halisi. Mabadiliko kama hayo yanaitwa **endelevu**. Mfano mzuri ni muda wa kuwasili kwa basi.
+## Uwezekano na Vigeu Nasibu
 
-## Usambazaji wa Uwezekano
+**Uwezekano** ni nambari kati ya 0 na 1 inayoonyesha uwezekano wa **tukio** kutokea. Hufafanuliwa kama idadi ya matokeo chanya (yanayosababisha tukio), ikigawanywa kwa jumla ya idadi ya matokeo, tukidhani kwamba matokeo yote yana uwezekano sawa. Kwa mfano, tunaporusha kete, uwezekano wa kupata nambari shufwa ni 3/6 = 0.5.
 
-Kwa mabadiliko ya kawaida ya kidhahiri, ni rahisi kuelezea uwezekano wa kila tukio kwa kutumia kazi P(X). Kwa kila thamani *s* kutoka nafasi ya sampuli *S*, itatoa namba kati ya 0 na 1, ambapo jumla ya thamani zote za P(X=s) kwa matukio yote itakuwa 1.
+Tunapozungumzia matukio, tunatumia **vigeu nasibu**. Kwa mfano, kigeu nasibu kinachowakilisha nambari inayopatikana kwa kurusha kete kingechukua thamani kuanzia 1 hadi 6. Seti ya nambari kuanzia 1 hadi 6 huitwa **nafasi ya sampuli**. Tunaweza kuzungumzia uwezekano wa kigeu nasibu kuchukua thamani fulani, kwa mfano P(X=3)=1/6.
 
-Usambazaji wa kidhahiri unaojulikana zaidi ni **usambazaji wa sare**, ambapo kuna nafasi ya sampuli ya vipengele N, na uwezekano sawa wa 1/N kwa kila kimoja.
+Kigeu nasibu katika mfano uliotangulia huitwa **kipevu**, kwa sababu kina nafasi ya sampuli inayohesabika, yaani kuna thamani tofauti zinazoweza kuorodheshwa. Kuna hali ambapo nafasi ya sampuli ni masafa ya nambari halisi, au seti nzima ya nambari halisi. Vigeu hivyo huitwa **endelevu**. Mfano mzuri ni muda ambao basi linafika.
 
-Ni vigumu zaidi kuelezea usambazaji wa uwezekano wa mabadiliko endelevu, yenye thamani zinazotolewa kutoka kwenye kipengele [a,b], au seti nzima ya namba halisi ℝ. Fikiria tukio la muda wa kuwasili kwa basi. Kwa kweli, kwa kila muda halisi wa kuwasili *t*, uwezekano wa basi kufika hasa wakati huo ni 0!
+## Mgawanyo wa Uwezekano
 
-> Sasa unajua kwamba matukio yenye uwezekano wa 0 hutokea, na mara nyingi sana! Angalau kila wakati basi linapofika!
+Kwa vigeu nasibu vipevu, ni rahisi kueleza uwezekano wa kila tukio kwa kutumia chaguo za kukokotoa P(X). Kwa kila thamani *s* kutoka kwenye nafasi ya sampuli *S* itatoa nambari kati ya 0 na 1, kiasi kwamba jumla ya thamani zote za P(X=s) kwa matukio yote itakuwa 1.
 
-Tunaweza tu kuzungumzia uwezekano wa mabadiliko kuangukia katika kipengele fulani cha thamani, kwa mfano P(t<sub>1</sub>≤X<t<sub>2</sub>). Katika kesi hii, usambazaji wa uwezekano unaelezewa na **kazi ya msongamano wa uwezekano** p(x), ambapo
+Mgawanyo kipevu unaojulikana zaidi ni **mgawanyo sare**, ambapo nafasi ya sampuli ina vipengele N, na kila kimoja kina uwezekano sawa wa 1/N. 
+
+Ni vigumu zaidi kueleza mgawanyo wa uwezekano wa kigeu endelevu, ambacho thamani zake hutoka katika kipindi fulani [a,b], au seti nzima ya nambari halisi &Ropf;. Fikiria muda wa basi kufika. Kwa hakika, kwa kila muda kamili wa kufika *t*, uwezekano wa basi kufika hasa wakati huo ni 0!
+
+> Sasa unajua kwamba matukio yenye uwezekano wa 0 hutokea, na hutokea mara nyingi sana! Angalau kila mara basi linapofika!
+
+Tunaweza tu kuzungumzia uwezekano wa kigeu kuwa ndani ya kipindi fulani cha thamani, kwa mfano P(t<sub>1</sub>&le;X&lt;t<sub>2</sub>). Katika hali hii, mgawanyo wa uwezekano hufafanuliwa kwa **chaguo za kukokotoa za msongamano wa uwezekano** p(x), kiasi kwamba
 
 ![P(t_1\le X<t_2)=\int_{t_1}^{t_2}p(x)dx](../../../../translated_images/sw/probability-density.a8aad29f17a14afb.webp)
+  
+Kielelezo endelevu cha mgawanyo sare huitwa **mgawanyo sare endelevu**, ambao hufafanuliwa katika kipindi chenye ukomo. Uwezekano kwamba thamani ya X itaangukia katika kipindi chenye urefu l ni sawia na l, na huongezeka hadi kufikia 1.
 
-Mfano wa usambazaji wa sare endelevu unaitwa **sare endelevu**, ambao hufafanuliwa kwenye kipengele kilichofungwa. Uwezekano kwamba thamani X itaangukia kwenye kipengele cha urefu l ni sawia na l, na huongezeka hadi 1.
+Mgawanyo mwingine muhimu ni **mgawanyo wa kawaida**, ambao tutazungumzia kwa undani zaidi hapa chini.
 
-Usambazaji mwingine muhimu ni **usambazaji wa kawaida**, ambao tutazungumzia kwa undani zaidi hapa chini.
+## Wastani, Tofauti na Mkengeuko Sanifu
 
-## Wastani, Tofauti na Mkengeuko wa Kawaida
+Tuseme tumeona thamani n za kigeu nasibu X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. **wastani** (au **wastani wa hesabu**) wao (x<sub>1</sub>+x<sub>2</sub>+...+x<sub>n</sub>)/n. Wastani wa idadi nzima pia huitwa **matumaini**, yanayoonyeshwa kwa **E**(X). Chini ya dhana zinazofaa kuhusu namna ya kuchukua sampuli, wastani wa sampuli hukaribia matumaini haya kadiri sampuli inavyoongezeka; tutarejea kwenye dhana hizo katika sheria ya idadi kubwa.
 
-Tuseme tunachora mfuatano wa sampuli n za mabadiliko ya kawaida X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Tunaweza kufafanua **wastani** (au **wastani wa hesabu**) wa mfuatano kwa njia ya kawaida kama (x<sub>1</sub>+x<sub>2</sub>+x<sub>n</sub>)/n. Tunapoongeza ukubwa wa sampuli (yaani tunachukua kikomo n→∞), tutapata wastani (pia huitwa **matarajio**) wa usambazaji. Tutawakilisha matarajio kwa **E**(x).
+> Inaweza kuonyeshwa kwamba kwa mgawanyo wowote kipevu wenye thamani {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} na uwezekano unaolingana p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, matumaini yatakuwa sawa na E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
 
-> Inaweza kuonyeshwa kwamba kwa usambazaji wowote wa kidhahiri wenye thamani {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} na uwezekano unaolingana p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, matarajio yatakuwa sawa na E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
+Ili kubaini jinsi thamani zilivyosambaa, tunaweza kukokotoa tofauti &sigma;<sup>2</sup> = &sum;(x<sub>i</sub> - &mu;)<sup>2</sup>/n, ambapo &mu; ni wastani wa mfululizo huo. Thamani hiyo &sigma; huitwa **mkengeuko sanifu**, na &sigma;<sup>2</sup> huitwa **tofauti**.
 
-Ili kutambua jinsi thamani zilivyo mbali, tunaweza kuhesabu tofauti σ<sup>2</sup> = ∑(x<sub>i</sub> - μ)<sup>2</sup>/n, ambapo μ ni wastani wa mfuatano. Thamani σ inaitwa **mkengeuko wa kawaida**, na σ<sup>2</sup> inaitwa **tofauti**.
+Fomula hiyo hufafanua tofauti ya thamani tulizoziona (chaguo-msingi la NumPy). Unapokadiria tofauti ya idadi nzima kutokana na sampuli, tumia tofauti ya sampuli yenye kigawanyo `n - 1`; pandas `var()` na `std()` hutumia kanuni hii kwa chaguo-msingi. Tofauti ina vipimo vilivyoinuliwa kwa mraba; mkengeuko sanifu una vipimo vilevile vya awali.
 
-## Hali, Median na Robo
+## Hali, Mediani na Robo
 
-Wakati mwingine, wastani hauwakilishi vyema thamani "ya kawaida" kwa data. Kwa mfano, wakati kuna thamani chache za juu sana ambazo ziko nje kabisa ya kiwango, zinaweza kuathiri wastani. Kiashiria kingine kizuri ni **median**, thamani ambayo nusu ya data iko chini yake, na nusu nyingine - juu yake.
+Wakati mwingine wastani hauwakilishi ipasavyo thamani ya "kawaida": vipimo vichache vilivyo mbali na vingine vinaweza kuubadilisha sana. **Mediani** ni thamani ya katikati baada ya kupanga; idadi ya vipimo inapokuwa shufwa, kwa kawaida tunapata wastani wa thamani mbili za katikati. Angalau nusu ya vipimo viko chini yake au sawa nayo, na angalau nusu viko juu yake au sawa nayo, ikijumuisha thamani zinazolingana.
 
-Ili kutusaidia kuelewa usambazaji wa data, ni muhimu kuzungumzia **robo**:
+Ili kutusaidia kuelewa mgawanyo wa data, ni vizuri kuzungumzia **robo**:
 
 * Robo ya kwanza, au Q1, ni thamani ambayo 25% ya data iko chini yake
 * Robo ya tatu, au Q3, ni thamani ambayo 75% ya data iko chini yake
 
-Kigrafu tunaweza kuwakilisha uhusiano kati ya median na robo katika mchoro unaoitwa **box plot**:
+Kwa mchoro tunaweza kuonyesha uhusiano kati ya mediani na robo katika mchoro unaoitwa **mchoro wa kisanduku**:
 
-<img src="../../../../translated_images/sw/boxplot_explanation.4039b7de08780fd4.webp" alt="Maelezo ya Box Plot" width="50%">
+<img src="../../../../translated_images/sw/boxplot_explanation.4039b7de08780fd4.webp" alt="Box Plot Explanation" width="50%">
 
-Hapa pia tunahesabu **nafasi ya kati ya robo** IQR=Q3-Q1, na kinachoitwa **outliers** - thamani ambazo ziko nje ya mipaka [Q1-1.5*IQR,Q3+1.5*IQR].
+Hapa pia tunakokotoa **masafa baina ya robo** IQR=Q3-Q1, na zile zinazoitwa **thamani za nje** - thamani zilizo nje ya mipaka [Q1-1.5*IQR,Q3+1.5*IQR].
 
-Kwa usambazaji wa kidhahiri unaojumuisha idadi ndogo ya thamani zinazowezekana, thamani "ya kawaida" nzuri ni ile inayojitokeza mara nyingi zaidi, ambayo inaitwa **hali**. Mara nyingi hutumika kwa data ya kategoria, kama vile rangi. Fikiria hali ambapo tuna vikundi viwili vya watu - baadhi wanapendelea sana nyekundu, na wengine wanapendelea bluu. Tukiwakilisha rangi kwa namba, wastani wa rangi inayopendwa ungekuwa mahali fulani kwenye wigo wa machungwa-kijani, jambo ambalo halionyeshi upendeleo halisi wa kundi lolote. Hata hivyo, hali ingekuwa mojawapo ya rangi hizo, au rangi zote mbili, ikiwa idadi ya watu wanaopendelea kila moja ni sawa (katika kesi hii tunaita sampuli **multimodal**).
+Hali **ndiyo** thamani inayoonekana mara nyingi zaidi na ni muhimu kwa data za kategoria kama vile rangi zinazopendwa. Ikiwa nyekundu imepewa msimbo 1 na bluu msimbo 2, wastani wa misimbo hiyo hauonyeshi rangi inayopendwa kwa maana; misimbo hiyo ni lebo za kubuniwa tu. Hali ndiyo rangi inayopendwa na watu wengi zaidi. Ikiwa rangi mbili au zaidi zina idadi kubwa zaidi inayolingana, kuna hali nyingi.
 
-## Data Halisi
+## Data za Ulimwengu Halisi
 
-Tunapochambua data kutoka maisha halisi, mara nyingi si mabadiliko ya kawaida kama hayo, kwa maana kwamba hatufanyi majaribio yenye matokeo yasiyojulikana. Kwa mfano, fikiria timu ya wachezaji wa baseball, na data zao za mwili, kama vile urefu, uzito na umri. Namba hizo si za kubahatisha hasa, lakini bado tunaweza kutumia dhana zile zile za hisabati. Kwa mfano, mfuatano wa uzito wa watu unaweza kuchukuliwa kuwa mfuatano wa thamani zinazotolewa kutoka kwa mabadiliko fulani ya kawaida. Hapa chini ni mfuatano wa uzito wa wachezaji halisi wa baseball kutoka [Major League Baseball](http://mlb.mlb.com/index.jsp), uliotolewa kutoka [hifadhidata hii](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (kwa urahisi wako, ni thamani 20 za kwanza tu zimeonyeshwa):
+Tunapochanganua data za maisha halisi, mara nyingi si vigeu nasibu kama hivyo, kwa maana kwamba hatufanyi majaribio yenye matokeo yasiyojulikana. Kwa mfano, fikiria timu ya wachezaji wa besiboli na data zao za miili, kama vile urefu, uzito na umri. Nambari hizo si nasibu hasa, lakini bado tunaweza kutumia dhana zilezile za kihisabati. Kwa mfano, mfululizo wa uzito wa watu unaweza kuchukuliwa kuwa mfululizo wa thamani zilizotolewa kutoka kwa kigeu fulani nasibu. Hapa chini kuna mfululizo wa uzito wa wachezaji halisi wa besiboli kutoka [Ligi Kuu ya Besiboli](http://mlb.mlb.com/index.jsp), uliochukuliwa kutoka [seti hii ya data](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (kwa urahisi wako, thamani 20 za kwanza pekee ndizo zimeonyeshwa):
 
-```
+```text
 [180.0, 215.0, 210.0, 210.0, 188.0, 176.0, 209.0, 200.0, 231.0, 180.0, 188.0, 180.0, 185.0, 160.0, 180.0, 185.0, 197.0, 189.0, 185.0, 219.0]
 ```
 
-> **Kumbuka**: Ili kuona mfano wa kufanya kazi na hifadhidata hii, angalia [notebook inayofuatana](notebook.ipynb). Pia kuna changamoto kadhaa katika somo hili, na unaweza kuzimaliza kwa kuongeza msimbo kwenye notebook hiyo. Ikiwa huna uhakika jinsi ya kufanya kazi na data, usijali - tutarudi kwenye kufanya kazi na data kwa kutumia Python baadaye. Ikiwa hujui jinsi ya kuendesha msimbo kwenye Jupyter Notebook, angalia [makala hii](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+> **Kumbuka**: Ili kuona mfano wa kufanya kazi na seti hii ya data, angalia [daftari linaloandamana nayo](notebook.ipynb). Pia kuna changamoto kadhaa katika somo hili, na unaweza kuzitatua kwa kuongeza msimbo kwenye daftari hilo. Ikiwa hujui jinsi ya kufanya kazi na data, usijali - tutarejea kwenye kufanya kazi na data kwa kutumia Python baadaye. Ikiwa hujui jinsi ya kuendesha msimbo katika Jupyter Notebook, angalia [makala hii](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-Hapa kuna mchoro wa box plot unaoonyesha wastani, median na robo kwa data yetu:
+Huu hapa mchoro wa kisanduku unaoonyesha wastani, mediani na robo za data zetu:
 
-![Box Plot ya Uzito](../../../../translated_images/sw/weight-boxplot.1dbab1c03af26f8a.webp)
+![Mchoro wa Kisanduku wa Uzito](../../../../translated_images/sw/weight-boxplot.1dbab1c03af26f8a.webp)
 
-Kwa kuwa data yetu ina taarifa kuhusu **majukumu** tofauti ya wachezaji, tunaweza pia kufanya box plot kwa mujibu wa jukumu - hii itaturuhusu kupata wazo la jinsi thamani zinavyotofautiana kati ya majukumu. Wakati huu tutazingatia urefu:
+Kwa kuwa data zetu zina taarifa kuhusu **majukumu**, tofauti ya wachezaji, tunaweza pia kuchora mchoro wa kisanduku kwa kila jukumu - utatusaidia kupata wazo la jinsi thamani za vigezo zinavyotofautiana kati ya majukumu. Safari hii tutazingatia urefu:
 
-![Box plot kwa mujibu wa jukumu](../../../../translated_images/sw/boxplot_byrole.036b27a1c3f52d42.webp)
+![Mchoro wa kisanduku kwa jukumu](../../../../translated_images/sw/boxplot_byrole.036b27a1c3f52d42.webp)
 
-Mchoro huu unaonyesha kwamba, kwa wastani, urefu wa wachezaji wa nafasi ya kwanza ni mrefu zaidi kuliko wa nafasi ya pili. Baadaye katika somo hili tutajifunza jinsi tunavyoweza kuthibitisha dhana hii kwa njia rasmi zaidi, na jinsi ya kuonyesha kwamba data yetu ni muhimu kitaalamu kuonyesha hilo.
+Mchoro huu unaonyesha kwamba wachezaji wa nafasi ya baseman wa kwanza katika sampuli hii ni warefu zaidi kwa wastani kuliko wale wa baseman wa pili. Baadaye tutapima tofauti hiyo kwa njia rasmi zaidi, huku tukieleza dhana na mipaka ya ulinganisho huo.
 
-> Tunapofanya kazi na data halisi, tunadhani kwamba pointi zote za data ni sampuli zilizotolewa kutoka kwa usambazaji fulani wa uwezekano. Dhana hii inaturuhusu kutumia mbinu za kujifunza kwa mashine na kujenga mifano ya utabiri inayofanya kazi.
+> Muundo wa uwezekano unaweza kutusaidia kutafakari kuhusu uchunguzi, lakini ni lazima tuzingatie jinsi data ilivyokusanywa. Rekodi zinaweza kutegemeana au zisiwe wakilishi. Kutumia mbinu ya takwimu hakufanyi utabiri uwe wa kuaminika moja kwa moja.
 
-Ili kuona usambazaji wa data yetu, tunaweza kuchora mchoro unaoitwa **histogramu**. Mhimili wa X ungekuwa na idadi ya vipengele tofauti vya uzito (vinavyoitwa **bins**), na mhimili wa wima ungeonyesha idadi ya mara mabadiliko yetu ya kawaida yalikuwa ndani ya kipengele fulani.
+Ili kuona jinsi data zetu zilivyosambaa, tunaweza kuchora grafu inayoitwa **histogramu**. Mhimili wa X ungekuwa na vipindi kadhaa vya uzito (vinavyoitwa **madarasa**), na mhimili wima ungeonyesha idadi ya mara ambazo sampuli ya kigeu chetu nasibu ilikuwa ndani ya kipindi fulani. 
 
-![Histogramu ya data halisi](../../../../translated_images/sw/weight-histogram.bfd00caf7fc30b14.webp)
+![Histogramu ya data za ulimwengu halisi](../../../../translated_images/sw/weight-histogram.bfd00caf7fc30b14.webp)
 
-Kutoka kwenye histogramu hii unaweza kuona kwamba thamani zote ziko katikati ya wastani fulani wa uzito, na kadri tunavyoenda mbali na uzito huo - ndivyo uzito wa thamani hiyo unavyopungua. Yaani, ni nadra sana kwamba uzito wa mchezaji wa baseball utakuwa tofauti sana na wastani wa uzito. Tofauti ya uzito inaonyesha kiwango ambacho uzito unaweza kutofautiana na wastani.
+Kutokana na histogramu hii unaweza kuona kwamba thamani zote zimejikita karibu na uzito fulani wa wastani, na kadiri tunavyozidi kuondoka kwenye uzito huo, ndivyo uzito wa thamani hizo unavyopatikana mara chache zaidi. Yaani, kuna uwezekano mdogo sana kwamba uzito wa mchezaji wa besiboli utatofautiana sana na uzito wa wastani. Tofauti ya uzito huonyesha kiwango ambacho uzito unaweza kutofautiana na wastani.
 
-> Tukichukua uzito wa watu wengine, si kutoka kwenye ligi ya baseball, usambazaji unaweza kuwa tofauti. Hata hivyo, umbo la usambazaji litakuwa sawa, lakini wastani na tofauti zitabadilika. Kwa hivyo, tukifundisha mfano wetu kwa wachezaji wa baseball, kuna uwezekano wa kutoa matokeo yasiyo sahihi unapowekwa kwa wanafunzi wa chuo kikuu, kwa sababu usambazaji wa msingi ni tofauti.
+> Idadi nyingine, kama vile wanafunzi wa chuo kikuu, inaweza kuwa na wastani na tofauti tofauti **na umbo**. Muundo uliofunzwa kwa wachezaji wa besiboli haufai moja kwa moja kwa idadi hiyo. Hii ni sababu mojawapo ya kuchunguza ni nani anayewakilishwa katika seti ya data.
+>
+## Mgawanyo wa Kawaida
 
-## Usambazaji wa Kawaida
+Mgawanyo wa uzito tulioona hapo juu ni wa kawaida sana, na vipimo vingi kutoka ulimwengu halisi hufuata aina hiyo hiyo ya mgawanyo, lakini vikiwa na wastani na tofauti tofauti. Mgawanyo huu huitwa **mgawanyo wa kawaida**, na una nafasi muhimu sana katika takwimu.
 
-Usambazaji wa uzito ambao tumeona hapo juu ni wa kawaida sana, na vipimo vingi kutoka maisha halisi hufuata aina hiyo ya usambazaji, lakini na wastani na tofauti tofauti. Usambazaji huu unaitwa **usambazaji wa kawaida**, na una jukumu muhimu sana katika takwimu.
+Mgawanyo wa kawaida ni makadirio yenye manufaa kwa baadhi ya vipimo, si kanuni kwamba vipimo vyote huufuata. Baada ya kuthibitisha ukaribu wa makadirio hayo, tunaweza kuiga uzito kwa kutumia wastani na mkengeuko sanifu ulioonekana:
 
-Kutumia usambazaji wa kawaida ni njia sahihi ya kuzalisha uzito wa kubahatisha wa wachezaji wa baseball wa baadaye. Mara tu tunapojua wastani wa uzito `mean` na mkengeuko wa kawaida `std`, tunaweza kuzalisha sampuli 1000 za uzito kwa njia ifuatayo:
 ```python
 samples = np.random.normal(mean,std,1000)
 ``` 
 
-Tukichora histogramu ya sampuli zilizozalishwa tutaona picha inayofanana sana na ile iliyoonyeshwa hapo juu. Na tukiongeza idadi ya sampuli na idadi ya bins, tunaweza kuzalisha picha ya usambazaji wa kawaida inayokaribia ile bora zaidi:
+Tukichora histogramu ya sampuli zilizozalishwa tutaona mchoro unaofanana sana na ule ulioonyeshwa hapo juu. Na tukiongeza idadi ya sampuli na madarasa, tunaweza kutengeneza mchoro wa mgawanyo wa kawaida ulio karibu zaidi na ulio bora kabisa:
 
-![Usambazaji wa Kawaida na wastani=0 na std.dev=1](../../../../translated_images/sw/normal-histogram.dfae0d67c202137d.webp)
+![Mgawanyo wa Kawaida wenye wastani=0 na mkengeuko sanifu=1](../../../../translated_images/sw/normal-histogram.dfae0d67c202137d.webp)
 
-*Usambazaji wa Kawaida na wastani=0 na std.dev=1*
+*Mgawanyo wa Kawaida wenye wastani=0 na mkengeuko sanifu=1*
 
-## Vipengele vya Uhakika
+## Vipindi vya Kujiamini
 
-Tunapozungumzia uzito wa wachezaji wa baseball, tunadhani kwamba kuna **mabadiliko ya kawaida W** yanayowakilisha usambazaji bora wa uwezekano wa uzito wa wachezaji wote wa baseball (inayoitwa **idadi ya watu**). Mfuatano wetu wa uzito unawakilisha sehemu ndogo ya wachezaji wote wa baseball tunayoita **sampuli**. Swali la kuvutia ni, je, tunaweza kujua vigezo vya usambazaji wa W, yaani wastani na tofauti ya idadi ya watu?
+Tunapozungumzia uzito wa wachezaji wa besiboli, tunadhani kuna **kigeu nasibu W** kinacholingana na mgawanyo bora wa uwezekano wa uzito wa wachezaji wote wa besiboli (kinachoitwa **idadi nzima**). Mfululizo wetu wa uzito unalingana na sehemu ya wachezaji wote wa besiboli ambayo tunaiita **sampuli**. Swali la kuvutia ni, je, tunaweza kujua vigezo vya mgawanyo wa W, yaani wastani na tofauti ya idadi nzima?
 
-Jibu rahisi litakuwa kuhesabu wastani na tofauti ya sampuli yetu. Hata hivyo, inaweza kutokea kwamba sampuli yetu ya kubahatisha haiwakilishi kwa usahihi idadi kamili ya watu. Kwa hivyo inafaa kuzungumzia **kipengele cha uhakika**.
+Jibu rahisi zaidi lingekuwa kukokotoa wastani na tofauti ya sampuli yetu. Hata hivyo, sampuli yetu nasibu huenda isiwe wakilishi sahihi wa idadi nzima. Kwa hiyo ni jambo la maana kuzungumzia **kipindi cha kujiamini**.
 
-> **Kipengele cha uhakika** ni makadirio ya wastani wa kweli wa idadi ya watu kwa kuzingatia sampuli yetu, ambayo ni sahihi kwa uwezekano fulani (au **kiwango cha uhakika**).
+> Kipindi cha **kujiamini cha 95%** hupatikana kwa kutumia utaratibu ambao, chini ya dhana zake, ungejumuisha wastani usiobadilika wa idadi nzima katika takriban 95% ya sampuli huru zinazochukuliwa mara kwa mara. Haimaanishi kwamba 95% ya wachezaji wako ndani ya kipindi hicho au kwamba kipindi kilichokokotolewa tayari kina uwezekano wa 95% wa kuwa na wastani huo.
 
-Tuseme tuna sampuli X...
+Katika sampuli zinazochukuliwa mara kwa mara, wastani wa sampuli na ncha za kipindi hubadilika; wastani wa idadi nzima &mu; haubadiliki. Tunahitaji mchakato wa kuchukua sampuli wakilishi na dhana zinazofaa za uhuru. Kipindi chembamba hakiwezi kurekebisha upendeleo katika uchukuaji sampuli.
 
-1</sub>, ..., X<sub>n</sub> kutoka kwa usambazaji wetu. Kila mara tunapochukua sampuli kutoka kwa usambazaji wetu, tunapata thamani tofauti ya wastani μ. Kwa hivyo, μ inaweza kuchukuliwa kama kiashiria cha nasibu. **Kiwango cha kujiamini** chenye kujiamini p ni jozi ya thamani (L<sub>p</sub>,R<sub>p</sub>), ambapo **P**(L<sub>p</sub>≤μ≤R<sub>p</sub>) = p, yaani, uwezekano wa thamani ya wastani kupatikana ndani ya kiwango hicho ni sawa na p.
+Daftari linatumia **kipindi cha t cha Student**. Kwa uchunguzi huru unaofuata mgawanyo wa kawaida, wastani sanifu wa sampuli unaotumia mkengeuko sanifu uliokadiriwa hufuata mgawanyo wa t wa Student. Kwa idadi nyingine, huu unaweza kuwa ukadiriaji; chunguza ukubwa wa sampuli, mkengeuko wa mgawanyo na utegemezi.
 
-Inazidi maelezo mafupi yetu kujadili kwa undani jinsi viwango hivyo vya kujiamini vinavyohesabiwa. Maelezo zaidi yanaweza kupatikana [kwenye Wikipedia](https://en.wikipedia.org/wiki/Confidence_interval). Kwa ufupi, tunafafanua usambazaji wa wastani wa sampuli uliohesabiwa kulingana na wastani halisi wa idadi ya watu, unaoitwa **usambazaji wa mwanafunzi**.
+> **Jambo la kuvutia**: Mgawanyo wa Student umepewa jina la mwanahisabati William Sealy Gosset, aliyechapisha makala yake kwa jina bandia la "Student". Alifanya kazi katika kiwanda cha pombe cha Guinness, na kwa mujibu wa mojawapo ya simulizi, mwajiri wake hakutaka umma kwa jumla ujue kwamba walikuwa wakitumia majaribio ya takwimu kubaini ubora wa malighafi.
 
-> **Ukweli wa kuvutia**: Usambazaji wa mwanafunzi umepewa jina la mwanahisabati William Sealy Gosset, ambaye alichapisha karatasi yake kwa jina la bandia "Student". Alifanya kazi katika kiwanda cha bia cha Guinness, na, kulingana na mojawapo ya matoleo, mwajiri wake hakutaka umma kujua kwamba walikuwa wakitumia majaribio ya takwimu kuamua ubora wa malighafi.
+Kwa kiwango cha uhakika p, chukua thamani chanya ya `(1+p)/2` kiasi A cha usambazaji wa t wa Student chenye `n-1` digrii za uhuru. Kipindi ni X&pm;A*D/&radic;n, ambapo X ni wastani wa sampuli na D ni mkengeuko sanifu wa sampuli.
 
-Ikiwa tunataka kukadiria wastani μ wa idadi yetu ya watu kwa kujiamini p, tunahitaji kuchukua *(1-p)/2-th percentile* ya usambazaji wa mwanafunzi A, ambayo inaweza kuchukuliwa kutoka kwenye jedwali, au kuhesabiwa kwa kutumia baadhi ya kazi zilizojengwa ndani ya programu za takwimu (mfano Python, R, nk.). Kisha kiwango cha μ kitakuwa X±A*D/√n, ambapo X ni wastani uliopatikana wa sampuli, D ni kiwango cha mkengeuko.
+> **Dokezo**: Pia tunaacha kujadili dhana muhimu ya [digrii za uhuru](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), ambayo ni muhimu kuhusiana na usambazaji wa Student. Unaweza kurejelea vitabu kamili zaidi vya takwimu ili kuelewa dhana hii kwa undani zaidi.
 
-> **Kumbuka**: Tunapuuza pia mjadala wa dhana muhimu ya [digrii za uhuru](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), ambayo ni muhimu kuhusiana na usambazaji wa mwanafunzi. Unaweza kurejelea vitabu kamili zaidi vya takwimu ili kuelewa dhana hii kwa undani.
+Mfano wa kukokotoa kipindi cha uhakika cha uzito na urefu umetolewa katika [madaftari yanayoandamana](notebook.ipynb).
 
-Mfano wa kuhesabu kiwango cha kujiamini kwa uzito na urefu umetolewa katika [majarida yanayoambatana](notebook.ipynb).
-
-| p | Wastani wa Uzito |
+| p | Wastani wa uzito |
 |-----|-----------|
-| 0.85 | 201.73±0.94 |
-| 0.90 | 201.73±1.08 |
-| 0.95 | 201.73±1.28 |
+| 0.85 | 201.69±0.94 |
+| 0.90 | 201.69±1.08 |
+| 0.95 | 201.69±1.28 |
 
-Angalia kwamba kadri uwezekano wa kujiamini unavyoongezeka, ndivyo kiwango cha kujiamini kinavyopanuka.
+Uzito umepimwa kwa pauni na urefu kwa inchi. Faili ya TSV iliyojumuishwa huhifadhi **urefu kabla ya uzito**. Tunaacha uzito mmoja ambao haupo badala ya kubuni thamani kutokana na mchezaji aliyetangulia; uzito 1,033 uliopimwa unachangia vipindi hivi.
 
-## Upimaji wa Dhana
+Kumbuka kwamba kadiri uwezekano wa uhakika unavyokuwa mkubwa, ndivyo kipindi cha uhakika kinavyokuwa kipana. 
 
-Katika seti yetu ya data ya wachezaji wa baseball, kuna majukumu tofauti ya wachezaji, ambayo yanaweza kufupishwa hapa chini (angalia [majarida yanayoambatana](notebook.ipynb) ili kuona jinsi jedwali hili linavyoweza kuhesabiwa):
+## Upimaji wa Nadharia 
 
-| Jukumu | Urefu | Uzito | Idadi |
+Katika seti yetu ya data ya wachezaji wa besiboli, kuna nafasi mbalimbali za wachezaji, ambazo zinaweza kufupishwa kama ilivyo hapa chini (tazama [daftari linaloandamana](notebook.ipynb) ili kuona jinsi jedwali hili linavyoweza kukokotolewa):
+
+| Nafasi | Urefu | Uzito | Idadi |
 |------|--------|--------|-------|
 | Catcher | 72.723684 | 204.328947 | 76 |
 | Designated_Hitter | 74.222222 | 220.888889 | 18 |
@@ -152,120 +160,131 @@ Katika seti yetu ya data ya wachezaji wa baseball, kuna majukumu tofauti ya wach
 | Starting_Pitcher | 74.719457 | 205.163636 | 221 |
 | Third_Baseman | 73.044444 | 200.955556 | 45 |
 
-Tunaweza kuona kwamba wastani wa urefu wa first basemen ni mkubwa kuliko wa second basemen. Kwa hivyo, tunaweza kushawishika kusema kwamba **first basemen ni warefu kuliko second basemen**.
+Tunaweza kuona kwamba wastani wa urefu wa wachezaji wa First_Baseman ni mkubwa kuliko ule wa wachezaji wa Second_Baseman. Hivyo, tunaweza kushawishika kuhitimisha kwamba **wachezaji wa First_Baseman ni warefu kuliko wachezaji wa Second_Baseman**.
 
-> Kauli hii inaitwa **dhana**, kwa sababu hatujui kama ukweli huu ni sahihi au la.
+> Kauli hii inaitwa **nadharia**, kwa sababu hatujui ikiwa ukweli huo ni sahihi au la.
 
-Hata hivyo, si mara zote ni wazi ikiwa tunaweza kufanya hitimisho hili. Kutoka kwa mjadala hapo juu tunajua kwamba kila wastani una kiwango cha kujiamini kinachohusiana, na kwa hivyo tofauti hii inaweza kuwa tu kosa la takwimu. Tunahitaji njia rasmi zaidi ya kupima dhana yetu.
+Hata hivyo, si wazi kila mara ikiwa tunaweza kufikia hitimisho hili. Kutokana na mjadala hapo juu tunajua kwamba kila wastani una kipindi chake cha uhakika, na hivyo tofauti hii inaweza kuwa tu kosa la kitakwimu. Tunahitaji njia rasmi zaidi ya kupima nadharia yetu.
 
-Hebu tuhesabu viwango vya kujiamini kando kwa urefu wa first na second basemen:
+Tukokotoe vipindi vya uhakika kando kwa urefu wa wachezaji wa First_Baseman na Second_Baseman:
 
-| Kujiamini | First Basemen | Second Basemen |
+| Uhakika | Wachezaji wa First_Baseman | Wachezaji wa Second_Baseman |
 |------------|---------------|----------------|
 | 0.85 | 73.62..74.38 | 71.04..71.69 |
 | 0.90 | 73.56..74.44 | 70.99..71.73 |
 | 0.95 | 73.47..74.53 | 70.92..71.81 |
 
-Tunaweza kuona kwamba chini ya kiwango chochote cha kujiamini viwango havingiliani. Hii inathibitisha dhana yetu kwamba first basemen ni warefu kuliko second basemen.
+Vipindi vilivyoonyeshwa haviingiliani, jambo linalodokeza tofauti. Kulinganisha vipindi tofauti si sawa na kupima tofauti, na hakuna mojawapo ya mbinu hizi inayothibitisha dai kuhusu kila mchezaji au kila kundi la jumla.
 
-Kwa njia rasmi zaidi, tatizo tunalotatua ni kuona kama **usambazaji mbili za uwezekano ni sawa**, au angalau zina vigezo sawa. Kulingana na usambazaji, tunahitaji kutumia majaribio tofauti kwa hilo. Ikiwa tunajua kwamba usambazaji wetu ni wa kawaida, tunaweza kutumia **[Student t-test](https://en.wikipedia.org/wiki/Student%27s_t-test)**.
+Kwa rasmi zaidi, tatizo tunalotatua ni kuona ikiwa **usambazaji wawili wa uwezekano ni sawa**, au angalau wana vigezo sawa. Kulingana na usambazaji, tunahitaji kutumia majaribio tofauti kwa hilo. Tukijua kwamba usambazaji wetu ni wa kawaida, tunaweza kutumia **[jaribio la t la Student](https://en.wikipedia.org/wiki/Student%27s_t-test)**. 
 
-Katika Student t-test, tunahesabu kinachoitwa **t-value**, ambacho kinaonyesha tofauti kati ya wastani, kwa kuzingatia mkengeuko. Imeonyeshwa kwamba t-value inafuata **usambazaji wa mwanafunzi**, ambao huturuhusu kupata thamani ya kizingiti kwa kiwango cha kujiamini **p** (hii inaweza kuhesabiwa, au kuangaliwa kwenye jedwali za nambari). Kisha tunalinganisha t-value na kizingiti hiki ili kuidhinisha au kukataa dhana.
+Hapa tunatumia **jaribio la t la Welch la sampuli mbili**, ambalo halidhanii kwamba variansi za makundi ya jumla ni sawa. Nadharia tete yake ni kwamba wastani wa urefu wa makundi hayo mawili ya jumla ni sawa. Takwimu ya t huonyesha tofauti ya wastani iliyozingatiwa ikilinganishwa na kosa sanifu lake lililokadiriwa.
 
-Katika Python, tunaweza kutumia kifurushi cha **SciPy**, ambacho kinajumuisha kazi ya `ttest_ind` (pamoja na kazi nyingine nyingi muhimu za takwimu!). Inahesabu t-value kwa ajili yetu, na pia inafanya utafutaji wa kinyume wa p-value ya kujiamini, ili tuweze kuangalia tu kujiamini ili kufanya hitimisho.
+ya SciPy `ttest_ind(..., equal_var=False)` hurejesha takwimu ya t na thamani ya p ya pande mbili. Thamani ya p ni uwezekano, **tukichukulia kwamba nadharia tete na dhana za jaribio ni sahihi**, wa kupata matokeo yaliyo angalau makali kama yale yaliyoonekana. Si uwezekano kwamba nadharia tete ni sahihi. Chagua kiwango cha umuhimu kabla ya kufanya jaribio na uripoti tofauti kwa inchi pamoja na thamani ya p.
 
-Kwa mfano, kulinganisha kwetu kati ya urefu wa first na second basemen kunatupa matokeo yafuatayo: 
+Kwa mfano, ulinganisho wetu wa urefu wa wachezaji wa First_Baseman na Second_Baseman unatupa matokeo yafuatayo: 
+
 ```python
 from scipy.stats import ttest_ind
 
-tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Designated_Hitter',['Height']],equal_var=False)
+tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Second_Baseman',['Height']],equal_var=False)
 print(f"T-value = {tval[0]:.2f}\nP-value: {pval[0]}")
 ```
-```
+
+```text
 T-value = 7.65
 P-value: 9.137321189738925e-12
 ```
-Katika kesi yetu, p-value ni ndogo sana, ikimaanisha kwamba kuna ushahidi mkubwa unaounga mkono kwamba first basemen ni warefu.
 
-Kuna aina nyingine tofauti za dhana ambazo tunaweza kutaka kupima, kwa mfano:
-* Kuthibitisha kwamba sampuli fulani inafuata usambazaji fulani. Katika kesi yetu tumedhani kwamba urefu umegawanywa kawaida, lakini hiyo inahitaji uthibitisho rasmi wa takwimu.
-* Kuthibitisha kwamba thamani ya wastani wa sampuli inalingana na thamani fulani iliyowekwa
-* Kulinganisha wastani wa idadi ya sampuli (mfano, tofauti ya viwango vya furaha kati ya makundi tofauti ya umri)
+Thamani ndogo ya p ni ushahidi dhidi ya usawa wa wastani wa urefu chini ya dhana za jaribio. Katika sampuli hii, wastani wa urefu wa wachezaji wa First_Baseman ni takriban inchi 2.64 zaidi. Ulinganisho huu wa uchunguzi hauthibitishi kwamba kucheza nafasi fulani husababisha tofauti ya urefu.
 
-## Sheria ya Nambari Kubwa na Theoremu ya Kikomo cha Kati
+Pia kuna aina nyingine tofauti za nadharia ambazo tunaweza kutaka kuzipima, kwa mfano:
 
-Moja ya sababu kwa nini usambazaji wa kawaida ni muhimu ni kinachoitwa **theoremu ya kikomo cha kati**. Tuseme tuna sampuli kubwa ya N ya thamani huru X<sub>1</sub>, ..., X<sub>N</sub>, zilizochukuliwa kutoka kwa usambazaji wowote wenye wastani μ na mkengeuko σ<sup>2</sup>. Kisha, kwa N kubwa ya kutosha (kwa maneno mengine, wakati N→∞), wastani Σ<sub>i</sub>X<sub>i</sub> utakuwa umegawanywa kawaida, na wastani μ na mkengeuko σ<sup>2</sup>/N.
+* Kutathmini ikiwa data zilizozingatiwa zinaendana na usambazaji maalum; kushindwa kuikataa hakuthibitishi usambazaji huo.
+* Kupima wastani wa kundi la jumla dhidi ya thamani maalum
+* Kulinganisha wastani wa sampuli kadhaa (kwa mfano, tofauti ya viwango vya furaha kati ya vikundi tofauti vya umri ni ipi)
 
-> Njia nyingine ya kufasiri theoremu ya kikomo cha kati ni kusema kwamba bila kujali usambazaji, unapohesabu wastani wa jumla ya thamani yoyote ya nasibu unapata usambazaji wa kawaida.
+## Sheria ya Idadi Kubwa na Nadharia ya Kikomo cha Kati
 
-Kutoka kwa theoremu ya kikomo cha kati pia inafuata kwamba, wakati N→∞, uwezekano wa wastani wa sampuli kuwa sawa na μ unakuwa 1. Hii inajulikana kama **sheria ya nambari kubwa**.
+Nadharia ya **kikomo cha kati** inaeleza kwa nini makadirio ya kawaida hutokea kwa wastani. Kwa uchunguzi huru wenye usambazaji unaofanana, wenye wastani wenye kikomo &mu; na variansi chanya yenye kikomo &sigma;<sup>2</sup>, wastani wa sampuli uliosanifishwa hukaribia usambazaji wa kawaida kadiri N inavyoongezeka. N inapokuwa kubwa vya kutosha, wastani wa sampuli `(X₁ + ... + Xₙ)/N` unakadiriwa kuwa wa kawaida wenye wastani wa &mu; na variansi ya &sigma;<sup>2</sup>/N.
 
-## Uhusiano wa Pamoja na Uwiano
+> Hili linahusu usambazaji wa wastani wa sampuli zinazojirudiwa, si usambazaji wa uchunguzi wa awali. Halitumiki kwa uchunguzi wowote tegemezi au usambazaji wenye variansi isiyo na kikomo bila masharti ya ziada.
 
-Moja ya mambo ambayo Sayansi ya Takwimu hufanya ni kutafuta uhusiano kati ya data. Tunaposema kwamba mfululizo miwili **ina uhusiano wa pamoja** tunamaanisha kwamba inaonyesha tabia sawa kwa wakati mmoja, yaani, ama inapanda/inaanguka kwa pamoja, au mfululizo mmoja unapanda wakati mwingine unashuka na kinyume chake. Kwa maneno mengine, kunaonekana kuwa na uhusiano fulani kati ya mfululizo miwili.
+Sheria ya **idadi kubwa** ni matokeo tofauti: chini ya dhana zinazofaa, wastani wa sampuli hukaribia &mu; kadiri ukubwa wa sampuli unavyoongezeka. Haihakikishi usawa kamili katika sampuli yenye idadi finiti.
 
-> Uhusiano wa pamoja hauonyeshi lazima uhusiano wa kisababishi kati ya mfululizo miwili; wakati mwingine vigezo vyote vinaweza kutegemea sababu ya nje, au inaweza kuwa tu kwa bahati kwamba mfululizo miwili una uhusiano wa pamoja. Hata hivyo, uhusiano wa pamoja wa kihisabati wenye nguvu ni kiashiria kizuri kwamba vigezo viwili vimeunganishwa kwa namna fulani.
+## Ushirikiano na Uhusiano
 
-Kihisabati, dhana kuu inayonyesha uhusiano kati ya vigezo viwili vya nasibu ni **uhusiano wa pamoja**, ambao unahesabiwa kama hivi: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Tunahesabu mkengeuko wa vigezo vyote kutoka kwa wastani wao, kisha tunazidisha mkengeuko huo. Ikiwa vigezo vyote vinapotosha pamoja, kuzidisha kutakuwa na thamani chanya kila mara, ambayo itaongeza hadi uhusiano wa pamoja chanya. Ikiwa vigezo vyote vinapotosha bila mpangilio (yaani, moja linashuka chini ya wastani wakati lingine linapanda juu ya wastani), tutapata namba hasi kila mara, ambayo itaongeza hadi uhusiano wa pamoja hasi. Ikiwa mkengeuko hauhusiani, utaongeza hadi takriban sifuri.
+Mojawapo ya mambo ambayo Sayansi ya Data hufanya ni kutafuta mahusiano kati ya data. Tunasema kwamba mifuatano miwili **ina uhusiano** inapoonyesha tabia inayofanana kwa wakati mmoja, yaani ama inapanda/na kushuka kwa pamoja, au mfuatano mmoja unapanda wakati mwingine unashuka na kinyume chake. Kwa maneno mengine, inaonekana kuna uhusiano kati ya mifuatano hiyo miwili.
 
-Thamani halisi ya uhusiano wa pamoja haituambii mengi kuhusu ukubwa wa uhusiano wa pamoja, kwa sababu inategemea ukubwa wa thamani halisi. Ili kuifanya iwe ya kawaida, tunaweza kugawanya uhusiano wa pamoja kwa mkengeuko wa kawaida wa vigezo vyote, ili kupata **uwiano**. Jambo zuri ni kwamba uwiano daima uko katika safu ya [-1,1], ambapo 1 inaonyesha uhusiano wa pamoja chanya kati ya thamani, -1 - uhusiano wa pamoja hasi wenye nguvu, na 0 - hakuna uhusiano wa pamoja kabisa (vigezo ni huru).
+> Uhusiano pekee hauonyeshi kwamba kuna uhusiano wa kisababishi. Vigeu vinavyochanganya, athari za uteuzi na bahati vinaweza kusababisha uhusiano. Chora grafu ya data na uchunguze jinsi ilivyokusanywa kabla ya kutafsiri uhusiano.
 
-**Mfano**: Tunaweza kuhesabu uwiano kati ya uzito na urefu wa wachezaji wa baseball kutoka kwa seti ya data iliyotajwa hapo juu:
+ Kihisabati, dhana kuu inayoonyesha uhusiano kati ya vigeu viwili nasibu ni **ushirikiano**, ambao hukokotolewa hivi: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Tunakokotoa mkengeuko wa kila kigeu kutoka kwa thamani yake ya wastani, kisha tunazidisha mikengeuko hiyo. Vigeu vyote viwili vinapokengeuka pamoja, matokeo ya kuzidisha yatakuwa chanya kila mara, hivyo jumla yake itatoa ushirikiano chanya. Ikiwa mikengeuko ya vigeu hivyo viwili hailingani (yaani kimoja kinapokuwa chini ya wastani huku kingine kikiwa juu ya wastani), tutapata nambari hasi kila mara, ambazo jumla yake itatoa ushirikiano hasi. Ikiwa mikengeuko hiyo haitegemeani, jumla yake itakuwa takriban sifuri.
+
+Ushirikiano hutegemea vipimo vinavyotumika. Kugawa kwa mikengeuko sanifu yote miwili hutupa **uhusiano wa Pearson**, kati ya -1 na 1 pale vigeu vyote viwili vinapokuwa na variansi isiyo sifuri. Thamani za 1 na -1 huonyesha mahusiano ya mstari chanya na hasi kamili; 0 humaanisha hakuna uhusiano wa mstari, **si kutokutegemeana**. Kwa mfano, X na X² vinaweza kuwa na uhusiano wa sifuri kwa usambazaji linganifu wa X huku vikiwa tegemezi.
+
+**Mfano**: Tunaweza kukokotoa uhusiano kati ya uzito na urefu wa wachezaji wa besiboli kutoka kwenye seti ya data iliyotajwa hapo juu:
+
 ```python
-print(np.corrcoef(weights,heights))
-```
-Matokeo yake, tunapata **matrix ya uwiano** kama hii:
-```
-array([[1.        , 0.52959196],
-       [0.52959196, 1.        ]])
+complete = df[['Weight', 'Height']].dropna()
+print(complete.corr().to_numpy())
 ```
 
-> Matrix ya uwiano C inaweza kuhesabiwa kwa idadi yoyote ya mfululizo wa pembejeo S<sub>1</sub>, ..., S<sub>n</sub>. Thamani ya C<sub>ij</sub> ni uwiano kati ya S<sub>i</sub> na S<sub>j</sub>, na vipengele vya diagonal daima ni 1 (ambayo pia ni uwiano wa pamoja wa S<sub>i</sub>).
+Matokeo yake, tunapata **matriki ya uhusiano** kama hii:
 
-Katika kesi yetu, thamani 0.53 inaonyesha kwamba kuna uhusiano fulani kati ya uzito na urefu wa mtu. Tunaweza pia kutengeneza mchoro wa kutawanyika wa thamani moja dhidi ya nyingine ili kuona uhusiano kwa macho:
+```text
+[[1.         0.53188586]
+ [0.53188586 1.        ]]
+```
+
+> Katika matriki ya uhusiano C, C<sub>ij</sub> ni uhusiano kati ya vigeu S<sub>i</sub> na S<sub>j</sub>. Thamani za ulalo ni 1 kigeu kinapokuwa na variansi isiyo sifuri na uchunguzi halali wa kutosha. Safu wima zisizobadilika au zenye uchunguzi usiotosha zinaweza kutoa thamani zisizobainishwa (`NaN`) badala yake.
+
+Katika hali yetu, thamani ya 0.53 inaonyesha kwamba kuna uhusiano fulani kati ya uzito na urefu wa mtu. Tunaweza pia kuchora grafu ya mtawanyiko ya thamani moja dhidi ya nyingine ili kuona uhusiano huo kwa macho:
 
 ![Uhusiano kati ya uzito na urefu](../../../../translated_images/sw/weight-height-relationship.3f06bde4ca2aba99.webp)
 
-> Mifano zaidi ya uwiano wa pamoja na uhusiano wa pamoja inaweza kupatikana katika [majarida yanayoambatana](notebook.ipynb).
+> Mifano zaidi ya uhusiano na ushirikiano inapatikana katika [daftari linaloandamana](notebook.ipynb).
 
 ## Hitimisho
 
 Katika sehemu hii, tumejifunza:
 
-* mali za msingi za takwimu za data, kama vile wastani, mkengeuko, hali na robo
-* usambazaji tofauti wa vigezo vya nasibu, ikiwa ni pamoja na usambazaji wa kawaida
-* jinsi ya kupata uwiano kati ya mali tofauti
-* jinsi ya kutumia mbinu za hisabati na takwimu ili kuthibitisha dhana fulani,
-* jinsi ya kuhesabu viwango vya kujiamini kwa kigezo cha nasibu kwa kuzingatia sampuli ya data
+* sifa za msingi za kitakwimu za data, kama vile wastani, variansi, modi na robo
+* usambazaji mbalimbali wa vigeu nasibu, ikiwemo usambazaji wa kawaida
+* jinsi ya kupata uhusiano kati ya sifa mbalimbali
+* jinsi ya kutumia majaribio ya kitakwimu kutathmini ushahidi wa nadharia, bila kudai uthibitisho,
+* jinsi ya kukokotoa vipindi vya uhakika vya kigeu nasibu kwa kutumia sampuli ya data
 
-Ingawa hii si orodha kamili ya mada zilizopo ndani ya uwezekano na takwimu, inapaswa kuwa ya kutosha kukupa mwanzo mzuri katika kozi hii.
+Ingawa hii si orodha kamili ya mada zilizopo katika uwezekano na takwimu, inapaswa kutosha kukupa mwanzo mzuri wa kozi hii.
 
 ## 🚀 Changamoto
 
-Tumia msimbo wa sampuli katika jarida kujaribu dhana nyingine kwamba: 
-1. First basemen ni wazee kuliko second basemen
-2. First basemen ni warefu kuliko third basemen
-3. Shortstops ni warefu kuliko second basemen
+Tumia msimbo wa sampuli kwenye daftari kupima nadharia nyingine kwamba: 
 
-## [Maswali ya baada ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/7)
+1. Wachezaji wa First_Baseman ni wakubwa kiumri kuliko wachezaji wa Second_Baseman
+2. Wachezaji wa First_Baseman ni warefu kuliko wachezaji wa Third_Baseman
+3. Wachezaji wa Shortstop ni warefu kuliko wachezaji wa Second_Baseman
 
-## Mapitio na Kujisomea
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/7)
 
-Uwezekano na takwimu ni mada pana sana inayostahili kozi yake yenyewe. Ikiwa una nia ya kwenda zaidi katika nadharia, unaweza kuendelea kusoma baadhi ya vitabu vifuatavyo:
+## Marudio na Kujisomea
 
-1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) kutoka Chuo Kikuu cha New York ana maelezo mazuri ya mihadhara [Probability and Statistics for Data Science](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (inapatikana mtandaoni)
-1. [Peter na Andrew Bruce. Practical Statistics for Data Scientists.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[msimbo wa sampuli katika R](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
-1. [James D. Miller. Statistics for Data Science](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[msimbo wa sampuli katika R](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
+Uwezekano na takwimu ni mada pana sana kiasi kwamba inastahili kozi yake yenyewe. Ikiwa ungependa kuzama zaidi katika nadharia, unaweza kuendelea kusoma baadhi ya vitabu vifuatavyo:
 
-## Kazi
+1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) kutoka Chuo Kikuu cha New York ana mihadhara yenye maelezo mazuri [Uwezekano na Takwimu kwa Sayansi ya Data](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (inapatikana mtandaoni)
+1. [Peter na Andrew Bruce. Takwimu za Kiutendaji kwa Wanasayansi wa Data.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[msimbo wa sampuli katika R](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
+1. [James D. Miller. Takwimu kwa Sayansi ya Data](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[msimbo wa sampuli katika R](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
+
+## Kazi ya Nyumbani
 
 [Utafiti Mdogo wa Kisukari](assignment.md)
 
-## Credits
+## Shukrani
 
-Somu hili limeandikwa kwa ♥️ na [Dmitry Soshnikov](http://soshnikov.com)
+Somo hili limeandaliwa kwa ♥️ na [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia huduma ya tafsiri ya kitaalamu ya binadamu. Hatutawajibika kwa maelewano mabaya au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

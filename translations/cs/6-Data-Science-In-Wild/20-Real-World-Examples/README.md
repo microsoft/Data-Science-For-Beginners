@@ -1,147 +1,180 @@
-# Data Science v reálném světě
+# Datová věda v reálném světě
 
 | ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
-|               Data Science v reálném světě - _Sketchnote od [@nitya](https://twitter.com/nitya)_               |
+|               Datová věda v reálném světě – _Sketchnote od [@nitya](https://twitter.com/nitya)_               |
 
-Jsme téměř na konci této vzdělávací cesty!
+Už jsme téměř na konci této vzdělávací cesty!
 
-Začali jsme definicemi datové vědy a etiky, prozkoumali různé nástroje a techniky pro analýzu a vizualizaci dat, přezkoumali životní cyklus datové vědy a podívali se na škálování a automatizaci pracovních postupů datové vědy pomocí cloudových služeb. Možná si teď říkáte: _"Jak přesně mohu všechny tyto znalosti aplikovat v reálném světě?"_
+Začali jsme definicemi datové vědy a etiky, prozkoumali různé nástroje a techniky analýzy a vizualizace dat, prošli životní cyklus datové vědy a podívali se na škálování a automatizaci pracovních postupů datové vědy pomocí cloudových výpočetních služeb. Pravděpodobně vás tedy zajímá: _"Jak přesně všechna tato poznání uplatním v reálném světě?"_
 
-V této lekci prozkoumáme reálné aplikace datové vědy napříč průmyslem a ponoříme se do konkrétních příkladů v oblasti výzkumu, digitálních humanitních věd a udržitelnosti. Podíváme se na příležitosti studentských projektů a zakončíme užitečnými zdroji, které vám pomohou pokračovat ve vaší vzdělávací cestě!
+V této lekci prozkoumáme praktické využití datové vědy v různých odvětvích a zaměříme se na konkrétní příklady z výzkumu, digitálních humanitních věd a udržitelnosti. Podíváme se na příležitosti pro studentské projekty a na závěr nabídneme užitečné zdroje, které vám pomohou pokračovat ve vzdělávání!
 
-## Kvíz před přednáškou
+## Kvíz před lekcí
 
-## [Kvíz před přednáškou](https://ff-quizzes.netlify.app/en/ds/quiz/38)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ds/quiz/38)
 
-## Data Science + Průmysl
+## Datová věda a průmysl
 
-Díky demokratizaci AI je pro vývojáře nyní snazší navrhovat a integrovat rozhodování řízené AI a poznatky založené na datech do uživatelských zkušeností a vývojových pracovních postupů. Zde je několik příkladů, jak je datová věda "aplikována" na reálné aplikace napříč průmyslem:
+Díky demokratizaci umělé inteligence mohou vývojáři snadněji navrhovat a začleňovat rozhodování založené na umělé inteligenci a poznatky podložené daty do uživatelských prostředí a vývojových postupů. Tady je několik příkladů využití datové vědy v praxi napříč odvětvími:
 
- * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) využíval datovou vědu k propojení vyhledávacích termínů s trendy chřipky. Přestože přístup měl své nedostatky, zvýšil povědomí o možnostech (a výzvách) predikcí zdravotní péče založených na datech.
+ * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) využíval datovou vědu k hledání souvislostí mezi vyhledávanými výrazy a výskytem chřipky. Přestože měl tento přístup nedostatky, upozornil na možnosti (i úskalí) předpovídání zdravotních trendů na základě dat.
 
- * [Predikce tras UPS](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) - vysvětluje, jak UPS využívá datovou vědu a strojové učení k predikci optimálních tras pro doručování, přičemž bere v úvahu povětrnostní podmínky, dopravní situaci, termíny doručení a další faktory.
+ * [Předpovědi tras UPS](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) – vysvětluje, jak UPS využívá datovou vědu a strojové učení k předpovídání optimálních doručovacích tras s ohledem na počasí, dopravní situaci, termíny doručení a další faktory.
 
- * [Vizualizace tras taxíků v NYC](http://chriswhong.github.io/nyctaxi/) - data získaná pomocí [zákonů o svobodném přístupu k informacím](https://chriswhong.com/open-data/foil_nyc_taxi/) pomohla vizualizovat jeden den v životě taxíků v NYC, což nám umožňuje pochopit, jak se pohybují po rušném městě, kolik vydělávají a jak dlouho trvají jejich cesty během každého 24hodinového období.
+ * [Vizualizace tras newyorských taxíků](http://chriswhong.github.io/nyctaxi/) – údaje shromážděné na základě [zákonů o svobodném přístupu k informacím](https://chriswhong.com/open-data/foil_nyc_taxi/) pomohly znázornit běžný den taxíků v New Yorku a ukázat, jak se pohybují rušným městem, kolik vydělávají a jak dlouhé jsou jejich jízdy během každého 24hodinového období.
 
- * [Uber Data Science Workbench](https://eng.uber.com/dsw/) - využívá data (o místech vyzvednutí a vysazení, délce cesty, preferovaných trasách atd.) získaná z milionů denních jízd Uberu k vytvoření analytického nástroje, který pomáhá s cenotvorbou, bezpečností, detekcí podvodů a navigačními rozhodnutími.
+ * [Pracovní prostředí datové vědy Uberu](https://eng.uber.com/dsw/) – využívá data (o místech vyzvednutí a vysazení, délce jízd, preferovaných trasách atd.) shromážděná z milionů jízd Uberu *denně* k vytvoření nástroje pro analýzu dat, který pomáhá s cenotvorbou, bezpečností, odhalováním podvodů a rozhodováním o navigaci.
 
- * [Analytika ve sportu](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) - zaměřuje se na _prediktivní analytiku_ (analýza týmů a hráčů - například [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) - a řízení fanoušků) a _vizualizaci dat_ (dashboardy týmů a fanoušků, hry atd.) s aplikacemi jako skauting talentů, sportovní sázení a řízení inventáře/areálu.
+ * [Sportovní analytika](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) – zaměřuje se na _prediktivní analytiku_ (a analýzu týmů a hráčů – představte si [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) – a správu fanoušků) a _vizualizaci dat_ (v přehledech o týmech, fanoušcích, zápasech atd.) s využitím například při vyhledávání talentů, sportovním sázení a správě/sportovišť.
 
- * [Datová věda v bankovnictví](https://data-flair.training/blogs/data-science-in-banking/) - zdůrazňuje hodnotu datové vědy ve finančním průmyslu s aplikacemi od modelování rizik a detekce podvodů po segmentaci zákazníků, predikce v reálném čase a doporučovací systémy. Prediktivní analytika také pohání klíčová opatření jako [kreditní skóre](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
+ * [Datová věda v bankovnictví](https://data-flair.training/blogs/data-science-in-banking/) – ukazuje přínos datové vědy ve finančnictví, od modelování rizik a odhalování podvodů přes segmentaci zákazníků, předpovědi v reálném čase až po doporučovací systémy. Prediktivní analytika také pomáhá určovat důležité ukazatele, jako jsou [úvěrová skóre](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
 
- * [Datová věda ve zdravotnictví](https://data-flair.training/blogs/data-science-in-healthcare/) - zdůrazňuje aplikace jako lékařské zobrazování (např. MRI, rentgen, CT-sken), genomiku (sekvenování DNA), vývoj léků (hodnocení rizik, predikce úspěchu), prediktivní analytiku (péče o pacienty a logistika zásob), sledování a prevence nemocí atd.
+ * [Datová věda ve zdravotnictví](https://data-flair.training/blogs/data-science-in-healthcare/) – ukazuje využití například při zpracování lékařských snímků (např. MRI, rentgen, CT), v genomice (sekvenování DNA), vývoji léčiv (hodnocení rizik, předpovídání úspěšnosti léčby), prediktivní analytice (péči o pacienty a logistice zásobování), sledování a prevenci nemocí atd.
 
-![Aplikace datové vědy v reálném světě](../../../../translated_images/cs/data-science-applications.4e5019cd8790ebac.webp) Zdroj obrázku: [Data Flair: 6 Amazing Data Science Applications ](https://data-flair.training/blogs/data-science-applications/)
+![Využití datové vědy v reálném světě](../../../../translated_images/cs/data-science-applications.4e5019cd8790ebac.webp) Zdroj obrázku: [Data Flair: 6 úžasných aplikací datové vědy ](https://data-flair.training/blogs/data-science-applications/)
 
-Obrázek ukazuje další oblasti a příklady aplikace technik datové vědy. Chcete prozkoumat další aplikace? Podívejte se na sekci [Review & Self Study](../../../../6-Data-Science-In-Wild/20-Real-World-Examples) níže.
+Obrázek znázorňuje další oblasti a příklady využití technik datové vědy. Chcete prozkoumat další možnosti využití? Podívejte se do níže uvedené části [Opakování a samostudium](?id=review-amp-self-study) .
 
-## Data Science + Výzkum
+## Datová věda a výzkum
 
 | ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Data Science & Výzkum - _Sketchnote od [@nitya](https://twitter.com/nitya)_              |
+|              Datová věda a výzkum – _Sketchnote od [@nitya](https://twitter.com/nitya)_              |
 
-Zatímco aplikace v reálném světě se často zaměřují na průmyslové případy použití ve velkém měřítku, _výzkumné_ aplikace a projekty mohou být užitečné ze dvou perspektiv:
+Zatímco praktické aplikace se často zaměřují na rozsáhlé využití v průmyslu, _výzkumné_ aplikace a projekty mohou být užitečné ze dvou hledisek:
 
-* _příležitosti k inovacím_ - zkoumání rychlého prototypování pokročilých konceptů a testování uživatelských zkušeností pro aplikace nové generace.
-* _výzvy při nasazení_ - zkoumání potenciálních škod nebo nechtěných důsledků technologií datové vědy v reálných kontextech.
+* _příležitosti k inovacím_ – zkoumat rychlé prototypování pokročilých konceptů a testování uživatelských prostředí pro aplikace příští generace.
+* _výzvy při nasazení_ – zkoumat možná rizika či nezamýšlené důsledky technologií datové vědy v reálném světě.
 
-Pro studenty mohou tyto výzkumné projekty poskytnout jak příležitosti k učení, tak ke spolupráci, což může zlepšit jejich porozumění tématu a rozšířit jejich povědomí a zapojení s relevantními lidmi nebo týmy pracujícími v oblastech zájmu. Jak tedy výzkumné projekty vypadají a jak mohou mít dopad?
+Pro studenty mohou tyto výzkumné projekty nabídnout příležitosti k učení i spolupráci, které prohloubí jejich porozumění danému tématu a rozšíří povědomí o lidech či týmech působících v oblastech jejich zájmu a podpoří jejich zapojení. Jak tedy výzkumné projekty vypadají a jaký mohou mít dopad?
 
-Podívejme se na jeden příklad - [MIT Gender Shades Study](http://gendershades.org/overview.html) od Joy Buolamwini (MIT Media Labs) s [významným výzkumným článkem](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) spoluautorky Timnit Gebru (tehdy v Microsoft Research), který se zaměřil na:
+Podívejme se na jeden příklad – na studii [MIT Gender Shades](http://gendershades.org/overview.html) od Joy Buolamwiniové (laboratoří MIT Media Lab) s [zásadní výzkumnou prací](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) kterou napsala spolu s Timnit Gebruovou (tehdy působící v Microsoft Research) zaměřenou na 
 
- * **Co:** Cílem výzkumného projektu bylo _vyhodnotit přítomnost zaujatosti v algoritmech a datových sadách pro automatizovanou analýzu obličeje_ na základě pohlaví a typu pokožky.
- * **Proč:** Analýza obličeje se používá v oblastech jako vymáhání práva, bezpečnost na letištích, systémy náboru a další - kontexty, kde nepřesné klasifikace (např. kvůli zaujatosti) mohou způsobit potenciální ekonomické a sociální škody postiženým jednotlivcům nebo skupinám. Porozumění (a eliminace nebo zmírnění) zaujatosti je klíčem k férovosti při používání.
- * **Jak:** Výzkumníci zjistili, že stávající benchmarky používaly převážně subjekty se světlejší pokožkou, a vytvořili novou datovou sadu (1000+ obrázků), která byla _vyváženější_ podle pohlaví a typu pokožky. Datová sada byla použita k vyhodnocení přesnosti tří produktů pro klasifikaci pohlaví (od Microsoftu, IBM a Face++).
+ * **Co:** Cílem výzkumného projektu bylo _vyhodnotit zkreslení přítomná v algoritmech a datových sadách pro automatickou analýzu obličeje_ na základě pohlaví a odstínu pleti. 
+ * **Proč:** Analýza obličeje se používá například při vymáhání práva, zabezpečení letišť a náboru zaměstnanců – tedy v situacích, kde mohou nepřesné klasifikace (např. kvůli zkreslení) způsobit dotčeným osobám či skupinám ekonomickou a společenskou újmu. Porozumět zkreslení (a odstranit je nebo zmírnit) je zásadní pro spravedlivé používání těchto technologií.
+ * **Jak:** Výzkumníci zjistili, že dosavadní testovací sady obsahovaly převážně osoby se světlejší pletí, a sestavili novou datovou sadu s více než (1 000 snímky) která byla _vyváženější_ z hlediska pohlaví a odstínu pleti. Tuto datovou sadu použili k vyhodnocení přesnosti tří produktů pro klasifikaci pohlaví (od společností Microsoft, IBM a Face++). 
 
-Výsledky ukázaly, že přestože celková přesnost klasifikace byla dobrá, existoval znatelný rozdíl v míře chyb mezi různými podskupinami - s **nesprávným určením pohlaví** častějším u žen nebo osob s tmavší pokožkou, což naznačuje zaujatost.
+Výsledky ukázaly, že ačkoli byla celková přesnost klasifikace dobrá, míra chyb se mezi různými podskupinami znatelně lišila – počet případů **nesprávného určení pohlaví** byl vyšší u žen a osob s tmavším odstínem pleti, což svědčilo o zkreslení.
 
-**Klíčové výsledky:** Zvýšení povědomí o tom, že datová věda potřebuje více _reprezentativních datových sad_ (vyvážené podskupiny) a více _inkluzivních týmů_ (různorodé zázemí), aby bylo možné rozpoznat a eliminovat nebo zmírnit takové zaujatosti dříve v AI řešeních. Výzkumné úsilí jako toto je také klíčové pro mnoho organizací při definování principů a postupů pro _odpovědnou AI_, aby se zlepšila férovost napříč jejich AI produkty a procesy.
+**Hlavní výsledky:** Projekt upozornil na to, že datová věda potřebuje více _reprezentativních datových sad_ (s vyváženými podskupinami) a více _inkluzivních týmů_ (s různorodým zázemím) které dokážou zkreslení v řešeních umělé inteligence včas rozpoznat a odstranit nebo zmírnit. Výzkumné úsilí tohoto druhu také pomáhá mnoha organizacím definovat principy a postupy pro _odpovědnou umělou inteligenci_ a zlepšovat spravedlivost jejich produktů a procesů založených na umělé inteligenci.
 
-**Chcete se dozvědět o relevantních výzkumných snahách v Microsoftu?**
 
-* Podívejte se na [Microsoft Research Projects](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) v oblasti umělé inteligence.
-* Prozkoumejte studentské projekty z [Microsoft Research Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/).
-* Podívejte se na projekt [Fairlearn](https://fairlearn.org/) a iniciativy [Responsible AI](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6).
+**Chcete se dozvědět o souvisejícím výzkumu v Microsoft?** 
 
-## Data Science + Humanitní vědy
+* Podívejte se na [výzkumné projekty Microsoft Research](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) v oblasti umělé inteligence.
+* Prozkoumejte studentské projekty z [letní školy datové vědy Microsoft Research](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/).
+* Podívejte se na projekt [Fairlearn](https://fairlearn.org/) a iniciativy [odpovědné umělé inteligence](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) .
+
+
+
+## Datová věda a humanitní vědy
 
 | ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Data Science & Digitální humanitní vědy - _Sketchnote od [@nitya](https://twitter.com/nitya)_              |
+|              Datová věda a digitální humanitní vědy – _Sketchnote od [@nitya](https://twitter.com/nitya)_              |
 
-Digitální humanitní vědy [byly definovány](https://digitalhumanities.stanford.edu/about-dh-stanford) jako "soubor praktik a přístupů kombinujících výpočetní metody s humanistickým zkoumáním". [Projekty Stanfordu](https://digitalhumanities.stanford.edu/projects) jako _"rebooting history"_ a _"poetic thinking"_ ilustrují propojení mezi [digitálními humanitními vědami a datovou vědou](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) - zdůrazňují techniky jako analýza sítí, vizualizace informací, prostorová a textová analýza, které nám mohou pomoci znovu prozkoumat historické a literární datové sady a získat nové poznatky a perspektivy.
 
-*Chcete prozkoumat a rozšířit projekt v této oblasti?*
+Digitální humanitní vědy [byly definovány](https://digitalhumanities.stanford.edu/about-dh-stanford) jako „soubor postupů a přístupů, které propojují výpočetní metody s humanitním výzkumem“. [Projekty Stanfordovy univerzity](https://digitalhumanities.stanford.edu/projects) jako _"nové pojetí historie"_ a _"poetické myšlení"_ ukazují propojení mezi [digitálními humanitními vědami a datovou vědou](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) – zdůrazňují techniky, jako jsou analýza sítí, vizualizace informací a prostorová či textová analýza, které nám mohou pomoci znovu zkoumat historické a literární datové sady a získat nové poznatky a perspektivy.
 
-Podívejte se na ["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) - skvělý příklad od [Jen Looper](https://twitter.com/jenlooper), který se ptá, jak můžeme využít datovou vědu k opětovnému prozkoumání známé poezie a přehodnocení jejího významu a přínosů jejího autora v nových kontextech. Například, _můžeme předpovědět roční období, ve kterém byla báseň napsána, analýzou jejího tónu nebo sentimentu_ - a co nám to říká o stavu mysli autora během daného období?
+*Chcete prozkoumat a rozšířit projekt z této oblasti?*
 
-K zodpovězení této otázky následujeme kroky životního cyklu datové vědy:
- * [`Získávání dat`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - sběr relevantní datové sady pro analýzu. Možnosti zahrnují použití API (např. [Poetry DB API](https://poetrydb.org/index.html)) nebo scraping webových stránek (např. [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) pomocí nástrojů jako [Scrapy](https://scrapy.org/).
- * [`Čištění dat`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - vysvětluje, jak může být text formátován, očištěn a zjednodušen pomocí základních nástrojů jako Visual Studio Code a Microsoft Excel.
- * [`Analýza dat`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - vysvětluje, jak můžeme nyní importovat datovou sadu do "Notebooks" pro analýzu pomocí Python balíčků (jako pandas, numpy a matplotlib) k organizaci a vizualizaci dat.
- * [`Analýza sentimentu`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - vysvětluje, jak můžeme integrovat cloudové služby jako Text Analytics, pomocí nástrojů s nízkým kódem jako [Power Automate](https://flow.microsoft.com/en-us/) pro automatizované pracovní postupy zpracování dat.
+Podívejte se na [„Emily Dickinsonová a metrum nálady“](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671), historický průvodce od [Jen Looperové](https://twitter.com/jenlooper). Ukazuje, jak nám analýza textu může pomoci klást nové otázky o známé poezii, například zda se skóre sentimentu liší mezi básněmi spojenými s různými ročními obdobími. Skóre sentimentu popisuje interpretaci textu modelem: neurčuje duševní stav autora ani neprokazuje, že roční období způsobilo změnu tónu.
 
-Pomocí tohoto pracovního postupu můžeme prozkoumat sezónní vlivy na sentiment básní a pomoci nám vytvořit vlastní perspektivy na autora. Vyzkoušejte to sami - poté rozšiřte notebook, abyste položili další otázky nebo vizualizovali data novými způsoby!
+Pomocí průvodce diskutujte o těchto fázích životního cyklu; zastaralé nastavení služeb v něm nepovažujte za aktuální pokyny k nasazení:
 
-> Můžete použít některé nástroje z [Digital Humanities toolkit](https://github.com/Digital-Humanities-Toolkit) k prozkoumání těchto možností.
+ * [`Data Acquisition`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) – shromáždit relevantní datovou sadu k analýze. Mezi možnosti patří použití rozhraní API, ( např. [Poetry DB API](https://poetrydb.org/index.html)) nebo stahování obsahu z webových stránek  (např. [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) pomocí nástrojů, jako je [Scrapy](https://scrapy.org/).
+ * [`Data Cleaning`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) – vysvětluje, jak lze text formátovat, očistit a zjednodušit pomocí základních nástrojů, jako jsou Visual Studio Code a Microsoft Excel.
+ * [`Data Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) – vysvětluje, jak nyní můžeme datovou sadu importovat do „notebooků“ a analyzovat ji pomocí balíčků Pythonu, (jako jsou pandas, numpy a matplotlib,) abychom data uspořádali a vizualizovali.
+ * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) – znázorňuje historickou integraci Text Analytics. Porovnejte její výstupy s lidským čtením básní a zvažte, jak interpretaci ovlivňuje obrazný jazyk, historický kontext a zkreslení při výběru.
 
-## Data Science + Udržitelnost
+Analýza sentimentu a dolování názorů Azure Language jsou [naplánovány k ukončení 31. března 2029](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview). Pokyny ke službě odkazují nové projekty na Microsoft Foundry. Volitelný úvod do tohoto samostatného tématu najdete v kurzu [Generativní AI pro začátečníky](https://github.com/microsoft/generative-ai-for-beginners); cloudové lekce tohoto kurzu nadále používají klasické Azure Machine Learning.
+
+Využijte techniky lokální analýzy a vizualizace z předchozích lekcí k porovnání vzorců v textu, zaznamenání nejistoty a navržení další otázky. Pro tuto diskusi není třeba nasazovat řešení do cloudu.
+
+> K tomuto zkoumání můžete využít některé nástroje ze sady [nástrojů pro digitální humanitní vědy](https://github.com/Digital-Humanities-Toolkit) a věnovat se těmto otázkám
+
+
+## Datová věda a udržitelnost
+
+Při této aktivitě využijte poznatky o životním cyklu a vizualizaci k vyhodnocení
+veřejného ge prostorového příkladu. Zaznamenáte ohraničený dotaz, vyložíte
+vizualizaci a vysvětlíte její omezení. Stačí prohlížeč; zadání
+nabízí také možnost kritického posouzení offline, pokud veřejnou službu nelze použít.
 
 | ![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Data Science & Udržitelnost - _Sketchnote od [@nitya](https://twitter.com/nitya)_              |
+|              Datová věda a udržitelnost – _Sketchnote od [@nitya](https://twitter.com/nitya)_              |
 
-[Agenda 2030 pro udržitelný rozvoj](https://sdgs.un.org/2030agenda) - přijatá všemi členy OSN v roce 2015 - identifikuje 17 cílů, včetně těch, které se zaměřují na **ochranu planety** před degradací a dopady změny klimatu. Iniciativa [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) podporuje tyto cíle zkoumáním způsobů, jak technologická řešení mohou podporovat a budovat udržitelnější budoucnost se [zaměřením na 4 cíle](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - být uhlíkově negativní, vodně pozitivní, bez odpadu a biodiverzní do roku 2030.
+Agenda [Agenda 2030 pro udržitelný rozvoj](https://sdgs.un.org/2030agenda) – přijatá všemi členy Organizace spojených národů v roce 2015 – vytyčuje 17 cílů, včetně těch, které se zaměřují na **ochranu planety** před zhoršováním stavu životního prostředí a dopady změny klimatu. Iniciativa [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) tyto cíle podporuje zkoumáním toho, jak mohou technologická řešení přispět k udržitelnější budoucnosti se [zaměřením na 4 cíle](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) – do roku 2030 být uhlíkově negativní, vodně pozitivní, dosahovat nulového odpadu a podporovat biologickou rozmanitost.
 
-Řešení těchto výzev ve škálovatelném a včasném měřítku vyžaduje cloudové myšlení - a velké množství dat. Iniciativa [Planetary Computer](https://planetarycomputer.microsoft.com/) poskytuje 4 komponenty, které pomáhají datovým vědcům a vývojářům v tomto úsilí:
+Řešení těchto výzev vyžaduje pečlivě volit měřítko i důkazy.
+Začněte ve veřejném katalogu [Planetary Computer Catalog](https://planetarycomputer.microsoft.com/catalog)
+a v nástroji [Explorer](https://planetarycomputer.microsoft.com/explore), nikoli v placeném výpočetním
+prostředí. Rozhraní [STAC API](https://planetarycomputer.microsoft.com/docs/reference/stac/)
+umožňuje vyhledávat metadata podle polohy a data. STAC je zkratka pro SpatioTemporal Asset
+Catalog, tedy standardní způsob popisu místa a času pořízení ge prostorových pozorování.
 
- * [Katalog dat](https://planetarycomputer.microsoft.com/catalog) - s petabajty dat o systémech Země (zdarma a hostováno na Azure).
- * [Planetary API](https://planetarycomputer.microsoft.com/docs/reference/stac/) - pomáhá uživatelům hledat relevantní data napříč prostorem a časem.
- * [Hub](https://planetarycomputer.microsoft.com/docs/overview/environment/) - spravované prostředí pro vědce k zpracování masivních geodatových sad.
- * [Aplikace](https://planetarycomputer.microsoft.com/applications) - ukazují případy použití a nástroje pro udržitelné poznatky.
-**Projekt Planetary Computer je aktuálně v náhledu (k září 2021)** - zde je návod, jak začít přispívat k řešením udržitelnosti pomocí datové vědy.
+V rámci ohraničeného příkladu si prohlédněte kolekci
+[Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2),
+vyberte malou oblast kolem Seattlu a období v červenci 2023 a vykreslete jednu
+scénu. Zaznamenejte identifikátor položky kolekce,/oblast, data, pásma a volby vykreslení.
+Oblačnost, rozlišení snímače, roční období i zvolené barevné měřítko mohou ovlivnit
+to, co lze z dat vyvodit. Jeden snímek nedokládá klimatický trend.
 
-* [Požádejte o přístup](https://planetarycomputer.microsoft.com/account/request) a začněte s průzkumem a propojením s kolegy.
-* [Prozkoumejte dokumentaci](https://planetarycomputer.microsoft.com/docs/overview/about), abyste porozuměli podporovaným datovým sadám a API.
-* Prozkoumejte aplikace jako [Monitoring ekosystémů](https://analytics-lab.org/ecosystemmonitoring/) pro inspiraci na nápady aplikací.
+Zadání [obsahuje veřejný dotaz na metadata jedné položky a](assignment.md) místní ilustrační alternativu. Ani jedno nevyžaduje předplatné Azure ani účet
+Hubu. Než budete kopírovat obsah, přečtěte si licenční podmínky a údaje o zdroji
+u každé kolekce; veřejný přístup neznamená, že všechny datové sady mají stejné podmínky opětovného použití.
+Stahování velkých rastrových dat, jejich zpracování a přenos mohou být stále zpoplatněny.
+Dne 11. prosince 2026 veřejné katalogové API vrátilo metadata ohraničeného příkladu a jeho
 
-Přemýšlejte o tom, jak můžete využít vizualizaci dat k odhalení nebo zesílení relevantních poznatků v oblastech, jako je změna klimatu a odlesňování. Nebo přemýšlejte o tom, jak lze poznatky využít k vytvoření nových uživatelských zkušeností, které motivují ke změně chování pro udržitelnější život.
+soubor PNG byl načten a vizuálně zkontrolován.
+To potvrzuje postup náhledu jedné scény přes veřejné API, `rendered_preview` nikoli funkčnost každé kolekce ani
+interaktivního uživatelského rozhraní Explorer. Stránky katalogu/Explorer načetly pouze základní prostředí aplikace JavaScript; to samo o sobě
+nepotvrzuje/funkčnost interakcí v prohlížeči. Služba
+Planetary Computer Hub byla ukončena 6. června 2024 **; oznámení o ukončení rozlišuje tuto hostovanou výpočetní službu od veřejných** dat a rozhraní API. Historické pokyny pro Hub nejsou pro tuto lekci nezbytné.
+[Planetary Computer Hub byl ukončen 6. června 2024](https://github.com/microsoft/PlanetaryComputer/discussions/347);
+; oznámení o ukončení rozlišuje tuto hostovanou výpočetní službu od veřejných
+dat a rozhraní API. Historické pokyny pro Hub nejsou pro tuto lekci nezbytné.
+  
+Zamyslete se, jak můžete pomocí vizualizace dat odhalit nebo zdůraznit důležité poznatky z oblastí, jako jsou změna klimatu a odlesňování. Nebo se zamyslete, jak lze poznatky využít k vytváření nových uživatelských zkušeností, které motivují ke změně chování a udržitelnějšímu životu. 
 
 ## Datová věda + studenti
 
-Hovořili jsme o aplikacích v reálném světě v průmyslu a výzkumu a prozkoumali příklady aplikací datové vědy v digitálních humanitních vědách a udržitelnosti. Jak si tedy můžete rozvíjet své dovednosti a sdílet své znalosti jako začátečníci v datové vědě?
+Mluvili jsme o praktickém využití v průmyslu a výzkumu a prozkoumali příklady využití datové vědy v digitálních humanitních vědách a udržitelnosti. Jak tedy můžete jako začátečníci v datové vědě rozvíjet své dovednosti a sdílet své odborné znalosti?
 
-Zde jsou některé příklady studentských projektů v oblasti datové vědy, které vás mohou inspirovat.
+Zde je několik příkladů studentských projektů z oblasti datové vědy, které vás mohou inspirovat.
 
- * [Letní škola datové vědy MSR](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) s GitHub [projekty](https://github.com/msr-ds3), které zkoumají témata jako:
-    - [Rasová zaujatost při použití síly policií](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [Github](https://github.com/msr-ds3/stop-question-frisk)
-    - [Spolehlivost systému metra v NYC](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [Github](https://github.com/msr-ds3/nyctransit)
- * [Digitalizace materiální kultury: Zkoumání socio-ekonomických rozložení v Sirkapu](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc) - od [Ornella Altunyan](https://twitter.com/ornelladotcom) a týmu z Claremontu, využívající [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
+ * [Letní škola datové vědy MSR](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) s GitHubem [projekty](https://github.com/msr-ds3) zaměřené na témata, jako jsou:
+    - [Rasová předpojatost při použití síly policií](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [GitHub](https://github.com/msr-ds3/stop-question-frisk)
+    - [Spolehlivost newyorského metra](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [GitHub](https://github.com/msr-ds3/nyctransit)
+ * [Digitalizace hmotné kultury: zkoumání socioekonomického rozložení v Sirkapu](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc)– od [Ornella Altunyan](https://twitter.com/ornelladotcom) a týmem na Claremontu s využitím [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
 
 ## 🚀 Výzva
 
-Vyhledejte články, které doporučují projekty datové vědy vhodné pro začátečníky - například [těchto 50 témat](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) nebo [těchto 21 nápadů na projekty](https://www.intellspot.com/data-science-project-ideas) nebo [těchto 16 projektů se zdrojovým kódem](https://data-flair.training/blogs/data-science-project-ideas/), které můžete rozebrat a upravit. Nezapomeňte také blogovat o svých učebních cestách a sdílet své poznatky s námi všemi.
+Vyhledejte články s doporučeními na projekty z oblasti datové vědy vhodné pro začátečníky, například [těchto 50 tematických oblastí](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) nebo [těchto 21 nápadů na projekty](https://www.intellspot.com/data-science-project-ideas) nebo [těchto 16 projektů se zdrojovým kódem](https://data-flair.training/blogs/data-science-project-ideas/) které můžete rozebrat a upravit podle sebe. A nezapomeňte psát o svých zkušenostech s učením na blog a sdílet s námi všemi své poznatky.
 
 ## Kvíz po přednášce
 
 ## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ds/quiz/39)
 
-## Přehled & samostudium
+## Opakování a samostudium
 
-Chcete prozkoumat více případů použití? Zde je několik relevantních článků:
- * [17 aplikací a příkladů datové vědy](https://builtin.com/data-science/data-science-applications-examples) - červenec 2021
- * [11 úžasných aplikací datové vědy v reálném světě](https://myblindbird.com/data-science-applications-real-world/) - květen 2021
- * [Datová věda v reálném světě](https://towardsdatascience.com/data-science-in-the-real-world/home) - sbírka článků
- * [12 aplikací datové vědy v reálném světě s příklady](https://www.scaler.com/blog/data-science-applications/) - květen 2024
- * Datová věda v: [vzdělávání](https://data-flair.training/blogs/data-science-in-education/), [zemědělství](https://data-flair.training/blogs/data-science-in-agriculture/), [financích](https://data-flair.training/blogs/data-science-in-finance/), [filmech](https://data-flair.training/blogs/data-science-at-movies/), [zdravotní péči](https://onlinedegrees.sandiego.edu/data-science-health-care/) a dalších.
+Chcete prozkoumat další možnosti využití? Zde je několik zajímavých článků:
+
+ * [17 aplikací a příkladů datové vědy](https://builtin.com/data-science/data-science-applications-examples) – červenec 2021
+ * [11 úžasných aplikací datové vědy v reálném světě](https://myblindbird.com/data-science-applications-real-world/) – květen 2021
+ * [Datová věda v reálném světě](https://towardsdatascience.com/data-science-in-the-real-world/home) – sbírka článků
+ * [12 aplikací datové vědy z reálného světa s příklady](https://www.scaler.com/blog/data-science-applications/) – květen 2024
+ * Datová věda v: [Vzdělávání](https://data-flair.training/blogs/data-science-in-education/), [Zemědělství](https://data-flair.training/blogs/data-science-in-agriculture/), [Finance](https://data-flair.training/blogs/data-science-in-finance/), [Filmy](https://data-flair.training/blogs/data-science-at-movies/), [Zdravotnictví](https://onlinedegrees.sandiego.edu/data-science-health-care/) a dalších oblastech.
 
 ## Zadání
 
-[Prozkoumejte datovou sadu Planetary Computer](assignment.md)
+[Prozkoumejte datovou sadu z projektu Planetary Computer](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o co největší přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Za autoritativní zdroj by měl být považován původní dokument v jeho původním jazyce. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

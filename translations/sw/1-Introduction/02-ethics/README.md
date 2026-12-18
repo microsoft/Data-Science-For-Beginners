@@ -1,259 +1,289 @@
-# Utangulizi wa Maadili ya Takwimu
+# Utangulizi wa Maadili ya Data
 
 |![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/02-Ethics.728d166895302ab0.webp)|
 |:---:|
-| Maadili ya Sayansi ya Takwimu - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
+| Maadili ya Sayansi ya Data - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
 
 ---
 
-Sote ni raia wa takwimu tunaishi katika dunia iliyojaa takwimu.
+Sisi sote ni raia wa data tunaoishi katika ulimwengu unaotegemea data.
 
-Mwelekeo wa soko unaonyesha kwamba kufikia mwaka 2022, 1 kati ya 3 ya mashirika makubwa yataweza kununua na kuuza takwimu zao kupitia [Masoko na Mabadilishano ya Mtandaoni](https://www.gartner.com/smarterwithgartner/gartner-top-10-trends-in-data-and-analytics-for-2020/). Kama **Watengenezaji wa Programu**, tutapata urahisi na gharama nafuu ya kuunganisha maarifa yanayotokana na takwimu na otomatiki inayotokana na algorithimu katika uzoefu wa kila siku wa watumiaji. Lakini kadri AI inavyozidi kuenea, tutahitaji pia kuelewa madhara yanayoweza kusababishwa na [utumiaji mbaya](https://www.youtube.com/watch?v=TQHs8SA1qpk) wa algorithimu hizi kwa kiwango kikubwa.
+Masoko ya data huruhusu mashirika kubadilishana seti za data. Kama **Wasanidi Programu**, tunaweza kujumuisha maarifa yanayotokana na data na uwekaji otomatiki unaotegemea algoriti katika matumizi ya watumiaji, lakini upatikanaji hauimaanishi kwamba kuna ruhusa, ubora au ufaafu. Lazima pia tuzingatie madhara yanayoweza kutokea algoriti zinapotumiwa kwa kiwango kikubwa.
 
-Mwelekeo unaonyesha kwamba kufikia mwaka 2025, tutazalisha na kutumia zaidi ya [zettabytes 180](https://www.statista.com/statistics/871513/worldwide-data-created/) za takwimu. Kwa **Wanasayansi wa Takwimu**, mlipuko huu wa taarifa unatoa fursa ya kipekee ya kupata takwimu za kibinafsi na tabia. Pamoja na hayo, kuna nguvu ya kujenga maelezo ya kina ya watumiaji na kuathiri maamuzi kwa njia ya hila—mara nyingi kwa njia zinazokuza [udanganyifu wa uhuru wa kuchagua](https://www.datasciencecentral.com/the-pareto-set-and-the-paradox-of-choice/). Ingawa hii inaweza kutumika kuhamasisha watumiaji kuelekea matokeo yanayopendelewa, pia inazua maswali muhimu kuhusu faragha ya takwimu, uhuru, na mipaka ya kimaadili ya ushawishi wa algorithimu.
+Kwa **Wanasayansi wa Data**, makusanyo makubwa ya data ya kibinafsi na kitabia huwezesha uundaji wa wasifu wa kina. Wasifu kama huo unaweza kuathiri maamuzi bila watu kuelewa jinsi yanavyoathiriwa. Hili huzua maswali kuhusu faragha, uhuru wa kujiamulia, idhini inayotolewa baada ya kupata taarifa, na kama ukusanyaji wa data ni wa lazima kabisa. Kanuni zilizo hapa hazitegemei makadirio yoyote mahususi ya kiasi cha data duniani.
 
-Maadili ya takwimu sasa ni _miongozo muhimu_ kwa sayansi ya takwimu na uhandisi, yakitusaidia kupunguza madhara yanayoweza kutokea na matokeo yasiyotarajiwa kutoka kwa vitendo vyetu vinavyotegemea takwimu. [Gartner Hype Cycle for AI](https://www.gartner.com/smarterwithgartner/2-megatrends-dominate-the-gartner-hype-cycle-for-artificial-intelligence-2020/) inatambua mwelekeo muhimu katika maadili ya kidijitali, AI inayowajibika, na usimamizi wa AI kama vichochezi vikuu vya mwelekeo mkubwa wa _demokrasia_ na _viwanda_ vya AI.
+Maadili ya data ni _ulinzi muhimu_ kwa sayansi na uhandisi wa data, yakitusaidia kupunguza madhara yanayoweza kutokea na matokeo yasiyokusudiwa. Mchoro ufuatao wa Gartner wa mwaka 2020 ni mfano wa kihistoria wa kuvutiwa kwa tasnia na masuala haya, si utabiri wa sasa.
 
-![Gartner's Hype Cycle for AI - 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
+![Mzunguko wa Hype wa Gartner wa AI - 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
 
-Katika somo hili, tutachunguza eneo la kuvutia la maadili ya takwimu - kuanzia dhana za msingi na changamoto, hadi masomo ya kesi na dhana za AI zinazotumika kama usimamizi - ambazo husaidia kuanzisha utamaduni wa maadili katika timu na mashirika yanayofanya kazi na takwimu na AI.
-
-
+Katika somo hili, tutachunguza kwa kina eneo la kuvutia la maadili ya data - kuanzia dhana na changamoto kuu hadi tafiti za matukio na dhana zinazotumika za AI kama vile utawala - ambazo husaidia kuimarisha utamaduni wa maadili katika timu na mashirika yanayofanya kazi na data na AI.
 
 
-## [Jaribio la awali la somo](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
+
+
+## Malengo ya kujifunza na mahitaji ya awali
+
+Jenga juu ya mchakato wa sayansi ya data wa somo la 01 ili kubaini watu wanaoathiriwa, kutofautisha masuala ya kimaadili na maamuzi ya kisheria, na kupendekeza hatua za vitendo za ulinzi. Hakuna programu au akaunti inayohitajika. Mifano ya kihistoria inaonyesha kanuni; si ushauri wa sasa wa kisheria.
+
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
 
 ## Ufafanuzi wa Msingi
 
-Tuanzie kwa kuelewa istilahi za msingi.
+Tuanze kwa kuelewa istilahi za msingi.
 
-Neno "maadili" linatokana na [neno la Kigiriki "ethikos"](https://en.wikipedia.org/wiki/Ethics) (na mzizi wake "ethos") likimaanisha _tabia au asili ya maadili_. 
+Neno "maadili" linatokana na [neno la Kigiriki "ethikos"](https://en.wikipedia.org/wiki/Ethics) (na mzizi wake "ethos") linalomaanisha _tabia au hulka ya kimaadili_. 
 
-**Maadili** yanahusu maadili ya pamoja na kanuni za kimaadili zinazotawala tabia zetu katika jamii. Maadili hayategemei sheria bali yanategemea
-kanuni zinazokubalika kwa ujumla kuhusu nini ni "sahihi dhidi ya makosa". Hata hivyo, masuala ya kimaadili yanaweza kuathiri mipango ya usimamizi wa mashirika na kanuni za serikali zinazounda motisha zaidi ya kufuata.
+**Maadili** yanahusu thamani zinazoshirikiwa na kanuni za kimaadili zinazoongoza tabia zetu katika jamii. Maadili hayategemei sheria bali
+kanuni zinazokubalika kwa mapana kuhusu lililo "sahihi dhidi ya lisilo sahihi". Hata hivyo, masuala ya kimaadili yanaweza kuathiri mipango ya utawala wa mashirika na kanuni za serikali zinazochochea zaidi uzingatiaji.
 
-**Maadili ya Takwimu** ni [tawi jipya la maadili](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1) linalochunguza na kutathmini matatizo ya kimaadili yanayohusiana na _takwimu, algorithimu na mazoea yanayohusiana_. Hapa, **"takwimu"** inazingatia vitendo vinavyohusiana na uzalishaji, kurekodi, kuhifadhi, kuchakata, kusambaza, kushiriki, na kutumia, **"algorithimu"** inazingatia AI, mawakala, kujifunza kwa mashine, na roboti, na **"mazoea"** yanazingatia mada kama uvumbuzi unaowajibika, programu, udukuzi, na kanuni za maadili.
+**Maadili ya Data** ni [tawi jipya la maadili](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1) linalochunguza na kutathmini matatizo ya kimaadili yanayohusiana na _data, algoriti na desturi zinazohusiana nazo_". Hapa, **"data"** inahusu hatua zinazohusiana na uzalishaji, kurekodi, kuratibu, kuchakata, kusambaza, kushiriki na kutumia data, **"algoriti"** inahusu AI, mawakala, ujifunzaji wa mashine na roboti, na **"desturi"** inahusu mada kama uvumbuzi wenye uwajibikaji, upangaji programu, udukuzi na kanuni za maadili.
 
-**Maadili Yanayotumika** ni [matumizi ya vitendo ya maadili](https://en.wikipedia.org/wiki/Applied_ethics). Ni mchakato wa kuchunguza kwa bidii masuala ya kimaadili katika muktadha wa _vitendo halisi, bidhaa na michakato_, na kuchukua hatua za kurekebisha ili kuhakikisha kuwa zinabaki kulingana na maadili yetu yaliyofafanuliwa.
+**Maadili Yanayotumika** ni [matumizi ya vitendo ya masuala ya kimaadili](https://en.wikipedia.org/wiki/Applied_ethics). Ni mchakato wa kuchunguza masuala ya kimaadili katika _hatua, bidhaa na michakato ya ulimwengu halisi_, kisha kuchukua hatua za kurekebisha ili kuviweka katika mstari mmoja na thamani zetu za kimaadili.
 
-**Utamaduni wa Maadili** unahusu [_utekelezaji_ wa maadili yanayotumika](https://hbr.org/2019/05/how-to-design-an-ethical-organization) ili kuhakikisha kwamba kanuni zetu za kimaadili na mazoea yanatekelezwa kwa njia thabiti na inayoweza kupanuka katika shirika zima. Utamaduni wa maadili uliofanikiwa hufafanua kanuni za kimaadili za shirika zima, hutoa motisha ya maana ya kufuata, na kuimarisha kanuni za maadili kwa kuhimiza na kukuza tabia zinazotakiwa katika kila ngazi ya shirika.
+**Utamaduni wa Maadili** unahusu [_utekelezaji wa vitendo wa_ maadili yanayotumika](https://hbr.org/2019/05/how-to-design-an-ethical-organization) ili kuhakikisha kwamba kanuni na desturi zetu za kimaadili zinakubaliwa kwa uthabiti na kwa kiwango kinachoweza kupanuliwa katika shirika zima. Utamaduni wa maadili uliofanikiwa hufafanua kanuni za kimaadili za shirika zima, hutoa motisha zenye maana za kuzingatia kanuni hizo, na kuimarisha viwango vya maadili kwa kuhimiza na kukuza tabia zinazotakiwa katika kila ngazi ya shirika.
 
 
 ## Dhana za Maadili
 
-Katika sehemu hii, tutajadili dhana kama **maadili ya pamoja** (kanuni) na **changamoto za kimaadili** (matatizo) kwa maadili ya takwimu - na kuchunguza **masomo ya kesi** yanayokusaidia kuelewa dhana hizi katika muktadha wa ulimwengu halisi.
+Katika sehemu hii, tutajadili dhana kama **thamani zinazoshirikiwa** (kanuni) na **changamoto za kimaadili** (matatizo) za maadili ya data - na kuchunguza **tafiti za matukio** zinazokusaidia kuelewa dhana hizi katika miktadha ya ulimwengu halisi.
 
 ### 1. Kanuni za Maadili
 
-Kila mkakati wa maadili ya takwimu huanza kwa kufafanua _kanuni za maadili_ - "maadili ya pamoja" yanayoelezea tabia zinazokubalika, na kuongoza vitendo vinavyofuata sheria, katika miradi yetu ya takwimu na AI. Unaweza kufafanua hizi katika ngazi ya mtu binafsi au timu. Hata hivyo, mashirika makubwa mengi hufafanua hizi katika taarifa ya dhamira ya _AI ya kimaadili_ au mfumo unaofafanuliwa katika ngazi ya shirika na kutekelezwa kwa uthabiti katika timu zote.
+Kila mkakati wa maadili ya data huanza kwa kufafanua _kanuni za kimaadili_ - "thamani zinazoshirikiwa" zinazoeleza tabia zinazokubalika na kuongoza hatua zinazozingatia kanuni katika miradi yetu ya data na AI. Unaweza kuzifafanua katika ngazi ya mtu binafsi au timu. Hata hivyo, mashirika mengi makubwa huzieleza katika _AI yenye maadili_ kauli ya dhamira au mfumo unaofafanuliwa katika ngazi ya shirika na kutekelezwa kwa uthabiti katika timu zote.
 
-**Mfano:** Taarifa ya dhamira ya [AI inayowajibika ya Microsoft](https://www.microsoft.com/en-us/ai/responsible-ai) inasomeka: _"Tumejitolea kuendeleza AI inayosukumwa na kanuni za kimaadili zinazoweka watu mbele"_ - ikitambua kanuni 6 za kimaadili katika mfumo ulio hapa chini:
+**Mfano:** Kauli ya dhamira ya [AI inayowajibika](https://www.microsoft.com/en-us/ai/responsible-ai) ya Microsoft inasema: _"Tumejitolea kuendeleza AI inayoongozwa na kanuni za kimaadili zinazoweka watu mbele"_ - ikibainisha kanuni 6 za kimaadili katika mfumo ulio hapa chini:
 
-![AI inayowajibika katika Microsoft](https://docs.microsoft.com/en-gb/azure/cognitive-services/personalizer/media/ethics-and-responsible-use/ai-values-future-computed.png)
+![AI Inayowajibika katika Microsoft](https://docs.microsoft.com/en-gb/azure/cognitive-services/personalizer/media/ethics-and-responsible-use/ai-values-future-computed.png)
 
-Hebu tuchunguze kwa ufupi kanuni hizi. _Uwajibikaji_ na _uwazi_ ni maadili ya msingi ambayo kanuni nyingine zinajengwa juu yake - kwa hivyo tuanze hapo:
+Tuchunguze kwa kifupi kanuni hizi. _Uwazi_ na _uwajibikaji_ ni thamani za msingi ambazo kanuni nyingine hujengwa juu yake - kwa hiyo tuanze nazo:
 
-* [**Uwajibikaji**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) huwafanya watendaji _wajibike_ kwa shughuli zao za takwimu na AI, na kufuata kanuni hizi za kimaadili.
-* [**Uwazi**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) huhakikisha kwamba vitendo vya takwimu na AI vinaeleweka (vinaweza kufasiriwa) na watumiaji, kwa kuelezea nini na kwa nini nyuma ya maamuzi.
-* [**Haki**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) - inazingatia kuhakikisha AI inawatendea _watu wote_ kwa haki, ikishughulikia upendeleo wowote wa kijamii au wa kiufundi katika takwimu na mifumo.
-* [**Uaminifu na Usalama**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) - huhakikisha kwamba AI inafanya kazi _kwa uthabiti_ na maadili yaliyofafanuliwa, ikipunguza madhara yanayoweza kutokea au matokeo yasiyotarajiwa.
-* [**Faragha na Usalama**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) - inahusu kuelewa mzunguko wa takwimu, na kutoa _faragha ya takwimu na ulinzi unaohusiana_ kwa watumiaji.
-* [**Ujumuishi**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) - inahusu kubuni suluhisho za AI kwa nia, kuzibadilisha ili kukidhi _mahitaji na uwezo mbalimbali ya binadamu_.
+* [**Uwajibikaji**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) huwafanya watendaji _kuwajibika_ kwa shughuli zao za data na AI, na kwa kuzingatia kanuni hizi za kimaadili.
+* [**Uwazi**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) huhakikisha kwamba hatua zinazohusu data na AI _zinaeleweka_ (zinafasirika) kwa watumiaji, kwa kueleza nini na kwa nini maamuzi yanafanywa.
+* [**Haki**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) - hulenga kuhakikisha kwamba AI inawatendea _watu wote_ kwa haki, ikishughulikia upendeleo wowote wa kimfumo au uliojificha wa kijamii na kiufundi katika data na mifumo.
+* [**Uaminifu na Usalama**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) - huhakikisha kwamba AI hutenda _kwa uthabiti_ kwa kuzingatia thamani zilizofafanuliwa, huku ikipunguza madhara yanayoweza kutokea au matokeo yasiyokusudiwa.
+* [**Faragha na Usalama**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) - vinahusu kuelewa chimbuko la data na kutoa _faragha ya data na ulinzi unaohusiana nayo_ kwa watumiaji.
+* [**Ujumuishi**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) - unahusu kubuni suluhisho za AI kwa makusudi, na kuzibadilisha ili kukidhi _mahitaji mbalimbali ya binadamu_ na uwezo mbalimbali.
 
-> 🚨 Fikiria kuhusu nini taarifa yako ya dhamira ya maadili ya takwimu inaweza kuwa. Chunguza mifumo ya AI ya kimaadili kutoka kwa mashirika mengine - hapa kuna mifano kutoka [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles), na [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/). Ni maadili gani ya pamoja wanayoshiriki? Je, kanuni hizi zinahusiana vipi na bidhaa za AI au sekta wanayofanya kazi?
+> 🚨 Fikiria kauli yako ya dhamira ya maadili ya data inaweza kuwa ipi. Chunguza mifumo ya AI yenye maadili kutoka kwa mashirika mengine - hii hapa mifano kutoka kwa [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles), na [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/). Je, zina thamani zipi zinazofanana? Kanuni hizi zinahusianaje na bidhaa au tasnia ya AI wanayofanyia kazi?
 
-### 2. Changamoto za Maadili
+### 2. Changamoto za Kimaadili
 
-Mara tu tunapokuwa na kanuni za maadili zilizofafanuliwa, hatua inayofuata ni kutathmini vitendo vyetu vya takwimu na AI ili kuona kama vinakubaliana na maadili hayo ya pamoja. Fikiria kuhusu vitendo vyako katika makundi mawili: _ukusanyaji wa takwimu_ na _muundo wa algorithimu_. 
+Baada ya kufafanua kanuni za kimaadili, hatua inayofuata ni kutathmini hatua zetu zinazohusu data na AI ili kuona kama zinawiana na thamani hizo zinazoshirikiwa. Fikiria kuhusu hatua zako katika makundi mawili: _ukusanyaji wa data_ na _usanifu wa algoriti_. 
 
-Katika ukusanyaji wa takwimu, vitendo vinaweza kuhusisha **takwimu za kibinafsi** au taarifa zinazoweza kumtambua mtu binafsi. Hii inajumuisha [vitu mbalimbali vya takwimu zisizo za kibinafsi](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en) ambavyo _kwa pamoja_ vinaweza kumtambua mtu. Changamoto za kimaadili zinaweza kuhusiana na _faragha ya takwimu_, _umiliki wa takwimu_, na mada zinazohusiana kama _idhini ya taarifa_ na _haki za mali ya kiakili_ kwa watumiaji.
+Katika ukusanyaji wa data, huenda hatua zikahusisha **data ya kibinafsi** au taarifa zinazoweza kumtambulisha mtu binafsi (PII) kuhusu watu wanaotambulika walio hai. Hii inajumuisha [vipengee mbalimbali vya data isiyo ya kibinafsi](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en) ambavyo _vikijumlishwa_ humtambua mtu binafsi. Changamoto za kimaadili zinaweza kuhusiana na _faragha ya data_, _umiliki wa data_, na mada zinazohusiana kama vile _idhini inayotolewa baada ya kupata taarifa_ na _haki za uvumbuzi_ za watumiaji.
 
-Katika muundo wa algorithimu, vitendo vitahusisha kukusanya na kuhifadhi **seti za takwimu**, kisha kuzitumia kufundisha na kuendesha **miundo ya takwimu** inayotabiri matokeo au kuendesha maamuzi katika muktadha wa ulimwengu halisi. Changamoto za kimaadili zinaweza kutokea kutokana na _upendeleo wa seti ya takwimu_, masuala ya _ubora wa takwimu_, _kutokuwa na haki_, na _upotoshaji_ katika algorithimu - ikiwa ni pamoja na masuala mengine ambayo ni ya mfumo.
+Katika usanifu wa algoriti, hatua zitahusisha kukusanya na kuratibu **seti za data**, kisha kuzitumia kufunza na kutekeleza **miundo ya data** inayotabiri matokeo au kuweka maamuzi katika mfumo wa otomatiki katika miktadha ya ulimwengu halisi. Changamoto za kimaadili zinaweza kutokana na _upendeleo katika seti ya data_, _masuala ya_ ubora wa data, _kutokuwa na haki_ na _uwakilishaji usio sahihi_ katika algoriti - yakiwemo baadhi ya masuala ya kimfumo.
 
-Katika hali zote mbili, changamoto za maadili zinaonyesha maeneo ambapo vitendo vyetu vinaweza kukutana na migogoro na maadili yetu ya pamoja. Ili kugundua, kupunguza, kupunguza, au kuondoa wasiwasi huu - tunahitaji kuuliza maswali ya kimaadili ya "ndiyo/hapana" yanayohusiana na vitendo vyetu, kisha kuchukua hatua za kurekebisha kama inavyohitajika. Hebu tuangalie baadhi ya changamoto za kimaadili na maswali ya kimaadili wanayozua:
+Katika hali zote mbili, changamoto za kimaadili huonyesha maeneo ambako hatua zetu zinaweza kukinzana na thamani tunazoshiriki. Ili kubaini, kupunguza, kudhibiti au kuondoa masuala haya - tunahitaji kuuliza maswali ya kimaadili ya "ndiyo/au hapana" kuhusu hatua zetu, kisha kuchukua hatua za kurekebisha inapohitajika. Hebu tuchunguze baadhi ya changamoto za kimaadili na maswali ya kimaadili zinayozua:
 
 
-#### 2.1 Umiliki wa Takwimu
+#### 2.1 Umiliki wa Data
 
-Ukusanyaji wa takwimu mara nyingi unahusisha takwimu za kibinafsi zinazoweza kumtambua mhusika wa takwimu. [Umiliki wa takwimu](https://permission.io/blog/data-ownership) unahusu _udhibiti_ na [_haki za mtumiaji_](https://permission.io/blog/data-ownership) zinazohusiana na uundaji, uchakataji, na usambazaji wa takwimu. 
+Ukusanyaji wa data mara nyingi huhusisha data ya kibinafsi inayoweza kuwatambua wahusika wa data. [Umiliki wa data](https://permission.io/blog/data-ownership) unahusu _udhibiti_ na [_haki za mtumiaji_](https://permission.io/blog/data-ownership) zinazohusiana na uundaji, uchakataji na usambazaji wa data. 
 
-Maswali ya kimaadili tunayotakiwa kuuliza ni: 
- * Nani anamiliki takwimu? (mtumiaji au shirika)
- * Ni haki gani walizonazo wahusika wa takwimu? (mfano: ufikiaji, kufutwa, kubebeka)
- * Ni haki gani mashirika yanayo? (mfano: kurekebisha maoni ya watumiaji yenye nia mbaya)
+Maswali ya kimaadili tunayopaswa kuuliza ni: 
 
-#### 2.2 Idhini ya Taarifa
+ * Nani anamiliki data? (mtumiaji au shirika)
+ * Wahusika wa data wana haki zipi? (kwa mfano: kufikia, kufuta, kuhamisha)
+ * Mashirika yana haki zipi? (kwa mfano: kurekebisha maoni hasidi ya mtumiaji)
 
-[Idhini ya taarifa](https://legaldictionary.net/informed-consent/) inafafanua kitendo cha watumiaji kukubali hatua (kama vile ukusanyaji wa takwimu) kwa _ufahamu kamili_ wa ukweli muhimu ikiwa ni pamoja na kusudi, hatari zinazowezekana, na mbadala. 
+#### 2.2 Idhini Inayotolewa Baada ya Kupata Taarifa
 
-Maswali ya kuchunguza hapa ni:
- * Je, mtumiaji (mhusika wa takwimu) alitoa idhini ya kukusanya na kutumia takwimu?
- * Je, mtumiaji alielewa kusudi ambalo takwimu hizo zilichukuliwa?
- * Je, mtumiaji alielewa hatari zinazowezekana kutoka kwa ushiriki wao?
-
-#### 2.3 Mali ya Kiakili
-
-[Mali ya kiakili](https://en.wikipedia.org/wiki/Intellectual_property) inahusu ubunifu wa kiakili unaotokana na juhudi za binadamu, ambazo zinaweza _kuwa na thamani ya kiuchumi_ kwa watu binafsi au biashara. 
+[Idhini inayotolewa baada ya kupata taarifa](https://legaldictionary.net/informed-consent/) hufafanua kitendo cha watumiaji kukubali hatua fulani (kama vile ukusanyaji wa data) wakiwa na _uelewa kamili_ wa ukweli husika, ikiwemo madhumuni, hatari zinazoweza kutokea na njia mbadala. 
 
 Maswali ya kuchunguza hapa ni:
- * Je, takwimu zilizokusanywa zina thamani ya kiuchumi kwa mtumiaji au biashara?
- * Je, **mtumiaji** ana mali ya kiakili hapa?
- * Je, **shirika** lina mali ya kiakili hapa?
+
+ * Je, mtumiaji (mhusika wa data) alitoa ruhusa ya kukusanya na kutumia data?
+ * Je, mtumiaji alielewa madhumuni ya ukusanyaji wa data hiyo?
+ * Je, mtumiaji alielewa hatari zinazoweza kutokana na ushiriki wake?
+
+#### 2.3 Haki za Uvumbuzi
+
+[Haki za uvumbuzi](https://en.wikipedia.org/wiki/Intellectual_property) hurejelea ubunifu usioshikika unaotokana na shughuli za binadamu, ambao unaweza _kuwa na thamani ya kiuchumi_ kwa watu binafsi au biashara. 
+
+Maswali ya kuchunguza hapa ni:
+
+ * Je, data iliyokusanywa ilikuwa na thamani ya kiuchumi kwa mtumiaji au biashara?
+ * Je, **mtumiaji** ana haki za uvumbuzi hapa?
+ * Je, **shirika** lina haki za uvumbuzi hapa?
  * Ikiwa haki hizi zipo, tunazilindaje?
 
-#### 2.4 Faragha ya Takwimu
+#### 2.4 Faragha ya Data
 
-[Faragha ya takwimu](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) au faragha ya taarifa inahusu uhifadhi wa faragha ya mtumiaji na ulinzi wa utambulisho wa mtumiaji kuhusiana na taarifa zinazoweza kumtambua mtu binafsi. 
+[Faragha ya data](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) au faragha ya taarifa, inahusu kuhifadhi faragha ya watumiaji na kulinda utambulisho wao kuhusiana na taarifa zinazoweza kumtambulisha mtu binafsi. 
 
 Maswali ya kuchunguza hapa ni:
- * Je, takwimu za kibinafsi za watumiaji zinalindwa dhidi ya udukuzi na uvujaji?
- * Je, takwimu za watumiaji zinapatikana tu kwa watumiaji na muktadha ulioidhinishwa?
- * Je, utambulisho wa watumiaji unahifadhiwa wakati takwimu zinashirikiwa au kusambazwa?
- * Je, mtumiaji anaweza kutotambulika kutoka kwa seti za takwimu zilizofichwa?
+
+ * Je, data ya (kibinafsi ya) watumiaji inalindwa dhidi ya udukuzi na uvujaji?
+ * Je, data ya watumiaji inapatikana kwa watumiaji na katika miktadha iliyoidhinishwa pekee?
+ * Je, kutokujulikana kwa watumiaji kunahifadhiwa data inaposhirikiwa au kusambazwa?
+ * Je, mtu anaweza kutambuliwa tena kwa kuunganisha seti hii ya data na taarifa nyingine?
+
 
 #### 2.5 Haki ya Kusahaulika
 
-[Haki ya Kusahaulika](https://en.wikipedia.org/wiki/Right_to_be_forgotten) au [Haki ya Kufutwa](https://www.gdpreu.org/right-to-be-forgotten/) inatoa ulinzi wa ziada wa takwimu za kibinafsi kwa watumiaji. Hasa, inawapa watumiaji haki ya kuomba kufutwa au kuondolewa kwa takwimu za kibinafsi kutoka kwa utafutaji wa mtandao na maeneo mengine, _chini ya hali maalum_ - ikiwapa mwanzo mpya mtandaoni bila matendo ya zamani kuwahukumu.
+Haki ya [Kusahulika](https://en.wikipedia.org/wiki/Right_to_be_forgotten) au [Haki ya Kufutwa](https://www.gdpreu.org/right-to-be-forgotten/) hutoa ulinzi wa ziada wa data ya kibinafsi kwa watumiaji. Hasa, huwapa watumiaji haki ya kuomba data ya kibinafsi ifutwe au iondolewe katika utafutaji wa Intaneti na maeneo mengine, _katika hali mahususi_ - na kuwawezesha kuanza upya mtandaoni bila kuadhibiwa kwa matendo yao ya zamani.
 
 Maswali ya kuchunguza hapa ni:
- * Je, mfumo unaruhusu wahusika wa takwimu kuomba kufutwa?
- * Je, uondoaji wa idhini ya mtumiaji unapaswa kusababisha kufutwa kiotomatiki?
- * Je, takwimu zilichukuliwa bila idhini au kwa njia zisizo halali?
- * Je, tunafuata kanuni za serikali kuhusu faragha ya takwimu?
 
-#### 2.6 Upendeleo wa Seti ya Takwimu
+ * Je, mfumo unawaruhusu wahusika wa data kuomba data ifutwe?
+ * Je, kuondoa idhini ya mtumiaji kunapaswa kuanzisha ufutaji wa kiotomatiki?
+ * Je, data ilikusanywa bila idhini au kwa njia zisizo halali?
+ * Je, tunazingatia kanuni za serikali kuhusu faragha ya data?
 
-Seti ya takwimu au [Upendeleo wa Ukusanyaji](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) unahusu kuchagua sehemu _isiyo ya uwakilishi_ ya takwimu kwa ajili ya maendeleo ya algorithimu, na kuunda matokeo yasiyo ya haki kwa makundi mbalimbali. Aina za upendeleo ni pamoja na upendeleo wa uteuzi au sampuli, upendeleo wa kujitolea, na upendeleo wa chombo. 
+
+#### 2.6 Upendeleo katika Seti ya Data
+
+Upendeleo wa seti ya data au [Upendeleo wa Ukusanyaji](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) unahusu kuchagua _sehemu isiyowakilisha kundi husika_ ya data kwa ajili ya uundaji wa algoriti, hali inayoweza kusababisha ukosefu wa haki katika matokeo kwa makundi mbalimbali. Aina za upendeleo zinajumuisha upendeleo wa uteuzi au sampuli, upendeleo wa kujitolea, na upendeleo wa kifaa cha kupimia. 
 
 Maswali ya kuchunguza hapa ni:
- * Je, tulikusanya seti ya wahusika wa takwimu inayowakilisha?
- * Je, tulijaribu seti yetu ya takwimu iliyokusanywa au kuhifadhiwa kwa upendeleo mbalimbali?
+
+ * Je, tulipata kundi wakilishi la wahusika wa data?
+ * Je, tulipima upendeleo mbalimbali katika seti ya data tuliyokusanya au kuratibu?
  * Je, tunaweza kupunguza au kuondoa upendeleo wowote uliogunduliwa?
 
-#### 2.7 Ubora wa Takwimu
+#### 2.7 Ubora wa Data
 
-[Ub
-* Je, taarifa zimekusanywa kwa _usahihi_ ili kuakisi hali halisi?
+[Ubora wa Data](https://lakefs.io/data-quality-testing/) huchunguza uhalali wa seti ya data iliyoratibiwa inayotumiwa kutengeneza algoriti zetu, na kuhakikisha kuwa vipengele na rekodi zinatimiza mahitaji ya kiwango cha usahihi na uthabiti kinachohitajika kwa madhumuni yetu ya AI.
 
-#### 2.8 Usawa wa Algorithimu
+Maswali ya kuchunguza hapa ni:
 
-[Usawa wa Algorithimu](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) huchunguza kama muundo wa algorithimu unawabagua kwa mfumo maalum makundi fulani ya watu, na kusababisha [madhara yanayowezekana](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) katika _ugawaji_ (ambapo rasilimali zinanyimwa au kuzuiliwa kwa kundi hilo) na _ubora wa huduma_ (ambapo AI haifanyi kazi kwa usahihi sawa kwa makundi fulani kama inavyofanya kwa mengine).
+ * Je, tulikusanya _vipengele_ halali kwa matumizi yetu?
+ * Je, data ilikusanywa _kwa uthabiti_ kutoka vyanzo mbalimbali vya data?
+ * Je, seti ya data _imekamilika_ kwa hali au matukio mbalimbali?
+ * Je, taarifa zilikusanywa _kwa usahihi_ katika kuakisi hali halisi?
 
-Maswali ya kuzingatia hapa ni:
-* Je, tulipima usahihi wa modeli kwa makundi na hali mbalimbali?
-* Je, tulichunguza mfumo kwa madhara yanayowezekana (mfano, ubaguzi wa kijinsia)?
-* Je, tunaweza kurekebisha data au kufundisha upya modeli ili kupunguza madhara yaliyotambuliwa?
+#### 2.8 Haki ya Algoriti
 
-Gundua rasilimali kama [Orodha za ukaguzi wa usawa wa AI](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA) ili kujifunza zaidi.
+[Haki ya Algoriti](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) huchunguza kama usanifu wa algoriti unawabagua kimfumo baadhi ya vikundi vidogo vya wahusika wa data, na kusababisha [madhara yanayoweza kutokea](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) katika _ugawaji_ (ambapo rasilimali hunyimwa au kuzuiwa kwa kundi hilo) na _ubora wa huduma_ (ambapo AI si sahihi kwa baadhi ya vikundi vidogo kama ilivyo kwa vingine). 
 
-#### 2.9 Upotoshaji
+Maswali ya kuchunguza hapa ni:
 
-[Upotoshaji wa Data](https://www.sciencedirect.com/topics/computer-science/misrepresentation) ni kuhusu kujiuliza kama tunawasilisha maarifa kutoka kwa data iliyoripotiwa kwa uaminifu kwa njia ya udanganyifu ili kuunga mkono simulizi fulani.
+ * Je, tulitathmini usahihi wa modeli kwa vikundi vidogo na hali mbalimbali?
+ * Je, tulichunguza mfumo ili kubaini madhara yanayoweza kutokea (kwa mfano, kuendeleza dhana potofu)?
+ * Je, tunaweza kurekebisha data au kufunza upya modeli ili kupunguza madhara yaliyobainishwa?
 
-Maswali ya kuzingatia hapa ni:
-* Je, tunaripoti data isiyo kamili au isiyo sahihi?
-* Je, tunawasilisha data kwa njia inayosababisha hitimisho la kupotosha?
-* Je, tunatumia mbinu za takwimu za kuchagua ili kudanganya matokeo?
-* Je, kuna maelezo mbadala yanayoweza kutoa hitimisho tofauti?
+Chunguza nyenzo kama vile [orodha za ukaguzi wa haki ya AI](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA) ili kujifunza zaidi.
+
+#### 2.9 Uwakilishaji Usio Sahihi
+
+[Uwakilishaji Usio Sahihi wa Data](https://www.sciencedirect.com/topics/computer-science/misrepresentation) unahusu kujiuliza kama tunawasilisha maarifa kutoka kwa data iliyoripotiwa kwa uaminifu kwa njia ya kupotosha ili kuunga mkono simulizi tunalotaka. 
+
+Maswali ya kuchunguza hapa ni:
+
+ * Je, tunaripoti data isiyokamilika au isiyo sahihi?
+ * Je, tunaonyesha data kwa njia inayochochea hitimisho la kupotosha?
+ * Je, tunatumia mbinu za takwimu zilizochaguliwa kwa makusudi ili kupotosha matokeo?
+ * Je, kuna maelezo mengine yanayoweza kutoa hitimisho tofauti?
 
 #### 2.10 Uhuru wa Kuchagua
-[Udanganyifu wa Uhuru wa Kuchagua](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) hutokea pale ambapo "miundo ya uchaguzi" ya mfumo hutumia algorithimu za kufanya maamuzi kuwashawishi watu kuchukua matokeo yanayopendelewa huku wakionekana kuwa na chaguo na udhibiti. [Mifumo hii ya giza](https://www.darkpatterns.org/) inaweza kusababisha madhara ya kijamii na kiuchumi kwa watumiaji. Kwa kuwa maamuzi ya watumiaji huathiri wasifu wa tabia, vitendo hivi vinaweza kuendesha chaguo za baadaye ambazo zinaweza kuongeza au kupanua athari za madhara haya.
 
-Maswali ya kuzingatia hapa ni:
-* Je, mtumiaji alielewa athari za kufanya chaguo hilo?
-* Je, mtumiaji alikuwa na ufahamu wa chaguo (mbadala) na faida na hasara za kila moja?
-* Je, mtumiaji anaweza kubadilisha chaguo lililoathiriwa au lililoamuliwa kiotomatiki baadaye?
+Udanganyifu wa [Uhuru wa Kuchagua](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) hutokea pale ambapo "miundo ya chaguo" ya mfumo hutumia algoriti za kufanya maamuzi kuwashawishi watu kuchagua matokeo yanayopendelewa huku ikionekana kuwa wanapewa chaguo na udhibiti. Hizi [mbinu za hila za usanifu](https://www.darkpatterns.org/) zinaweza kusababisha madhara ya kijamii na kiuchumi kwa watumiaji. Kwa kuwa maamuzi ya mtumiaji huathiri wasifu wa tabia, hatua hizi zinaweza kuelekeza chaguo za baadaye na kuzidisha au kupanua athari za madhara haya.
 
-### 3. Masomo ya Kesi
+Maswali ya kuchunguza hapa ni:
 
-Ili kuweka changamoto hizi za kimaadili katika muktadha wa ulimwengu halisi, inasaidia kuangalia masomo ya kesi yanayoonyesha madhara na matokeo yanayoweza kutokea kwa watu binafsi na jamii, pale ambapo ukiukaji wa maadili hauzingatiwi.
+ * Je, mtumiaji alielewa athari za kufanya chaguo hilo?
+ * Je, mtumiaji alifahamu (chaguo) mbadala na faida na hasara za kila moja?
+ * Je, mtumiaji anaweza kubatilisha baadaye chaguo lililofanywa kiotomatiki au lililoathiriwa?
 
-Hapa kuna mifano kadhaa:
+### 3. Tafiti za Matukio
 
-| Changamoto ya Maadili | Somo la Kesi | 
+Ili kuweka changamoto hizi za kimaadili katika muktadha wa maisha halisi, ni vyema kuangalia mifano ya uchunguzi inayoonyesha madhara na matokeo yanayoweza kuwapata watu binafsi na jamii, maadili haya yanapokiukwa bila kuzingatiwa. 
+
+Hii hapa mifano michache:
+
+| Changamoto ya Kimaadili | Mfano wa Uchunguzi  | 
 |--- |--- |
-| **Idhini ya Habari** | 1972 - [Utafiti wa Kaswende wa Tuskegee](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) - Wanaume wa Kiafrika wa Marekani walioshiriki katika utafiti waliahidiwa huduma ya matibabu _lakini walidanganywa_ na watafiti ambao hawakuwajulisha kuhusu utambuzi wao au upatikanaji wa matibabu. Wengi walikufa na wenzi au watoto waliathirika; utafiti ulidumu kwa miaka 40. | 
-| **Faragha ya Data** | 2007 - [Zawadi ya data ya Netflix](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) iliwapa watafiti _alama za filamu milioni 10 zilizofichwa kutoka kwa wateja 50,000_ ili kusaidia kuboresha algorithimu za mapendekezo. Hata hivyo, watafiti waliweza kuunganisha data iliyofichwa na data inayotambulika kibinafsi katika _seti za data za nje_ (mfano, maoni ya IMDb) - kwa ufanisi "kufichua" baadhi ya wateja wa Netflix.|
-| **Upendeleo wa Ukusanyaji** | 2013 - Jiji la Boston [liliunda Street Bump](https://www.boston.gov/transportation/street-bump), programu iliyowawezesha raia kuripoti mashimo barabarani, ikilipa jiji data bora ya barabara ili kutambua na kurekebisha matatizo. Hata hivyo, [watu katika makundi ya kipato cha chini walikuwa na upatikanaji mdogo wa magari na simu](https://hbr.org/2013/04/the-hidden-biases-in-big-data), na kufanya matatizo yao ya barabara kuwa yasiyoonekana katika programu hii. Watengenezaji walishirikiana na wasomi kushughulikia _upatikanaji sawa na mgawanyiko wa kidijitali_ kwa usawa. |
-| **Usawa wa Algorithimu** | 2018 - Utafiti wa MIT [Gender Shades](http://gendershades.org/overview.html) ulipima usahihi wa bidhaa za AI za uainishaji wa kijinsia, ukionyesha mapungufu ya usahihi kwa wanawake na watu wa rangi. [Kadi ya Apple ya 2019](https://www.wired.com/story/the-apple-card-didnt-see-genderand-thats-the-problem/) ilionekana kutoa mikopo kidogo kwa wanawake kuliko wanaume. Zote zilionyesha masuala ya upendeleo wa algorithimu yanayosababisha madhara ya kijamii na kiuchumi.|
-| **Upotoshaji wa Data** | 2020 - Idara ya Afya ya Georgia [ilitoa chati za COVID-19](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening) ambazo zilionekana kupotosha raia kuhusu mwenendo wa kesi zilizothibitishwa kwa mpangilio usio wa kijiografia kwenye mhimili wa x. Hii inaonyesha upotoshaji kupitia mbinu za taswira. |
-| **Udanganyifu wa uhuru wa kuchagua** | 2020 - Programu ya kujifunza [ABCmouse ililipa $10M kumaliza malalamiko ya FTC](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/) ambapo wazazi walinaswa kulipa kwa usajili ambao hawakuweza kufuta. Hii inaonyesha mifumo ya giza katika miundo ya uchaguzi, ambapo watumiaji walishawishiwa kuchukua chaguo zinazoweza kuwa na madhara. |
-| **Faragha ya Data na Haki za Watumiaji** | 2021 - [Uvujaji wa Data wa Facebook](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) ulifichua data kutoka kwa watumiaji milioni 530, na kusababisha makubaliano ya $5B na FTC. Hata hivyo, ilikataa kuwajulisha watumiaji kuhusu uvujaji huo, ikikiuka haki za watumiaji kuhusu uwazi wa data na upatikanaji. |
+| **Idhini yenye Ufahamu** | 1972 - [Utafiti wa Kaswende wa Tuskegee](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) - Wanaume Waamerika wenye asili ya Afrika walioshiriki katika utafiti huo waliahidiwa huduma ya afya bila malipo _lakini walidanganywa_ na watafiti ambao hawakuwafahamisha washiriki kuhusu utambuzi wao au upatikanaji wa matibabu. Washiriki wengi walifariki na wenzi au watoto wao wakaathirika; utafiti huo ulidumu miaka 40. | 
+| **Faragha ya Data** |  2007 - [Tuzo ya Data ya Netflix](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) iliwapa watafiti _ukadiriaji wa filamu milioni 10 uliofanywa bila kutaja majina ya wateja 50,000_ ili kusaidia kuboresha algoriti za mapendekezo. Hata hivyo, watafiti waliweza kulinganisha data iliyofichwa utambulisho na data yenye taarifa zinazoweza kumtambulisha mtu katika _seti za data za nje_ (k.m., maoni ya IMDb) - hivyo "wakafichua utambulisho" wa baadhi ya waliojisajili kwenye Netflix.|
+| **Upendeleo katika Ukusanyaji**  | 2013 - Jiji la Boston [lilitengeneza Street Bump](https://www.boston.gov/transportation/street-bump), programu iliyowaruhusu wakazi kuripoti mashimo barabarani, na hivyo kulipa jiji data bora zaidi za barabara ili kutambua na kurekebisha matatizo. Hata hivyo, [watu wa makundi ya kipato cha chini walikuwa na ufikiaji mdogo wa magari na simu](https://hbr.org/2013/04/the-hidden-biases-in-big-data), hali iliyofanya matatizo yao ya barabarani yasionekane kwenye programu hii. Watengenezaji walishirikiana na wasomi ili kushughulikia masuala ya _ufikiaji ulio sawa na tofauti za kidijitali_ kwa ajili ya usawa. |
+| **Usawa wa Kialgoritimu** | 2018 - Utafiti wa [Gender Shades](http://gendershades.org/overview.html) ulipima tofauti za viwango vya makosa kati ya makundi yaliyotathminiwa ya rangi ya ngozi na jinsia mbili katika mifumo ya kibiashara ya uainishaji. Malalamiko tofauti ya mwaka 2019 kuhusu Apple Card yaliibua wasiwasi kuhusu usawa; uchunguzi wa mwaka 2021 wa [mdhibiti wa New York](https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202103231) hauku **pata** ushahidi wa ubaguzi usio halali, lakini ulibaini mapungufu katika uwazi na huduma kwa wateja. Tofautisha madai, tofauti iliyopimwa na uamuzi wa kisheria. |
+| **Uwasilishaji Potofu wa Data** | 2020 - [Idara ya Afya ya Umma ya Georgia ilichapisha chati za COVID-19](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening) zilizoonekana kuwapotosha wananchi kuhusu mwenendo wa visa vilivyothibitishwa kwa kupanga mhimili wa x bila kufuata mpangilio wa matukio. Hii inaonyesha uwasilishaji potofu unaotokana na mbinu za udanganyifu za uoneshaji wa data. |
+| **Dhana Potofu ya Uchaguzi Huru** | 2020 - Programu ya kujifunza [ABCmouse ililipa $dola milioni 10 ili kutatua malalamiko ya FTC](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/) ambapo wazazi walinaswa na kulazimika kulipia usajili ambao hawakuweza kuughairi. Hii inaonyesha mifumo ya udanganyifu katika usanifu wa chaguo, ambapo watumiaji walishawishiwa kufanya chaguo zinazoweza kuwa na madhara. |
+| **Faragha ya Data na Haki za Mtumiaji** | 2021 - Ripoti kuhusu [data ya watumiaji zaidi ya milioni 530 wa Facebook iliyofichuliwa](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) iliibua maswali kuhusu taarifa na uwazi. Hili halikusababisha suluhu tofauti ya faragha ya FTC ya [2019 $dola bilioni 5](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook). Tofautisha matukio yaliyoandikwa, matokeo ya kisheria na tathmini yako ya kimaadili. |
 
-Unataka kuchunguza masomo zaidi ya kesi? Angalia rasilimali hizi:
-* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - changamoto za maadili katika sekta mbalimbali.
-* [Kozi ya Maadili ya Sayansi ya Data](https://www.coursera.org/learn/data-science-ethics#syllabus) - masomo ya kesi maarufu yanachunguzwa.
-* [Mahali ambapo mambo yameenda vibaya](https://deon.drivendata.org/examples/) - orodha ya ukaguzi ya deon yenye mifano.
+Ungependa kuchunguza mifano zaidi ya uchunguzi? Angalia nyenzo hizi:
 
-> 🚨 Fikiria kuhusu masomo ya kesi ambayo umeona - je, umewahi kupitia au kuathiriwa na changamoto ya kimaadili kama hiyo maishani mwako? Je, unaweza kufikiria angalau somo moja la kesi linaloonyesha mojawapo ya changamoto za kimaadili tulizojadili katika sehemu hii?
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - matatizo ya kimaadili katika sekta mbalimbali. 
+* [Kozi ya Maadili ya Sayansi ya Data](https://www.coursera.org/learn/data-science-ethics#syllabus) - mifano muhimu ya uchunguzi imejadiliwa.
+* [Mahali ambapo mambo yalikwenda mrama](https://deon.drivendata.org/examples/) - orodha hakiki ya deon yenye mifano
 
-## Maadili ya Kivitendo
+> 🚨 Fikiria kuhusu mifano ya uchunguzi uliyoiona - umewahi kukumbana na changamoto kama hiyo ya kimaadili maishani mwako, au kuathiriwa nayo? Je, unaweza kufikiria angalau mfano mmoja mwingine wa uchunguzi unaoonyesha mojawapo ya changamoto za kimaadili tulizojadili katika sehemu hii?
 
-Tumeelezea dhana za maadili, changamoto, na masomo ya kesi katika muktadha wa ulimwengu halisi. Lakini tunaanzaje _kutumia_ kanuni na mazoea ya kimaadili katika miradi yetu? Na tunafanyaje _utekelezaji_ wa mazoea haya kwa utawala bora? Hebu tuchunguze suluhisho za ulimwengu halisi:
+## Maadili Yanayotumika
+
+Tumezungumzia dhana, changamoto na mifano ya uchunguzi ya maadili katika muktadha wa maisha halisi. Lakini tunaanzaje _kutumia_ kanuni na desturi za kimaadili katika miradi yetu? Na tunawezaje _kuweka katika vitendo_ desturi hizi kwa ajili ya usimamizi bora? Hebu tuchunguze baadhi ya suluhu za maisha halisi: 
 
 ### 1. Kanuni za Kitaaluma
 
-Kanuni za Kitaaluma zinatoa chaguo moja kwa mashirika "kuwahamasisha" wanachama wao kuunga mkono kanuni zao za kimaadili na taarifa ya dhamira. Kanuni ni _miongozo ya kimaadili_ kwa tabia ya kitaaluma, kusaidia wafanyakazi au wanachama kufanya maamuzi yanayolingana na kanuni za shirika lao. Zinategemea utiifu wa hiari kutoka kwa wanachama; hata hivyo, mashirika mengi hutoa zawadi na adhabu za ziada ili kuhamasisha utiifu kutoka kwa wanachama.
+Kanuni za Kitaaluma ni njia mojawapo ambayo mashirika yanaweza kutumia "kuwachochea" wanachama kuunga mkono kanuni zao za kimaadili na taarifa ya dhamira. Kanuni hizi ni _miongozo ya kimaadili_ ya mienendo ya kitaaluma, inayowasaidia wafanyakazi au wanachama kufanya maamuzi yanayolingana na kanuni za shirika lao. Ubora wake hutegemea tu ufuataji wa hiari wa wanachama; hata hivyo, mashirika mengi hutoa zawadi na adhabu za ziada ili kuwahamasisha wanachama wafuate kanuni hizo.
 
 Mifano ni pamoja na:
 
-* [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) Kanuni za Maadili
-* [Chama cha Sayansi ya Data](http://datascienceassn.org/code-of-conduct.html) Kanuni za Tabia (iliundwa 2013)
-* [Kanuni za Maadili na Tabia ya Kitaaluma za ACM](https://www.acm.org/code-of-ethics) (tangu 1993)
+ * [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) Kanuni za Maadili
+ * [Chama cha Sayansi ya Data](http://datascienceassn.org/code-of-conduct.html) Kanuni za Maadili (kilianzishwa mwaka 2013)
+ * [Kanuni za Maadili na Mwenendo wa Kitaaluma za ACM](https://www.acm.org/code-of-ethics) (tangu 1993)
 
-> 🚨 Je, wewe ni mwanachama wa shirika la uhandisi au sayansi ya data? Chunguza tovuti yao ili kuona kama wanataja kanuni za kitaaluma za maadili. Hii inasema nini kuhusu kanuni zao za kimaadili? Wanahamasishaje wanachama kufuata kanuni hizo?
+> 🚨 Je, wewe ni mwanachama wa shirika la kitaaluma la uhandisi au sayansi ya data? Tembelea tovuti yao uone kama wamefafanua kanuni za maadili ya kitaaluma. Hilo linaashiria nini kuhusu kanuni zao za kimaadili? Wanawachocheaje wanachama kufuata kanuni hizo?
 
-### 2. Orodha za Ukaguzi wa Maadili
+### 2. Orodha Hakiki za Maadili
 
-Wakati kanuni za kitaaluma zinafafanua tabia _ya kimaadili_ inayohitajika kutoka kwa wataalamu, zina [mapungufu yanayojulikana](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) katika utekelezaji, hasa katika miradi mikubwa. Badala yake, wataalamu wengi wa Sayansi ya Data [wanapendekeza orodha za ukaguzi](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md), ambazo zinaweza **kuunganisha kanuni na mazoea** kwa njia ya kimaamuzi na inayoweza kutekelezwa.
+Ingawa kanuni za kitaaluma hufafanua _mienendo ya kimaadili_ inayotakiwa kwa wataalamu, zina [mapungufu yanayojulikana](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) katika utekelezaji, hasa katika miradi mikubwa. Badala yake, wataalamu wengi wa sayansi ya data [wanapendekeza orodha hakiki](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md), zinazoweza **kuunganisha kanuni na matendo** kwa njia zilizo wazi zaidi na zinazoweza kutekelezeka. 
 
-Orodha za ukaguzi hubadilisha maswali kuwa kazi za "ndiyo/hapana" ambazo zinaweza kutekelezwa, na kuruhusu kufuatiliwa kama sehemu ya mtiririko wa kazi wa kawaida wa kutolewa kwa bidhaa.
+Orodha hakiki hubadilisha maswali kuwa kazi za "ndiyo/hapana" zinazoweza kutekelezwa, na hivyo kufuatiliwa kama sehemu ya taratibu za kawaida za kutoa bidhaa. 
 
 Mifano ni pamoja na:
-* [Deon](https://deon.drivendata.org/) - orodha ya ukaguzi ya maadili ya data ya matumizi ya jumla iliyoundwa kutoka kwa [mapendekezo ya sekta](https://deon.drivendata.org/#checklist-citations) na zana ya mstari wa amri kwa urahisi wa ujumuishaji.
-* [Orodha ya Ukaguzi wa Ukaguzi wa Faragha](https://cyber.harvard.edu/ecommerce/privacyaudit.html) - inatoa mwongozo wa jumla kwa mazoea ya kushughulikia taarifa kutoka kwa mitazamo ya kisheria na kijamii.
-* [Orodha ya Ukaguzi wa Usawa wa AI](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) - iliyoundwa na wataalamu wa AI kusaidia kupitishwa na ujumuishaji wa ukaguzi wa usawa katika mizunguko ya maendeleo ya AI.
-* [Maswali 22 kwa maadili katika data na AI](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) - mfumo wa wazi zaidi, uliopangwa kwa uchunguzi wa awali wa masuala ya kimaadili katika muundo, utekelezaji, na muktadha wa shirika.
+
+ * [Deon](https://deon.drivendata.org/) - orodha hakiki ya jumla ya maadili ya data iliyoundwa kutokana na [mapendekezo ya sekta](https://deon.drivendata.org/#checklist-citations) pamoja na zana ya mstari wa amri kwa ajili ya kuunganisha kwa urahisi.
+ * [Orodha Hakiki ya Ukaguzi wa Faragha](https://cyber.harvard.edu/ecommerce/privacyaudit.html) - hutoa mwongozo wa jumla kuhusu desturi za kushughulikia taarifa kwa kuzingatia hatari za kisheria na kijamii.
+ * [Orodha Hakiki ya Usawa wa AI](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) - iliundwa na wataalamu wa AI kusaidia kupitisha na kuunganisha ukaguzi wa usawa katika mizunguko ya uundaji wa AI.
+ * [Maswali 22 kuhusu maadili ya data na AI](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) - mfumo mpana zaidi ulio wazi, uliopangwa kwa ajili ya uchunguzi wa awali wa masuala ya kimaadili katika usanifu, utekelezaji na miktadha ya shirika.
 
 ### 3. Kanuni za Maadili
 
-Maadili ni kuhusu kufafanua maadili ya pamoja na kufanya jambo sahihi _kwa hiari_. **Utiifu** ni kuhusu _kufuata sheria_ ikiwa na pale inapofafanuliwa. **Utawala** kwa ujumla unahusu njia zote ambazo mashirika yanafanya kazi ili kutekeleza kanuni za kimaadili na kufuata sheria zilizowekwa.
+Maadili yanahusu kufafanua thamani zinazokubaliwa kwa pamoja na kufanya yaliyo sawa _kwa hiari_. **Uzingatiaji** unahusu _kufuata sheria_ ikiwa na pale zinapofafanuliwa. **Usimamizi** kwa maana pana unajumuisha njia zote ambazo mashirika hutumia kutekeleza kanuni za kimaadili na kuzingatia sheria zilizowekwa.
 
-Leo, utawala unachukua aina mbili ndani ya mashirika. Kwanza, ni kuhusu kufafanua kanuni za **AI ya kimaadili** na kuanzisha mazoea ya kutekeleza kupitishwa kwa miradi yote inayohusiana na AI katika shirika. Pili, ni kuhusu kufuata kanuni zote za ulinzi wa data zinazotolewa na serikali kwa maeneo inayoendesha.
+Leo, usimamizi ndani ya mashirika una aina mbili. Kwanza, unahusu kufafanua kanuni za **AI yenye maadili** na kuweka desturi za kutekeleza upitishaji wake katika miradi yote inayohusiana na AI ndani ya shirika. Pili, unahusu kuzingatia kanuni zote za serikali kuhusu **ulinzi wa data** katika maeneo ambako shirika linafanya kazi.
 
 Mifano ya kanuni za ulinzi wa data na faragha:
 
-* `1974`, [Sheria ya Faragha ya Marekani](https://www.justice.gov/opcl/privacy-act-1974) - inasimamia _serikali ya shirikisho_ ukusanyaji, matumizi, na ufichuzi wa taarifa za kibinafsi.
-* `1996`, [Sheria ya Uhamaji na Uwajibikaji wa Bima ya Afya ya Marekani (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) - inalinda data ya afya ya kibinafsi.
-* `1998`, [Sheria ya Ulinzi wa Faragha ya Mtoto Mtandaoni ya Marekani (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) - inalinda faragha ya data ya watoto chini ya miaka 13.
-* `2018`, [Kanuni ya Ulinzi wa Data ya Jumla (GDPR)](https://gdpr-info.eu/) - inatoa haki za watumiaji, ulinzi wa data, na faragha.
-* `2018`, [Sheria ya Faragha ya Watumiaji wa California (CCPA)](https://www.oag.ca.gov/privacy/ccpa) inawapa watumiaji _haki zaidi_ juu ya data yao (ya kibinafsi).
-* `2021`, Sheria ya [Ulinzi wa Taarifa za Kibinafsi ya China](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) imepitishwa, ikianzisha mojawapo ya kanuni kali zaidi za faragha ya data mtandaoni duniani.
+ * `1974`, [Sheria ya Faragha ya Marekani](https://www.justice.gov/opcl/privacy-act-1974) - hudhibiti _serikali ya shirikisho._ kukusanya, kutumia na kufichua taarifa za kibinafsi.
+ * `1996`, [Sheria ya Marekani ya Uhamishikaji na Uwajibikaji wa Bima ya Afya (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) - hulinda data ya afya ya kibinafsi.
+ * `1998`, [Sheria ya Marekani ya Kulinda Faragha ya Watoto Mtandaoni (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) - hulinda faragha ya data ya watoto walio chini ya miaka 13.
+ * `2018`, [Kanuni ya Jumla ya Ulinzi wa Data (GDPR)](https://gdpr-info.eu/) - hutoa haki za watumiaji, ulinzi wa data na faragha.
+ * `2018`, [Sheria ya Faragha ya Watumiaji ya California (CCPA)](https://www.oag.ca.gov/privacy/ccpa) huwapa watumiaji _haki zaidi_ kuhusu (data zao) .
+ * `2021`, Sheria ya Ulinzi wa Taarifa za Kibinafsi ya China [Personal Information Protection Law](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) ilipitishwa na kuanza kutumika tarehe 1 Novemba 2021. Hili ni tukio muhimu la kihistoria, si muhtasari wa wajibu wote wa sasa. Angalia sheria na mwongozo wa mdhibiti unaotumika katika mamlaka na tarehe husika.
 
-> 🚨 Umoja wa Ulaya ulifafanua GDPR (Kanuni ya Ulinzi wa Data ya Jumla) ambayo inabaki kuwa mojawapo ya kanuni zenye ushawishi mkubwa wa faragha ya data leo. Je, unajua pia inafafanua [haki 8 za watumiaji](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) ili kulinda faragha ya kidijitali na data ya kibinafsi ya raia? Jifunze kuhusu haki hizi ni zipi, na kwa nini zinajali.
+> 🚨 Umoja wa Ulaya ulifafanua GDPR (Kanuni ya Jumla ya Ulinzi wa Data) bado ni mojawapo ya kanuni zenye ushawishi mkubwa zaidi kuhusu faragha ya data leo. Je, unajua pia inafafanua [haki 8 za watumiaji](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) ili kulinda faragha ya kidijitali na data binafsi za raia? Jifunze kuhusu haki hizo ni zipi na kwa nini ni muhimu.
+
 
 ### 4. Utamaduni wa Maadili
 
-Kumbuka kuwa kuna pengo lisiloonekana kati ya _utiifu_ (kufanya vya kutosha kufikia "barua ya sheria") na kushughulikia [masuala ya kimfumo](https://www.coursera.org/learn/data-science-ethics/home/week/4) (kama ugumu wa mabadiliko, usawa wa taarifa, na kutokuwepo kwa usawa wa mgawanyo) ambayo yanaweza kuharakisha silaha ya AI.
+Kumbuka kuwa bado kuna pengo lisiloonekana kati ya _uzingatiaji_ (kufanya vya kutosha ili kutimiza "matakwa halisi ya sheria") na kushughulikia [masuala ya kimfumo](https://www.coursera.org/learn/data-science-ethics/home/week/4) (kama vile kukwama kwa mifumo, kutokuwa sawa kwa upatikanaji wa taarifa na kutokuwa kwa haki kwa mgawanyo) yanayoweza kuharakisha matumizi mabaya ya AI kama silaha. 
 
-Hili linahitaji [njia za ushirikiano za kufafanua utamaduni wa maadili](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f) zinazojenga uhusiano wa kihisia na maadili ya pamoja yanayolingana _katika mashirika_ katika sekta. Hii inahitaji [utamaduni wa maadili ya data ulio rasmi zaidi](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) katika mashirika - kuruhusu _mtu yeyote_ [kushusha kamba ya Andon](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (kuibua wasiwasi wa kimaadili mapema katika mchakato) na kufanya _tathmini za kimaadili_ (mfano, katika kuajiri) kuwa kigezo kikuu cha uundaji wa timu katika miradi ya AI.
-
----
-## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
-## Mapitio na Kujisomea
-
-Kozi na vitabu husaidia kuelewa dhana za msingi za maadili na changamoto, wakati masomo ya kesi na zana husaidia katika mazoea ya maadili ya kivitendo katika muktadha wa ulimwengu halisi. Hapa kuna rasilimali chache za kuanza nazo
-* [Machine Learning For Beginners](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) - somo kuhusu Usawa, kutoka Microsoft.  
-* [Principles of Responsible AI](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) - njia ya kujifunza bila malipo kutoka Microsoft Learn.  
-* [Ethics and Data Science](https://resources.oreilly.com/examples/0636920203964) - Kitabu cha O'Reilly (M. Loukides, H. Mason na wengine).  
-* [Data Science Ethics](https://www.coursera.org/learn/data-science-ethics#syllabus) - kozi ya mtandaoni kutoka Chuo Kikuu cha Michigan.  
-* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - masomo ya kesi kutoka Chuo Kikuu cha Texas.  
-
-# Kazi  
-
-[Andika Uchunguzi wa Kesi Kuhusu Maadili ya Takwimu](assignment.md)  
+Jambo la mwisho linahitaji [mbinu shirikishi za kufafanua utamaduni wa maadili](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f) zinazojenga uhusiano wa kihisia na thamani thabiti zinazokubaliwa kwa pamoja _katika mashirika_ na katika sekta. Hili linahitaji [utamaduni rasmi zaidi wa maadili ya data](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) katika mashirika - unaomwezesha _mtu yeyote_ ku [vuta kamba ya Andon](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (ili kuibua wasiwasi wa kimaadili mapema katika mchakato) na kufanya _tathmini za kimaadili_ (k.m., katika kuajiri) kuwa kigezo cha msingi cha kuunda timu katika miradi ya AI.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+## [Jaribio baada ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
+
+## Mapitio na Kujisomea 
+
+Kozi na vitabu husaidia kuelewa dhana na changamoto kuu za maadili, huku mifano ya uchunguzi na zana zikisaidia kutumia desturi za maadili katika miktadha ya maisha halisi. Hapa kuna nyenzo chache za kuanzia.
+
+* [Kujifunza kwa Mashine kwa Wanaoanza](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) - somo kuhusu Usawa, kutoka Microsoft.
+* [Kanuni za AI Inayowajibika](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) - njia ya kujifunza bila malipo kutoka Microsoft Learn.
+* [Maadili na Sayansi ya Data](https://resources.oreilly.com/examples/0636920203964) - Kitabu pepe cha O'Reilly (M. Loukides, H. Mason na wengine)
+* [Maadili ya Sayansi ya Data](https://www.coursera.org/learn/data-science-ethics#syllabus) - kozi ya mtandaoni kutoka Chuo Kikuu cha Michigan.
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - mifano ya uchunguzi kutoka Chuo Kikuu cha Texas.
+
+## Kazi ya Kufanya
+
+[Andika Mfano wa Uchunguzi kuhusu Maadili ya Data](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

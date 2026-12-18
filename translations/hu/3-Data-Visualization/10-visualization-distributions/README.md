@@ -1,17 +1,18 @@
-# Az eloszlások vizualizálása
+# Eloszlások szemléltetése
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
+|![ Vázlatrajz készítője: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Az eloszlások vizualizálása - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Eloszlások szemléltetése – _Vázlatrajz készítője: [@nitya](https://twitter.com/nitya)_ |
 
-Az előző leckében érdekes tényeket tanultál a Minnesotában élő madarakról szóló adathalmazról. Hibás adatokat találtál a kiugró értékek vizualizálásával, és megvizsgáltad a madárkategóriák közötti különbségeket a maximális hosszúságuk alapján.
+Az előző leckében gyanús szárnyfesztávolság-értékeket vizsgáltál, és a madárkategóriákat hosszúságuk szerint hasonlítottad össze. Itt azt fogod megvizsgálni, hogyan oszlanak el a mérések a felsorolt fajok között. Egy gyanús értéket érdemes megvizsgálni; a kiugró érték nem feltétlenül hiba.
 
-## [Előzetes kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/18)
-## Fedezd fel a madarak adathalmazát
+## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-Egy másik módja az adatok mélyebb megértésének, ha megvizsgáljuk az eloszlásukat, vagyis azt, hogy az adatok hogyan rendeződnek egy tengely mentén. Például szeretnéd megtudni, hogy ebben az adathalmazban hogyan oszlik el a madarak maximális szárnyfesztávolsága vagy maximális testtömege Minnesotában.
+## A madarak adatkészletének felfedezése
 
-Fedezzünk fel néhány tényt az adatok eloszlásáról ebben az adathalmazban. A _notebook.ipynb_ fájlban, amely a lecke mappájának gyökérkönyvtárában található, importáld a Pandas-t, a Matplotlib-et és az adatokat:
+Az adatok vizsgálatának másik módja az eloszlásuk megtekintése, vagyis annak vizsgálata, hogyan rendeződnek az adatok egy tengely mentén. Például meg szeretnéd ismerni a minnesotai madarak adatkészletében a maximális szárnyfesztávolság vagy a maximális testtömeg általános eloszlását. 
+
+Fedezzünk fel néhány tényt az adatkészletben szereplő adatok eloszlásáról. A lecke mappájának gyökérkönyvtárában található _notebook.ipynb_ fájlban importáld a Pandast, a Matplotlibet és az adataidat:
 
 ```python
 import pandas as pd
@@ -20,15 +21,16 @@ birds = pd.read_csv('../../data/birds.csv')
 birds.head()
 ```
 
-|      | Név                          | TudományosNév          | Kategória             | Rend         | Család   | Nemzetség   | TermészetvédelmiStátusz | MinHossz | MaxHossz | MinTesttömeg | MaxTesttömeg | MinSzárnyfesztáv | MaxSzárnyfesztáv |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :---------------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Feketehasú sípoló kacsa      | Dendrocygna autumnalis | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Dendrocygna | LC                     |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Fulvous sípoló kacsa         | Dendrocygna bicolor    | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Dendrocygna | LC                     |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Hóliba                       | Anser caerulescens     | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Anser       | LC                     |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Ross-liba                    | Anser rossii           | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Anser       | LC                     |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Nagy fehérhomlokú lúd        | Anser albifrons        | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Anser       | LC                     |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|      | Név                         | Tudományos név         | Kategória              | Rend        | Család   | Nemzetség       | Természetvédelmi státusz | Minimális hossz | Maximális hossz | Minimális testtömeg | Maximális testtömeg | Minimális szárnyfesztávolság | Maximális szárnyfesztávolság |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Feketehasú fütyülőlúd | Dendrocygna autumnalis | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Vöröses fütyülőlúd       | Dendrocygna bicolor    | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Hódlúd                   | Anser caerulescens     | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross-lúd                 | Anser rossii           | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Nagy lilik  | Anser albifrons        | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Általánosságban elmondható, hogy az adatok eloszlását gyorsan meg lehet nézni egy szórt diagram segítségével, ahogy az előző leckében tettük:
+
+Általánosságban gyorsan áttekintheted az adatok eloszlását pontdiagrammal, ahogy az előző leckében is tettük:
 
 ```python
 birds.plot(kind='scatter',x='MaxLength',y='Order',figsize=(12,8))
@@ -39,44 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
-![max hosszúság rendenként](../../../../3-Data-Visualization/10-visualization-distributions/images/scatter-wb.png)
 
-Ez áttekintést ad a madarak testhosszának eloszlásáról rendenként, de nem a legjobb módja az igazi eloszlások megjelenítésének. Ezt a feladatot általában hisztogramokkal oldják meg.
+![maximális hossz rendenként](../../../../translated_images/hu/scatter-wb.9d98b0ed7f0388af.webp)
+
+Minden pont egy faj maximális hosszát jelöli centiméterben, biológiai rend szerint csoportosítva. Ha azt szeretnéd látni, hogy egy mérési tartományba hány faj esik, használj hisztogramot.
 
 ## Hisztogramok használata
 
-A Matplotlib kiváló eszközöket kínál az adatok eloszlásának vizualizálására hisztogramok segítségével. Ez a fajta diagram hasonlít az oszlopdiagramhoz, ahol az eloszlás a sávok emelkedéséből és csökkenéséből látható. Hisztogram készítéséhez numerikus adatokra van szükség. Hisztogram készítéséhez a diagram típusát 'hist'-ként kell megadni. Ez a diagram az egész adathalmaz MaxBodyMass eloszlását mutatja. Az adatok tömbjét kisebb bin-ekre osztva megjeleníti az értékek eloszlását:
+A **hisztogram** a numerikus értékeket intervallumokra osztja, amelyeket **binnek**, nevezünk, majd megszámolja az egyes intervallumokba eső megfigyeléseket. A megnevezett kategóriák oszlopdiagramjával ellentétben a vízszintes tengelye numerikus skálát követ. Itt a `kind='hist'` a maximális testtömeg hisztogramját rajzolja meg; minden sor egy fajt, nem pedig egy egyedi madarat számol.
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![eloszlás az egész adathalmazon](../../../../3-Data-Visualization/10-visualization-distributions/images/dist1-wb.png)
 
-Ahogy látható, a több mint 400 madár többsége ebben az adathalmazban 2000 alatti Max Body Mass tartományba esik. További betekintést nyerhetsz az adatokba, ha a `bins` paramétert magasabb számra állítod, például 30-ra:
+![a teljes adatkészlet eloszlása](../../../../translated_images/hu/dist1-wb.0d0cac82e2974fbb.webp)
+
+A felsorolt fajok többségének maximális testtömege 2000 g alatti. Próbálj 10 helyett 30 binet használni, hogy részletesebben lásd az adatokat. A binekre vonatkozó választás megváltoztatja az ábrát, de az alapul szolgáló megfigyeléseket nem:
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![eloszlás nagyobb bins paraméterrel](../../../../3-Data-Visualization/10-visualization-distributions/images/dist2-wb.png)
 
-Ez a diagram kicsit részletesebb eloszlást mutat. Egy kevésbé balra torzított diagramot hozhatsz létre, ha csak egy adott tartományon belüli adatokat választasz ki:
+![a teljes adatkészlet eloszlása nagyobb binszám esetén](../../../../translated_images/hu/dist2-wb.2c0a7a3499b2fbf5.webp)
 
-Szűrd az adatokat úgy, hogy csak azok a madarak maradjanak, amelyek testtömege 60 alatt van, és állítsd a `bins` értékét 40-re:
+A teljes eloszlás **jobbra ferde**: a legtöbb megfigyelés az alsó tartományban található, a nagyobb tömegek felé pedig hosszú farok nyúlik. A kisebb fajok vizsgálatához válassz ki egy részhalmazt, de egyértelműen írd le a szűrőt, mert az új diagram már nem az összes fajt ábrázolja.
+
+Válaszd ki azokat a fajokat, amelyek maximális testtömege nagyobb 1 g-nál és kisebb 60 g-nál, majd használj 40 binet:
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
-![szűrt hisztogram](../../../../3-Data-Visualization/10-visualization-distributions/images/dist3-wb.png)
 
-✅ Próbálj ki más szűrőket és adatpontokat. Az adatok teljes eloszlásának megtekintéséhez távolítsd el a `['MaxBodyMass']` szűrőt, hogy címkézett eloszlásokat mutass.
+![szűrt hisztogram](../../../../translated_images/hu/dist3-wb.64b88db7f9780200.webp)
 
-A hisztogram további színezési és címkézési lehetőségeket is kínál:
+✅ A teljes eloszlás visszaállításához ábrázold a `birds['MaxBodyMass']` helyett a `filteredBirds['MaxBodyMass']`értéket. Egy oszlop kiválasztása és a sorok szűrése két külön művelet.
 
-Hozz létre egy 2D hisztogramot, hogy összehasonlítsd két eloszlás kapcsolatát. Hasonlítsuk össze a `MaxBodyMass` és a `MaxLength` értékeket. A Matplotlib beépített módot kínál a konvergencia megjelenítésére élénkebb színek használatával:
+A hisztogram megjelenését néhány szép színnel és címkézéssel is javíthatod:
+
+A **kétdimenziós hisztogram** két numerikus tengelyt oszt fel téglalap alakú bin-ekre. Az egyes téglalapok színe megmutatja, hány megfigyelés esik az adott tartománypárba. Hasonlítsd össze a maximális testtömeget grammban a maximális hosszal centiméterben:
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -84,60 +93,56 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-Úgy tűnik, hogy van egy várható korreláció e két elem között egy előre látható tengely mentén, egy különösen erős konvergencia ponttal:
 
-![2D diagram](../../../../3-Data-Visualization/10-visualization-distributions/images/2D-wb.png)
+A színskála a fajok számát mutatja, nem a korreláció erősségét. Nézd meg, hol csoportosulnak a megfigyelések, majd ellenőrizd, hogy a látszólagos kapcsolat a különböző binbeállítások mellett is fennáll-e.
 
-A hisztogramok alapértelmezés szerint jól működnek numerikus adatokkal. Mi van akkor, ha szöveges adatok szerint szeretnéd látni az eloszlásokat?
+![2D-s ábra](../../../../translated_images/hu/2D-wb.ae22fdd33936507a.webp)
 
-## Az adathalmaz eloszlásának vizsgálata szöveges adatok alapján
+A hisztogramok alapértelmezés szerint jól használhatók numerikus adatokhoz. Mi a teendő, ha szöveges adatok szerinti eloszlásokat szeretnél megjeleníteni? 
 
-Ez az adathalmaz jó információkat tartalmaz a madárkategóriáról, nemzetségről, fajról és családról, valamint természetvédelmi státuszáról. Nézzük meg közelebbről ezt a természetvédelmi információt. Mi a madarak eloszlása természetvédelmi státuszuk szerint?
+## Az adatkészlet eloszlásainak feltárása szöveges adatokkal 
 
-> ✅ Az adathalmazban több rövidítés található a természetvédelmi státusz leírására. Ezek a rövidítések az [IUCN Vörös Lista Kategóriáiból](https://www.iucnredlist.org/) származnak, amely egy szervezet, amely a fajok státuszát katalogizálja.
+Ez az adatkészlet a madarak kategóriájáról, nemzetségéről, fajáról és családjáról, valamint természetvédelmi státuszáról is hasznos információkat tartalmaz. Vizsgáljuk meg ezt a természetvédelmi információt. Hogyan oszlanak meg a madarak természetvédelmi státusz szerint?
+
+> ✅ Az adatkészletben több rövidítést használnak a természetvédelmi státusz leírására. Ezek a rövidítések a [IUCN Vörös Lista kategóriáiból](https://www.iucnredlist.org/)származnak; ez a szervezet nyilvántartja a fajok státuszát.
 > 
-> - CR: Kritikus veszélyeztetett
-> - EN: Veszélyeztetett
-> - EX: Kihalt
-> - LC: Legkevésbé aggasztó
-> - NT: Közel veszélyeztetett
-> - VU: Sebezhető
+> - CR: súlyosan veszélyeztetett
+> - EN: veszélyeztetett
+> - EX: kihalt
+> - LC: nem fenyegetett
+> - NT: mérsékelten fenyegetett
+> - VU: sebezhető
 
-Ezek szöveges értékek, ezért átalakítást kell végezni, hogy hisztogramot készíts. Használva a szűrtBirds adatkeretet, jelenítsd meg a természetvédelmi státuszt a minimális szárnyfesztáv mellett. Mit látsz?
+Csoportosítsd a minimális szárnyfesztávolság numerikus értékeit természetvédelmi státusz szerint. Minden csoporthoz ugyanazokat a binhatárokat használd, hogy a darabszámok összehasonlíthatók legyenek. Itt **egymásra rakjuk** a darabszámokat: az oszlop teljes magassága az adott bin összes fajának számát jelöli. Ezzel szemben az **átfedő**, megjelenítés során az átlátszó oszlopok egymásra kerülnek, de a magasságuk nem adódik össze. Az y tengely a darabszámot mutatja, nem a szárnyfesztávolságot vagy a testtömeget.
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
-![szárnyfesztáv és természetvédelmi státusz](../../../../3-Data-Visualization/10-visualization-distributions/images/histogram-conservation-wb.png)
+![szárnyfesztávolság és természetvédelmi státusz összevetése](../../../../translated_images/hu/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-Úgy tűnik, nincs jó korreláció a minimális szárnyfesztáv és a természetvédelmi státusz között. Tesztelj más elemeket az adathalmazból ezzel a módszerrel. Próbálj ki különböző szűrőket is. Találsz bármilyen korrelációt?
+A szűrt mintában 179 LC, 10 NT, 3 VU és 1 EN besorolású faj van; az EX és CR kategóriában nincs megfigyelés. A nyers darabszámok ezért főként az LC csoportot tükrözik, nem pedig azt bizonyítják, hogy a szárnyfesztávolság előre jelzi a természetvédelmi státuszt. Állítás megfogalmazása előtt hasonlítsd össze az arányokat vagy más szűréseket is. A fenti történeti ábra a közös binhatárokat használó, egymásra rakott változat előtti állapotot mutatja; az aktuális ábrán a kódban megadott címkéknek és darabszámoknak kell szerepelniük.
 
 ## Sűrűségdiagramok
 
-Észrevehetted, hogy az eddig látott hisztogramok "lépcsőzetesek", és nem folynak simán ívben. Ha simább sűrűségdiagramot szeretnél készíteni, próbálj ki egy sűrűségdiagramot.
+A **kernel-sűrűségbecslés ((KDE))** egy numerikus eloszlás simított becslését rajzolja meg. A függőleges tengely valószínűségi sűrűséget, nem darabszámot jelöl: a normalizált görbe alatti terület 1. Ez nem függ össze a madarak állománysűrűségével, amelyhez az egységnyi területre jutó egyedek számát kellene ismerni.
 
-A sűrűségdiagramokkal való munkához ismerkedj meg egy új diagramkészítő könyvtárral, a [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html)-nal.
+A sűrűségdiagramok használatához ismerkedj meg egy új ábrázolókönyvtárral, a [Seabornnal](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
-A Seaborn betöltése után próbálj ki egy alapvető sűrűségdiagramot:
+A Seaborn betöltése után próbálj ki egy egyszerű sűrűségdiagramot:
 
 ```python
 import seaborn as sns
@@ -145,65 +150,81 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
-![Sűrűségdiagram](../../../../3-Data-Visualization/10-visualization-distributions/images/density1.png)
 
-Látható, hogy a diagram visszatükrözi a korábbi minimális szárnyfesztáv adatokat; csak egy kicsit simább. A Seaborn dokumentációja szerint: "A hisztogramhoz képest a KDE olyan diagramot tud készíteni, amely kevésbé zsúfolt és könnyebben értelmezhető, különösen több eloszlás rajzolásakor. De torzításokat is bevezethet, ha az alapul szolgáló eloszlás korlátozott vagy nem sima. Mint a hisztogram esetében, a reprezentáció minősége is a jó simítási paraméterek kiválasztásától függ." [forrás](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) Más szóval, a kiugró értékek, mint mindig, rossz hatással lehetnek a diagramokra.
+![Sűrűségdiagram](../../../../translated_images/hu/density1.8801043bd4af2567.webp)
 
-Ha újra szeretnéd vizsgálni a második diagramon látott MaxBodyMass "szaggatott" vonalat, nagyon jól kisimíthatod, ha újra elkészíted ezt a módszert használva:
+A görbe ugyanazokat a minimális szárnyfesztávolság-értékeket foglalja össze, mint a hisztogram, de a magassága nem hasonlítható össze közvetlenül egy oszlop darabszámával. Ahogy a [Seaborn dokumentációja](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) is kifejti, a simítás elrejtheti az adatok szerkezetét, vagy az érvényes határokon túlra terjedhet. A szokatlan megfigyelések okot adnak az adatok vizsgálatára, nem pedig arra, hogy automatikusan eltávolítsuk őket.
+
+Most becsüld meg a maximális testtömeg eloszlását. Ez az eredeti megfigyelések alapján becsüli a sűrűséget; nem egy meglévő hisztogram oszlopmagasságait simítja:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
-![simított testtömeg vonal](../../../../3-Data-Visualization/10-visualization-distributions/images/density2.png)
 
-Ha sima, de nem túl sima vonalat szeretnél, szerkeszd a `bw_adjust` paramétert:
+![simított testtömeg-görbe](../../../../translated_images/hu/density2.8e7647257060ff54.webp)
+
+A **sávszélesség** szabályozza a simítás mértékét. A kisebb `bw_adjust` érték több helyi változást mutat meg; a nagyobb érték jobban simít. Egyik beállítás sem pontosabb automatikusan a másiknál:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
-![kevésbé simított testtömeg vonal](../../../../3-Data-Visualization/10-visualization-distributions/images/density3.png)
 
-✅ Olvass utána a rendelkezésre álló paramétereknek ehhez a diagramtípushoz, és kísérletezz!
+![kevésbé simított testtömeg-görbe](../../../../translated_images/hu/density3.84ae27da82f31e6b.webp)
 
-Ez a diagramtípus gyönyörűen magyarázó vizualizációkat kínál. Néhány kódsorral például megmutathatod a madarak rendenkénti maximális testtömeg sűrűségét:
+✅ Olvass a diagramtípushoz rendelkezésre álló paraméterekről, és kísérletezz!
+
+Hasonlítsd össze a testtömeg-eloszlásokat biológiai rend szerint. A `common_norm=False`használatakor minden csoport görbéje alatti terület 1, így az alakokat, nem pedig a csoportok méretét hasonlítod össze. Az egyes görbéket alátámasztó adatok mennyiségének bemutatásához helyezz az ábra mellé egy darabszámtáblázatot:
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
 ```
 
-![testtömeg rendenként](../../../../3-Data-Visualization/10-visualization-distributions/images/density4.png)
+![testtömeg rendenként](../../../../translated_images/hu/density4.e9d6c033f15c500f.webp)
 
-Több változó sűrűségét is térképezheted egy diagramon. Vizsgáld meg a madarak MaxLength és MinLength értékeit a természetvédelmi státuszukhoz képest:
+Két változót is összehasonlíthatsz. A kernel-sűrűségbecsléshez ((KDE)) elegendő számú, változatos megfigyelésre van szükség. Az összes fajt jelenítsd meg pontként, de csak azokra a csoportokra becsülj sűrűséget, amelyekben legalább öt megfigyelés van, és a kovarianciamátrixuk nem szinguláris, azaz mindkét irányban van (változatosság). Ez az oktatási célú ellenőrzés nem garantálja a statisztikai megbízhatóságot.
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
-![több sűrűség, egymásra helyezve](../../../../3-Data-Visualization/10-visualization-distributions/images/multi.png)
+![több, egymásra helyezett sűrűség](../../../../translated_images/hu/multi.56548caa9eae8d0f.webp)
 
-Talán érdemes kutatni, hogy a 'Sebezhető' madarak hosszúság szerinti csoportosulása jelentőséggel bír-e.
+A három sebezhető és az egy veszélyeztetett besorolású megfigyelés pontként továbbra is látható, nem pedig megbízhatatlan sűrűségvonalakként. Mielőtt értelmeznéd a látszólagos csoportosulást, vizsgáld meg, hogy egy nagyobb minta alátámasztaná-e.
 
 ## 🚀 Kihívás
 
-A hisztogramok kifinomultabb diagramtípusok, mint az alapvető szórt diagramok, oszlopdiagramok vagy vonaldiagramok. Keress az interneten jó példákat a hisztogramok használatára. Hogyan használják őket, mit mutatnak be, és milyen területeken vagy kutatási területeken alkalmazzák őket?
+Keress példákat arra, hogyan használnak hisztogramokat egy másik területen. Milyen mérést ábrázolnak, mit számolnak az egyes bineken belül, és hogyan befolyásolja a bin szélessége az értelmezést? Egy összetettebb diagram nem feltétlenül hasznosabb.
 
-## [Utólagos kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/19)
+## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-Ebben a leckében a Matplotlib-et használtad, és elkezdtél dolgozni a Seaborn-nal, hogy kifinomultabb diagramokat készíts. Kutass a Seaborn `kdeplot` funkciójáról, amely "folyamatos valószínűségi sűrűség görbét készít egy vagy több dimenzióban". Olvasd el [a dokumentációt](https://seaborn.pydata.org/generated/seaborn.kdeplot.html), hogy megértsd, hogyan működik.
+Ebben a leckében Matplotlibet használtál, és elkezdtél dolgozni a Seabornnal, hogy összetettebb diagramokat készíts. Nézz utána a Seaborn `kdeplot` olyan funkciójának, amely „egy vagy több dimenzió folytonos valószínűségi sűrűséggörbéjét” jeleníti meg. Olvasd el [a dokumentációt](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) a működésének megértéséhez.
 
 ## Feladat
 
-[Alkalmazd a tudásodat](assignment.md)
+[Alkalmazd a készségeidet](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

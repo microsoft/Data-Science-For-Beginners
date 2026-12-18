@@ -1,69 +1,74 @@
 # Vizualizace množství
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
+
+|![Obrázkové poznámky shrnující způsoby vizualizace množství](../../../../../translated_images/cs/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Vizualizace množství - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
+| Vizualizace množství – _Obrázkové poznámky: [@nitya](https://twitter.com/nitya)_ |
 
-V této lekci se naučíte, jak používat některé z mnoha dostupných knihoven balíčků R k vytváření zajímavých vizualizací zaměřených na koncept množství. Pomocí vyčištěného datasetu o ptácích z Minnesoty se můžete dozvědět mnoho zajímavých faktů o místní fauně.  
-## [Kvíz před přednáškou](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+V této lekci použijete R k porovnání měření a spočítání kategorií v datové sadě druhů ptáků z Minnesoty. Každý ze 443 řádků popisuje druh, nikoli jednotlivého ptáka nebo průzkum populace. Prozkoumáte také podezřelá měření, místo abyste předpokládali, že připravená datová sada neobsahuje chyby.
 
-## Pozorování rozpětí křídel pomocí ggplot2
-Vynikající knihovna pro vytváření jednoduchých i sofistikovaných grafů a diagramů různých typů je [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Obecně proces vytváření grafů pomocí těchto knihoven zahrnuje identifikaci částí vašeho dataframe, které chcete cílit, provedení potřebných transformací dat, přiřazení hodnot os x a y, rozhodnutí o typu grafu a následné zobrazení grafu.
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-`ggplot2` je systém pro deklarativní vytváření grafiky založený na Gramatice grafiky. [Gramatika grafiky](https://en.wikipedia.org/wiki/Ggplot2) je obecné schéma pro vizualizaci dat, které rozděluje grafy na sémantické komponenty, jako jsou měřítka a vrstvy. Jinými slovy, snadnost vytváření grafů a diagramů pro jednorozměrná nebo vícerozměrná data s minimálním množstvím kódu činí z `ggplot2` nejoblíbenější balíček používaný pro vizualizace v R. Uživatel určuje, jak `ggplot2` mapuje proměnné na estetiku, grafické prvky, které se mají použít, a `ggplot2` se postará o zbytek.
+## Prozkoumejte rozpětí křídel pomocí ggplot2
 
-> ✅ Graf = Data + Estetika + Geometrie  
-> - Data odkazují na dataset  
-> - Estetika označuje proměnné, které se mají studovat (proměnné x a y)  
-> - Geometrie odkazuje na typ grafu (čárový graf, sloupcový graf, atd.)  
+Vynikající knihovnou pro vytváření jednoduchých i propracovaných grafů a diagramů různých druhů je [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Obecně tvorba grafů pomocí těchto knihoven zahrnuje výběr částí datového rámce, na které se chcete zaměřit, provedení potřebných transformací dat, přiřazení hodnot osám x a y, rozhodnutí o typu grafu a jeho následné zobrazení.
 
-Vyberte nejlepší geometrii (typ grafu) podle vašich dat a příběhu, který chcete grafem vyprávět.  
+`ggplot2` se řídí principy [Grammar of Graphics](https://en.wikipedia.org/wiki/Ggplot2): způsobu, jak popsat graf pomocí dat, vizuálních mapování a vrstev. **Estetické mapování** propojuje sloupec s vizuální vlastností, například vodorovnou polohou nebo barvou. **Geometrie** určuje prvky, které se mají vykreslit, například body, čáry nebo sloupce.
 
-> - Pro analýzu trendů: čárový, sloupcový  
-> - Pro porovnání hodnot: sloupcový, koláčový, bodový graf  
-> - Pro zobrazení vztahu částí k celku: koláčový  
-> - Pro zobrazení distribuce dat: bodový graf, sloupcový  
-> - Pro zobrazení vztahů mezi hodnotami: čárový, bodový graf, bublinový  
+> ✅ Graf = data + estetika + geometrie
+>
+> - Data označují datovou sadu
+> - Estetika určuje proměnné, které se mají zkoumat (proměnné x a y)
+> - Geometrie označuje typ grafu (čárový graf, sloupcový graf atd.)
 
-✅ Můžete se také podívat na tento popisný [cheatsheet](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) pro ggplot2.
+Vyberte nejvhodnější geometrii (typ grafu) podle svých dat a příběhu, který chcete grafem vyprávět. 
 
-## Vytvoření čárového grafu hodnot rozpětí křídel ptáků
+> - Pro analýzu trendů v čase: čárový graf
+> - Pro porovnání hodnot kategorií: pruhový nebo sloupcový graf
+> - Pro zobrazení vztahu částí k celku: koláčový graf
+> - Pro zobrazení rozdělení číselných hodnot: histogram nebo krabicový graf
+> - Pro zobrazení vztahů mezi dvěma měřeními: bodový graf
 
-Otevřete konzoli R a importujte dataset.  
-> Poznámka: Dataset je uložen v kořenovém adresáři tohoto repozitáře ve složce `/data`.
+✅ Můžete se také podívat na tento názorný [tahák](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) pro ggplot2.
 
-Importujte dataset a podívejte se na jeho hlavičku (prvních 5 řádků dat).
+## Vytvořte čárový graf hodnot rozpětí ptačích křídel
+
+Otevřete konzoli R, nastavte adresář této lekce jako pracovní adresář a importujte datovou sadu. Než začnete, připravte prostředí R s balíčky `ggplot2` a `dplyr` ze zdroje balíčků schváleného vaší institucí. Žádný z příkladů balíčky neinstaluje; viz [pokyny k ověření prostředí R](../README.md).
+> Poznámka: Datová sada je uložena v kořenovém adresáři tohoto repozitáře ve složce `/data` .
+
+Importujme datovou sadu a prohlédněme si její první řádky. Funkce R `head()` standardně zobrazuje šest řádků; následující tabulka je pětiřádkový výňatek.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
-```  
-Hlavička dat obsahuje směs textu a čísel:
+```
 
-|      | Název                        | VědeckýNázev           | Kategorie             | Řád          | Čeleď    | Rod         | StavOchrany         | MinDélka | MaxDélka | MinHmotnost | MaxHmotnost | MinRozpětí | MaxRozpětí |
+Na začátku dat se nachází kombinace textu a čísel:
+
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Černobřichá pižmovka         | Dendrocygna autumnalis | Kachny/Husy/Vodní ptáci | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Pižmovka rezavá              | Dendrocygna bicolor    | Kachny/Husy/Vodní ptáci | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Sněžná husa                  | Anser caerulescens     | Kachny/Husy/Vodní ptáci | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Rossova husa                 | Anser rossii           | Kachny/Husy/Vodní ptáci | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Husa běločelá                | Anser albifrons        | Kachny/Husy/Vodní ptáci | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | Husička podzimní | Dendrocygna autumnalis | Kachny/Husy/Vodní ptáci | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Husička plavá       | Dendrocygna bicolor    | Kachny/Husy/Vodní ptáci | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Husa sněžní                   | Anser caerulescens     | Kachny/Husy/Vodní ptáci | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Husa Rossova                 | Anser rossii           | Kachny/Husy/Vodní ptáci | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Husa běločelá  | Anser albifrons        | Kachny/Husy/Vodní ptáci | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Začněme vykreslením některých číselných dat pomocí základního čárového grafu. Předpokládejme, že chcete zobrazit maximální rozpětí křídel těchto zajímavých ptáků.
+Vykresleme maximální hodnoty rozpětí křídel. Délky a rozpětí křídel jsou považovány za hodnoty v centimetrech (cm), tělesná hmotnost za hodnoty v gramech (g); podezřelé hodnoty prozkoumáme níže.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
-```  
-Zde nainstalujete balíček `ggplot2` a poté jej importujete do pracovního prostoru pomocí příkazu `library("ggplot2")`. Pro vykreslení jakéhokoliv grafu v ggplot se používá funkce `ggplot()` a vy specifikujete dataset, proměnné x a y jako atributy. V tomto případě použijeme funkci `geom_line()`, protože chceme vykreslit čárový graf.
+```
 
-![MaxRozpětí-lineplot](../../../../../translated_images/cs/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
+Zde načtete již nainstalovaný balíček `ggplot2` pomocí `library("ggplot2")`. `ggplot()` určuje datovou sadu a proměnné na osách; `geom_line()` přidává čáru. Názvy ptáků netvoří časovou řadu, takže tato první čára slouží k průzkumu hodnot, nikoli jako důkaz trendu.
 
-Co si okamžitě všimnete? Zdá se, že existuje alespoň jeden odlehlý bod - to je docela rozpětí křídel! Rozpětí křídel přesahující 2000 centimetrů odpovídá více než 20 metrům - potulují se v Minnesotě pterodaktylové? Pojďme to prozkoumat.
+![MaxWingspan-lineplot](../../../../../translated_images/cs/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-Zatímco byste mohli rychle seřadit data v Excelu a najít tyto odlehlé body, které jsou pravděpodobně překlepy, pokračujte ve vizualizačním procesu přímo z grafu.
+Čeho si okamžitě všimnete? Zdá se, že existuje alespoň jedna odlehlá hodnota – to je tedy rozpětí křídel! Rozpětí křídel přes 2000 centimetrů odpovídá více než 20 metrům – potulují se snad po Minnesotě pterodaktylové? Pojďme to prozkoumat.
 
-Přidejte popisky na osu x, aby bylo vidět, o jaké ptáky se jedná:
+Tato neobvyklá měření byste mohli vyhledat seřazením v Excelu. Zde je dále prozkoumejte přímo v grafu; neopravujte je bez ověření zdroje a jednotek.
+
+Přidejte na osu x popisky, které ukážou, o jaké ptáky jde:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -72,30 +77,32 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   xlab("Birds") +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
-```  
-Specifikujeme úhel v `theme` a specifikujeme popisky os x a y pomocí `xlab()` a `ylab()` respektive. Funkce `ggtitle()` dává grafu/jednotce název.
+```
 
-![MaxRozpětí-lineplot-vylepšený](../../../../../translated_images/cs/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+Úhel určíme v `theme` a popisky os x a y určíme pomocí `xlab()` a `ylab()` . Pomocí `ggtitle()` pojmenujeme graf/diagram.
 
-I při rotaci popisků na 45 stupňů je jich příliš mnoho na čtení. Zkusme jinou strategii: označme pouze odlehlé body a nastavme popisky přímo v grafu. Můžete použít bodový graf, abyste vytvořili více prostoru pro popisky:
+![MaxWingspan-lineplot-improved](../../../../../translated_images/cs/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+
+I když jsou popisky otočeny o 45 stupňů, je jich příliš mnoho na to, aby se daly číst. Zkusme jinou strategii: označíme pouze odlehlé hodnoty a umístíme popisky přímo do grafu. K vytvoření většího prostoru pro popisky můžete použít bodový graf:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
-```  
-Co se zde děje? Použili jste funkci `geom_point()` k vykreslení bodů. S tím jste přidali popisky pro ptáky, kteří měli `MaxRozpětí > 500`, a také skryli popisky na ose x, aby byl graf přehlednější.
+  ggtitle("Max Wingspan in Centimeters")
+```
 
-Co objevíte?
+Co se tu děje? Použili jste funkci `geom_point()` k vykreslení bodů. Díky tomu jste přidali popisky ptáků, jejichž `MaxWingspan > 500` , a také jste skryli popisky na ose x, aby byl graf přehlednější. 
 
-![MaxRozpětí-scatterplot](../../../../../translated_images/cs/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
+Co jste zjistili?
 
-## Filtrování dat
+![MaxWingspan-scatterplot](../../../../../translated_images/cs/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
 
-Jak orel bělohlavý, tak sokol prériový, i když pravděpodobně velmi velcí ptáci, se zdají být chybně označeni, s přidanou nulou k jejich maximálnímu rozpětí křídel. Je nepravděpodobné, že byste potkali orla bělohlavého s rozpětím křídel 25 metrů, ale pokud ano, dejte nám vědět! Vytvořme nový dataframe bez těchto dvou odlehlých bodů:
+## Filtrujte data
+
+Orel bělohlavý a raroh prériový mají zaznamenána neobvykle velká rozpětí křídel. **Odlehlá hodnota** je hodnota vzdálená od většiny ostatních hodnot; může odrážet nesoulad jednotek, chybu při záznamu nebo skutečné pozorování. Samotný graf nám neřekne, o kterou možnost jde. Vytvořte samostatný datový rámec s rozpětími křídel menšími než 500 cm, abyste mohli porovnat zbývající hodnoty:
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -107,115 +114,105 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   ggtitle("Max Wingspan in Centimeters") + 
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
-```  
-Vytvořili jsme nový dataframe `birds_filtered` a poté vykreslili bodový graf. Filtrováním odlehlých bodů jsou vaše data nyní soudržnější a srozumitelnější.
+```
 
-![MaxRozpětí-scatterplot-vylepšený](../../../../../translated_images/cs/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
+Pro tuto ilustraci rozpětí křídel jsme vytvořili samostatný datový rámec `birds_filtered` . Původní data `birds` zachovejte pro počítání a další měření: podezřelé rozpětí křídel nezneplatňuje kategorii ani hmotnost ptáka. Před opravou nebo odstraněním pozorování ověřte jednotky ve zdroji.
 
-Nyní, když máme čistší dataset alespoň z hlediska rozpětí křídel, pojďme objevit více o těchto ptácích.
+![MaxWingspan-scatterplot-improved](../../../../../translated_images/cs/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Zatímco čárové a bodové grafy mohou zobrazovat informace o hodnotách dat a jejich distribucích, chceme přemýšlet o hodnotách obsažených v tomto datasetu. Mohli byste vytvořit vizualizace, které odpoví na následující otázky o množství:
+Nyní, když lze zbývající rozpětí křídel snadněji porovnat, se vraťte k úplné datové sadě a prozkoumejte další otázky.
 
-> Kolik kategorií ptáků existuje a jaké jsou jejich počty?  
-> Kolik ptáků je vyhynulých, ohrožených, vzácných nebo běžných?  
-> Kolik je různých rodů a řádů podle terminologie Linnaeuse?  
-## Prozkoumání sloupcových grafů
+Čárové a bodové grafy sice mohou zobrazovat informace o hodnotách dat a jejich rozdělení, chceme se však zamyslet nad hodnotami obsaženými v této datové sadě. Mohli byste vytvořit vizualizace, které odpovědí na následující otázky týkající se počtů:
 
-Sloupcové grafy jsou praktické, když potřebujete zobrazit seskupení dat. Pojďme prozkoumat kategorie ptáků, které existují v tomto datasetu, abychom zjistili, která je nejběžnější podle počtu.  
-Vytvořme sloupcový graf na filtrovaných datech.
+> - Kolik uvedených druhů patří do jednotlivých kategorií ptáků?
+> - Kolik uvedených druhů má jednotlivé zaznamenané stupně ohrožení?
+> - Kolik uvedených druhů patří do jednotlivých rodů nebo řádů (skupin biologické klasifikace)?
+
+## Prozkoumejte sloupcové grafy
+
+Sloupcové grafy jsou praktické, když potřebujete zobrazit skupiny dat. Prozkoumejme kategorie ptáků v této datové sadě a zjistěme, která obsahuje nejvíce druhů.
+Spočítejme druhy v původní datové sadě. Neskládejte délky, hmotnosti a rozpětí křídel na sebe: jejich různé jednotky nelze smysluplně sčítat.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
+```
 
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
+Pomocí [funkce balíčku dplyr `count()` lze](https://dplyr.tidyverse.org/reference/count.html) získat jeden řádek pro každou kategorii. `geom_col()` používá tyto počty jako výšky sloupců. Jejich součet odpovídá všem 443 druhům.
 
-```  
-V následujícím úryvku instalujeme balíčky [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) a [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0), které pomáhají manipulovat a seskupovat data za účelem vykreslení seskupeného sloupcového grafu. Nejprve seskupíte data podle `Kategorie` ptáků a poté shrnete sloupce `MinDélka`, `MaxDélka`, `MinHmotnost`, `MaxHmotnost`, `MinRozpětí`, `MaxRozpětí`. Poté vykreslíte sloupcový graf pomocí balíčku `ggplot2` a specifikujete barvy pro různé kategorie a popisky.
+Názvy kategorií se na vodorovné ose tísní. Můžeme je učinit čitelnějšími, aniž bychom změnili počty.
 
-![Seskupený sloupcový graf](../../../../../translated_images/cs/stacked-bar-chart.0c92264e89da7b39.webp)
-
-Tento sloupcový graf je však nečitelný, protože obsahuje příliš mnoho neseskupených dat. Musíte vybrat pouze data, která chcete vykreslit, takže se podívejme na délku ptáků podle jejich kategorie.
-
-Filtrovat data tak, aby obsahovala pouze kategorii ptáků.
-
-Protože existuje mnoho kategorií, můžete tento graf zobrazit vertikálně a upravit jeho výšku, aby zahrnoval všechna data:
+Protože je kategorií mnoho, umístěte jejich popisky na svislou osu a použijte vodorovné pruhy:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
-```  
-Nejprve spočítáte unikátní hodnoty ve sloupci `Kategorie` a poté je seřadíte do nového dataframe `birds_count`. Tato seřazená data jsou poté faktorizována na stejné úrovni, aby byla vykreslena ve správném pořadí. Pomocí `ggplot2` poté vykreslíte data ve sloupcovém grafu. Funkce `coord_flip()` vykreslí horizontální sloupce.
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
+```
 
-![Kategorie-délka](../../../../../translated_images/cs/category-length.7e34c296690e85d6.webp)
+`count()` počítá řádky pro každou kategorii a `sort = TRUE` řadí počty od největšího po nejmenší. Nastavení úrovní faktoru zachová toto pořadí kategorií v grafu. `coord_flip()` prohodí osy a vytvoří vodorovné pruhy.
 
-Tento sloupcový graf poskytuje dobrý přehled o počtu ptáků v každé kategorii. Na první pohled vidíte, že největší počet ptáků v této oblasti patří do kategorie Kachny/Husy/Vodní ptáci. Minnesota je "země 10 000 jezer", takže to není překvapivé!
+![category-length](../../../../../translated_images/cs/category-length.7e34c296690e85d6.webp)
 
-✅ Vyzkoušejte některé další počty v tomto datasetu. Překvapí vás něco?
+Kategorie Kachny/Husy/Vodní ptáci má nejvíce uvedených druhů: 45. To neznamená, že obsahuje nejvíce jednotlivých ptáků v Minnesotě; datová sada početnost neměří. Vedle grafu uveďte `birds_count` jako tabulku, aby čtenáři mohli zjistit přesné hodnoty, aniž by se museli spoléhat na obrázek.
+
+✅ Vyzkoušejte v této datové sadě i další počty. Překvapilo vás něco?
 
 ## Porovnávání dat
 
-Můžete zkusit různé porovnání seskupených dat vytvořením nových os. Zkuste porovnání MaxDélky ptáků podle jejich kategorie:
+Vytvořením nových os můžete vyzkoušet různá porovnání seskupených dat. Zkuste porovnat hodnotu MaxLength ptáků podle kategorií:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
-```  
-Seskupíme data `birds_filtered` podle `Kategorie` a poté vykreslíme sloupcový graf.
+```
 
-![Porovnávání dat](../../../../../translated_images/cs/comparingdata.f486a450d61c7ca5.webp)
+Shrneme původní data `birds` podle `Category`: největší maximální a nejmenší minimální délku v každé kategorii v centimetrech. Tyto dva extrémy mohou patřit různým druhům; nejde o rozsah délky jednoho ptáka.
 
-Nic zde není překvapivé: kolibříci mají nejmenší MaxDélku ve srovnání s pelikány nebo husami. Je dobré, když data dávají logický smysl!
+![porovnávání dat](../../../../../translated_images/cs/comparingdata.f486a450d61c7ca5.webp)
 
-Můžete vytvořit zajímavější vizualizace sloupcových grafů překrýváním dat. Pojďme překrýt Minimální a Maximální délku na dané kategorii ptáků:
+Porovnejte hodnoty s tím, co o těchto ptácích očekáváte, ale než výsledek přijmete, zkontrolujte tabulku. Graf, který vypadá věrohodně, není důkazem správnosti podkladových měření.
+
+Zajímavější sloupcové vizualizace můžete vytvořit překrytím dat. Překryjme minimální a maximální délku v dané kategorii ptáků:
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MaxLength), stat="identity", position ="identity",  fill='blue') +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
-```  
-![Překryté hodnoty](../../../../../translated_images/cs/superimposed-values.5363f0705a1da416.webp)
+```
+
+![překryté hodnoty](../../../../../translated_images/cs/superimposed-values.5363f0705a1da416.webp)
+
+Modrý pruh ukazuje největší zaznamenanou maximální délku v kategorii; oranžový ukazuje nejmenší minimální délku. Pruhy se překrývají, nesčítají se. Uveďte tyto hodnoty v tabulce a vysvětlete barvy, aby čtenáři nemuseli význam obou pruhů odhadovat.
 
 ## 🚀 Výzva
 
-Tento dataset ptáků nabízí bohatství informací o různých typech ptáků v konkrétním ekosystému. Prohledejte internet a zjistěte, zda najdete jiné datasety zaměřené na ptáky. Procvičte si vytváření grafů a diagramů kolem těchto ptáků, abyste objevili fakta, která jste si neuvědomovali.  
-## [Kvíz po přednášce](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+Tato datová sada ptáků nabízí množství informací o různých typech ptáků v určitém ekosystému. Prohledejte internet a zjistěte, zda najdete další datové sady zaměřené na ptáky. Procvičte si tvorbu grafů o těchto ptácích a objevte skutečnosti, které jste dosud neznali.
 
-## Přehled & Samostudium
+## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-Tato první lekce vám poskytla informace o tom, jak používat `ggplot2` k vizualizaci množství. Proveďte výzkum o dalších způsobech práce s datovými sadami pro vizualizaci. Prozkoumejte a vyhledejte datové sady, které byste mohli vizualizovat pomocí jiných balíčků, jako jsou [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) a [Plotly](https://github.com/plotly/plotly.R#readme).
+## Opakování a samostudium
 
-## Úkol  
-[Čáry, body a sloupce](assignment.md)
+Použili jste `ggplot2` k vizualizaci množství. Pro dobrovolné procvičení prozkoumejte jinou vizualizační knihovnu, například [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) nebo [Plotly](https://github.com/plotly/plotly.R#readme), a porovnejte, jak zobrazuje stejná data.
+
+## Zadání
+
+[Čárové, bodové a sloupcové grafy](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za závazný zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

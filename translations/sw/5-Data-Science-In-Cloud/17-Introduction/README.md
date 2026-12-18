@@ -1,99 +1,125 @@
-# Utangulizi wa Sayansi ya Takwimu katika Wingu
+# Utangulizi wa Sayansi ya Data kwenye Wingu
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/17-DataScience-Cloud.0df76ac874805c14.webp)|
+|![ Mchoro wa muhtasari uliotengenezwa na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
-| Sayansi ya Takwimu Katika Wingu: Utangulizi - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
+| Sayansi ya Data katika Wingu: Utangulizi - _Mchoro wa muhtasari uliotengenezwa na [@nitya](https://twitter.com/nitya)_ |
 
 
-Katika somo hili, utajifunza kanuni za msingi za Wingu, kisha utaona kwa nini inaweza kuwa ya kuvutia kwako kutumia huduma za Wingu kuendesha miradi yako ya sayansi ya takwimu, na tutatazama mifano ya miradi ya sayansi ya takwimu inayotekelezwa katika Wingu. 
+Katika somo hili, utajifunza kanuni za msingi za Wingu, kisha utaona kwa nini inaweza kukuvutia kutumia huduma za Wingu kuendesha miradi yako ya sayansi ya data, na tutaangalia baadhi ya mifano ya miradi ya sayansi ya data inayoendeshwa kwenye Wingu. 
 
-## [Maswali ya Kabla ya Somo](https://ff-quizzes.netlify.app/en/ds/quiz/32)
 
-## Wingu ni Nini?
+## [Jaribio la Kabla ya Somo](https://ff-quizzes.netlify.app/en/ds/quiz/32)
 
-Wingu, au Kompyuta ya Wingu, ni utoaji wa huduma mbalimbali za kompyuta kwa malipo kulingana na matumizi, zinazohifadhiwa kwenye miundombinu kupitia mtandao. Huduma hizi zinajumuisha suluhisho kama uhifadhi, hifadhidata, mitandao, programu, uchanganuzi, na huduma za akili. 
 
-Kwa kawaida tunatofautisha Wingu la Umma, Wingu la Kibinafsi, na Wingu Mseto kama ifuatavyo:
+## Wingu ni nini?
 
-* Wingu la Umma: wingu la umma linamilikiwa na kuendeshwa na mtoa huduma wa wingu wa tatu ambaye hutoa rasilimali zake za kompyuta kupitia mtandao kwa umma.
-* Wingu la Kibinafsi: linahusu rasilimali za kompyuta za wingu zinazotumiwa pekee na biashara au shirika moja, na huduma na miundombinu inayodumishwa kwenye mtandao wa kibinafsi.
-* Wingu Mseto: wingu mseto ni mfumo unaochanganya wingu la umma na wingu la kibinafsi. Watumiaji huchagua kituo cha data cha ndani, huku wakiruhusu data na programu kuendeshwa kwenye wingu moja au zaidi la umma.
+Wingu, au kompyuta ya wingu, ni utoaji wa huduma mbalimbali za kompyuta zinazolipiwa kulingana na matumizi na kupangishwa kwenye miundombinu inayopatikana kupitia intaneti. Huduma hizi zinajumuisha suluhisho kama vile hifadhi, hifadhidata, mitandao, programu, uchanganuzi na huduma mahiri. 
 
-Huduma nyingi za kompyuta ya wingu huangukia katika makundi matatu: Miundombinu kama Huduma (IaaS), Jukwaa kama Huduma (PaaS), na Programu kama Huduma (SaaS).
+Kwa kawaida tunatofautisha mawingu ya Umma, Binafsi na Mseto kama ifuatavyo: 
 
-* Miundombinu kama Huduma (IaaS): watumiaji hukodisha miundombinu ya IT kama seva na mashine za kawaida (VMs), uhifadhi, mitandao, mifumo ya uendeshaji.
-* Jukwaa kama Huduma (PaaS): watumiaji hukodisha mazingira ya kuendeleza, kujaribu, kutoa, na kusimamia programu za programu. Watumiaji hawahitaji kuwa na wasiwasi kuhusu kusanidi au kusimamia miundombinu ya msingi ya seva, uhifadhi, mitandao, na hifadhidata zinazohitajika kwa maendeleo.
-* Programu kama Huduma (SaaS): watumiaji hupata ufikiaji wa programu za programu kupitia mtandao, kwa mahitaji na kwa kawaida kwa msingi wa usajili. Watumiaji hawahitaji kuwa na wasiwasi kuhusu kuhifadhi na kusimamia programu, miundombinu ya msingi au matengenezo, kama masasisho ya programu na usalama.
+* Wingu la umma: linamilikiwa na kuendeshwa na mtoa huduma wa wingu wa kampuni nyingine, ambaye huwapa umma rasilimali zake za kompyuta kupitia Intaneti. 
+* Wingu binafsi: linamaanisha rasilimali za kompyuta ya wingu zinazotumiwa na biashara au shirika moja pekee, huku huduma na miundombinu vikidumishwa kwenye mtandao binafsi. 
+* Wingu mseto: huunganisha miundombinu ya wingu binafsi au ya ndani ya shirika na huduma za wingu la umma, na kuliruhusu shirika kuchagua mahali pa kuhifadhi na kuendesha kazi na data mbalimbali.
 
-Baadhi ya watoa huduma wakubwa wa Wingu ni Amazon Web Services, Google Cloud Platform, na Microsoft Azure.
+Huduma nyingi za kompyuta ya wingu huangukia katika kategoria tatu: Miundombinu kama Huduma (IaaS), Jukwaa kama Huduma (PaaS) na Programu kama Huduma (SaaS).
 
-## Kwa Nini Uchague Wingu kwa Sayansi ya Takwimu?
+* Miundombinu kama Huduma (IaaS): watumiaji hukodisha miundombinu ya TEHAMA kama vile seva na mashine pepe (VMs), hifadhi, mitandao na mifumo ya uendeshaji 
+* Jukwaa kama Huduma (PaaS): watumiaji hukodisha mazingira ya kuunda, kujaribu, kuwasilisha na kudhibiti programu za programu. Watumiaji hawahitaji kuhangaikia kusanidi au kudhibiti miundombinu ya msingi ya seva, hifadhi, mtandao na hifadhidata inayohitajika kwa ajili ya uundaji. 
+* Programu kama Huduma (SaaS): watumiaji hupata ufikiaji wa programu kupitia Intaneti, wanapozihitaji na kwa kawaida kwa msingi wa usajili. Watumiaji hawahitaji kuhangaikia kupangisha na kudhibiti programu, miundombinu yake ya msingi au matengenezo yake, kama vile masasisho ya programu na viraka vya usalama. 
 
-Wataalamu wa maendeleo na IT huchagua kufanya kazi na Wingu kwa sababu nyingi, ikiwa ni pamoja na zifuatazo:
+Baadhi ya watoa huduma wakubwa zaidi wa Wingu ni Amazon Web Services, Google Cloud Platform na Microsoft Azure.
 
-* Ubunifu: unaweza kuimarisha programu zako kwa kuunganisha huduma za ubunifu zilizoundwa na watoa huduma wa Wingu moja kwa moja kwenye programu zako.
-* Urahisi: unalipa tu kwa huduma unazohitaji na unaweza kuchagua kutoka kwa huduma mbalimbali. Kwa kawaida unalipa kulingana na matumizi na kubadilisha huduma zako kulingana na mahitaji yanayobadilika.
-* Bajeti: huhitaji kufanya uwekezaji wa awali kununua vifaa na programu, kusanidi na kuendesha vituo vya data vya ndani, na unaweza kulipa tu kwa kile unachotumia.
-* Uwezo wa kupanuka: rasilimali zako zinaweza kupanuka kulingana na mahitaji ya mradi wako, ambayo ina maana kwamba programu zako zinaweza kutumia nguvu zaidi au kidogo ya kompyuta, uhifadhi, na upana wa bendi, kwa kubadilika na mambo ya nje wakati wowote.
-* Uzalishaji: unaweza kuzingatia biashara yako badala ya kutumia muda kwenye kazi ambazo zinaweza kusimamiwa na mtu mwingine, kama kusimamia vituo vya data.
-* Uaminifu: Kompyuta ya Wingu inatoa njia kadhaa za kuhifadhi data yako mara kwa mara na unaweza kusanidi mipango ya kurejesha maafa ili kuendelea na biashara na huduma zako, hata wakati wa mgogoro.
-* Usalama: unaweza kufaidika na sera, teknolojia, na udhibiti unaoimarisha usalama wa mradi wako.
+Wajibu unashirikiwa: hata mtoa huduma anaposimamia seva na masasisho ya
+programu, bado unahitaji kuweka ruhusa zinazofaa za data, vidhibiti vya ufikiaji,
+maamuzi ya usanidi na muda wa kuhifadhi data. Kulipa kulingana na matumizi hakumaanishi kuwa kuna kikomo cha matumizi.
+Hifadhi na sehemu ya mwisho ya utabiri iliyotolewa rasilimali zinaweza kuendelea kutoza gharama hata kama hakuna kazi ya
+mafunzo inayoendeshwa.
 
-Hizi ni baadhi ya sababu za kawaida kwa nini watu huchagua kutumia huduma za Wingu. Sasa kwa kuwa tunaelewa vyema Wingu ni nini na faida zake kuu, hebu tuangalie zaidi kazi za wanasayansi wa takwimu na watengenezaji wanaofanya kazi na data, na jinsi Wingu linaweza kuwasaidia kukabiliana na changamoto kadhaa wanazoweza kukutana nazo:
+## Kwa Nini Uchague Wingu kwa Sayansi ya Data? 
 
-* Kuhifadhi kiasi kikubwa cha data: badala ya kununua, kusimamia, na kulinda seva kubwa, unaweza kuhifadhi data yako moja kwa moja katika wingu, kwa suluhisho kama Azure Cosmos DB, Azure SQL Database, na Azure Data Lake Storage.
-* Kufanya Muunganisho wa Data: muunganisho wa data ni sehemu muhimu ya Sayansi ya Takwimu, inayokuwezesha kufanya mabadiliko kutoka ukusanyaji wa data hadi kuchukua hatua. Kwa huduma za muunganisho wa data zinazotolewa katika wingu, unaweza kukusanya, kubadilisha, na kuunganisha data kutoka vyanzo mbalimbali kwenye hifadhi moja ya data, kwa Data Factory.
-* Kuchakata data: kuchakata kiasi kikubwa cha data kunahitaji nguvu nyingi za kompyuta, na si kila mtu ana ufikiaji wa mashine zenye nguvu za kutosha kwa hilo, ndiyo sababu watu wengi huchagua kutumia moja kwa moja nguvu kubwa ya kompyuta ya wingu kuendesha na kupeleka suluhisho zao.
-* Kutumia huduma za uchanganuzi wa data: huduma za wingu kama Azure Synapse Analytics, Azure Stream Analytics, na Azure Databricks husaidia kubadilisha data yako kuwa maarifa yanayoweza kutekelezwa.
-* Kutumia huduma za Kujifunza kwa Mashine na akili ya data: badala ya kuanza kutoka mwanzo, unaweza kutumia algoriti za kujifunza kwa mashine zinazotolewa na mtoa huduma wa wingu, kwa huduma kama AzureML. Unaweza pia kutumia huduma za utambuzi kama hotuba-kwa-maandishi, maandishi-kwa-hotuba, maono ya kompyuta, na zaidi.
+Wasanidi programu na wataalamu wa TEHAMA huchagua kufanya kazi na Wingu kwa sababu nyingi, zikiwemo zifuatazo:
 
-## Mifano ya Sayansi ya Takwimu katika Wingu
+* Ubunifu: unaweza kuwezesha programu zako kwa kuunganisha moja kwa moja ndani yake huduma bunifu zilizoundwa na watoa huduma wa Wingu.
+* Unyumbufu: unalipia tu huduma unazohitaji na unaweza kuchagua kutoka kwenye huduma mbalimbali. Kwa kawaida unalipa kulingana na matumizi na kurekebisha huduma zako kulingana na mahitaji yako yanayobadilika. 
+* Bajeti: huhitaji kufanya uwekezaji wa awali kununua maunzi na programu, kusanidi na kuendesha vituo vya data vya ndani, na unaweza kulipia tu unachotumia. 
+* Uwezo wa kupanuka: rasilimali zako zinaweza kupanuliwa au kupunguzwa kulingana na mahitaji ya mradi wako. Hii inamaanisha kuwa programu zako zinaweza kutumia nguvu zaidi au kidogo ya kompyuta, hifadhi na kipimo data, kwa kuendana na hali za nje wakati wowote. 
+* Uzalishaji: unaweza kuzingatia biashara yako badala ya kutumia muda kwenye kazi zinazoweza kusimamiwa na mtu mwingine, kama vile kusimamia vituo vya data. 
+* Uaminifu: Kompyuta ya Wingu hutoa njia kadhaa za kuhifadhi nakala za data yako mfululizo, na unaweza kuweka mipango ya kurejesha huduma baada ya janga ili biashara na huduma zako ziendelee kufanya kazi, hata wakati wa matatizo.
+* Usalama: unaweza kunufaika na sera, teknolojia na vidhibiti vinavyoimarisha usalama wa mradi wako. 
 
-Hebu tufanye hili kuwa dhahiri zaidi kwa kuangalia baadhi ya hali.
+ Hizi ni baadhi ya sababu zinazowafanya watu wengi kuchagua kutumia huduma za Wingu. Sasa kwa kuwa tunaelewa vizuri zaidi Wingu ni nini na faida zake kuu ni zipi, tuangalie kwa undani zaidi kazi za wanasayansi wa data na wasanidi programu wanaofanya kazi na data, na jinsi Wingu linavyoweza kuwasaidia kukabiliana na changamoto mbalimbali: 
 
-### Uchambuzi wa hisia za mitandao ya kijamii kwa wakati halisi
-Tutaanza na hali inayojulikana inayosomwa na watu wanaoanza na kujifunza kwa mashine: uchambuzi wa hisia za mitandao ya kijamii kwa wakati halisi.
+* Kuhifadhi kiasi kikubwa cha data: badala ya kununua, kusimamia na kulinda seva kubwa, unaweza kuhifadhi data yako moja kwa moja kwenye wingu, ukitumia suluhisho kama Azure Cosmos DB, Azure SQL Database na Azure Data Lake Storage.
+* Kuunganisha data: uunganishaji wa data ni sehemu muhimu ya Sayansi ya Data inayokuwezesha kubadilika kutoka kukusanya data hadi kuchukua hatua. Kwa huduma za uunganishaji wa data zinazotolewa kwenye wingu, unaweza kukusanya, kubadilisha na kuunganisha data kutoka vyanzo mbalimbali kwenye ghala moja la data, ukitumia Data Factory. 
+* Kuchakata data: kuchakata kiasi kikubwa cha data kunahitaji nguvu nyingi za kompyuta, na si kila mtu anaweza kufikia mashine zenye nguvu za kutosha. Ndiyo maana watu wengi huchagua kutumia moja kwa moja uwezo mkubwa wa kompyuta wa wingu kuendesha na kusambaza suluhisho zao. 
+* Kutumia huduma za uchanganuzi wa data: huduma za wingu kama Azure Synapse Analytics, Azure Stream Analytics na Azure Databricks hukusaidia kubadilisha data yako kuwa maarifa yanayoweza kutumika. 
+* Kutumia huduma za Kujifunza kwa Mashine na akili ya data: badala ya kuanza kutoka mwanzo, unaweza kutumia algoriti za kujifunza kwa mashine zinazotolewa na mtoa huduma wa wingu, kupitia huduma kama AzureML. Unaweza pia kutumia huduma za utambuzi kama vile kubadilisha matamshi kuwa maandishi, maandishi kuwa matamshi, kuona kwa kompyuta na mengineyo.
 
-Tuseme unaendesha tovuti ya habari na unataka kutumia data ya moja kwa moja kuelewa ni maudhui gani wasomaji wako wanaweza kuvutiwa nayo. Ili kujua zaidi kuhusu hilo, unaweza kujenga programu inayofanya uchambuzi wa hisia za data kutoka machapisho ya Twitter, kwenye mada zinazohusiana na wasomaji wako.
+## Malengo ya kujifunza na masharti ya awali
 
-Viashiria muhimu utakavyotazama ni idadi ya tweets kwenye mada maalum (hashtags) na hisia, ambayo inatathminiwa kwa kutumia zana za uchambuzi zinazofanya uchambuzi wa hisia kuhusu mada zilizotajwa.
+Tumia mzunguko wa maisha wa data kueleza wakati ambapo kompyuta ya mbali/na hifadhi ya mbali ni muhimu,
+linganisha majukumu na gharama za huduma za wingu, na utambue wakati ambapo uchanganuzi wa ndani
+unatosha. Hili ni somo la usomaji na/utafiti: hakuna akaunti, usambazaji
+au rasilimali zinazolipiwa zinazohitajika. Masomo mawili yanayofuata yataendelea na Azure Machine
+Learning kwa ML ya kawaida ya data ya jedwali.
 
-Hatua zinazohitajika kuunda mradi huu ni kama ifuatavyo:
+## Mifano ya Sayansi ya Data kwenye Wingu 
 
-* Unda kituo cha matukio kwa pembejeo ya mtiririko, ambacho kitakusanya data kutoka Twitter.
-* Sanidi na anzisha programu ya mteja wa Twitter, ambayo itaita Twitter Streaming APIs.
-* Unda kazi ya Stream Analytics.
-* Bainisha pembejeo na swali la kazi.
-* Unda hifadhi ya matokeo na bainisha matokeo ya kazi.
-* Anzisha kazi.
+Hebu tufanye hili lieleweke zaidi kwa kuangalia mifano kadhaa. 
+ 
+### Uchanganuzi wa hisia za mitandao ya kijamii kwa wakati halisi
 
-Ili kuona mchakato mzima, angalia [nyaraka](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
+Huu ni mfano wa usanifu wa kihistoria, si zoezi linaloweza kuendeshwa. Kufikia
+mapitio haya ya kozi (11 Desemba 2026), data za X za moja kwa moja/Twitter zinahitaji ufikiaji wa API uliothibitishwa kando,
+masharti, faragha,/maamuzi ya ridhaa na bei. Rasilimali za utiririshaji za Azure
+pia zinaweza kusababisha gharama. Usizisanidi kwa ajili ya kazi ya utafiti ya somo hili; tumia sampuli tuli iliyo na leseni inayofaa kujadili muundo huo.
+; tumia sampuli tuli iliyo na leseni inayofaa kujadili muundo huo.
 
-### Uchambuzi wa makala za kisayansi
-Hebu tuchukue mfano mwingine wa mradi ulioundwa na [Dmitry Soshnikov](http://soshnikov.com), mmoja wa waandishi wa mtaala huu.
+Tutaanza na mfano ambao watu wanaoanza kujifunza kwa mashine huuchunguza mara nyingi: uchanganuzi wa hisia za mitandao ya kijamii kwa wakati halisi. 
 
-Dmitry alitengeneza zana inayochambua makala za COVID. Kwa kupitia mradi huu, utaona jinsi unavyoweza kuunda zana inayochota maarifa kutoka kwa makala za kisayansi, kupata maarifa, na kusaidia watafiti kuvinjari makusanyo makubwa ya makala kwa njia bora.
+Tuseme unaendesha tovuti ya habari na unataka kutumia data ya moja kwa moja kuelewa ni maudhui gani ambayo wasomaji wako wanaweza kuyapenda. Ili kujua zaidi kuhusu hilo, unaweza kuunda programu inayochanganua hisia kwa wakati halisi kutoka kwenye machapisho ya Twitter kuhusu mada zinazowahusu wasomaji wako. 
 
-Hebu tuone hatua tofauti zilizotumika kwa hili:
-* Kuchota na kuchakata awali taarifa kwa kutumia [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Kutumia [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) kuendesha usindikaji kwa sambamba.
-* Kuhifadhi na kuuliza taarifa kwa kutumia [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Unda dashibodi ya maingiliano kwa uchunguzi wa data na uoneshaji kwa kutumia Power BI.
+Viashiria muhimu utakavyoangalia ni idadi ya machapisho ya Twitter kuhusu mada maalum (zenye lebo za reli) na hisia, ambazo hubainishwa kwa kutumia zana za uchanganuzi zinazochanganua hisia kuhusu mada zilizobainishwa. 
 
-Ili kuona mchakato mzima, tembelea [blogu ya Dmitry](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/).
+Hatua zinazohitajika kuunda mradi huu ni hizi: 
 
-Kama unavyoona, tunaweza kutumia huduma za Wingu kwa njia nyingi kufanya Sayansi ya Takwimu.
+* Unda kitovu cha matukio kwa ajili ya data inayoingia kwa utiririshaji, kitakachokusanya data kutoka Twitter 
+* Sanidi na uanzishe programu ya mteja wa Twitter itakayoita API za Utiririshaji za Twitter 
+* Unda kazi ya Stream Analytics 
+* Bainisha ingizo la kazi na hoja ya utafutaji 
+* Unda sehemu lengwa ya matokeo na ubainishe matokeo ya kazi 
+* Anzisha kazi 
+
+Ili kuona mchakato mzima, tazama [hati](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
+
+### Uchanganuzi wa makala za kisayansi
+
+Hebu tuangalie mfano mwingine wa mradi ulioundwa na [Dmitry Soshnikov](http://soshnikov.com), mmoja wa waandishi wa mtaala huu. 
+
+Dmitry aliunda zana inayochanganua makala kuhusu COVID. Kwa kupitia mradi huu, utaona jinsi unavyoweza kuunda zana inayotoa maarifa kutoka kwenye makala za kisayansi, kupata ufahamu na kuwasaidia watafiti kuchunguza makusanyo makubwa ya makala kwa ufanisi.
+
+Hebu tuangalie hatua mbalimbali zilizotumika: 
+
+* Kutoa na kuchakata awali taarifa kwa kutumia [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Kutumia [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) ili kuchakata kwa sambamba
+* Kuhifadhi na kuulizia taarifa kwa kutumia [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Kuunda dashibodi shirikishi ya kuchunguza na kuonyesha data kwa kutumia Power BI
+
+Ili kuona mchakato mzima, tembelea [blogu ya Dmitry](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
+ 
+Kama unavyoona, tunaweza kutumia huduma za Wingu kwa njia nyingi kufanya Sayansi ya Data. 
 
 ## Tanbihi
 
 Vyanzo:
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  
 
-## Maswali ya Baada ya Somo
+## Jaribio la Baada ya Somo
 
-## [Maswali ya Baada ya Somo](https://ff-quizzes.netlify.app/en/ds/quiz/33)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/33)
 
 ## Kazi
 
@@ -101,5 +127,7 @@ Vyanzo:
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati asilia katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutokuelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,69 +1,74 @@
 # Mennyiségek vizualizálása
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
+
+|![A mennyiségek vizualizálásának módjait összefoglaló sketchnote](../../../../../translated_images/hu/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Mennyiségek vizualizálása - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Mennyiségek vizualizálása – _A sketchnote készítője: [@nitya](https://twitter.com/nitya)_ |
 
-Ebben a leckében felfedezheted, hogyan használhatod az R nyelvben elérhető számos csomagot és könyvtárat, hogy érdekes vizualizációkat készíts a mennyiségek fogalma köré. Egy tisztított adatállomány segítségével, amely Minnesota madarairól szól, sok érdekes tényt tanulhatsz a helyi vadvilágról.  
-## [Előadás előtti kvíz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+Ebben a leckében az R segítségével hasonlítod össze a méréseket, és számolod meg a kategóriákat egy minnesotai madárfajokat tartalmazó adatkészletben. A 443 sor mindegyike egy fajt ír le, nem egy egyedet vagy egy populációfelmérést. A gyanús mérési értékeket is megvizsgálod, ahelyett hogy feltételeznéd: az előkészített adatkészlet hibátlan.
 
-## Szárnyfesztáv megfigyelése ggplot2-vel
-Egy kiváló könyvtár, amely egyszerű és összetett diagramok és grafikonok készítésére alkalmas, a [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Általánosságban a folyamat, amely során adatokat ábrázolunk ezekkel a könyvtárakkal, magában foglalja az adatkeret azon részeinek azonosítását, amelyeket meg szeretnénk célozni, az adatok szükséges átalakítását, az x és y tengely értékeinek hozzárendelését, a megjelenítendő diagram típusának kiválasztását, majd a diagram megjelenítését.
+## [Lecke előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-A `ggplot2` egy rendszer, amely deklaratív módon hoz létre grafikákat, a grafikai nyelvtan (Grammar of Graphics) alapján. A [grafikai nyelvtan](https://en.wikipedia.org/wiki/Ggplot2) egy általános séma az adatvizualizációhoz, amely a grafikonokat szemantikai összetevőkre bontja, mint például skálák és rétegek. Más szavakkal, az egyszerű kódolással történő univariáns vagy multivariáns adatok grafikonjainak létrehozásának könnyedsége teszi a `ggplot2`-t az R nyelvben a legnépszerűbb vizualizációs csomaggá. A felhasználó megadja a `ggplot2`-nek, hogyan térképezze fel a változókat az esztétikára, milyen grafikai primitíveket használjon, és a `ggplot2` elvégzi a többit.
+## A madarak szárnyfesztávolságának megfigyelése a ggplot2-vel
 
-> ✅ Diagram = Adatok + Esztétika + Geometria
-> - Az adatok az adatállományt jelentik
-> - Az esztétika a vizsgálandó változókat jelöli (x és y változók)
-> - A geometria a diagram típusát jelenti (vonaldiagram, oszlopdiagram stb.)
+A különféle egyszerű és összetett ábrák és diagramok készítésére kiváló könyvtár a [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Általánosságban az adatok ilyen könyvtárakkal történő ábrázolásának folyamata magában foglalja a dataframe megfelelő részeinek kiválasztását, a szükséges adatátalakítások elvégzését, az x- és y-tengely értékeinek hozzárendelését, az ábratípus kiválasztását, majd az ábra megjelenítését.
 
-Válaszd ki a legjobb geometriát (diagramtípust) az adataid és a történet alapján, amit el szeretnél mesélni a diagramon keresztül.
+`ggplot2` a [Grafikák nyelvtana](https://en.wikipedia.org/wiki/Ggplot2): az ábra adatokként, vizuális leképezésekként és rétegekként való leírásának módja. Egy **esztétikai leképezés** egy oszlopot egy vizuális tulajdonsághoz, például a vízszintes pozícióhoz vagy a színhez rendel. Egy **geometria** határozza meg a megrajzolandó jeleket, például pontokat, vonalakat vagy oszlopokat.
 
-> - Trendek elemzéséhez: vonal, oszlop
-> - Értékek összehasonlításához: oszlop, kördiagram, szórásdiagram
-> - Az egészhez való viszony bemutatásához: kördiagram
-> - Az adatok eloszlásának bemutatásához: szórásdiagram, oszlopdiagram
-> - Értékek közötti kapcsolatok bemutatásához: vonal, szórásdiagram, buborékdiagram
+> ✅ Ábra = adatok + esztétikai leképezések + geometria
+>
+> - Az adatok az adatkészletre utalnak
+> - Az esztétikai leképezések a vizsgálandó változókat jelölik (x- és y-változók)
+> - A geometria az ábratípust jelöli (vonaldiagram, oszlopdiagram stb.)
 
-✅ Nézd meg ezt a leíró [cheatsheetet](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) a ggplot2-hez.
+Válaszd ki a megfelelő geometriát (ábratípus) az adataid és az ábrával elmesélni kívánt történet alapján. 
 
-## Készíts vonaldiagramot a madarak szárnyfesztáv értékeiről
+> - Időbeli trendek elemzéséhez: vonaldiagram
+> - Kategóriák értékeinek összehasonlításához: oszlop- vagy sávdiagram
+> - A részek egészhez való viszonyának bemutatásához: kördiagram
+> - Számszerű eloszlás bemutatásához: hisztogram vagy dobozdiagram
+> - Két mérés közötti kapcsolat bemutatásához: szórásdiagram
 
-Nyisd meg az R konzolt, és importáld az adatállományt.  
-> Megjegyzés: Az adatállomány a repo gyökérkönyvtárában található, a `/data` mappában.
+✅ Ezt a leíró [puskalapot](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) is megnézheted a ggplot2-höz.
 
-Importáljuk az adatállományt, és nézzük meg az adatok elejét (első 5 sor).
+## Készíts vonaldiagramot a madarak szárnyfesztávolságáról
+
+Nyisd meg az R-konzolt úgy, hogy ennek a leckének a könyvtára legyen a munkakönyvtárad, és importáld az adatkészletet. Mielőtt elkezdenéd, készítsd elő az R-t a következővel: `ggplot2` és `dplyr` az intézményed által jóváhagyott csomagforrást használva. A példában nem telepítünk csomagokat; lásd az [R-ellenőrzési útmutatót](../README.md).
+> Megjegyzés: Az adatkészlet a tároló gyökérkönyvtárában, a `/data` mappában található.
+
+Importáljuk az adatkészletet, és nézzük meg az első sorait. Az R `head()` alapértelmezés szerint hat sort jelenít meg; az alábbi táblázat öt sort mutat.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
-```  
-Az adatok eleje szöveg és számok keverékét tartalmazza:
+```
 
-|      | Név                          | TudományosNév          | Kategória             | Rend         | Család   | Nemzetség   | TermészetvédelmiStátusz | MinHossz | MaxHossz | MinTestTömeg | MaxTestTömeg | MinSzárnyfesztáv | MaxSzárnyfesztáv |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :--------------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Feketehasú sípoló kacsa      | Dendrocygna autumnalis | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Dendrocygna | LC                     |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Fulvous sípoló kacsa         | Dendrocygna bicolor    | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Dendrocygna | LC                     |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Hóliba                      | Anser caerulescens     | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Anser       | LC                     |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Ross-liba                   | Anser rossii           | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Anser       | LC                     |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Nagy fehérhomlokú lúd       | Anser albifrons        | Kacsák/Ludak/Vízimadarak | Anseriformes | Anatidae | Anser       | LC                     |        64 |        81 |        1930 |        3310 |         130 |         165 |
+Az adatok első soraiban szövegek és számok egyaránt vannak:
 
-Kezdjük el néhány numerikus adat ábrázolását egy alapvető vonaldiagram segítségével. Tegyük fel, hogy szeretnénk látni ezeknek az érdekes madaraknak a maximális szárnyfesztávját.
+|      | Név                         | Tudományos név         | Kategória              | Rend        | Család   | Nem       | Természetvédelmi státusz | Minimális testhossz | Maximális testhossz | Minimális testtömeg | Maximális testtömeg | Minimális szárnyfesztávolság | Maximális szárnyfesztávolság |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Feketehasú fütyülőlúd | Dendrocygna autumnalis | Kacsák/Ludak/Víziszárnyasok | Lúdalakúak | Récefélék | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Rozsdás fütyülőlúd       | Dendrocygna bicolor    | Kacsák/Ludak/Víziszárnyasok | Lúdalakúak | Récefélék | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Hó lúd                   | Anser caerulescens     | Kacsák/Ludak/Víziszárnyasok | Lúdalakúak | Récefélék | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross-lúd                 | Anser rossii           | Kacsák/Ludak/Víziszárnyasok | Lúdalakúak | Récefélék | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Nagy lilik  | Anser albifrons        | Kacsák/Ludak/Víziszárnyasok | Lúdalakúak | Récefélék | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Ábrázoljuk a maximális szárnyfesztávolságokat. A hosszúságokat és a szárnyfesztávolságokat centiméterben (cm)adjuk meg, a testtömeget pedig grammban (g), a gyanús értékeket pedig az alábbiakban megvizsgáljuk.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
-```  
-Itt telepítjük a `ggplot2` csomagot, majd importáljuk a munkaterületre a `library("ggplot2")` paranccsal. Bármilyen diagramot a ggplotban a `ggplot()` függvénnyel készítünk, és megadjuk az adatállományt, az x és y változókat attribútumként. Ebben az esetben a `geom_line()` függvényt használjuk, mivel vonaldiagramot szeretnénk ábrázolni.
+```
+
+Itt betöltöd a már telepített `ggplot2` csomagot ezzel: `library("ggplot2")`. `ggplot()` megadja az adatkészletet és a tengelyváltozókat; `geom_line()` pedig vonalat rajzol. A madárnevek nem idősor adatai, így ez az első vonaldiagram az értékek feltárását szolgálja, és nem egy trend bizonyítéka.
 
 ![MaxWingspan-lineplot](../../../../../translated_images/hu/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-Mit veszel észre azonnal? Úgy tűnik, van legalább egy kiugró érték - ez elég nagy szárnyfesztáv! Egy 2000+ centiméteres szárnyfesztáv több mint 20 métert jelent - vajon Pterodactylusok kószálnak Minnesotában? Vizsgáljuk meg.
+Mit veszel észre rögtön? Úgy tűnik, legalább egy kiugró érték van – ez aztán a szárnyfesztávolság!! A 2000 centiméternél nagyobb szárnyfesztávolság több mint 20 méter – talán pterodaktiluszok kóborolnak Minnesotában? Járjunk utána!
 
-Bár gyorsan rendezhetnéd az adatokat Excelben, hogy megtaláld ezeket a kiugró értékeket, amelyek valószínűleg elírások, folytasd a vizualizációs folyamatot a diagramon belülről.
+Az Excelben sorba rendezhetnéd a méréseket, hogy megtaláld ezeket a szokatlan értékeket. Itt folytasd a vizsgálatukat közvetlenül az ábrán; ne javítsd ki őket anélkül, hogy ellenőriznéd a forrást és a mértékegységeket.
 
-Adj címkéket az x-tengelyhez, hogy megmutasd, milyen madarakról van szó:
+Adj feliratokat az x-tengelyhez, hogy látható legyen, milyen madarakról van szó:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -72,30 +77,32 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   xlab("Birds") +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
-```  
-A szögek megadását a `theme`-ben végezzük, az x és y tengely címkéit pedig a `xlab()` és `ylab()` segítségével adjuk meg. A `ggtitle()` nevet ad a diagramnak/grafikonnak.
+```
+
+A szögek értékét a `theme` adjuk meg, az x- és y-tengely feliratait pedig a `xlab()` és a `ylab()` segítségével, sorrendben. A `ggtitle()` nevet ad az ábrának/diagramnak.
 
 ![MaxWingspan-lineplot-improved](../../../../../translated_images/hu/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
 
-Még a címkék 45 fokos elforgatásával is túl sok van ahhoz, hogy olvasható legyen. Próbáljunk ki egy másik stratégiát: csak a kiugró értékeket címkézzük meg, és helyezzük el a címkéket a diagramon belül. Használhatunk szórásdiagramot, hogy több helyet biztosítsunk a címkézéshez:
+Még 45 fokos szögben elforgatott feliratokkal is túl sok van ahhoz, hogy elolvashassuk őket. Próbáljunk más megoldást: csak a kiugró értékeket címkézzük fel, és helyezzük a címkéket az ábrán belülre. A feliratozáshoz több helyet biztosító szórásdiagramot is használhatsz:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
-```  
-Mi történik itt? A `geom_point()` függvényt használjuk szóráspontok ábrázolására. Ezzel címkéket adtunk azoknak a madaraknak, amelyeknek `MaxWingspan > 500`, és elrejtettük az x tengely címkéit, hogy tisztább legyen a diagram.
+  ggtitle("Max Wingspan in Centimeters")
+```
 
-Mit fedezel fel?
+Mi történik itt? A `geom_point()` függvénnyel szóráspontokat rajzoltál. Ezzel feliratokat adtál azoknak a madaraknak, amelyeknek a `MaxWingspan > 500` értékeit is megjelenítetted, és elrejtetted az x-tengely feliratait, hogy áttekinthetőbb legyen az ábra. 
+
+Mire jutottál?
 
 ![MaxWingspan-scatterplot](../../../../../translated_images/hu/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
 
-## Szűrd az adataidat
+## Szűrd az adatokat
 
-Mind a kopasz sas, mind a prérisólyom, bár valószínűleg nagyon nagy madarak, valószínűleg hibásan vannak címkézve, egy extra 0-val a maximális szárnyfesztávjuknál. Nem valószínű, hogy találkozol egy 25 méteres szárnyfesztávú kopasz sassal, de ha igen, kérlek, értesíts minket! Hozzunk létre egy új adatkeretet ezek nélkül a kiugró értékek nélkül:
+A fehérfejű rétisas és a prérisólyom feljegyzett szárnyfesztávolsága szokatlanul nagy. A **kiugró érték** olyan adat, amely jelentősen eltér a többi értéktől; oka lehet a mértékegységek eltérése, rögzítési hiba vagy valódi megfigyelés. Az ábra önmagában nem árulja el, melyikről van szó. Hozz létre egy külön dataframe-et az 500 cm-nél kisebb szárnyfesztávolságokkal, hogy összehasonlíthasd a többi értéket:
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -107,115 +114,105 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   ggtitle("Max Wingspan in Centimeters") + 
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
-```  
-Létrehoztunk egy új adatkeretet `birds_filtered` néven, majd szórásdiagramot ábrázoltunk. A kiugró értékek kiszűrésével az adataid most összefüggőbbek és érthetőbbek.
+```
+
+Külön dataframe-et hoztunk létre `birds_filtered` ehhez a szárnyfesztávolságot bemutató ábrához. Az eredeti `birds` adatokat tartsd meg a számoláshoz és a többi méréshez: egy gyanús szárnyfesztávolság nem teszi érvénytelenné a madár kategóriáját vagy testtömegét. Javítás vagy eltávolítás előtt ellenőrizd a mértékegységeket a forrásban.
 
 ![MaxWingspan-scatterplot-improved](../../../../../translated_images/hu/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Most, hogy legalább a szárnyfesztáv szempontjából tisztább adatállományunk van, fedezzünk fel többet ezekről a madarakról.
+Most, hogy a fennmaradó szárnyfesztávolságok könnyebben összehasonlíthatók, térj vissza a teljes adatkészlethez, és vizsgálj meg más kérdéseket.
 
-Bár a vonal- és szórásdiagramok információkat tudnak megjeleníteni az adatértékekről és azok eloszlásáról, gondolkodjunk el az adatállományban rejlő értékeken. Készíthetnénk vizualizációkat, hogy megválaszoljuk a következő kérdéseket a mennyiségekről:
+A vonal- és szórásdiagramok megmutathatják az adatértékeket és azok eloszlását, de most az adatkészletben rejlő mennyiségekre összpontosítunk. Készíthetsz ábrákat az alábbi, mennyiségekkel kapcsolatos kérdések megválaszolásához:
 
-> Hány madárkategória van, és milyen számban?  
-> Hány madár kihalt, veszélyeztetett, ritka vagy gyakori?  
-> Hány van a különböző nemzetségek és rendek közül Linnaeus terminológiája szerint?  
-## Fedezzük fel az oszlopdiagramokat
+> - Hány felsorolt faj tartozik az egyes madárkategóriákba?
+> - Hány felsorolt faj tartozik az egyes feljegyzett természetvédelmi státuszokhoz?
+> - Hány felsorolt faj tartozik az egyes nemekhez vagy rendekhez (biológiai rendszertani csoportok)?
 
-Az oszlopdiagramok praktikusak, ha az adatok csoportosítását kell bemutatni. Fedezzük fel, milyen madárkategóriák léteznek ebben az adatállományban, hogy lássuk, melyik a leggyakoribb szám szerint.  
-Készítsünk oszlopdiagramot a szűrt adatok alapján.
+## Fedezd fel az oszlopdiagramokat
+
+Az oszlopdiagramok hasznosak az adatok csoportosításának bemutatására. Vizsgáljuk meg, milyen madárkategóriák vannak ebben az adatkészletben, és szám alapján melyik a leggyakoribb.
+Számoljuk meg a fajokat az eredeti adatkészletben. Ne add össze a testhosszakat, a testtömegeket és a szárnyfesztávolságokat: különböző mértékegységeik miatt nincs értelme összeadni őket.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
+```
 
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
+A [dplyr `count()` függvény](https://dplyr.tidyverse.org/reference/count.html) kategóriánként egy sort ad vissza. `geom_col()` ezeket a darabszámokat használja az oszlopok magasságaként. Összegük mind a 443 fajt adja.
 
-```  
-A következő kódrészletben telepítjük a [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) és [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0) csomagokat, hogy segítsenek az adatok manipulálásában és csoportosításában, majd egy halmozott oszlopdiagramot ábrázolunk. Először csoportosítjuk az adatokat a madár `Category` szerint, majd összesítjük a `MinLength`, `MaxLength`, `MinBodyMass`, `MaxBodyMass`, `MinWingspan`, `MaxWingspan` oszlopokat. Ezután a `ggplot2` csomag segítségével ábrázoljuk az oszlopdiagramot, megadva a különböző kategóriák színeit és címkéit.
+A kategórianevek zsúfolttá teszik a vízszintes tengelyt. A darabszámok megváltoztatása nélkül olvashatóbbá tehetjük őket.
 
-![Halmozott oszlopdiagram](../../../../../translated_images/hu/stacked-bar-chart.0c92264e89da7b39.webp)
-
-Ez az oszlopdiagram azonban olvashatatlan, mert túl sok nem csoportosított adat van. Ki kell választanunk csak azokat az adatokat, amelyeket ábrázolni szeretnénk, így nézzük meg a madarak hosszát kategóriájuk alapján.
-
-Szűrd az adataidat, hogy csak a madár kategóriáját tartalmazza.
-
-Mivel sok kategória van, ezt a diagramot függőlegesen is megjelenítheted, és a magasságát úgy állíthatod be, hogy az összes adat beleférjen:
+Mivel sok kategória van, helyezzük a feliratokat a függőleges tengelyre, és használjunk vízszintes sávokat:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
-```  
-Először megszámoljuk az egyedi értékeket a `Category` oszlopban, majd egy új adatkeretbe `birds_count` néven rendezzük őket. Ez a rendezett adat ugyanazon szinten van faktorizálva, hogy rendezett módon ábrázoljuk. A `ggplot2` segítségével ezután oszlopdiagramot ábrázolunk. A `coord_flip()` vízszintes oszlopokat ábrázol.
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
+```
 
-![Kategória-hossz](../../../../../translated_images/hu/category-length.7e34c296690e85d6.webp)
+`count()` kategóriánként megszámolja a sorokat, a `sort = TRUE` pedig a legnagyobbtól a legkisebbig rendezi a darabszámokat. A faktor szintjeinek beállítása megőrzi ezt a kategóriasorrendet az ábrán. `coord_flip()` felcseréli a tengelyeket, így vízszintes sávokat kapunk.
 
-Ez az oszlopdiagram jó képet ad arról, hogy hány madár van az egyes kategóriákban. Egy pillantás alatt látható, hogy ebben a régióban a legtöbb madár a Kacsák/Ludak/Vízimadarak kategóriába tartozik. Minnesota a "10,000 tó földje", így ez nem meglepő!
+![category-length](../../../../../translated_images/hu/category-length.7e34c296690e85d6.webp)
 
-✅ Próbálj ki néhány más számítást ezen az adatállományon. Meglep valami?
+A kacsák/ludak/víziszárnyasok kategóriájában van a legtöbb felsorolt faj: 45. Ez nem jelenti azt, hogy Minnesotában ez a kategória foglalja magában a legtöbb egyedet; az adatkészlet nem méri az egyedszámot. Az ábra mellé táblázatként illeszd be a `birds_count` darabszámokat, hogy az olvasók a képre hagyatkozás nélkül is megtudhassák a pontos értékeket.
+
+✅ Próbálj ki más számításokat is ezen az adatkészleten. Meglep valami?
 
 ## Adatok összehasonlítása
 
-Próbálj ki különböző összehasonlításokat csoportosított adatokkal, új tengelyek létrehozásával. Próbálj ki egy összehasonlítást a madarak MaxLength értéke alapján, kategóriájuk szerint:
+Csoportosított adatok különböző összehasonlításait is kipróbálhatod új tengelyek létrehozásával. Hasonlítsd össze a madarak MaxLength értékét kategóriánként:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
-```  
-Csoportosítjuk a `birds_filtered` adatokat `Category` szerint, majd oszlopdiagramot ábrázolunk.
+```
 
-![Adatok összehasonlítása](../../../../../translated_images/hu/comparingdata.f486a450d61c7ca5.webp)
+Az eredeti `birds` adatokat a következő szerint összegezzük `Category`: kategóriánként a legnagyobb maximális és a legkisebb minimális testhossz centiméterben. Ez a két szélső érték különböző fajokhoz tartozhat; nem egyetlen madár testhosszának tartományát jelölik.
 
-Semmi meglepő: a kolibriknek van a legkisebb MaxLength értéke a pelikánokhoz vagy ludakhoz képest. Jó, ha az adatok logikusak!
+![comparing data](../../../../../translated_images/hu/comparingdata.f486a450d61c7ca5.webp)
 
-Érdekesebb oszlopdiagramokat készíthetsz az adatok egymásra helyezésével. Helyezzük egymásra a Minimum és Maximum Hossz értékeket egy adott madárkategóriában:
+Hasonlítsd össze az értékeket azzal, amit ezekről a madarakról vársz, de mielőtt elfogadnád az eredményt, ellenőrizd a táblázatot. Egy hihetőnek tűnő ábra nem bizonyítja, hogy az alapul szolgáló mérések helyesek.
+
+Érdekesebb oszlopdiagramokat készíthetsz az adatok egymásra rétegzésével. Rétegezd egymásra a minimális és a maximális testhossz értékeit egy adott madárkategóriában:
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MaxLength), stat="identity", position ="identity",  fill='blue') +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
-```  
-![Egymásra helyezett értékek](../../../../../translated_images/hu/superimposed-values.5363f0705a1da416.webp)
+```
+
+![egymásra rétegzett értékek](../../../../../translated_images/hu/superimposed-values.5363f0705a1da416.webp)
+
+A kék sáv a kategória legnagyobb feljegyzett maximális testhosszát mutatja; a narancssárga a legkisebb minimális testhosszát. Ezek egymásra vannak rétegezve, nem összeadva. Tüntesd fel ezeket az értékeket egy táblázatban, és magyarázd el a színeket, hogy az olvasóknak ne kelljen találgatniuk, mit jelöl a két sáv.
 
 ## 🚀 Kihívás
 
-Ez a madár adatállomány rengeteg információt kínál különböző madártípusokról egy adott ökoszisztémában. Keress az interneten, és nézz körül, találhatsz-e más madár-orientált adatállományokat. Gyakorold a diagramok és grafikonok készítését ezekről a madarakról, hogy olyan tényeket fedezz fel, amelyeket korábban nem ismertél.  
-## [Előadás utáni kvíz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+Ez a madáradatkészlet rengeteg információt kínál egy adott ökoszisztéma különböző madárfajairól. Keress az interneten más, madarakról szóló adatkészleteket. Gyakorold az ábrák és diagramok készítését ezekhez a madarakhoz, és fedezz fel olyan tényeket, amelyekről eddig nem is tudtál.
 
-## Áttekintés és önálló tanulás
+## [Lecke utáni kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-Ez az első lecke némi információt adott arról, hogyan használhatod a `ggplot2`-t mennyiségek vizualizálására. Végezz kutatást más módszerekről, amelyekkel adatállományokat vizualizálhatsz. Kutass és keress olyan adatállományokat, amelyeket vizualizálhatsz más csomagokkal, mint például [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) és [Plotly](https://github.com/plotly/plotly.R#readme).
+## Ismétlés és önálló tanulás
+
+A mennyiségek vizualizálásához a `ggplot2` könyvtárat használtad. Opcionális gyakorlásként fedezz fel egy másik vizualizációs könyvtárat, például a [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) vagy a [Plotly](https://github.com/plotly/plotly.R#readme)könyvtárat, és hasonlítsd össze, hogyan jelenítik meg ugyanazokat az adatokat.
 
 ## Feladat
-[Vonaldigramok, szórásdiagramok és oszlopdiagramok](assignment.md)
+
+[Vonal-, szórás- és oszlopdiagramok](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

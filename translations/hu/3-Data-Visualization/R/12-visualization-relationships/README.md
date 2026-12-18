@@ -1,32 +1,35 @@
-# Kapcsolatok vizualizálása: Minden a mézről 🍯
+# Kapcsolatok vizualizálása: minden a mézről 🍯
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/hu/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
+|![ Sketchnote készítője: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/hu/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Kapcsolatok vizualizálása - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Kapcsolatok vizualizálása – _Sketchnote készítője: [@nitya](https://twitter.com/nitya)_ |
 
-Folytatva kutatásunk természetközpontú irányát, fedezzünk fel érdekes vizualizációkat, amelyek bemutatják a különböző mézfajták közötti kapcsolatokat egy, az [Amerikai Mezőgazdasági Minisztérium](https://www.nass.usda.gov/About_NASS/index.php) által összeállított adatbázis alapján.
+Folytassuk a természetközpontú példákat: vizsgáljuk meg a méztermelés, a kaptárak száma, a hozam és az ár közötti kapcsolatokat egy olyan adathalmaz segítségével, amely a [Egyesült Államok Mezőgazdasági Minisztériumától](https://www.nass.usda.gov/About_NASS/index.php)származik. A sorok államokat és éveket írnak le, nem mézfajtákat.
 
-Ez az adatbázis körülbelül 600 tételt tartalmaz, és az Egyesült Államok különböző államaiban történő méztermelést mutatja be. Például megvizsgálhatjuk az államok méhkolóniáinak számát, az egy kolóniára jutó hozamot, a teljes termelést, a készleteket, az árakat fontonként, valamint a termelt méz értékét 1998 és 2012 között, évente egy sorral minden államra vonatkozóan.
+Az adathalmaz 626, államok által jelentett/éves megfigyelést tartalmaz 1998 és 2012 között. Az oszlopok a kaptárak számát, a kaptáronkénti hozamot, a teljes termelést, a készleteket, a fontonkénti árat és a termelés értékét rögzítik. Nem minden állam szerepel minden évben.
 
-Érdekes lehet vizualizálni egy adott állam éves termelése és például az adott állam mézének ára közötti kapcsolatot. Alternatívaként megvizsgálhatjuk az államok mézhozamát kolóniánként. Ez az időszak magában foglalja a pusztító 'CCD' vagy 'Colony Collapse Disorder' (http://npic.orst.edu/envir/ccd.html) első megjelenését 2006-ban, így ez egy különösen érdekes adatbázis a tanulmányozáshoz. 🐝
+Megvizsgálhatod, hogyan változik egy államon belül a termelés és az ár, vagy összehasonlíthatod az államok kaptáronkénti hozamát. Az időszak egybeesik a [kaptárösszeomlás-zavar](https://npic.orst.edu/envir/ccd.html)jelenségéről szóló beszámolókkal, de ez az adathalmaz nem tartalmaz közvetlen mérőszámokat a zavarról, a betegségekről vagy az egyes méhek egészségi állapotáról.
 
-## [Előadás előtti kvíz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/22)
+## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-Ebben a leckében használhatod a ggplot2-t, amelyet korábban már használtál, mint egy jó könyvtárat a változók közötti kapcsolatok vizualizálására. Különösen érdekes a ggplot2 `geom_point` és `qplot` funkcióinak használata, amelyek lehetővé teszik szórásdiagramok és vonaldiagramok gyors létrehozását a '[statisztikai kapcsolatok](https://ggplot2.tidyverse.org/)' megértéséhez, amelyek segítenek az adatelemzőnek jobban megérteni, hogyan kapcsolódnak egymáshoz a változók.
+Használd a ggplot2 `geom_point()` és a `geom_line()` függvényeit a [statisztikai kapcsolatok](https://ggplot2.tidyverse.org/)feltárására. Először az egyedi megfigyeléseket vizsgáld meg, majd külön foglald össze az éves vonaldiagramhoz szükséges értékeket.
 
 ## Szórásdiagramok
 
-Használj szórásdiagramot annak bemutatására, hogyan alakult a méz ára évről évre, államonként. A ggplot2 `ggplot` és `geom_point` funkcióival kényelmesen csoportosíthatod az államok adatait, és megjelenítheted az adatpontokat mind kategóriális, mind numerikus adatok esetében.
+Szórásdiagrammal mutasd be, hogyan alakult a méz ára évről évre, államonként. A ggplot2 az `ggplot` és a `geom_point`segítségével kényelmesen csoportosítja az államok adatait, és mind a kategorikus, mind a numerikus adatok pontjait megjeleníti. 
 
-Kezdjük az adatok importálásával és a Seaborn használatával:
+Kezdjük az adatok beolvasásával:
+
+Indítsd el az R-t ennek a leckének a könyvtárában, ahol már `ggplot2` telepítve van; lásd az [R beállítási és ellenőrzési útmutatót](../README.md). A 626 megfigyelés 44 jelentő államot fed le 1998 és 2012 között, évenként eltérő lefedettséggel. A termelést fontban, a hozamot kaptáronkénti fontban, az árakat pedig nominális USD/fontban mérik (az inflációval nem korrigált értékekről van szó). Ez a történelmi adathalmaz nem alkalmas a méhek egészségi állapotában bekövetkező változások okainak megállapítására, és a jelenlegi állapotot sem írja le.
 
 ```r
-honey=read.csv('../../data/honey.csv')
+honey=read.csv('../../../data/honey.csv')
 head(honey)
 ```
-Láthatod, hogy a mézadatoknak több érdekes oszlopa van, például az év és az ár fontonként. Fedezzük fel ezeket az adatokat, csoportosítva az Egyesült Államok államai szerint:
 
-| állam | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | év   |
+Látható, hogy a mézadatok több érdekes oszlopot tartalmaznak, köztük az évet és a fontonkénti árat. Vizsgáljuk meg az adatokat az Egyesült Államok államai szerint csoportosítva:
+
+| állam | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
 | AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
 | AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
@@ -35,28 +38,31 @@ Láthatod, hogy a mézadatoknak több érdekes oszlopa van, például az év és
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 | FL    | 230000 | 98          |22540000   | 4508000  | 0.64       | 14426000  | 1998 |
 
-Készíts egy alap szórásdiagramot, amely bemutatja a méz fontonkénti ára és az Egyesült Államok államai közötti kapcsolatot. Állítsd be az `y` tengelyt elég magasra, hogy minden állam látható legyen:
+
+Készíts egy egyszerű szórásdiagramot, amely megmutatja a méz fontonkénti ára és az Egyesült Államok-beli származási állama közötti kapcsolatot. Állítsd be a `y` tengely magasságát úgy, hogy az összes állam elférjen:
 
 ```r
 library(ggplot2)
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(colour = "blue")
 ```
-![szórásdiagram 1](../../../../../translated_images/hu/scatter1.86b8900674d88b26.webp)
 
-Most mutasd meg ugyanazt az adatot méz színsémával, hogy bemutasd, hogyan változik az ár az évek során. Ezt úgy teheted meg, hogy hozzáadsz egy 'scale_color_gradientn' paramétert, amely megmutatja az évről évre történő változást:
+![1. szórásdiagram](../../../../../translated_images/hu/scatter1.86b8900674d88b26.webp)
 
-> ✅ Tudj meg többet a [scale_color_gradientn](https://www.rdocumentation.org/packages/ggplot2/versions/0.9.1/topics/scale_colour_gradientn) funkcióról - próbálj ki egy gyönyörű szivárványszínsémát!
+Most rendeljük az évet egy folytonos színskálához, hogy megmutassuk, mikor rögzítették az egyes megfigyeléseket:
+
+> ✅ Tudj meg többet az észlelés szempontjából egyenletes [viridis színskálákról](https://ggplot2.tidyverse.org/reference/scale_viridis.html), amelyeket úgy terveztek, hogy a színlátás-zavarok gyakori formái esetén is használhatók maradjanak.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state, color=year)) +
-  geom_point()+scale_color_gradientn(colours = colorspace::heat_hcl(7))
+  geom_point()+scale_color_viridis_c(name="Year")
 ```
-![szórásdiagram 2](../../../../../translated_images/hu/scatter2.4d1cbc693bad20e2.webp)
 
-Ezzel a színséma változtatással egyértelműen látható az évek során a méz fontonkénti árának erős növekedése. Valóban, ha az adatbázis egy mintáját megvizsgálod (például Arizona államot), láthatod az árak évről évre történő növekedésének mintázatát, néhány kivétellel:
+![2. szórásdiagram](../../../../../translated_images/hu/scatter2.4d1cbc693bad20e2.webp)
 
-| állam | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | év   |
+A színekre hagyatkozás helyett ellenőrizd egy állam tényleges értékeit. Arizona nominális ára az időszak végén magasabb, mint az elején, de nem emelkedik minden évben. Az értékek pontos visszakeresésének akadálymentes módjaként tartsd a táblázatot az ábra mellett:
+
+| állam | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
 | AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
 | AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
@@ -74,95 +80,114 @@ Ezzel a színséma változtatással egyértelműen látható az évek során a m
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-Egy másik módja ennek a változásnak a vizualizálására a méret használata a szín helyett. Színvak felhasználók számára ez jobb opció lehet. Módosítsd a vizualizációt úgy, hogy az ár növekedését a pontok átmérőjének növekedése mutassa:
+
+Az év kódolásának egy másik módja a pontok mérete. A nagyobb pontok későbbi éveket jelölnek, nem magasabb árakat; a vízszintes pozíció továbbra is az árat mutatja. A jelmagyarázat segítségével különböztesd meg ezeket a kódolásokat.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(aes(size = year),colour = "blue") +
   scale_size_continuous(range = c(0.25, 3))
 ```
-Láthatod, hogy a pontok mérete fokozatosan növekszik.
 
-![szórásdiagram 3](../../../../../translated_images/hu/scatter3.722d21e6f20b3ea2.webp)
+Látható, hogy a pontok mérete fokozatosan növekszik.
 
-Ez egyszerűen a kereslet és kínálat esete? Az olyan tényezők, mint az éghajlatváltozás és a kolóniák összeomlása miatt kevesebb méz áll rendelkezésre évről évre, és ezért nő az ára?
+![3. szórásdiagram](../../../../../translated_images/hu/scatter3.722d21e6f20b3ea2.webp)
 
-Ahhoz, hogy felfedezzük az összefüggést az adatbázis néhány változója között, vizsgáljunk meg néhány vonaldiagramot.
+Segíthetnek a termelés változásai az ár alakulásának magyarázatában? Ez egy vizsgálandó kérdés, nem következtetés. Ezekből az adatokból önmagukban nem különíthető el a kínálat, a kereslet, az infláció, a jelentési gyakorlat változása vagy a környezeti hatás. Kezdjük az éves összesítések összehasonlításával.
 
 ## Vonaldiagramok
 
-Kérdés: Van egyértelmű növekedés a méz fontonkénti árának évről évre? Ezt legegyszerűbben egyetlen vonaldiagram létrehozásával fedezheted fel:
+Kérdés: egyértelműen emelkedik-e évről évre a méz fontonkénti ára? Ezt legegyszerűbben egyetlen vonaldiagram elkészítésével állapíthatod meg:
 
 ```r
-qplot(honey$year,honey$priceperlb, geom='smooth', span =0.5, xlab = "year",ylab = "priceperlb")
-```
-Válasz: Igen, néhány kivétellel 2003 körül:
-
-![vonaldiagram 1](../../../../../translated_images/hu/line1.299b576fbb2a59e6.webp)
-
-Kérdés: Nos, 2003-ban láthatunk egy kiugrást a mézkészletben is? Mi történik, ha megvizsgáljuk a teljes termelést évről évre?
-
-```python
-qplot(honey$year,honey$totalprod, geom='smooth', span =0.5, xlab = "year",ylab = "totalprod")
+annual <- aggregate(cbind(totalprod, numcol) ~ year, honey, sum)
+prices <- aggregate(priceperlb ~ year, honey, mean)
+annual <- merge(annual, prices, by="year")
+annual$yieldpercol <- annual$totalprod / annual$numcol
+ggplot(annual, aes(year, priceperlb)) +
+  geom_line() + labs(x="Year", y="Mean state price (USD/lb)")
 ```
 
-![vonaldiagram 2](../../../../../translated_images/hu/line2.3b18fcda7176ceba.webp)
+`priceperlb` a jelentő államok árainak súlyozatlan átlaga, nem pedig súlyozott országos ár. `totalprod` és a `numcol` a jelentő államok összesített értékei; a `yieldpercol` a teljes termelés és a kaptárak teljes számának hányadosa. `geom_line()` az éves összesítések pontjait köti össze, simítás és konfidenciasáv nélkül. Az állami átlagok körüli intervallum nem a teljes országos érték bizonytalanságát mérné.
 
-Válasz: Nem igazán. Ha megnézzük a teljes termelést, úgy tűnik, hogy az valójában növekedett abban az évben, bár általánosságban a méztermelés csökkenő tendenciát mutat ezekben az években.
+Az állami árak átlaga általában emelkedik a teljes időszakban, de nem minden évben. Például $1.37/fontonkénti értékről $1.49/fontonkénti értékre emelkedik 2002-ről 2003-ra, majd $1.28/fontonkénti értékre esik vissza 2004-ben. A jelentő államok száma is 44-ről 41-re változik 2004-ben.
 
-Kérdés: Ebben az esetben mi okozhatta a méz árának kiugrását 2003 körül?
+![1. vonaldiagram](../../../../../translated_images/hu/line1.299b576fbb2a59e6.webp)
 
-Ennek felfedezéséhez vizsgáljunk meg egy facet gridet.
-
-## Facet grid-ek
-
-A facet grid-ek az adatbázis egy aspektusát veszik alapul (esetünkben választhatjuk az 'év'-et, hogy elkerüljük a túl sok aspektus létrehozását). A Seaborn ezután egy-egy diagramot készít az általad választott x és y koordináták alapján az egyszerűbb vizuális összehasonlítás érdekében. Kitűnik 2003 ebben a típusú összehasonlításban?
-
-Hozz létre egy facet grid-et a `facet_wrap` használatával, ahogy azt a [ggplot2 dokumentációja](https://ggplot2.tidyverse.org/reference/facet_wrap.html) ajánlja.
+Nőtt vagy csökkent a jelentő államok méztermelése 2002-ről 2003-ra? Hasonlítsd össze az éves összesített értékeket:
 
 ```r
-ggplot(honey, aes(x=yieldpercol, y = numcol,group = 1)) + 
-  geom_line() + facet_wrap(vars(year))
+ggplot(annual, aes(year, totalprod)) +
+  geom_line() + labs(x="Year", y="Reporting-state production (lb)")
 ```
-Ebben a vizualizációban összehasonlíthatod a kolóniánkénti hozamot és a kolóniák számát évről évre, egymás mellett, 3 oszlopra állítva a wrap-et:
 
-![facet grid](../../../../../translated_images/hu/facet.491ad90d61c2a7cc.webp)
+![2. vonaldiagram](../../../../../translated_images/hu/line2.3b18fcda7176ceba.webp)
 
-Ebben az adatbázisban semmi különös nem tűnik ki a kolóniák számával és hozamával kapcsolatban évről évre és államonként. Van más módja annak, hogy összefüggést találjunk e két változó között?
+A termelés a 2002-es 171 265 000 fontról 2003-ra 181 372 000 fontra nőtt, miközben mindkét évben 44 állam szolgáltatott adatot. Ebben az időszakban a termelés és az állami átlagár is emelkedett; az egyszerű „a kisebb termelés magasabb árat jelent” magyarázat nem írja le ezt az összehasonlítást.
 
-## Kettős vonaldiagramok
+Ez az összehasonlítás nem azonosítja az árváltozás okát. Ezután vizsgáld meg az állami szintű megfigyeléseket, hogy lásd, mely mintázatokat fedik el az éves összesített értékek.
 
-Próbálj ki egy többsoros diagramot, amelyben két vonaldiagramot helyezel egymásra, az R `par` és `plot` funkcióinak használatával. Az x tengelyen az évet ábrázoljuk, és két y tengelyt jelenítünk meg. Tehát ábrázoljuk a kolóniánkénti hozamot és a kolóniák számát, egymásra helyezve:
+## Rácsos panelek
+
+A **rácsos panelábra** ugyanazt az ábrát ismétli külön panelekben, a megfigyelések csoportjai szerint (itt minden panel egy évet jelöl). Az összehasonlítás megkönnyítésére használd ugyanazokat a tengelyváltozókat és skálákat. A ggplot2 minden állam/éves megfigyelését pontként ábrázolja; ne kösd össze különböző államok pontjait vonallal, mert ezen a tengelyen nincs természetes sorrendjük.
+
+Készíts rácsos panelábrát a `facet_wrap` használatával, a [ggplot2 dokumentációjának ajánlása szerint](https://ggplot2.tidyverse.org/reference/facet_wrap.html). 
 
 ```r
-par(mar = c(5, 4, 4, 4) + 0.3)              
-plot(honey$year, honey$numcol, pch = 16, col = 2,type="l")              
-par(new = TRUE)                             
-plot(honey$year, honey$yieldpercol, pch = 17, col = 3,              
-     axes = FALSE, xlab = "", ylab = "",type="l")
-axis(side = 4, at = pretty(range(y2)))      
-mtext("colony yield", side = 4, line = 3)   
+ggplot(honey, aes(x=yieldpercol, y=numcol)) +
+  geom_point() + facet_wrap(vars(year), ncol=3) +
+  labs(x="Yield per colony (lb)", y="Number of colonies")
 ```
-![egymásra helyezett diagramok](../../../../../translated_images/hu/dual-line.fc4665f360a54018.webp)
 
-Bár semmi különös nem tűnik ki 2003 körül, ez lehetőséget ad arra, hogy egy kicsit vidámabb hangon zárjuk ezt a leckét: bár a kolóniák száma általánosságban csökken, a kolóniák száma stabilizálódik, még akkor is, ha a kolóniánkénti hozam csökken.
+Ezen a vizualizáción egymás mellett hasonlíthatod össze a kaptáronkénti hozamot és a kaptárak számát évről évre; az oszlopok tördelését állítsd 3-ra:
 
-Hajrá, méhek, hajrá!
+![rácsos panelábra](../../../../../translated_images/hu/facet.491ad90d61c2a7cc.webp)
+
+Keresd a szokatlanul nagy kaptárszámú vagy hozamú államokat, és a táblázat alapján ellenőrizd az érdekes pontokat. A hasonlónak tűnő panelek nem bizonyítják, hogy a körülmények változatlanok maradtak.
+
+## Kéttengelyes vonaldiagramok
+
+A **kéttengelyes vonaldiagram** közös vízszintes tengelyt használ, de az egyes adatsorokhoz külön függőleges skálát rendel. Az R `par()` és a `plot()` segítségével összehasonlíthatod a kaptárak teljes számát a kaptáronkénti hozammal, amelyek mértékegysége eltérő. Mindegyik vonalat a saját feliratozott tengelye alapján olvasd le:
+
+
+```r
+old_par <- par(mar=c(5, 4, 4, 4) + 0.3)
+plot(annual$year, annual$numcol, col="blue", type="l",
+     xlab="Year", ylab="Reporting-state colonies")
+par(new=TRUE)
+plot(annual$year, annual$yieldpercol, col="red", type="l",
+     axes=FALSE, xlab="", ylab="")
+axis(side=4, at=pretty(range(annual$yieldpercol)))
+mtext("Colony-weighted yield (lb)", side=4, line=3)
+legend("topright", c("Total colonies", "Weighted yield"), col=c("blue", "red"), lty=1)
+par(old_par)
+```
+
+![egymásra helyezett ábrák](../../../../../translated_images/hu/dual-line.fc4665f360a54018.webp)
+
+A kéttengelyes ábrákon a skálákat egymástól függetlenül választják meg; a vonalak metszése nem jelent egyenlő értékeket vagy ok-okozati kapcsolatot. Alternatívaként próbálj ki függőlegesen egymáshoz igazított különálló ábrákat. A fenti történelmi képek megelőzik a kifejezett összesítések és a szórásdiagramok rácsos megjelenítését: a jelenlegi kódot, az 1998–2012-es időszakot és a jelentő államok változó lefedettségét értelmezd, ne a méhek mai egészségi állapotát.
+
+Hajrá, méhek!!
 
 🐝❤️
+
 ## 🚀 Kihívás
 
-Ebben a leckében többet tanultál a szórásdiagramok és vonalhálók, köztük a facet grid-ek használatáról. Kihívásként készíts egy facet grid-et egy másik adatbázis alapján, esetleg olyat, amelyet korábban használtál ezekben a leckékben. Jegyezd meg, mennyi időbe telik elkészíteni őket, és légy óvatos, hogy hány gridet kell rajzolnod ezekkel a technikákkal.
-## [Előadás utáni kvíz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/23)
+Ebben a leckében többet tanultál a szórásdiagramok és vonaldiagram-rácsok más felhasználási módjairól, többek között a rácsos panelábrákról. Tűzd ki célul, hogy egy másik adathalmazzal is készítesz rácsos panelábrát, esetleg olyannal, amelyet a leckék előtt használtál. Figyeld meg, mennyi időt vesz igénybe az elkészítésük, és ügyelj arra, hány rácsot kell megrajzolnod ezekkel a technikákkal.
 
-## Áttekintés és önálló tanulás
+## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-A vonaldiagramok lehetnek egyszerűek vagy meglehetősen összetettek. Olvass egy kicsit a [ggplot2 dokumentációjában](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) arról, hogy milyen különböző módokon építheted őket. Próbáld meg fejleszteni az ebben a leckében készített vonaldiagramokat a dokumentációban felsorolt egyéb módszerekkel.
+## Ismétlés és önálló tanulás
+
+A vonaldiagramok lehetnek egyszerűek vagy meglehetősen összetettek. Olvass utána a [ggplot2 dokumentációjában](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) a létrehozásuk különféle módjainak. Próbáld meg a dokumentációban felsorolt más módszerekkel továbbfejleszteni az ebben a leckében készített vonaldiagramokat.
+
 ## Feladat
 
-[Merülj el a méhkasban](assignment.md)
+[Merülj el a méhkasban](../../12-visualization-relationships/assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

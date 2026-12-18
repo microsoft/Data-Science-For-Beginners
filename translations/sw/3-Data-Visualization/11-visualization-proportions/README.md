@@ -1,22 +1,24 @@
 # Kuonyesha Uwiano
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Mchoro wa muhtasari wa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Kuonyesha Uwiano - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
+|Kuonyesha Uwiano - _Mchoro wa muhtasari wa [@nitya](https://twitter.com/nitya)_ |
 
-Katika somo hili, utatumia seti ya data inayohusiana na asili ili kuonyesha uwiano, kama vile idadi ya aina tofauti za uyoga zinazopatikana katika seti ya data kuhusu uyoga. Hebu tuchunguze uyoga huu wa kuvutia kwa kutumia seti ya data kutoka Audubon inayoorodhesha maelezo kuhusu spishi 23 za uyoga wenye magamba katika familia za Agaricus na Lepiota. Utajaribu mbinu za kuvutia za kuonyesha data kama:
+Katika somo hili, utaonyesha **uwiano**: idadi za kategoria zikigawanywa kwa jumla ya idadi ya uchunguzi. Seti ya data ya uyoga ya Agaricus/Lepiota ina sampuli dhahania 8,124 zenye safu wima 23. Idadi ya safu mlalo si idadi ya spishi tofauti wala makadirio ya wingi wake katika mazingira ya asili.
+
+Sampuli hizi ni za kujifunza uchanganuzi wa data, si za kuamua kama uyoga halisi ni salama kuliwa. Utalinganisha njia tatu za kuonyesha sehemu za kitu kizima:
 
 - Chati za pai 🥧
 - Chati za donati 🍩
 - Chati za waffle 🧇
 
-> 💡 Mradi wa kuvutia sana unaoitwa [Charticulator](https://charticulator.com) na Microsoft Research unatoa kiolesura cha bure cha kuburuta na kudondosha kwa ajili ya kuonyesha data. Katika mojawapo ya mafunzo yao wanatumia seti hii ya data ya uyoga! Kwa hivyo unaweza kuchunguza data na kujifunza maktaba kwa wakati mmoja: [Mafunzo ya Charticulator](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 Tumia mifano ya Matplotlib na PyWaffle katika somo hili kuchunguza seti ya data ya uyoga. Hifadhi ya Microsoft ya [Charticulator](https://github.com/microsoft/charticulator) imehifadhiwa; mafunzo yake ya zamani si njia ya lazima wala inayodumishwa ya kujifunza.
 
-## [Jaribio la awali la somo](https://ff-quizzes.netlify.app/en/ds/quiz/20)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-## Fahamu uyoga wako 🍄
+## Zifahamu uyoga wako 🍄
 
-Uyoga ni wa kuvutia sana. Hebu tuingize seti ya data ili kuwasoma:
+Uyoga unavutia sana. Tuagize seti ya data ili kuichunguza:
 
 ```python
 import pandas as pd
@@ -24,17 +26,18 @@ import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
 ```
-Jedwali linachapishwa likiwa na data nzuri kwa uchambuzi:
+
+Jedwali limechapishwa likiwa na data nzuri ya uchanganuzi:
 
 
-| darasa    | umbo la kofia | uso wa kofia | rangi ya kofia | majeraha | harufu   | kiambatisho cha magamba | nafasi ya magamba | ukubwa wa magamba | rangi ya magamba | umbo la shina | mzizi wa shina | uso wa shina juu ya pete | uso wa shina chini ya pete | rangi ya shina juu ya pete | rangi ya shina chini ya pete | aina ya pazia | rangi ya pazia | idadi ya pete | aina ya pete | rangi ya uchapaji wa spora | idadi ya watu | makazi |
-| --------- | ------------- | ------------ | -------------- | -------- | -------- | ----------------------- | ----------------- | ----------------- | ---------------- | ------------- | ------------- | ------------------------ | ------------------------ | -------------------------- | -------------------------- | ------------- | ------------- | ------------- | ----------- | ------------------------ | ------------- | ------ |
-| Sumu      | Mbonyeo       | Laini        | Kahawia        | Majeraha | Chungu   | Huru                   | Karibu            | Nyembamba         | Nyeusi          | Inapanuka     | Sawa          | Laini                   | Laini                   | Nyeupe                  | Nyeupe                  | Sehemu         | Nyeupe         | Moja          | Inaning'inia | Nyeusi                  | Imetawanyika  | Mjini  |
-| Chakula   | Mbonyeo       | Laini        | Njano          | Majeraha | Mlozi    | Huru                   | Karibu            | Pana              | Nyeusi          | Inapanuka     | Klabu         | Laini                   | Laini                   | Nyeupe                  | Nyeupe                  | Sehemu         | Nyeupe         | Moja          | Inaning'inia | Kahawia                | Wengi          | Nyasi  |
-| Chakula   | Kengele       | Laini        | Nyeupe         | Majeraha | Anise    | Huru                   | Karibu            | Pana              | Kahawia         | Inapanuka     | Klabu         | Laini                   | Laini                   | Nyeupe                  | Nyeupe                  | Sehemu         | Nyeupe         | Moja          | Inaning'inia | Kahawia                | Wengi          | Malisho |
-| Sumu      | Mbonyeo       | Magamba      | Nyeupe         | Majeraha | Chungu   | Huru                   | Karibu            | Nyembamba         | Kahawia         | Inapanuka     | Sawa          | Laini                   | Laini                   | Nyeupe                  | Nyeupe                  | Sehemu         | Nyeupe         | Moja          | Inaning'inia | Nyeusi                  | Imetawanyika  | Mjini  |
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
+| --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
 
-Mara moja, unagundua kuwa data yote ni ya maandishi. Utalazimika kubadilisha data hii ili uweze kuitumia katika chati. Kwa kweli, data nyingi inawakilishwa kama kitu:
+Safu wima zinaeleza kategoria kwa kutumia maandishi. Ili kuchora uwiano, hesabu safu mlalo katika kila kategoria; huhitaji kuzipa majina ya kategoria nambari za kubuni. Katika mazingira ya ufundishaji wa pandas 2.3 ya kozi hii, safu wima hizi za maandishi hutumia `object` dtype (aina ya data):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
@@ -51,7 +54,8 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
 ```
-Chukua data hii na ubadilishe safu ya 'darasa' kuwa kategoria:
+
+Matoleo mapya zaidi ya pandas yanaweza kutambua badala yake aina maalumu ya data ya mfuatano wa herufi, kwa hiyo orodha iliyo juu inaweza kutofautiana. Ubadilishaji huu wa hiari hubadilisha safu wima za maandishi zilizotambuliwa kuwa za pandas `category` dtype; hatua za kuhesabu hufanya kazi kwa safu wima za maandishi au za kategoria.
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
@@ -59,47 +63,52 @@ mushrooms[cols] = mushrooms[cols].astype('category')
 ```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
 ```
 
-Sasa, ukichapisha data ya uyoga, utaona kuwa imepangwa katika kategoria kulingana na darasa la sumu/chakula:
+`edibleclass` ni muhtasari mpya uliopangwa kwa kundi la darasa la uyoga unaoliwa/na wenye sumu; safu mlalo asili katika `mushrooms` zinaendelea kupatikana. `count()` huhesabu thamani zisizokosekana katika kila safu wima. Hapa idadi hizo zinafanana kwa sababu safu wima zilizotumika kwa chati hizi hazina thamani zinazokosekana.
 
 
-|           | umbo la kofia | uso wa kofia | rangi ya kofia | majeraha | harufu | kiambatisho cha magamba | nafasi ya magamba | ukubwa wa magamba | rangi ya magamba | umbo la shina | ... | uso wa shina chini ya pete | rangi ya shina juu ya pete | rangi ya shina chini ya pete | aina ya pazia | rangi ya pazia | idadi ya pete | aina ya pete | rangi ya uchapaji wa spora | idadi ya watu | makazi |
-| --------- | ------------- | ------------ | -------------- | -------- | ------ | ----------------------- | ----------------- | ----------------- | ---------------- | ------------- | --- | ------------------------ | -------------------------- | -------------------------- | ------------- | ------------- | ------------- | ----------- | ------------------------ | ------------- | ------ |
-| darasa    |               |              |                |          |        |                         |                   |                   |                  |               |     |                          |                          |                          |               |               |               |             |                          |               |        |
-| Chakula   | 4208          | 4208         | 4208           | 4208     | 4208   | 4208                    | 4208              | 4208              | 4208             | 4208          | ... | 4208                     | 4208                     | 4208                     | 4208          | 4208          | 4208          | 4208        | 4208                    | 4208           | 4208   |
-| Sumu      | 3916          | 3916         | 3916           | 3916     | 3916   | 3916                    | 3916              | 3916              | 3916             | 3916          | ... | 3916                     | 3916                     | 3916                     | 3916          | 3916          | 3916          | 3916        | 3916                    | 3916           | 3916   |
+| Darasa | Idadi ya sampuli | Sehemu ya sampuli 8,124 |
+| --- | ---: | ---: |
+| Unaoliwa | 4,208 | 51.8% |
+| Wenye sumu | 3,916 | 48.2% |
 
-Ukifuata mpangilio uliowasilishwa katika jedwali hili kuunda lebo za kategoria za darasa lako, unaweza kuunda chati ya pai:
+Jedwali hili fupi linafupisha idadi zilizotumika hapa chini. Safu wima ya chanzo `population` ina majina ya kategoria kama “Scattered”; `edibleclass['population']` ina **idadi ya thamani zisizokosekana**, wala si idadi iliyopimwa ya uyoga.
+
+Ukifuata mpangilio ulioonyeshwa kwenye jedwali hili kuunda lebo za kategoria za darasa lako, unaweza kutengeneza chati ya pai:
 
 ## Pai!
 
+Chati ya **pai** hugawanya duara katika vipande vilivyo sawia na idadi. Tumia kategoria zisizopishana na ambazo kwa pamoja zinajumuisha kitu kizima kilichotajwa. Weka jedwali la idadi kando ya chati ili wasomaji wasilazimike kukadiria thamani kutokana na pembe za vipande.
+
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
 ```
-Voila, chati ya pai inayoonyesha uwiano wa data hii kulingana na madarasa haya mawili ya uyoga. Ni muhimu sana kupata mpangilio wa lebo sahihi, hasa hapa, kwa hivyo hakikisha unathibitisha mpangilio ambao safu ya lebo imejengwa!
 
-![chati ya pai](../../../../3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png)
+Voilà, hii ni chati ya pai inayoonyesha uwiano wa data hii kulingana na madarasa haya mawili ya uyoga. Ni muhimu sana kuweka lebo katika mpangilio sahihi, hasa hapa, kwa hiyo hakikisha umethibitisha mpangilio ambao safu ya lebo imeundwa nao!
+
+![chati ya pai](../../../../translated_images/sw/pie1-wb.e201f2fcc3354131.webp)
 
 ## Donati!
 
-Chati ya pai yenye kuvutia zaidi kwa macho ni chati ya donati, ambayo ni chati ya pai yenye shimo katikati. Hebu tuangalie data yetu kwa kutumia mbinu hii.
+Chati ya pai inayovutia zaidi kwa mwonekano ni chati ya donati, ambayo ni chati ya pai yenye tundu katikati. Hebu tuangalie data yetu kwa kutumia njia hii.
 
-Angalia makazi mbalimbali ambapo uyoga hukua:
+Tazama makazi mbalimbali ambako uyoga hukua:
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
 ```
-Hapa, unapangilia data yako kulingana na makazi. Kuna 7 yaliyoorodheshwa, kwa hivyo tumia hayo kama lebo za chati yako ya donati:
+
+Hapa, unapanga data yako kwa makazi. Yameorodheshwa 7, kwa hiyo yatumie kama lebo za chati yako ya donati:
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -114,68 +123,64 @@ plt.title('Mushroom Habitats')
 plt.show()
 ```
 
-![chati ya donati](../../../../3-Data-Visualization/11-visualization-proportions/images/donut-wb.png)
+![chati ya donati](../../../../translated_images/sw/donut-wb.be3c12a22712302b.webp)
 
-Msimbo huu unachora chati na mduara wa katikati, kisha unaongeza mduara huo wa katikati kwenye chati. Hariri upana wa mduara wa katikati kwa kubadilisha `0.40` kuwa thamani nyingine.
+Msimbo huu huweka duara jeupe juu ya katikati ya chati ya pai. Badilisha `0.40` ili kurekebisha ukubwa wa tundu, wala si uwiano wa data ya msingi. Kwa kategoria saba, chati ya pau ya mlalo yenye lebo mara nyingi hurahisisha kulinganisha kuliko vipande.
 
-Chati za donati zinaweza kubadilishwa kwa njia kadhaa ili kubadilisha lebo. Lebo hasa zinaweza kuangaziwa ili kusomeka vizuri. Jifunze zaidi katika [docs](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
+Chati za donati zinaweza kurekebishwa kwa njia kadhaa ili kubadilisha lebo. Hasa, lebo zinaweza kuangaziwa ili zisomeke kwa urahisi. Pata maelezo zaidi katika [nyaraka](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
-Sasa kwa kuwa unajua jinsi ya kupanga data yako na kisha kuionyesha kama pai au donati, unaweza kuchunguza aina nyingine za chati. Jaribu chati ya waffle, ambayo ni njia tofauti ya kuchunguza idadi.
+Sasa kwa kuwa unajua kupanga data yako katika makundi na kuionyesha kama chati ya pai au donati, unaweza kuchunguza aina nyingine za chati. Jaribu chati ya waffle, ambayo ni njia tofauti tu ya kuchunguza kiasi.
 
-## Waffles!
+## Waffle!
 
-Chati ya aina ya 'waffle' ni njia tofauti ya kuonyesha idadi kama safu ya 2D ya miraba. Jaribu kuonyesha idadi tofauti za rangi za kofia za uyoga katika seti hii ya data. Ili kufanya hivyo, unahitaji kusakinisha maktaba ya msaidizi inayoitwa [PyWaffle](https://pypi.org/project/pywaffle/) na kutumia Matplotlib:
+Chati ya ‘waffle’ huonyesha uwiano kama gridi ya miraba. Tumia [PyWaffle](https://pywaffle.readthedocs.io/) kutoka kwenye [mazingira ya kozi yanayotumiwa pamoja](../../INSTALLATION.md); itayarishe kabla ya kufungua daftari badala ya kusakinisha vifurushi ndani ya visanduku vya uchanganuzi.
 
-```python
-pip install pywaffle
-```
-
-Chagua sehemu ya data yako ili kuipanga:
+Chagua sehemu ya data yako ya kuiweka katika kundi:
 
 ```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
 ```
 
-Unda chati ya waffle kwa kuunda lebo na kisha kupanga data yako:
+Tengeneza chati ya waffle kwa kuunda lebo kisha kupanga data yako katika makundi:
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
 ```
 
-Kwa kutumia chati ya waffle, unaweza kuona wazi uwiano wa rangi za kofia za uyoga katika seti hii ya data. Kwa kushangaza, kuna uyoga wengi wenye kofia za kijani!
+Kila moja ya vigae 1,000 inawakilisha takriban 0.1% ya uchunguzi. Kuzungusha chini viwango halisi na kugawa vigae vilivyosalia kwa sehemu za desimali zilizo kubwa zaidi huhakikisha jumla ni 1,000 kamili; kila kategoria hutofautiana na sehemu yake halisi kwa chini ya kigae kimoja. Lebo na rangi hufuata faharasa ileile ya kategoria, kwa hiyo haziwezi kutengana bila kutambuliwa. Sampuli hizi dhahania ni za uchanganuzi tu, na si mwongozo wa kujua kama uyoga unafaa kuliwa.
 
-![chati ya waffle](../../../../3-Data-Visualization/11-visualization-proportions/images/waffle.png)
+![chati ya waffle](../../../../translated_images/sw/waffle.5455dbae4ccf17d5.webp)
 
-✅ Pywaffle inaunga mkono ikoni ndani ya chati zinazotumia ikoni yoyote inayopatikana katika [Font Awesome](https://fontawesome.com/). Fanya majaribio kuunda chati ya waffle ya kuvutia zaidi kwa kutumia ikoni badala ya miraba.
+✅ PyWaffle pia hutumia aikoni kutoka kwenye rasilimali zake za Font Awesome zilizojumuishwa; aikoni zinazopatikana hutegemea toleo lililosakinishwa. Ukijaribu aikoni, hakikisha ukubwa wake unalingana na uonyeshe idadi au asilimia kwa maandishi badala ya kutegemea rangi pekee.
 
-Katika somo hili, ulijifunza njia tatu za kuonyesha uwiano. Kwanza, unahitaji kupanga data yako katika kategoria na kisha kuamua ni njia gani bora ya kuonyesha data - pai, donati, au waffle. Zote ni tamu na zinamfurahisha mtumiaji kwa muhtasari wa haraka wa seti ya data.
+Umejifunza njia tatu za kuonyesha sehemu za kitu kizima. Kabla ya kuchagua mojawapo, hakikisha kategoria haziingiliani na kwamba jumla ya idadi zake ni sawa na jumla iliyotajwa. Hakikisha idadi sahihi zinapatikana, na utumie chati ya pau pale ambapo ulinganisho sahihi ni muhimu zaidi kuliko kuonyesha sehemu za kitu kizima.
 
 ## 🚀 Changamoto
 
-Jaribu kuunda upya chati hizi tamu katika [Charticulator](https://charticulator.com).
+Tumia Matplotlib kulinganisha idadi za kategoria zilezile katika chati ya pai na chati ya pau. Dumisha lebo na rangi zinazolingana, kisha eleza ni chati ipi inayorahisisha kulinganisha tofauti ndogo.
+
 ## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-## Mapitio & Kujisomea
+## Marudio na kujisomea
 
-Wakati mwingine si rahisi kujua ni lini utumie pai, donati, au chati ya waffle. Hapa kuna makala za kusoma kuhusu mada hii:
+Wakati mwingine haibainiki wazi ni wakati gani wa kutumia chati ya pai, donati au waffle. Hapa kuna makala za kusoma kuhusu mada hii:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -187,11 +192,13 @@ https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with
 
 Fanya utafiti ili kupata maelezo zaidi kuhusu uamuzi huu mgumu.
 
-## Kazi
+## Kazi ya nyumbani
 
-[Jaribu katika Excel](assignment.md)
+[Ijaribu katika Excel](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

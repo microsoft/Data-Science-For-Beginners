@@ -1,16 +1,20 @@
-# Mistari, Mchoro wa Nukta na Mchoro wa Mstari wa Nguzo
+# Mistari, Michoro ya Mtawanyiko na Chati za Pau
 
 ## Maelekezo
 
-Katika somo hili, ulifanya kazi na chati za mistari, mchoro wa nukta, na chati za mstari wa nguzo ili kuonyesha mambo ya kuvutia kuhusu seti hii ya data. Katika kazi hii, chunguza kwa kina seti ya data ili kugundua ukweli kuhusu aina fulani ya ndege. Kwa mfano, tengeneza script inayoonyesha kwa picha data yote ya kuvutia unayoweza kugundua kuhusu Snow Geese. Tumia michoro mitatu iliyotajwa hapo juu ili kusimulia hadithi kwenye daftari lako.
+Katika somo hili, ulichunguza chati za mistari, michoro ya mtawanyiko na chati za pau. Sasa chagua kundi la spishi, kama vile bukini, na ulinganishe vipimo vyake vilivyorekodiwa katika hati ya R. Kila safu inawakilisha spishi moja, kwa hivyo spishi moja kama Snow Goose haitoi uchunguzi unaojirudia kwa ajili ya usambazaji au mwelekeo wa muda.
 
-## Rubric
+Tumia aina hizi tatu za chati kusimulia hadithi, ukieleza kila mhimili unapima nini na ukijumuisha vipimo. Kwa chati ya mstari, panga data kulingana na kipimo cha nambari na ueleze kwa nini kuunganisha nukta kunafaa; usidokeze kwamba mpangilio wa spishi kialfabeti unawakilisha muda. Taja kizuizi kimoja cha seti ya data na utoe muhtasari mfupi wa maandishi wa matokeo yako kama maoni au katika hati inayoambatana nayo.
 
-Bora Kabisa | Inaridhisha | Inahitaji Kuboreshwa
+## Vigezo vya Tathmini
+
+Bora Zaidi | Inatosha | Inahitaji Kuboresha
 --- | --- | -- |
-Script imewasilishwa ikiwa na maelezo mazuri, simulizi thabiti, na michoro ya kuvutia | Script inakosa moja ya vipengele hivi | Script inakosa vipengele viwili vya hivi
+Hati imewasilishwa ikiwa na maelezo mazuri, usimulizi thabiti na grafu zinazovutia | Hati inakosa mojawapo ya vipengele hivi | Hati inakosa vipengele viwili kati ya hivi
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

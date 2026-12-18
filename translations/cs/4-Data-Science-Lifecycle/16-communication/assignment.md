@@ -2,16 +2,17 @@
 
 ## Pokyny
 
-Data Science je především o vyprávění příběhů. Vyberte si libovolnou datovou sadu a napište krátkou práci o příběhu, který byste o ní mohli vyprávět. Co doufáte, že vaše datová sada odhalí? Co uděláte, pokud její odhalení bude problematické? Co když vaše data neodhalí své tajemství snadno? Zamyslete se nad scénáři, které vaše datová sada může představit, a zapište je.
+Datová věda je především o vyprávění příběhů. Vyberte libovolnou datovou sadu a napište krátký text o příběhu, který byste na jejím základě mohli vyprávět. Co doufáte, že vám vaše datová sada odhalí? Co uděláte, pokud se její odhalení ukážou jako problematická? Co když se vám tajemství vašich dat nepodaří snadno odhalit? Zamyslete se nad scénáři, které by vaše datová sada mohla nabídnout, a zapište si je.
 
-## Hodnocení
+## Hodnoticí kritéria
 
-Vynikající | Přiměřené | Potřebuje zlepšení
+Vynikající | Dostatečné | Je třeba zlepšit
 --- | --- | -- |
-
-Jednostránková esej je předložena ve formátu .doc, datová sada je vysvětlena, zdokumentována, uvedena s kredity a je prezentován koherentní příběh s podrobnými příklady z dat.| Kratší esej je předložena v méně podrobném formátu | Esej postrádá některý z výše uvedených detailů.
+Jednostránkový příběh v přístupném formátu Markdown, HTML, PDF nebo Word uvádí své publikum, cituje datovou sadu, využívá dvě konkrétní pozorování a vizuální prvek s popiskem a textovým alternativním popisem a vysvětluje nejistotu a omezení. | Čtivý příběh cituje datovou sadu a využívá alespoň jedno podložené pozorování, ale je třeba objasnit jeho publikum nebo omezení. | Příběhu chybí uvedení zdroje, srozumitelné vysvětlení nebo důkazy podporující jeho tvrzení.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neneseme odpovědnost za jakékoli nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

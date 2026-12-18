@@ -1,24 +1,24 @@
 # Průvodce řešením problémů
 
-Tento průvodce poskytuje řešení běžných problémů, na které můžete narazit při práci s kurikulem Data Science for Beginners.
+Tento průvodce nabízí řešení běžných problémů, se kterými se můžete setkat při práci s učební osnovou Data Science for Beginners.
 
 ## Obsah
 
-- [Problémy s Pythonem a Jupyterem](../..)
-- [Problémy s balíčky a závislostmi](../..)
-- [Problémy s Jupyter Notebookem](../..)
-- [Problémy s aplikací kvízu](../..)
-- [Problémy s Gitem a GitHubem](../..)
-- [Problémy s dokumentací Docsify](../..)
-- [Problémy s daty a soubory](../..)
-- [Problémy s výkonem](../..)
-- [Získání další pomoci](../..)
+- [Problémy s Pythonem a Jupyterem](#python-and-jupyter-issues)
+- [Problémy s balíčky a závislostmi](#package-and-dependency-issues)
+- [Problémy s Jupyter Notebookem](#jupyter-notebook-issues)
+- [Problémy s kvízovou aplikací](#quiz-application-issues)
+- [Problémy s Gitem a GitHubem](#git-and-github-issues)
+- [Problémy s dokumentací Docsify](#docsify-documentation-issues)
+- [Problémy s daty a soubory](#data-and-file-issues)
+- [Problémy s výkonem](#performance-issues)
+- [Kde získat další pomoc](#getting-additional-help)
 
 ## Problémy s Pythonem a Jupyterem
 
-### Python nenalezen nebo špatná verze
+### Python nebyl nalezen nebo má nesprávnou verzi
 
-**Problém:** `python: command not found` nebo špatná verze Pythonu
+**Problém:** `python: command not found` nebo nesprávná verze Pythonu
 
 **Řešení:**
 
@@ -37,8 +37,9 @@ python3 -m pip install jupyter
 ```
 
 **Řešení pro Windows:**
-1. Znovu nainstalujte Python z [python.org](https://www.python.org/)
-2. Během instalace zaškrtněte "Add Python to PATH"
+
+1. Znovu nainstalujte Python ze stránek [python.org](https://www.python.org/)
+2. Během instalace zaškrtněte možnost „Add Python to PATH“
 3. Restartujte terminál/příkazový řádek
 
 ### Problémy s aktivací virtuálního prostředí
@@ -48,33 +49,33 @@ python3 -m pip install jupyter
 **Řešení:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
 **Ověření aktivace:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### Problémy s Jupyter kernelem
+### Problémy s jádrem Jupyteru
 
-**Problém:** "Kernel nenalezen" nebo "Kernel stále selhává"
+**Problém:** „Jádro nebylo nalezeno“ nebo „Jádro stále padá“
 
 **Řešení:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**Problém:** Špatná verze Pythonu v Jupyteru
+**Problém:** Jupyter používá nesprávnou verzi Pythonu
 
 **Řešení:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -107,7 +109,7 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 
 ### Chyby při importu
 
-**Problém:** `ModuleNotFoundError: No module named 'pandas'` (nebo jiné balíčky)
+**Problém:** `ModuleNotFoundError: No module named 'pandas'` (nebo jiných balíčků)
 
 **Řešení:**
 
@@ -120,15 +122,15 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Selhání instalace pomocí pip
+### Chyby při instalaci pomocí pip
 
-**Problém:** `pip install` selhává s chybami oprávnění
+**Problém:** `pip install` selže kvůli chybám oprávnění
 
 **Řešení:**
 
@@ -142,17 +144,11 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Problém:** `pip install` selhává s chybami SSL certifikátu
+**Problém:** `pip install` selže kvůli chybám certifikátu SSL
 
 **Řešení:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
-
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+Zkontrolujte systémové hodiny, nastavení proxy a řetězec certifikátů. Pokud používáte spravovanou síť, požádejte správce o schválenou konfiguraci balíčků a certifikát CA. Ověřování certifikátů ponechte zapnuté; nepoužívejte `--trusted-host` k obejití neúspěšného ověření důvěryhodnosti. Do souborů kurzu nekopírujte adresy soukromých zdrojů balíčků ani přihlašovací údaje.
 
 ### Konflikty verzí balíčků
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ## Problémy s Jupyter Notebookem
 
 ### Jupyter se nespustí
 
-**Problém:** Příkaz `jupyter notebook` nenalezen
+**Problém:** `jupyter lab` příkaz nebyl nalezen
 
 **Řešení:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook se nenačítá nebo neukládá
+### Notebook se nenačte nebo neuloží
 
-**Problém:** "Notebook se nepodařilo načíst" nebo chyby při ukládání
+**Problém:** „Notebook se nepodařilo načíst“ nebo chyby při ukládání
 
 **Řešení:**
 
-1. Zkontrolujte oprávnění k souborům
+1. Zkontrolujte oprávnění k souboru
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Zkontrolujte, zda není soubor poškozen
+2. Zkontrolujte, zda není soubor poškozený
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Vymažte cache Jupyteru
-```bash
-jupyter notebook --clear-cache
-```
+3. Po uložení kopie své práce JupyterLab zavřete a znovu otevřete. Pokud samotný soubor neobsahuje platný JSON, vymazání mezipaměti prohlížeče ho neopraví; porovnejte ho s původní verzí v repozitáři, ale nepřepisujte neuloženou práci.
 
-### Buňka se nespustí
+### Buňku nelze spustit
 
-**Problém:** Buňka zůstává na "In [*]" nebo trvá příliš dlouho
+**Problém:** Buňka uvázla na „In [*]“ nebo její spuštění trvá věčnost
 
 **Řešení:**
 
-1. **Přerušení kernelu**: Klikněte na tlačítko "Interrupt" nebo stiskněte `I, I`
-2. **Restart kernelu**: Menu Kernel → Restart
-3. **Zkontrolujte nekonečné smyčky** ve vašem kódu
+1. **Přerušte běh jádra**: Klikněte na tlačítko „Interrupt“ nebo stiskněte `I, I`
+2. **Restartujte jádro**: Nabídka Kernel → Restart
+3. **Zkontrolujte, zda nedošlo k nekonečné smyčce** ve vašem kódu
 4. **Vymažte výstup**: Cell → All Output → Clear
 
 ### Grafy se nezobrazují
 
-**Problém:** Grafy z `matplotlib` se nezobrazují v notebooku
+**Problém:** `matplotlib` grafy se v notebooku nezobrazují
 
 **Řešení:**
 
@@ -244,84 +233,70 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternativa pro interaktivní grafy:**
+**Volitelné interaktivní grafy:** nainstalujte kompatibilní `ipympl` backend do svého prostředí, než použijete následující příkaz magic, který funguje pouze v notebooku. Standardní kontroly kurzu používají statické grafy a tento backend nepotřebují.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## Problémy s aplikací kvízu
+## Problémy s kvízovou aplikací
 
-### Selhání npm install
+### Příkaz npm ci selže
 
-**Problém:** Chyby během `npm install`
+**Problém:** Chyby během příkazu `npm ci`
 
 **Řešení:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Aplikace kvízu se nespustí
+Ponechte soubor lockfile, který je součástí repozitáře. Nemažte ho ani nepoužívejte `--legacy-peer-deps` k zakrytí konfliktu závislostí. Pokud chyba souvisí s ověřením nebo sítí, použijte schválené nastavení balíčků vaší organizace. V žádosti o podporu uveďte přesnou chybu a verze běhového prostředí, ale odstraňte tokeny a podrobnosti o soukromých hostitelích.
 
-**Problém:** `npm run serve` selhává
+### Kvízová aplikace se nespustí
+
+**Problém:** `npm run serve` selže
 
 **Řešení:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Port již používán
+### Port se již používá
 
-**Problém:** "Port 8080 je již používán"
+**Problém:** Výchozí port kvízové aplikace, 5173, se již používá.
 
-**Řešení:**
+**Řešení:** Použijte adresu vypsanou nástrojem Vite, který může zvolit jiný port, nebo výslovně vyberte volný port. Neukončujte nesouvisející aplikaci jen proto, abyste uvolnili port.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Kvíz se nenačítá nebo prázdná stránka
+### Kvíz se nenačte nebo se zobrazí prázdná stránka
 
-**Problém:** Aplikace kvízu se načte, ale zobrazí prázdnou stránku
+**Problém:** Kvízová aplikace se načte, ale zobrazí prázdnou stránku
 
 **Řešení:**
 
 1. Zkontrolujte chyby v konzoli prohlížeče (F12)
-2. Vymažte cache a cookies prohlížeče
+2. Vymažte mezipaměť a soubory cookie prohlížeče
 3. Vyzkoušejte jiný prohlížeč
-4. Ujistěte se, že je povolen JavaScript
-5. Zkontrolujte, zda neblokují reklamy
+4. Zkontrolujte, zda je povolen JavaScript
+5. Zkontrolujte, zda problém nezpůsobují blokátory reklam
 
 ```bash
 # Rebuild the app
@@ -331,19 +306,21 @@ npm run serve
 
 ## Problémy s Gitem a GitHubem
 
-### Git není rozpoznán
+### Git nebyl rozpoznán
 
 **Problém:** `git: command not found`
 
 **Řešení:**
 
 **Windows:**
-- Nainstalujte Git z [git-scm.com](https://git-scm.com/)
+
+- Nainstalujte Git ze stránek [git-scm.com](https://git-scm.com/)
 - Po instalaci restartujte terminál
 
 **macOS:**
 
-> **Poznámka:** Pokud nemáte nainstalovaný Homebrew, postupujte podle pokynů na [https://brew.sh/](https://brew.sh/) pro jeho instalaci.
+> **Poznámka:** Pokud nemáte nainstalovaný Homebrew, nejprve ho nainstalujte podle pokynů na stránce [https://brew.sh/](https://brew.sh/) .
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,14 +330,15 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Selhání klonování
+### Klonování selže
 
-**Problém:** `git clone` selhává s chybami autentizace
+**Problém:** `git clone` selže kvůli chybám ověřování
 
 **Řešení:**
 
@@ -373,9 +351,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### Permission Denied (publickey)
+### Přístup odepřen (publickey)
 
-**Problém:** Selhání autentizace pomocí SSH klíče
+**Problém:** Ověření pomocí klíče SSH selže
 
 **Řešení:**
 
@@ -394,7 +372,7 @@ ssh-add ~/.ssh/id_ed25519
 
 ## Problémy s dokumentací Docsify
 
-### Příkaz Docsify nenalezen
+### Příkaz Docsify nebyl nalezen
 
 **Problém:** `docsify: command not found`
 
@@ -420,7 +398,7 @@ export PATH="$PATH:/usr/local/bin"
 
 ### Dokumentace se nenačítá
 
-**Problém:** Docsify běží, ale obsah se nenačítá
+**Problém:** Docsify dokumentaci zobrazí, ale její obsah se nenačte
 
 **Řešení:**
 
@@ -439,18 +417,18 @@ docsify serve --port 3000
 
 ### Obrázky se nezobrazují
 
-**Problém:** Obrázky zobrazují ikonu rozbitého odkazu
+**Problém:** U obrázků se zobrazuje ikona nefunkčního odkazu
 
 **Řešení:**
 
 1. Zkontrolujte, zda jsou cesty k obrázkům relativní
-2. Ujistěte se, že soubory obrázků existují v repozitáři
-3. Vymažte cache prohlížeče
-4. Ověřte, zda přípony souborů odpovídají (na některých systémech záleží na velikosti písmen)
+2. Ověřte, že soubory obrázků v repozitáři existují
+3. Vymažte mezipaměť prohlížeče
+4. Ověřte, že přípony souborů odpovídají (v některých systémech se rozlišují velká a malá písmena)
 
 ## Problémy s daty a soubory
 
-### Chyby nenalezeného souboru
+### Chyby „Soubor nebyl nalezen“
 
 **Problém:** `FileNotFoundError` při načítání dat
 
@@ -473,9 +451,9 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### Chyby při čtení CSV
+### Chyby při čtení souborů CSV
 
-**Problém:** Chyby při čtení CSV souborů
+**Problém:** Chyby při čtení souborů CSV
 
 **Řešení:**
 
@@ -503,13 +481,14 @@ df = pd.read_csv('file.csv', delimiter=';')
 **Řešení:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## Problémy s výkonem
 
-### Pomalejší výkon notebooku
+### Pomalý běh notebooku
 
 **Problém:** Notebooky běží velmi pomalu
 
 **Řešení:**
 
-1. **Restartujte kernel a vymažte výstup**
+1. **Restartujte jádro a vymažte výstup**
    - Kernel → Restart & Clear Output
 
 2. **Zavřete nepoužívané notebooky**
 
 3. **Optimalizujte kód:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Pracujte s výběrem z velkých datových sad:**
+4. **Vzorkujte velké datové sady:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Pád prohlížeče
+### Prohlížeč padá
 
-**Problém:** Prohlížeč padá nebo se stává nereagujícím
+**Problém:** Prohlížeč padá nebo přestává reagovat
 
 **Řešení:**
 
-1. Zavřete nepoužívané záložky
-2. Vymažte cache prohlížeče
-3. Zvyšte paměť prohlížeče (Chrome: `chrome://settings/system`)
-4. Použijte JupyterLab místo:
+1. Zavřete nepoužívané karty
+2. Vymažte mezipaměť prohlížeče
+3. Zvyšte množství paměti dostupné prohlížeči (Chrome: `chrome://settings/system`)
+4. Místo toho použijte JupyterLab:
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## Získání další pomoci
+## Kde získat další pomoc
 
-### Před žádostí o pomoc
+### Než požádáte o pomoc
 
-1. Zkontrolujte tento průvodce řešením problémů
-2. Vyhledejte [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. Projděte si [INSTALLATION.md](INSTALLATION.md) a [USAGE.md](USAGE.md)
-4. Zkuste vyhledat chybovou zprávu online
+1. Projděte si tohoto průvodce řešením problémů
+2. Prohledejte [problémy na GitHubu](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Projděte si soubory [INSTALLATION.md](INSTALLATION.md) a [USAGE.md](USAGE.md)
+4. Zkuste vyhledat chybovou zprávu na internetu
 
 ### Jak požádat o pomoc
 
-Při vytváření issue nebo žádosti o pomoc uveďte:
+Při vytváření požadavku nebo žádosti o pomoc uveďte:
 
-1. **Operační systém**: Windows, macOS nebo Linux (která distribuce)
+1. **Operační systém**: Windows, macOS nebo Linux (včetně distribuce)
 2. **Verze Pythonu**: Spusťte `python --version`
-3. **Chybová zpráva**: Zkopírujte kompletní chybovou zprávu
-4. **Kroky k reprodukci**: Co jste udělali před výskytem chyby
-5. **Co jste již zkusili**: Řešení, která jste již vyzkoušeli
+3. **Chybová zpráva**: Zkopírujte úplnou chybovou zprávu
+4. **Postup pro reprodukci**: Co jste udělali před výskytem chyby
+5. **Co jste již vyzkoušeli**: Řešení, která jste už zkusili
 
 **Příklad:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Při vytváření issue nebo žádosti o pomoc uveďte:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### Komunitní zdroje
+### Zdroje komunity
 
-- **GitHub Issues**: [Vytvořit issue](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Připojte se ke komunitě](https://aka.ms/ds4beginners/discord)
-- **Diskuze**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [Fóra Q&A](https://docs.microsoft.com/answers/)
+- **Problémy na GitHubu**: [Nahlaste reprodukovatelnou chybu lekce nebo ukázky](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Dotazy ke kurzu nebo nastavení pokládejte ve vyhrazeném kanálu](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Fóra otázek a odpovědí](https://docs.microsoft.com/answers/)
 
 ### Související dokumentace
 
-- [INSTALLATION.md](INSTALLATION.md) - Pokyny k nastavení
-- [USAGE.md](USAGE.md) - Jak používat kurikulum
-- [CONTRIBUTING.md](CONTRIBUTING.md) - Jak přispívat
-- [README.md](README.md) - Přehled projektu
+- [INSTALLATION.md](INSTALLATION.md) – pokyny k nastavení
+- [USAGE.md](USAGE.md) – jak používat učební osnovu
+- [CONTRIBUTING.md](CONTRIBUTING.md) – jak přispívat
+- [README.md](README.md) – přehled projektu
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
