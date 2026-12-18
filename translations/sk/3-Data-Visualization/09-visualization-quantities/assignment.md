@@ -1,16 +1,20 @@
-# Čiary, bodové grafy a stĺpcové grafy
+# Čiarové, bodové a stĺpcové grafy
 
 ## Pokyny
 
-V tejto lekcii ste pracovali s čiarovými grafmi, bodovými grafmi a stĺpcovými grafmi, aby ste ukázali zaujímavé fakty o tejto množine údajov. V tejto úlohe sa ponorte hlbšie do množiny údajov a objavte fakt o danom druhu vtáka. Napríklad vytvorte poznámkový blok, ktorý vizualizuje všetky zaujímavé údaje, ktoré môžete objaviť o snežných husi. Použite tri vyššie uvedené grafy na rozprávanie príbehu vo svojom poznámkovom bloku.
+V tejto lekcii ste preskúmali čiarové grafy, bodové grafy a stĺpcové grafy. Teraz si vyberte skupinu druhov, napríklad husi, a porovnajte ich zaznamenané merania v zápisníku. Každý riadok predstavuje jeden druh, takže jeden druh, napríklad hus snežná, neposkytuje opakované pozorovania na znázornenie rozdelenia ani časového trendu.
 
-## Kritériá hodnotenia
+Pomocou troch typov grafov vyrozprávajte príbeh, vysvetlite, čo znázorňuje každá os, a uveďte aj jednotky. Pri čiarovom grafe zoraďte údaje podľa číselnej veličiny a vysvetlite, prečo je užitočné spájať body; nenaznačujte, že abecedné poradie druhov predstavuje čas. Uveďte jedno obmedzenie súboru údajov a stručne zhrňte svoje zistenia.
 
-Vynikajúce | Dostatočné | Potrebuje zlepšenie
+## Hodnotiace kritériá
+
+Vynikajúce | Dostatočné | Vyžaduje zlepšenie
 --- | --- | -- |
-Poznámkový blok je prezentovaný s dobrými poznámkami, pevnou štruktúrou príbehu a atraktívnymi grafmi | Poznámkový blok postráda jeden z týchto prvkov | Poznámkový blok postráda dva z týchto prvkov
+Zápisník obsahuje kvalitné anotácie, pôsobivé rozprávanie a atraktívne grafy | V zápisníku chýba jeden z týchto prvkov | V zápisníku chýbajú dva z týchto prvkov
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

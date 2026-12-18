@@ -1,63 +1,71 @@
-# Prispievanie do Data Science for Beginners
+# Prispievanie k Data Science for Beginners
 
-Ďakujeme za váš záujem prispieť do učebných osnov Data Science for Beginners! Radi privítame príspevky od komunity.
+Ďakujeme za váš záujem prispieť k učebným osnovám Data Science for Beginners! Príspevky komunity vítame.
 
 ## Obsah
 
-- [Kódex správania](../..)
-- [Ako môžem prispieť?](../..)
-- [Začíname](../..)
-- [Pokyny pre prispievanie](../..)
-- [Proces Pull Request](../..)
-- [Štýlové pokyny](../..)
-- [Dohoda o licencii prispievateľa](../..)
+- [Kódex správania](#code-of-conduct)
+- [Ako môžem prispieť?](#how-can-i-contribute)
+- [Začíname](#getting-started)
+- [Pokyny na prispievanie](#contribution-guidelines)
+- [Postup pri vytváraní žiadosti o stiahnutie zmien](#pull-request-process)
+- [Pokyny pre štýl](#style-guidelines)
+- [Licenčná zmluva pre prispievateľov](#contributor-license-agreement)
 
 ## Kódex správania
 
-Tento projekt prijal [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-Viac informácií nájdete v [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
-alebo kontaktujte [opencode@microsoft.com](mailto:opencode@microsoft.com) s ďalšími otázkami alebo pripomienkami.
+Tento projekt prijal [Kódex správania pre open source od spoločnosti Microsoft](https://opensource.microsoft.com/codeofconduct/).
+Ďalšie informácie nájdete v [často kladených otázkach ku kódexu správania](https://opensource.microsoft.com/codeofconduct/faq/)
+alebo sa obráťte na adresu [opencode@microsoft.com](mailto:opencode@microsoft.com) ak máte ďalšie otázky alebo pripomienky.
 
 ## Ako môžem prispieť?
 
 ### Nahlasovanie chýb
 
-Pred vytvorením hlásenia o chybe si prosím skontrolujte existujúce problémy, aby ste sa vyhli duplicite. Pri vytváraní hlásenia o chybe uveďte čo najviac podrobností:
+Ak máte otázky k učebným osnovám alebo nastaveniu, opýtajte sa v
+[vyhradenom kanáli Discord](https://aka.ms/foundry/discord).
+V prípade reprodukovateľnej chyby v lekcii alebo ukážke si pozrite existujúce
+[problémy](https://github.com/microsoft/Data-Science-For-Beginners/issues) aby ste predišli duplicitným hláseniam.
+Ak si nie ste istí, či ide o chybu, opýtajte sa na Discorde a uveďte, čo ste už skúsili.
+Pri nahlasovaní chyby uveďte čo najviac podrobností:
 
-- **Použite jasný a popisný názov**
-- **Popíšte presné kroky na reprodukciu problému**
-- **Poskytnite konkrétne príklady** (úryvky kódu, snímky obrazovky)
-- **Popíšte pozorované správanie a očakávané výsledky**
-- **Uveďte podrobnosti o vašom prostredí** (OS, verzia Pythonu, prehliadač)
+- **Použite jasný a výstižný názov**
+- **Opíšte presné kroky na reprodukovanie problému**
+- **Uveďte konkrétne príklady** (úryvky kódu, snímky obrazovky)
+- **Opíšte pozorované správanie a uveďte, čo ste očakávali**
+- **Uveďte podrobnosti o svojom prostredí** (operačný systém, verzia Pythonu, prehliadač)
+
+V hláseniach ani na snímkach obrazovky neuvádzajte prihlasovacie údaje ani súkromné údaje. Podozrenie na
+bezpečnostné zraniteľnosti nahlasujte súkromne podľa pokynov v súbore [SECURITY.md](SECURITY.md).
 
 ### Navrhovanie vylepšení
 
-Návrhy na vylepšenia sú vítané! Pri navrhovaní vylepšení:
+Návrhy na vylepšenia vítame! Pri navrhovaní vylepšení:
 
-- **Použite jasný a popisný názov**
-- **Poskytnite podrobný popis navrhovaného vylepšenia**
-- **Vysvetlite, prečo by toto vylepšenie bolo užitočné**
-- **Uveďte podobné funkcie v iných projektoch, ak je to relevantné**
+- **Použite jasný a výstižný názov**
+- **Podrobne opíšte navrhované vylepšenie**
+- **Vysvetlite, prečo by bolo toto vylepšenie užitočné**
+- **V prípade potreby uveďte podobné funkcie v iných projektoch**
 
-### Prispievanie do dokumentácie
+### Prispievanie k dokumentácii
 
-Vylepšenia dokumentácie sú vždy ocenené:
+Vylepšenia dokumentácie vždy vítame:
 
-- **Opravte preklepy a gramatické chyby**
-- **Zlepšite jasnosť vysvetlení**
-- **Doplňte chýbajúcu dokumentáciu**
+- **Opravujte preklepy a gramatické chyby**
+- **Zlepšujte zrozumiteľnosť vysvetlení**
+- **Dopĺňajte chýbajúcu dokumentáciu**
 - **Aktualizujte zastarané informácie**
-- **Pridajte príklady alebo prípady použitia**
+- **Pridávajte príklady alebo prípady použitia**
 
-### Prispievanie kódu
+### Prispievanie kódom
 
-Radi privítame príspevky kódu vrátane:
+Vítame príspevky s kódom vrátane:
 
-- **Nových lekcií alebo cvičení**
-- **Opráv chýb**
-- **Vylepšení existujúcich notebookov**
-- **Nových datasetov alebo príkladov**
-- **Vylepšení aplikácie kvízu**
+- **nových lekcií alebo cvičení**
+- **opráv chýb**
+- **vylepšení existujúcich zápisníkov**
+- **nových množín údajov alebo príkladov**
+- **vylepšení kvízovej aplikácie**
 
 ## Začíname
 
@@ -65,23 +73,23 @@ Radi privítame príspevky kódu vrátane:
 
 Pred prispievaním sa uistite, že máte:
 
-1. Účet na GitHub
-2. Nainštalovaný Git na vašom systéme
-3. Python 3.7+ a Jupyter nainštalovaný
-4. Node.js a npm (pre príspevky do aplikácie kvízu)
-5. Znalosť štruktúry učebných osnov
+1. účet GitHub
+2. nainštalovaný Git
+3. Python 3.12 alebo 3.13 a koreňové `requirements.txt` prostredie pre lokálne lekcie v Pythone
+4. Node.js a npm (ak prispievate do kvízovej aplikácie)
+5. znalosť štruktúry učebných osnov
 
-Pozrite si [INSTALLATION.md](INSTALLATION.md) pre podrobné pokyny na nastavenie.
+Pozrite si [INSTALLATION.md](INSTALLATION.md) kde nájdete podrobné pokyny na nastavenie.
 
-### Fork a klonovanie
+### Vytvorenie forku a klonovanie
 
-1. **Forknite repozitár** na GitHub
+1. **Vytvorte fork repozitára** na GitHube
 2. **Klonujte svoj fork** lokálne:
    ```bash
    git clone https://github.com/YOUR-USERNAME/Data-Science-For-Beginners.git
    cd Data-Science-For-Beginners
    ```
-3. **Pridajte upstream remote**:
+3. **Pridajte vzdialený repozitár upstream**:
    ```bash
    git remote add upstream https://github.com/microsoft/Data-Science-For-Beginners.git
    ```
@@ -96,47 +104,48 @@ git checkout -b feature/your-feature-name
 git checkout -b fix/your-bug-fix
 ```
 
-Konvencie pre názvy vetiev:
+Konvencie pomenovania vetiev:
+
 - `feature/` - Nové funkcie alebo lekcie
 - `fix/` - Opravy chýb
-- `docs/` - Zmeny v dokumentácii
+- `docs/` - Zmeny dokumentácie
 - `refactor/` - Refaktoring kódu
 
-## Pokyny pre prispievanie
+## Pokyny na prispievanie
 
-### Pre obsah lekcií
+### Obsah lekcií
 
-Pri prispievaní lekcií alebo úpravách existujúcich:
+Pri prispievaní lekciami alebo úpravách existujúcich lekcií:
 
 1. **Dodržiavajte existujúcu štruktúru**:
    - README.md s obsahom lekcie
-   - Jupyter notebook s cvičeniami
-   - Zadanie (ak je relevantné)
-   - Odkaz na pred a po kvízy
+   - zápisník Jupyter s cvičeniami
+   - zadanie (ak je to relevantné)
+   - odkazy na kvízy pred lekciou a po nej
 
 2. **Zahrňte tieto prvky**:
-   - Jasné vzdelávacie ciele
-   - Krok za krokom vysvetlenia
-   - Príklady kódu s komentármi
-   - Cvičenia na precvičenie
-   - Odkazy na ďalšie zdroje
+   - jasne stanovené vzdelávacie ciele
+   - vysvetlenia krok za krokom
+   - príklady kódu s komentármi
+   - cvičenia na precvičenie
+   - odkazy na ďalšie zdroje
 
-3. **Zabezpečte prístupnosť**:
-   - Používajte jasný, jednoduchý jazyk
-   - Poskytnite alt text pre obrázky
-   - Zahrňte komentáre ku kódu
-   - Zohľadnite rôzne štýly učenia
+3. **Dbajte na prístupnosť**:
+   - Používajte jasný a jednoduchý jazyk
+   - Pridávajte alternatívny text k obrázkom
+   - Zahŕňajte komentáre ku kódu
+   - Zohľadňujte rôzne štýly učenia
 
-### Pre Jupyter notebooky
+### Zápisníky Jupyter
 
-1. **Vymažte všetky výstupy** pred commitom:
+1. **Vymažte všetky výstupy** pred odovzdaním:
    ```bash
    jupyter nbconvert --clear-output --inplace notebook.ipynb
    ```
 
-2. **Zahrňte markdown bunky** s vysvetleniami
+2. **Zahrňte bunky Markdown** s vysvetleniami
 
-3. **Používajte konzistentné formátovanie**:
+3. **Používajte jednotné formátovanie**:
    ```python
    # Import libraries at the top
    import pandas as pd
@@ -148,11 +157,11 @@ Pri prispievaní lekcií alebo úpravách existujúcich:
    # Follow PEP 8 style guidelines
    ```
 
-4. **Otestujte svoj notebook** úplne pred odoslaním
+4. **Otestujte svoj zápisník** dôkladne pred odovzdaním
 
-### Pre Python kód
+### Kód v jazyku Python
 
-Dodržiavajte [PEP 8](https://www.python.org/dev/peps/pep-0008/) štýlové pokyny:
+Dodržiavajte [PEP 8](https://www.python.org/dev/peps/pep-0008/) pokyny pre štýl:
 
 ```python
 # Good practices
@@ -170,14 +179,14 @@ def calculate_mean(data):
     return sum(data) / len(data)
 ```
 
-### Pre príspevky do aplikácie kvízu
+### Príspevky do kvízovej aplikácie
 
-Pri úpravách aplikácie kvízu:
+Pri úprave kvízovej aplikácie:
 
-1. **Testujte lokálne**:
+1. **Otestujte ju lokálne**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
 
@@ -186,99 +195,100 @@ Pri úpravách aplikácie kvízu:
    npm run lint
    ```
 
-3. **Úspešne buildnite**:
+3. **Úspešne zostavte projekt**:
    ```bash
    npm run build
    ```
 
-4. **Dodržiavajte Vue.js štýlové pokyny** a existujúce vzory
+4. **Dodržiavajte príručku štýlu Vue.js** a existujúce vzory
 
-### Pre preklady
+### Preklady
 
 Pri pridávaní alebo aktualizácii prekladov:
 
-1. Dodržiavajte štruktúru v priečinku `translations/`
-2. Použite kód jazyka ako názov priečinka (napr. `fr` pre francúzštinu)
-3. Zachovajte rovnakú štruktúru súborov ako anglická verzia
-4. Aktualizujte odkazy na kvízy, aby obsahovali parameter jazyka: `?loc=fr`
+1. Dodržiavajte štruktúru v priečinku `translations/` priečinku
+2. Ako názov priečinka použite kód jazyka (napr. `fr` pre francúzštinu)
+3. Zachovajte rovnakú štruktúru súborov ako v anglickej verzii
+4. Aktualizujte odkazy na kvízy tak, aby obsahovali parameter jazyka: `?loc=fr`
 5. Otestujte všetky odkazy a formátovanie
 
-## Proces Pull Request
+## Postup pri vytváraní žiadosti o stiahnutie zmien
 
 ### Pred odoslaním
 
-1. **Aktualizujte svoju vetvu** s najnovšími zmenami:
+1. **Aktualizujte svoju vetvu** najnovšími zmenami:
    ```bash
    git fetch upstream
    git rebase upstream/main
    ```
 
 2. **Otestujte svoje zmeny**:
-   - Spustite všetky upravené notebooky
-   - Otestujte aplikáciu kvízu, ak bola upravená
+   - Spustite všetky upravené zápisníky
+   - Ak ste upravili kvízovú aplikáciu, otestujte ju
    - Overte funkčnosť všetkých odkazov
    - Skontrolujte pravopisné a gramatické chyby
 
-3. **Commitnite svoje zmeny**:
+3. **Potvrďte svoje zmeny**:
    ```bash
    git add .
    git commit -m "Brief description of changes"
    ```
    
-   Píšte jasné commit správy:
-   - Používajte prítomný čas ("Pridať funkciu" namiesto "Pridaná funkcia")
-   - Používajte imperatívnu náladu ("Presunúť kurzor na..." namiesto "Presúva kurzor na...")
+   Píšte jasné správy o potvrdení:
+   - Používajte prítomný čas („Add feature“, nie „Added feature“)
+   - Používajte rozkazovací spôsob („Move cursor to...“, nie „Moves cursor to...“)
    - Obmedzte prvý riadok na 72 znakov
-   - Odkazujte na problémy a pull requesty, ak je to relevantné
+   - V prípade potreby uveďte odkazy na problémy a žiadosti o stiahnutie zmien
 
-4. **Pushnite na svoj fork**:
+4. **Odošlite zmeny do svojho forku**:
    ```bash
    git push origin feature/your-feature-name
    ```
 
-### Vytvorenie Pull Request
+### Vytvorenie žiadosti o stiahnutie zmien
 
-1. Prejdite na [repozitár](https://github.com/microsoft/Data-Science-For-Beginners)
-2. Kliknite na "Pull requests" → "New pull request"
-3. Kliknite na "compare across forks"
+1. Prejdite do [repozitára](https://github.com/microsoft/Data-Science-For-Beginners)
+2. Kliknite na „Pull requests“ → „New pull request“
+3. Kliknite na „compare across forks“
 4. Vyberte svoj fork a vetvu
-5. Kliknite na "Create pull request"
+5. Kliknite na „Create pull request“
 
-### Formát názvu PR
+### Formát názvu žiadosti o stiahnutie zmien
 
-Používajte jasné, popisné názvy podľa tohto formátu:
+Používajte jasné a výstižné názvy v tomto formáte:
 
-```
+```text
 [Component] Brief description
 ```
 
 Príklady:
-- `[Lekcia 7] Oprava chyby importu v Python notebooku`
-- `[Aplikácia kvízu] Pridanie nemeckého prekladu`
-- `[Dokumentácia] Aktualizácia README s novými predpokladmi`
-- `[Oprava] Korekcia cesty k dátam v lekcii vizualizácie`
 
-### Popis PR
+- `[Lesson 7] Fix Python notebook import error`
+- `[Quiz App] Add German translation`
+- `[Docs] Update README with new prerequisites`
+- `[Fix] Correct data path in visualization lesson`
 
-Zahrňte do popisu PR:
+### Opis žiadosti o stiahnutie zmien
+
+Do opisu žiadosti o stiahnutie zmien zahrňte:
 
 - **Čo**: Aké zmeny ste vykonali?
 - **Prečo**: Prečo sú tieto zmeny potrebné?
-- **Ako**: Ako ste implementovali zmeny?
-- **Testovanie**: Ako ste testovali zmeny?
-- **Snímky obrazovky**: Zahrňte snímky obrazovky pre vizuálne zmeny
-- **Súvisiace problémy**: Odkaz na súvisiace problémy (napr. "Fixes #123")
+- **Ako**: Ako ste zmeny implementovali?
+- **Testovanie**: Ako ste zmeny otestovali?
+- **Snímky obrazovky**: Pri vizuálnych zmenách priložte snímky obrazovky
+- **Súvisiace problémy**: Odkaz na súvisiace problémy (napr. „Opravuje #123")
 
 ### Proces kontroly
 
-1. **Automatické kontroly** sa spustia na vašom PR
+1. **Automatické kontroly** sa spustia vo vašej žiadosti o stiahnutie zmien
 2. **Správcovia skontrolujú** váš príspevok
-3. **Riešte spätnú väzbu** vykonaním ďalších commitov
-4. Po schválení **správca zlúči** váš PR
+3. **Zapracujte pripomienky** pridaním ďalších potvrdení zmien
+4. Po schválení **správca zlúči** vašu žiadosť o stiahnutie zmien
 
-### Po zlúčení vášho PR
+### Po zlúčení vašej žiadosti o stiahnutie zmien
 
-1. Vymažte svoju vetvu:
+1. Odstráňte svoju vetvu:
    ```bash
    git branch -d feature/your-feature-name
    git push origin --delete feature/your-feature-name
@@ -291,27 +301,27 @@ Zahrňte do popisu PR:
    git push origin main
    ```
 
-## Štýlové pokyny
+## Pokyny pre štýl
 
 ### Markdown
 
-- Používajte konzistentné úrovne nadpisov
-- Zahrňte prázdne riadky medzi sekciami
-- Používajte bloky kódu so špecifikáciou jazyka:
+- Používajte jednotné úrovne nadpisov
+- Medzi sekciami nechávajte prázdne riadky
+- Používajte bloky kódu s označením jazyka:
   ````markdown
   ```python
   import pandas as pd
   ```
   ````
-- Pridajte alt text k obrázkom: `![Alt text](../../translated_images/sk/image.4ee84a82b5e4c9e6651b13fd27dcf615e427ec584929f2cef7167aa99151a77a.png)`
-- Udržujte rozumnú dĺžku riadkov (okolo 80-100 znakov)
+- Pridávajte alternatívny text k obrázkom: `![Alt text](image.png)`
+- Udržujte primeranú dĺžku riadkov (približne 80 až 100 znakov)
 
 ### Python
 
-- Dodržiavajte PEP 8 štýlové pokyny
-- Používajte zmysluplné názvy premenných
-- Pridajte docstringy k funkciám
-- Zahrňte typové anotácie, kde je to vhodné:
+- Dodržiavajte príručku štýlu PEP 8
+- Používajte výstižné názvy premenných
+- Pridávajte funkciám dokumentačné reťazce
+- Vhodne používajte typové anotácie:
   ```python
   def process_data(df: pd.DataFrame) -> pd.DataFrame:
       """Process the input dataframe."""
@@ -320,40 +330,43 @@ Zahrňte do popisu PR:
 
 ### JavaScript/Vue.js
 
-- Dodržiavajte Vue.js 2 štýlové pokyny
+- Dodržiavajte existujúce vzory komponentov Vue.js 3
 - Používajte poskytnutú konfiguráciu ESLint
-- Píšte modulárne, znovupoužiteľné komponenty
-- Pridajte komentáre pre zložitú logiku
+- Píšte modulárne a opakovane použiteľné komponenty
+- Pridávajte komentáre ku zložitej logike
 
 ### Organizácia súborov
 
-- Uchovávajte súvisiace súbory spolu
-- Používajte popisné názvy súborov
+- Súvisiace súbory uchovávajte pohromade
+- Používajte výstižné názvy súborov
 - Dodržiavajte existujúcu štruktúru adresárov
-- Necommitujte nepotrebné súbory (.DS_Store, .pyc, node_modules, atď.)
+- Nepridávajte do potvrdení nepotrebné súbory (.DS_Store, .pyc, node_modules, atď.)
 
-## Dohoda o licencii prispievateľa
+## Licenčná zmluva pre prispievateľov
 
 Tento projekt víta príspevky a návrhy. Väčšina príspevkov vyžaduje, aby ste
-súhlasili s Dohodou o licencii prispievateľa (CLA), ktorá deklaruje, že máte právo
-a skutočne udeľujete práva na používanie vášho príspevku. Podrobnosti nájdete na
+súhlasili s licenčnou zmluvou pre prispievateľov (CLA) a vyhlásili, že máte právo
+a skutočne nám udeľujete práva na použitie svojho príspevku. Podrobnosti nájdete na adrese
 https://cla.microsoft.com.
 
-Keď odošlete pull request, CLA-bot automaticky určí, či potrebujete
-poskytnúť CLA a označí PR vhodne (napr. štítok, komentár). Jednoducho postupujte podľa
-pokynov poskytnutých botom. Toto budete musieť urobiť iba raz vo všetkých repozitároch používajúcich našu CLA.
+Po odoslaní žiadosti o stiahnutie zmien robot CLA automaticky určí, či musíte
+poskytnúť CLA, a náležite označí žiadosť o stiahnutie zmien (napr. štítkom alebo komentárom). Stačí postupovať podľa
+pokynov robota. Tento krok budete musieť vykonať iba raz pre všetky repozitáre, ktoré používajú našu CLA.
 
 ## Otázky?
 
-- Skontrolujte náš [Discord kanál #data-science-for-beginners](https://aka.ms/ds4beginners/discord)
-- Pripojte sa k našej [Discord komunite](https://aka.ms/ds4beginners/discord)
-- Prezrite si existujúce [problémy](https://github.com/microsoft/Data-Science-For-Beginners/issues) a [pull requesty](https://github.com/microsoft/Data-Science-For-Beginners/pulls)
+Ak potrebujete pomoc s kurzom alebo nastavením, opýtajte sa v
+[vyhradenom kanáli Discord](https://aka.ms/foundry/discord).
+Pozrite si [SUPPORT.md](SUPPORT.md) kde nájdete príručky na nastavenie a
+pokyny na nahlasovanie reprodukovateľných chýb alebo navrhovanie funkcií.
 
 ## Ďakujeme!
 
-Vaše príspevky zlepšujú tieto učebné osnovy pre všetkých. Ďakujeme, že ste si našli čas na prispievanie!
+Vaše príspevky zlepšujú tieto učebné osnovy pre všetkých. Ďakujeme, že ste si našli čas a prispeli!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, upozorňujeme, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

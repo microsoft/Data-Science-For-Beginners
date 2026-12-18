@@ -1,32 +1,39 @@
 # Proiect de vizualizare a datelor Dangerous Liaisons
 
-Pentru a începe, instalați npm și Node.js **20.19+ or 22.12+**. Instalați dependențele (`npm ci`), apoi rulați proiectul local (`npm run serve`).
+Folosește o versiune Node.js acceptată din profilul valabil în întregul depozit din [INSTALLATION.md](../../../INSTALLATION.md), care îndeplinește și cerința privind engine-ul acestei aplicații. npm este inclus cu Node.js. Rulează următoarele comenzi din acest `starter` director.
 
 ## Configurarea proiectului
-```
+
+```shell
 npm ci
 ```
 
 ### Compilează și reîncarcă automat în timpul dezvoltării
-```
+
+```shell
 npm run serve
 ```
 
 ### Compilează și minimizează pentru producție
-```
+
+```shell
 npm run build
 ```
 
 ### Verifică codul cu ESLint
-```
+
+```shell
 npm run lint
 ```
 
 ### Personalizarea configurației
+
 Consultați [referința configurației Vite](https://vite.dev/config/).
 Serverul de dezvoltare ascultă doar pe localhost. Fișierele de producție sunt scrise în `dist`.
 Versiunea de compatibilitate Vue menține componenta lecției `vue-d3-network` funcțională
 fără a păstra lanțul de dependențe învechit al Vue CLI.
+
+`createLinks()` in `src/components/Nodes.vue` este lăsat intenționat neterminat: proiectul de pornire afișează 15 noduri de caractere izolate până când îl implementezi. Urmează [algoritmul lecției care păstrează identitatea](../README.md); soluția de referință are 176 de linkuri. Consultă [instrucțiunile de validare a soluției](../solution/README.md#validate-the-graph) pentru verificările setului de date și ale browserului, comune ambelor aplicații.
 
 ---
 

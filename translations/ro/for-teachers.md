@@ -1,67 +1,87 @@
-## Pentru Educatori
+## Pentru cadre didactice
 
-Doriți să folosiți acest curriculum în sala de clasă? Vă rugăm, simțiți-vă liberi!
+Doriți să folosiți această programă în sala de clasă? Nu ezitați!
 
-De fapt, îl puteți folosi direct pe GitHub utilizând GitHub Classroom.
+Puteți distribui linkurile lecțiilor prin intermediul site-ului cursului și puteți folosi depozitele GitHub
+pentru a distribui codul de pornire și a primi lucrările studenților. Păstrați întreaga programă
+laolaltă sau pregătiți un șablon mai restrâns pentru o lecție; un depozit separat pentru
+fiecare lecție este opțional.
 
-Pentru a face acest lucru, faceți un fork al acestui repo. Va trebui să creați un repo pentru fiecare lecție, așa că va trebui să extrageți fiecare folder într-un repo separat. În acest fel, [GitHub Classroom](https://classroom.github.com/classrooms) poate prelua fiecare lecție separat.
+GitHub Classroom a fost retras pe 28 august 2026. Depozitele și organizațiile existente
+nu sunt afectate, dar cursurile noi nu ar trebui să se bazeze pe serviciul său de teme. Consultați
+[notificarea GitHub privind retragerea și alternativele acceptate](https://docs.github.com/education/manage-coursework-with-github-classroom)
+înainte de a alege un instrument de gestionare a temelor.
 
-Aceste [instrucțiuni complete](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vă vor oferi o idee despre cum să vă organizați sala de clasă.
+## Utilizarea depozitului ca atare
 
-## Utilizarea repo-ului așa cum este
+Pentru a folosi direct acest depozit, spuneți-le studenților ce lecție să deschidă și ce
+temă să rezolve. Aceștia pot citi lecția online sau pot lucra cu o copie locală.
 
-Dacă doriți să folosiți acest repo în forma sa actuală, fără a utiliza GitHub Classroom, acest lucru este posibil. Va trebui să comunicați cu studenții despre lecția pe care să o parcurgeți împreună.
+Pentru predarea online, folosiți sălile de lucru pe grupuri mici pentru a discuta întrebările din chestionare și rugați studenții
+să-și explice raționamentul. Puteți folosi Issues pentru discuții colaborative, dar
+evitați să publicați note sau informații private despre studenți într-un depozit public.
 
-Într-un format online (Zoom, Teams sau altul), puteți forma camere de lucru pentru chestionare și să îndrumați studenții pentru a-i ajuta să fie pregătiți să învețe. Apoi, invitați studenții să participe la chestionare și să-și trimită răspunsurile ca 'issues' la un moment dat. Puteți face același lucru cu temele, dacă doriți ca studenții să lucreze colaborativ în mod deschis.
+Dacă preferați un format privat, rugați studenții să creeze depozite private care să conțină propriile lucrări și
+materialele necesare pentru curs, păstrând licența acestora. Un fork al unui depozit public
+nu poate fi pur și simplu făcut privat. Invitați colaboratorii necesari, astfel încât studenții să poată
+partaja temele fără să-și publice lucrările.
 
-Dacă preferați un format mai privat, cereți studenților să facă fork curriculum-ului, lecție cu lecție, în propriile lor repo-uri GitHub private și să vă ofere acces. Astfel, ei pot completa chestionarele și temele în mod privat și să vi le trimită prin issues pe repo-ul clasei.
+Există multe moduri de a face acest lucru într-un format de clasă online. Spuneți-ne ce funcționează cel mai bine pentru dumneavoastră!
 
-Există multe moduri de a face acest lucru să funcționeze într-un format de clasă online. Vă rugăm să ne spuneți ce funcționează cel mai bine pentru dumneavoastră!
+## Inclus în această programă:
 
-## Inclus în acest curriculum:
+20 de lecții, 40 de chestionare și 20 de teme. Lecțiile sunt însoțite de schițe ilustrate pentru cursanții vizuali. Multe lecții sunt disponibile atât în Python, cât și în R și pot fi parcurse folosind notebookuri Jupyter în VS Code. Aflați mai multe despre configurarea clasei pentru a folosi acest set de tehnologii: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
-20 de lecții, 40 de chestionare și 20 de teme. Lecțiile sunt însoțite de schițe vizuale pentru cei care învață mai bine vizual. Multe lecții sunt disponibile atât în Python, cât și în R și pot fi completate folosind Jupyter notebooks în VS Code. Aflați mai multe despre cum să vă organizați sala de clasă pentru a utiliza acest set de tehnologii: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+Toate schițele ilustrate, inclusiv un poster de format mare, se află în [acest dosar](../../sketchnotes).
 
-Toate schițele, inclusiv un poster de mari dimensiuni, se află în [acest folder](../../sketchnotes).
+De asemenea, puteți găzdui local lecțiile scrise folosind [Docsify](https://docsify.js.org/#/).
+[Instalați Docsify](https://docsify.js.org/#/quickstart), apoi rulați `docsify serve`
+din rădăcina depozitului.
 
-De asemenea, puteți rula acest curriculum ca un site web independent, prietenos cu modul offline, utilizând [Docsify](https://docsify.js.org/#/). [Instalați Docsify](https://docsify.js.org/#/quickstart) pe mașina locală, apoi, în folderul rădăcină al copiilor locale ale acestui repo, tastați `docsify serve`. Site-ul web va fi servit pe portul 3000 pe localhost-ul dumneavoastră: `localhost:3000`.
+Accesați programa găzduită local la adresa http://localhost:3000. Resursele CDN, videoclipurile și activitățile în cloud necesită în continuare o conexiune la rețea; un server local nu face ca site-ul să fie complet offline.
 
-O versiune prietenoasă cu modul offline a curriculum-ului se va deschide ca o pagină web independentă: https://localhost:3000
+Înainte de curs, urmați ghidurile de [instalare](INSTALLATION.md) și [validare](VALIDATION.md) într-un mediu curat. Verificați exemplul sau tema pe care intenționați să o folosiți, inclusiv directorul de lucru și rezultatul așteptat. Păstrați separat sarcinile TODO ale studenților de soluțiile de referință pentru instructori. Evaluați analizele cu răspuns liber în funcție de dovezi, ipoteze, limitări și claritatea comunicării, nu impunând grafice sau concluzii identice.
+
+Pentru studii ulterioare, [Machine Learning for Beginners](https://github.com/microsoft/ML-For-Beginners) aprofundează modelarea clasică și evaluarea, în timp ce [Web Development for Beginners](https://github.com/microsoft/Web-Dev-For-Beginners) îi ajută pe cursanți să dezvolte proiectul de vizualizare interactivă. Acestea sunt extensii opționale, nu înlocuiesc parcursul acestui curs dedicat Azure Machine Learning.
 
 Lecțiile sunt grupate în 6 părți:
 
 - 1: Introducere
-    - 1: Definirea Științei Datelor
+    - 1: Definirea științei datelor
     - 2: Etică
-    - 3: Definirea Datelor
-    - 4: Prezentare Generală a Probabilității și Statisticii
-- 2: Lucrul cu Date
-    - 5: Baze de Date Relaționale
-    - 6: Baze de Date Non-Relaționale
+    - 3: Definirea datelor
+    - 4: Prezentare generală a probabilităților și statisticii
+- 2: Lucrul cu datele
+    - 5: Baze de date relaționale
+    - 6: Baze de date nerelaționale
     - 7: Python
-    - 8: Pregătirea Datelor
-- 3: Vizualizarea Datelor
-    - 9: Vizualizarea Cantităților
-    - 10: Vizualizarea Distribuțiilor
-    - 11: Vizualizarea Proporțiilor
-    - 12: Vizualizarea Relațiilor
-    - 13: Vizualizări Semnificative
-- 4: Ciclu de Viață al Științei Datelor
+    - 8: Pregătirea datelor
+- 3: Vizualizarea datelor
+    - 9: Vizualizarea cantităților
+    - 10: Vizualizarea distribuțiilor
+    - 11: Vizualizarea proporțiilor
+    - 12: Vizualizarea relațiilor
+    - 13: Vizualizări semnificative
+- 4: Ciclul de viață al științei datelor
     - 14: Introducere
     - 15: Analiză
     - 16: Comunicare
-- 5: Știința Datelor în Cloud
+- 5: Știința datelor în cloud
     - 17: Introducere
-    - 18: Opțiuni Low-Code
+    - 18: Opțiuni low-code
     - 19: Azure
-- 6: Știința Datelor în Lumea Reală
-    - 20: Prezentare Generală
+- 6: Știința datelor în practică
+    - 20: Prezentare generală
 
-## Vă rugăm să ne împărtășiți gândurile dumneavoastră!
+## Vă rugăm să ne împărtășiți părerile!
 
-Dorim să facem acest curriculum util pentru dumneavoastră și studenții dumneavoastră. Vă rugăm să ne oferiți feedback pe forumurile de discuții! Simțiți-vă liberi să creați o zonă de clasă pe forumurile de discuții pentru studenții dumneavoastră.
+Dorim ca această programă să fie utilă pentru dumneavoastră și studenții dumneavoastră. Vă rugăm să ne transmiteți
+feedbackul despre curs pe [canalul Discord dedicat](https://aka.ms/foundry/discord).
+Păstrați lucrările și notele private ale studenților în spațiul privat al clasei dumneavoastră.
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru a asigura acuratețea, vă rugăm să aveți în vedere că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

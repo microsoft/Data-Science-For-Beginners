@@ -1,39 +1,20 @@
-# Tema: Scenarii de Știința Datelor
+# Referință: Scenarii de știința datelor
 
-În această primă temă, vă rugăm să vă gândiți la un proces sau o problemă din viața reală în diferite domenii și cum puteți îmbunătăți acest proces folosind metodele Științei Datelor. Gândiți-vă la următoarele:
+Acestea sunt abordări posibile, nu instrucțiuni de colectare a datelor cu caracter personal. Un răspuns util pornește de la o întrebare și colectează doar datele necesare pentru a-i răspunde.
 
-1. Ce date puteți colecta?
-1. Cum le-ați colecta?
-1. Cum ați stoca datele? Cât de mari ar putea fi aceste date?
-1. Ce informații ați putea obține din aceste date? Ce decizii am putea lua pe baza acestor date?
+| Domeniu | Întrebare și date minime | Colectare și stocare | Posibile concluzii și limitări | Măsuri de protecție |
+|---|---|---|---|---|
+| Educație | Ce concepte au nevoie de explicații mai clare? Colectați feedback anonim, opțional, și agregați rezultatele pentru fiecare întrebare din chestionar. | Oferiți formulare de feedback accesibile; stocați numărul total de răspunsuri într-un tabel cu acces restricționat și ștergeți răspunsurile brute după analiză. | Identificați conceptele dificile, nu „elevii slabi”. Doar prezența și notele nu pot stabili cauza; munca, dizabilitățile și responsabilitățile de îngrijire pot afecta participarea. | Nu folosiți recunoașterea facială, urmărirea dispozitivelor sau clasamente publice ale prezenței. Evitați grupurile mici care pot dezvălui identități; oferiți o metodă de răspuns care nu necesită tehnologie digitală. |
+| Vaccinare | Care intervale orare pentru programările la clinică sunt insuficient deservite? Folosiți date agregate despre programări, disponibilitate și timpii de așteptare, pentru zone suficient de mari. | Folosiți rapoarte sintetice autorizate ale clinicii; păstrați separat datele operaționale, cu acces restricționat și o perioadă de păstrare definită. | Modificați programul clinicii sau oferiți transport accesibil; un număr mic de programări nu demonstrează lipsa dorinței de vaccinare. | Nu publicați dosare medicale individuale și nu penalizați oamenii pe baza statutului vaccinal dedus. Analizați împreună cu comunitatea obstacolele privind accesul. |
+| Productivitate | Când simt că mă pot concentra cel mai bine? Înregistrați voluntar durata sarcinilor și o evaluare aproximativă a nivelului de energie. | O foaie de calcul personală, păstrată local, revizuită săptămânal și ștearsă când nu mai este utilă. | Comparați propriile tipare fără a pretinde că există un program optim universal sau o relație cauzală. | Nu monitorizați ecranele, mesajele sau dispozitivele colegilor; evitați să înregistrați detaliile altor persoane. |
 
-Încercați să vă gândiți la 3 probleme/procese diferite și să descrieți fiecare dintre punctele de mai sus pentru fiecare domeniu.
+## Evaluare
 
-Iată câteva domenii și probleme care vă pot ajuta să începeți să vă gândiți:
-
-1. Cum puteți folosi datele pentru a îmbunătăți procesul educațional pentru copii în școli?
-1. Cum puteți folosi datele pentru a controla vaccinarea în timpul unei pandemii?
-1. Cum puteți folosi datele pentru a vă asigura că sunteți productiv la locul de muncă?
-
-## Instrucțiuni
-
-Completați următorul tabel (înlocuiți domeniile sugerate cu altele proprii, dacă este necesar):
-
-| Domeniu | Problemă | Ce date să colectăm | Cum să stocăm datele | Ce informații/decizii putem lua | 
-|---------|----------|---------------------|-----------------------|---------------------------------|
-| Educație | La universitate, avem de obicei o prezență scăzută la cursuri și avem ipoteza că studenții care participă la cursuri obțin, în medie, rezultate mai bune la examene. Dorim să stimulăm prezența și să testăm ipoteza. | Putem urmări prezența prin fotografii realizate de camera de securitate din clasă sau prin urmărirea adreselor bluetooth/wifi ale telefoanelor mobile ale studenților în clasă. Datele despre examene sunt deja disponibile în baza de date a universității. | În cazul în care urmărim imaginile de la camera de securitate - trebuie să stocăm câteva (5-10) fotografii pe durata cursului (date nestructurate), iar apoi să folosim AI pentru a identifica fețele studenților (convertind datele în formă structurată). | Putem calcula datele medii de prezență pentru fiecare student și să vedem dacă există vreo corelație cu notele de la examene. Vom discuta mai multe despre corelație în secțiunea [probabilitate și statistici](../../04-stats-and-probability/README.md). Pentru a stimula prezența studenților, putem publica săptămânal clasamentul prezenței pe portalul școlii și să organizăm tombole pentru cei cu cea mai mare prezență. |
-| Vaccinare | | | | |
-| Productivitate | | | | |
-
-> *Oferim doar un răspuns ca exemplu, pentru a vă face o idee despre ce se așteaptă în această temă.*
-
-## Criterii de evaluare
-
-Exemplar | Adequat | Necesită îmbunătățiri
---- | --- | -- |
-S-a reușit identificarea unor surse de date rezonabile, modalități de stocare a datelor și posibile decizii/informații pentru toate domeniile | Unele aspecte ale soluției nu sunt detaliate, stocarea datelor nu este discutată, cel puțin 2 domenii sunt descrise | Doar părți ale soluției de date sunt descrise, doar un singur domeniu este considerat.
+Un răspuns complet abordează trei domenii, justifică colectarea și stocarea și precizează ce **nu se poate** stabili pe baza datelor și include consimțământul, minimizarea datelor, accesibilitatea și perioada de păstrare. Sunt binevenite și soluții alternative, dacă sunt explicate compromisurile acestora.
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru a asigura acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

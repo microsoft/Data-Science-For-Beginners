@@ -1,30 +1,33 @@
-# Vizualizarea Relațiilor: Totul Despre Miere 🍯
+# Vizualizarea relațiilor: totul despre miere 🍯
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ro/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
+|![ Schiță realizată de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ro/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Vizualizarea Relațiilor - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
+|Vizualizarea relațiilor - _Schiță realizată de [@nitya](https://twitter.com/nitya)_ |
 
-Continuând cu tema naturii din cercetările noastre, să descoperim vizualizări interesante pentru a arăta relațiile dintre diferite tipuri de miere, conform unui set de date derivat de la [Departamentul de Agricultură al Statelor Unite](https://www.nass.usda.gov/About_NASS/index.php). 
+Continuând exemplele noastre axate pe natură, explorați relațiile dintre producția de miere, numărul de colonii, randament și preț folosind un set de date derivat din [Departamentul Agriculturii al Statelor Unite](https://www.nass.usda.gov/About_NASS/index.php). Rândurile descriu state și ani, nu soiuri de miere.
 
-Acest set de date, care conține aproximativ 600 de elemente, prezintă producția de miere în multe state americane. De exemplu, poți analiza numărul de colonii, producția per colonie, producția totală, stocurile, prețul per kilogram și valoarea mierii produse într-un anumit stat între anii 1998-2012, cu câte un rând pentru fiecare an și stat. 
+Setul de date conține 626 de observații pentru statul raportor/și an, din 1998–2012. Coloanele înregistrează numărul de colonii, randamentul per colonie, producția totală, stocurile, prețul per livră și valoarea producției. Nu toate statele apar în fiecare an.
 
-Ar fi interesant să vizualizăm relația dintre producția anuală a unui stat și, de exemplu, prețul mierii în acel stat. Alternativ, ai putea vizualiza relația dintre producția per colonie în diferite state. Această perioadă acoperă devastatorul fenomen 'CCD' sau 'Colony Collapse Disorder', observat pentru prima dată în 2006 (http://npic.orst.edu/envir/ccd.html), ceea ce face ca acest set de date să fie unul emoționant de studiat. 🐝
+Puteți analiza cum variază producția și prețul în cadrul unui stat sau puteți compara randamentul per colonie între state. Perioada se suprapune peste rapoartele privind [tulburarea colapsului coloniilor](https://npic.orst.edu/envir/ccd.html), dar acest set de date nu conține măsurători directe ale acestei tulburări, ale bolilor sau ale sănătății individuale a albinelor.
 
-## [Chestionar înainte de lecție](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/22)
+## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-În această lecție, poți folosi ggplot2, pe care l-ai utilizat anterior, ca o bibliotecă excelentă pentru a vizualiza relațiile dintre variabile. Este deosebit de interesantă utilizarea funcțiilor `geom_point` și `qplot` din ggplot2, care permit realizarea de grafice de dispersie și grafice liniare pentru a vizualiza rapid '[relațiile statistice](https://ggplot2.tidyverse.org/)', ajutând astfel specialistul în date să înțeleagă mai bine cum se relaționează variabilele între ele.
+Folosiți `geom_point()` și `geom_line()` din ggplot2 pentru a explora [relațiile statistice](https://ggplot2.tidyverse.org/). Începeți cu observații individuale, apoi rezumați explicit valorile necesare pentru o linie anuală.
 
-## Grafice de dispersie
+## Diagrame de dispersie
 
-Folosește un grafic de dispersie pentru a arăta cum a evoluat prețul mierii, an după an, în fiecare stat. ggplot2, utilizând `ggplot` și `geom_point`, grupează convenabil datele pe state și afișează puncte de date atât pentru date categorice, cât și pentru date numerice. 
+Folosiți o diagramă de dispersie pentru a arăta cum a evoluat prețul mierii de la un an la altul, pentru fiecare stat. ggplot2, folosind `ggplot` și `geom_point`, grupează convenabil datele statelor și afișează puncte de date atât pentru datele categorice, cât și pentru cele numerice. 
 
-Să începem prin importarea datelor și a bibliotecii Seaborn:
+Să începem prin importarea datelor:
+
+Porniți R în directorul acestei lecții, cu `ggplot2` deja instalat; consultați [ghidul de configurare și validare R](../README.md). Cele 626 de observații acoperă 44 de state raportoare în perioada 1998–2012, iar acoperirea variază de la un an la altul. Producția este măsurată în livre, randamentul în livre per colonie, iar prețurile în USD nominali per livră (neajustați la inflație). Acest set de date istoric nu poate stabili cauzele schimbărilor în sănătatea albinelor și nici descrie situația actuală.
 
 ```r
-honey=read.csv('../../data/honey.csv')
+honey=read.csv('../../../data/honey.csv')
 head(honey)
 ```
-Observi că datele despre miere au mai multe coloane interesante, inclusiv anul și prețul per kilogram. Să explorăm aceste date, grupate pe state americane:
+
+Observați că datele despre miere au mai multe coloane interesante, inclusiv anul și prețul per livră. Să explorăm aceste date grupate după statul din SUA:
 
 | stat | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
@@ -35,26 +38,29 @@ Observi că datele despre miere au mai multe coloane interesante, inclusiv anul 
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 | FL    | 230000 | 98          |22540000   | 4508000  | 0.64       | 14426000  | 1998 |
 
-Creează un grafic de dispersie de bază pentru a arăta relația dintre prețul per kilogram de miere și statul de origine al acesteia. Fă axa `y` suficient de înaltă pentru a afișa toate statele:
+
+Creați o diagramă de dispersie de bază pentru a arăta relația dintre prețul mierii per livră și statul din SUA în care a fost produsă. Faceți `y` axa suficient de înaltă pentru a afișa toate statele:
 
 ```r
 library(ggplot2)
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(colour = "blue")
 ```
-![scatterplot 1](../../../../../translated_images/ro/scatter1.86b8900674d88b26.webp)
 
-Acum, afișează aceleași date cu o schemă de culori inspirată de miere pentru a arăta cum evoluează prețul de-a lungul anilor. Poți face acest lucru adăugând un parametru 'scale_color_gradientn' pentru a arăta schimbarea, an după an:
+![diagramă de dispersie 1](../../../../../translated_images/ro/scatter1.86b8900674d88b26.webp)
 
-> ✅ Află mai multe despre [scale_color_gradientn](https://www.rdocumentation.org/packages/ggplot2/versions/0.9.1/topics/scale_colour_gradientn) - încearcă o schemă de culori frumoasă, în stil curcubeu!
+Acum asociați anul cu o scară de culori continuă pentru a arăta când a fost înregistrată fiecare observație:
+
+> ✅ Aflați despre scalele [viridis](https://ggplot2.tidyverse.org/reference/scale_viridis.html), concepute să rămână utile în formele comune de deficiență a vederii cromatice.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state, color=year)) +
-  geom_point()+scale_color_gradientn(colours = colorspace::heat_hcl(7))
+  geom_point()+scale_color_viridis_c(name="Year")
 ```
-![scatterplot 2](../../../../../translated_images/ro/scatter2.4d1cbc693bad20e2.webp)
 
-Cu această schimbare de schemă de culori, poți observa clar o progresie puternică de-a lungul anilor în ceea ce privește prețul mierii per kilogram. De fapt, dacă analizezi un set de date exemplu pentru a verifica (alege un stat, Arizona, de exemplu), poți observa un model de creștere a prețului an după an, cu câteva excepții:
+![diagramă de dispersie 2](../../../../../translated_images/ro/scatter2.4d1cbc693bad20e2.webp)
+
+Verificați valorile reale ale unui stat, nu vă bazați doar pe culori. Prețul nominal din Arizona este mai mare la sfârșitul perioadei decât la început, dar nu crește în fiecare an. Păstrați tabelul alături de grafic, ca modalitate accesibilă de a regăsi valorile exacte:
 
 | stat | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
@@ -74,95 +80,114 @@ Cu această schimbare de schemă de culori, poți observa clar o progresie puter
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-O altă modalitate de a vizualiza această progresie este să folosești dimensiunea, în loc de culoare. Pentru utilizatorii daltoniști, aceasta ar putea fi o opțiune mai bună. Modifică vizualizarea pentru a arăta creșterea prețului printr-o creștere a circumferinței punctelor:
+
+O altă modalitate de a codifica anul este dimensiunea punctelor. Punctele mai mari reprezintă ani mai recenți, nu prețuri mai mari; poziția orizontală indică în continuare prețul. Păstrați legenda dimensiunilor pentru a distinge aceste codificări.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(aes(size = year),colour = "blue") +
   scale_size_continuous(range = c(0.25, 3))
 ```
-Poți observa cum dimensiunea punctelor crește treptat.
 
-![scatterplot 3](../../../../../translated_images/ro/scatter3.722d21e6f20b3ea2.webp)
+Puteți vedea cum dimensiunea punctelor crește treptat.
 
-Este acesta un caz simplu de cerere și ofertă? Din cauza unor factori precum schimbările climatice și colapsul coloniilor, există mai puțină miere disponibilă pentru cumpărare an după an, iar astfel prețul crește?
+![diagramă de dispersie 3](../../../../../translated_images/ro/scatter3.722d21e6f20b3ea2.webp)
 
-Pentru a descoperi o corelație între unele dintre variabilele din acest set de date, să explorăm câteva grafice liniare.
+Ar putea schimbările în producție să contribuie la explicarea tiparelor prețurilor? Aceasta este o întrebare de investigat, nu o concluzie. Aceste înregistrări nu permit, de unele singure, separarea efectelor ofertei, cererii, inflației, schimbărilor în raportare sau mediului. Începeți prin a compara rezumatele anuale.
 
 ## Grafice liniare
 
-Întrebare: Există o creștere clară a prețului mierii per kilogram an după an? Poți descoperi cel mai ușor acest lucru creând un singur grafic liniar:
+Întrebare: Există o creștere clară a prețului mierii per livră de la un an la altul? Cel mai simplu mod de a afla este să creați un singur grafic liniar:
 
 ```r
-qplot(honey$year,honey$priceperlb, geom='smooth', span =0.5, xlab = "year",ylab = "priceperlb")
-```
-Răspuns: Da, cu câteva excepții în jurul anului 2003:
-
-![line chart 1](../../../../../translated_images/ro/line1.299b576fbb2a59e6.webp)
-
-Întrebare: Ei bine, în 2003 putem observa și o creștere a stocului de miere? Ce se întâmplă dacă analizezi producția totală an după an?
-
-```python
-qplot(honey$year,honey$totalprod, geom='smooth', span =0.5, xlab = "year",ylab = "totalprod")
+annual <- aggregate(cbind(totalprod, numcol) ~ year, honey, sum)
+prices <- aggregate(priceperlb ~ year, honey, mean)
+annual <- merge(annual, prices, by="year")
+annual$yieldpercol <- annual$totalprod / annual$numcol
+ggplot(annual, aes(year, priceperlb)) +
+  geom_line() + labs(x="Year", y="Mean state price (USD/lb)")
 ```
 
-![line chart 2](../../../../../translated_images/ro/line2.3b18fcda7176ceba.webp)
+`priceperlb` este media neponderată a prețurilor raportate de state, nu un preț național ponderat. `totalprod` iar `numcol` sunt totalurile raportate de state; `yieldpercol` este producția totală împărțită la numărul total de colonii. `geom_line()` conectează aceste rezumate anuale explicite, fără netezire sau bandă de încredere. Un interval în jurul mediilor statelor nu ar măsura incertitudinea unui total național.
 
-Răspuns: Nu chiar. Dacă te uiți la producția totală, pare să fi crescut în acel an, deși, în general, cantitatea de miere produsă este în scădere în acești ani.
+Prețul mediu pe stat crește, în general, pe întreaga perioadă, dar nu în fiecare an. De exemplu, crește de la aproximativ $1.37/lb în 2002 la $1.49/lb în 2003, apoi scade la $1.28/lb în 2004. Numărul statelor raportoare se schimbă, de asemenea, de la 44 la 41 în 2004.
 
-Întrebare: În acest caz, ce ar fi putut cauza acea creștere a prețului mierii în jurul anului 2003?
+![grafic liniar 1](../../../../../translated_images/ro/line1.299b576fbb2a59e6.webp)
 
-Pentru a descoperi acest lucru, poți explora o grilă de fațete.
+A crescut sau a scăzut producția de miere raportată de state din 2002 până în 2003? Comparați totalurile anuale:
+
+```r
+ggplot(annual, aes(year, totalprod)) +
+  geom_line() + labs(x="Year", y="Reporting-state production (lb)")
+```
+
+![grafic liniar 2](../../../../../translated_images/ro/line2.3b18fcda7176ceba.webp)
+
+Producția crește de la 171.265.000 lb în 2002 la 181.372.000 lb în 2003, cu 44 de state raportoare în ambii ani. Atât producția, cât și prețul mediu pe stat au crescut în acest interval; o explicație simplă de tipul „mai puțină producție înseamnă un preț mai mare” nu descrie această comparație.
+
+Această comparație nu identifică motivul schimbării prețului. Apoi, examinați observațiile la nivel de stat pentru a vedea ce tipare sunt ascunse de totalurile anuale.
 
 ## Grile de fațete
 
-Grilele de fațete iau un aspect al setului tău de date (în cazul nostru, poți alege 'anul' pentru a evita producerea unui număr prea mare de fațete). Seaborn poate apoi să creeze un grafic pentru fiecare dintre aceste fațete ale coordonatelor x și y alese, pentru o comparație mai ușoară. Se remarcă anul 2003 în acest tip de comparație?
+O **grilă de fațete** repetă aceeași diagramă în panouri separate pentru grupuri de observații (aici, câte un an în fiecare panou). Folosiți aceleași variabile și scale pe axe pentru a facilita comparațiile. ggplot2 trasează fiecare observație stat/an ca punct; nu uniți state diferite cu o linie, deoarece ele nu au o ordine firească pe această axă.
 
-Creează o grilă de fațete folosind `facet_wrap`, așa cum este recomandat de [documentația ggplot2](https://ggplot2.tidyverse.org/reference/facet_wrap.html). 
-
-```r
-ggplot(honey, aes(x=yieldpercol, y = numcol,group = 1)) + 
-  geom_line() + facet_wrap(vars(year))
-```
-În această vizualizare, poți compara producția per colonie și numărul de colonii an după an, alăturate, cu o grilă setată la 3 coloane:
-
-![facet grid](../../../../../translated_images/ro/facet.491ad90d61c2a7cc.webp)
-
-Pentru acest set de date, nimic nu pare să iasă în evidență în ceea ce privește numărul de colonii și producția lor, an după an și stat după stat. Există o altă modalitate de a găsi o corelație între aceste două variabile?
-
-## Grafice liniare duale
-
-Încearcă un grafic multilinear prin suprapunerea a două grafice liniare unul peste celălalt, folosind funcțiile `par` și `plot` din R. Vom reprezenta anul pe axa x și vom afișa două axe y. Astfel, afișăm producția per colonie și numărul de colonii, suprapuse:
+Creați o grilă de fațete folosind `facet_wrap` așa cum recomandă [documentația ggplot2](https://ggplot2.tidyverse.org/reference/facet_wrap.html). 
 
 ```r
-par(mar = c(5, 4, 4, 4) + 0.3)              
-plot(honey$year, honey$numcol, pch = 16, col = 2,type="l")              
-par(new = TRUE)                             
-plot(honey$year, honey$yieldpercol, pch = 17, col = 3,              
-     axes = FALSE, xlab = "", ylab = "",type="l")
-axis(side = 4, at = pretty(range(y2)))      
-mtext("colony yield", side = 4, line = 3)   
+ggplot(honey, aes(x=yieldpercol, y=numcol)) +
+  geom_point() + facet_wrap(vars(year), ncol=3) +
+  labs(x="Yield per colony (lb)", y="Number of colonies")
 ```
-![superimposed plots](../../../../../translated_images/ro/dual-line.fc4665f360a54018.webp)
 
-Deși nimic nu sare în ochi în jurul anului 2003, acest lucru ne permite să încheiem lecția pe o notă puțin mai optimistă: deși numărul de colonii este în scădere, acesta pare să se stabilizeze, chiar dacă producția per colonie este în scădere.
+În această vizualizare, puteți compara randamentul per colonie și numărul de colonii de la un an la altul, unul lângă altul, cu opțiunea wrap setată la 3 pentru coloane:
 
-Hai, albine, hai!
+![grilă de fațete](../../../../../translated_images/ro/facet.491ad90d61c2a7cc.webp)
+
+Căutați state cu un număr neobișnuit de mare de colonii sau cu randamente neobișnuite și verificați în tabel orice punct care vă atrage atenția. Panourile asemănătoare nu dovedesc că situația a rămas neschimbată.
+
+## Grafice cu două linii
+
+Un **grafic liniar cu două axe** folosește o singură axă orizontală, dar atribuie fiecărei serii o scară verticală separată. Funcțiile din R `par()` și `plot()` vă permit să comparați numărul total de colonii cu randamentul per colonie, care au unități diferite. Citiți fiecare linie folosind propria axă etichetată:
+
+
+```r
+old_par <- par(mar=c(5, 4, 4, 4) + 0.3)
+plot(annual$year, annual$numcol, col="blue", type="l",
+     xlab="Year", ylab="Reporting-state colonies")
+par(new=TRUE)
+plot(annual$year, annual$yieldpercol, col="red", type="l",
+     axes=FALSE, xlab="", ylab="")
+axis(side=4, at=pretty(range(annual$yieldpercol)))
+mtext("Colony-weighted yield (lb)", side=4, line=3)
+legend("topright", c("Total colonies", "Weighted yield"), col=c("blue", "red"), lty=1)
+par(old_par)
+```
+
+![grafice suprapuse](../../../../../translated_images/ro/dual-line.fc4665f360a54018.webp)
+
+Axele duble folosesc scale alese independent; intersecțiile lor nu indică valori egale și nici cauzalitate. Încercați, ca alternativă, grafice separate aliniate vertical. Imaginile istorice de mai sus sunt anterioare totalurilor explicite și diagramelor de dispersie cu fațete: interpretați codul actual, perioada 1998–2012 și acoperirea variabilă a statelor raportoare, nu sănătatea actuală a albinelor.
+
+Hai, albinelor, hai!
 
 🐝❤️
+
 ## 🚀 Provocare
 
-În această lecție, ai învățat mai multe despre alte utilizări ale graficelor de dispersie și grilelor liniare, inclusiv grilele de fațete. Provocarea ta este să creezi o grilă de fațete folosind un alt set de date, poate unul pe care l-ai utilizat anterior în aceste lecții. Observă cât timp durează să o creezi și cât de atent trebuie să fii în privința numărului de grile pe care trebuie să le desenezi folosind aceste tehnici.
-## [Chestionar după lecție](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/23)
+În această lecție, ați aflat mai multe despre alte utilizări ale diagramelor de dispersie și ale grilelor liniare, inclusiv ale grilelor de fațete. Încercați să creați o grilă de fațete folosind un alt set de date, poate unul pe care l-ați folosit înainte de aceste lecții. Observați cât timp vă ia să o creați și rețineți că trebuie să vă gândiți cu atenție la numărul de grile pe care trebuie să le desenați folosind aceste tehnici.
 
-## Recapitulare și Studiu Individual
+## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-Graficele liniare pot fi simple sau destul de complexe. Citește puțin din [documentația ggplot2](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) despre diferitele moduri în care le poți construi. Încearcă să îmbunătățești graficele liniare pe care le-ai construit în această lecție cu alte metode listate în documentație.
+## Recapitulare și studiu individual
+
+Graficele liniare pot fi simple sau destul de complexe. Citiți puțin în [documentația ggplot2](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) despre diversele modalități de a le construi. Încercați să îmbunătățiți graficele liniare create în această lecție folosind și alte metode prezentate în documentație.
+
 ## Temă
 
-[Intră în stup](assignment.md)
+[Pătrundeți în stup](../../12-visualization-relationships/assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

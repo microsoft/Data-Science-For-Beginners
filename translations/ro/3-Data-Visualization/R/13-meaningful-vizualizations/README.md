@@ -1,173 +1,171 @@
-# Crearea Vizualizărilor Semnificative
+# Crearea unor vizualizări cu sens
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ro/13-MeaningfulViz.4db6f1997e519908.webp)|
+|![ Schiță realizată de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ro/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Vizualizări Semnificative - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
+| Vizualizări cu sens - _Schiță realizată de [@nitya](https://twitter.com/nitya)_ |
 
-> "Dacă torturezi datele suficient de mult, ele vor mărturisi orice" -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> „Dacă torturezi datele suficient de mult, vor mărturisi orice” -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-Una dintre abilitățile de bază ale unui specialist în date este capacitatea de a crea o vizualizare semnificativă a datelor care ajută la răspunsul la întrebările pe care le ai. Înainte de a vizualiza datele, trebuie să te asiguri că acestea au fost curățate și pregătite, așa cum ai făcut în lecțiile anterioare. După aceea, poți începe să decizi cum să prezinți cel mai bine datele.
+Una dintre competențele de bază ale unui specialist în știința datelor este capacitatea de a crea o vizualizare a datelor cu sens, care să ajute la găsirea răspunsurilor la întrebările pe care le-ați putea avea. Înainte de a vizualiza datele, trebuie să vă asigurați că au fost curățate și pregătite, așa cum ați făcut în lecțiile anterioare. După aceea, puteți începe să decideți care este cea mai bună modalitate de a prezenta datele.
 
-În această lecție, vei analiza:
+În această lecție, veți recapitula:
 
-1. Cum să alegi tipul potrivit de grafic
-2. Cum să eviți graficele înșelătoare
-3. Cum să lucrezi cu culorile
-4. Cum să stilizezi graficele pentru lizibilitate
-5. Cum să construiești soluții animate sau 3D pentru grafice
-6. Cum să creezi o vizualizare creativă
+1. Cum să alegeți tipul potrivit de diagramă
+2. Cum să evitați diagramele înșelătoare
+3. Cum să lucrați cu culorile
+4. Cum să formatați diagramele pentru a fi ușor de citit
+5. Când ajută animația sau reprezentarea 3D și când ascund datele
+6. Cum să creați o vizualizare creativă
 
-## [Chestionar înainte de lecție](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
-## Alegerea tipului potrivit de grafic
+## Alegeți tipul potrivit de diagramă
 
-În lecțiile anterioare, ai experimentat crearea diferitelor vizualizări de date interesante folosind Matplotlib și Seaborn pentru grafice. În general, poți selecta [tipul potrivit de grafic](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) pentru întrebarea pe care o pui folosind acest tabel:
+În lecțiile anterioare, ați folosit ggplot2 și R de bază pentru a crea diagrame. Alegeți [tipul potrivit de diagramă](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) pentru întrebarea pe care o adresați, folosind acest tabel:
 
-| Ai nevoie să:              | Ar trebui să folosești:         |
+| Trebuie să:               | Ar trebui să folosiți:                 |
 | -------------------------- | ------------------------------- |
-| Arăți tendințele datelor în timp | Linie                          |
-| Compari categorii          | Bară, Plăcintă                  |
-| Compari totaluri           | Plăcintă, Bară suprapusă        |
-| Arăți relații              | Puncte, Linie, Facet, Linie dublă |
-| Arăți distribuții          | Puncte, Histogramă, Cutie       |
-| Arăți proporții            | Plăcintă, Donut, Waffle         |
+| Afișați tendințele datelor în timp | Diagramă liniară                            |
+| Comparați categorii         | Diagramă cu bare și bază zero        |
+| Comparați totalurile și componentele   | Diagramă cu bare, diagramă cu bare suprapuse                |
+| Afișați relații         | Diagramă de dispersie; folosiți fațete pentru a compara grupuri |
+| Afișați distribuții         | Histogramă, diagramă boxplot, diagramă violin          |
+| Afișați proporții           | Diagramă cu bare; diagramă circulară, inelară sau waffle pentru câteva componente ale unui întreg |
 
-> ✅ În funcție de structura datelor tale, poate fi necesar să le convertești din text în numeric pentru ca un anumit grafic să le poată susține.
+> ✅ Convertiți textul numeric în numere înainte de reprezentare și verificați unitățile și valorile lipsă. Folosiți liniile numai atunci când conectarea observațiilor are sens, de exemplu într-o secvență temporală; numele categoriilor nu formează automat o scară continuă.
 
-## Evitarea înșelăciunii
+## Evitați inducerea în eroare
 
-Chiar dacă un specialist în date este atent să aleagă graficul potrivit pentru datele potrivite, există multe moduri în care datele pot fi afișate pentru a susține un punct de vedere, adesea în detrimentul datelor în sine. Există numeroase exemple de grafice și infografice înșelătoare!
+Chiar dacă un specialist în știința datelor are grijă să aleagă diagrama potrivită pentru datele potrivite, există numeroase moduri de a afișa datele astfel încât să susțină o idee, adesea subminând chiar datele. Există multe exemple de diagrame și infografice înșelătoare!
 
-[![Cum Mint Graficele de Alberto Cairo](../../../../../translated_images/ro/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "Cum mint graficele")
+[![Cum mint diagramele, de Alberto Cairo](../../../../../translated_images/ro/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 Fă clic pe imaginea de mai sus pentru o prezentare despre graficele înșelătoare
+> 🎥 Faceți clic pe imaginea de mai sus pentru a urmări o prezentare de conferință despre diagramele înșelătoare
 
-Acest grafic inversează axa X pentru a arăta opusul adevărului, bazat pe date:
+Această diagramă inversează axa X pentru a arăta contrariul adevărului, în funcție de dată:
 
-![grafic prost 1](../../../../../translated_images/ro/bad-chart-1.596bc93425a8ac30.webp)
+![diagramă greșită 1](../../../../../translated_images/ro/bad-chart-1.596bc93425a8ac30.webp)
 
-[Acest grafic](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) este chiar mai înșelător, deoarece privirea este atrasă spre dreapta pentru a concluziona că, în timp, cazurile de COVID au scăzut în diverse județe. De fapt, dacă te uiți atent la date, vei descoperi că acestea au fost rearanjate pentru a crea acea tendință descendentă înșelătoare.
+[Această diagramă](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) este și mai înșelătoare, deoarece privirea este atrasă spre dreapta, de unde concluzionăm că, de-a lungul timpului, numărul cazurilor de COVID a scăzut în diferite comitate. De fapt, dacă vă uitați cu atenție la date, veți observa că au fost rearanjate pentru a crea această tendință descendentă înșelătoare.
 
-![grafic prost 2](../../../../../translated_images/ro/bad-chart-2.62edf4d2f30f4e51.webp)
+![diagramă greșită 2](../../../../../translated_images/ro/bad-chart-2.62edf4d2f30f4e51.webp)
 
-Acest exemplu notoriu folosește culoarea ȘI o axă Y inversată pentru a înșela: în loc să concluzionezi că decesele cauzate de arme au crescut după adoptarea legislației favorabile armelor, privirea este păcălită să creadă că opusul este adevărat:
+Acest exemplu folosește culori și o axă verticală inversată: valorile mai mari ale numărului de decese apar mai jos pe pagină. Astfel, o creștere poate părea o scădere. Momentul adoptării unei legi indicat în diagramă nu demonstrează, prin el însuși, că legea a cauzat o schimbare:
 
-![grafic prost 3](../../../../../translated_images/ro/bad-chart-3.e201e2e915a230bc.webp)
+![diagramă greșită 3](../../../../../translated_images/ro/bad-chart-3.e201e2e915a230bc.webp)
 
-Acest grafic ciudat arată cum proporțiile pot fi manipulate, cu efecte hilare:
+Această diagramă ciudată arată cum pot fi manipulate proporțiile, cu rezultate hilare:
 
-![grafic prost 4](../../../../../translated_images/ro/bad-chart-4.8872b2b881ffa96c.webp)
+![diagramă greșită 4](../../../../../translated_images/ro/bad-chart-4.8872b2b881ffa96c.webp)
 
-Compararea incomparabilului este o altă tactică dubioasă. Există un [site web minunat](https://tylervigen.com/spurious-correlations) dedicat 'corelațiilor false', care afișează 'fapte' ce corelează lucruri precum rata divorțurilor din Maine și consumul de margarină. Un grup Reddit colectează, de asemenea, [utilizările urâte](https://www.reddit.com/r/dataisugly/top/?t=all) ale datelor.
+O **corelație falsă** este o asociere statistică aparentă care nu demonstrează existența unei relații cauzale semnificative. [Corelații false](https://tylervigen.com/spurious-correlations) ilustrează acest lucru prin serii temporale fără legătură, precum ratele divorțurilor și consumul de margarină. Un grup de pe Reddit colectează, de asemenea, [diagrame înșelătoare sau confuze](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-Este important să înțelegi cât de ușor poate fi păcălită privirea de graficele înșelătoare. Chiar dacă intenția specialistului în date este bună, alegerea unui tip de grafic nepotrivit, cum ar fi un grafic de tip plăcintă care arată prea multe categorii, poate fi înșelătoare.
+Este important să înțelegeți cât de ușor pot fi păcăliți ochii de diagrame înșelătoare. Chiar dacă intențiile specialistului în știința datelor sunt bune, alegerea unui tip nepotrivit de diagramă, cum ar fi o diagramă circulară cu prea multe categorii, poate induce în eroare.
 
 ## Culoare
 
-Ai văzut în graficul despre 'violența cu arme din Florida' cum culoarea poate adăuga un strat suplimentar de semnificație graficelor, mai ales celor care nu sunt proiectate folosind biblioteci precum ggplot2 și RColorBrewer, care vin cu diverse biblioteci și palete de culori verificate. Dacă creezi un grafic manual, studiază puțin [teoria culorilor](https://colormatters.com/color-and-design/basic-color-theory).
+Ați văzut în diagrama „Violența armată în Florida” de mai sus cum poate culoarea să adauge un strat suplimentar de semnificație diagramelor, mai ales celor create fără biblioteci precum ggplot2 și RColorBrewer, care includ diverse biblioteci și palete de culori verificate. Dacă realizați o diagramă manual, studiați puțin [teoria culorilor](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Fii conștient, atunci când proiectezi grafice, că accesibilitatea este un aspect important al vizualizării. Unii dintre utilizatorii tăi ar putea fi daltoniști - graficul tău se afișează bine pentru utilizatorii cu deficiențe vizuale?
+> ✅ Nu vă bazați doar pe culoare. Adăugați etichete directe, forme de marcatori sau stiluri de linii ușor de distins, contrast suficient și un rezumat textual sau un tabel de date. Sfaturile contextuale la trecerea cursorului ar trebui să completeze informațiile, nu să înlocuiască informațiile disponibile fără a trece cursorul peste elemente.
 
-Fii atent când alegi culorile pentru graficul tău, deoarece culoarea poate transmite semnificații pe care nu le-ai intenționat. 'Doamnele roz' din graficul despre 'înălțime' de mai sus transmit o semnificație distinct 'feminină', care adaugă la ciudățenia graficului în sine.
+Semnificațiile culorilor variază în funcție de cultură și context; roșul nu înseamnă întotdeauna pericol, iar verdele nu înseamnă întotdeauna succes. Explicați corespondența prin etichete, în loc să vă așteptați ca cititorii să o deducă.
 
-Deși [semnificația culorilor](https://colormatters.com/color-symbolism/the-meanings-of-colors) poate fi diferită în diverse părți ale lumii și tinde să se schimbe în funcție de nuanță, în general, semnificațiile culorilor includ:
+Alegeți o paletă potrivită tipului de variabilă:
 
-| Culoare | Semnificație         |
-| ------- | ------------------- |
-| roșu    | putere              |
-| albastru| încredere, loialitate|
-| galben  | fericire, precauție |
-| verde   | ecologie, noroc, invidie |
-| mov     | fericire            |
-| portocaliu| vitalitate         |
+| Variabilă | Paletă | Exemplu |
+| --- | --- | --- |
+| Categorii fără ordine | Culori distincte, fără o ierarhie implicită | Specii de păsări |
+| Valori numerice ordonate | Secvențială: o progresie clară de la deschis la închis | Producție de la mică la mare |
+| Valori în jurul unui punct median semnificativ | Divergentă: două direcții pornind de la un centru neutru | Schimbare sub sau peste zero |
 
-Dacă ai sarcina de a crea un grafic cu culori personalizate, asigură-te că graficele tale sunt accesibile și că culoarea aleasă coincide cu semnificația pe care încerci să o transmiți.
+## Formatarea diagramelor pentru lizibilitate
 
-## Stilizarea graficelor pentru lizibilitate
+Diagramele nu au sens dacă nu sunt lizibile. Alegeți o dimensiune care păstrează etichetele ușor de citit. Dacă o variabilă categorială are multe etichete lungi, cum ar fi numele statelor, folosiți bare orizontale sau împărțiți diagrama în panouri mai mici.
 
-Graficele nu sunt semnificative dacă nu sunt lizibile! Ia un moment pentru a considera stilizarea lățimii și înălțimii graficului astfel încât să se potrivească bine cu datele tale. Dacă trebuie să afișezi o variabilă (cum ar fi toate cele 50 de state), arată-le vertical pe axa Y, dacă este posibil, pentru a evita un grafic care necesită derulare orizontală.
+Etichetați axele, adăugați o legendă dacă este necesar și oferiți sfaturi contextuale pentru o înțelegere mai bună a datelor.
 
-Etichetează axele, oferă o legendă dacă este necesar și oferă tooltips pentru o mai bună înțelegere a datelor.
+Dacă etichetele sunt lungi, încercați să le încadrați pe mai multe rânduri înainte de a le roti. Pachetul opțional [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) poate reprezenta date tridimensionale, dar perspectiva poate ascunde puncte și distorsiona comparațiile. Preferați o vizualizare bidimensională sau panouri mici, cu excepția cazului în care a treia dimensiune vă ajută să răspundeți la întrebare. Această lecție nu necesită instalarea pachetului plot3D.
 
-Dacă datele tale sunt textuale și verbose pe axa X, poți înclina textul pentru o mai bună lizibilitate. [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) oferă graficare 3D, dacă datele tale o susțin. Vizualizări sofisticate de date pot fi produse folosind această metodă.
+![diagrame 3D](../../../../../translated_images/ro/3d.db1734c151eee87d.webp)
 
-![grafice 3D](../../../../../translated_images/ro/3d.db1734c151eee87d.webp)
+## Afișarea diagramelor animate și 3D
 
-## Afișarea animată și graficarea 3D
+Animația îi poate ajuta pe cititori să urmărească o tranziție, dar îi poate și distrage sau poate îngreuna memorarea comparațiilor. La crearea unei diagrame animate, oferiți comenzi de pauză, respectați preferințele privind reducerea mișcării și includeți un rezumat static.
 
-Unele dintre cele mai bune vizualizări de date de astăzi sunt animate. Shirley Wu are exemple uimitoare realizate cu D3, cum ar fi '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', unde fiecare floare este o vizualizare a unui film. Un alt exemplu pentru Guardian este 'bussed out', o experiență interactivă care combină vizualizările cu Greensock și D3 plus un format de articol narativ pentru a arăta cum NYC gestionează problema persoanelor fără adăpost, trimițându-le cu autobuzul în afara orașului.
+Un exemplu istoric este articolul din The Guardian *Bussed Out*, care combină hărți interactive și diagrame cu un articol care se derulează pentru a investiga programele prin care persoane fără adăpost sunt relocate în Statele Unite. Tratați-l ca pe un exemplu de relatare vizuală, nu ca pe un ghid actual de configurare a unei biblioteci.
 
-![busing](../../../../../translated_images/ro/busing.8157cf1bc89a3f65.webp)
+![transportul cu autobuzul](../../../../../translated_images/ro/busing.8157cf1bc89a3f65.webp)
 
-> "Bussed Out: Cum America își mută persoanele fără adăpost" de la [Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Vizualizări de Nadieh Bremer & Shirley Wu
+> „Bussed Out: Cum își mută America persoanele fără adăpost”, publicat de [The Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Vizualizări de Nadieh Bremer și Shirley Wu
 
-Deși această lecție nu este suficientă pentru a intra în detalii despre aceste biblioteci puternice de vizualizare, încearcă să folosești D3 într-o aplicație Vue.js utilizând o bibliotecă pentru a afișa o vizualizare a cărții "Legături Primejdioase" ca o rețea socială animată.
+Această lecție nu permite aprofundarea predării acestor biblioteci puternice de vizualizare, însă puteți încerca D3 într-o aplicație Vue.js, folosind o bibliotecă pentru a afișa o vizualizare a cărții „Legături primejdioase” sub forma unei rețele sociale animate.
 
-> "Les Liaisons Dangereuses" este un roman epistolar, sau un roman prezentat ca o serie de scrisori. Scris în 1782 de Choderlos de Laclos, povestește despre manevrele sociale viclene și lipsite de moralitate ale doi protagoniști rivali din aristocrația franceză de la sfârșitul secolului al XVIII-lea, Vicomte de Valmont și Marquise de Merteuil. Ambii își găsesc sfârșitul în final, dar nu înainte de a provoca o mare pagubă socială. Romanul se desfășoară ca o serie de scrisori scrise către diverse persoane din cercurile lor, complotând pentru răzbunare sau pur și simplu pentru a crea probleme. Creează o vizualizare a acestor scrisori pentru a descoperi principalii actori ai narațiunii, vizual.
+> *Les Liaisons Dangereuses* (1782), de Choderlos de Laclos, este un **roman epistolar**: o poveste relatată prin scrisori. Printre personaje se numără vicontele de Valmont și marchiza de Merteuil. Cartografierea expeditorilor și a destinatarilor vă permite să explorați cine comunică cu cine, fără a trata graful ca pe o reprezentare completă a poveștii.
 
-Vei finaliza o aplicație web care va afișa o vizualizare animată a acestei rețele sociale. Folosește o bibliotecă construită pentru a crea o [vizualizare a unei rețele](https://github.com/emiliorizzo/vue-d3-network) utilizând Vue.js și D3. Când aplicația rulează, poți trage nodurile pe ecran pentru a rearanja datele.
+Veți finaliza o aplicație web folosind [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3 și versiunea de compatibilitate Vue. Un **nod** reprezintă un personaj; o **legătură**, sau muchie reprezintă o scrisoare. O simulare de forțe deplasează nodurile pentru a crea o structură lizibilă. Tragerea nodurilor le schimbă pozițiile, nu datele corespondenței. Distanțele sunt alegeri de aranjare, nu măsurători ale prieteniei sau importanței.
 
-![liaisons](../../../../../translated_images/ro/liaisons.90ce7360bcf84765.webp)
+Componenta de graf mai veche este păstrată pentru acest exercițiu și nu este prezentată ca o implementare nativă pentru Vue 3. Folosiți dependențele incluse în proiect, în loc să le înlocuiți cu versiuni dintr-un tutorial extern. Vizualizarea animată nu oferă o alternativă accesibilă completă: atunci când o adaptați pentru alte persoane, includeți un tabel expeditor–destinatar și un rezumat textual.
 
-## Proiect: Construiește un grafic pentru a arăta o rețea folosind D3.js
+![legături](../../../../../translated_images/ro/liaisons.90ce7360bcf84765.webp)
 
-> Acest folder de lecție include un folder `solution` unde poți găsi proiectul complet, pentru referință.
+## Proiect: creați o diagramă pentru a afișa o rețea folosind D3.js
 
-1. Urmează instrucțiunile din fișierul README.md din folderul rădăcină al starterului. Asigură-te că ai NPM și Node.js instalate pe mașina ta înainte de a instala dependențele proiectului.
+> Această variantă în R folosește același [proiect de pornire](../../13-meaningful-visualizations/starter/README.md) și aceeași [soluție](../../13-meaningful-visualizations/solution/README.md) ca varianta în Python; nu există aplicații web locale separate.
 
-2. Deschide folderul `starter/src`. Vei descoperi un folder `assets` unde poți găsi un fișier .json cu toate scrisorile din roman, numerotate, cu o adnotare 'to' și 'from'.
+1. Urmați instrucțiunile din fișierul README al proiectului de pornire partajat, indicat mai sus. Asigurați-vă că aveți npm și o versiune acceptată de Node.js înainte de a instala dependențele proiectului.
 
-3. Completează codul din `components/Nodes.vue` pentru a activa vizualizarea. Caută metoda numită `createLinks()` și adaugă următorul loop imbricat.
+2. Deschideți `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Dosarul său `assets` conține scrisorile, numerotate și adnotate cu câmpurile „către” și „de la”.
 
-Parcurge obiectul .json pentru a captura datele 'to' și 'from' ale scrisorilor și construiește obiectul `links` astfel încât biblioteca de vizualizare să îl poată consuma:
+3. Completați `createLinks()` în `components/Nodes.vue` folosind tabelul de căutare de mai jos. Numele trebuie să corespundă exact; ambele seturi de date folosesc în mod consecvent `Cécile Volanges` (inclusiv în cazul scrisorii 1, scrisă inițial `Cécile de Volanges`).
+
+Creați o tabelă de corespondență între numele personajelor și ID-urile nodurilor, apoi adăugați câte o intrare în tabloul `links` pentru fiecare scrisoare. Respingeți numele nerecunoscute, în loc să conectați în tăcere o scrisoare la personajul greșit:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Rulează aplicația din terminal (npm run serve) și bucură-te de vizualizare!
+Verificați apartenența folosind `Map.has`: ID-ul nodului `0` este valid, dar un nume necunoscut trebuie să genereze o eroare, nu să reutilizeze capetele de legătură ale scrisorii precedente. La reconstruire, înlocuiți tabloul în loc să duplicați muchiile. Consultați [lecția partajată](../../13-meaningful-visualizations/README.md) pentru comanda de testare a regresiei grafului și pentru cele 176 de legături așteptate între 15 noduri.
+
+Rulați `npm run serve` din directorul partajat al proiectului de pornire și inspectați graful. Comparați câteva legături cu înregistrările scrisorilor înainte de a interpreta rețeaua.
 
 ## 🚀 Provocare
 
-Fă un tur al internetului pentru a descoperi vizualizări înșelătoare. Cum păcălește autorul utilizatorul și este intenționat? Încearcă să corectezi vizualizările pentru a arăta cum ar trebui să arate.
+Explorați internetul în căutarea unor vizualizări înșelătoare. Cum păcălește autorul utilizatorul și este acest lucru intenționat? Încercați să corectați vizualizările pentru a arăta cum ar trebui să arate.
 
-## [Chestionar după lecție](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-## Recapitulare & Studiu Individual
+## Recapitulare și studiu individual
 
-Iată câteva articole despre vizualizările de date înșelătoare:
+Iată câteva articole despre vizualizarea înșelătoare a datelor:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Aruncă o privire la aceste vizualizări interesante pentru active și artefacte istorice:
+Explorați aceste vizualizări ale bunurilor și artefactelor istorice:
 
 https://handbook.pubpub.org/
 
-Parcurge acest articol despre cum animația poate îmbunătăți vizualizările:
+Citiți acest articol despre cum poate animația să vă îmbunătățească vizualizările:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## Temă
 
-[Construiește propria ta vizualizare personalizată](assignment.md)
+[Creați-vă propria vizualizare personalizată](../../13-meaningful-visualizations/assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

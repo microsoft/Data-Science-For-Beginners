@@ -1,169 +1,183 @@
-# Vizualizácia distribúcií
+# Vizualizácia rozdelení
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/10-Visualizing-Distributions.png)|
+|![Sketchnote sumarizujúci rozdelenia a histogramy](../../../../../translated_images/sk/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Vizualizácia distribúcií - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
+| Vizualizácia rozdelení – _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 
-V predchádzajúcej lekcii ste sa dozvedeli niekoľko zaujímavých faktov o súbore údajov o vtákoch z Minnesoty. Našli ste chybné údaje vizualizáciou odľahlých hodnôt a pozreli ste sa na rozdiely medzi kategóriami vtákov podľa ich maximálnej dĺžky.
+V predchádzajúcej lekcii ste skúmali podozrivé hodnoty rozpätia krídel a porovnávali kategórie vtákov podľa dĺžky. Tu preskúmate, ako sú merania rozdelené medzi uvedenými druhmi. Podozrivá hodnota si zaslúži preskúmanie; odľahlá hodnota nemusí byť automaticky chybou.
 
-## [Kvíz pred prednáškou](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/18)
-## Preskúmajte dataset vtákov
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-Ďalším spôsobom, ako sa ponoriť do údajov, je pozrieť sa na ich distribúciu, teda na to, ako sú údaje usporiadané pozdĺž osi. Možno by ste napríklad chceli zistiť všeobecnú distribúciu maximálneho rozpätia krídel alebo maximálnej telesnej hmotnosti vtákov z Minnesoty v tomto datasete.
+## Preskúmajte súbor údajov o vtákoch
 
-Poďme objaviť niektoré fakty o distribúciách údajov v tomto datasete. Vo vašej R konzole importujte `ggplot2` a databázu. Odstráňte odľahlé hodnoty z databázy rovnako ako v predchádzajúcej téme.
+Ďalším spôsobom, ako preskúmať údaje, je pozrieť sa na ich rozdelenie, teda na to, ako sú údaje usporiadané pozdĺž osi. Možno by ste napríklad chceli zistiť celkové rozdelenie maximálneho rozpätia krídel alebo maximálnej telesnej hmotnosti vtákov z Minnesoty v tomto súbore údajov. 
+
+Spustite R v adresári tejto lekcie s `ggplot2` už nainštalovaným (pozrite si [príručku na nastavenie a overenie R](../README.md)). V histogramoch telesnej hmotnosti ponechajte všetky vtáky: filter z lekcie 09, ktorý ponechával iba údaje o rozpätí krídel, sa na hmotnosť nevzťahuje.
 
 ```r
 library(ggplot2)
 
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 
-birds_filtered <- subset(birds, MaxWingspan < 500)
+birds_filtered <- birds
 head(birds_filtered)
 ```
-|      | Názov                        | Vedecký názov          | Kategória             | Rad          | Čeľaď    | Rod         | Stav ochrany         | MinDĺžka | MaxDĺžka | MinHmotnosť | MaxHmotnosť | MinRozpätie | MaxRozpätie |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :------------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Čiernobruchá pískajúca kačica | Dendrocygna autumnalis | Kačice/Husi/Vodné vtáky | Anseriformes | Anatidae | Dendrocygna | LC                   |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Hnedá pískajúca kačica        | Dendrocygna bicolor    | Kačice/Husi/Vodné vtáky | Anseriformes | Anatidae | Dendrocygna | LC                   |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Snežná hus                    | Anser caerulescens     | Kačice/Husi/Vodné vtáky | Anseriformes | Anatidae | Anser       | LC                   |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Rossova hus                   | Anser rossii           | Kačice/Husi/Vodné vtáky | Anseriformes | Anatidae | Anser       | LC                   |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Veľká bieločelá hus           | Anser albifrons        | Kačice/Husi/Vodné vtáky | Anseriformes | Anatidae | Anser       | LC                   |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Vo všeobecnosti sa môžete rýchlo pozrieť na spôsob, akým sú údaje distribuované, pomocou bodového grafu, ako sme to urobili v predchádzajúcej lekcii:
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Vo všeobecnosti si môžete rýchlo pozrieť rozdelenie údajov pomocou bodového grafu, ako sme to urobili v predchádzajúcej lekcii:
 
 ```r
 ggplot(data=birds_filtered, aes(x=Order, y=MaxLength,group=1)) +
   geom_point() +
   ggtitle("Max Length per order") + coord_flip()
 ```
-![max dĺžka podľa radu](../../../../../translated_images/sk/max-length-per-order.e5b283d952c78c12.webp)
 
-Toto poskytuje prehľad o všeobecnej distribúcii dĺžky tela podľa radu vtákov, ale nie je to optimálny spôsob zobrazenia skutočných distribúcií. Táto úloha sa zvyčajne rieši vytvorením histogramu.
+![maximálna dĺžka podľa radu](../../../../../translated_images/sk/max-length-per-order.e5b283d952c78c12.webp)
+
+Každý bod predstavuje maximálnu dĺžku jedného druhu v centimetroch, zoskupenú podľa biologického radu. Ak chcete zistiť, koľko druhov spadá do jednotlivých rozsahov merania, použite histogram.
 
 ## Práca s histogramami
 
-`ggplot2` ponúka veľmi dobré spôsoby vizualizácie distribúcie údajov pomocou histogramov. Tento typ grafu je podobný stĺpcovému grafu, kde distribúciu možno vidieť prostredníctvom stúpania a klesania stĺpcov. Na vytvorenie histogramu potrebujete číselné údaje. Na vytvorenie histogramu môžete vykresliť graf, pričom definujete typ ako 'hist' pre histogram. Tento graf ukazuje distribúciu MaxBodyMass pre celý rozsah číselných údajov datasetu. Rozdelením poľa údajov na menšie intervaly môže zobraziť distribúciu hodnôt údajov:
+A **histogram** rozdeľuje číselné hodnoty do intervalov nazývaných **triedy**, a potom spočíta pozorovania v každom intervale. Na rozdiel od stĺpcového grafu pomenovaných kategórií má jeho vodorovná os číselnú stupnicu. V ggplot2 tieto stĺpce vykresľuje `geom_histogram()` . Každý riadok tu počíta jeden druh, nie jedného vtáka.
 
 ```r
 ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=10)+ylab('Frequency')
+  geom_histogram(bins=10)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
-![distribúcia pre celý dataset](../../../../../translated_images/sk/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
 
-Ako vidíte, väčšina z viac ako 400 vtákov v tomto datasete spadá do rozsahu pod 2000 pre ich maximálnu telesnú hmotnosť. Získajte viac informácií o údajoch zmenou parametra `bins` na vyššie číslo, napríklad 30:
+![rozdelenie v celom súbore údajov](../../../../../translated_images/sk/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
+
+Väčšina uvedených druhov má maximálnu telesnú hmotnosť nižšiu ako 2 000 g. Skúste namiesto 10 použiť 30 tried, aby ste videli podrobnejší obraz. Voľba tried mení zobrazenie, nie podkladové pozorovania:
 
 ```r
-ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + geom_histogram(bins=30)+ylab('Frequency')
+ggplot(data = birds_filtered, aes(x = MaxBodyMass)) +
+  geom_histogram(bins=30)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![distribúcia-30bins](../../../../../translated_images/sk/distribution-30bins.6a3921ea7a421bf7.webp)
+![rozdelenie-30-tried](../../../../../translated_images/sk/distribution-30bins.6a3921ea7a421bf7.webp)
 
-Tento graf ukazuje distribúciu o niečo podrobnejšie. Graf menej posunutý doľava by sa dal vytvoriť zabezpečením, že vyberiete iba údaje v danom rozsahu:
+Celkové rozdelenie je **zošikmené doprava**: väčšina pozorovaní je pri dolnom konci a smerom k vyšším hmotnostiam sa tiahne dlhý chvost. Ak chcete skúmať menšie druhy, vyberte podmnožinu – filter však jasne opíšte, pretože nový graf už nereprezentuje všetky druhy.
 
-Filtrovať údaje tak, aby ste získali iba tie vtáky, ktorých telesná hmotnosť je pod 60, a zobraziť 30 `bins`:
+Filtrujte údaje tak, aby zostali iba vtáky s maximálnou telesnou hmotnosťou väčšou ako 1 a menšou ako 60 gramov, a zobrazte 40 `bins`:
 
 ```r
 birds_filtered_1 <- subset(birds_filtered, MaxBodyMass > 1 & MaxBodyMass < 60)
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=30)+ylab('Frequency')
+  geom_histogram(bins=40)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
 ![filtrovaný histogram](../../../../../translated_images/sk/filtered-histogram.6bf5d2bfd8253322.webp)
 
-✅ Vyskúšajte iné filtre a dátové body. Ak chcete vidieť úplnú distribúciu údajov, odstráňte filter `['MaxBodyMass']`, aby sa zobrazili označené distribúcie.
+✅ Ak sa chcete vrátiť ku všetkým 443 druhom, použite `data=birds` namiesto `data=birds_filtered_1`. Na výber rovnakého merania použite `aes(x=MaxBodyMass)` .
 
-Histogram ponúka aj niektoré pekné farebné a označovacie vylepšenia, ktoré môžete vyskúšať:
+Vyskúšajte tiež niekoľko pekných vylepšení farieb a označení histogramu:
 
-Vytvorte 2D histogram na porovnanie vzťahu medzi dvoma distribúciami. Porovnajme `MaxBodyMass` vs. `MaxLength`. `ggplot2` ponúka zabudovaný spôsob, ako ukázať konvergenciu pomocou jasnejších farieb:
+Dvojrozmerný **histogram** rozdeľuje dve číselné osi na obdĺžnikové triedy. Farba každého obdĺžnika znázorňuje počet pozorovaní spadajúcich do daného páru rozsahov. Porovnajte maximálnu telesnú hmotnosť v gramoch s maximálnou dĺžkou v centimetroch:
 
 ```r
 ggplot(data=birds_filtered_1, aes(x=MaxBodyMass, y=MaxLength) ) +
   geom_bin2d() +scale_fill_continuous(type = "viridis")
 ```
-Zdá sa, že medzi týmito dvoma prvkami existuje očakávaná korelácia pozdĺž očakávanej osi, s jedným obzvlášť silným bodom konvergencie:
 
-![2d graf](../../../../../translated_images/sk/2d-plot.c504786f439bd7eb.webp)
+Farebná stupnica znázorňuje počty druhov, nie silu korelácie. Preskúmajte, kde sa pozorovania zhlukujú, a potom overte, či zdanlivý vzťah pretrváva pri rôznych voľbách tried.
 
-Histogramy fungujú dobre predvolene pre číselné údaje. Čo ak potrebujete vidieť distribúcie podľa textových údajov? 
-## Preskúmajte dataset pre distribúcie pomocou textových údajov 
+![2D graf](../../../../../translated_images/sk/2d-plot.c504786f439bd7eb.webp)
 
-Tento dataset obsahuje aj dobré informácie o kategórii vtákov, ich rode, druhu a čeľadi, ako aj o ich stave ochrany. Poďme sa pozrieť na tieto informácie o ochrane. Aká je distribúcia vtákov podľa ich stavu ochrany?
+Histogramy zvyčajne dobre fungujú pri číselných údajoch. Čo ak chcete zobraziť rozdelenia podľa textových údajov? 
 
-> ✅ V datasete sa používa niekoľko skratiek na opis stavu ochrany. Tieto skratky pochádzajú z [IUCN Red List Categories](https://www.iucnredlist.org/), organizácie, ktorá katalogizuje stav druhov.
+## Preskúmajte rozdelenia v súbore údajov pomocou textových údajov 
+
+Tento súbor údajov obsahuje aj užitočné informácie o kategórii vtáka, jeho rode, druhu a čeľadi, ako aj o jeho stave ochrany. Pozrime sa bližšie na tieto informácie o ochrane. Ako sú vtáky rozdelené podľa stavu ochrany?
+
+> ✅ V súbore údajov sa na opis stavu ochrany používa niekoľko skratiek. Tieto skratky pochádzajú z [kategórií Červeného zoznamu IUCN](https://www.iucnredlist.org/), organizácie, ktorá eviduje stav druhov.
 > 
-> - CR: Kriticky ohrozený
-> - EN: Ohrozený
-> - EX: Vyhynutý
-> - LC: Najmenej ohrozený
-> - NT: Takmer ohrozený
-> - VU: Zraniteľný
+> - CR: kriticky ohrozený
+> - EN: ohrozený
+> - EX: vyhynutý
+> - LC: najmenej znepokojujúci
+> - NT: takmer ohrozený
+> - VU: zraniteľný
 
-Tieto hodnoty sú textové, takže budete musieť vykonať transformáciu na vytvorenie histogramu. Pomocou dataframe `filteredBirds` zobrazte jeho stav ochrany spolu s minimálnym rozpätím krídel. Čo vidíte? 
+Zoskupte minimálne rozpätia krídel podľa stavu ochrany a použite spoločné hranice tried. Skladaný histogram pridáva počty vertikálne; prekrytý histogram kreslí priehľadné stĺpce jeden cez druhý bez sčítania výšok. Ponechajte pôvodné kódy stavov a priraďte označenia podľa názvu, nie podľa ich náhodného poradia.
 
 ```r
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EX'] <- 'x1' 
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'CR'] <- 'x2'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EN'] <- 'x3'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'NT'] <- 'x4'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'VU'] <- 'x5'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'LC'] <- 'x6'
-
+status_labels <- c(EX="Extinct", CR="Critically Endangered", EN="Endangered",
+                   NT="Near Threatened", VU="Vulnerable", LC="Least Concern")
+status_colors <- c(EX="red", CR="orange", EN="gold", NT="green", VU="blue", LC="grey")
+bin_edges <- seq(min(birds_filtered_1$MinWingspan), max(birds_filtered_1$MinWingspan), length.out=21)
 ggplot(data=birds_filtered_1, aes(x = MinWingspan, fill = ConservationStatus)) +
-  geom_histogram(position = "identity", alpha = 0.4, bins = 20) +
-  scale_fill_manual(name="Conservation Status",values=c("red","green","blue","pink"),labels=c("Endangered","Near Threathened","Vulnerable","Least Concern"))
+  geom_histogram(position="stack", breaks=bin_edges) +
+  scale_fill_manual(name="Conservation status", values=status_colors, labels=status_labels) +
+  labs(x="Minimum wingspan (cm)", y="Number of species")
 ```
 
 ![rozpätie krídel a stav ochrany](../../../../../translated_images/sk/wingspan-conservation-collation.4024e9aa6910866a.webp)
 
-Zdá sa, že medzi minimálnym rozpätím krídel a stavom ochrany neexistuje dobrá korelácia. Otestujte iné prvky datasetu pomocou tejto metódy. Môžete vyskúšať aj rôzne filtre. Nájdete nejakú koreláciu?
+Podmnožina 193 druhov obsahuje LC=179, NT=10, VU=3 a EN=1. Surové počty odrážajú najmä skupinu LC; nedokazujú, že rozpätie krídel predpovedá stav ochrany. Historické obrázky zobrazujú staršie verzie; použite označenia a súčty pre spoločné triedy v aktuálnom kóde.
 
-## Hustotné grafy
+## Grafy hustoty
 
-Možno ste si všimli, že histogramy, ktoré sme doteraz videli, sú „krokové“ a nepôsobia plynulo v oblúku. Na zobrazenie plynulejšieho hustotného grafu môžete vyskúšať hustotný graf.
+Odhad **hustoty pomocou jadra (KDE)** vykresľuje vyhladený odhad rozdelenia číselnej veličiny. Zvislá os predstavuje hustotu pravdepodobnosti, nie počet: plocha pod normalizovanou krivkou je 1. Nesúvisí to s hustotou vtáčej populácie, na ktorej výpočet by boli potrebné počty jednotlivých vtákov na jednotku plochy.
 
-Poďme teraz pracovať s hustotnými grafmi!
+Použite `geom_density()` na odhad rozdelenia minimálneho rozpätia krídel:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MinWingspan)) + 
   geom_density()
 ```
-![hustotný graf](../../../../../translated_images/sk/density-plot.675ccf865b76c690.webp)
 
-Vidíte, ako graf odráža ten predchádzajúci pre údaje o minimálnom rozpätí krídel; je len o niečo plynulejší. Ak by ste chceli znovu navštíviť tú zubatú čiaru MaxBodyMass v druhom grafe, ktorý ste vytvorili, mohli by ste ju veľmi dobre vyhladiť opätovným vytvorením pomocou tejto metódy:
+![graf hustoty](../../../../../translated_images/sk/density-plot.675ccf865b76c690.webp)
+
+Krivka sumarizuje tie isté pozorovania minimálneho rozpätia krídel ako histogram, jej výška sa však nedá priamo porovnávať s výškou stĺpca vyjadrujúceho počet. Vyhladzovanie môže zakryť štruktúru alebo presahovať platné hranice merania. Teraz odhadnite rozdelenie maximálnej telesnej hmotnosti z jej pozorovaní:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density()
 ```
+
 ![hustota telesnej hmotnosti](../../../../../translated_images/sk/bodymass-smooth.d31ce526d82b0a1f.webp)
 
-Ak by ste chceli hladkú, ale nie príliš hladkú čiaru, upravte parameter `adjust`: 
+Šírka **pásma** určuje mieru vyhladenia. Menšia hodnota `adjust` odhaľuje viac lokálnych odchýlok; väčšia hodnota krivku vyhladzuje viac. Ani jedno nastavenie nie je automaticky presnejšie:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density(adjust = 1/5)
 ```
-![menej hladká telesná hmotnosť](../../../../../translated_images/sk/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-✅ Prečítajte si o parametroch dostupných pre tento typ grafu a experimentujte!
+![menej vyhladená telesná hmotnosť](../../../../../translated_images/sk/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-Tento typ grafu ponúka krásne vysvetľujúce vizualizácie. S niekoľkými riadkami kódu môžete napríklad zobraziť hustotu maximálnej telesnej hmotnosti podľa radu vtákov:
+✅ Prečítajte si o dostupných parametroch tohto typu grafu a experimentujte!
+
+Porovnajte rozdelenia telesnej hmotnosti podľa biologického radu. Krivka každej skupiny má plochu 1, takže porovnávate tvary, nie veľkosti skupín. Vedľa grafu ponechajte tabuľku počtov, aby bolo zrejmé, koľko údajov podkladá každú krivku:
 
 ```r
-ggplot(data=birds_filtered_1,aes(x = MaxBodyMass, fill = Order)) +
+density_groups <- split(birds_filtered_1, birds_filtered_1$Order)
+density_groups <- Filter(function(group) nrow(group) >= 5 &&
+                           length(unique(group$MaxBodyMass)) > 1, density_groups)
+density_birds <- do.call(rbind, density_groups)
+ggplot(data=density_birds,aes(x = MaxBodyMass, fill = Order)) +
   geom_density(alpha=0.5)
 ```
+
+Krivku hustoty dostanú iba skupiny s aspoň piatimi rôznymi pozorovaniami. Toto didaktické opatrenie bráni vykresleniu hladkej krivky na základe jediného pozorovania; nejde o štatistickú záruku. Malé skupiny skúmajte radšej pomocou bodov.
 ![telesná hmotnosť podľa radu](../../../../../translated_images/sk/bodymass-per-order.9d2b065dd931b928.webp)
 
 ## 🚀 Výzva
 
-Histogramy sú sofistikovanejším typom grafu ako základné bodové grafy, stĺpcové grafy alebo čiarové grafy. Vyhľadajte na internete dobré príklady použitia histogramov. Ako sa používajú, čo demonštrujú a v akých oblastiach alebo oblastiach výskumu sa zvyčajne používajú?
+Nájdite príklady použitia histogramov v inom odbore. Aká veličina je zobrazená, čo počíta každá trieda a ako šírka triedy ovplyvňuje interpretáciu? Zložitejší graf nemusí byť automaticky užitočnejší.
 
-## [Kvíz po prednáške](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/19)
+## [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Prehľad a samoštúdium
+## Opakovanie a samoštúdium
 
-V tejto lekcii ste použili `ggplot2` a začali ste pracovať na zobrazovaní sofistikovanejších grafov. Urobte si výskum o `geom_density_2d()` - "kontinuálna krivka hustoty pravdepodobnosti v jednej alebo viacerých dimenziách". Prečítajte si [dokumentáciu](https://ggplot2.tidyverse.org/reference/geom_density_2d.html), aby ste pochopili, ako funguje.
+Použili ste `ggplot2` na porovnávanie číselných rozdelení. Ďalšie cvičenie vám poskytne `geom_density_2d()`, ktorý vykresľuje vrstevnicové čiary odhadovanej hustoty pre dve číselné premenné. Prečítajte si [dokumentáciu](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) a porovnajte vrstevnice s bodovým grafom tých istých pozorovaní.
 
 ## Zadanie
 
@@ -171,5 +185,7 @@ V tejto lekcii ste použili `ggplot2` a začali ste pracovať na zobrazovaní so
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

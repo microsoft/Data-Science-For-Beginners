@@ -1,104 +1,133 @@
-# Introducere în Știința Datelor în Cloud
+# Introducere în știința datelor în cloud
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/17-DataScience-Cloud.0df76ac874805c14.webp)|
+|![ Schiță realizată de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
-| Știința Datelor în Cloud: Introducere - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
+| Știința datelor în cloud: introducere - _Schiță realizată de [@nitya](https://twitter.com/nitya)_ |
 
-În această lecție, vei învăța principiile fundamentale ale Cloud-ului, vei descoperi de ce poate fi interesant să folosești servicii Cloud pentru a derula proiecte de știința datelor și vom analiza câteva exemple de proiecte de știința datelor realizate în Cloud.
 
-## [Quiz înainte de lecție](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+În această lecție, vei învăța principiile fundamentale ale cloudului, apoi vei vedea de ce ar putea fi util să folosești servicii cloud pentru a-ți rula proiectele de știința datelor și vom analiza câteva exemple de proiecte de știința datelor derulate în cloud. 
 
-## Ce este Cloud-ul?
 
-Cloud-ul, sau Cloud Computing, reprezintă livrarea unei game largi de servicii de calcul pe bază de plată pe măsură ce le folosești, găzduite pe o infrastructură prin internet. Serviciile includ soluții precum stocare, baze de date, rețele, software, analize și servicii inteligente.
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ds/quiz/32)
 
-De obicei, diferențiem între Cloud-ul Public, Privat și Hibrid astfel:
 
-* Cloud public: un cloud public este deținut și operat de un furnizor terț de servicii cloud care livrează resursele sale de calcul prin Internet către public.
-* Cloud privat: se referă la resursele de calcul în cloud utilizate exclusiv de o singură afacere sau organizație, cu servicii și o infrastructură menținute pe o rețea privată.
-* Cloud hibrid: cloud-ul hibrid este un sistem care combină cloud-urile publice și private. Utilizatorii optează pentru un centru de date local, permițând în același timp ca datele și aplicațiile să fie rulate pe unul sau mai multe cloud-uri publice.
+## Ce este cloudul?
 
-Majoritatea serviciilor de cloud computing se încadrează în trei categorii: Infrastructură ca Serviciu (IaaS), Platformă ca Serviciu (PaaS) și Software ca Serviciu (SaaS).
+Cloudul, sau cloud computing, oferă prin internet o gamă largă de servicii de calcul, găzduite pe o infrastructură și plătite în funcție de utilizare. Printre acestea se numără soluții de stocare, baze de date, rețelistică, software, analiză și servicii inteligente. 
 
-* Infrastructură ca Serviciu (IaaS): utilizatorii închiriază o infrastructură IT, cum ar fi servere și mașini virtuale (VM-uri), stocare, rețele, sisteme de operare.
-* Platformă ca Serviciu (PaaS): utilizatorii închiriază un mediu pentru dezvoltarea, testarea, livrarea și gestionarea aplicațiilor software. Utilizatorii nu trebuie să se preocupe de configurarea sau gestionarea infrastructurii de bază a serverelor, stocării, rețelelor și bazelor de date necesare pentru dezvoltare.
-* Software ca Serviciu (SaaS): utilizatorii au acces la aplicații software prin Internet, la cerere și, de obicei, pe bază de abonament. Utilizatorii nu trebuie să se preocupe de găzduirea și gestionarea aplicației software, infrastructura de bază sau întreținerea, cum ar fi actualizările software și patch-urile de securitate.
+De obicei, distingem între cloudurile publice, private și hibride, după cum urmează: 
 
-Unii dintre cei mai mari furnizori de Cloud sunt Amazon Web Services, Google Cloud Platform și Microsoft Azure.
+* Cloud public: un cloud public este deținut și operat de un furnizor terț de servicii cloud, care pune resursele sale de calcul la dispoziția publicului prin internet. 
+* Cloud privat: se referă la resurse de cloud computing utilizate exclusiv de o singură companie sau organizație, cu servicii și infrastructură menținute într-o rețea privată. 
+* Cloud hibrid: conectează infrastructura de cloud privat sau locală la serviciile de cloud public, permițând organizațiilor să aleagă unde să fie găzduite diferite sarcini de lucru și date.
 
-## De ce să alegi Cloud-ul pentru Știința Datelor?
+Majoritatea serviciilor de cloud computing se încadrează în trei categorii: infrastructură ca serviciu (IaaS), platformă ca serviciu (PaaS) și software ca serviciu (SaaS).
 
-Dezvoltatorii și profesioniștii IT aleg să lucreze cu Cloud-ul din mai multe motive, inclusiv următoarele:
+* Infrastructură ca serviciu (IaaS): utilizatorii închiriază o infrastructură IT, cum ar fi servere și mașini virtuale (VM-uri), spațiu de stocare, rețele și sisteme de operare 
+* Platformă ca serviciu (PaaS): utilizatorii închiriază un mediu pentru dezvoltarea, testarea, livrarea și gestionarea aplicațiilor software. Nu trebuie să își facă griji cu privire la configurarea sau gestionarea infrastructurii de bază — servere, stocare, rețea și baze de date — necesare pentru dezvoltare. 
+* Software ca serviciu (SaaS): utilizatorii au acces la aplicații software prin internet, la cerere și, de regulă, pe bază de abonament. Nu trebuie să își facă griji cu privire la găzduirea și gestionarea aplicației software, a infrastructurii de bază sau a operațiunilor de întreținere, precum actualizările software și aplicarea patch-urilor de securitate. 
 
-* Inovație: poți alimenta aplicațiile tale prin integrarea serviciilor inovatoare create de furnizorii de Cloud direct în aplicațiile tale.
-* Flexibilitate: plătești doar pentru serviciile de care ai nevoie și poți alege dintr-o gamă largă de servicii. De obicei, plătești pe măsură ce folosești și îți adaptezi serviciile în funcție de nevoile tale în evoluție.
-* Buget: nu trebuie să faci investiții inițiale pentru achiziționarea de hardware și software, configurarea și operarea centrelor de date locale, ci plătești doar pentru ceea ce folosești.
-* Scalabilitate: resursele tale pot fi scalate în funcție de nevoile proiectului, ceea ce înseamnă că aplicațiile tale pot folosi mai mult sau mai puțin putere de calcul, stocare și lățime de bandă, adaptându-se la factorii externi în orice moment.
-* Productivitate: te poți concentra pe afacerea ta, în loc să pierzi timp cu sarcini care pot fi gestionate de altcineva, cum ar fi administrarea centrelor de date.
-* Fiabilitate: Cloud Computing oferă mai multe modalități de a face backup continuu pentru datele tale și poți configura planuri de recuperare în caz de dezastru pentru a menține afacerea și serviciile funcționale, chiar și în perioade de criză.
-* Securitate: poți beneficia de politici, tehnologii și controale care întăresc securitatea proiectului tău.
+Printre cei mai mari furnizori de cloud se numără Amazon Web Services, Google Cloud Platform și Microsoft Azure.
 
-Acestea sunt câteva dintre cele mai comune motive pentru care oamenii aleg să folosească servicii Cloud. Acum că avem o înțelegere mai bună a ceea ce este Cloud-ul și care sunt principalele sale beneficii, să analizăm mai specific activitatea oamenilor de știința datelor și a dezvoltatorilor care lucrează cu date, și cum Cloud-ul îi poate ajuta să depășească diverse provocări:
+Responsabilitatea este partajată: chiar și atunci când un furnizor gestionează serverele și actualizările software
+, tot trebuie să configurezi permisiunile adecvate pentru date, controalele de acces,
+configurarea și deciziile privind păstrarea datelor. Plata în funcție de utilizare nu limitează cheltuielile.
+Stocarea și un punct final de inferență configurat pot continua să genereze costuri chiar și atunci când nu rulează nicio sarcină
+de antrenare.
 
-* Stocarea unor cantități mari de date: în loc să cumperi, să gestionezi și să protejezi servere mari, poți stoca datele direct în cloud, cu soluții precum Azure Cosmos DB, Azure SQL Database și Azure Data Lake Storage.
-* Integrarea datelor: integrarea datelor este o parte esențială a științei datelor, care îți permite să faci tranziția de la colectarea datelor la luarea de măsuri. Cu serviciile de integrare a datelor oferite în cloud, poți colecta, transforma și integra date din diverse surse într-un singur depozit de date, cu Data Factory.
-* Procesarea datelor: procesarea unor cantități mari de date necesită multă putere de calcul, iar nu toată lumea are acces la mașini suficient de puternice pentru asta, motiv pentru care mulți aleg să folosească direct puterea de calcul uriașă a cloud-ului pentru a rula și implementa soluțiile lor.
-* Utilizarea serviciilor de analiză a datelor: servicii cloud precum Azure Synapse Analytics, Azure Stream Analytics și Azure Databricks te ajută să transformi datele în informații utile.
-* Utilizarea serviciilor de învățare automată și inteligență a datelor: în loc să începi de la zero, poți folosi algoritmi de învățare automată oferiți de furnizorul de cloud, cu servicii precum AzureML. De asemenea, poți folosi servicii cognitive precum conversia vorbirii în text, text în vorbire, viziune computerizată și altele.
+## De ce să alegi cloudul pentru știința datelor? 
 
-## Exemple de Știința Datelor în Cloud
+Dezvoltatorii și profesioniștii IT aleg să lucreze cu cloudul din numeroase motive, printre care:
 
-Să facem acest lucru mai concret analizând câteva scenarii.
+* Inovație: îți poți susține aplicațiile integrând direct în ele servicii inovatoare create de furnizorii de cloud.
+* Flexibilitate: plătești doar pentru serviciile de care ai nevoie și poți alege dintr-o gamă largă de servicii. De obicei, plătești în funcție de utilizare și îți adaptezi serviciile pe măsură ce nevoile evoluează. 
+* Buget: nu trebuie să faci investiții inițiale pentru a cumpăra hardware și software, a configura și a opera centre de date la sediu; poți plăti doar pentru ceea ce folosești. 
+* Scalabilitate: resursele se pot scala în funcție de nevoile proiectului, ceea ce înseamnă că aplicațiile pot folosi mai multă sau mai puțină putere de calcul, capacitate de stocare și lățime de bandă, adaptându-se oricând la factorii externi. 
+* Productivitate: te poți concentra asupra activității tale, în loc să petreci timp cu sarcini pe care le poate gestiona altcineva, cum ar fi administrarea centrelor de date. 
+* Fiabilitate: cloud computing oferă mai multe modalități de a-ți face copii de rezervă ale datelor în mod continuu și poți configura planuri de recuperare în caz de dezastru pentru a-ți menține activitatea și serviciile funcționale chiar și în perioade de criză.
+* Securitate: poți beneficia de politici, tehnologii și controale care consolidează securitatea proiectului tău. 
 
-### Analiza sentimentului pe rețelele sociale în timp real
-Vom începe cu un scenariu studiat frecvent de cei care încep cu învățarea automată: analiza sentimentului pe rețelele sociale în timp real.
+ Acestea sunt câteva dintre cele mai frecvente motive pentru care oamenii aleg serviciile cloud. Acum că înțelegem mai bine ce este cloudul și care sunt principalele sale beneficii, să analizăm mai îndeaproape activitatea cercetătorilor de date și a dezvoltatorilor care lucrează cu date, precum și modul în care cloudul îi poate ajuta să facă față unor provocări: 
 
-Să presupunem că administrezi un site de știri și vrei să valorifici datele live pentru a înțelege ce conținut ar putea interesa cititorii tăi. Pentru a afla mai multe despre acest lucru, poți construi un program care efectuează analiza sentimentului în timp real a datelor din publicațiile de pe Twitter, pe subiecte relevante pentru cititorii tăi.
+* Stocarea unor cantități mari de date: în loc să cumperi, să gestionezi și să protejezi servere mari, îți poți stoca datele direct în cloud, cu soluții precum Azure Cosmos DB, Azure SQL Database și Azure Data Lake Storage.
+* Integrarea datelor: integrarea datelor este o parte esențială a științei datelor, care permite trecerea de la colectarea datelor la luarea de măsuri. Cu serviciile de integrare a datelor oferite în cloud, poți colecta, transforma și integra date din diverse surse într-un singur depozit de date, folosind Data Factory. 
+* Prelucrarea datelor: prelucrarea unor cantități mari de date necesită multă putere de calcul, iar nu toată lumea are acces la mașini suficient de puternice. De aceea, mulți aleg să folosească direct puterea mare de calcul a cloudului pentru a-și rula și implementa soluțiile. 
+* Utilizarea serviciilor de analiză a datelor: serviciile cloud precum Azure Synapse Analytics, Azure Stream Analytics și Azure Databricks te ajută să transformi datele în informații utile pentru luarea deciziilor. 
+* Utilizarea serviciilor de învățare automată și de inteligență a datelor: în loc să începi de la zero, poți folosi algoritmii de învățare automată oferiți de furnizorul de cloud, cu servicii precum AzureML. Poți folosi și servicii cognitive, precum conversia vorbirii în text, conversia textului în vorbire, viziunea computerizată și altele.
 
-Indicatorii cheie pe care îi vei analiza sunt volumul de tweet-uri pe subiecte specifice (hashtag-uri) și sentimentul, care este stabilit folosind instrumente de analiză ce efectuează analiza sentimentului în jurul subiectelor specificate.
+## Obiective de învățare și cerințe preliminare
 
-Pașii necesari pentru a crea acest proiect sunt următorii:
+Folosiți ciclul de viață al datelor pentru a explica când sunt utile resursele de calcul/și de stocare la distanță,
+comparați responsabilitățile și costurile serviciilor cloud și identificați când este suficientă analiza
+locală. Aceasta este o lecție de lectură și/cercetare: nu sunt necesare conturi, implementări
+sau resurse plătite. Următoarele două lecții se concentrează pe Azure Machine
+Learning și pe învățarea automată clasică cu date tabelare.
 
-* Creează un hub de evenimente pentru colectarea datelor de intrare, care va colecta date de pe Twitter.
-* Configurează și pornește o aplicație client Twitter, care va apela API-urile de streaming Twitter.
-* Creează un job de Stream Analytics.
-* Specifică intrarea și interogarea jobului.
-* Creează un punct de ieșire și specifică ieșirea jobului.
-* Pornește jobul.
+## Exemple de știință a datelor în cloud 
 
-Pentru a vedea procesul complet, consultă [documentația](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
+Să facem lucrurile mai concrete, analizând câteva scenarii. 
+ 
+### Analiza sentimentelor din rețelele sociale în timp real
 
-### Analiza lucrărilor științifice
-Să luăm un alt exemplu de proiect creat de [Dmitry Soshnikov](http://soshnikov.com), unul dintre autorii acestui curriculum.
+Aceasta este o ilustrație a unei arhitecturi istorice, nu un exercițiu care poate fi rulat. La data
+revizuirii acestui curs (11 decembrie 2026), datele live de pe X/Twitter necesită acces API verificat separat,
+precum și decizii privind termenii, confidențialitatea,/consimțământul și prețurile. Resursele de streaming Azure
+pot genera, de asemenea, costuri. Nu le configura pentru tema de cercetare din această lecție;
+folosește un eșantion static cu licența corespunzătoare pentru a discuta arhitectura.
 
-Dmitry a creat un instrument care analizează lucrările despre COVID. Revizuind acest proiect, vei vedea cum poți crea un instrument care extrage cunoștințe din lucrări științifice, obține informații și ajută cercetătorii să navigheze eficient prin colecții mari de lucrări.
+Vom începe cu un scenariu studiat adesea de cei care încep să învețe despre învățarea automată: analiza sentimentelor de pe rețelele sociale în timp real. 
 
-Să vedem pașii utilizați pentru acest lucru:
-* Extrage și preprocesează informații cu [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Folosește [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) pentru a paraleliza procesarea.
-* Stochează și interoghează informații cu [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Creează un tablou de bord interactiv pentru explorarea și vizualizarea datelor folosind Power BI.
+Să presupunem că administrezi un site de știri și vrei să folosești date live pentru a înțelege ce conținut i-ar putea interesa pe cititorii tăi. Pentru a afla acest lucru, poți crea un program care analizează în timp real sentimentele exprimate în postările de pe Twitter, pe subiecte relevante pentru cititorii tăi. 
 
-Pentru a vedea procesul complet, vizitează [blogul lui Dmitry](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/).
+Principalii indicatori pe care îi vei analiza sunt volumul de tweeturi despre anumite subiecte, (hashtaguri) și sentimentul, determinat cu ajutorul unor instrumente analitice care analizează sentimentul exprimat în legătură cu subiectele respective. 
 
-După cum poți vedea, putem valorifica serviciile Cloud în multe moduri pentru a realiza Știința Datelor.
+Pașii necesari pentru a crea acest proiect sunt următorii: 
+
+* Creează un hub de evenimente pentru datele de intrare transmise în flux, care va colecta date de pe Twitter 
+* Configurează și pornește o aplicație client Twitter, care va apela API-urile Twitter Streaming 
+* Creează o sarcină Stream Analytics 
+* Specifică datele de intrare și interogarea sarcinii 
+* Creează o destinație de ieșire și specifică datele de ieșire ale sarcinii 
+* Pornește sarcina 
+
+Pentru a vedea întregul proces, consultă [documentația](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
+
+### Analiza articolelor științifice
+
+Să analizăm un alt exemplu de proiect creat de [Dmitry Soshnikov](http://soshnikov.com), unul dintre autorii acestui curriculum. 
+
+Dmitry a creat un instrument care analizează articole despre COVID. Analizând acest proiect, vei vedea cum poți crea un instrument care extrage cunoștințe din articole științifice, obține informații utile și îi ajută pe cercetători să parcurgă eficient colecții mari de articole.
+
+Să analizăm diferiții pași folosiți: 
+
+* Extragerea și preprocesarea informațiilor cu [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Utilizarea [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) pentru a procesa datele în paralel
+* Stocarea și interogarea informațiilor cu [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Creează un tablou de bord interactiv pentru explorarea și vizualizarea datelor folosind Power BI
+
+Pentru a vedea întregul proces, accesează [blogul lui Dmitry](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
+ 
+După cum poți vedea, putem folosi serviciile cloud în multe feluri pentru a realiza activități de știința datelor. 
 
 ## Notă de subsol
 
 Surse:
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  
 
-## Quiz după lecție
+## Test după lecție
 
-## [Quiz după lecție](https://ff-quizzes.netlify.app/en/ds/quiz/33)
+## [Test după lecție](https://ff-quizzes.netlify.app/en/ds/quiz/33)
 
 ## Temă
 
-[Studiu de piață](assignment.md)
+[Cercetare de piață](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

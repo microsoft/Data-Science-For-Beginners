@@ -1,24 +1,24 @@
-# Vizualizarea Relațiilor: Totul despre Miere 🍯
+# Vizualizarea relațiilor: totul despre miere 🍯
 
-|![ Sketchnote realizat de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
+|![ Schiță explicativă realizată de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Vizualizarea Relațiilor - _Sketchnote realizat de [@nitya](https://twitter.com/nitya)_ |
+|Vizualizarea relațiilor - _Schiță explicativă realizată de [@nitya](https://twitter.com/nitya)_ |
 
-Continuând cu tema naturii din cercetările noastre, să descoperim vizualizări interesante pentru a arăta relațiile dintre diferitele tipuri de miere, conform unui set de date derivat din [Departamentul de Agricultură al Statelor Unite](https://www.nass.usda.gov/About_NASS/index.php).
+Continuând exemplele noastre axate pe natură, explorați relațiile dintre producția de miere, numărul de colonii, randament și preț folosind un set de date derivat de la [Departamentul Agriculturii al Statelor Unite](https://www.nass.usda.gov/About_NASS/index.php). Rândurile descriu state și ani, nu soiuri de miere.
 
-Acest set de date, care conține aproximativ 600 de elemente, prezintă producția de miere în multe state din SUA. De exemplu, poți analiza numărul de colonii, producția per colonie, producția totală, stocurile, prețul pe liră și valoarea mierii produse într-un anumit stat între anii 1998-2012, cu câte un rând pentru fiecare an din fiecare stat.
+Acest set de date istorice are 626 de observații din 44 de state americane, din perioada 1998–2012, cu câte un rând pentru fiecare combinație stat raportor/– an. Acoperirea variază de la un an la altul. Prețurile sunt exprimate în USD nominali per livră (neajustați în funcție de inflație); producția este măsurată în livre, iar randamentul în livre per colonie. Aceste observații pot evidenția asocieri, dar nu pot stabili ce a cauzat schimbările în sănătatea albinelor și nici nu descriu situația de astăzi.
 
-Ar fi interesant să vizualizăm relația dintre producția anuală a unui stat și, de exemplu, prețul mierii în acel stat. Alternativ, ai putea vizualiza relația dintre producția de miere per colonie în diferite state. Această perioadă acoperă apariția devastatoare a 'CCD' sau 'Colony Collapse Disorder', observată pentru prima dată în 2006 (http://npic.orst.edu/envir/ccd.html), ceea ce face ca acest set de date să fie unul deosebit de relevant pentru studiu. 🐝
+Puteți analiza cum variază producția și prețul în cadrul unui stat sau puteți compara randamentul per colonie între state. Perioada se suprapune cu relatările despre [sindromul colapsului coloniilor](https://npic.orst.edu/envir/ccd.html), dar acest set de date nu conține măsurători directe ale acestui sindrom, ale bolilor sau ale sănătății fiecărei albine.
 
-## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ds/quiz/22)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-În această lecție, poți folosi Seaborn, o bibliotecă pe care ai mai utilizat-o, pentru a vizualiza relațiile dintre variabile. Este deosebit de interesantă funcția `relplot` din Seaborn, care permite crearea rapidă de diagrame scatter și diagrame liniare pentru a vizualiza '[relațiile statistice](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)', ajutând astfel oamenii de știință în date să înțeleagă mai bine cum se raportează variabilele între ele.
+În această lecție, puteți folosi Seaborn, pe care l-ați folosit și înainte, ca bibliotecă utilă pentru vizualizarea relațiilor dintre variabile. Deosebit de interesantă este utilizarea funcției Seaborn `relplot` care permite crearea rapidă a diagramelor de dispersie și a diagramelor liniare pentru vizualizarea „[relațiilor statistice](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)”, ajutând cercetătorii de date să înțeleagă mai bine cum se raportează variabilele unele la altele.
 
-## Diagrame Scatter
+## Diagrame de dispersie
 
-Folosește o diagramă scatter pentru a arăta cum a evoluat prețul mierii, an de an, în fiecare stat. Seaborn, prin `relplot`, grupează convenabil datele pe state și afișează puncte de date atât pentru date categorice, cât și numerice.
+Folosiți o diagramă de dispersie pentru a arăta cum a evoluat prețul mierii de la un an la altul, pentru fiecare stat. Seaborn, folosind `relplot`, grupează convenabil datele statelor și afișează puncte de date atât pentru date categorice, cât și pentru cele numerice. 
 
-Să începem prin a importa datele și biblioteca Seaborn:
+Să începem prin a importa datele și Seaborn:
 
 ```python
 import pandas as pd
@@ -27,9 +27,10 @@ import seaborn as sns
 honey = pd.read_csv('../../data/honey.csv')
 honey.head()
 ```
-Observi că datele despre miere conțin mai multe coloane interesante, inclusiv anul și prețul pe liră. Să explorăm aceste date, grupate pe state din SUA:
 
-| state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
+Veți observa că datele despre miere au câteva coloane interesante, inclusiv anul și prețul per livră. Să explorăm aceste date, grupate după statul american:
+
+| stat | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
 | AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
 | AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
@@ -37,25 +38,28 @@ Observi că datele despre miere conțin mai multe coloane interesante, inclusiv 
 | CA    | 450000 | 83          | 37350000  | 12326000 | 0.62       | 23157000  | 1998 |
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 
-Creează o diagramă scatter de bază pentru a arăta relația dintre prețul pe liră al mierii și statul de origine. Fă axa `y` suficient de înaltă pentru a afișa toate statele:
+
+Creați o diagramă de dispersie simplă pentru a arăta relația dintre prețul mierii per livră și statul american de proveniență. Faceți `y` axa suficient de înaltă pentru a afișa toate statele:
 
 ```python
 sns.relplot(x="priceperlb", y="state", data=honey, height=15, aspect=.5);
 ```
-![scatterplot 1](../../../../translated_images/ro/scatter1.5e1aa5fd6706c5d1.webp)
 
-Acum, afișează aceleași date cu o schemă de culori inspirată de miere pentru a arăta cum evoluează prețul de-a lungul anilor. Poți face acest lucru adăugând un parametru 'hue' pentru a evidenția schimbările anuale:
+![diagrama de dispersie 1](../../../../translated_images/ro/scatter1.5e1aa5fd6706c5d1.webp)
 
-> ✅ Află mai multe despre [paletele de culori pe care le poți folosi în Seaborn](https://seaborn.pydata.org/tutorial/color_palettes.html) - încearcă o schemă de culori curcubeu!
+Acum, afișați aceleași date folosind o paletă de culori inspirată de miere, pentru a arăta cum evoluează prețul de-a lungul anilor. Puteți face acest lucru adăugând un parametru „hue” pentru a afișa schimbarea de la un an la altul:
+
+> ✅ Pentru valori ordonate, precum anii, alegeți o paletă secvențială cu o trecere clară de la nuanțe deschise la închise. Consultați [ghidul Seaborn pentru paletele de culori](https://seaborn.pydata.org/tutorial/color_palettes.html). Păstrați legenda și o alternativă tabelară; culoarea, singură, nu este accesibilă tuturor cititorilor.
 
 ```python
 sns.relplot(x="priceperlb", y="state", hue="year", palette="YlOrBr", data=honey, height=15, aspect=.5);
 ```
-![scatterplot 2](../../../../translated_images/ro/scatter2.c0041a58621ca702.webp)
 
-Cu această schimbare de culori, poți observa clar o progresie puternică de-a lungul anilor în ceea ce privește prețul pe liră al mierii. De fapt, dacă verifici un set de date eșantion (de exemplu, statul Arizona), poți observa un model de creștere a prețului an de an, cu câteva excepții:
+![diagrama de dispersie 2](../../../../translated_images/ro/scatter2.c0041a58621ca702.webp)
 
-| state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
+Verificați valorile efective ale unui stat, în loc să vă bazați doar pe culori. Prețul nominal din Arizona este mai mare la sfârșitul perioadei decât la început, dar nu crește în fiecare an:
+
+| stat | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
 | AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
 | AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
@@ -73,51 +77,56 @@ Cu această schimbare de culori, poți observa clar o progresie puternică de-a 
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-O altă modalitate de a vizualiza această progresie este să folosești dimensiunea, în loc de culoare. Pentru utilizatorii cu deficiențe de vedere a culorilor, aceasta ar putea fi o opțiune mai bună. Editează vizualizarea pentru a arăta creșterea prețului printr-o creștere a circumferinței punctelor:
+
+O altă modalitate de a codifica anul este prin dimensiunea punctelor, nu prin culoare. Punctele mai mari reprezintă ani mai târzii, nu prețuri mai mari; poziția orizontală indică în continuare prețul. O legendă a dimensiunilor îi ajută pe cititori să distingă cele două codificări:
 
 ```python
 sns.relplot(x="priceperlb", y="state", size="year", data=honey, height=15, aspect=.5);
 ```
-Poți observa cum dimensiunea punctelor crește treptat.
 
-![scatterplot 3](../../../../translated_images/ro/scatter3.3c160a3d1dcb36b3.webp)
+Puteți vedea cum dimensiunea punctelor crește treptat.
 
-Este acesta un caz simplu de cerere și ofertă? Din cauza unor factori precum schimbările climatice și colapsul coloniilor, există mai puțină miere disponibilă pentru cumpărare an de an, ceea ce duce la creșterea prețului?
+![diagrama de dispersie 3](../../../../translated_images/ro/scatter3.3c160a3d1dcb36b3.webp)
 
-Pentru a descoperi o corelație între unele dintre variabilele din acest set de date, să explorăm câteva diagrame liniare.
+Ar putea schimbările producției să ajute la explicarea tiparelor de preț? Este o întrebare de investigat, nu o concluzie. Aceste înregistrări, singure, nu pot separa efectele ofertei, cererii, inflației, schimbărilor de raportare sau ale mediului. Începeți prin a compara rezumatele anuale.
 
 ## Diagrame liniare
 
-Întrebare: Există o creștere clară a prețului mierii pe liră an de an? Poți descoperi acest lucru cel mai ușor prin crearea unei singure diagrame liniare:
+Întrebare: Există o creștere clară a prețului mierii per livră de la un an la altul? Cel mai simplu mod de a afla este să creați o singură diagramă liniară:
 
 ```python
-sns.relplot(x="year", y="priceperlb", kind="line", data=honey);
+annual = honey.groupby('year', as_index=False).agg(
+    mean_price=('priceperlb', 'mean'), totalprod=('totalprod', 'sum'),
+    numcol=('numcol', 'sum'), states=('state', 'nunique'))
+annual['yieldpercol'] = annual['totalprod'] / annual['numcol']
+sns.relplot(x='year', y='mean_price', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Mean state price (USD/lb)')
 ```
-Răspuns: Da, cu câteva excepții în jurul anului 2003:
 
-![line chart 1](../../../../translated_images/ro/line1.f36eb465229a3b1f.webp)
+Prețul mediu pe stat crește, în general, pe parcursul întregii perioade, dar nu în fiecare an. De exemplu, crește de la aproximativ $1.37/livre în 2002 la $1.49/livre în 2003, apoi scade la $1.28/livre în 2004. Numărul statelor raportoare se schimbă, de asemenea, de la 44 la 41 în 2004.
 
-✅ Deoarece Seaborn agregă datele într-o singură linie, afișează "măsurătorile multiple pentru fiecare valoare x prin reprezentarea mediei și a intervalului de încredere de 95% în jurul mediei". [Sursa](https://seaborn.pydata.org/tutorial/relational.html). Acest comportament consumator de timp poate fi dezactivat adăugând `ci=None`.
+![diagrama liniară 1](../../../../translated_images/ro/line1.f36eb465229a3b1f.webp)
 
-Întrebare: Ei bine, în 2003 putem observa și o creștere a ofertei de miere? Ce se întâmplă dacă analizezi producția totală an de an?
+✅ Agregăm explicit înainte de reprezentarea grafică: `mean_price` este media neponderată a prețurilor raportate de state, nu un preț național ponderat în funcție de producție. `totalprod` și `numcol` sunt totaluri calculate pentru statele raportoare. `yieldpercol` este producția totală împărțită la numărul total de colonii (un randament ponderat în funcție de numărul de colonii). `estimator=None, errorbar=None` împiedică o a doua agregare sau o bandă de încredere bootstrap. Un interval în jurul mediei pe state nu ar exprima incertitudinea privind un total național. Consultați [tutorialul Seaborn despre relații](https://seaborn.pydata.org/tutorial/relational.html).
+
+A crescut sau a scăzut producția de miere raportată de state din 2002 până în 2003? Comparați totalurile anuale:
 
 ```python
-sns.relplot(x="year", y="totalprod", kind="line", data=honey);
+sns.relplot(x='year', y='totalprod', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Reporting-state production (lb)')
 ```
 
-![line chart 2](../../../../translated_images/ro/line2.a5b3493dc01058af.webp)
+![diagrama liniară 2](../../../../translated_images/ro/line2.a5b3493dc01058af.webp)
 
-Răspuns: Nu chiar. Dacă te uiți la producția totală, aceasta pare să fi crescut în acel an, deși, în general, cantitatea de miere produsă este în scădere în acești ani.
+Producția crește de la 171.265.000 lb în 2002 la 181.372.000 lb în 2003, cu 44 de state raportoare în ambii ani. Atât producția, cât și prețul mediu pe stat au crescut în acel interval; explicația simplistă „mai puțină producție înseamnă un preț mai mare” nu descrie această comparație.
 
-Întrebare: În acest caz, ce ar fi putut cauza creșterea prețului mierii în jurul anului 2003?
-
-Pentru a descoperi acest lucru, poți explora o grilă de fațete.
+Această comparație nu identifică cauza schimbării de preț. Apoi, analizați observațiile la nivel de stat pentru a vedea ce tipare sunt ascunse de totalurile anuale.
 
 ## Grile de fațete
 
-Grilele de fațete iau un aspect al setului de date (în cazul nostru, poți alege 'anul' pentru a evita generarea prea multor fațete). Seaborn poate apoi să creeze un grafic pentru fiecare dintre aceste fațete ale coordonatelor x și y alese, pentru o comparație mai ușoară. Se remarcă anul 2003 în acest tip de comparație?
+O **grilă de fațete** repetă aceeași diagramă în panouri separate pentru grupuri de observații. Aici, fiecare panou prezintă un an, folosind aceleași variabile și scări pe axe, ceea ce facilitează comparațiile. Cincisprezece panouri anuale sunt deja multe: evitați să împărțiți datele atât după stat, cât și după an, cu excepția cazului în care cititorii pot urmări în continuare rezultatul.
 
-Creează o grilă de fațete continuând să folosești `relplot`, așa cum este recomandat în [documentația Seaborn](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid).
+Creați o grilă de fațete folosind în continuare `relplot` conform recomandării din [documentația Seaborn](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid). 
 
 ```python
 sns.relplot(
@@ -125,55 +134,58 @@ sns.relplot(
     x="yieldpercol", y="numcol",
     col="year", 
     col_wrap=3,
-    kind="line"
-    )
+    kind="scatter"
+    ).set_axis_labels('Yield per colony (lb)', 'Number of colonies')
 ```
-În această vizualizare, poți compara producția per colonie și numărul de colonii an de an, alăturat, cu o împărțire pe 3 coloane:
 
-![facet grid](../../../../translated_images/ro/facet.6a34851dcd540050.webp)
+Fiecare punct reprezintă o observație stat/– an. Nu uniți state diferite printr-o linie: nu există o succesiune naturală a acestora pe această axă. Comparați randamentul și numărul de colonii pentru fiecare an, cu trei fațete pe rând:
 
-Pentru acest set de date, nimic nu iese în evidență în mod special în ceea ce privește numărul de colonii și producția lor, an de an și stat de stat. Există o altă modalitate de a analiza corelația dintre aceste două variabile?
+![grilă de fațete](../../../../translated_images/ro/facet.6a34851dcd540050.webp)
 
-## Diagrame cu linii duble
+Căutați state cu un număr de colonii sau randamente neobișnuit de mari și verificați în tabel orice punct de interes. Panourile care seamănă nu demonstrează că situația a rămas neschimbată.
 
-Încearcă o diagramă cu linii multiple prin suprapunerea a două diagrame liniare una peste alta, folosind funcția 'despine' din Seaborn pentru a elimina spinii de sus și din dreapta și utilizând `ax.twinx` [derivat din Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html). Twinx permite unui grafic să împartă axa x și să afișeze două axe y. Așadar, afișează producția per colonie și numărul de colonii, suprapuse:
+## Diagrame liniare cu două axe
+
+O **diagramă liniară cu două axe** folosește o singură axă orizontală, dar câte o scară verticală separată pentru fiecare serie. Funcția [`ax.twinx()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html) din Matplotlib vă permite să comparați numărul total de colonii cu randamentul per colonie, care au unități diferite. Citiți fiecare linie raportând-o la propria axă etichetată:
 
 ```python
 fig, ax = plt.subplots(figsize=(12,6))
-lineplot = sns.lineplot(x=honey['year'], y=honey['numcol'], data=honey, 
-                        label = 'Number of bee colonies', legend=False)
-sns.despine()
-plt.ylabel('# colonies')
-plt.title('Honey Production Year over Year');
+sns.lineplot(data=annual, x='year', y='numcol', ax=ax, estimator=None, errorbar=None,
+             label='Reporting-state colonies', legend=False)
+ax.set(xlabel='Year', ylabel='Total colonies', title='Honey production, 1998–2012')
 
 ax2 = ax.twinx()
-lineplot2 = sns.lineplot(x=honey['year'], y=honey['yieldpercol'], ax=ax2, color="r", 
-                         label ='Yield per colony', legend=False) 
-sns.despine(right=False)
-plt.ylabel('colony yield')
+sns.lineplot(data=annual, x='year', y='yieldpercol', ax=ax2, color='r',
+             estimator=None, errorbar=None, label='Colony-weighted yield', legend=False)
+ax2.set_ylabel('Yield per colony (lb)')
 ax.figure.legend();
 ```
-![superimposed plots](../../../../translated_images/ro/dual-line.a4c28ce659603fab.webp)
 
-Deși nimic nu sare în ochi în jurul anului 2003, acest grafic ne permite să încheiem lecția pe o notă mai optimistă: deși numărul coloniilor este în scădere, acesta pare să se stabilizeze, chiar dacă producția per colonie este în scădere.
+![diagrame suprapuse](../../../../translated_images/ro/dual-line.a4c28ce659603fab.webp)
 
-Hai, albine, hai!
+Axele duble au scări alese independent: intersecțiile nu indică valori egale și nici o relație cauzală. Încercați diagrame separate, aliniate vertical, ca alternativă mai puțin ambiguă. Imaginile istorice de mai sus ilustrează versiuni anterioare; exemplele executabile prezintă acum totaluri explicite pentru statele raportoare, randamentul ponderat și fațetele diagramelor de dispersie. Interpretați doar perioada 1998–2012 și verificați `annual['states']` schimbările de acoperire.
+
+Hai, albine, hai!!
 
 🐝❤️
+
 ## 🚀 Provocare
 
-În această lecție, ai învățat mai multe despre alte utilizări ale diagramelor scatter și ale grilelor de fațete. Provocarea ta este să creezi o grilă de fațete folosind un alt set de date, poate unul pe care l-ai folosit înainte în aceste lecții. Observă cât timp durează să creezi grila și cât de atent trebuie să fii cu privire la numărul de grile pe care trebuie să le generezi folosind aceste tehnici.
+În această lecție, ați aflat mai multe despre alte utilizări ale diagramelor de dispersie și ale grilelor de diagrame liniare, inclusiv ale grilelor de fațete. Încercați să creați o grilă de fațete folosind un alt set de date, poate unul folosit înainte de aceste lecții. Observați cât timp vă ia să o creați și cât de atent trebuie să fiți la numărul de grile pe care le generați folosind aceste tehnici.
 
-## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ds/quiz/23)
+## [Test după lecție](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-## Recapitulare și Studiu Individual
+## Recapitulare și studiu individual
 
-Diagramele liniare pot fi simple sau destul de complexe. Citește mai multe în [documentația Seaborn](https://seaborn.pydata.org/generated/seaborn.lineplot.html) despre diferitele moduri în care le poți construi. Încearcă să îmbunătățești diagramele liniare pe care le-ai construit în această lecție cu alte metode listate în documentație.
+Diagramele liniare pot fi simple sau destul de complexe. Citiți puțin în [documentația Seaborn](https://seaborn.pydata.org/generated/seaborn.lineplot.html) despre diferitele modalități de a le construi. Încercați să îmbunătățiți diagramele liniare create în această lecție folosind și alte metode enumerate în documentație.
+
 ## Temă
 
-[Explorează stupul](assignment.md)
+[Scufundați-vă în stup](assignment.md)
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru a asigura acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

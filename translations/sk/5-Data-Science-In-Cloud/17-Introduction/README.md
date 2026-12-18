@@ -2,98 +2,124 @@
 
 |![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sk/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
-| Dátová veda v cloude: Úvod - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
+| Dátová veda v cloude: úvod – _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 
-V tejto lekcii sa naučíte základné princípy cloudu, zistíte, prečo môže byť zaujímavé používať cloudové služby na realizáciu vašich projektov dátovej vedy, a pozrieme sa na niekoľko príkladov projektov dátovej vedy realizovaných v cloude.
 
-## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+V tejto lekcii sa naučíte základné princípy cloudu, potom sa dozviete, prečo by pre vás mohlo byť zaujímavé používať cloudové služby na spúšťanie projektov dátovej vedy, a pozrieme sa na niekoľko príkladov takýchto projektov spúšťaných v cloude. 
+
+
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+
 
 ## Čo je cloud?
 
-Cloud, alebo cloud computing, je poskytovanie širokej škály výpočtových služieb na báze platby za použitie, ktoré sú hostované na infraštruktúre cez internet. Služby zahŕňajú riešenia ako úložiská, databázy, siete, softvér, analytiku a inteligentné služby.
+Cloud alebo cloud computing je poskytovanie širokej škály výpočtových služieb formou priebežných platieb za používanie. Tieto služby sú hostované na infraštruktúre dostupnej cez internet. Patria medzi ne riešenia, ako sú úložiská, databázy, siete, softvér, analytika a inteligentné služby. 
 
-Zvyčajne rozlišujeme verejný, súkromný a hybridný cloud nasledovne:
+Zvyčajne rozlišujeme verejný, súkromný a hybridný cloud takto: 
 
-* Verejný cloud: verejný cloud je vlastnený a prevádzkovaný treťou stranou poskytovateľa cloudových služieb, ktorý poskytuje svoje výpočtové zdroje cez internet verejnosti.
-* Súkromný cloud: označuje výpočtové zdroje cloudu používané výlučne jednou firmou alebo organizáciou, pričom služby a infraštruktúra sú udržiavané na súkromnej sieti.
-* Hybridný cloud: hybridný cloud je systém, ktorý kombinuje verejný a súkromný cloud. Používatelia si vyberajú dátové centrum na mieste, pričom umožňujú, aby dáta a aplikácie bežali na jednom alebo viacerých verejných cloudoch.
+* Verejný cloud: vlastní a prevádzkuje ho poskytovateľ cloudových služieb tretej strany, ktorý poskytuje výpočtové zdroje verejnosti cez internet. 
+* Súkromný cloud: označuje cloudové výpočtové zdroje, ktoré používa výhradne jedna firma alebo organizácia. Služby a infraštruktúra sa spravujú v súkromnej sieti. 
+* Hybridný cloud: prepája súkromný cloud alebo lokálnu infraštruktúru so službami verejného cloudu a umožňuje organizáciám vybrať, kam umiestnia jednotlivé úlohy a údaje.
 
-Väčšina služieb cloud computingu spadá do troch kategórií: infraštruktúra ako služba (IaaS), platforma ako služba (PaaS) a softvér ako služba (SaaS).
+Väčšina cloudových výpočtových služieb patrí do troch kategórií: Infraštruktúra ako služba (IaaS), Platforma ako služba (PaaS) a Softvér ako služba (SaaS).
 
-* Infraštruktúra ako služba (IaaS): používatelia si prenajímajú IT infraštruktúru, ako sú servery a virtuálne stroje (VMs), úložiská, siete, operačné systémy.
-* Platforma ako služba (PaaS): používatelia si prenajímajú prostredie na vývoj, testovanie, doručovanie a správu softvérových aplikácií. Nemusia sa starať o nastavenie alebo správu základnej infraštruktúry serverov, úložísk, sietí a databáz potrebných na vývoj.
-* Softvér ako služba (SaaS): používatelia získavajú prístup k softvérovým aplikáciám cez internet, na požiadanie a zvyčajne na základe predplatného. Nemusia sa starať o hosting a správu softvérovej aplikácie, základnej infraštruktúry alebo údržby, ako sú aktualizácie softvéru a bezpečnostné záplaty.
+* Infraštruktúra ako služba (IaaS): používatelia si prenajímajú IT infraštruktúru, napríklad servery a virtuálne počítače (VM), úložiská, siete a operačné systémy 
+* Platforma ako služba (PaaS): používatelia si prenajímajú prostredie na vývoj, testovanie, doručovanie a správu softvérových aplikácií. Nemusia sa starať o nastavenie ani správu základnej infraštruktúry serverov, úložísk, sietí a databáz potrebných na vývoj. 
+* Softvér ako služba (SaaS): používatelia získavajú prístup k softvérovým aplikáciám cez internet, na požiadanie a zvyčajne formou predplatného. Nemusia sa starať o hosťovanie ani správu softvérovej aplikácie, základnej infraštruktúry ani údržbu, napríklad aktualizácie softvéru a bezpečnostné opravy. 
 
-Niektorí z najväčších poskytovateľov cloudu sú Amazon Web Services, Google Cloud Platform a Microsoft Azure.
+Medzi najväčších poskytovateľov cloudových služieb patria Amazon Web Services, Google Cloud Platform a Microsoft Azure.
 
-## Prečo si vybrať cloud pre dátovú vedu?
+Zodpovednosť je zdieľaná: aj keď poskytovateľ spravuje servery a aktualizácie softvéru
+stále musíte správne nastaviť povolenia k údajom, riadenie prístupu,
+konfiguráciu a uchovávanie údajov. Platba podľa spotreby nie je limit výdavkov.
+Za úložisko a zriadený koncový bod na vykonávanie inferencie sa môžu účtovať poplatky, aj keď sa nespúšťa žiadna úloha
+trénovania.
 
-Vývojári a IT profesionáli si vyberajú prácu s cloudom z mnohých dôvodov, vrátane nasledujúcich:
+## Prečo si vybrať cloud pre dátovú vedu? 
 
-* Inovácie: môžete poháňať svoje aplikácie integráciou inovatívnych služieb vytvorených poskytovateľmi cloudu priamo do svojich aplikácií.
-* Flexibilita: platíte len za služby, ktoré potrebujete, a môžete si vybrať zo širokej škály služieb. Zvyčajne platíte podľa potreby a prispôsobujete svoje služby podľa svojich meniacich sa potrieb.
-* Rozpočet: nemusíte robiť počiatočné investície na nákup hardvéru a softvéru, nastavenie a prevádzku dátových centier na mieste, a môžete jednoducho platiť za to, čo používate.
-* Škálovateľnosť: vaše zdroje sa môžu škálovať podľa potrieb vášho projektu, čo znamená, že vaše aplikácie môžu používať viac alebo menej výpočtového výkonu, úložiska a šírky pásma, prispôsobujúc sa externým faktorom v danom čase.
-* Produktivita: môžete sa sústrediť na svoje podnikanie namiesto trávenia času na úlohách, ktoré môže spravovať niekto iný, ako je správa dátových centier.
-* Spoľahlivosť: cloud computing ponúka niekoľko spôsobov, ako nepretržite zálohovať vaše dáta, a môžete nastaviť plány obnovy po havárii, aby vaše podnikanie a služby pokračovali aj v čase krízy.
-* Bezpečnosť: môžete využívať politiky, technológie a kontroly, ktoré posilňujú bezpečnosť vášho projektu.
+Vývojári a IT odborníci si z mnohých dôvodov vyberajú prácu s cloudom. Patria medzi ne napríklad tieto:
 
-Toto sú niektoré z najbežnejších dôvodov, prečo sa ľudia rozhodujú používať cloudové služby. Teraz, keď máme lepšie pochopenie toho, čo je cloud a aké sú jeho hlavné výhody, pozrime sa konkrétnejšie na prácu dátových vedcov a vývojárov pracujúcich s dátami, a ako im cloud môže pomôcť s viacerými výzvami, ktorým môžu čeliť:
+* Inovácie: aplikácie môžete vylepšiť integráciou inovatívnych služieb vytvorených poskytovateľmi cloudu.
+* Flexibilita: platíte len za služby, ktoré potrebujete, a môžete si vybrať zo širokej ponuky. Zvyčajne platíte podľa spotreby a prispôsobujete služby meniacim sa potrebám. 
+* Rozpočet: nemusíte vopred investovať do nákupu hardvéru a softvéru ani do zriaďovania a prevádzky vlastných dátových centier; jednoducho platíte za to, čo používate. 
+* Škálovateľnosť: zdroje môžete prispôsobovať potrebám projektu. Vaše aplikácie tak môžu podľa aktuálnych vonkajších okolností využívať viac alebo menej výpočtového výkonu, úložiska a šírky pásma. 
+* Produktivita: môžete sa sústrediť na svoje podnikanie namiesto úloh, ktoré môže spravovať niekto iný, napríklad na správu dátových centier. 
+* Spoľahlivosť: cloud computing ponúka viacero spôsobov priebežného zálohovania údajov a môžete si pripraviť plány obnovy po havárii, aby vaše podnikanie a služby fungovali aj v čase krízy.
+* Bezpečnosť: môžete využívať zásady, technológie a opatrenia, ktoré zvyšujú bezpečnosť vášho projektu. 
 
-* Ukladanie veľkého množstva dát: namiesto nákupu, správy a ochrany veľkých serverov môžete ukladať svoje dáta priamo v cloude, s riešeniami ako Azure Cosmos DB, Azure SQL Database a Azure Data Lake Storage.
-* Vykonávanie integrácie dát: integrácia dát je nevyhnutnou súčasťou dátovej vedy, ktorá vám umožňuje prejsť od zberu dát k prijímaniu opatrení. S integráciou dát ponúkanou v cloude môžete zbierať, transformovať a integrovať dáta z rôznych zdrojov do jedného dátového skladu, s Data Factory.
-* Spracovanie dát: spracovanie veľkého množstva dát vyžaduje veľa výpočtového výkonu, a nie každý má prístup k dostatočne výkonným strojom, čo je dôvod, prečo sa mnohí rozhodnú priamo využiť obrovský výpočtový výkon cloudu na spustenie a nasadenie svojich riešení.
-* Používanie analytických služieb: cloudové služby ako Azure Synapse Analytics, Azure Stream Analytics a Azure Databricks vám pomáhajú premeniť vaše dáta na akčné poznatky.
-* Používanie služieb strojového učenia a inteligencie dát: namiesto začínania od nuly môžete používať algoritmy strojového učenia ponúkané poskytovateľom cloudu, so službami ako AzureML. Môžete tiež používať kognitívne služby, ako je prevod reči na text, text na reč, počítačové videnie a ďalšie.
+ Toto sú niektoré z najčastejších dôvodov, prečo ľudia používajú cloudové služby. Teraz, keď už lepšie rozumieme tomu, čo je cloud a aké sú jeho hlavné výhody, pozrime sa konkrétnejšie na prácu dátových vedcov a vývojárov pracujúcich s údajmi a na to, ako im cloud môže pomôcť zvládať viaceré výzvy, ktorým môžu čeliť: 
 
-## Príklady dátovej vedy v cloude
+* Ukladanie veľkého množstva údajov: namiesto nákupu, správy a ochrany veľkých serverov môžete údaje ukladať priamo v cloude pomocou riešení, ako sú Azure Cosmos DB, Azure SQL Database a Azure Data Lake Storage.
+* Integrácia údajov: integrácia údajov je nevyhnutnou súčasťou dátovej vedy, ktorá umožňuje prejsť od zhromažďovania údajov k prijímaniu opatrení. Pomocou cloudových integračných služieb môžete zbierať, transformovať a spájať údaje z rôznych zdrojov do jedného dátového skladu, napríklad pomocou Data Factory. 
+* Spracovanie údajov: spracovanie veľkého množstva údajov si vyžaduje značný výpočtový výkon a nie každý má prístup k dostatočne výkonným počítačom. Preto mnohí využívajú obrovský výpočtový výkon cloudu na spúšťanie a nasadzovanie svojich riešení. 
+* Používanie analytických služieb: cloudové služby, ako sú Azure Synapse Analytics, Azure Stream Analytics a Azure Databricks, vám pomáhajú premeniť údaje na využiteľné poznatky. 
+* Používanie služieb strojového učenia a dátovej inteligencie: namiesto vytvárania riešení od základov môžete použiť algoritmy strojového učenia, ktoré ponúka poskytovateľ cloudu, napríklad prostredníctvom služieb, ako je AzureML. Môžete využiť aj kognitívne služby, napríklad prevod reči na text, prevod textu na reč, počítačové videnie a ďalšie.
 
-Pozrime sa na niekoľko scenárov, aby sme si to urobili konkrétnejšie.
+## Ciele vzdelávania a predpoklady
 
-### Analýza sentimentu na sociálnych sieťach v reálnom čase
-Začneme scenárom, ktorý je často študovaný ľuďmi začínajúcimi so strojovým učením: analýza sentimentu na sociálnych sieťach v reálnom čase.
+Vychádzajte zo životného cyklu údajov a vysvetlite, kedy je vzdialený výpočtový výkon/a úložisko užitočné,
+porovnajte zodpovednosti a náklady pri cloudových službách a určte, kedy postačuje lokálna
+analýza. Ide o lekciu zameranú na čítanie a/výskum: účet, nasadenie
+ani platené zdroje nie sú potrebné. Nasledujúce dve lekcie sa venujú službe Azure Machine
+Learning pre klasifikáciu tabulárnych údajov.
 
-Predstavte si, že prevádzkujete webovú stránku spravodajských médií a chcete využiť živé dáta na pochopenie toho, aký obsah by mohol zaujímať vašich čitateľov. Aby ste o tom vedeli viac, môžete vytvoriť program, ktorý vykonáva analýzu sentimentu v reálnom čase na dátach z publikácií na Twitteri, na témy, ktoré sú relevantné pre vašich čitateľov.
+## Príklady dátovej vedy v cloude 
 
-Kľúčové ukazovatele, na ktoré sa budete pozerať, sú objem tweetov na konkrétne témy (hashtagy) a sentiment, ktorý sa určuje pomocou analytických nástrojov vykonávajúcich analýzu sentimentu na určené témy.
+Pozrime sa na niekoľko scenárov, aby sme si to lepšie predstavili. 
+ 
+### Analýza sentimentu na sociálnych médiách v reálnom čase
 
-Kroky potrebné na vytvorenie tohto projektu sú nasledovné:
+Ide o historickú ilustráciu architektúry, nie o cvičenie, ktoré možno spustiť. K dátumu
+kontroly tohto kurzu (11. decembra 2026), živé údaje zo siete X/Twitter vyžadujú samostatný overený prístup k API, dodržiavanie podmienok, rozhodnutia týkajúce sa súkromia a
+súhlasu a zohľadnenie cien. Streamovacie zdroje Azure/môžu tiež generovať náklady. V rámci výskumnej úlohy tejto lekcie ich nezriaďujte; na diskusiu o návrhu použite statickú vzorku s príslušnou licenciou.
+V rámci výskumnej úlohy tejto lekcie ich nezriaďujte; na diskusiu o návrhu použite statickú vzorku s príslušnou licenciou
+s príslušnou licenciou.
 
-* Vytvorte centrum udalostí na streamovanie vstupov, ktoré bude zbierať dáta z Twitteru.
-* Nakonfigurujte a spustite aplikáciu klienta Twitteru, ktorá bude volať Twitter Streaming API.
-* Vytvorte úlohu Stream Analytics.
-* Špecifikujte vstup úlohy a dotaz.
-* Vytvorte výstupný kanál a špecifikujte výstup úlohy.
-* Spustite úlohu.
+Začneme scenárom, ktorý často skúmajú ľudia začínajúci so strojovým učením: analýzou sentimentu na sociálnych médiách v reálnom čase. 
 
-Ak chcete vidieť celý proces, pozrite si [dokumentáciu](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
+Predstavme si, že prevádzkujete spravodajský web a chcete využiť živé údaje, aby ste zistili, aký obsah by mohol vašich čitateľov zaujímať. Môžete vytvoriť program, ktorý v reálnom čase analyzuje sentiment príspevkov na Twitteri o témach relevantných pre vašich čitateľov. 
+
+Medzi hlavné ukazovatele, ktoré budete sledovať, patrí počet tweetov o konkrétnych témach (hashtagoch) a sentiment, ktorý určia analytické nástroje analyzujúce sentiment v súvislosti so zadanými témami. 
+
+Na vytvorenie tohto projektu treba vykonať tieto kroky: 
+
+* Vytvorte centrum udalostí na streamovanie vstupných údajov, ktoré bude zbierať údaje z Twittera 
+* Nakonfigurujte a spustite klientsku aplikáciu Twitter, ktorá bude volať rozhrania Twitter Streaming API 
+* Vytvorte úlohu Stream Analytics 
+* Zadajte vstup a dotaz úlohy 
+* Vytvorte výstupný cieľ a zadajte výstup úlohy 
+* Spustite úlohu 
+
+Celý postup nájdete v [dokumentácii](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
 
 ### Analýza vedeckých článkov
-Pozrime sa na ďalší príklad projektu vytvoreného [Dmitrym Soshnikovom](http://soshnikov.com), jedným z autorov tohto kurzu.
 
-Dmitry vytvoril nástroj, ktorý analyzuje články o COVIDe. Preskúmaním tohto projektu uvidíte, ako môžete vytvoriť nástroj, ktorý extrahuje poznatky z vedeckých článkov, získava poznatky a pomáha výskumníkom efektívne sa orientovať vo veľkých kolekciách článkov.
+Pozrime sa na ďalší príklad projektu, ktorý vytvoril [Dmitry Soshnikov](http://soshnikov.com), jeden z autorov týchto učebných materiálov. 
 
-Pozrime sa na rôzne kroky použité na tento projekt:
+Dmitry vytvoril nástroj na analýzu článkov o ochorení COVID. Preskúmaním tohto projektu zistíte, ako vytvoriť nástroj, ktorý získava poznatky z vedeckých článkov, odhaľuje súvislosti a pomáha výskumníkom efektívne pracovať s rozsiahlymi zbierkami článkov.
 
-* Extrakcia a predspracovanie informácií pomocou [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Použitie [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) na paralelizáciu spracovania.
-* Ukladanie a dotazovanie informácií pomocou [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Vytvorenie interaktívneho dashboardu na prieskum a vizualizáciu dát pomocou Power BI.
+Pozrime sa na jednotlivé kroky: 
 
-Ak chcete vidieť celý proces, navštívte [Dmitryho blog](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/).
+* Extrahovanie a predspracovanie informácií pomocou [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Použitie [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) na paralelizáciu spracovania
+* Ukladanie a vyhľadávanie informácií pomocou [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Vytvorte interaktívny informačný panel na skúmanie a vizualizáciu údajov pomocou Power BI
 
-Ako vidíte, cloudové služby môžeme využívať mnohými spôsobmi na realizáciu dátovej vedy.
+Celý postup nájdete na [Dmitryho blogu](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
+ 
+Ako vidíte, cloudové služby môžeme na dátovú vedu využívať mnohými spôsobmi. 
 
 ## Poznámka pod čiarou
 
 Zdroje:
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  
 
-## Kvíz po prednáške
+## Kvíz po lekcii
 
-## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ds/quiz/33)
+## [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/ds/quiz/33)
 
 ## Zadanie
 
@@ -101,5 +127,7 @@ Zdroje:
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,36 +1,42 @@
-# Zadanie: Scenáre dátovej vedy
+# Zadanie: Scenáre vedy o údajoch
 
-V tomto prvom zadaní vás žiadame, aby ste premýšľali o nejakom reálnom procese alebo probléme v rôznych oblastiach a o tom, ako ho môžete zlepšiť pomocou procesu dátovej vedy. Zamyslite sa nad nasledujúcimi otázkami:
+V tomto prvom zadaní vás žiadame, aby ste sa zamysleli nad reálnym procesom alebo problémom v rôznych problémových oblastiach a nad tým, ako ho môžete zlepšiť pomocou procesu vedy o údajoch. Zamyslite sa nad týmto:
 
-1. Aké údaje môžete zhromaždiť?
+1. Aké údaje môžete zhromažďovať?
 1. Ako by ste ich zhromažďovali?
-1. Ako by ste údaje uložili? Aké veľké údaje pravdepodobne budú?
-1. Aké poznatky by ste mohli z týchto údajov získať? Aké rozhodnutia by sme mohli na základe údajov urobiť?
+1. Ako by ste údaje uchovávali? Aký veľký bude pravdepodobne ich objem?
+1. Aké poznatky by ste mohli z týchto údajov získať? Aké rozhodnutia by sme mohli na základe údajov prijímať?
+1. Aké je minimálne potrebné množstvo údajov, kto môže udeliť súhlas, kto k nim môže mať prístup a kedy ich vymažete? Ako by navrhované rozhodnutie mohlo niekoho znevýhodniť?
 
-Skúste premýšľať o 3 rôznych problémoch/procesoch a popíšte každý z vyššie uvedených bodov pre každú oblasť.
+Skúste sa zamyslieť nad 3 rôznymi problémami/procesmi a opíšte každý z vyššie uvedených bodov pre každú problémovú oblasť.
 
-Tu sú niektoré oblasti a problémy, ktoré vám môžu pomôcť začať premýšľať:
+Tu je niekoľko problémových oblastí a problémov, ktoré vám môžu pomôcť začať premýšľať:
 
-1. Ako môžete použiť údaje na zlepšenie vzdelávacieho procesu detí v školách?
-1. Ako môžete použiť údaje na kontrolu očkovania počas pandémie?
-1. Ako môžete použiť údaje na zabezpečenie produktivity v práci?
+1. Ako môžete pomocou údajov zlepšiť vzdelávací proces detí v školách?
+1. Ako môžete pomocou údajov riadiť očkovanie počas pandémie?
+1. Ako môžete pomocou údajov zabezpečiť, že budete v práci produktívni?
+
 ## Pokyny
 
-Vyplňte nasledujúcu tabuľku (ak je to potrebné, nahraďte navrhované oblasti vlastnými):
+Vyplňte nasledujúcu tabuľku (v prípade potreby nahraďte navrhované problémové oblasti vlastnými):
 
-| Oblasť | Problém | Aké údaje zhromaždiť | Ako uložiť údaje | Aké poznatky/rozhodnutia môžeme urobiť | 
-|--------|---------|----------------------|------------------|---------------------------------------|
+| Problémová oblasť | Problém | Aké údaje zhromažďovať | Ako údaje uchovávať | Aké poznatky/rozhodnutia môžeme prijímať | 
+|----------------|---------|-----------------------|-----------------------|--------------------------------------|
 | Vzdelávanie | | | | |
 | Očkovanie | | | | |
 | Produktivita | | | | |
 
-## Hodnotenie
+## Hodnotiace kritériá
 
-Vynikajúce | Dostatočné | Potrebuje zlepšenie
+Vynikajúce | Dostatočné | Vyžaduje zlepšenie
 --- | --- | -- |
-Boli identifikované rozumné zdroje údajov, spôsoby ukladania údajov a možné rozhodnutia/poznatky pre všetky oblasti | Niektoré aspekty riešenia nie sú podrobne opísané, ukladanie údajov nie je diskutované, aspoň 2 oblasti sú popísané | Opísané sú len časti riešenia údajov, zohľadnená je iba jedna oblasť.
+Tri oblasti zahŕňajú otázku, spôsob zhromažďovania a uchovávanie/plán uchovávania, obhájiteľný poznatok, súhlas a opatrenia na zmiernenie škôd | Aspoň dve oblasti zahŕňajú uskutočniteľné údaje a rozhodnutia, no ochrana súkromia alebo interpretácia nie sú dostatočne rozpracované | Iba jedna oblasť alebo zhromažďovanie údajov a rozhodnutia nie sú zdôvodnené |
+
+Pozrite si [referenčné scenáre](solution/assignment.md) po vypracovaní vlastných. Zhromažďovanie skutočných osobných údajov sa nevyžaduje.
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
