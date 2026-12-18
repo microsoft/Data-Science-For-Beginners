@@ -1,26 +1,49 @@
 # क्लाउडमधील डेटा सायन्स
 
-![cloud-picture](../../../translated_images/mr/cloud-picture.f5526de3c6c6387b.webp)
+![क्लाउडमधील चित्र](../../../translated_images/mr/cloud-picture.f5526de3c6c6387b.webp)
 
-> फोटो [Jelleke Vanooteghem](https://unsplash.com/@ilumire) यांनी [Unsplash](https://unsplash.com/s/photos/cloud?orientation=landscape) वरून घेतला आहे
+> छायाचित्र [Jelleke Vanooteghem](https://unsplash.com/@ilumire) यांच्याकडून [Unsplash](https://unsplash.com/s/photos/cloud?orientation=landscape)
 
-मोठ्या डेटासह डेटा सायन्स करताना, क्लाउड एक गेम चेंजर ठरू शकतो. पुढील तीन धड्यांमध्ये, आपण क्लाउड म्हणजे काय आणि ते कसे उपयुक्त ठरू शकते हे पाहणार आहोत. तसेच, आपण हृदय विकाराचा डेटा सेट एक्सप्लोर करणार आहोत आणि कोणाला हृदय विकार होण्याची शक्यता किती आहे हे ठरवण्यासाठी एक मॉडेल तयार करणार आहोत. क्लाउडची ताकद वापरून आपण मॉडेल ट्रेन, डिप्लॉय आणि दोन वेगवेगळ्या पद्धतींनी वापरणार आहोत. एक पद्धत फक्त यूजर इंटरफेस वापरून Low code/No code प्रकारात, आणि दुसरी पद्धत Azure Machine Learning Software Developer Kit (Azure ML SDK) वापरून.
+डेटा किंवा प्रशिक्षणाचे काम लॅपटॉपच्या क्षमतेपलीकडे गेले, तर क्लाउड संसाधने मदत करू शकतात.
+या तीन धड्यांमध्ये प्रथम क्लाउडची ओळख करून दिली आहे, त्यानंतर शास्त्रीय टॅब्युलर
+वर्गीकरणाचा Azure Machine Learning Studio आणि समर्थित Python SDK
+v2 (`azure-ai-ml`). ऐतिहासिक हार्ट-फेल्युअर डेटासेटमध्ये नोंदवले आहे की **मृत्यू
+हार्ट फेल्युअर असलेल्या रुग्णांच्या फॉलो-अपदरम्यान**, हार्ट अटॅक किंवा
+हार्ट फेल्युअर सुरू होण्याबद्दल नाही. हे शैक्षणिक उदाहरण आहे; क्लिनिकल निर्णय घेण्याचे साधन नाही.
 
-![project-schema](../../../translated_images/mr/project-schema.420e56d495624541.webp)
+दोन्ही मार्गांमध्ये डेटा/स्कीमा करार समान आहे आणि ऐच्छिक व्यवस्थापित HTTPS डिप्लॉयमेंटची सुविधाही आहे.
+स्थानिक तयारी आणि SDK ऑब्जेक्ट्सची तपासणी करण्यासाठी Azure खाते आवश्यक नाही. प्रत्यक्ष प्रशिक्षण
+आणि डिप्लॉयमेंटसाठी स्पष्ट कार्यक्षेत्र, परवानग्या, कोटा आणि बजेटची
+मंजुरी आवश्यक आहे; ऑफलाइन तपासण्यांद्वारे त्यांची पडताळणी **झालेली** नाही.
 
-### विषय
+![प्रकल्प-स्कीमा](../../../translated_images/mr/project-schema.420e56d495624541.webp)
 
-1. [डेटा सायन्ससाठी क्लाउड का वापरावे?](17-Introduction/README.md)
-2. [क्लाउडमधील डेटा सायन्स: "Low code/No code" पद्धत](18-Low-Code/README.md)
-3. [क्लाउडमधील डेटा सायन्स: "Azure ML SDK" पद्धत](19-Azure/README.md)
+## विषय
 
-### श्रेय
-हे धडे ☁️ आणि 💕 सह [Maud Levy](https://twitter.com/maudstweets) आणि [Tiffany Souterre](https://twitter.com/TiffanySouterre) यांनी लिहिले आहेत.
+1. [डेटा सायन्ससाठी क्लाउड का वापरावा?](17-Introduction/README.md)
+2. [क्लाउडमधील डेटा सायन्स: “लो-कोड/नो-कोड” पद्धत ](18-Low-Code/README.md)
+3. [क्लाउडमधील डेटा सायन्स: “Azure ML SDK” पद्धत ](19-Azure/README.md)
 
-हृदय विकार प्रेडिक्शन प्रोजेक्टसाठी डेटा [
-Larxel](https://www.kaggle.com/andrewmvd) कडून [Kaggle](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data) वरून घेतला आहे. हा डेटा [Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) अंतर्गत परवानाधीन आहे.
+## अधिक शिकण्यासाठी ऐच्छिक संसाधने
+
+Microsoft चा [नवशिक्यांसाठी जनरेटिव्ह AI](https://github.com/microsoft/generative-ai-for-beginners)
+जनरेटिव्ह AI अनुप्रयोग तयार करण्याचा अभ्यासक्रम आहे. हा स्वतंत्र, ऐच्छिक शिकण्याचा
+मार्ग आहे—या मॉड्यूलमधील शास्त्रीय टॅब्युलर ML साठीची पूर्वअट किंवा पर्याय
+नाही; हे Azure Machine Learning Studio आणि SDK v2 वापरते.
+
+## श्रेय
+
+हे धडे ☁️ आणि 💕 यांच्या साथीने लिहिले [Maud Levy](https://twitter.com/maudstweets) आणि [Tiffany Souterre](https://twitter.com/TiffanySouterre)
+
+क्लाउडच्या उदाहरणांमध्ये वापरलेला डेटासेट आहे [UCI Heart failure clinical records dataset](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records),
+याला [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+धडा 19 मध्ये दोन्ही क्लाउड धड्यांमध्ये वापरलेल्या अचूक स्रोत फाइलची आणि चेकसमची माहिती दिली आहे. या डेटासेटची
+एक [Larxel यांनी शेअर केलेली Kaggle वरील प्रतही आहे](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data);
+तपासलेल्या स्रोताच्या बाइट्सऐवजी प्रतमधील बाइट्स वापरू नका.
 
 ---
 
-**अस्वीकरण**:  
-हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) वापरून भाषांतरित करण्यात आला आहे. आम्ही अचूकतेसाठी प्रयत्नशील असलो तरी कृपया लक्षात ठेवा की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेचा अभाव असू शकतो. मूळ भाषेतील दस्तऐवज हा अधिकृत स्रोत मानला जावा. महत्त्वाच्या माहितीसाठी व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराचा वापर करून निर्माण होणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थासाठी आम्ही जबाबदार राहणार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून अनुवादित केला आहे. जरी आम्ही अचूकतेसाठी प्रयत्न करतो, तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेची कमतरता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला पाहिजे. महत्त्वाची माहिती असल्यास, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराच्या वापरामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थलावणीसाठी आम्ही जबाबदार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

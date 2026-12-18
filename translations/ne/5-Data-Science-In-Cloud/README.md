@@ -1,26 +1,49 @@
 # क्लाउडमा डेटा विज्ञान
 
-![cloud-picture](../../../translated_images/ne/cloud-picture.f5526de3c6c6387b.webp)
+![क्लाउडको तस्बिर](../../../translated_images/ne/cloud-picture.f5526de3c6c6387b.webp)
 
-> फोटो [Jelleke Vanooteghem](https://unsplash.com/@ilumire) द्वारा [Unsplash](https://unsplash.com/s/photos/cloud?orientation=landscape) बाट
+> तस्बिर खिच्ने [Jelleke Vanooteghem](https://unsplash.com/@ilumire) बाट [Unsplash](https://unsplash.com/s/photos/cloud?orientation=landscape)
 
-ठूलो डेटा प्रयोग गरेर डेटा विज्ञान गर्न आउँदा, क्लाउडले खेल बदल्न सक्छ। आगामी तीन पाठहरूमा, हामी क्लाउड के हो र यो किन उपयोगी हुन सक्छ भन्ने कुरा हेर्नेछौं। हामी हृदय विफलता सम्बन्धी डेटा सेटको अन्वेषण गर्नेछौं र कसैलाई हृदय विफलता हुने सम्भावना मूल्यांकन गर्न मद्दत गर्ने मोडेल निर्माण गर्नेछौं। हामी क्लाउडको शक्ति प्रयोग गरेर मोडेललाई दुई फरक तरिकामा प्रशिक्षण, तैनात र उपभोग गर्नेछौं। एउटा तरिका केवल प्रयोगकर्ता इन्टरफेस प्रयोग गरेर "Low code/No code" शैलीमा हुनेछ भने अर्को तरिका Azure Machine Learning Software Developer Kit (Azure ML SDK) प्रयोग गरेर हुनेछ।
+डेटा वा प्रशिक्षणका कामहरू ल्यापटपको क्षमताभन्दा ठूलो भएपछि, क्लाउडका स्रोतहरूले मद्दत गर्न सक्छन्।
+यी तीन पाठहरूले क्लाउडको परिचय दिन्छन्, त्यसपछि परम्परागत ट्याबुलर
+वर्गीकरणलाई Azure Machine Learning Studio र समर्थित Python SDK
+v2 (`azure-ai-ml`)मार्फत अन्वेषण गर्छन्। ऐतिहासिक हृदय-विफलता डेटासेटले **मृत्यु
+हृदय-विफलता भएका बिरामीहरूमा अनुगमन अवधिभर**, हृदयाघात वा
+हृदय-विफलता सुरु भएको कुरा होइन। यो शैक्षिक उदाहरण हो, चिकित्सकीय निर्णय लिने उपकरण होइन।
 
-![project-schema](../../../translated_images/ne/project-schema.420e56d495624541.webp)
+दुवै विधिमा डेटा/स्किमा सम्झौता र वैकल्पिक रूपमा व्यवस्थित HTTPS परिनियोजन साझा छन्।
+स्थानीय तयारी र SDK-वस्तु जाँचका लागि Azure खाता आवश्यक पर्दैन। प्रत्यक्ष प्रशिक्षण
+र परिनियोजनका लागि स्पष्ट कार्यस्थान, अनुमतिहरू, कोटा र बजेटको
+स्वीकृति आवश्यक हुन्छ; यी **अफलाइन जाँचहरूद्वारा** प्रमाणित भएका छैनन्।
 
-### विषयवस्तुहरू
+![परियोजना-स्किमा](../../../translated_images/ne/project-schema.420e56d495624541.webp)
+
+## विषयहरू
 
 1. [डेटा विज्ञानका लागि क्लाउड किन प्रयोग गर्ने?](17-Introduction/README.md)
-2. [क्लाउडमा डेटा विज्ञान: "Low code/No code" तरिका](18-Low-Code/README.md)
-3. [क्लाउडमा डेटा विज्ञान: "Azure ML SDK" तरिका](19-Azure/README.md)
+2. [क्लाउडमा डेटा विज्ञान: “कम कोड/नो कोड” विधि ](18-Low-Code/README.md)
+3. [क्लाउडमा डेटा विज्ञान: “Azure ML SDK” विधि ](19-Azure/README.md)
 
-### श्रेय
-यी पाठहरू ☁️ र 💕 सहित [Maud Levy](https://twitter.com/maudstweets) र [Tiffany Souterre](https://twitter.com/TiffanySouterre) द्वारा लेखिएका हुन्।
+## थप वैकल्पिक अध्ययन
 
-हृदय विफलता भविष्यवाणी परियोजनाको डेटा [
-Larxel](https://www.kaggle.com/andrewmvd) बाट [Kaggle](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data) मा लिइएको हो। यो [Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) अन्तर्गत लाइसेन्स गरिएको छ।
+Microsoft को [सुरुवातीहरूका लागि जेनेरेटिभ AI](https://github.com/microsoft/generative-ai-for-beginners)
+ले जेनेरेटिभ AI अनुप्रयोगहरू निर्माण गर्नेबारे अन्वेषण गर्छ। यो छुट्टै, वैकल्पिक सिकाइ
+मार्ग हो—यस मोड्युलको Azure Machine Learning Studio र SDK v2 सहितको परम्परागत ट्याबुलर ML को
+पूर्वसर्त वा विकल्प होइन।
+
+## श्रेय
+
+यी पाठहरू ☁️ र 💕 को साथमा लेखिएका हुन्: [Maud Levy](https://twitter.com/maudstweets) र [Tiffany Souterre](https://twitter.com/TiffanySouterre)
+
+क्लाउडका उदाहरणहरूमा [UCI हृदय-विफलता क्लिनिकल अभिलेख डेटासेट](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records),
+अन्तर्गत इजाजतप्राप्त [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+पाठ १९ मा दुवै क्लाउड पाठहरूले प्रयोग गरेको ठ्याक्कै स्रोत फाइल र चेकसम उल्लेख गरिएको छ। डेटासेटको
+एउटा [Larxel द्वारा साझा गरिएको Kaggle प्रतिरूप](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data);
+पनि छ; जाँच गरिएको स्रोतको बाइट्सको सट्टा प्रतिरूपका बाइट्स चुपचाप प्रयोग नगर्नुहोस्।
 
 ---
 
-**अस्वीकरण**:  
-यो दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरेर अनुवाद गरिएको छ। हामी शुद्धताको लागि प्रयास गर्छौं, तर कृपया ध्यान दिनुहोस् कि स्वचालित अनुवादहरूमा त्रुटि वा अशुद्धता हुन सक्छ। यसको मूल भाषा मा रहेको मूल दस्तावेज़लाई आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीको लागि, व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न हुने कुनै पनि गलतफहमी वा गलत व्याख्याको लागि हामी जिम्मेवार हुने छैनौं।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+यो दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरेर अनुवाद गरिएको हो। हामी सही हुन प्रयास गर्छौं, तर कृपया जानकार हुनुस् कि स्वचालित अनुवादमा त्रुटिहरू वा अशुद्धताहरू हुन सक्छन्। मूल दस्तावेज़ यसको मूल भाषामा आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीका लागि व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलत बुझाइ वा त्रुटिको लागि हामी जिम्मेवार छैनौं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
