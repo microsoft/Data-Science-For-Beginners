@@ -1,67 +1,87 @@
-## För Lärare
+## För lärare
 
-Vill du använda denna läroplan i ditt klassrum? Varsågod!
+Vill du använda den här läroplanen i ditt klassrum? Känn dig fri!
 
-Faktum är att du kan använda den direkt på GitHub genom att använda GitHub Classroom.
+Du kan dela lektionslänkar via kursens webbplats och använda GitHub-arkiv
+för att distribuera startkod och ta emot studenternas arbeten. Behåll hela läroplanen
+tillsammans eller skapa en mindre mall för en lektion; ett separat arkiv för
+varje lektion är valfritt.
 
-För att göra det, gör en fork av detta repo. Du kommer att behöva skapa ett repo för varje lektion, så du måste extrahera varje mapp till ett separat repo. På så sätt kan [GitHub Classroom](https://classroom.github.com/classrooms) hantera varje lektion separat.
+GitHub Classroom avvecklades den 28 augusti 2026. Befintliga arkiv och organisationer
+påverkas inte, men nya kurser bör inte förlita sig på dess uppgiftstjänst. Se
+[GitHubs avvecklingsmeddelande och rekommenderade alternativ](https://docs.github.com/education/manage-coursework-with-github-classroom)
+innan du väljer ett verktyg för uppgiftshantering.
 
-Dessa [fullständiga instruktioner](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) ger dig en idé om hur du kan sätta upp ditt klassrum.
+## Använda arkivet som det är
 
-## Använda repot som det är
+Om du vill använda det här arkivet direkt kan du tala om för studenterna vilken lektion de ska öppna och vilken
+uppgift de ska göra. De kan läsa lektionen online eller arbeta med en lokal kopia.
 
-Om du vill använda detta repo som det är, utan att använda GitHub Classroom, går det också bra. Du behöver då kommunicera med dina elever om vilken lektion ni ska arbeta med tillsammans.
+Vid distansundervisning kan du använda grupprum för att diskutera quizfrågor och be studenterna
+förklara sina resonemang. Du kan använda ärenden för gemensamma diskussioner, men
+undvik att publicera betyg eller privat studentinformation i ett offentligt arkiv.
 
-I ett onlineformat (Zoom, Teams eller annat) kan du skapa grupprum för frågesporterna och handleda eleverna för att hjälpa dem att förbereda sig för att lära. Sedan kan du bjuda in eleverna att delta i frågesporterna och skicka in sina svar som "issues" vid en viss tidpunkt. Du kan göra samma sak med uppgifter, om du vill att eleverna ska arbeta tillsammans öppet.
+Om du föredrar ett privat format kan du be studenterna skapa privata arkiv som innehåller deras eget arbete och det
+kursmaterial som krävs, med licensen bevarad. Ett offentligt arkiv kan
+inte bara göras privat. Bjud in de samarbetspartner som behövs så att studenterna kan
+dela uppgifter utan att publicera sina arbeten.
 
-Om du föredrar ett mer privat format, be dina elever att göra en fork av läroplanen, lektion för lektion, till sina egna privata GitHub-repos och ge dig åtkomst. Då kan de slutföra frågesporter och uppgifter privat och skicka in dem till dig via issues i ditt klassrumsrepo.
+Det finns många sätt att få det här att fungera i ett digitalt klassrum. Berätta gärna för oss vad som fungerar bäst för dig!
 
-Det finns många sätt att få detta att fungera i ett onlineklassrum. Låt oss gärna veta vad som fungerar bäst för dig!
+## Ingår i den här läroplanen:
 
-## Innehåll i denna läroplan:
+20 lektioner, 40 quiz och 20 uppgifter. Lektionerna kompletteras med skissanteckningar för visuella inlärare. Många lektioner finns både i Python och R och kan genomföras med Jupyter-anteckningsböcker i VS Code. Läs mer om hur du konfigurerar klassrummet för att använda den här teknikstacken: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
-20 lektioner, 40 frågesporter och 20 uppgifter. Sketchnotes följer med lektionerna för visuella elever. Många lektioner finns tillgängliga både i Python och R och kan genomföras med Jupyter notebooks i VS Code. Läs mer om hur du sätter upp ditt klassrum för att använda denna teknikstack: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+Alla skissanteckningar, inklusive en affisch i stort format, finns i [den här mappen](../../sketchnotes).
 
-Alla sketchnotes, inklusive en storformatsposter, finns i [denna mapp](../../sketchnotes).
+Du kan också visa de skriftliga lektionerna lokalt med [Docsify](https://docsify.js.org/#/).
+[Installera Docsify](https://docsify.js.org/#/quickstart), och kör sedan `docsify serve`
+från arkivets rotkatalog.
 
-Du kan också köra denna läroplan som en fristående, offlinevänlig webbplats genom att använda [Docsify](https://docsify.js.org/#/). [Installera Docsify](https://docsify.js.org/#/quickstart) på din lokala maskin, och skriv sedan `docsify serve` i rotmappen av din lokala kopia av detta repo. Webbplatsen kommer att köras på port 3000 på din localhost: `localhost:3000`.
+Öppna läroplanen som är lokalt värd på http://localhost:3000. CDN-resurser, videor och molnaktiviteter kräver fortfarande en nätverksanslutning; en lokal server gör inte webbplatsen helt tillgänglig offline.
 
-En offlinevänlig version av läroplanen öppnas som en fristående webbsida: https://localhost:3000
+Före lektionen följer du [installations-](INSTALLATION.md) och [valideringsguiderna](VALIDATION.md) i en ren miljö. Kontrollera exemplet eller uppgiften du tänker använda, inklusive arbetskatalog och förväntat resultat. Håll studenternas TODO-uppgifter åtskilda från lärarens lösningsförslag. Bedöm öppna analyser utifrån belägg, antaganden, begränsningar och kommunikation, snarare än att kräva identiska diagram eller slutsatser.
 
-Lektionerna är grupperade i 6 delar:
+För fortsatta studier [Maskininlärning för nybörjare](https://github.com/microsoft/ML-For-Beginners) utvecklar kunskaper i klassisk modellering och utvärdering, medan [Webbutveckling för nybörjare](https://github.com/microsoft/Web-Dev-For-Beginners) hjälper studenter som vill vidareutveckla det interaktiva visualiseringsprojektet. Dessa är valfria tillägg, inte ersättningar för kursens spår inom Azure Machine Learning.
+
+Lektionerna är indelade i 6 delar:
 
 - 1: Introduktion
-    - 1: Definiera Data Science
+    - 1: Att definiera datavetenskap
     - 2: Etik
-    - 3: Definiera Data
-    - 4: Översikt av Sannolikhet och Statistik
-- 2: Arbeta med Data
+    - 3: Att definiera data
+    - 4: Översikt över sannolikhet och statistik
+- 2: Att arbeta med data
     - 5: Relationsdatabaser
-    - 6: Icke-relationsdatabaser
+    - 6: Icke-relationella databaser
     - 7: Python
     - 8: Databeredning
 - 3: Datavisualisering
-    - 9: Visualisering av Kvantiteter
-    - 10: Visualisering av Fördelningar
-    - 11: Visualisering av Proportioner
-    - 12: Visualisering av Relationer
-    - 13: Meningsfulla Visualiseringar
-- 4: Data Science Livscykel
+    - 9: Visualisering av kvantiteter
+    - 10: Visualisering av fördelningar
+    - 11: Visualisering av proportioner
+    - 12: Visualisering av samband
+    - 13: Meningsfulla visualiseringar
+- 4: Datavetenskapens livscykel
     - 14: Introduktion
     - 15: Analys
     - 16: Kommunikation
-- 5: Data Science i Molnet
+- 5: Datavetenskap i molnet
     - 17: Introduktion
-    - 18: Lågkodsalternativ
+    - 18: Alternativ med lite eller ingen kod
     - 19: Azure
-- 6: Data Science i Verkligheten
+- 6: Datavetenskap i praktiken
     - 20: Översikt
 
-## Ge oss dina tankar!
+## Berätta gärna vad du tycker!
 
-Vi vill att denna läroplan ska fungera för dig och dina elever. Ge oss gärna feedback i diskussionsforumet! Känn dig fri att skapa ett klassrumsområde i diskussionsforumet för dina elever.
+Vi vill att den här läroplanen ska fungera för dig och dina studenter. Dela gärna
+synpunkter på kursen i den [särskilda Discord-kanalen](https://aka.ms/foundry/discord).
+Förvara studenternas privata arbeten och betyg i klassrummets privata utrymme.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

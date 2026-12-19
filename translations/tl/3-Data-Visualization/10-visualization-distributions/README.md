@@ -1,17 +1,18 @@
-# Pagpapakita ng Pamamahagi
+# Paglalarawan sa mga Distribusyon
 
-|![Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/tl/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
+|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Pagpapakita ng Pamamahagi - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
+| Paglalarawan sa mga Distribusyon - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 
-Sa nakaraang aralin, natutunan mo ang ilang kawili-wiling impormasyon tungkol sa dataset ng mga ibon sa Minnesota. Natuklasan mo ang ilang maling datos sa pamamagitan ng pagpapakita ng mga outlier at tiningnan ang mga pagkakaiba sa pagitan ng mga kategorya ng ibon batay sa kanilang maximum na haba.
+Sa nakaraang aralin, sinuri mo ang mga kahina-hinalang halaga ng wingspan at inihambing ang mga kategorya ng ibon batay sa haba. Dito, aalamin mo kung paano nakapamahagi ang mga sukat sa mga nakalistang species. Dapat siyasatin ang kahina-hinalang halaga; hindi awtomatikong nangangahulugan na mali ang isang outlier.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/18)
-## Tuklasin ang dataset ng mga ibon
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-Isa pang paraan upang suriin ang datos ay sa pamamagitan ng pagtingin sa pamamahagi nito, o kung paano nakaayos ang datos sa isang axis. Halimbawa, maaaring gusto mong malaman ang pangkalahatang pamamahagi ng maximum wingspan o maximum body mass ng mga ibon sa Minnesota para sa dataset na ito.
+## Suriin ang dataset ng mga ibon
 
-Tuklasin natin ang ilang impormasyon tungkol sa pamamahagi ng datos sa dataset na ito. Sa _notebook.ipynb_ file sa root ng folder ng araling ito, i-import ang Pandas, Matplotlib, at ang iyong datos:
+Isa pang paraan ng pagsusuri sa datos ay tingnan ang distribusyon nito, o kung paano nakaayos ang datos sa kahabaan ng isang axis. Halimbawa, maaaring gusto mong malaman ang pangkalahatang distribusyon sa dataset na ito ng maximum na wingspan o maximum na bigat ng katawan ng mga ibon sa Minnesota. 
+
+Tuklasin natin ang ilang katotohanan tungkol sa mga distribusyon ng datos sa dataset na ito. Sa _notebook.ipynb_ na file sa root folder ng folder ng araling ito, i-import ang Pandas, Matplotlib, at ang iyong datos:
 
 ```python
 import pandas as pd
@@ -20,7 +21,7 @@ birds = pd.read_csv('../../data/birds.csv')
 birds.head()
 ```
 
-|      | Pangalan                     | ScientificName         | Kategorya             | Order        | Pamilya  | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
 |    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
 |    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
@@ -28,7 +29,8 @@ birds.head()
 |    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
 |    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Sa pangkalahatan, maaari mong mabilis na makita ang paraan ng pamamahagi ng datos sa pamamagitan ng paggamit ng scatter plot tulad ng ginawa natin sa nakaraang aralin:
+
+Sa pangkalahatan, mabilis mong makikita ang pagkakabahagi ng datos gamit ang scatter plot, gaya ng ginawa natin sa nakaraang aralin:
 
 ```python
 birds.plot(kind='scatter',x='MaxLength',y='Order',figsize=(12,8))
@@ -39,44 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
-![max length per order](../../../../3-Data-Visualization/10-visualization-distributions/images/scatter-wb.png)
 
-Ipinapakita nito ang pangkalahatang pamamahagi ng haba ng katawan bawat Order ng ibon, ngunit hindi ito ang pinakamainam na paraan upang ipakita ang tunay na pamamahagi. Ang gawaing ito ay karaniwang ginagawa sa pamamagitan ng paglikha ng Histogram.
+![maximum na haba ayon sa order](../../../../translated_images/tl/scatter-wb.9d98b0ed7f0388af.webp)
 
-## Paggamit ng histograms
+Kinakatawan ng bawat punto ang maximum na haba sa sentimetro ng isang species, na pinangkat ayon sa biyolohikal na order. Para makita kung ilang species ang nasa bawat saklaw ng isang sukat, gumamit ng histogram.
 
-Nag-aalok ang Matplotlib ng mahusay na paraan upang ipakita ang pamamahagi ng datos gamit ang Histograms. Ang ganitong uri ng tsart ay parang bar chart kung saan makikita ang pamamahagi sa pamamagitan ng pagtaas at pagbaba ng mga bar. Upang makabuo ng histogram, kailangan mo ng numeric na datos. Upang makabuo ng Histogram, maaari kang mag-plot ng tsart na tinutukoy ang uri bilang 'hist' para sa Histogram. Ang tsart na ito ay nagpapakita ng pamamahagi ng MaxBodyMass para sa buong saklaw ng numeric na datos sa dataset. Sa pamamagitan ng paghahati ng array ng datos sa mas maliliit na bins, maaari nitong ipakita ang pamamahagi ng mga halaga ng datos:
+## Paggamit ng mga histogram
 
-```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
-plt.show()
-```
-![distribution over the entire dataset](../../../../3-Data-Visualization/10-visualization-distributions/images/dist1-wb.png)
-
-Tulad ng nakikita mo, karamihan sa 400+ ibon sa dataset na ito ay nasa saklaw na mas mababa sa 2000 para sa kanilang Max Body Mass. Makakuha ng higit pang insight sa datos sa pamamagitan ng pagbabago ng `bins` parameter sa mas mataas na numero, tulad ng 30:
+Ang **histogram** ay naghahati sa mga numerikal na halaga sa mga pagitan na tinatawag na **mga bin**, at binibilang ang mga obserbasyon sa bawat pagitan. Di-gaya ng bar chart ng mga pinangalanang kategorya, gumagamit ng numerikal na iskala ang pahalang na axis nito. Dito, `kind='hist'` gumuguhit ng histogram ng maximum na bigat ng katawan; isang species ang binibilang sa bawat hanay, hindi isang indibidwal na ibon.
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![distribution over the entire dataset with larger bins param](../../../../3-Data-Visualization/10-visualization-distributions/images/dist2-wb.png)
 
-Ipinapakita ng tsart na ito ang pamamahagi sa mas detalyadong paraan. Ang tsart na hindi masyadong skewed sa kaliwa ay maaaring malikha sa pamamagitan ng pagtiyak na pipiliin mo lamang ang datos sa loob ng isang ibinigay na saklaw:
+![distribusyon sa buong dataset](../../../../translated_images/tl/dist1-wb.0d0cac82e2974fbb.webp)
 
-I-filter ang iyong datos upang makuha lamang ang mga ibon na ang body mass ay mas mababa sa 60, at ipakita ang 40 `bins`:
+Mas mababa sa 2,000 g ang maximum na bigat ng katawan ng karamihan sa mga nakalistang species. Subukan ang 30 bin sa halip na 10 para makita ang mas detalyadong pagkakabahagi. Binabago ng pagpili ng mga bin ang ipinapakita, hindi ang mga obserbasyon na pinagbabatayan nito:
+
+```python
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
+plt.show()
+```
+
+![distribusyon sa buong dataset gamit ang mas malalaking bin](../../../../translated_images/tl/dist2-wb.2c0a7a3499b2fbf5.webp)
+
+Ang buong distribusyon ay **nakahilig pakanan**: karamihan sa mga obserbasyon ay nasa mababang dulo, at may mahabang buntot patungo sa mas mabibigat na halaga. Para pag-aralan ang mas maliliit na species, pumili ng subset—ngunit ilarawan nang malinaw ang filter, dahil hindi na kinakatawan ng bagong chart ang lahat ng species.
+
+Pumili ng mga species na ang maximum na bigat ng katawan ay higit sa 1 g at mas mababa sa 60 g, at gumamit ng 40 bin:
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
-![filtered histogram](../../../../3-Data-Visualization/10-visualization-distributions/images/dist3-wb.png)
 
-✅ Subukan ang iba pang mga filter at puntos ng datos. Upang makita ang buong pamamahagi ng datos, alisin ang `['MaxBodyMass']` filter upang ipakita ang mga labeled distributions.
+![na-filter na histogram](../../../../translated_images/tl/dist3-wb.64b88db7f9780200.webp)
 
-Nag-aalok ang histogram ng ilang magagandang enhancement sa kulay at labeling na maaari mong subukan:
+✅ Para bumalik sa buong distribusyon, i-plot ang `birds['MaxBodyMass']` sa halip na `filteredBirds['MaxBodyMass']`. Magkaibang operasyon ang pagpili ng column at pag-filter ng mga row.
 
-Gumawa ng 2D histogram upang ihambing ang relasyon sa pagitan ng dalawang pamamahagi. Ihambing natin ang `MaxBodyMass` vs. `MaxLength`. Nag-aalok ang Matplotlib ng built-in na paraan upang ipakita ang convergence gamit ang mas maliwanag na kulay:
+May magagandang pagpapahusay din sa kulay at mga label na maaari mong subukan sa histogram:
+
+Ang **2D histogram** ay naghahati sa dalawang numerikal na axis sa mga parihabang bin. Ipinapakita ng kulay ng bawat parihaba kung ilang obserbasyon ang nasa magkaparis na saklaw na iyon. Ihambing ang maximum na bigat ng katawan sa gramo at ang maximum na haba sa sentimetro:
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -84,60 +93,56 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-Mukhang may inaasahang ugnayan sa pagitan ng dalawang elementong ito sa isang inaasahang axis, na may isang partikular na malakas na punto ng convergence:
 
-![2D plot](../../../../3-Data-Visualization/10-visualization-distributions/images/2D-wb.png)
+Ipinapakita ng color bar ang bilang ng mga species, hindi ang lakas ng ugnayan. Siyasatin kung saan nagkukumpol ang mga obserbasyon, at pagkatapos ay tingnan kung nananatili ang tila ugnayan kapag nag-iba ang pagpili ng mga bin.
 
-Ang histograms ay mahusay na gumagana sa default para sa numeric na datos. Paano kung kailangan mong makita ang pamamahagi ayon sa text na datos?
+![2D plot](../../../../translated_images/tl/2D-wb.ae22fdd33936507a.webp)
 
-## Tuklasin ang dataset para sa pamamahagi gamit ang text na datos
+Karaniwang mahusay gumana ang mga histogram sa numerikal na datos. Paano kung kailangan mong makita ang mga distribusyon batay sa tekstuwal na datos? 
 
-Ang dataset na ito ay naglalaman din ng magagandang impormasyon tungkol sa kategorya ng ibon at ang genus, species, at pamilya nito pati na rin ang conservation status nito. Tuklasin natin ang impormasyon tungkol sa conservation. Ano ang pamamahagi ng mga ibon ayon sa kanilang conservation status?
+## Suriin ang distribusyon ng tekstuwal na datos sa dataset 
 
-> ✅ Sa dataset, ilang acronyms ang ginagamit upang ilarawan ang conservation status. Ang mga acronyms na ito ay mula sa [IUCN Red List Categories](https://www.iucnredlist.org/), isang organisasyon na nagkatalogo ng status ng mga species.
+May kasama ring kapaki-pakinabang na impormasyon ang dataset na ito tungkol sa kategorya ng ibon, genus, species, at pamilya nito, pati na rin sa katayuan nito sa konserbasyon. Suriin natin ang impormasyong ito tungkol sa konserbasyon. Ano ang distribusyon ng mga ibon ayon sa katayuan nila sa konserbasyon?
+
+> ✅ Sa dataset, gumagamit ng ilang daglat para ilarawan ang katayuan sa konserbasyon. Nagmula ang mga daglat na ito sa [Mga Kategorya ng IUCN Red List](https://www.iucnredlist.org/), isang organisasyong nagtatala ng katayuan ng mga species.
 > 
-> - CR: Critically Endangered
-> - EN: Endangered
-> - EX: Extinct
-> - LC: Least Concern
-> - NT: Near Threatened
-> - VU: Vulnerable
+> - CR: Lubhang Nanganganib
+> - EN: Nanganganib
+> - EX: Nalipol
+> - LC: Hindi Nanganganib
+> - NT: Malapit Nang Manganib
+> - VU: Mahina
 
-Ang mga ito ay text-based na halaga kaya kailangan mong gumawa ng transform upang makabuo ng histogram. Gamit ang filteredBirds dataframe, ipakita ang conservation status nito kasama ang Minimum Wingspan. Ano ang nakikita mo?
+Pangkatin ang mga numerikal na minimum na wingspan ayon sa katayuan sa konserbasyon. Gamitin ang parehong mga hangganan ng bin para sa bawat pangkat upang maihambing ang mga bilang. Dito, **pinagsasalansan natin** ang mga bilang: kasama sa kabuuang taas ang lahat ng species sa bin na iyon. Samantala, ang **pagpapatong**, ay gumuguhit ng magkakapatong na transparent na bar nang hindi pinagdaragdag ang mga taas ng mga ito. Bilang ang ipinapakita ng y axis, hindi wingspan o bigat.
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
-![wingspan and conservation collation](../../../../3-Data-Visualization/10-visualization-distributions/images/histogram-conservation-wb.png)
+![pagtutugma ng wingspan at katayuan sa konserbasyon](../../../../translated_images/tl/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-Mukhang walang magandang ugnayan sa pagitan ng minimum wingspan at conservation status. Subukan ang iba pang mga elemento ng dataset gamit ang pamamaraang ito. Maaari kang mag-eksperimento sa iba't ibang filter. May nakikita ka bang ugnayan?
+May 179 species na LC, 10 na NT, 3 na VU, at 1 na EN sa na-filter na sample; walang obserbasyon para sa EX at CR. Kaya pangunahing sumasalamin ang mga hilaw na bilang sa pangkat na LC, hindi sa ebidensiyang nahuhulaan ng wingspan ang katayuan sa konserbasyon. Ihambing ang mga proporsyon o gumamit ng iba pang filter bago maghinuha. Nauna ang makasaysayang ilustrasyon sa itaas kaysa sa bersiyong gumagamit ng magkakatulad na bin at nagsasalansan ng mga ito; dapat taglay ng kasalukuyan mong chart ang mga label at bilang na tinukoy sa code.
 
-## Density plots
+## Mga density plot
 
-Maaaring napansin mo na ang mga histogram na tiningnan natin hanggang ngayon ay 'stepped' at hindi dumadaloy nang maayos sa isang arc. Upang ipakita ang mas maayos na density chart, maaari kang gumamit ng density plot.
+Ang **kernel density estimate ((KDE))** ay gumuguhit ng makinis na tantiya ng distribusyon ng numerikal na datos. Densidad ng posibilidad ang ipinapakita ng patayong axis, hindi bilang: 1 ang lawak sa ilalim ng isang normalisadong kurba. Walang kaugnayan ito sa densidad ng populasyon ng mga ibon, na mangangailangan ng bilang ng mga indibidwal na ibon sa bawat yunit ng lawak.
 
-Upang magtrabaho gamit ang density plots, magpakilala sa isang bagong plotting library, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html).
+Para gumamit ng mga density plot, kilalanin ang isang bagong plotting library, ang [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
-Pag-load ng Seaborn, subukan ang isang basic density plot:
+Pagkatapos i-load ang Seaborn, subukan ang isang payak na density plot:
 
 ```python
 import seaborn as sns
@@ -145,65 +150,81 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
-![Density plot](../../../../3-Data-Visualization/10-visualization-distributions/images/density1.png)
 
-Makikita mo kung paano ginagaya ng plot ang naunang isa para sa Minimum Wingspan data; mas maayos lang ito. Ayon sa dokumentasyon ng Seaborn, "Relative to a histogram, KDE can produce a plot that is less cluttered and more interpretable, especially when drawing multiple distributions. But it has the potential to introduce distortions if the underlying distribution is bounded or not smooth. Like a histogram, the quality of the representation also depends on the selection of good smoothing parameters." [source](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) Sa madaling salita, ang mga outlier ay palaging magpapasama sa iyong mga tsart.
+![Density plot](../../../../translated_images/tl/density1.8801043bd4af2567.webp)
 
-Kung nais mong balikan ang jagged MaxBodyMass line sa pangalawang tsart na ginawa mo, maaari mo itong maayos na ma-smooth sa pamamagitan ng muling paggawa nito gamit ang pamamaraang ito:
+Ibinubuod ng kurba ang kaparehong mga halaga ng minimum na wingspan gaya ng histogram, pero hindi direktang maihahambing ang taas nito sa bilang ng isang bar. Gaya ng [ipinaliliwanag ng dokumentasyon ng Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) , maaaring ikubli ng pagpapakinis ang estruktura o umabot lampas sa mga wastong hangganan. Dapat siyasatin ang di-pangkaraniwang mga obserbasyon sa datos, hindi awtomatikong alisin ang mga ito.
+
+Ngayon, tantiyahin ang distribusyon ng maximum na bigat ng katawan. Tinatantiya nito ang densidad mula sa orihinal na mga obserbasyon; hindi nito pinapakinis ang taas ng dati nang histogram:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
-![smooth bodymass line](../../../../3-Data-Visualization/10-visualization-distributions/images/density2.png)
 
-Kung nais mo ng maayos ngunit hindi masyadong maayos na linya, i-edit ang `bw_adjust` parameter:
+![mas pinakinis na linya ng bigat ng katawan](../../../../translated_images/tl/density2.8e7647257060ff54.webp)
+
+Kinokontrol ng **bandwidth** ang pagpapakinis. Mas maraming lokal na pagbabago ang ipinapakita ng mas maliit na `bw_adjust` halaga; mas pinakikinis naman ng mas malaking halaga. Hindi awtomatikong mas tumpak ang alinman sa dalawang setting:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
-![less smooth bodymass line](../../../../3-Data-Visualization/10-visualization-distributions/images/density3.png)
+
+![hindi gaanong pinakinis na linya ng bigat ng katawan](../../../../translated_images/tl/density3.84ae27da82f31e6b.webp)
 
 ✅ Basahin ang tungkol sa mga parameter na magagamit para sa ganitong uri ng plot at mag-eksperimento!
 
-Ang ganitong uri ng tsart ay nag-aalok ng magagandang visual na paliwanag. Sa ilang linya ng code, halimbawa, maaari mong ipakita ang max body mass density bawat Order ng ibon:
+Ihambing ang mga distribusyon ng bigat ng katawan ayon sa biyolohikal na order. Gamit ang `common_norm=False`, may lawak na 1 ang kurba ng bawat pangkat, kaya mga hugis ang inihahambing mo sa halip na laki ng mga pangkat. Magtabi ng talahanayan ng bilang sa plot para ipakita kung gaano karaming datos ang pinagbabatayan ng bawat kurba:
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
 ```
 
-![bodymass per order](../../../../3-Data-Visualization/10-visualization-distributions/images/density4.png)
+![bigat ng katawan ayon sa order](../../../../translated_images/tl/density4.e9d6c033f15c500f.webp)
 
-Maaari mo ring i-map ang density ng ilang variable sa isang tsart. Subukan ang MaxLength at MinLength ng isang ibon kumpara sa kanilang conservation status:
+Maaari mo ring paghambingin ang dalawang baryabol. Kailangan ng kernel density estimate na ((KDE)) ng sapat na bilang ng nagkakaibang obserbasyon. Panatilihing nakikita bilang mga punto ang lahat ng species, pero tantiyahin lamang ang densidad para sa mga pangkat na may hindi bababa sa limang obserbasyon at nonsingular na covariance na may (pagkakaiba-iba sa magkabilang direksiyon). Hindi ginagarantiyahan ng pananggalang na ito sa pagtuturo ang pagiging maaasahan ng estadistika.
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
-![multiple densities, superimposed](../../../../3-Data-Visualization/10-visualization-distributions/images/multi.png)
+![maramihang densidad na magkakapatong](../../../../translated_images/tl/multi.56548caa9eae8d0f.webp)
 
-Marahil ay sulit na pag-aralan kung ang cluster ng 'Vulnerable' na mga ibon ayon sa kanilang haba ay may kahulugan o wala.
+Nananatiling nakikita bilang mga punto ang tatlong obserbasyong Vulnerable at ang iisang obserbasyong Endangered, hindi bilang mga contour ng densidad na hindi maaasahan. Magsaliksik kung susuporta ang mas malaking sample sa tila pagpapangkat bago ito bigyang-kahulugan.
 
 ## 🚀 Hamon
 
-Ang histograms ay isang mas sopistikadong uri ng tsart kaysa sa mga basic scatterplots, bar charts, o line charts. Maghanap sa internet ng magagandang halimbawa ng paggamit ng histograms. Paano sila ginagamit, ano ang kanilang ipinapakita, at sa anong mga larangan o lugar ng pag-aaral sila karaniwang ginagamit?
+Humanap ng mga halimbawa ng histogram na ginagamit sa ibang larangan. Anong sukat ang ipinapakita, ano ang binibilang ng bawat bin, at paano naaapektuhan ng lapad ng bin ang ipinahihiwatig? Hindi awtomatikong mas kapaki-pakinabang ang mas komplikadong chart.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/19)
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Review & Self Study
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Sa araling ito, ginamit mo ang Matplotlib at nagsimulang magtrabaho gamit ang Seaborn upang magpakita ng mas sopistikadong mga tsart. Mag-research tungkol sa `kdeplot` sa Seaborn, isang "continuous probability density curve in one or more dimensions". Basahin ang [dokumentasyon](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) upang maunawaan kung paano ito gumagana.
+Sa araling ito, ginamit mo ang Matplotlib at sinimulan mong gamitin ang Seaborn para gumawa ng mas sopistikadong mga chart. Magsaliksik tungkol sa `kdeplot` sa Seaborn, isang “tuloy-tuloy na kurba ng densidad ng posibilidad sa isa o higit pang dimensiyon.” Basahin ang [dokumentasyon](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) para maunawaan kung paano ito gumagana.
 
-## Takdang Aralin
+## Takdang-aralin
 
 [Ilapat ang iyong mga kasanayan](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

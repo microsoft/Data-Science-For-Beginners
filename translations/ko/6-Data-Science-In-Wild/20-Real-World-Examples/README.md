@@ -75,19 +75,27 @@ AI의 민주화 덕분에 개발자들은 이제 AI 기반 의사결정과 데�
 
 *이 분야에서 프로젝트를 탐구하고 확장하고 싶으신가요?*
 
-["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671)를 확인하세요 - [Jen Looper](https://twitter.com/jenlooper)의 훌륭한 예제로, 데이터 과학을 사용하여 익숙한 시를 재검토하고 새로운 맥락에서 저자의 기여를 재평가할 수 있는 방법을 묻습니다. 예를 들어, _시의 톤이나 감정을 분석하여 시가 작성된 계절을 예측할 수 있을까_ - 그리고 이것이 해당 기간 동안 저자의 마음 상태에 대해 무엇을 알려줄까요?
+["에밀리 디킨슨과 기분의 운율"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671)을 확인해 보세요. 이는 [Jen Looper](https://twitter.com/jenlooper)가 진행하는 역사적 안내로, 텍스트 분석이 친숙한 시에 대해 새로운 질문을 제기하는 데 어떻게 도움이 되는지 탐구합니다. 예를 들어, 감정 점수가 서로 다른 계절과 연관된 시들 사이에서 달라지는지 여부를 살펴봅니다. 감정 점수는 모델이 텍스트를 해석한 결과를 나타내며, 작가의 정신 상태를 규명하거나 계절이 어조 변화를 일으켰다는 것을 입증하지 않습니다.
 
-이 질문에 답하기 위해 데이터 과학 라이프사이클의 단계를 따릅니다:
+이 안내를 사용하여 현재 배포 지침이 아니라 수명 주기 단계를 논의하세요.
+
  * [`데이터 수집`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - 분석을 위한 관련 데이터 세트를 수집합니다. API 사용 (예: [Poetry DB API](https://poetrydb.org/index.html)) 또는 웹 페이지 스크래핑 (예: [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm))과 같은 옵션을 포함합니다.
  * [`데이터 정리`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - 텍스트를 형식화, 정리 및 단순화하는 방법을 설명하며, Visual Studio Code 및 Microsoft Excel과 같은 기본 도구를 사용합니다.
  * [`데이터 분석`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - Python 패키지 (pandas, numpy, matplotlib 등)를 사용하여 데이터를 정리하고 시각화하기 위해 "노트북"에 데이터 세트를 가져오는 방법을 설명합니다.
- * [`감정 분석`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - Text Analytics와 같은 클라우드 서비스를 통합하고, [Power Automate](https://flow.microsoft.com/en-us/)와 같은 저코드 도구를 사용하여 자동화된 데이터 처리 워크플로를 설명합니다.
+ * [`감정 분석`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - 역사적인 텍스트 분석 통합을 보여줍니다. 시에 대한 인간의 해석과 그 결과를 비교하고, 비유적 언어, 역사적 맥락, 선택 편향이 해석에 어떻게 영향을 미치는지 고려해 보세요.
 
-이 워크플로를 사용하여 시의 감정에 대한 계절적 영향을 탐구하고, 저자에 대한 자신의 관점을 형성할 수 있습니다. 직접 시도해보고, 노트북을 확장하여 다른 질문을 하거나 데이터를 새로운 방식으로 시각화해보세요!
+Azure 언어 감정 분석 및 의견 마이닝은 [2029년 3월 31일에 종료될 예정입니다](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview). 서비스 지침은 새 프로젝트를 Microsoft Foundry로 안내합니다. 별도의 주제에 대한 선택적 소개는 [초보자를 위한 생성 AI](https://github.com/microsoft/generative-ai-for-beginners)를 참조하세요. 이 과정의 클라우드 수업은 계속해서 기존의 Azure 머신러닝을 사용합니다.
+
+앞선 수업의 로컬 분석 및 시각화 기법을 활용하여 텍스트 패턴을 비교하고, 문서의 불확실성을 기록하며, 또 다른 질문을 제안하세요. 이 논의를 위해 클라우드 배포는 필요하지 않습니다.
 
 > [디지털 인문학 도구 키트](https://github.com/Digital-Humanities-Toolkit)의 일부 도구를 사용하여 이러한 탐구를 진행할 수 있습니다.
 
 ## 데이터 과학 + 지속 가능성
+
+이번 활동에서는 수명 주기 및 시각화 수업을 활용하여 공공 지리정보
+예제를 평가합니다. 제한된 쿼리를 기록하고, 시각화를 해석하며 그
+한계를 설명할 것입니다. 브라우저만 있으면 충분하며, 공공 서비스를
+사용할 수 없을 때를 대비해 오프라인 비평도 제공합니다.
 
 | ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ko/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
@@ -95,17 +103,31 @@ AI의 민주화 덕분에 개발자들은 이제 AI 기반 의사결정과 데�
 
 [2030 지속 가능 개발 의제](https://sdgs.un.org/2030agenda) - 2015년에 모든 유엔 회원국이 채택한 이 의제는 **기후 변화의 영향과 지구를 보호**하는 것을 포함하여 17개의 목표를 식별합니다. [Microsoft 지속 가능성](https://www.microsoft.com/en-us/sustainability) 이니셔티브는 기술 솔루션이 더 지속 가능한 미래를 지원하고 구축할 수 있는 방법을 탐구하며, [4가지 목표](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh)에 중점을 둡니다 - 2030년까지 탄소 네거티브, 물 긍정적, 제로 폐기물, 생물 다양성을 달성하는 것입니다.
 
-이러한 과제를 확장 가능하고 시기 적절하게 해결하려면 클라우드 규모의 사고와 대규모 데이터가 필요합니다. [Planetary Computer](https://planetarycomputer.microsoft.com/) 이니셔티브는 데이터 과학자와 개발자를 지원하기 위해 다음 4가지 구성 요소를 제공합니다:
+이러한 도전 과제를 해결하려면 규모와 증거에 대해 신중한 선택이 필요합니다. 유료 컴퓨팅 환경이 아닌 공개된 [Planetary Computer Catalog](https://planetarycomputer.microsoft.com/catalog)
+와 [Explorer](https://planetarycomputer.microsoft.com/explore) 에서 시작하세요.
+[STAC API](https://planetarycomputer.microsoft.com/docs/reference/stac/)
+는 위치와 날짜로 메타데이터를 검색할 수 있게 해줍니다. STAC은 SpatioTemporal Asset Catalog의
+약자로, 지리 공간 관측이 어디서 언제 이루어졌는지를 표준화된 방식으로 설명하는 것입니다.
 
- * [데이터 카탈로그](https://planetarycomputer.microsoft.com/catalog) - 지구 시스템 데이터 페타바이트 (무료 및 Azure 호스팅).
- * [Planetary API](https://planetarycomputer.microsoft.com/docs/reference/stac/) - 사용자들이 공간과 시간에 걸쳐 관련 데이터를 검색할 수 있도록 지원.
- * [허브](https://planetarycomputer.microsoft.com/docs/overview/environment/) - 과학자들이 대규모 지리 데이터 세트를 처리할 수 있는 관리 환경.
- * [응용 프로그램](https://planetarycomputer.microsoft.com/applications) - 지속 가능성 통찰력을 위한 사용 사례 및 도구를 보여줌.
-**행성 컴퓨터 프로젝트는 현재 미리보기 단계에 있습니다 (2021년 9월 기준)** - 데이터 과학을 활용해 지속 가능성 솔루션에 기여하는 방법을 시작해보세요.
+한정된 예로, [Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2)
+를 살펴보고 시애틀 주변의 작은 지역과 2023년 7월 날짜 범위를 선택하여 하나의 장면을
+렌더링하세요. 컬렉션/아이템 ID, 지역, 날짜, 밴드, 렌더링 선택 사항을 기록하세요.
+구름 덮임, 센서 해상도, 계절, 그리고 선택한 색상 스케일 모두가 유추할 수 있는 내용에
+영향을 줄 수 있습니다. 단일 이미지는 기후 추세를 확립하지 않습니다.
 
-* [액세스 요청](https://planetarycomputer.microsoft.com/account/request)을 통해 탐색을 시작하고 동료들과 연결하세요.
-* [문서 탐색](https://planetarycomputer.microsoft.com/docs/overview/about)을 통해 지원되는 데이터셋과 API를 이해하세요.
-* [Ecosystem Monitoring](https://analytics-lab.org/ecosystemmonitoring/)과 같은 애플리케이션을 탐색하며 애플리케이션 아이디어에 영감을 얻으세요.
+[과제](assignment.md) 에는 공개된 한 건의 메타데이터 쿼리와 로컬
+예시 대체안이 포함되어 있습니다. 둘 다 Azure 구독이나 Hub 계정이 필요하지
+않습니다. 자산을 복사하기 전에 각 컬렉션의 라이선스와 제공자 명시를 반드시 읽으세요;
+공개 접근이 모든 데이터셋의 동일한 재사용 조건을 의미하지는 않습니다. 대용량
+래스터 다운로드, 처리 및 전송에는 여전히 비용이 발생할 수 있습니다.
+
+2026년 12월 11일에 공개 카탈로그 API는 해당 경계 예제의 메타데이터를 반환했으며,
+그 `rendered_preview` PNG가 받아져 시각적으로 점검되었습니다. 이는 모든
+컬렉션이나 대화형 Explorer UI가 아닌, 단일 장면 공개 API/미리보기 경로임을
+확인시켜 줍니다. 카탈로그/Explorer 페이지는 자바스크립트 애플리케이션 셸을 반환했는데,
+이것만으로는 브라우저 상호작용이 검증되지 않습니다. [행성 컴퓨터 허브는 2024년 6월 6일에 은퇴했습니다](https://github.com/microsoft/PlanetaryComputer/discussions/347)
+; 은퇴 공지는 호스팅된 컴퓨트 서비스와 공개 데이터 및 API를 구분합니다. 과거의 허브
+지침은 이 수업의 전제 조건이 아닙니다.
 
 기후 변화와 산림 파괴와 같은 분야에서 관련 통찰을 드러내거나 강조하기 위해 데이터 시각화를 어떻게 활용할 수 있을지 생각해보세요. 또는 이러한 통찰을 활용해 더 지속 가능한 삶을 위한 행동 변화를 유도하는 새로운 사용자 경험을 창출하는 방법을 고민해보세요.
 

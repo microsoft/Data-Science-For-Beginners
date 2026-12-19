@@ -10,29 +10,29 @@ One skill wey data scientist suppose sabi na how to make visualizations wey go h
 
 For dis lesson, you go learn:
 
-1. How to choose di correct chart type
-2. How to avoid charts wey dey deceive
-3. How to use color well
-4. How to style your charts make e dey easy to read
-5. How to make animated or 3D charts
-6. How to make creative visualizations
+1. How you go choose the correct kind of chart
+2. How to avoid charts wey dey mislead people
+3. How to work with colour
+4. How to style your charts so people fit read dem well
+5. When animation or 3D dey help, and when e dey hide the data
+6. How to build creative data visualisation
 
-## [Pre-Lecture Quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Quiz wey dem do before lecture](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
 ## Choose di correct chart type
 
-For di lessons wey you don do before, you don try different types of data visualizations using Matplotlib and Seaborn. Normally, you fit use dis table to choose di [correct chart type](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) for di question wey you dey ask:
+For lessons wey don pass, you don use ggplot2 and base R make charts. Choose the [correct kind of chart](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) for the question wey you dey ask with this table:
 
-| Wetin you wan do:          | Di chart wey you go use:        |
+| Wetin you need do:               | You suppose use:                 |
 | -------------------------- | ------------------------------- |
-| Show how data dey change over time | Line                            |
-| Compare categories         | Bar, Pie                        |
-| Compare totals             | Pie, Stacked Bar                |
-| Show relationships         | Scatter, Line, Facet, Dual Line |
-| Show distributions         | Scatter, Histogram, Box         |
-| Show proportions           | Pie, Donut, Waffle              |
+| Show how data dey change as time dey pass | Line                            |
+| Compare different categories         | Bar wey get zero baseline        |
+| Compare total and di parts   | Bar, Stacked Bar                |
+| Show how things relate         | Scatter; use facets to compare groups |
+| Show how data dey spread         | Histogram, Box, Violin          |
+| Show proportions           | Bar; Pie, Donut, or Waffle for small number of parts of one whole |
 
-> ✅ Depending on how your data be, you fit need to change am from text to numbers to make di chart work.
+> ✅ Change text wey represent numbers to numbers before you plot, and check units and missing values. Use lines only when e make sense to connect observations, like for time sequence; category names no automatically form continuous scale.
 
 ## Avoid deception
 
@@ -50,7 +50,7 @@ Dis chart turn di X axis upside down to show di opposite of wetin really happen,
 
 ![bad chart 2](../../../../../translated_images/pcm/bad-chart-2.62edf4d2f30f4e51.webp)
 
-Dis popular example use color AND turn di Y axis upside down to deceive: instead of showing say gun deaths increase after dem pass gun-friendly law, di chart dey make di eye think say di opposite na true:
+Dis example use colour and vertical axis wey dem turn upside down: bigger numbers of deaths dey show lower for page. This fit make increase look like decrease. The time wey law show for chart no prove by itself say na the law cause change:
 
 ![bad chart 3](../../../../../translated_images/pcm/bad-chart-3.e201e2e915a230bc.webp)
 
@@ -58,7 +58,7 @@ Dis funny chart show how proportion fit dey manipulate, e even funny:
 
 ![bad chart 4](../../../../../translated_images/pcm/bad-chart-4.8872b2b881ffa96c.webp)
 
-To compare things wey no suppose dey compare na another way to deceive. E get one [website](https://tylervigen.com/spurious-correlations) wey dey show 'spurious correlations' wey dey connect things like di divorce rate for Maine and di margarine wey people dey chop. Reddit group also dey collect [bad examples](https://www.reddit.com/r/dataisugly/top/?t=all) of how people dey use data.
+One **fake correlation** na statistical link wey dey look real but no prove say any meaningful cause-and-effect relationship dey. [Fake Correlations](https://tylervigen.com/spurious-correlations) dey show this with time series wey no get connection, like divorce rates and how much margarine people dey use. One Reddit group too dey gather [charts wey dey mislead or confuse people](https://www.reddit.com/r/dataisugly/top/?t=all).
 
 E dey important to sabi how di eye fit dey deceive by bad charts. Even if di data scientist mean well, if dem choose bad chart type, like pie chart wey get too many categories, e fit dey deceive.
 
@@ -66,36 +66,33 @@ E dey important to sabi how di eye fit dey deceive by bad charts. Even if di dat
 
 You don see for di 'Florida gun violence' chart above how color fit add extra meaning to charts, especially ones wey no use libraries like ggplot2 and RColorBrewer wey get color palettes wey dem don test. If you dey make chart by hand, try learn small about [color theory](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Remember say accessibility dey important when you dey design charts. Some people fit dey color blind - your chart suppose still dey okay for people wey get visual impairments?
+> ✅ No depend on color alone. Add labels wey dey direct, marker shapes or line styles wey person fit tell apart, enough contrast, and text summary or data table. Tooltips suppose add to the information, no be replace the one wey person fit see without hovering.
 
-Make sure say you choose di right colors for your chart, because color fit pass message wey you no mean. Di 'pink ladies' for di 'height' chart above dey show one kind 'feminine' meaning wey make di chart look funny.
+Meaning wey colors get dey change across different cultures and situations; red no mean danger every time, and green no always mean success. Explain wetin each color stand for with labels instead of expecting readers to guess am.
 
-Even though [color meaning](https://colormatters.com/color-symbolism/the-meanings-of-colors) fit dey different for different parts of di world, and e fit change based on di shade, generally di meaning of colors be:
+Chuz palette wey match di kain variable wey you get:
 
-| Color  | Meaning             |
-| ------ | ------------------- |
-| red    | power               |
-| blue   | trust, loyalty      |
-| yellow | happiness, caution  |
-| green  | ecology, luck, envy |
-| purple | happiness           |
-| orange | vibrance            |
-
-If dem tell you to make chart wey get custom colors, make sure say di chart dey accessible and di color wey you choose match di message wey you wan pass.
+| Variable | Palet | Eksampul |
+| --- | --- | --- |
+| Kategori wey no dey follow order | Diffren kolọ wey no show say one rank pass anoda | Bird species |
+| Nọmba wey dey follow order | One-way: clear change from light reach dark | Production from low reach high |
+| Valyu wey dey around one important midpoint | Two-way: two directions wey dey move away from neutral center | Change wey dey below or above zero |
 
 ## Style your charts make e dey easy to read
 
-Charts no go get meaning if people no fit read am! Take time to style di width and height of your chart make e fit your data well. If one variable (like all 50 states) need to show, try show dem vertically for di Y axis if e possible so dat di chart no go dey scroll horizontally.
+Chaat no go get any meaning if dem no fit read am. Choose size wey go make labels clear. If categorical variable get plenty long labels, like state names, use horizontal bars or divide the chart into smaller panels.
 
 Label your axes, add legend if e dey necessary, and put tooltips to help people understand di data better.
 
-If your data dey text form and e long for di X axis, you fit angle di text make e easy to read. [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) fit help you do 3D plotting if your data fit work with am. You fit use am to make advanced data visualizations.
+If labels long, try put dem for different lines before you rotate dem. The optional [plot3D package](https://cran.r-project.org/web/packages/plot3D/index.html) fit plot data wey get three dimensions, but perspective fit hide points and distort comparisons. E better make you use a two-dimensional view or small panels, unless the third dimension dey answer your question. Dis lesson no require make you install plot3D.
 
 ![3d plots](../../../../../translated_images/pcm/3d.db1734c151eee87d.webp)
 
 ## Animation and 3D chart display
 
-Some of di best data visualizations today dey animated. Shirley Wu don make amazing ones with D3, like '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', where each flower dey show one movie. Another example for di Guardian na 'bussed out', one interactive experience wey combine visualizations with Greensock and D3 plus scrollytelling article format to show how NYC dey handle di homeless problem by sending people comot di city.
+Animation fit help readers follow how things dey change, but e fit distract them or make comparisons hard to remember. Give them controls to pause am, respect their preferences for less motion, and provide a summary wey no dey move when you dey design an animated chart.
+
+One historical example na Guardian's *Bussed Out*, wey dey combine interactive maps and charts wit one article wey you dey scroll through to investigate programs wey dey relocate people wey dey face homelessness across the United States. Take am as storytelling example, no be current guide for setting up library.
 
 ![busing](../../../../../translated_images/pcm/busing.8157cf1bc89a3f65.webp)
 
@@ -103,49 +100,48 @@ Some of di best data visualizations today dey animated. Shirley Wu don make amaz
 
 Even though dis lesson no go teach you di full details of how to use dis powerful visualization libraries, you fit try D3 for Vue.js app to show one visualization of di book "Dangerous Liaisons" as animated social network.
 
-> "Les Liaisons Dangereuses" na epistolary novel, or novel wey dem write as letters. E dey written for 1782 by Choderlos de Laclos, e dey tell di story of di bad social moves of two French aristocrats for di late 18th century, di Vicomte de Valmont and di Marquise de Merteuil. Both of dem die for di end but dem cause plenty wahala before dem die. Di novel dey unfold as letters wey dem write to different people for their circle, dey plan revenge or just dey cause trouble. You fit make one visualization of dis letters to see di main people for di story, visually.
+> *Les Liaisons Dangereuses* (1782), wey Choderlos de Laclos write, na one **novel wey dem tell through letters**: na story wey dem tell through letters. The characters wey dey inside am include the Vicomte de Valmont and the Marquise de Merteuil. If you map who send letters and who receive dem, you fit explore who dey communicate with who without treating the graph as a complete account of the story.
 
-You go complete one web app wey go show animated view of dis social network. E dey use one library wey dem build to create [network visual](https://github.com/emiliorizzo/vue-d3-network) with Vue.js and D3. When di app dey run, you fit drag di nodes around for di screen to shuffle di data.
+You go complete one web app wey dey use [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3, and Vue compatibility build. One **node** dey represent one character; one **link**, or edge, dey represent one letter. Force simulation dey move nodes make dem produce layout wey easy to read. Dragging nodes dey change their positions, no be the underlying correspondence data. Distances na layout choices, no be measurements of friendship or importance.
+
+Dem older graph component dey here for dis exercise, dem no dey present am as native Vue 3 implementation. Use di project dependencies wey dey inside repository, no replace dem wit versions from external tutorial. Di animated view no provide complete accessible alternative: add sender–recipient table and text summary when you dey adapt am for other people.
 
 ![liaisons](../../../../../translated_images/pcm/liaisons.90ce7360bcf84765.webp)
 
 ## Project: Make one chart to show network using D3.js
 
-> Dis lesson folder get `solution` folder wey you fit check di finished project for reference.
+> Dis R track dey share di JavaScript [starter](../../13-meaningful-visualizations/starter/README.md) and [solution](../../13-meaningful-visualizations/solution/README.md) wit di Python track; no separate local web apps dey.
 
-1. Follow di instructions for di README.md file for di starter folder root. Make sure say you don get NPM and Node.js for your machine before you install di project dependencies.
+1. Follow wetin dey for di shared starter README wey dem link for up. Make sure say you get npm and one supported Node.js version before you install di project dependencies.
 
-2. Open di `starter/src` folder. You go see one `assets` folder wey get .json file with all di letters from di novel, numbered, with 'to' and 'from' annotation.
+2. Open `3-Data-Visualization/13-meaningful-visualizations/starter/src`. E `assets` folder get di letters, numbered, with one 'to' and 'from' annotation.
 
-3. Finish di code for `components/Nodes.vue` to make di visualization work. Look for di method wey dem call `createLinks()` and add di nested loop wey dey below.
+3. Complete `createLinks()` for `components/Nodes.vue` wey dey use di lookup wey dey below. Names must match exactly; both datasets dey consistently use `Cécile Volanges` (including letter 1, as dem spell am originally `Cécile de Volanges`).
 
-Loop through di .json object to collect di 'to' and 'from' data for di letters and build di `links` object so dat di visualization library fit use am:
+Make lookup from character names go node IDs, then create one entry inside the `links` array for each letter. Reject names wey you no recognize instead of quietly connecting a letter to the wrong character:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Run your app from di terminal (npm run serve) and enjoy di visualization!
+Check say e dey inside with `Map.has`: node ID `0` e dey valid, but any name wey no sabi suppose fail instead of reusing the endpoints of the letter wey come before am. Rebuilding go replace the array instead of duplicating edges. See the [lesson wey dem share](../../13-meaningful-visualizations/README.md) for the graph regression command and the 176 links wey dem expect across 15 nodes.
+
+Run `npm run serve` from di shared starter directory and inspect di graph. Compare some links with di letter records before you interpret di network.
 
 ## 🚀 Challenge
 
 Go online and find examples of visualizations wey dey deceive. How di author dey deceive di user, and e dey intentional? Try fix di visualizations to show how dem suppose look.
 
-## [Post-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Quiz afta lecture](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
 ## Review & Self Study
 
@@ -155,7 +151,7 @@ https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Check dis interesting visualizations for historical assets and artifacts:
+Make you check out these visualizations of historical assets and artifacts:
 
 https://handbook.pubpub.org/
 
@@ -165,11 +161,11 @@ https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd
 
 ## Assignment
 
-[Make your own custom visualization](assignment.md)
+[Tọ build your own custom visualization](../../13-meaningful-visualizations/assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg make you sabi say machine translation fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go fit trust. For important mata, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

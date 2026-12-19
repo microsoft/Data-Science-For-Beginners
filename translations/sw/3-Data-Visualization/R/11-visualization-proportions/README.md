@@ -1,40 +1,43 @@
 # Kuonyesha Uwiano
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/sw/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Mchoro wa sketchnote wa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/sw/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Kuonyesha Uwiano - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
+|Kuonyesha Uwiano - _Mchoro wa sketchnote wa [@nitya](https://twitter.com/nitya)_ |
 
-Katika somo hili, utatumia seti ya data inayohusiana na asili ili kuonyesha uwiano, kama vile idadi ya aina tofauti za uyoga zinazopatikana katika seti ya data kuhusu uyoga. Hebu tuchunguze uyoga huu wa kuvutia kwa kutumia seti ya data kutoka Audubon inayoorodhesha maelezo kuhusu spishi 23 za uyoga wenye magamba katika familia za Agaricus na Lepiota. Utajaribu mbinu za kuvutia za kuonyesha data kama:
+Katika somo hili, utaonyesha **uwiano**: idadi za kategoria zikigawanywa kwa jumla ya idadi ya uchunguzi. Seti ya data ya uyoga ya Agaricus/Lepiota ina sampuli dhahania 8,124 zenye safu wima 23. Idadi ya safu mlalo si idadi ya spishi tofauti wala makadirio ya wingi wake katika mazingira ya asili.
+
+Sampuli hizi ni za kujifunza uchanganuzi wa data, si za kuamua kama uyoga halisi ni salama kuliwa. Utalinganisha njia tatu za kuonyesha sehemu za kitu kizima:
 
 - Chati za pai 🥧
 - Chati za donati 🍩
 - Chati za waffle 🧇
 
-> 💡 Mradi wa kuvutia sana unaoitwa [Charticulator](https://charticulator.com) na Microsoft Research unatoa kiolesura cha bure cha kuburuta na kudondosha kwa ajili ya kuonyesha data. Katika mojawapo ya mafunzo yao wanatumia seti ya data ya uyoga! Kwa hivyo unaweza kuchunguza data na kujifunza maktaba hiyo kwa wakati mmoja: [Mafunzo ya Charticulator](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 Tumia mifano ya ggplot2 katika somo hili kuchunguza seti ya data ya uyoga. Hifadhi ya Microsoft ya [Charticulator](https://github.com/microsoft/charticulator) imehifadhiwa kwenye kumbukumbu; mafunzo yake ya kihistoria si njia ya lazima wala inayodumishwa ya kujifunza.
 
-## [Jaribio la kabla ya somo](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-## Fahamu uyoga wako 🍄
+## Zifahamu uyoga wako 🍄
 
-Uyoga ni wa kuvutia sana. Hebu tuingize seti ya data ili kuwasoma:
+Anzisha R katika saraka ya somo hili ukiwa na `ggplot2` na `dplyr` tayari zimesakinishwa; tazama [mwongozo wa usanidi na uthibitishaji wa R](../README.md). Sampuli hizi dhahania za uyoga zinafundisha uchanganuzi, si utambuzi salama au uhalali wa kuliwa. Tuziingize:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-Jedwali linachapishwa likiwa na data nzuri kwa uchambuzi:
+
+Jedwali lenye data nzuri ya uchanganuzi limechapishwa:
 
 
-| darasa     | umbo la kofia | uso wa kofia | rangi ya kofia | majeraha | harufu    | kiambatisho cha magamba | nafasi ya magamba | ukubwa wa magamba | rangi ya magamba | umbo la shina | mzizi wa shina | uso wa shina juu ya pete | uso wa shina chini ya pete | rangi ya shina juu ya pete | rangi ya shina chini ya pete | aina ya pazia | rangi ya pazia | idadi ya pete | aina ya pete | rangi ya uchapaji wa spora | idadi ya watu | makazi |
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| Sumu | Mbonyeo    | Laini      | Kahawia     | Majeraha | Chungu | Huru            | Karibu        | Nyembamba    | Nyeusi      | Inapanuka   | Sawa      | Laini                   | Laini                   | Nyeupe                  | Nyeupe                  | Sehemu   | Nyeupe      | Moja         | Inaning'inia   | Nyeusi             | Imetawanyika  | Mjini   |
-| Chakula    | Mbonyeo    | Laini      | Njano    | Majeraha | Mlozi  | Huru            | Karibu        | Pana     | Nyeusi      | Inapanuka   | Klabu       | Laini                   | Laini                   | Nyeupe                  | Nyeupe                  | Sehemu   | Nyeupe      | Moja         | Inaning'inia   | Kahawia             | Nyingi   | Nyasi |
-| Chakula    | Kengele      | Laini      | Nyeupe     | Majeraha | Anise   | Huru            | Karibu        | Pana     | Kahawia      | Inapanuka   | Klabu       | Laini                   | Laini                   | Nyeupe                  | Nyeupe                  | Sehemu   | Nyeupe      | Moja         | Inaning'inia   | Kahawia             | Nyingi   | Malisho |
-| Sumu | Mbonyeo    | Magamba       | Nyeupe     | Majeraha | Chungu | Huru            | Karibu        | Nyembamba    | Kahawia      | Inapanuka   | Sawa      | Laini                   | Laini                   | Nyeupe                  | Nyeupe                  | Sehemu   | Nyeupe      | Moja         | Inaning'inia   | Nyeusi             | Imetawanyika  | Mjini 
-| Chakula | Mbonyeo       |Laini       | Kijani     | Hakuna Majeraha| Hakuna   |Huru            | Imejaa       | Pana     | Nyeusi      | Inakonda   | Sawa      |  Laini | Laini                    | Nyeupe                 | Nyeupe                  | Sehemu    | Nyeupe     | Moja         | Inatoweka | Kahawia             | Tele | Nyasi
-|Chakula  |  Mbonyeo      | Magamba   | Njano         | Majeraha  | Mlozi  | Huru | Karibu  |   Pana   |   Kahawia  | Inapanuka   |   Klabu                      | Laini                  | Laini    | Nyeupe                 |  Nyeupe                | Sehemu      | Nyeupe    |  Moja  |  Inaning'inia | Nyeusi   | Nyingi | Nyasi
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
       
-Mara moja, unagundua kuwa data yote ni ya maandishi. Utalazimika kubadilisha data hii ili uweze kuitumia katika chati. Kwa kweli, data nyingi inawakilishwa kama kitu:
+Safu wima zinaeleza kategoria kwa kutumia maandishi. Ili kuchora uwiano, hesabu safu mlalo katika kila kategoria; huhitaji kuzipa majina ya kategoria nambari za kiholela. `names()` huorodhesha majina ya safu wima, si aina za data zake. Kwa chaguomsingi, `read.csv()` hubadilisha vistari katika majina ya safu wima kuwa nukta, ndiyo maana msimbo unatumia `cap.color` badala ya `cap-color`:
 
 ```r
 names(mushrooms)
@@ -56,7 +59,8 @@ Matokeo ni:
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Chukua data hii na ubadilishe safu ya 'darasa' kuwa kategoria:
+
+Panga safu mlalo kulingana na safu wima ya `class` , kisha tumia `n()` kuhesabu sampuli katika kila kundi:
 
 ```r
 library(dplyr)
@@ -66,113 +70,129 @@ grouped=mushrooms %>%
 ```
 
 
-Sasa, ukichapisha data ya uyoga, utaona kuwa imepangwa katika kategoria kulingana na darasa la sumu/chakula:
+Chapisha muhtasari mpya `grouped`; safu mlalo za awali katika `mushrooms` zinaendelea kupatikana:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
 
-| darasa | idadi |
+| class | count |
 | --------- | --------- |
-| Chakula | 4208 |
-| Sumu| 3916 |
+| Edible | 4208 |
+| Poisonous| 3916 |
 
 
 
-Ukifuata mpangilio uliowasilishwa katika jedwali hili kuunda lebo za kategoria za darasa, unaweza kujenga chati ya pai. 
+Ukifuata mpangilio uliowasilishwa katika jedwali hili ili kuunda lebo za kategoria za aina ya uyoga, unaweza kutengeneza chati ya pai. 
 
 ## Pai!
+
+Chati ya **pai** hugawanya duara katika vipande vinavyolingana na idadi. Kategoria hizi mbili zinaunda jumla ya sampuli 8,124: 51.8% zinaweza kuliwa na 48.2% zina sumu. Weka jedwali karibu na chati ili wasomaji wasilazimike kukadiria thamani kutokana na pembe za vipande.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Voila, chati ya pai inayoonyesha uwiano wa data hii kulingana na madarasa haya mawili ya uyoga. Ni muhimu sana kupata mpangilio wa lebo sahihi, hasa hapa, kwa hivyo hakikisha unathibitisha mpangilio ambao safu ya lebo imejengwa!
+
+Haya basi, chati ya pai inayoonyesha uwiano wa data hii kulingana na aina hizi mbili za uyoga. Ni muhimu sana kuweka lebo katika mpangilio sahihi, hasa hapa, kwa hiyo hakikisha unathibitisha mpangilio uliotumika kuunda safu ya lebo!
 
 ![chati ya pai](../../../../../translated_images/sw/pie1-wb.685df063673751f4.webp)
 
 ## Donati!
 
-Chati ya pai yenye kuvutia zaidi kwa macho ni chati ya donati, ambayo ni chati ya pai yenye shimo katikati. Hebu tuangalie data yetu kwa kutumia mbinu hii.
+Chati ya pai inayoonekana kuvutia zaidi kidogo ni chati ya donati, ambayo ni chati ya pai yenye tundu katikati. Hebu tuangalie data yetu kwa kutumia njia hii.
 
-Angalia makazi mbalimbali ambapo uyoga hukua:
+Angalia makazi mbalimbali ambako uyoga hukua:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
+
 Matokeo ni:
-| makazi| idadi |
+
+| habitat| count |
 | --------- | --------- |
-| Nyasi    | 2148 |
-| Majani| 832 |
-| Malisho    | 292 |
-| Njia| 1144 |
-| Mjini    | 368 |
-| Taka| 192 |
-| Miti| 3148 |
+| Grasses    | 2148 |
+| Leaves| 832 |
+| Meadows    | 292 |
+| Paths| 1144 |
+| Urban    | 368 |
+| Waste| 192 |
+| Wood| 3148 |
 
 
-Hapa, unapangilia data yako kwa makazi. Kuna 7 yaliyoorodheshwa, kwa hivyo tumia hayo kama lebo za chati yako ya donati:
+Hapa, unapanga data yako kulingana na makazi. Yameorodheshwa 7, kwa hiyo yatumie kama lebo za chati yako ya donati:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
 ![chati ya donati](../../../../../translated_images/sw/donut-wb.34e6fb275da9d834.webp)
 
-Msimbo huu unatumia maktaba mbili - ggplot2 na webr. Kwa kutumia kipengele cha PieDonut cha maktaba ya webr, tunaweza kuunda chati ya donati kwa urahisi!
+Msimbo huu unatumia ggplot2 pekee: safu wima zilizopangwa kwa mrundikano huwa pete katika viwianishi vya polar. Lebo zinatokana na safu wima ileile ya makazi kama hesabu.
 
-Chati za donati katika R zinaweza kufanywa kwa kutumia maktaba ya ggplot2 pekee pia. Unaweza kujifunza zaidi kuhusu hilo [hapa](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) na ujaribu mwenyewe.
+Kwa kategoria saba, chati ya pau mlalo yenye lebo mara nyingi hurahisisha kulinganisha kuliko vipande vya duara. Weka jedwali la hesabu za makazi karibu na mojawapo ya chati hizo ili thamani zake ziendelee kupatikana bila kutegemea rangi.
 
-Sasa kwa kuwa unajua jinsi ya kupanga data yako na kisha kuionyesha kama pai au donati, unaweza kuchunguza aina nyingine za chati. Jaribu chati ya waffle, ambayo ni njia tofauti ya kuchunguza idadi.
+Sasa kwa kuwa unajua jinsi ya kupanga data yako na kisha kuionyesha kama chati ya pai au donati, unaweza kuchunguza aina nyingine za chati. Jaribu chati ya waffle, ambayo ni njia nyingine tu ya kuchunguza kiasi.
 
 ## Waffle!
 
-Chati ya aina ya 'waffle' ni njia tofauti ya kuonyesha idadi kama safu ya 2D ya miraba. Jaribu kuonyesha idadi tofauti za rangi za kofia za uyoga katika seti hii ya data. Ili kufanya hivyo, unahitaji kusakinisha maktaba ya msaidizi inayoitwa [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) na kuitumia kuunda chati yako:
+Chati ya waffle huonyesha uwiano kama gridi ya visanduku. Tunaweza kuitengeneza kwa kutumia ggplot2 ambayo tayari imepakiwa, bila kusakinisha kifurushi kingine wakati wa uchanganuzi.
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
-
-Chagua sehemu ya data yako ili kupanga:
+Chagua sehemu ya data yako ya kupanga:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Unda chati ya waffle kwa kuunda lebo na kisha kupanga data yako:
+Tengeneza chati ya waffle kwa kuunda lebo na kisha kupanga data yako:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-Kwa kutumia chati ya waffle, unaweza kuona wazi uwiano wa rangi za kofia za uyoga katika seti hii ya data. Cha kuvutia, kuna uyoga wengi wenye kofia za kijani!
+Mbinu ya salio kubwa zaidi huanza na vigae vizima, kisha hugawa vigae vilivyosalia kwa sehemu kubwa zaidi. Vigae vyote 1,000 kwa pamoja ni 100%; tofauti ya kila kategoria na sehemu yake halisi ni chini ya kigae kimoja. Majina ya rangi yamefungamanishwa na kategoria, si mpangilio unaodhaniwa.
 
 ![chati ya waffle](../../../../../translated_images/sw/waffle.aaa75c5337735a6e.webp)
 
-Katika somo hili, ulijifunza njia tatu za kuonyesha uwiano. Kwanza, unahitaji kupanga data yako katika kategoria na kisha kuamua ni njia gani bora ya kuonyesha data - pai, donati, au waffle. Zote ni tamu na zinamfurahisha mtumiaji kwa muhtasari wa haraka wa seti ya data.
+Umejifunza njia tatu za kuonyesha sehemu za kitu kizima. Kabla ya kuchagua moja, hakikisha kategoria haziingiliani na kwamba hesabu zake zinajumlisha hadi jumla iliyotajwa. Hakikisha hesabu kamili zinapatikana, na utumie chati ya pau pale ambapo ulinganisho sahihi ni muhimu zaidi kuliko kuonyesha sehemu ya jumla.
 
 ## 🚀 Changamoto
 
-Jaribu kuunda upya chati hizi tamu katika [Charticulator](https://charticulator.com).
-## [Jaribio la baada ya somo](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+Tumia ggplot2 kulinganisha hesabu za kategoria zilezile katika chati ya pai na chati ya pau. Dumisha lebo na rangi zilezile kwa kategoria, kisha eleza ni chati ipi inayorahisisha kulinganisha tofauti ndogo.
 
-## Mapitio & Kujisomea
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Wakati mwingine si rahisi kujua ni lini utumie pai, donati, au chati ya waffle. Hapa kuna makala za kusoma kuhusu mada hii:
+## Marudio na Kujisomea
+
+Wakati mwingine si dhahiri ni lini utumie chati ya pai, donati au waffle. Hapa kuna makala za kusoma kuhusu mada hii:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -184,11 +204,13 @@ https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with
 
 Fanya utafiti ili kupata maelezo zaidi kuhusu uamuzi huu mgumu.
 
-## Kazi
+## Zoezi
 
-[Jaribu katika Excel](assignment.md)
+[Ijaribu katika Excel](../../11-visualization-proportions/assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

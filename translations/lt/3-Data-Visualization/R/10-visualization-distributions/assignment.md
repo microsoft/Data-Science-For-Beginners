@@ -1,16 +1,20 @@
-# Pradėkite taikyti savo įgūdžius
+# Pritaikykite savo įgūdžius
 
 ## Instrukcijos
 
-Iki šiol dirbote su Minesotos paukščių duomenų rinkiniu, kad sužinotumėte apie paukščių kiekius ir populiacijos tankį. Praktikuokite šių metodų taikymą, išbandydami kitą duomenų rinkinį, galbūt gautą iš [Kaggle](https://www.kaggle.com/). Sukurkite R scenarijų, kuris papasakotų istoriją apie šį duomenų rinkinį, ir būtinai naudokite histogramas, kai apie jį diskutuojate.
+Iki šiol dirbote su Minesotos paukščių duomenų rinkiniu, kad ištirtumėte įtrauktų rūšių skaičių ir tokių matavimų, kaip kūno masė ir sparnų mojis, pasiskirstymą. Šiuose įrašuose paukščių populiacijos tankis nematuojamas: tam reikėtų skaičiuoti atskirus paukščius ploto vienete. Išbandykite šiuos metodus su kitu duomenų rinkiniu, galbūt gautu iš [Kaggle](https://www.kaggle.com/). Sukurkite R scenarijų, kuris papasakotų apie duomenų rinkinį, ir naudokite histogramas jo skaitinių matavimų pasiskirstymams paaiškinti.
+
+Pažymėkite kiekvieną horizontaliąją ašį matuojamu dydžiu ir vienetais, o kiekvieną vertikaliąją ašį – stebinių skaičiumi arba tikimybės tankiu. Užrašykite, kaip pasirinkote histogramų intervalus. Lygindami grupes, naudokite tas pačias intervalų ribas ir paaiškinkite, ar skirtingi imčių dydžiai turi įtakos palyginimui. Penkiose histogramose galite nagrinėti skirtingus matavimus arba parodyti, kaip intervalų pasirinkimas keičia tą patį pasiskirstymą.
 
 ## Vertinimo kriterijai
 
-Pavyzdingas | Pakankamas | Reikia patobulinimų
+Puikiai | Patenkinamai | Reikia tobulinti
 --- | --- | -- |
-Pateiktas scenarijus su anotacijomis apie šį duomenų rinkinį, įskaitant jo šaltinį, ir naudojama bent 5 histogramų faktams apie duomenis atskleisti. | Pateiktas scenarijus su neišsamiais paaiškinimais arba klaidomis. | Pateiktas scenarijus be paaiškinimų ir su klaidomis.
+Pateiktas scenarijus su šio duomenų rinkinio anotacijomis, įskaitant šaltinį, ir jame naudojamos bent 5 histogramos duomenų ypatybėms atskleisti. | Pateiktas scenarijus su neišsamiomis anotacijomis arba klaidomis. | Pateiktas scenarijus be anotacijų ir su klaidomis.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

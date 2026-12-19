@@ -1,22 +1,24 @@
-# Práca s dátami
+# Práca s údajmi
 
-![data love](../../../translated_images/sk/data-love.a22ef29e6742c852.webp)
-> Fotografia od <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexandra Sinna</a> na <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+![Láska k údajom](../../../translated_images/sk/data-love.a22ef29e6742c852.webp)
+> Foto: <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexander Sinn</a> na <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-V týchto lekciách sa naučíte niektoré spôsoby, ako je možné dáta spravovať, manipulovať s nimi a používať ich v aplikáciách. Dozviete sa o relačných a nerelačných databázach a o tom, ako v nich môžu byť dáta uložené. Naučíte sa základy práce s Pythonom na správu dát a objavíte niektoré z mnohých spôsobov, ako môžete s Pythonom pracovať na správe a analýze dát.
+V týchto lekciách sa dozviete o niektorých spôsoboch spravovania a manipulácie s údajmi a ich využívania v aplikáciách. Zoznámite sa s relačnými aj nerelačnými databázami a s tým, ako sa v nich dajú údaje ukladať. Osvojíte si základy práce s Pythonom pri spravovaní údajov a objavíte mnohé spôsoby, ako pomocou Pythonu údaje spravovať a získavať z nich informácie. 
 
-### Témy
+## Témy
 
 1. [Relačné databázy](05-relational-databases/README.md)
 2. [Nerelačné databázy](06-non-relational/README.md)
 3. [Práca s Pythonom](07-python/README.md)
-4. [Príprava dát](08-data-preparation/README.md)
+4. [Príprava údajov](08-data-preparation/README.md)
 
-### Poďakovanie
+## Poďakovanie
 
-Tieto lekcie boli napísané s ❤️ [Christopherom Harrisonom](https://twitter.com/geektrainer), [Dmitrym Soshnikovom](https://twitter.com/shwars) a [Jasmine Greenaway](https://twitter.com/paladique).
+Tieto lekcie s ❤️ napísali [Christopher Harrison](https://twitter.com/geektrainer), [Dmitry Soshnikov](https://twitter.com/shwars) a [Jasmine Greenaway](https://twitter.com/paladique)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,55 +1,58 @@
 # Telepítési útmutató
 
-Ez az útmutató segít beállítani a környezetet a Data Science for Beginners tananyag használatához.
+Ez az útmutató segít beállítani a környezetet, hogy dolgozhass az Adattudomány kezdőknek tananyaggal.
 
 ## Tartalomjegyzék
 
-- [Előfeltételek](../..)
-- [Gyors kezdési lehetőségek](../..)
-- [Helyi telepítés](../..)
-- [Telepítés ellenőrzése](../..)
+- [Előfeltételek](#prerequisites)
+- [Gyors kezdési lehetőségek](#quick-start-options)
+- [Helyi telepítés](#local-installation)
+- [A telepítés ellenőrzése](#verify-your-installation)
 
 ## Előfeltételek
 
-Mielőtt elkezdené, szüksége lesz:
+A kezdés előtt rendelkezz a következőkkel:
 
-- Alapvető ismeretekre a parancssor/terminál használatában
-- Egy GitHub fiókra (ingyenes)
-- Stabil internetkapcsolatra a kezdeti beállításhoz
+- Alapszintű jártasság a parancssor használatában/terminál
+- GitHub-fiók (ingyenes)
+- Stabil internetkapcsolat a kezdeti beállításhoz
 
 ## Gyors kezdési lehetőségek
 
-### Opció 1: GitHub Codespaces (Ajánlott kezdőknek)
+### 1. lehetőség: GitHub Codespaces
 
-A legegyszerűbb módja a kezdésnek a GitHub Codespaces használata, amely teljes fejlesztési környezetet biztosít a böngészőben.
+A GitHub Codespaces böngészőben használható fejlesztői gépet biztosít. Ez a repository nem biztosít egyéni Dev Container-konfigurációt, ezért egy Codespace megnyitása **nem** telepíti a kurzus függőségeit.
 
-1. Nyissa meg a [repository-t](https://github.com/microsoft/Data-Science-For-Beginners)
-2. Kattintson a **Code** legördülő menüre
-3. Válassza ki a **Codespaces** fület
-4. Kattintson a **Create codespace on main** gombra
-5. Várja meg, amíg a környezet inicializálódik (2-3 perc)
+1. Navigálj a [repositoryhoz](https://github.com/microsoft/Data-Science-For-Beginners)
+2. Kattints a **Code** legördülő menüre
+3. Válaszd ki a **Codespaces** lapot
+4. Kattints a **Create codespace on main lehetőségre**
+5. Várd meg, amíg a környezet inicializálódik, majd kövesd az alábbi 3–5. lépést a termináljában.
 
-A környezete most készen áll, minden szükséges függőség előre telepítve van!
+Ellenőrizd a fiókod Codespaces-használati keretét, és ha végeztél, állítsd le a Codespace-t. A böngészőalapú fejlesztés kényelmes, de a kereten felüli számítási kapacitás használata díjköteles lehet.
 
-### Opció 2: Helyi fejlesztés
+### 2. lehetőség: helyi fejlesztés
 
-Ha saját számítógépen szeretne dolgozni, kövesse az alábbi részletes utasításokat.
+Ha a saját számítógépeden szeretnél dolgozni, kövesd az alábbi részletes utasításokat.
 
 ## Helyi telepítés
 
-### 1. lépés: Git telepítése
+### 1. lépés: A Git telepítése
 
-A Git szükséges a repository klónozásához és a változások nyomon követéséhez.
+A Git szükséges a repository klónozásához és a módosításaid követéséhez.
 
 **Windows:**
-- Töltse le innen: [git-scm.com](https://git-scm.com/download/win)
-- Futtassa az telepítőt alapértelmezett beállításokkal
+
+- Töltsd le innen: [git-scm.com](https://git-scm.com/download/win)
+- Futtasd a telepítőt az alapértelmezett beállításokkal
 
 **macOS:**
-- Telepítse Homebrew segítségével: `brew install git`
-- Vagy töltse le innen: [git-scm.com](https://git-scm.com/download/mac)
+
+- Telepítsd a Homebrew segítségével: `brew install git`
+- Vagy töltsd le innen: [git-scm.com](https://git-scm.com/download/mac)
 
 **Linux:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -62,7 +65,7 @@ sudo dnf install git
 sudo pacman -S git
 ```
 
-### 2. lépés: Repository klónozása
+### 2. lépés: A repository klónozása
 
 ```bash
 # Clone the repository
@@ -72,118 +75,143 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 cd Data-Science-For-Beginners
 ```
 
-### 3. lépés: Python és Jupyter telepítése
+### 3. lépés: A Python és a Jupyter telepítése
 
-A data science leckékhez Python 3.7 vagy újabb verzió szükséges.
+A reprodukálható oktatási alapverzió a következő: **CPython 3.13.5**. A kurzus függőségi
+profilja a Python 3.12-t és a Python 3.13 aktuális karbantartási kiadásait is támogatja;
+a CI ezeket a pontos alapverzió mellett Linuxon és Windowson is ellenőrzi.
+
+**Biztonsági megjegyzés:** A 3.13.5 egy régebbi hibajavító kiadás, nem a legújabb biztonsági
+kiadás. Ne válts vissza egy már karbantartott környezet régebbi verziójára csak azért, hogy kövesd a
+leckéket. Új, mindennapi munkához inkább a jelenleg támogatott 3.13-as verzió egy friss hibajavító kiadását használd; a pontos oktatási alapverzió reprodukálásához használj
+elkülönített 3.13.5-ös környezetet.
+A [3.13.5-ös kiadás oldala](https://www.python.org/downloads/release/python-3135/)
+tartalmazza a hivatalos telepítőket.
+
+Ne keverd össze a kurzus függőségeit egy régi, globális Python-környezettel.
+Az Azure Machine Learning leckékhez külön környezet és jogosultság-
+ellenőrzőlista tartozik a [19. leckében](5-Data-Science-In-Cloud/19-Azure/README.md).
 
 **Windows:**
-1. Töltse le a Pythont innen: [python.org](https://www.python.org/downloads/)
-2. A telepítés során jelölje be az "Add Python to PATH" opciót
-3. Ellenőrizze a telepítést:
+
+1. Tölts le egy támogatott Python 3.13-telepítőt innen: [python.org](https://www.python.org/downloads/), vagy használd a fent hivatkozott pontos alapverziót.
+2. A telepítés során jelöld be az „Add Python to PATH” lehetőséget.
+3. A telepítés ellenőrzése:
+
 ```bash
 python --version
 ```
 
 **macOS:**
+
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
-python3 --version
+python3.13 --version
 ```
 
 **Linux:**
+
 ```bash
-# Most Linux distributions come with Python pre-installed
+# Check your distribution's existing Python version
 python3 --version
-
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
-
-# Fedora
-sudo dnf install python3 python3-pip
 ```
 
-### 4. lépés: Python környezet beállítása
+Ha a verzió kívül esik a támogatott 3.12-es/–3.13-as tartományon, telepíts egy támogatott értelmezőt
+a disztribúciód útmutatóját vagy egy jóváhagyott verziókezelőt követve.
+Ne cseréld le az operációs rendszer saját Python-verzióját. macOS vagy/Linux esetén az
+ellenőrzött értelmező parancsát használd (például `python3.13`) helyett `python`
+az alábbi virtuális környezet létrehozásához.
 
-Ajánlott virtuális környezetet használni a függőségek elkülönítéséhez.
+### 4. lépés: A Python-környezet beállítása
+
+Javasoljuk, hogy virtuális környezetet használj a függőségek elkülönítésére.
 
 ```bash
-# Create a virtual environment
+# From the repository root, create a virtual environment
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+**PowerShell:**
 
-# On macOS/Linux:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**Parancssor:**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**macOS/Linux:**
+
+```bash
 source venv/bin/activate
 ```
 
-### 5. lépés: Python csomagok telepítése
+Ha a szervezeted korlátozza a PowerShell aktiválását, ne módosítsd a házirendet: használd a `.\venv\Scripts\python.exe` helyett `python` a következő parancsokban.
 
-Telepítse a szükséges data science könyvtárakat:
+### 5. lépés: A Python-csomagok telepítése
+
+Telepítsd az ellenőrzött függőségi profilt a virtuális környezetedbe:
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### 6. lépés: Node.js és npm telepítése (Kvíz alkalmazáshoz)
+`requirements.in` felsorolja a közvetlen függőségeket; `requirements.txt` rögzíti a feloldott verziókat. A szervezeted csomagkonfigurációját tartsd ezen a repositoryn kívül. Ne másolj tokeneket vagy privát csomagtárolók címét a projektfájlokba. Az R-leckékhez külön R-telepítés és az abban felsorolt csomagok szükségesek: [telepítési útmutató](3-Data-Visualization/R/README.md); a Python-csomagok telepítése nem telepíti az R-t.
 
-A kvíz alkalmazás Node.js-t és npm-et igényel.
+### 6. lépés: A Node.js és az npm telepítése (a Quiz Apphoz)
+
+Használj **Node.js 22.24-et vagy egy támogatott, újabb LTS-verziót, amely megfelel az egyes alkalmazások `engines` követelményeinek**, az npm-mel együtt. A Node-ra a kvízhez, a vizualizációs webes projekthez és a PDF-exportáláshoz van szükség, a bevezető Python-szkriptekhez nincs.
 
 **Windows/macOS:**
-- Töltse le innen: [nodejs.org](https://nodejs.org/) (Ajánlott LTS verzió)
-- Futtassa a telepítőt
+
+- Töltsd le innen: [nodejs.org](https://nodejs.org/) (Az LTS-verzió ajánlott)
+- Futtasd a telepítőt
 
 **Linux:**
+Kövesd a [hivatalos Node.js-telepítési útmutatót](https://nodejs.org/en/download)
+a disztribúciódhoz, vagy használj jóváhagyott verziókezelőt. Ellenőrizd, hogy a kiválasztott
+verzió megfelel-e a projekt `engines` követelményének; a disztribúció alapértelmezett
+csomagja régebbi lehet. Ne továbbíts felülvizsgálat nélküli letöltést emelt jogosultságú parancsértelmezőnek.
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
 
-### 7. lépés: Kvíz alkalmazás függőségeinek telepítése
+### 7. lépés: A Quiz App függőségeinek telepítése
 
 ```bash
 # Navigate to quiz app directory
 cd quiz-app
 
-# Install dependencies
-npm install
+# Install the exact locked dependencies
+npm ci
 
 # Return to root directory
 cd ..
 ```
 
-### 8. lépés: Docsify telepítése (Opcionális)
+### 8. lépés: A Docsify telepítése (Nem kötelező)
 
-Offline dokumentáció eléréséhez:
+A dokumentáció helyi kiszolgálásához:
 
 ```bash
 npm install -g docsify-cli
 ```
 
-## Telepítés ellenőrzése
+A helyi tárhely nem ugyanaz, mint az offline működés: a Docsify CDN-erőforrásaihoz, a videókhoz, a külső hivatkozásokhoz és a felhőszolgáltatásokhoz továbbra is internetkapcsolat szükséges.
 
-### Python és Jupyter tesztelése
+## A telepítés ellenőrzése
+
+### A Python és a Jupyter tesztelése
 
 ```bash
 # Activate your virtual environment if not already activated
@@ -192,13 +220,23 @@ venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
 
-# Start Jupyter Notebook
-jupyter notebook
+# Start JupyterLab
+jupyter lab
 ```
 
-A böngészőnek meg kell nyílnia a Jupyter felülettel. Most navigálhat bármelyik lecke `.ipynb` fájljához.
+A böngészőben meg kell jelennie a Jupyter felületének. Nyisd meg egy lecke `.ipynb` fájlját, és válaszd ki a virtuális környezet Python-kernelét. Az „Összes futtatása” előtt indítsd újra a kernelt. **Az összes futtatása**. Kövesd a lecke munkakönyvtárra vonatkozó útmutatását: sok jegyzetfüzet a saját könyvtárához viszonyított útvonalon tölti be az adatokat.
 
-### Kvíz alkalmazás tesztelése
+A bevezető példák ellenőrzéséhez futtasd a repository gyökérkönyvtárából:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+Lásd a [VALIDATION.md](VALIDATION.md) fájlt az angol nyelvű jegyzetfüzetek, az R, a webes és a felhőalapú ellenőrzések határairól. A sikeres helyi ellenőrzés nem igazolja a díjköteles Azure-műveletek működését.
+
+### A kvízalkalmazás tesztelése
 
 ```bash
 # Navigate to quiz app
@@ -208,45 +246,42 @@ cd quiz-app
 npm run serve
 ```
 
-A kvíz alkalmazásnak elérhetőnek kell lennie a `http://localhost:8080` címen (vagy más porton, ha a 8080 foglalt).
+Nyisd meg a Vite által megadott címet, amely általában `http://localhost:5173`. Ha az a port foglalt, a Vite másikat választhat.
 
-### Dokumentációs szerver tesztelése
+### A dokumentációs kiszolgáló tesztelése
 
 ```bash
 # From the root directory of the repository
 docsify serve
 ```
 
-A dokumentációnak elérhetőnek kell lennie a `http://localhost:3000` címen.
+A dokumentációnak itt kell elérhetőnek lennie: `http://localhost:3000`.
 
-## VS Code Dev Containers használata
+## A VS Code használata
 
-Ha telepítve van a Docker, használhatja a VS Code Dev Containers funkciót:
+Telepítsd a VS Code Python- és Jupyter-bővítményét, nyisd meg a repositoryt, és válaszd ki a következőn belüli értelmezőt: `venv`. Ugyanazokat a parancsokat használhatod, mint a fenti helyi telepítésnél.
 
-1. Telepítse a [Docker Desktop](https://www.docker.com/products/docker-desktop) alkalmazást
-2. Telepítse a [Visual Studio Code](https://code.visualstudio.com/) programot
-3. Telepítse a [Remote - Containers kiegészítőt](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-4. Nyissa meg a repository-t a VS Code-ban
-5. Nyomja meg az `F1` gombot, és válassza a "Remote-Containers: Reopen in Container" opciót
-6. Várja meg, amíg a konténer felépül (csak első alkalommal)
+Nincs a repositoryban ellenőrzött `.devcontainer` konfiguráció. Ha úgy döntesz, hogy létrehozol egyet, telepítsd ugyanazt a függőségi profilt, és megosztás előtt ellenőrizd; a „Reopen in Container” önmagában nem jelent teljes kurzusbeállítást.
 
 ## Következő lépések
 
-- Fedezze fel a [README.md](README.md) fájlt a tananyag áttekintéséhez
-- Olvassa el a [USAGE.md](USAGE.md) fájlt a gyakori munkafolyamatok és példák megismeréséhez
-- Nézze meg a [TROUBLESHOOTING.md](TROUBLESHOOTING.md) fájlt, ha problémákba ütközik
-- Tekintse át a [CONTRIBUTING.md](CONTRIBUTING.md) fájlt, ha hozzájárulni szeretne
+- Ismerkedj meg a tananyag áttekintésével a [README.md](README.md) fájlban
+- Olvasd el a [USAGE.md](USAGE.md) fájlt a gyakori munkafolyamatokért és példákért
+- Nézd meg a [TROUBLESHOOTING.md](TROUBLESHOOTING.md) fájlt, ha problémába ütközöl
+- Tekintsd át a [CONTRIBUTING.md](CONTRIBUTING.md) fájlt, ha közreműködnél
 
-## Segítség kérése
+## Segítségkérés
 
-Ha problémákba ütközik:
+Ha problémába ütközöl:
 
-1. Nézze meg a [TROUBLESHOOTING.md](TROUBLESHOOTING.md) útmutatót
-2. Keressen meglévő [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) között
-3. Csatlakozzon a [Discord közösségünkhöz](https://aka.ms/ds4beginners/discord)
-4. Hozzon létre egy új hibajelentést részletes információkkal a problémáról
+1. Nézd meg a [TROUBLESHOOTING.md](TROUBLESHOOTING.md) útmutatót
+2. Keress a meglévő [GitHub-issue-k között](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Csatlakozz a [Discord-közösségünkhöz](https://aka.ms/ds4beginners/discord)
+4. Hozz létre új issue-t a problémád részletes leírásával
 
 ---
 
-**Felelősség kizárása**:  
-Ezt a dokumentumot az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével fordították le. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,32 +1,35 @@
-# Vizualizace vztahů: Vše o medu 🍯
+# Vizualizace vztahů: vše o medu 🍯
 
 |![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/cs/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Vizualizace vztahů - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
+|Vizualizace vztahů – _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 
-Pokračujeme v přírodním zaměření našeho výzkumu a objevujeme zajímavé vizualizace, které ukazují vztahy mezi různými druhy medu podle datasetu odvozeného z [Ministerstva zemědělství Spojených států](https://www.nass.usda.gov/About_NASS/index.php).
+Pokračujte v příkladech zaměřených na přírodu a prozkoumejte vztahy mezi produkcí medu, počtem včelstev, výnosem a cenou pomocí datové sady odvozené z údajů [Ministerstva zemědělství Spojených států](https://www.nass.usda.gov/About_NASS/index.php). Řádky popisují státy a roky, nikoli odrůdy medu.
 
-Tento dataset obsahuje přibližně 600 položek a zobrazuje produkci medu v mnoha státech USA. Můžete například sledovat počet včelstev, výnos na včelstvo, celkovou produkci, zásoby, cenu za libru a hodnotu vyprodukovaného medu v daném státě od roku 1998 do roku 2012, přičemž každý řádek představuje jeden rok pro každý stát.
+Datová sada obsahuje 626 pozorování za vykazující stát/a rok z období 1998–2012. Sloupce zaznamenávají počty včelstev, výnos na včelstvo, celkovou produkci, zásoby, cenu za libru a hodnotu produkce. Ne každý stát je zastoupen v každém roce.
 
-Bude zajímavé vizualizovat vztah mezi produkcí medu v daném státě za rok a například cenou medu v tomto státě. Alternativně můžete vizualizovat vztah mezi výnosem medu na včelstvo v jednotlivých státech. Toto časové období zahrnuje devastující fenomén 'CCD' neboli 'Colony Collapse Disorder', poprvé zaznamenaný v roce 2006 (http://npic.orst.edu/envir/ccd.html), což činí tento dataset obzvláště zajímavým ke studiu. 🐝
+Můžete zkoumat, jak se v rámci jednoho státu mění produkce a cena, nebo porovnávat výnos na včelstvo mezi státy. Toto období se překrývá se zprávami o [syndromu zhroucení včelstev](https://npic.orst.edu/envir/ccd.html), ale tato datová sada neobsahuje přímá měření tohoto syndromu, nemocí ani zdravotního stavu jednotlivých včel.
 
-## [Kvíz před lekcí](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/22)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-V této lekci můžete použít ggplot2, který jste již dříve používali, jako skvělou knihovnu pro vizualizaci vztahů mezi proměnnými. Zvláště zajímavé je použití funkcí `geom_point` a `qplot` z ggplot2, které umožňují rychle vytvářet bodové a čárové grafy pro vizualizaci '[statistických vztahů](https://ggplot2.tidyverse.org/)', což datovým vědcům pomáhá lépe pochopit, jak spolu proměnné souvisejí.
+Použijte v ggplot2 `geom_point()` a `geom_line()` k prozkoumání [statistických vztahů](https://ggplot2.tidyverse.org/). Začněte jednotlivými pozorováními a pak výslovně shrňte hodnoty potřebné pro roční spojnicový graf.
 
 ## Bodové grafy
 
-Použijte bodový graf k zobrazení, jak se cena medu vyvíjela rok od roku v jednotlivých státech. ggplot2, pomocí `ggplot` a `geom_point`, pohodlně seskupí data podle států a zobrazí datové body pro kategorická i číselná data.
+Pomocí bodového grafu znázorněte, jak se cena medu měnila v jednotlivých státech rok po roce. ggplot2 pomocí `ggplot` a `geom_point`pohodlně seskupí data podle států a zobrazí datové body pro kategorická i číselná data. 
 
-Začněme importem dat a knihovny Seaborn:
+Začněme načtením dat:
+
+Spusťte R v adresáři této lekce, kde už je nainstalován `ggplot2` ; viz [průvodce nastavením a ověřením R](../README.md). 626 pozorování pokrývá 44 vykazujících států v letech 1998–2012, přičemž pokrytí se v jednotlivých letech liší. Produkce se měří v librách, výnos v librách na včelstvo a ceny v nominálních USD za libru (bez zohlednění inflace). Tato historická datová sada neumožňuje určit příčiny změn zdravotního stavu včel ani popsat současný stav.
 
 ```r
-honey=read.csv('../../data/honey.csv')
+honey=read.csv('../../../data/honey.csv')
 head(honey)
 ```
-Všimnete si, že data o medu obsahují několik zajímavých sloupců, včetně roku a ceny za libru. Prozkoumejme tato data seskupená podle států USA:
 
-| stát | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
+Všimněte si, že data o medu obsahují několik zajímavých sloupců, například rok a cenu za libru. Prozkoumejme tato data seskupená podle států USA:
+
+| stát | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | rok |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
 | AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
 | AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
@@ -35,28 +38,31 @@ Všimnete si, že data o medu obsahují několik zajímavých sloupců, včetně
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 | FL    | 230000 | 98          |22540000   | 4508000  | 0.64       | 14426000  | 1998 |
 
-Vytvořte základní bodový graf, který ukáže vztah mezi cenou za libru medu a státem jeho původu. Nastavte osu `y` dostatečně vysokou, aby zobrazila všechny státy:
+
+Vytvořte základní bodový graf znázorňující vztah mezi cenou medu za libru a státem jeho původu v USA. Nastavte `y` dostatečně vysokou, aby se v ní zobrazily všechny státy:
 
 ```r
 library(ggplot2)
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(colour = "blue")
 ```
-![scatterplot 1](../../../../../translated_images/cs/scatter1.86b8900674d88b26.webp)
 
-Nyní zobrazte stejná data s barevným schématem inspirovaným medem, abyste ukázali, jak se cena vyvíjí v průběhu let. Toho můžete dosáhnout přidáním parametru 'scale_color_gradientn', který ukáže změnu rok od roku:
+![bodový graf 1](../../../../../translated_images/cs/scatter1.86b8900674d88b26.webp)
 
-> ✅ Více se dozvíte o [scale_color_gradientn](https://www.rdocumentation.org/packages/ggplot2/versions/0.9.1/topics/scale_colour_gradientn) - vyzkoušejte krásné duhové barevné schéma!
+Nyní přiřaďte roku spojitou barevnou škálu, která ukáže, kdy bylo zaznamenáno každé pozorování:
+
+> ✅ Přečtěte si o perceptuálně jednotných škálách [viridis](https://ggplot2.tidyverse.org/reference/scale_viridis.html), které zůstávají dobře použitelné i při běžných formách poruch barvocitu.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state, color=year)) +
-  geom_point()+scale_color_gradientn(colours = colorspace::heat_hcl(7))
+  geom_point()+scale_color_viridis_c(name="Year")
 ```
-![scatterplot 2](../../../../../translated_images/cs/scatter2.4d1cbc693bad20e2.webp)
 
-S touto změnou barevného schématu můžete vidět, že v průběhu let dochází k jasnému nárůstu ceny za libru medu. Pokud se podíváte na vzorek dat (například stát Arizona), můžete vidět vzorec zvyšování cen rok od roku s několika výjimkami:
+![bodový graf 2](../../../../../translated_images/cs/scatter2.4d1cbc693bad20e2.webp)
 
-| stát | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
+Ověřte skutečné hodnoty pro daný stát, nespoléhejte se pouze na barvy. Nominální cena v Arizoně je na konci období vyšší než na jeho začátku, ale neroste každý rok. Tabulku ponechte vedle grafu jako přístupný způsob, jak zjistit přesné hodnoty:
+
+| stát | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | rok |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
 | AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
 | AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
@@ -74,95 +80,114 @@ S touto změnou barevného schématu můžete vidět, že v průběhu let dochá
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-Dalším způsobem, jak vizualizovat tento vývoj, je použití velikosti místo barvy. Pro uživatele s poruchami barevného vidění by to mohla být lepší volba. Upravte svou vizualizaci tak, aby nárůst ceny byl zobrazen zvětšením obvodu bodů:
+
+Dalším způsobem, jak zakódovat rok, je velikost bodu. Větší body představují pozdější roky, nikoli vyšší ceny; vodorovná poloha stále znázorňuje cenu. Ponechte legendu velikosti, abyste tyto způsoby znázornění odlišili.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(aes(size = year),colour = "blue") +
   scale_size_continuous(range = c(0.25, 3))
 ```
-Vidíte, že velikost bodů se postupně zvětšuje.
 
-![scatterplot 3](../../../../../translated_images/cs/scatter3.722d21e6f20b3ea2.webp)
+Je vidět, že se velikost bodů postupně zvětšuje.
 
-Je to jednoduchý případ nabídky a poptávky? Kvůli faktorům, jako je změna klimatu a kolaps včelstev, je k dispozici méně medu k prodeji rok od roku, a proto cena stoupá?
+![bodový graf 3](../../../../../translated_images/cs/scatter3.722d21e6f20b3ea2.webp)
 
-Pro nalezení korelace mezi některými proměnnými v tomto datasetu prozkoumejme čárové grafy.
+Mohou změny v produkci pomoci vysvětlit cenové vzorce? Je to otázka k prozkoumání, nikoli závěr. Jen z těchto záznamů nelze oddělit vliv nabídky, poptávky, inflace, změn ve vykazování ani vliv prostředí. Začněte porovnáním ročních souhrnů.
 
-## Čárové grafy
+## Spojnicové grafy
 
-Otázka: Je zde jasný nárůst ceny medu za libru rok od roku? Nejjednodušeji to zjistíte vytvořením jednoho čárového grafu:
-
-```r
-qplot(honey$year,honey$priceperlb, geom='smooth', span =0.5, xlab = "year",ylab = "priceperlb")
-```
-Odpověď: Ano, s několika výjimkami kolem roku 2003:
-
-![line chart 1](../../../../../translated_images/cs/line1.299b576fbb2a59e6.webp)
-
-Otázka: Vidíme v roce 2003 také nárůst zásob medu? Co když se podíváte na celkovou produkci rok od roku?
-
-```python
-qplot(honey$year,honey$totalprod, geom='smooth', span =0.5, xlab = "year",ylab = "totalprod")
-```
-
-![line chart 2](../../../../../translated_images/cs/line2.3b18fcda7176ceba.webp)
-
-Odpověď: Ne tak docela. Pokud se podíváte na celkovou produkci, zdá se, že v tomto konkrétním roce skutečně vzrostla, i když obecně produkce medu během těchto let klesá.
-
-Otázka: Co tedy mohlo způsobit nárůst ceny medu kolem roku 2003?
-
-Prozkoumejte to pomocí mřížky facetů.
-
-## Mřížky facetů
-
-Mřížky facetů vezmou jednu část vašeho datasetu (v našem případě můžete zvolit 'rok', abyste se vyhnuli příliš mnoha facetům). Seaborn pak vytvoří graf pro každý z těchto facetů na základě zvolených os x a y pro snadnější vizuální porovnání. Vyniká rok 2003 v tomto typu porovnání?
-
-Vytvořte mřížku facetů pomocí `facet_wrap`, jak doporučuje [dokumentace ggplot2](https://ggplot2.tidyverse.org/reference/facet_wrap.html).
+Otázka: Roste cena medu za libru zřetelně rok od roku? Nejjednodušeji to zjistíte vytvořením jediného spojnicového grafu:
 
 ```r
-ggplot(honey, aes(x=yieldpercol, y = numcol,group = 1)) + 
-  geom_line() + facet_wrap(vars(year))
+annual <- aggregate(cbind(totalprod, numcol) ~ year, honey, sum)
+prices <- aggregate(priceperlb ~ year, honey, mean)
+annual <- merge(annual, prices, by="year")
+annual$yieldpercol <- annual$totalprod / annual$numcol
+ggplot(annual, aes(year, priceperlb)) +
+  geom_line() + labs(x="Year", y="Mean state price (USD/lb)")
 ```
-V této vizualizaci můžete porovnat výnos na včelstvo a počet včelstev rok od roku vedle sebe s nastavením wrap na 3 pro sloupce:
 
-![facet grid](../../../../../translated_images/cs/facet.491ad90d61c2a7cc.webp)
+`priceperlb` je nevážený průměr cen vykazujících států, nikoli vážená celostátní cena. `totalprod` a `numcol` jsou součty vykazujících států; `yieldpercol` je celková produkce dělená celkovým počtem včelstev. `geom_line()` spojuje tyto výslovně vypočtené roční souhrny bez vyhlazování nebo pásma spolehlivosti. Interval kolem průměrů států by nevyjadřoval nejistotu ohledně celostátního součtu.
 
-Pro tento dataset nic zvláštního nevyniká, pokud jde o počet včelstev a jejich výnos rok od roku a stát od státu. Existuje jiný způsob, jak najít korelaci mezi těmito dvěma proměnnými?
+Průměrná cena ve státech za celé období obecně roste, ale ne každý rok. Například stoupne přibližně z $1.37/za libru v roce 2002 na $1.49/za libru v roce 2003 a poté klesne na $1.28/za libru v roce 2004. V roce 2004 se také změnil počet vykazujících států ze 44 na 41.
 
-## Dvojité čárové grafy
+![spojnicový graf 1](../../../../../translated_images/cs/line1.299b576fbb2a59e6.webp)
 
-Vyzkoušejte vícenásobný čárový graf překrytím dvou čárových grafů na sebe pomocí funkcí `par` a `plot` v R. Budeme vykreslovat roky na ose x a zobrazovat dvě osy y. Zobrazte výnos na včelstvo a počet včelstev překryté:
+Zvýšila se, nebo snížila produkce medu ve vykazujících státech v letech 2002 až 2003? Porovnejte roční součty:
 
 ```r
-par(mar = c(5, 4, 4, 4) + 0.3)              
-plot(honey$year, honey$numcol, pch = 16, col = 2,type="l")              
-par(new = TRUE)                             
-plot(honey$year, honey$yieldpercol, pch = 17, col = 3,              
-     axes = FALSE, xlab = "", ylab = "",type="l")
-axis(side = 4, at = pretty(range(y2)))      
-mtext("colony yield", side = 4, line = 3)   
+ggplot(annual, aes(year, totalprod)) +
+  geom_line() + labs(x="Year", y="Reporting-state production (lb)")
 ```
-![superimposed plots](../../../../../translated_images/cs/dual-line.fc4665f360a54018.webp)
 
-I když kolem roku 2003 nic výrazně nevyniká, umožňuje nám to zakončit tuto lekci na trochu pozitivnější notě: i když celkový počet včelstev klesá, jejich počet se stabilizuje, i když jejich výnos na včelstvo klesá.
+![spojnicový graf 2](../../../../../translated_images/cs/line2.3b18fcda7176ceba.webp)
 
-Do toho, včely, do toho!
+Produkce vzrostla ze 171 265 000 lb v roce 2002 na 181 372 000 lb v roce 2003; v obou letech vykazovalo údaje 44 států. Během tohoto období vzrostla produkce i průměrná cena ve státech; jednoduché vysvětlení „nižší produkce znamená vyšší cenu“ toto srovnání nevystihuje.
+
+Toto srovnání neodhaluje příčinu změny ceny. Dále si prohlédněte pozorování na úrovni jednotlivých států a zjistěte, jaké vzorce skrývají roční součty.
+
+## Mřížky panelů
+
+Mřížka **panelů** opakuje stejný graf v samostatných panelech pro skupiny pozorování (zde jeden rok na panel). Pro snazší porovnání použijte stejné proměnné os a stejné měřítko. ggplot2 vykreslí každé pozorování stát/–rok jako bod; nespojujte různé státy čarou, protože na této ose nemají přirozené pořadí.
+
+Vytvořte mřížku panelů pomocí `facet_wrap` podle doporučení v [dokumentaci ggplot2](https://ggplot2.tidyverse.org/reference/facet_wrap.html). 
+
+```r
+ggplot(honey, aes(x=yieldpercol, y=numcol)) +
+  geom_point() + facet_wrap(vars(year), ncol=3) +
+  labs(x="Yield per colony (lb)", y="Number of colonies")
+```
+
+V této vizualizaci můžete vedle sebe porovnat výnos na včelstvo a počet včelstev v jednotlivých letech; zalamování nastavte na 3 sloupce:
+
+![mřížka panelů](../../../../../translated_images/cs/facet.491ad90d61c2a7cc.webp)
+
+Hledejte státy s neobvykle vysokým počtem včelstev nebo výnosem a každý zajímavý bod ověřte v tabulce. Podobně vypadající panely nedokazují, že se podmínky nezměnily.
+
+## Grafy se dvěma spojnicemi
+
+Spojnicový graf **se dvěma osami** sdílí jednu vodorovnou osu, ale každé řadě přiřazuje vlastní svislou osu. Funkce R `par()` a `plot()` umožňují porovnat celkový počet včelstev s výnosem na včelstvo, které mají různé jednotky. Každou spojnici čtěte podle její vlastní popsané osy:
+
+
+```r
+old_par <- par(mar=c(5, 4, 4, 4) + 0.3)
+plot(annual$year, annual$numcol, col="blue", type="l",
+     xlab="Year", ylab="Reporting-state colonies")
+par(new=TRUE)
+plot(annual$year, annual$yieldpercol, col="red", type="l",
+     axes=FALSE, xlab="", ylab="")
+axis(side=4, at=pretty(range(annual$yieldpercol)))
+mtext("Colony-weighted yield (lb)", side=4, line=3)
+legend("topright", c("Total colonies", "Weighted yield"), col=c("blue", "red"), lty=1)
+par(old_par)
+```
+
+![překrývající se grafy](../../../../../translated_images/cs/dual-line.fc4665f360a54018.webp)
+
+Osy se dvěma měřítky používají nezávisle zvolená měřítka; jejich průsečíky neznamenají stejné hodnoty ani příčinnou souvislost. Zkuste jako alternativu samostatné, svisle zarovnané grafy. Historické obrázky výše předcházejí výslovně uvedeným součtům a bodovým grafům v panelech: vycházejte ze současného kódu, období 1998–2012 a proměnlivého pokrytí vykazujícími státy, nikoli z dnešního zdravotního stavu včel.
+
+Vpřed, včelky!!
 
 🐝❤️
+
 ## 🚀 Výzva
 
-V této lekci jste se dozvěděli více o dalších způsobech použití bodových grafů a mřížek facetů, včetně mřížek facetů. Vyzkoušejte si vytvořit mřížku facetů s jiným datasetem, možná s tím, který jste použili v předchozích lekcích. Všimněte si, jak dlouho jejich vytvoření trvá a jak je třeba být opatrný ohledně počtu mřížek, které je třeba vykreslit pomocí těchto technik.
-## [Kvíz po lekci](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/23)
+V této lekci jste se dozvěděli něco dalšího o využití bodových grafů a mřížek spojnicových grafů, včetně mřížek panelů. Zkuste vytvořit mřížku panelů s jinou datovou sadou, třeba s takovou, kterou jste použili před těmito lekcemi. Všimněte si, jak dlouho její vytvoření trvá, a dobře si rozmyslete, kolik mřížek máte pomocí těchto postupů vykreslit.
 
-## Přehled a samostudium
+## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-Čárové grafy mohou být jednoduché nebo poměrně složité. Přečtěte si něco více v [dokumentaci ggplot2](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) o různých způsobech, jak je můžete vytvořit. Zkuste vylepšit čárové grafy, které jste vytvořili v této lekci, pomocí dalších metod uvedených v dokumentaci.
+## Opakování a samostudium
+
+Spojnicové grafy mohou být jednoduché i poměrně složité. Přečtěte si něco v [dokumentaci ggplot2](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) o různých způsobech jejich vytváření. Zkuste spojnicové grafy vytvořené v této lekci vylepšit dalšími metodami uvedenými v dokumentaci.
+
 ## Zadání
 
-[Ponořte se do úlu](assignment.md)
+[Ponořte se do včelího úlu](../../12-visualization-relationships/assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

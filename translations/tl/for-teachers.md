@@ -1,67 +1,87 @@
-## Para sa mga Guro
+## Para sa mga Edukador
 
-Gusto mo bang gamitin ang kurikulum na ito sa iyong klase? Huwag mag-atubiling gamitin ito!
+Gusto mo bang gamitin ang kurikulum na ito sa iyong klase? Malaya kang!
 
-Sa katunayan, maaari mo itong gamitin mismo sa GitHub sa pamamagitan ng paggamit ng GitHub Classroom.
+Magbahagi ng mga link ng aralin sa website ng iyong kurso at gumamit ng mga repository ng GitHub
+upang ipamahagi ang panimulang code at matanggap ang mga gawain ng estudyante. Panatilihing magkakasama ang buong kurikulum
+o maghanda ng mas maliit na template para sa isang aralin; opsyonal ang pagkakaroon ng hiwalay na repository para sa
+bawat aralin.
 
-Para magawa iyon, i-fork ang repo na ito. Kakailanganin mong gumawa ng repo para sa bawat aralin, kaya kakailanganin mong i-extract ang bawat folder sa isang hiwalay na repo. Sa ganitong paraan, [GitHub Classroom](https://classroom.github.com/classrooms) ay maaaring kunin ang bawat aralin nang hiwalay.
+Itinigil na ang GitHub Classroom noong Agosto 28, 2026. Hindi ito nakaapekto sa mga umiiral nang repository at organisasyon,
+ngunit hindi dapat umasa ang mga bagong kurso sa serbisyo nito para sa mga takdang-aralin. Tingnan ang
+[abiso ng GitHub tungkol sa paghinto nito at ang mga alternatibong sinusuportahan](https://docs.github.com/education/manage-coursework-with-github-classroom)
+bago pumili ng tool para sa pamamahala ng mga takdang-aralin.
 
-Ang mga [kumpletong tagubilin](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) ay magbibigay sa iyo ng ideya kung paano i-set up ang iyong classroom.
+## Paggamit sa repository nang walang pagbabago
 
-## Paggamit ng repo sa kasalukuyang anyo
+Para direktang gamitin ang repository na ito, sabihin sa mga estudyante kung aling aralin ang bubuksan at kung aling
+takdang-aralin ang gagawin. Maaari nilang basahin ang aralin online o gumawa gamit ang lokal na kopya.
 
-Kung nais mong gamitin ang repo na ito sa kasalukuyang anyo nito, nang hindi gumagamit ng GitHub Classroom, maaari rin itong gawin. Kakailanganin mong ipaalam sa iyong mga estudyante kung aling aralin ang dapat nilang pag-aralan nang sabay-sabay.
+Para sa online na pagtuturo, gumamit ng mga breakout room para talakayin ang mga tanong sa pagsusulit at hilingin sa mga estudyante
+na ipaliwanag ang kanilang pangangatwiran. Maaari kang gumamit ng mga issue para sa sama-samang talakayan, ngunit
+iwasang mag-post ng mga marka o pribadong impormasyon ng estudyante sa pampublikong repository.
 
-Sa online na format (Zoom, Teams, o iba pa), maaari kang magbuo ng breakout rooms para sa mga pagsusulit, at gabayan ang mga estudyante upang matulungan silang maghanda para matuto. Pagkatapos, anyayahan ang mga estudyante para sa mga pagsusulit at isumite ang kanilang mga sagot bilang 'issues' sa isang tiyak na oras. Maaari mo ring gawin ang parehong para sa mga takdang-aralin, kung nais mong ang mga estudyante ay magtrabaho nang sama-sama sa publiko.
+Kung mas gusto mo ang pribadong format, hilingin sa mga estudyante na gumawa ng mga pribadong repository na naglalaman ng sarili nilang gawain at ng
+kinakailangang materyal ng kurso, habang pinananatili ang lisensya nito. Hindi maaaring basta gawing pribado ang isang fork ng pampublikong repository.
+Imbitahan ang mga kinakailangang katuwang para maibahagi ng mga estudyante ang
+kanilang mga takdang-aralin nang hindi inilalathala ang mga ito.
 
-Kung mas gusto mo ang mas pribadong format, hilingin sa iyong mga estudyante na i-fork ang kurikulum, aralin sa aralin, sa kanilang sariling mga pribadong GitHub repos, at bigyan ka ng access. Pagkatapos, maaari nilang kumpletuhin ang mga pagsusulit at takdang-aralin nang pribado at isumite ang mga ito sa iyo sa pamamagitan ng issues sa iyong classroom repo.
-
-Maraming paraan upang magamit ito sa online na classroom format. Ipaalam sa amin kung ano ang pinakamainam para sa iyo!
+Maraming paraan para maisagawa ito sa isang online na klase. Ipaalam sa amin kung ano ang pinakamabisa para sa iyo!
 
 ## Kasama sa kurikulum na ito:
 
-20 aralin, 40 pagsusulit, at 20 takdang-aralin. Ang mga sketchnotes ay kasama sa mga aralin para sa mga visual learners. Maraming aralin ang magagamit sa parehong Python at R at maaaring kumpletuhin gamit ang Jupyter notebooks sa VS Code. Alamin ang higit pa kung paano i-set up ang iyong classroom upang magamit ang tech stack na ito: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+20 aralin, 40 pagsusulit, at 20 takdang-aralin. May kasamang sketchnote ang mga aralin para sa mga mas natututo sa pamamagitan ng biswal na materyal. Maraming aralin ang makukuha sa Python at R at maaaring gawin gamit ang mga Jupyter notebook sa VS Code. Matuto pa tungkol sa pagse-set up ng iyong klase para magamit ang mga teknolohiyang ito: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
-Ang lahat ng sketchnotes, kabilang ang isang malaking-format na poster, ay nasa [folder na ito](../../sketchnotes).
+Nasa [folder na ito](../../sketchnotes).
 
-Maaari mo ring patakbuhin ang kurikulum na ito bilang isang standalone, offline-friendly na website gamit ang [Docsify](https://docsify.js.org/#/). [I-install ang Docsify](https://docsify.js.org/#/quickstart) sa iyong lokal na makina, pagkatapos sa root folder ng lokal na kopya ng repo na ito, i-type ang `docsify serve`. Ang website ay magsisilbi sa port 3000 sa iyong localhost: `localhost:3000`.
+ang lahat ng sketchnote, kasama ang poster na malaki ang format. Maaari mo ring patakbuhin nang lokal ang mga nakasulat na aralin gamit ang [Docsify](https://docsify.js.org/#/).
+[I-install ang Docsify](https://docsify.js.org/#/quickstart), pagkatapos ay patakbuhin ang `docsify serve`
+mula sa root ng repository.
 
-Ang offline-friendly na bersyon ng kurikulum ay magbubukas bilang isang standalone na web page: https://localhost:3000
+Buksan ang kurikulum na naka-host nang lokal sa http://localhost:3000. Nangangailangan pa rin ng koneksyon sa network ang mga asset mula sa CDN, video, at aktibidad sa cloud; hindi nangangahulugang ganap nang magagamit offline ang site kapag may lokal na server.
 
-Ang mga aralin ay naka-grupo sa 6 na bahagi:
+Bago magklase, sundin ang mga gabay sa [pag-install](INSTALLATION.md) at [pagpapatunay](VALIDATION.md) sa isang malinis na kapaligiran. Suriin ang halimbawang gagamitin mo o ang takdang-aralin, pati ang gumaganang direktoryo at inaasahang output nito. Ihiwalay ang mga TODO ng estudyante sa mga sagot na sanggunian para sa instruktor. Sa pagmamarka ng mga bukas na pagsusuri, bigyang-halaga ang ebidensiya, mga palagay, limitasyon, at malinaw na pagpapahayag sa halip na hingin ang magkakaparehong tsart o konklusyon.
+
+Para sa karagdagang pag-aaral, [Machine Learning for Beginners](https://github.com/microsoft/ML-For-Beginners) ay nagtuturo ng klasikong pagmomodelo at pagsusuri, samantalang [Web Development for Beginners](https://github.com/microsoft/Web-Dev-For-Beginners) ay tumutulong sa mga mag-aaral na palawakin ang proyektong interaktibong biswalisasyon. Opsyonal na karagdagang gawain ang mga ito, hindi kapalit ng kurso natin sa Azure Machine Learning.
+
+Nakapangkat sa 6 na bahagi ang mga aralin:
 
 - 1: Panimula
-    - 1: Pagpapakahulugan sa Data Science
+    - 1: Pagbibigay-kahulugan sa Data Science
     - 2: Etika
-    - 3: Pagpapakahulugan sa Data
+    - 3: Pagbibigay-kahulugan sa Data
     - 4: Pangkalahatang-ideya ng Probability at Statistics
 - 2: Paggawa gamit ang Data
-    - 5: Relational Databases
-    - 6: Non-Relational Databases
+    - 5: Mga Relasyonal na Database
+    - 6: Mga Di-relasyonal na Database
     - 7: Python
     - 8: Paghahanda ng Data
-- 3: Pagpapakita ng Data
-    - 9: Pagpapakita ng Dami
-    - 10: Pagpapakita ng Distribusyon
-    - 11: Pagpapakita ng Proporsyon
-    - 12: Pagpapakita ng Relasyon
-    - 13: Makabuluhang Pagpapakita
-- 4: Lifecycle ng Data Science
+- 3: Biswalisasyon ng Data
+    - 9: Biswalisasyon ng mga Dami
+    - 10: Biswalisasyon ng mga Distribusyon
+    - 11: Biswalisasyon ng mga Proporsyon
+    - 12: Biswalisasyon ng mga Ugnayan
+    - 13: Makabuluhang mga Biswalisasyon
+- 4: Siklo ng Buhay ng Data Science
     - 14: Panimula
     - 15: Pagsusuri
     - 16: Komunikasyon
 - 5: Data Science sa Cloud
     - 17: Panimula
-    - 18: Mga Low-Code na Opsyon
+    - 18: Mga Opsyon na Kaunti ang Kailangang I-code
     - 19: Azure
-- 6: Data Science sa Wild
+- 6: Data Science sa Aktuwal na Mundo
     - 20: Pangkalahatang-ideya
 
-## Ibigay ang inyong opinyon!
+## Ibahagi sa amin ang iyong mga saloobin!!
 
-Nais naming gawing epektibo ang kurikulum na ito para sa iyo at sa iyong mga estudyante. Mangyaring magbigay ng feedback sa discussion boards! Huwag mag-atubiling gumawa ng classroom area sa discussion boards para sa iyong mga estudyante.
+Nais naming maging angkop sa iyo at sa iyong mga estudyante ang kurikulum na ito. Pakibahagi ang
+iyong puna tungkol sa kurso sa [nakalaang channel sa Discord](https://aka.ms/foundry/discord).
+Panatilihin ang pribadong gawain at mga marka ng estudyante sa pribadong espasyo ng inyong klase.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang orihinal na wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

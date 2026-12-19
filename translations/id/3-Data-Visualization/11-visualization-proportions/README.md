@@ -4,19 +4,21 @@
 |:---:|
 |Memvisualisasikan Proporsi - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 
-Dalam pelajaran ini, Anda akan menggunakan dataset bertema alam untuk memvisualisasikan proporsi, seperti berapa banyak jenis jamur yang terdapat dalam dataset tertentu tentang jamur. Mari kita eksplorasi jamur yang menarik ini menggunakan dataset dari Audubon yang mencantumkan detail tentang 23 spesies jamur berinsang dalam keluarga Agaricus dan Lepiota. Anda akan bereksperimen dengan visualisasi menarik seperti:
+Dalam pelajaran ini, Anda akan memvisualisasikan **proporsi**: jumlah kategori yang dibagi dengan jumlah seluruh observasi. Dataset jamur Agaricus/Lepiota berisi 8.124 sampel hipotetis dengan 23 kolom. Jumlah baris bukanlah jumlah spesies yang berbeda atau perkiraan kelimpahannya di alam.
+
+Sampel ini digunakan untuk belajar analisis data, bukan untuk menentukan apakah jamur sungguhan aman dimakan. Anda akan membandingkan tiga cara menampilkan bagian dari keseluruhan:
 
 - Diagram lingkaran 🥧
 - Diagram donat 🍩
-- Diagram waffle 🧇
+- Diagram wafel 🧇
 
-> 💡 Sebuah proyek menarik bernama [Charticulator](https://charticulator.com) oleh Microsoft Research menawarkan antarmuka drag and drop gratis untuk visualisasi data. Dalam salah satu tutorialnya, mereka juga menggunakan dataset jamur ini! Jadi Anda bisa mengeksplorasi data sekaligus mempelajari pustakanya: [Tutorial Charticulator](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 Gunakan contoh Matplotlib dan PyWaffle dalam pelajaran ini untuk menjelajahi dataset jamur. Repositori [Charticulator milik Microsoft](https://github.com/microsoft/charticulator) telah diarsipkan; tutorial historisnya bukan jalur belajar yang wajib atau terus dipelihara.
 
 ## [Kuis sebelum pelajaran](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-## Mengenal Jamur Anda 🍄
+## Kenali jamur Anda 🍄
 
-Jamur sangat menarik. Mari kita impor dataset untuk mempelajarinya:
+Jamur sangat menarik. Mari impor dataset untuk mempelajarinya:
 
 ```python
 import pandas as pd
@@ -24,16 +26,18 @@ import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
 ```
-Sebuah tabel dicetak dengan beberapa data yang bagus untuk dianalisis:
 
-| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
+Sebuah tabel ditampilkan dengan sejumlah data menarik untuk dianalisis:
+
+
+| kelas     | bentuk tudung | permukaan tudung | warna tudung | memar | bau    | perlekatan insang | jarak insang | ukuran insang | warna insang | bentuk tangkai | akar tangkai | permukaan tangkai di atas cincin | permukaan tangkai di bawah cincin | warna tangkai di atas cincin | warna tangkai di bawah cincin | jenis selubung | warna selubung | jumlah cincin | jenis cincin | warna cetakan spora | populasi | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| Beracun   | Cembung   | Halus       | Cokelat   | Memar   | Menyengat | Bebas          | Rapat        | Sempit    | Hitam      | Membesar    | Sama       | Halus                   | Halus                   | Putih                  | Putih                  | Parsial   | Putih      | Satu        | Gantung   | Hitam             | Tersebar   | Perkotaan |
-| Dapat Dimakan | Cembung | Halus      | Kuning    | Memar   | Almond  | Bebas           | Rapat        | Lebar     | Hitam      | Membesar    | Klub       | Halus                   | Halus                   | Putih                  | Putih                  | Parsial   | Putih      | Satu        | Gantung   | Cokelat           | Banyak     | Rumput |
-| Dapat Dimakan | Lonceng | Halus      | Putih     | Memar   | Adas Manis | Bebas         | Rapat        | Lebar     | Cokelat    | Membesar    | Klub       | Halus                   | Halus                   | Putih                  | Putih                  | Parsial   | Putih      | Satu        | Gantung   | Cokelat           | Banyak     | Padang Rumput |
-| Beracun   | Cembung   | Bersisik    | Putih     | Memar   | Menyengat | Bebas          | Rapat        | Sempit    | Cokelat    | Membesar    | Sama       | Halus                   | Halus                   | Putih                  | Putih                  | Parsial   | Putih      | Satu        | Gantung   | Hitam             | Tersebar   | Perkotaan |
+| Beracun | Cembung    | Halus      | Cokelat     | Memar | Menyengat | Bebas            | Rapat        | Sempit    | Hitam      | Membesar   | Sama      | Halus                   | Halus                   | Putih                  | Putih                  | Parsial   | Putih      | Satu         | Menggantung   | Hitam             | Tersebar  | Perkotaan   |
+| Dapat dimakan    | Cembung    | Halus      | Kuning    | Memar | Almond  | Bebas            | Rapat        | Lebar     | Hitam      | Membesar   | Gada       | Halus                   | Halus                   | Putih                  | Putih                  | Parsial   | Putih      | Satu         | Menggantung   | Cokelat             | Banyak   | Rerumputan |
+| Dapat dimakan    | Lonceng      | Halus      | Putih     | Memar | Adas manis   | Bebas            | Rapat        | Lebar     | Cokelat      | Membesar   | Gada       | Halus                   | Halus                   | Putih                  | Putih                  | Parsial   | Putih      | Satu         | Menggantung   | Cokelat             | Banyak   | Padang rumput |
+| Beracun | Cembung    | Bersisik       | Putih     | Memar | Menyengat | Bebas            | Rapat        | Sempit    | Cokelat      | Membesar   | Sama      | Halus                   | Halus                   | Putih                  | Putih                  | Parsial   | Putih      | Satu         | Menggantung   | Hitam             | Tersebar  | Perkotaan   |
 
-Langsung terlihat bahwa semua data berbentuk teks. Anda harus mengonversi data ini agar dapat digunakan dalam diagram. Sebagian besar data, sebenarnya, direpresentasikan sebagai objek:
+Kolom-kolom menjelaskan kategori menggunakan teks. Untuk membuat grafik proporsi, hitung jumlah baris dalam setiap kategori; Anda tidak perlu menetapkan angka sembarang pada nama kategori. Dalam profil pengajaran pandas 2.3 di kursus ini, kolom teks tersebut menggunakan `object` dtype (tipe data):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
@@ -50,7 +54,8 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
 ```
-Ambil data ini dan ubah kolom 'class' menjadi kategori:
+
+Versi pandas yang lebih baru mungkin menyimpulkan dtype string khusus, sehingga daftar di atas bisa berbeda. Konversi opsional berikut mengubah kolom teks yang terdeteksi menjadi `category` dtype; langkah-langkah penghitungan dapat digunakan baik dengan kolom teks maupun kolom kategoris.
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
@@ -58,46 +63,52 @@ mushrooms[cols] = mushrooms[cols].astype('category')
 ```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
 ```
 
-Sekarang, jika Anda mencetak data jamur, Anda dapat melihat bahwa data tersebut telah dikelompokkan ke dalam kategori berdasarkan kelas beracun/dapat dimakan:
+`edibleclass` adalah ringkasan baru yang dikelompokkan menurut kelas dapat dimakan/dan beracun; baris asli dalam `mushrooms` tetap tersedia. `count()` menghitung entri yang bukan nilai hilang pada setiap kolom. Di sini jumlah tersebut sama karena kolom yang digunakan untuk grafik ini tidak memiliki nilai yang hilang.
 
-|           | cap-shape | cap-surface | cap-color | bruises | odor | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | ... | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
-| --------- | --------- | ----------- | --------- | ------- | ---- | --------------- | ------------ | --------- | ---------- | ----------- | --- | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| class     |           |             |           |         |      |                 |              |           |            |             |     |                          |                        |                        |           |            |             |           |                   |            |         |
-| Dapat Dimakan | 4208  | 4208        | 4208      | 4208    | 4208 | 4208            | 4208         | 4208      | 4208       | 4208        | ... | 4208                     | 4208                   | 4208                   | 4208      | 4208       | 4208        | 4208      | 4208              | 4208       | 4208    |
-| Beracun   | 3916      | 3916        | 3916      | 3916    | 3916 | 3916            | 3916         | 3916      | 3916       | 3916        | ... | 3916                     | 3916                   | 3916                   | 3916      | 3916       | 3916        | 3916      | 3916              | 3916       | 3916    |
 
-Jika Anda mengikuti urutan yang disajikan dalam tabel ini untuk membuat label kategori kelas Anda, Anda dapat membuat diagram lingkaran:
+| Kelas | Jumlah sampel | Proporsi dari 8.124 sampel |
+| --- | ---: | ---: |
+| Dapat dimakan | 4,208 | 51.8% |
+| Beracun | 3,916 | 48.2% |
 
-## Lingkaran!
+Tabel ringkas ini merangkum jumlah yang digunakan di bawah. Kolom sumber `population` berisi label kategori seperti “Tersebar”; `edibleclass['population']` berisi **jumlah entri yang bukan nilai hilang**, bukan populasi jamur yang diukur.
+
+Jika Anda mengikuti urutan yang ditampilkan dalam tabel ini untuk membuat label kategori kelas, Anda dapat membuat diagram lingkaran:
+
+## Diagram lingkaran!
+
+Sebuah **diagram lingkaran** membagi lingkaran menjadi irisan yang sebanding dengan jumlah. Gunakan kategori yang saling eksklusif dan secara bersama-sama mencakup keseluruhan yang dinyatakan. Sertakan tabel jumlah di samping grafik agar pembaca tidak perlu memperkirakan nilai dari sudut irisan.
 
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
 ```
-Voila, sebuah diagram lingkaran yang menunjukkan proporsi data ini berdasarkan dua kelas jamur. Sangat penting untuk memastikan urutan label benar, terutama di sini, jadi pastikan untuk memverifikasi urutan array label yang dibuat!
 
-![diagram lingkaran](../../../../3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png)
+Voila, diagram lingkaran yang menunjukkan proporsi data ini berdasarkan dua kelas jamur tersebut. Urutan label sangat penting, terutama di sini, jadi pastikan untuk memeriksa urutan saat larik label dibuat!
 
-## Donat!
+![diagram lingkaran](../../../../translated_images/id/pie1-wb.e201f2fcc3354131.webp)
 
-Diagram lingkaran yang sedikit lebih menarik secara visual adalah diagram donat, yaitu diagram lingkaran dengan lubang di tengah. Mari kita lihat data kita menggunakan metode ini.
+## Diagram donat!
 
-Lihat berbagai habitat tempat jamur tumbuh:
+Diagram yang sedikit lebih menarik secara visual adalah diagram donat, yaitu diagram lingkaran dengan lubang di tengahnya. Mari kita lihat data kita menggunakan metode ini.
+
+Perhatikan berbagai habitat tempat jamur tumbuh:
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
 ```
-Di sini, Anda mengelompokkan data berdasarkan habitat. Ada 7 habitat yang tercantum, jadi gunakan itu sebagai label untuk diagram donat Anda:
+
+Di sini, Anda mengelompokkan data berdasarkan habitat. Ada 7 habitat yang tercantum, jadi gunakan semuanya sebagai label diagram donat Anda:
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -112,68 +123,64 @@ plt.title('Mushroom Habitats')
 plt.show()
 ```
 
-![diagram donat](../../../../3-Data-Visualization/11-visualization-proportions/images/donut-wb.png)
+![diagram donat](../../../../translated_images/id/donut-wb.be3c12a22712302b.webp)
 
-Kode ini menggambar diagram dan lingkaran tengah, lalu menambahkan lingkaran tengah tersebut ke dalam diagram. Ubah lebar lingkaran tengah dengan mengubah `0.40` ke nilai lain.
+Kode ini menambahkan lingkaran putih di atas bagian tengah diagram lingkaran. Ubah `0.40` untuk menyesuaikan radius lubang, bukan proporsi dasarnya. Untuk tujuh kategori, diagram batang horizontal berlabel sering kali lebih mudah dibandingkan daripada irisan.
 
-Diagram donat dapat disesuaikan dengan berbagai cara untuk mengubah label. Label khususnya dapat disorot untuk meningkatkan keterbacaan. Pelajari lebih lanjut di [dokumentasi](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
+Diagram donat dapat disesuaikan dengan beberapa cara untuk mengubah label. Secara khusus, label dapat ditonjolkan agar lebih mudah dibaca. Pelajari lebih lanjut di [dokumentasi](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
-Sekarang setelah Anda tahu cara mengelompokkan data dan menampilkannya sebagai lingkaran atau donat, Anda dapat mengeksplorasi jenis diagram lainnya. Cobalah diagram waffle, yang merupakan cara berbeda untuk mengeksplorasi kuantitas.
+Sekarang setelah Anda mengetahui cara mengelompokkan data lalu menampilkannya sebagai diagram lingkaran atau donat, Anda dapat menjelajahi jenis grafik lainnya. Cobalah diagram wafel, cara lain untuk menjelajahi kuantitas.
 
-## Waffle!
+## Diagram wafel!
 
-Diagram tipe 'waffle' adalah cara berbeda untuk memvisualisasikan kuantitas sebagai array 2D dari kotak-kotak. Cobalah memvisualisasikan jumlah warna topi jamur yang berbeda dalam dataset ini. Untuk melakukannya, Anda perlu menginstal pustaka pembantu bernama [PyWaffle](https://pypi.org/project/pywaffle/) dan menggunakan Matplotlib:
+Diagram “wafel” menampilkan proporsi sebagai kisi persegi. Gunakan [PyWaffle](https://pywaffle.readthedocs.io/) dari [lingkungan kursus bersama](../../INSTALLATION.md); siapkan sebelum membuka notebook, bukan dengan memasang paket di dalam sel analisis.
 
-```python
-pip install pywaffle
-```
-
-Pilih segmen data Anda untuk dikelompokkan:
+Pilih segmen data untuk dikelompokkan:
 
 ```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
 ```
 
-Buat diagram waffle dengan membuat label lalu mengelompokkan data Anda:
+Buat diagram wafel dengan membuat label, lalu mengelompokkan data:
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
 ```
 
-Menggunakan diagram waffle, Anda dapat dengan jelas melihat proporsi warna topi dalam dataset jamur ini. Menariknya, ada banyak jamur dengan topi hijau!
+Masing-masing dari 1.000 ubin mewakili sekitar 0,1% observasi. Membulatkan kuota tepat ke bawah lalu menetapkan sisa ubin berdasarkan sisa pecahan terbesar membuat jumlah total tepat 1.000; selisih setiap kategori dari proporsi tepatnya kurang dari satu ubin. Label dan warna mengikuti indeks kategori yang sama, sehingga keduanya tidak mungkin berbeda tanpa terdeteksi. Sampel hipotetis ini digunakan untuk analisis, bukan sebagai panduan apakah jamur dapat dimakan.
 
-![diagram waffle](../../../../3-Data-Visualization/11-visualization-proportions/images/waffle.png)
+![diagram wafel](../../../../translated_images/id/waffle.5455dbae4ccf17d5.webp)
 
-✅ Pywaffle mendukung ikon dalam diagram yang menggunakan ikon apa pun yang tersedia di [Font Awesome](https://fontawesome.com/). Lakukan beberapa eksperimen untuk membuat diagram waffle yang lebih menarik menggunakan ikon alih-alih kotak.
+✅ PyWaffle juga mendukung ikon dari sumber daya Font Awesome yang disertakan; ikon yang tersedia bergantung pada versi terpasang. Jika mencoba ikon, jaga ukurannya tetap konsisten dan cantumkan jumlah atau persentase dalam teks, alih-alih hanya mengandalkan warna.
 
-Dalam pelajaran ini, Anda mempelajari tiga cara untuk memvisualisasikan proporsi. Pertama, Anda perlu mengelompokkan data Anda ke dalam kategori dan kemudian memutuskan cara terbaik untuk menampilkan data - lingkaran, donat, atau waffle. Semuanya menarik dan memberikan gambaran instan tentang dataset kepada pengguna.
+Anda telah berlatih tiga cara menampilkan bagian dari keseluruhan. Sebelum memilih salah satunya, pastikan kategorinya tidak tumpang tindih dan jumlahnya sama dengan total yang dinyatakan. Sediakan jumlah pasti dan gunakan diagram batang jika perbandingan yang presisi lebih penting daripada tampilan bagian terhadap keseluruhan.
 
 ## 🚀 Tantangan
 
-Cobalah membuat ulang diagram menarik ini di [Charticulator](https://charticulator.com).
+Gunakan Matplotlib untuk membandingkan jumlah kategori yang sama dalam diagram lingkaran dan diagram batang. Pertahankan konsistensi label dan warna kategori, lalu jelaskan grafik mana yang memudahkan perbandingan selisih kecil.
+
 ## [Kuis setelah pelajaran](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-Terkadang tidak jelas kapan harus menggunakan diagram lingkaran, donat, atau waffle. Berikut beberapa artikel untuk dibaca tentang topik ini:
+Terkadang tidak jelas kapan sebaiknya menggunakan diagram lingkaran, donat, atau wafel. Berikut beberapa artikel untuk dibaca tentang topik ini:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -183,7 +190,7 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Lakukan penelitian untuk menemukan lebih banyak informasi tentang keputusan yang membingungkan ini.
+Lakukan riset untuk menemukan informasi lebih lanjut tentang keputusan yang sulit ini.
 
 ## Tugas
 
@@ -191,5 +198,7 @@ Lakukan penelitian untuk menemukan lebih banyak informasi tentang keputusan yang
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang berwenang. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemah manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

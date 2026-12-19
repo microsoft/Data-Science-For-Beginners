@@ -1,171 +1,171 @@
-# Creando Visualizaciones Significativas
+# Crear visualizaciones significativas
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/es/13-MeaningfulViz.4db6f1997e519908.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/es/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Visualizaciones Significativas - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
+| Visualizaciones significativas - _Apunte visual de [@nitya](https://twitter.com/nitya)_ |
 
-> "Si torturas los datos lo suficiente, confesarán cualquier cosa" -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> «Si torturas los datos el tiempo suficiente, confesarán cualquier cosa» -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-Una de las habilidades básicas de un científico de datos es la capacidad de crear una visualización de datos significativa que ayude a responder preguntas. Antes de visualizar tus datos, debes asegurarte de que hayan sido limpiados y preparados, como lo hiciste en lecciones anteriores. Después de eso, puedes comenzar a decidir cómo presentar mejor los datos.
+Una de las habilidades básicas de un científico de datos es la capacidad de crear una visualización de datos significativa que ayude a responder las preguntas que puedas tener. Antes de visualizar tus datos, debes asegurarte de que se hayan limpiado y preparado, como hiciste en las lecciones anteriores. Después, puedes empezar a decidir cuál es la mejor manera de presentar los datos.
 
-En esta lección, revisarás:
+En esta lección, repasarás:
 
 1. Cómo elegir el tipo de gráfico adecuado
 2. Cómo evitar gráficos engañosos
 3. Cómo trabajar con el color
-4. Cómo estilizar tus gráficos para mejorar la legibilidad
-5. Cómo construir soluciones de gráficos animados o en 3D
+4. Cómo dar estilo a tus gráficos para que sean legibles
+5. Cuándo la animación o el 3D ayudan y cuándo ocultan los datos
 6. Cómo crear una visualización creativa
 
-## [Cuestionario previo a la lección](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
-## Elegir el tipo de gráfico adecuado
+## Elige el tipo de gráfico adecuado
 
-En lecciones anteriores, experimentaste con la creación de todo tipo de visualizaciones de datos interesantes utilizando Matplotlib y Seaborn para gráficos. En general, puedes seleccionar el [tipo de gráfico adecuado](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) para la pregunta que estás haciendo utilizando esta tabla:
+En lecciones anteriores, utilizaste ggplot2 y base R para crear gráficos. Elige el [tipo de gráfico adecuado](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) para la pregunta que estás planteando con esta tabla:
 
-| Necesitas:                 | Deberías usar:                  |
+| Necesitas:               | Deberías usar:                 |
 | -------------------------- | ------------------------------- |
-| Mostrar tendencias en el tiempo | Línea                          |
-| Comparar categorías         | Barra, Pastel                   |
-| Comparar totales            | Pastel, Barra apilada           |
-| Mostrar relaciones          | Dispersión, Línea, Faceta, Línea dual |
-| Mostrar distribuciones      | Dispersión, Histograma, Caja    |
-| Mostrar proporciones        | Pastel, Donut, Waffle           |
+| Mostrar tendencias de datos a lo largo del tiempo | Líneas                            |
+| Comparar categorías         | Barras con una línea de base en cero        |
+| Comparar totales y partes   | Barras, barras apiladas                |
+| Mostrar relaciones         | Dispersión; usa facetas para comparar grupos |
+| Mostrar distribuciones         | Histograma, caja, violín          |
+| Mostrar proporciones           | Barras; gráfico circular, de anillo o de waffle para unas pocas partes de un todo |
 
-> ✅ Dependiendo de la composición de tus datos, es posible que necesites convertirlos de texto a numérico para que un gráfico determinado los soporte.
+> ✅ Convierte el texto numérico en números antes de graficar y comprueba las unidades y los valores faltantes. Usa líneas solo cuando tenga sentido conectar las observaciones, como en una secuencia temporal; los nombres de categorías no forman automáticamente una escala continua.
 
-## Evitar el engaño
+## Evita engañar
 
-Incluso si un científico de datos es cuidadoso al elegir el gráfico adecuado para los datos correctos, hay muchas maneras en que los datos pueden ser mostrados para probar un punto, a menudo a costa de socavar los datos mismos. ¡Existen muchos ejemplos de gráficos e infografías engañosos!
+Aunque un científico de datos tenga cuidado de elegir el gráfico adecuado para los datos correctos, hay muchas maneras de presentar los datos para demostrar algo, a menudo a costa de socavar los propios datos. Hay muchos ejemplos de gráficos e infografías engañosos!
 
-[![Cómo los gráficos engañan por Alberto Cairo](../../../../../translated_images/es/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "Cómo los gráficos engañan")
+[![Cómo mienten los gráficos, de Alberto Cairo](../../../../../translated_images/es/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
 > 🎥 Haz clic en la imagen de arriba para ver una charla sobre gráficos engañosos
 
-Este gráfico invierte el eje X para mostrar lo opuesto a la verdad, basado en la fecha:
+Este gráfico invierte el eje X para mostrar lo contrario de la realidad según la fecha:
 
 ![gráfico malo 1](../../../../../translated_images/es/bad-chart-1.596bc93425a8ac30.webp)
 
-[Este gráfico](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) es aún más engañoso, ya que el ojo se dirige hacia la derecha para concluir que, con el tiempo, los casos de COVID han disminuido en los diversos condados. De hecho, si miras de cerca las fechas, encontrarás que han sido reorganizadas para dar esa engañosa tendencia descendente.
+[Este gráfico](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) es aún más engañoso, ya que la vista se dirige hacia la derecha y lleva a concluir que, con el tiempo, los casos de COVID han disminuido en los distintos condados. De hecho, si miras las fechas con atención, verás que se han reorganizado para crear esa engañosa tendencia descendente.
 
 ![gráfico malo 2](../../../../../translated_images/es/bad-chart-2.62edf4d2f30f4e51.webp)
 
-Este ejemplo notorio utiliza color Y un eje Y invertido para engañar: en lugar de concluir que las muertes por armas aumentaron después de la aprobación de legislación favorable a las armas, de hecho el ojo es engañado para pensar que lo opuesto es cierto:
+Este ejemplo usa el color y un eje vertical invertido: las cifras de muertes más altas aparecen en la parte inferior de la página. Esto puede hacer que un aumento parezca una disminución. La fecha de una ley en el gráfico no demuestra por sí sola que la ley haya causado un cambio:
 
 ![gráfico malo 3](../../../../../translated_images/es/bad-chart-3.e201e2e915a230bc.webp)
 
-Este extraño gráfico muestra cómo la proporción puede ser manipulada, con un efecto hilarante:
+Este extraño gráfico muestra cómo se puede manipular una proporción, con resultados hilarantes:
 
 ![gráfico malo 4](../../../../../translated_images/es/bad-chart-4.8872b2b881ffa96c.webp)
 
-Comparar lo incomparable es otra táctica dudosa. Hay un [sitio web maravilloso](https://tylervigen.com/spurious-correlations) dedicado a 'correlaciones espurias' que muestra 'hechos' correlacionando cosas como la tasa de divorcio en Maine y el consumo de margarina. Un grupo de Reddit también recopila los [usos feos](https://www.reddit.com/r/dataisugly/top/?t=all) de los datos.
+Una **correlación espuria** es una asociación estadística aparente que no demuestra una relación causal significativa. [Correlaciones espurias](https://tylervigen.com/spurious-correlations) lo ilustra con series temporales no relacionadas, como las tasas de divorcio y el consumo de margarina. Un grupo de Reddit también recopila [gráficos engañosos o confusos](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-Es importante entender lo fácil que es engañar al ojo con gráficos engañosos. Incluso si la intención del científico de datos es buena, la elección de un mal tipo de gráfico, como un gráfico de pastel que muestra demasiadas categorías, puede ser engañosa.
+Es importante entender lo fácil que es engañar a la vista con gráficos engañosos. Aunque la intención del científico de datos sea buena, elegir un tipo de gráfico inadecuado, como un gráfico circular con demasiadas categorías, puede resultar engañoso.
 
 ## Color
 
-Viste en el gráfico de 'violencia con armas en Florida' cómo el color puede proporcionar una capa adicional de significado a los gráficos, especialmente aquellos que no están diseñados utilizando bibliotecas como ggplot2 y RColorBrewer, que vienen con varias bibliotecas y paletas de colores verificadas. Si estás creando un gráfico manualmente, estudia un poco sobre [teoría del color](https://colormatters.com/color-and-design/basic-color-theory).
+En el gráfico «Violencia armada en Florida» de arriba, viste cómo el color puede aportar una capa adicional de significado a los gráficos, sobre todo a los que no se diseñan con bibliotecas como ggplot2 y RColorBrewer, que incluyen diversas paletas y bibliotecas de colores revisadas. Si vas a hacer un gráfico a mano, dedica un poco de tiempo a estudiar la [teoría del color](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Ten en cuenta, al diseñar gráficos, que la accesibilidad es un aspecto importante de la visualización. Algunos de tus usuarios podrían ser daltónicos: ¿tu gráfico se muestra bien para usuarios con discapacidades visuales?
+> ✅ No dependas únicamente del color. Añade etiquetas directas, formas de marcador o estilos de línea distinguibles, contraste suficiente y un resumen textual o una tabla de datos. La información sobre herramientas debe complementar, no sustituir, la información disponible sin pasar el cursor por encima.
 
-Ten cuidado al elegir colores para tu gráfico, ya que el color puede transmitir un significado que no pretendes. Las 'damas rosadas' en el gráfico de 'altura' arriba transmiten un significado distintivamente 'femenino' que añade a lo extraño del gráfico en sí.
+El significado de los colores varía según la cultura y el contexto; el rojo no siempre significa peligro ni el verde, éxito. Explica la correspondencia mediante etiquetas en vez de esperar que los lectores la deduzcan.
 
-Aunque el [significado del color](https://colormatters.com/color-symbolism/the-meanings-of-colors) puede ser diferente en distintas partes del mundo y tiende a cambiar según su tono, generalmente los significados de los colores incluyen:
+Elige una paleta según el tipo de variable que tengas:
 
-| Color  | Significado         |
-| ------ | ------------------- |
-| rojo   | poder               |
-| azul   | confianza, lealtad  |
-| amarillo | felicidad, precaución |
-| verde  | ecología, suerte, envidia |
-| púrpura | felicidad           |
-| naranja | vitalidad           |
+| Variable | Paleta | Ejemplo |
+| --- | --- | --- |
+| Categorías sin orden | Colores distintos sin jerarquía implícita | Especies de aves |
+| Valores numéricos ordenados | Secuencial: progresión clara de claro a oscuro | Producción de menor a mayor |
+| Valores en torno a un punto medio significativo | Divergente: dos direcciones que se alejan de un centro neutro | Cambio por debajo o por encima de cero |
 
-Si se te asigna la tarea de construir un gráfico con colores personalizados, asegúrate de que tus gráficos sean accesibles y que el color que elijas coincida con el significado que intentas transmitir.
+## Dale estilo a tus gráficos para que sean legibles
 
-## Estilizar tus gráficos para mejorar la legibilidad
+Los gráficos no son significativos si no se pueden leer. Elige un tamaño que mantenga legibles las etiquetas. Si una variable categórica tiene muchas etiquetas largas, como nombres de estados, usa barras horizontales o divide el gráfico en paneles más pequeños.
 
-Los gráficos no son significativos si no son legibles. Tómate un momento para considerar el estilo del ancho y la altura de tu gráfico para que se escale bien con tus datos. Si una variable (como los 50 estados) necesita ser mostrada, muéstralos verticalmente en el eje Y si es posible para evitar un gráfico con desplazamiento horizontal.
+Etiqueta los ejes, incluye una leyenda si es necesario y ofrece información sobre herramientas para facilitar la comprensión de los datos.
 
-Etiqueta tus ejes, proporciona una leyenda si es necesario y ofrece información emergente para una mejor comprensión de los datos.
-
-Si tus datos son textuales y extensos en el eje X, puedes inclinar el texto para mejorar la legibilidad. [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) ofrece gráficos en 3D, si tus datos lo permiten. Se pueden producir visualizaciones de datos sofisticadas utilizando esta herramienta.
+Si las etiquetas son largas, prueba a ajustarlas en varias líneas antes de girarlas. El paquete opcional [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) puede representar datos tridimensionales, pero la perspectiva puede ocultar puntos y distorsionar las comparaciones. Prefiere una vista bidimensional o paneles pequeños, a menos que la tercera dimensión responda a tu pregunta. Esta lección no requiere instalar plot3D.
 
 ![gráficos 3D](../../../../../translated_images/es/3d.db1734c151eee87d.webp)
 
-## Animación y visualización de gráficos en 3D
+## Visualización de gráficos con animación y en 3D
 
-Algunas de las mejores visualizaciones de datos hoy en día son animadas. Shirley Wu tiene ejemplos increíbles hechos con D3, como '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', donde cada flor es una visualización de una película. Otro ejemplo para The Guardian es 'bussed out', una experiencia interactiva que combina visualizaciones con Greensock y D3 más un formato de artículo narrativo para mostrar cómo Nueva York maneja su problema de personas sin hogar enviándolas fuera de la ciudad.
+La animación puede ayudar a los lectores a seguir una transición, pero también puede distraer o dificultar recordar las comparaciones. Al diseñar un gráfico animado, ofrece controles de pausa, respeta las preferencias de movimiento reducido y proporciona un resumen estático.
 
-![busing](../../../../../translated_images/es/busing.8157cf1bc89a3f65.webp)
+Un ejemplo histórico es el proyecto del Guardian *Bussed Out*, que combina mapas y gráficos interactivos con un artículo con desplazamiento para investigar programas que trasladan a personas sin hogar por todo Estados Unidos. Tómalo como ejemplo de narración, no como una guía actual para configurar una biblioteca.
 
-> "Bussed Out: Cómo Estados Unidos mueve a sus personas sin hogar" de [The Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Visualizaciones por Nadieh Bremer & Shirley Wu
+![traslado en autobús](../../../../../translated_images/es/busing.8157cf1bc89a3f65.webp)
 
-Aunque esta lección no es suficiente para profundizar en estas poderosas bibliotecas de visualización, intenta usar D3 en una aplicación Vue.js utilizando una biblioteca para mostrar una visualización del libro "Las amistades peligrosas" como una red social animada.
+> «Bussed Out: How America Moves its Homeless» de [The Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Visualizaciones de Nadieh Bremer y Shirley Wu
 
-> "Les Liaisons Dangereuses" es una novela epistolar, o una novela presentada como una serie de cartas. Escrita en 1782 por Choderlos de Laclos, cuenta la historia de las maniobras sociales viciosas y moralmente corruptas de dos protagonistas enfrentados de la aristocracia francesa del siglo XVIII, el Vizconde de Valmont y la Marquesa de Merteuil. Ambos encuentran su final trágico, pero no sin causar un gran daño social. La novela se desarrolla como una serie de cartas escritas a varias personas en sus círculos, tramando venganzas o simplemente causando problemas. Crea una visualización de estas cartas para descubrir los principales personajes de la narrativa, de manera visual.
+Aunque esta lección no basta para enseñar en profundidad estas potentes bibliotecas de visualización, prueba D3 en una aplicación Vue.js usando una biblioteca para mostrar una visualización del libro «Las amistades peligrosas» como una red social animada.
 
-Completarás una aplicación web que mostrará una vista animada de esta red social. Utiliza una biblioteca que fue creada para generar una [visualización de una red](https://github.com/emiliorizzo/vue-d3-network) usando Vue.js y D3. Cuando la aplicación esté funcionando, puedes mover los nodos en la pantalla para reorganizar los datos.
+> *Las amistades peligrosas* (1782), de Choderlos de Laclos, es una **novela epistolar**: una historia contada a través de cartas. Entre sus personajes están el vizconde de Valmont y la marquesa de Merteuil. Mapear remitentes y destinatarios permite explorar quién se comunica con quién sin tratar el gráfico como una representación completa de la historia.
 
-![liaisons](../../../../../translated_images/es/liaisons.90ce7360bcf84765.webp)
+Completarás una aplicación web usando [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3 y la compilación de compatibilidad de Vue. Un **nodo** representa a un personaje; un **enlace**, o arista, representa una carta. Una simulación de fuerzas mueve los nodos para crear una distribución legible. Al arrastrar los nodos, cambian sus posiciones, no los datos de correspondencia subyacentes. Las distancias son decisiones de distribución, no medidas de amistad o importancia.
 
-## Proyecto: Construir un gráfico para mostrar una red usando D3.js
+El componente de grafo antiguo se conserva para este ejercicio; no se presenta como una implementación nativa de Vue 3. Usa las dependencias incluidas en el proyecto en lugar de sustituirlas por versiones de un tutorial externo. La vista animada no ofrece una alternativa accesible completa: al adaptarla para otras personas, incluye una tabla de remitentes y destinatarios y un resumen textual.
 
-> Esta carpeta de lección incluye una carpeta `solution` donde puedes encontrar el proyecto completo como referencia.
+![amistades peligrosas](../../../../../translated_images/es/liaisons.90ce7360bcf84765.webp)
 
-1. Sigue las instrucciones en el archivo README.md en la carpeta raíz del proyecto inicial. Asegúrate de tener NPM y Node.js funcionando en tu máquina antes de instalar las dependencias del proyecto.
+## Proyecto: crea un gráfico para mostrar una red con D3.js
 
-2. Abre la carpeta `starter/src`. Encontrarás una carpeta `assets` donde puedes encontrar un archivo .json con todas las cartas de la novela, numeradas, con una anotación de 'to' y 'from'.
+> Esta ruta de R comparte el proyecto inicial de JavaScript [inicial](../../13-meaningful-visualizations/starter/README.md) y la [solución](../../13-meaningful-visualizations/solution/README.md) con la ruta de Python; no hay aplicaciones web locales separadas.
 
-3. Completa el código en `components/Nodes.vue` para habilitar la visualización. Busca el método llamado `createLinks()` y añade el siguiente bucle anidado.
+1. Sigue las instrucciones del archivo README del proyecto inicial compartido que se enlaza arriba. Asegúrate de tener npm y una versión compatible de Node.js antes de instalar las dependencias del proyecto.
 
-Recorre el objeto .json para capturar los datos de 'to' y 'from' de las cartas y construye el objeto `links` para que la biblioteca de visualización pueda consumirlo:
+2. Abre `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Su `assets` carpeta contiene las cartas, numeradas y anotadas con los campos «to» y «from».
+
+3. Completa `createLinks()` en `components/Nodes.vue` usando la tabla de consulta de abajo. Los nombres deben coincidir exactamente; ambos conjuntos de datos usan de forma coherente `Cécile Volanges` (incluida la carta 1, cuyo nombre original estaba escrito `Cécile de Volanges`).
+
+Crea una tabla de consulta que relacione los nombres de los personajes con los ID de nodo y, luego, crea una entrada en el arreglo `links` por cada carta. Rechaza los nombres desconocidos en vez de conectar silenciosamente una carta con el personaje equivocado:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Ejecuta tu aplicación desde la terminal (npm run serve) y disfruta de la visualización.
+Comprueba la pertenencia con `Map.has`: el ID del nodo `0` es válido, pero un nombre desconocido debe generar un error en vez de reutilizar los extremos de la carta anterior. Al reconstruir el arreglo, reemplázalo en lugar de duplicar las aristas. Consulta la [lección compartida](../../13-meaningful-visualizations/README.md) para ver el comando de regresión del grafo y los 176 enlaces esperados entre 15 nodos.
+
+Ejecuta `npm run serve` desde el directorio compartido del proyecto inicial e inspecciona el grafo. Compara varios enlaces con los registros de las cartas antes de interpretar la red.
 
 ## 🚀 Desafío
 
-Haz un recorrido por internet para descubrir visualizaciones engañosas. ¿Cómo engaña el autor al usuario y es intencional? Intenta corregir las visualizaciones para mostrar cómo deberían verse.
+Haz un recorrido por internet para descubrir visualizaciones engañosas. ¿Cómo engaña el autor al usuario y lo hace intencionalmente? Intenta corregir las visualizaciones para mostrar cómo deberían verse.
 
-## [Cuestionario posterior a la lección](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-## Revisión y autoestudio
+## Repaso y estudio autónomo
 
-Aquí hay algunos artículos para leer sobre visualización de datos engañosa:
+Aquí tienes algunos artículos sobre visualización engañosa de datos:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Echa un vistazo a estas visualizaciones interesantes de activos y artefactos históricos:
+Explora estas visualizaciones de bienes y artefactos históricos:
 
 https://handbook.pubpub.org/
 
-Revisa este artículo sobre cómo la animación puede mejorar tus visualizaciones:
+Lee este artículo sobre cómo la animación puede mejorar tus visualizaciones:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## Tarea
 
-[Construye tu propia visualización personalizada](assignment.md)
+[Crea tu propia visualización personalizada](../../13-meaningful-visualizations/assignment.md)
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,13 +2,21 @@
 
 ## Instructions
 
-Dans cette leçon, vous avez commencé à examiner un ensemble de données sur les abeilles et leur production de miel sur une période marquée par des pertes globales dans la population des colonies d'abeilles. Explorez plus en profondeur cet ensemble de données et construisez un notebook capable de raconter l'histoire de la santé de la population d'abeilles, état par état et année par année. Découvrez-vous quelque chose d'intéressant dans cet ensemble de données ?
+Dans cette leçon, vous avez étudié les données sur la production de miel et le nombre de colonies de 1998 à 2012. Créez un notebook comparant les États et les années à l’aide d’au moins trois types de graphiques différents. Les apprenants de la filière R peuvent utiliser un script R annoté contenant les mêmes graphiques et explications.
 
-## Grille d'évaluation
+Choisissez des questions auxquelles les données peuvent répondre : comment la production, le rendement par colonie ou le prix nominal d’un État ont-ils évolué ? Indiquez les unités et précisez si une statistique récapitulative correspond à un total, à une moyenne non pondérée ou à un rendement pondéré par le nombre de colonies. Vérifiez les lacunes dans la couverture des États par année/avant de comparer les totaux.
 
-| Exemplaire                                                                                                                                               | Adéquat                                  | À améliorer                              |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
-| Un notebook est présenté avec une histoire annotée par au moins trois graphiques différents montrant des aspects de l'ensemble de données, état par état et année par année | Le notebook manque un de ces éléments    | Le notebook manque deux de ces éléments |
+Présentez un constat et une limite. Le nombre de colonies et le rendement en miel ne mesurent pas directement la santé des abeilles individuelles, les maladies ou le syndrome d’effondrement des colonies. Ne présentez pas une association comme la preuve d’une cause et n’extrapolez pas ces données historiques à la situation actuelle.
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne sommes pas responsables des malentendus ou des interprétations erronées résultant de l'utilisation de cette traduction.
+## Barème
+
+| Excellent                                                                                                                                               | Satisfaisant                                 | À améliorer                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| Le notebook présente un récit annoté accompagné d’au moins trois types de graphiques différents illustrant divers aspects du jeu de données, d’un État à l’autre et d’une année à l’autre | Il manque un de ces éléments dans le notebook | Il manque deux de ces éléments dans le notebook |
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

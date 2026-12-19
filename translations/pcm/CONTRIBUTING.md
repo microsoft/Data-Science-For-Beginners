@@ -22,13 +22,21 @@ or send email to [opencode@microsoft.com](mailto:opencode@microsoft.com) if you 
 
 ### Report Bugs
 
-Before you go report bug, abeg check di issues wey don dey already so you no go repeat di same thing. If you wan report bug, abeg add plenty details:
+If na course or setup question, ask for the
+[dedicated Discord channel](https://aka.ms/foundry/discord).
+If na lesson or sample bug wey person fit reproduce, check the existing
+[issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) make you no duplicate am.
+If you no sure whether the problem na bug, ask for Discord and share wetin you don try.
+When you create bug report, include as many details as you fit:
 
 - **Use clear and correct title**
 - **Explain di steps wey fit make di problem show**
 - **Add example** (code snippets, screenshots)
 - **Talk wetin you see and wetin you dey expect**
 - **Add your environment details** (OS, Python version, browser)
+
+No put login details or private information for reports or screenshots. Report any suspected
+security vulnerabilities privately as dem describe am for [SECURITY.md](SECURITY.md).
 
 ### Suggest Improvements
 
@@ -65,11 +73,11 @@ We dey welcome code contributions like:
 
 Before you start, make sure say you get:
 
-1. GitHub account
-2. Git for your system
-3. Python 3.7+ and Jupyter
-4. Node.js and npm (if na quiz app you wan work on)
-5. You sabi di curriculum structure
+1. One GitHub account
+2. Git wey don install for your system
+3. Python 3.12 or 3.13 and di root `requirements.txt` environment wey dem dey use for local Python lessons
+4. Node.js and npm (for contributions to di quiz app)
+5. Make you sabi how di curriculum dey arranged
 
 Check [INSTALLATION.md](INSTALLATION.md) for setup instructions.
 
@@ -86,17 +94,18 @@ Check [INSTALLATION.md](INSTALLATION.md) for setup instructions.
    git remote add upstream https://github.com/microsoft/Data-Science-For-Beginners.git
    ```
 
-
 ### Create Branch
 
 Create new branch for your work:  
+
 ```bash
 git checkout -b feature/your-feature-name
 # or
 git checkout -b fix/your-bug-fix
 ```
-  
+
 Branch naming style:  
+
 - `feature/` - For new features or lessons  
 - `fix/` - For bug fixes  
 - `docs/` - For documentation changes  
@@ -153,6 +162,7 @@ If you wan add or change lesson:
 ### For Python Code
 
 Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/) style guide:  
+
 ```python
 # Good practices
 import pandas as pd
@@ -168,30 +178,29 @@ def calculate_mean(data):
     """
     return sum(data) / len(data)
 ```
-  
 
 ### For Quiz App Contributions
 
 If you dey work on di quiz app:
 
-1. **Test am for your computer**:  
+1. **Test am for local**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
-  
-2. **Run linter**:  
+
+2. **Run linter**:
    ```bash
    npm run lint
    ```
-  
-3. **Make sure e build well**:  
+
+3. **Build am successfully**:
    ```bash
    npm run build
    ```
-  
-4. **Follow Vue.js style guide** and di pattern wey dey already  
+
+4. **Follow Vue.js style guide** and di patterns wey don dey
 
 ### For Translations
 
@@ -235,7 +244,6 @@ If you wan add or update translations:
    ```bash
    git push origin feature/your-feature-name
    ```
-  
 
 ### Create di Pull Request
 
@@ -248,11 +256,13 @@ If you wan add or update translations:
 ### PR Title Style
 
 Use clear, correct title like dis:  
-```
+
+```text
 [Component] Brief description
 ```
-  
+
 Examples:  
+
 - `[Lesson 7] Fix Python notebook import error`  
 - `[Quiz App] Add German translation`  
 - `[Docs] Update README with new prerequisites`  
@@ -290,7 +300,6 @@ For your PR description, talk about:
    git pull upstream main
    git push origin main
    ```
-  
 
 ## Style Guidelines
 
@@ -319,14 +328,13 @@ For your PR description, talk about:
       """Process the input dataframe."""
       return df
   ```
-  
 
 ### JavaScript/Vue.js
 
-- Follow Vue.js 2 style guide  
-- Use di ESLint config wey we provide  
-- Write modular, reusable components  
-- Add comments for any complex logic  
+- Follow di Vue.js 3 component patterns wey dey already
+- Use di ESLint configuration wey dem provide
+- Write modular components wey fit use again
+- Add comments for complex logic
 
 ### File Arrangement
 
@@ -343,17 +351,18 @@ When you submit pull request, CLA-bot go check if you need to provide CLA and go
 
 ## Questions?
 
-- Check our [Discord Channel #data-science-for-beginners](https://aka.ms/ds4beginners/discord)  
-- Join our [Discord community](https://aka.ms/ds4beginners/discord)  
-- Look di [issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) and [pull requests](https://github.com/microsoft/Data-Science-For-Beginners/pulls) wey don dey already  
+If you need help with course or setup, ask inside the
+[Discord channel wey dem set aside](https://aka.ms/foundry/discord).
+Check [SUPPORT.md](SUPPORT.md) for setup guide and
+instructions on how to report bugs wey person fit reproduce or request new features.
 
 ## Tank You!
 
-Na your contribution dey make dis curriculum better for everybody. Tank you say you take time to contribute!  
+Na your contribution dey make dis curriculum better for everybody. Tank you say you take time to contribute!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make una sabi say automatik transleshion fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di main source wey una suppose trust. For important informashon, e good make una use professional human transleshion. We no go fit take blame for any misunderstanding or wrong interpretashon wey fit happen because una use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

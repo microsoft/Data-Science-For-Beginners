@@ -1,316 +1,380 @@
-# Data Science sa Cloud: Ang "Azure ML SDK" na Paraan
+# Data Science sa Cloud: Azure Machine Learning SDK v2
 
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/19-DataScience-Cloud.177b38fb86301fc6.webp)|
-|:---:|
-| Data Science sa Cloud: Azure ML SDK - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
+## Panimula
 
-Talaan ng mga Nilalaman:
+Sa aralin 18, ginamit mo ang Azure Machine Learning Studio upang ilarawan ang isang
+eksperimento sa pagsasanay. Dito, inilalarawan mo sa Python ang kaparehong klasikong gawain ng pag-uuri ng tabular na datos.
+Ang platform ay **Azure Machine Learning**, hindi ibang serbisyo ng AI
+.
 
-- [Data Science sa Cloud: Ang "Azure ML SDK" na Paraan](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Pre-Lecture Quiz](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [1. Panimula](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.1 Ano ang Azure ML SDK?](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.2 Pangkalahatang-ideya ng proyekto at dataset para sa prediksyon ng heart failure](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [2. Pagsasanay ng modelo gamit ang Azure ML SDK](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.1 Gumawa ng Azure ML workspace](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.2 Gumawa ng compute instance](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.3 Paglo-load ng Dataset](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.4 Paglikha ng Notebooks](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.5 Pagsasanay ng modelo](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.1 Pag-set up ng Workspace, eksperimento, compute cluster, at dataset](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.2 AutoML Configuration at pagsasanay](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [3. Pag-deploy ng modelo at paggamit ng endpoint gamit ang Azure ML SDK](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.1 Pag-save ng pinakamahusay na modelo](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.2 Pag-deploy ng Modelo](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.3 Paggamit ng Endpoint](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [🚀 Hamon](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Post-lecture quiz](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Review at Pag-aaral sa Sarili](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Takdang Aralin](../../../../5-Data-Science-In-Cloud/19-Azure)
+Magsimula nang lokal: maaari mong patunayan ang datos at buuin ang mga SDK object nang hindi nagsa-sign
+in o gumagastos. Hiwalay at tahasang pinapahintulutan ang pagsasanay at opsyonal na pag-deploy.
+Pinahihintulutan **ng mga offline na pagsusuri na mapatunayang gumagana ang cloud job o endpoint
+..**
 
-## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/36)
+[Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ds/quiz/36)
 
-## 1. Panimula
+## Mga Layunin sa Pagkatuto
 
-### 1.1 Ano ang Azure ML SDK?
+Iuugnay mo ang mga yugto ng pagkuha, pagsusuri at pagpapanatili sa lifecycle sa
+mga naka-bersyong Azure ML asset. Ang isang bersyon ay pinangalanang snapshot na nagbibigay-daan
+upang matukoy kung aling mga input ang nagbunga ng resulta.
 
-Ginagamit ng mga data scientist at AI developer ang Azure Machine Learning SDK upang bumuo at magpatakbo ng mga workflow ng machine learning gamit ang Azure Machine Learning service. Maaari kang makipag-ugnayan sa serbisyo sa anumang Python environment, kabilang ang Jupyter Notebooks, Visual Studio Code, o ang iyong paboritong Python IDE.
+Sa pagtatapos, maihahanda mo ang paghahating nakaiiwas sa data leakage, mailalarawan ang isang limitadong AutoML
+job/ng datos/na environment/at lineage ng modelo, at maipaliliwanag kung paano subukan at
+alisin ang opsyonal na authenticated managed endpoint.
 
-Pangunahing aspeto ng SDK:
+## Batayang Konsepto
 
-- Tuklasin, ihanda, at pamahalaan ang lifecycle ng iyong mga dataset na ginagamit sa mga eksperimento ng machine learning.
-- Pamahalaan ang mga cloud resource para sa monitoring, logging, at pag-oorganisa ng iyong mga eksperimento sa machine learning.
-- Mag-train ng mga modelo, lokal man o gamit ang mga cloud resource, kabilang ang GPU-accelerated na pagsasanay ng modelo.
-- Gumamit ng automated machine learning, na tumatanggap ng mga configuration parameter at training data. Awtomatiko nitong inuulit ang mga algorithm at hyperparameter settings upang mahanap ang pinakamahusay na modelo para sa prediksyon.
-- I-deploy ang mga web service upang gawing RESTful services ang iyong mga na-train na modelo na maaaring gamitin sa anumang application.
+Ang target `DEATH_EVENT` ay nangangahulugang **pagkamatay habang sinusubaybayan ang mga pasyenteng may
+heart failure**. Hindi ito nangangahulugan ng atake sa puso o pagsisimula ng heart failure. Ang
+maliit at makasaysayang dataset na ito ay para sa edukasyon, hindi para sa diagnosis, triage o paggamot.
+Nililimitahan ng magkakaibang haba ng follow-up at piling populasyon ang kakayahang mailapat sa iba.
 
-[Alamin ang higit pa tungkol sa Azure Machine Learning SDK](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+Hindi namin isinasama ang `time` (tagal ng follow-up) sa mga predictor dahil hindi ito alam sa
+iminungkahing panimulang oras ng prediksyon. Hindi nagiging validated na klinikal na modelo ang pagsasanay na ito
+dahil lamang inalis ito. Tingnan ang [aralin 18](../18-Low-Code/README.md) para sa
+mga kahulugan ng feature, pagtukoy sa pinagmulan at katugmang mga setting sa Studio.
 
-Sa [nakaraang aralin](../18-Low-Code/README.md), tinalakay natin kung paano mag-train, mag-deploy, at gumamit ng modelo sa Low code/No code na paraan. Gumamit tayo ng Heart Failure dataset upang bumuo ng modelo para sa prediksyon ng heart failure. Sa araling ito, gagawin natin ang parehong bagay ngunit gamit ang Azure Machine Learning SDK.
-
-![project-schema](../../../../5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG)
-
-### 1.2 Pangkalahatang-ideya ng proyekto at dataset para sa prediksyon ng heart failure
-
-Tingnan ang [dito](../18-Low-Code/README.md) para sa pagpapakilala ng proyekto at dataset para sa prediksyon ng heart failure.
-
-## 2. Pagsasanay ng modelo gamit ang Azure ML SDK
-
-### 2.1 Gumawa ng Azure ML workspace
-
-Para sa kasimplehan, gagamit tayo ng jupyter notebook. Ipinapalagay nito na mayroon ka nang Workspace at compute instance. Kung mayroon ka nang Workspace, maaari kang direktang tumalon sa seksyong 2.3 Paglikha ng Notebook.
-
-Kung wala pa, sundin ang mga tagubilin sa seksyong **2.1 Gumawa ng Azure ML workspace** sa [nakaraang aralin](../18-Low-Code/README.md) upang gumawa ng workspace.
-
-### 2.2 Gumawa ng compute instance
-
-Sa [Azure ML workspace](https://ml.azure.com/) na ginawa natin kanina, pumunta sa compute menu at makikita mo ang iba't ibang compute resources na magagamit.
-
-![compute-instance-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/compute-instance-1.PNG)
-
-Gumawa tayo ng compute instance upang mag-provision ng jupyter notebook.  
-1. I-click ang + New button.  
-2. Bigyan ng pangalan ang iyong compute instance.  
-3. Piliin ang iyong mga opsyon: CPU o GPU, VM size, at bilang ng core.  
-4. I-click ang Create button.  
-
-Congratulations, nakagawa ka na ng compute instance! Gagamitin natin ang compute instance na ito upang gumawa ng Notebook sa seksyong [Paglikha ng Notebooks](../../../../5-Data-Science-In-Cloud/19-Azure).
-
-### 2.3 Paglo-load ng Dataset
-
-Tingnan ang seksyong **2.3 Paglo-load ng Dataset** sa [nakaraang aralin](../18-Low-Code/README.md) kung hindi mo pa na-upload ang dataset.
-
-### 2.4 Paglikha ng Notebooks
-
-> **_NOTE:_** Para sa susunod na hakbang, maaari kang gumawa ng bagong notebook mula sa simula, o maaari mong i-upload ang [notebook na ginawa natin](../../../../5-Data-Science-In-Cloud/19-Azure/notebook.ipynb) sa iyong Azure ML Studio. Upang i-upload ito, i-click lamang ang "Notebook" menu at i-upload ang notebook.
-
-Ang mga notebook ay mahalagang bahagi ng proseso ng data science. Maaari itong gamitin upang magsagawa ng Exploratory Data Analysis (EDA), tumawag sa isang compute cluster upang mag-train ng modelo, o tumawag sa isang inference cluster upang mag-deploy ng endpoint.
-
-Upang gumawa ng Notebook, kailangan natin ng compute node na nagsisilbing jupyter notebook instance. Bumalik sa [Azure ML workspace](https://ml.azure.com/) at i-click ang Compute instances. Sa listahan ng compute instances, dapat mong makita ang [compute instance na ginawa natin kanina](../../../../5-Data-Science-In-Cloud/19-Azure).
-
-1. Sa seksyong Applications, i-click ang Jupyter option.  
-2. Lagyan ng check ang "Yes, I understand" box at i-click ang Continue button.  
-![notebook-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-1.PNG)  
-3. Dapat itong magbukas ng bagong browser tab na may jupyter notebook instance. I-click ang "New" button upang gumawa ng notebook.  
-
-![notebook-2](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-2.PNG)
-
-Ngayon na mayroon na tayong Notebook, maaari na tayong magsimula sa pagsasanay ng modelo gamit ang Azure ML SDK.
-
-### 2.5 Pagsasanay ng modelo
-
-Una sa lahat, kung may alinlangan, tingnan ang [Azure ML SDK documentation](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Naglalaman ito ng lahat ng kinakailangang impormasyon upang maunawaan ang mga module na tatalakayin natin sa araling ito.
-
-#### 2.5.1 Pag-set up ng Workspace, eksperimento, compute cluster, at dataset
-
-Kailangan mong i-load ang `workspace` mula sa configuration file gamit ang sumusunod na code:
-
-```python
-from azureml.core import Workspace
-ws = Workspace.from_config()
+```text
+source CSV + checksum → fixed train/test split → versioned training data
+                                            → AutoML parent/child jobs
+                                            → resolved training environment
+                                            → versioned MLflow model
+                                            → optional HTTPS deployment
 ```
 
-Ito ay magbabalik ng isang object na uri ng `Workspace` na kumakatawan sa workspace. Pagkatapos, kailangan mong gumawa ng `experiment` gamit ang sumusunod na code:
+## 1. Ihanda ang iyong lokal na environment
 
-```python
-from azureml.core import Experiment
-experiment_name = 'aml-experiment'
-experiment = Experiment(ws, experiment_name)
+Gamitin ang Python environment ng kurso para sa mga notebook. I-install ang karagdagang
+[cloud profile](../../../../5-Data-Science-In-Cloud/19-Azure/requirements.txt) sa isang nakahiwalay na environment, hindi sa
+environment na nagpapatakbo ng production application. Natutugunan ng Python 3.10–3.13 ang mga kinakailangang ito
+para sa client package; ibang environment ang remotely managed na AutoML training environment.
+.
+
+Ang mga stable na pampublikong release na sinuri noong **11 Disyembre 2026** ay
+`azure-ai-ml==1.35.2` at `azure-identity==1.27.1`. Ang “SDK v2” ay ang henerasyon ng API;
+ang `1.x` bersyon ng package **ay hindi** nangangahulugang SDK v1. Hindi ginagamit ang hindi na ginagamit na
+`azureml.core`/`azureml-sdk` path. Huwag kopyahin ang mga halimbawa nito `AutoMLConfig`,
+`AciWebservice` o `Model.deploy` papunta sa notebook na ito.
+
+Mula sa `5-Data-Science-In-Cloud/19-Azure`:
+
+```console
+python -m pip install -r requirements.txt
+python -m unittest discover -s . -p test_cloud_workflow.py -v
 ```
 
-Upang makuha o gumawa ng eksperimento mula sa workspace, hihilingin mo ang eksperimento gamit ang pangalan nito. Ang pangalan ng eksperimento ay dapat may 3-36 na karakter, nagsisimula sa letra o numero, at maaari lamang maglaman ng mga letra, numero, underscore, at dash. Kung ang eksperimento ay hindi natagpuan sa workspace, isang bagong eksperimento ang gagawin.
+Binubuo at sine-serialize ng mga pagsubok na ito ang mga aktuwal na SDK entity habang hinaharangan ang networking.
+Tinatanggihan din ng mga ito ang maling anyo ng mga input sa scoring. Hindi nag-a-authenticate, nagsusumite ng
+mga job, o nagpapatunay ng mga pahintulot sa serbisyo ang mga ito.
 
-Ngayon, kailangan mong gumawa ng compute cluster para sa pagsasanay gamit ang sumusunod na code. Tandaan na ang hakbang na ito ay maaaring tumagal ng ilang minuto.
+### Kunin at ihanda ang datos
 
-```python
-from azureml.core.compute import AmlCompute
+I-download ang [UCI Heart Failure Clinical Records ZIP](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)
+at i-extract ito `heart_failure_clinical_records_dataset.csv` sa `artifacts/source`.
+Bilang alternatibo, kunin ang kaparehong mga byte mula sa [Kaggle mirror ng kurso](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
+Huwag mag-upload ng personal na datos ng pasyente. Sinuri ang mga source byte batay sa SHA-256 na ito:
 
-aml_name = "heart-f-cluster"
-try:
-    aml_compute = AmlCompute(ws, aml_name)
-    print('Found existing AML compute context.')
-except:
-    print('Creating new AML compute context.')
-    aml_config = AmlCompute.provisioning_configuration(vm_size = "Standard_D2_v2", min_nodes=1, max_nodes=3)
-    aml_compute = AmlCompute.create(ws, name = aml_name, provisioning_configuration = aml_config)
-    aml_compute.wait_for_completion(show_output = True)
-
-cts = ws.compute_targets
-compute_target = cts[aml_name]
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
 ```
 
-Maaari mong makuha ang dataset mula sa workspace gamit ang pangalan ng dataset sa sumusunod na paraan:
+Sinusuri ng [script sa paghahanda](../../../../5-Data-Science-In-Cloud/19-Azure/cloud_workflow.py) ang checksum na ito, ang 13 source
+column, mga numerong may hangganan, 299 row at bilang ng target (203 zero, 96 one).
+Dapat siyasatin ang naiibang download, hindi ito tahimik na tanggapin bilang bersyon 1.
 
-```python
-dataset = ws.datasets['heart-failure-records']
-df = dataset.to_pandas_dataframe()
-df.describe()
+```console
+python cloud_workflow.py artifacts/source/heart_failure_clinical_records_dataset.csv --output artifacts
 ```
 
-#### 2.5.2 AutoML Configuration at pagsasanay
+Gumagawa ito ng 239 training row at 60 held-out row, ng `MLTable` file sa tabi ng bawat CSV,
+`request.json` at `data-manifest.json`. Inilalarawan ng MLTable kung paano magbasa ng talahanayan.
+Tahasan nitong kino-convert ang bawat file `DEATH_EVENT` sa integer: hindi nagtatakda ng mga uri ng column ang CSV text, at
+tinatanggihan ng Studio ang mga infer na decimal na target para sa
+classification. Hindi binabago ng tagubiling ito sa pagbasa ang mga value sa CSV.
+Ina-upload lamang ng SDK ang folder kapag tahasan mong inirehistro ang datos.
 
-Upang i-set ang AutoML configuration, gamitin ang [AutoMLConfig class](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.automlconfig(class)?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Gumagamit ang paghahati ng seed 42 sa bawat target class, na may 19 positibong test case.
+Huwag isama ang test set na iyon sa pagpili ng modelo. May 11 baseline predictor at target ang mga inihandang CSV; wala sa dalawa ang naglalaman ng
+. `time`.
 
-Ayon sa dokumentasyon, maraming mga parameter na maaari mong i-configure. Para sa proyektong ito, gagamitin natin ang mga sumusunod na parameter:
+### Buksan ang mga notebook
 
-- `experiment_timeout_minutes`: Ang maximum na oras (sa minuto) na pinapayagan ang eksperimento bago ito awtomatikong itigil at gawing available ang mga resulta.
-- `max_concurrent_iterations`: Ang maximum na bilang ng sabay-sabay na training iterations na pinapayagan para sa eksperimento.
-- `primary_metric`: Ang pangunahing sukatan na ginagamit upang matukoy ang status ng eksperimento.
-- `compute_target`: Ang Azure Machine Learning compute target kung saan tatakbo ang Automated Machine Learning experiment.
-- `task`: Ang uri ng task na tatakbuhin. Ang mga halaga ay maaaring 'classification', 'regression', o 'forecasting' depende sa uri ng automated ML problem na kailangang lutasin.
-- `training_data`: Ang training data na gagamitin sa eksperimento. Dapat itong maglaman ng parehong training features at label column (opsyonal ang sample weights column).
-- `label_column_name`: Ang pangalan ng label column.
-- `path`: Ang buong path sa Azure Machine Learning project folder.
-- `enable_early_stopping`: Kung papayagan ang maagang pagtigil kung ang score ay hindi bumubuti sa maikling panahon.
-- `featurization`: Indicator kung ang featurization step ay awtomatikong gagawin o hindi, o kung gagamit ng customized featurization.
-- `debug_log`: Ang log file kung saan isusulat ang debug information.
+Patakbuhin ang [ginabayang notebook](notebook.ipynb) mula sa direktoryo ng araling ito. Nagsisimula ito
+sa synthetic na input para lamang subukan ang format ng kahilingan, hindi para gayahin ang klinikal na
+ebidensiya. Patakbuhin ang [reference notebook](solution/notebook.ipynb) mula sa `solution`;
+tahasang hinahanap nito ang parent helper at mga artifact.
 
-```python
-from azureml.train.automl import AutoMLConfig
+Naka-disable bilang default ang lahat ng cloud switch sa reference `False`. Panatilihing naka-disable ang mga ito hanggang matugunan ang
+sumusunod na pamantayan. Huwag gamitin ang “Run all” matapos paganahin ang mga cloud operation.
 
-project_folder = './aml-project'
+## 2. Pahintulutan ang maliit na training run
 
-automl_settings = {
-    "experiment_timeout_minutes": 20,
-    "max_concurrent_iterations": 3,
-    "primary_metric" : 'AUC_weighted'
-}
+Gumamit ng dati nang Azure ML workspace na tahasang inaprubahan. Bago mag-sign in, magkasundo tungkol sa subscription,
+resource group, rehiyon, mga pahintulot na inaprubahan ng administrator, CPU quota at
+badyet. Hindi gumagawa ng workspace o nagtatalaga ng mga role ang notebook.
+Hilingin sa administrator ang mga kinakailangang operasyon lamang sa workspace data/job,
+compute at (kung kailangan) endpoint, hindi ang Owner access sa buong subscription.
 
-automl_config = AutoMLConfig(compute_target=compute_target,
-                             task = "classification",
-                             training_data=dataset,
-                             label_column_name="DEATH_EVENT",
-                             path = project_folder,  
-                             enable_early_stopping= True,
-                             featurization= 'auto',
-                             debug_log = "automl_errors.log",
-                             **automl_settings
-                            )
-```
+Pagkatapos ng pahintulot, mag-authenticate gamit ang Azure CLI sa iyong makina at piliin ang
+inaprubahang subscription. Ginagamit ng reference ang `AzureCliCredential` upang
+isagawa ang sinadyang pag-sign-in na iyon sa halip na subukan ang ibang kredensyal. Itakda ang
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZUREML_WORKSPACE_NAME` at
+`AZUREML_TRAINING_SKU` sa iyong lokal na shell. Mga configuration ang mga identifier na ito,
+hindi mga lihim; huwag maglagay ng token o kredensyal sa notebook.
 
-Ngayon na na-set mo na ang iyong configuration, maaari mo nang i-train ang modelo gamit ang sumusunod na code. Ang hakbang na ito ay maaaring tumagal ng hanggang isang oras depende sa laki ng iyong cluster.
+Pinipili ang SKU matapos suriin ang availability sa rehiyon, memory,
+presyo at quota. Halimbawa ang laki ng CPU gaya ng `Standard_DS3_v2` , hindi ito
+pangako ng kapasidad o nakapirming presyo.
 
-```python
-remote_run = experiment.submit(automl_config)
-```
+| Setting | Default ng kurso | Dahilan |
+| --- | --- | --- |
+| Mga training node | Minimum 0, maximum 1 | Paliitin ang idle na training compute. |
+| Pag-scale down kapag idle | 120 segundo | Iwasan ang node na laging naka-on bilang minimum. |
+| Kasabay na trial | 1 | Limitahan ang sabay-sabay na pagsasanay. |
+| Timeout ng AutoML / timeout ng trial | 20 / 5 minuto | Limitahan ang paghahanap; hindi garantisado ang kapaki-pakinabang na modelo. |
+| Mga trial / validation fold | 3 / 3 | Maliit na paghahanap na may cross-validation sa training data lamang. |
+| Ensemble / mga explainability job | Paunang naka-disable | Iwasan ang karagdagang trabahong lampas sa pangunahing timeout. |
+| Notebook compute instance | Hindi kailangan | Mag-orchestrate nang lokal sa halip na umupa ng isa pang VM. |
+| Online deployment | Naka-off | Maaaring maningil ang naka-provision na inference kahit idle. |
 
-Maaari mong patakbuhin ang RunDetails widget upang ipakita ang iba't ibang eksperimento.
+Hindi limitasyon sa halaga ang mga timeout: maaaring/pahabain ng queue, provisioning, storage at paglilinis ang lumipas na oras. Kinakansela rin ng reference ang hindi pa natatapos na training
+job matapos ang 30 minutong lokal na monitoring window. Subaybayan ang Cost Management at ang
+job sa Studio; hindi
+kinakansela ng pagdiskonekta sa notebook ang malayuang gawain. **ang** .
 
-```python
-from azureml.widgets import RunDetails
-RunDetails(remote_run).show()
-```
+## 3. Buuin, siyasatin at subaybayan ang lineage ng job
 
-## 3. Pag-deploy ng modelo at paggamit ng endpoint gamit ang Azure ML SDK
-
-### 3.1 Pag-save ng pinakamahusay na modelo
-
-Ang `remote_run` ay isang object na uri ng [AutoMLRun](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Ang object na ito ay naglalaman ng method na `get_output()` na nagbabalik ng pinakamahusay na run at ang kaukulang fitted model.
-
-```python
-best_run, fitted_model = remote_run.get_output()
-```
-
-Maaari mong makita ang mga parameter na ginamit para sa pinakamahusay na modelo sa pamamagitan ng pag-print ng fitted_model at tingnan ang mga properties ng pinakamahusay na modelo gamit ang [get_properties()](https://docs.microsoft.com/python/api/azureml-core/azureml.core.run(class)?view=azure-ml-py#azureml_core_Run_get_properties?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) method.
+Bumubuo ang helper ng job nang hindi nagpapadala ng anuman sa Azure. Magsimula sa maliit na object:
 
 ```python
-best_run.get_properties()
+from cloud_workflow import build_training_job
+job = build_training_job("approved-compute", "azureml:heart-failure-baseline-train:1", "ds19-example")
 ```
 
-Ngayon, irehistro ang modelo gamit ang [register_model](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?view=azure-ml-py#register-model-model-name-none--description-none--tags-none--iteration-none--metric-none-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) method.
+Inirerehistro ng reference ang inihandang folder bilang tahasang binersyong MLTable,
+pagkatapos ay ipinapasa sa function na ito ang ibinalik na asset ID. Gumagamit ito ng classification,
+`AUC_weighted` at three-fold cross-validation. Sinusukat ng AUC ang pagraranggo sa iba't ibang
+threshold; hindi ito naka-calibrate na indibidwal na posibilidad o klinikal na pag-apruba.
+Siyasatin din ang recall ayon sa class, confusion matrix at mga limitasyon ng populasyon.
 
-```python
-model_name = best_run.properties['model_name']
-script_file_name = 'inference/score.py'
-best_run.download_file('outputs/scoring_file_v_1_0_0.py', 'inference/score.py')
-description = "aml heart failure project sdk"
-model = best_run.register_model(model_name = model_name,
-                                model_path = './outputs/',
-                                description = description,
-                                tags = None)
-```
+Pagkatapos ng **Completed** na parent job, gamitin ang **Models + child jobs** ng Studio upang siyasatin
+ang napiling trial. Itala ang eksaktong pangalan ng child job nito at isang may hangganang pangunahing metric
+sa pagitan ng 0 at 1. Huwag pumili batay sa pagtingin sa mga resulta ng held-out test. Sadyang hinihiling ng
+reference na suriin mo ang child na iyon sa halip na magpakilala ng
+pangalawang lokal na AutoML/MLflow runtime.
 
-### 3.2 Pag-deploy ng Modelo
+Sa **Outputs + logs**, tiyaking nasa `outputs/mlflow-model` folder ang
+`MLmodel`, ang model signature at ang `conda.yaml`. Inirerehistro ng notebook
+ang folder na iyon, hindi isang ipinagpalagay na pickle, gamit ang tahasang pangalan at bersyon ng modelo.
+Pagkatapos, dina-download nito ang nakarehistrong modelo sa pamamagitan ng model asset API at sinusuri
+ang feature signature, lokasyon ng dependency file at mga hash ng file nang hindi
+nagse-unpickle ng modelo. Iniiwasan din nito ang `jobs.download()`, na panloob na tumatawag sa
+hindi suportadong pagkuha ng child job para sa ilang AutoML run.
+Sinusuri nito kung nakalistang completed child sa ilalim ng parent ang napiling job.
+May ilang AutoML child na nakalista sa SDK ngunit hindi makuha gamit ang
+`jobs.get(child_name)`. Ginagamit ng reference ang listahan, hindi ang hindi suportadong
+pagkuha. Kung wala sa listahan ang environment, kopyahin mula sa Studio ang nalutas at binersyong
+reference ng **Environment** ng napiling job papunta sa `REVIEWED_ENVIRONMENT_ID`.
+. Huwag palitan ito ng ipinagpalagay na bersyon o `latest` label.
 
-Kapag na-save na ang pinakamahusay na modelo, maaari na natin itong i-deploy gamit ang [InferenceConfig](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model.inferenceconfig?view=azure-ml-py?ocid=AID3041109) class. Ang InferenceConfig ay kumakatawan sa mga configuration setting para sa custom environment na ginagamit para sa deployment. Ang [AciWebservice](https://docs.microsoft.com/python/api/azureml-core/azureml.core.webservice.aciwebservice?view=azure-ml-py) class ay kumakatawan sa isang machine learning model na na-deploy bilang web service endpoint sa Azure Container Instances. Ang na-deploy na serbisyo ay isang load-balanced, HTTP endpoint na may REST API. Maaari kang magpadala ng data sa API na ito at makatanggap ng prediksyon mula sa modelo.
+Hinahanap ng reference ang eksaktong bersyon ng environment na iyon sa registry nito o sa
+kasalukuyang workspace; hindi sapat ang maayos ang pormat ngunit wala namang umiiral na ID.
+Itinatala nito ang nalutas na environment ID at pinagmulan nito kasama ng datos,
+parent job, child job at mga model ID sa `lineage.json`. Panatilihin ang depinisyon ng environment
+at ang nabuong training code at model dependency file kasama ng ebidensiya ng iyong run.
+Hindi sinasabing awtomatikong hininuha ito mula sa SDK ang environment reference na sinuri nang manu-mano.
+.
 
-Ang modelo ay ide-deploy gamit ang [deploy](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model(class)?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false--show-output-false-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) method.
+Tumatanggi ang reference na patungan ang dati nang `lineage.json`. Bago magsimula
+ng panibagong run, tapusin at tiyakin ang paglilinis, saka panatilihin ang resibo sa ilalim ng run
+ID nito sa direktoryo ng ebidensiya. Huwag kailanman mag-alis ng hindi pa tapos na resibo para lamang malampasan
+ang pagsusuring ito; dito mo mahahanap ang mga resource matapos mabigo ang notebook session.
 
-```python
-from azureml.core.model import InferenceConfig, Model
-from azureml.core.webservice import AciWebservice
+Pinipili ng AutoML ang managed training environment nito; hindi pinipirmi ng lokal na naka-pin na SDK
+ang malayuang runtime na iyon. Huwag itong palitan ng inimbentong “latest” na image.
+Para sa mahigpit na reproducibility ng retraining, suriin ang na-export na training code at
+nalutas na environment bago bumuo ng hiwalay na command job.
 
-inference_config = InferenceConfig(entry_script=script_file_name, environment=best_run.get_environment())
+## 4. Opsyonal na managed HTTPS inference at paglilinis
 
-aciconfig = AciWebservice.deploy_configuration(cpu_cores = 1,
-                                               memory_gb = 1,
-                                               tags = {'type': "automl-heart-failure-prediction"},
-                                               description = 'Sample service for AutoML Heart Failure Prediction')
+Ipinapares ng reference ang nakarehistrong MLflow `python_function` modelo sa isang
+[tahasang scoring adapter](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) at nalutas na training
+environment. Para sa halimbawang AutoML na ito, gamitin ang katugmang Microsoft-curated
+environment at tiyaking sinusuportahan nito ang na-export na modelo at inference
+server. Huwag mag-imbento ng image tag o mag-install ng package sa hindi pa nasusuring
+container build.
 
-aci_service_name = 'automl-hf-sdk'
-aci_service = Model.deploy(ws, aci_service_name, [model], inference_config, aciconfig)
-aci_service.wait_for_deployment(True)
-print(aci_service.state)
-```
+Ito ang dokumentadong custom-scoring na ruta, hindi ang awtomatikong pagbuo ng environment na walang code.
+Minsan lang nilo-load ng adapter ang napatunayang modelo, kinukuha ang mga pangalan ng feature
+mula sa model signature, pinapatunayan ang mga kahilingan at ibinabalik ang mga numerong label ng class.
+Hindi ito nag-i-install ng package. Hindi patunay ang pagbibigay lamang ng training environment
+na magsisimula ang awtomatikong nabuong inference container.
 
-Ang hakbang na ito ay maaaring tumagal ng ilang minuto.
+Suriin ang [reservation ng quota ng managed endpoint](https://learn.microsoft.com/azure/machine-learning/reference-managed-online-endpoints-vm-sku-list?view=azureml-api-2),
+hindi lamang ang bilang ng core ng iisang VM. Para sa mga SKU na napapailalim sa 20% na reserba ng instance,
+kailangan ng quota para sa dalawang instance matapos i-round up ang isa. Kaya ang isang DS3_v2
+DS3_v2 ay nangangailangan ng walong available na core ng pamilya sa validation, hindi anim. Pumili ng
+inaprubahang SKU na tumutugon sa pangangailangan sa memory habang tumatakbo at sa aktuwal na quota;
+huwag lampasan ang pagsusuring ito o ipagpalagay na laging gagana ang mas maliit na instance.
 
-### 3.3 Paggamit ng Endpoint
+Muling sinusuri ng helper ang mga hash ng na-download na artifact bago mag-deploy. Suriin ang
+model signature bago ipadala ang inihandang `input_data` JSON. Iba ang nabuong
+envelope ng scoring script `Inputs` at isa itong **naiibang** kontrata.
 
-Maaari mong gamitin ang iyong endpoint sa pamamagitan ng paggawa ng sample input:
+Kapag hiwalay nang naaprubahan ang serving quota/at badyet, itakda ang `AZUREML_SERVING_SKU` at
+paganahin ang deployment. Gumagamit ang managed endpoint ng Microsoft Entra authentication
+(`aad_token`), iisang instance at HTTPS. Kailangan din ng invoking identity ang
+naaangkop na pahintulot sa endpoint scoring. Huwag i-disable ang TLS verification o
+mag-print ng bearer token. Tinitiyak ng notebook na HTTPS ang scoring URI, tinatawag ang
+partikular na deployment at sinusuri ang isang resultang 0/o 1 sa bawat input. Hindi ito nangangako ng
+mga partikular na label. Dapat mabigo sa validation ang mga kahilingang may nawawalang column; maaaring
+direktang ibalik ng Azure ang HTTP 400/o 422, o HTTP 424 na may model-error header na tumutukoy sa
+400/422. Hindi matagumpay na mga pagsubok sa maling input ang mga authentication failure.
+Kapag nabigo ang deployment, sinusubukan ng helper na lokal na mag-save ng mga diagnostic log
+bago maglinis. Panatilihing pribado ang mga ito. Kailangan ng runtime
+diagnosis ang pagkabigo sa container startup, hindi mas mahinang authentication o palagay na quota ang sanhi.
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
+Gamitin nang isang beses ang mga label na held-out para mag-ulat ng accuracy at recall ayon sa class,
+kasama ang baseline ng majority class at maliit na laki ng test. Kapag paulit-ulit na
+nag-tune batay sa test set na ito, magiging isa na naman itong validation set. Nagdudulot ng dagdag na trabaho ang opsyonal na paliwanag ng modelo
+at ipinapaliwanag nito ang fitted na modelo, hindi ang sanhi.
 
-test_sample = str.encode(json.dumps(data))
-```
+Patakbuhin ang tahasang kinumpirmang paglilinis ng reference kahit matapos ang mga pagkabigo. Tanging ang
+endpoint at training cluster na may natatanging pangalan at ownership tag ng run na ito ang tatanggalin nito.
+Tinatanggal din ng pagbura ng endpoint ang mga deployment nito. Tiyakin ang pagbura at siyasatin sa Studio kung may tumatakbong job, node at anumang hiwalay na ginawang compute
+instance. Maaaring manatili ang model
+at/data asset, na-upload na blob, registry image at log
+at magdulot ng singil. Hindi pagbura sa nakaimbak na mga byte ang pag-archive ng asset.
+Burahin lamang ang buong resource group sa pamamagitan ng hiwalay na inaprubahang proseso ng paglilinis para sa
+dedikadong resource—hindi sa notebook na ito.
 
-At pagkatapos, maaari mong ipadala ang input na ito sa iyong modelo para sa prediksyon:
-```python
-response = aci_service.run(input_data=test_sample)
-response
-```
-Dapat itong mag-output ng `'{"result": [false]}'`. Ibig sabihin nito, ang input ng pasyente na ipinadala natin sa endpoint ay nag-generate ng prediksyon na `false`, na nangangahulugang ang taong ito ay hindi malamang magkaroon ng atake sa puso.
+Ang Azure ML [soft deletion ng workspace](https://learn.microsoft.com/azure/machine-learning/concept-soft-delete?view=azureml-api-2)
+ay maaaring magpanatili ng metadata at magreserba ng pangalan ng binurang workspace sa loob ng 14 na araw. Ang pag-alis
+ng resource group ay hindi nangangahulugang magagamit kaagad muli ang pangalan. Para sa hiwalay na
+pinahintulutang disposable na workspace, suriin ang permanenteng pagbura **bago** alisin
+ang resource group nito; huwag kailanman i-purge ang dati nang/shared na workspace para malampasan ang salungatan sa
+pangalan.
 
-Binabati kita! Ginamit mo na ang modelong na-deploy at na-train gamit ang Azure ML sa pamamagitan ng Azure ML SDK!
+## Pagsasama-sama ng Lahat
 
-> **_NOTE:_** Kapag natapos mo na ang proyekto, huwag kalimutang i-delete ang lahat ng resources.
+Mayroon ka na ngayong dalawang magkaibang uri ng ebidensya: mga pagsusuri sa lokal na schema/API at,
+pagkatapos lamang ng awtorisadong pagpapatakbo, mga resulta mula sa live na serbisyo. Itala ang mga ito nang magkahiwalay.
+Panatilihing magkakasama ang source hash, mga hash ng hinating dataset, eksaktong mga asset/environment/job ID,
+metric, model signature, anyo ng response at resibo ng paglilinis.
 
-## 🚀 Hamon
+Noong 11 Disyembre 2026, nakumpleto sa magkakahiwalay na pagsusuri sa classic Azure ML ang pagpaparehistro ng data,
+ang tatlong AutoML trial na may takdang limitasyon, pagpaparehistro ng modelo at pag-verify sa limang
+na-download na file ng modelo. Na-deploy ang tahasang scoring adapter sa isang DS2_v2
+instance gamit ang natukoy na environment na pinili ng Microsoft at nagbalik ng 60
+numerikong prediction sa pamamagitan ng isang authenticated HTTPS endpoint.
 
-Marami pang ibang bagay na magagawa mo gamit ang SDK, ngunit sa kasamaang-palad, hindi natin matatalakay ang lahat sa araling ito. Pero magandang balita, ang pag-aaral kung paano mag-skim sa dokumentasyon ng SDK ay makakatulong nang malaki sa iyong pag-aaral nang mag-isa. Tingnan ang dokumentasyon ng Azure ML SDK at hanapin ang `Pipeline` class na nagbibigay-daan sa iyo na gumawa ng mga pipeline. Ang Pipeline ay koleksyon ng mga hakbang na maaaring i-execute bilang isang workflow.
+Ang accuracy sa nakatabing test set ay **70%**, kumpara sa **68.3%** baseline ng majority class na
+Ang recall para sa death class ay **36.8%**; lamang; ang recall para sa non-death class ay
+**85.4%**. Ang training cross-validation AUC na **0.7738** ay ibang metric
+na nakabatay sa ibang mga row. Ang mga resultang ito mula sa maliit na cohort ay hindi klinikal na validation.
 
-**HINT:** Pumunta sa [SDK documentation](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) at mag-type ng mga keyword sa search bar tulad ng "Pipeline". Dapat mong makita ang `azureml.pipeline.core.Pipeline` class sa mga resulta ng paghahanap.
+Inilantad ng unang pagsusuri ng maling request ang isang pagkabigo sa pag-parse ng error ng SDK dahil
+nagbalik ang adapter ng error string sa halip na object na may code at
+message. Pagkatapos itama iyon, na-verify sa isang limitadong live na follow-up ang parehong
+pagtawag gamit ang SDK at direktang authenticated HTTPS. Parehong nagbalik ng parehong 60 prediction
+para sa wastong input. Ang mga request na may nawawalang column at sobrang laking integer ay parehong nagbalik ng
+HTTP 424 na may model status na 400 at isang structured na `InvalidRequest` error. Dito,
+ipinapakita ng 424 na tinanggihan ng modelo ang input; ang mga ito ay inaasahang pagsusuri ng pagtanggi,
+hindi matagumpay na mga prediction o pagkabigo sa authentication.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+Muling ginamit sa follow-up ang na-verify na modelo at ang eksaktong prebuilt na environment nang walang
+muling pagsasanay, at tumugma ang scoring-source hash nito sa inilathalang adapter. Inalis ang
+endpoint at ang nakatalagang workspace, at hiwalay na na-verify na wala na ang resource group.
+Ang mga naunang pagkabigo sa pagsisimula ng container at serving quota
+ay nananatiling tunay na mga pagkabigo sa nakaraan, hindi inaasahang negative test.
 
-## Review at Pag-aaral sa Sarili
+Sa isang hiwalay na walkthrough na ganap na isinagawa sa browser, nilikha pagkatapos ang may bersyong training
+asset, nakumpleto ang isang job na may takdang limitasyon na isinumite sa Studio at sinuri ang mga metric nito,
+confusion matrix, limang MLflow file at runtime metadata. Ang nanalong
+VotingEnsemble nito ay nirehistro sa pamamagitan ng Studio. Ang cross-validation AUC nito ay
+**0.7644**; huwag ipagkamali ang run na iyon sa modelong sinanay gamit ang SDK na sinuri sa itaas.
+Tingnan ang [walkthrough ng aralin 18](../18-Low-Code/README.md#putting-it-together)
+para sa configuration at interpretasyon sa UI.
 
-Sa araling ito, natutunan mo kung paano mag-train, mag-deploy, at gumamit ng modelo upang mag-predict ng panganib ng heart failure gamit ang Azure ML SDK sa cloud. Tingnan ang [dokumentasyon](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) para sa karagdagang impormasyon tungkol sa Azure ML SDK. Subukan gumawa ng sarili mong modelo gamit ang Azure ML SDK.
+Ipinakita ng advanced endpoint wizard ang Entra authentication at custom scoring,
+ngunit hindi nakalista sa selector ng curated environment nito ang natukoy na bersyon ng modelo.
+Nanatiling naa-access ang registry page ng may bersyong environment. Isang aprubadong alternatibo gamit ang SDK
+ang nag-deploy ng eksaktong environment na iyon at ng hindi binagong adapter kasama ang
+modelong nakarehistro sa Studio. Ang pagtawag gamit ang SDK at authenticated HTTPS ay muling nagbalik ng
+60 magkatugmang prediction, at ang parehong kaso ng maling input ay nagbalik ng HTTP 424 na may
+model status na 400 at `InvalidRequest`.
 
-## Takdang-Aralin
+Para sa modelong ito na sinanay sa Studio, ang accuracy sa nakatabing test set ay **71.67%** kumpara sa
+parehong baseline na **68.33%** . Ang recall para sa death class ay **26.32%** at ang recall para sa non-death class
+ay **92.68%**. Ang mas mataas na accuracy ay hindi nangangahulugang mas mahusay ang pagkilala sa
+death class. Ang mga resultang ito ay para sa hiwalay na VotingEnsemble run,
+hindi sa naunang RandomForest na sinanay gamit ang SDK. Walang AUC para sa nakatabing test set na nakalkula mula sa
+mga nakalap na class label.
 
-[Proyekto sa Data Science gamit ang Azure ML SDK](assignment.md)
+Lumitaw ang native na **Test** tab ng Studio nang makumpleto ang deployment. Ang
+one-row request na sinimulan ng user ay nagpakita ng **Failed to test model: Network Error**,
+bagama't nagtagumpay ang parehong request na iyon sa pamamagitan ng authenticated HTTPS. Samakatuwid, hindi na-verify ang
+inference sa browser; hindi binubura ng tagumpay ng serbisyo ang pagkabigo sa UI.
+Huwag basta lumipat ng runtime, i-disable ang authentication o pahinain ang
+mga proteksyon ng browser. Panatilihin ang mga resibo ng paglilinis na nakatukoy ang saklaw para sa bawat run; hindi pa
+na-verify ang pinal na singil sa cloud.
+
+## Oras ng Pagsasanay
+
+Kumpletuhin ang [takdang-aralin](assignment.md). Kung wala kang access sa Azure, isumite ang mga lokal na
+pagsusuri at isang nasuring detalye ng job, at tahasang markahan na hindi maisagawa ang mga live na hakbang.
+Kapaki-pakinabang na ebidensya iyon, hindi pahayag na may na-deploy nang modelo.
+
+Ihambing ang iyong paliwanag tungkol sa classification at evaluation sa
+[mga aralin sa classification ng ML for Beginners ng Microsoft](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+Ang karagdagang materyal na ito tungkol sa classical ML ay hindi kapalit ng Azure ML platform.
+
+Kung gusto mo sa hinaharap na bumuo ng mga generative-AI application, ang
+[Generative AI for Beginners ng Microsoft](https://github.com/microsoft/generative-ai-for-beginners)
+ay isang opsyonal at hiwalay na landas ng pag-aaral. Ang mga modelo at workflow ng application nito ay
+hindi kapalit ng classical na eksperimento sa Azure ML SDK v2 sa araling ito.
+
+## Walkthrough ng Solusyon
+
+Ang [reference notebook](solution/notebook.ipynb) ay naghihiwalay sa paghahanda, training,
+pagpili/pagpaparehistro, deployment at paglilinis. Basahin ang paliwanag sa cell
+bago paganahin ang bawat yugto. Ibinabahagi ang helper sa guided notebook, kaya
+hindi maaaring magkaiba nang hiwalay ang kanilang payload schema at mga ligtas na setting ng job.
+
+Ang inaasahang lokal na resulta ay 239/60 row para sa training/test, walang target/follow-up na column
+sa mga request, at pumapasang offline test. Ang mga nanalo, metric at prediction
+label sa live na pagpapatakbo ay nakadepende sa run; dapat iulat ang mga pagkabigo at hindi available na quota.
+
+## Pagsusuri ng Kaalaman
+
+1. Bakit nababawasan ng pagbubukod sa `time` ang leakage sa oras ng prediction nang hindi pinatutunayan ang klinikal na validity?
+2. Aling mga gastos ang maaaring manatili matapos maging idle ang training cluster na may zero minimum?
+
+## Buod ng Kabanata
+
+Iniugnay mo ang isang data contract sa isang AutoML workflow na may takdang limitasyon at bersyon, at natutuhan mo
+kung saan nagtatapos ang lokal na ebidensya. Susunod, sa aralin 20, susuriin kung paano kuwestiyunin ang ebidensya
+sa mga aplikasyon sa totoong mundo.
+
+[Pagsusulit pagkatapos ng lektura](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+
+## Mga sanggunian at pagsusuri ng bersyon
+
+Sinuri noong 11 Disyembre 2026:
+
+- [Kasaysayan ng mga release ng Azure ML](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ml/azure-ai-ml/CHANGELOG.md) at [kasaysayan ng mga release ng Azure Identity](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md): mga kasalukuyang stable na nakapirming bersyon ng client sa itaas; ang mga hindi pa inilalabas na entry ay hindi dapat i-install.
+- [Mga release ng PyYAML](https://github.com/yaml/pyyaml/releases): binabasa ng parser na may nakapirming bersyon ang na-export na metadata ng modelo gamit ang `safe_load`; ang profile ay hindi isang buong transitive lockfile.
+- [I-configure ang AutoML gamit ang SDK v2](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2): MLTable, classification at mga limitasyon.
+- [Opisyal na halimbawa ng tabular AutoML](https://github.com/Azure/azureml-examples/tree/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing): mga child job at nabuong artifact; iba ang dataset nito sa atin.
+- [Gabay sa MLflow managed endpoint](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2): mga nakarehistrong modelo, no-code at tahasang custom scoring, at `input_data`.
+- [Endpoint authentication](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) at [mga pahintulot sa workspace](https://learn.microsoft.com/azure/machine-learning/how-to-assign-roles?view=azureml-api-2).
+- [Abiso tungkol sa suporta sa SDK v1](https://learn.microsoft.com/previous-versions/azure/machine-learning/how-to-deploy-azure-container-instance?view=azureml-api-1): natapos ang suporta noong 30 Hunyo 2026; hindi nito sinasabing huminto sa pagtakbo ang bawat umiiral na v1 job.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

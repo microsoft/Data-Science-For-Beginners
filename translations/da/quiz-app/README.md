@@ -1,13 +1,14 @@
 # Quizzer
 
 Disse quizzer er quizzerne før og efter forelæsningerne i datalogipensummet på https://aka.ms/datascience-beginners
+
 ## Tilføjelse af et oversat quizsæt
 
-Tilføj en oversættelse af quizzerne ved at oprette tilsvarende quizstrukturer i mapperne `assets/translations`. De kanoniske quizzer findes i `assets/translations/en`. Quizzerne er opdelt i flere grupper. Sørg for, at nummereringen passer til det relevante quizafsnit. Der er i alt 40 quizzer i dette pensum, og tællingen starter ved 0.
+Tilføj en quizoversættelse ved at oprette tilsvarende quizstrukturer i `src/assets/translations` mapperne. De kanoniske quizzer findes i `src/assets/translations/en`. Quizzerne er opdelt i flere grupper. Sørg for, at nummereringen passer til den korrekte quizsektion. Der er i alt 40 quizzer i dette undervisningsmateriale, og optællingen starter ved 0.
 
 Når du har redigeret oversættelserne, skal du redigere filen index.js i oversættelsesmappen, så den importerer alle filerne i overensstemmelse med konventionerne i `en`.
 
-Rediger filen `index.js` i `assets/translations` for at importere de nye oversatte filer.
+Rediger `index.js` filen i `src/assets/translations` for at importere de nye oversatte filer.
 
 Rediger derefter rullemenuen i `App.vue` i denne app for at tilføje dit sprog. Sørg for, at den lokaliserede forkortelse stemmer overens med mappenavnet for dit sprog.
 
@@ -17,7 +18,8 @@ Til sidst skal du redigere alle quizlinks i de oversatte lektioner, hvis de find
 
 ## Projektopsætning
 
-Brug Node.js 22.13.0+ (22.x), 24+ (24.x) eller 26+ samt npm.
+Brug Node.js 22.22.2+ (22.x), 24.15.0+ (24.x), eller 26+ og npm.
+De fælles leveringskontroller blev kørt med Node.js 22.24.0.
 Kør disse kommandoer fra `quiz-app`:
 
 ```sh
@@ -26,13 +28,15 @@ npm ci
 
 ### Kompilerer og genindlæser automatisk under udvikling
 
-```
+```sh
 npm run serve
 ```
 
+Åbn den adresse, som Vite normalt udskriver `http://localhost:5173`.
+
 ### Kompilerer og minificerer til produktion
 
-```
+```sh
 npm run build
 ```
 
@@ -51,7 +55,10 @@ npm test
 npm audit
 ```
 
-Testene dækker quizrouting, valg af lokalitet, feedback på svar og gennemførelse.
+Testene validerer alle 40 engelske quiz-id'er og svarnøgler samt hvert spørgsmåls håndtering af
+forkerte svar/genforsøg/fuldførelsesadfærd, gendannelse efter ugyldigt ID, valg af lokalitet,
+Spørgsmålene går videre i henhold til hver quiz'
+data, ikke et hardkodet antal spørgsmål. Ved fuldførelse skjules svarknapperne.
 
 ### Tilpas konfigurationen
 
@@ -60,99 +67,56 @@ Appen bruger Vue 3, Vue Router 4, vue-i18n 11 og Vite. Se
 ikke længere nødvendige. Quizdataene forbliver i `src/assets/translations`; de gengives
 som almindelig tekst og kompileres ikke som vue-i18n-meddelelsesskabeloner.
 
-Den offentlige basissti er som standard `/`. Ved en udrulning til en understi skal du køre
+Standardbasen for offentlig adgang er `/`. Ved udrulning under en undermappe skal du køre
 `npm run build -- --base=/quizzes/` (eller `npm run serve -- --base=/quizzes/`
-til lokal udvikling). Routerens historik og aktivernes URL'er bruger den samme basissti.
-Konfigurer værten til at levere `index.html` for historikruter som `/quiz/0`;
-ved en udrulning til en understi skal denne reserve også begrænses til understien.
-Den eksisterende `public/routes.json` og faviconet kopieres uændret til `dist`.
-Udrul `dist`, ikke kildemappen. De versionsstyrede `dist`-filer gendannes
+til lokal udvikling). Routerhistorikken og aktivernes URL-adresser bruger den samme base.
+Konfigurer værten til at servere `index.html` for historikruter såsom `/quiz/0`;
+Ved udrulning under en undermappe skal dette fallback også begrænses til undermappen.
+`public/staticwebapp.config.json` leverer rodudrulningens Azure Static
+Web Apps-historikfallback; ressourcefiler er udeladt, så manglende filer returnerer 404.
+Ved udrulning under en undermappe skal du ændre værtens fallback til `/quizzes/index.html`.
+Den forældede `routes.json` konfiguration bruges ikke.
+Udrul `dist`, ikke kildemappen. De versionssporede `dist` filer genereres igen
 med `npm run build`; genopbyg efter ændringer af afhængigheder eller kildekode.
 
-`?loc=en`, `?loc=es` og den eksisterende delvise oversættelse af `?loc=fr` understøttes stadig.
-Ukendte eller gentagne lokalitetsparametre falder tilbage til engelsk.
-Links til startsiden og quizzer bevarer den valgte lokalitet.
+`?loc=en`, `?loc=es`, og den eksisterende delvise `?loc=fr` oversættelse forbliver
+understøttet. Ukendte eller gentagne sprogparametre falder tilbage til engelsk.
+Hjem- og quizlinks bevarer det valgte sprog.
+Ugyldige quiz-id'er viser et gendannelseslink i stedet for et tomt quizkort.
+
+Fra lagerets rodmappe, `npm run test:browser` opretter isolerede produktions
+kopier til `/` og `/quizzes/`, tester direkte indlæsninger og genindlæsninger i Chromium og
+kontrollerer Docsify-sidepanelet og lokale billeder. Den fjerner sine byggede kopier og
+stopper sin lokale server selv ved fejl; den erstatter aldrig versionsstyrede `dist` filer.
+Docsify-delen kræver adgang til de fastlåste CDN-aktiver i `index.html`.
 
 Tak til den oprindelige version af denne quizapp: https://github.com/arpan45/simple-quiz-vue
 
 ## Udrulning til Azure
 
-Her er en trinvis vejledning, der hjælper dig i gang:
+Azure-implementering er valgfri; pensum og lokale quizzer kræver ikke en
+betalt cloudressource. Gennemgå den valgte plan, tilladelser og omkostninger først.
 
-1. Opret en fork af et GitHub-arkiv
-Sørg for, at koden til din statiske webapp findes i dit GitHub-arkiv. Opret en fork af dette arkiv.
+Følg den aktuelle [hurtigstartvejledning til Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+for at forbinde et repository, du har kontrol over. Brug disse buildindstillinger til denne app:
 
-2. Opret en Azure Static Web App
-- Opret en [Azure-konto](http://azure.microsoft.com)
-- Gå til [Azure-portalen](https://portal.azure.com) 
-- Klik på “Opret en ressource”, og søg efter “Static Web App”.
-- Klik på “Opret”.
+| Indstilling | Værdi |
+| --- | --- |
+| Appens placering | `quiz-app` |
+| API-placering | Lad feltet stå tomt; denne quizapp har ingen API |
+| Outputplacering | `dist` |
+| Buildkommando | `npm run build` |
 
-3. Konfigurer Static Web App
-- Grundlæggende: Abonnement: Vælg dit Azure-abonnement.
-- Ressourcegruppe: Opret en ny ressourcegruppe, eller brug en eksisterende.
-- Navn: Angiv et navn til din statiske webapp.
-- Område: Vælg det område, der er nærmest dine brugere.
+Gennemgå det workflow, der er genereret til din udrulning, i stedet for at kopiere en gammel
+workflowskabelon. Opbevar legitimationsoplysninger til udrulning i GitHub Actions-hemmeligheder, aldrig
+i kildefiler eller notebook-output. Brug den understøttede Node.js-version, der er beskrevet
+ovenfor, og installér afhængigheder med `npm ci`.
 
-- #### Udrulningsoplysninger:
-- Kilde: Vælg “GitHub”.
-- GitHub-konto: Giv Azure tilladelse til at få adgang til din GitHub-konto.
-- Organisation: Vælg din GitHub-organisation.
-- Arkiv: Vælg det arkiv, der indeholder din statiske webapp.
-- Gren: Vælg den gren, du vil udrulle fra.
-
-- #### Buildoplysninger:
-- Buildforudindstillinger: Vælg det framework, din app er bygget med (f.eks. React, Angular, Vue osv.).
-- Appplacering: Angiv den mappe, der indeholder din appkode (f.eks. /, hvis den ligger i roden).
-- API-placering: Hvis du har et API, skal du angive dets placering (valgfrit).
-- Outputplacering: Angiv den mappe, hvor buildoutputtet genereres (f.eks. build eller dist).
-
-4. Gennemse og opret
-Gennemse dine indstillinger, og klik på “Opret”. Azure konfigurerer de nødvendige ressourcer og opretter et GitHub Actions-workflow i dit arkiv.
-
-5. GitHub Actions-workflow
-Azure opretter automatisk en GitHub Actions-workflowfil i dit arkiv (.github/workflows/azure-static-web-apps-<name>.yml). Dette workflow håndterer build- og udrulningsprocessen.
-
-6. Overvåg udrulningen
-Gå til fanen “Actions” i dit GitHub-arkiv.
-Du bør kunne se et workflow, der kører. Dette workflow bygger og udruller din statiske webapp til Azure.
-Når workflowet er fuldført, vil din app være tilgængelig på den angivne Azure-URL.
-
-### Eksempel på workflowfil
-
-Her er et eksempel på, hvordan GitHub Actions-workflowfilen kan se ud:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Yderligere ressourcer
-- [Dokumentation om Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [Dokumentation om GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+Buildprocessen kopierer `public/staticwebapp.config.json` til `dist`. Se den aktuelle
+[konfigurationsreference](https://learn.microsoft.com/azure/static-web-apps/configuration)
+for fallback-navigation og implementeringer på under-stier. Efter implementeringen skal du åbne og
+genindlæse en direkte quiz-URL, f.eks. `/quiz/0?loc=en`; bekræft, at manglende asset-URL'er
+returnerer 404 i stedet for HTML-indgangspunktet.
 
 ---
 

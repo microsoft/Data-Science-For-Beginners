@@ -1,98 +1,125 @@
-# Pengenalan kepada Sains Data di Awan
+# Pengenalan kepada Sains Data dalam Awan
 
 |![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
-| Sains Data di Awan: Pengenalan - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
+| Sains Data dalam Awan: Pengenalan - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 
-Dalam pelajaran ini, anda akan mempelajari prinsip asas Awan, kemudian anda akan melihat mengapa ia menarik untuk menggunakan perkhidmatan Awan bagi menjalankan projek sains data anda, dan kita akan melihat beberapa contoh projek sains data yang dijalankan di Awan.
 
-## [Kuiz Pra-Kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+Dalam pelajaran ini, anda akan mempelajari prinsip asas Awan, kemudian melihat sebab perkhidmatan Awan mungkin berguna untuk menjalankan projek sains data anda, serta meninjau beberapa contoh projek sains data yang dijalankan dalam Awan. 
 
-## Apa itu Awan?
 
-Awan, atau Pengkomputeran Awan, adalah penyampaian pelbagai perkhidmatan pengkomputeran secara bayar-semasa-guna yang dihoskan pada infrastruktur melalui internet. Perkhidmatan ini termasuk penyelesaian seperti storan, pangkalan data, rangkaian, perisian, analitik, dan perkhidmatan pintar.
+## [Kuiz Sebelum Kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/32)
 
-Kita biasanya membezakan Awan Awam, Awan Peribadi, dan Awan Hibrid seperti berikut:
 
-* Awan awam: awan awam dimiliki dan dikendalikan oleh penyedia perkhidmatan awan pihak ketiga yang menyampaikan sumber pengkomputerannya melalui Internet kepada orang awam.
-* Awan peribadi: merujuk kepada sumber pengkomputeran awan yang digunakan secara eksklusif oleh satu perniagaan atau organisasi, dengan perkhidmatan dan infrastruktur yang dikekalkan pada rangkaian peribadi.
-* Awan hibrid: awan hibrid adalah sistem yang menggabungkan awan awam dan awan peribadi. Pengguna memilih pusat data di lokasi, sambil membenarkan data dan aplikasi dijalankan pada satu atau lebih awan awam.
+## Apakah itu Awan?
 
-Kebanyakan perkhidmatan pengkomputeran awan tergolong dalam tiga kategori: Infrastruktur sebagai Perkhidmatan (IaaS), Platform sebagai Perkhidmatan (PaaS), dan Perisian sebagai Perkhidmatan (SaaS).
+Awan, atau Pengkomputeran Awan, ialah penyediaan pelbagai perkhidmatan pengkomputeran yang dibayar mengikut penggunaan dan dihoskan pada infrastruktur melalui internet. Perkhidmatan ini merangkumi penyelesaian seperti storan, pangkalan data, rangkaian, perisian, analitis dan perkhidmatan pintar. 
 
-* Infrastruktur sebagai Perkhidmatan (IaaS): pengguna menyewa infrastruktur IT seperti pelayan dan mesin maya (VM), storan, rangkaian, sistem operasi.
-* Platform sebagai Perkhidmatan (PaaS): pengguna menyewa persekitaran untuk membangun, menguji, menyampaikan, dan mengurus aplikasi perisian. Pengguna tidak perlu risau tentang penyediaan atau pengurusan infrastruktur asas seperti pelayan, storan, rangkaian, dan pangkalan data yang diperlukan untuk pembangunan.
-* Perisian sebagai Perkhidmatan (SaaS): pengguna mendapat akses kepada aplikasi perisian melalui Internet, atas permintaan dan biasanya berdasarkan langganan. Pengguna tidak perlu risau tentang hosting dan pengurusan aplikasi perisian, infrastruktur asas, atau penyelenggaraan seperti peningkatan perisian dan tampalan keselamatan.
+Kita biasanya membezakan Awan Awam, Persendirian dan Hibrid seperti berikut: 
 
-Beberapa penyedia Awan terbesar adalah Amazon Web Services, Google Cloud Platform, dan Microsoft Azure.
+* Awan awam: dimiliki dan dikendalikan oleh penyedia perkhidmatan awan pihak ketiga yang menyampaikan sumber pengkomputerannya melalui Internet kepada orang ramai. 
+* Awan persendirian: merujuk kepada sumber pengkomputeran awan yang digunakan secara eksklusif oleh satu perniagaan atau organisasi, dengan perkhidmatan dan infrastruktur dikendalikan pada rangkaian persendirian. 
+* Awan hibrid: menghubungkan infrastruktur awan persendirian atau setempat dengan perkhidmatan awan awam, sekali gus membolehkan organisasi memilih lokasi untuk beban kerja dan data yang berbeza.
 
-## Mengapa Memilih Awan untuk Sains Data?
+Kebanyakan perkhidmatan pengkomputeran awan tergolong dalam tiga kategori: Infrastruktur sebagai Perkhidmatan (IaaS), Platform sebagai Perkhidmatan (PaaS) dan Perisian sebagai Perkhidmatan (SaaS).
+
+* Infrastruktur sebagai Perkhidmatan (IaaS): pengguna menyewa infrastruktur IT seperti pelayan dan mesin maya (VM), storan, rangkaian, sistem pengendalian 
+* Platform sebagai Perkhidmatan (PaaS): pengguna menyewa persekitaran untuk membangunkan, menguji, menyampaikan dan mengurus aplikasi perisian. Pengguna tidak perlu bimbang tentang penyediaan atau pengurusan infrastruktur asas pelayan, storan, rangkaian dan pangkalan data yang diperlukan untuk pembangunan. 
+* Perisian sebagai Perkhidmatan (SaaS): pengguna mendapat akses kepada aplikasi perisian melalui Internet, atas permintaan dan biasanya berasaskan langganan. Pengguna tidak perlu bimbang tentang pengehosan dan pengurusan aplikasi perisian, infrastruktur asas atau penyelenggaraan seperti naik taraf perisian dan tampalan keselamatan. 
+
+Antara penyedia Awan terbesar ialah Amazon Web Services, Google Cloud Platform dan Microsoft Azure.
+
+Tanggungjawab dikongsi: walaupun penyedia mengurus pelayan dan kemas kini
+perisian, anda masih perlu menetapkan kebenaran data, kawalan akses,
+konfigurasi dan tempoh penyimpanan yang sewajarnya. Bayar mengikut penggunaan bukanlah had perbelanjaan.
+Storan dan titik akhir inferens yang disediakan boleh terus dikenakan caj walaupun tiada kerja
+latihan sedang berjalan.
+
+## Mengapa Memilih Awan untuk Sains Data? 
 
 Pembangun dan profesional IT memilih untuk bekerja dengan Awan atas pelbagai sebab, termasuk yang berikut:
 
-* Inovasi: anda boleh memperkuat aplikasi anda dengan mengintegrasikan perkhidmatan inovatif yang dicipta oleh penyedia Awan terus ke dalam aplikasi anda.
-* Fleksibiliti: anda hanya membayar untuk perkhidmatan yang anda perlukan dan boleh memilih daripada pelbagai perkhidmatan. Anda biasanya membayar mengikut penggunaan dan menyesuaikan perkhidmatan anda mengikut keperluan yang berubah.
-* Bajet: anda tidak perlu membuat pelaburan awal untuk membeli perkakasan dan perisian, menyediakan dan menjalankan pusat data di lokasi, dan anda hanya membayar untuk apa yang anda gunakan.
-* Skalabiliti: sumber anda boleh berkembang mengikut keperluan projek anda, yang bermaksud aplikasi anda boleh menggunakan lebih atau kurang kuasa pengkomputeran, storan, dan jalur lebar, dengan menyesuaikan kepada faktor luaran pada bila-bila masa.
-* Produktiviti: anda boleh memberi tumpuan kepada perniagaan anda daripada menghabiskan masa pada tugas yang boleh diuruskan oleh orang lain, seperti mengurus pusat data.
-* Kebolehpercayaan: Pengkomputeran Awan menawarkan beberapa cara untuk membuat sandaran data anda secara berterusan dan anda boleh menyediakan rancangan pemulihan bencana untuk memastikan perniagaan dan perkhidmatan anda terus berjalan, walaupun dalam masa krisis.
-* Keselamatan: anda boleh mendapat manfaat daripada dasar, teknologi, dan kawalan yang memperkuat keselamatan projek anda.
+* Inovasi: anda boleh memperkasakan aplikasi dengan menyepadukan terus perkhidmatan inovatif yang dicipta oleh penyedia Awan ke dalam aplikasi anda.
+* Fleksibiliti: anda hanya membayar untuk perkhidmatan yang diperlukan dan boleh memilih daripada pelbagai perkhidmatan. Biasanya, anda membayar mengikut penggunaan dan menyesuaikan perkhidmatan mengikut keperluan yang berubah. 
+* Belanjawan: anda tidak perlu membuat pelaburan awal untuk membeli perkakasan dan perisian, menyediakan serta mengendalikan pusat data di lokasi; anda hanya membayar untuk perkara yang digunakan. 
+* Kebolehskalaan: sumber anda boleh diskalakan mengikut keperluan projek, yang bermaksud aplikasi anda boleh menggunakan lebih atau kurang kuasa pengkomputeran, storan dan lebar jalur dengan menyesuaikan diri kepada faktor luaran pada bila-bila masa. 
+* Produktiviti: anda boleh menumpukan perhatian pada perniagaan dan bukannya menghabiskan masa untuk tugas yang boleh diuruskan oleh pihak lain, seperti mengurus pusat data. 
+* Kebolehpercayaan: Pengkomputeran Awan menawarkan pelbagai cara untuk membuat sandaran data secara berterusan, dan anda boleh menyediakan pelan pemulihan bencana agar perniagaan dan perkhidmatan terus beroperasi, walaupun ketika krisis.
+* Keselamatan: anda boleh memanfaatkan dasar, teknologi dan kawalan yang memperkukuh keselamatan projek anda. 
 
-Ini adalah beberapa sebab yang paling biasa mengapa orang memilih untuk menggunakan perkhidmatan Awan. Sekarang kita mempunyai pemahaman yang lebih baik tentang apa itu Awan dan manfaat utamanya, mari kita lihat lebih khusus kepada pekerjaan saintis data dan pembangun yang bekerja dengan data, dan bagaimana Awan dapat membantu mereka dengan beberapa cabaran yang mungkin mereka hadapi:
+ Ini antara sebab paling lazim orang memilih perkhidmatan Awan. Setelah memahami dengan lebih baik maksud Awan dan manfaat utamanya, mari kita teliti dengan lebih khusus tugas saintis data dan pembangun yang bekerja dengan data, serta cara Awan dapat membantu mereka menangani beberapa cabaran: 
 
-* Menyimpan sejumlah besar data: daripada membeli, mengurus, dan melindungi pelayan besar, anda boleh menyimpan data anda terus di awan, dengan penyelesaian seperti Azure Cosmos DB, Azure SQL Database, dan Azure Data Lake Storage.
-* Melakukan Integrasi Data: integrasi data adalah bahagian penting dalam Sains Data, yang membolehkan anda membuat peralihan daripada pengumpulan data kepada tindakan. Dengan perkhidmatan integrasi data yang ditawarkan di awan, anda boleh mengumpul, mengubah, dan mengintegrasikan data daripada pelbagai sumber ke dalam satu gudang data, dengan Data Factory.
-* Memproses data: memproses sejumlah besar data memerlukan banyak kuasa pengkomputeran, dan tidak semua orang mempunyai akses kepada mesin yang cukup kuat untuk itu, sebab itulah ramai orang memilih untuk menggunakan kuasa pengkomputeran besar awan secara langsung untuk menjalankan dan menyebarkan penyelesaian mereka.
-* Menggunakan perkhidmatan analitik data: perkhidmatan awan seperti Azure Synapse Analytics, Azure Stream Analytics, dan Azure Databricks membantu anda mengubah data anda menjadi wawasan yang boleh diambil tindakan.
-* Menggunakan perkhidmatan Pembelajaran Mesin dan kecerdasan data: Daripada memulakan dari awal, anda boleh menggunakan algoritma pembelajaran mesin yang ditawarkan oleh penyedia awan, dengan perkhidmatan seperti AzureML. Anda juga boleh menggunakan perkhidmatan kognitif seperti ucapan-ke-teks, teks-ke-ucapan, penglihatan komputer, dan banyak lagi.
+* Menyimpan data dalam jumlah yang besar: daripada membeli, mengurus dan melindungi pelayan besar, anda boleh menyimpan data terus dalam awan menggunakan penyelesaian seperti Azure Cosmos DB, Azure SQL Database dan Azure Data Lake Storage.
+* Melaksanakan Penyepaduan Data: penyepaduan data ialah bahagian penting dalam Sains Data yang membolehkan anda beralih daripada pengumpulan data kepada tindakan. Dengan perkhidmatan penyepaduan data yang ditawarkan dalam awan, anda boleh mengumpulkan, mengubah dan menyepadukan data daripada pelbagai sumber ke dalam satu gudang data menggunakan Data Factory. 
+* Memproses data: pemprosesan data dalam jumlah yang besar memerlukan kuasa pengkomputeran yang tinggi, dan bukan semua orang mempunyai akses kepada mesin yang cukup berkuasa. Oleh itu, ramai orang memilih untuk terus memanfaatkan kuasa pengkomputeran awan yang besar bagi menjalankan dan menggunakan penyelesaian mereka. 
+* Menggunakan perkhidmatan analitis data: perkhidmatan awan seperti Azure Synapse Analytics, Azure Stream Analytics dan Azure Databricks membantu anda menukar data menjadi cerapan yang boleh diambil tindakan. 
+* Menggunakan perkhidmatan Pembelajaran Mesin dan kecerdasan data: daripada bermula dari awal, anda boleh menggunakan algoritma pembelajaran mesin yang ditawarkan oleh penyedia awan melalui perkhidmatan seperti AzureML. Anda juga boleh menggunakan perkhidmatan kognitif seperti pertuturan kepada teks, teks kepada pertuturan, penglihatan komputer dan banyak lagi.
 
-## Contoh Sains Data di Awan
+## Objektif pembelajaran dan prasyarat
 
-Mari kita buat ini lebih nyata dengan melihat beberapa senario.
+Gunakan kitar hayat data untuk menerangkan bila pengkomputeran jauh dan/storan berguna,
+bandingkan tanggungjawab dan kos perkhidmatan awan, serta kenal pasti bila
+analisis setempat sudah memadai. Ini ialah pelajaran bacaan dan/penyelidikan: tiada akaun, penggunaan
+atau sumber berbayar diperlukan. Dua pelajaran seterusnya kekal pada Azure Machine
+Learning untuk ML jadual klasik.
 
-### Analisis sentimen media sosial secara masa nyata
-Kita akan mulakan dengan senario yang biasa dikaji oleh mereka yang baru bermula dengan pembelajaran mesin: analisis sentimen media sosial secara masa nyata.
+## Contoh Sains Data dalam Awan 
 
-Katakan anda menjalankan laman web berita dan anda ingin memanfaatkan data langsung untuk memahami kandungan apa yang mungkin menarik minat pembaca anda. Untuk mengetahui lebih lanjut tentang itu, anda boleh membina program yang melakukan analisis sentimen masa nyata terhadap data daripada penerbitan Twitter, mengenai topik yang relevan kepada pembaca anda.
+Mari kita jadikan perkara ini lebih nyata dengan melihat beberapa senario. 
+ 
+### Analisis sentimen media sosial masa nyata
 
-Indikator utama yang akan anda lihat adalah jumlah tweet mengenai topik tertentu (hashtag) dan sentimen, yang ditentukan menggunakan alat analitik yang melakukan analisis sentimen sekitar topik yang ditentukan.
+Ini ialah ilustrasi seni bina sejarah, bukan latihan yang boleh dijalankan. Setakat semakan kursus ini pada
+tarikh semakan kursus (11 Disember 2026), data X/Twitter secara langsung memerlukan akses API yang disahkan secara berasingan,
+pertimbangan terma, privasi dan/persetujuan serta harga. Sumber penstriman Azure juga
+boleh dikenakan kos. Jangan sediakannya untuk tugasan penyelidikan pelajaran ini;
+gunakan sampel statik berlesen sewajarnya untuk membincangkan reka bentuk.
 
-Langkah-langkah yang diperlukan untuk mencipta projek ini adalah seperti berikut:
+Kita akan bermula dengan senario yang lazim dikaji oleh mereka yang mula mempelajari pembelajaran mesin: analisis sentimen media sosial secara masa nyata. 
 
-* Buat hab acara untuk input penstriman, yang akan mengumpul data daripada Twitter.
-* Konfigurasikan dan mulakan aplikasi klien Twitter, yang akan memanggil API Penstriman Twitter.
-* Buat pekerjaan Stream Analytics.
-* Tentukan input dan pertanyaan pekerjaan.
-* Buat sink output dan tentukan output pekerjaan.
-* Mulakan pekerjaan.
+Katakan anda mengendalikan laman web berita dan ingin memanfaatkan data langsung untuk memahami kandungan yang mungkin diminati pembaca. Untuk mengetahuinya, anda boleh membina program yang menjalankan analisis sentimen masa nyata terhadap data daripada siaran Twitter mengenai topik yang relevan kepada pembaca anda. 
 
-Untuk melihat proses penuh, lihat [dokumentasi](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
+Petunjuk utama yang akan anda teliti ialah jumlah ciapan tentang topik tertentu (tanda pagar) dan sentimen, yang ditentukan menggunakan alat analitis untuk menjalankan analisis sentimen berkaitan topik yang ditetapkan. 
+
+Langkah-langkah yang diperlukan untuk mencipta projek ini adalah seperti berikut: 
+
+* Cipta hab peristiwa untuk input penstriman, yang akan mengumpulkan data daripada Twitter 
+* Konfigurasikan dan mulakan aplikasi klien Twitter, yang akan memanggil API Penstriman Twitter 
+* Cipta kerja Stream Analytics 
+* Tentukan input dan pertanyaan kerja 
+* Cipta sink output dan tentukan output kerja 
+* Mulakan kerja 
+
+Untuk melihat proses penuh, rujuk [dokumentasi](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
 
 ### Analisis kertas saintifik
-Mari kita ambil contoh lain daripada projek yang dicipta oleh [Dmitry Soshnikov](http://soshnikov.com), salah seorang penulis kurikulum ini.
 
-Dmitry mencipta alat yang menganalisis kertas COVID. Dengan mengkaji projek ini, anda akan melihat bagaimana anda boleh mencipta alat yang mengekstrak pengetahuan daripada kertas saintifik, mendapatkan wawasan, dan membantu penyelidik menavigasi melalui koleksi kertas yang besar dengan cara yang efisien.
+Mari kita lihat contoh lain projek yang dicipta oleh [Dmitry Soshnikov](http://soshnikov.com), salah seorang pengarang kurikulum ini. 
 
-Mari kita lihat langkah-langkah yang digunakan untuk ini:
-* Mengekstrak dan memproses maklumat dengan [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Menggunakan [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) untuk memparallelkan pemprosesan.
-* Menyimpan dan membuat pertanyaan maklumat dengan [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Membuat papan pemuka interaktif untuk penerokaan dan visualisasi data menggunakan Power BI.
+Dmitry mencipta alat untuk menganalisis kertas tentang COVID. Dengan meneliti projek ini, anda akan melihat cara mencipta alat yang mengekstrak pengetahuan daripada kertas saintifik, memperoleh cerapan dan membantu penyelidik menelusuri koleksi kertas yang besar dengan cekap.
 
-Untuk melihat proses penuh, lawati [blog Dmitry](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/).
+Mari kita lihat pelbagai langkah yang digunakan: 
 
-Seperti yang anda lihat, kita boleh memanfaatkan perkhidmatan Awan dalam pelbagai cara untuk melakukan Sains Data.
+* Mengekstrak dan memproses maklumat terlebih dahulu dengan [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Menggunakan [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) untuk memparalelkan pemprosesan
+* Menyimpan dan membuat pertanyaan tentang maklumat dengan [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Cipta papan pemuka interaktif untuk penerokaan dan visualisasi data menggunakan Power BI
 
-## Nota Kaki
+Untuk melihat proses penuh, lawati [blog Dmitry](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
+ 
+Seperti yang anda lihat, kita boleh memanfaatkan perkhidmatan Awan dalam pelbagai cara untuk melaksanakan Sains Data. 
+
+## Nota kaki
 
 Sumber:
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  
 
-## Kuiz Pasca-Kuliah
+## Kuiz Selepas Kuliah
 
-## [Kuiz Pasca-Kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/33)
+## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/33)
 
 ## Tugasan
 
@@ -100,5 +127,7 @@ Sumber:
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

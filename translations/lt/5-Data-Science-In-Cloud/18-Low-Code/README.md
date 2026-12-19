@@ -1,335 +1,418 @@
-# Duomenų mokslas debesyje: „Mažai kodo / Be kodo“ būdas
-
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
-|:---:|
-| Duomenų mokslas debesyje: Mažai kodo - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
-
-Turinys:
-
-- [Duomenų mokslas debesyje: „Mažai kodo / Be kodo“ būdas](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Prieš paskaitą: testas](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [1. Įvadas](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.1 Kas yra Azure Machine Learning?](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.2 Širdies nepakankamumo prognozavimo projektas:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.3 Širdies nepakankamumo duomenų rinkinys:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [2. Mažai kodo / Be kodo modelio mokymas Azure ML Studio](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.1 Sukurkite Azure ML darbo sritį](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.2 Skaičiavimo ištekliai](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.1 Tinkamų skaičiavimo išteklių pasirinkimas](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.2 Skaičiavimo klasterio kūrimas](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.3 Duomenų rinkinio įkėlimas](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.4 Mažai kodo / Be kodo mokymas naudojant AutoML](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [3. Mažai kodo / Be kodo modelio diegimas ir galutinio taško naudojimas](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.1 Modelio diegimas](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.2 Galutinio taško naudojimas](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [🚀 Iššūkis](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Po paskaitos: testas](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Apžvalga ir savarankiškas mokymasis](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Užduotis](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  
-## [Prieš paskaitą: testas](https://ff-quizzes.netlify.app/en/ds/quiz/34)
-
-## 1. Įvadas
-### 1.1 Kas yra Azure Machine Learning?
-
-Azure debesų platforma apima daugiau nei 200 produktų ir debesų paslaugų, skirtų padėti jums įgyvendinti naujus sprendimus. Duomenų mokslininkai skiria daug pastangų duomenų tyrimui ir išankstiniam apdorojimui, taip pat įvairių modelio mokymo algoritmų bandymui, siekiant sukurti tikslius modelius. Šios užduotys užima daug laiko ir dažnai neefektyviai naudoja brangius skaičiavimo išteklius.
-
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) yra debesų platforma, skirta kurti ir valdyti mašininio mokymosi sprendimus Azure. Ji apima daugybę funkcijų ir galimybių, kurios padeda duomenų mokslininkams paruošti duomenis, mokyti modelius, publikuoti prognozavimo paslaugas ir stebėti jų naudojimą. Svarbiausia, ji padeda padidinti efektyvumą automatizuojant daugelį laiko reikalaujančių užduočių, susijusių su modelių mokymu, ir leidžia naudoti debesų skaičiavimo išteklius, kurie efektyviai skalėja, kad apdorotų didelius duomenų kiekius, mokant tik už faktinį naudojimą.
-
-Azure ML suteikia visus įrankius, kurių reikia kūrėjams ir duomenų mokslininkams jų mašininio mokymosi darbo eigoms. Tai apima:
-
-- **Azure Machine Learning Studio**: tai yra internetinis portalas Azure Machine Learning, skirtas mažai kodo ir be kodo modelių mokymui, diegimui, automatizavimui, stebėjimui ir turto valdymui. Studija integruojasi su Azure Machine Learning SDK, kad būtų užtikrinta sklandi patirtis.
-- **Jupyter Notebooks**: greitai kurkite ir testuokite ML modelius.
-- **Azure Machine Learning Designer**: leidžia vilkti ir mesti modulius, kad sukurtumėte eksperimentus ir diegtumėte procesus mažai kodo aplinkoje.
-- **Automatizuotas mašininio mokymosi UI (AutoML)**: automatizuoja iteracines mašininio mokymosi modelio kūrimo užduotis, leidžiant kurti ML modelius su dideliu mastu, efektyvumu ir produktyvumu, išlaikant modelio kokybę.
-- **Duomenų žymėjimas**: asistuojantis ML įrankis, skirtas automatiškai žymėti duomenis.
-- **Mašininio mokymosi plėtinys Visual Studio Code**: suteikia pilnai funkcionalią kūrimo aplinką ML projektų kūrimui ir valdymui.
-- **Mašininio mokymosi CLI**: suteikia komandas Azure ML išteklių valdymui iš komandinės eilutės.
-- **Integracija su atvirojo kodo sistemomis**, tokiomis kaip PyTorch, TensorFlow, Scikit-learn ir daug kitų, skirtų mokymui, diegimui ir viso mašininio mokymosi proceso valdymui.
-- **MLflow**: tai atvirojo kodo biblioteka, skirta valdyti jūsų mašininio mokymosi eksperimentų gyvavimo ciklą. **MLFlow Tracking** yra MLflow komponentas, kuris registruoja ir seka jūsų mokymo bėgimų metrikas ir modelio artefaktus, nepriklausomai nuo jūsų eksperimento aplinkos.
-
-### 1.2 Širdies nepakankamumo prognozavimo projektas:
-
-Nėra abejonių, kad projektų kūrimas ir įgyvendinimas yra geriausias būdas patikrinti savo įgūdžius ir žinias. Šioje pamokoje mes nagrinėsime du skirtingus būdus, kaip sukurti duomenų mokslų projektą, skirtą širdies nepakankamumo atakų prognozavimui Azure ML Studio, naudojant mažai kodo / be kodo ir Azure ML SDK, kaip parodyta šiame schemoje:
-
-![project-schema](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/project-schema.PNG)
-
-Kiekvienas būdas turi savo privalumų ir trūkumų. Mažai kodo / be kodo būdas yra lengvesnis pradėti, nes jis apima sąveiką su GUI (grafinė vartotojo sąsaja), nereikalaujant išankstinių kodavimo žinių. Šis metodas leidžia greitai išbandyti projekto gyvybingumą ir sukurti POC (koncepto įrodymą). Tačiau, kai projektas auga ir reikia pasiruošti gamybai, neįmanoma sukurti išteklių per GUI. Reikia programiškai automatizuoti viską, nuo išteklių kūrimo iki modelio diegimo. Čia tampa svarbu žinoti, kaip naudoti Azure ML SDK.
-
-|                   | Mažai kodo / Be kodo | Azure ML SDK              |
-|-------------------|----------------------|---------------------------|
-| Kodavimo žinios   | Nereikalingos        | Reikalingos               |
-| Kūrimo laikas     | Greitas ir lengvas   | Priklauso nuo kodavimo įgūdžių |
-| Gamybai paruoštas | Ne                   | Taip                      |
-
-### 1.3 Širdies nepakankamumo duomenų rinkinys:
-
-Širdies ir kraujagyslių ligos (CVDs) yra pagrindinė mirties priežastis pasaulyje, sudaranti 31% visų mirčių. Aplinkos ir elgesio rizikos veiksniai, tokie kaip tabako vartojimas, nesveika mityba ir nutukimas, fizinis neveiklumas ir žalingas alkoholio vartojimas, gali būti naudojami kaip modelių vertinimo funkcijos. Gebėjimas įvertinti CVD išsivystymo tikimybę galėtų būti labai naudingas, siekiant užkirsti kelią atakoms žmonėms, kuriems yra didelė rizika.
-
-Kaggle viešai paskelbė [Širdies nepakankamumo duomenų rinkinį](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data), kurį naudosime šiame projekte. Galite atsisiųsti duomenų rinkinį dabar. Tai yra lentelinis duomenų rinkinys su 13 stulpelių (12 funkcijų ir 1 tikslinė kintamoji) ir 299 eilutėmis.
-
-|    | Kintamojo pavadinimas     | Tipas            | Aprašymas                                               | Pavyzdys          |
-|----|---------------------------|------------------|---------------------------------------------------------|-------------------|
-| 1  | amžius                    | skaitinis        | paciento amžius                                        | 25                |
-| 2  | anemija                   | loginis          | Raudonųjų kraujo kūnelių ar hemoglobino sumažėjimas     | 0 arba 1          |
-| 3  | kreatinino fosfokinazė    | skaitinis        | CPK fermento lygis kraujyje                            | 542               |
-| 4  | diabetas                  | loginis          | Ar pacientas serga diabetu                             | 0 arba 1          |
-| 5  | išstūmimo frakcija        | skaitinis        | Kraujo procentas, paliekantis širdį kiekvieno susitraukimo metu | 45                |
-| 6  | aukštas kraujo spaudimas  | loginis          | Ar pacientas turi hipertenziją                         | 0 arba 1          |
-| 7  | trombocitai               | skaitinis        | Trombocitų kiekis kraujyje                             | 149000            |
-| 8  | serumo kreatininas        | skaitinis        | Serumo kreatinino lygis kraujyje                       | 0.5               |
-| 9  | serumo natris             | skaitinis        | Serumo natrio lygis kraujyje                           | jun               |
-| 10 | lytis                     | loginis          | moteris ar vyras                                       | 0 arba 1          |
-| 11 | rūkymas                   | loginis          | Ar pacientas rūko                                      | 0 arba 1          |
-| 12 | laikas                    | skaitinis        | stebėjimo laikotarpis (dienos)                         | 4                 |
-|----|---------------------------|------------------|---------------------------------------------------------|-------------------|
-| 21 | DEATH_EVENT [Tikslas]     | loginis          | Ar pacientas miršta stebėjimo laikotarpiu              | 0 arba 1          |
-
-Kai turėsite duomenų rinkinį, galėsime pradėti projektą Azure.
-
-## 2. Mažai kodo / Be kodo modelio mokymas Azure ML Studio
-### 2.1 Sukurkite Azure ML darbo sritį
-Norėdami mokyti modelį Azure ML, pirmiausia turite sukurti Azure ML darbo sritį. Darbo sritis yra aukščiausio lygio išteklius Azure Machine Learning, suteikiantis centralizuotą vietą dirbti su visais artefaktais, kuriuos sukuriate naudodami Azure Machine Learning. Darbo sritis saugo visų mokymo bėgimų istoriją, įskaitant žurnalus, metrikas, rezultatus ir jūsų scenarijų momentinę kopiją. Šią informaciją naudojate norėdami nustatyti, kuris mokymo bėgimas sukuria geriausią modelį. [Sužinokite daugiau](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-Rekomenduojama naudoti naujausią naršyklę, suderinamą su jūsų operacine sistema. Palaikomos šios naršyklės:
-
-- Microsoft Edge (Naujausia Microsoft Edge versija, ne Microsoft Edge legacy)
-- Safari (naujausia versija, tik Mac)
-- Chrome (naujausia versija)
-- Firefox (naujausia versija)
-
-Norėdami naudoti Azure Machine Learning, sukurkite darbo sritį savo Azure prenumeratoje. Tada galite naudoti šią darbo sritį duomenų, skaičiavimo išteklių, kodo, modelių ir kitų artefaktų, susijusių su jūsų mašininio mokymosi darbo krūviais, valdymui.
-
-> **_PASTABA:_** Jūsų Azure prenumerata bus apmokestinta nedidele suma už duomenų saugojimą, kol Azure Machine Learning darbo sritis egzistuoja jūsų prenumeratoje, todėl rekomenduojame ištrinti Azure Machine Learning darbo sritį, kai jos nebevartojate.
-
-1. Prisijunkite prie [Azure portalo](https://ms.portal.azure.com/) naudodami Microsoft kredencialus, susijusius su jūsų Azure prenumerata.
-2. Pasirinkite **＋Sukurti išteklių**
-   
-   ![workspace-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-1.PNG)
-
-   Ieškokite „Machine Learning“ ir pasirinkite „Machine Learning“ plytelę
-
-   ![workspace-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-2.PNG)
-
-   Spustelėkite mygtuką „Sukurti“
-
-   ![workspace-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-3.PNG)
-
-   Užpildykite nustatymus taip:
-   - Prenumerata: Jūsų Azure prenumerata
-   - Išteklių grupė: Sukurkite arba pasirinkite išteklių grupę
-   - Darbo srities pavadinimas: Įveskite unikalų darbo srities pavadinimą
-   - Regionas: Pasirinkite geografinį regioną, artimiausią jums
-   - Saugojimo paskyra: Atkreipkite dėmesį į numatytąją naują saugojimo paskyrą, kuri bus sukurta jūsų darbo sričiai
-   - Raktų saugykla: Atkreipkite dėmesį į numatytąją naują raktų saugyklą, kuri bus sukurta jūsų darbo sričiai
-   - Programos įžvalgos: Atkreipkite dėmesį į numatytąją naują programos įžvalgų išteklių, kuris bus sukurtas jūsų darbo sričiai
-   - Konteinerių registras: Nėra (vienas bus automatiškai sukurtas pirmą kartą, kai diegsite modelį į konteinerį)
-
-    ![workspace-4](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-4.PNG)
-
-   - Spustelėkite „Sukurti + peržiūrėti“, o tada „Sukurti“
-3. Palaukite, kol jūsų darbo sritis bus sukurta (tai gali užtrukti kelias minutes). Tada eikite į ją portale. Ją galite rasti per „Machine Learning“ Azure paslaugą.
-4. Darbo srities apžvalgos puslapyje paleiskite Azure Machine Learning studiją (arba atidarykite naują naršyklės skirtuką ir eikite į https://ml.azure.com), ir prisijunkite prie Azure Machine Learning studijos naudodami savo Microsoft paskyrą. Jei paprašyta, pasirinkite savo Azure katalogą ir prenumeratą, bei savo Azure Machine Learning darbo sritį.
-   
-![workspace-5](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-5.PNG)
-
-5. Azure Machine Learning studijoje, perjunkite ☰ piktogramą viršuje kairėje, kad peržiūrėtumėte įvairius puslapius sąsajoje. Šiuos puslapius galite naudoti savo darbo srities išteklių valdymui.
-
-![workspace-6](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-6.PNG)
-
-Darbo sritį galite valdyti naudodami Azure portalą, tačiau duomenų mokslininkams ir mašininio mokymosi operacijų inžinieriams Azure Machine Learning Studio suteikia labiau orientuotą vartotojo sąsają darbo srities išteklių valdymui.
-
-### 2.2 Skaičiavimo ištekliai
-
-Skaičiavimo ištekliai yra
-- **Prijungtas skaičiavimas**: Nuorodos į esamus Azure skaičiavimo išteklius, tokius kaip virtualios mašinos ar Azure Databricks klasteriai.
-
-#### 2.2.1 Tinkamų skaičiavimo išteklių pasirinkimas
-
-Kai kuriant skaičiavimo išteklius reikia atsižvelgti į svarbius veiksnius, kurie gali būti kritiniai sprendimai.
-
-**Ar jums reikia CPU ar GPU?**
-
-CPU (Centrinis procesorius) yra elektroninė grandinė, vykdanti kompiuterio programos instrukcijas. GPU (Grafikos procesorius) yra specializuota elektroninė grandinė, galinti vykdyti su grafika susijusį kodą labai dideliu greičiu.
-
-Pagrindinis skirtumas tarp CPU ir GPU architektūros yra tas, kad CPU yra sukurtas greitai atlikti įvairias užduotis (matuojama CPU laikrodžio greičiu), tačiau yra ribotas užduočių, kurios gali būti vykdomos vienu metu, skaičiumi. GPU yra sukurtas lygiagrečiam skaičiavimui, todėl jis daug geriau tinka giluminio mokymosi užduotims.
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| Mažiau brangus                          | Brangesnis                  |
-| Mažesnis lygiagretumo lygis             | Didesnis lygiagretumo lygis |
-| Lėtesnis mokant giluminio mokymosi modelius | Optimalus giluminiam mokymuisi |
-
-**Klasterio dydis**
-
-Didesni klasteriai yra brangesni, tačiau užtikrina geresnį atsaką. Todėl, jei turite laiko, bet nepakankamai pinigų, turėtumėte pradėti nuo mažo klasterio. Priešingai, jei turite pinigų, bet mažai laiko, turėtumėte pradėti nuo didesnio klasterio.
-
-**VM dydis**
-
-Priklausomai nuo jūsų laiko ir biudžeto apribojimų, galite keisti RAM, disko, branduolių skaičiaus ir laikrodžio greičio dydį. Visų šių parametrų didinimas bus brangesnis, tačiau užtikrins geresnį našumą.
-
-**Dedikuoti ar mažo prioriteto egzemplioriai?**
-
-Mažo prioriteto egzempliorius reiškia, kad jis yra pertraukiamas: iš esmės, Microsoft Azure gali paimti šiuos išteklius ir priskirti juos kitai užduočiai, taip nutraukdamas darbą. Dedikuotas egzempliorius, arba nepertraukiamas, reiškia, kad darbas niekada nebus nutrauktas be jūsų leidimo. Tai dar vienas laiko ir pinigų apsvarstymas, nes pertraukiami egzemplioriai yra pigesni nei dedikuoti.
-
-#### 2.2.2 Skaičiavimo klasterio kūrimas
-
-[Azure ML darbo erdvėje](https://ml.azure.com/), kurią sukūrėme anksčiau, eikite į skaičiavimą ir galėsite matyti skirtingus skaičiavimo išteklius, kuriuos ką tik aptarėme (pvz., skaičiavimo egzempliorius, skaičiavimo klasterius, inferencijos klasterius ir prijungtą skaičiavimą). Šiam projektui mums reikės skaičiavimo klasterio modelio mokymui. Studijoje spustelėkite meniu „Compute“, tada skirtuką „Compute cluster“ ir spustelėkite mygtuką „+ New“, kad sukurtumėte skaičiavimo klasterį.
-
-![22](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-1.PNG)
-
-1. Pasirinkite savo parinktis: Dedikuotas vs Mažo prioriteto, CPU ar GPU, VM dydis ir branduolių skaičius (šiam projektui galite palikti numatytuosius nustatymus).
-2. Spustelėkite mygtuką „Next“.
-
-![23](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-2.PNG)
-
-3. Suteikite klasteriui skaičiavimo pavadinimą.
-4. Pasirinkite savo parinktis: Minimalus/Maksimalus mazgų skaičius, Neaktyvumo sekundės prieš sumažinimą, SSH prieiga. Atkreipkite dėmesį, kad jei minimalus mazgų skaičius yra 0, sutaupysite pinigų, kai klasteris bus neaktyvus. Atkreipkite dėmesį, kad kuo didesnis maksimalus mazgų skaičius, tuo trumpesnis mokymas. Rekomenduojamas maksimalus mazgų skaičius yra 3.  
-5. Spustelėkite mygtuką „Create“. Šis žingsnis gali užtrukti kelias minutes.
-
-![29](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-3.PNG)
-
-Puiku! Dabar, kai turime skaičiavimo klasterį, turime įkelti duomenis į Azure ML Studio.
-
-### 2.3 Duomenų rinkinio įkėlimas
-
-1. [Azure ML darbo erdvėje](https://ml.azure.com/), kurią sukūrėme anksčiau, spustelėkite „Datasets“ kairiajame meniu ir spustelėkite mygtuką „+ Create dataset“, kad sukurtumėte duomenų rinkinį. Pasirinkite parinktį „From local files“ ir pasirinkite anksčiau atsisiųstą Kaggle duomenų rinkinį.
-   
-   ![24](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-1.PNG)
-
-2. Suteikite savo duomenų rinkiniui pavadinimą, tipą ir aprašymą. Spustelėkite „Next“. Įkelkite duomenis iš failų. Spustelėkite „Next“.
-   
-   ![25](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-2.PNG)
-
-3. Schemoje pakeiskite duomenų tipą į Boolean šioms savybėms: anaemia, diabetes, high blood pressure, sex, smoking ir DEATH_EVENT. Spustelėkite „Next“ ir „Create“.
-   
-   ![26](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-3.PNG)
-
-Puiku! Dabar, kai duomenų rinkinys yra vietoje ir skaičiavimo klasteris sukurtas, galime pradėti modelio mokymą!
-
-### 2.4 Mokymas be kodo arba su minimaliu kodu naudojant AutoML
-
-Tradicinis mašininio mokymosi modelių kūrimas reikalauja daug išteklių, reikšmingų žinių ir laiko, kad būtų galima sukurti ir palyginti daugybę modelių. Automatinis mašininis mokymasis (AutoML) yra procesas, automatizuojantis laiko reikalaujančias, pasikartojančias mašininio mokymosi modelių kūrimo užduotis. Jis leidžia duomenų mokslininkams, analitikams ir kūrėjams kurti ML modelius dideliu mastu, efektyvumu ir produktyvumu, išlaikant modelio kokybę. Tai sumažina laiką, reikalingą paruošti ML modelius gamybai, su dideliu paprastumu ir efektyvumu. [Sužinokite daugiau](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. [Azure ML darbo erdvėje](https://ml.azure.com/), kurią sukūrėme anksčiau, spustelėkite „Automated ML“ kairiajame meniu ir pasirinkite ką tik įkeltą duomenų rinkinį. Spustelėkite „Next“.
-
-   ![27](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-1.PNG)
-
-2. Įveskite naują eksperimento pavadinimą, tikslinį stulpelį (DEATH_EVENT) ir sukurtą skaičiavimo klasterį. Spustelėkite „Next“.
-   
-   ![28](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-2.PNG)
-
-3. Pasirinkite „Classification“ ir spustelėkite „Finish“. Šis žingsnis gali užtrukti nuo 30 minučių iki 1 valandos, priklausomai nuo jūsų skaičiavimo klasterio dydžio.
-    
-    ![30](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-3.PNG)
-
-4. Kai vykdymas bus baigtas, spustelėkite „Automated ML“ skirtuką, spustelėkite savo vykdymą ir spustelėkite algoritmą kortelėje „Best model summary“.
-    
-    ![31](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-4.PNG)
-
-Čia galite matyti išsamų geriausio modelio, kurį sukūrė AutoML, aprašymą. Taip pat galite tyrinėti kitus modelius skirtuke „Models“. Skirkite kelias minutes modelių tyrinėjimui skirtuke „Explanations (preview)“. Kai pasirinksite modelį, kurį norite naudoti (čia pasirinkime geriausią modelį, kurį pasirinko AutoML), pamatysime, kaip jį galima diegti.
-
-## 3. Modelio diegimas be kodo arba su minimaliu kodu ir galutinio taško naudojimas
-### 3.1 Modelio diegimas
-
-Automatinio mašininio mokymosi sąsaja leidžia geriausią modelį diegti kaip internetinę paslaugą keliais žingsniais. Diegimas yra modelio integravimas, kad jis galėtų atlikti prognozes pagal naujus duomenis ir identifikuoti potencialias galimybių sritis. Šiam projektui diegimas kaip internetinė paslauga reiškia, kad medicinos programos galės naudoti modelį, kad galėtų atlikti tiesiogines pacientų širdies smūgio rizikos prognozes.
-
-Geriausio modelio aprašyme spustelėkite mygtuką „Deploy“.
-    
-![deploy-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-1.PNG)
-
-15. Suteikite pavadinimą, aprašymą, skaičiavimo tipą (Azure Container Instance), įgalinkite autentifikaciją ir spustelėkite „Deploy“. Šis žingsnis gali užtrukti apie 20 minučių. Diegimo procesas apima kelis žingsnius, įskaitant modelio registravimą, išteklių generavimą ir jų konfigūravimą internetinei paslaugai. Po diegimo statuso pasirodo pranešimas. Periodiškai spustelėkite „Refresh“, kad patikrintumėte diegimo statusą. Kai statusas yra „Healthy“, modelis yra įdiegtas ir veikia.
-
-![deploy-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-2.PNG)
-
-16. Kai modelis bus įdiegtas, spustelėkite skirtuką „Endpoint“ ir spustelėkite ką tik įdiegtą galutinį tašką. Čia galite rasti visą informaciją apie galutinį tašką.
-
-![deploy-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-3.PNG)
-
-Nuostabu! Dabar, kai turime įdiegtą modelį, galime pradėti galutinio taško naudojimą.
-
-### 3.2 Galutinio taško naudojimas
-
-Spustelėkite skirtuką „Consume“. Čia galite rasti REST galutinį tašką ir Python scenarijų naudojimo parinktyje. Skirkite laiko Python kodo peržiūrai.
-
-Šį scenarijų galima paleisti tiesiai iš jūsų vietinio kompiuterio ir jis naudos jūsų galutinį tašką.
-
-![35](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/consumption-1.PNG)
-
-Skirkite laiko peržiūrėti šias 2 kodo eilutes:
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
+# Duomenų mokslas debesijoje: mažo kodo/ir be kodo būdas
+
+## Įvadas
+
+Jau išbandėte duomenų rinkimą, analizę ir rezultatų pateikimą. Dabar pritaikykite tuos
+pačius sprendimus naudodami **Azure Machine Learning Studio** ir sukonfigūruokite klasikinį
+tabulinį AutoML eksperimentą. AutoML išbando algoritmus ir parametrus, tačiau jūs vis tiek
+sprendžiate, ar duomenys, tikslinis kintamasis ir vertinimas yra tinkami.
+
+Vietinį paruošimą galima atlikti neturint Azure paskyros. Mokymui ir
+pasirenkamam diegimui naudojami mokami ištekliai, kuriems būtinas aiškus leidimas.
+Duomenų kūrimas, ribotos trukmės mokymas, rezultatų peržiūra ir modelio registravimas
+patikrinti visavertėje naršyklėje. Pasirenkamas pateikimas patikrintas naudojant SDK ir HTTPS,
+tačiau naršyklės skydelyje „Test“ rodoma tinklo klaida. Diegimo ir
+patvirtinimo įrašas toliau paaiškina šias ribas. Sąsajos užrašai gali skirtis; naudokitės
+pateiktomis oficialių vadovų nuorodomis ir užfiksuokite skirtumus, užuot spėlioję atlikdami
+mokamą operaciją.
+
+[Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+
+## Mokymosi tikslai
+
+Apibūdinsite klasifikavimo problemą, peržiūrėsite versijuotą duomenų išteklių,
+sukonfigūruosite nedidelę AutoML paiešką ir interpretuosite jos patvirtinimo rezultatus. Šie
+įgūdžiai pritaikomi 19 pamokos Python SDK v2 darbo eigai toje pačioje platformoje.
+
+Taip pat išmoksite atskirti mokymą nuo pasirenkamo išvadų gavimo ir tvarkyti
+išteklių išvalymo įrašą. Sėkmingas veiksmas sąsajoje neįrodo, kad modelis yra
+saugus ar naudingas numatytai populiacijai.
+
+## Pagrindinės sąvokos
+
+„ **Eksperimentas** “ apima susijusias mokymo užduotis. „ **Užduotis** “ yra konkretus paleidimas,
+o jos **antrinės užduotys** yra bandymai, kuriais išbandomi skirtingi modeliai. „Duomenų **išteklius
+“** įvardija duomenų rinkinį ir jo versiją, kad vėliau galėtumėte atsekti įvestis.
+
+Mūsų pavyzdyje naudojamas istorinis „Heart Failure Clinical Records“ duomenų rinkinys.
+`DEATH_EVENT` yra mirtis stebėjimo laikotarpiu tarp pacientų, kuriems jau buvo nustatytas širdies
+nepakankamumas, o ne širdies priepuolis ir ne širdies nepakankamumo pradžia. Tai tik mokymosi
+pratimas, o ne medicininių prognozių paslauga. Stebėjimo laikotarpiai skiriasi,
+kohorta nedidelė, o dvejetainio klasifikavimo pratimas nepakeičia išgyvenamumo
+analizės ar klinikinio patvirtinimo.
+
+```text
+Define prediction time → validate data → separate final test rows
+→ configure AutoML → inspect validation results → record lineage
+→ optionally test HTTPS inference → verify cleanup
 ```
-Kintamasis `url` yra REST galutinio taško adresas, rastas skirtuke „Consume“, o kintamasis `api_key` yra pirminis raktas, taip pat rastas skirtuke „Consume“ (tik tuo atveju, jei įgalinote autentifikaciją). Taip scenarijus gali naudoti galutinį tašką.
 
-18. Paleidus scenarijų, turėtumėte matyti šį rezultatą:
-    ```python
-    b'"{\\"result\\": [true]}"'
-    ```
-Tai reiškia, kad širdies nepakankamumo prognozė pagal pateiktus duomenis yra teisinga. Tai logiška, nes jei atidžiau pažvelgsite į scenarijuje automatiškai sugeneruotus duomenis, viskas yra 0 ir klaidinga pagal numatytuosius nustatymus. Galite pakeisti duomenis naudodami šį pavyzdį:
+## 1. Duomenų supratimas ir paruošimas
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
+Pirmiausia nuspręskite, kokie duomenys būtų prieinami prognozės sudarymo metu. Šiam
+pratimui naudojame pradinius matavimus ir neįtraukiame stebėjimo trukmės `time`.
+Įtraukus matavimą, kuris paaiškėja tik vėliau, atsiranda **prognozės metu atsirandantis
+duomenų nutekėjimas**: – dėl jo patvirtinimo rezultatai gali atrodyti geresni, nors tikros prognozės tai nepadeda.
+
+Pradiniame CSV faile yra šie 13 stulpelių. Dvejetainius skaitinius stulpelius palikite kaip 0/1;
+ir 1; tarp mokymo ir išvadų gavimo savavališkai nekeiskite jų į eilutes ar Būlio JSON reikšmes.
+.
+
+| Stulpelis | Reikšmė / vienetai |
+| --- | --- |
+| `age` | Amžius metais |
+| `anaemia` | Raudonųjų kraujo kūnelių arba hemoglobino sumažėjimas, koduojama 0/1 |
+| `creatinine_phosphokinase` | CPK fermento lygis, mcg/L pagal šaltinio aprašą |
+| `diabetes` | Diabeto požymis, 0/1 |
+| `ejection_fraction` | Kraujo dalis procentais, išstumiama iš širdies per kiekvieną susitraukimą |
+| `high_blood_pressure` | Hipertenzijos požymis, 0/1 |
+| `platelets` | Trombocitai, tūkstančiai trombocitų/mL pagal šaltinio aprašą |
+| `serum_creatinine` | Kreatinino kiekis serume, mg/dL |
+| `serum_sodium` | Natrio kiekis serume, mEq/L |
+| `sex` | Šaltinio dvejetainis lyties kodavimas; neinterpretuokite jo kaip išsamaus lyties apibrėžimo |
+| `smoking` | Rūkymo požymis, 0/1 |
+| `time` | Stebėjimo laikotarpis dienomis; neįtraukite į pradinius prognozės požymius |
+| `DEATH_EVENT` | Mirtis stebėjimo laikotarpiu, 0/arba 1; tikslinis kintamasis, niekada ne įvesties požymis |
+
+Naudokite [UCI duomenų rinkinį](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+([atsisiųstą ZIP failą](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+„ [Kaggle“ veidrodis](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+yra alternatyvus šaltinis tik tuo atveju, jei CSV failo kontrolinė suma sutampa su toliau pateikta.
+Nurodykite [CC BY 4.0 priskyrimą](https://creativecommons.org/licenses/by/4.0/)
+ir cituokite šaltinį: Chicco ir Jurman (2020), *„Mašininis mokymasis gali prognozuoti
+širdies nepakankamumu sergančių pacientų išgyvenamumą, remiantis vien kreatinino kiekiu serume ir išstūmimo
+frakcija“*. Pradinė klinikinė kohorta aprašyta susieto
+duomenų rinkinio dokumentacijoje. Straipsnio pavadinimas nėra klinikinis patvirtinimas.
+
+Patikrintame šaltinyje yra **299 eilutės: 203 tikslinio kintamojo nuliai ir 96 vienetai**. Jo CSV failo
+SHA-256 kontrolinė suma:
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+Norėdami gauti tikslų 239 eilučių mokymo [paruošimo vietoje nurodymus iš 19 pamokos](../19-Azure/README.md#acquire-and-prepare-the-data)
+ir 60 eilučių testavimo skaidinį, vadovaukitės jais. Paleisti šį nedidelį vietinį/pagalbinį scenarijų yra pasirenkamas paruošimas šiai mažo kodo pamokai, o ne Azure SDK mokymas.
+.
+Dėstytojas gali pateikti paruoštus aplankus ir aprašą mokiniams,
+kurie renkasi vien sąsaja grįstą darbo eigą. Nekeiskite duomenų rinkinio
+nepatikrintu kitu duomenų rinkiniu.
+
+Įkelkite tik `artifacts/train` aplanką. Jame yra `records.csv`, 11
+pradinių prognozės požymių ir `DEATH_EVENT`, taip pat `MLTable` failas. `MLTable` yra nedidelis
+tekstinis failas su skaitymo instrukcijomis: jame nurodomas CSV failas ir skirtukas,
+koduotė, antraštės bei sveikasis tipas, taikomas `DEATH_EVENT`. CSV tekstas neturi
+stulpelių tipų. Aiškiai nekonvertavus į sveikąjį tipą, Studio gali nustatyti dešimtaines
+etiketes ir atmesti jas klasifikavimui, net jei visos reikšmės yra 0 arba 1.
+Studio **„Lentelės“ (mltable)** darbo eigai reikalingas šis failas kartu su duomenimis;
+vien CSV failo įkelti nepakanka.
+
+Patikrinkite, ar šiame aplanke yra tik tie du failai ir ar `time` pašalintas iš CSV failo. Palikite
+ir `artifacts/test/records.csv` vietoje `request.json` galutiniam vertinimui. Testavimo rinkinyje yra 19 teigiamų atvejų. Neįkelkite viso
+aplanko artifacts, nes jame susimaišytų mokymo ir testavimo eilutės.
+.
+
+## 2. Nedidelio Studio eksperimento konfigūravimas
+
+Prieš atidarydami Studio, susitarkite dėl esamos darbo srities, prenumeratos/išteklių
+grupės, regiono, administratoriaus patvirtintų teisių, procesoriaus kvotos, piniginio biudžeto
+ir už išvalymą atsakingo asmens. Nekurkite darbo srities ir neprašykite plačios savininko rolės
+vien tam, kad apeitumėte teisių klaidą. Prenumeratos pasiūlymas ar kreditai
+negarantuoja, kad šis eksperimentas bus nemokamas.
+
+Prisijunkite prie [Azure Machine Learning Studio](https://ml.azure.com) tik gavę
+patvirtinimą. „ [Oficialioje mokymo be kodo instrukcijoje](https://learn.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?view=azureml-api-2)
+aprašyti užduoties kūrimo langai, tačiau naudojamas **kitas duomenų rinkinys**. . Kai kuriuose
+to puslapio diegimo pavyzdžiuose vis dar aprašomas ACI/be autentifikavimo
+pateikimas; **čia tų parametrų nenaudokite**. . Mūsų pasirenkamas diegimas vadovaujasi
+dabartinėmis valdomo MLflow galinio punkto instrukcijomis.
+
+Interaktyviai prisijunkite naudodami visavertę naršyklę ir joje atlikite visus „Windows Hello“,
+saugos rakto ar kelių veiksnių autentifikavimo veiksmus. Patikrinkite **profilį** ir **perjunkite
+katalogą** taip, kad naršyklėje būtų naudojama patvirtinta paskyra, katalogas ir prenumerata.
+Azure CLI autentifikavimas yra atskiras: veikianti CLI sesija nepatvirtina,
+kurią paskyrą naudoja Studio.
+
+1. Pasirinkite patvirtintą darbo sritį. Eikite į **Kūrimas → Automatinis ML → Nauja
+   Automatinio ML užduotis**. Patikrintame vedlyje parametrai suskirstyti į **Mokymo
+   metodą**, **Pagrindinius parametrus**, **Užduoties tipą ir duomenis**, **Užduoties parametrus**,
+   **Skaičiavimą** ir **Peržiūrą**. Jei prašoma pasirinkti metodą, rinkitės automatinį mokymą.
+2. Skiltyje **Pagrindiniai parametrai**, pavadinkite eksperimentą, pavyzdžiui, `heart-failure-education`
+   ir nurodykite unikalų užduoties pavadinimą, kurį užsirašysite.
+3. Skiltyje **Užduoties tipas ir duomenys**, pasirinkite **Klasifikavimas**. Jei kuriate naują išteklių,
+   pasirinkite **Kurti** ir pavadinkite jį `heart-failure-baseline-studio`. Jei šis pavadinimas
+   jau naudojamas, palikite užduoties vedlį atidarytą ir kitame naršyklės skirtuke atverkite darbo srities **Duomenų**
+   sąrašą. Pasirinkite esamą išteklių ir spustelėkite
+   **Nauja versija** užuot kūrę pasikartojančiu pavadinimu. Abiem atvejais palikite
+   **Lentelė (mltable)** kaip tipą, tada pasirinkite **Iš vietinių failų**.
+4. Pasirinkite patvirtintą duomenų saugyklą, tada **Įkelti aplanką** ir pasirinkite tik
+   `artifacts/train`. Jo `MLTable` turi nurodyti `./records.csv` su kablelio
+   skirtuku, UTF-8 koduote, pirmosios eilutės antraštėmis ir sveikojo skaičiaus konvertavimu, skirtu
+   `DEATH_EVENT`; šiuos parametrus nustato paruošimo pagalbinė priemonė. Patvirtinkite, kad abu
+   failai įkelti, o parinktis
+   **Perrašyti, jei jau yra** išjungta. Ši darbo eiga naudoja `MLTable`
+   skaitymo instrukcijas, o ne atskirą CSV formato langą.
+5. Peržiūrėkite ir sukurkite išteklių. Naujas išteklius pradedamas nuo 1 versijos `1`; pataisius
+   sukuriama nauja versija. Užsirašykite jo tipą, ID ir versiją. Grįžkite į užduoties
+   vedlį, **atnaujinkite** duomenų sąrašą ir iš naujo aiškiai pasirinkite išteklių:
+   vien atnaujinus sąrašą ankstesnis pasirinkimas gali likti. Neperrašykite failų,
+   kuriais grindžiama ankstesnė versija. Atskiras pavadinimas padeda nesupainioti jo su 19 pamokos
+   `heart-failure-baseline-train:1` MLTable. Patikrinkite, ar šaltinio faile yra 239 eilučių
+   ir 12 skaitinių stulpelių, abi tikslinio kintamojo klasės ir nėra `time`, taip pat peržiūrėkite
+   stulpelius, kuriuos Studio nuskaitys prieš mokymą.
+6. Pasirinkite `DEATH_EVENT` kaip tikslinį kintamąjį ir patikrinkite, ar Studio nurodo sveikojo skaičiaus
+   tipą, o ne **dešimtainį**. Pasirinkite **AUCWeighted** kaip pagrindinę metriką
+   (SDK rašyba: `AUC_weighted`). Pasirinkite **kryžminį patvirtinimą su k dalimis** ir nustatykite
+   **kryžminio patvirtinimo kartojimų skaičių** į **3**. Pakeitus duomenų pasirinkimą, šis laukas gali
+   būti nustatytas iš naujo, todėl prieš pateikdami užduotį patikrinkite jį dar kartą. Palikite **Testavimo duomenis** kaip
+   **Nėra**; ; nenaudokite atidėto testavimo failo modelio pasirinkimui.
+7. Atverkite **Peržiūrėti papildomus konfigūracijos parametrus**. Išvalyti **Paaiškinti geriausią
+   modelį** ir **Įjungti ansamblio kaupimą**. Išjunkite **Naudoti visus palaikomus
+   modelius**, ir pasirinkite **LogisticRegression** ir **RandomForest** skiltyje
+   **Leidžiami modeliai**. Palikite pasirenkamą lauką **Teigiamos klasės žyma** tuščią, kad būtų
+   parenkama automatiškai. Tai modelio, o ne prisijungimo parametras: uždarykite
+   slaptažodžių tvarkyklės pasiūlymus ir pašalinkite automatiškai užpildytą paskyros informaciją.
+   Išsaugokite šiuos parametrus. Jei sąsajoje
+   vietoj jų siūlomas draudžiamų modelių sąrašas, užsirašykite lygiavertį sąrašą.
+8. Išskleiskite **Ribos**. Nustatykite **maksimalų bandymų skaičių** į **3**, **maksimalų vienu metu vykdomų bandymų skaičių**
+   į **1**, **maksimalų mazgų skaičių** į **1**, **eksperimento skirtąjį laiką (minutėmis)** į **20**
+   ir **iteracijos skirtąjį laiką (minutėmis)** į **15**. Patikrintoje Studio sąsajoje
+   atmetamas trumpesnis nei 15 minučių iteracijos skirtasis laikas; nekopijuokite SDK pavyzdyje nurodytos
+   penkių minučių ribos į šį lauką. Prieš tęsdami patikrinkite, ar nėra įterptųjų patvirtinimo
+   pranešimų.
+9. Pasirinkite patvirtintą procesoriaus **skaičiavimo klasterį**, su mažiausiai **0**, ir daugiausiai **1** mazgu,
+   ir nustatykite **120 sekundžių** neveikimo laiką iki automatinio sumažinimo. Nenaudokite nuolat veikiančios
+   skaičiavimo instancijos ar nepatikrintų numatytųjų serverless parametrų. Pasirinkite tikrąjį SKU
+   tik patikrinę atmintį, kainą, regiono pajėgumą ir kvotą.
+10. Prieš pasirinkdami **Pateikti mokymo užduotį**. peržiūrėkite visus parametrus. Jei dabartinėje sąsajoje nepavyksta
+    nustatyti ribų, prieš pateikdami užduotį sustokite ir naudokite aiškią SDK v2
+    konfigūraciją iš 19 pamokos, užuot sutikę su neribotais numatytaisiais parametrais.
+
+Patikrintoje Studio sąsajoje yra kaupimo jungiklis, bet nėra atskiro balsavimo
+jungiklio. Abu metodai sujungia išmokytus modelius; vien išjungus kaupimą neįrodoma,
+kad balsavimas išjungtas. Balsavimo ansamblio užduotis gali pareikalauti papildomų veiksmų po
+paieškos bandymų. 19 pamokos SDK profilyje aiškiai išjungiami abu metodai ir
+naudojamas penkių minučių bandymų skirtasis laikas. Pasirinkite profilį, atitinkantį patvirtintą
+biudžetą, o ne laikykite šias dvi konfigūracijas vienodomis.
+
+Stebėkite užduotį ir išlaidas. Jei praėjus 30 minučių ji dar nebaigta, atšaukite
+vykdymą Studio, patikrinkite, ar jis atšauktas, tada išvalykite išteklius. Paieškos skirtieji laikai nėra
+griežta išlaidų riba: išteklių parengimas, paaiškinimai ir kitos operacijos gali pareikalauti papildomo laiko
+ir išlaidų. Dėl nedidelio biudžeto modelis gali būti sėkmingai nesukurtas.
+
+## 3. Vertinkite rezultatą, ne vien lyderių lentelę
+
+Kai pagrindinės užduoties būsena tampa **Užbaigta**, atverkite **Modeliai ir antrinės užduotys** ir peržiūrėkite
+pasirinkto bandymo **metrikas**. Užsirašykite pagrindinės ir antrinės užduočių ID, mokymo
+duomenų versiją, nustatytą aplinkos versiją, metriką ir patvirtinimo metodą.
+Peržiūrėkite painiavos matricą ir kiekvienos klasės atkūrimą, taip pat AUC.
+
+„Geriausias“ reiškia geriausią iš bandytų variantų pagal šią metriką, o ne geriausią įmanomą,
+nešališką ar kliniškai pagrįstą. Požymių paaiškinimai apibūdina pritaikyto modelio
+elgseną, o ne priežastinius ryšius. Paaiškinimų generavimas yra pasirenkama,
+atskirai biudžetuojama užduotis.
+
+Pasirinktos antrinės užduoties skiltyje **Išvestys ir žurnalai**, raskite MLflow modelio aplanką,
+kuriame yra `MLmodel`, jo parašas, `conda.yaml`, `python_env.yaml`,
+`requirements.txt` ir išsaugotas modelis. Peržiūrėkite vykdymo aplinkos metaduomenis bei
+požymių pavadinimus; mokymo vykdymo aplinka skiriasi nuo vietinės Python
+aplinkos.
+
+Atverkite antrinės užduoties įrankių juostos meniu **Daugiau komandų → Registruoti modelį**. Pasirinkite įvardytą
+išvestį, kurioje yra tas aplankas, patvirtinkite **MLflow** tipą ir įveskite modelio
+pavadinimą bei versiją. Prieš pasirinkdami **Registruoti**. peržiūrėkite. Atverkite sėkmės nuorodą ir patikrinkite
+modelio tipą, versiją bei **Sukurta pagal užduotį** nuorodą, kad jie atitiktų pasirinktą antrinę užduotį.
+Jei artefaktų trūksta, išnagrinėkite užduotį, o ne pasirinkite kitą
+atsitiktinį pickle. Palyginkite su
+[oficialiu registracijos vadovu](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+
+## 4. Pasirinktinis HTTPS diegimas ir išvalymas
+
+Mokymo pamoką galite užbaigti nepalikdami veikti žiniatinklio paslaugos.
+Diegimas yra pasirinktinis ir jam taikomos atskiros kvotos/teisės/bei biudžeto apribojimai.
+Už valdomus internetinius egzempliorius gali būti skaičiuojamas mokestis net ir negavus užklausų.
+
+Norėdami išbandyti išvadas, naudokite **Endpoints → Real-time endpoints → Create** ir pasirinkite
+užregistruotą MLflow modelį. Rinkitės **More options** o ne iš karto
+pateikite greitojo diegimo skydelį: pagal numatytuosius nustatymus buvo pažymėti trys egzemplioriai.
+Skiltyje **Endpoint**, pasirinkite unikalų pavadinimą, **Managed** compute ir **Microsoft Entra
+žetonais pagrįstą (Azure AD)** autentifikavimą (`aad_token`). Patikrinkite, ar prisijungusio vartotojo
+tapatybė turi vertinimo leidimą. Prieš pateikdami užklausą peržiūrėkite diegimo ir skaičiavimo parametrus,
+įskaitant tiksliai vieną patvirtintą aptarnavimo egzempliorių.
+
+MLflow diegimas be kodo gali pagal modelį sukurti vertinimo aplinką.
+Prieš leisdami kompiliuoti, peržiūrėkite jos priklausomybes ir organizacijos patvirtintus paketų šaltinius.
+19 pamokoje pateikiama išspręstų priklausomybių „Microsoft“ prižiūrima
+aplinka su aiškiai nurodytu vertinimo adapteriu ir patikrinami atsisiųsto modelio
+artefaktai.
+
+Išplėstinio vedlio veiksme **Code + environment** yra **Customize environment
+and scoring script** perjungiklis. Jei pasirenkate šį aiškų būdą, pasirinkite
+[19 pamokos vertinimo adapterį](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) ir tikslų modelio įrašui nurodytos prižiūrimos
+aplinkos versiją. Nepakeiskite jos rinkiklyje siūloma
+naujausia versija. Patikrintoje sąsajoje buvo pateikta `ai-ml-automl:65` bet
+filtruojant pagal modeliui nustatytą versiją `41` rezultatų nebuvo. Liko pasiekiami versijuoto registro puslapis ir SDK nuoroda. Jei vedlyje nėra reikiamos
+versijos arba autentifikavimo parametrų, prieš tęsdami
+sustokite
+**Deploy** ir, gavę patvirtinimą, naudokite aiškią 19 pamokos SDK konfigūraciją;
+neišjunkite autentifikavimo ir nekurkite neperžiūrėtos pakaitinės aplinkos.
+
+Užrašykite, ar diegimas sukurtas naudojant Studio, ar SDK. Tada patikrinkite
+faktinę aptarnavimo aplinką ir modelio parašą, palygindami su 11 požymių
+užklausa. Palaukite, kol diegimo būsena taps **Succeeded**; patikrintoje sąsajoje
+nebuvo rodoma **Test** kol diegimas dar buvo kuriamas. Atidarykite **Test**,
+aiškiai pasirinkite norimą diegimą ir įklijuokite paruoštą `request.json`.
+Šis trumpesnis pavyzdys rodo tą pačią struktūrą su viena eilute:
+
+```json
+{
+  "input_data": {
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
     ],
+    "index": [0],
+    "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
+  }
 }
 ```
-Scenarijus turėtų grąžinti:
-    ```python
-    b'"{\\"result\\": [true, false]}"'
-    ```
 
-Sveikiname! Jūs ką tik panaudojote įdiegtą modelį ir jį apmokėte Azure ML!
+Aukščiau pateikta eilutė yra sintetinė ir skirta tik struktūrai parodyti. Niekada neįtraukite tikslinės reikšmės
+ar tolesnio stebėjimo trukmės į užklausą. Šis `input_data` formatas atitinka MLflow
+aptarnavimą be kodo ir 19 pamokos adapterį; kitiems pasirinktiniams scenarijams gali reikėti
+kitokio formato. Patikrinkite, ar
+galinio punkto URI prasideda **HTTPS**, įjunkite TLS patikrinimą ir niekada
+neįklijuokite prisijungimo duomenų į išsaugotą bloknotą.
 
-> **_PASTABA:_** Baigę projektą, nepamirškite ištrinti visų išteklių.
-## 🚀 Iššūkis
+Pasirinkite **Test** ir patikrinkite tikrąjį atsaką. Jei skydelyje rodoma
+**Network Error**, nelaikykite šio pranešimo prognoze ir nekeiskite
+autentifikavimo, TLS ar naršyklės apsaugos nustatymų, kad jis dingtų. Užregistruokite
+naršyklės klaidą atskirai nuo bet kokių patvirtintų SDK/HTTPS patikrinimų. Atliekant
+patvirtinimą, vienos eilutės užklausa iš rezervuoto bandymo rinkinio sėkmingai įvykdyta per
+autentifikuotą HTTPS, tačiau ta pati užklausa Studio rodė
+**Failed to test model: Network Error**.
 
-Atidžiai peržiūrėkite modelio paaiškinimus ir detales, kurias AutoML sugeneravo geriausiems modeliams. Pabandykite suprasti, kodėl geriausias modelis yra geresnis nei kiti. Kokie algoritmai buvo palyginti? Kokie jų skirtumai? Kodėl geriausias modelis šiuo atveju veikia geriau?
+Tikėkitės po vieną klasės žymą kiekvienai eilutei, o ne garantuotos `[true, false]` sekos. Nulis
+reiškia, kad pritaikytas modelis pasirinko klasę „stebėjimo laikotarpiu neužregistruota mirtis“;
+tai nepatvirtina, kad žmogus yra saugus arba nepatirs širdies smūgio. Vieną kartą panaudokite
+faktines atidėto testavimo rinkinio žymas, kad pateiktumėte tikslumą, jautrį ir daugumos klasės
+bazinį rodiklį. Aprašykite neapibrėžtumą, o ne derinkite modelį pagal galutinį testavimo rinkinį.
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+Po bandymo arba nepavykus diegti, panaikinkite **tik šios užduoties**
+galinį punktą ir diegimus. Atšaukite neužbaigtas užduotis, panaikinkite skirtąjį mokymo
+klasterį ir sustabdykite/panaikinkite atskirai sukurtus skaičiavimo egzempliorius. Patikrinkite, ar šių
+pavadinimų nebėra ir neveikia jokie mazgai. Užregistruokite išvalymo patvirtinimą. Įkelti
+duomenys, modelio ištekliai, saugykla, registro atvaizdai ir žurnalai gali ir toliau būti apmokestinami;
+išteklių archyvavimas nereiškia, kad panaikinami jų duomenys. Visą išteklių grupę galima panaikinti tik
+atskirai patvirtinus, kad visi ištekliai priklauso šiai užduočiai.
+Dėl „Azure ML“ švelniojo panaikinimo saugojimo laikotarpio pašalintos darbo srities pavadinimas gali likti rezervuotas;
+naujai vienkartinei užduočiai naudokite naują pavadinimą, o ne atkurkite arba nevalykite
+darbo srities, kurios nuosavybės teisės nepatikrinote.
+
+## Viską sujungiant
+
+Studio ir SDK v2 leidžia atlikti tuos pačius ML sprendimus, net jei jų duomenų išteklių
+vedliai skiriasi. Kartu saugokite pradinę duomenų maišą, paruošto skaidymo manifestą, tikslius
+išteklių ID/versijas, užduoties/aplinką/modelių ID, vertinimą ir išvalymo informaciją.
+
+2026 m. gruodžio 11 d. per visą naršyklę atliktą apžvalgą buvo įkelti paruošti mokymo
+duomenys, sukurta pataisyta sveikojo skaičiaus tikslinės reikšmės ištekliaus versija ir pateikta viena apribota
+Studio užduotis. Ji baigta maždaug per 12 minučių. Lyderių lentelėje buvo du
+RandomForest bandymai ir vienas laimėjęs VotingEnsemble su kryžminiu patvirtinimu, kurio
+svertinis AUC buvo **0.7644**. . Prieš registruojant laimėtoją per Studio, buvo peržiūrėta jo metrika, MLflow failai ir vykdymo metaduomenys.
+Tada jis buvo užregistruotas per Studio.
+
+Neapdorota klaidų matrica apėmė tris validavimo dalis. Eilutėse pateiktos tikrosios
+žymos, o stulpeliuose – prognozuotos žymos:
+
+| Tikroji klasė | Prognozuota 0 | Prognozuota 1 |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
+
+1 klasei **jautris** yra tikrųjų teigiamų atvejų, kurie buvo rasti, dalis:
+`38 / (39 + 38)`arba **49.35%**. . Tai naudingas įspėjimas, kodėl nederėtų vertinti
+modelio vien pagal AUC. Šie skaičiai apibūdina mokymo kryžminio patvirtinimo eilutes,
+o ne 60 eilučių atidėto testavimo rinkinį. Iš bendrų skaičių apskaičiuoti santykiai taip pat gali
+skirtis nuo Studio pateikiamų kiekvienos dalies metrikų vidurkių.
+
+Galinio punkto vedlys buvo patikrintas atskirai: buvo galima naudoti Entra autentifikavimą ir pasirinktinį
+vertinimo scenarijų, tačiau tiksli prižiūrima vykdymo aplinka nebuvo nurodyta.
+Patvirtinus SDK atsarginį variantą, Studio užregistruotas modelis buvo įdiegtas su kurso
+adapteriu ir tikslia vykdymo aplinka. Tiek SDK iškvietimas, tiek autentifikuotas HTTPS grąžino
+tas pačias 60 atidėto testavimo rinkinio prognozių. Užklausos su trūkstamais stulpeliais ir per dideliais sveikaisiais skaičiais
+buvo atmestos su HTTP 424 ir modelio būsena 400; jos nebuvo laikomos prognozėmis.
+
+Šiame nepaliestame atidėto testavimo rinkinyje tikslumas buvo **71.67%**, , palyginti su **68.33%**
+daugumos klasės baziniu rodikliu. Mirties klasės jautris buvo **26.32%** (5 iš 19 atvejų);
+ne mirties klasės jautris buvo **92.68%** (38 iš 41). Tai yra skirtingos eilutės ir
+metrikos nei pirmiau pateikti kryžminio patvirtinimo rezultatai. Buvo surinktos tik klasių žymos,
+todėl atidėto testavimo rinkinio AUC nebuvo apskaičiuotas.
+
+Įdiegus modelį buvo patikrintas savasis skirtukas Test. Naudotojo inicijuota užklausa
+parodė **Failed to test model: Network Error**, todėl išvados per naršyklę lieka
+nepatvirtintos, nepaisant sėkmingų paslaugos patikrinimų. Tai nėra teiginys, kad
+diegta tik per naudotojo sąsają arba kad naudotojo sąsajos bandymas sėkmingas nuo pradžios iki pabaigos. Skirtingo
+SDK apmokyto modelio rezultatus žr. 19 pamokoje. Vis tiek turite patikrinti savo kvotą, teises, aplinkos
+suderinamumą, diegimą, išlaidas ir išvalymą; ankstesnis patikrinimas nėra garantija ar klinikinis patvirtinimas.
+ankstesnis patikrinimas nėra garantija ar klinikinis patvirtinimas.
+
+## Praktikos laikas
+
+Atlikite [užduotį](assignment.md). Jei debesijos pasiekti negalite, pateikite
+duomenų sutartį ir komentuotą konfigūracijos planą, aiškiai pažymėdami neveiksnius tiesioginius veiksmus;
+nekurkite išgalvotų ekrano kopijų ar metrikų.
+
+Daugiau informacijos apie klasikinį ML rasite „Microsoft“
+[pradedantiesiems skirtame klasifikavimo kurse „ML for Beginners“](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+. Jis papildo vertinimo sąvokas, nekeisdamas šios pamokos platformos.
+
+Jei norite atskiros pasirenkamos temos, peržiūrėkite „Microsoft“ kursą
+[„Generative AI for Beginners“](https://github.com/microsoft/generative-ai-for-beginners).
+. Jo generatyvinio DI taikomųjų programų pamokos nepakeičia šio klasikinio Azure ML
+Studio eksperimento ir nepapildo užduoties reikalavimų.
+
+## Sprendimo apžvalga
+
+Palyginkite savo konfigūraciją su lentele ir apribotais užduoties parametrais, pateiktais
+[19 pamokoje](../19-Azure/README.md). Joje taip pat pateikiami vietiniai užklausų patikrinimai
+ir pasirenkama kontroliuojama Azure darbo eiga. Kitoks laimėjęs algoritmas arba
+prognozė savaime nėra klaida.
+
+Vietoj to patikrinkite, ar tikslinė reikšmė/ir požymiai yra teisingi, testavimo rinkinys buvo atidėtas,
+metrikos yra baigtinės, kilmės informacija užregistruota, o išvalymas patikrintas. Trūkstamą kvotą
+arba nesėkmingą mokymo bandymą reikia sąžiningai užregistruoti.
+
+## Žinių patikrinimas
+
+1. Kodėl stebėjimo laikotarpio matavimą reikėtų neįtraukti į bazinę prognozę?
+2. Kodėl aukštas validavimo AUC neįrodo klinikinio naudingumo?
+
+## Skyriaus apžvalga
+
+Susiejote duomenų rinkinio pasirinkimus su Studio AutoML darbo eiga ir išmokote
+atskirti nedidelį mokomąjį eksperimentą nuo veikiančios sistemos. Kitoje
+pamokoje tuos pačius sprendimus išreikšite naudodami palaikomą SDK v2.
+
+[Paskaitos testas](https://ff-quizzes.netlify.app/en/ds/quiz/35)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Šioje pamokoje išmokote mokyti, diegti ir naudoti modelį, kad galėtumėte prognozuoti širdies nepakankamumo riziką, naudojant mažai kodo arba be kodo debesyje. Jei dar to nepadarėte, gilinkitės į modelio paaiškinimus, kuriuos AutoML sugeneravo geriausiems modeliams, ir pabandykite suprasti, kodėl geriausias modelis yra geresnis nei kiti.
+Šaltiniai peržiūrėti 2026 m. gruodžio 11 d.:
 
-Galite gilintis į mažai kodo arba be kodo AutoML, skaitydami šią [dokumentaciją](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+- [AutoML konfigūravimas](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2).
+- [Valdomi MLflow galiniai punktai ir įvesties formatas](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+- [Internetinių galinių punktų autentifikavimas](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2).
+- [UCI duomenų rinkinys ir autorystės nurodymas](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
 
-## Užduotis
-
-[Mažai kodo arba be kodo duomenų mokslų projektas Azure ML](assignment.md)
+Senesnės saugyklos ekrano kopijos yra istorinės iliustracijos, o ne dabartinės naudotojo sąsajos veikimo įrodymai.
+Neteigiama, kad Azure Container Instances yra nebepalaikoma;
+šiame kurse dabar pasirenkami autentifikuoti valdomi galiniai punktai.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kilusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

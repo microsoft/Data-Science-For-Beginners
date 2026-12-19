@@ -2,16 +2,17 @@
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ja/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| 分布の可視化 - _スケッチノート by [@nitya](https://twitter.com/nitya)_ |
+| 分布の可視化 - _スケッチノート： [@nitya](https://twitter.com/nitya)_ |
 
-前のレッスンでは、ミネソタ州の鳥に関するデータセットについていくつか興味深い事実を学びました。外れ値を可視化することで誤ったデータを発見し、鳥のカテゴリ間の最大長の違いを確認しました。
+前のレッスンでは、翼開長の疑わしい値を調べ、鳥の分類群を体長で比較しました。ここでは、掲載されている種の測定値がどのように分布しているかを調べます。疑わしい値は調査に値しますが、外れ値が必ずしも誤りとは限りません。
 
 ## [講義前のクイズ](https://ff-quizzes.netlify.app/en/ds/quiz/18)
-## 鳥のデータセットを探索する
 
-データを掘り下げるもう一つの方法は、その分布、つまりデータが軸に沿ってどのように整理されているかを見ることです。例えば、このデータセットでミネソタ州の鳥の最大翼幅や最大体重の一般的な分布について知りたいと思うかもしれません。
+## 鳥のデータセットを調べる
 
-このデータセットの分布に関するいくつかの事実を発見してみましょう。レッスンフォルダのルートにある _notebook.ipynb_ ファイルで、Pandas、Matplotlib、およびデータをインポートします:
+データを詳しく調べるもう1つの方法は、その分布、つまりデータが軸に沿ってどのように並んでいるかを見ることです。たとえば、このデータセットにおけるミネソタ州の鳥の最大翼開長や最大体重の全体的な分布を知りたい場合があるでしょう。 
+
+このデータセットのデータ分布について、いくつかの事実を見てみましょう。レッスンフォルダーのルートにある _notebook.ipynb_ ファイルで、Pandas、Matplotlib、およびデータをインポートします。
 
 ```python
 import pandas as pd
@@ -22,13 +23,14 @@ birds.head()
 
 |      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | クロハラツリスガモ | Dendrocygna autumnalis | カモ類/ガン類/水鳥 | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | アカハシリュウキュウガモ       | Dendrocygna bicolor    | カモ類/ガン類/水鳥 | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | ハクガン                   | Anser caerulescens     | カモ類/ガン類/水鳥 | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | ロスガン                 | Anser rossii           | カモ類/ガン類/水鳥 | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | オオカナダガン  | Anser albifrons        | カモ類/ガン類/水鳥 | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-一般的に、前のレッスンで行ったように散布図を使用することで、データがどのように分布しているかをすばやく確認できます:
+
+一般に、前のレッスンで行ったように散布図を使うと、データの分布をすばやく確認できます。
 
 ```python
 birds.plot(kind='scatter',x='MaxLength',y='Order',figsize=(12,8))
@@ -39,43 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
-![max length per order](../../../../3-Data-Visualization/10-visualization-distributions/images/scatter-wb.png)
 
-これは鳥の「Order」ごとの体長の一般的な分布を示していますが、真の分布を表示する最適な方法ではありません。このタスクは通常、ヒストグラムを作成することで処理されます。
-## ヒストグラムの操作
+![目ごとの最大体長](../../../../translated_images/ja/scatter-wb.9d98b0ed7f0388af.webp)
 
-Matplotlibはヒストグラムを使用してデータ分布を視覚化する非常に優れた方法を提供します。このタイプのチャートは棒グラフのようなもので、バーの上昇と下降を通じて分布を見ることができます。ヒストグラムを作成するには数値データが必要です。ヒストグラムを作成するには、チャートの種類を「hist」と定義してプロットします。このチャートは、データセット全体の数値データ範囲における「MaxBodyMass」の分布を示します。与えられたデータ配列を小さなビンに分割することで、データ値の分布を表示できます:
+各点は、生物学上の目ごとに分類された、1種の最大体長（センチメートル）を表します。測定値の各範囲に何種が含まれるかを見るには、ヒストグラムを使います。
 
-```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
-plt.show()
-```
-![distribution over the entire dataset](../../../../3-Data-Visualization/10-visualization-distributions/images/dist1-wb.png)
+## ヒストグラムを使う
 
-ご覧のとおり、このデータセットに含まれる400以上の鳥のほとんどは、最大体重が2000未満の範囲に収まっています。`bins`パラメータを30などの高い数値に変更して、データについてさらに洞察を得てみましょう:
+A <strong>ヒストグラム</strong> 数値を区間に分けます。この区間は <strong>ビン</strong>, と呼ばれ、各区間の観測値を数えます。名前付きのカテゴリを示す棒グラフとは異なり、横軸は数値目盛りに従います。ここでは、 `kind='hist'` 最大体重のヒストグラムを描画します。各行は個々の鳥ではなく、1種を数えます。
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![distribution over the entire dataset with larger bins param](../../../../3-Data-Visualization/10-visualization-distributions/images/dist2-wb.png)
 
-このチャートは、より細かい粒度で分布を示しています。左に偏りすぎないチャートを作成するには、特定の範囲内のデータのみを選択するようにします:
+![データセット全体の分布](../../../../translated_images/ja/dist1-wb.0d0cac82e2974fbb.webp)
 
-体重が60未満の鳥のみをフィルタリングし、40の`bins`を表示します:
+掲載されているほとんどの種は、最大体重が2,000 g未満です。より細かな傾向を見るには、ビンの数を10から30にしてみましょう。ビンの選択によって表示は変わりますが、基になる観測値は変わりません。
+
+```python
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
+plt.show()
+```
+
+![より大きなビンパラメーターを使ったデータセット全体の分布](../../../../translated_images/ja/dist2-wb.2c0a7a3499b2fbf5.webp)
+
+分布全体は <strong>右に歪んでおり</strong>: ほとんどの観測値は低い側にあり、大きな体重の方向に長い裾を引いています。小型種を調べるには、サブセットを選択します。ただし、新しいグラフはすべての種を表すわけではなくなるため、フィルターを明確に説明してください。
+
+最大体重が1 gを超え、60 g未満の種を選択し、ビンを40個にします。
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
-![filtered histogram](../../../../3-Data-Visualization/10-visualization-distributions/images/dist3-wb.png)
 
-✅ 他のフィルタやデータポイントを試してみましょう。データの完全な分布を表示するには、`['MaxBodyMass']`フィルタを削除してラベル付き分布を表示します。
+![フィルター後のヒストグラム](../../../../translated_images/ja/dist3-wb.64b88db7f9780200.webp)
 
-ヒストグラムには、色やラベルの強化機能もあります:
+✅ 分布全体に戻すには、 `birds['MaxBodyMass']` の代わりに `filteredBirds['MaxBodyMass']`をプロットします。列の選択と行のフィルタリングは異なる操作です。
 
-2Dヒストグラムを作成して、2つの分布間の関係を比較します。`MaxBodyMass`と`MaxLength`を比較してみましょう。Matplotlibは、明るい色を使用して収束を表示する組み込みの方法を提供しています:
+ヒストグラムでは、色やラベルを工夫することもできます。
+
+2D <strong>ヒストグラム</strong> 2つの数値軸を長方形のビンに分割します。各長方形の色は、その範囲の組み合わせに含まれる観測値の数を示します。最大体重（グラム）と最大体長（センチメートル）を比較します。
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -83,59 +93,56 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-これら2つの要素間には予想される軸に沿った相関があるようで、特に強い収束点が1つあります:
 
-![2D plot](../../../../3-Data-Visualization/10-visualization-distributions/images/2D-wb.png)
+カラーバーが示すのは種の数であり、相関の強さではありません。観測値がどこに集まっているかを確認し、ビンの選択を変えても見かけ上の関係が続くかどうかを調べましょう。
 
-ヒストグラムはデフォルトで数値データに適しています。テキストデータに基づいて分布を確認する必要がある場合はどうしますか？
-## テキストデータを使用したデータセットの分布を探索する
+![2Dプロット](../../../../translated_images/ja/2D-wb.ae22fdd33936507a.webp)
 
-このデータセットには、鳥のカテゴリ、属、種、科、および保全状況に関する良い情報も含まれています。この保全情報を掘り下げてみましょう。鳥の保全状況に応じた分布はどのようになっていますか？
+ヒストグラムは、数値データならデフォルト設定でうまく機能します。テキストデータに基づく分布を見たい場合はどうすればよいでしょうか？ 
 
-> ✅ データセットでは、保全状況を説明するためにいくつかの略語が使用されています。これらの略語は、種の状況をカタログ化する組織である[IUCNレッドリストカテゴリ](https://www.iucnredlist.org/)から来ています。
+## テキストデータを使ってデータセットの分布を調べる 
+
+このデータセットには、鳥のカテゴリや属、種、科に加えて、保全状況に関する情報も含まれています。この保全情報を詳しく見てみましょう。保全状況ごとに鳥はどのように分布しているでしょうか？
+
+> ✅ データセットでは、保全状況を表すためにいくつかの略語が使われています。これらの略語は、種の状況を記録している組織、 [IUCNレッドリストカテゴリー](https://www.iucnredlist.org/)に由来します。
 > 
-> - CR: 絶滅危惧種
-> - EN: 絶滅危惧種（危機）
-> - EX: 絶滅
-> - LC: 軽度懸念
-> - NT: 準絶滅危惧種
-> - VU: 危急種
+> - CR：深刻な危機
+> - EN：危機
+> - EX：絶滅
+> - LC：低懸念
+> - NT：準絶滅危惧
+> - VU：危急
 
-これらはテキストベースの値なので、ヒストグラムを作成するには変換が必要です。filteredBirdsデータフレームを使用して、その保全状況と最小翼幅を表示します。何が見えますか？
+保全状況ごとに、最小翼開長の数値をグループ化します。カウントを比較できるよう、すべてのグループで同じビン境界を使います。ここではカウントを <strong>積み上げ</strong> ています。つまり、合計の高さはそのビンに含まれるすべての種を数えます。一方、 <strong>重ね合わせ</strong>, では、透明な棒を互いに重ねて描画しますが、高さは合算されません。y軸が示すのはカウントであり、翼開長や体重ではありません。
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
-![wingspan and conservation collation](../../../../3-Data-Visualization/10-visualization-distributions/images/histogram-conservation-wb.png)
+![翼開長と保全状況の集計](../../../../translated_images/ja/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-最小翼幅と保全状況の間には良い相関関係がないようです。この方法を使用してデータセットの他の要素をテストしてください。異なるフィルタを試すこともできます。何か相関関係が見つかりますか？
+フィルター後のサンプルにはLCが179種、NTが10種、VUが3種、ENが1種含まれます。EXとCRの観測値はありません。そのため、単純なカウントは主にLCグループを反映しており、翼開長が保全状況を予測する証拠にはなりません。結論を出す前に、割合や別のフィルターを比較してください。上の歴史的な図は、共通のビンを使った積み上げ表示が導入される前のものです。現在のグラフには、コードで指定したラベルとカウントが表示されるはずです。
 
 ## 密度プロット
 
-これまで見てきたヒストグラムは「段階的」であり、滑らかな弧を描いていないことに気付いたかもしれません。滑らかな密度チャートを表示するには、密度プロットを試してみることができます。
+A **カーネル密度推定 (KDE)** は、数値分布の滑らかな推定を描画します。縦軸はカウントではなく確率密度です。正規化された曲線の下の面積は1になります。これは鳥の個体群密度とは別のもので、個体群密度を求めるには単位面積あたりの個体数が必要です。
 
-密度プロットを操作するには、新しいプロットライブラリ[Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html)に慣れる必要があります。
+密度プロットを使うには、新しいプロットライブラリである [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
-Seabornを読み込み、基本的な密度プロットを試してみましょう:
+を使ってみましょう。Seabornを読み込んだら、基本的な密度プロットを試します。
 
 ```python
 import seaborn as sns
@@ -143,65 +150,81 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
-![Density plot](../../../../3-Data-Visualization/10-visualization-distributions/images/density1.png)
 
-このプロットは、最小翼幅データに関する以前のプロットを反映していますが、少し滑らかになっています。Seabornのドキュメントによると、「ヒストグラムに比べて、KDEは複数の分布を描画する際に、より解釈しやすく、視覚的に煩雑でないプロットを生成できます。ただし、基礎となる分布が境界付きである場合や滑らかでない場合には歪みを引き起こす可能性があります。ヒストグラムと同様に、表現の品質は良好なスムージングパラメータの選択にも依存します。」[source](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) つまり、外れ値は常にチャートの動作を悪化させる可能性があります。
+![密度プロット](../../../../translated_images/ja/density1.8801043bd4af2567.webp)
 
-2番目に作成したギザギザの「MaxBodyMass」ラインを再訪したい場合、この方法を使用して非常に滑らかにすることができます:
+この曲線はヒストグラムと同じ最小翼開長の値を要約していますが、その高さはカウントを示す棒と直接比較できません。 [Seabornのドキュメント](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) で説明されているように、平滑化によって構造が隠れたり、有効な範囲を超えて曲線が伸びたりすることがあります。珍しい観測値はデータを調べるきっかけであり、自動的に削除すべきものではありません。
+
+次に、最大体重の分布を推定します。これは元の観測値から密度を推定するもので、既存のヒストグラムの高さを平滑化するものではありません。
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
-![smooth bodymass line](../../../../3-Data-Visualization/10-visualization-distributions/images/density2.png)
 
-滑らかすぎないラインを作成したい場合は、`bw_adjust`パラメータを編集します:
+![滑らかな体重の曲線](../../../../translated_images/ja/density2.8e7647257060ff54.webp)
+
+この <strong>バンド幅</strong> が平滑化の度合いを制御します。小さい `bw_adjust` 値では局所的な変動がより多く現れ、大きい値ではより滑らかになります。どちらの設定が常に正確というわけではありません。
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
-![less smooth bodymass line](../../../../3-Data-Visualization/10-visualization-distributions/images/density3.png)
 
-✅ このタイプのプロットで利用可能なパラメータについて調べて、実験してみましょう！
+![平滑度の低い体重の曲線](../../../../translated_images/ja/density3.84ae27da82f31e6b.webp)
 
-このタイプのチャートは、非常に説明的な視覚化を提供します。例えば、数行のコードで鳥の「Order」ごとの最大体重密度を表示できます:
+✅ この種類のプロットで使用できるパラメーターについて読み、試してみましょう!
+
+生物学上の目ごとに体重の分布を比較します。 `common_norm=False`を使うと、各グループの曲線の面積は1になり、グループの大きさではなく形状を比較できます。各曲線を裏付けるデータ量を示すため、プロットの横にカウント表を置きましょう。
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
 ```
 
-![bodymass per order](../../../../3-Data-Visualization/10-visualization-distributions/images/density4.png)
+![目ごとの体重](../../../../translated_images/ja/density4.e9d6c033f15c500f.webp)
 
-また、1つのチャートで複数の変数の密度をマッピングすることもできます。鳥の最大長と最小長を保全状況と比較してみましょう:
+2つの変数を比較することもできます。カーネル密度推定（ (KDE) ）には、十分な数のばらつきのある観測値が必要です。すべての種を点として表示しつつ、観測値が5つ以上あり、共分散行列が特異でないグループだけで密度を推定します (両方向のばらつき)。この教材上の条件は、統計的な信頼性を保証するものではありません。
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
-![multiple densities, superimposed](../../../../3-Data-Visualization/10-visualization-distributions/images/multi.png)
+![複数の密度を重ね合わせたもの](../../../../translated_images/ja/multi.56548caa9eae8d0f.webp)
 
-「危急種」の鳥の長さに基づくクラスターが意味を持つかどうかを調査する価値があるかもしれません。
+VUの3つの観測値とENの1つの観測値は、信頼性の低い密度の等高線ではなく、点として表示されます。見かけ上のグループ分けを解釈する前に、より大きなサンプルで裏付けられるか調べましょう。
 
-## 🚀 チャレンジ
+## 🚀 課題
 
-ヒストグラムは、基本的な散布図、棒グラフ、折れ線グラフよりも洗練されたタイプのチャートです。インターネットでヒストグラムの良い使用例を探してみましょう。どのように使用されているか、何を示しているか、どの分野や調査領域で使用される傾向があるかを調べてください。
+別の分野で使われているヒストグラムの例を探しましょう。どの測定値がプロットされ、各ビンは何を数え、ビン幅は読み取れる内容にどのような影響を与えますか？複雑なグラフが必ずしも有用とは限りません。
 
 ## [講義後のクイズ](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## 復習と自己学習
+## 復習と自主学習
 
-このレッスンでは、Matplotlibを使用し、Seabornを使い始めて、より洗練されたチャートを表示しました。Seabornの`kdeplot`について調べてみてください。「1次元または複数次元での連続確率密度曲線」です。[ドキュメント](https://seaborn.pydata.org/generated/seaborn.kdeplot.html)を読んで、その仕組みを理解してください。
+このレッスンでは、Matplotlibを使い、より高度なグラフを表示するためにSeabornも使い始めました。 `kdeplot` Seabornの「1つ以上の次元における連続確率密度曲線」について調べましょう。仕組みを理解するため、 [ドキュメント](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) を読んでください。
 
 ## 課題
 
-[スキルを応用する](assignment.md)
+[学んだスキルを活用する](assignment.md)
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された原文が公式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用に起因する誤解や誤訳について、当社は一切の責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

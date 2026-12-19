@@ -1,16 +1,22 @@
-# Sumisid sa pugad ng mga bubuyog
+# Sumisid sa pugad-pukyutan
 
-## Mga Panuto
+## Mga Tagubilin
 
-Sa araling ito, sinimulan mong suriin ang isang dataset tungkol sa mga bubuyog at ang kanilang produksyon ng pulot sa loob ng isang panahon na nagpakita ng pagbaba sa populasyon ng kolonya ng bubuyog. Suriin nang mas malalim ang dataset na ito at bumuo ng isang notebook na maaaring magkuwento tungkol sa kalusugan ng populasyon ng bubuyog, estado bawat estado at taon bawat taon. May natuklasan ka bang kawili-wili tungkol sa dataset na ito?
+Sa araling ito, sinuri mo ang iniulat na produksyon ng pulot at bilang ng mga kolonya mula 1998–2012. Gumawa ng notebook na naghahambing sa mga estado at taon gamit ang hindi bababa sa tatlong magkakaibang uri ng tsart. Maaaring gumamit ang mga mag-aaral ng R-track ng R script na may mga anotasyon, gamit ang parehong mga tsart at paliwanag.
 
-## Rubric
+Pumili ng mga tanong na masasagot ng datos: paano nagbago ang produksyon, ani kada kolonya, o nominal na presyo ng isang estado? Lagyan ng label ang mga yunit at ipaliwanag kung ang buod ay kabuuan, hindi tinimbang na mean, o ani na tinimbang batay sa bilang ng kolonya. Suriin kung may nawawalang saklaw para sa estado/at taon bago paghambingin ang mga kabuuan.
 
-| Natatangi                                                                                                                                               | Katanggap-tanggap                        | Kailangan ng Pagpapabuti                |
+Magsama ng isang natuklasan at isang limitasyon. Hindi direktang pagsukat sa kalusugan ng mga indibidwal na bubuyog, sakit, o colony collapse disorder ang bilang ng mga kolonya at ani ng pulot. Huwag ilarawan ang ugnayan bilang patunay ng sanhi o ipalagay na naaangkop sa kasalukuyan ang mga makasaysayang rekord na ito.
+
+## Rubrik
+
+| Napakahusay                                                                                                                                               | Sapat                                 | Nangangailangan ng Pagpapabuti                        |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
-| Isang notebook ang ipinakita na may kuwento na may anotasyon ng hindi bababa sa tatlong iba't ibang tsart na nagpapakita ng mga aspeto ng dataset, estado bawat estado at taon bawat taon | Kulang ang notebook ng isa sa mga elementong ito | Kulang ang notebook ng dalawa sa mga elementong ito |
+| Naglahad ang notebook ng isang kuwento na nilagyan ng mga anotasyon at may hindi bababa sa tatlong magkakaibang tsart na nagpapakita ng iba't ibang aspeto ng dataset, na naghahambing sa mga estado at taon | Walang isa sa mga elementong ito ang notebook | Walang dalawa sa mga elementong ito ang notebook |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

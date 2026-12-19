@@ -1,271 +1,290 @@
-# Trumpas įvadas į statistiką ir tikimybių teoriją
+# Trumpas įvadas į statistikącs and Probability
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/04-Statistics-Probability.cfc569d84a9f1867.webp)|
+|![ SVizualūs užrašai, autorius [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
-| Statistika ir tikimybių teorija - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Statistika ir tikimybių teorija – _Vizualių užrašų autorė [@nitya](https://twitter.com/nitya)_ |
 
-Statistika ir tikimybių teorija yra dvi glaudžiai susijusios matematikos sritys, kurios yra itin svarbios duomenų mokslui. Nors galima dirbti su duomenimis neturint gilių matematikos žinių, vis tiek verta susipažinti bent su pagrindinėmis sąvokomis. Čia pateiksime trumpą įvadą, kuris padės jums pradėti.
+Statistika ir tikimybių teorija yra dvi glaudžiai susijusios matematikos sritys, labai svarbios duomenų mokslui. Dirbti su duomenimis galima ir neturint gilių matematikos žinių, tačiau vis tiek geriau žinoti bent pagrindines sąvokas. Čia pateiksime trumpą įvadą, kuris padės pradėti.
 
-[![Intro Video](../../../../translated_images/lt/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
+[![Įvadinis vaizdo įrašas](../../../../translated_images/lt/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
 
-## [Prieš paskaitą atlikite testą](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
-## Tikimybė ir atsitiktiniai kintamieji
+## Mokymosi tikslai ir būtinosios žinios
 
-**Tikimybė** yra skaičius tarp 0 ir 1, kuris parodo, kaip tikėtinas yra tam tikras **įvykis**. Ji apibrėžiama kaip teigiamų rezultatų (kurie veda į įvykį) skaičius, padalintas iš bendro rezultatų skaičiaus, jei visi rezultatai yra vienodai tikėtini. Pavyzdžiui, metant kauliuką, tikimybė gauti lyginį skaičių yra 3/6 = 0.5.
+Naudokite vidurkius ir grafikus duomenims apibendrinti, atsargiai interpretuokite pasikliautinuosius intervalus ir p reikšmes, o tiesinę koreliaciją atskirkite nuo priežastinio ryšio. Skaitymui pakanka būti susipažinus su 03 pamoka ir mokėti pagrindinius aritmetikos veiksmus. Norėdami praktiškai dirbti su Python, vadovaukitės šakniniame kataloge esančiu [diegimo vadovu](../../INSTALLATION.md) ir paleiskite pagrindinę šio katalogo užrašinę (pavyzdinė užduotis iš `solution`).
 
-Kalbėdami apie įvykius, naudojame **atsitiktinius kintamuosius**. Pavyzdžiui, atsitiktinis kintamasis, kuris atspindi skaičių, gautą metant kauliuką, gali turėti reikšmes nuo 1 iki 6. Skaičių rinkinys nuo 1 iki 6 vadinamas **imties erdve**. Galime kalbėti apie tikimybę, kad atsitiktinis kintamasis įgaus tam tikrą reikšmę, pavyzdžiui, P(X=3)=1/6.
+## [Priešpaskaitinis testas](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
-Ankstesniame pavyzdyje atsitiktinis kintamasis vadinamas **diskrečiu**, nes jo imties erdvė yra skaičiuojama, t. y. yra atskiri reikšmių rinkiniai, kuriuos galima išvardinti. Yra atvejų, kai imties erdvė yra realių skaičių intervalas arba visas realių skaičių rinkinys. Tokie kintamieji vadinami **tęstiniais**. Geras pavyzdys yra autobuso atvykimo laikas.
+## Tikimybė ir atsitiktiniai dydžiai
 
-## Tikimybių pasiskirstymas
+**Tikimybė** yra skaičius nuo 0 iki 1, nusakantis, kiek tikėtinas **įvykis** . Ji apibrėžiama kaip palankių baigčių skaičius (kurios lemia įvykį), padalytas iš visų baigčių skaičiaus, darant prielaidą, kad visos baigtys yra vienodai tikėtinos. Pavyzdžiui, metant kauliuką, tikimybė išmesti lyginį skaičių yra 3/6 = 0.5.
 
-Diskrečių atsitiktinių kintamųjų atveju lengva aprašyti kiekvieno įvykio tikimybę funkcija P(X). Kiekvienai reikšmei *s* iš imties erdvės *S* ji pateiks skaičių nuo 0 iki 1, taip, kad visų P(X=s) reikšmių suma visiems įvykiams būtų lygi 1.
+Kalbėdami apie įvykius, naudojame **atsitiktinius dydžius**. Pavyzdžiui, atsitiktinis dydis, reiškiantis metant kauliuką gautą skaičių, gali įgyti reikšmes nuo 1 iki 6. Skaičių nuo 1 iki 6 aibė vadinama **elementariųjų įvykių erdve**. Galime kalbėti apie tikimybę, kad atsitiktinis dydis įgis tam tikrą reikšmę, pavyzdžiui, P(X=3)=1/6.
 
-Labiausiai žinomas diskretus pasiskirstymas yra **vienodas pasiskirstymas**, kai imties erdvėje yra N elementų, kurių kiekvieno tikimybė yra 1/N.
+Ankstesnio pavyzdžio atsitiktinis dydis vadinamas **diskrečiuoju**, nes jo elementariųjų įvykių erdvė yra skaiti, t. y. joje yra atskiros reikšmės, kurias galima išvardyti. Kartais elementariųjų įvykių erdvė yra realiųjų skaičių intervalas arba visa realiųjų skaičių aibė. Tokie dydžiai vadinami **tolydžiaisiais**. Geras pavyzdys yra autobuso atvykimo laikas.
 
-Sunkiau aprašyti tęstinio kintamojo tikimybių pasiskirstymą, kai reikšmės yra paimtos iš tam tikro intervalo [a,b] arba viso realių skaičių rinkinio ℝ. Pavyzdžiui, autobuso atvykimo laikas. Iš tiesų, tikimybė, kad autobusas atvyks tiksliai tam tikru laiku *t*, yra lygi 0!
+## Tikimybių skirstinys
 
-> Dabar žinote, kad įvykiai, kurių tikimybė yra 0, vis tiek įvyksta, ir gana dažnai! Bent jau kiekvieną kartą, kai atvyksta autobusas!
+Diskrečiųjų atsitiktinių dydžių atveju kiekvieno įvykio tikimybę lengva aprašyti funkcija P(X). Kiekvienai reikšmei *s* iš elementariųjų įvykių erdvės *S* ji priskiria skaičių nuo 0 iki 1 taip, kad visų P reikšmių(X=s) visiems įvykiams suma būtų lygi 1.
 
-Galime kalbėti tik apie tikimybę, kad kintamasis pateks į tam tikrą reikšmių intervalą, pvz., P(t<sub>1</sub>≤X<t<sub>2</sub>). Tokiu atveju tikimybių pasiskirstymas aprašomas **tikimybių tankio funkcija** p(x), tokia, kad
+Geriausiai žinomas diskretusis skirstinys yra **tolygusis skirstinys**, kurio elementariųjų įvykių erdvėje yra N elementų, o kiekvieno jų tikimybė vienoda ir lygi 1/N. 
+
+Sunkiau aprašyti tolydžiojo dydžio, kurio reikšmės priklauso tam tikram intervalui [a,b]arba visai realiųjų skaičių aibei &Ropf;, tikimybių skirstinį. Panagrinėkime autobuso atvykimo laiką. Tiesą sakant, bet kurio tikslaus atvykimo laiko *t*, atveju tikimybė, kad autobusas atvyks būtent tuo metu, yra 0!
+
+> Dabar žinote, kad nulinės tikimybės įvykiai nutinka, ir labai dažnai! Bent jau kiekvieną kartą, kai atvyksta autobusas!
+
+Galime kalbėti tik apie tikimybę, kad dydis pateks į tam tikrą reikšmių intervalą, pvz., P(t<sub>1</sub>&le;X&lt;t<sub>2</sub>). Šiuo atveju tikimybių skirstinys aprašomas **tikimybės tankio funkcija** p(x), tokia, kad
 
 ![P(t_1\le X<t_2)=\int_{t_1}^{t_2}p(x)dx](../../../../translated_images/lt/probability-density.a8aad29f17a14afb.webp)
+  
+Tolydusis tolygiojo skirstinio analogas vadinamas **tolydžiuoju tolygiuoju skirstiniu**, kuris apibrėžtas baigtiniame intervale. Tikimybė, kad reikšmė X pateks į l ilgio intervalą, yra proporcinga l ir didėja iki 1.
 
-Tęstinis vienodo pasiskirstymo analogas vadinamas **tęstiniu vienodu pasiskirstymu**, kuris apibrėžiamas baigtiniame intervale. Tikimybė, kad reikšmė X pateks į intervalo ilgį l, yra proporcinga l ir didėja iki 1.
-
-Kitas svarbus pasiskirstymas yra **normalusis pasiskirstymas**, apie kurį plačiau kalbėsime toliau.
+Kitas svarbus skirstinys yra **normalusis skirstinys**, apie kurį toliau kalbėsime išsamiau.
 
 ## Vidurkis, dispersija ir standartinis nuokrypis
 
-Tarkime, mes paimame n atsitiktinio kintamojo X imčių seką: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Galime apibrėžti **vidurkį** (arba **aritmetinį vidurkį**) tradiciniu būdu kaip (x<sub>1</sub>+x<sub>2</sub>+x<sub>n</sub>)/n. Didinant imties dydį (t. y. imant ribą, kai n→∞), gausime pasiskirstymo vidurkį (dar vadinamą **lūkesčiu**). Lūkesčius žymėsime **E**(x).
+Tarkime, stebime n atsitiktinio dydžio X reikšmių: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Jų **vidurkis** (arba **aritmetinis vidurkis**) yra (x<sub>1</sub>+x<sub>2</sub>+...+x<sub>n</sub>)/n. Populiacijos vidurkis taip pat vadinamas **matematine viltimi**, žymima **E**(X). Esant tinkamoms imties sudarymo prielaidoms, imties vidurkis artėja prie šios matematinės vilties, kai imtis didėja; prie šių prielaidų grįšime aptardami didžiųjų skaičių dėsnį.
 
-> Galima parodyti, kad bet kuriam diskrečiam pasiskirstymui su reikšmėmis {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} ir atitinkamomis tikimybėmis p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, lūkesčiai bus lygūs E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
+> Galima parodyti, kad bet kuriam diskrečiajam skirstiniui, kurio reikšmės yra {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} ir atitinkamos tikimybės yra p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, matematinė viltis lygi E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
 
-Norėdami nustatyti, kaip plačiai paskirstytos reikšmės, galime apskaičiuoti dispersiją σ<sup>2</sup> = ∑(x<sub>i</sub> - μ)<sup>2</sup>/n, kur μ yra sekos vidurkis. Reikšmė σ vadinama **standartiniu nuokrypiu**, o σ<sup>2</sup> vadinama **dispersija**.
+Norėdami nustatyti, kiek reikšmės yra išsisklaidžiusios, galime apskaičiuoti dispersiją &sigma;<sup>2</sup> = &sum;(x<sub>i</sub> - &mu;)<sup>2</sup>/n, kur &mu; yra sekos vidurkis. Reikšmė &sigma; vadinama **standartiniu nuokrypiu**, o &sigma;<sup>2</sup> vadinama **dispersija**.
+
+Ši formulė aprašo stebėtų reikšmių dispersiją (numatytoji NumPy parinktis). Įvertindami populiacijos dispersiją pagal imtį, naudokite imties dispersiją, kurios vardiklis yra `n - 1`; pandas `var()` ir `std()` pagal numatytuosius nustatymus naudoja šį principą. Dispersijos vienetai yra pakelti kvadratu, o standartinio nuokrypio vienetai yra tokie patys kaip pradinių duomenų.
 
 ## Moda, mediana ir kvartiliai
 
-Kartais vidurkis nepakankamai gerai atspindi „tipinę“ duomenų reikšmę. Pavyzdžiui, kai yra keletas ekstremalių reikšmių, kurios visiškai išsiskiria, jos gali paveikti vidurkį. Kitas geras rodiklis yra **mediana**, reikšmė, tokia, kad pusė duomenų taškų yra mažesni už ją, o kita pusė - didesni.
+Kartais vidurkis netinkamai atspindi „tipinę“ reikšmę: kelios kraštutinės stebėtos reikšmės gali jį smarkiai pakeisti. **Mediana** yra vidurinė surikiuotų duomenų reikšmė; jei stebėjimų skaičius lyginis, paprastai apskaičiuojame dviejų vidurinių reikšmių vidurkį. Bent pusė stebėtų reikšmių yra ne didesnės už medianą, o bent pusė – ne mažesnės, įskaitant jai lygias reikšmes.
 
-Norėdami geriau suprasti duomenų pasiskirstymą, naudinga kalbėti apie **kvartilius**:
+Norint geriau suprasti duomenų skirstinį, naudinga aptarti **kvartilius**:
 
-* Pirmasis kvartilis, arba Q1, yra reikšmė, tokia, kad 25% duomenų yra mažesni už ją
-* Trečiasis kvartilis, arba Q3, yra reikšmė, tokia, kad 75% duomenų yra mažesni už ją
+* Pirmasis kvartilis, arba Q1, yra reikšmė, už kurią mažesni 25 % duomenų
+* Trečiasis kvartilis, arba Q3, yra reikšmė, už kurią mažesni 75 % duomenų
 
-Grafiškai galime pavaizduoti medianos ir kvartilių santykį diagramoje, vadinamoje **dėžės diagrama**:
+Medianos ir kvartilių ryšį galime pavaizduoti grafiškai diagramoje, vadinamoje **stačiakampe diagrama**:
 
 <img src="../../../../translated_images/lt/boxplot_explanation.4039b7de08780fd4.webp" alt="Box Plot Explanation" width="50%">
 
-Čia taip pat apskaičiuojame **tarpkvartilinį diapazoną** IQR=Q3-Q1 ir vadinamuosius **išskirtinius taškus** - reikšmes, kurios yra už ribų [Q1-1.5*IQR,Q3+1.5*IQR].
+Čia taip pat apskaičiuojame **tarpkvartilinį plotį** IQR=Q3-Q1 ir vadinamąsias **išskirtis** – reikšmes, esančias už ribų [Q1-1.5*IQR,Q3+1.5*IQR].
 
-Baigtiniam pasiskirstymui, kuriame yra nedaug galimų reikšmių, gera „tipinė“ reikšmė yra ta, kuri pasirodo dažniausiai, vadinama **moda**. Ji dažnai taikoma kategoriniams duomenims, tokiems kaip spalvos. Įsivaizduokite situaciją, kai turime dvi žmonių grupes - vieni stipriai mėgsta raudoną spalvą, o kiti mėgsta mėlyną. Jei spalvas koduotume skaičiais, vidutinė mėgstama spalva būtų kažkur oranžinės-žalios spektre, kas neatspindėtų tikrųjų grupių preferencijų. Tačiau moda būtų viena iš spalvų arba abi spalvos, jei žmonių, balsuojančių už jas, skaičius būtų vienodas (tokiu atveju imtis vadinama **daugiamodine**).
+Duomenų **moda** yra dažniausiai pasitaikanti reikšmė. Ji naudinga kategoriniams duomenims, pavyzdžiui, mėgstamiausioms spalvoms, apibūdinti. Jei raudona spalva užkoduota skaičiumi 1, o mėlyna – skaičiumi 2, šių kodų vidurkis nenusako prasmingos mėgstamiausios spalvos, nes kodai yra sutartinės žymos. Moda yra populiariausia spalva. Jei dvi ar daugiau spalvų pasitaiko vienodai dažnai ir dažniau už kitas, yra kelios modos.
 
-## Realūs duomenys
+## Realaus pasaulio duomenys
 
-Analizuojant realaus pasaulio duomenis, jie dažnai nėra tikri atsitiktiniai kintamieji, ta prasme, kad neatliekame eksperimentų su nežinomu rezultatu. Pavyzdžiui, apsvarstykime beisbolo žaidėjų komandą ir jų kūno duomenis, tokius kaip ūgis, svoris ir amžius. Šie skaičiai nėra visiškai atsitiktiniai, tačiau vis tiek galime taikyti tuos pačius matematinius konceptus. Pavyzdžiui, žmonių svorių seka gali būti laikoma reikšmių seka, paimta iš tam tikro atsitiktinio kintamojo. Žemiau pateikiama faktinių beisbolo žaidėjų svorių seka iš [Major League Baseball](http://mlb.mlb.com/index.jsp), paimta iš [šio duomenų rinkinio](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (patogumui pateikiamos tik pirmosios 20 reikšmių):
+Analizuodami realaus gyvenimo duomenis, dažnai susiduriame ne su atsitiktiniais dydžiais tiesiogine prasme, nes neatliekame bandymų, kurių rezultatas nežinomas. Pavyzdžiui, panagrinėkime beisbolo žaidėjų komandą ir jų kūno duomenis, tokius kaip ūgis, svoris ir amžius. Šie skaičiai nėra visiškai atsitiktiniai, tačiau vis tiek galime taikyti tas pačias matematines sąvokas. Pavyzdžiui, žmonių svorių seką galima laikyti tam tikro atsitiktinio dydžio reikšmių seka. Toliau pateikta tikrų beisbolo žaidėjų iš [Major League Baseball](http://mlb.mlb.com/index.jsp)svorių seka, paimta iš [šio duomenų rinkinio](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (patogumo dėlei parodytos tik pirmosios 20 reikšmių):
 
-```
+```text
 [180.0, 215.0, 210.0, 210.0, 188.0, 176.0, 209.0, 200.0, 231.0, 180.0, 188.0, 180.0, 185.0, 160.0, 180.0, 185.0, 197.0, 189.0, 185.0, 219.0]
 ```
 
-> **Pastaba**: Norėdami pamatyti, kaip dirbti su šiuo duomenų rinkiniu, peržiūrėkite [pridedamą užrašų knygelę](notebook.ipynb). Pamokoje taip pat yra keletas užduočių, kurias galite atlikti pridėdami kodą į tą užrašų knygelę. Jei nesate tikri, kaip dirbti su duomenimis, nesijaudinkite - vėliau grįšime prie darbo su duomenimis naudojant Python. Jei nežinote, kaip vykdyti kodą Jupyter Notebook, peržiūrėkite [šį straipsnį](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+> **Pastaba**: Darbo su šiuo duomenų rinkiniu pavyzdį rasite [pridedamoje užrašinėje](notebook.ipynb). Šioje pamokoje taip pat pateikiama įvairių užduočių, kurias galite atlikti įrašydami kodą į tą užrašinę. Jei nežinote, kaip dirbti su duomenimis, nesijaudinkite – prie darbo su duomenimis naudojant Python grįšime vėliau. Jei nežinote, kaip paleisti kodą Jupyter Notebook aplinkoje, peržiūrėkite [šį straipsnį](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-Čia pateikiama dėžės diagrama, rodanti vidurkį, medianą ir kvartilius mūsų duomenims:
+Štai stačiakampė diagrama, kurioje parodyti mūsų duomenų vidurkis, mediana ir kvartiliai:
 
-![Weight Box Plot](../../../../translated_images/lt/weight-boxplot.1dbab1c03af26f8a.webp)
+![Svorio stačiakampė diagrama](../../../../translated_images/lt/weight-boxplot.1dbab1c03af26f8a.webp)
 
-Kadangi mūsų duomenyse yra informacija apie skirtingus žaidėjų **vaidmenis**, galime sudaryti dėžės diagramą pagal vaidmenį - tai leis mums suprasti, kaip parametrų reikšmės skiriasi tarp vaidmenų. Šį kartą apsvarstysime ūgį:
+Kadangi mūsų duomenyse pateikiama informacija apie skirtingus žaidėjų **vaidmenis**, taip pat galime sudaryti stačiakampę diagramą pagal vaidmenis – tai padės suprasti, kaip parametrų reikšmės skiriasi priklausomai nuo vaidmens. Šį kartą nagrinėsime ūgį:
 
-![Box plot by role](../../../../translated_images/lt/boxplot_byrole.036b27a1c3f52d42.webp)
+![Stačiakampė diagrama pagal vaidmenį](../../../../translated_images/lt/boxplot_byrole.036b27a1c3f52d42.webp)
 
-Ši diagrama rodo, kad, vidutiniškai, pirmosios bazės žaidėjų ūgis yra didesnis nei antrosios bazės žaidėjų ūgis. Vėliau šioje pamokoje išmoksime, kaip formaliau patikrinti šią hipotezę ir kaip parodyti, kad mūsų duomenys yra statistiškai reikšmingi tai įrodyti.
+Ši diagrama leidžia manyti, kad šios imties pirmosios bazės žaidėjai vidutiniškai yra aukštesni už antrosios bazės žaidėjus. Vėliau skirtumą patikrinsime formaliau, nurodydami šio palyginimo prielaidas ir ribotumus.
 
-> Dirbant su realaus pasaulio duomenimis, darome prielaidą, kad visi duomenų taškai yra imtys, paimtos iš tam tikro tikimybių pasiskirstymo. Ši prielaida leidžia taikyti mašininio mokymosi metodus ir kurti veikiančius prognozavimo modelius.
+> Tikimybinis modelis gali padėti analizuoti stebėjimus, tačiau turime atsižvelgti į tai, kaip duomenys buvo surinkti. Įrašai gali būti priklausomi arba nereprezentatyvūs. Vien statistinio metodo taikymas savaime nepadaro prognozės patikimos.
 
-Norėdami pamatyti, koks yra mūsų duomenų pasiskirstymas, galime sudaryti grafiką, vadinamą **histograma**. X ašis turėtų turėti skirtingų svorio intervalų skaičių (vadinamų **dėžėmis**), o vertikali ašis rodytų, kiek kartų mūsų atsitiktinio kintamojo imtis pateko į tam tikrą intervalą.
+Norėdami pamatyti mūsų duomenų skirstinį, galime nubraižyti grafiką, vadinamą **histograma**. X ašyje būtų pateikti įvairūs svorio intervalai (vadinamieji **intervalai**), o vertikalioji ašis rodytų, kiek kartų mūsų atsitiktinio dydžio imties reikšmės pateko į atitinkamą intervalą. 
 
-![Histogram of real world data](../../../../translated_images/lt/weight-histogram.bfd00caf7fc30b14.webp)
+![Realaus pasaulio duomenų histograma](../../../../translated_images/lt/weight-histogram.bfd00caf7fc30b14.webp)
 
-Iš šios histogramos matote, kad visos reikšmės yra sutelktos aplink tam tikrą vidutinį svorį, o kuo toliau nuo to svorio - tuo mažiau svorių su ta reikšme yra aptinkama. T. y., labai mažai tikėtina, kad beisbolo žaidėjo svoris labai skirsis nuo vidutinio svorio. Svorio dispersija rodo, kiek svoriai gali skirtis nuo vidurkio.
+Šioje histogramoje matyti, kad visos reikšmės telkiasi aplink tam tikrą vidutinį svorį, o kuo labiau nuo jo tolstame, tuo rečiau pasitaiko atitinkamų svorio reikšmių. Kitaip tariant, labai mažai tikėtina, kad beisbolo žaidėjo svoris smarkiai skirsis nuo vidutinio. Svorio dispersija rodo, kiek svoris gali skirtis nuo vidurkio.
 
-> Jei paimtume kitų žmonių, ne iš beisbolo lygos, svorius, pasiskirstymas greičiausiai būtų kitoks. Tačiau pasiskirstymo forma išliktų ta pati, tik vidurkis ir dispersija pasikeistų. Taigi, jei treniruosime savo modelį su beisbolo žaidėjais, jis greičiausiai pateiks neteisingus rezultatus, kai bus taikomas universiteto studentams, nes pagrindinis pasiskirstymas yra kitoks.
+> Kitos populiacijos, pavyzdžiui, universiteto studentų, vidurkis, dispersija **ir forma**. gali skirtis. Beisbolo žaidėjų duomenimis išmokytas modelis nebūtinai tinka tai populiacijai. Tai viena iš priežasčių nagrinėti, kam duomenų rinkinys atstovauja.
+>
+## Normalusis skirstinys
 
-## Normalusis pasiskirstymas
+Anksčiau matytas svorio skirstinys yra labai tipiškas, o daugelis realaus pasaulio matavimų pasižymi tos pačios rūšies skirstiniu, tik su kitokiu vidurkiu ir dispersija. Šis skirstinys vadinamas **normaliuoju skirstiniu**, ir statistikoje atlieka labai svarbų vaidmenį.
 
-Svorio pasiskirstymas, kurį matėme aukščiau, yra labai tipiškas, ir daugelis realaus pasaulio matavimų seka tokio paties tipo pasiskirstymą, tačiau su skirtingu vidurkiu ir dispersija. Šis pasiskirstymas vadinamas **normaliuoju pasiskirstymu**, ir jis vaidina labai svarbų vaidmenį statistikoje.
+Normalusis skirstinys yra naudinga kai kurių matavimų aproksimacija, o ne taisyklė, kuriai paklūsta visi matavimai. Patikrinę, ar ši aproksimacija tinka, galime simuliuoti svorius naudodami stebėtą vidurkį ir standartinį nuokrypį:
 
-Naudoti normalųjį pasiskirstymą yra teisingas būdas generuoti potencialių beisbolo žaidėjų atsitiktinius svorius. Kai žinome vidutinį svorį `mean` ir standartinį nuokrypį `std`, galime sugeneruoti 1000 svorio imčių šiuo būdu:
 ```python
 samples = np.random.normal(mean,std,1000)
-```
+``` 
 
-Jei sudarysime sugeneruotų imčių histogramą, pamatysime vaizdą, labai panašų į aukščiau pateiktą. O jei padidinsime imčių skaičių ir dėžių skaičių, galime sugeneruoti normalaus pasiskirstymo vaizdą, kuris bus artimesnis idealiam:
+Nubraižę sugeneruotų imties reikšmių histogramą, pamatysime vaizdą, labai panašų į pateiktą aukščiau. Padidinę imties reikšmių ir intervalų skaičių, galime gauti normalesniojo skirstinio vaizdą, artimesnį idealiajam:
 
-![Normal Distribution with mean=0 and std.dev=1](../../../../translated_images/lt/normal-histogram.dfae0d67c202137d.webp)
+![Normalusis skirstinys, kurio vidurkis=0 ir standartinis nuokrypis=1](../../../../translated_images/lt/normal-histogram.dfae0d67c202137d.webp)
 
-*Normalusis pasiskirstymas su vidurkiu=0 ir standartiniu nuokrypiu=1*
+*Normalusis skirstinys, kurio vidurkis=0 ir standartinis nuokrypis=1*
 
-## Pasitikėjimo intervalai
+## Pasikliautinieji intervalai
 
-Kalbėdami apie beisbolo žaidėjų svorius, darome prielaidą, kad yra tam tikras **atsitiktinis kintamasis W**, kuris atitinka idealų visų beisbolo žaidėjų svorių tikimybių pasiskirstymą (vadinamą **populiacija**). Mūsų svorių seka atitinka visų beisbolo žaidėjų pogrupį, kurį vadiname **imčiu**. Įdomus klausimas yra, ar galime žinoti W pasiskirstymo parametrus, t. y. populiacijos vidurkį ir dispersiją?
+Kalbėdami apie beisbolo žaidėjų svorį, darome prielaidą, kad egzistuoja tam tikras **atsitiktinis dydis W** atitinkantis idealų visų beisbolo žaidėjų svorio tikimybių skirstinį (vadinamąją **populiaciją**). Mūsų svorių seka atitinka visų beisbolo žaidėjų poaibį, kurį vadiname **imtimi**. Įdomu, ar galime sužinoti W skirstinio parametrus, t. y. populiacijos vidurkį ir dispersiją?
 
-Lengviausias atsakymas būtų apskaičiuoti mūsų imties vidurkį ir dispersiją. Tačiau gali nutikti taip, kad mūsų atsitiktinė imtis nevisiškai tiksliai atspindi visą populiaciją. Todėl prasminga kalbėti apie **pasitikėjimo intervalą**.
+Paprasčiausias atsakymas būtų apskaičiuoti mūsų imties vidurkį ir dispersiją. Tačiau gali atsitikti taip, kad mūsų atsitiktinė imtis netiksliai atspindi visą populiaciją. Todėl prasminga kalbėti apie **pasikliautinąjį intervalą**.
 
-> **Pasitikėjimo intervalas** yra tikrojo populiacijos vidurkio įvertinimas, remiantis mūsų imtimi, kuris yra tikslus tam tikra tikimybe (arba **pasitikėjimo lygiu**).
+> Taikant tam tikras prielaidas, **95 % pasikliautinasis intervalas** gaunamas taikant procedūrą, pagal kurią maždaug 95 % atvejų, pakartotinai sudarant nepriklausomas imtis, intervalas apimtų fiksuotą populiacijos vidurkį. Tai nereiškia, kad į intervalą patenka 95 % žaidėjų arba kad jau apskaičiuotas intervalas su 95 % tikimybe apima vidurkį.
 
-Tarkime, turime imtį X
+Pakartotinėse imtyse imties vidurkis ir intervalo galai kinta, o populiacijos vidurkis &mu; nekinta. Mums reikia reprezentatyvaus imties sudarymo proceso ir tinkamų nepriklausomumo prielaidų. Siauras intervalas negali ištaisyti šališko imties sudarymo.
 
-1</sub>, ..., X<sub>n</sub> iš mūsų skirstinio. Kiekvieną kartą imant mėginį iš skirstinio, gausime skirtingą vidurkio reikšmę μ. Todėl μ galima laikyti atsitiktiniu dydžiu. **Pasitikėjimo intervalas** su pasitikėjimo lygiu p yra reikšmių pora (L<sub>p</sub>, R<sub>p</sub>), tokia, kad **P**(L<sub>p</sub>≤μ≤R<sub>p</sub>) = p, t. y. tikimybė, kad išmatuotas vidurkis pateks į intervalą, yra lygi p.
+Užrašinėje naudojamas **Stjudento t pasikliautinasis intervalas**. Nepriklausomų pagal normalųjį skirstinį pasiskirsčiusių stebėjimų standartizuotas imties vidurkis, naudojant įvertintą standartinį nuokrypį, paklūsta Stjudento t skirstiniui. Kitoms populiacijoms tai gali būti aproksimacija; įvertinkite imties dydį, asimetriją ir priklausomybę.
 
-Išsamiai aptarti, kaip skaičiuojami šie pasitikėjimo intervalai, viršija mūsų trumpo įvado ribas. Daugiau informacijos galite rasti [Vikipedijoje](https://en.wikipedia.org/wiki/Confidence_interval). Trumpai tariant, mes apibrėžiame apskaičiuoto mėginio vidurkio skirstinį, palyginti su tikruoju populiacijos vidurkiu, kuris vadinamas **Studento skirstiniu**.
+> **Įdomus faktas**: Stjudento skirstinys pavadintas matematiko William Sealy Gosset, kuris paskelbė savo straipsnį slapyvardžiu „Student“, garbei. Jis dirbo Guinness alaus darykloje ir, pagal vieną iš versijų, jo darbdavys nenorėjo, kad visuomenė sužinotų apie statistinių testų naudojimą žaliavų kokybei nustatyti.
 
-> **Įdomus faktas**: Studento skirstinys pavadintas matematiko William Sealy Gosset garbei, kuris savo darbą paskelbė slapyvardžiu „Student“. Jis dirbo Guinness alaus darykloje, ir, pasak vienos versijos, jo darbdavys nenorėjo, kad visuomenė sužinotų, jog jie naudoja statistinius testus žaliavų kokybei nustatyti.
+teigiamą `(1+p)/2` Stjudento t skirstinio kvantilį A su `n-1` laisvės laipsnių. Intervalas yra X&pm;A*D/&radic;n, kur X yra imties vidurkis, o D – imties standartinis nuokrypis.
 
-Jei norime įvertinti populiacijos vidurkį μ su pasitikėjimo lygiu p, turime paimti *(1-p)/2-tąjį procentilį* iš Studento skirstinio A, kurį galima rasti lentelėse arba apskaičiuoti naudojant statistinės programinės įrangos (pvz., Python, R ir kt.) funkcijas. Tada intervalas μ būtų X±A*D/√n, kur X yra gautas mėginio vidurkis, o D – standartinis nuokrypis.
+> **Pastaba**: Taip pat neaptariame svarbios sąvokos – [laisvės laipsnių](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), kuri svarbi kalbant apie Stjudento skirstinį. Norėdami geriau suprasti šią sąvoką, galite paskaityti išsamesnių statistikos vadovėlių.
 
-> **Pastaba**: Taip pat praleidžiame svarbios sąvokos – [laisvės laipsnių](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)) – aptarimą, kuri yra svarbi Studento skirstinio kontekste. Norėdami giliau suprasti šią sąvoką, galite pasikonsultuoti su išsamesnėmis statistikos knygomis.
+Pasikliautinojo intervalo svoriui ir ūgiui apskaičiavimo pavyzdys pateiktas [pridedamuose užrašų sąsiuviniuose](notebook.ipynb).
 
-Pavyzdys, kaip apskaičiuoti pasitikėjimo intervalą svoriams ir ūgiams, pateiktas [pridedamuose užrašų knygelėse](notebook.ipynb).
-
-| p | Svorio vidurkis |
+| p | Vidutinis svoris |
 |-----|-----------|
-| 0.85 | 201.73±0.94 |
-| 0.90 | 201.73±1.08 |
-| 0.95 | 201.73±1.28 |
+| 0.85 | 201.69±0.94 |
+| 0.90 | 201.69±1.08 |
+| 0.95 | 201.69±1.28 |
 
-Atkreipkite dėmesį, kad kuo didesnė pasitikėjimo tikimybė, tuo platesnis pasitikėjimo intervalas.
+Svoris nurodytas svarais, o ūgis – coliais. Pridedamame TSV faile saugomi duomenys, kuriuose **ūgis pateiktas prieš svorį**. Vieno trūkstamo svorio reikšmės neįtraukiame, o ne išgalvojame ją pagal ankstesnį žaidėją; šiuose intervaluose naudojami 1 033 stebėti svoriai.
 
-## Hipotezių tikrinimas
+Atkreipkite dėmesį, kad kuo didesnis pasikliautinumo lygmuo, tuo platesnis pasikliautinasis intervalas. 
 
-Mūsų beisbolo žaidėjų duomenų rinkinyje yra skirtingos žaidėjų pozicijos, kurios gali būti apibendrintos taip (žr. [pridedamą užrašų knygelę](notebook.ipynb), kad pamatytumėte, kaip ši lentelė apskaičiuota):
+## Hipotezių tikrinimas 
 
-| Pozicija | Ūgis | Svoris | Kiekis |
+Mūsų beisbolo žaidėjų duomenų rinkinyje yra skirtingų žaidėjų pozicijų, kurias galima apibendrinti taip (pažvelkite į [pridedamą užrašų sąsiuvinį](notebook.ipynb) ir pamatysite, kaip galima apskaičiuoti šią lentelę):
+
+| Pozicija | Ūgis | Svoris | Skaičius |
 |------|--------|--------|-------|
 | Gaudytojas | 72.723684 | 204.328947 | 76 |
-| Smūgiuotojas | 74.222222 | 220.888889 | 18 |
-| Pirmasis bazės gynėjas | 74.000000 | 213.109091 | 55 |
+| Designated_Hitter | 74.222222 | 220.888889 | 18 |
+| First_Baseman | 74.000000 | 213.109091 | 55 |
 | Lauko žaidėjas | 73.010309 | 199.113402 | 194 |
-| Atsarginis metikas | 74.374603 | 203.517460 | 315 |
-| Antrasis bazės gynėjas | 71.362069 | 184.344828 | 58 |
+| Relief_Pitcher | 74.374603 | 203.517460 | 315 |
+| Second_Baseman | 71.362069 | 184.344828 | 58 |
 | Trumpasis gynėjas | 71.903846 | 182.923077 | 52 |
-| Pagrindinis metikas | 74.719457 | 205.163636 | 221 |
-| Trečiasis bazės gynėjas | 73.044444 | 200.955556 | 45 |
+| Starting_Pitcher | 74.719457 | 205.163636 | 221 |
+| Third_Baseman | 73.044444 | 200.955556 | 45 |
 
-Galime pastebėti, kad pirmųjų bazės gynėjų vidutinis ūgis yra didesnis nei antrųjų bazės gynėjų. Todėl galime būti linkę daryti išvadą, kad **pirmieji bazės gynėjai yra aukštesni nei antrieji bazės gynėjai**.
+Galime pastebėti, kad pirmųjų bazių žaidėjų vidutinis ūgis didesnis nei antrųjų bazių žaidėjų. Todėl galime susigundyti padaryti išvadą, kad **pirmųjų bazių žaidėjai yra aukštesni už antrųjų bazių žaidėjus**.
 
-> Šis teiginys vadinamas **hipoteze**, nes mes nežinome, ar tai iš tikrųjų tiesa.
+> Šis teiginys vadinamas **hipoteze**, nes nežinome, ar jis iš tiesų teisingas.
 
-Tačiau ne visada akivaizdu, ar galime padaryti tokią išvadą. Iš aukščiau pateiktos diskusijos žinome, kad kiekvienas vidurkis turi susijusį pasitikėjimo intervalą, todėl šis skirtumas gali būti tik statistinė paklaida. Mums reikia formalesnio būdo hipotezei patikrinti.
+Tačiau ne visada akivaizdu, ar galime padaryti tokią išvadą. Iš ankstesnės diskusijos žinome, kad kiekvienas vidurkis turi atitinkamą pasikliautinąjį intervalą, todėl šis skirtumas gali būti vien statistinė paklaida. Hipotezei patikrinti reikia formalesnio būdo.
 
-Apskaičiuokime pasitikėjimo intervalus atskirai pirmųjų ir antrųjų bazės gynėjų ūgiams:
+Apskaičiuokime atskirus pirmųjų ir antrųjų bazių žaidėjų ūgio pasikliautinuosius intervalus:
 
-| Pasitikėjimas | Pirmieji bazės gynėjai | Antrieji bazės gynėjai |
+| Pasikliautinumas | Pirmųjų bazių žaidėjai | Antrųjų bazių žaidėjai |
 |------------|---------------|----------------|
 | 0.85 | 73.62..74.38 | 71.04..71.69 |
 | 0.90 | 73.56..74.44 | 70.99..71.73 |
 | 0.95 | 73.47..74.53 | 70.92..71.81 |
 
-Matome, kad nė vienu pasitikėjimo lygiu intervalai nesikerta. Tai įrodo mūsų hipotezę, kad pirmieji bazės gynėjai yra aukštesni nei antrieji bazės gynėjai.
+Pateikti intervalai nesikerta, o tai rodo galimą skirtumą. Atskirų intervalų palyginimas nėra tas pats, kas skirtumo tikrinimas, ir nė vienas iš šių būdų neįrodo teiginio apie kiekvieną žaidėją ar visą populiaciją.
 
-Formaliau, problema, kurią sprendžiame, yra patikrinti, ar **du skirstiniai yra vienodi**, arba bent jau turi vienodus parametrus. Priklausomai nuo skirstinio, tam reikia naudoti skirtingus testus. Jei žinome, kad mūsų skirstiniai yra normalūs, galime taikyti **[Studento t-testą](https://en.wikipedia.org/wiki/Student%27s_t-test)**.
+Formaliau tariant, sprendžiame, ar **du tikimybių skirstiniai yra vienodi**, arba bent jau turi tuos pačius parametrus. Tam reikia taikyti skirtingus testus, priklausomai nuo skirstinio. Jei žinome, kad mūsų skirstiniai yra normalieji, galime taikyti **[Stjudento t kriterijų](https://en.wikipedia.org/wiki/Student%27s_t-test)**. 
 
-Studento t-teste apskaičiuojame vadinamąją **t-reikšmę**, kuri nurodo vidurkių skirtumą, atsižvelgiant į dispersiją. Įrodyta, kad t-reikšmė atitinka **Studento skirstinį**, kuris leidžia mums gauti ribinę reikšmę tam tikram pasitikėjimo lygiui **p** (tai galima apskaičiuoti arba rasti skaitmeninėse lentelėse). Tada lyginame t-reikšmę su šia riba, kad patvirtintume arba paneigtume hipotezę.
+Čia taikome **Welcho dviejų imčių t kriterijų**, kuriam nereikia prielaidos, kad populiacijų dispersijos vienodos. Jo nulinė hipotezė teigia, kad dviejų populiacijų vidutinis ūgis yra vienodas. t statistika nusako stebėto vidurkių skirtumo dydį, palyginti su įvertinta standartine paklaida.
 
-Python kalboje galime naudoti **SciPy** biblioteką, kurioje yra `ttest_ind` funkcija (be daugybės kitų naudingų statistinių funkcijų!). Ji apskaičiuoja t-reikšmę už mus ir taip pat atlieka atvirkštinį pasitikėjimo p-reikšmės paiešką, kad galėtume tiesiog pažvelgti į pasitikėjimą ir padaryti išvadą.
+SciPy funkcija `ttest_ind(..., equal_var=False)` grąžina t statistiką ir dvipusę p reikšmę. p reikšmė yra tikimybė, **darant prielaidą, kad nulinė hipotezė ir testo prielaidos teisingos,**, gauti bent tiek pat ekstremalų rezultatą, kiek stebėtas. Tai nėra tikimybė, kad nulinė hipotezė teisinga. Prieš atlikdami testą pasirinkite reikšmingumo lygmenį ir nurodykite skirtumą coliais bei p reikšmę.
 
-Pavyzdžiui, mūsų palyginimas tarp pirmųjų ir antrųjų bazės gynėjų ūgių duoda šiuos rezultatus: 
+Pavyzdžiui, palyginę pirmųjų ir antrųjų bazių žaidėjų ūgį, gauname šiuos rezultatus: 
+
 ```python
 from scipy.stats import ttest_ind
 
-tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Designated_Hitter',['Height']],equal_var=False)
+tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Second_Baseman',['Height']],equal_var=False)
 print(f"T-value = {tval[0]:.2f}\nP-value: {pval[0]}")
 ```
-```
+
+```text
 T-value = 7.65
 P-value: 9.137321189738925e-12
 ```
-Mūsų atveju p-reikšmė yra labai maža, o tai reiškia, kad yra stiprūs įrodymai, patvirtinantys, jog pirmieji bazės gynėjai yra aukštesni.
 
-Taip pat yra kitų hipotezių tipų, kuriuos galime norėti patikrinti, pavyzdžiui:
-* Įrodyti, kad tam tikras mėginys atitinka tam tikrą skirstinį. Mūsų atveju mes darėme prielaidą, kad ūgiai yra normaliai pasiskirstę, tačiau tai reikia formaliai statistiškai patvirtinti.
-* Įrodyti, kad mėginio vidurkis atitinka tam tikrą iš anksto nustatytą reikšmę.
-* Palyginti kelių mėginių vidurkius (pvz., koks yra laimės lygio skirtumas tarp skirtingų amžiaus grupių).
+Maža p reikšmė, esant testo prielaidoms, yra įrodymas prieš vienodų vidutinių ūgių hipotezę. Šios imties pirmųjų bazių žaidėjai vidutiniškai yra maždaug 2,64 colio aukštesni. Šis stebėjimo duomenimis paremtas palyginimas neįrodo, kad žaidėjo pozicija lemia ūgio skirtumą.
 
-## Didelių skaičių dėsnis ir centrinė ribinė teorema
+Taip pat galime tikrinti ir kitokio pobūdžio hipotezes, pavyzdžiui:
 
-Viena iš priežasčių, kodėl normalusis skirstinys yra toks svarbus, yra vadinamoji **centrinė ribinė teorema**. Tarkime, turime didelį nepriklausomų N reikšmių X<sub>1</sub>, ..., X<sub>N</sub> mėginį, paimtą iš bet kokio skirstinio su vidurkiu μ ir dispersija σ<sup>2</sup>. Tada, kai N yra pakankamai didelis (kitaip tariant, kai N→∞), vidurkis Σ<sub>i</sub>X<sub>i</sub> bus normaliai pasiskirstęs, su vidurkiu μ ir dispersija σ<sup>2</sup>/N.
+* Įvertinti, ar stebimi duomenys suderinami su nurodytu skirstiniu; hipotezės neatmetimas neįrodo, kad skirstinys teisingas.
+* Patikrinti populiacijos vidurkį, palyginti su nurodyta reikšme
+* Palyginti kelių imčių vidurkius (pvz., kuo skiriasi skirtingų amžiaus grupių laimės lygis)
 
-> Kitas būdas interpretuoti centrinę ribinę teoremą yra sakyti, kad nepriklausomai nuo skirstinio, kai apskaičiuojate atsitiktinių kintamųjų sumos vidurkį, gaunate normalųjį skirstinį.
+## Didžiųjų skaičių dėsnis ir centrinė ribinė teorema
 
-Iš centrinės ribinės teoremos taip pat seka, kad kai N→∞, tikimybė, jog mėginio vidurkis bus lygus μ, tampa 1. Tai vadinama **didelių skaičių dėsniu**.
+Ši **centrinė ribinė teorema** paaiškina, kodėl vidurkiams taikomi normaliojo skirstinio aproksimavimai. Nepriklausomiems, vienodai pasiskirsčiusiems stebėjimams, kurių vidurkis baigtinis &mu; ir dispersija baigtinė bei teigiama &sigma;<sup>2</sup>, standartizuotas imties vidurkis, didėjant N, artėja prie normaliojo skirstinio. Kai N pakankamai didelis, imties vidurkis `(X₁ + ... + Xₙ)/N` yra apytiksliai normaliai pasiskirstęs, jo vidurkis yra &mu; o dispersija &sigma;<sup>2</sup>/N.
+
+> Tai susiję su pakartotinių imčių vidurkių skirstiniu, o ne pradinių stebėjimų skirstiniu. Be papildomų sąlygų tai netaikoma savavališkai priklausomiems stebėjimams ar skirstiniams su begaline dispersija.
+
+Tai **didžiųjų skaičių dėsnis** yra atskiras rezultatas: esant tinkamoms prielaidoms, imties vidurkis vis labiau priartėja prie &mu; didėjant imties dydžiui. Jis negarantuoja tikslios lygybės baigtinėje imtyje.
 
 ## Kovariacija ir koreliacija
 
-Viena iš duomenų mokslo užduočių yra rasti ryšius tarp duomenų. Sakome, kad dvi sekos **koreliuoja**, kai jos elgiasi panašiai tuo pačiu metu, t. y. jos arba kyla/krenta kartu, arba viena kyla, kai kita krenta, ir atvirkščiai. Kitaip tariant, atrodo, kad tarp dviejų sekų yra tam tikras ryšys.
+Vienas iš duomenų mokslo uždavinių – rasti ryšius tarp duomenų. Sakome, kad dvi sekos **koreliuoja** kai tuo pačiu metu jų elgsena yra panaši, t. y. jos arba kyla/ir krinta kartu, arba vienai sekai kylant kita krinta, ir atvirkščiai. Kitaip tariant, atrodo, kad tarp sekų yra tam tikras ryšys.
 
-> Koreliacija nebūtinai reiškia priežastinį ryšį tarp dviejų sekų; kartais abu kintamieji gali priklausyti nuo išorinės priežasties arba koreliacija gali būti atsitiktinė. Tačiau stipri matematinė koreliacija yra geras rodiklis, kad du kintamieji yra kažkaip susiję.
+> Vien koreliacija neįrodo priežastinio ryšio. Sąsają gali lemti klaidinantys kintamieji, atrankos poveikis ar atsitiktinumas. Prieš interpretuodami koreliaciją, nubraižykite duomenis ir išsiaiškinkite, kaip jie buvo surinkti.
 
-Matematiškai pagrindinė sąvoka, rodanti ryšį tarp dviejų atsitiktinių kintamųjų, yra **kovariacija**, kuri apskaičiuojama taip: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Mes apskaičiuojame abiejų kintamųjų nuokrypį nuo jų vidurkių ir tada šių nuokrypių sandaugą. Jei abu kintamieji nukrypsta kartu, sandauga visada bus teigiama, o tai sudarys teigiamą kovariaciją. Jei abu kintamieji nukrypsta nesinchroniškai (t. y. vienas nukrenta žemiau vidurkio, kai kitas pakyla virš vidurkio), visada gausime neigiamas reikšmes, kurios sudarys neigiamą kovariaciją. Jei nuokrypiai nėra priklausomi, jie sudarys maždaug nulį.
+ Matematiškai pagrindinė sąvoka, parodanti ryšį tarp dviejų atsitiktinių kintamųjų, yra **kovariacija**, kuri apskaičiuojama taip: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Apskaičiuojame abiejų kintamųjų nuokrypius nuo jų vidurkių, o tada šių nuokrypių sandaugą. Jei abu kintamieji nukrypsta ta pačia kryptimi, sandauga visada bus teigiama, todėl jų suma sudarys teigiamą kovariaciją. Jei abiejų kintamųjų nuokrypiai nesutampa (t. y. vienam nukrypus žemiau vidurkio, kitas nukrypsta aukščiau vidurkio), visada gausime neigiamas reikšmes, kurių suma sudarys neigiamą kovariaciją. Jei nuokrypiai nepriklausomi, jų suma bus apytiksliai lygi nuliui.
 
-Kovariacijos absoliuti reikšmė nepasako daug apie tai, kokia stipri yra koreliacija, nes ji priklauso nuo faktinių reikšmių dydžio. Norėdami ją normalizuoti, galime padalyti kovariaciją iš abiejų kintamųjų standartinio nuokrypio ir gauti **koreliaciją**. Gerai tai, kad koreliacija visada yra intervale [-1,1], kur 1 reiškia stiprią teigiamą koreliaciją, -1 – stiprią neigiamą koreliaciją, o 0 – jokios koreliacijos (kintamieji yra nepriklausomi).
+Kovariacija priklauso nuo matavimo vienetų. Padalijus ją iš abiejų standartinių nuokrypių, gaunama **Pearsono koreliacija**, tarp -1 ir 1, kai abiejų kintamųjų dispersija nelygi nuliui. Reikšmės 1 ir -1 rodo tobulą teigiamą ir neigiamą tiesinį ryšį; 0 reiškia, kad tiesinio ryšio nėra, **bet ne nepriklausomumą**. Pavyzdžiui, simetriškai pasiskirsčiusio X ir X² koreliacija gali būti lygi nuliui, nors šie kintamieji yra priklausomi.
 
-**Pavyzdys**: Galime apskaičiuoti koreliaciją tarp beisbolo žaidėjų svorių ir ūgių iš aukščiau paminėto duomenų rinkinio:
+**Pavyzdys**: Galime apskaičiuoti beisbolo žaidėjų svorio ir ūgio koreliaciją iš anksčiau minėto duomenų rinkinio:
+
 ```python
-print(np.corrcoef(weights,heights))
-```
-Rezultate gauname **koreliacijos matricą**, panašią į šią:
-```
-array([[1.        , 0.52959196],
-       [0.52959196, 1.        ]])
+complete = df[['Weight', 'Height']].dropna()
+print(complete.corr().to_numpy())
 ```
 
-> Koreliacijos matrica C gali būti apskaičiuota bet kokiam įvesties sekų S<sub>1</sub>, ..., S<sub>n</sub> skaičiui. C<sub>ij</sub> reikšmė yra koreliacija tarp S<sub>i</sub> ir S<sub>j</sub>, o įstrižainės elementai visada yra 1 (tai yra savikoreliacija S<sub>i</sub>).
+Taigi gauname tokią **koreliacijos matricą** :
 
-Mūsų atveju reikšmė 0.53 rodo, kad yra tam tikra koreliacija tarp žmogaus svorio ir ūgio. Taip pat galime sudaryti sklaidos diagramą, kurioje viena reikšmė vaizduojama prieš kitą, kad vizualiai pamatytume ryšį:
+```text
+[[1.         0.53188586]
+ [0.53188586 1.        ]]
+```
 
-![Ryšys tarp svorio ir ūgio](../../../../translated_images/lt/weight-height-relationship.3f06bde4ca2aba99.webp)
+> Koreliacijos matricoje C elementas C<sub>ij</sub> yra kintamųjų S<sub>i</sub> ir S<sub>j</sub>koreliacija. Įstrižainės elementai lygūs 1, kai kintamojo dispersija nelygi nuliui ir yra pakankamai tinkamų stebėjimų. Nekintantys arba nepakankamai stebėti stulpeliai gali turėti neapibrėžtų (`NaN`) reikšmių.
 
-> Daugiau koreliacijos ir kovariacijos pavyzdžių galite rasti [pridedamoje užrašų knygelėje](notebook.ipynb).
+Mūsų atveju 0,53 reikšmė rodo tam tikrą žmogaus svorio ir ūgio koreliaciją. Ryšiui vizualiai pamatyti taip pat galime sudaryti vienos reikšmės sklaidos diagramą pagal kitą:
+
+![Svorio ir ūgio ryšys](../../../../translated_images/lt/weight-height-relationship.3f06bde4ca2aba99.webp)
+
+> Daugiau koreliacijos ir kovariacijos pavyzdžių rasite [pridedamame užrašų sąsiuvinyje](notebook.ipynb).
 
 ## Išvada
 
-Šioje dalyje išmokome:
+Šiame skyriuje sužinojome:
 
-* pagrindinių duomenų statistinių savybių, tokių kaip vidurkis, dispersija, moda ir kvartiliai
-* įvairių atsitiktinių kintamųjų skirstinių, įskaitant normalųjį skirstinį
-* kaip rasti koreliaciją tarp skirtingų savybių
-* kaip naudoti matematikos ir statistikos metodus hipotezėms įrodyti
-* kaip apskaičiuoti atsitiktinio kintamojo pasitikėjimo intervalus, remiantis duomenų mėginiu
+* pagrindines statistines duomenų savybes, tokias kaip vidurkis, dispersija, moda ir kvartiliai
+* įvairius atsitiktinių dydžių skirstinius, įskaitant normalųjį skirstinį
+* kaip rasti skirtingų savybių koreliaciją
+* kaip statistiniais testais įvertinti hipotezių pagrįstumą, neteigant, kad jos įrodytos,
+* kaip pagal atsitiktinio dydžio imtį apskaičiuoti pasikliautinuosius intervalus
 
-Nors tai tikrai nėra išsamus tikimybių ir statistikos temų sąrašas, jis turėtų būti pakankamas, kad suteiktų jums gerą pradžią šiame kurse.
+Tai tikrai nėra išsamus tikimybių ir statistikos temų sąrašas, tačiau jo turėtų pakakti, kad galėtumėte gerai pradėti šį kursą.
 
 ## 🚀 Iššūkis
 
-Naudokite užrašų knygelės pavyzdinį kodą, kad patikrintumėte kitas hipotezes:
-1. Pirmieji bazės gynėjai yra vyresni nei antrieji bazės gynėjai
-2. Pirmieji bazės gynėjai yra aukštesni nei tretieji bazės gynėjai
-3. Trumpieji gynėjai yra aukštesni nei antrieji bazės gynėjai
+Naudodami užrašų sąsiuvinyje pateiktą pavyzdinį kodą, patikrinkite ir kitas hipotezes: 
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ds/quiz/7)
+1. Pirmųjų bazių žaidėjai yra vyresni už antrųjų bazių žaidėjus
+2. Pirmųjų bazių žaidėjai yra aukštesni už trečiųjų bazių žaidėjus
+3. Trumpieji gynėjai yra aukštesni už antrųjų bazių žaidėjus
 
-## Peržiūra ir savarankiškas mokymasis
+## [Paskaitos viktorina](https://ff-quizzes.netlify.app/en/ds/quiz/7)
 
-Tikimybė ir statistika yra tokia plati tema, kad ji nusipelno atskiro kurso. Jei norite gilintis į teoriją, galite toliau skaityti šias knygas:
+## Apžvalga ir savarankiškas mokymasis
 
-1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) iš Niujorko universiteto turi puikius paskaitų užrašus [Probability and Statistics for Data Science](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (prieinami internete)
-1. [Peter and Andrew Bruce. Practical Statistics for Data Scientists.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[pavyzdinis kodas R](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
-1. [James D. Miller. Statistics for Data Science](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[pavyzdinis kodas R](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
+Tikimybės teorija ir statistika yra tokia plati tema, kad jai verta skirti atskirą kursą. Jei norite giliau išnagrinėti teoriją, galite skaityti šias knygas:
+
+1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) iš Niujorko universiteto parengė puikius paskaitų užrašus [Tikimybė ir statistika duomenų mokslui](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (prieinama internete)
+1. [Peteris ir Andrew Bruce’ai. Praktinė statistika duomenų mokslininkams.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[pavyzdinis kodas R kalba](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
+1. [James D. Milleris. Statistika duomenų mokslui](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[pavyzdinis kodas R kalba](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
 
 ## Užduotis
 
-[Mažas diabeto tyrimas](assignment.md)
+[Nedidelis diabeto tyrimas](assignment.md)
 
-## Kreditas
+## Padėkos
 
 Šią pamoką su ♥️ parengė [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,26 +1,49 @@
 # علم البيانات في السحابة
 
-![cloud-picture](../../../translated_images/ar/cloud-picture.f5526de3c6c6387b.webp)
+![صورة للسحابة](../../../translated_images/ar/cloud-picture.f5526de3c6c6387b.webp)
 
-> الصورة بواسطة [Jelleke Vanooteghem](https://unsplash.com/@ilumire) من [Unsplash](https://unsplash.com/s/photos/cloud?orientation=landscape)
+> تصوير [Jelleke Vanooteghem](https://unsplash.com/@ilumire) من [Unsplash](https://unsplash.com/s/photos/cloud?orientation=landscape)
 
-عندما يتعلق الأمر بممارسة علم البيانات مع البيانات الضخمة، يمكن أن تكون السحابة نقطة تحول. في الدروس الثلاثة القادمة، سنستعرض ما هي السحابة ولماذا يمكن أن تكون مفيدة جدًا. سنقوم أيضًا باستكشاف مجموعة بيانات عن فشل القلب وبناء نموذج يساعد في تقييم احتمالية إصابة شخص بفشل القلب. سنستخدم قوة السحابة لتدريب النموذج ونشره واستهلاكه بطريقتين مختلفتين. الطريقة الأولى باستخدام واجهة المستخدم فقط بأسلوب "Low code/No code"، والطريقة الثانية باستخدام Azure Machine Learning Software Developer Kit (Azure ML SDK).
+عندما تتجاوز أحجام البيانات أو أعباء التدريب إمكانات الحاسوب المحمول، يمكن لموارد السحابة أن تساعد.
+تعرّف هذه الدروس الثلاثة بالسحابة، ثم تستكشف التصنيف التقليدي للبيانات الجدولية
+باستخدام Azure Machine Learning Studio وSDK المدعوم لـ Python
+v2 (`azure-ai-ml`). تسجل مجموعة بيانات قصور القلب التاريخية **الوفاة أثناء
+المتابعة بين المرضى المصابين بقصور القلب**, لا النوبات القلبية أو بداية
+قصور القلب. هذا مثال تعليمي، وليس أداة لاتخاذ القرارات السريرية.
+
+يشترك كلا المسارين في/مخطط للبيانات وعقد، وفي خيار النشر المُدار عبر HTTPS.
+لا يتطلب الإعداد المحلي وفحص كائنات SDK حسابًا في Azure. أما التدريب والنشر المباشران
+فيتطلبان موافقة صريحة على مساحة العمل والأذونات والحصة والميزانية؛ وهما
+لم **يتم** التحقق من صحتهما عبر الفحوصات غير المتصلة بالإنترنت.
 
 ![project-schema](../../../translated_images/ar/project-schema.420e56d495624541.webp)
 
-### المواضيع
+## الموضوعات
 
-1. [لماذا نستخدم السحابة لعلم البيانات؟](17-Introduction/README.md)
-2. [علم البيانات في السحابة: الطريقة "Low code/No code"](18-Low-Code/README.md)
-3. [علم البيانات في السحابة: الطريقة "Azure ML SDK"](19-Azure/README.md)
+1. [لماذا نستخدم السحابة في علم البيانات؟](17-Introduction/README.md)
+2. [علم البيانات في السحابة: أسلوب «البرمجة منخفضة التعليمات البرمجية/أو دون تعليمات برمجية» ](18-Low-Code/README.md)
+3. [علم البيانات في السحابة: أسلوب «Azure ML SDK» ](19-Azure/README.md)
 
-### الشكر والتقدير
-تم كتابة هذه الدروس مع ☁️ و 💕 بواسطة [Maud Levy](https://twitter.com/maudstweets) و [Tiffany Souterre](https://twitter.com/TiffanySouterre)
+## مزيد من التعلم الاختياري
 
-تم الحصول على بيانات مشروع توقع فشل القلب من [
-Larxel](https://www.kaggle.com/andrewmvd) على [Kaggle](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data). وهي مرخصة بموجب [Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+تستكشف موارد Microsoft [الذكاء الاصطناعي التوليدي للمبتدئين](https://github.com/microsoft/generative-ai-for-beginners)
+بناء تطبيقات الذكاء الاصطناعي التوليدي. وهو مسار تعلّم منفصل واختياري،
+وليس متطلبًا سابقًا أو بديلًا للتعلّم الآلي التقليدي للبيانات الجدولية في هذه الوحدة
+باستخدام Azure Machine Learning Studio وSDK v2.
+
+## شكر وتقدير
+
+كُتبت هذه الدروس باستخدام ☁️ و💕 على يد [Maud Levy](https://twitter.com/maudstweets) و [Tiffany Souterre](https://twitter.com/TiffanySouterre)
+
+تستخدم أمثلة السحابة [مجموعة بيانات السجلات السريرية لقصور القلب من UCI](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records),
+المرخصة بموجب [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+يحدد الدرس 19 ملف المصدر المحدد وقيمة التحقق الموجزة المستخدمة في كلا درسي السحابة.
+كما تتوفر مجموعة البيانات على [نسخة مرآة على Kaggle شاركها Larxel](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data);
+لا تستبدل بصمت بايتات نسخة مرآة ببايتات المصدر الذي جرى التحقق منه.
 
 ---
 
-**إخلاء المسؤولية**:  
-تمت ترجمة هذا المستند باستخدام خدمة الترجمة الآلية [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو معلومات غير دقيقة. يجب اعتبار المستند الأصلي بلغته الأصلية هو المصدر الموثوق. للحصول على معلومات حساسة أو هامة، يُوصى بالاستعانة بترجمة بشرية احترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة تنشأ عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

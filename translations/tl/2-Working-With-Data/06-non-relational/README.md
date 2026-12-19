@@ -1,62 +1,70 @@
-# Paggamit ng Data: Non-Relational Data
+# Paggawa gamit ang Data: Di-relasyonal na Data
 
 |![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
-|Paggamit ng NoSQL Data - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
+|Paggawa gamit ang NoSQL Data - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 
-## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/10)
+## [Pagsusulit Bago ang Aralin](https://ff-quizzes.netlify.app/en/ds/quiz/10)
 
-Ang data ay hindi lamang limitado sa relational databases. Ang araling ito ay nakatuon sa non-relational data at tatalakayin ang mga pangunahing kaalaman sa spreadsheets at NoSQL.
+Hindi lamang sa mga relasyonal na database matatagpuan ang data. Nakatuon ang araling ito sa di-relasyonal na data at tatalakayin nito ang mga batayan ng mga spreadsheet at NoSQL.
 
-## Spreadsheets
+## Mga layunin sa pagkatuto at mga kinakailangan
 
-Ang spreadsheets ay isang popular na paraan ng pag-iimbak at pagsusuri ng data dahil mas kaunting trabaho ang kinakailangan upang magsimula. Sa araling ito, matututunan mo ang mga pangunahing bahagi ng isang spreadsheet, pati na rin ang mga formula at function. Ang mga halimbawa ay ilalarawan gamit ang Microsoft Excel, ngunit karamihan sa mga bahagi at paksa ay magkakaroon ng magkatulad na pangalan at hakbang kumpara sa ibang spreadsheet software.
+Bumuo sa aralin 05 upang ihambing ang mga tabular na workbook sa mga JSON na dokumento, kalkulahin ang tubo gamit ang mga cell reference, at i-filter ang mga field ng dokumento. Kailangan sa pagsasanay sa spreadsheet ang Excel o LibreOffice Calc. May mga kinakailangang partikular sa platform para sa opsyonal na lokal na pagsasanay sa Cosmos DB na nakalista sa ibaba; hindi nito kailangan ng Azure subscription.
 
-![Isang walang laman na Microsoft Excel workbook na may dalawang worksheets](../../../../2-Working-With-Data/06-non-relational/images/parts-of-spreadsheet.png)
+## Mga Spreadsheet
 
-Ang spreadsheet ay isang file na maa-access sa file system ng isang computer, device, o cloud-based file system. Ang software mismo ay maaaring browser-based o isang application na kailangang i-install sa computer o i-download bilang app. Sa Excel, ang mga file na ito ay tinatawag ding **workbooks**, at ang terminolohiyang ito ang gagamitin sa natitirang bahagi ng araling ito.
+Pamilyar na paraan ang mga spreadsheet upang mag-imbak at magsuri ng data nang hindi muna nagse-set up ng database. Sa araling ito, matututuhan mo ang mga pangunahing bahagi, formula at function ng mga ito. Microsoft Excel ang ginagamit sa mga halimbawa; kadalasang may katulad na feature ang ibang spreadsheet application, bagaman maaaring iba ang mga pangalan ng mga ito.
 
-Ang isang workbook ay naglalaman ng isa o higit pang **worksheets**, kung saan ang bawat worksheet ay may label na mga tab. Sa loob ng isang worksheet ay may mga parihaba na tinatawag na **cells**, na naglalaman ng aktwal na data. Ang isang cell ay ang intersection ng isang row at column, kung saan ang mga column ay may label na mga alpabetikong karakter at ang mga row ay may label na numerikal. Ang ilang spreadsheets ay naglalaman ng mga header sa unang ilang row upang ilarawan ang data sa isang cell.
+![Isang bakanteng Microsoft Excel workbook na may dalawang worksheet](../../../../translated_images/tl/parts-of-spreadsheet.120711c82aa18a45.webp)
 
-Sa mga pangunahing elementong ito ng isang Excel workbook, gagamit tayo ng isang halimbawa mula sa [Microsoft Templates](https://templates.office.com/) na nakatuon sa isang imbentaryo upang talakayin ang ilang karagdagang bahagi ng isang spreadsheet.
+Isang file ang spreadsheet at maa-access ito sa file system ng computer, device, o cloud-based na file system. Maaaring browser-based ang software o isang application na kailangang i-install sa computer o i-download bilang app. Sa Excel, tinatawag ding **mga workbook** ang mga file na ito, at gagamitin ang terminolohiyang ito sa natitirang bahagi ng araling ito.
 
-### Pamamahala ng Inventory
+Naglalaman ang isang workbook ng isa o higit pang **worksheet**, na bawat isa ay nakikilala sa pamamagitan ng tab. Naglalaman ang worksheet ng mga **cell**, na naglalaman ng mga value o formula. Ang cell ay ang pinagtagpuan ng isang row at column: may mga letrang label ang mga column at numerong label naman ang mga row. Halimbawa, ang `B3` ay ang cell sa column B, row 3. Inilalarawan ng mga header cell ang kahulugan ng mga value sa isang row o column.
 
-Ang spreadsheet file na pinangalanang "InventoryExample" ay isang formatted spreadsheet ng mga item sa isang imbentaryo na naglalaman ng tatlong worksheets, kung saan ang mga tab ay may label na "Inventory List", "Inventory Pick List", at "Bin Lookup". Ang Row 4 ng Inventory List worksheet ay ang header, na naglalarawan sa halaga ng bawat cell sa header column.
+Para maisagawa ang mga konseptong ito, gagamitin natin ang kasamang halimbawa ng imbentaryo, na orihinal na ipinamahagi sa pamamagitan ng [Microsoft Templates](https://templates.office.com/).
 
-![Isang naka-highlight na formula mula sa isang halimbawa ng inventory list sa Microsoft Excel](../../../../2-Working-With-Data/06-non-relational/images/formula-excel.png)
+### Pamamahala ng Imbentaryo 
 
-May mga pagkakataon kung saan ang isang cell ay nakadepende sa mga halaga ng ibang cells upang makabuo ng sarili nitong halaga. Ang Inventory List spreadsheet ay nagtatala ng gastos ng bawat item sa imbentaryo nito, ngunit paano kung kailangan nating malaman ang kabuuang halaga ng lahat ng nasa imbentaryo? Ang [**Formulas**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) ay gumagawa ng mga aksyon sa cell data at ginagamit upang kalkulahin ang halaga ng imbentaryo sa halimbawang ito. Ang spreadsheet na ito ay gumamit ng formula sa Inventory Value column upang kalkulahin ang halaga ng bawat item sa pamamagitan ng pag-multiply sa dami sa ilalim ng QTY header at ang gastos sa mga cells sa ilalim ng COST header. Ang pag-double click o pag-highlight sa isang cell ay magpapakita ng formula. Mapapansin mo na ang mga formula ay nagsisimula sa isang equals sign, na sinusundan ng kalkulasyon o operasyon.
+Ang spreadsheet file na pinangalanang "InventoryExample" ay isang naka-format na spreadsheet ng mga item sa isang imbentaryo. Mayroon itong tatlong worksheet na may mga tab na "Inventory List", "Inventory Pick List" at "Bin Lookup". Ang row 4 ng worksheet na Inventory List ang header na naglalarawan sa kahulugan ng value ng bawat cell sa column ng header.
 
-![Isang naka-highlight na function mula sa isang halimbawa ng inventory list sa Microsoft Excel](../../../../2-Working-With-Data/06-non-relational/images/function-excel.png)
+Magbukas ng kopya ng `InventoryExample.xltm` sa Excel nang **naka-disable ang mga macro**. Hindi kailangan ng VBA sa pagsasanay sa pagbasa ng formula. Sa LibreOffice Calc, siyasatin ang mga formula ngunit asahan ang ilang pagkakaiba sa pag-format; hindi pinatutunayan ng pag-load sa file o pagtingin sa naka-cache na value na muling nakalkula ito.
 
-Maaari tayong gumamit ng isa pang formula upang idagdag ang lahat ng mga halaga ng Inventory Value upang makuha ang kabuuang halaga nito. Maaari itong kalkulahin sa pamamagitan ng pagdaragdag ng bawat cell upang makabuo ng kabuuan, ngunit maaaring maging nakakapagod ang gawaing iyon. Ang Excel ay may [**functions**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89), o mga predefined na formula upang magsagawa ng kalkulasyon sa mga cell values. Ang mga function ay nangangailangan ng arguments, na mga kinakailangang halaga upang maisagawa ang mga kalkulasyon. Kapag ang mga function ay nangangailangan ng higit sa isang argument, kailangang ilista ang mga ito sa partikular na pagkakasunod-sunod o maaaring hindi tama ang kalkulasyon ng function. Ang halimbawang ito ay gumagamit ng SUM function, at ginagamit ang mga halaga ng Inventory Value bilang argument upang makabuo ng kabuuang halaga na nakalista sa ilalim ng row 3, column B (tinatawag ding B3).
+![Isang naka-highlight na formula mula sa halimbawang listahan ng imbentaryo sa Microsoft Excel](../../../../translated_images/tl/formula-excel.ad1068c220892f5e.webp)
+
+May mga pagkakataong nakadepende ang value ng isang cell sa mga value ng ibang cell. Sinusubaybayan ng spreadsheet na Inventory List ang halaga ng bawat item sa imbentaryo nito, pero paano kung kailangan nating malaman ang kabuuang halaga ng lahat ng nasa imbentaryo? [**Mga Formula**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) nagsasagawa ng mga operasyon sa data ng cell at ginagamit sa halimbawang ito upang kalkulahin ang halaga ng imbentaryo. Gumamit ang spreadsheet na ito ng formula sa column na Inventory Value upang kalkulahin ang halaga ng bawat item sa pamamagitan ng pagpaparami sa dami sa ilalim ng header na QTY at sa mga gastos nito sa mga cell sa ilalim ng header na COST. I-double-click o i-highlight ang isang cell upang makita ang formula. Mapapansin mong nagsisimula ang mga formula sa tandang katumbas, na sinusundan ng kalkulasyon o operasyon. 
+
+![Isang naka-highlight na function mula sa halimbawang listahan ng imbentaryo sa Microsoft Excel](../../../../translated_images/tl/function-excel.be2ae4feddc10ca0.webp)
+
+Upang kunin ang kabuuan ng column na Inventory Value, gamitin ang [**SUM function ng Excel**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89). Pinangalanang kalkulasyon ang isang function; ang mga **argumento nito** ay ang mga value o hanay ng cell na ginagamit nito. Halimbawa, `=SUM(D5:D10)` pinagsasama ang mga value sa mga cell D5 hanggang D10. Sa halimbawa ng imbentaryo, siyasatin ang formula sa `B3` upang makita kung aling mga cell ng halaga ng imbentaryo ang isinasama sa kabuuan nito.
 
 ## NoSQL
 
-Ang NoSQL ay isang payong termino para sa iba't ibang paraan ng pag-iimbak ng non-relational data at maaaring ipakahulugan bilang "non-SQL", "non-relational", o "not only SQL". Ang mga ganitong uri ng database systems ay maaaring ikategorya sa 4 na uri.
+Pangkalahatang tawag ang NoSQL sa iba't ibang paraan ng pag-iimbak ng di-relasyonal na data at maaari itong mangahulugan ng "non-SQL", "non-relational" o "not only SQL". Maikakategorya sa 4 na uri ang mga ganitong sistema ng database.
 
-![Grapikal na representasyon ng isang key-value data store na nagpapakita ng 4 na natatanging numerical keys na nauugnay sa 4 na iba't ibang values](../../../../2-Working-With-Data/06-non-relational/images/kv-db.png)
-> Pinagmulan mula sa [Michał Białecki Blog](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
+![Grapikong representasyon ng key-value data store na nagpapakita ng 4 na natatanging numerikal na key na iniuugnay sa 4 na magkakaibang value](../../../../translated_images/tl/kv-db.e8f2b75686bbdfcb.webp)
+> Pinagmulan: [Michał Białecki Blog](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
 
-Ang [Key-value](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) databases ay nagpa-pares ng mga natatanging keys, na isang natatanging identifier na nauugnay sa isang value. Ang mga pares na ito ay iniimbak gamit ang isang [hash table](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) na may angkop na hashing function.
+[Key-value](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) nag-uugnay ang mga database ng mga natatanging key sa mga value; natatanging identifier ang bawat key na iniuugnay sa isang value. Iniimbak ang mga pares na ito gamit ang isang [hash table](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) na may angkop na hashing function.
 
-![Grapikal na representasyon ng isang graph data store na nagpapakita ng mga relasyon sa pagitan ng mga tao, kanilang interes, at lokasyon](../../../../2-Working-With-Data/06-non-relational/images/graph-db.png)
-> Pinagmulan mula sa [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-Ang [Graph](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) databases ay naglalarawan ng mga relasyon sa data at kinakatawan bilang koleksyon ng nodes at edges. Ang isang node ay kumakatawan sa isang entity, isang bagay na umiiral sa totoong mundo tulad ng isang estudyante o bank statement. Ang edges ay kumakatawan sa relasyon sa pagitan ng dalawang entities. Ang bawat node at edge ay may mga properties na nagbibigay ng karagdagang impormasyon tungkol sa bawat node at edge.
+![Grapikong representasyon ng graph data store na nagpapakita ng mga ugnayan ng mga tao, kanilang mga interes at lokasyon](../../../../translated_images/tl/graph-db.d13629152f79a9da.webp)
+> Pinagmulan: [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-![Grapikal na representasyon ng isang columnar data store na nagpapakita ng customer database na may dalawang column families na pinangalanang Identity at Contact Info](../../../../2-Working-With-Data/06-non-relational/images/columnar-db.png)
+[Graph](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) inilalarawan ng mga database ang mga ugnayan sa data at kinakatawan ang mga ito bilang koleksiyon ng mga node at edge. Kumakatawan ang node sa isang entidad—isang bagay na umiiral sa totoong mundo, gaya ng estudyante o bank statement. Kumakatawan ang mga edge sa ugnayan ng dalawang entidad. May mga property ang bawat node at edge na nagbibigay ng karagdagang impormasyon tungkol sa mga ito.
 
-Ang [Columnar](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) data stores ay nag-oorganisa ng data sa mga column at rows tulad ng isang relational data structure ngunit ang bawat column ay hinahati sa mga grupo na tinatawag na column family, kung saan ang lahat ng data sa ilalim ng isang column ay magkakaugnay at maaaring makuha o mabago bilang isang unit.
+![Grapikong representasyon ng columnar data store na nagpapakita ng database ng customer na may dalawang column family na pinangalanang Identity at Contact Info](../../../../translated_images/tl/columnar-db.ffcfe73c3e9063a8.webp)
 
-### Document Data Stores gamit ang Azure Cosmos DB
+[Columnar](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) inaayos ng mga data store ang data sa mga column at row gaya ng relasyonal na istruktura ng data, ngunit hinahati ang bawat column sa mga pangkat na tinatawag na column family. Magkakaugnay ang lahat ng data sa ilalim ng isang column at maaaring kunin at baguhin bilang iisang yunit. 
 
-Ang [Document](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) data stores ay nagtatayo sa konsepto ng isang key-value data store at binubuo ng serye ng mga fields at objects. Ang seksyong ito ay mag-eexplore ng document databases gamit ang Cosmos DB emulator.
 
-Ang Cosmos DB database ay tumutugma sa kahulugan ng "Not Only SQL", kung saan ang document database ng Cosmos DB ay umaasa sa SQL upang mag-query ng data. Ang [nakaraang aralin](../05-relational-databases/README.md) tungkol sa SQL ay sumasaklaw sa mga pangunahing kaalaman ng wika, at magagamit natin ang ilan sa parehong queries sa isang document database dito. Gagamitin natin ang Cosmos DB Emulator, na nagbibigay-daan sa atin na lumikha at mag-explore ng isang document database nang lokal sa isang computer. Basahin ang higit pa tungkol sa Emulator [dito](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21).
+### Mga Document Data Store gamit ang Azure Cosmos DB 
 
-Ang isang dokumento ay isang koleksyon ng mga fields at object values, kung saan ang mga fields ay naglalarawan kung ano ang kinakatawan ng object value. Narito ang isang halimbawa ng isang dokumento.
+[Document](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) nakabatay ang mga data store sa konsepto ng key-value data store at binubuo ang mga ito ng sunod-sunod na field at object. Tatalakayin sa bahaging ito ang mga document database gamit ang Cosmos DB emulator. 
+
+Nag-iimbak ang Azure Cosmos DB for NoSQL ng mga JSON na dokumento at sumusuporta ito sa wikang pang-query na kahawig ng SQL. `SELECT` at `WHERE` magiging pamilyar ito mula sa [naunang aralin](../05-relational-databases/README.md), ngunit hindi ito ang kaparehong SQL dialect o relasyonal na modelo. Halimbawa, sa Cosmos DB, ang mga join ay gumagana sa loob ng isang item, hindi sa pagitan ng mga container gaya ng mga relasyonal na join sa pagitan ng mga table. Gagamitin natin ang lokal na Cosmos DB Emulator upang magsanay sa pag-import at pag-query ng mga dokumento.
+
+Koleksiyon ng mga field at value ng object ang isang dokumento; inilalarawan ng mga field kung ano ang kinakatawan ng value ng object. Nasa ibaba ang isang halimbawa ng dokumento.
 
 ```json
 {
@@ -71,37 +79,39 @@ Ang isang dokumento ay isang koleksyon ng mga fields at object values, kung saan
 }
 ```
 
-Ang mga fields na mahalaga sa dokumentong ito ay: `firstname`, `id`, at `age`. Ang natitirang mga fields na may underscores ay nabuo ng Cosmos DB.
+Ang mga field na mahalaga sa dokumentong ito ay: `firstname`, `id`, at `age`. Binuo ng Cosmos DB ang iba pang field na may mga underscore.
 
-#### Pag-eexplore ng Data gamit ang Cosmos DB Emulator
+#### Pagsusuri sa Data gamit ang Cosmos DB Emulator
 
-Maaari mong i-download at i-install ang emulator [para sa Windows dito](https://aka.ms/cosmosdb-emulator). Tingnan ang [dokumentasyon](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21#run-on-linux-macos) para sa mga opsyon kung paano patakbuhin ang Emulator para sa macOS at Linux.
+Gamitin nang lokal ang **Azure Cosmos DB for NoSQL** emulator, hindi ang bayad na Azure account. Nagbibigay ang [opisyal na gabay sa pag-setup](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-develop-emulator) ng installer para sa Windows (64-bit na Windows 10/11 o Windows Server 2019, pag-install na may mga pribilehiyong pang-administratibo, hindi bababa sa 2 GB RAM at 10 GB na espasyo sa disk). Sundin ang gabay na iyon upang simulan ang emulator at buksan ang lokal nitong Data Explorer. I-install lamang ito sa computer kung saan may pahintulot kang baguhin ang mga certificate at tuntunin ng firewall.
 
-Ang Emulator ay naglulunsad ng isang browser window, kung saan ang Explorer view ay nagbibigay-daan sa iyo na mag-explore ng mga dokumento.
+Mga user ng Linux/at macOS: suriin ang [mga variant at limitasyon ng emulator](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator) at ang [dokumentasyon ng Linux emulator](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux), sa halip na ipagpalagay na gagana nang walang pagbabago ang mga hakbang para sa Windows. Nagkakaiba ang mga variant sa sinusuportahang platform at feature. Sundin ang mga tagubilin sa pag-import ng certificate; huwag i-disable ang pagpapatunay ng TLS. Sinuri ang mga tagubiling ito noong Disyembre 2026; hindi sinubukan ang UI ng emulator sa pag-update na ito.
 
-![Ang Explorer view ng Cosmos DB Emulator](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-explorer.png)
+Nagbubukas ang Emulator ng browser window kung saan magagamit ang Explorer view upang suriin ang mga dokumento.
 
-Kung sumusunod ka, i-click ang "Start with Sample" upang makabuo ng isang sample database na tinatawag na SampleDB. Kung i-expand mo ang Sample DB sa pamamagitan ng pag-click sa arrow, makakakita ka ng isang container na tinatawag na `Persons`, ang container ay naglalaman ng koleksyon ng mga items, na mga dokumento sa loob ng container. Maaari mong i-explore ang apat na indibidwal na dokumento sa ilalim ng `Items`.
+![Ang Explorer view ng Cosmos DB Emulator](../../../../translated_images/tl/cosmosdb-emulator-explorer.a1c80b1347206fe2.webp)
 
-![Pag-eexplore ng sample data sa Cosmos DB Emulator](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons.png)
+Gumawa ng lokal na database na pinangalanang `SampleDB` at container na pinangalanang `Persons` na may partition key na `/id`. Naglalaman ng mga dokumento ang isang container. Upang matiyak na mauulit ang mga resulta, gamitin ang anim na rekord mula sa `PersonsData.json`, **hindi** dataset na “Start with Sample” na maaaring mag-iba depende sa bersyon. Gamit ang **New Item**, i-paste ang isang object sa bawat pagkakataon at magdagdag ng natatanging string `id` (`"person-1"` hanggang `"person-6"`), pagkatapos ay i-save. Huwag kopyahin ang panlabas na JSON array bilang iisang item. Kung gagamit ng bulk upload UI, tiyaking nag-i-import ito ng anim na magkakahiwalay na dokumento at bumubuo o nagpapanatili ng mga natatanging string ID.
 
-#### Pag-query ng Document Data gamit ang Cosmos DB Emulator
+![Pagsusuri sa sample data sa Cosmos DB Emulator](../../../../translated_images/tl/cosmosdb-emulator-persons.bf640586a7077c89.webp)
 
-Maaari rin nating i-query ang sample data sa pamamagitan ng pag-click sa bagong SQL Query button (pangalawang button mula sa kaliwa).
+#### Pag-query sa Document Data gamit ang Cosmos DB Emulator
 
-`SELECT * FROM c` ay nagbabalik ng lahat ng dokumento sa container. Magdagdag tayo ng where clause at hanapin ang lahat ng mas bata sa 40.
+Maaari rin nating i-query ang sample data sa pamamagitan ng pag-click sa bagong SQL Query button (ikalawang button mula sa kaliwa).
+
+`SELECT * FROM c` na nagbabalik ng lahat ng dokumento sa container. Magdagdag tayo ng where clause at hanapin ang lahat ng wala pang 40 taong gulang.
 
 `SELECT * FROM c where c.age < 40`
 
-![Pagpapatakbo ng SELECT query sa sample data sa Cosmos DB Emulator upang hanapin ang mga dokumento na may age field value na mas mababa sa 40](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons-query.png)
+ ![Pagpapatakbo ng SELECT query sa sample data sa Cosmos DB Emulator upang hanapin ang mga dokumentong may value ng age field na mas mababa sa 40](../../../../translated_images/tl/cosmosdb-emulator-persons-query.6905ebb497e3cd04.webp)
 
-Ang query ay nagbabalik ng dalawang dokumento, mapapansin na ang age value para sa bawat dokumento ay mas mababa sa 40.
+Para sa anim na taong kasama sa data, ibinabalik ng query ang **apat na** dokumento: Christophe, Prema, Arthur at Zoe. Ibang sample ang ipinapakita sa lumang screenshot; dapat tumugma ang resulta mo sa mga rekord na kasama sa data.
 
-#### JSON at Dokumento
+#### JSON at mga Dokumento
 
-Kung pamilyar ka sa JavaScript Object Notation (JSON), mapapansin mo na ang mga dokumento ay mukhang katulad ng JSON. Mayroong `PersonsData.json` file sa direktoryong ito na maaari mong i-upload sa Persons container sa Emulator gamit ang `Upload Item` button.
+Kumakatawan ang JSON sa mga object, array at primitive value. Ang `PersonsData.json` file ay naglalaman ng anim na object na ginamit sa itaas. Tiyakin ang pagkakaroon ng mga natatanging string ID at partition key bago mag-import; hindi awtomatikong wastong database item ang isang JSON response.
 
-Sa karamihan ng mga pagkakataon, ang mga API na nagbabalik ng JSON data ay maaaring direktang ilipat at iimbak sa document databases. Narito ang isa pang dokumento, ito ay kumakatawan sa mga tweets mula sa Microsoft Twitter account na nakuha gamit ang Twitter API, pagkatapos ay ipinasok sa Cosmos DB.
+Maaaring kailanganing ihanda ang JSON response ng API bago ito maging database item: tingnan ang estruktura, identifier, partition key at mga nakareserbang field nito. Kinakatawan ng makasaysayang halimbawa sa ibaba ang isang tweet na nakuha mula sa Twitter account ng Microsoft at inimbak bilang dokumento.
 
 ```json
 {
@@ -113,37 +123,72 @@ Sa karamihan ng mga pagkakataon, ang mga API na nagbabalik ng JSON data ay maaar
     "_etag": "\"00000000-0000-0000-9f84-a0958ad901d7\"",
     "_attachments": "attachments/",
     "_ts": 1630537000
+}
 ```
 
-Ang mga fields na mahalaga sa dokumentong ito ay: `created_at`, `id`, at `text`.
+Ang mga field na mahalaga sa dokumentong ito ay: `created_at`, `id`, at `text`.
+
+Isa itong **makasaysayang snapshot ng Twitter mula 2021**, hindi tagubilin na tawagan ang X/Twitter API ngayon. Hindi kailangan ng API account. Kapag nag-i-import ng mga ibinigay na tweet object, panatilihin ang mga string na `id`, `text` at `created_at`; alisin ang mga metadata na binuo ng Cosmos na `_rid`, `_self`, `_etag`, `_attachments` at `_ts` field. Sariling metadata ang binubuo ng emulator.
 
 ## 🚀 Hamon
 
-Mayroong `TwitterData.json` file na maaari mong i-upload sa SampleDB database. Inirerekomenda na idagdag mo ito sa isang hiwalay na container. Maaari itong gawin sa pamamagitan ng:
 
-1. Pag-click sa bagong container button sa kanang itaas
-1. Pagpili sa umiiral na database (SampleDB) at paggawa ng container id para sa container
-1. Pagtatakda ng partition key sa `/id`
-1. Pag-click sa OK (maaari mong balewalain ang natitirang impormasyon sa view na ito dahil ito ay isang maliit na dataset na tumatakbo nang lokal sa iyong makina)
-1. Buksan ang iyong bagong container at i-upload ang Twitter Data file gamit ang `Upload Item` button
+Gamitin ang sampung makasaysayang rekord sa `TwitterData.json` sa hiwalay na container:
 
-Subukang magpatakbo ng ilang select queries upang hanapin ang mga dokumento na may Microsoft sa text field. Pahiwatig: subukang gamitin ang [LIKE keyword](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)
+1. Gumawa ng hiwalay na working copy ng JSON file. Panatilihin ang `id`, `text` at `created_at`ng bawat object; alisin ang mga field na binuo ng Cosmos na nakalista sa itaas.
+1. Piliin ang **New Container**, piliin ang kasalukuyang `SampleDB` database, at pangalanan ang container na `Tweets`.
+1. Itakda ang partition key sa `/id`. Tiyaking ginagamit mo ang **lokal na emulator**, at hindi ang Azure account na may bayad.
+1. Buksan ang `Tweets` at gamitin ang **Upload Item** upang i-import ang nilinis mong kopya. Kung walang bulk upload ang variant ng emulator mo, gamitin ang **New Item** para sa bawat object.
+1. Patakbuhin ang `SELECT * FROM c` at tiyakin ang pagkakaroon ng **sampung magkakahiwalay na item**, na bawat isa ay may orihinal at natatanging string na `id`. Huwag i-save ang panlabas na array bilang iisang item.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/11)
+Subukang magpatakbo ng ilang select query upang hanapin ang mga dokumentong may Microsoft sa text field. Pahiwatig: subukang gamitin ang [LIKE keyword](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)
 
-## Review at Pag-aaral ng Sarili
+Sanggunian na query: `SELECT c.id, c.text FROM c WHERE c.text LIKE '%Microsoft%'`. Itugma ang paggamit ng malaki at maliit na titik na ipinapakita rito: anim sa sampung ibinigay na tweet object ang naglalaman ng `Microsoft`. Kung hindi available ang emulator, maaari mo pa ring suriin ang JSON at gumamit ng katumbas na Python filter (`'Microsoft' in item['text']`) upang maunawaan ang data, ngunit hindi nito **pinatutunayan ang** pagpapatakbo ng Cosmos query.
 
-- Mayroong ilang karagdagang formatting at features na idinagdag sa spreadsheet na ito na hindi saklaw ng araling ito. Ang Microsoft ay may [malaking library ng dokumentasyon at mga video](https://support.microsoft.com/excel) tungkol sa Excel kung interesado kang matuto pa.
+### Opsyonal na pagpapatunay habang tumatakbo
 
-- Ang dokumentasyong pang-arkitektura na ito ay nagdedetalye ng mga katangian sa iba't ibang uri ng non-relational data: [Non-relational Data and NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+Isinasagawa ng helper ng tagapangasiwa [`validate_cosmos.py`](../../../../2-Working-With-Data/tests/validate_cosmos.py) ang mga pag-import at query na ito laban sa kasalukuyang tumatakbong **NoSQL** endpoint. Sa emulator mode, gumagawa ito ng database para sa pagpapatunay na may natatanging pangalan, sinusuri ang mga `/id` partition key at round trip ng dokumento, at pagkatapos ay ang database lamang na iyon ang binubura. Sinusuri rin nito kung tinatanggihan ang dobleng item gamit ang HTTP 409 at ang maling query gamit ang HTTP 400. Hindi ito nag-i-install ng emulator, naglalaan ng Azure account, o nagpapatunay sa UI ng Data Explorer.
 
-- Ang Cosmos DB ay isang cloud-based non-relational database na maaari ring mag-imbak ng iba't ibang uri ng NoSQL na binanggit sa araling ito. Matuto pa tungkol sa mga uri na ito sa [Cosmos DB Microsoft Learn Module](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)
+Mula sa root ng repository, i-install ang mga opsyonal na dependency sa isang hiwalay na environment:
 
-## Takdang Aralin
+```shell
+python -m pip install -r 2-Working-With-Data/tests/requirements-cosmos.txt
+python 2-Working-With-Data/tests/validate_cosmos.py --run
+```
+
+Bago patakbuhin, ibigay ang `COSMOS_KEY` nang pribado sa pamamagitan ng environment mo at itakda ang `COSMOS_ENDPOINT` sa HTTPS endpoint ng emulator mo (ang default ay `https://localhost:8081/`). Sundin ang opisyal na mga tagubilin sa pag-import ng certificate; maaaring tumukoy ang `COSMOS_CA_BUNDLE` sa pinagkakatiwalaang PEM certificate bundle. Huwag kailanman i-disable ang pagpapatunay ng TLS o i-commit ang mga key. Ang inaasahang bilang ay **6 na tao, 4 na wala pang 40, 10 tweet at 6 na case-sensitive na tugma sa Microsoft**. Ang nawawalang dependency o configuration ay iuulat bilang nakaharang na pagsusuri, hindi bilang pumasa.
+
+Ang cloud testing ay hiwalay na landas para sa maintainer na nangangailangan ng tahasang pahintulot, at gumagamit ito ng **pagpapatotoo ng Microsoft Entra nang walang key**, hindi `COSMOS_KEY`. Dapat munang maghanda ang isang awtorisadong maintainer ng nakalaang `dsbeg-validate-*` NoSQL account, isang `dsbeg-validation-*` database, at mga walang lamang `Persons`/`Tweets` container na may partition key `/id` sa pamamagitan ng mga management API ng Azure. Hindi pinapalitan ng mga pahintulot sa data plane ng Entra ang mga pahintulot sa management para gumawa ng mga database at container. Gamitin ang [katutubong gabay sa mga tungkulin sa data plane ng Cosmos DB](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control), at limitahan ang built-in na tungkuling Data Contributor sa nakalaang database na iyon.
+
+Pagkatapos kumpirmahin ang naka-sign in na pagkakakilanlan ng CLI at ang subscription, ibigay nang pribado ang endpoint at patakbuhin ang:
+
+```shell
+python 2-Working-With-Data/tests/validate_cosmos.py --run --allow-cloud --entra --subscription "<verified-subscription>" --database "<dedicated-database>" --report "<report-path>"
+```
+
+Sa mode na ito, nag-i-import at nagtatanong lamang ng data ang helper; hindi nito ginagawa o tinatanggal ang inihandang database. Dapat tanggalin ng may-ari ng resource ang nakalaang account/resource group sa isang `finally` landas ng paglilinis at hiwalay na beripikahin na wala na ito, kahit mabigo ang validation. Hindi pinatutunayan ng matagumpay na ulat ng API na naganap ang paglilinis. Huwag kailanman magbigay ng mga pahintulot sa buong subscription para sa pagsusuring ito.
+
+Maaaring magkaroon ng mga singil ang cloud testing, at hindi patunay ang resulta nito na gumagana ang lokal na emulator o ang UI nito. Hindi dapat maglaan ng mga cloud resource o tumanggap ng mga kredensyal ng Azure ang mga karaniwang pull request. Maaari nilang patakbuhin ang mga test ng fixture at isolation sa standard library gamit ang `python -m unittest discover -s 2-Working-With-Data/tests -p test_cosmos.py -v`.
+
+## [Pagsusulit pagkatapos ng lektura](https://ff-quizzes.netlify.app/en/ds/quiz/11)
+
+
+
+## Pagrepaso at Sariling Pag-aaral
+
+- May ilang karagdagang pag-format at feature na idinagdag sa spreadsheet na ito na hindi saklaw ng araling ito. May [malawak na koleksiyon ng dokumentasyon at mga video ang Microsoft](https://support.microsoft.com/excel) tungkol sa Excel kung interesado kang matuto pa.
+
+- Inilalarawan ng dokumentasyong ito tungkol sa arkitektura ang mga katangian ng iba't ibang uri ng di-relasyonal na data: [Di-relasyonal na Data at NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+
+- Ang Cosmos DB ay isang cloud-based na di-relasyonal na database na maaari ring mag-imbak ng iba't ibang uri ng NoSQL na binanggit sa araling ito. Matuto pa tungkol sa mga uring ito sa [Module ng Microsoft Learn tungkol sa Cosmos DB](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)
+
+## Takdang-aralin
 
 [Soda Profits](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,147 +1,180 @@
 # Podatkovna znanost v resničnem svetu
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/20-DataScience-RealWorld.976976229ee11342.webp) |
+| ![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
-|               Podatkovna znanost v resničnem svetu - _Sketchnote by [@nitya](https://twitter.com/nitya)_               |
+|               Podatkovna znanost v resničnem svetu – _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_               |
 
-Skoraj smo na koncu tega učnega potovanja!
+Skoraj smo pri koncu te učne poti!
 
-Začeli smo z definicijami podatkovne znanosti in etike, raziskali različna orodja in tehnike za analizo ter vizualizacijo podatkov, pregledali življenjski cikel podatkovne znanosti ter preučili skaliranje in avtomatizacijo delovnih procesov podatkovne znanosti s storitvami v oblaku. Verjetno se sprašujete: _"Kako lahko vse te nauke prenesem v resnične kontekste?"_
+Začeli smo z opredelitvami podatkovne znanosti in etike, raziskali različna orodja in tehnike za analizo in vizualizacijo podatkov, pregledali življenjski cikel podatkovne znanosti ter si ogledali skaliranje in avtomatizacijo delovnih tokov podatkovne znanosti s storitvami računalništva v oblaku. Verjetno se sprašujete: _"Kako naj vse to, kar sem se naučil, povežem z resničnimi okoliščinami?"_
 
-V tej lekciji bomo raziskali resnične aplikacije podatkovne znanosti v industriji ter se poglobili v specifične primere v raziskovalnih, digitalno-humanističnih in trajnostnih kontekstih. Pogledali bomo priložnosti za študentske projekte in zaključili z uporabnimi viri, ki vam bodo pomagali nadaljevati vaše učno potovanje!
+V tej lekciji bomo raziskali uporabo podatkovne znanosti v resničnem svetu v različnih panogah in si ogledali konkretne primere s področij raziskav, digitalne humanistike in trajnostnosti. Predstavili bomo priložnosti za študentske projekte in zaključili z uporabnimi viri, ki vam bodo pomagali nadaljevati učno pot!
 
-## Predhodni kviz
+## Preizkus znanja pred lekcijo
 
-## [Predhodni kviz](https://ff-quizzes.netlify.app/en/ds/quiz/38)
+## [Preizkus znanja pred lekcijo](https://ff-quizzes.netlify.app/en/ds/quiz/38)
 
-## Podatkovna znanost + Industrija
+## Podatkovna znanost + industrija
 
-Zaradi demokratizacije umetne inteligence razvijalci zdaj lažje oblikujejo in vključujejo odločitve, ki temeljijo na umetni inteligenci, ter vpoglede, ki temeljijo na podatkih, v uporabniške izkušnje in razvojne delovne procese. Tukaj je nekaj primerov, kako se podatkovna znanost "uporablja" v resničnih aplikacijah v industriji:
+Zahvaljujoč demokratizaciji umetne inteligence razvijalci zdaj lažje načrtujejo in vključujejo odločanje na podlagi umetne inteligence ter vpoglede, ki temeljijo na podatkih, v uporabniške izkušnje in razvojne delovne tokove. Tukaj je nekaj primerov uporabe podatkovne znanosti v praksi v različnih panogah:
 
- * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) je uporabil podatkovno znanost za povezovanje iskalnih izrazov s trendi gripe. Čeprav je imel pristop pomanjkljivosti, je opozoril na možnosti (in izzive) napovedovanja zdravja na podlagi podatkov.
+ * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) je s podatkovno znanostjo povezoval iskalne izraze s trendi gripe. Čeprav je imel ta pristop pomanjkljivosti, je opozoril na možnosti (in izzive) napovedovanja zdravstvenih trendov na podlagi podatkov.
 
- * [UPS Routing Predictions](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) - pojasnjuje, kako UPS uporablja podatkovno znanost in strojno učenje za napovedovanje optimalnih poti za dostavo, pri čemer upošteva vremenske razmere, prometne vzorce, roke dostave in drugo.
+ * [Napovedovanje poti UPS](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) – pojasnjuje, kako UPS uporablja podatkovno znanost in strojno učenje za napovedovanje optimalnih dostavnih poti ob upoštevanju vremenskih razmer, prometnih vzorcev, rokov dostave in drugega.
 
- * [Vizualizacija poti taksijev v NYC](http://chriswhong.github.io/nyctaxi/) - podatki, zbrani z uporabo [zakonov o svobodi informacij](https://chriswhong.com/open-data/foil_nyc_taxi/), so pomagali vizualizirati dan v življenju taksijev v NYC, kar nam omogoča razumevanje, kako se premikajo po mestu, koliko zaslužijo in trajanje voženj v 24-urnem obdobju.
+ * [Vizualizacija poti newyorških taksijev](http://chriswhong.github.io/nyctaxi/) – podatki, zbrani z uporabo [zakonov o dostopu do informacij](https://chriswhong.com/open-data/foil_nyc_taxi/) so pomagali prikazati dan v življenju newyorških taksijev ter nam pomagali razumeti, kako se premikajo po živahnem mestu, koliko zaslužijo in kako dolgo trajajo vožnje v vsakem 24-urnem obdobju.
 
- * [Uber Data Science Workbench](https://eng.uber.com/dsw/) - uporablja podatke (o lokacijah prevzemov in odhodov, trajanju voženj, prednostnih poteh itd.), zbrane iz milijonov Uber voženj *dnevno*, za izdelavo orodja za analizo podatkov, ki pomaga pri določanju cen, varnosti, odkrivanju goljufij in navigacijskih odločitvah.
+ * [Uberjevo delovno okolje za podatkovno znanost](https://eng.uber.com/dsw/) – uporablja podatke (o lokacijah prevzema in izstopa, trajanju vožnje, prednostnih poteh itd.,) zbrane iz milijonov voženj z Uberjem *dnevno,* za izdelavo orodja za analitiko podatkov, ki pomaga pri določanju cen, varnosti, odkrivanju goljufij in navigacijskih odločitvah.
 
- * [Športna analitika](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) - se osredotoča na _napovedno analitiko_ (analiza ekip in igralcev - pomislite na [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) - ter upravljanje navijačev) in _vizualizacijo podatkov_ (nadzorne plošče ekip in navijačev, igre itd.) z aplikacijami, kot so iskanje talentov, športne stave in upravljanje zalog/objektov.
+ * [Športna analitika](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) – osredotoča se na _napovedno analitiko_ (analizo ekip in igralcev – pomislite na [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) – ter upravljanje navijačev) in _vizualizacijo podatkov_ (nadzorne plošče ekip in navijačev, tekme itd.,) z uporabo pri iskanju talentov, športnih stavah in upravljanju zalog/ter upravljanju športnih prizorišč.
 
- * [Podatkovna znanost v bančništvu](https://data-flair.training/blogs/data-science-in-banking/) - poudarja vrednost podatkovne znanosti v finančni industriji z aplikacijami, ki segajo od modeliranja tveganj in odkrivanja goljufij do segmentacije strank, napovedovanja v realnem času in priporočilnih sistemov. Napovedna analitika prav tako poganja ključne ukrepe, kot so [kreditne ocene](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
+ * [Podatkovna znanost v bančništvu](https://data-flair.training/blogs/data-science-in-banking/) – prikazuje vrednost podatkovne znanosti v finančni panogi, od modeliranja tveganj in odkrivanja goljufij do segmentacije strank, sprotnega napovedovanja in priporočilnih sistemov. Napovedna analitika spodbuja tudi pomembne ukrepe, kot so [kreditne ocene](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
 
- * [Podatkovna znanost v zdravstvu](https://data-flair.training/blogs/data-science-in-healthcare/) - poudarja aplikacije, kot so medicinsko slikanje (npr. MRI, rentgen, CT-skeniranje), genomika (sekvenciranje DNK), razvoj zdravil (ocena tveganja, napoved uspeha), napovedna analitika (oskrba pacientov in logistika oskrbe), sledenje boleznim in preprečevanje itd.
+ * [Podatkovna znanost v zdravstvu](https://data-flair.training/blogs/data-science-in-healthcare/) – prikazuje načine uporabe, kot je medicinsko slikanje (npr. MRI, rentgen, CT), genomika (sekvenciranje DNK), razvoj zdravil (ocena tveganja, napoved uspešnosti), napovedna analitika (oskrba pacientov in logistika zalog), spremljanje in preprečevanje bolezni itd.
 
-![Aplikacije podatkovne znanosti v resničnem svetu](../../../../translated_images/sl/data-science-applications.4e5019cd8790ebac.webp) Vir slike: [Data Flair: 6 Amazing Data Science Applications ](https://data-flair.training/blogs/data-science-applications/)
+![Uporaba podatkovne znanosti v resničnem svetu](../../../../translated_images/sl/data-science-applications.4e5019cd8790ebac.webp) Vir slike: [Data Flair: 6 izjemnih uporab podatkovne znanosti ](https://data-flair.training/blogs/data-science-applications/)
 
-Slika prikazuje druge domene in primere uporabe tehnik podatkovne znanosti. Želite raziskati druge aplikacije? Oglejte si razdelek [Pregled in samostojno učenje](../../../../6-Data-Science-In-Wild/20-Real-World-Examples) spodaj.
+Slika prikazuje druga področja in primere uporabe tehnik podatkovne znanosti. Želite raziskati še druge načine uporabe? Oglejte si spodnji razdelek [Pregled in samostojno učenje](?id=review-amp-self-study) .
 
-## Podatkovna znanost + Raziskave
+## Podatkovna znanost + raziskave
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/20-DataScience-Research.da434814c51b4ef8.webp) |
+| ![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Podatkovna znanost in raziskave - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
+|              Podatkovna znanost in raziskave – _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_              |
 
-Medtem ko se resnične aplikacije pogosto osredotočajo na industrijske primere uporabe v velikem obsegu, so _raziskovalne_ aplikacije in projekti koristni z dveh vidikov:
+Medtem ko se uporaba v resničnem svetu pogosto osredotoča na obsežne primere uporabe v industriji, _raziskovalne_ uporabe in projekti so lahko koristni z dveh vidikov:
 
-* _priložnosti za inovacije_ - raziskovanje hitrega prototipiranja naprednih konceptov in testiranje uporabniških izkušenj za aplikacije naslednje generacije.
-* _izzivi pri implementaciji_ - preučevanje potencialnih škod ali nenamernih posledic tehnologij podatkovne znanosti v resničnih kontekstih.
+* _priložnosti za inovacije_ – raziskovanje hitre izdelave prototipov naprednih konceptov in preizkušanje uporabniških izkušenj za aplikacije naslednje generacije.
+* _izzivi pri uvajanju_ – raziskovanje morebitne škode ali nenamernih posledic tehnologij podatkovne znanosti v resničnih okoliščinah.
 
-Za študente lahko ti raziskovalni projekti nudijo priložnosti za učenje in sodelovanje, ki izboljšajo vaše razumevanje teme ter razširijo vašo ozaveščenost in angažiranost z relevantnimi ljudmi ali ekipami, ki delajo na področjih vašega interesa. Kako izgledajo raziskovalni projekti in kako lahko vplivajo?
+Za študente so ti raziskovalni projekti lahko priložnost za učenje in sodelovanje, ki izboljša razumevanje teme ter razširi poznavanje in sodelovanje z ustreznimi posamezniki ali ekipami, ki delujejo na zanimivih področjih. Kako so torej videti raziskovalni projekti in kako lahko vplivajo na svet?
 
-Poglejmo en primer - [MIT Gender Shades Study](http://gendershades.org/overview.html) Joy Buolamwini (MIT Media Labs) s [pomembnim raziskovalnim člankom](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf), ki ga je soavtorirala s Timnit Gebru (takrat pri Microsoft Research), osredotočenim na:
+Oglejmo si primer – [študijo MIT Gender Shades](http://gendershades.org/overview.html) Joy Buolamwini (laboratorijev MIT Media Lab) in njen [prelomni raziskovalni članek,](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) ki ga je soavtorila s Timnit Gebru, (takrat zaposleno pri Microsoft Research,) ki se je osredotočal na 
 
- * **Kaj:** Cilj raziskovalnega projekta je bil _oceniti pristranskost v algoritmih in podatkovnih zbirkah za avtomatizirano analizo obrazov_ glede na spol in tip kože.
- * **Zakaj:** Analiza obrazov se uporablja na področjih, kot so kazenski pregon, varnost na letališčih, sistemi zaposlovanja in drugo - konteksti, kjer lahko netočne klasifikacije (npr. zaradi pristranskosti) povzročijo potencialne ekonomske in socialne škode prizadetim posameznikom ali skupinam. Razumevanje (in odpravljanje ali zmanjševanje) pristranskosti je ključno za pravičnost pri uporabi.
- * **Kako:** Raziskovalci so ugotovili, da obstoječi referenčni podatki večinoma uporabljajo osebe s svetlejšo poltjo, in ustvarili novo podatkovno zbirko (1000+ slik), ki je bila _bolj uravnotežena_ glede na spol in tip kože. Podatkovna zbirka je bila uporabljena za oceno natančnosti treh produktov za klasifikacijo spola (Microsoft, IBM & Face++).
+ * **Kaj:** Cilj raziskovalnega projekta je bil _ovrednotiti pristranskost v algoritmih in naborih podatkov za avtomatizirano analizo obrazov_ glede na spol in ten kože. 
+ * **Zakaj:** Analiza obrazov se uporablja na področjih, kot so kazenski pregon, varnost na letališčih, sistemi za zaposlovanje in drugje – v okoliščinah, kjer lahko netočne razvrstitve (npr. zaradi pristranskosti) povzročijo morebitno gospodarsko in družbeno škodo prizadetim posameznikom ali skupinam. Razumevanje (ter odpravljanje ali zmanjševanje) pristranskosti je ključnega pomena za pravično uporabo.
+ * **Kako:** Raziskovalci so ugotovili, da so obstoječa primerjalna merila pretežno uporabljala osebe s svetlejšo poltjo, zato so pripravili nov nabor podatkov z (več kot 1000 slikami,) ki je bil _bolj uravnotežen_ glede na spol in ten kože. Nabor podatkov so uporabili za ovrednotenje natančnosti treh izdelkov za razvrščanje po spolu (podjetij Microsoft, IBM in Face++.). 
 
-Rezultati so pokazali, da je bila skupna natančnost klasifikacije dobra, vendar je bila opazna razlika v stopnjah napak med različnimi podskupinami - z **napačno klasifikacijo spola** pogostejšo pri ženskah ali osebah s temnejšo poltjo, kar kaže na pristranskost.
+Rezultati so pokazali, da je bila skupna natančnost razvrščanja sicer dobra, vendar so se stopnje napak med različnimi podskupinami opazno razlikovale – pri čemer je bilo **napačno določanje spola** pogostejše pri ženskah in osebah s temnejšo poltjo, kar kaže na pristranskost.
 
-**Ključni rezultati:** Povečana ozaveščenost, da podatkovna znanost potrebuje bolj _reprezentativne podatkovne zbirke_ (uravnotežene podskupine) in bolj _vključujoče ekipe_ (raznolika ozadja), da bi pristranskosti prepoznali in odpravili ali zmanjšali že zgodaj v rešitvah umetne inteligence. Takšni raziskovalni napori so ključni tudi za številne organizacije pri določanju načel in praks za _odgovorno umetno inteligenco_, da bi izboljšali pravičnost v svojih produktih in procesih umetne inteligence.
+**Ključni rezultati:** Opozorili so na to, da podatkovna znanost potrebuje bolj _reprezentativne nabore podatkov,_ (uravnotežene podskupine) in bolj _vključujoče ekipe_ (z raznolikim ozadjem,) ki bodo pristranskost prepoznale ter jo odpravile ali zmanjšale že v zgodnejših fazah razvoja rešitev umetne inteligence. Takšna raziskovalna prizadevanja so pomembna tudi za številne organizacije pri oblikovanju načel in praks za _odgovorno umetno inteligenco,_ ki izboljšujejo pravičnost v izdelkih in procesih umetne inteligence.
 
-**Želite izvedeti več o relevantnih raziskovalnih prizadevanjih v Microsoftu?**
 
-* Oglejte si [Microsoft Research Projects](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) na področju umetne inteligence.
-* Raziščite študentske projekte iz [Microsoft Research Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/).
-* Oglejte si projekt [Fairlearn](https://fairlearn.org/) in pobude [Responsible AI](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6).
+**Želite izvedeti več o ustreznih raziskovalnih prizadevanjih pri Microsoftu??** 
 
-## Podatkovna znanost + Humanistika
+* Oglejte si [raziskovalne projekte Microsoft Research](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) na področju umetne inteligence.
+* Raziščite študentske projekte [poletne šole podatkovne znanosti Microsoft Research](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/).
+* Oglejte si projekt [Fairlearn](https://fairlearn.org/) in pobude za [odgovorno umetno inteligenco](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) .
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
+
+
+## Podatkovna znanost + humanistika
+
+| ![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Podatkovna znanost in digitalna humanistika - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
+|              Podatkovna znanost in digitalna humanistika – _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_              |
 
-Digitalna humanistika [je opredeljena](https://digitalhumanities.stanford.edu/about-dh-stanford) kot "zbirka praks in pristopov, ki združujejo računalniške metode s humanističnim raziskovanjem". [Stanfordovi projekti](https://digitalhumanities.stanford.edu/projects), kot sta _"rebooting history"_ in _"poetic thinking"_, ilustrirajo povezavo med [digitalno humanistiko in podatkovno znanostjo](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) - poudarjajo tehnike, kot so analiza omrežij, vizualizacija informacij, prostorska in besedilna analiza, ki nam lahko pomagajo ponovno preučiti zgodovinske in literarne podatkovne zbirke ter pridobiti nove vpoglede in perspektive.
 
-*Želite raziskati in razširiti projekt na tem področju?*
+Digitalna humanistika [je opredeljena](https://digitalhumanities.stanford.edu/about-dh-stanford) kot »skupek praks in pristopov, ki združujejo računalniške metode s humanističnim raziskovanjem«. [Projekti univerze Stanford,](https://digitalhumanities.stanford.edu/projects) kot sta _"ponovni zagon zgodovine"_ in _"poetično razmišljanje,"_ prikazujejo povezavo med [digitalno humanistiko in podatkovno znanostjo](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) – poudarjajo tehnike, kot so analiza omrežij, vizualizacija informacij ter prostorska in besedilna analiza, s katerimi lahko znova preučujemo zgodovinske in literarne nabore podatkov ter iz njih pridobimo nova spoznanja in poglede.
 
-Oglejte si ["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) - odličen primer [Jen Looper](https://twitter.com/jenlooper), ki sprašuje, kako lahko uporabimo podatkovno znanost za ponovno preučitev znane poezije in ponovno ovrednotenje njenega pomena ter prispevkov avtorice v novih kontekstih. Na primer, _ali lahko napovemo letni čas, v katerem je bila pesem napisana, z analizo njenega tona ali sentimenta_ - in kaj nam to pove o avtorjevem duševnem stanju v relevantnem obdobju?
+*Želite raziskati in nadgraditi projekt na tem področju??*
 
-Da bi odgovorili na to vprašanje, sledimo korakom življenjskega cikla podatkovne znanosti:
- * [`Pridobivanje podatkov`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - za zbiranje relevantne podatkovne zbirke za analizo. Možnosti vključujejo uporabo API-ja (npr. [Poetry DB API](https://poetrydb.org/index.html)) ali strganje spletnih strani (npr. [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) z orodji, kot je [Scrapy](https://scrapy.org/).
- * [`Čiščenje podatkov`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - pojasnjuje, kako je mogoče besedilo formatirati, očistiti in poenostaviti z osnovnimi orodji, kot sta Visual Studio Code in Microsoft Excel.
- * [`Analiza podatkov`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - pojasnjuje, kako lahko zdaj uvozimo podatkovno zbirko v "zvezke" za analizo z uporabo Pythonovih paketov (kot so pandas, numpy in matplotlib) za organizacijo in vizualizacijo podatkov.
- * [`Analiza sentimenta`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - pojasnjuje, kako lahko vključimo storitve v oblaku, kot je Text Analytics, z uporabo orodij z malo kode, kot je [Power Automate](https://flow.microsoft.com/en-us/) za avtomatizirane delovne procese obdelave podatkov.
+Oglejte si [»Emily Dickinson in meter razpoloženja«](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671), zgodovinski sprehod avtorice [Jen Looper](https://twitter.com/jenlooper). Raziskuje, kako nam lahko analiza besedila pomaga zastavljati nova vprašanja o znani poeziji, denimo, ali se ocene čustvene obarvanosti razlikujejo med pesmimi, povezanimi z različnimi letnimi časi. Ocena čustvene obarvanosti opisuje, kako model interpretira besedilo; ne določa duševnega stanja avtorja in ne dokazuje, da je letni čas povzročil spremembo tona.
 
-S pomočjo tega delovnega procesa lahko raziskujemo sezonske vplive na sentiment pesmi in si oblikujemo lastne perspektive o avtorici. Preizkusite sami - nato razširite zvezek, da postavite druga vprašanja ali vizualizirate podatke na nove načine!
+S tem sprehodom razpravljajte o teh fazah življenjskega cikla, ne da bi starejšo nastavitev storitev obravnavali kot aktualna navodila za uvajanje:
 
-> Nekatera orodja iz [Digital Humanities toolkit](https://github.com/Digital-Humanities-Toolkit) lahko uporabite za raziskovanje teh poti.
+ * [`Data Acquisition`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) – za zbiranje ustreznega nabora podatkov za analizo. Med možnostmi je uporaba API-ja, ( npr. [API-ja Poetry DB](https://poetrydb.org/index.html)) ali pridobivanje podatkov s spletnih strani,  (npr. [Project Gutenberg,](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) z orodji, kot je [Scrapy](https://scrapy.org/).
+ * [`Data Cleaning`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) – pojasnjuje, kako lahko besedilo oblikujemo, očistimo in poenostavimo z osnovnimi orodji, kot sta Visual Studio Code in Microsoft Excel.
+ * [`Data Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) – pojasnjuje, kako lahko nabor podatkov uvozimo v »beležnice« in ga analiziramo s paketi za Python, (kot so pandas, numpy in matplotlib,) da podatke uredimo in vizualiziramo.
+ * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) – prikazuje zgodovinsko integracijo storitve Text Analytics. Primerjajte njene rezultate s človeškim branjem pesmi ter razmislite, kako na interpretacijo vplivajo figurativni jezik, zgodovinski kontekst in pristranskost pri izbiri.
 
-## Podatkovna znanost + Trajnost
+Analiza čustvene obarvanosti in rudarjenje mnenj v storitvi Azure Language bosta [ukinjena 31. marca 2029](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview). Navodila za storitev nove projekte usmerjajo v Microsoft Foundry. Za neobvezno uvodno gradivo o tej ločeni temi glejte [Generativna umetna inteligenca za začetnike](https://github.com/microsoft/generative-ai-for-beginners); lekcije tega tečaja o oblaku še naprej uporabljajo klasični Azure Machine Learning.
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/20-DataScience-Sustainability.d4097bc684431da6.webp) |
+Z lokalnimi tehnikami analize in vizualizacije iz prejšnjih lekcij primerjajte vzorce v besedilu, zabeležite negotovosti in predlagajte novo vprašanje. Za to razpravo uvajanje v oblak ni potrebno.
+
+> Za raziskovanje teh vprašanj lahko uporabite nekatera orodja iz zbirke [orodij za digitalno humanistiko,](https://github.com/Digital-Humanities-Toolkit) da raziščete te smeri
+
+
+## Podatkovna znanost + trajnostnost
+
+Pri tej dejavnosti uporabite znanje o življenjskem ciklu in vizualizaciji ter ovrednotite
+javni geoprostorski primer. Zabeležili boste omejeno poizvedbo, interpretirali
+vizualizacijo in pojasnili njene omejitve. Zadostuje brskalnik; naloga
+ponuja tudi možnost analize brez povezave, če javne storitve ne morete uporabiti.
+
+| ![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Podatkovna znanost in trajnost - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
+|              Podatkovna znanost in trajnostnost – _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_              |
 
-[Agenda 2030 za trajnostni razvoj](https://sdgs.un.org/2030agenda) - sprejeta s strani vseh članic Združenih narodov leta 2015 - opredeljuje 17 ciljev, vključno s tistimi, ki se osredotočajo na **zaščito planeta** pred degradacijo in vplivi podnebnih sprememb. Pobuda [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) podpira te cilje z raziskovanjem načinov, kako lahko tehnološke rešitve podpirajo in gradijo bolj trajnostno prihodnost s [fokusom na 4 cilje](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - biti ogljično negativni, vodno pozitivni, brez odpadkov in biotsko raznovrstni do leta 2030.
+Agenda [za trajnostni razvoj do leta 2030](https://sdgs.un.org/2030agenda) – ki so jo leta 2015 sprejele vse članice Združenih narodov – določa 17 ciljev, med njimi tudi cilje, osredotočene na **varovanje planeta** pred degradacijo in vplivi podnebnih sprememb. Pobuda [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) podpira te cilje z raziskovanjem, kako lahko tehnološke rešitve prispevajo k bolj trajnostni prihodnosti, s [poudarkom na štirih ciljih:](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) do leta 2030 postati ogljično negativni, vodno pozitivni, brez odpadkov in pozitivno vplivati na biotsko raznovrstnost.
 
-Reševanje teh izzivov na skalabilen in pravočasen način zahteva razmišljanje na ravni oblaka - in obsežne podatke. Pobuda [Planetary Computer](https://planetarycomputer.microsoft.com/) ponuja 4 komponente, ki pomagajo podatkovnim znanstvenikom in razvijalcem pri tem prizadevanju:
+Za spoprijemanje s temi izzivi so potrebne premišljene odločitve glede obsega in dokazov.
+Začnite z javnim katalogom [Planetary Computer Catalog](https://planetarycomputer.microsoft.com/catalog)
+in [Explorer,](https://planetarycomputer.microsoft.com/explore)ne pa s plačljivim računalniškim
+okoljem. API [STAC](https://planetarycomputer.microsoft.com/docs/reference/stac/)
+omogoča iskanje metapodatkov po lokaciji in datumu. STAC pomeni SpatioTemporal Asset
+Catalog: standardni način opisovanja lokacij in časovnih obdobij, za katera obstajajo geoprostorska opazovanja.
 
- * [Katalog podatkov](https://planetarycomputer.microsoft.com/catalog) - s petabajti podatkov o zemeljskih sistemih (brezplačno in gostovano na Azure).
- * [Planetary API](https://planetarycomputer.microsoft.com/docs/reference/stac/) - za pomoč uporabnikom pri iskanju relevantnih podatkov skozi prostor in čas.
- * [Hub](https://planetarycomputer.microsoft.com/docs/overview/environment/) - upravljano okolje za znanstvenike za obdelavo obsežnih geozemeljskih podatkovnih zbirk.
- * [Aplikacije](https://planetarycomputer.microsoft.com/applications) - prikaz primerov uporabe in orodij za vpoglede v trajnost.
-**Projekt Planetary Computer je trenutno v predogledu (od septembra 2021)** - tukaj je, kako lahko začnete prispevati k trajnostnim rešitvam z uporabo podatkovne znanosti.
+Za omejen primer preglejte
+[Landsat Collection 2 Level-2,](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2),
+izberite majhno območje okrog Seattla in datumski razpon julija 2023 ter upodobite en
+posnetek. Zabeležite identifikator elementa zbirke,/območje, datume, pasove in nastavitve upodabljanja.
+Oblačnost, ločljivost senzorja, letni čas in izbrana barvna lestvica lahko vplivajo na
+sklepe, ki jih lahko izpeljete. Ena sama slika ne dokazuje podnebnega trenda.
 
-* [Zahtevajte dostop](https://planetarycomputer.microsoft.com/account/request) za začetek raziskovanja in povezovanje z vrstniki.
-* [Raziskujte dokumentacijo](https://planetarycomputer.microsoft.com/docs/overview/about), da razumete podprte podatkovne zbirke in API-je.
-* Raziskujte aplikacije, kot je [Ecosystem Monitoring](https://analytics-lab.org/ecosystemmonitoring/), za navdih pri idejah za aplikacije.
+Naloga [je v javno dostopnem](assignment.md) vključuje poizvedbo po metapodatkih enega elementa in
+lokalno nadomestno ponazoritev. Za nobeno ni potrebna naročnina na Azure ali račun
+v storitvi Hub. Pred kopiranjem gradiv preberite licenco posamezne zbirke in navedbo ponudnika; javni dostop ne pomeni, da imajo vsi nabori podatkov enake pogoje ponovne uporabe.
+dostop do podatkov ne pomeni, da imajo vsi nabori podatkov enake pogoje ponovne uporabe.
+Prenos velikih rastrskih datotek, njihova obdelava in izhodni prenos podatkov so lahko še vedno plačljivi.
 
-Razmislite, kako lahko uporabite vizualizacijo podatkov za razkrivanje ali poudarjanje pomembnih vpogledov na področjih, kot sta podnebne spremembe in krčenje gozdov. Ali pa razmislite, kako lahko vpogledi služijo za ustvarjanje novih uporabniških izkušenj, ki spodbujajo vedenjske spremembe za bolj trajnostno življenje.
+Javni API kataloga je 11. decembra 2026 vrnil metapodatke za omejeni primer,
+njegova `rendered_preview` datoteka PNG pa je bila pridobljena in vizualno pregledana.
+To potrjuje pot predogleda enega posnetka prek javnega API-ja,/ne pa delovanja vseh zbirk ali
+interaktivnega uporabniškega vmesnika Explorer. Strani kataloga/Explorer so vrnile ogrodje aplikacije JavaScript; samo to
+še ne **potrjuje** delovanja v brskalniku. Storitev
+[Planetary Computer Hub je bila ukinjena 6. junija 2024;](https://github.com/microsoft/PlanetaryComputer/discussions/347);
+obvestilo o ukinitvi razlikuje to gostovano računalniško storitev od javnih
+podatkov in API-jev. Zgodovinska navodila za Hub niso predpogoj za to lekcijo.
+  
+Razmislite, kako lahko z vizualizacijo podatkov razkrijete ali poudarite pomembne vpoglede na področjih, kot sta podnebne spremembe in krčenje gozdov. Razmislite tudi, kako lahko vpoglede uporabite za ustvarjanje novih uporabniških izkušenj, ki spodbujajo spremembe vedenja in bolj trajnosten način življenja. 
 
 ## Podatkovna znanost + študenti
 
-Govorili smo o aplikacijah v industriji in raziskavah ter raziskovali primere uporabe podatkovne znanosti v digitalni humanistiki in trajnosti. Kako pa lahko kot začetniki v podatkovni znanosti gradite svoje veščine in delite svoje znanje?
+Govorili smo o uporabi podatkovne znanosti v gospodarstvu in raziskavah ter si ogledali primere njene uporabe v digitalni humanistiki in trajnostnem razvoju. Kako lahko torej kot začetniki na področju podatkovne znanosti razvijate svoje spretnosti in delite svoje strokovno znanje?
 
-Tukaj je nekaj primerov študentskih projektov iz podatkovne znanosti, ki vas lahko navdihnejo.
+Tukaj je nekaj primerov študentskih projektov s področja podatkovne znanosti, ki vas lahko navdihnejo.
 
-* [Poletna šola podatkovne znanosti MSR](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) z GitHub [projekti](https://github.com/msr-ds3), ki raziskujejo teme, kot so:
-   - [Rasna pristranskost pri uporabi sile s strani policije](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [Github](https://github.com/msr-ds3/stop-question-frisk)
-   - [Zanesljivost sistema podzemne železnice v New Yorku](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [Github](https://github.com/msr-ds3/nyctransit)
-* [Digitalizacija materialne kulture: Raziskovanje socio-ekonomskih razporeditev v Sirkapu](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc) - od [Ornella Altunyan](https://twitter.com/ornelladotcom) in ekipe na Claremontu, z uporabo [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
+ * [Poletna šola MSR za podatkovno znanost](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) z GitHubom [projekti](https://github.com/msr-ds3) ki obravnavajo teme, kot so:
+    - [Rasna pristranskost pri uporabi sile s strani policije](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [GitHub](https://github.com/msr-ds3/stop-question-frisk)
+    - [Zanesljivost newyorške podzemne železnice](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [GitHub](https://github.com/msr-ds3/nyctransit)
+ * [Digitalizacija materialne kulture: raziskovanje socialno-ekonomske porazdelitve v Sirkapu](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc)– avtorice [Ornelle Altunyan](https://twitter.com/ornelladotcom) in ekipe na Claremontu, z uporabo [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
 
 ## 🚀 Izziv
 
-Poiščite članke, ki priporočajo projekte podatkovne znanosti, primerni za začetnike - kot [teh 50 tematskih področij](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) ali [teh 21 idej za projekte](https://www.intellspot.com/data-science-project-ideas) ali [teh 16 projektov s kodo](https://data-flair.training/blogs/data-science-project-ideas/), ki jih lahko razstavite in preoblikujete. Ne pozabite pisati blogov o svojih učnih poteh in deliti svoje vpoglede z nami.
+Poiščite članke s priporočili za začetnikom prijazne projekte s področja podatkovne znanosti, na primer [teh 50 tematskih področij](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) ali [teh 21 idej za projekte](https://www.intellspot.com/data-science-project-ideas) ali [teh 16 projektov z izvorno kodo](https://data-flair.training/blogs/data-science-project-ideas/) ki jih lahko razčlenite in predelate po svoje. Ne pozabite pisati o svoji učni poti in z vsemi nami deliti svojih spoznanj.
 
 ## Kviz po predavanju
 
 ## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ds/quiz/39)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-Želite raziskati več primerov uporabe? Tukaj je nekaj relevantnih člankov:
-* [17 aplikacij in primerov uporabe podatkovne znanosti](https://builtin.com/data-science/data-science-applications-examples) - julij 2021
-* [11 osupljivih aplikacij podatkovne znanosti v resničnem svetu](https://myblindbird.com/data-science-applications-real-world/) - maj 2021
-* [Podatkovna znanost v resničnem svetu](https://towardsdatascience.com/data-science-in-the-real-world/home) - zbirka člankov
-* [12 resničnih aplikacij podatkovne znanosti s primeri](https://www.scaler.com/blog/data-science-applications/) - maj 2024
-* Podatkovna znanost v: [izobraževanju](https://data-flair.training/blogs/data-science-in-education/), [kmetijstvu](https://data-flair.training/blogs/data-science-in-agriculture/), [financah](https://data-flair.training/blogs/data-science-in-finance/), [filmih](https://data-flair.training/blogs/data-science-at-movies/), [zdravstvu](https://onlinedegrees.sandiego.edu/data-science-health-care/) in več.
+Želite raziskati še več primerov uporabe? Tukaj je nekaj ustreznih člankov:
+
+ * [17 primerov uporabe podatkovne znanosti](https://builtin.com/data-science/data-science-applications-examples) – julij 2021
+ * [11 osupljivih primerov uporabe podatkovne znanosti v resničnem svetu](https://myblindbird.com/data-science-applications-real-world/) – maj 2021
+ * [Podatkovna znanost v resničnem svetu](https://towardsdatascience.com/data-science-in-the-real-world/home) – zbirka člankov
+ * [12 primerov uporabe podatkovne znanosti v resničnem svetu](https://www.scaler.com/blog/data-science-applications/) – maj 2024
+ * Podatkovna znanost na področju: [izobraževanja](https://data-flair.training/blogs/data-science-in-education/), [kmetijstva](https://data-flair.training/blogs/data-science-in-agriculture/), [financ](https://data-flair.training/blogs/data-science-in-finance/), [filmov](https://data-flair.training/blogs/data-science-at-movies/), [zdravstva](https://onlinedegrees.sandiego.edu/data-science-health-care/) in še več.
 
 ## Naloga
 
-[Raziskujte podatkovno zbirko Planetary Computer](assignment.md)
+[Raziščite nabor podatkov Planetary Computer](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

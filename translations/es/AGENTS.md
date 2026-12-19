@@ -1,50 +1,91 @@
 # AGENTS.md
 
-## Resumen del Proyecto
+## Descripción general del proyecto
 
-Data Science for Beginners es un plan de estudios completo de 10 semanas y 20 lecciones creado por los Azure Cloud Advocates de Microsoft. El repositorio es un recurso de aprendizaje que enseña conceptos fundamentales de ciencia de datos a través de lecciones basadas en proyectos, incluyendo notebooks de Jupyter, cuestionarios interactivos y tareas prácticas.
+Data Science for Beginners es un currículo integral de 10 semanas y 20 lecciones creado por Microsoft Azure Cloud Advocates. El repositorio es un recurso de aprendizaje que enseña conceptos fundamentales de ciencia de datos mediante lecciones basadas en proyectos, incluidos cuadernos de Jupyter, cuestionarios interactivos y tareas prácticas.
 
-**Tecnologías Clave:**
-- **Jupyter Notebooks**: Medio principal de aprendizaje utilizando Python 3
-- **Bibliotecas de Python**: pandas, numpy, matplotlib para análisis y visualización de datos
-- **Vue.js 2**: Aplicación de cuestionarios (carpeta quiz-app)
-- **Docsify**: Generador de sitios de documentación para acceso offline
-- **Node.js/npm**: Gestión de paquetes para componentes JavaScript
-- **Markdown**: Todo el contenido de las lecciones y documentación
+Usa [study_guide.md](study_guide.md) para el recorrido del estudiante,
+[INSTALLATION.md](INSTALLATION.md) para los entornos compatibles,
+[VALIDATION.md](VALIDATION.md) para las comprobaciones de aceptación y
+[CHANGELOG.md](CHANGELOG.md) para el historial de actualizaciones en inglés.
+
+**Tecnologías clave:**
+
+- **Cuadernos de Jupyter**: Medio de aprendizaje principal, con Python 3
+- **Bibliotecas de Python**: pandas, numpy, matplotlib para el análisis y la visualización de datos
+- **Vue.js 3 y Vite**: Aplicación de cuestionarios (carpeta quiz-app)
+- **Docsify**: Alojamiento local de la documentación; los recursos CDN aún requieren acceso a la red
+- **Node.js/npm**: Gestión de paquetes para componentes de JavaScript
+- **Markdown**: Todo el contenido de las lecciones y la documentación
+- **R y SQL**: Ejemplos independientes en R y ejercicios locales con datos relacionales
+- **Azure Machine Learning SDK v2**: Aprendizaje automático clásico con datos tabulares; se requiere un entorno de Python independiente y validación con el servicio en vivo
 
 **Arquitectura:**
-- Repositorio educativo multilingüe con extensas traducciones
-- Estructurado en módulos de lecciones (1-Introducción hasta 6-Ciencia-de-Datos-en-el-Mundo)
-- Cada lección incluye README, notebooks, tareas y cuestionarios
-- Aplicación de cuestionarios Vue.js independiente para evaluaciones antes/después de las lecciones
-- Soporte para GitHub Codespaces y contenedores de desarrollo en VS Code
 
-## Comandos de Configuración
+- Repositorio educativo multilingüe con amplias traducciones
+- Organizado en módulos de lecciones (de 1-Introduction a 6-Data-Science-In-Wild)
+- Cada lección incluye un README, cuadernos, tareas y cuestionarios
+- Aplicación de cuestionarios independiente con Vue.js para evaluaciones/previas y posteriores a las lecciones
+- Se puede usar GitHub Codespaces después de la configuración documentada; no hay ninguna configuración de Dev Container incluida en el repositorio
 
-### Configuración del Repositorio
+## Alcance y seguridad
+
+Para trabajar en el currículo en inglés, modifica las fuentes originales, no las traducciones
+. `scripts/english-manifest.json` define el inventario de fuentes.
+Incluye `quiz-app/src/assets/translations/en` como excepción explícita a
+la exclusión del directorio de traducciones.
+
+- Conserva todos los demás árboles de traducciones, cuadernos localizados y bloques generados
+  de CO-OP TRANSLATOR en los documentos raíz.
+- Conserva el orden de las 20 lecciones, los identificadores de los cuestionarios y los TODO intencionales para el estudiante.
+  No conviertas un ejercicio en una solución completa para conseguir que una prueba pase.
+- Mantén Azure Machine Learning clásico en las lecciones 18 y 19. Los recursos relacionados de Foundry o de
+  currículos de IA generativa son extensiones opcionales, no plataformas de reemplazo.
+- No incluyas en las confirmaciones credenciales, configuraciones específicas de una cuenta, conjuntos de datos generados por una prueba,
+  descargas de modelos ni resultados de cuadernos ejecutados.
+- Usa únicamente recursos de Azure autorizados de forma explícita. Determina la cuenta,
+  la suscripción, la región y la propiedad del recurso antes de una prueba en vivo; no
+  debilites la autenticación, las políticas ni la configuración de recursos compartidos para hacerla pasar.
+
+## Comandos de configuración
+
+### Configuración del repositorio
+
 ```bash
 # Clone the repository (if not already cloned)
 git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 cd Data-Science-For-Beginners
 ```
 
-### Configuración del Entorno de Python
-```bash
-# Create a virtual environment (recommended)
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+### Configuración del entorno de Python
 
-# Install common data science libraries (no requirements.txt exists)
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+El perfil de enseñanza local admite Python 3.12 y 3.13. CI también comprueba la
+base exacta CPython 3.13.5; es un objetivo de reproducibilidad anterior, no una
+recomendación de evitar parches de seguridad posteriores. No mezcles los perfiles de dependencias locales y de
+ML.
+
+En PowerShell, se puede usar un entorno sin cambiar la directiva de activación:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m pip check
 ```
 
-### Configuración de la Aplicación de Cuestionarios
+Para otros shells, sigue las instrucciones de activación de `INSTALLATION.md`.
+Los comandos siguientes presuponen que el entorno previsto está activo; de lo contrario, usa la ruta completa de su
+intérprete. Trata `requirements.in` como la especificación de dependencias directas y
+como `requirements.txt` el perfil resuelto. Prueba los cambios de dependencias en lugar de reemplazar las versiones fijadas con instalaciones sin restricciones
+de `latest` paquetes.
+
+### Configuración de la aplicación de cuestionarios
+
 ```bash
 # Navigate to quiz app
 cd quiz-app
 
-# Install dependencies
-npm install
+# Restore the checked-in dependency versions
+npm ci
 
 # Start development server
 npm run serve
@@ -52,11 +93,19 @@ npm run serve
 # Build for production
 npm run build
 
-# Lint and fix files
+# Run automated quiz checks
+npm test
+
+# Run lint checks
 npm run lint
 ```
 
-### Servidor de Documentación Docsify
+Usa una versión de Node.js que cumpla el campo `engines` . La URL de desarrollo de Vite
+suele ser `http://localhost:5173`; si el puerto está ocupado, usa la dirección que indique
+el servidor.
+
+### Servidor de documentación Docsify
+
 ```bash
 # Install Docsify globally
 npm install -g docsify-cli
@@ -67,14 +116,16 @@ docsify serve
 # Documentation will be available at localhost:3000
 ```
 
-### Configuración de Proyectos de Visualización
-Para proyectos de visualización como meaningful-visualizations (lección 13):
-```bash
-# Navigate to starter or solution folder
-cd 3-Data-Visualization/13-meaningful-visualizations/starter
+### Configuración de proyectos de visualización
 
-# Install dependencies
-npm install
+Para proyectos de visualización como meaningful-visualizations (de la lección 13):
+
+```powershell
+# Navigate to starter or solution folder
+cd 3-Data-Visualization\13-meaningful-visualizations\starter
+
+# Restore dependencies
+npm ci
 
 # Start development server
 npm run serve
@@ -86,43 +137,60 @@ npm run build
 npm run lint
 ```
 
+La lección 13 usa intencionalmente la compilación de compatibilidad de Vue para su componente de grafo existente. Mantén
+y las versiones de `vue` emparejadas y ejecuta pruebas del comportamiento del grafo `@vue/compat` tras los cambios en las dependencias o los componentes.
+Desarrollo
 
-## Flujo de Trabajo de Desarrollo
+## Flujo de trabajo de desarrollo
 
-### Trabajando con Jupyter Notebooks
-1. Inicia Jupyter en la raíz del repositorio: `jupyter notebook`
-2. Navega a la carpeta de la lección deseada
+### Trabajo con cuadernos de Jupyter
+
+1. Inicia Jupyter desde la raíz del repositorio: `jupyter notebook`
+2. Ve a la carpeta de la lección que quieras
 3. Abre los archivos `.ipynb` para trabajar en los ejercicios
-4. Los notebooks son autónomos con explicaciones y celdas de código
-5. La mayoría de los notebooks utilizan pandas, numpy y matplotlib; asegúrate de que estén instalados
+4. Sigue el directorio de trabajo y las rutas de datos auxiliares declarados en el cuaderno
+5. La mayoría de los cuadernos usan pandas, numpy y matplotlib; asegúrate de que estén instalados
 
-### Estructura de las Lecciones
-Cada lección típicamente contiene:
-- `README.md` - Contenido principal de la lección con teoría y ejemplos
-- `notebook.ipynb` - Ejercicios prácticos en Jupyter notebook
+### Estructura de las lecciones
+
+Cada lección suele contener:
+
+- `README.md` - Contenido principal de la lección, con teoría y ejemplos
+- `notebook.ipynb` - Ejercicios prácticos en cuadernos de Jupyter
 - `assignment.ipynb` o `assignment.md` - Tareas prácticas
-- Carpeta `solution/` - Notebooks y código de solución
-- Carpeta `images/` - Materiales visuales de apoyo
+- `solution/` carpeta: cuadernos y código de soluciones
+- `images/` carpeta: materiales visuales complementarios
 
-### Desarrollo de la Aplicación de Cuestionarios
-- Aplicación Vue.js 2 con recarga en caliente durante el desarrollo
+### Desarrollo de la aplicación de cuestionarios
+
+- Aplicación Vue.js 3 con recarga en caliente de Vite durante el desarrollo
 - Cuestionarios almacenados en `quiz-app/src/assets/translations/`
 - Cada idioma tiene su propia carpeta de traducción (en, fr, es, etc.)
-- La numeración de los cuestionarios comienza en 0 y llega hasta 39 (40 cuestionarios en total)
+- La numeración de los cuestionarios empieza en 0 y llega hasta 39 (40 cuestionarios en total)
 
-### Agregar Traducciones
-- Las traducciones se colocan en la carpeta `translations/` en la raíz del repositorio
-- Cada idioma tiene una estructura completa de lecciones reflejada desde el inglés
-- Traducción automatizada mediante GitHub Actions (co-op-translator.yml)
+### Cómo añadir traducciones
 
-## Instrucciones de Pruebas
+- Las traducciones van en la carpeta `translations/` en la raíz del repositorio
+- Cada idioma tiene una estructura completa de lecciones que refleja la del inglés
+- La configuración de Co-op Translator incluida en el repositorio está en
+  `.github/PULL_REQUEST_TEMPLATE/co-op-translator.yml`, no es un flujo de trabajo activo.
+  Confirma el proceso de traducción de los responsables de mantenimiento antes de volver a generar el contenido.
+- Los cambios de traducción son una tarea aparte: lee el archivo `AGENTS.md`
+  de ese idioma y conserva la estructura generada. No los incluyas en una
+  actualización solo en inglés.
 
-### Pruebas de la Aplicación de Cuestionarios
+## Instrucciones de prueba
+
+### Pruebas de la aplicación de cuestionarios
+
 ```bash
 cd quiz-app
 
 # Run lint checks
 npm run lint
+
+# Check quiz catalog, scoring and routing behavior
+npm test
 
 # Test build process
 npm run build
@@ -131,71 +199,153 @@ npm run build
 npm run serve
 ```
 
-### Pruebas de Notebooks
-- No existe un marco de pruebas automatizado para notebooks
-- Validación manual: Ejecuta todas las celdas en secuencia para asegurarte de que no haya errores
-- Verifica que los archivos de datos sean accesibles y que los resultados se generen correctamente
-- Comprueba que las visualizaciones se rendericen adecuadamente
+### Pruebas de cuadernos
 
-### Pruebas de Documentación
-```bash
-# Verify Docsify renders correctly
-docsify serve
+- Ejecuta `python scripts\validate_notebooks.py --execute --output-dir <absolute-artifact-directory>` desde la raíz del repositorio; el directorio de salida debe estar fuera del repositorio
+- Mantén actualizado el inventario de recursos en inglés en `scripts/python-assets.json` vigente
+- Conserva los TODO intencionales para el estudiante y las excepciones didácticas definidas de forma precisa
+- Verifica que se pueda acceder a los archivos de datos y que los resultados se generen correctamente
+- Comprueba que las visualizaciones se representen correctamente
+- Ejecuta `python -m unittest discover -s scripts -p "test_*.py"` para los ejemplos introductorios y las protecciones del ejecutor
+- Valida por separado las rutas de R, hojas de cálculo, navegador y Azure en vivo; consulta `VALIDATION.md`
+- El ejecutor local de cuadernos informa que los recursos de perfiles separados están bloqueados,
+  en lugar de ejecutar servicios de pago. Que el alcance local habitual se complete correctamente no significa que
+  haya pasado todo el curso. Usa `--require-all` solo cuando estén disponibles todos los perfiles
+  necesarios.
 
-# Check for broken links manually by navigating through content
-# Verify all lesson links work in the rendered documentation
+### Pruebas de hojas de cálculo y bases de datos
+
+Ejecuta las pruebas de regresión de las herramientas auxiliares locales de bases de datos y hojas de cálculo desde la raíz del repositorio
+:
+
+```console
+python -m unittest discover -s 2-Working-With-Data/tests -v
+python 2-Working-With-Data/tests/validate_spreadsheets.py
 ```
 
-### Verificaciones de Calidad de Código
+El segundo comando requiere LibreOffice Calc y Poppler. Vuelve a calcular
+copias desechables de los libros y renderiza los gráficos; si faltan motores, la prueba queda bloqueada,
+no aprobada. El flujo de trabajo en inglés ejecuta esta validación en un perfil Linux
+y conserva sus evidencias. Un recorrido por la interfaz de Excel es una comprobación aparte.
+
+La validación de Cosmos es opcional y separada del perfil local de Python. Su
+herramienta auxiliar no aprovisiona una cuenta de Azure. Verifica primero la identidad elegida y
+el destino de prueba dedicado, usa el acceso mínimo necesario y asigna explícitamente
+la responsabilidad de limpieza. No ejecutes pruebas en la nube de pago ni flujos de inicio de sesión en el portal desde
+los trabajos habituales de solicitudes de incorporación de cambios.
+
+El trabajo del SDK sin conexión instala y comprueba los perfiles de ML y Cosmos, y luego
+ejecuta sus pruebas de contrato y aislamiento sin autenticación. La ejecución de ML en vivo
+usa el adaptador de puntuación de la lección en un entorno remoto revisado y versionado;
+el perfil local del SDK no es ese entorno de ejecución. Registra las respuestas HTTP reales, válidas y
+malformadas, antes de la limpieza, no solo las excepciones del cliente.
+
+### Pruebas de documentación
+
+Desde la raíz del repositorio:
+
+```console
+npm ci
+npm run test:english
+npm run validate:english
+npm run test:markdown
+npm run validate:markdown
+npm run test:pdf
+```
+
+Estas comprobaciones usan el inventario en inglés, conservan los bloques de traducción generados
+y comprueban los destinos y anclajes locales. Las comprobaciones de Markdown también abarcan la raíz
+`AGENTS.md`. No demuestran que todas las URL externas o los servicios alojados estén
+disponibles. Inspecciona el documento renderizado que verá el estudiante después de cambios sustanciales
+en el diseño o el contenido.
+
+Usa `npm run test:browser` para probar el sitio web real y el flujo/del cuestionario, no solo una página del
+navegador en blanco. La lección 13 tiene pruebas independientes del grafo en el navegador. Cuando corresponda,
+usa `PUPPETEER_EXECUTABLE_PATH` o
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` para seleccionar un navegador compatible que esté instalado.
+Mantén activado su aislamiento y detén solo los procesos creados por la prueba.
+
+### Automatización de solicitudes de incorporación de cambios
+
+`.github/workflows/english-curriculum-validation.yml` es el flujo de trabajo principal de aceptación
+entre entornos de ejecución. `.github/workflows/curriculum-build-validation.yml`
+y `.github/workflows/codeql.yml` proporcionan compilaciones complementarias y/comprobaciones de seguridad.
+Cuando sea práctico, amplía los trabajos existentes en lugar de duplicar comprobaciones costosas.
+
+- Mantén las comprobaciones habituales de solicitudes de incorporación de cambios reproducibles, sin privilegios y sin
+  credenciales de Azure ni aprovisionamiento de pago.
+- Fija las acciones de terceros siguiendo la práctica existente del repositorio.
+  No ejecutes código de una solicitud de incorporación de cambios con un `pull_request_target`
+  token con privilegios.
+- Carga diagnósticos de errores útiles sin credenciales ni detalles de configuración privada. Un entorno omitido o bloqueado no es un entorno aprobado.
+  No se considera aprobado un entorno de ejecución omitido o bloqueado.
+- Al corregir un comportamiento, añade pruebas de regresión directamente relacionadas. Informa de la
+  revisión, el entorno y el resultado del comando que se probaron realmente.
+
+### Comprobaciones de calidad del código
+
 ```bash
 # Vue.js projects (quiz-app and visualization projects)
 cd quiz-app  # or visualization project folder
 npm run lint
 
-# Python notebooks - manual verification recommended
-# Ensure imports work and cells execute without errors
+# Python notebooks use the fresh-kernel runner and targeted assertions above.
+# Imports or syntax checks alone are not execution evidence.
 ```
 
+## Pautas de estilo del código
 
-## Guías de Estilo de Código
+### Python (Cuadernos de Jupyter)
 
-### Python (Jupyter Notebooks)
-- Sigue las guías de estilo PEP 8 para código Python
-- Usa nombres de variables claros que expliquen los datos que se están analizando
-- Incluye celdas de markdown con explicaciones antes de las celdas de código
-- Mantén las celdas de código enfocadas en conceptos u operaciones individuales
-- Utiliza pandas para manipulación de datos, matplotlib para visualización
-- Patrón común de importación:
+- Sigue las pautas de estilo PEP 8 para el código Python
+- Usa nombres de variables claros que expliquen los datos que se analizan
+- Incluye celdas Markdown con explicaciones antes de las celdas de código
+- Limita cada celda de código a un solo concepto u operación
+- Usa pandas para manipular datos y matplotlib para visualizarlos
+- Patrón de importación habitual:
   ```python
   import pandas as pd
   import numpy as np
   import matplotlib.pyplot as plt
   ```
 
-
 ### JavaScript/Vue.js
-- Sigue la guía de estilo de Vue.js 2 y las mejores prácticas
-- Configuración de ESLint en `quiz-app/package.json`
-- Usa componentes de archivo único de Vue (.vue files)
-- Mantén una arquitectura basada en componentes
-- Ejecuta `npm run lint` antes de confirmar cambios
 
-### Documentación en Markdown
+- Sigue los patrones y las prácticas recomendadas existentes para los componentes de Vue.js 3
+- Configuración de ESLint en `quiz-app/eslint.config.js`
+- Usa componentes de archivo único de Vue (archivos .vue)
+- Mantén una arquitectura basada en componentes
+- Ejecuta `npm run lint` antes de confirmar los cambios
+
+### Documentación Markdown
+
 - Usa una jerarquía clara de encabezados (# ## ### etc.)
 - Incluye bloques de código con especificadores de lenguaje
-- Agrega texto alternativo para imágenes
-- Enlaza a lecciones y recursos relacionados
-- Mantén longitudes de línea razonables para facilitar la lectura
+- Añade texto alternativo a las imágenes
+- Enlaza lecciones y recursos relacionados
+- Procura que las líneas tengan una longitud razonable para facilitar la lectura
+- Define los nuevos términos técnicos, explica por qué es importante un ejemplo y relaciónalo
+  con el concepto anterior. Prefiere un lenguaje claro y alentador a las promesas
+  de precisión o resultados garantizados.
+- En las nuevas guías de aprendizaje, presenta las secciones antes de las listas o el código. Desarrolla los ejemplos de código
+  partiendo de una base sencilla, añade una idea y luego presenta una
+  operación reutilizable; explica el resultado y los errores probables.
+- Conserva los anclajes útiles de los encabezados. Identifica claramente el pseudocódigo y el material histórico
+  y mantén alineadas las filas de las tablas con las definiciones de sus columnas.
+- Actualiza `study_guide.md` y `CHANGELOG.md` cuando un cambio afecte la ruta del estudiante
+  o la experiencia de aprendizaje admitida.
 
-### Organización de Archivos
-- Contenido de las lecciones en carpetas numeradas (01-definiendo-ciencia-de-datos, etc.)
-- Soluciones en subcarpetas dedicadas `solution/`
-- Las traducciones reflejan la estructura en inglés en la carpeta `translations/`
-- Mantén los archivos de datos en `data/` o carpetas específicas de las lecciones
+### Organización de archivos
 
-## Construcción y Despliegue
+- Contenido de las lecciones en carpetas numeradas (01-defining-data-science, etc.)
+- Soluciones en `solution/` subcarpetas específicas
+- Las traducciones replican la estructura del inglés en la `translations/` carpeta
+- Mantén los archivos de datos en `data/` o en carpetas específicas de la lección
 
-### Despliegue de la Aplicación de Cuestionarios
+## Compilación y despliegue
+
+### Despliegue de la aplicación de cuestionarios
+
 ```bash
 cd quiz-app
 
@@ -206,16 +356,25 @@ npm run build
 # Deploy dist/ folder to static hosting (Azure Static Web Apps, Netlify, etc.)
 ```
 
-### Despliegue de Azure Static Web Apps
-La aplicación quiz-app puede desplegarse en Azure Static Web Apps:
+### Despliegue en Azure Static Web Apps
+
+La aplicación quiz-app se puede desplegar en Azure Static Web Apps:
+
 1. Crea un recurso de Azure Static Web App
 2. Conéctalo al repositorio de GitHub
-3. Configura los ajustes de construcción:
+3. Configura los parámetros de compilación:
    - Ubicación de la aplicación: `quiz-app`
    - Ubicación de salida: `dist`
-4. El flujo de trabajo de GitHub Actions se encargará del despliegue automático al realizar un push
+4. Configura por separado el flujo de trabajo de alojamiento y verifica un enlace profundo desplegado
 
-### Sitio de Documentación
+Los flujos de trabajo de validación no configuran por sí solos el alojamiento de producción.
+Usa `public/staticwebapp.config.json`; `routes.json` obsoleto
+no es la configuración admitida. El archivo `quiz-app/dist` existente y registrado
+es una excepción deliberada a la regla de resultados generados: vuelve a compilarlo a partir de los cambios finales en las fuentes,
+nunca copies un paquete con hash de otra rama.
+
+### Sitio de documentación
+
 ```bash
 # Build PDF from Docsify (optional)
 npm run convert
@@ -226,14 +385,16 @@ npm run convert
 ```
 
 ### GitHub Codespaces
-- El repositorio incluye configuración de contenedor de desarrollo
-- Codespaces configura automáticamente el entorno de Python y Node.js
-- Abre el repositorio en Codespace a través de la interfaz de GitHub
-- Todas las dependencias se instalan automáticamente
 
-## Guías para Pull Requests
+- Este repositorio no incluye una configuración de contenedor de desarrollo
+- Sigue `INSTALLATION.md` en el entorno de Codespaces disponible
+- Abre el repositorio en Codespaces desde la interfaz de GitHub
+- Instala explícitamente las dependencias fijadas de Python y JavaScript
 
-### Antes de Enviar
+## Pautas para solicitudes de incorporación de cambios
+
+### Antes de enviar
+
 ```bash
 # For Vue.js changes in quiz-app
 cd quiz-app
@@ -244,123 +405,149 @@ npm run build
 npm run serve
 ```
 
-### Formato del Título de PR
+### Formato del título de la solicitud de incorporación de cambios
+
 - Usa títulos claros y descriptivos
-- Formato: `[Componente] Breve descripción`
+- Formato: `[Component] Brief description`
 - Ejemplos:
-  - `[Lección 7] Corrige error de importación en notebook de Python`
-  - `[Aplicación de Cuestionarios] Agrega traducción al alemán`
-  - `[Documentación] Actualiza README con nuevos requisitos`
+  - `[Lesson 7] Fix Python notebook import error`
+  - `[Quiz App] Add German translation`
+  - `[Docs] Update README with new prerequisites`
 
-### Verificaciones Requeridas
+### Comprobaciones obligatorias
+
 - Asegúrate de que todo el código se ejecute sin errores
-- Verifica que los notebooks se ejecuten completamente
-- Confirma que las aplicaciones Vue.js se construyan correctamente
-- Comprueba que los enlaces de la documentación funcionen
-- Prueba la aplicación de cuestionarios si fue modificada
-- Verifica que las traducciones mantengan una estructura consistente
+- Verifica que se ejecuten los cuadernos de referencia y las celdas declaradas de configuración de ejercicios;
+  conserva los ejercicios intencionales y las excepciones didácticas definidas de forma precisa
+- Confirma que las aplicaciones de Vue.js se compilen correctamente
+- Comprueba que funcionen los enlaces de la documentación
+- Prueba la aplicación de cuestionarios si se ha modificado
+- Verifica que las traducciones generadas no relacionadas/permanezcan sin cambios
+- Comprueba por separado las validaciones pertinentes de R, bases de datos, hojas de cálculo, navegador y nube;
+  documenta las comprobaciones no disponibles en lugar de afirmar que una ejecución local correcta
+  demuestra que todo el curso funciona
 
-### Guías de Contribución
+### Pautas de contribución
+
 - Sigue el estilo y los patrones de código existentes
-- Agrega comentarios explicativos para lógica compleja
-- Actualiza la documentación relevante
-- Prueba los cambios en diferentes módulos de lecciones si aplica
+- Añade comentarios explicativos para la lógica compleja
+- Actualiza la documentación pertinente
+- Prueba los cambios en distintos módulos de lecciones, si corresponde
 - Revisa el archivo CONTRIBUTING.md
 
-## Notas Adicionales
+## Notas adicionales
 
-### Bibliotecas Comunes Utilizadas
+### Bibliotecas de uso común
+
 - **pandas**: Manipulación y análisis de datos
 - **numpy**: Computación numérica
-- **matplotlib**: Visualización y gráficos de datos
+- **matplotlib**: Visualización y trazado de datos
 - **seaborn**: Visualización estadística de datos (algunas lecciones)
 - **scikit-learn**: Aprendizaje automático (lecciones avanzadas)
 
-### Trabajando con Archivos de Datos
-- Archivos de datos ubicados en la carpeta `data/` o directorios específicos de las lecciones
-- La mayoría de los notebooks esperan archivos de datos en rutas relativas
-- Los archivos CSV son el formato principal de datos
-- Algunas lecciones utilizan JSON para ejemplos de datos no relacionales
+### Trabajo con archivos de datos
 
-### Soporte Multilingüe
-- Más de 40 traducciones de idiomas mediante GitHub Actions automatizadas
-- Flujo de trabajo de traducción en `.github/workflows/co-op-translator.yml`
-- Traducciones en la carpeta `translations/` con códigos de idioma
-- Traducciones de cuestionarios en `quiz-app/src/assets/translations/`
+- Archivos de datos ubicados en la `data/` carpeta o en directorios específicos de las lecciones
+- La mayoría de los cuadernos espera encontrar archivos de datos en rutas relativas
+- Los archivos CSV son el formato de datos principal
+- Algunas lecciones usan JSON para ejemplos de datos no relacionales
 
-### Opciones de Entorno de Desarrollo
-1. **Desarrollo Local**: Instala Python, Jupyter, Node.js localmente
-2. **GitHub Codespaces**: Entorno de desarrollo instantáneo basado en la nube
-3. **Contenedores de Desarrollo en VS Code**: Desarrollo local basado en contenedores
-4. **Binder**: Lanza notebooks en la nube (si está configurado)
+### Compatibilidad multilingüe
 
-### Guías de Contenido de las Lecciones
-- Cada lección es autónoma pero se basa en conceptos previos
-- Cuestionarios previos a la lección evalúan conocimientos previos
-- Cuestionarios posteriores a la lección refuerzan el aprendizaje
-- Las tareas proporcionan práctica práctica
-- Los sketchnotes ofrecen resúmenes visuales
+- Más de 40 traducciones de idiomas con instrucciones de Co-op Translator en el repositorio
+- El YAML de Co-op Translator es una plantilla de/referencia en
+  `.github/PULL_REQUEST_TEMPLATE/`; no se ejecuta desde ese directorio
+- Las traducciones están en la `translations/` carpeta con códigos de idioma
+- Las traducciones de los cuestionarios están en la `quiz-app/src/assets/translations/`
 
-### Solución de Problemas Comunes
+### Opciones del entorno de desarrollo
 
-**Problemas con el Kernel de Jupyter:**
+1. **Desarrollo local**: Instala Python, Jupyter y Node.js localmente
+2. **GitHub Codespaces**: Entorno de desarrollo alojado en el navegador con la configuración específica del curso
+3. **Contenedores personalizados**: Entornos administrados por colaboradores; no se proporciona ninguna configuración de Dev Container
+4. **Otros servicios de alojamiento de cuadernos**: Entornos opcionales que requieren sus propias comprobaciones de dependencias y ejecución
+
+### Directrices para el contenido de las lecciones
+
+- Cada lección es independiente, pero se basa en conceptos anteriores
+- Los cuestionarios previos a las lecciones evalúan los conocimientos previos
+- Los cuestionarios posteriores a las lecciones refuerzan el aprendizaje
+- Las tareas ofrecen práctica práctica
+- Los apuntes visuales ofrecen resúmenes gráficos
+
+### Solución de problemas comunes
+
+**Problemas con el kernel de Jupyter:**
+
 ```bash
 # Ensure correct kernel is installed
 python -m ipykernel install --user --name=datascience
 ```
 
-**Fallos en npm Install:**
+**Fallos de instalación de npm:**
+
 ```bash
-# Clear npm cache and retry
-npm cache clean --force
-rm -rf node_modules package-lock.json
-npm install
+# Verify the cache and restore the checked-in dependency versions
+npm cache verify
+npm ci
 ```
 
-**Errores de Importación en Notebooks:**
-- Verifica que todas las bibliotecas requeridas estén instaladas
-- Comprueba la compatibilidad de la versión de Python (se recomienda Python 3.7+)
+**Errores de importación en los cuadernos:**
+
+- Comprueba que estén instaladas todas las bibliotecas necesarias
+- Usa Python 3.12 o 3.13 para el perfil local del curso; Azure ML tiene un perfil de dependencias independiente
 - Asegúrate de que el entorno virtual esté activado
 
-**Docsify No Carga:**
-- Verifica que estés sirviendo desde la raíz del repositorio
+**Docsify no se carga:**
+
+- Comprueba que estés sirviendo el contenido desde la raíz del repositorio
 - Comprueba que `index.html` exista
 - Asegúrate de tener acceso adecuado a la red (puerto 3000)
 
-### Consideraciones de Rendimiento
-- Los conjuntos de datos grandes pueden tardar en cargarse en los notebooks
-- La renderización de visualizaciones puede ser lenta para gráficos complejos
-- El servidor de desarrollo de Vue.js permite recarga en caliente para iteración rápida
-- Las construcciones de producción están optimizadas y minificadas
+### Consideraciones de rendimiento
 
-### Notas de Seguridad
-- No se deben comprometer datos sensibles ni credenciales
-- Usa variables de entorno para cualquier clave API en lecciones en la nube
-- Las lecciones relacionadas con Azure pueden requerir credenciales de cuenta de Azure
-- Mantén las dependencias actualizadas para parches de seguridad
+- Los conjuntos de datos grandes pueden tardar en cargarse en los cuadernos
+- La representación de visualizaciones puede ser lenta en gráficos complejos
+- El servidor de desarrollo de Vue.js permite la recarga en caliente para iterar rápidamente
+- Las compilaciones de producción están optimizadas y minimizadas
 
-## Contribuyendo a las Traducciones
-- Traducciones automatizadas gestionadas mediante GitHub Actions
-- Correcciones manuales son bienvenidas para mejorar la precisión de las traducciones
-- Sigue la estructura de carpetas de traducción existente
+### Notas de seguridad
+
+- No se deben incluir datos confidenciales ni credenciales en el repositorio
+- Prefiere el método documentado de autenticación de Azure sin claves. No incluyas
+  identidades de cuenta, credenciales, fuentes de paquetes privadas ni cadenas de conexión
+  en ejemplos, capturas de pantalla, resultados de cuadernos o informes públicos.
+- Las lecciones relacionadas con Azure pueden requerir credenciales de una cuenta de Azure
+- Mantén las dependencias actualizadas para recibir parches de seguridad
+
+## Contribuir a las traducciones
+
+- Sigue el proceso de traducción de los mantenedores; no actives ni cambies
+  la automatización de traducciones como parte de una actualización solo en inglés
+- Se agradecen las correcciones manuales para mejorar la precisión de las traducciones
+- Sigue la estructura existente de carpetas de traducción
 - Actualiza los enlaces de los cuestionarios para incluir el parámetro de idioma: `?loc=fr`
-- Prueba las lecciones traducidas para verificar su correcta visualización
+- Prueba que las lecciones traducidas se muestren correctamente
 
-## Recursos Relacionados
+## Recursos relacionados
+
 - Plan de estudios principal: https://aka.ms/datascience-beginners
-- Microsoft Learn: https://docs.microsoft.com/learn/
-- Student Hub: https://docs.microsoft.com/learn/student-hub
-- Foro de Discusión: https://github.com/microsoft/Data-Science-For-Beginners/discussions
-- Otros planes de estudios de Microsoft: ML for Beginners, AI for Beginners, Web Dev for Beginners
+- Microsoft Learn: https://learn.microsoft.com/training/
+- Centro para estudiantes: https://learn.microsoft.com/training/student-hub/
+- Canal exclusivo de Discord: https://aka.ms/foundry/discord
+- Otros planes de estudios de Microsoft: ML para principiantes, IA para principiantes, Desarrollo web para principiantes
 
-## Mantenimiento del Proyecto
-- Actualizaciones regulares para mantener el contenido actualizado
-- Contribuciones de la comunidad son bienvenidas
-- Problemas rastreados en GitHub
-- PRs revisados por los mantenedores del plan de estudios
-- Revisiones y actualizaciones de contenido mensuales
+## Mantenimiento del proyecto
+
+- Actualizaciones periódicas para mantener el contenido al día
+- Se agradecen las contribuciones de la comunidad
+- Incidencias registradas en GitHub
+- Las solicitudes de incorporación de cambios son revisadas por los mantenedores del plan de estudios
+- Revisiones y actualizaciones mensuales del contenido
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

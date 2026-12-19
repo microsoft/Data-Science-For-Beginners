@@ -1,17 +1,18 @@
-# ויזואליזציה של התפלגויות
+# המחשת התפלגויות
 
-|![סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/he/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
+|![ סקיצת המחשה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| ויזואליזציה של התפלגויות - _סקיצה מאת [@nitya](https://twitter.com/nitya)_ |
+| המחשת התפלגויות – _סקיצת המחשה מאת [@nitya](https://twitter.com/nitya)_ |
 
-בשיעור הקודם למדתם כמה עובדות מעניינות על מערך נתונים של ציפורים ממינסוטה. זיהיתם נתונים שגויים על ידי ויזואליזציה של ערכים חריגים ובחנתם את ההבדלים בין קטגוריות ציפורים לפי האורך המרבי שלהן.
+בשיעור הקודם בדקתם ערכי מוטת כנפיים חשודים והשוויתם בין קטגוריות של עופות לפי אורך. כאן תבדקו כיצד המדידות מתפלגות בין המינים הרשומים. ערך חשוד ראוי לבדיקה; חריג אינו בהכרח שגיאה.
 
-## [שאלון לפני השיעור](https://ff-quizzes.netlify.app/en/ds/quiz/18)
-## חקר מערך הנתונים של הציפורים
+## [בחן לפני ההרצאה](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-דרך נוספת לחקור נתונים היא על ידי בחינת ההתפלגות שלהם, כלומר איך הנתונים מאורגנים לאורך ציר. אולי, לדוגמה, תרצו ללמוד על ההתפלגות הכללית, עבור מערך הנתונים הזה, של מוטת הכנפיים המרבית או מסת הגוף המרבית של ציפורי מינסוטה.
+## חקרו את מערך הנתונים של העופות
 
-בואו נגלה כמה עובדות על התפלגויות הנתונים במערך הנתונים הזה. בקובץ _notebook.ipynb_ שנמצא בתיקיית השיעור, ייבאו את Pandas, Matplotlib ואת הנתונים שלכם:
+דרך נוספת לחקור נתונים היא לבחון את ההתפלגות שלהם, כלומר את האופן שבו הנתונים מאורגנים לאורך ציר. למשל, אולי תרצו ללמוד על ההתפלגות הכללית של מוטת הכנפיים המרבית או של מסת הגוף המרבית של עופות ממינסוטה במערך הנתונים הזה. 
+
+בואו נגלה כמה עובדות על התפלגויות הנתונים במערך הנתונים הזה. בקובץ _notebook.ipynb_ שבתיקיית השורש של תיקיית השיעור, ייבאו את Pandas, את Matplotlib ואת הנתונים שלכם:
 
 ```python
 import pandas as pd
@@ -20,15 +21,16 @@ birds = pd.read_csv('../../data/birds.csv')
 birds.head()
 ```
 
-|      | שם                          | שם מדעי                | קטגוריה               | סדר          | משפחה   | סוג         | סטטוס שימור         | אורך מינימלי | אורך מקסימלי | מסה מינימלית | מסה מקסימלית | מוטת כנפיים מינימלית | מוטת כנפיים מקסימלית |
-| ---: | :-------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------:    | --------:    | ----------:  | ----------:  | ----------:          | ----------:          |
-|    0 | ברווז שרוק שחור-בטן        | Dendrocygna autumnalis | ברווזים/אווזים/עופות מים | Anseriformes | Anatidae | Dendrocygna | LC                 |        47     |        56     |         652   |        1020   |          76          |          94          |
-|    1 | ברווז שרוק חום              | Dendrocygna bicolor    | ברווזים/אווזים/עופות מים | Anseriformes | Anatidae | Dendrocygna | LC                 |        45     |        53     |         712   |        1050   |          85          |          93          |
-|    2 | אווז השלג                   | Anser caerulescens     | ברווזים/אווזים/עופות מים | Anseriformes | Anatidae | Anser       | LC                 |        64     |        79     |        2050   |        4050   |         135          |         165          |
-|    3 | אווז רוס                    | Anser rossii           | ברווזים/אווזים/עופות מים | Anseriformes | Anatidae | Anser       | LC                 |      57.3     |        64     |        1066   |        1567   |         113          |         116          |
-|    4 | אווז לבן-מצח גדול           | Anser albifrons        | ברווזים/אווזים/עופות מים | Anseriformes | Anatidae | Anser       | LC                 |        64     |        81     |        1930   |        3310   |         130          |         165          |
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | ברווז שורק שחור-בטן | Dendrocygna autumnalis | ברווזים/אווזים/עופות מים | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | ברווז שורק חום       | Dendrocygna bicolor    | ברווזים/אווזים/עופות מים | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | אווז שלג                   | Anser caerulescens     | ברווזים/אווזים/עופות מים | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | אווז רוס                 | Anser rossii           | ברווזים/אווזים/עופות מים | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | אווז לבן-מצח גדול  | Anser albifrons        | ברווזים/אווזים/עופות מים | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-באופן כללי, ניתן לבחון במהירות את אופן ההתפלגות של הנתונים באמצעות תרשים פיזור, כפי שעשינו בשיעור הקודם:
+
+באופן כללי, אפשר להתרשם במהירות מאופן התפלגות הנתונים באמצעות תרשים פיזור, כפי שעשינו בשיעור הקודם:
 
 ```python
 birds.plot(kind='scatter',x='MaxLength',y='Order',figsize=(12,8))
@@ -39,44 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
-![אורך מקסימלי לפי סדר](../../../../3-Data-Visualization/10-visualization-distributions/images/scatter-wb.png)
 
-זה נותן מבט כללי על ההתפלגות של אורך הגוף לפי סדר הציפורים, אך זו אינה הדרך האופטימלית להציג התפלגויות אמיתיות. משימה זו מתבצעת בדרך כלל על ידי יצירת היסטוגרמה.
+![האורך המרבי לפי סדר](../../../../translated_images/he/scatter-wb.9d98b0ed7f0388af.webp)
+
+כל נקודה מייצגת את האורך המרבי בסנטימטרים של מין אחד, בקיבוץ לפי סדר ביולוגי. כדי לראות כמה מינים נופלים בכל טווח מדידה, השתמשו בהיסטוגרמה.
 
 ## עבודה עם היסטוגרמות
 
-Matplotlib מציעה דרכים מצוינות לויזואליזציה של התפלגות נתונים באמצעות היסטוגרמות. סוג תרשים זה דומה לתרשים עמודות שבו ההתפלגות נראית דרך עלייה וירידה של העמודות. כדי לבנות היסטוגרמה, יש צורך בנתונים מספריים. ניתן לבנות היסטוגרמה על ידי הגדרת סוג התרשים כ-'hist'. תרשים זה מציג את ההתפלגות של MaxBodyMass עבור כל טווח הנתונים המספריים במערך הנתונים. על ידי חלוקת מערך הנתונים למקטעים קטנים יותר, ניתן להציג את התפלגות הערכים:
+היסטוגרמה **היסטוגרמה** מחלקת ערכים מספריים למרווחים הנקראים **מחלקות**, ואז סופרת את התצפיות בכל מרווח. בניגוד לתרשים עמודות של קטגוריות בעלות שמות, הציר האופקי שלה מבוסס על סולם מספרי. כאן, `kind='hist'` מציירת היסטוגרמה של מסת הגוף המרבית; כל שורה סופרת מין אחד, ולא עוף בודד.
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![התפלגות על פני כל מערך הנתונים](../../../../3-Data-Visualization/10-visualization-distributions/images/dist1-wb.png)
 
-כפי שניתן לראות, רוב 400+ הציפורים במערך הנתונים הזה נמצאות בטווח של מתחת ל-2000 עבור מסת הגוף המרבית שלהן. ניתן לקבל תובנות נוספות על ידי שינוי הפרמטר `bins` למספר גבוה יותר, כמו 30:
+![התפלגות בכל מערך הנתונים](../../../../translated_images/he/dist1-wb.0d0cac82e2974fbb.webp)
+
+לרוב המינים הרשומים מסת גוף מרבית הנמוכה מ־2,000 גרם. נסו להשתמש ב־30 מחלקות במקום ב־10 כדי לראות פרטים עדינים יותר. בחירת המחלקות משנה את התצוגה, אך לא את התצפיות שבבסיס הנתונים:
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![התפלגות על פני כל מערך הנתונים עם פרמטר bins גדול יותר](../../../../3-Data-Visualization/10-visualization-distributions/images/dist2-wb.png)
 
-תרשים זה מציג את ההתפלגות בצורה מעט יותר מפורטת. ניתן ליצור תרשים פחות מוטה שמאלה על ידי בחירת נתונים בטווח מסוים בלבד:
+![התפלגות בכל מערך הנתונים עם פרמטר מחלקות גדול יותר](../../../../translated_images/he/dist2-wb.2c0a7a3499b2fbf5.webp)
 
-סננו את הנתונים כך שיכללו רק ציפורים שמסת הגוף שלהן מתחת ל-60, והציגו 40 `bins`:
+ההתפלגות המלאה היא **מוטה ימינה**: רוב התצפיות נמצאות בקצה הנמוך, עם זנב ארוך לכיוון המסות הגדולות יותר. כדי לחקור מינים קטנים יותר, בחרו תת־קבוצה — אך תארו בבירור את המסנן, כי התרשים החדש כבר אינו מייצג את כל המינים.
+
+בחרו מינים שמסת הגוף המרבית שלהם גדולה מ־1 גרם וקטנה מ־60 גרם, והשתמשו ב־40 מחלקות:
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
-![היסטוגרמה מסוננת](../../../../3-Data-Visualization/10-visualization-distributions/images/dist3-wb.png)
 
-✅ נסו מסננים ונקודות נתונים אחרות. כדי לראות את ההתפלגות המלאה של הנתונים, הסירו את המסנן `['MaxBodyMass']` כדי להציג התפלגויות עם תוויות.
+![היסטוגרמה מסוננת](../../../../translated_images/he/dist3-wb.64b88db7f9780200.webp)
 
-ההיסטוגרמה מציעה גם שיפורים נחמדים בצבעים ובתוויות שכדאי לנסות.
+✅ כדי לחזור להתפלגות המלאה, הציגו `birds['MaxBodyMass']` במקום `filteredBirds['MaxBodyMass']`. בחירת עמודה וסינון שורות הן פעולות שונות.
 
-צרו היסטוגרמה דו-ממדית כדי להשוות בין שתי התפלגויות. בואו נשווה בין `MaxBodyMass` ל-`MaxLength`. Matplotlib מציעה דרך מובנית להראות התכנסות באמצעות צבעים בהירים יותר:
+אפשר גם לנסות כמה שיפורים נחמדים לצבעים ולתוויות בהיסטוגרמה:
+
+היסטוגרמה **היסטוגרמה דו־ממדית** מחלקת שני צירים מספריים לתאים מלבניים. צבעו של כל מלבן מראה כמה תצפיות נמצאות בצמד הטווחים הזה. השוו בין מסת הגוף המרבית בגרמים לבין האורך המרבי בסנטימטרים:
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -84,18 +93,21 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-נראה שיש מתאם צפוי בין שני האלמנטים הללו לאורך ציר צפוי, עם נקודת התכנסות חזקה במיוחד:
 
-![תרשים דו-ממדי](../../../../3-Data-Visualization/10-visualization-distributions/images/2D-wb.png)
+סרגל הצבעים מציג את מספר המינים, ולא את עוצמת המתאם. בדקו היכן התצפיות מתקבצות, ואז בדקו אם הקשר הנראה לעין נשמר גם בבחירות שונות של מחלקות.
 
-היסטוגרמות עובדות היטב כברירת מחדל עבור נתונים מספריים. מה אם תרצו לראות התפלגויות לפי נתונים טקסטואליים?
+![תרשים דו־ממדי](../../../../translated_images/he/2D-wb.ae22fdd33936507a.webp)
 
-## חקר מערך הנתונים להתפלגויות לפי נתונים טקסטואליים
+היסטוגרמות מתאימות היטב כברירת מחדל לנתונים מספריים. מה עושים אם רוצים לראות התפלגויות לפי נתוני טקסט? 
 
-מערך הנתונים הזה כולל גם מידע טוב על קטגוריית הציפורים, סוגן, מינן ומשפחתן, כמו גם על סטטוס השימור שלהן. בואו נחקור את המידע על סטטוס השימור. מהי ההתפלגות של הציפורים לפי סטטוס השימור שלהן?
+## חקרו התפלגויות במערך הנתונים באמצעות נתוני טקסט 
 
-> ✅ במערך הנתונים, נעשה שימוש בכמה ראשי תיבות לתיאור סטטוס השימור. ראשי תיבות אלו מגיעים מ-[קטגוריות הרשימה האדומה של IUCN](https://www.iucnredlist.org/), ארגון שמקטלג את הסטטוס של מינים.
+מערך הנתונים הזה כולל גם מידע שימושי על קטגוריית העוף ועל הסוג, המין והמשפחה שלו, וכן על מצב השימור שלו. בואו נעמיק במידע הזה על השימור. כיצד העופות מתפלגים לפי מצב השימור שלהם?
+
+> ✅ במערך הנתונים נעשה שימוש בכמה ראשי תיבות לתיאור מצב השימור. ראשי התיבות האלה לקוחים מ [קטגוריות הרשימה האדומה של IUCN](https://www.iucnredlist.org/), ארגון המתעד את מצבם של מינים.
 > 
 > - CR: בסכנת הכחדה חמורה
 > - EN: בסכנת הכחדה
@@ -104,38 +116,31 @@ hist = ax.hist2d(x, y)
 > - NT: קרוב לסיכון
 > - VU: פגיע
 
-אלו ערכים מבוססי טקסט ולכן תצטרכו לבצע המרה כדי ליצור היסטוגרמה. השתמשו ב-DataFrame המסונן של הציפורים, והציגו את סטטוס השימור שלהן לצד מוטת הכנפיים המינימלית שלהן. מה אתם רואים?
+קבצו את מוטות הכנפיים המזעריות המספריות לפי מצב שימור. השתמשו באותם גבולות מחלקות לכל הקבוצות, כדי שאפשר יהיה להשוות בין הספירות. כאן אנחנו **מערימים** את הספירות: הגובה הכולל מייצג את מספר כל המינים באותה מחלקה. לעומת זאת, **הצבה בשכבות**, מציירת סרגלים שקופים זה על גבי זה, בלי לחבר את הגבהים שלהם. ציר ה־y מציג ספירה, ולא מוטת כנפיים או מסה.
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
-![מוטת כנפיים וסטטוס שימור](../../../../3-Data-Visualization/10-visualization-distributions/images/histogram-conservation-wb.png)
+![מוטת כנפיים ומצב שימור בקיבוץ](../../../../translated_images/he/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-נראה שאין מתאם טוב בין מוטת הכנפיים המינימלית לסטטוס השימור. בדקו אלמנטים אחרים במערך הנתונים באמצעות שיטה זו. תוכלו לנסות מסננים שונים גם כן. האם אתם מוצאים מתאם כלשהו?
+המדגם המסונן כולל 179 מינים בקטגוריית LC, 10 ב־NT, 3 ב־VU ואחד ב־EN; בקטגוריות EX ו־CR אין תצפיות. לכן הספירות הגולמיות משקפות בעיקר את קבוצת LC, ולא מעידות על כך שמוטת כנפיים מנבאת מצב שימור. בדקו שיעורים או מסננים אחרים לפני שתגבשו מסקנה. האיור ההיסטורי שלמעלה קדם לגרסה עם מחלקות משותפות ועמודות מוערמות; התרשים הנוכחי שלכם אמור להציג את התוויות והספירות המצוינות בקוד.
 
 ## תרשימי צפיפות
 
-ייתכן ששמתם לב שההיסטוגרמות שראינו עד כה הן 'מדורגות' ואינן זורמות בצורה חלקה בקשת. כדי להציג תרשים צפיפות חלק יותר, תוכלו לנסות תרשים צפיפות.
+אומדן צפיפות **אומדן צפיפות גרעיני (KDE)** מצייר אומדן חלק של התפלגות מספרית. הציר האנכי הוא צפיפות הסתברות, ולא ספירה: השטח מתחת לעקומה מנורמלת הוא 1. אין לכך קשר לצפיפות אוכלוסיית העופות, שלצורך חישובה דרוש מספר העופות הבודדים ליחידת שטח.
 
-כדי לעבוד עם תרשימי צפיפות, הכירו ספריית תרשימים חדשה, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html).
+כדי לעבוד עם תרשימי צפיפות, הכירו ספריית תרשימים חדשה, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
 טענו את Seaborn ונסו תרשים צפיפות בסיסי:
 
@@ -145,65 +150,81 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
-![תרשים צפיפות](../../../../3-Data-Visualization/10-visualization-distributions/images/density1.png)
 
-ניתן לראות כיצד התרשים משקף את הקודם עבור נתוני מוטת הכנפיים המינימלית; הוא פשוט חלק יותר. לפי התיעוד של Seaborn, "בהשוואה להיסטוגרמה, KDE יכול להפיק תרשים שהוא פחות עמוס ויותר ניתן לפרשנות, במיוחד כאשר מציירים התפלגויות מרובות. אך יש לו פוטנציאל להכניס עיוותים אם ההתפלגות הבסיסית מוגבלת או לא חלקה. כמו בהיסטוגרמה, איכות הייצוג תלויה גם בבחירת פרמטרי החלקה טובים." [מקור](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) במילים אחרות, ערכים חריגים, כמו תמיד, יגרמו לתרשימים שלכם להתנהג בצורה לא צפויה.
+![תרשים צפיפות](../../../../translated_images/he/density1.8801043bd4af2567.webp)
 
-אם תרצו לחזור לקו המשונן של MaxBodyMass בתרשים השני שבניתם, תוכלו להחליק אותו היטב על ידי יצירתו מחדש בשיטה זו:
+העקומה מסכמת את אותם ערכי מוטת כנפיים מזערית כמו ההיסטוגרמה, אך אי אפשר להשוות ישירות את גובהה לגובה של עמודת ספירה. כפי ש [התיעוד של Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) מסביר, החלקה עלולה להסתיר מבנה או לחרוג מגבולות תקפים. תצפיות חריגות הן סיבה לבדוק את הנתונים, ולא סיבה אוטומטית להסיר אותן.
+
+כעת אמדו את ההתפלגות של מסת הגוף המרבית. האומדן מחשב צפיפות מהתצפיות המקוריות; הוא אינו מחליק את הגבהים של היסטוגרמה קיימת:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
-![קו מסת גוף חלק](../../../../3-Data-Visualization/10-visualization-distributions/images/density2.png)
 
-אם תרצו קו חלק, אך לא חלק מדי, ערכו את הפרמטר `bw_adjust`:
+![קו מסת גוף מוחלק](../../../../translated_images/he/density2.8e7647257060ff54.webp)
+
+רוחב הפס **רוחב הפס** קובע את מידת ההחלקה. ערך קטן יותר `bw_adjust` חושף יותר שונות מקומית; ערך גדול יותר מחליק יותר. אף אחת מההגדרות אינה מדויקת יותר באופן אוטומטי:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
-![קו מסת גוף פחות חלק](../../../../3-Data-Visualization/10-visualization-distributions/images/density3.png)
 
-✅ קראו על הפרמטרים הזמינים עבור סוג תרשים זה ונסו אותם!
+![קו מסת גוף פחות מוחלק](../../../../translated_images/he/density3.84ae27da82f31e6b.webp)
 
-סוג תרשים זה מציע ויזואליזציות מסבירות בצורה יפהפייה. עם כמה שורות קוד, לדוגמה, תוכלו להציג את צפיפות מסת הגוף המרבית לפי סדר הציפורים:
+✅ קראו על הפרמטרים הזמינים לסוג תרשים זה והתנסו!
+
+השוו התפלגויות של מסת גוף לפי סדר ביולוגי. עם `common_norm=False`, השטח מתחת לעקומה של כל קבוצה הוא 1, ולכן משווים צורות ולא גדלי קבוצות. השאירו לצד התרשים טבלת ספירות שתציג כמה נתונים תומכים בכל עקומה:
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
 ```
 
-![מסת גוף לפי סדר](../../../../3-Data-Visualization/10-visualization-distributions/images/density4.png)
+![מסת גוף לפי סדר](../../../../translated_images/he/density4.e9d6c033f15c500f.webp)
 
-תוכלו גם למפות את הצפיפות של כמה משתנים בתרשים אחד. בדקו את האורך המרבי והמינימלי של ציפור בהשוואה לסטטוס השימור שלה:
+אפשר גם להשוות בין שני משתנים. אומדן צפיפות גרעיני (KDE) דורש מספיק תצפיות משתנות. השאירו את כל המינים כנקודות, אך אמדו צפיפות רק לקבוצות שיש בהן לפחות חמש תצפיות ומטריצת שונות משותפת שאינה סינגולרית (שונות בשני הכיוונים). תנאי הסף הזה לצורכי לימוד אינו מבטיח אמינות סטטיסטית.
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
-![צפיפויות מרובות, חופפות](../../../../3-Data-Visualization/10-visualization-distributions/images/multi.png)
+![כמה צפיפויות זו על גבי זו](../../../../translated_images/he/multi.56548caa9eae8d0f.webp)
 
-אולי כדאי לחקור האם האשכול של ציפורים 'פגיעות' לפי אורכן הוא משמעותי או לא.
+שלוש התצפיות בקטגוריית VU והתצפית היחידה בקטגוריית EN נשארות גלויות כנקודות, ולא כקווי מתאר של צפיפות שאינם אמינים. בדקו אם מדגם גדול יותר יתמוך בקיבוץ הנראה לעין לפני שתפרשו אותו.
 
 ## 🚀 אתגר
 
-היסטוגרמות הן סוג תרשים מתוחכם יותר מאשר תרשימי פיזור, עמודות או קווים בסיסיים. חפשו באינטרנט דוגמאות טובות לשימוש בהיסטוגרמות. כיצד הן משמשות, מה הן מדגימות, ובאילו תחומים או תחומי מחקר הן נוטות להיות בשימוש?
+מצאו דוגמאות להיסטוגרמות מתחום אחר. איזו מדידה מוצגת, מה סופרת כל מחלקה, וכיצד רוחב המחלקה משפיע על הסיפור? תרשים מורכב יותר אינו בהכרח שימושי יותר.
 
-## [שאלון לאחר השיעור](https://ff-quizzes.netlify.app/en/ds/quiz/19)
+## [בחן לאחר ההרצאה](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## סקירה ולימוד עצמי
+## חזרה ולימוד עצמי
 
-בשיעור זה השתמשתם ב-Matplotlib והתחלתם לעבוד עם Seaborn כדי להציג תרשימים מתוחכמים יותר. בצעו מחקר על `kdeplot` ב-Seaborn, "עקומת צפיפות הסתברות רציפה בממד אחד או יותר". קראו את [התיעוד](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) כדי להבין כיצד הוא עובד.
+בשיעור הזה השתמשתם ב־Matplotlib והתחלתם לעבוד עם Seaborn כדי להציג תרשימים מתוחכמים יותר. חקרו את הנושא `kdeplot` ב־Seaborn, "עקומת צפיפות הסתברות רציפה בממד אחד או יותר". עברו על [התיעוד](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) כדי להבין כיצד היא פועלת.
 
-## משימה
+## מטלה
 
-[יישמו את הכישורים שלכם](assignment.md)
+[יישמו את המיומנויות שלכם](assignment.md)
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי-דיוקים. המסמך המקורי בשפתו המקורית נחשב למקור הסמכותי. למידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אנושי. איננו נושאים באחריות לכל אי-הבנה או פרשנות שגויה הנובעת משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

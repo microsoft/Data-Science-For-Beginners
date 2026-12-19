@@ -1,24 +1,24 @@
-# Visualisera relationer: Allt om honung 🍯
+# Visualisera samband: All About Honey 🍯
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
+|![ Sketchnnteckning av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Visualisera relationer - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
+|Visualisera samband – _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 
-Fortsätt med naturfokuset i vår forskning och upptäck intressanta visualiseringar för att visa relationerna mellan olika typer av honung, baserat på ett dataset från [United States Department of Agriculture](https://www.nass.usda.gov/About_NASS/index.php).
+Fortsätt med våra naturinriktade exempel och utforska samband mellan honungsproduktion, antal bisamhällen, avkastning och pris med hjälp av en datamängd som hämtats från [USA:s jordbruksdepartement](https://www.nass.usda.gov/About_NASS/index.php). Raderna beskriver delstater och år, inte honungssorter.
 
-Detta dataset, som innehåller cirka 600 poster, visar honungsproduktionen i många amerikanska delstater. Du kan till exempel undersöka antalet bisamhällen, avkastning per samhälle, total produktion, lager, pris per pound och värdet av den producerade honungen i en viss delstat från 1998-2012, med en rad per år för varje delstat.
+Den här historiska datamängden innehåller 626 observationer från 44 amerikanska delstater under 1998–2012, med en rad per rapporterande delstat/och år. Täckningen varierar mellan åren. Priserna anges i nominella USD per pund (och är inte inflationsjusterade); produktionen mäts i pund och avkastningen i pund per bisamhälle. Observationerna kan visa samband, men kan inte fastställa vad som orsakade förändringar i binas hälsa eller beskriva dagens förhållanden.
 
-Det kan vara intressant att visualisera relationen mellan en viss delstats produktion per år och till exempel priset på honung i den delstaten. Alternativt kan du visualisera relationen mellan delstaternas honungsavkastning per samhälle. Denna tidsperiod täcker den förödande 'CCD' eller 'Colony Collapse Disorder', som först observerades 2006 (http://npic.orst.edu/envir/ccd.html), vilket gör detta dataset särskilt tankeväckande att studera. 🐝
+Du kan undersöka hur produktion och pris varierar inom en delstat eller jämföra avkastningen per bisamhälle mellan delstater. Perioden överlappar med rapporter om [kolonikollapsstörning](https://npic.orst.edu/envir/ccd.html), men den här datamängden innehåller inga direkta mått på den störningen, sjukdomar eller enskilda bins hälsa.
 
 ## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-I den här lektionen kan du använda Seaborn, som du har använt tidigare, som ett bra bibliotek för att visualisera relationer mellan variabler. Särskilt intressant är användningen av Seaborns `relplot`-funktion, som möjliggör spridningsdiagram och linjediagram för att snabbt visualisera '[statistiska relationer](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)', vilket hjälper dataforskaren att bättre förstå hur variabler relaterar till varandra.
+I den här lektionen kan du använda Seaborn, som du har använt tidigare, som ett bra bibliotek för att visualisera samband mellan variabler. Särskilt intressant är användningen av Seaborns `relplot` funktion som snabbt visualiserar ”[statistiska samband](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)” med hjälp av punktdiagram och linjediagram, så att dataanalytikern lättare kan förstå hur variablerna förhåller sig till varandra.
 
-## Spridningsdiagram
+## Punktdiagram
 
-Använd ett spridningsdiagram för att visa hur priset på honung har utvecklats år för år per delstat. Seaborn, med hjälp av `relplot`, grupperar bekvämt delstatsdata och visar datapunkter för både kategoriska och numeriska data.
+Använd ett punktdiagram för att visa hur honungspriset har förändrats från år till år i varje delstat. Seaborn grupperar delstatsdata praktiskt med hjälp av `relplot`och visar datapunkter för både kategoriska och numeriska data. 
 
-Låt oss börja med att importera data och Seaborn:
+Vi börjar med att importera data och Seaborn:
 
 ```python
 import pandas as pd
@@ -27,97 +27,106 @@ import seaborn as sns
 honey = pd.read_csv('../../data/honey.csv')
 honey.head()
 ```
-Du märker att honungsdatan har flera intressanta kolumner, inklusive år och pris per pound. Låt oss utforska denna data, grupperad efter amerikansk delstat:
 
-| state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
+Du ser att honungsdata innehåller flera intressanta kolumner, däribland år och pris per pund. Låt oss utforska dessa data grupperade efter delstat i USA:
+
+| delstat | antal bisamhällen | avkastning per bisamhälle | total produktion | lager   | pris per pund | produktionsvärde | år |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
-| AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
-| AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
-| AR    | 53000  | 65          | 3445000   | 1688000  | 0.59       | 2033000   | 1998 |
-| CA    | 450000 | 83          | 37350000  | 12326000 | 0.62       | 23157000  | 1998 |
-| CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
+| Alabama    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
+| Arizona    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
+| Arkansas    | 53000  | 65          | 3445000   | 1688000  | 0.59       | 2033000   | 1998 |
+| Kalifornien    | 450000 | 83          | 37350000  | 12326000 | 0.62       | 23157000  | 1998 |
+| Colorado    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 
-Skapa ett grundläggande spridningsdiagram för att visa relationen mellan priset per pound honung och dess ursprungsdelstat i USA. Gör `y`-axeln tillräckligt hög för att visa alla delstater:
+
+Skapa ett enkelt punktdiagram som visar sambandet mellan honungens pris per pund och den amerikanska delstat där den producerats. Gör `y` axeln tillräckligt hög för att visa alla delstater:
 
 ```python
 sns.relplot(x="priceperlb", y="state", data=honey, height=15, aspect=.5);
 ```
-![spridningsdiagram 1](../../../../translated_images/sv/scatter1.5e1aa5fd6706c5d1.webp)
 
-Visa nu samma data med ett honungsfärgschema för att visa hur priset utvecklas över åren. Du kan göra detta genom att lägga till en 'hue'-parameter för att visa förändringen år för år:
+![punktdiagram 1](../../../../translated_images/sv/scatter1.5e1aa5fd6706c5d1.webp)
 
-> ✅ Läs mer om de [färgpaletter du kan använda i Seaborn](https://seaborn.pydata.org/tutorial/color_palettes.html) - prova ett vackert regnbågsfärgschema!
+Visa nu samma data med en honungsfärgad palett för att visa hur priset förändras över åren. Lägg till parametern ”hue” för att visa förändringen från år till år:
+
+> ✅ För ordnade värden som årtal väljer du en sekventiell palett med en tydlig övergång från ljust till mörkt. Se [Seaborns guide till färgpaletter](https://seaborn.pydata.org/tutorial/color_palettes.html). Behåll en teckenförklaring och ett tabellalternativ; färg är inte tillgängligt för alla läsare.
 
 ```python
 sns.relplot(x="priceperlb", y="state", hue="year", palette="YlOrBr", data=honey, height=15, aspect=.5);
 ```
-![spridningsdiagram 2](../../../../translated_images/sv/scatter2.c0041a58621ca702.webp)
 
-Med denna färgschemaförändring kan du tydligt se en stark progression över åren när det gäller priset på honung per pound. Om du tittar på ett urval av data för att verifiera (välj en viss delstat, till exempel Arizona) kan du se ett mönster av prisökningar år för år, med få undantag:
+![punktdiagram 2](../../../../translated_images/sv/scatter2.c0041a58621ca702.webp)
 
-| state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
+Kontrollera en delstats faktiska värden i stället för att enbart förlita dig på färgerna. Arizonas nominella pris är högre i slutet av perioden än i början, men det ökar inte varje år:
+
+| delstat | antal bisamhällen | avkastning per bisamhälle | total produktion | lager  | pris per pund | produktionsvärde | år |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
-| AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
-| AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
-| AZ    | 40000  | 59          | 2360000   | 1322000 | 0.73       | 1723000   | 2000 |
-| AZ    | 43000  | 59          | 2537000   | 1142000 | 0.72       | 1827000   | 2001 |
-| AZ    | 38000  | 63          | 2394000   | 1197000 | 1.08       | 2586000   | 2002 |
-| AZ    | 35000  | 72          | 2520000   | 983000  | 1.34       | 3377000   | 2003 |
-| AZ    | 32000  | 55          | 1760000   | 774000  | 1.11       | 1954000   | 2004 |
-| AZ    | 36000  | 50          | 1800000   | 720000  | 1.04       | 1872000   | 2005 |
-| AZ    | 30000  | 65          | 1950000   | 839000  | 0.91       | 1775000   | 2006 |
-| AZ    | 30000  | 64          | 1920000   | 902000  | 1.26       | 2419000   | 2007 |
-| AZ    | 25000  | 64          | 1600000   | 336000  | 1.26       | 2016000   | 2008 |
-| AZ    | 20000  | 52          | 1040000   | 562000  | 1.45       | 1508000   | 2009 |
-| AZ    | 24000  | 77          | 1848000   | 665000  | 1.52       | 2809000   | 2010 |
-| AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
-| AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
+| Arizona    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
+| Arizona    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
+| Arizona    | 40000  | 59          | 2360000   | 1322000 | 0.73       | 1723000   | 2000 |
+| Arizona    | 43000  | 59          | 2537000   | 1142000 | 0.72       | 1827000   | 2001 |
+| Arizona    | 38000  | 63          | 2394000   | 1197000 | 1.08       | 2586000   | 2002 |
+| Arizona    | 35000  | 72          | 2520000   | 983000  | 1.34       | 3377000   | 2003 |
+| Arizona    | 32000  | 55          | 1760000   | 774000  | 1.11       | 1954000   | 2004 |
+| Arizona    | 36000  | 50          | 1800000   | 720000  | 1.04       | 1872000   | 2005 |
+| Arizona    | 30000  | 65          | 1950000   | 839000  | 0.91       | 1775000   | 2006 |
+| Arizona    | 30000  | 64          | 1920000   | 902000  | 1.26       | 2419000   | 2007 |
+| Arizona    | 25000  | 64          | 1600000   | 336000  | 1.26       | 2016000   | 2008 |
+| Arizona    | 20000  | 52          | 1040000   | 562000  | 1.45       | 1508000   | 2009 |
+| Arizona    | 24000  | 77          | 1848000   | 665000  | 1.52       | 2809000   | 2010 |
+| Arizona    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
+| Arizona    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-Ett annat sätt att visualisera denna progression är att använda storlek istället för färg. För färgblinda användare kan detta vara ett bättre alternativ. Ändra din visualisering för att visa en ökning av priset genom en ökning av punktens omkrets:
+
+Ett annat sätt att koda årtal är med punktstorlek i stället för färg. Större punkter representerar senare år, inte högre priser; den horisontella positionen visar fortfarande priset. En storleksförklaring hjälper läsarna att skilja mellan de två kodningarna:
 
 ```python
 sns.relplot(x="priceperlb", y="state", size="year", data=honey, height=15, aspect=.5);
 ```
-Du kan se att storleken på punkterna gradvis ökar.
 
-![spridningsdiagram 3](../../../../translated_images/sv/scatter3.3c160a3d1dcb36b3.webp)
+Du kan se att punkterna gradvis blir större.
 
-Är detta ett enkelt fall av utbud och efterfrågan? På grund av faktorer som klimatförändringar och kollaps av bisamhällen, finns det mindre honung tillgänglig för köp år för år, och därmed ökar priset?
+![punktdiagram 3](../../../../translated_images/sv/scatter3.3c160a3d1dcb36b3.webp)
 
-För att upptäcka en korrelation mellan några av variablerna i detta dataset, låt oss utforska några linjediagram.
+Kan förändringar i produktionen bidra till att förklara prismönstren? Det här är en fråga att undersöka, inte en slutsats. Enbart dessa uppgifter kan inte skilja mellan utbud, efterfrågan, inflation, ändringar i rapporteringen eller miljöeffekter. Börja med att jämföra årsvisa sammanställningar.
 
 ## Linjediagram
 
-Fråga: Finns det en tydlig ökning av priset på honung per pound år för år? Du kan enklast upptäcka detta genom att skapa ett enda linjediagram:
+Fråga: Stiger honungens pris per pund tydligt från år till år? Det enklaste sättet att ta reda på det är att skapa ett enda linjediagram:
 
 ```python
-sns.relplot(x="year", y="priceperlb", kind="line", data=honey);
+annual = honey.groupby('year', as_index=False).agg(
+    mean_price=('priceperlb', 'mean'), totalprod=('totalprod', 'sum'),
+    numcol=('numcol', 'sum'), states=('state', 'nunique'))
+annual['yieldpercol'] = annual['totalprod'] / annual['numcol']
+sns.relplot(x='year', y='mean_price', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Mean state price (USD/lb)')
 ```
-Svar: Ja, med vissa undantag runt år 2003:
+
+Det genomsnittliga priset per delstat stiger i allmänhet under hela perioden, men inte varje år. Exempelvis stiger det från ungefär $1.37/per pund år 2002 till $1.49/per pund år 2003 och sjunker sedan till $1.28/per pund år 2004. Antalet rapporterande delstater ändras också från 44 till 41 år 2004.
 
 ![linjediagram 1](../../../../translated_images/sv/line1.f36eb465229a3b1f.webp)
 
-✅ Eftersom Seaborn aggregerar data runt en linje, visar den "de flera mätningarna vid varje x-värde genom att plotta medelvärdet och 95 % konfidensintervallet runt medelvärdet". [Källa](https://seaborn.pydata.org/tutorial/relational.html). Detta tidskrävande beteende kan inaktiveras genom att lägga till `ci=None`.
+✅ Vi beräknar uttryckligen sammanställningar före visualiseringen: `mean_price` är det oviktade medelvärdet av priserna i de rapporterande delstaterna, inte ett produktionsviktat nationellt pris. `totalprod` och `numcol` är summor för de rapporterande delstaterna. `yieldpercol` är den totala produktionen dividerad med det totala antalet bisamhällen (en avkastning viktad efter antal bisamhällen). `estimator=None, errorbar=None` förhindrar en andra aggregering eller ett konfidensband baserat på bootstrap. Ett intervall kring ett genomsnitt för delstaterna uttrycker inte osäkerhet kring en nationell totalsumma. Se [Seaborns relationsguide](https://seaborn.pydata.org/tutorial/relational.html).
 
-Fråga: Kan vi också se en topp i honungstillgången runt 2003? Vad händer om du tittar på den totala produktionen år för år?
+Ökade eller minskade honungsproduktionen i de rapporterande delstaterna från 2002 till 2003? Jämför årssummorna:
 
 ```python
-sns.relplot(x="year", y="totalprod", kind="line", data=honey);
+sns.relplot(x='year', y='totalprod', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Reporting-state production (lb)')
 ```
 
 ![linjediagram 2](../../../../translated_images/sv/line2.a5b3493dc01058af.webp)
 
-Svar: Inte riktigt. Om du tittar på den totala produktionen verkar den faktiskt ha ökat det året, även om mängden producerad honung generellt sett minskar under dessa år.
+Produktionen ökar från 171 265 000 lb år 2002 till 181 372 000 lb år 2003, med 44 rapporterande delstater båda åren. Både produktionen och det genomsnittliga priset per delstat steg under den perioden; en enkel förklaring som ”mindre produktion innebär högre pris” beskriver inte den här jämförelsen.
 
-Fråga: I så fall, vad kan ha orsakat prisökningen på honung runt 2003?
+Den här jämförelsen fastställer inte orsaken till prisförändringen. Titta härnäst på observationerna per delstat för att se vilka mönster som döljs av årssummorna.
 
-För att upptäcka detta kan du utforska ett facet grid.
+## Facetdiagram
 
-## Facet grids
+Ett **facetdiagram** upprepar samma diagram i separata paneler för olika grupper av observationer. Här visar varje panel ett år med samma axelvariabler och skalor, vilket gör jämförelser enklare. Femton årsvisa paneler är redan många: undvik att dela upp både efter delstat och år om läsarna då får svårt att följa resultatet.
 
-Facet grids tar en aspekt av ditt dataset (i vårt fall kan du välja 'år' för att undvika att för många facetter skapas). Seaborn kan sedan skapa en plot för var och en av dessa facetter av dina valda x- och y-koordinater för enklare visuell jämförelse. Står 2003 ut i denna typ av jämförelse?
-
-Skapa ett facet grid genom att fortsätta använda `relplot` som rekommenderas av [Seaborns dokumentation](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid).
+Skapa ett facetdiagram genom att fortsätta använda `relplot` enligt rekommendationen i [Seaborns dokumentation](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid). 
 
 ```python
 sns.relplot(
@@ -125,55 +134,58 @@ sns.relplot(
     x="yieldpercol", y="numcol",
     col="year", 
     col_wrap=3,
-    kind="line"
-    )
+    kind="scatter"
+    ).set_axis_labels('Yield per colony (lb)', 'Number of colonies')
 ```
-I denna visualisering kan du jämföra avkastning per samhälle och antal samhällen år för år, sida vid sida med en wrap inställd på 3 för kolumnerna:
 
-![facet grid](../../../../translated_images/sv/facet.6a34851dcd540050.webp)
+Varje punkt är en observation för en delstat/och ett år. Dra inte linjer mellan olika delstater: de har ingen naturlig ordningsföljd längs den här axeln. Jämför avkastning och antal bisamhällen för varje år, med tre paneler per rad:
 
-För detta dataset framträder inget särskilt med avseende på antalet samhällen och deras avkastning, år för år och delstat för delstat. Finns det ett annat sätt att hitta en korrelation mellan dessa två variabler?
+![facetdiagram](../../../../translated_images/sv/facet.6a34851dcd540050.webp)
 
-## Dubbel-linjediagram
+Leta efter delstater med ovanligt många bisamhällen eller hög avkastning, och kontrollera intressanta punkter mot tabellen. Paneler som ser likartade ut bevisar inte att förhållandena var oförändrade.
 
-Prova ett flerlindjediagram genom att lägga två linjediagram ovanpå varandra, använd Seaborns 'despine' för att ta bort deras övre och högra axlar, och använd `ax.twinx` [härlett från Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html). Twinx tillåter ett diagram att dela x-axeln och visa två y-axlar. Visa avkastning per samhälle och antal samhällen, överlagrade:
+## Diagram med två linjer
+
+Ett **linjediagram med två y-axlar** har en gemensam horisontell axel men en separat vertikal skala för varje dataserie. Matplotlibs [`ax.twinx()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html) låter dig jämföra det totala antalet bisamhällen med avkastningen per bisamhälle, som har olika enheter. Läs av varje linje mot dess egen märkta axel:
 
 ```python
 fig, ax = plt.subplots(figsize=(12,6))
-lineplot = sns.lineplot(x=honey['year'], y=honey['numcol'], data=honey, 
-                        label = 'Number of bee colonies', legend=False)
-sns.despine()
-plt.ylabel('# colonies')
-plt.title('Honey Production Year over Year');
+sns.lineplot(data=annual, x='year', y='numcol', ax=ax, estimator=None, errorbar=None,
+             label='Reporting-state colonies', legend=False)
+ax.set(xlabel='Year', ylabel='Total colonies', title='Honey production, 1998–2012')
 
 ax2 = ax.twinx()
-lineplot2 = sns.lineplot(x=honey['year'], y=honey['yieldpercol'], ax=ax2, color="r", 
-                         label ='Yield per colony', legend=False) 
-sns.despine(right=False)
-plt.ylabel('colony yield')
+sns.lineplot(data=annual, x='year', y='yieldpercol', ax=ax2, color='r',
+             estimator=None, errorbar=None, label='Colony-weighted yield', legend=False)
+ax2.set_ylabel('Yield per colony (lb)')
 ax.figure.legend();
 ```
+
 ![överlagrade diagram](../../../../translated_images/sv/dual-line.a4c28ce659603fab.webp)
 
-Även om inget särskilt framträder runt år 2003, låter det oss avsluta denna lektion på en lite gladare not: även om antalet samhällen totalt sett minskar, stabiliseras antalet samhällen även om deras avkastning per samhälle minskar.
+Y-axlarna har oberoende skalor: skärningspunkter innebär varken lika värden eller orsakssamband. Prova separata, vertikalt justerade diagram som ett mindre tvetydigt alternativ. De historiska bilderna ovan visar tidigare versioner; de körbara exemplen visar nu uttryckligen rapporterade totalsummor, viktad avkastning och punktdiagram med facetter. Tolkningen gäller endast perioden 1998–2012; kontrollera `annual['states']` om täckningen förändras.
 
-Heja bina! 🐝❤️
+Heja bina!!
+
+🐝❤️
 
 ## 🚀 Utmaning
 
-I den här lektionen lärde du dig lite mer om andra användningsområden för spridningsdiagram och linjediagram, inklusive facet grids. Utmana dig själv att skapa ett facet grid med ett annat dataset, kanske ett du använt tidigare i dessa lektioner. Notera hur lång tid det tar att skapa och hur du behöver vara försiktig med hur många grids du behöver rita med dessa tekniker.
+I den här lektionen har du lärt dig lite mer om andra användningsområden för punktdiagram och linjediagram, däribland facetdiagram. Utmana dig själv genom att skapa ett facetdiagram med en annan datamängd, kanske en som du använde före de här lektionerna. Lägg märke till hur lång tid det tar att skapa diagrammet och tänk på hur noga du behöver välja hur många paneler du ska rita med de här teknikerna.
 
 ## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-Linjediagram kan vara enkla eller ganska komplexa. Läs lite i [Seaborns dokumentation](https://seaborn.pydata.org/generated/seaborn.lineplot.html) om de olika sätten du kan bygga dem på. Försök att förbättra de linjediagram du byggde i denna lektion med andra metoder som listas i dokumentationen.
+Linjediagram kan vara enkla eller ganska komplexa. Läs lite i [Seaborns dokumentation](https://seaborn.pydata.org/generated/seaborn.lineplot.html) om de olika sätten att skapa dem. Försök att förbättra linjediagrammen från den här lektionen med andra metoder som beskrivs i dokumentationen.
 
 ## Uppgift
 
-[Dyk in i bikupan](assignment.md)
+[Dyk ner i bikupan](assignment.md)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

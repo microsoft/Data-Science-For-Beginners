@@ -1,38 +1,20 @@
-# Kazi: Matukio ya Sayansi ya Takwimu
+# Rejea: Mifano ya Sayansi ya Data
 
-Katika kazi hii ya kwanza, tunakuomba ufikirie kuhusu mchakato au tatizo la maisha halisi katika nyanja tofauti za matatizo, na jinsi unavyoweza kuboresha kwa kutumia mchakato wa Sayansi ya Takwimu. Fikiria yafuatayo:
+Hizi ni mbinu zinazowezekana, si maagizo ya kukusanya data binafsi. Jibu zuri huanza kwa swali na hukusanya tu kile kinachohitajika kulijibu.
 
-1. Ni data gani unaweza kukusanya?
-1. Utakusanya vipi data hiyo?
-1. Utahifadhi vipi data hiyo? Data hiyo inaweza kuwa kubwa kiasi gani?
-1. Ni maarifa gani unaweza kupata kutoka kwa data hiyo? Ni maamuzi gani tunaweza kuchukua kwa msingi wa data hiyo?
+| Eneo | Swali na data ya kiwango cha chini | Ukusanyaji na uhifadhi | Maarifa yanayowezekana na vikwazo | Hatua za ulinzi |
+|---|---|---|---|---|
+| Elimu | Ni dhana zipi zinahitaji maelezo yaliyo wazi zaidi? Kusanya maoni ya hiari yasiyomtambulisha mtu na ujumuishe matokeo ya maswali ya jaribio. | Toa fomu za maoni zinazofikika; hifadhi jumla za hesabu katika jedwali lenye ufikiaji wenye vikwazo na ufute majibu ghafi baada ya kuyapitia. | Tambua dhana zilizo ngumu, si “wanafunzi wasiofaulu vizuri.” Mahudhurio na alama pekee haviwezi kubaini chanzo; kazi, ulemavu na majukumu ya ulezi vinaweza kuathiri ushiriki. | Usitumie utambuzi wa uso, ufuatiliaji wa vifaa au orodha za umma za viwango vya mahudhurio. Epuka vikundi vidogo vinavyoweza kufichua utambulisho; toa njia isiyotumia teknolojia ya kidijitali ya kujibu. |
+| Chanjo | Ni nyakati zipi za miadi klinikani ambazo hazihudumiwi vya kutosha? Tumia jumla za miadi iliyowekwa, upatikanaji na muda wa kusubiri kwa maeneo yenye watu wengi vya kutosha. | Tumia muhtasari wa kliniki ulioidhinishwa; hifadhi data za uendeshaji kando, kwa ufikiaji wenye vikwazo na muda uliobainishwa wa kuhifadhi. | Rekebisha saa za kliniki au usafiri unaofikika; kiwango cha chini cha miadi iliyowekwa hakithibitishi kutokuwa tayari kupata chanjo. | Usichapishe rekodi za afya za mtu binafsi au kuwaadhibu watu kwa kutegemea hali ya chanjo iliyokisiwa. Pitia vikwazo vya upatikanaji pamoja na jamii. |
+| Uzalishaji | Ni wakati gani ninapohisi kuwa na uwezo zaidi wa kuzingatia? Rekodi kwa hiari muda wa kazi nilizofanya na ukadiriaji wa jumla wa nguvu zangu. | Jedwali la kibinafsi lililohifadhiwa kwenye kifaa changu, lipitiwe kila wiki na lifutwe lisipokuwa na manufaa tena. | Linganisha mifumo yangu mwenyewe bila kudai kuwa kuna ratiba bora kwa kila mtu au athari ya kisababishi. | Usifuatilie skrini, ujumbe au vifaa vya wafanyakazi wenzako; epuka kurekodi maelezo ya watu wengine. |
 
-Jaribu kufikiria kuhusu matatizo/michakato 3 tofauti na eleza kila moja ya hoja zilizo hapo juu kwa kila nyanja ya tatizo.
+## Tathmini
 
-Hapa kuna baadhi ya nyanja za matatizo na matatizo ambayo yanaweza kukusaidia kuanza kufikiria:
-
-1. Unawezaje kutumia data kuboresha mchakato wa elimu kwa watoto shuleni?
-1. Unawezaje kutumia data kudhibiti chanjo wakati wa janga?
-1. Unawezaje kutumia data kuhakikisha unakuwa na tija kazini?
-## Maelekezo
-
-Jaza jedwali lifuatalo (badilisha nyanja za matatizo zilizopendekezwa na zako mwenyewe ikiwa inahitajika):
-
-| Nyanja ya Tatizo | Tatizo | Data gani ya kukusanya | Jinsi ya kuhifadhi data | Maarifa/Maamuzi gani tunaweza kufanya | 
-|------------------|--------|-----------------------|-------------------------|---------------------------------------|
-| Elimu | Katika chuo kikuu, mara nyingi tunakuwa na mahudhurio ya chini kwenye mihadhara, na tuna dhana kwamba wanafunzi wanaohudhuria mihadhara kwa wastani hufanya vizuri zaidi kwenye mitihani. Tunataka kuchochea mahudhurio na kupima dhana hiyo. | Tunaweza kufuatilia mahudhurio kupitia picha zinazopigwa na kamera za usalama darasani, au kwa kufuatilia anwani za bluetooth/wifi za simu za wanafunzi darasani. Data ya mitihani tayari ipo kwenye hifadhidata ya chuo kikuu. | Ikiwa tunafuatilia picha za kamera za usalama - tunahitaji kuhifadhi picha chache (5-10) wakati wa darasa (data isiyo na muundo), kisha kutumia AI kutambua nyuso za wanafunzi (kubadilisha data kuwa muundo). | Tunaweza kuhesabu data ya wastani ya mahudhurio kwa kila mwanafunzi, na kuona kama kuna uhusiano wowote na alama za mitihani. Tutazungumzia zaidi kuhusu uhusiano katika sehemu ya [uwezekano na takwimu](../../04-stats-and-probability/README.md). Ili kuchochea mahudhurio ya wanafunzi, tunaweza kuchapisha viwango vya mahudhurio vya kila wiki kwenye tovuti ya shule, na kutoa zawadi kwa wale wenye mahudhurio ya juu zaidi. |
-| Chanjo | | | | |
-| Tija | | | | |
-
-> *Tunatoa jibu moja tu kama mfano, ili uweze kupata wazo la kile kinachotarajiwa katika kazi hii.*
-
-## Rubric
-
-Bora Zaidi | Inayotosheleza | Inahitaji Kuboresha
---- | --- | -- |
-Mtu aliweza kutambua vyanzo vya data vinavyofaa, njia za kuhifadhi data na maamuzi/maarifa yanayowezekana kwa nyanja zote za matatizo | Baadhi ya vipengele vya suluhisho havijafafanuliwa, uhifadhi wa data haujadiliwa, angalau nyanja 2 za matatizo zimeelezwa | Sehemu tu za suluhisho la data zimeelezwa, nyanja moja tu ya tatizo imezingatiwa.
+Jibu kamili linashughulikia maeneo matatu, linahalalisha ukusanyaji na uhifadhi, na linaeleza kile ambacho data **haiwezi** kubaini, na linajumuisha ridhaa, upunguzaji wa data, ufikikaji na muda wa kuhifadhi. Suluhisho mbadala yanakaribishwa iwapo manufaa na hasara zake zimeelezwa.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia huduma ya tafsiri ya kitaalamu ya binadamu. Hatutawajibika kwa maelewano mabaya au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

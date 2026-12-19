@@ -1,32 +1,35 @@
-# Kuonyesha Mahusiano: Yote Kuhusu Asali 🍯
+# Kuonyesha Mahusiano kwa Picha: Yote Kuhusu Asali 🍯
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/sw/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
+|![ Sketchnote ya [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/sw/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Kuonyesha Mahusiano - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
+|Kuonyesha Mahusiano kwa Picha - _Sketchnote ya [@nitya](https://twitter.com/nitya)_ |
 
-Tukiendelea na mtazamo wa asili katika utafiti wetu, hebu tujifunze mbinu za kuvutia za kuonyesha mahusiano kati ya aina mbalimbali za asali, kulingana na seti ya data iliyotolewa na [Idara ya Kilimo ya Marekani](https://www.nass.usda.gov/About_NASS/index.php).
+Tukiendelea na mifano yetu inayolenga mazingira asilia, chunguza mahusiano kati ya uzalishaji wa asali, idadi ya makundi ya nyuki, mavuno na bei kwa kutumia seti ya data iliyotokana na [Idara ya Kilimo ya Marekani](https://www.nass.usda.gov/About_NASS/index.php). Safu zinaelezea majimbo na miaka, si aina za asali.
 
-Seti hii ya data yenye takriban vipengele 600 inaonyesha uzalishaji wa asali katika majimbo mengi ya Marekani. Kwa mfano, unaweza kuchunguza idadi ya makoloni, mavuno kwa kila koloni, uzalishaji wa jumla, akiba, bei kwa pauni, na thamani ya asali iliyozalishwa katika jimbo fulani kuanzia mwaka 1998-2012, na safu moja kwa kila mwaka kwa kila jimbo.
+Seti ya data ina uchunguzi 626 wa jimbo/la ripoti na mwaka kuanzia 1998–2012. Safu zake zinarekodi idadi ya makundi ya nyuki, mavuno kwa kila kundi, jumla ya uzalishaji, akiba, bei kwa kila pauni na thamani ya uzalishaji. Si kila jimbo limeorodheshwa katika kila mwaka.
 
-Itakuwa ya kuvutia kuonyesha mahusiano kati ya uzalishaji wa jimbo fulani kwa mwaka na, kwa mfano, bei ya asali katika jimbo hilo. Vinginevyo, unaweza kuonyesha mahusiano kati ya mavuno ya asali kwa kila koloni katika majimbo mbalimbali. Kipindi hiki cha miaka kinajumuisha tukio la kusikitisha la 'CCD' au 'Colony Collapse Disorder' lililoonekana kwa mara ya kwanza mwaka 2006 (http://npic.orst.edu/envir/ccd.html), kwa hivyo ni seti ya data yenye umuhimu wa kusoma. 🐝
+Unaweza kuuliza jinsi uzalishaji na bei zinavyobadilika ndani ya jimbo, au kulinganisha mavuno kwa kila kundi la nyuki kati ya majimbo. Kipindi hiki kinaingiliana na ripoti za [ugonjwa wa kuporomoka kwa makundi ya nyuki](https://npic.orst.edu/envir/ccd.html), lakini seti hii ya data haina vipimo vya moja kwa moja vya ugonjwa huo, magonjwa au afya ya nyuki mmoja mmoja.
 
-## [Jaribio la kabla ya somo](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/22)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-Katika somo hili, unaweza kutumia ggplot2, ambayo umewahi kuitumia, kama maktaba nzuri ya kuonyesha mahusiano kati ya vigezo. Kinachovutia zaidi ni matumizi ya `geom_point` na `qplot` ya ggplot2 ambayo inaruhusu michoro ya alama na mistari kuonyesha haraka '[mahusiano ya takwimu](https://ggplot2.tidyverse.org/)', ambayo humsaidia mtaalamu wa data kuelewa vyema jinsi vigezo vinavyohusiana.
+Tumia za ggplot2 `geom_point()` na `geom_line()` kuchunguza [mahusiano ya takwimu](https://ggplot2.tidyverse.org/). Anza na uchunguzi mmoja mmoja, kisha fanya muhtasari wazi wa thamani zinazohitajika kwa mstari wa kila mwaka.
 
-## Michoro ya Alama
+## Michoro ya mtawanyiko
 
-Tumia mchoro wa alama kuonyesha jinsi bei ya asali imebadilika, mwaka hadi mwaka, kwa kila jimbo. ggplot2, kwa kutumia `ggplot` na `geom_point`, inagawanya data ya majimbo kwa urahisi na kuonyesha alama za data kwa data ya kategoria na ya nambari.
+Tumia mchoro wa mtawanyiko kuonyesha jinsi bei ya asali ilivyobadilika mwaka baada ya mwaka, kwa kila jimbo. ggplot2, kwa kutumia `ggplot` na `geom_point`, hupanga data ya majimbo kwa urahisi na kuonyesha nukta za data za data za kategoria na za nambari. 
 
-Hebu tuanze kwa kuingiza data na Seaborn:
+Tuanze kwa kuingiza data:
+
+Anzisha R katika saraka ya somo hili huku `ggplot2` ikiwa tayari imesakinishwa; tazama [mwongozo wa usanidi na uthibitishaji wa R](../README.md). Uchunguzi 626 unahusu majimbo 44 yaliyoripoti data katika kipindi cha 1998–2012, huku upatikanaji wa data ukitofautiana kwa mwaka. Uzalishaji hupimwa kwa pauni, mavuno kwa pauni kwa kila kundi la nyuki, na bei kwa USD ya kawaida kwa pauni (bila kurekebishwa kulingana na mfumuko wa bei). Seti hii ya kihistoria ya data haiwezi kubainisha visababishi vya mabadiliko ya afya ya nyuki au kuelezea hali za sasa.
 
 ```r
-honey=read.csv('../../data/honey.csv')
+honey=read.csv('../../../data/honey.csv')
 head(honey)
 ```
-Unagundua kuwa data ya asali ina safu kadhaa za kuvutia, ikiwemo mwaka na bei kwa pauni. Hebu tuchunguze data hii, iliyogawanywa kwa majimbo ya Marekani:
 
-| state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
+Unaona kuwa data ya asali ina safu kadhaa za kuvutia, zikiwemo mwaka na bei kwa kila pauni. Tuchunguze data hii, tukiipanga kwa jimbo la Marekani:
+
+| jimbo | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | mwaka |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
 | AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
 | AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
@@ -35,28 +38,31 @@ Unagundua kuwa data ya asali ina safu kadhaa za kuvutia, ikiwemo mwaka na bei kw
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 | FL    | 230000 | 98          |22540000   | 4508000  | 0.64       | 14426000  | 1998 |
 
-Unda mchoro wa msingi wa alama kuonyesha mahusiano kati ya bei kwa pauni ya asali na jimbo la asili. Fanya mhimili wa `y` uwe mrefu vya kutosha kuonyesha majimbo yote:
+
+Tengeneza mchoro rahisi wa mtawanyiko kuonyesha uhusiano kati ya bei kwa kila pauni ya asali na jimbo la Marekani ilikotoka. Fanya mhimili wa `y` uwe mrefu vya kutosha kuonyesha majimbo yote:
 
 ```r
 library(ggplot2)
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(colour = "blue")
 ```
-![scatterplot 1](../../../../../translated_images/sw/scatter1.86b8900674d88b26.webp)
 
-Sasa, onyesha data hiyo hiyo kwa mpangilio wa rangi ya asali ili kuonyesha jinsi bei inavyobadilika mwaka hadi mwaka. Unaweza kufanya hivi kwa kuongeza kipengele cha 'scale_color_gradientn' kuonyesha mabadiliko, mwaka hadi mwaka:
+![mchoro wa mtawanyiko 1](../../../../../translated_images/sw/scatter1.86b8900674d88b26.webp)
 
-> ✅ Jifunze zaidi kuhusu [scale_color_gradientn](https://www.rdocumentation.org/packages/ggplot2/versions/0.9.1/topics/scale_colour_gradientn) - jaribu mpangilio mzuri wa rangi za upinde wa mvua!
+Sasa weka mwaka kwenye kipimo cha rangi endelevu ili kuonyesha wakati ambapo kila uchunguzi ulirekodiwa:
+
+> ✅ Jifunze kuhusu vipimo vya [viridis vinavyolingana na utambuzi wa rangi](https://ggplot2.tidyverse.org/reference/scale_viridis.html), vilivyoundwa ili viendelee kuwa na manufaa kwa watu wenye aina za kawaida za upungufu wa uwezo wa kuona rangi.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state, color=year)) +
-  geom_point()+scale_color_gradientn(colours = colorspace::heat_hcl(7))
+  geom_point()+scale_color_viridis_c(name="Year")
 ```
-![scatterplot 2](../../../../../translated_images/sw/scatter2.4d1cbc693bad20e2.webp)
 
-Kwa mabadiliko haya ya mpangilio wa rangi, unaweza kuona wazi kuwa kuna mwelekeo wa kuongezeka kwa bei ya asali kwa pauni mwaka hadi mwaka. Kwa kweli, ukichunguza seti ya sampuli katika data ili kuthibitisha (chagua jimbo fulani, Arizona kwa mfano) unaweza kuona mwelekeo wa ongezeko la bei mwaka hadi mwaka, isipokuwa kwa baadhi ya miaka:
+![mchoro wa mtawanyiko 2](../../../../../translated_images/sw/scatter2.4d1cbc693bad20e2.webp)
 
-| state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
+Angalia thamani halisi za jimbo badala ya kutegemea rangi pekee. Bei ya kawaida ya Arizona mwishoni mwa kipindi ni ya juu kuliko mwanzoni, lakini haiongezeki kila mwaka. Weka jedwali pamoja na chati ili iwe rahisi kurejelea thamani halisi:
+
+| jimbo | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | mwaka |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
 | AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
 | AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
@@ -74,95 +80,114 @@ Kwa mabadiliko haya ya mpangilio wa rangi, unaweza kuona wazi kuwa kuna mwelekeo
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-Njia nyingine ya kuonyesha mwelekeo huu ni kutumia ukubwa badala ya rangi. Kwa watumiaji wenye matatizo ya kuona rangi, hii inaweza kuwa chaguo bora. Hariri mchoro wako kuonyesha ongezeko la bei kwa ongezeko la mduara wa alama:
+
+Njia nyingine ya kuonyesha mwaka ni ukubwa wa nukta. Nukta kubwa zaidi zinawakilisha miaka ya baadaye, si bei za juu zaidi; nafasi ya mlalo bado inaonyesha bei. Weka ufafanuzi wa ukubwa ili kutofautisha namna hizi za uwasilishaji.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(aes(size = year),colour = "blue") +
   scale_size_continuous(range = c(0.25, 3))
 ```
-Unaweza kuona ukubwa wa alama ukiongezeka polepole.
 
-![scatterplot 3](../../../../../translated_images/sw/scatter3.722d21e6f20b3ea2.webp)
+Unaweza kuona ukubwa wa nukta ukiongezeka taratibu.
 
-Je, hili ni suala rahisi la mahitaji na usambazaji? Kutokana na sababu kama mabadiliko ya hali ya hewa na kuporomoka kwa makoloni, je, kuna asali kidogo inayopatikana kwa ununuzi mwaka hadi mwaka, na hivyo bei kuongezeka?
+![mchoro wa mtawanyiko 3](../../../../../translated_images/sw/scatter3.722d21e6f20b3ea2.webp)
 
-Ili kugundua uhusiano kati ya baadhi ya vigezo katika seti hii ya data, hebu tuchunguze baadhi ya michoro ya mistari.
+Je, mabadiliko ya uzalishaji yanaweza kusaidia kueleza mifumo ya bei? Hili ni swali la kuchunguza, si hitimisho. Rekodi hizi pekee haziwezi kutenganisha athari za ugavi, mahitaji, mfumuko wa bei, mabadiliko ya uripoti au mazingira. Anza kwa kulinganisha muhtasari wa kila mwaka.
 
-## Michoro ya Mistari
+## Chati za mistari
 
-Swali: Je, kuna ongezeko dhahiri la bei ya asali kwa pauni mwaka hadi mwaka? Unaweza kugundua hili kwa urahisi kwa kuunda mchoro mmoja wa mstari:
-
-```r
-qplot(honey$year,honey$priceperlb, geom='smooth', span =0.5, xlab = "year",ylab = "priceperlb")
-```
-Jibu: Ndiyo, isipokuwa kwa baadhi ya miaka kama 2003:
-
-![line chart 1](../../../../../translated_images/sw/line1.299b576fbb2a59e6.webp)
-
-Swali: Vema, mwaka 2003 tunaweza pia kuona ongezeko la usambazaji wa asali? Je, ukichunguza uzalishaji wa jumla mwaka hadi mwaka?
-
-```python
-qplot(honey$year,honey$totalprod, geom='smooth', span =0.5, xlab = "year",ylab = "totalprod")
-```
-
-![line chart 2](../../../../../translated_images/sw/line2.3b18fcda7176ceba.webp)
-
-Jibu: Sio kweli. Ukichunguza uzalishaji wa jumla, inaonekana kuwa uliongezeka katika mwaka huo, ingawa kwa ujumla uzalishaji wa asali unaonekana kupungua katika miaka hiyo.
-
-Swali: Katika hali hiyo, ni nini kingeweza kusababisha ongezeko la bei ya asali karibu na mwaka 2003?
-
-Ili kugundua hili, unaweza kuchunguza gridi ya vipengele.
-
-## Gridi ya Vipengele
-
-Gridi ya vipengele huchukua kipengele kimoja cha seti yako ya data (katika hali yetu, unaweza kuchagua 'mwaka' ili kuepuka kuwa na vipengele vingi sana). Seaborn inaweza kisha kutengeneza mchoro kwa kila kipengele cha x na y ulichokichagua kwa kulinganisha kwa urahisi. Je, mwaka 2003 unajitokeza katika aina hii ya kulinganisha?
-
-Unda gridi ya vipengele kwa kutumia `facet_wrap` kama inavyopendekezwa na [nyaraka za ggplot2](https://ggplot2.tidyverse.org/reference/facet_wrap.html).
+Swali: Je, kuna ongezeko dhahiri la bei ya asali kwa kila pauni mwaka baada ya mwaka? Njia rahisi zaidi ya kuligundua ni kutengeneza chati moja ya mstari:
 
 ```r
-ggplot(honey, aes(x=yieldpercol, y = numcol,group = 1)) + 
-  geom_line() + facet_wrap(vars(year))
+annual <- aggregate(cbind(totalprod, numcol) ~ year, honey, sum)
+prices <- aggregate(priceperlb ~ year, honey, mean)
+annual <- merge(annual, prices, by="year")
+annual$yieldpercol <- annual$totalprod / annual$numcol
+ggplot(annual, aes(year, priceperlb)) +
+  geom_line() + labs(x="Year", y="Mean state price (USD/lb)")
 ```
-Katika mchoro huu, unaweza kulinganisha mavuno kwa koloni na idadi ya makoloni mwaka hadi mwaka, sambamba na mpangilio wa safu 3:
 
-![facet grid](../../../../../translated_images/sw/facet.491ad90d61c2a7cc.webp)
+`priceperlb` ni wastani usio na uzani wa bei zilizoripotiwa na majimbo, si bei ya kitaifa yenye uzani. `totalprod` na `numcol` ni jumla za majimbo yaliyoripoti data; `yieldpercol` ni jumla ya uzalishaji iliyogawanywa kwa jumla ya makundi ya nyuki. `geom_line()` huunganisha muhtasari huu wa kila mwaka uliofafanuliwa waziwazi bila kulainisha data wala kutumia ukanda wa uaminifu. Kipindi cha kuzunguka wastani wa majimbo hakingepima kutokuwa na uhakika kuhusu jumla ya kitaifa.
 
-Kwa seti hii ya data, hakuna kitu kinachojitokeza hasa kuhusu idadi ya makoloni na mavuno yao, mwaka hadi mwaka na jimbo hadi jimbo. Je, kuna njia tofauti ya kutafuta uhusiano kati ya vigezo hivi viwili?
+Kwa ujumla, wastani wa bei za majimbo hupanda katika kipindi chote, lakini si kila mwaka. Kwa mfano, hupanda kutoka takribani $1.37/kwa pauni mwaka 2002 hadi $1.49/kwa pauni mwaka 2003, kisha hushuka hadi $1.28/kwa pauni mwaka 2004. Idadi ya majimbo yaliyoripoti data pia hubadilika kutoka 44 hadi 41 mwaka 2004.
 
-## Michoro ya Mistari Miwili
+![chati ya mstari 1](../../../../../translated_images/sw/line1.299b576fbb2a59e6.webp)
 
-Jaribu mchoro wa mistari miwili kwa kuweka mistari miwili juu ya kila mmoja, kwa kutumia `par` na `plot` ya R. Tutakuwa tunachora mwaka kwenye mhimili wa x na kuonyesha mihimili miwili ya y. Kwa hivyo, onyesha mavuno kwa koloni na idadi ya makoloni, juu ya kila mmoja:
+Je, uzalishaji wa asali katika majimbo yaliyoripoti data uliongezeka au kupungua kutoka 2002 hadi 2003? Linganisha jumla za kila mwaka:
 
 ```r
-par(mar = c(5, 4, 4, 4) + 0.3)              
-plot(honey$year, honey$numcol, pch = 16, col = 2,type="l")              
-par(new = TRUE)                             
-plot(honey$year, honey$yieldpercol, pch = 17, col = 3,              
-     axes = FALSE, xlab = "", ylab = "",type="l")
-axis(side = 4, at = pretty(range(y2)))      
-mtext("colony yield", side = 4, line = 3)   
+ggplot(annual, aes(year, totalprod)) +
+  geom_line() + labs(x="Year", y="Reporting-state production (lb)")
 ```
-![superimposed plots](../../../../../translated_images/sw/dual-line.fc4665f360a54018.webp)
 
-Ingawa hakuna kitu kinachojitokeza karibu na mwaka 2003, inaturuhusu kumaliza somo hili kwa maelezo ya furaha kidogo: ingawa kuna kupungua kwa idadi ya makoloni kwa ujumla, idadi ya makoloni inaimarika hata kama mavuno yao kwa koloni yanapungua.
+![chati ya mstari 2](../../../../../translated_images/sw/line2.3b18fcda7176ceba.webp)
 
-Endeleeni nyuki, endeleeni!
+Uzalishaji huongezeka kutoka pauni 171,265,000 mwaka 2002 hadi pauni 181,372,000 mwaka 2003, huku majimbo 44 yakiripoti data katika miaka yote miwili. Uzalishaji na wastani wa bei za majimbo vilipanda katika kipindi hicho; maelezo rahisi ya “uzalishaji mdogo humaanisha bei ya juu” hayaelezi ulinganisho huu.
+
+Ulinganisho huu haubainishi chanzo cha mabadiliko ya bei. Kisha, chunguza uchunguzi wa kila jimbo ili kuona mifumo inayofichwa na jumla za kila mwaka.
+
+## Mielekeo ya paneli
+
+A **mpangilio wa paneli** hurudia chati ileile katika paneli tofauti za makundi ya uchunguzi (hapa, paneli moja kwa kila mwaka). Tumia vigeu na mizani ileile ya mihimili ili kurahisisha ulinganisho. ggplot2 huonyesha kila uchunguzi wa jimbo/wa mwaka kama nukta; usiunganishe majimbo tofauti kwa mstari, kwa sababu hayana mpangilio wa asili kwenye mhimili huu.
+
+Tengeneza mpangilio wa paneli kwa kutumia `facet_wrap` kama inavyopendekezwa na [hati za ggplot2](https://ggplot2.tidyverse.org/reference/facet_wrap.html). 
+
+```r
+ggplot(honey, aes(x=yieldpercol, y=numcol)) +
+  geom_point() + facet_wrap(vars(year), ncol=3) +
+  labs(x="Yield per colony (lb)", y="Number of colonies")
+```
+
+Katika taswira hii, unaweza kulinganisha mavuno kwa kila kundi la nyuki na idadi ya makundi mwaka baada ya mwaka, kwa kuweka paneli kando kando na mpangilio wa safu wima ukiwa 3:
+
+![mpangilio wa paneli](../../../../../translated_images/sw/facet.491ad90d61c2a7cc.webp)
+
+Tafuta majimbo yenye idadi isiyo ya kawaida ya makundi ya nyuki au mavuno, kisha thibitisha nukta yoyote inayokuvutia kwa kuangalia jedwali. Paneli zinazoonekana kufanana hazithibitishi kuwa hali hazikubadilika.
+
+## Chati za Mistari zenye Mihimili Miwili
+
+Chati ya mstari yenye **mihimili miwili** hutumia mhimili mmoja wa mlalo lakini huipa kila mfululizo mizani yake ya wima. Vipengele vya R vya `par()` na `plot()` hukuwezesha kulinganisha jumla ya idadi ya makundi ya nyuki na mavuno kwa kila kundi, ambayo hutumia vipimo tofauti. Soma kila mstari kwa kutumia mhimili wake wenye lebo:
+
+
+```r
+old_par <- par(mar=c(5, 4, 4, 4) + 0.3)
+plot(annual$year, annual$numcol, col="blue", type="l",
+     xlab="Year", ylab="Reporting-state colonies")
+par(new=TRUE)
+plot(annual$year, annual$yieldpercol, col="red", type="l",
+     axes=FALSE, xlab="", ylab="")
+axis(side=4, at=pretty(range(annual$yieldpercol)))
+mtext("Colony-weighted yield (lb)", side=4, line=3)
+legend("topright", c("Total colonies", "Weighted yield"), col=c("blue", "red"), lty=1)
+par(old_par)
+```
+
+![chati zilizowekwa juu ya nyingine](../../../../../translated_images/sw/dual-line.fc4665f360a54018.webp)
+
+Mihimili miwili hutumia mizani iliyochaguliwa kivyake; makutano yake hayamaanishi thamani zilizo sawa wala uhusiano wa kisababishi. Jaribu pia chati tofauti zilizopangwa wima. Picha za kihistoria hapo juu zilitangulia jumla zilizoainishwa waziwazi na mielekeo ya paneli za mtawanyiko: tafsiri msimbo wa sasa, kipindi cha 1998–2012 na mabadiliko ya majimbo yaliyoripoti data, wala si afya ya nyuki ya leo.
+
+Nendeni, nyuki, nendeni!
 
 🐝❤️
+
 ## 🚀 Changamoto
 
-Katika somo hili, umejifunza kidogo zaidi kuhusu matumizi mengine ya michoro ya alama na gridi za mistari, ikiwemo gridi za vipengele. Jipatie changamoto ya kuunda gridi ya vipengele kwa kutumia seti tofauti ya data, labda moja uliyotumia kabla ya masomo haya. Angalia muda unaochukua kuunda na jinsi unavyohitaji kuwa makini kuhusu idadi ya gridi unazohitaji kuchora kwa kutumia mbinu hizi.
-## [Jaribio la baada ya somo](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/23)
+Katika somo hili, umejifunza zaidi kuhusu matumizi mengine ya michoro ya mtawanyiko na gridi za mistari, ikiwemo mielekeo ya paneli. Jipe changamoto ya kutengeneza mpangilio wa paneli kwa kutumia seti tofauti ya data, labda ile uliyotumia kabla ya masomo haya. Angalia inachukua muda gani kuitengeneza na kumbuka kuwa mwangalifu kuhusu idadi ya gridi unazohitaji kuchora kwa kutumia mbinu hizi.
+
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
 ## Mapitio na Kujisomea
 
-Michoro ya mistari inaweza kuwa rahisi au ngumu sana. Soma kidogo katika [nyaraka za ggplot2](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) kuhusu njia mbalimbali unazoweza kutumia kuzijenga. Jaribu kuboresha michoro ya mistari uliyotengeneza katika somo hili kwa kutumia mbinu nyingine zilizoorodheshwa katika nyaraka.
-## Kazi
+Michoro ya mistari inaweza kuwa rahisi au changamano sana. Soma kidogo katika [hati za ggplot2](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) kuhusu njia mbalimbali za kuitengeneza. Jaribu kuboresha chati za mistari ulizotengeneza katika somo hili kwa kutumia mbinu nyingine zilizoorodheshwa kwenye hati.
 
-[Chunguza mzinga wa nyuki](assignment.md)
+## Kazi ya nyumbani
+
+[Ingia ndani ya mzinga](../../12-visualization-relationships/assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

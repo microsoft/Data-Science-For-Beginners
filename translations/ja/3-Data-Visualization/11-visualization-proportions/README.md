@@ -1,22 +1,24 @@
-# 比率の可視化
+# 割合を可視化する
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) によるスケッチノート ](../../../../translated_images/ja/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ja/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|比率の可視化 - _[@nitya](https://twitter.com/nitya) によるスケッチノート_ |
+|割合を可視化する - _スケッチノート作成: [@nitya](https://twitter.com/nitya)_ |
 
-このレッスンでは、自然に焦点を当てた異なるデータセットを使用して、キノコに関するデータセット内でどれだけ異なる種類の菌類が存在するかなどの比率を可視化します。Audubonから取得したデータセットを使用して、AgaricusおよびLepiota科に属する23種のひだ付きキノコの詳細を探ります。以下のような魅力的な可視化を試してみましょう：
+このレッスンでは、 <strong>割合</strong>: カテゴリごとの件数を観測数の合計で割った値を可視化します。Agaricus/Lepiota キノコデータセットには、23列からなる仮想サンプルが8,124件含まれています。行数は、異なる種の数や自然界における個体数の推定値を示すものではありません。
+
+これらのサンプルはデータ分析の学習用であり、実際のキノコが食べられるかどうかを判断するためのものではありません。全体に占める割合を表示する3つの方法を比較します。
 
 - 円グラフ 🥧
 - ドーナツグラフ 🍩
 - ワッフルチャート 🧇
 
-> 💡 Microsoft Researchによる非常に興味深いプロジェクト [Charticulator](https://charticulator.com) は、データ可視化のための無料のドラッグ＆ドロップインターフェースを提供しています。彼らのチュートリアルの1つでもこのキノコのデータセットを使用しています！データを探索しながらライブラリを学ぶことができます：[Charticulator tutorial](https://charticulator.com/tutorials/tutorial4.html)。
+> 💡 このレッスンの Matplotlib と PyWaffle の例を使って、キノコデータセットを調べてみましょう。Microsoft の [Charticulator リポジトリ](https://github.com/microsoft/charticulator) はアーカイブされています。過去のチュートリアルは、必須でも、現在保守されている学習パスでもありません。
 
-## [講義前クイズ](https://ff-quizzes.netlify.app/en/ds/quiz/20)
+## [講義前のクイズ](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
 ## キノコについて知ろう 🍄
 
-キノコはとても興味深い存在です。データセットをインポートして研究してみましょう：
+キノコはとても興味深いものです。調べるためにデータセットをインポートしましょう。
 
 ```python
 import pandas as pd
@@ -24,22 +26,24 @@ import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
 ```
-以下のような分析に適したデータがテーブルとして表示されます：
+
+分析に役立つデータがいくつか表示されます。
+
 
 | class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| 毒性あり | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
-| 食用      | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
-| 食用      | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
-| 毒性あり | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
 
-すぐに気づくのは、すべてのデータがテキスト形式であることです。このデータをチャートで使用できるように変換する必要があります。実際、ほとんどのデータはオブジェクトとして表現されています：
+列にはカテゴリがテキストで記述されています。割合をプロットするには、各カテゴリの行数を数えます。カテゴリ名に任意の数値を割り当てる必要はありません。このコースの pandas 2.3 学習環境では、これらのテキスト列に `object` dtype (データ型):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
 ```
 
-出力は以下の通りです：
+出力は次のとおりです。
 
 ```output
 Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
@@ -50,7 +54,8 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
 ```
-このデータを使用して、'class'列をカテゴリに変換します：
+
+新しいバージョンの pandas では、専用の string dtype として推論される場合があり、そのため上記のリストと異なることがあります。次の任意の変換では、検出されたテキスト列を pandas の `category` dtype に変更します。カウント処理はテキスト列でもカテゴリ列でも同じように動作します。
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
@@ -58,46 +63,52 @@ mushrooms[cols] = mushrooms[cols].astype('category')
 ```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
 ```
 
-これで、キノコのデータを印刷すると、毒性あり/食用のクラスに従ってカテゴリにグループ化されたことが確認できます：
+`edibleclass` 食用か/毒性ありかのクラス別にグループ化した新しい集計です。元の行は `mushrooms` 引き続き利用できます。 `count()` は各列の欠損していない項目数を数えます。ここでは、グラフに使用する列に欠損値がないため、これらの件数は一致します。
 
-|           | cap-shape | cap-surface | cap-color | bruises | odor | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | ... | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
-| --------- | --------- | ----------- | --------- | ------- | ---- | --------------- | ------------ | --------- | ---------- | ----------- | --- | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| class     |           |             |           |         |      |                 |              |           |            |             |     |                          |                        |                        |           |            |             |           |                   |            |         |
-| 食用      | 4208      | 4208        | 4208      | 4208    | 4208 | 4208            | 4208         | 4208      | 4208       | 4208        | ... | 4208                     | 4208                   | 4208                   | 4208      | 4208       | 4208        | 4208      | 4208              | 4208       | 4208    |
-| 毒性あり | 3916      | 3916        | 3916      | 3916    | 3916 | 3916            | 3916         | 3916      | 3916       | 3916        | ... | 3916                     | 3916                   | 3916                   | 3916      | 3916       | 3916        | 3916      | 3916              | 3916       | 3916    |
 
-このテーブルに示された順序に従ってクラスカテゴリラベルを作成すれば、円グラフを作成できます。
+| クラス | サンプル数 | 8,124件のサンプルに占める割合 |
+| --- | ---: | ---: |
+| 食用 | 4,208 | 51.8% |
+| 毒性あり | 3,916 | 48.2% |
 
-## 円グラフ！
+この簡潔な表は、以下で使用する件数をまとめたものです。元データの `population` 列には「Scattered」などのカテゴリラベルが含まれます。 `edibleclass['population']` には、 <strong>欠損していない項目数</strong>, が含まれます。これは実際に計測されたキノコの個体数ではありません。
+
+この表に示された順序でクラスのカテゴリラベルを作成すると、円グラフを作成できます。
+
+## 円グラフ!
+
+円 <strong>グラフ</strong> は、件数に比例した扇形に円を分割します。互いに重複せず、合計で明示された全体を構成するカテゴリを使いましょう。扇形の角度から値を推定しなくて済むよう、グラフのそばに件数表を置いてください。
 
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
 ```
-これで、キノコのデータを毒性あり/食用の2つのクラスに基づいて比率を示す円グラフが完成しました。特にここではラベルの順序が重要なので、ラベル配列の順序を必ず確認してください！
 
-![円グラフ](../../../../3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png)
+できました。このデータの割合を、キノコの2つのクラス別に示す円グラフです。特にここではラベルの順序が非常に重要なので、ラベル配列の作成時に使われた順序を必ず確認してください。!
 
-## ドーナツグラフ！
+![円グラフ](../../../../translated_images/ja/pie1-wb.e201f2fcc3354131.webp)
 
-円グラフよりも視覚的に興味深いのがドーナツグラフです。これは中央に穴がある円グラフです。この方法でデータを見てみましょう。
+## ドーナツグラフ!
 
-キノコが生育するさまざまな生息地を見てみましょう：
+見た目が少し面白い円グラフとして、中央に穴のあるドーナツグラフがあります。この方法でデータを見てみましょう。
+
+キノコが生育するさまざまな生息地を見てみましょう。
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
 ```
-ここではデータを生息地ごとにグループ化しています。7つの生息地が記載されているので、それらをドーナツグラフのラベルとして使用します：
+
+ここでは、生息地ごとにデータをグループ化しています。生息地は7つあるので、それらをドーナツグラフのラベルとして使います。
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -112,68 +123,64 @@ plt.title('Mushroom Habitats')
 plt.show()
 ```
 
-![ドーナツグラフ](../../../../3-Data-Visualization/11-visualization-proportions/images/donut-wb.png)
+![ドーナツグラフ](../../../../translated_images/ja/donut-wb.be3c12a22712302b.webp)
 
-このコードはチャートと中央の円を描画し、その後その中央の円をチャートに追加します。中央の円の幅を変更するには、`0.40`を別の値に変更してください。
+このコードは、円グラフの中央に白い円を重ねます。 `0.40` を変更すると、割合そのものではなく、穴の半径を調整できます。カテゴリが7つある場合は、スライスよりもラベル付きの横棒グラフのほうが比較しやすいことがよくあります。
 
-ドーナツグラフはラベルを変更するなど、いくつかの方法で調整できます。特にラベルは読みやすさを向上させるために強調表示できます。詳細は[ドキュメント](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut)をご覧ください。
+ドーナツグラフは、ラベルを変える方法がいくつかあります。特に、読みやすくするためにラベルを強調表示できます。詳しくは [ドキュメント](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
-データをグループ化して円グラフやドーナツグラフとして表示する方法を学んだので、他の種類のチャートも探索できます。ワッフルチャートを試してみましょう。これは数量を異なる方法で探索するためのものです。
+データをグループ化して円グラフやドーナツグラフで表示する方法がわかったところで、ほかの種類のグラフも試してみましょう。数量を別の方法で調べるワッフルチャートに挑戦してみてください。
 
-## ワッフルチャート！
+## ワッフルチャート!
 
-ワッフルチャートは、数量を2D配列の四角形として視覚化する異なる方法です。このデータセット内のキノコの傘の色の異なる数量を視覚化してみましょう。そのためには、[PyWaffle](https://pypi.org/project/pywaffle/)というヘルパーライブラリをインストールし、Matplotlibを使用します：
+「ワッフル」チャートは、正方形のグリッドで割合を表示します。 [PyWaffle](https://pywaffle.readthedocs.io/) を [コース共通の環境](../../INSTALLATION.md)から利用します。ノートブックを開く前に準備し、分析セル内でパッケージをインストールしないでください。
 
-```python
-pip install pywaffle
-```
-
-データの一部を選択してグループ化します：
+グループ化するデータの一部を選びます。
 
 ```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
 ```
 
-ラベルを作成し、データをグループ化してワッフルチャートを作成します：
+ラベルを作成してからデータをグループ化し、ワッフルチャートを作成します。
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
 ```
 
-ワッフルチャートを使用すると、このキノコのデータセットの傘の色の比率がはっきりとわかります。興味深いことに、緑色の傘を持つキノコがたくさんあります！
+1,000個のタイルは、それぞれ観測値の約0.1%を表します。正確な割り当て数を切り捨て、残りのタイルを小数部分が大きい順に割り当てることで、合計を正確に1,000個にできます。各カテゴリと正確な割合との差は、1タイル未満です。ラベルと色は同じカテゴリインデックスに従うため、意図せずずれることはありません。これらの仮想サンプルは分析用であり、キノコが食べられるかどうかを判断するためのものではありません。
 
-![ワッフルチャート](../../../../3-Data-Visualization/11-visualization-proportions/images/waffle.png)
+![ワッフルチャート](../../../../translated_images/ja/waffle.5455dbae4ccf17d5.webp)
 
-✅ PyWaffleは、[Font Awesome](https://fontawesome.com/)で利用可能なアイコンを使用してチャート内にアイコンを表示することをサポートしています。アイコンを四角形の代わりに使用して、さらに興味深いワッフルチャートを作成する実験をしてみてください。
+✅ PyWaffle は、同梱の Font Awesome リソースのアイコンにも対応しています。利用できるアイコンはインストール済みのバージョンによって異なります。アイコンを使う場合はサイズを統一し、色だけに頼らず、件数や割合をテキストでも示してください。
 
-このレッスンでは、比率を可視化する3つの方法を学びました。まず、データをカテゴリにグループ化し、次にデータを表示する最適な方法を決定します - 円グラフ、ドーナツグラフ、またはワッフルチャート。どれも魅力的で、データセットのスナップショットを瞬時に提供します。
+全体に占める割合を表示する3つの方法を学びました。どれかを選ぶ前に、カテゴリが重複せず、件数の合計が明示された総数と一致することを確認してください。正確な件数を確認できるようにし、全体に占める割合を示すことよりも正確な比較が重要な場合は、棒グラフを使いましょう。
 
-## 🚀 チャレンジ
+## 🚀 課題
 
-[Charticulator](https://charticulator.com)でこれらの魅力的なチャートを再現してみましょう。
-## [講義後クイズ](https://ff-quizzes.netlify.app/en/ds/quiz/21)
+Matplotlib を使って、同じカテゴリ別件数を円グラフと棒グラフで比較してください。カテゴリラベルと色を統一し、どちらのグラフが小さな差を比較しやすいか説明してください。
 
-## 復習と自己学習
+## [講義後のクイズ](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-円グラフ、ドーナツグラフ、ワッフルチャートをいつ使用するべきかは、必ずしも明確ではありません。このトピックに関する以下の記事を読んでみてください：
+## 復習と自主学習
+
+円グラフ、ドーナツグラフ、ワッフルチャートのどれを使うべきか、判断しにくいことがあります。このテーマについて、次の記事を読んでみましょう。
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -183,12 +190,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-さらに調査して、この難しい決定に関する情報を見つけてください。
+この判断の難しさについて、さらに情報を調べてみましょう。
+
 ## 課題
 
-[Excelで試してみる](assignment.md)
+[Excel で試してみる](assignment.md)
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された原文が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用に起因する誤解や誤訳について、当社は一切の責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

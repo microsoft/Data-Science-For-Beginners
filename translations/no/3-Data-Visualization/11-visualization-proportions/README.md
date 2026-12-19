@@ -2,21 +2,23 @@
 
 |![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/no/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Visualisering av proporsjoner - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
+|Visualisering av proporsjoner – _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 
-I denne leksjonen skal du bruke et annet naturfokusert datasett for å visualisere proporsjoner, som for eksempel hvor mange forskjellige typer sopp som finnes i et gitt datasett om sopper. La oss utforske disse fascinerende soppene ved hjelp av et datasett hentet fra Audubon, som inneholder detaljer om 23 arter av skivesopper i Agaricus- og Lepiota-familiene. Du vil eksperimentere med smakfulle visualiseringer som:
+I denne leksjonen skal du visualisere **proporsjoner**: antall observasjoner i hver kategori delt på det totale antallet observasjoner. Agaricus/Lepiota-soppsettet inneholder 8 124 hypotetiske prøver med 23 kolonner. Antall rader er ikke et antall forskjellige arter eller et anslag over hvor mange av dem som finnes i naturen.
 
-- Kakediagrammer 🥧
-- Smultringdiagrammer 🍩
+Disse prøvene er til læring i dataanalyse, ikke for å avgjøre om en ekte sopp er trygg å spise. Du skal sammenligne tre måter å vise deler av en helhet på:
+
+- Sektordiagrammer 🥧
+- Ringdiagrammer 🍩
 - Vaffeldiagrammer 🧇
 
-> 💡 Et veldig interessant prosjekt kalt [Charticulator](https://charticulator.com) fra Microsoft Research tilbyr et gratis dra-og-slipp-grensesnitt for datavisualiseringer. I en av deres opplæringer bruker de også dette soppdatasettet! Så du kan utforske dataene og lære biblioteket samtidig: [Charticulator-opplæring](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 Bruk Matplotlib- og PyWaffle-eksemplene i denne leksjonen til å utforske soppsettet. Microsofts [Charticulator-repositorium](https://github.com/microsoft/charticulator) er arkivert. De historiske veiledningene er ikke en påkrevd eller vedlikeholdt læringssti.
 
 ## [Quiz før leksjonen](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
 ## Bli kjent med soppene dine 🍄
 
-Sopper er veldig interessante. La oss importere et datasett for å studere dem:
+Sopp er svært interessante. La oss importere et datasett for å studere dem:
 
 ```python
 import pandas as pd
@@ -24,16 +26,18 @@ import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
 ```
-En tabell skrives ut med noen flotte data for analyse:
+
+En tabell med gode data til analyse skrives ut:
+
 
 | class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| Giftig    | Konveks   | Glatt       | Brun      | Blåmerker | Stikkende | Fri            | Tett         | Smal      | Svart      | Forstørret  | Lik        | Glatt                   | Glatt                   | Hvit                   | Hvit                   | Delvis    | Hvit       | En          | Hengende  | Svart             | Spredd     | Urban   |
-| Spiselig  | Konveks   | Glatt       | Gul       | Blåmerker | Mandel   | Fri            | Tett         | Bred      | Svart      | Forstørret  | Klubb      | Glatt                   | Glatt                   | Hvit                   | Hvit                   | Delvis    | Hvit       | En          | Hengende  | Brun              | Tallrik    | Gress   |
-| Spiselig  | Klokke    | Glatt       | Hvit      | Blåmerker | Anis     | Fri            | Tett         | Bred      | Brun       | Forstørret  | Klubb      | Glatt                   | Glatt                   | Hvit                   | Hvit                   | Delvis    | Hvit       | En          | Hengende  | Brun              | Tallrik    | Enger   |
-| Giftig    | Konveks   | Skjellete   | Hvit      | Blåmerker | Stikkende | Fri            | Tett         | Smal      | Brun       | Forstørret  | Lik        | Glatt                   | Glatt                   | Hvit                   | Hvit                   | Delvis    | Hvit       | En          | Hengende  | Svart             | Spredd     | Urban   |
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
 
-Med en gang legger du merke til at alle dataene er tekstbaserte. Du må konvertere disse dataene for å kunne bruke dem i et diagram. De fleste dataene er faktisk representert som et objekt:
+Kolonnene beskriver kategorier med tekst. For å tegne proporsjoner teller du radene i hver kategori; du trenger ikke tilordne vilkårlige tall til kategorinavn. I kursets pandas 2.3-oppsett for undervisning bruker disse tekstkolonnene datatypen `object` dtype (datatypen):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
@@ -50,7 +54,8 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
 ```
-Ta disse dataene og konverter 'class'-kolonnen til en kategori:
+
+Nyere pandas-versjoner kan i stedet utlede en egen string-datatype, så listen ovenfor kan være annerledes. Den følgende valgfrie konverteringen endrer de identifiserte tekstkolonnene til pandas' `category` dtype; telletrinnene fungerer med både tekstkolonner og kategoriske kolonner.
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
@@ -58,46 +63,52 @@ mushrooms[cols] = mushrooms[cols].astype('category')
 ```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
 ```
 
-Nå, hvis du skriver ut soppdataene, kan du se at de har blitt gruppert i kategorier basert på giftig/spiselig-klassene:
+`edibleclass` er en ny oppsummering gruppert etter klassen spiselig/eller giftig; de opprinnelige radene i `mushrooms` er fortsatt tilgjengelige. `count()` teller ikke-manglende oppføringer i hver kolonne. Her stemmer antallene overens fordi kolonnene som brukes i disse diagrammene, ikke har manglende oppføringer.
 
-|           | cap-shape | cap-surface | cap-color | bruises | odor | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | ... | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
-| --------- | --------- | ----------- | --------- | ------- | ---- | --------------- | ------------ | --------- | ---------- | ----------- | --- | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| class     |           |             |           |         |      |                 |              |           |            |             |     |                          |                        |                        |           |            |             |           |                   |            |         |
-| Spiselig  | 4208      | 4208        | 4208      | 4208    | 4208 | 4208            | 4208         | 4208      | 4208       | 4208        | ... | 4208                     | 4208                   | 4208                   | 4208      | 4208       | 4208        | 4208      | 4208              | 4208       | 4208    |
-| Giftig    | 3916      | 3916        | 3916      | 3916    | 3916 | 3916            | 3916         | 3916      | 3916       | 3916        | ... | 3916                     | 3916                   | 3916                   | 3916      | 3916       | 3916        | 3916      | 3916              | 3916       | 3916    |
 
-Hvis du følger rekkefølgen presentert i denne tabellen for å lage etikettene for klassene, kan du lage et kakediagram:
+| Klasse | Antall prøver | Andel av 8 124 prøver |
+| --- | ---: | ---: |
+| Spiselig | 4,208 | 51.8% |
+| Giftig | 3,916 | 48.2% |
 
-## Kake!
+Denne kompakte tabellen oppsummerer antallene som brukes nedenfor. Kildekolonnen `population` inneholder kategorietiketter som «Scattered»; `edibleclass['population']` inneholder **antallet ikke-manglende oppføringer**, ikke en målt sopppopulasjon.
+
+Hvis du følger rekkefølgen i denne tabellen når du lager kategorietikettene for klassene, kan du lage et sektordiagram:
+
+## Sektordiagram!
+
+Et **sektordiagram** deler en sirkel inn i sektorer som er proporsjonale med antallene. Bruk kategorier som ikke overlapper, og som til sammen utgjør den angitte helheten. Ha en tabell med antall ved siden av diagrammet, slik at leserne slipper å anslå verdier ut fra sektorenes vinkler.
 
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
 ```
-Voila, et kakediagram som viser proporsjonene av disse dataene i henhold til de to klassene av sopper. Det er ganske viktig å få rekkefølgen på etikettene riktig, spesielt her, så sørg for å verifisere rekkefølgen når du bygger etikettarrayet!
 
-![kakediagram](../../../../3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png)
+Voilà, et sektordiagram som viser proporsjonene i disse dataene for de to soppklassene. Det er svært viktig å få etikettene i riktig rekkefølge, særlig her, så sørg for å kontrollere rekkefølgen som etikettmatrisen bygges i!
 
-## Smultringer!
+![sektordiagram](../../../../translated_images/no/pie1-wb.e201f2fcc3354131.webp)
 
-Et litt mer visuelt interessant kakediagram er et smultringdiagram, som er et kakediagram med et hull i midten. La oss se på dataene våre ved hjelp av denne metoden.
+## Ringdiagrammer!
 
-Se på de ulike habitatene hvor sopper vokser:
+Et ringdiagram er et litt mer visuelt interessant sektordiagram, med et hull i midten. La oss se på dataene våre med denne metoden.
+
+Ta en titt på de ulike habitatene der sopp vokser:
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
 ```
-Her grupperer du dataene dine etter habitat. Det er 7 oppførte, så bruk disse som etiketter for smultringdiagrammet ditt:
+
+Her grupperer du dataene etter habitat. Det er sju oppførte habitater, så bruk dem som etiketter for ringdiagrammet:
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -112,68 +123,64 @@ plt.title('Mushroom Habitats')
 plt.show()
 ```
 
-![smultringdiagram](../../../../3-Data-Visualization/11-visualization-proportions/images/donut-wb.png)
+![ringdiagram](../../../../translated_images/no/donut-wb.be3c12a22712302b.webp)
 
-Denne koden tegner et diagram og en sirkel i midten, og legger deretter til den sirkelen i diagrammet. Endre bredden på sirkelen i midten ved å justere `0.40` til en annen verdi.
+Denne koden legger en hvit sirkel over midten av sektordiagrammet. Endre `0.40` for å justere hullets radius, ikke proporsjonene i diagrammet. For sju kategorier er et vannrett stolpediagram med etiketter ofte enklere å sammenligne enn sektorer.
 
-Smultringdiagrammer kan tilpasses på flere måter for å endre etikettene. Etikettene kan spesielt fremheves for bedre lesbarhet. Lær mer i [dokumentasjonen](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
+Ringdiagrammer kan tilpasses på flere måter for å endre etikettene. Etikettene kan særlig fremheves for å gjøre dem lettere å lese. Les mer i [dokumentasjonen](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
-Nå som du vet hvordan du grupperer dataene dine og deretter viser dem som kake eller smultring, kan du utforske andre typer diagrammer. Prøv et vaffeldiagram, som bare er en annen måte å utforske mengder på.
+Nå som du vet hvordan du grupperer dataene og viser dem som et sektor- eller ringdiagram, kan du utforske andre diagramtyper. Prøv et vaffeldiagram, som bare er en annen måte å utforske mengder på.
 
-## Vafler!
+## Vaffeldiagrammer!
 
-Et 'vaffel'-type diagram er en annen måte å visualisere mengder som et 2D-array av firkanter. Prøv å visualisere de forskjellige mengdene av soppens hattfarger i dette datasettet. For å gjøre dette må du installere et hjelpebibliotek kalt [PyWaffle](https://pypi.org/project/pywaffle/) og bruke Matplotlib:
+Et vaffeldiagram viser proporsjoner som et rutenett av kvadrater. Bruk [PyWaffle](https://pywaffle.readthedocs.io/) fra [kursets delte miljø](../../INSTALLATION.md); klargjør det før du åpner notatboken, i stedet for å installere pakker i analyseceller.
 
-```python
-pip install pywaffle
-```
-
-Velg et segment av dataene dine for å gruppere:
+Velg et segment av dataene dine som du vil gruppere:
 
 ```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
 ```
 
-Lag et vaffeldiagram ved å lage etiketter og deretter gruppere dataene dine:
+Lag et vaffeldiagram ved å opprette etiketter og deretter gruppere dataene:
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
 ```
 
-Ved hjelp av et vaffeldiagram kan du tydelig se proporsjonene av hattfarger i dette soppdatasettet. Interessant nok er det mange grønne sopphatter!
+Hver av de 1 000 rutene representerer omtrent 0,1 % av observasjonene. Ved å runde ned de nøyaktige kvotene og tildele de resterende rutene til de største desimalrestene blir totalsummen nøyaktig 1 000. Hver kategori avviker med mindre enn én rute fra sin nøyaktige andel. Etiketter og farger følger samme kategoriindeks, slik at de ikke kan komme ut av synk uten at det oppdages. Disse hypotetiske prøvene er til analyse, aldri som veiledning om sopper er spiselige.
 
-![vaffeldiagram](../../../../3-Data-Visualization/11-visualization-proportions/images/waffle.png)
+![vaffeldiagram](../../../../translated_images/no/waffle.5455dbae4ccf17d5.webp)
 
-✅ PyWaffle støtter ikoner i diagrammene som bruker alle ikoner tilgjengelige i [Font Awesome](https://fontawesome.com/). Gjør noen eksperimenter for å lage et enda mer interessant vaffeldiagram ved å bruke ikoner i stedet for firkanter.
+✅ PyWaffle støtter også ikoner fra de medfølgende Font Awesome-ressursene. Hvilke ikoner som er tilgjengelige, avhenger av den installerte versjonen. Hvis du prøver ikoner, bør størrelsen være konsekvent, og du bør oppgi antall eller prosent i tekst i stedet for å basere deg bare på farger.
 
-I denne leksjonen lærte du tre måter å visualisere proporsjoner på. Først må du gruppere dataene dine i kategorier og deretter bestemme hvilken som er den beste måten å vise dataene på - kake, smultring eller vaffel. Alle er deilige og gir brukeren et øyeblikksbilde av et datasett.
+Du har øvd på tre måter å vise deler av en helhet på. Før du velger én, må du kontrollere at kategoriene ikke overlapper, og at antallene deres summerer seg til den oppgitte totalen. Sørg for at de nøyaktige antallene er tilgjengelige, og bruk et stolpediagram når presise sammenligninger er viktigere enn å vise deler av en helhet.
 
 ## 🚀 Utfordring
 
-Prøv å gjenskape disse smakfulle diagrammene i [Charticulator](https://charticulator.com).
+Bruk Matplotlib til å sammenligne antallene for de samme kategoriene i et sektor- og et stolpediagram. Bruk konsekvente kategorietiketter og farger, og forklar hvilket diagram som gjør det enklere å sammenligne små forskjeller.
+
 ## [Quiz etter leksjonen](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-## Gjennomgang og selvstudium
+## Repetisjon og selvstudium
 
-Noen ganger er det ikke åpenbart når man skal bruke et kake-, smultring- eller vaffeldiagram. Her er noen artikler du kan lese om dette emnet:
+Det er ikke alltid opplagt når man bør bruke et sektor-, ring- eller vaffeldiagram. Her er noen artikler om dette temaet:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -183,7 +190,7 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Gjør litt research for å finne mer informasjon om denne vanskelige avgjørelsen.
+Undersøk saken nærmere for å finne mer informasjon om dette vanskelige valget.
 
 ## Oppgave
 
@@ -191,5 +198,7 @@ Gjør litt research for å finne mer informasjon om denne vanskelige avgjørelse
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vennligst vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

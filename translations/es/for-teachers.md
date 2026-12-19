@@ -1,67 +1,87 @@
-## Para Educadores
+## Para docentes
 
-¿Te gustaría usar este plan de estudios en tu aula? ¡Siéntete libre de hacerlo!
+¿Te gustaría usar este currículo en tu aula? No dudes en!
 
-De hecho, puedes usarlo directamente en GitHub utilizando GitHub Classroom.
+Puedes compartir los enlaces de las lecciones en el sitio web de tu curso y usar repositorios de GitHub
+para distribuir el código inicial y recibir el trabajo del alumnado. Mantén todo el currículo
+junto o prepara una plantilla más pequeña para una lección; crear un repositorio separado para
+cada lección es opcional.
 
-Para hacerlo, haz un fork de este repositorio. Necesitarás crear un repositorio para cada lección, así que tendrás que extraer cada carpeta en un repositorio separado. De esta manera, [GitHub Classroom](https://classroom.github.com/classrooms) podrá gestionar cada lección por separado.
+GitHub Classroom dejó de funcionar el 28 de agosto de 2026. Los repositorios y las organizaciones existentes
+no se ven afectados, pero los cursos nuevos no deberían depender de su servicio de tareas. Consulta
+[el aviso de retirada de GitHub y las alternativas compatibles](https://docs.github.com/education/manage-coursework-with-github-classroom)
+antes de elegir una herramienta de gestión de tareas.
 
-Estas [instrucciones completas](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) te darán una idea de cómo configurar tu aula.
+## Usar el repositorio tal cual
 
-## Usar el repositorio tal como está
+Para usar este repositorio directamente, indica al alumnado qué lección abrir y qué
+tarea completar. Pueden leer la lección en línea o trabajar con una copia local.
 
-Si prefieres usar este repositorio tal como está, sin utilizar GitHub Classroom, también es posible. Necesitarás comunicarte con tus estudiantes para indicarles qué lección trabajar juntos.
+Para la enseñanza en línea, usa salas de grupos pequeños para debatir las preguntas de los cuestionarios y pide al alumnado
+que explique su razonamiento. Puedes usar los issues para el debate colaborativo, pero
+evita publicar calificaciones o información privada del alumnado en un repositorio público.
 
-En un formato en línea (Zoom, Teams u otro), podrías formar salas de trabajo para los cuestionarios y guiar a los estudiantes para que estén listos para aprender. Luego, invítalos a realizar los cuestionarios y enviar sus respuestas como 'issues' en un momento determinado. Podrías hacer lo mismo con las tareas, si deseas que los estudiantes trabajen de manera colaborativa y abierta.
+Si prefieres un formato privado, pide al alumnado que cree repositorios privados con su propio trabajo y el
+material del curso requerido, conservando su licencia. No es posible hacer privado sin más
+un fork de un repositorio público. Invita a los colaboradores necesarios para que el alumnado pueda
+compartir tareas sin publicar su trabajo.
 
-Si prefieres un formato más privado, pide a tus estudiantes que hagan un fork del plan de estudios, lección por lección, en sus propios repositorios privados de GitHub y te den acceso. Así podrán completar los cuestionarios y tareas de forma privada y enviártelos como issues en tu repositorio del aula.
+Hay muchas maneras de hacer que esto funcione en un aula en línea. Cuéntanos qué es lo que mejor te funciona!
 
-Hay muchas maneras de hacer que esto funcione en un aula en línea. ¡Por favor, cuéntanos qué funciona mejor para ti!
+## Este currículo incluye:
 
-## Incluido en este plan de estudios:
+20 lecciones, 40 cuestionarios y 20 tareas. Las lecciones incluyen apuntes visuales para quienes aprenden mejor visualmente. Muchas están disponibles tanto en Python como en R, y se pueden completar con cuadernos de Jupyter en VS Code. Descubre cómo configurar tu aula para usar este conjunto de herramientas: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
-20 lecciones, 40 cuestionarios y 20 tareas. Las lecciones incluyen notas visuales para los estudiantes que aprenden mejor de forma gráfica. Muchas lecciones están disponibles tanto en Python como en R y pueden completarse utilizando Jupyter notebooks en VS Code. Aprende más sobre cómo configurar tu aula para usar esta tecnología: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+Todos los apuntes visuales, incluido un póster de gran formato, están en [esta carpeta](../../sketchnotes).
 
-Todas las notas visuales, incluido un póster de gran formato, están en [esta carpeta](../../sketchnotes).
+También puedes servir las lecciones escritas localmente usando [Docsify](https://docsify.js.org/#/).
+[Instala Docsify](https://docsify.js.org/#/quickstart), luego ejecuta `docsify serve`
+desde la raíz del repositorio.
 
-También puedes ejecutar este plan de estudios como un sitio web independiente y accesible sin conexión utilizando [Docsify](https://docsify.js.org/#/). [Instala Docsify](https://docsify.js.org/#/quickstart) en tu máquina local, luego en la carpeta raíz de tu copia local de este repositorio, escribe `docsify serve`. El sitio web se servirá en el puerto 3000 de tu localhost: `localhost:3000`.
+Abre el currículo alojado localmente en http://localhost:3000. Los recursos de CDN, los vídeos y las actividades en la nube siguen necesitando conexión de red; un servidor local por sí solo no hace que el sitio funcione completamente sin conexión.
 
-Una versión accesible sin conexión del plan de estudios se abrirá como una página web independiente: https://localhost:3000
+Antes de clase, sigue las guías de [instalación](INSTALLATION.md) y [validación](VALIDATION.md) en un entorno limpio. Comprueba el ejemplo o la tarea que piensas usar, incluido el directorio de trabajo y el resultado esperado. Mantén las tareas pendientes del alumnado separadas de las soluciones de referencia para docentes. Evalúa los análisis abiertos según la evidencia, las suposiciones, las limitaciones y la comunicación, en lugar de exigir gráficos o conclusiones idénticos.
 
-Las lecciones están agrupadas en 6 partes:
+Para continuar aprendiendo, [Aprendizaje automático para principiantes](https://github.com/microsoft/ML-For-Beginners) desarrolla el modelado y la evaluación clásicos, mientras que [Desarrollo web para principiantes](https://github.com/microsoft/Web-Dev-For-Beginners) ayuda al alumnado a ampliar el proyecto de visualización interactiva. Son ampliaciones opcionales, no sustitutos del itinerario del curso sobre Azure Machine Learning.
+
+Las lecciones se agrupan en 6 partes:
 
 - 1: Introducción
-    - 1: Definiendo Ciencia de Datos
+    - 1: Definición de la ciencia de datos
     - 2: Ética
-    - 3: Definiendo Datos
-    - 4: Resumen de Probabilidad y Estadística
-- 2: Trabajando con Datos
-    - 5: Bases de Datos Relacionales
-    - 6: Bases de Datos No Relacionales
+    - 3: Definición de los datos
+    - 4: Introducción a la probabilidad y la estadística
+- 2: Trabajo con datos
+    - 5: Bases de datos relacionales
+    - 6: Bases de datos no relacionales
     - 7: Python
-    - 8: Preparación de Datos
-- 3: Visualización de Datos
-    - 9: Visualización de Cantidades
-    - 10: Visualización de Distribuciones
-    - 11: Visualización de Proporciones
-    - 12: Visualización de Relaciones
-    - 13: Visualizaciones Significativas
-- 4: Ciclo de Vida de la Ciencia de Datos
+    - 8: Preparación de datos
+- 3: Visualización de datos
+    - 9: Visualización de cantidades
+    - 10: Visualización de distribuciones
+    - 11: Visualización de proporciones
+    - 12: Visualización de relaciones
+    - 13: Visualizaciones con sentido
+- 4: Ciclo de vida de la ciencia de datos
     - 14: Introducción
     - 15: Análisis
     - 16: Comunicación
-- 5: Ciencia de Datos en la Nube
+- 5: Ciencia de datos en la nube
     - 17: Introducción
-    - 18: Opciones de Bajo Código
+    - 18: Opciones de bajo código
     - 19: Azure
-- 6: Ciencia de Datos en el Mundo Real
-    - 20: Resumen
+- 6: Ciencia de datos en la práctica
+    - 20: Descripción general
 
-## ¡Por favor, danos tu opinión!
+## Cuéntanos qué te parece!
 
-Queremos que este plan de estudios funcione para ti y tus estudiantes. Por favor, danos tu feedback en los foros de discusión. ¡Siéntete libre de crear un área de aula en los foros de discusión para tus estudiantes!
+Queremos que este currículo les resulte útil a ti y a tus estudiantes. Comparte
+tus comentarios sobre el curso en el [canal de Discord dedicado](https://aka.ms/foundry/discord).
+Mantén el trabajo privado y las calificaciones del alumnado en el espacio privado de tu aula.
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

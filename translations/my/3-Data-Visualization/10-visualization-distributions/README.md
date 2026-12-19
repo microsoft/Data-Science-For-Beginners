@@ -1,17 +1,18 @@
-# အချိုးအစားများကိုမြင်နိုင်စေခြင်း
+# ဖြန့်ဝေမှုပုံစံများကို မြင်သာအောင် ဖော်ပြခြင်း
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| အချိုးအစားများကိုမြင်နိုင်စေခြင်း - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| ဖြန့်ဝေမှုပုံစံများကို မြင်သာအောင် ဖော်ပြခြင်း - _Sketchnote ရေးဆွဲသူ [@nitya](https://twitter.com/nitya)_ |
 
-ယခင်သင်ခန်းစာတွင်၊ Minnesota ရှိငှက်များအကြောင်း dataset တစ်ခုမှ စိတ်ဝင်စားဖွယ်အချက်အလက်များကို သင်လေ့လာခဲ့ပါသည်။ သင်သည် outliers များကိုမြင်နိုင်စေခြင်းဖြင့် အမှားအယွင်းရှိသောဒေတာများကို ရှာဖွေခဲ့ပြီး၊ ငှက်အမျိုးအစားများ၏ အရှည်အမြင့်အများဆုံးအရေအတွက်အပေါ် မတူကွဲပြားမှုများကိုကြည့်ခဲ့ပါသည်။
+ယခင်သင်ခန်းစာတွင် သံသယဖြစ်ဖွယ် တောင်ပံအလျားတန်ဖိုးများကို စစ်ဆေးခဲ့ပြီး ငှက်အမျိုးအစားများ၏ အလျားကို နှိုင်းယှဉ်ခဲ့သည်။ ဤနေရာတွင် ဖော်ပြထားသော မျိုးစိတ်များအကြား တိုင်းတာချက်များ မည်သို့ဖြန့်ဝေနေသည်ကို လေ့လာမည်။ သံသယဖြစ်ဖွယ်တန်ဖိုးကို စစ်ဆေးသင့်သော်လည်း အစွန်းထွက်တန်ဖိုးတစ်ခုသည် အမှားတစ်ခုဟု အလိုအလျောက် မဆိုနိုင်ပါ။
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/18)
-## ငှက်များ dataset ကိုလေ့လာခြင်း
+## [သင်ခန်းစာမတိုင်မီ စစ်ဆေးမေးခွန်း](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-ဒေတာကိုရှာဖွေဖို့နောက်ထပ်နည်းလမ်းတစ်ခုက ဒေတာကို axis တစ်ခုတစ်လျှောက်တွင် ဘယ်လိုစီစဉ်ထားသည်ကိုကြည့်ခြင်းဖြစ်သည်။ ဥပမာအားဖြင့်၊ Minnesota ရှိငှက်များအတွက် အမြင့်ဆုံးတောင်ပံအကျယ်သို့မဟုတ် အမြင့်ဆုံးကိုယ်အလေးချိန်၏ အခြေခံအချိုးအစားကို သင်လေ့လာလိုပါက၊ ဒေတာ၏အချိုးအစားများအကြောင်းကို ရှာဖွေကြည့်ရအောင်။
+## ငှက်ဒေတာအစုကို လေ့လာခြင်း
 
-ဒီသင်ခန်းစာ folder ရဲ့ root မှာရှိတဲ့ _notebook.ipynb_ ဖိုင်ထဲမှာ Pandas, Matplotlib, နဲ့ သင့်ဒေတာကို import လုပ်ပါ။
+ဒေတာကို နက်နက်ရှိုင်းရှိုင်း လေ့လာနိုင်သည့် နောက်တစ်နည်းမှာ ၎င်း၏ ဖြန့်ဝေမှုပုံစံ၊ တစ်နည်းအားဖြင့် ဒေတာကို ဝင်ရိုးတစ်လျှောက် မည်သို့ စီစဉ်ထားသည်ကို ကြည့်ခြင်းဖြစ်သည်။ ဥပမာအားဖြင့် ဤဒေတာအစုရှိ မင်နီဆိုတာပြည်နယ်၏ ငှက်များတွင် အများဆုံးတောင်ပံအလျား သို့မဟုတ် အများဆုံးကိုယ်ထည်အလေးချိန်တို့၏ ယေဘုယျဖြန့်ဝေမှုပုံစံကို သိလိုပေမည်။ 
+
+ဤဒေတာအစုရှိ ဒေတာဖြန့်ဝေမှုပုံစံများနှင့် ပတ်သက်သည့် အချက်အလက်အချို့ကို ရှာဖွေကြည့်ကြစို့။ ဤသင်ခန်းစာဖိုင်တွဲ၏ အခြေခံလမ်းညွှန်တွင်ရှိသော _notebook.ipynb_ ဖိုင်ထဲ၌ Pandas၊ Matplotlib နှင့် သင့်ဒေတာကို ထည့်သွင်းပါ-
 
 ```python
 import pandas as pd
@@ -22,13 +23,14 @@ birds.head()
 
 |      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | ဝမ်းဗိုက်မည်း ဝီစီဘဲ | Dendrocygna autumnalis | ဘဲများ/ငန်းများ/ရေငှက်များ | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | ဖျော့ရောင် ဝီစီဘဲ       | Dendrocygna bicolor    | ဘဲများ/ငန်းများ/ရေငှက်များ | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | နှင်းငန်း                   | Anser caerulescens     | ဘဲများ/ငန်းများ/ရေငှက်များ | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | ရော့စ်ငန်း                 | Anser rossii           | ဘဲများ/ငန်းများ/ရေငှက်များ | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | အဖြူနဖူးငန်းကြီး  | Anser albifrons        | ဘဲများ/ငန်းများ/ရေငှက်များ | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-ယေဘူယျအားဖြင့်၊ scatter plot ကိုအသုံးပြုခြင်းဖြင့် ဒေတာကိုဘယ်လိုမျှတစီစဉ်ထားသည်ကို အလွယ်တကူကြည့်နိုင်သည်။ ယခင်သင်ခန်းစာတွင်လည်း ဒီနည်းကိုအသုံးပြုခဲ့ပါသည်။
+
+ယေဘုယျအားဖြင့် ယခင်သင်ခန်းစာတွင် ပြုလုပ်ခဲ့သကဲ့သို့ ဖြန့်ဝေမှုပုံစံကို အမှတ်ပြဇယားဖြင့် လျင်မြန်စွာ ကြည့်ရှုနိုင်သည်-
 
 ```python
 birds.plot(kind='scatter',x='MaxLength',y='Order',figsize=(12,8))
@@ -39,44 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
-![max length per order](../../../../3-Data-Visualization/10-visualization-distributions/images/scatter-wb.png)
 
-ဒါက ငှက် Order တစ်ခုချင်းစီအတွက် ကိုယ်အရှည်အချိုးအစားကို ယေဘူယျအားဖြင့်မြင်နိုင်စေသော်လည်း၊ အချိုးအစားများကိုမှန်ကန်စွာဖော်ပြရန်အတွက် အကောင်းဆုံးနည်းလမ်းမဟုတ်ပါ။ ဒီအလုပ်ကို Histogram တစ်ခုဖန်တီးခြင်းဖြင့်လုပ်ဆောင်နိုင်ပါသည်။
+![မျိုးစဉ်အလိုက် အများဆုံးအလျား](../../../../translated_images/my/scatter-wb.9d98b0ed7f0388af.webp)
 
-## Histogram များနှင့်အလုပ်လုပ်ခြင်း
+အမှတ်တစ်ခုစီသည် ဇီဝမျိုးစဉ်အလိုက် အုပ်စုဖွဲ့ထားသော မျိုးစိတ်တစ်မျိုး၏ အများဆုံးအလျားကို စင်တီမီတာဖြင့် ကိုယ်စားပြုသည်။ တိုင်းတာချက်တစ်ခု၏ အပိုင်းအခြားတစ်ခုစီတွင် မျိုးစိတ်မည်မျှ ပါဝင်သည်ကို သိရန် ဟစ်စတိုဂရမ်ကို အသုံးပြုပါ။
 
-Matplotlib သည် Histogram များကိုအသုံးပြု၍ ဒေတာအချိုးအစားကိုမြင်နိုင်စေရန် အလွန်ကောင်းမွန်သောနည်းလမ်းများကိုပေးသည်။ ဒီအမျိုးအစား chart က bar chart တစ်ခုလိုပဲဖြစ်ပြီး၊ bar များ၏တက်ခြင်းနှင့်ကျခြင်းအားဖြင့် အချိုးအစားကိုမြင်နိုင်သည်။ Histogram တစ်ခုဖန်တီးရန် သင်Numeric data လိုအပ်ပါသည်။ Histogram တစ်ခုဖန်တီးရန်၊ chart ကို 'hist' အမျိုးအစားအဖြစ်သတ်မှတ်ပြီး plot လုပ်နိုင်ပါသည်။ ဒီ chart က dataset တစ်ခု၏ MaxBodyMass အချိုးအစားကိုဖော်ပြသည်။ ဒေတာ array ကို bin များသေးငယ်စွာခွဲခြင်းဖြင့်၊ ဒေတာ၏တန်ဖိုးများ၏အချိုးအစားကိုဖော်ပြနိုင်သည်။
+## ဟစ်စတိုဂရမ်များကို အသုံးပြုခြင်း
 
-```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
-plt.show()
-```
-![distribution over the entire dataset](../../../../3-Data-Visualization/10-visualization-distributions/images/dist1-wb.png)
-
-သင်မြင်နိုင်သည့်အတိုင်း၊ ဒီ dataset ရှိငှက် 400+ အများစုသည် Max Body Mass 2000 အောက်တွင်ရှိသည်။ `bins` parameter ကို 30 အထိမြှင့်တင်ခြင်းဖြင့် ဒေတာအကြောင်းကိုပိုမိုနက်နက်ရှိုင်းရှိုင်းလေ့လာပါ။
+တစ်ခုသော **ဟစ်စတိုဂရမ်** ကိန်းဂဏန်းတန်ဖိုးများကို **ဘင်များ**, ဟုခေါ်သော အပိုင်းအခြားများအဖြစ် ခွဲပြီး အပိုင်းအခြားတစ်ခုစီရှိ လေ့လာတွေ့ရှိချက်များကို ရေတွက်သည်။ အမည်ပေးထားသော အမျိုးအစားများကို ပြသသည့် ဘားဇယားနှင့် မတူဘဲ ၎င်း၏ အလျားလိုက်ဝင်ရိုးသည် ကိန်းဂဏန်းစကေးကို လိုက်နာသည်။ ဤနေရာတွင် `kind='hist'` အများဆုံးကိုယ်ထည်အလေးချိန်၏ ဟစ်စတိုဂရမ်ကို ဆွဲပြထားသည်။ အတန်းတစ်တန်းစီသည် ငှက်တစ်ကောင်ချင်းစီကို မဟုတ်ဘဲ မျိုးစိတ်တစ်မျိုးစီကို ရေတွက်ထားသည်။
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![distribution over the entire dataset with larger bins param](../../../../3-Data-Visualization/10-visualization-distributions/images/dist2-wb.png)
 
-ဒီ chart ကပိုမိုအသေးစိတ်အချိုးအစားကိုဖော်ပြသည်။ left ကိုပိုမို skewed မဖြစ်သော chart တစ်ခုဖန်တီးရန်၊ သတ်မှတ်ထားသော range အတွင်းရှိဒေတာကိုသာရွေးချယ်ပါ။
+![ဒေတာအစုတစ်ခုလုံး၏ ဖြန့်ဝေမှုပုံစံ](../../../../translated_images/my/dist1-wb.0d0cac82e2974fbb.webp)
 
-ကိုယ်အလေးချိန် 60 အောက်ရှိငှက်များကို filter လုပ်ပြီး၊ 40 `bins` ကိုပြပါ။
+စာရင်းထဲရှိ မျိုးစိတ်အများစု၏ အများဆုံးကိုယ်ထည်အလေးချိန်သည် 2,000 g အောက်တွင် ရှိသည်။ ပိုမိုအသေးစိတ်မြင်နိုင်ရန် 10 အစား ဘင် 30 ခုကို စမ်းသုံးကြည့်ပါ။ ဘင်ရွေးချယ်မှုများက ပြသပုံကို ပြောင်းလဲသော်လည်း မူလလေ့လာတွေ့ရှိချက်များကို မပြောင်းလဲပါ-
+
+```python
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
+plt.show()
+```
+
+![ပိုကြီးသော ဘင်ပါရာမီတာဖြင့် ဒေတာအစုတစ်ခုလုံး၏ ဖြန့်ဝေမှုပုံစံ](../../../../translated_images/my/dist2-wb.2c0a7a3499b2fbf5.webp)
+
+ဖြန့်ဝေမှုပုံစံတစ်ခုလုံးသည် **ညာဘက်သို့ စောင်းနေသည်**: လေ့လာတွေ့ရှိချက်အများစုသည် အနိမ့်ဘက်တွင် စုဝေးနေပြီး ပိုမိုလေးသော တန်ဖိုးများဘက်သို့ ရှည်လျားသော အမြီးတစ်ခု ရှိသည်။ သေးငယ်သော မျိုးစိတ်များကို လေ့လာရန် အစုခွဲတစ်ခုကို ရွေးချယ်နိုင်သော်လည်း စစ်ထုတ်မှုကို ရှင်းလင်းစွာ ဖော်ပြပါ၊ အကြောင်းမှာ ဇယားအသစ်သည် မျိုးစိတ်အားလုံးကို ကိုယ်စားမပြုတော့သောကြောင့် ဖြစ်သည်။
+
+အများဆုံးကိုယ်ထည်အလေးချိန် 1 g ထက်ကြီးပြီး 60 g ထက်ငယ်သော မျိုးစိတ်များကို ရွေးကာ ဘင် 40 ခု အသုံးပြုပါ-
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
-![filtered histogram](../../../../3-Data-Visualization/10-visualization-distributions/images/dist3-wb.png)
 
-✅ အခြား filter များနှင့် data point များကိုစမ်းကြည့်ပါ။ ဒေတာ၏အချိုးအစားအပြည့်အစုံကိုမြင်ရန် `['MaxBodyMass']` filter ကိုဖယ်ရှားပြီး labeled distributions ကိုပြပါ။
+![စစ်ထုတ်ထားသော ဟစ်စတိုဂရမ်](../../../../translated_images/my/dist3-wb.64b88db7f9780200.webp)
 
-Histogram တွင်အရောင်နှင့် label များကိုတိုးတက်စေရန်အဆင်ပြေသော enhancement များလည်းရှိသည်။
+✅ ဖြန့်ဝေမှုပုံစံအပြည့်အစုံသို့ ပြန်သွားရန်၊ `birds['MaxBodyMass']` အစား `filteredBirds['MaxBodyMass']`ကို ပုံဖော်ပါ။ ကော်လံတစ်ခုကို ရွေးချယ်ခြင်းနှင့် အတန်းများကို စစ်ထုတ်ခြင်းတို့သည် မတူညီသော လုပ်ဆောင်ချက်များဖြစ်သည်။
 
-2D histogram တစ်ခုဖန်တီးပြီး အချိုးအစားနှစ်ခုအကြားဆက်နွယ်မှုကိုနှိုင်းယှဉ်ပါ။ `MaxBodyMass` နှင့် `MaxLength` ကိုနှိုင်းယှဉ်ကြည့်ပါ။ Matplotlib သည် အလင်းရောင်ပိုမိုတောက်ပသောအရောင်များကိုအသုံးပြု၍ ဆက်စပ်မှုကိုဖော်ပြရန် built-in နည်းလမ်းကိုပေးသည်။
+ဟစ်စတိုဂရမ်တွင် အရောင်နှင့် အညွှန်းများကို ပိုမိုကောင်းမွန်အောင် ပြုလုပ်နိုင်သည့် နည်းလမ်းအချို့လည်း ရှိသည်-
+
+တစ်ခုသော **2D ဟစ်စတိုဂရမ်** သည် ကိန်းဂဏန်းဝင်ရိုးနှစ်ခုကို စတုဂံပုံ ဘင်များအဖြစ် ခွဲခြားသည်။ စတုဂံတစ်ခုစီ၏ အရောင်သည် ထိုတန်ဖိုးအပိုင်းအခြားနှစ်ခုအတွင်း ကျရောက်သော လေ့လာတွေ့ရှိချက်အရေအတွက်ကို ပြသသည်။ အများဆုံးကိုယ်ထည်အလေးချိန်ကို ဂရမ်ဖြင့်၊ အများဆုံးအလျားကို စင်တီမီတာဖြင့် နှိုင်းယှဉ်ပါ-
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -84,60 +93,56 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-တစ်ခုတည်းသော axis တစ်ခုတစ်လျှောက်တွင် မျှော်လင့်ထားသော correlation တစ်ခုရှိသည့်အပြင်၊ convergence အားကောင်းသော point တစ်ခုလည်းရှိသည်။
 
-![2D plot](../../../../3-Data-Visualization/10-visualization-distributions/images/2D-wb.png)
+အရောင်ပြဘားသည် ဆက်စပ်မှုအားကို မဟုတ်ဘဲ မျိုးစိတ်အရေအတွက်ကို ပြသသည်။ လေ့လာတွေ့ရှိချက်များ စုဝေးနေသည့်နေရာကို စစ်ဆေးပြီးနောက် ဘင်ရွေးချယ်မှု မတူညီသည့်အခါတွင်လည်း ထင်ရှားနေသော ဆက်နွယ်မှု ဆက်ရှိမရှိ စစ်ဆေးပါ။
 
-Histogram များသည် Numeric data အတွက် default အနေဖြင့်ကောင်းမွန်စွာအလုပ်လုပ်သည်။ Text data အရေအတွက်အချိုးအစားကိုမြင်ရန်လိုအပ်ပါက ဘာလုပ်ရမလဲ?
+![2D ပုံပြဇယား](../../../../translated_images/my/2D-wb.ae22fdd33936507a.webp)
 
-## Text data ကိုအသုံးပြု၍ dataset ကိုလေ့လာခြင်း
+ကိန်းဂဏန်းဒေတာအတွက် ဟစ်စတိုဂရမ်များသည် ပုံမှန်အားဖြင့် ကောင်းစွာ အလုပ်လုပ်သည်။ စာသားဒေတာအလိုက် ဖြန့်ဝေမှုကို ကြည့်ရန် လိုအပ်ပါက မည်သို့လုပ်မည်နည်း။ 
 
-ဒီ dataset တွင် ငှက်အမျိုးအစား၊ genus, species, family နှင့် conservation status အကြောင်းအချက်များလည်းပါဝင်သည်။ ဒီ conservation အချက်အလက်ကိုရှာဖွေကြည့်ရအောင်။ ငှက်များကို conservation status အရဘယ်လိုအချိုးအစားဖြင့်ခွဲထားသလဲ?
+## စာသားဒေတာဖြင့် ဖြန့်ဝေမှုပုံစံများအတွက် ဒေတာအစုကို လေ့လာခြင်း 
 
-> ✅ Dataset တွင် conservation status ကိုဖော်ပြရန် အတိုကောက်များစွာအသုံးပြုထားသည်။ ဒီအတိုကောက်များသည် [IUCN Red List Categories](https://www.iucnredlist.org/) မှရရှိပြီး၊ species များ၏အခြေအနေကို catalog လုပ်ထားသောအဖွဲ့အစည်းဖြစ်သည်။
+ဤဒေတာအစုတွင် ငှက်အမျိုးအစား၊ မျိုးစု၊ မျိုးစိတ်၊ မျိုးရင်းနှင့် ထိန်းသိမ်းရေးအခြေအနေတို့အကြောင်း အချက်အလက်ကောင်းများလည်း ပါဝင်သည်။ ဤထိန်းသိမ်းရေးဆိုင်ရာ အချက်အလက်များကို ပိုမိုလေ့လာကြည့်ကြစို့။ ထိန်းသိမ်းရေးအခြေအနေအလိုက် ငှက်များ၏ ဖြန့်ဝေမှုပုံစံမှာ မည်သို့ရှိသနည်း။
+
+> ✅ ဒေတာအစုတွင် ထိန်းသိမ်းရေးအခြေအနေကို ဖော်ပြရန် အတိုကောက်များစွာ အသုံးပြုထားသည်။ ဤအတိုကောက်များသည် မျိုးစိတ်များ၏ အခြေအနေကို စာရင်းပြုစုသည့် အဖွဲ့အစည်းဖြစ်သော [IUCN Red List အမျိုးအစားများ](https://www.iucnredlist.org/)မှ ဆင်းသက်လာသည်။
 > 
-> - CR: အလွန်အန္တရာယ်ရှိသော
-> - EN: အန္တရာယ်ရှိသော
-> - EX: မျိုးတုံးသွားသော
-> - LC: အနည်းဆုံးအန္တရာယ်ရှိသော
-> - NT: အနီးကပ်အန္တရာယ်ရှိသော
-> - VU: အန္တရာယ်ရှိနိုင်သော
+> - CR: အလွန်အမင်း မျိုးသုဉ်းရန် အန္တရာယ်ရှိ
+> - EN: မျိုးသုဉ်းရန် အန္တရာယ်ရှိ
+> - EX: မျိုးသုဉ်းပြီး
+> - LC: စိုးရိမ်ရမှု အနည်းဆုံး
+> - NT: မျိုးသုဉ်းရန် နီးကပ်စွာ ခြိမ်းခြောက်ခံနေရ
+> - VU: ထိခိုက်လွယ်
 
-ဒီအတိုကောက်များသည် text-based values ဖြစ်သောကြောင့် histogram ဖန်တီးရန် transform လုပ်ရန်လိုအပ်ပါသည်။ filteredBirds dataframe ကိုအသုံးပြု၍၊ conservation status ကို Minimum Wingspan နှင့်အတူပြပါ။ သင်ဘာတွေမြင်ရလဲ?
+ထိန်းသိမ်းရေးအခြေအနေအလိုက် အနည်းဆုံးတောင်ပံအလျား၏ ကိန်းဂဏန်းတန်ဖိုးများကို အုပ်စုဖွဲ့ပါ။ အရေအတွက်များကို နှိုင်းယှဉ်နိုင်ရန် အုပ်စုတိုင်းအတွက် ဘင်အစွန်းများကို တူညီစွာ သုံးပါ။ ဤနေရာတွင် ကျွန်ုပ်တို့ **ထပ်ဆင့်စုပုံပြသည်** : စုစုပေါင်းအမြင့်သည် ထိုဘင်အတွင်းရှိ မျိုးစိတ်အားလုံးကို ရေတွက်သည်။ ဆန့်ကျင်ဘက်အားဖြင့် **ထပ်တင်ပြမှု**, သည် အမြင့်များကို ပေါင်းမထည့်ဘဲ ဖောက်ထွင်းမြင်ရသော ဘားများကို တစ်ခုပေါ်တစ်ခု ဆွဲပြသည်။ y ဝင်ရိုးသည် အရေအတွက်ကို ပြသပြီး တောင်ပံအလျား သို့မဟုတ် အလေးချိန်ကို မပြပါ။
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
-![wingspan and conservation collation](../../../../3-Data-Visualization/10-visualization-distributions/images/histogram-conservation-wb.png)
+![တောင်ပံအလျားနှင့် ထိန်းသိမ်းရေးအခြေအနေတို့ကို ပေါင်းစပ်ဖော်ပြခြင်း](../../../../translated_images/my/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-Minimum Wingspan နှင့် conservation status အကြား correlation ကောင်းမွန်သောအချက်အလက်မရှိသလိုပဲ။ ဒီနည်းလမ်းကိုအသုံးပြု၍ dataset ရှိအခြား element များကိုစမ်းကြည့်ပါ။ အခြား filter များကိုလည်းစမ်းကြည့်ပါ။ သင် correlation တစ်ခုရှာဖွေတွေ့ရှိပါသလား?
+စစ်ထုတ်ထားသော နမူနာတွင် LC မျိုးစိတ် 179 မျိုး၊ NT 10 မျိုး၊ VU 3 မျိုးနှင့် EN 1 မျိုး ပါဝင်ပြီး EX နှင့် CR အတွက် လေ့လာတွေ့ရှိချက် မရှိပါ။ ထို့ကြောင့် ကုန်ကြမ်းအရေအတွက်များသည် တောင်ပံအလျားက ထိန်းသိမ်းရေးအခြေအနေကို ခန့်မှန်းနိုင်ကြောင်း သက်သေပြခြင်းမဟုတ်ဘဲ အများအားဖြင့် LC အုပ်စုကိုသာ ထင်ဟပ်သည်။ ကောက်ချက်မချမီ အချိုးအစားများ သို့မဟုတ် အခြားစစ်ထုတ်မှုများကို နှိုင်းယှဉ်ပါ။ အပေါ်က သမိုင်းကြောင်းဆိုင်ရာ ပုံဥပမာသည် ဘင်များတူညီအောင် ပြုလုပ်ပြီး အထပ်ဆင့်စုပုံသည့် ဗားရှင်းမတိုင်မီက ဖြစ်သည်။ လက်ရှိဇယားတွင် ကုဒ်ထဲတွင် သတ်မှတ်ထားသော အညွှန်းများနှင့် အရေအတွက်များ ပါဝင်သင့်သည်။
 
-## Density plots
+## သိပ်သည်းဆပြဇယားများ
 
-သင်မိမိကြည့်ခဲ့သော histogram များသည် 'stepped' ဖြစ်ပြီး arc တစ်ခုအနေဖြင့်ချောမွေ့စွာမရောက်ရှိကြောင်းသတိထားမိနိုင်ပါသည်။ ချောမွေ့သော density chart ကိုဖော်ပြရန် density plot ကိုစမ်းကြည့်နိုင်သည်။
+တစ်ခုသော **kernel density estimate (KDE)** သည် ကိန်းဂဏန်းဖြန့်ဝေမှုပုံစံကို ချောမွေ့သော ခန့်မှန်းမျဉ်းဖြင့် ပြသသည်။ ဒေါင်လိုက်ဝင်ရိုးသည် အရေအတွက်မဟုတ်ဘဲ ဖြစ်နိုင်ခြေသိပ်သည်းဆဖြစ်သည်။ ပုံမှန်ပြုလုပ်ထားသော မျဉ်းကွေးအောက်ရှိ ဧရိယာသည် 1 ဖြစ်သည်။ ၎င်းသည် ငှက်အရေအတွက်သိပ်သည်းဆနှင့် မသက်ဆိုင်ပါ။ ထိုသိပ်သည်းဆကို သိရန် ယူနစ်ဧရိယာတစ်ခုအတွင်းရှိ ငှက်တစ်ကောင်ချင်းစီ၏ အရေအတွက် လိုအပ်သည်။
 
-Density plots နှင့်အလုပ်လုပ်ရန်၊ plotting library အသစ်တစ်ခုဖြစ်သော [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) ကိုလေ့လာပါ။
+သိပ်သည်းဆပြဇယားများနှင့် အလုပ်လုပ်ရန် ပုံဆွဲစာကြည့်တိုက်အသစ်ဖြစ်သော [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
-Seaborn ကို load လုပ်ပြီး၊ basic density plot တစ်ခုစမ်းကြည့်ပါ။
+ကို ရင်းနှီးကျွမ်းဝင်အောင် လေ့လာပါ။ Seaborn ကို ထည့်သွင်းပြီး ရိုးရိုးသိပ်သည်းဆပြဇယားတစ်ခုကို စမ်းဆွဲကြည့်ပါ-
 
 ```python
 import seaborn as sns
@@ -145,65 +150,81 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
-![Density plot](../../../../3-Data-Visualization/10-visualization-distributions/images/density1.png)
 
-သင်မြင်နိုင်သည့်အတိုင်း၊ Minimum Wingspan data အတွက် ယခင် chart ကို echo လုပ်သလိုပဲဖြစ်သည်။ ဒါပေမယ့်ပိုချောမွေ့သည်။ Seaborn ၏ documentation အရ၊ "Histogram နှင့်နှိုင်းယှဉ်ပါက၊ KDE သည် ပိုမိုရှင်းလင်းပြီး၊ အဓိပ္ပါယ်ရှိသော plot တစ်ခုကိုဖန်တီးနိုင်သည်။ အထူးသဖြင့် distribution များစွာကိုဆွဲဆောင်သောအခါတွင်။ သို့သော်၊ underlying distribution bounded သို့မဟုတ် smooth မဖြစ်ပါက distortion များကိုဖြစ်စေနိုင်သည်။ Histogram တစ်ခုလိုပဲ၊ representation ၏အရည်အသွေးသည် smoothing parameters ကောင်းမွန်စွာရွေးချယ်မှုအပေါ်မူတည်သည်။" [source](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) အဆိုအရ၊ outliers များသည်အမြဲတမ်း chart များကိုမကောင်းစေမည်ဖြစ်သည်။
+![သိပ်သည်းဆပြဇယား](../../../../translated_images/my/density1.8801043bd4af2567.webp)
 
-ယခင် chart တွင်ရှိသော jagged MaxBodyMass line ကိုပြန်လည်လေ့လာလိုပါက၊ ဒီနည်းလမ်းကိုအသုံးပြု၍ အလွန်ချောမွေ့စွာပြန်လည်ဖန်တီးနိုင်သည်။
+မျဉ်းကွေးသည် ဟစ်စတိုဂရမ်ရှိ အနည်းဆုံးတောင်ပံအလျားတန်ဖိုးများကိုပင် အကျဉ်းချုပ်ဖော်ပြသော်လည်း ၎င်း၏အမြင့်ကို အရေအတွက်ပြသသည့် ဘား၏အမြင့်နှင့် တိုက်ရိုက်နှိုင်းယှဉ်၍ မရပါ။ [Seaborn စာရွက်စာတမ်းများ](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) တွင် ရှင်းပြထားသကဲ့သို့ ချောမွေ့အောင်ပြုလုပ်ခြင်းသည် ဒေတာ၏ ဖွဲ့စည်းပုံကို ဖုံးကွယ်နိုင်သည် သို့မဟုတ် သင့်လျော်သော အကန့်အသတ်များကို ကျော်လွန်သွားနိုင်သည်။ ပုံမှန်မဟုတ်သော လေ့လာတွေ့ရှိချက်များသည် ဒေတာကို စစ်ဆေးရန် အကြောင်းပြချက်ဖြစ်သော်လည်း ၎င်းတို့ကို အလိုအလျောက် ဖယ်ရှားရန် အကြောင်းပြချက် မဟုတ်ပါ။
+
+ယခု အများဆုံးကိုယ်ထည်အလေးချိန်၏ ဖြန့်ဝေမှုပုံစံကို ခန့်မှန်းကြည့်ပါ။ ဤနည်းသည် မူလလေ့လာတွေ့ရှိချက်များမှ သိပ်သည်းဆကို ခန့်မှန်းခြင်းဖြစ်ပြီး ရှိပြီးသားဟစ်စတိုဂရမ်၏ ဘားအမြင့်များကို ချောမွေ့အောင် ပြုလုပ်ခြင်း မဟုတ်ပါ-
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
-![smooth bodymass line](../../../../3-Data-Visualization/10-visualization-distributions/images/density2.png)
 
-ချောမွေ့သော၊ သို့သော်အလွန်ချောမွေ့မဟုတ်သော line တစ်ခုလိုချင်ပါက `bw_adjust` parameter ကို edit လုပ်ပါ။
+![ချောမွေ့သော ကိုယ်ထည်အလေးချိန်မျဉ်း](../../../../translated_images/my/density2.8e7647257060ff54.webp)
+
+ဤ **bandwidth** သည် ချောမွေ့မှုအဆင့်ကို ထိန်းညှိသည်။ ပိုသေးသောတန်ဖိုးသည် `bw_adjust` ဒေသတွင်းပြောင်းလဲမှုများကို ပိုမိုဖော်ပြပေးပြီး ပိုကြီးသောတန်ဖိုးသည် ပိုမိုချောမွေ့စေသည်။ မည်သည့်ဆက်တင်ကမျှ အလိုအလျောက် ပိုတိကျသည်ဟု မဆိုနိုင်ပါ-
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
-![less smooth bodymass line](../../../../3-Data-Visualization/10-visualization-distributions/images/density3.png)
 
-✅ ဒီအမျိုးအစား plot အတွက်ရရှိနိုင်သော parameters များအကြောင်းဖတ်ရှုပြီး စမ်းကြည့်ပါ။
+![ချောမွေ့မှုနည်းသော ကိုယ်ထည်အလေးချိန်မျဉ်း](../../../../translated_images/my/density3.84ae27da82f31e6b.webp)
 
-ဒီအမျိုးအစား chart သည် ရှင်းလင်းသော visualizations များကိုအလှပဆုံးဖော်ပြပေးသည်။ ဥပမာအားဖြင့်၊ ငှက် Order တစ်ခုချင်းစီအတွက် max body mass density ကိုဖော်ပြရန် code အချို့သာရေးလိုက်ရုံဖြင့်ပြနိုင်သည်။
+✅ ဤပြဇယားအမျိုးအစားအတွက် ရရှိနိုင်သော ပါရာမီတာများအကြောင်း ဖတ်ရှုပြီး စမ်းသပ်ကြည့်ပါ!
+
+ဇီဝမျိုးစဉ်အလိုက် ကိုယ်ထည်အလေးချိန်ဖြန့်ဝေမှုပုံစံများကို နှိုင်းယှဉ်ပါ။ `common_norm=False`, အုပ်စုတစ်ခုစီ၏ မျဉ်းကွေးအောက်ဧရိယာသည် 1 ဖြစ်သောကြောင့် အုပ်စုအရွယ်အစားကိုမဟုတ်ဘဲ ပုံသဏ္ဌာန်များကို နှိုင်းယှဉ်မည်ဖြစ်သည်။ မျဉ်းကွေးတစ်ခုစီကို ထောက်ပံ့ထားသည့် ဒေတာပမာဏကို ပြသရန် အရေအတွက်ဇယားကို ပြဇယားဘေးတွင် ထားပါ-
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
 ```
 
-![bodymass per order](../../../../3-Data-Visualization/10-visualization-distributions/images/density4.png)
+![မျိုးစဉ်အလိုက် ကိုယ်ထည်အလေးချိန်](../../../../translated_images/my/density4.e9d6c033f15c500f.webp)
 
-Variable များစွာ၏ density ကို chart တစ်ခုထဲတွင် map လုပ်နိုင်သည်။ Conservation status နှင့်နှိုင်းယှဉ်ပြီး ငှက်၏ MaxLength နှင့် MinLength ကိုစမ်းကြည့်ပါ။
+ကိန်းရှင်နှစ်ခုကိုလည်း နှိုင်းယှဉ်နိုင်သည်။ kernel density estimate (KDE) သည် ပြောင်းလဲမှုလုံလောက်စွာရှိသော လေ့လာတွေ့ရှိချက်များ လိုအပ်သည်။ မျိုးစိတ်အားလုံးကို အမှတ်များအဖြစ် ထားရှိသော်လည်း လေ့လာတွေ့ရှိချက် အနည်းဆုံးငါးခုရှိပြီး singular မဟုတ်သော covariance ရှိသည့် အုပ်စုများအတွက်သာ သိပ်သည်းဆကို ခန့်မှန်းပါ (ဦးတည်ချက်နှစ်ခုစလုံးတွင် ပြောင်းလဲမှု)ရှိရန် လိုအပ်သည်။ ဤသင်ကြားရေးအတွက် သတ်မှတ်ထားသော စစ်ဆေးချက်သည် စာရင်းအင်းဆိုင်ရာ ယုံကြည်စိတ်ချရမှုကို အာမမခံပါ။
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
-![multiple densities, superimposed](../../../../3-Data-Visualization/10-visualization-distributions/images/multi.png)
+![ထပ်တင်ထားသော သိပ်သည်းဆများစွာ](../../../../translated_images/my/multi.56548caa9eae8d0f.webp)
 
-'Vulnerable' status ရှိငှက်များ၏ length အချိုးအစားအပေါ် cluster တစ်ခုရှိသည်မှာ အဓိပ္ပါယ်ရှိမရှိကိုလေ့လာရန်တန်ဖိုးရှိနိုင်သည်။
+ထိခိုက်လွယ်သော မျိုးစိတ်သုံးမျိုးနှင့် မျိုးသုဉ်းရန်အန္တရာယ်ရှိသော မျိုးစိတ်တစ်မျိုးကို ယုံကြည်စိတ်ချရမှုမရှိသော သိပ်သည်းဆပုံသဏ္ဌာန်များအဖြစ် မဟုတ်ဘဲ အမှတ်များအဖြစ် ဆက်လက်ပြသထားသည်။ ထင်ရှားနေသော အုပ်စုဖွဲ့မှုကို အဓိပ္ပာယ်ဖွင့်ဆိုခြင်းမပြုမီ ပိုကြီးသောနမူနာတစ်ခုက ယင်းကို ထောက်ခံနိုင်မနိုင် လေ့လာပါ။
 
 ## 🚀 စိန်ခေါ်မှု
 
-Histogram များသည် scatterplots, bar charts, သို့မဟုတ် line charts များထက်ပိုမိုရှုပ်ထွေးသော chart အမျိုးအစားဖြစ်သည်။ Histogram များကိုအသုံးပြုသောကောင်းမွန်သောဥပမာများကိုအင်တာနက်တွင်ရှာဖွေပါ။ Histogram များကိုဘယ်လိုအသုံးပြုကြသည်၊ ဘာကိုဖော်ပြနိုင်သည်၊ ဘယ်လောကများတွင်အသုံးပြုလေ့ရှိသည်ဆိုတာကိုလေ့လာပါ။
+အခြားနယ်ပယ်တစ်ခုတွင် အသုံးပြုထားသော ဟစ်စတိုဂရမ်နမူနာများကို ရှာဖွေပါ။ မည်သည့်တိုင်းတာချက်ကို ပုံဖော်ထားသနည်း၊ ဘင်တစ်ခုစီက မည်သည့်အရာကို ရေတွက်သနည်း၊ ဘင်အကျယ်က အကြောင်းအရာကို မည်သို့သက်ရောက်စေသနည်း။ ပိုမိုရှုပ်ထွေးသောဇယားတစ်ခုသည် အလိုအလျောက် ပိုအသုံးဝင်သည်ဟု မဆိုနိုင်ပါ။
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/19)
+## [သင်ခန်းစာပြီးနောက် စစ်ဆေးမေးခွန်း](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
 ## ပြန်လည်သုံးသပ်ခြင်းနှင့် ကိုယ်တိုင်လေ့လာခြင်း
 
-ဒီသင်ခန်းစာတွင်၊ သင်သည် Matplotlib ကိုအသုံးပြုခဲ့ပြီး Seaborn ကိုစတင်အသုံးပြုကာ ပိုမိုရှုပ်ထွေးသော chart များကိုဖော်ပြခဲ့သည်။ Seaborn ၏ `kdeplot` အကြောင်းလေ့လာပါ၊ "continuous probability density curve in one or more dimensions" ဖြစ်သည်။ [documentation](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) ကိုဖတ်ရှုပြီး၊ ၎င်းအလုပ်လုပ်ပုံကိုနားလည်ပါ။
+ဤသင်ခန်းစာတွင် Matplotlib ကို အသုံးပြုခဲ့ပြီး ပိုမိုဆန်းသစ်သောဇယားများ ဖော်ပြရန် Seaborn ကိုလည်း စတင်အသုံးပြုခဲ့သည်။ Seaborn ရှိ `kdeplot` “တစ်ခု သို့မဟုတ် တစ်ခုထက်ပိုသော အတိုင်းအတာများရှိ စဉ်ဆက်မပြတ်ဖြစ်နိုင်ခြေသိပ်သည်းဆမျဉ်းကွေး” အကြောင်း သုတေသနလုပ်ပါ။ ၎င်းမည်သို့အလုပ်လုပ်သည်ကို နားလည်ရန် [စာရွက်စာတမ်းများ](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) ကို ဖတ်ရှုပါ။
 
-## လုပ်ငန်း
+## တာဝန်
 
-[သင်၏ကျွမ်းကျင်မှုများကိုအသုံးပြုပါ](assignment.md)
+[သင်၏ကျွမ်းကျင်မှုများကို အသုံးချပါ](assignment.md)
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါရှိနိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားလွဲများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

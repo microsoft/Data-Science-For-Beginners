@@ -4,42 +4,55 @@
 |:---:|
 |Definition von Daten - _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
 
-Daten sind Fakten, Informationen, Beobachtungen und Messungen, die verwendet werden, um Entdeckungen zu machen und fundierte Entscheidungen zu unterstützen. Ein Datenpunkt ist eine einzelne Einheit von Daten innerhalb eines Datensatzes, welcher eine Sammlung von Datenpunkten ist. Datensätze können in verschiedenen Formaten und Strukturen vorliegen und basieren in der Regel auf ihrer Quelle oder dem Ursprung der Daten. Zum Beispiel könnten die monatlichen Einnahmen eines Unternehmens in einer Tabelle vorliegen, während stündliche Herzfrequenzdaten einer Smartwatch im [JSON](https://stackoverflow.com/a/383699)-Format vorliegen. Es ist üblich, dass Datenwissenschaftler mit verschiedenen Datentypen innerhalb eines Datensatzes arbeiten. 
+Daten bestehen aus Fakten, Beobachtungen und Messungen, die verwendet werden, um Fragen zu untersuchen und fundierte Entscheidungen zu unterstützen. Ein **Datenpunkt** ist eine einzelne Beobachtung oder ein einzelner Wert innerhalb eines **Datensatzes**, einer Sammlung zusammengehöriger Daten. Datensätze haben je nach Quelle und Zweck unterschiedliche Formate und Strukturen. Beispielsweise könnten monatliche Einnahmen in einer Tabellenkalkulation stehen, während eine Smartwatch Herzfrequenzmessungen in JavaScript Object Notation aufzeichnen könnte (**JSON**), einem Textformat für benannte Werte und verschachtelte Objekte. Ein Datensatz kann mehrere Datentypen enthalten.
 
 Diese Lektion konzentriert sich darauf, Daten anhand ihrer Eigenschaften und ihrer Quellen zu identifizieren und zu klassifizieren.
 
+## Lernziele und Voraussetzungen
+
+Nach den Einführungseinheiten klassifizieren Sie Darstellungen, unterscheiden Mengenangaben von Kategoriecodes und erläutern Primär- und Sekundärdaten aus der Perspektive einer untersuchenden Person. Programmierkenntnisse sind nicht erforderlich. Üben Sie, eine Klassifizierung zu begründen, statt sich Dateiendungen einzuprägen.
+
 ## [Vortrag-Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/4)
+
 ## Wie Daten beschrieben werden
 
 ### Rohdaten
-Rohdaten sind Daten, die von ihrer Quelle im Anfangszustand stammen und nicht analysiert oder organisiert wurden. Um zu verstehen, was mit einem Datensatz passiert, muss er in ein Format organisiert werden, das von Menschen sowie von der Technologie verstanden werden kann, die zur weiteren Analyse verwendet wird. Die Struktur eines Datensatzes beschreibt, wie er organisiert ist, und kann als strukturiert, unstrukturiert oder halbstrukturiert klassifiziert werden. Diese Strukturtypen variieren je nach Quelle, passen aber letztlich in diese drei Kategorien. 
+
+Rohdaten sind Daten, die in der Form aufbewahrt werden, in der sie erfasst wurden, bevor sie für eine Analyse transformiert werden. Sie können bereits eine Struktur haben: Der ursprüngliche CSV-Export eines Sensors ist dennoch ein Rohdatensatz. Prüfen Sie das Quellformat, die Einheiten und fehlende Werte, bevor Sie die Daten ändern, und bewahren Sie eine Originalkopie auf. Strukturiert, teilstrukturiert und unstrukturiert beschreiben die Organisation der Daten, nicht, ob sie analysiert wurden.
 
 ### Quantitative Daten
+
 Quantitative Daten sind numerische Beobachtungen innerhalb eines Datensatzes, die typischerweise analysiert, gemessen und mathematisch verwendet werden können. Einige Beispiele für quantitative Daten sind: die Bevölkerung eines Landes, die Körpergröße einer Person oder die vierteljährlichen Einnahmen eines Unternehmens. Mit zusätzlicher Analyse könnten quantitative Daten verwendet werden, um saisonale Trends des Luftqualitätsindex (AQI) zu entdecken oder die Wahrscheinlichkeit von Stoßzeiten im Berufsverkehr an einem typischen Arbeitstag abzuschätzen.
 
 ### Qualitative Daten
-Qualitative Daten, auch bekannt als kategoriale Daten, sind Daten, die nicht objektiv wie quantitative Daten gemessen werden können. Es handelt sich meist um verschiedene Formen subjektiver Daten, die die Qualität von etwas, wie einem Produkt oder Prozess, erfassen. Manchmal sind qualitative Daten numerisch, werden jedoch in der Regel nicht mathematisch genutzt, wie Telefonnummern oder Zeitstempel. Beispiele für qualitative Daten sind: Videokommentare, Marke und Modell eines Autos oder die Lieblingsfarbe deiner engsten Freunde. Qualitative Daten könnten verwendet werden, um zu verstehen, welche Produkte Verbraucher am meisten mögen oder um beliebte Schlüsselwörter in Lebensläufen zu identifizieren.
+
+Qualitative Daten beschreiben Kategorien oder Eigenschaften statt Mengen. Kategorien lassen sich objektiv erfassen (das Modell eines Autos) oder subjektiv sein (die Meinung einer Person). Eine Telefonnummer ist eine Kennung, keine Menge: Das Mitteln von Telefonnummern hat keine sinnvolle Bedeutung. Speichern Sie Kennungen als Zeichenfolgen, um führende Nullen und internationale Vorwahlen zu erhalten. Zeitstempel sind zeitliche Daten: Die Differenzen zwischen Zeitstempeln können zur Messung von Zeitspannen dienen. Freitextkommentare sind qualitative Inhalte, bilden aber nicht unbedingt eine feste Kategorienmenge.
 
 ### Strukturierte Daten
-Strukturierte Daten sind Daten, die in Zeilen und Spalten organisiert sind, wobei jede Zeile denselben Satz von Spalten hat. Spalten repräsentieren einen Wert eines bestimmten Typs und werden mit einem Namen identifiziert, der beschreibt, was der Wert repräsentiert, während Zeilen die tatsächlichen Werte enthalten. Spalten haben oft festgelegte Regeln oder Einschränkungen für die Werte, um sicherzustellen, dass die Werte die Spalte korrekt repräsentieren. Zum Beispiel stelle dir eine Kundentabelle vor, in der jede Zeile eine Telefonnummer haben muss und die Telefonnummern keine alphabetischen Zeichen enthalten dürfen. Es könnten Regeln für die Spalte mit Telefonnummern gelten, die sicherstellen, dass sie nie leer ist und nur Zahlen enthält. 
+
+Strukturierte Daten folgen einem festgelegten Schema, üblicherweise aus Zeilen und Spalten. Jede Spalte hat eine benannte Bedeutung und einen erwarteten Typ. Validierungsregeln tragen dazu bei, aussagekräftige Werte sicherzustellen: Für ein Telefonnummernfeld könnten eine internationale Vorwahl und eine passende Anzahl von Ziffern erforderlich sein, während der Wert als Text gespeichert wird, um `+` und führende Nullen zu bewahren. Eine Regel sollte zum Zweck und zu den repräsentierten Personen passen, statt anzunehmen, dass das Format jedes Landes gleich ist.
 
 Ein Vorteil strukturierter Daten ist, dass sie so organisiert werden können, dass sie mit anderen strukturierten Daten in Beziehung gesetzt werden können. Da die Daten jedoch so gestaltet sind, dass sie auf eine bestimmte Weise organisiert sind, kann das Ändern der Gesamtstruktur viel Aufwand erfordern. Zum Beispiel bedeutet das Hinzufügen einer E-Mail-Spalte zu einer Kundentabelle, die nicht leer sein darf, dass du herausfinden musst, wie du diese Werte in die bereits vorhandenen Kundenzeilen im Datensatz integrieren kannst. 
 
-Beispiele für strukturierte Daten: Tabellen, relationale Datenbanken, Telefonnummern, Kontoauszüge
+Beispiele für strukturierte Daten: eine einheitlich tabellarisch aufgebaute Tabellenkalkulation, eine relationale Tabelle oder exportierte Banktransaktionen mit einem festen Schema. Eine Telefonnummer ist ein Feldwert und keine Datenstruktur; ein gescannter Kontoauszug ist ein Bild und keine Tabelle, bis sein Inhalt extrahiert wurde.
 
 ### Unstrukturierte Daten
-Unstrukturierte Daten lassen sich typischerweise nicht in Zeilen oder Spalten kategorisieren und enthalten kein Format oder Regelwerk, dem sie folgen. Da unstrukturierte Daten weniger Einschränkungen in ihrer Struktur haben, ist es einfacher, neue Informationen hinzuzufügen, verglichen mit strukturierten Datensätzen. Wenn ein Sensor, der alle 2 Minuten Daten zum Luftdruck erfasst, ein Update erhält, das ihm erlaubt, Temperatur zu messen und aufzuzeichnen, muss die bestehende Datenstruktur bei unstrukturierten Daten nicht verändert werden. Das kann jedoch die Analyse oder Untersuchung dieser Datenart verlängern. Beispielsweise möchte ein Wissenschaftler die Durchschnittstemperatur des letzten Monats anhand der Sensordaten ermitteln, entdeckt jedoch, dass der Sensor an manchen Stellen ein „e“ aufgezeichnet hat, um anzuzeigen, dass er defekt war, anstatt einer üblichen Zahl – was bedeutet, dass die Daten unvollständig sind.
+
+Unstrukturierte Inhalte passen nicht direkt in eine feste Tabelle mit Feldern. Beispiele dafür sind der Text in einem Kundenkommentar, eine Audioaufnahme oder ein Foto. Diese Dateien haben weiterhin technische Formate und Kodierungsregeln; „unstrukturiert“ bedeutet nicht „ohne jegliche Struktur“.
+
+Um diesen Inhalt als Tabelle zu analysieren, können Sie zunächst Merkmale wie Wortanzahlen oder Bildabmessungen extrahieren. Bewahren Sie den ursprünglichen Inhalt auf und dokumentieren Sie, wie diese Merkmale ermittelt wurden. Ein Sensordatensatz mit benannten Temperatur- und Druckfeldern ist in der Regel strukturiert oder semi-strukturiert, auch wenn einige Werte fehlen oder ungültig sind.
 
 Beispiele für unstrukturierte Daten: Textdateien, Textnachrichten, Videodateien
 
 ### Halbstrukturierte Daten
+
 Halbstrukturierte Daten besitzen Merkmale, die sie als Kombination aus strukturierten und unstrukturierten Daten kennzeichnen. Sie entsprechen typischerweise nicht dem Format von Zeilen und Spalten, sind aber so organisiert, dass sie als strukturiert gelten und einem festen Format oder Regelwerk folgen können. Die Struktur variiert je nach Quelle, etwa von einer gut definierten Hierarchie bis hin zu flexibleren Strukturen, die eine einfache Integration neuer Informationen erlauben. Metadaten sind Indikatoren, die helfen, zu entscheiden, wie Daten organisiert und gespeichert werden, und tragen je nach Datentyp unterschiedliche Bezeichnungen. Häufige Bezeichnungen für Metadaten sind Tags, Elemente, Entitäten und Attribute. Zum Beispiel hat eine typische E-Mail-Nachricht einen Betreff, einen Textkörper und eine Empfängerliste und kann nach Absender oder Versandzeit organisiert werden. 
 
-Beispiele für halbstrukturierte Daten: HTML, CSV-Dateien, JavaScript Object Notation (JSON)
+Beispiele für halbstrukturierte Daten: HTML und verschachtelte JavaScript Object Notation (JSON). Eine CSV-Datei mit konsistenten Spalten ist normalerweise strukturierte tabellarische Daten; ein JSON-Dokument kann auch einem strikten Schema entsprechen. Klassifizieren Sie die tatsächliche Darstellung und die Felder, nicht nur die Dateinamenerweiterung. Ein Datensatz kann zugleich quantitative Mengenangaben, kategoriale Kennungen und unstrukturierte Kommentare enthalten.
 
 ## Datenquellen 
 
-Eine Datenquelle ist der Ursprungsort, an dem die Daten erzeugt wurden oder „leben“, und variiert je nachdem, wie und wann sie gesammelt wurden. Daten, die von ihren Nutzer:innen generiert werden, bezeichnet man als Primärdaten, während Sekundärdaten aus einer Quelle stammen, die Daten für allgemeine Nutzung gesammelt hat. Zum Beispiel wäre eine Gruppe von Wissenschaftlern, die Beobachtungen in einem Regenwald sammelt, als primär anzusehen und wenn sie diese mit anderen Wissenschaftlern teilen, gelten diese Daten für diese als sekundär.
+Eine Datenquelle ist der Ort, an dem Daten erzeugt oder erhoben wurden. **Primärdaten** werden direkt für die aktuelle Studie der Forschenden erhoben; **Sekundärdaten** wurden zuvor oder von jemand anderem erhoben und werden wiederverwendet. Die Unterscheidung hängt davon ab, wer die Frage stellt und warum die Daten erhoben wurden, nicht davon, ob sie über eine API oder aus einer Datei stammen. Beobachtungen im Regenwald können für das Feldforschungsteam Primärdaten und für ein anderes Team, das sie wiederverwendet, Sekundärdaten sein.
 
 Datenbanken sind eine häufige Quelle und basieren auf einem Datenbankmanagementsystem, das die Daten hostet und verwaltet, wobei Nutzer:innen Befehle, sogenannte Abfragen, verwenden, um die Daten zu durchsuchen. Dateien als Datenquelle können Audio-, Bild- und Videodateien sowie Tabellen wie Excel sein. Internetquellen sind ein verbreiteter Ort zur Datenbereitstellung, wo sowohl Datenbanken als auch Dateien gefunden werden können. Application Programming Interfaces, auch bekannt als APIs, ermöglichen Programmierern, Daten über das Internet mit externen Nutzern zu teilen, während der Prozess des Webscrapings Daten von Webseiten extrahiert. Die [Lektionen in Working with Data](../../../../../../../../../2-Working-With-Data) konzentrieren sich darauf, wie verschiedene Datenquellen genutzt werden.
 
@@ -54,10 +67,10 @@ In dieser Lektion haben wir gelernt:
 
 ## 🚀 Herausforderung
 
-Kaggle ist eine ausgezeichnete Quelle für offene Datensätze. Nutze das [Datensatz-Suchtool](https://www.kaggle.com/datasets), um einige interessante Datensätze zu finden und klassifiziere 3-5 Datensätze nach diesen Kriterien:
+Nutze Kaggles [Datensatz-Suchtool](https://www.kaggle.com/datasets) um 3–5 Datensätze zu finden. Prüfe die Lizenz und Zugriffsanforderungen jedes Datensatzes und ordne seine tatsächlichen Inhalte ein:
 
-- Sind die Daten quantitativ oder qualitativ?
-- Sind die Daten strukturiert, unstrukturiert oder halbstrukturiert?
+- Welche Felder sind quantitativ, qualitativ oder zeitlich? Ein Datensatz kann alle drei enthalten.
+- Sind die Daten strukturiert, unstrukturiert oder semi-strukturiert?
 
 ## [Nachtrag-Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/5)
 

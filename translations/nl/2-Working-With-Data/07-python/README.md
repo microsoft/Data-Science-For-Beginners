@@ -9,9 +9,9 @@
 Hoewel databases zeer efficiënte manieren bieden om data op te slaan en te bevragen met querytalen, is de meest flexibele manier van dataverwerking het schrijven van je eigen programma om data te manipuleren. In veel gevallen zou een database-query effectiever zijn. Echter, in sommige gevallen wanneer meer complexe dataverwerking nodig is, kan dit niet gemakkelijk met SQL worden gedaan. 
 Dataverwerking kan geprogrammeerd worden in elke programmeertaal, maar er zijn bepaalde talen die hoger niveau zijn met betrekking tot werken met data. Datascientists geven meestal de voorkeur aan een van de volgende talen:
 
-* **[Python](https://www.python.org/)**, een algemene programmeertaal, die vaak wordt beschouwd als een van de beste opties voor beginners vanwege zijn eenvoud. Python heeft veel extra bibliotheken die je kunnen helpen bij het oplossen van veel praktische problemen, zoals het extraheren van data uit ZIP-archieven, of het converteren van een afbeelding naar grijswaarden. Naast datawetenschap wordt Python ook vaak gebruikt voor webontwikkeling. 
-* **[R](https://www.r-project.org/)** is een traditionele toolbox ontwikkeld met statistische dataverwerking in gedachten. Het bevat ook een grote bibliotheek (CRAN), wat het een goede keuze maakt voor dataverwerking. Echter, R is geen algemene programmeertaal en wordt zelden buiten het datawetenschapsdomein gebruikt.
-* **[Julia](https://julialang.org/)** is een andere taal die specifiek voor datawetenschap is ontwikkeld. Het is bedoeld om betere prestaties te bieden dan Python, wat het een geweldig instrument maakt voor wetenschappelijke experimenten.
+* **[Python](https://www.python.org/)**, een programmeertaal voor algemeen gebruik, die vaak wordt beschouwd als een van de beste opties voor beginners vanwege de eenvoud. Python heeft veel aanvullende bibliotheken waarmee je allerlei praktische problemen kunt oplossen, zoals het extraheren van gegevens uit een ZIP-archief of het omzetten van een afbeelding naar grijstinten. Naast datawetenschap wordt Python ook vaak gebruikt voor webontwikkeling. 
+* **[R](https://www.r-project.org/)** is een programmeertaal en -omgeving voor statistische berekeningen en grafische toepassingen. De pakketrepository CRAN biedt veel hulpmiddelen voor analyse.
+* **[Julia](https://julialang.org/)** is een programmeertaal voor algemeen gebruik, ontworpen voor numerieke berekeningen met hoge prestaties. De prestaties zijn afhankelijk van de implementatie en de werklast, niet alleen van de programmeertaal.
 
 In deze les richten we ons op het gebruiken van Python voor eenvoudige dataverwerking. We gaan uit van basiskennis van de taal. Als je een diepere introductie in Python wilt, kun je een van de volgende bronnen raadplegen:
 
@@ -28,24 +28,31 @@ We richten ons op een paar voorbeelden van dataverwerking, in plaats van een vol
 
 ## [Voor-lezing quiz](https://ff-quizzes.netlify.app/en/ds/quiz/12)
 
+## Leerdoelen en vereiste voorkennis
+
+Je lijnt Series uit op index, filtert en groepeert DataFrames, verwerkt tijdgeïndexeerde tellingen en haalt eenvoudige co-occurrences van termen eruit. Basiskennis van Python en de vereisten op hoofdniveau zijn vereist. Voer notebooks uit vanuit deze lesdirectory; gebruik de lokale historische/synthetische invoer voordat je optionele externe gegevens probeert.
+
 ## Tabelgegevens en Dataframes
 
 Je hebt al tabelgegevens ontmoet toen we het hadden over relationele databases. Wanneer je veel data hebt, opgesplitst over verschillende gekoppelde tabellen, is het zeker zinvol SQL te gebruiken om ermee te werken. Er zijn echter veel gevallen waarin we een tabel met data hebben en we wat **inzicht** of **begrip** over deze data willen krijgen, zoals de verdeling, correlatie tussen waarden, etc. In datawetenschap zijn er veel gevallen waarin we transformaties van de originele data moeten uitvoeren, gevolgd door visualisatie. Beide stappen kunnen eenvoudig met Python worden gedaan.
 
 Er zijn twee meest nuttige bibliotheken in Python die je kunnen helpen met tabeldata:
+
 * **[Pandas](https://pandas.pydata.org/)** laat je zogenaamde **Dataframes** manipuleren, die analoog zijn aan relationele tabellen. Je kunt benoemde kolommen hebben en verschillende operaties uitvoeren op rijen, kolommen en Dataframes in het algemeen. 
 * **[Numpy](https://numpy.org/)** is een bibliotheek voor het werken met **tensors**, dat wil zeggen multi-dimensionale **arrays**. Arrays bevatten waarden van hetzelfde onderliggende type, en zijn eenvoudiger dan Dataframes, maar bieden meer wiskundige operaties en creëren minder overhead.
 
 Er zijn ook een paar andere bibliotheken die je moet kennen:
+
 * **[Matplotlib](https://matplotlib.org/)** is een bibliotheek die wordt gebruikt voor datavisualisatie en het plotten van grafieken
 * **[SciPy](https://www.scipy.org/)** is een bibliotheek met enkele aanvullende wetenschappelijke functies. We zijn deze bibliotheek al tegengekomen bij het bespreken van waarschijnlijkheid en statistiek
 
 Hier is een stuk code dat je typisch gebruikt om deze bibliotheken te importeren aan het begin van je Python-programma:
+
 ```python
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy import ... # je moet de exacte subpakketten specificeren die je nodig hebt
+from scipy import stats
 ``` 
 
 Pandas is gericht op een paar basisconcepten.
@@ -66,46 +73,58 @@ print(f"Length of index is {len(idx)}")
 items_sold = pd.Series(np.random.randint(25,50,size=len(idx)),index=idx)
 items_sold.plot()
 ```
+
 ![Tijdseries Grafiek](../../../../translated_images/nl/timeseries-1.80de678ab1cf727e.webp)
 
 Stel nu dat we elke week een feestje organiseren voor vrienden, en we nemen extra 10 pakken ijs mee voor het feest. We kunnen een andere series maken, geïndexeerd op week, om dat te demonstreren:
+
 ```python
 additional_items = pd.Series(10,index=pd.date_range(start_date,end_date,freq="W"))
 ```
+
 Wanneer we twee series optellen, krijgen we het totaal aantal:
+
 ```python
 total_items = items_sold.add(additional_items,fill_value=0)
 total_items.plot()
 ```
+
 ![Tijdseries Grafiek](../../../../translated_images/nl/timeseries-2.aae51d575c55181c.webp)
 
-> **Let op** dat we niet de eenvoudige syntax `total_items+additional_items` gebruiken. Als we dat deden, zouden we veel `NaN` (*Not a Number*) waarden in de resulterende series krijgen. Dit komt omdat er ontbrekende waarden zijn voor enkele indexpunten in de `additional_items` series, en het optellen van `NaN` met iets resulteert in `NaN`. Daarom moeten we tijdens de optelling de parameter `fill_value` specificeren.
+> **Let op** dat `items_sold + additional_items` zou opleveren `NaN` (*Geen getal*) op datums die ontbreken in `additional_items`. pandas stemt de twee Series af op basis van hun datumlabels. Hier `fill_value=0` is geschikt omdat het ontbreken van een wekelijkse invoer betekent dat er nul extra pakken zijn, niet dat het aantal verkopen onbekend is.
 
 Met tijdseries kunnen we ook de series **resamplen** met verschillende tijdsintervallen. Bijvoorbeeld, stel dat we het gemiddelde maandelijkse verkoopvolume willen berekenen. We kunnen de volgende code gebruiken:
+
 ```python
-monthly = total_items.resample("1M").mean()
+monthly = total_items.resample("1ME").mean()
 ax = monthly.plot(kind='bar')
 ```
+
 ![Maandelijkse Tijdseries Gemiddelden](../../../../translated_images/nl/timeseries-3.f3147cbc8c624881.webp)
 
 ### DataFrame
 
 Een DataFrame is in essentie een verzameling van series met dezelfde index. We kunnen verschillende series samenvoegen in een DataFrame:
+
 ```python
 a = pd.Series(range(1,10))
-b = pd.Series(["I","like","to","play","games","and","will","not","change"],index=range(0,9))
+b = pd.Series(["I","like","to","use","Python","and","Pandas","very","much"],index=range(0,9))
 df = pd.DataFrame([a,b])
 ```
+
 Dit maakt een horizontale tabel zoals deze:
+
 |     | 0   | 1    | 2   | 3   | 4      | 5   | 6      | 7    | 8    |
 | --- | --- | ---- | --- | --- | ------ | --- | ------ | ---- | ---- |
 | 0   | 1   | 2    | 3   | 4   | 5      | 6   | 7      | 8    | 9    |
 | 1   | I   | like | to  | use | Python | and | Pandas | very | much |
 
 We kunnen ook Series als kolommen gebruiken, en kolomnamen specificeren via een dictionary:
+
 ```python
 df = pd.DataFrame({ 'A' : a, 'B' : b })
 ```
+
 Dit geeft ons een tabel zoals deze:
 
 |     | A   | B      |
@@ -121,9 +140,11 @@ Dit geeft ons een tabel zoals deze:
 | 8   | 9   | much   |
 
 **Let op** dat we deze tabelindeling ook kunnen krijgen door de vorige tabel te transponeren, bijvoorbeeld door te schrijven 
+
 ```python
 df = pd.DataFrame([a,b]).T.rename(columns={ 0 : 'A', 1 : 'B' })
 ```
+
 Hier betekent `.T` de bewerking van het transponeren van de DataFrame, dat wil zeggen rijen en kolommen verwisselen, en de `rename` bewerking stelt ons in staat de kolommen opnieuw te benoemen om het vorige voorbeeld te laten kloppen.
 
 Hier zijn een paar van de belangrijkste bewerkingen die we op DataFrames kunnen uitvoeren:
@@ -135,17 +156,22 @@ Hier zijn een paar van de belangrijkste bewerkingen die we op DataFrames kunnen 
 > **Let op**: De manier waarop filteren werkt is als volgt. De expressie `df['A']<5` geeft een booleaanse series terug, die aanduidt of de expressie `True` of `False` is voor elk element van de originele series `df['A']`. Wanneer een booleaanse series wordt gebruikt als index, retourneert het een subset van de rijen in de DataFrame. Daarom is het niet mogelijk een willekeurige Python booleaanse expressie te gebruiken, bijvoorbeeld schrijven `df[df['A']>5 and df['A']<7]` zou fout zijn. In plaats daarvan moet je de speciale `&` operatie voor booleaanse series gebruiken, en schrijven `df[(df['A']>5) & (df['A']<7)]` (*haakjes zijn hier belangrijk*).
 
 **Nieuwe berekenbare kolommen maken**. We kunnen eenvoudig nieuwe berekenbare kolommen toevoegen aan onze DataFrame met een intuïtieve expressie zoals deze:
+
 ```python
 df['DivA'] = df['A']-df['A'].mean() 
 ``` 
+
 Dit voorbeeld berekent de afwijking van A ten opzichte van zijn gemiddelde waarde. Wat er eigenlijk gebeurt is dat we een series berekenen, en deze series toewijzen aan de linkerkant, waardoor een nieuwe kolom ontstaat. Daarom kunnen we geen bewerkingen gebruiken die niet compatibel zijn met series, bijvoorbeeld de volgende code is fout:
+
 ```python
 # Verkeerde code -> df['ADescr'] = "Low" als df['A'] < 5 anders "Hi"
 df['LenB'] = len(df['B']) # <- Verkeerd resultaat
 ``` 
+
 Het laatste voorbeeld, hoewel syntactisch correct, geeft een fout resultaat, omdat het de lengte van de series `B` toewijst aan alle waarden in de kolom, en niet de lengte van de individuele elementen zoals bedoeld.
 
 Wanneer we complexe expressies moeten berekenen zoals deze, kunnen we de `apply` functie gebruiken. Het laatste voorbeeld kan als volgt worden geschreven:
+
 ```python
 df['LenB'] = df['B'].apply(lambda x : len(x))
 # of
@@ -167,20 +193,25 @@ Na bovenstaande bewerkingen hebben we de volgende DataFrame:
 | 8   | 9   | much   | 4.0  | 4    |
 
 **Rijen selecteren op basis van nummer** kan gedaan worden met de constructie `iloc`. Bijvoorbeeld, om de eerste 5 rijen van de DataFrame te selecteren:
+
 ```python
 df.iloc[:5]
 ```
 
 **Groepeerbewerking** wordt vaak gebruikt om een resultaat te krijgen vergelijkbaar met *draaitabellen* in Excel. Stel dat we het gemiddelde van kolom `A` willen berekenen voor elk gegeven aantal `LenB`. Dan kunnen we onze DataFrame groeperen op `LenB` en `mean` aanroepen:
+
 ```python
 df.groupby(by='LenB')[['A','DivA']].mean()
 ```
+
 Als we het gemiddelde en het aantal elementen in de groep tegelijk willen berekenen, kunnen we de meer gecompliceerde `aggregate` functie gebruiken:
+
 ```python
 df.groupby(by='LenB') \
  .aggregate({ 'DivA' : len, 'A' : lambda x: x.mean() }) \
  .rename(columns={ 'DivA' : 'Count', 'A' : 'Mean'})
 ```
+
 Dit geeft ons de volgende tabel:
 
 | LenB | Aantal | Gemiddelde |
@@ -193,11 +224,12 @@ Dit geeft ons de volgende tabel:
 
 ### Gegevens verkrijgen
 
+We hebben gezien hoe we Series en DataFrames kunnen maken op basis van Python-objecten. Gegevens kunnen ook afkomstig zijn uit een CSV-bestand. Laad de meegeleverde dataset met honing vanuit de map van deze les als volgt:
 
-We hebben gezien hoe gemakkelijk het is om Series en DataFrames te construeren van Python-objecten. Data komt echter meestal in de vorm van een tekstbestand of een Excel-tabel. Gelukkig biedt Pandas ons een eenvoudige manier om data van de schijf te laden. Bijvoorbeeld, het lezen van een CSV-bestand is zo eenvoudig als dit:
 ```python
-df = pd.read_csv('file.csv')
+df = pd.read_csv('../../data/honey.csv')
 ```
+
 We zullen meer voorbeelden zien van het laden van data, inclusief het ophalen ervan van externe websites, in de sectie "Uitdaging"
 
 
@@ -211,7 +243,7 @@ Dit overzicht behandelt de belangrijkste concepten van Pandas, maar de bibliothe
 
 ## 🚀 Uitdaging 1: Analyse van de COVID-verspreiding
 
-Het eerste probleem waarop we ons richten is het modelleren van de epidemische verspreiding van COVID-19. Hiervoor gebruiken we de data over het aantal geïnfecteerde personen in verschillende landen, geleverd door het [Center for Systems Science and Engineering](https://systems.jhu.edu/) (CSSE) van de [Johns Hopkins University](https://jhu.edu/). De dataset is beschikbaar in [deze GitHub-repository](https://github.com/CSSEGISandData/COVID-19).
+Bekijk eerst **historisch gerapporteerde COVID-19-gevallen**, met behulp van de meegeleverde Johns Hopkins CSSE-snapshot voor de periode **22 januari–15 juni 2020**. De [upstream-repository](https://github.com/CSSEGISandData/COVID-19) stopte op 10 maart 2023 met dagelijkse updates. Dit zijn gerapporteerde aantallen, niet alle infecties of actuele surveillance. Het notebook toont het datumbereik en leest de lokale bevolkingstabel, zodat de standaardanalyse offline werkt.
 
 Omdat we willen aantonen hoe je met data omgaat, nodigen we je uit om [`notebook-covidspread.ipynb`](notebook-covidspread.ipynb) te openen en van boven naar beneden te lezen. Je kunt ook cellen uitvoeren en enkele uitdagingen doen die we voor je aan het eind hebben achtergelaten.
 
@@ -223,17 +255,17 @@ Omdat we willen aantonen hoe je met data omgaat, nodigen we je uit om [`notebook
 
 Hoewel data vaak in tabelvorm komt, moeten we in sommige gevallen omgaan met minder gestructureerde data, bijvoorbeeld tekst of afbeeldingen. Om in dat geval de hierboven getoonde dataverwerkingstechnieken toe te passen, moeten we op de een of andere manier gestructureerde data **extraheren**. Hier zijn een paar voorbeelden:
 
-* Het extraheren van sleutelwoorden uit tekst, en zien hoe vaak die sleutelwoorden voorkomen
-* Het gebruik van neurale netwerken om informatie over objecten in een afbeelding te extraheren
-* Het verkrijgen van informatie over emoties van mensen op videobeelden
+* Trefwoorden uit tekst halen en bekijken hoe vaak die trefwoorden voorkomen
+* Neurale netwerken gebruiken om informatie te halen uit objecten op de afbeelding
+* Afmetingen van afbeeldingen of objectlabels ophalen, en daarbij machtigingen en onzekerheid controleren
 
 ## 🚀 Uitdaging 2: Analyse van COVID-artikelen
 
-In deze uitdaging gaan we door met het onderwerp van de COVID-pandemie en richten we ons op het verwerken van wetenschappelijke artikelen over het onderwerp. Er is de [CORD-19 dataset](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) met meer dan 7000 (op het moment van schrijven) artikelen over COVID, beschikbaar met metadata en samenvattingen (en voor ongeveer de helft daarvan is er ook volledige tekst beschikbaar).
+Oefen tekstverwerking met acht **fictieve samenvattingen** die in het notebook zijn opgenomen. Deze kleine testset met repositorylicentie maakt de standaardoefening reproduceerbaar zonder een grote download. Het is geen echte biomedische corpus en kan geen behandelingsaanbevelingen ondersteunen.
 
-Een volledig voorbeeld van het analyseren van deze dataset met behulp van de cognitieve service [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health/?WT.mc_id=academic-77958-bethanycheum) wordt beschreven [in deze blogpost](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). We zullen een vereenvoudigde versie van deze analyse bespreken.
+Het optionele pad met echte data maakt gebruik van het historische [CORD-19 dataset](https://github.com/allenai/cord19). De laatste release was **2 juni 2022**, met volgens de beheerders meer dan één miljoen geïndexeerde artikelen. Haal `metadata.csv` op via de officiële release-instructies of Kaggle (registratie kan nodig zijn), bekijk de dataset en de licenties van afzonderlijke artikelen, en stel `CORD19_METADATA` in op een lokaal CSV-pad. Leg de bron-URL, releasedatum, bestandsgrootte in bytes en SHA-256-digest vast. Het laatste volledige archief staat vermeld als **18,7 GB**; vermijd het downloaden van volledige teksten alleen om metadata te verkrijgen. Er vindt niet automatisch een externe download plaats.
 
-> **OPMERKING**: We leveren geen kopie van de dataset als onderdeel van deze repository. Je moet mogelijk eerst het bestand [`metadata.csv`](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge?select=metadata.csv) downloaden van [deze dataset op Kaggle](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge). Een registratie bij Kaggle kan vereist zijn. Je kunt de dataset ook zonder registratie downloaden [via deze link](https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/historical_releases.html), maar deze bevat dan alle volledige teksten naast het metadata-bestand.
+Beide paden vereisen `abstract` en `publish_time` kolommen. Ontbrekende samenvattingen worden lege tekst; niet-parseerbare datums worden gerapporteerd en weggelaten uit analyses op datum, maar niet uit alle termtellingen. Het notebook telt vermeldingen van volledige woorden en genereert een **niet-negatieve co-occurrencematrix van 11 × 7**. Co-vermelding is geen bewijs dat een geneesmiddel een aandoening behandelt; ontkenningen, publicatiebias en veranderende publicatievolumes zijn van belang. Januari-tellingen worden niet gewist om grafieken vloeiender te maken.
 
 Open [`notebook-papers.ipynb`](notebook-papers.ipynb) en lees het van boven naar beneden. Je kunt ook cellen uitvoeren en enkele uitdagingen doen die we voor je aan het eind hebben achtergelaten.
 
@@ -243,15 +275,13 @@ Open [`notebook-papers.ipynb`](notebook-papers.ipynb) en lees het van boven naar
 
 Onlangs zijn er zeer krachtige AI-modellen ontwikkeld die ons in staat stellen afbeeldingen te begrijpen. Er zijn veel taken die kunnen worden opgelost met behulp van voorgetrainde neurale netwerken of clouddiensten. Enkele voorbeelden zijn:
 
-* **Beeldclassificatie**, waarmee je een afbeelding kunt categoriseren in een van de vooraf gedefinieerde klassen. Je kunt gemakkelijk je eigen beeldclassificatoren trainen met diensten zoals [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum)
-* **Objectdetectie** om verschillende objecten in een afbeelding te detecteren. Diensten zoals [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum) kunnen een aantal veelvoorkomende objecten detecteren, en je kunt een [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum) model trainen om specifieke objecten van interesse te detecteren.
-* **Gezichtsdetectie**, inclusief detectie van Leeftijd, Geslacht en Emoties. Dit kan gedaan worden via de [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum).
+* **Beeldclassificatie** wijst een afbeelding toe aan een vooraf gedefinieerde categorie.
+* **Objectdetectie** lokaliseert objecten en voorspelt hun categorieën.
+* **Gezichtsdetectie** lokaliseert gezichten; dit is iets anders dan een persoon identificeren en stelt niets vast over diens emotie, genderidentiteit of leeftijd.
 
-Al deze clouddiensten kunnen worden aangeroepen met behulp van [Python SDK's](https://docs.microsoft.com/samples/azure-samples/cognitive-services-python-sdk-samples/cognitive-services-python-sdk-samples/?WT.mc_id=academic-77958-bethanycheum), en kunnen dus gemakkelijk worden geïntegreerd in je data-verkenningsworkflow.
+Dit zijn optionele concepten, geen vereiste om een clouddienst in te richten. De [lessen over computervisie van AI voor Beginners](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/4-ComputerVision) bieden een aanvullend conceptueel leertraject. Deze cursus behoudt klassieke datawetenschap en Azure Machine Learning voor de latere cloudopdrachten.
 
-Hier zijn enkele voorbeelden van het verkennen van data uit beeldbronnen:
-* In de blogpost [Hoe leer je Data Science zonder te coderen](https://soshnikov.com/azure/how-to-learn-data-science-without-coding/) verkennen we Instagram-foto's en proberen we te begrijpen wat mensen ertoe brengt meer likes aan een foto te geven. We extraheren eerst zoveel mogelijk informatie uit de foto's met [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum) en gebruiken daarna [Azure Machine Learning AutoML](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml/?WT.mc_id=academic-77958-bethanycheum) om een interpreteerbaar model te bouwen.
-* In [Facial Studies Workshop](https://github.com/CloudAdvocacy/FaceStudies) gebruiken we [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum) om emoties te extraheren van mensen op foto's van evenementen, om te proberen te begrijpen wat mensen gelukkig maakt.
+**Servicenotitie (beoordeeld in december 2026):** Face API- [documentatie over kenmerken](https://learn.microsoft.com/en-us/azure/ai-services/face/concept-face-detection) vermeldt dat mogelijkheden voor emotie en geslacht zijn beëindigd en mogelijkheden met betrekking tot leeftijd beperkt zijn. Volg geen oudere workshops die onbeperkte gevolgtrekkingen beloven. Raadpleeg het [huidige overzicht](https://learn.microsoft.com/en-us/azure/ai-services/face/overview-identity) en [beleid voor beperkte toegang](https://learn.microsoft.com/en-us/legal/cognitive-services/computer-vision/limited-access-identity) voordat u een biometrische dienst overweegt. Herkenningsfuncties zijn onderworpen aan geschiktheids- en goedkeuringsvereisten. Verkrijg passende toestemming, beperk de bewaartermijn en leid geen innerlijke toestanden van mensen af op basis van hun uiterlijk.
 
 ## Conclusie
 
@@ -262,13 +292,33 @@ Of je nu gestructureerde of ongestructureerde data hebt, met Python kun je alle 
 ## Review & Zelfstudie
 
 **Boeken**
+
 * [Wes McKinney. Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython](https://www.amazon.com/gp/product/1491957662)
 
 **Online Bronnen**
-* Officiële [10 minuten tot Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html) tutorial
-* [Documentatie over Pandas Visualisatie](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+
+* Officieel [10 minuten met Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html) tutorial
+* [Documentatie over visualisatie met Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+* [Machine learning voor beginners: gegevens voorbereiden voor regressie](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression) verbindt deze tabellen en grafieken met klassieke voorspelling; dit is aanvullend materiaal, geen vervanging voor deze les.
+
+### Installatie en referentieresultaten
+
+Gebruik de root [installatiehandleiding](../../INSTALLATION.md) en de vereisten; voer daarna Python-notebooks vanuit deze lesmap uit. Geen enkel notebook installeert pakketten. In het basisgroeperingsvoorbeeld worden numerieke `A` en `DivA` kolommen expliciet geselecteerd; de groepsaantallen tellen op tot negen. `ME` is de resamplingfrequentie voor het maandeinde. De COVID- en synthetic-papers-paden vereisen geen netwerk.
+
+De optionele [R-notebook](R/notebook.ipynb) gebruikt een R-kernel en de `dplyr`, `ggplot2`, `lubridate`, `xts`, `stringr`, en `repr` pakketten. Voer het uit vanuit `R`; het gebruikt gegenereerde gegevens en is niet gevalideerd met een Python-run. Installeer de R-afhankelijkheden buiten het notebook volgens de instructies voor uw R-omgeving.
+
+Met `Rscript` en die zes pakketten al beschikbaar, voer je de installatievrije validatiepoort uit vanuit de hoofdmap van de repository:
+
+```shell
+python 2-Working-With-Data/tests/validate_r.py
+```
+
+De runner gebruikt alleen de standaardbibliotheek van Python om elke R-codecel ongewijzigd uit te pakken en roept vervolgens `Rscript --vanilla` met de map van dit notitieblok `R` map als werkmap. Het controleert schrikkeldatums, 52 toevoegingen van zondagen, verwerking van ontbrekende waarden, maandgemiddelden, groepsgemiddelden/aantallen en vijf PDF-plots van één pagina. Zichtbare ggplot-expressies worden expliciet afgedrukt, overeenkomstig het weergavegedrag van het notitieblok. Het vult nooit oefeningen in, installeert geen pakketten en wijzigt het notitieblok niet.
+
+Artefacten worden opgeslagen in een unieke map onder `2-Working-With-Data/tests/artifacts`; gebruik `--output-dir <directory>` om een andere hoofdmap voor artefacten te kiezen. Als R of pakketten ontbreken, wordt **BLOCKED** gemeld met een niet-nulstatus, niet als geslaagd. De uitvoering heeft een time-out van 180 seconden. De structurele tests kunnen zonder R worden uitgevoerd met `python -m unittest discover -s 2-Working-With-Data/tests -p test_r_runner.py -v`, maar ze tonen **niet** aan dat de R-voorbeelden worden uitgevoerd.
 
 **Python Leren**
+
 * [Leer Python op een leuke manier met Turtle Graphics en Fractals](https://github.com/shwars/pycourse)
 * [Zet je eerste stappen met Python](https://docs.microsoft.com/learn/paths/python-first-steps/?WT.mc_id=academic-77958-bethanycheum) Leerpad op [Microsoft Learn](http://learn.microsoft.com/?WT.mc_id=academic-77958-bethanycheum)
 

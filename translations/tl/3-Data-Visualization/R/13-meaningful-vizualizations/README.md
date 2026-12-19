@@ -1,173 +1,171 @@
-# Paggawa ng Makahulugang Visualisasyon
+# Paggawa ng Makabuluhang Visualization
 
 |![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/tl/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Makahulugang Visualisasyon - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
+| Makabuluhang mga Visualization - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 
-> "Kung pipilitin mo ang datos nang matagal, aamin ito ng kahit ano" -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> “Kung pahihirapan mo nang sapat ang datos, aamin ito sa kahit ano” -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-Isa sa mga pangunahing kasanayan ng isang data scientist ay ang kakayahang lumikha ng makahulugang visualisasyon ng datos na tumutulong sagutin ang mga tanong na maaaring mayroon ka. Bago mag-visualize ng datos, kailangang tiyakin na ito ay nalinis at naihanda, tulad ng ginawa mo sa mga nakaraang aralin. Pagkatapos nito, maaari ka nang magdesisyon kung paano pinakamahusay na ipapakita ang datos.
+Isa sa mga pangunahing kasanayan ng isang data scientist ang kakayahang gumawa ng makabuluhang visualization ng datos na makatutulong sa pagsagot sa mga tanong mo. Bago i-visualize ang iyong datos, tiyaking nalinis at naihanda na ito, gaya ng ginawa mo sa mga nakaraang aralin. Pagkatapos, maaari mo nang pag-isipan kung paano pinakamahusay na ipapakita ang datos.
 
-Sa araling ito, tatalakayin mo ang:
+Sa araling ito, rerepasuhin mo ang mga sumusunod:
 
-1. Paano pumili ng tamang uri ng tsart  
-2. Paano iwasan ang mapanlinlang na tsart  
-3. Paano gumamit ng kulay  
-4. Paano istilohan ang iyong mga tsart para sa mas madaling basahin  
-5. Paano gumawa ng animated o 3D na solusyon sa tsart  
-6. Paano gumawa ng malikhaing visualisasyon  
+1. Paano pumili ng tamang uri ng chart
+2. Paano maiwasan ang mapanlinlang na pagbuo ng chart
+3. Paano gumamit ng kulay
+4. Paano ayusin ang estilo ng mga chart para madaling basahin
+5. Kailan nakatutulong ang animation o 3D, at kailan nito natatakpan ang datos
+6. Paano bumuo ng malikhaing visualization
 
-## [Pre-Lecture Quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Pagsusulit Bago ang Aralin](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
-## Pumili ng tamang uri ng tsart
+## Piliin ang tamang uri ng chart
 
-Sa mga nakaraang aralin, sinubukan mong gumawa ng iba't ibang uri ng visualisasyon ng datos gamit ang Matplotlib at Seaborn para sa paggawa ng tsart. Sa pangkalahatan, maaari mong piliin ang [tamang uri ng tsart](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) para sa tanong na nais mong sagutin gamit ang talahanayang ito:
+Sa mga nakaraang aralin, gumamit ka ng ggplot2 at base R para gumawa ng mga chart. Piliin ang [tamang uri ng chart](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) para sa tanong na sinasagot mo gamit ang talahanayang ito:
 
-| Kailangan mong:            | Dapat mong gamitin:             |
+| Kailangan mong:               | Gamitin ang:                 |
 | -------------------------- | ------------------------------- |
-| Ipakita ang mga trend ng datos sa paglipas ng panahon | Line                            |
-| Ihambing ang mga kategorya | Bar, Pie                        |
-| Ihambing ang kabuuan       | Pie, Stacked Bar                |
-| Ipakita ang mga relasyon   | Scatter, Line, Facet, Dual Line |
-| Ipakita ang distribusyon   | Scatter, Histogram, Box         |
-| Ipakita ang proporsyon     | Pie, Donut, Waffle              |
+| Ipakita ang mga trend ng datos sa paglipas ng panahon | Linya                            |
+| Paghambingin ang mga kategorya         | Bar na nagsisimula sa sero        |
+| Paghambingin ang mga kabuuan at bahagi   | Bar, Nakasalansang Bar                |
+| Ipakita ang mga ugnayan         | Scatter; gumamit ng mga facet para paghambingin ang mga grupo |
+| Ipakita ang mga distribusyon         | Histogram, Box, Violin          |
+| Ipakita ang mga proporsyon           | Bar; Pie, Donut, o Waffle para sa iilang bahaging bumubuo sa isang kabuuan |
 
-> ✅ Depende sa anyo ng iyong datos, maaaring kailanganin mong i-convert ito mula text patungong numeric upang suportahan ang isang partikular na tsart.
+> ✅ Gawing mga numero ang tekstong numeriko bago gumawa ng plot, at tingnan ang mga yunit at nawawalang value. Gumamit lamang ng mga linya kapag may kabuluhan ang pag-uugnay ng mga obserbasyon, gaya ng pagkakasunod-sunod ng panahon; hindi awtomatikong tuloy-tuloy na iskala ang mga pangalan ng kategorya.
 
 ## Iwasan ang panlilinlang
 
-Kahit na maingat ang isang data scientist sa pagpili ng tamang tsart para sa tamang datos, maraming paraan upang maipakita ang datos sa paraang nagpapakita ng isang punto, madalas sa kapinsalaan ng datos mismo. Maraming halimbawa ng mapanlinlang na tsart at infographics!
+Kahit maingat ang isang data scientist sa pagpili ng tamang chart para sa tamang datos, maraming paraan para ipakita ang datos upang patunayan ang isang punto, kadalasan ay kapalit ng pagbaluktot sa mismong datos. Maraming halimbawa ng mapanlinlang na mga chart at infographic!
 
-[![Paano Nagsisinungaling ang mga Tsart ni Alberto Cairo](../../../../../translated_images/tl/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "Paano Nagsisinungaling ang mga Tsart")
+[![How Charts Lie ni Alberto Cairo](../../../../../translated_images/tl/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 I-click ang larawan sa itaas para sa isang talakayan tungkol sa mapanlinlang na mga tsart
+> 🎥 I-click ang larawan sa itaas para mapanood ang isang talumpati sa kumperensiya tungkol sa mga mapanlinlang na chart
 
-Ang tsart na ito ay binabaliktad ang X axis upang ipakita ang kabaligtaran ng katotohanan, batay sa petsa:
+Binabaligtad ng chart na ito ang X axis upang ipakita ang kabaligtaran ng katotohanan batay sa petsa:
 
-![masamang tsart 1](../../../../../translated_images/tl/bad-chart-1.596bc93425a8ac30.webp)
+![masamang chart 1](../../../../../translated_images/tl/bad-chart-1.596bc93425a8ac30.webp)
 
-[Ang tsart na ito](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) ay mas mapanlinlang pa, dahil ang mata ay naaakit sa kanan upang isipin na, sa paglipas ng panahon, ang mga kaso ng COVID ay bumaba sa iba't ibang mga county. Sa katunayan, kung titingnan mong mabuti ang mga petsa, makikita mong inayos ang mga ito upang magmukhang pababa ang trend.
+[Ang chart na ito](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) ay mas mapanlinlang pa, dahil nahihikayat ang mata na tumingin sa kanan at maghinuha na bumaba ang mga kaso ng COVID sa iba’t ibang county sa paglipas ng panahon. Sa katunayan, kung titingnan mong mabuti ang mga petsa, makikita mong inayos muli ang mga ito upang makalikha ng mapanlinlang na pababang trend na iyon.
 
-![masamang tsart 2](../../../../../translated_images/tl/bad-chart-2.62edf4d2f30f4e51.webp)
+![masamang chart 2](../../../../../translated_images/tl/bad-chart-2.62edf4d2f30f4e51.webp)
 
-Ang kilalang halimbawa na ito ay gumagamit ng kulay AT baliktad na Y axis upang manlinlang: sa halip na isipin na tumaas ang mga pagkamatay dahil sa baril pagkatapos ng pagpasa ng batas na pabor sa baril, ang mata ay nalilinlang upang isipin ang kabaligtaran:
+Gumagamit ang halimbawang ito ng kulay at baligtad na patayong axis: mas mababa sa pahina lumilitaw ang mas maraming namatay. Dahil dito, maaaring magmukhang pagbaba ang pagtaas. Hindi sapat na batayan ang pagkakalagay ng petsa ng isang batas sa chart upang patunayang ito ang sanhi ng pagbabago:
 
-![masamang tsart 3](../../../../../translated_images/tl/bad-chart-3.e201e2e915a230bc.webp)
+![masamang chart 3](../../../../../translated_images/tl/bad-chart-3.e201e2e915a230bc.webp)
 
-Ang kakaibang tsart na ito ay nagpapakita kung paano maaaring manipulahin ang proporsyon, na nagdudulot ng nakakatawang epekto:
+Ipinapakita ng kakaibang chart na ito kung paano maaaring manipulahin ang proporsyon, sa paraang katawa-tawa:
 
-![masamang tsart 4](../../../../../translated_images/tl/bad-chart-4.8872b2b881ffa96c.webp)
+![masamang chart 4](../../../../../translated_images/tl/bad-chart-4.8872b2b881ffa96c.webp)
 
-Ang paghahambing ng mga bagay na hindi maihahambing ay isa pang mapanlinlang na taktika. Mayroong [kahanga-hangang website](https://tylervigen.com/spurious-correlations) na nagpapakita ng 'spurious correlations' na nagtatampok ng 'mga katotohanan' na nag-uugnay sa mga bagay tulad ng rate ng diborsyo sa Maine at ang pagkonsumo ng margarina. Ang isang Reddit group ay nangongolekta rin ng [pangit na paggamit](https://www.reddit.com/r/dataisugly/top/?t=all) ng datos.
+Ang **huwad na korelasyon** ay isang tila estadistikal na ugnayan na hindi nagpapatunay ng makabuluhang ugnayang sanhi at bunga. [Spurious Correlations](https://tylervigen.com/spurious-correlations) ipinapakita ito gamit ang mga serye ng datos na walang kaugnayan, gaya ng mga rate ng diborsiyo at pagkonsumo ng margarina. Nangongolekta rin ang isang grupo sa Reddit ng mga [mapanlinlang o nakalilitong chart](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-Mahalagang maunawaan kung gaano kadaling malinlang ang mata ng mga mapanlinlang na tsart. Kahit na mabuti ang intensyon ng data scientist, ang pagpili ng maling uri ng tsart, tulad ng pie chart na nagpapakita ng masyadong maraming kategorya, ay maaaring mapanlinlang.
+Mahalagang maunawaan kung gaano kadaling malinlang ang mata ng mga mapanlinlang na chart. Kahit mabuti ang layunin ng data scientist, maaaring makapanlinlang ang pagpili ng maling uri ng chart, gaya ng pie chart na nagpapakita ng napakaraming kategorya.
 
 ## Kulay
 
-Nakita mo sa 'Florida gun violence' chart sa itaas kung paano maaaring magbigay ng karagdagang kahulugan ang kulay sa mga tsart, lalo na ang mga hindi dinisenyo gamit ang mga library tulad ng ggplot2 at RColorBrewer na may iba't ibang na-vet na color libraries at palettes. Kung gumagawa ka ng tsart nang mano-mano, maglaan ng oras upang mag-aral ng [teorya ng kulay](https://colormatters.com/color-and-design/basic-color-theory).
+Nakita mo sa chart tungkol sa karahasan gamit ang baril sa Florida sa itaas kung paano nakapagdaragdag ng kahulugan sa mga chart ang kulay, lalo na sa mga chart na hindi ginawa gamit ang mga library gaya ng ggplot2 at RColorBrewer, na may iba’t ibang sinubukan at sinuring library at palette ng kulay. Kung mano-mano kang gagawa ng chart, mag-aral muna nang kaunti tungkol sa [teorya ng kulay](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Tandaan, kapag nagdidisenyo ng mga tsart, na ang accessibility ay mahalagang aspeto ng visualisasyon. Ang ilan sa iyong mga gumagamit ay maaaring may color blindness - nagpapakita ba nang maayos ang iyong tsart para sa mga may kapansanan sa paningin?
+> ✅ Huwag umasa sa kulay lamang. Magdagdag ng mga direktang label, mga hugis ng marker o estilo ng linya na madaling maiba, sapat na contrast, at buod na teksto o talahanayan ng datos. Dapat pandagdag lamang ang mga tooltip, hindi pamalit sa impormasyong makikita kahit hindi mag-hover.
 
-Mag-ingat sa pagpili ng mga kulay para sa iyong tsart, dahil ang kulay ay maaaring maghatid ng kahulugan na hindi mo sinasadya. Ang 'pink ladies' sa 'height' chart sa itaas ay nagdadala ng isang malinaw na 'pambabae' na kahulugan na nagdaragdag sa kakaibang anyo ng tsart mismo.
+Nag-iiba ang kahulugan ng mga kulay ayon sa kultura at konteksto; hindi palaging nangangahulugan ng panganib ang pula, ni ng tagumpay ang berde. Ipaliwanag ang pagtutugma ng mga kulay sa pamamagitan ng mga label sa halip na asahang huhulaan ito ng mga mambabasa.
 
-Habang ang [kahulugan ng kulay](https://colormatters.com/color-symbolism/the-meanings-of-colors) ay maaaring magkaiba sa iba't ibang bahagi ng mundo, at may posibilidad na magbago depende sa lilim nito. Sa pangkalahatan, ang mga kahulugan ng kulay ay kinabibilangan ng:
+Pumili ng palette ayon sa uri ng variable na mayroon ka:
 
-| Kulay  | Kahulugan           |
-| ------ | ------------------- |
-| pula   | kapangyarihan       |
-| asul   | tiwala, katapatan   |
-| dilaw  | kasiyahan, babala   |
-| berde  | ekolohiya, swerte, inggit |
-| lila   | kasiyahan           |
-| kahel  | sigla               |
+| Variable | Palette | Halimbawa |
+| --- | --- | --- |
+| Mga kategoryang walang pagkakasunod-sunod | Magkakaibang kulay na hindi nagpapahiwatig ng ranggo | Mga uri ng ibon |
+| Mga numerikong halagang may pagkakasunod-sunod | Sunud-sunod: malinaw na pagbabago mula mapusyaw tungo sa madilim | Produksiyon mula mababa hanggang mataas |
+| Mga halagang nakapalibot sa makabuluhang gitnang punto | Magkakaiba sa magkabilang panig: dalawang direksiyong papalayo sa neutral na gitna | Pagbabagong mas mababa o mas mataas sa sero |
 
-Kung ikaw ay inatasang gumawa ng tsart na may custom na mga kulay, tiyakin na ang iyong mga tsart ay parehong accessible at ang kulay na iyong pinili ay tumutugma sa kahulugan na nais mong iparating.
+## Pag-aayos ng estilo ng mga chart para madaling basahin
 
-## Istilohan ang iyong mga tsart para sa mas madaling basahin
+Walang kabuluhan ang mga chart kung hindi madaling basahin ang mga ito. Pumili ng sukat na magpapanatiling madaling mabasa ng mga label. Kung maraming mahahabang label ang isang kategoryang variable, gaya ng mga pangalan ng estado, gumamit ng mga pahalang na bar o hatiin ang chart sa mas maliliit na panel.
 
-Ang mga tsart ay hindi makahulugan kung hindi ito madaling basahin! Maglaan ng oras upang isaalang-alang ang pag-istilo ng lapad at taas ng iyong tsart upang magkasya nang maayos sa iyong datos. Kung ang isang variable (tulad ng lahat ng 50 estado) ay kailangang ipakita, ipakita ang mga ito nang patayo sa Y axis kung maaari upang maiwasan ang isang tsart na kailangang i-scroll nang pahalang.
+Lagyan ng label ang mga axis, magbigay ng legend kung kinakailangan, at mag-alok ng mga tooltip para mas madaling maunawaan ang datos.
 
-Lagyan ng label ang iyong mga axis, magbigay ng legend kung kinakailangan, at mag-alok ng tooltips para sa mas mahusay na pag-unawa sa datos.
+Kung mahahaba ang mga label, subukang balutin ang mga ito sa maraming linya bago paikutin. Ang opsyonal na [plot3D package](https://cran.r-project.org/web/packages/plot3D/index.html) ay maaaring mag-plot ng three-dimensional na datos, ngunit maaaring matakpan ng perspektiba ang mga punto at mabaluktot ang mga paghahambing. Mas piliin ang two-dimensional na pagtingin o maliliit na panel, maliban kung nasasagot ng ikatlong dimensiyon ang tanong mo. Hindi kailangang i-install ang plot3D para sa araling ito.
 
-Kung ang iyong datos ay tekstwal at mahaba sa X axis, maaari mong i-anggulo ang teksto para sa mas madaling basahin. Ang [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) ay nag-aalok ng 3D plotting, kung sinusuportahan ito ng iyong datos. Ang mga sopistikadong visualisasyon ng datos ay maaaring gawin gamit ito.
+![mga 3D plot](../../../../../translated_images/tl/3d.db1734c151eee87d.webp)
 
-![3d plots](../../../../../translated_images/tl/3d.db1734c151eee87d.webp)
+## Pagpapakita ng mga chart gamit ang animation at 3D
 
-## Animation at 3D na pagpapakita ng tsart
+Makakatulong ang animation para masundan ng mga mambabasa ang isang pagbabago, ngunit maaari rin itong makagambala o magpahirap tandaan ng mga paghahambing. Magbigay ng mga kontrol para ihinto ang animation, igalang ang mga kagustuhang bawasan ang galaw, at magbigay ng buod na hindi gumagalaw kapag nagdidisenyo ng animated na chart.
 
-Ang ilan sa mga pinakamahusay na visualisasyon ng datos ngayon ay animated. Si Shirley Wu ay may mga kamangha-manghang gawa gamit ang D3, tulad ng '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', kung saan ang bawat bulaklak ay isang visualisasyon ng isang pelikula. Isa pang halimbawa para sa Guardian ay 'bussed out', isang interactive na karanasan na pinagsasama ang mga visualisasyon gamit ang Greensock at D3 kasama ang isang scrollytelling na format ng artikulo upang ipakita kung paano hinahawakan ng NYC ang problema nito sa mga walang tirahan sa pamamagitan ng pagdadala ng mga tao palabas ng lungsod.
+Isang makasaysayang halimbawa ang *Bussed Out*, ng Guardian, na pinagsasama ang mga interaktibong mapa at chart at isang artikulong nag-i-scroll upang siyasatin ang mga programang naglilipat sa mga taong nakararanas ng kawalan ng tirahan sa iba’t ibang panig ng Estados Unidos. Ituring ito bilang halimbawa ng pagkukuwento, hindi bilang kasalukuyang gabay sa pag-set up ng library.
 
-![busing](../../../../../translated_images/tl/busing.8157cf1bc89a3f65.webp)
+![paglilipat ng mga taong walang tirahan](../../../../../translated_images/tl/busing.8157cf1bc89a3f65.webp)
 
-> "Bussed Out: Paano Inililipat ng Amerika ang mga Walang Tirahan" mula sa [the Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Mga visualisasyon nina Nadieh Bremer & Shirley Wu
+> “Bussed Out: How America Moves its Homeless” mula sa [the Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Mga visualization nina Nadieh Bremer at Shirley Wu
 
-Bagama't hindi sapat ang araling ito upang talakayin nang malalim ang mga makapangyarihang library ng visualisasyon, subukan ang iyong kakayahan sa D3 sa isang Vue.js app gamit ang isang library upang ipakita ang isang visualisasyon ng aklat na "Dangerous Liaisons" bilang isang animated na social network.
+Hindi sapat ang lawak ng araling ito para maituro nang malalim ang mga makapangyarihang library na ito, pero subukan mong gamitin ang D3 sa isang Vue.js app at isang library para ipakita bilang animated na social network ang visualization ng aklat na “Dangerous Liaisons.”
 
-> "Les Liaisons Dangereuses" ay isang epistolaryong nobela, o isang nobela na iniharap bilang isang serye ng mga liham. Isinulat noong 1782 ni Choderlos de Laclos, ito ay nagsasalaysay ng kuwento ng masama at moral na bangkaroteng mga galaw panlipunan ng dalawang naglalabanang pangunahing tauhan ng aristokrasya ng Pransya noong huling bahagi ng ika-18 siglo, ang Vicomte de Valmont at ang Marquise de Merteuil. Pareho silang nagwawakas sa trahedya ngunit hindi bago magdulot ng malaking pinsala sa lipunan. Ang nobela ay nagbubukas bilang isang serye ng mga liham na isinulat sa iba't ibang tao sa kanilang mga bilog, nagbabalak ng paghihiganti o simpleng magdulot ng kaguluhan. Gumawa ng isang visualisasyon ng mga liham na ito upang matuklasan ang mga pangunahing tauhan ng kuwento, sa biswal na paraan.
+> *Les Liaisons Dangereuses* (1782), ni Choderlos de Laclos, ay isang **nobelang nasa anyong liham**: kuwentong isinasalaysay sa pamamagitan ng mga liham. Kabilang sa mga tauhan nito sina Vicomte de Valmont at Marquise de Merteuil. Sa pagmamapa sa mga nagpadala at tumanggap, matutuklasan mo kung sino ang nakikipag-ugnayan kanino nang hindi itinuturing ang graph bilang kumpletong paglalahad ng kuwento.
 
-Kukumpletuhin mo ang isang web app na magpapakita ng isang animated na view ng social network na ito. Gumagamit ito ng isang library na ginawa upang lumikha ng isang [visual ng isang network](https://github.com/emiliorizzo/vue-d3-network) gamit ang Vue.js at D3. Kapag tumatakbo na ang app, maaari mong hilahin ang mga node sa screen upang i-shuffle ang datos.
+Gagawa ka ng isang web app gamit ang [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3, at compatibility build ng Vue. Ang isang **node** ay kumakatawan sa isang tauhan; ang isang **link**, o edge ay kumakatawan sa isang liham. Inililipat ng force simulation ang mga node upang makabuo ng madaling basahing layout. Binabago ng pag-drag sa mga node ang mga posisyon ng mga ito, hindi ang pinagbabatayang datos ng mga liham. Mga pagpili lamang sa layout ang mga distansiya, hindi sukat ng pagkakaibigan o kahalagahan.
+
+Pinanatili ang mas lumang graph component para sa pagsasanay na ito; hindi ito ipinapakitang likas na implementasyon ng Vue 3. Gamitin ang mga dependency ng proyekto na kasama sa repository sa halip na palitan ang mga ito ng mga bersiyong mula sa panlabas na tutorial. Hindi nagbibigay ang animated na view ng kumpletong alternatibong naa-access: magsama ng talahanayan ng nagpadala at tumanggap at buod na teksto kapag iaangkop ito para sa iba.
 
 ![liaisons](../../../../../translated_images/tl/liaisons.90ce7360bcf84765.webp)
 
-## Proyekto: Gumawa ng tsart upang ipakita ang isang network gamit ang D3.js
+## Proyekto: Bumuo ng chart na nagpapakita ng network gamit ang D3.js
 
-> Ang folder ng araling ito ay may kasamang `solution` folder kung saan makikita mo ang kumpletong proyekto, para sa iyong sanggunian.
+> Ibinabahagi ng track na ito para sa R ang JavaScript [panimulang proyekto](../../13-meaningful-visualizations/starter/README.md) at ang [solusyon](../../13-meaningful-visualizations/solution/README.md) sa track para sa Python; walang magkakahiwalay na lokal na web app.
 
-1. Sundin ang mga tagubilin sa README.md file sa root ng starter folder. Tiyaking mayroon kang NPM at Node.js na tumatakbo sa iyong makina bago i-install ang mga dependency ng iyong proyekto.
+1. Sundin ang mga tagubilin sa README ng pinagsasaluhang panimulang proyekto na naka-link sa itaas. Tiyaking mayroon kang npm at suportadong bersiyon ng Node.js bago i-install ang mga dependency ng proyekto.
 
-2. Buksan ang `starter/src` folder. Makikita mo ang isang `assets` folder kung saan mayroong .json file na naglalaman ng lahat ng mga liham mula sa nobela, na may bilang, at may anotasyon na 'to' at 'from'.
+2. Buksan `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Naglalaman ang folder nito ng mga liham na may numero at anotasyong “to” at “from.” `assets` kumpleto
 
-3. Kumpletuhin ang code sa `components/Nodes.vue` upang paganahin ang visualisasyon. Hanapin ang method na tinatawag na `createLinks()` at idagdag ang sumusunod na nested loop.
+3. Kumpletuhin `createLinks()` sa `components/Nodes.vue` gamit ang lookup sa ibaba. Kailangang eksaktong magtugma ang mga pangalan; pare-pareho ang paggamit ng pangalan sa parehong dataset, `Cécile Volanges` (kabilang ang liham 1, na orihinal na binabaybay `Cécile de Volanges`).
 
-I-loop ang .json object upang makuha ang 'to' at 'from' na datos para sa mga liham at buuin ang `links` object upang magamit ito ng library ng visualisasyon:
+Bumuo ng lookup mula sa mga pangalan ng tauhan papunta sa mga node ID, pagkatapos ay gumawa ng isang entry sa array na `links` para sa bawat liham. Tanggihan ang mga pangalang hindi kinikilala sa halip na tahimik na ikonekta ang isang liham sa maling tauhan:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Patakbuhin ang iyong app mula sa terminal (npm run serve) at tamasahin ang visualisasyon!
+Tingnan kung kabilang ito gamit ang `Map.has`: wasto ang node ID `0` , ngunit dapat magdulot ng error ang hindi kilalang pangalan sa halip na gamitin muli ang mga endpoint ng naunang liham. Palitan ang laman ng array sa muling pagbuo sa halip na magdoble ng mga edge. Tingnan ang [pinagsasaluhang aralin](../../13-meaningful-visualizations/README.md) para sa utos na sumusubok sa graph at inaasahang 176 link sa 15 node.
+
+Patakbuhin `npm run serve` mula sa direktoryo ng pinagsasaluhang panimulang proyekto at siyasatin ang graph. Ihambing ang ilang link sa mga tala ng liham bago bigyang-kahulugan ang network.
 
 ## 🚀 Hamon
 
-Maglibot sa internet upang matuklasan ang mga mapanlinlang na visualisasyon. Paano nililinlang ng may-akda ang gumagamit, at ito ba ay sinasadya? Subukang itama ang mga visualisasyon upang ipakita kung paano dapat ang mga ito.
+Maglibot sa internet upang tumuklas ng mga mapanlinlang na visualization. Paano nililinlang ng may-akda ang gumagamit, at sinasadya ba ito? Subukang itama ang mga visualization upang maipakita kung ano dapat ang hitsura ng mga ito.
 
-## [Post-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Pagsusulit Pagkatapos ng Aralin](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-## Pagsusuri at Pag-aaral sa Sarili
+## Pagrepaso at Sariling Pag-aaral
 
-Narito ang ilang mga artikulo na maaaring basahin tungkol sa mapanlinlang na visualisasyon ng datos:
+Narito ang ilang artikulo tungkol sa mapanlinlang na visualization ng datos na maaari mong basahin:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Tingnan ang mga interesanteng visualisasyon para sa mga makasaysayang assets at artifacts:
+Siyasatin ang mga visualization na ito ng mga makasaysayang ari-arian at artifact:
 
 https://handbook.pubpub.org/
 
-Basahin ang artikulong ito tungkol sa kung paano maaaring mapahusay ng animation ang iyong mga visualisasyon:
+Basahin ang artikulong ito tungkol sa kung paano mapauunlad ng animation ang iyong mga visualization:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## Takdang-Aralin
 
-[Gumawa ng sarili mong custom na visualisasyon](assignment.md)
+[Bumuo ng sarili mong pasadyang visualization](../../13-meaningful-visualizations/assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

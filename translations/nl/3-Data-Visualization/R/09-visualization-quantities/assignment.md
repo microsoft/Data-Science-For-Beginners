@@ -1,16 +1,20 @@
-# Lijnen, Spreidingsdiagrammen en Staafdiagrammen
+# Lijngrafieken, spreidingsdiagrammen en staafdiagrammen
 
 ## Instructies
 
-In deze les heb je gewerkt met lijndiagrammen, spreidingsdiagrammen en staafdiagrammen om interessante feiten over deze dataset te laten zien. In deze opdracht ga je dieper in op de dataset om een feit over een bepaald type vogel te ontdekken. Maak bijvoorbeeld een script dat alle interessante gegevens visualiseert die je kunt vinden over Sneeuwganzen. Gebruik de drie hierboven genoemde diagrammen om een verhaal te vertellen in je notebook.
+In deze les heb je lijngrafieken, spreidingsdiagrammen en staafdiagrammen verkend. Kies nu een groep soorten, zoals ganzen, en vergelijk hun geregistreerde metingen in een R-script. Elke rij vertegenwoordigt een soort, dus één soort zoals de sneeuwgans levert geen herhaalde waarnemingen op voor een verdeling of een tijdtrend.
 
-## Beoordelingscriteria
+Gebruik de drie grafiektypen om een verhaal te vertellen. Leg uit wat elke as meet en vermeld de eenheden. Sorteer voor een lijngrafiek op een numerieke meting en leg uit waarom het nuttig is om punten met elkaar te verbinden; wek niet de indruk dat de alfabetische volgorde van soorten een tijdsvolgorde is. Noem één beperking van de dataset en geef een korte tekstuele samenvatting van je bevindingen als opmerkingen of in een begeleidend document.
 
-Uitmuntend | Voldoende | Verbetering Nodig
+## Beoordelingsrubriek
+
+Uitstekend | Voldoende | Verbetering nodig
 --- | --- | -- |
-Een script wordt gepresenteerd met goede annotaties, een sterke verhaallijn en aantrekkelijke grafieken | Het script mist een van deze elementen | Het script mist twee van deze elementen
+Er is een script met goede toelichtingen, een sterk verhaal en aantrekkelijke grafieken | Het script mist een van deze elementen | Het script mist twee van deze elementen
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, willen we u erop wijzen dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

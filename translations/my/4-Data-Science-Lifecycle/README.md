@@ -1,21 +1,23 @@
-# ဒေတာသိပ္ပံ၏ အသက်ရှည်လက်ဆောင်
+# ဒေတာသိပ္ပံ၏ ဘဝစက်ဝန်း
 
-![communication](../../../translated_images/my/communication.06d8e2a88d30d168.webp)
-> ဓာတ်ပုံ - <a href="https://unsplash.com/@headwayio?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Headway</a> မှ <a href="https://unsplash.com/s/photos/communication?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a> တွင် ရရှိသည်
+![ဆက်သွယ်ရေး](../../../translated_images/my/communication.06d8e2a88d30d168.webp)
+> ဓာတ်ပုံရိုက်ကူးသူ <a href="https://unsplash.com/@headwayio?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Headway</a> ၊ <a href="https://unsplash.com/s/photos/communication?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-ဒီသင်ခန်းစာများတွင် ဒေတာသိပ္ပံ၏ အသက်ရှည်လက်ဆောင်အပိုင်းအစများကို လေ့လာနိုင်ပါမည်။ ဒေတာဆန်းစစ်ခြင်းနှင့် ဆက်သွယ်ပြောဆိုမှုတို့အပါအဝင် အချက်အလက်များကို လေ့လာဆန်းစစ်ခြင်းနှင့် ပတ်သက်သော အကြောင်းအရာများကို လေ့လာမည်ဖြစ်သည်။
+ဤသင်ခန်းစာများတွင် ဒေတာသိပ္ပံ၏ ဘဝစက်ဝန်းနှင့်ဆိုင်သော ရှုထောင့်အချို့ကို လေ့လာရမည်ဖြစ်ပြီး ဒေတာကို ခွဲခြမ်းစိတ်ဖြာခြင်းနှင့် ဒေတာအကြောင်း ဆက်သွယ်ပြောဆိုခြင်းတို့ ပါဝင်သည်။
 
-### ခေါင်းစဉ်များ
+## ခေါင်းစဉ်များ
 
-1. [နိဒါန်း](14-Introduction/README.md)
-2. [ဆန်းစစ်ခြင်း](15-analyzing/README.md)
-3. [ဆက်သွယ်ပြောဆိုမှု](16-communication/README.md)
+1. [မိတ်ဆက်](14-Introduction/README.md)
+2. [ခွဲခြမ်းစိတ်ဖြာခြင်း](15-analyzing/README.md)
+3. [ဆက်သွယ်ပြောဆိုခြင်း](16-communication/README.md)
 
-### အားကျေးဇူးတင်စကား
+## ကျေးဇူးတင်လွှာ
 
-ဒီသင်ခန်းစာများကို ❤️ ဖြင့် [Jalen McGee](https://twitter.com/JalenMCG) နှင့် [Jasmine Greenaway](https://twitter.com/paladique) တို့မှ ရေးသားထားပါသည်။
+ဤသင်ခန်းစာများကို ❤️ ဖြင့် ရေးသားပေးခဲ့သူများမှာ [Jalen McGee](https://twitter.com/JalenMCG) နှင့် [Jasmine Greenaway](https://twitter.com/paladique)
 
 ---
 
-**ဝက်ဘ်ဆိုက်မှတ်ချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက်ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်ကြောင်း သတိပြုပါ။ မူလဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတည်သော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုမှားများ သို့မဟုတ် အဓိပ္ပါယ်မှားများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

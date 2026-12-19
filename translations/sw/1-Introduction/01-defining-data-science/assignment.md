@@ -1,37 +1,42 @@
-# Kazi: Matukio ya Sayansi ya Takwimu
+# Kazi: Matukio ya Sayansi ya Data
 
-Katika kazi hii ya kwanza, tunakuomba ufikirie kuhusu mchakato au tatizo la maisha halisi katika nyanja tofauti za matatizo, na jinsi unavyoweza kuboresha kwa kutumia mchakato wa Sayansi ya Takwimu. Fikiria yafuatayo:
+Katika kazi hii ya kwanza, tunakuomba ufikirie kuhusu mchakato au tatizo halisi katika maeneo tofauti ya matatizo, na jinsi unavyoweza kuliboresha kwa kutumia mchakato wa Sayansi ya Data. Fikiria kuhusu yafuatayo:
 
-1. Ni takwimu gani unaweza kukusanya?
-1. Utazikusanya vipi?
-1. Utazihifadhi vipi? Takwimu hizi zinaweza kuwa kubwa kiasi gani?
-1. Ni maarifa gani unaweza kupata kutoka kwa takwimu hizi? Ni maamuzi gani tunaweza kuchukua kwa msingi wa takwimu hizi?
+1. Unaweza kukusanya data gani?
+1. Utaikusanyaje?
+1. Utaihifadhije data? Ina uwezekano wa kuwa na ukubwa gani?
+1. Ni maarifa gani unayoweza kupata kutokana na data hii? Ni maamuzi gani tunayoweza kufanya kulingana na data hii?
+1. Ni data ya kiwango cha chini kabisa inayohitajika ni ipi, nani anaweza kutoa ridhaa, nani anaweza kuipata, na utaifuta lini? Uamuzi unaopendekezwa unaweza kumweka mtu katika hali ya hasara kwa njia gani?
 
-Jaribu kufikiria kuhusu matatizo/michakato 3 tofauti na eleza kila moja ya hoja zilizo juu kwa kila nyanja ya tatizo.
+Jaribu kufikiria kuhusu matatizo 3 tofauti/au michakato na ueleze kila mojawapo ya hoja zilizo hapo juu kwa kila eneo la tatizo.
 
-Hapa kuna baadhi ya nyanja za matatizo na matatizo ambayo yanaweza kukusaidia kuanza kufikiria:
+Hapa kuna baadhi ya maeneo na matatizo yanayoweza kukusaidia kuanza kufikiria:
 
-1. Unawezaje kutumia takwimu kuboresha mchakato wa elimu kwa watoto shuleni?
-1. Unawezaje kutumia takwimu kudhibiti chanjo wakati wa janga?
-1. Unawezaje kutumia takwimu kuhakikisha unakuwa na tija kazini?
+1. Unawezaje kutumia data kuboresha mchakato wa elimu kwa watoto shuleni?
+1. Unawezaje kutumia data kusimamia utoaji wa chanjo wakati wa janga la ugonjwa?
+1. Unawezaje kutumia data kuhakikisha kuwa unafanya kazi kwa tija?
 
 ## Maelekezo
 
-Jaza jedwali lifuatalo (badilisha nyanja za matatizo zilizopendekezwa na zako mwenyewe ikiwa inahitajika):
+Jaza jedwali lifuatalo (badilisha maeneo ya matatizo yaliyopendekezwa na yako mwenyewe ikihitajika):
 
-| Nyanja ya Tatizo | Tatizo | Takwimu za kukusanya | Jinsi ya kuhifadhi takwimu | Maarifa/Maamuzi tunaweza kufanya | 
-|------------------|--------|---------------------|---------------------------|----------------------------------|
-| Elimu            |        |                     |                           |                                  |
-| Chanjo           |        |                     |                           |                                  |
-| Tija             |        |                     |                           |                                  |
+| Eneo la Tatizo | Tatizo | Data ya kukusanya | Jinsi ya kuhifadhi data | Maarifa gani/maamuzi tunayoweza kufanya | 
+|----------------|---------|-----------------------|-----------------------|--------------------------------------|
+| Elimu | | | | |
+| Chanjo | | | | |
+| Tija | | | | |
 
-## Rubric
+## Vigezo vya Tathmini
 
-Bora Zaidi | Inafaa | Inahitaji Kuboresha
+Bora Zaidi | Inatosha | Inahitaji Kuboreshwa
 --- | --- | -- |
-Mtu aliweza kutambua vyanzo vya takwimu vinavyofaa, njia za kuhifadhi takwimu na maamuzi/maarifa yanayowezekana kwa nyanja zote za matatizo | Baadhi ya vipengele vya suluhisho havijafafanuliwa, uhifadhi wa takwimu haujadiliwa, angalau nyanja 2 za matatizo zimeelezwa | Sehemu tu za suluhisho la takwimu zimeelezwa, nyanja moja tu ya tatizo imezingatiwa.
+Maeneo matatu yanajumuisha swali, mbinu ya ukusanyaji na uhifadhi/mpango wa kuhifadhi, hitimisho linaloweza kutetewa, ridhaa na upunguzaji wa madhara | Angalau maeneo mawili yana data na maamuzi yanayowezekana, lakini masuala ya faragha au tafsiri hayajakamilika | Eneo moja tu, au ukusanyaji na maamuzi hayajathibitishwa |
+
+Tazama [matukio ya marejeo](solution/assignment.md) baada ya kuandika rasimu yako mwenyewe. Huhitajiki kukusanya data halisi ya kibinafsi.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

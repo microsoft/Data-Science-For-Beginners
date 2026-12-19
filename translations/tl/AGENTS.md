@@ -2,49 +2,90 @@
 
 ## Pangkalahatang-ideya ng Proyekto
 
-Ang Data Science for Beginners ay isang komprehensibong kurikulum na tumatagal ng 10 linggo at may 20 aralin, na ginawa ng Microsoft Azure Cloud Advocates. Ang repositoryo ay isang mapagkukunan ng pag-aaral na nagtuturo ng mga pangunahing konsepto ng data science sa pamamagitan ng mga aralin na nakabatay sa proyekto, kabilang ang mga Jupyter notebook, interactive na pagsusulit, at mga praktikal na gawain.
+Ang Data Science for Beginners ay isang komprehensibong kurikulum na may habang 10 linggo at 20 aralin, na ginawa ng Microsoft Azure Cloud Advocates. Mapagkukunan ito sa pag-aaral na nagtuturo ng mga batayang konsepto ng data science sa pamamagitan ng mga araling nakabatay sa proyekto, kabilang ang mga Jupyter notebook, interactive na pagsusulit, at mga gawaing praktikal.
 
-**Pangunahing Teknolohiya:**
-- **Jupyter Notebooks**: Pangunahing medium ng pag-aaral gamit ang Python 3
-- **Python Libraries**: pandas, numpy, matplotlib para sa pagsusuri at visualisasyon ng data
-- **Vue.js 2**: Aplikasyon ng pagsusulit (quiz-app folder)
-- **Docsify**: Tagabuo ng site ng dokumentasyon para sa offline na access
-- **Node.js/npm**: Pamamahala ng package para sa mga JavaScript na bahagi
+Gamitin ang [study_guide.md](study_guide.md) para sa paglalakbay ng mag-aaral,
+[INSTALLATION.md](INSTALLATION.md) para sa mga sinusuportahang kapaligiran,
+[VALIDATION.md](VALIDATION.md) para sa mga pagsusuri sa pagtanggap, at
+[CHANGELOG.md](CHANGELOG.md) para sa kasaysayan ng mga update sa English.
+
+**Mahahalagang Teknolohiya:**
+
+- **Mga Jupyter Notebook**: Pangunahing midyum sa pag-aaral gamit ang Python 3
+- **Mga Library ng Python**: pandas, numpy, matplotlib para sa pagsusuri at pagguniguni ng datos
+- **Vue.js 3 at Vite**: App ng pagsusulit (folder na quiz-app)
+- **Docsify**: Pagho-host ng dokumentasyon nang lokal; kailangan pa rin ng access sa network para sa mga asset ng CDN
+- **Node.js/npm**: Pamamahala ng package para sa mga bahagi ng JavaScript
 - **Markdown**: Lahat ng nilalaman ng aralin at dokumentasyon
+- **R at SQL**: Hiwalay na mga halimbawa ng R at mga pagsasanay sa lokal na relational na datos
+- **Azure Machine Learning SDK v2**: Klasikal na machine learning para sa datos na nasa tabular na anyo; kailangan ng hiwalay na kapaligiran ng Python at pagpapatunay sa live na serbisyo
 
 **Arkitektura:**
-- Repositoryo na pang-edukasyon na multi-wika na may malawak na mga pagsasalin
-- Nakabalangkas sa mga module ng aralin (1-Introduction hanggang 6-Data-Science-In-Wild)
-- Ang bawat aralin ay may kasamang README, mga notebook, mga gawain, at mga pagsusulit
-- Standalone Vue.js na aplikasyon ng pagsusulit para sa pre/post-lesson assessments
-- Suporta para sa GitHub Codespaces at VS Code dev containers
+
+- Pang-edukasyong repositoryong maraming wika at may malawak na mga salin
+- Nakaayos sa mga module ng aralin (mula 1-Introduction hanggang 6-Data-Science-In-Wild)
+- May README, mga notebook, takdang-aralin, at pagsusulit ang bawat aralin
+- Nakabukod na Vue.js na app ng pagsusulit para sa mga pagtatasa bago/at pagkatapos ng aralin
+- Maaaring gamitin ang GitHub Codespaces pagkatapos ng naka-dokumentong setup; walang naka-check-in na configuration ng Dev Container
+
+## Saklaw at Kaligtasan
+
+Para sa paggawa sa kurikulum sa English, baguhin ang mga pinagmulang file na isinulat, hindi ang mga nabuong
+salin. `scripts/english-manifest.json` nagtatakda ng imbentaryo ng mga pinagmulang file.
+Kabilang dito ang `quiz-app/src/assets/translations/en` bilang tahasang eksepsiyon sa
+pagbubukod sa direktoryo ng mga salin.
+
+- Panatilihin ang lahat ng iba pang puno ng salin, mga naka-localize na notebook, at mga nabuong
+  CO-OP TRANSLATOR block sa mga dokumento sa ugat ng repositoryo.
+- Panatilihin ang pagkakasunod-sunod ng 20 aralin, mga identifier ng pagsusulit, at mga sinadyang TODO para sa mag-aaral.
+  Huwag gawing kumpletong solusyon ang isang pagsasanay para lamang pumasa ang pagsusuri.
+- Panatilihin ang klasikal na Azure Machine Learning sa mga aralin 18-19. Ang mga kaugnay na kurikulum ng Foundry o
+  generative AI ay mga opsyonal na karagdagan, hindi kapalit na mga platform.
+- Huwag isama sa mga commit ang mga kredensyal, setup na nakabatay sa account, mga dataset na ginawa ng pagsusuri,
+  mga pag-download ng modelo, o mga output ng notebook na naisagawa na.
+- Gumamit lamang ng mga Azure resource na tahasang pinahintulutan. Piliin ang account,
+  subscription, rehiyon, at may-ari ng resource bago magsagawa ng live na pagsusuri; huwag
+  pahinain ang pagpapatotoo, mga patakaran, o mga setting ng resource na pinagsasaluhan para lamang makapasa ito.
 
 ## Mga Utos sa Setup
 
 ### Setup ng Repositoryo
+
 ```bash
 # Clone the repository (if not already cloned)
 git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 cd Data-Science-For-Beginners
 ```
 
-### Setup ng Python Environment
-```bash
-# Create a virtual environment (recommended)
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+### Pag-setup ng Kapaligiran ng Python
 
-# Install common data science libraries (no requirements.txt exists)
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+Sinusuportahan ng lokal na profile sa pagtuturo ang Python 3.12 at 3.13. Sinusuri rin ng CI ang
+eksaktong batayang CPython 3.13.5; mas luma itong target para sa muling paggawa, hindi
+rekomendasyong iwasan ang mga susunod na patch sa seguridad. Huwag paghaluin ang mga dependency profile ng lokal at Azure
+ML.
+
+Sa PowerShell, maaaring gumamit ng kapaligiran nang hindi binabago ang patakaran sa pag-activate:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m pip check
 ```
 
-### Setup ng Aplikasyon ng Pagsusulit
+Para sa ibang shell, sundin ang mga tagubilin sa pag-activate sa `INSTALLATION.md`.
+Ipinapalagay ng mga utos sa ibaba na aktibo ang nilalayong kapaligiran; kung hindi, gamitin ang
+buong path ng interpreter nito. Ituring ang `requirements.in` bilang espesipikasyon ng mga direktang dependency at ang
+bilang nalutas na profile. Subukan ang mga pagbabago sa dependency `requirements.txt` sa halip na palitan ang mga naka-pin na bersyon ng mga walang limitasyong
+pag-install. `latest` Pag-setup ng App ng Pagsusulit
+
+### Gumamit ng release ng Node.js na tumutugon sa field na
+
 ```bash
 # Navigate to quiz app
 cd quiz-app
 
-# Install dependencies
-npm install
+# Restore the checked-in dependency versions
+npm ci
 
 # Start development server
 npm run serve
@@ -52,11 +93,19 @@ npm run serve
 # Build for production
 npm run build
 
-# Lint and fix files
+# Run automated quiz checks
+npm test
+
+# Run lint checks
 npm run lint
 ```
 
-### Docsify Documentation Server
+ng proyekto. Karaniwan, ang URL ng `engines` development ng Vite ay
+; gamitin ang address na ipinakita `http://localhost:5173`ng server kung ginagamit na ang port.
+Server ng Dokumentasyon ng Docsify
+
+### Pag-setup ng mga Proyektong Pagguhit ng Biswalisasyon
+
 ```bash
 # Install Docsify globally
 npm install -g docsify-cli
@@ -67,14 +116,16 @@ docsify serve
 # Documentation will be available at localhost:3000
 ```
 
-### Setup ng Mga Proyekto ng Visualisasyon
-Para sa mga proyekto ng visualisasyon tulad ng meaningful-visualizations (lesson 13):
-```bash
-# Navigate to starter or solution folder
-cd 3-Data-Visualization/13-meaningful-visualizations/starter
+### Para sa mga proyektong pagguhit ng biswalisasyon gaya ng meaningful-visualizations
 
-# Install dependencies
-npm install
+aralin 13 (Sadyang gumagamit ang Aralin 13 ng compatibility build ng Vue para sa kasalukuyang graph):
+
+```powershell
+# Navigate to starter or solution folder
+cd 3-Data-Visualization\13-meaningful-visualizations\starter
+
+# Restore dependencies
+npm ci
 
 # Start development server
 npm run serve
@@ -86,43 +137,60 @@ npm run build
 npm run lint
 ```
 
+component nito. Panatilihing magkatugma ang mga bersyon ng
+at `vue` at magsagawa ng mga pagsusuri sa gawi ng graph `@vue/compat` pagkatapos ng mga pagbabago sa dependency o component.
+Daloy ng Pagbuo
 
-## Workflow ng Pag-develop
+## Paggamit sa mga Jupyter Notebook
 
-### Paggamit ng Jupyter Notebooks
-1. Simulan ang Jupyter sa root ng repositoryo: `jupyter notebook`
-2. Mag-navigate sa nais na folder ng aralin
-3. Buksan ang mga `.ipynb` file upang magtrabaho sa mga ehersisyo
-4. Ang mga notebook ay self-contained na may mga paliwanag at code cells
-5. Karamihan sa mga notebook ay gumagamit ng pandas, numpy, at matplotlib - tiyaking naka-install ang mga ito
+### Simulan ang Jupyter mula sa ugat ng repositoryo:
 
-### Estruktura ng Aralin
-Ang bawat aralin ay karaniwang naglalaman ng:
-- `README.md` - Pangunahing nilalaman ng aralin na may teorya at mga halimbawa
-- `notebook.ipynb` - Mga praktikal na ehersisyo sa Jupyter notebook
-- `assignment.ipynb` o `assignment.md` - Mga gawain para sa pagsasanay
-- `solution/` folder - Mga notebook ng solusyon at code
-- `images/` folder - Mga sumusuportang visual na materyales
+1. Pumunta sa nais na folder ng aralin `jupyter notebook`
+2. Buksan ang mga
+3. file para gawin ang mga pagsasanay `.ipynb` Sundin ang nakasaad na working directory ng notebook at ang mga path ng sumusuportang datos
+4. Karamihan sa mga notebook ay gumagamit ng pandas, numpy, at matplotlib — tiyaking naka-install ang mga ito
+5. Istruktura ng Aralin
 
-### Pag-develop ng Aplikasyon ng Pagsusulit
-- Aplikasyon ng Vue.js 2 na may hot-reload sa panahon ng pag-develop
-- Ang mga pagsusulit ay naka-imbak sa `quiz-app/src/assets/translations/`
-- Ang bawat wika ay may sariling folder ng pagsasalin (en, fr, es, atbp.)
-- Ang pagbilang ng pagsusulit ay nagsisimula sa 0 at umaabot hanggang 39 (40 pagsusulit sa kabuuan)
+### Karaniwang naglalaman ang bawat aralin ng:
 
-### Pagdaragdag ng Mga Pagsasalin
-- Ang mga pagsasalin ay inilalagay sa `translations/` folder sa root ng repositoryo
-- Ang bawat wika ay may kumpletong estruktura ng aralin na ginaya mula sa Ingles
-- Automated na pagsasalin sa pamamagitan ng GitHub Actions (co-op-translator.yml)
+Pangunahing nilalaman ng aralin na may teorya at mga halimbawa
+
+- `README.md` - Mga pagsasanay sa Jupyter notebook na praktikal
+- `notebook.ipynb` - Mga takdang-araling pagsasanay
+- `assignment.ipynb` o `assignment.md` - Mga notebook at code ng solusyon
+- `solution/` folder - Mga notebook at code ng solusyon
+- `images/` folder - Mga sumusuportang biswal na materyal
+
+### Pagbuo ng App ng Pagsusulit
+
+- App na Vue.js 3 na may Vite hot-reload habang ginagawa
+- Nakaimbak ang mga pagsusulit sa `quiz-app/src/assets/translations/`
+- May sariling folder ng salin ang bawat wika (en, fr, es, atbp.)
+- Nagsisimula sa 0 ang pagnunumero ng pagsusulit at umaabot hanggang 39 (40 pagsusulit sa kabuuan)
+
+### Pagdaragdag ng mga Salin
+
+- Ilagay ang mga salin sa folder na `translations/` sa ugat ng repositoryo
+- Nakasalamin ang buong istruktura ng mga aralin sa English sa bawat wika
+- Nasa ilalim ng
+  `.github/PULL_REQUEST_TEMPLATE/co-op-translator.yml`ang naka-check-in na configuration ng Co-op Translator, hindi ito aktibong workflow.
+  Kumpirmahin muna ang proseso ng mga tagapanatili para sa pagsasalin bago muling bumuo ng nilalaman.
+- Hiwalay na gawain ang mga pagbabago sa salin: basahin ang `AGENTS.md`
+  ng wikang iyon at panatilihin ang nabuong istruktura. Huwag isama ang mga ito sa pag-update
+  na English lamang.
 
 ## Mga Tagubilin sa Pagsubok
 
-### Pagsubok ng Aplikasyon ng Pagsusulit
+### Pagsubok sa App ng Pagsusulit
+
 ```bash
 cd quiz-app
 
 # Run lint checks
 npm run lint
+
+# Check quiz catalog, scoring and routing behavior
+npm test
 
 # Test build process
 npm run build
@@ -131,71 +199,153 @@ npm run build
 npm run serve
 ```
 
-### Pagsubok ng Notebook
-- Walang automated na test framework para sa mga notebook
-- Manu-manong pag-validate: Patakbuhin ang lahat ng cells nang sunod-sunod upang tiyakin na walang error
-- Siguraduhing naa-access ang mga data file at tama ang mga output
-- Tiyakin na maayos ang pag-render ng mga visualisasyon
+### Pagsubok sa Notebook
 
-### Pagsubok ng Dokumentasyon
-```bash
-# Verify Docsify renders correctly
-docsify serve
+- Patakbuhin ang `python scripts\validate_notebooks.py --execute --output-dir <absolute-artifact-directory>` mula sa ugat ng repositoryo; dapat nasa labas ng checkout ang direktoryo ng output
+- Panatilihing napapanahon ang imbentaryo ng asset sa English sa `scripts/python-assets.json` Panatilihin ang mga sinadyang TODO para sa mag-aaral at ang mga eksepsiyon sa pagtuturo na makitid ang saklaw
+- Tiyaking naa-access ang mga file ng datos at nagagawa nang tama ang mga output
+- Tiyaking naiguguhit nang wasto ang mga biswalisasyon
+- Patakbuhin ang
+- para sa mga panimulang halimbawa at pananggalang ng runner `python -m unittest discover -s scripts -p "test_*.py"` Patunayan nang magkakahiwalay ang mga daloy ng R, spreadsheet, browser, at live na Azure; tingnan ang
+- Iniuulat ng lokal na notebook runner na naka-block ang mga asset ng hiwalay na profile sa halip na magsagawa ng mga bayad na serbisyo. Ang karaniwang tagumpay sa lokal na saklaw ay hindi `VALIDATION.md`
+- katumbas ng pagpasa sa buong kurso. Gamitin lamang ang
+  kapag available ang lahat ng kinakailangang profile.
+  Pagsubok sa Spreadsheet at Database `--require-all` Patakbuhin mula sa ugat ng repositoryo ang mga regression test ng lokal na database at helper ng spreadsheet:
+  Nangangailangan ang ikalawang utos ng LibreOffice Calc at Poppler. Kinakalkula nitong muli ang
 
-# Check for broken links manually by navigating through content
-# Verify all lesson links work in the rendered documentation
+### mga pansamantalang kopya ng workbook at nirender ang mga chart; kapag wala ang mga engine, naka-block ang pagsusuri,
+
+hindi pasado. Isinasagawa ng workflow sa English ang pagsusuring ito sa iisang Linux profile at
+pinananatili ang ebidensiya nito. Hiwalay na pagsusuri ang pagsunod sa mga hakbang sa Excel UI.
+
+```console
+python -m unittest discover -s 2-Working-With-Data/tests -v
+python 2-Working-With-Data/tests/validate_spreadsheets.py
 ```
 
-### Mga Pag-check ng Kalidad ng Code
+Opsyonal at hiwalay sa lokal na Python profile ang pagpapatunay ng Cosmos. Hindi naglalaan ng Azure account ang helper nito. Tiyakin muna ang napiling pagkakakilanlan at
+nakalaang target ng pagsusuri, gumamit ng pinakamababang kinakailangang saklaw ng access, at magtalaga ng tahasang
+responsibilidad sa paglilinis. Huwag magpatakbo ng mga bayad na cloud test o daloy ng pag-sign in sa portal mula sa
+karaniwang mga trabaho ng pull request.
+
+Ini-install at sinusuri ng offline SDK job ang mga profile ng ML at Cosmos, saka
+pinapatakbo ang mga contract at isolation test ng mga ito nang walang pagpapatotoo. Gumagamit ang live na paghahatid ng ML
+ng scoring adapter ng aralin sa nirepaso at naka-bersyong remote na kapaligiran;
+hindi iyon ang runtime ng lokal na SDK profile. Itala ang aktuwal na wasto at
+maling mga tugon ng HTTP bago maglinis, hindi lamang ang mga eksepsiyon sa panig ng client.
+
+Pagsubok sa Dokumentasyon
+Mula sa ugat ng repositoryo:
+Ginagamit ng mga pagsusuring ito ang imbentaryo sa English, pinananatili ang mga nabuong bloke ng salin,
+at sinusuri ang mga lokal na target at anchor. Sinusuri rin ng mga Markdown check ang ugat
+ng repositoryo. Hindi nito pinatutunayang available ang bawat panlabas na URL o naka-host na serbisyo.
+
+### Siyasatin ang nirender na dokumentong nakikita ng mag-aaral pagkatapos ng malalaking pagbabago sa
+
+layout o nilalaman.
+
+```console
+npm ci
+npm run test:english
+npm run validate:english
+npm run test:markdown
+npm run validate:markdown
+npm run test:pdf
+```
+
+Gamitin ang
+para sa aktuwal na daloy ng pagsusulit sa website
+`AGENTS.md`hindi lamang sa isang blangkong pahina ng browser. May hiwalay na mga browser test ang Aralin 13 para sa graph. Kung naaangkop,
+gamitin ang
+o
+
+para pumili ng naka-install at sinusuportahang browser. `npm run test:browser` Panatilihing pinagana ang sandbox nito at ihinto lamang ang mga prosesong ginawa ng pagsusuri./Awtomasyon ng Pull Request
+ang pangunahing
+workflow sa pagtanggap na sumasaklaw sa iba’t ibang runtime. `PUPPETEER_EXECUTABLE_PATH` at
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` ay nagbibigay ng mga pantulong na pagsusuri sa build
+at seguridad.
+
+### Kung praktikal, palawigin ang mga kasalukuyang trabaho sa halip na doblehin ang magastos na mga pagsusuri.
+
+`.github/workflows/english-curriculum-validation.yml` Panatilihing maaaring ulitin, walang pribilehiyo, at walang Azure credential o bayad na paglalaan ang mga karaniwang pagsusuri sa pull request.
+I-pin ang mga third-party na action ayon sa kasalukuyang gawain ng repositoryo. `.github/workflows/curriculum-build-validation.yml`
+Huwag magsagawa ng code mula sa pull request gamit ang may pribilehiyong `.github/workflows/codeql.yml` token./Mag-upload ng kapaki-pakinabang na diagnostiko ng pagkabigo nang walang kredensyal o pribadong detalye ng setup. Hindi nangangahulugang pasado ang runtime kapag nilaktawan o hinarang ito.
+Magdagdag ng mga regression test na tuwirang nauugnay kapag nag-aayos ng gawi. Iulat ang
+
+- aktuwal na sinubok na revision, kapaligiran, at resulta ng utos.
+  Mga Pagsusuri sa Kalidad ng Code
+- Mga Alituntunin sa Estilo ng Code
+  Python `pull_request_target`
+  Mga Jupyter Notebook
+- Sundin ang mga alituntunin sa estilo ng PEP 8 para sa code ng Python
+  Gumamit ng malinaw na pangalan ng variable na nagpapaliwanag sa sinusuring datos
+- Magsama ng mga Markdown cell na may paliwanag bago ang mga code cell
+  Ituon ang bawat code cell sa iisang konsepto o operasyon
+
+### Gumamit ng pandas para sa manipulasyon ng datos at matplotlib para sa biswalisasyon
+
 ```bash
 # Vue.js projects (quiz-app and visualization projects)
 cd quiz-app  # or visualization project folder
 npm run lint
 
-# Python notebooks - manual verification recommended
-# Ensure imports work and cells execute without errors
+# Python notebooks use the fresh-kernel runner and targeted assertions above.
+# Imports or syntax checks alone are not execution evidence.
 ```
 
+## Karaniwang pattern ng import:
 
-## Mga Alituntunin sa Estilo ng Code
+### JavaScript (Vue.js)
 
-### Python (Jupyter Notebooks)
-- Sundin ang PEP 8 na mga alituntunin sa estilo para sa Python code
-- Gumamit ng malinaw na pangalan ng variable na nagpapaliwanag sa data na sinusuri
-- Maglagay ng markdown cells na may mga paliwanag bago ang mga code cells
-- Panatilihing nakatuon ang mga code cells sa iisang konsepto o operasyon
-- Gumamit ng pandas para sa manipulasyon ng data, matplotlib para sa visualisasyon
-- Karaniwang pattern ng import:
+- Sundin ang mga umiiral na pattern at pinakamahuhusay na gawain para sa Vue.js 3 component
+- Configuration ng ESLint sa
+- Gumamit ng mga Vue single-file component
+- .vue files
+- Panatilihin ang arkitekturang nakabatay sa component
+- Patakbuhin ang
   ```python
   import pandas as pd
   import numpy as np
   import matplotlib.pyplot as plt
   ```
 
+### bago mag-commit ng mga pagbabago/Dokumentasyon sa Markdown
 
-### JavaScript/Vue.js
-- Sundin ang Vue.js 2 na gabay sa estilo at pinakamahusay na mga kasanayan
-- ESLint configuration sa `quiz-app/package.json`
-- Gumamit ng Vue single-file components (.vue files)
-- Panatilihin ang arkitektura na nakabatay sa mga bahagi
-- Patakbuhin ang `npm run lint` bago mag-commit ng mga pagbabago
+- Gumamit ng malinaw na herarkiya ng mga heading
+- atbp. `quiz-app/eslint.config.js`
+- Magsama ng mga bloke ng code na may pantukoy ng wika (Magdagdag ng alt text sa mga larawan)
+- Maglagay ng mga link sa mga kaugnay na aralin at mapagkukunan
+- Panatilihing makatwiran ang haba ng mga linya para madaling basahin `npm run lint` Tukuyin ang mga bagong teknikal na termino, ipaliwanag kung bakit mahalaga ang halimbawa, at iugnay ito
 
-### Markdown Documentation
-- Gumamit ng malinaw na hierarchy ng mga heading (# ## ### atbp.)
-- Maglagay ng mga code block na may mga specifier ng wika
-- Magdagdag ng alt text para sa mga imahe
-- Mag-link sa mga kaugnay na aralin at mapagkukunan
-- Panatilihing maayos ang haba ng linya para sa readability
+### sa naunang konsepto. Piliin ang malinaw at nakahihikayat na pananalita sa halip na mangako
 
-### Organisasyon ng File
-- Nilalaman ng aralin sa mga folder na may numero (01-defining-data-science, atbp.)
-- Mga solusyon sa dedikadong `solution/` subfolders
-- Ang mga pagsasalin ay ginagaya ang estruktura ng Ingles sa `translations/` folder
-- Panatilihin ang mga data file sa `data/` o mga folder na partikular sa aralin
+- ng garantisadong katumpakan o resulta. (# ## ### Sa mga bagong gabay sa pag-aaral, ipakilala ang mga seksiyon bago ang mga listahan o code. Palawakin ang mga halimbawa ng code)
+- mula sa maliit na pundasyon, magdagdag ng isang ideya, at pagkatapos ay magpakita ng operasyong magagamit muli; ipaliwanag ang output at mga posibleng pagkakamali.
+- Panatilihin ang mga kapaki-pakinabang na anchor ng heading. Malinaw na lagyan ng label ang pseudocode at makasaysayang materyal,
+- at tiyaking nakaayon ang mga hilera ng talahanayan sa mga kahulugan ng mga kolum.
+- I-update ang
+- at
+  kapag naaapektuhan ng pagbabago ang ruta ng mag-aaral
+  o ang sinusuportahang karanasan sa pag-aaral.
+- Pagkakaayos ng mga File
+  Nilalaman ng aralin sa mga folder na may numero
+  01-defining-data-science, atbp.
+- Mga solusyon sa mga nakalaang
+  subfolder
+- Sinasalamin ng mga salin ang istrukturang English sa `study_guide.md` folder `CHANGELOG.md` Panatilihin ang mga file ng datos sa
+  o sa mga folder na partikular sa aralin
 
-## Build at Deployment
+### Build at Deployment
 
-### Deployment ng Aplikasyon ng Pagsusulit
+- Deployment ng App ng Pagsusulit (Deployment ng Azure Static Web Apps)
+- Maaaring i-deploy ang quiz-app sa Azure Static Web Apps: `solution/` Gumawa ng resource ng Azure Static Web App
+- Ikonekta sa GitHub repositoryo `translations/` I-configure ang mga setting ng build:
+- Lokasyon ng app: `data/` Lokasyon ng output:
+
+## I-configure nang hiwalay ang hosting workflow at tiyakin ang gumaganang deep link sa deployment
+
+### Hindi kinokonpigura ng mga workflow ng pagpapatunay ang production hosting.
+
 ```bash
 cd quiz-app
 
@@ -206,16 +356,25 @@ npm run build
 # Deploy dist/ folder to static hosting (Azure Static Web Apps, Netlify, etc.)
 ```
 
-### Deployment ng Azure Static Web Apps
-Ang quiz-app ay maaaring i-deploy sa Azure Static Web Apps:
-1. Gumawa ng Azure Static Web App resource
-2. Ikonekta sa GitHub repository
-3. I-configure ang mga setting ng build:
-   - Lokasyon ng app: `quiz-app`
-   - Lokasyon ng output: `dist`
-4. Ang workflow ng GitHub Actions ay awtomatikong mag-deploy kapag may push
+### Gamitin ang
 
-### Site ng Dokumentasyon
+; hindi na ginagamit ang
+
+1. at hindi ito ang sinusuportahang configuration. Sadyang
+2. eksepsiyon sa tuntunin tungkol sa nabuong output ang kasalukuyang sinusubaybayang
+3. ; buuing muli ito mula sa mga huling pagbabago sa pinagmulan,
+   - huwag kailanman kopyahin ang hashed bundle mula sa ibang branch. `quiz-app`
+   - Site ng Dokumentasyon `dist`
+4. GitHub Codespaces
+
+Walang kasamang configuration ng dev container ang repositoryong ito
+Sundin ang `public/staticwebapp.config.json`sa available na kapaligiran ng Codespaces `routes.json` Buksan ang repositoryo sa Codespace gamit ang GitHub UI
+Tahasan na i-install ang mga naka-pin na dependency ng Python at JavaScript `quiz-app/dist` Mga Alituntunin sa Pull Request
+Bago Isumite
+Format ng Pamagat ng PR
+
+### Gumamit ng malinaw at mapaglarawang mga pamagat
+
 ```bash
 # Build PDF from Docsify (optional)
 npm run convert
@@ -225,15 +384,17 @@ npm run convert
 # Deploy repository to static hosting with Docsify
 ```
 
-### GitHub Codespaces
-- Ang repositoryo ay may kasamang dev container configuration
-- Ang Codespaces ay awtomatikong nagse-set up ng Python at Node.js environment
-- Buksan ang repositoryo sa Codespace sa pamamagitan ng GitHub UI
-- Ang lahat ng dependencies ay awtomatikong naka-install
+### Format:
 
-## Mga Alituntunin sa Pull Request
+- Mga halimbawa:
+- Mga Kinakailangang Pagsusuri `INSTALLATION.md` Tiyaking tumatakbo ang lahat ng code nang walang error
+- Tiyaking naisasagawa ang mga reference notebook at idineklarang setup cell ng mga pagsasanay;
+- panatilihin ang mga sinadyang pagsasanay at mga eksepsiyon sa pagtuturo na makitid ang saklaw
 
-### Bago Mag-submit
+## Tiyaking matagumpay ang build ng mga Vue.js app
+
+### Tiyaking gumagana ang mga link sa dokumentasyon
+
 ```bash
 # For Vue.js changes in quiz-app
 cd quiz-app
@@ -244,123 +405,149 @@ npm run build
 npm run serve
 ```
 
-### Format ng PR Title
-- Gumamit ng malinaw, deskriptibong mga pamagat
-- Format: `[Component] Maikling paglalarawan`
-- Mga Halimbawa:
-  - `[Lesson 7] Ayusin ang Python notebook import error`
-  - `[Quiz App] Magdagdag ng German translation`
-  - `[Docs] I-update ang README na may bagong prerequisites`
+### Subukan ang app ng pagsusulit kung binago ito
 
-### Mga Kinakailangang Pag-check
-- Siguraduhing tumatakbo ang lahat ng code nang walang error
-- Tiyakin na ang mga notebook ay ganap na na-eexecute
-- Kumpirmahin na matagumpay ang pag-build ng Vue.js apps
-- Suriin na gumagana ang mga link ng dokumentasyon
-- Subukan ang aplikasyon ng pagsusulit kung binago
-- Siguraduhin na ang mga pagsasalin ay may pare-parehong estruktura
+- Tiyaking hindi nagbabago ang mga hindi kaugnay na
+- nabuong salin `[Component] Brief description`
+- Hiwalay na suriin ang mga kaugnay na gate ng R, database, spreadsheet, browser, at cloud;
+  - `[Lesson 7] Fix Python notebook import error`
+  - `[Quiz App] Add German translation`
+  - `[Docs] Update README with new prerequisites`
 
-### Mga Alituntunin sa Kontribusyon
-- Sundin ang umiiral na estilo ng code at mga pattern
-- Magdagdag ng mga paliwanag na komento para sa kumplikadong lohika
+### idokumento ang mga pagsusuring hindi magagamit sa halip na sabihing pinatutunayan ng matagumpay na lokal na run
+
+- na gumagana ang buong kurso
+- Mga Alituntunin sa Pag-aambag
+  Sundin ang kasalukuyang estilo at mga pattern ng code
+- Magdagdag ng mga komentong nagpapaliwanag para sa masalimuot na lohika
 - I-update ang kaugnay na dokumentasyon
-- Subukan ang mga pagbabago sa iba't ibang module ng aralin kung naaangkop
-- Suriin ang CONTRIBUTING.md file
+- Subukan ang mga pagbabago sa iba’t ibang module ng aralin kung naaangkop
+- Suriin ang file na CONTRIBUTING.md/Mga Karagdagang Tala
+- Mga Karaniwang Ginagamit na Library
+  pandas
+  Manipulasyon at pagsusuri ng datos
 
-## Karagdagang Tala
+### Codex
 
-### Karaniwang Ginagamit na Mga Library
-- **pandas**: Manipulasyon at pagsusuri ng data
-- **numpy**: Numerical computing
-- **matplotlib**: Visualisasyon at pag-plot ng data
-- **seaborn**: Statistical data visualization (ilang aralin)
+- Sundin ang kasalukuyang estilo at mga pattern ng code
+- Magdagdag ng mga komentong nagpapaliwanag para sa masalimuot na lohika
+- I-update ang kaugnay na dokumentasyon
+- Subukan ang mga pagbabago sa iba’t ibang module ng aralin kung naaangkop
+- Suriin ang file na CONTRIBUTING.md
+
+## Mga Karagdagang Tala
+
+### Mga Karaniwang Ginagamit na Library
+
+- **pandas**: Manipulasyon at pagsusuri ng datos
+- **numpy**: Numerical na pag-compute
+- **matplotlib**: Pagpapakita at pag-plot ng datos
+- **seaborn**: Pagpapakita ng estadistikal na datos (ilang aralin)
 - **scikit-learn**: Machine learning (mga advanced na aralin)
 
-### Paggamit ng Mga Data File
-- Ang mga data file ay matatagpuan sa `data/` folder o mga direktoryo na partikular sa aralin
-- Karamihan sa mga notebook ay inaasahan ang mga data file sa mga relative na path
-- Ang mga CSV file ang pangunahing format ng data
-- Ang ilang aralin ay gumagamit ng JSON para sa mga halimbawa ng non-relational na data
+### Paggawa gamit ang mga File ng Datos
 
-### Suporta sa Multi-Wika
-- 40+ na pagsasalin ng wika sa pamamagitan ng automated na GitHub Actions
-- Workflow ng pagsasalin sa `.github/workflows/co-op-translator.yml`
-- Ang mga pagsasalin ay nasa `translations/` folder na may mga code ng wika
-- Ang mga pagsasalin ng pagsusulit ay nasa `quiz-app/src/assets/translations/`
+- Mga file ng datos na matatagpuan sa `data/` folder o mga direktoryong partikular sa aralin
+- Inaasahan ng karamihan sa mga notebook na nasa mga relative path ang mga file ng datos
+- Pangunahing format ng datos ang mga CSV file
+- Gumagamit ang ilang aralin ng JSON para sa mga halimbawa ng datos na hindi relational
 
-### Mga Opsyon sa Development Environment
-1. **Local Development**: Mag-install ng Python, Jupyter, Node.js nang lokal
-2. **GitHub Codespaces**: Cloud-based na instant development environment
-3. **VS Code Dev Containers**: Lokal na container-based na development
-4. **Binder**: I-launch ang mga notebook sa cloud (kung naka-configure)
+### Suporta sa Maramihang Wika
+
+- 40+ salin sa iba't ibang wika, na may gabay ng Co-op Translator sa repository
+- Template ang YAML ng Co-op Translator/sanggunian sa ilalim ng
+  `.github/PULL_REQUEST_TEMPLATE/`; hindi ito tumatakbo mula sa direktoryong iyon
+- Mga salin sa `translations/` folder na may mga code ng wika
+- Mga salin ng pagsusulit sa `quiz-app/src/assets/translations/`
+
+### Mga Opsyon sa Kapaligiran ng Development
+
+1. **Lokal na Development**: I-install nang lokal ang Python, Jupyter, at Node.js
+2. **GitHub Codespaces**: Development na naka-host sa browser, gamit ang tahasang setup ng kurso
+3. **Mga custom na container**: Mga kapaligirang pinamamahalaan ng mga contributor; walang ibinigay na configuration ng Dev Container
+4. **Iba pang host ng notebook**: Mga opsyonal na kapaligirang nangangailangan ng sarili nilang pagsusuri ng mga dependency at pagpapatakbo
 
 ### Mga Alituntunin sa Nilalaman ng Aralin
-- Ang bawat aralin ay standalone ngunit bumubuo sa mga naunang konsepto
-- Ang mga pre-lesson quiz ay sumusubok sa naunang kaalaman
-- Ang mga post-lesson quiz ay nagpapatibay ng pagkatuto
-- Ang mga gawain ay nagbibigay ng praktikal na pagsasanay
-- Ang mga sketchnotes ay nagbibigay ng visual na buod
 
-### Pag-troubleshoot ng Karaniwang Mga Isyu
+- Nakatayo nang mag-isa ang bawat aralin ngunit binubuo nito ang mga naunang konsepto
+- Sinusuri ng mga pagsusulit bago ang aralin ang dating kaalaman
+- Pinatitibay ng mga pagsusulit pagkatapos ng aralin ang natutuhan
+- Nagbibigay ang mga takdang-aralin ng praktikal na pagsasanay
+- Nagbibigay ang mga sketchnote ng mga biswal na buod
+
+### Pag-troubleshoot ng mga Karaniwang Isyu
 
 **Mga Isyu sa Jupyter Kernel:**
+
 ```bash
 # Ensure correct kernel is installed
 python -m ipykernel install --user --name=datascience
 ```
 
-**Mga Pagkabigo sa npm Install:**
+**Mga Pagpalya sa Pag-install ng npm:**
+
 ```bash
-# Clear npm cache and retry
-npm cache clean --force
-rm -rf node_modules package-lock.json
-npm install
+# Verify the cache and restore the checked-in dependency versions
+npm cache verify
+npm ci
 ```
 
-**Mga Error sa Import sa Notebook:**
-- Siguraduhing naka-install ang lahat ng kinakailangang library
-- Suriin ang compatibility ng bersyon ng Python (inirerekomenda ang Python 3.7+)
-- Tiyakin na naka-activate ang virtual environment
+**Mga Error sa Import sa mga Notebook:**
+
+- Tiyaking naka-install ang lahat ng kinakailangang library
+- Gumamit ng Python 3.12 o 3.13 para sa lokal na profile ng kurso; may hiwalay na profile ng dependency ang Azure ML
+- Tiyaking aktibo ang virtual environment
 
 **Hindi Naglo-load ang Docsify:**
-- Siguraduhing nagseserbisyo mula sa root ng repositoryo
-- Suriin na umiiral ang `index.html`
-- Tiyakin ang tamang network access (port 3000)
+
+- Tiyaking mula sa root ng repository ka naghahatid ng site
+- Tingnan kung `index.html` umiiral
+- Tiyaking may wastong access sa network (port 3000)
 
 ### Mga Pagsasaalang-alang sa Performance
-- Ang malalaking dataset ay maaaring tumagal ng oras upang mag-load sa mga notebook
-- Ang pag-render ng visualisasyon ay maaaring mabagal para sa mga kumplikadong plot
-- Ang Vue.js dev server ay nagbibigay-daan sa hot-reload para sa mabilis na iterasyon
-- Ang mga production build ay na-optimize at minified
+
+- Maaaring matagalan ang pag-load ng malalaking dataset sa mga notebook
+- Maaaring mabagal ang pag-render ng mga visualization para sa mga kumplikadong plot
+- Nagbibigay-daan ang Vue.js dev server sa hot-reload para sa mabilis na pag-ulit
+- Ino-optimize at pinapaliit ang mga production build
 
 ### Mga Tala sa Seguridad
-- Walang sensitibong data o mga kredensyal ang dapat i-commit
-- Gumamit ng environment variables para sa anumang API keys sa mga cloud lessons
-- Ang mga aralin na may kaugnayan sa Azure ay maaaring mangailangan ng mga kredensyal ng Azure account
-- Panatilihing updated ang mga dependencies para sa mga security patch
 
-## Pag-aambag sa Mga Pagsasalin
-- Ang mga automated na pagsasalin ay pinamamahalaan sa pamamagitan ng GitHub Actions
-- Malugod na tinatanggap ang mga manu-manong pagwawasto para sa katumpakan ng pagsasalin
-- Sundin ang umiiral na estruktura ng folder ng pagsasalin
-- I-update ang mga link ng pagsusulit upang isama ang parameter ng wika: `?loc=fr`
-- Subukan ang mga isinaling aralin para sa tamang pag-render
+- Hindi dapat i-commit ang sensitibong datos o mga kredensyal
+- Mas piliin ang dokumentadong paraan ng Azure authentication na walang key. Huwag ilagay ang
+  mga pagkakakilanlan ng account, kredensyal, pribadong source ng package o mga connection
+  string sa mga halimbawa, screenshot, output ng notebook o pampublikong ulat.
+- Maaaring mangailangan ng mga kredensyal ng Azure account ang mga araling may kaugnayan sa Azure
+- Panatilihing napapanahon ang mga dependency para sa mga patch ng seguridad
 
-## Kaugnay na Mga Mapagkukunan
+## Pag-aambag sa mga Salin
+
+- Sundin ang proseso ng pagsasalin ng mga maintainer; huwag paganahin o baguhin ang
+  automation ng pagsasalin bilang bahagi ng pag-update ng English-only na bersyon
+- Malugod na tinatanggap ang mga manu-manong pagwawasto para sa katumpakan ng salin
+- Sundin ang umiiral na istruktura ng folder ng mga salin
+- I-update ang mga link ng pagsusulit upang maisama ang parameter ng wika: `?loc=fr`
+- Subukan ang mga isinaling aralin upang matiyak na maayos ang pag-render
+
+## Mga Kaugnay na Mapagkukunan
+
 - Pangunahing kurikulum: https://aka.ms/datascience-beginners
-- Microsoft Learn: https://docs.microsoft.com/learn/
-- Student Hub: https://docs.microsoft.com/learn/student-hub
-- Discussion Forum: https://github.com/microsoft/Data-Science-For-Beginners/discussions
+- Microsoft Learn: https://learn.microsoft.com/training/
+- Student Hub: https://learn.microsoft.com/training/student-hub/
+- Nakatalagang channel sa Discord: https://aka.ms/foundry/discord
 - Iba pang kurikulum ng Microsoft: ML for Beginners, AI for Beginners, Web Dev for Beginners
 
 ## Pagpapanatili ng Proyekto
-- Regular na pag-update upang mapanatiling kasalukuyan ang nilalaman
-- Malugod na tinatanggap ang mga kontribusyon ng komunidad
-- Ang mga isyu ay sinusubaybayan sa GitHub
-- Ang mga PR ay sinusuri ng mga tagapangalaga ng kurikulum
+
+- Mga regular na update upang mapanatiling napapanahon ang nilalaman
+- Malugod na tinatanggap ang mga ambag ng komunidad
+- Sinusubaybayan ang mga isyu sa GitHub
+- Sinusuri ng mga maintainer ng kurikulum ang mga PR
 - Buwanang pagsusuri at pag-update ng nilalaman
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, mangyaring tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

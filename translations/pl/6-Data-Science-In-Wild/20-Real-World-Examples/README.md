@@ -75,19 +75,27 @@ Humanistyka Cyfrowa [została zdefiniowana](https://digitalhumanities.stanford.e
 
 *Chcesz zbadać i rozwinąć projekt w tej dziedzinie?*
 
-Sprawdź ["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) - świetny przykład od [Jen Looper](https://twitter.com/jenlooper), który pyta, jak możemy wykorzystać data science, aby ponownie przeanalizować znaną poezję i zrewidować jej znaczenie oraz wkład autora w nowych kontekstach. Na przykład, _czy możemy przewidzieć porę roku, w której wiersz został napisany, analizując jego ton lub nastrój_ - i co to mówi nam o stanie umysłu autora w danym okresie?
+Sprawdź ["Emily Dickinson i metrum nastroju"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671), historyczną prezentację autorstwa [Jen Looper](https://twitter.com/jenlooper). Analizuje ona, jak analiza tekstu może pomóc nam zadawać nowe pytania o znane wiersze, na przykład czy oceny sentymentu różnią się w zależności od pór roku związanych z poszczególnymi utworami. Ocena sentymentu opisuje interpretację tekstu przez model: nie ustala stanu psychicznego autora ani nie pokazuje, że pora roku spowodowała zmianę tonu.
 
-Aby odpowiedzieć na to pytanie, podążamy za krokami cyklu życia data science:
+Skorzystaj z tej prezentacji, aby omówić te etapy cyklu życia, zamiast traktować jej starszą konfigurację usługi jako aktualne instrukcje wdrożeniowe:
+
  * [`Pozyskiwanie Danych`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - aby zebrać odpowiedni zbiór danych do analizy. Opcje obejmują korzystanie z API (np. [Poetry DB API](https://poetrydb.org/index.html)) lub skrobanie stron internetowych (np. [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) za pomocą narzędzi takich jak [Scrapy](https://scrapy.org/).
  * [`Czyszczenie Danych`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - wyjaśnia, jak tekst może być formatowany, oczyszczany i upraszczany za pomocą podstawowych narzędzi, takich jak Visual Studio Code i Microsoft Excel.
  * [`Analiza Danych`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - wyjaśnia, jak możemy teraz zaimportować zbiór danych do "Notebooks" w celu analizy za pomocą pakietów Python (takich jak pandas, numpy i matplotlib) do organizacji i wizualizacji danych.
- * [`Analiza Nastroju`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - wyjaśnia, jak możemy zintegrować usługi chmurowe, takie jak Text Analytics, używając narzędzi niskokodowych, takich jak [Power Automate](https://flow.microsoft.com/en-us/) do automatyzacji przepływów pracy związanych z przetwarzaniem danych.
+ * [`Analiza Nastroju`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - ilustruje historyczną integrację Text Analytics. Porównaj jej wyniki z interpretacjami ludzkimi wierszy i rozważ, jak język figuratywny, kontekst historyczny oraz selekcja danych wpływają na interpretację.
 
-Korzystając z tego przepływu pracy, możemy zbadać sezonowe wpływy na nastrój wierszy i pomóc nam wyrobić własne perspektywy na temat autora. Wypróbuj to sam - a następnie rozbuduj notebook, aby zadać inne pytania lub zwizualizować dane w nowy sposób!
+Analiza sentymentu i badanie opinii w usłudze Azure Language są [zaplanowane do wycofania 31 marca 2029 roku](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview). Wytyczne dotyczące usług kierują nowe projekty do Microsoft Foundry. Dla opcjonalnego wprowadzenia do tego oddzielnego tematu, zobacz [Generative AI dla początkujących](https://github.com/microsoft/generative-ai-for-beginners); lekcje dotyczące chmury w tym kursie nadal korzystają z klasycznego Azure Machine Learning.
+
+Użyj lokalnych technik analizy i wizualizacji z wcześniejszych lekcji, aby porównać wzorce tekstowe, udokumentować niepewność dokumentu oraz zaproponować kolejne pytanie. Do tej dyskusji nie jest wymagane wdrożenie w chmurze.
 
 > Możesz użyć niektórych narzędzi z [Digital Humanities toolkit](https://github.com/Digital-Humanities-Toolkit), aby zgłębiać te kierunki badań.
 
 ## Data Science + Zrównoważony Rozwój
+
+Do tej aktywności wykorzystaj lekcje o cyklu życia i wizualizacji, aby ocenić publiczny
+przykład geoprzestrzenny. Zapiszesz zapytanie z ograniczeniami, zinterpretujesz wizualizację
+i wyjaśnisz jej ograniczenia. Do wykonania zadania wystarczy przeglądarka; zadanie oferuje
+również krytykę offline na wypadek braku dostępu do publicznej usługi.
 
 | ![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
@@ -95,17 +103,33 @@ Korzystając z tego przepływu pracy, możemy zbadać sezonowe wpływy na nastr�
 
 [Agenda 2030 na rzecz Zrównoważonego Rozwoju](https://sdgs.un.org/2030agenda) - przyjęta przez wszystkich członków ONZ w 2015 roku - identyfikuje 17 celów, w tym te, które koncentrują się na **Ochronie Planety** przed degradacją i skutkami zmian klimatycznych. Inicjatywa [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) wspiera te cele, badając, w jaki sposób rozwiązania technologiczne mogą wspierać i budować bardziej zrównoważoną przyszłość, koncentrując się na [4 celach](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - bycie neutralnym węglowo, dodatnim pod względem wody, bezodpadowym i bioróżnorodnym do 2030 roku.
 
-Rozwiązywanie tych wyzwań w sposób skalowalny i terminowy wymaga myślenia na skalę chmury - i dużych zbiorów danych. Inicjatywa [Planetary Computer](https://planetarycomputer.microsoft.com/) oferuje 4 komponenty, które pomagają data scientistom i deweloperom w tym wysiłku:
+Radzenie sobie z tymi wyzwaniami wymaga starannych wyborów dotyczących skali i dowodów. Zacznij
+od publicznego [Planetary Computer Catalog](https://planetarycomputer.microsoft.com/catalog)
+oraz [Explorer](https://planetarycomputer.microsoft.com/explore) , a nie od płatnego środowiska
+obliczeniowego. [STAC API](https://planetarycomputer.microsoft.com/docs/reference/stac/) pozwala
+przeszukiwać metadane według lokalizacji i daty. STAC oznacza SpatioTemporal Asset Catalog:
+standardowy sposób opisywania, gdzie i kiedy istnieją obserwacje geoprzestrzenne.
 
- * [Katalog Danych](https://planetarycomputer.microsoft.com/catalog) - z petabajtami danych o systemach Ziemi (darmowe i hostowane na Azure).
- * [Planetary API](https://planetarycomputer.microsoft.com/docs/reference/stac/) - aby pomóc użytkownikom w wyszukiwaniu odpowiednich danych w przestrzeni i czasie.
- * [Hub](https://planetarycomputer.microsoft.com/docs/overview/environment/) - zarządzane środowisko dla naukowców do przetwarzania ogromnych zbiorów danych geoprzestrzennych.
- * [Aplikacje](https://planetarycomputer.microsoft.com/applications) - prezentują przypadki użycia i narzędzia do uzyskiwania wglądu w zrównoważony rozwój.
-**Projekt Planetary Computer jest obecnie w fazie podglądu (stan na wrzesień 2021)** - oto jak możesz zacząć przyczyniać się do rozwiązań na rzecz zrównoważonego rozwoju, korzystając z nauki o danych.
+Dla ograniczonego przykładu, sprawdź [Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2)
+, wybierz mały obszar wokół Seattle i zakres dat lipiec 2023, a następnie wyrenderuj
+jedno zdjęcie. Zapisz identyfikator kolekcji/elementu, obszar, daty, pasma i wybrane
+ustawienia renderowania. Zachmurzenie, rozdzielczość sensora, pora roku i wybrana
+skala kolorów mogą wpływać na wnioski, które możesz wyciągnąć. Pojedynczy obraz nie
+ustala trendu klimatycznego.
 
-* [Poproś o dostęp](https://planetarycomputer.microsoft.com/account/request), aby rozpocząć eksplorację i nawiązać kontakt z innymi użytkownikami.
-* [Przeglądaj dokumentację](https://planetarycomputer.microsoft.com/docs/overview/about), aby zrozumieć obsługiwane zestawy danych i interfejsy API.
-* Odkrywaj aplikacje, takie jak [Monitorowanie Ekosystemów](https://analytics-lab.org/ecosystemmonitoring/), aby znaleźć inspirację do tworzenia własnych pomysłów na aplikacje.
+[Zadanie](assignment.md) zawiera publiczne zapytanie o metadane zawierające jeden element oraz
+lokalną ilustrację jako alternatywę. Żadne z nich nie wymaga subskrypcji Azure ani konta w Hub.
+Przeczytaj licencję i podanie dostawcy każdej kolekcji przed kopiowaniem zasobów; publiczny
+dostęp nie oznacza, że każdy zestaw danych ma takie same warunki ponownego użycia. Pobieranie
+dużych rastrowych danych, przetwarzanie i przesyłanie mogą nadal wiązać się z kosztami.
+
+11 grudnia 2026 roku publiczne API katalogu zwróciło metadane przykładów ograniczonych, a
+ich obraz `rendered_preview` PNG został pobrany i poddany wizualnej inspekcji. To potwierdza
+jednoczęściową trasę publicznego API/podglądu, nie zaś każdą kolekcję lub interaktywny interfejs
+Explorer UI. Strony Katalogu/Explorera zwracały powłokę aplikacji JavaScript; to samo w sobie
+**nie** potwierdza interakcji z przeglądarką. [Planetary Computer Hub został wycofany 6 czerwca 2024](https://github.com/microsoft/PlanetaryComputer/discussions/347)
+; ogłoszenie o wycofaniu odróżnia tę hostowaną usługę obliczeniową od danych i publicznych
+API. Instrukcje dotyczące Historycznego Hubu nie są warunkiem wstępnym tej lekcji.
 
 Zastanów się, jak możesz wykorzystać wizualizację danych, aby ujawnić lub wzmocnić istotne spostrzeżenia w obszarach takich jak zmiany klimatyczne i wylesianie. Albo pomyśl, jak te spostrzeżenia mogą być wykorzystane do tworzenia nowych doświadczeń użytkownika, które motywują do zmiany zachowań na bardziej zrównoważone.
 

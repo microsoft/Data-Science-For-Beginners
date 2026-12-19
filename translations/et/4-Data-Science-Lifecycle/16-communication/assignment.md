@@ -1,17 +1,18 @@
-# Räägi lugu
+# Jutusta lugu
 
 ## Juhised
 
-Andmeteadus seisneb lugude jutustamises. Vali ükskõik milline andmestik ja kirjuta lühike artikkel loo kohta, mida sa võiksid sellest rääkida. Mida sa loodad, et sinu andmestik suudab paljastada? Mida teed, kui selle paljastused osutuvad probleemseteks? Mis saab siis, kui sinu andmed ei avalda kergesti oma saladusi? Mõtle stsenaariumidele, mida sinu andmestik võib esitada, ja pane need kirja.
+Andmeteadus on lugude jutustamine. Vali ükskõik milline andmestik ja kirjuta lühike artikkel loost, mida selle põhjal jutustada saaks. Mida loodad, et sinu andmestik paljastab? Mida teed siis, kui selle paljastatu osutub problemaatiliseks? Mis saab siis, kui andmed ei ava oma saladusi kergesti? Mõtle, milliseid stsenaariume sinu andmestik võib esile tuua, ja pane need kirja.
 
 ## Hindamiskriteeriumid
 
-Silmapaistev | Piisav | Vajab parandamist
+Suurepärane | Piisav | Vajab parandamist
 --- | --- | -- |
-
-Esitatakse ühe lehekülje pikkune essee .doc formaadis, kus andmestik on selgitatud, dokumenteeritud, viidatud ja selle kohta on esitatud sidus lugu koos üksikasjalike näidetega andmetest.| Esitatakse lühem essee vähem üksikasjalikus formaadis | Essee jääb ühes ülaltoodud aspektis puudulikuks.
+Üheleheküljeline lugu ligipääsetavas Markdowni, HTML-i, PDF-i või Wordi vormingus nimetab sihtrühma, viitab andmestikule, kasutab kaht konkreetset tähelepanekut ja märgistatud visuaali koos tekstilise alternatiiviga ning selgitab ebakindlust ja piiranguid. | Hõlpsasti loetav lugu viitab andmestikule ja kasutab vähemalt üht tõenditega toetatud tähelepanekut, kuid sihtrühm või piirangud vajavad täpsustamist. | Lool puudub allikaviide, ligipääsetav selgitus või väidete tõendusmaterjal.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

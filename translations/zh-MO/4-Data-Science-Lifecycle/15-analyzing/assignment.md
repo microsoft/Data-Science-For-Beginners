@@ -1,27 +1,35 @@
 # 探索答案
 
-這是上一課[作業](../14-Introduction/assignment.md)的延續，我們之前簡單地查看了數據集。現在，我們將更深入地分析這些數據。
+這是上一課 [作業](../14-Introduction/assignment.md)的延續，當時我們曾簡略查看資料集。現在我們會深入了解資料。
 
-再次重申，客戶想知道的問題是：**紐約市的黃計程車乘客在冬季或夏季是否給司機更多的小費？**
+再次重申，客戶想知道的問題是： **紐約市的黃色的士乘客在冬季還是夏季會給司機更多小費?**
 
-您的團隊目前處於數據科學生命周期的[分析](README.md)階段，負責對數據集進行探索性數據分析。您已獲得一個筆記本和包含2019年1月和7月200筆計程車交易的數據集。
+你的團隊正處於 [分析](README.md) 階段，負責對資料集進行探索性資料分析。你獲提供了一個筆記本和一個資料集，當中包含 200 筆來自 2019 年 1 月及 7 月的的士交易資料。
 
 ## 指示
 
-在此目錄中有一個[筆記本](assignment.ipynb)和來自[計程車與禮車委員會](https://docs.microsoft.com/en-us/azure/open-datasets/dataset-taxi-yellow?tabs=azureml-opendatasets)的數據。請參考[數據集字典](https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf)和[使用指南](https://www1.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf)以獲取更多關於數據的信息。
+此目錄中有一個 [筆記本](assignment.ipynb) 以及來自 [的士及豪華轎車委員會](https://docs.microsoft.com/en-us/azure/open-datasets/dataset-taxi-yellow?tabs=azureml-opendatasets)的資料。請參閱 [資料集字典](https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) 及 [使用者指南](https://www1.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf) 以了解更多有關資料的資訊。
 
-使用本課中的一些技術，在筆記本中進行自己的EDA（可以添加額外的單元格），並回答以下問題：
 
-- 數據中還有哪些因素可能影響小費金額？
-- 哪些欄位可能不需要用來回答客戶的問題？
-- 根據目前提供的數據，是否有任何證據顯示季節性的小費行為？
+運用本課的一些技巧，在筆記本中自行進行探索性資料分析 (如有需要可新增儲存格) 並回答以下問題：
 
-## 評分標準
+- 資料中的哪些其他因素可能會影響小費金額？
+- 哪些欄位最有可能不需要用來回答客戶的問題？
+- 根據目前提供的資料，是否有任何證據顯示小費行為存在季節性？
 
-卓越 | 合格 | 需要改進
---- | --- | ---
+
+## 評分準則
+
+| 評核項目 | 優秀 | 合格 | 有待改進 |
+| --- | --- | --- | --- |
+| 可重現的探索性分析 | 筆記本可從此目錄執行；檢查 200 筆資料、日期、缺失值及單位，並記錄任何篩選操作。 | 程式碼可執行，並包含基本摘要。 | 無法重現結果，或未有解釋篩選操作。 |
+| 比較 | 運用摘要及有標示的圖表比較 1 月和 7 月；區分小費金額與小費百分比，並明確處理車費為零的情況。 | 以一項合適的摘要作出有標示的比較。 | 比較不相容的數值，或未有清楚說明單位。 |
+| 偏差與混雜因素 | 討論付款方式 (（現金小費不會被記錄)、車費/行程長度及規模小且不具代表性的樣本。） | 解釋至少一項相關的混雜因素或抽樣限制。 | 將相關性視為季節導致給小費的證明。 |
+| 答案 | 以證據及不確定性作答全部三條問題；回答「證據不足」亦可接受。 | 以一些證據回答問題。 | 硬要得出冬季/夏季的結論，卻沒有證據支持。 |
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解讀概不負責。  
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

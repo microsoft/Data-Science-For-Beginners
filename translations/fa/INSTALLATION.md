@@ -1,55 +1,58 @@
 # راهنمای نصب
 
-این راهنما به شما کمک می‌کند محیط خود را برای کار با دوره آموزشی «علم داده برای مبتدیان» آماده کنید.
+این راهنما به شما کمک می‌کند محیط خود را برای کار با برنامهٔ درسی علم داده برای مبتدیان آماده کنید.
 
 ## فهرست مطالب
 
-- [پیش‌نیازها](../..)
-- [گزینه‌های شروع سریع](../..)
-- [نصب محلی](../..)
-- [تأیید نصب](../..)
+- [پیش‌نیازها](#prerequisites)
+- [گزینه‌های شروع سریع](#quick-start-options)
+- [نصب محلی](#local-installation)
+- [بررسی نصب](#verify-your-installation)
 
 ## پیش‌نیازها
 
-قبل از شروع، باید موارد زیر را داشته باشید:
+پیش از شروع، باید موارد زیر را داشته باشید:
 
-- آشنایی اولیه با خط فرمان/ترمینال
-- یک حساب کاربری GitHub (رایگان)
-- اتصال اینترنت پایدار برای تنظیم اولیه
+- آشنایی ابتدایی با خط فرمان/ترمینال
+- یک حساب GitHub (رایگان)
+- اتصال اینترنت پایدار برای راه‌اندازی اولیه
 
 ## گزینه‌های شروع سریع
 
-### گزینه ۱: GitHub Codespaces (توصیه‌شده برای مبتدیان)
+### گزینهٔ ۱: GitHub Codespaces
 
-ساده‌ترین راه برای شروع، استفاده از GitHub Codespaces است که یک محیط توسعه کامل را در مرورگر شما فراهم می‌کند.
+GitHub Codespaces یک ماشین توسعه را در مرورگرتان فراهم می‌کند. این مخزن پیکربندی سفارشی Dev Container ارائه نمی‌دهد؛ بنابراین باز کردن یک Codespace، وابستگی‌های دوره را **نصب نمی‌کند** .
 
-1. به [مخزن](https://github.com/microsoft/Data-Science-For-Beginners) بروید  
-2. روی منوی کشویی **Code** کلیک کنید  
-3. تب **Codespaces** را انتخاب کنید  
-4. روی **Create codespace on main** کلیک کنید  
-5. منتظر بمانید تا محیط راه‌اندازی شود (۲-۳ دقیقه)  
+1. به [مخزن](https://github.com/microsoft/Data-Science-For-Beginners)
+2. روی منوی کشویی **Code** کلیک کنید
+3. برگهٔ **Codespaces** را انتخاب کنید
+4. روی **Create codespace on main**
+5. کلیک کنید
 
-اکنون محیط شما با تمام وابستگی‌های پیش‌نصب شده آماده است!
+منتظر بمانید تا محیط آماده شود، سپس مراحل ۳ تا ۵ زیر را در ترمینال آن دنبال کنید.
 
-### گزینه ۲: توسعه محلی
+### سهمیهٔ Codespaces حساب خود را بررسی کنید و پس از پایان کار، Codespace را متوقف کنید. توسعه در مرورگر راحت است، اما استفاده از توان پردازشی بیش از سهمیه ممکن است هزینه داشته باشد.
 
-برای کار بر روی کامپیوتر خود، دستورالعمل‌های زیر را دنبال کنید.
+گزینهٔ ۲: توسعهٔ محلی
 
-## نصب محلی
+## برای کار روی رایانهٔ خودتان، دستورالعمل‌های مشروح زیر را دنبال کنید.
 
-### مرحله ۱: نصب Git
+### نصب محلی
 
-Git برای کلون کردن مخزن و پیگیری تغییرات شما لازم است.
+مرحلهٔ ۱: نصب Git
 
-**ویندوز:**
-- از [git-scm.com](https://git-scm.com/download/win) دانلود کنید  
-- نصب‌کننده را با تنظیمات پیش‌فرض اجرا کنید  
+**برای شبیه‌سازی مخزن و پیگیری تغییراتتان به Git نیاز دارید.:**
 
-**macOS:**
-- از طریق Homebrew نصب کنید: `brew install git`  
-- یا از [git-scm.com](https://git-scm.com/download/mac) دانلود کنید  
+- ویندوز [از](https://git-scm.com/download/win)
+- git-scm.com
 
-**لینوکس:**
+**بارگیری کنید:**
+
+- نصب‌کننده را با تنظیمات پیش‌فرض اجرا کنید `brew install git`
+- macOS [از طریق Homebrew نصب کنید:](https://git-scm.com/download/mac)
+
+**یا از:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -62,7 +65,7 @@ sudo dnf install git
 sudo pacman -S git
 ```
 
-### مرحله ۲: کلون کردن مخزن
+### بارگیری کنید
 
 ```bash
 # Clone the repository
@@ -72,118 +75,143 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 cd Data-Science-For-Beginners
 ```
 
-### مرحله ۳: نصب Python و Jupyter
+### git-scm.com
 
-Python نسخه ۳.۷ یا بالاتر برای درس‌های علم داده مورد نیاز است.
+لینوکس **مرحلهٔ ۲: شبیه‌سازی مخزن**. مرحلهٔ ۳: نصب Python و Jupyter
+نسخهٔ پایهٔ بازتولیدپذیر برای آموزش
+CPython 3.13.5
 
-**ویندوز:**
-1. Python را از [python.org](https://www.python.org/downloads/) دانلود کنید  
-2. در طول نصب، گزینه "Add Python to PATH" را انتخاب کنید  
-3. نصب را تأیید کنید:  
+**است. نمایهٔ وابستگی‌های دوره:** همچنین از Python 3.12 و نسخه‌های نگه‌داری فعلی Python 3.13 پشتیبانی می‌کند؛
+CI این نسخه‌ها را در کنار نسخهٔ پایهٔ دقیق، در Linux و Windows بررسی می‌کند.
+نکتهٔ امنیتی
+3.13.5 نسخه‌ای قدیمی از به‌روزرسانی اصلاحی است، نه آخرین نسخهٔ امنیتی
+. برای پیروی از [درس‌ها، محیطی را که از قبل نگه‌داری می‌شود به نسخهٔ پایین‌تر برنگردانید. برای کار روزمرهٔ جدید، از نسخهٔ اصلاحی فعلی و پشتیبانی‌شدهٔ 3.13 استفاده کنید؛ برای بازتولید دقیق نسخهٔ پایهٔ آموزشی، از محیط جداگانهٔ 3.13.5 استفاده کنید.](https://www.python.org/downloads/release/python-3135/)
+صفحهٔ انتشار
+
+3.13.5
+نصب‌کننده‌های رسمی آن را ارائه می‌دهد.
+وابستگی‌های دوره را با یک محیط Python سراسری و قدیمی ترکیب نکنید. درس‌های Azure Machine Learning محیطی جداگانه و فهرست بررسی مجوزها دارند که در [درس ۱۹](5-Data-Science-In-Cloud/19-Azure/README.md).
+
+**آمده است.:**
+
+1. ویندوز [یک نصب‌کنندهٔ پشتیبانی‌شدهٔ Python 3.13 را از](https://www.python.org/downloads/)python.org
+2. بارگیری کنید، یا از نسخهٔ پایهٔ دقیقی که پیوندش در بالا آمده استفاده کنید.
+3. هنگام نصب، گزینهٔ «Add Python to PATH» را علامت بزنید
+
 ```bash
 python --version
 ```
 
-**macOS:**
+**نصب را بررسی کنید::**
+
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
+python3.13 --version
+```
+
+**macOS:**
+
+```bash
+# Check your distribution's existing Python version
 python3 --version
 ```
 
-**لینوکس:**
-```bash
-# Most Linux distributions come with Python pre-installed
-python3 --version
+لینوکس/اگر نسخه خارج از بازهٔ پشتیبانی‌شدهٔ 3.12 تا
+3.13 است، مفسر پشتیبانی‌شده‌ای را
+با پیروی از دستورالعمل‌های توزیع خود یا از طریق یک مدیر نسخهٔ تأییدشده نصب کنید./Python خود سیستم‌عامل را جایگزین نکنید. در macOS و
+Linux، از دستور (مفسر تأییدشده استفاده کنید `python3.13`) برای مثال `python`
+به‌جای
 
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
+### تا محیط مجازی زیر را ایجاد کنید.
 
-# Fedora
-sudo dnf install python3 python3-pip
-```
-
-### مرحله ۴: تنظیم محیط Python
-
-توصیه می‌شود از یک محیط مجازی برای جداسازی وابستگی‌ها استفاده کنید.
+مرحلهٔ ۴: راه‌اندازی محیط Python
 
 ```bash
-# Create a virtual environment
+# From the repository root, create a virtual environment
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+**توصیه می‌شود برای جدا نگه‌داشتن وابستگی‌ها از یک محیط مجازی استفاده کنید.:**
 
-# On macOS/Linux:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**PowerShell:**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**Command Prompt/macOS:**
+
+```bash
 source venv/bin/activate
 ```
 
-### مرحله ۵: نصب بسته‌های Python
+Linux `.\venv\Scripts\python.exe` اگر سازمانتان فعال‌سازی PowerShell را محدود کرده است، سیاست آن را تغییر ندهید: در دستورهای بعدی به‌جای `python` از
 
-کتابخانه‌های لازم برای علم داده را نصب کنید:
+### استفاده کنید.
+
+مرحلهٔ ۵: نصب بسته‌های Python
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### مرحله ۶: نصب Node.js و npm (برای اپلیکیشن آزمون)
+`requirements.in` نمایهٔ وابستگی ثبت‌شده در مخزن را در محیط مجازی خود نصب کنید: `requirements.txt` وابستگی‌های مستقیم را فهرست می‌کند؛ [نسخه‌های حل‌شده را ثبت می‌کند. پیکربندی بسته‌های سازمانتان را خارج از این مخزن نگه دارید. توکن‌ها یا نشانی‌های رجیستری خصوصی را در فایل‌های پروژه کپی نکنید. درس‌های R به نصب جداگانهٔ R و بسته‌های فهرست‌شده در](3-Data-Visualization/R/README.md)راهنمای راه‌اندازی
 
-اپلیکیشن آزمون نیاز به Node.js و npm دارد.
+### آن نیاز دارند؛ نصب بسته‌های Python، R را نصب نمی‌کند. (مرحلهٔ ۶: نصب Node.js و npm)
 
-**ویندوز/macOS:**
-- از [nodejs.org](https://nodejs.org/) دانلود کنید (نسخه LTS توصیه می‌شود)  
-- نصب‌کننده را اجرا کنید  
+برای برنامهٔ آزمون **از `engines` Node.js 22.24 یا نسخهٔ جدیدتر و پشتیبانی‌شدهٔ LTS که نیازمندی هر برنامه را برآورده کند،**, استفاده کنید
 
-**لینوکس:**
+**همراه با npm. Node برای آزمون، پروژهٔ وبِ مصورسازی و خروجی PDF لازم است، نه اسکریپت‌های مقدماتی Python./ویندوز:**
+
+- macOS [از](https://nodejs.org/) (nodejs.org)
+- بارگیری کنید (نسخهٔ LTS توصیه می‌شود)
+
+**نصب‌کننده را اجرا کنید:**
+لینوکس [دستورالعمل‌های رسمی نصب Node.js را](https://nodejs.org/en/download)
+برای توزیع خود یا یک مدیر نسخهٔ تأییدشده دنبال کنید. بررسی کنید که نسخهٔ انتخاب‌شده
+نیازمندی پروژه را برآورده کند؛ ممکن است `engines` نسخهٔ پیش‌فرض توزیع قدیمی‌تر باشد. محتوای بارگیری‌شده‌ای را که بررسی نکرده‌اید، به یک پوستهٔ دارای دسترسی ویژه لوله نکنید.
+مرحلهٔ ۷: نصب وابستگی‌های برنامهٔ آزمون
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
 
-### مرحله ۷: نصب وابستگی‌های اپلیکیشن آزمون
+### مرحلهٔ ۸: نصب Docsify
 
 ```bash
 # Navigate to quiz app directory
 cd quiz-app
 
-# Install dependencies
-npm install
+# Install the exact locked dependencies
+npm ci
 
 # Return to root directory
 cd ..
 ```
 
-### مرحله ۸: نصب Docsify (اختیاری)
+### اختیاری (برای نمایش مستندات به‌صورت محلی:)
 
-برای دسترسی آفلاین به مستندات:
+میزبانی محلی با کارکرد آفلاین یکسان نیست: دارایی‌های CDN مربوط به Docsify، ویدئوها، پیوندهای خارجی و سرویس‌های ابری همچنان به دسترسی شبکه نیاز دارند.
 
 ```bash
 npm install -g docsify-cli
 ```
 
-## تأیید نصب
+بررسی نصب
 
-### تست Python و Jupyter
+## آزمایش Python و Jupyter
+
+### مرورگرتان باید با رابط Jupyter باز شود. فایل یکی از درس‌ها را باز کنید و هستهٔ Python محیط مجازی را انتخاب کنید. پیش از
 
 ```bash
 # Activate your virtual environment if not already activated
@@ -192,13 +220,23 @@ venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
 
-# Start Jupyter Notebook
-jupyter notebook
+# Start JupyterLab
+jupyter lab
 ```
 
-مرورگر شما باید با رابط Jupyter باز شود. اکنون می‌توانید به فایل‌های `.ipynb` هر درس دسترسی پیدا کنید.
+Run All `.ipynb` هسته را راه‌اندازی مجدد کنید. دستورالعمل‌های درس دربارهٔ دایرکتوری کاری را دنبال کنید: بسیاری از دفترچه‌ها داده‌ها را نسبت به دایرکتوری خودشان بارگیری می‌کنند. **از ریشهٔ مخزن، نمونه‌های مقدماتی را بررسی کنید:**. برای محدوده‌های اعتبارسنجی دفترچه‌های انگلیسی، R، وب و ابر، به
 
-### تست اپلیکیشن آزمون
+VALIDATION.md
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+مراجعه کنید. موفقیت بررسی محلی، عملیات پولی Azure را اعتبارسنجی نمی‌کند. [آزمایش برنامهٔ آزمون](VALIDATION.md) نشانی چاپ‌شده توسط Vite را باز کنید؛ معمولاً
+
+### است. اگر آن درگاه مشغول باشد، Vite ممکن است درگاه دیگری انتخاب کند.
 
 ```bash
 # Navigate to quiz app
@@ -208,45 +246,42 @@ cd quiz-app
 npm run serve
 ```
 
-اپلیکیشن آزمون باید در `http://localhost:8080` (یا یک پورت دیگر اگر 8080 مشغول باشد) در دسترس باشد.
+آزمایش سرور مستندات `http://localhost:5173`مستندات باید در نشانی زیر در دسترس باشند:
 
-### تست سرور مستندات
+### استفاده از VS Code
 
 ```bash
 # From the root directory of the repository
 docsify serve
 ```
 
-مستندات باید در `http://localhost:3000` در دسترس باشد.
+افزونه‌های Python و Jupyter مربوط به VS Code را نصب کنید، مخزن را باز کنید و مفسر داخل `http://localhost:3000`.
 
-## استفاده از Dev Containers در VS Code
+## را انتخاب کنید. می‌توانید از همان دستورهای نصب محلی بالا استفاده کنید.
 
-اگر Docker نصب شده باشد، می‌توانید از Dev Containers در VS Code استفاده کنید:
+پیکربندی `venv`در مخزن ثبت نشده است. اگر تصمیم گرفتید پیکربندی‌ای ایجاد کنید، همان نمایهٔ وابستگی را نصب و پیش از به‌اشتراک‌گذاری با کلاس، آن را بررسی کنید؛ «Reopen in Container» به‌تنهایی راه‌اندازی کامل دوره نیست.
 
-1. [Docker Desktop](https://www.docker.com/products/docker-desktop) را نصب کنید  
-2. [Visual Studio Code](https://code.visualstudio.com/) را نصب کنید  
-3. افزونه [Remote - Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) را نصب کنید  
-4. مخزن را در VS Code باز کنید  
-5. کلید `F1` را فشار دهید و گزینه "Remote-Containers: Reopen in Container" را انتخاب کنید  
-6. منتظر بمانید تا کانتینر ساخته شود (فقط بار اول)  
+مراحل بعدی `.devcontainer` برای آشنایی کلی با برنامهٔ درسی،
 
-## مراحل بعدی
+## README.md
 
-- [README.md](README.md) را برای یک نمای کلی از دوره مطالعه کنید  
-- [USAGE.md](USAGE.md) را برای گردش‌های کاری و مثال‌های رایج بخوانید  
-- اگر با مشکلی مواجه شدید، [TROUBLESHOOTING.md](TROUBLESHOOTING.md) را بررسی کنید  
-- اگر می‌خواهید مشارکت کنید، [CONTRIBUTING.md](CONTRIBUTING.md) را مرور کنید  
+- را مرور کنید [برای گردش‌کارها و نمونه‌های رایج،](README.md) USAGE.md
+- را بخوانید [اگر با مشکلی روبه‌رو شدید،](USAGE.md) TROUBLESHOOTING.md
+- را بررسی کنید [اگر می‌خواهید مشارکت کنید،](TROUBLESHOOTING.md) CONTRIBUTING.md
+- را مرور کنید [دریافت راهنمایی](CONTRIBUTING.md) اگر با مشکلی روبه‌رو شدید:
 
-## دریافت کمک
+## راهنمای
 
-اگر با مشکلی مواجه شدید:
+TROUBLESHOOTING.md
 
-1. راهنمای [TROUBLESHOOTING.md](TROUBLESHOOTING.md) را بررسی کنید  
-2. در [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) موجود جستجو کنید  
-3. به جامعه [Discord](https://aka.ms/ds4beginners/discord) ما بپیوندید  
-4. یک مشکل جدید با اطلاعات دقیق درباره مشکل خود ایجاد کنید  
+1. را بررسی کنید [موارد موجود در](TROUBLESHOOTING.md) GitHub Issues
+2. را جست‌وجو کنید [به انجمن](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Discord [ما بپیوندید](https://aka.ms/ds4beginners/discord)
+4. با ارائهٔ جزئیات مشکل خود، یک issue جدید ایجاد کنید
 
 ---
 
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما تلاش می‌کنیم دقت را حفظ کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌ها باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حساس، توصیه می‌شود از ترجمه انسانی حرفه‌ای استفاده کنید. ما مسئولیتی در قبال سوء تفاهم‌ها یا تفسیرهای نادرست ناشی از استفاده از این ترجمه نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,173 +1,173 @@
-# Kaip Kurti Prasmingas Vizualizacijas
+# Prasmingų vizualizacijų kūrimas
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Prasmingos Vizualizacijos - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Prasmingos vizualizacijos – _Vizualinę konspektą sukūrė [@nitya](https://twitter.com/nitya)_ |
 
 > „Jei pakankamai ilgai kankinsi duomenis, jie prisipažins bet ką“ – [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-Viena iš pagrindinių duomenų mokslininko įgūdžių yra gebėjimas sukurti prasmingą duomenų vizualizaciją, kuri padėtų atsakyti į jums rūpimus klausimus. Prieš vizualizuodami savo duomenis, turite įsitikinti, kad jie buvo išvalyti ir paruošti, kaip tai darėte ankstesnėse pamokose. Po to galite pradėti spręsti, kaip geriausiai pateikti duomenis.
+Vienas iš pagrindinių duomenų mokslininko įgūdžių – gebėjimas kurti prasmingas duomenų vizualizacijas, padedančias atsakyti į jums rūpimus klausimus. Prieš vizualizuodami duomenis įsitikinkite, kad jie išvalyti ir paruošti, kaip darėte ankstesnėse pamokose. Tada galite spręsti, kaip geriausiai pateikti duomenis.
 
-Šioje pamokoje peržiūrėsite:
+Šioje pamokoje aptarsite:
 
-1. Kaip pasirinkti tinkamą diagramos tipą
-2. Kaip išvengti klaidinančių diagramų
-3. Kaip naudoti spalvas
-4. Kaip stilizuoti diagramas, kad jos būtų lengvai suprantamos
-5. Kaip kurti animuotas ar 3D diagramas
-6. Kaip sukurti kūrybingą vizualizaciją
+1. kaip pasirinkti tinkamą diagramos tipą
+2. kaip išvengti klaidinančių diagramų
+3. kaip naudoti spalvas
+4. kaip sukurti lengvai įskaitomas diagramas
+5. kada animacija ar 3D padeda, o kada užgožia duomenis
+6. kaip sukurti kūrybišką vizualizaciją
 
-## [Prieš paskaitą: testas](https://ff-quizzes.netlify.app/en/ds/quiz/24)
+## [Testas prieš pamoką](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
 ## Pasirinkite tinkamą diagramos tipą
 
-Ankstesnėse pamokose eksperimentavote kurdami įvairias įdomias duomenų vizualizacijas naudodami Matplotlib ir Seaborn. Apskritai, galite pasirinkti [tinkamą diagramos tipą](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) pagal klausimą, kurį norite atsakyti, naudodamiesi šia lentele:
+Ankstesnėse pamokose išbandėte, kaip kurti įvairias įdomias duomenų vizualizacijas naudojant Matplotlib ir Seaborn diagramoms braižyti. Paprastai galite pasirinkti [tinkamą diagramos tipą](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) savo klausimui, vadovaudamiesi šia lentele:
 
-| Jums reikia:               | Turėtumėte naudoti:             |
+| Jums reikia:               | Naudokite:                 |
 | -------------------------- | ------------------------------- |
-| Rodyti duomenų tendencijas laikui bėgant | Linijinę diagramą          |
-| Palyginti kategorijas      | Stulpelinę, Skritulinę          |
-| Palyginti sumas            | Skritulinę, Sukrautą stulpelinę |
-| Rodyti ryšius              | Sklaidos, Linijinę, Facet, Dvigubą linijinę |
-| Rodyti pasiskirstymus      | Sklaidos, Histogramą, Dėžutės   |
-| Rodyti proporcijas         | Skritulinę, Žiedo, Vaflinę      |
+| Parodyti duomenų tendencijas laikui bėgant | Linijinę diagramą                            |
+| Palyginti kategorijas         | Stulpelinę diagramą su nuline pradine reikšme        |
+| Palyginti sumas ir jų dalis   | Stulpelinę arba sudėtinę stulpelinę diagramą                |
+| Parodyti sąryšius         | Sklaidos diagramą; grupėms palyginti naudokite atskirus skydelius |
+| Parodyti pasiskirstymus         | Histogramą, dėžutės arba smuiko diagramą          |
+| Parodyti proporcijas           | Stulpelinę diagramą; kelioms visumos dalims – skritulinę, žiedo arba vaflinę diagramą |
 
-> ✅ Priklausomai nuo jūsų duomenų sudėties, gali tekti juos konvertuoti iš teksto į skaitinius, kad tam tikra diagrama juos palaikytų.
+> ✅ Prieš braižydami paverskite skaičių tekstą skaičiais ir patikrinkite matavimo vienetus bei trūkstamas reikšmes. Linijas naudokite tik tada, kai stebėjimų sujungimas turi prasmę, pavyzdžiui, laiko eilutėje; kategorijų pavadinimai savaime nesudaro tolydžios skalės.
 
-## Venkite klaidinančių diagramų
+## Venkite klaidinti
 
-Net jei duomenų mokslininkas kruopščiai pasirenka tinkamą diagramą tinkamiems duomenims, yra daugybė būdų, kaip duomenys gali būti pateikti taip, kad įrodytų tam tikrą tašką, dažnai pakenkiant pačių duomenų patikimumui. Yra daugybė klaidinančių diagramų ir infografikų pavyzdžių!
+Net jei duomenų mokslininkas kruopščiai parenka tinkamą diagramą tinkamiems duomenims, yra daugybė būdų pateikti duomenis taip, kad jie patvirtintų tam tikrą požiūrį, dažnai pačių duomenų sąskaita. Klaidinančių diagramų ir infografikų pavyzdžių netrūksta!
 
-[![Kaip meluoja diagramos pagal Alberto Cairo](../../../../3-Data-Visualization/13-meaningful-visualizations/images/tornado.png)](https://www.youtube.com/watch?v=oX74Nge8Wkw "Kaip meluoja diagramos")
+[![Alberto Cairo knyga „Kaip meluoja diagramos“](../../../../translated_images/lt/tornado.9f42168791208f97.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 Spustelėkite aukščiau esančią nuotrauką, kad pamatytumėte konferencijos pranešimą apie klaidinančias diagramas
+> 🎥 Spustelėkite aukščiau esantį paveikslėlį ir peržiūrėkite pranešimą apie klaidinančias diagramas
 
-Ši diagrama apverčia X ašį, kad parodytų priešingą tiesai, remiantis datomis:
+Šioje diagramoje X ašis apversta, kad pagal datą būtų parodyta priešinga tiesai informacija:
 
-![blogas grafikas 1](../../../../3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-1.png)
+![bloga diagrama 1](../../../../translated_images/lt/bad-chart-1.93130f495b748bed.webp)
 
-[Ši diagrama](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) yra dar labiau klaidinanti, nes akis nukreipiama į dešinę, kad būtų padaryta išvada, jog laikui bėgant COVID atvejų skaičius sumažėjo įvairiose apskrityse. Tačiau, jei atidžiai pažvelgsite į datas, pastebėsite, kad jos buvo perrikiuotos, kad būtų parodyta klaidinanti mažėjimo tendencija.
+[Ši diagrama](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) dar klaidinančiau pateikia duomenis: akis krypsta į dešinę, todėl galima padaryti išvadą, kad laikui bėgant COVID atvejų įvairiose apygardose sumažėjo. Tačiau atidžiau pažvelgę į datas pamatysite, kad jos pertvarkytos taip, jog susidarytų klaidinantis mažėjimo įspūdis.
 
-![blogas grafikas 2](../../../../3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-2.jpg)
+![bloga diagrama 2](../../../../translated_images/lt/bad-chart-2.c20e36dd4e6f617c.webp)
 
-Šis liūdnai pagarsėjęs pavyzdys naudoja spalvas IR apverstą Y ašį, kad suklaidintų: vietoj išvados, kad ginklų mirčių skaičius išaugo po ginklams palankios teisės aktų priėmimo, akis apgaunama manyti, kad tiesa yra priešinga:
+Šiame pavyzdyje naudojamos spalvos ir apversta vertikalioji ašis: didesnis mirčių skaičius vaizduojamas žemiau. Dėl to padidėjimas gali atrodyti kaip sumažėjimas. Vien tai, kad diagramoje pažymėtas įstatymo priėmimo laikas, neįrodo, jog įstatymas sukėlė pokytį:
 
-![blogas grafikas 3](../../../../3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-3.jpg)
+![bloga diagrama 3](../../../../translated_images/lt/bad-chart-3.6865d0afac4108d7.webp)
 
-Ši keista diagrama parodo, kaip proporcijos gali būti manipuliuojamos, sukeldamos juoką:
+Ši keista diagrama rodo, kaip galima manipuliuoti proporcijomis – išties juokingai:
 
-![blogas grafikas 4](../../../../3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-4.jpg)
+![bloga diagrama 4](../../../../translated_images/lt/bad-chart-4.68cfdf4011b45447.webp)
 
-Palyginti nepalyginamus dalykus yra dar vienas abejotinas triukas. Yra [nuostabi svetainė](https://tylervigen.com/spurious-correlations), skirta „klaidingoms koreliacijoms“, kurioje pateikiami „faktai“, siejantys, pavyzdžiui, skyrybų rodiklį Meino valstijoje ir margarino vartojimą. Reddit grupė taip pat renka [blogus duomenų naudojimo pavyzdžius](https://www.reddit.com/r/dataisugly/top/?t=all).
+Tariama **koreliacija** yra statistinis sąryšis, kuris neįrodo prasmingo priežastinio ryšio. [Tariamos koreliacijos](https://tylervigen.com/spurious-correlations) tai iliustruoja nesusijusiomis laiko eilutėmis, pavyzdžiui, skyrybų dažniu ir margarino vartojimu. „Reddit“ grupėje taip pat kaupiamos [klaidinančios ar painios diagramos](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-Svarbu suprasti, kaip lengvai akis gali būti apgauta klaidinančių diagramų. Net jei duomenų mokslininko ketinimai yra geri, blogo diagramos tipo pasirinkimas, pavyzdžiui, skritulinė diagrama su per daug kategorijų, gali būti klaidinantis.
+Svarbu suprasti, kaip lengvai klaidinančios diagramos gali apgauti akį. Net jei duomenų mokslininko ketinimai geri, netinkamai pasirinktas diagramos tipas, pavyzdžiui, skritulinė diagrama su pernelyg daug kategorijų, gali klaidinti.
 
 ## Spalvos
 
-Kaip matėte aukščiau esančioje „Floridos ginklų smurto“ diagramoje, spalvos gali suteikti papildomą reikšmės sluoksnį diagramoms, ypač toms, kurios nėra sukurtos naudojant tokias bibliotekas kaip Matplotlib ir Seaborn, kurios turi įvairias patikrintas spalvų bibliotekas ir paletes. Jei kuriate diagramą rankiniu būdu, šiek tiek pasidomėkite [spalvų teorija](https://colormatters.com/color-and-design/basic-color-theory).
+Aukščiau pateiktoje „Florida gun violence“ diagramoje matėte, kaip spalvos gali suteikti diagramoms papildomą prasmės sluoksnį, ypač jei jos kuriamos ne naudojant tokias bibliotekas kaip Matplotlib ir Seaborn, kuriose yra įvairių patikrintų spalvų bibliotekų ir palečių. Jei diagramą kuriate rankomis, šiek tiek pasidomėkite [spalvų teorija](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Kurdami diagramas, atkreipkite dėmesį, kad prieinamumas yra svarbus vizualizacijos aspektas. Kai kurie jūsų naudotojai gali būti spalvų akli – ar jūsų diagrama gerai matoma naudotojams su regos sutrikimais?
+> ✅ Nepasikliaukite vien spalvomis. Naudokite tiesiogines etiketes, aiškiai atskiriamas žymeklių formas ar linijų stilius, pakankamą kontrastą ir tekstinę santrauką arba duomenų lentelę. Patarimai užvedus žymeklį turėtų papildyti, o ne pakeisti informaciją, kurią galima matyti ir neužvedus žymeklio.
 
-Būkite atsargūs rinkdamiesi spalvas savo diagramai, nes spalvos gali perteikti reikšmę, kurios galbūt nenorėjote. Aukščiau esančioje „aukščio“ diagramoje „rožinės damos“ perteikia aiškiai „moterišką“ reikšmę, kuri dar labiau sustiprina pačios diagramos keistumą.
+Spalvų reikšmės skiriasi priklausomai nuo kultūros ir konteksto; raudona ne visada reiškia pavojų, o žalia – sėkmę. Paaiškinkite spalvų reikšmes etiketėmis, o ne tikėkitės, kad skaitytojai jas patys supras.
 
-Nors [spalvų reikšmės](https://colormatters.com/color-symbolism/the-meanings-of-colors) gali skirtis skirtingose pasaulio dalyse ir keistis priklausomai nuo jų atspalvio, apskritai spalvų reikšmės apima:
+Pasirinkite turimo kintamojo tipui tinkamą paletę:
 
-| Spalva  | Reikšmė             |
-| ------- | ------------------- |
-| raudona | galia               |
-| mėlyna  | pasitikėjimas, lojalumas |
-| geltona | laimė, atsargumas   |
-| žalia   | ekologija, sėkmė, pavydas |
-| violetinė | laimė             |
-| oranžinė | gyvybingumas       |
+| Kintamasis | Paletė | Pavyzdys |
+| --- | --- | --- |
+| Nerikiuojamos kategorijos | Skirtingos spalvos, nenurodančios eiliškumo | Paukščių rūšys |
+| Rikiuojamos skaitinės reikšmės | Nuoseklioji: aiškus perėjimas nuo šviesios prie tamsios spalvos | Gamybos apimtis nuo mažos iki didelės |
+| Reikšmės apie reikšmingą vidurio tašką | Dvikryptė: dvi kryptys nuo neutralaus centro | Pokytis žemiau arba aukščiau nulio |
 
-Jei jums pavesta kurti diagramą su pasirinktinėmis spalvomis, įsitikinkite, kad jūsų diagramos yra tiek prieinamos, tiek spalvos atitinka reikšmę, kurią norite perteikti.
+## Diagramų formatavimas, kad jas būtų lengva skaityti
 
-## Diagramų stilizavimas, kad jos būtų lengvai suprantamos
+Diagramos nėra prasmingos, jei jų neįmanoma perskaityti. Pasirinkite tokį dydį, kad etiketės būtų įskaitomos. Jei kategorinis kintamasis turi daug ilgų etikečių, pavyzdžiui, valstijų pavadinimų, naudokite horizontalias juostas arba suskaidykite diagramą į mažesnius skydelius.
 
-Diagramos nėra prasmingos, jei jos nėra lengvai suprantamos! Skirkite laiko apsvarstyti, kaip pritaikyti diagramos plotį ir aukštį, kad ji gerai atitiktų jūsų duomenis. Jei reikia parodyti vieną kintamąjį (pvz., visas 50 valstijų), parodykite jas vertikaliai Y ašyje, jei įmanoma, kad išvengtumėte horizontalaus slinkimo.
+Pažymėkite ašis, prireikus pateikite legendą ir pridėkite patarimų, kad duomenis būtų lengviau suprasti.
 
-Pažymėkite savo ašis, pateikite legendą, jei reikia, ir pasiūlykite užuominas (tooltips), kad duomenys būtų lengviau suprantami.
+Jei etiketės ilgos, pabandykite jas perkelti į kelias eilutes, o ne pasukti. [Matplotlib 3D įrankių rinkinys](https://matplotlib.org/stable/tutorials/toolkits/mplot3d.html) gali braižyti trimačius duomenis, tačiau perspektyva gali paslėpti taškus ir iškreipti palyginimus. Jei trečioji dimensija nepadeda atsakyti į jūsų klausimą, geriau rinkitės dvimatį vaizdą arba mažus atskirus skydelius.
 
-Jei jūsų duomenys yra tekstiniai ir ilgi X ašyje, galite pakreipti tekstą, kad jis būtų lengviau skaitomas. [Matplotlib](https://matplotlib.org/stable/tutorials/toolkits/mplot3d.html) siūlo 3D braižymą, jei jūsų duomenys tai palaiko. Naudodami `mpl_toolkits.mplot3d` galite sukurti sudėtingas duomenų vizualizacijas.
-
-![3D diagramos](../../../../3-Data-Visualization/13-meaningful-visualizations/images/3d.png)
+![3D diagramos](../../../../translated_images/lt/3d.0cec12bcc60f0ce7.webp)
 
 ## Animacija ir 3D diagramos
 
-Kai kurios geriausios šių dienų duomenų vizualizacijos yra animuotos. Shirley Wu sukūrė nuostabias vizualizacijas su D3, tokias kaip '[filmų gėlės](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', kur kiekviena gėlė yra filmo vizualizacija. Kitas pavyzdys, skirtas Guardian, yra „bussed out“, interaktyvi patirtis, derinanti vizualizacijas su Greensock ir D3 bei straipsnio formatą, kad parodytų, kaip NYC sprendžia benamių problemą, išsiųsdama žmones iš miesto.
+Animacija gali padėti skaitytojams stebėti pokyčius, bet taip pat gali blaškyti arba apsunkinti palyginimų įsiminimą. Kurdami animuotą diagramą, numatykite pristabdymo valdiklius, atsižvelkite į sumažinto judesio nuostatas ir pateikite statinę santrauką.
 
-![busing](../../../../3-Data-Visualization/13-meaningful-visualizations/images/busing.png)
+Istorinis pavyzdys – „The Guardian“ projektas *„Bussed Out“*, kuriame interaktyvūs žemėlapiai ir diagramos derinami su slenkamuoju straipsniu, siekiant išnagrinėti programas, pagal kurias benamiai perkeliami į kitas Jungtinių Valstijų vietas. Laikykite tai pasakojimo pavyzdžiu, o ne šiuolaikiniu bibliotekos konfigūravimo vadovu.
 
-> „Bussed Out: Kaip Amerika perkelia savo benamius“ iš [the Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Vizualizacijos: Nadieh Bremer & Shirley Wu
+![pervežimas autobusais](../../../../translated_images/lt/busing.7b9e3b41cd4b981c.webp)
 
-Nors ši pamoka nėra pakankama, kad išsamiai išmokytų šių galingų vizualizacijos bibliotekų, pabandykite naudoti D3 Vue.js programoje, naudodami biblioteką, kad parodytumėte knygos „Pavojingi ryšiai“ animuotą socialinį tinklą.
+> „Bussed Out: How America Moves its Homeless“ („Autobusais išvežami: kaip Amerika perkelia benamius“), paskelbtas [„The Guardian“](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Vizualizacijas kūrė Nadieh Bremer ir Shirley Wu
 
-> „Les Liaisons Dangereuses“ yra epistolinis romanas, arba romanas, pateiktas kaip laiškų serija. Parašytas 1782 m. Choderlos de Laclos, jis pasakoja apie žiaurius, morališkai bankrutavusius socialinius manevrus dviejų pagrindinių XVIII a. Prancūzijos aristokratijos veikėjų – vikonto de Valmont ir markizės de Merteuil. Abu galiausiai žūsta, tačiau ne be didelės socialinės žalos. Romane laiškai rašomi įvairiems žmonėms jų aplinkoje, siekiant keršto arba tiesiog sukelti problemų. Sukurkite šių laiškų vizualizaciją, kad atrastumėte pagrindinius pasakojimo veikėjus vizualiai.
+Šioje pamokoje nepakanka laiko išsamiai išmokyti naudotis šiomis galingomis vizualizavimo bibliotekomis, tačiau išbandykite D3 Vue.js programėlėje ir naudokite biblioteką, kad knygą „Dangerous Liaisons“ pavaizduotumėte kaip animuotą socialinį tinklą.
 
-Jūs sukursite internetinę programą, kuri parodys animuotą šio socialinio tinklo vaizdą. Ji naudoja biblioteką, sukurtą [tinklo vizualizacijai](https://github.com/emiliorizzo/vue-d3-network) su Vue.js ir D3. Kai programa veikia, galite perkelti mazgus ekrane, kad pertvarkytumėte duomenis.
+> *„Les Liaisons Dangereuses“* (1782), Choderlos de Laclos romanas (1782), yra **epistolinis romanas**: – laiškais papasakota istorija. Tarp veikėjų yra vikontas de Valmontas ir markizė de Merteuil. Atvaizduodami siuntėjus ir gavėjus galite tyrinėti, kas su kuo bendrauja, tačiau nelaikykite grafiko išsamiu istorijos atpasakojimu.
 
-![liaisons](../../../../3-Data-Visualization/13-meaningful-visualizations/images/liaisons.png)
+Sukursite žiniatinklio programėlę naudodami [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3 ir su Vue suderinamą versiją. Grafiko **mazgas** žymi veikėją, o **briauna**, arba kraštinė žymi laišką. Jėgų simuliacija perkelia mazgus, kad išdėstymas būtų įskaitomas. Vilkdami mazgus keičiate jų padėtį, o ne pradinius susirašinėjimo duomenis. Atstumai yra išdėstymo pasirinkimas, o ne draugystės ar svarbos matas.
 
-## Projektas: Sukurkite diagramą tinklui parodyti naudojant D3.js
+Senesnis grafiko komponentas paliktas šiam pratimui, o ne pateikiamas kaip vietinis Vue 3 įgyvendinimas. Naudokite projekte nurodytas priklausomybes, o ne keiskite jas išorinio vadovo versijomis. Animacinis vaizdas nepateikia visavertės prieinamos alternatyvos: pritaikydami jį kitiems, pridėkite siuntėjo ir gavėjo lentelę bei tekstinę santrauką.
 
-> Šios pamokos aplanke yra `solution` aplankas, kuriame galite rasti užbaigtą projektą kaip nuorodą.
+![liaisons](../../../../translated_images/lt/liaisons.7b440b28f6d07ea4.webp)
 
-1. Vadovaukitės README.md failo instrukcijomis pradiniame aplanke. Įsitikinkite, kad jūsų kompiuteryje veikia NPM ir Node.js prieš diegiant projekto priklausomybes.
+## Projektas: sukurkite tinklo diagramą naudodami D3.js
 
-2. Atidarykite `starter/src` aplanką. Rasite `assets` aplanką, kuriame yra .json failas su visais romano laiškais, sunumeruotais, su „to“ ir „from“ anotacijomis.
+> Šios pamokos aplanke yra `solution` aplankas, kuriame rasite užbaigtą projektą kaip pavyzdį.
 
-3. Užbaikite kodą `components/Nodes.vue`, kad įgalintumėte vizualizaciją. Ieškokite metodo `createLinks()` ir pridėkite šį įdėtą ciklą.
+1. Vadovaukitės README.md failo, esančio pradinio aplanko šakniniame kataloge, instrukcijomis. Prieš diegdami projekto priklausomybes įsitikinkite, kad kompiuteryje įdiegti NPM ir Node.js.
 
-Peržiūrėkite .json objektą, kad užfiksuotumėte „to“ ir „from“ duomenis apie laiškus ir sukurtumėte `links` objektą, kurį galėtų naudoti vizualizacijos biblioteka:
+2. Atidarykite `starter/src` aplanką. Jame rasite `assets` aplanką su .json failu, kuriame sunumeruoti visi romano laiškai ir pažymėti siuntėjas bei gavėjas.
+
+3. Užbaikite kodą faile `components/Nodes.vue` kad įgalintumėte vizualizaciją. Suraskite metodą, pavadintą `createLinks()` ir pridėkite šį kodą.
+
+Sukurkite atitikmenų lentelę, kurioje kiekvieno veikėjo vardas susiejamas su jo mazgo ID, tada sukurkite po vieną briauną kiekvienam laiškui. Vardai turi tiksliai sutapti: duomenų rinkinyje nuosekliai naudojamas `Cécile Volanges`, įskaitant 1-ąjį laišką (kurio pradiniame šaltinyje buvo rašoma `Cécile de Volanges`). Prieš kurdami briauną patikrinkite abu galinius mazgus; jei vardas neatpažįstamas, niekada nepakeiskite jo nuliniu mazgu ir nenaudokite ankstesnio laiško galinių mazgų.
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Paleiskite savo programą iš terminalo (npm run serve) ir mėgaukitės vizualizacija!
+`Map.has` leidžia atskirti neatpažintą vardą nuo galiojančio ID `0`. Pakeitus `this.links` taip pat išvengiama pasikartojančių briaunų, jei grafikas kuriamas iš naujo. Pavyzdiniame sprendime šis algoritmas išskirtas į `src/graph.mjs` kad jį būtų galima išbandyti be naršyklės. Šiame pamokos kataloge paleiskite `node --test tests/graph.test.mjs`: abu duomenų rinkiniai turi pateikti 176 teisingai atpažintas briaunas tarp 15 veikėjų. Pasikartojantys tų pačių veikėjų laiškai lieka atskiromis briaunomis.
+
+Jei norite papildomos informacijos apie JavaScript masyvus ir naršyklės įvykius, peržiūrėkite „Microsoft“ medžiagą [Žiniatinklio kūrimas pradedantiesiems](https://github.com/microsoft/Web-Dev-For-Beginners). Ji papildo vizualizavimo pratimą, bet jo nepakeičia.
+
+Paleiskite `npm run serve` iš pradinio katalogo ir peržiūrėkite grafiką. Prieš aiškindami tinklą, palyginkite kelias jo briaunas su laiškų įrašais.
 
 ## 🚀 Iššūkis
 
-Naršykite internete, kad atrastumėte klaidinančias vizualizacijas. Kaip autorius apgauna naudotoją, ir ar tai tyčia? Pabandykite pataisyti vizualizacijas, kad parodytumėte, kaip jos turėtų atrodyti.
+Pakeliaukite po internetą ir atraskite klaidinančių vizualizacijų. Kaip autorius apgauna naudotoją ir ar tai daroma tyčia? Pabandykite pataisyti vizualizacijas, kad jos atrodytų taip, kaip turėtų.
 
-## [Po paskaitos: testas](https://ff-quizzes.netlify.app/en/ds/quiz/25)
+## [Testas po pamokos](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-## Peržiūra ir savarankiškas mokymasis
+## Apžvalga ir savarankiškas mokymasis
 
-Štai keletas straipsnių apie klaidinančias duomenų vizualizacijas:
+Štai keli straipsniai apie klaidinančią duomenų vizualizaciją:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Pažvelkite į šias įdomias vizualizacijas apie istorinius objektus ir artefaktus:
+Patyrinėkite šias istorinių vertybių ir artefaktų vizualizacijas:
 
 https://handbook.pubpub.org/
 
-Peržiūrėkite šį straipsnį apie tai, kaip animacija gali pagerinti jūsų vizualizacijas:
+Perskaitykite šį straipsnį apie tai, kaip animacija gali pagerinti jūsų vizualizacijas:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## Užduotis
 
-[Sukurkite savo pasirinktą vizualizaciją](assignment.md)
+[Sukurkite savo vizualizaciją](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -4,42 +4,55 @@
 |:---:|
 |Duomenų apibrėžimas - _Sketchnote autorius [@nitya](https://twitter.com/nitya)_ |
 
-Duomenys yra faktai, informacija, stebėjimai ir matavimai, kurie naudojami atradimams padaryti ir pagrįstiems sprendimams priimti. Duomenų taškas – tai vienetas duomenų rinkinyje, kuris yra duomenų taškų rinkinys. Duomenų rinkiniai gali būti įvairių formatų ir struktūrų, paprastai priklausant nuo jų šaltinio arba nuo to, iš kur atėjo duomenys. Pavyzdžiui, įmonės mėnesinės pajamos gali būti skaičiuoklėje, o laikrodžio širdies ritmo duomenys per valandą gali būti [JSON](https://stackoverflow.com/a/383699) formatu. Duomenų mokslininkams dažnai tenka dirbti su skirtingų tipų duomenimis viename duomenų rinkinyje.
+Duomenis sudaro faktai, stebėjimai ir matavimai, naudojami klausimams nagrinėti ir pagrįstiems sprendimams priimti. Vienas **duomenų taškas** yra vienas stebėjimas arba reikšmė **duomenų rinkinyje**, kuris yra susijusių duomenų rinkinys. Duomenų rinkiniai gali būti skirtingų formatų ir struktūrų, priklausomai nuo jų šaltinio ir paskirties. Pavyzdžiui, mėnesio pajamos gali būti pateiktos skaičiuoklėje, o išmanusis laikrodis gali įrašyti širdies ritmo matavimus JavaScript Object Notation formatu (**JSON**), t. y. tekstiniu formatu, skirtu pavadintoms reikšmėms ir įdėtiniams objektams. Viename duomenų rinkinyje gali būti kelių tipų duomenų.
 
 Ši pamoka orientuota į duomenų identifikavimą ir klasifikavimą pagal jų savybes ir šaltinius.
 
+## Mokymosi tikslai ir būtinosios žinios
+
+Po įvadinių pamokų klasifikuosite duomenų pateikimo formas, atskirsite kiekybinius dydžius nuo kategorijų kodų ir tyrėjo požiūriu paaiškinsite, kuo skiriasi pirminiai ir antriniai duomenys. Programuoti nereikės. Mokykitės pagrįsti klasifikaciją, o ne įsiminti failų plėtinius.
+
 ## [Priešpaskaitos testas](https://ff-quizzes.netlify.app/en/ds/quiz/4)
+
 ## Kaip aprašomi duomenys
 
 ### Žali duomenys
-Žali duomenys yra duomenys, gauti tiesiai iš jų šaltinio pradinėje būsenoje, kurie nėra analizėti ar organizuoti. Norint suprasti, kas vyksta su duomenų rinkiniu, jį reikia suorganizuoti į tokį formatą, kurį suprastų žmonės ir technologijos, kurias jie gali naudoti tolesnei analizei. Duomenų rinkinio struktūra apibūdina, kaip jis yra organizuotas, ir gali būti klasifikuojama kaip struktūrizuota, nestruktūrizuota ir pusiau struktūrizuota. Šie struktūros tipai priklausys nuo šaltinio, bet galutiniame rezultate telpa į šias tris kategorijas.
+
+Neapdoroti duomenys – tai duomenys, išsaugoti tokiu pavidalu, kokiu buvo surinkti, prieš pritaikant analizėje naudojamas transformacijas. Jie jau gali turėti struktūrą: pirminis jutiklio CSV eksportas vis tiek yra neapdoroti duomenys. Prieš keisdami duomenis, patikrinkite šaltinio formatą, matavimo vienetus ir trūkstamas reikšmes, o originalo kopiją išsaugokite. Struktūrizuoti, pusiau struktūrizuoti ir nestruktūrizuoti nusako duomenų organizavimo būdą, o ne tai, ar jie buvo analizuoti.
 
 ### Kiekybiniai duomenys
+
 Kiekybiniai duomenys yra skaitinės stebėsenos duomenų rinkinyje ir paprastai gali būti analizuojami, matuojami ir naudojami matematiškai. Pavyzdžiai: šalies gyventojų skaičius, asmens ūgis arba įmonės ketvirčio pajamos. Papildoma analize kiekybiniai duomenys gali būti naudojami sezoniniams Oro kokybės indekso (AQI) tendencijoms atrasti arba įvertinti eismo srauto piko valandas įprastą darbo dieną.
 
 ### Kokybiniai duomenys
-Kokybiniai duomenys, dar vadinami kategoriniais, yra duomenys, kurių negalima objektyviai išmatuoti, kaip kiekybinius duomenis. Tai paprastai yra įvairios subjektyvios informacijos formos, kurios aprašo kažką kokybiškai, pavyzdžiui, produktą ar procesą. Kartais kokybiniai duomenys yra skaitiniai, bet paprastai nėra naudojami matematiškai, kaip telefono numeriai ar laiko žymos. Pavyzdžiai: vaizdo komentarai, automobilio markė ir modelis arba artimiausių draugų mėgstamiausia spalva. Kokybiniai duomenys gali padėti suprasti, kurie produktai vartotojams patinka labiausiai, arba identifikuoti populiariausius raktinius žodžius darbo paraiškų gyvenimo aprašymuose.
+
+Kokybiniai duomenys apibūdina kategorijas arba savybes, o ne kiekius. Kategorijas galima objektyviai užfiksuoti (automobilio modelį) arba subjektyviai (asmens nuomonę). Telefono numeris yra identifikatorius, o ne kiekis: telefono numerių vidurkis neturi prasmės. Identifikatorius saugokite kaip eilutes, kad būtų išsaugoti nuliai pradžioje ir tarptautiniai prefiksai. Laiko žymos yra laikiniai duomenys: skirtumai tarp laiko žymų gali nurodyti trukmę. Laisvo teksto komentarai yra kokybinis turinys, bet nebūtinai priklauso fiksuotam kategorijų rinkiniui.
 
 ### Struktūrizuoti duomenys
-Struktūrizuoti duomenys yra organizuoti į eilutes ir stulpelius, kur kiekviena eilutė turi tą patį stulpelių rinkinį. Stulpeliai rodo tam tikro tipo reikšmę ir būna pavadinti, apibūdinant ką ta reikšmė reiškia, o eilutės talpina faktines reikšmes. Stulpelių reikšmėms dažnai taikomos specifinės taisyklės ar apribojimai, kad užtikrintų reikšmių tikslumą. Pavyzdžiui, klientų skaičiuoklėje kiekviena eilutė turi turėti telefono numerį, kuriame nėra raidžių. Gali būti taisyklės telefone, kad jis niekada nebūtų tuščias ir turėtų tik skaitmenis.
+
+Struktūruoti duomenys atitinka apibrėžtą schemą, dažniausiai sudarytą iš eilučių ir stulpelių. Kiekvienas stulpelis turi įvardytą reikšmę ir numatytą tipą. Tikrinimo taisyklės padeda užtikrinti naudingas reikšmes: telefono numerio laukui gali būti reikalaujama tarptautinio prefikso ir tinkamo skaitmenų skaičiaus, o reikšmė saugoma kaip tekstas, kad būtų išsaugoti `+` ir pradiniai nuliai. Taisyklė turėtų atitikti paskirtį ir žmones, kuriuos apibūdina duomenys, o ne daryti prielaidą, kad visų šalių formatas yra vienodas.
 
 Vienas struktūrizuotų duomenų privalumų yra tas, kad jie gali būti susieti su kitais struktūrizuotais duomenimis. Tačiau, kadangi duomenys sukurti taip, kad būtų organizuoti pagal tam tikrą tvarką, bendri jos struktūros pakeitimai gali būti sudėtingi. Pavyzdžiui, pridėti el. pašto stulpelį, kuris negali būti tuščias klientų skaičiuoklėje reiškia, kad reikės spręsti, kaip šias reikšmes pridėti prie esamų duomenų eilučių.
 
-Struktūrizuotų duomenų pavyzdžiai: skaičiuoklės, reliacinės duomenų bazės, telefono numeriai, banko išrašai
+Struktūrizuotų duomenų pavyzdžiai: nuosekliai lentelės formatu sudaryta skaičiuoklė, reliacinė lentelė arba eksportuotos banko operacijos su fiksuota schema. Telefono numeris yra lauko reikšmė, o ne duomenų rinkinio struktūra; nuskenuotas banko sąskaitos išrašas yra vaizdas, o ne lentelė, kol jo turinys neišgaunamas.
 
 ### Nestruktūrizuoti duomenys
-Nestruktūrizuoti duomenys paprastai nėra suskirstyti į eilutes ar stulpelius ir neturi nustatyto formato ar taisyklių. Kadangi nestruktūrizuoti duomenys turi mažiau apribojimų, juos lengviau papildyti nauja informacija, palyginus su struktūrizuotu duomenų rinkiniu. Pavyzdžiui, jei jutiklis matuoja barometrinį slėgį kas 2 minutes ir gauna atnaujinimą, leidžiantį jame matuoti ir temperatūrą, tai nėra būtina keisti esamus duomenis, jei jie nestruktūrizuoti. Tačiau tai gali pailginti tokio duomenų analizės ar tyrimo laiką. Pavyzdžiui, mokslininkas, norintis apskaičiuoti vidutinę ankstesnio mėnesio temperatūrą pagal jutiklio duomenis, atranda, kad jutiklis kai kur įrašė „e“ žymėdamas, kad jis buvo sugadintas, o ne skaitinę reikšmę, tad duomenys yra neišsamūs.
+
+Nestruktūrizuotas turinys tiesiogiai netelpa į fiksuotą laukų lentelę. Pavyzdžiai: kliento komentaro tekstas, garso įrašas ar nuotrauka. Šie failai vis tiek turi techninius formatus ir kodavimo taisykles; „nestruktūrizuotas“ nereiškia „neturintis jokios struktūros“.
+
+Norėdami analizuoti šį turinį kaip lentelę, pirmiausia galite išskirti požymius, pavyzdžiui, žodžių skaičių ar vaizdų matmenis. Išsaugokite originalų turinį ir dokumentuokite, kaip šie požymiai buvo gauti. Jutiklio įrašas su įvardytais temperatūros ir slėgio laukais paprastai yra struktūrizuotas arba pusiau struktūrizuotas, net jei kai kurių reikšmių trūksta arba jos neteisingos.
 
 Nestruktūrizuotų duomenų pavyzdžiai: teksto failai, žinutės, vaizdo įrašai
 
 ### Pusiau struktūrizuoti duomenys
+
 Pusiau struktūrizuoti duomenys turi savybių, kurios sudaro struktūrizuotų ir nestruktūrizuotų duomenų derinį. Jie paprastai nesilaiko eilučių ir stulpelių formato, bet yra organizuoti taip, kad laikomi struktūrizuotais ir gali turėti nustatytą formatą ar taisyklių rinkinį. Struktūra skiriasi priklausomai nuo šaltinių nuo aiškiai apibrėžtos hierarchijos iki lankstesnės, leidžiančios lengvai integruoti naują informaciją. Metaduomenys yra indikatoriai, padedantys nuspręsti, kaip duomenys organizuojami ir saugomi, jų pavadinimai skiriasi priklausomai nuo duomenų tipo. Dažniausi metaduomenų pavadinimai yra žymos, elementai, objektai ir atributai. Pavyzdžiui, tipinė el. laiško žinutė turi temą, turinį ir gavėjų sąrašą, kurį galima suorganizuoti pagal siuntėją ar laiką.
 
-Pusiau struktūrizuotų duomenų pavyzdžiai: HTML, CSV failai, JavaScript objektų žymėjimas (JSON)
+Pusiau struktūruotų duomenų pavyzdžiai: HTML ir įdėtasis JavaScript Object Notation (JSON). CSV failas su nuosekliais stulpeliais paprastai yra struktūruoti lenteliniai duomenys; JSON dokumentas taip pat gali atitikti griežtą schemą. Klasifikuokite faktinį atvaizdavimą ir laukus, o ne vien failo plėtinį. Viename duomenų rinkinyje kartu gali būti kiekybinės reikšmės, kategoriniai identifikatoriai ir nestruktūruoti komentarai.
 
 ## Duomenų šaltiniai
 
-Duomenų šaltinis yra pradinė vieta, kur duomenis sugeneravo arba kur jie „gyvena“, ir priklauso nuo to, kaip ir kada jie surinkti. Duomenys, sugeneruoti paties naudotojo (naudotojų), vadinami pirminiais, o antriniai duomenys yra iš šaltinio, kuris rinko duomenis bendram naudojimui. Pavyzdžiui, grupė mokslininkų, stebinčių lietaus miško duomenis, būtų laikomi pirminiais, o jei jie pasidalins su kitais mokslininkais, tai bus antriniai naujiems naudotojams.
+Duomenų šaltinis yra vieta, kurioje duomenys buvo sukurti arba gauti. **Pirminiai duomenys** renkami tiesiogiai šiuo metu atliekamam tyrėjo tyrimui; **antriniai duomenys** buvo surinkti anksčiau arba kito asmens ir naudojami pakartotinai. Skirtumas priklauso nuo to, kas užduoda klausimą ir kodėl duomenys buvo surinkti, o ne nuo to, ar jie gauti per API, ar iš failo. Atogrąžų miškų stebėjimai gali būti pirminiai lauko tyrimų komandai ir antriniai kitai komandai, kuri juos naudoja pakartotinai.
 
 Duomenų bazės yra įprastas šaltinis ir remiasi duomenų bazių valdymo sistema, kurioje naudotojai naudoja užklausas duomenų tyrimui. Failai kaip duomenų šaltiniai gali būti garso, vaizdo ir vaizdo įrašų failai, taip pat skaičiuoklės, tokios kaip Excel. Interneto šaltiniai yra dažna vieta duomenų talpinimui, kur galima rasti duomenų bazes ir failus. Programavimo sąsajos (APIs) leidžia programuotojams kurti būdus dalintis duomenimis su išoriniais naudotojais per internetą, o interneto duomenų nuskaitymas (web scraping) ištraukia duomenis iš tinklalapio. [Pamokos Darbas su Duomenimis](../../../../../../../../../2-Working-With-Data) orientuotos į įvairių duomenų šaltinių naudojimą.
 
@@ -54,9 +67,9 @@ Duomenų bazės yra įprastas šaltinis ir remiasi duomenų bazių valdymo siste
 
 ## 🚀 Iššūkis
 
-Kaggle yra puikus atvirų duomenų šaltinis. Naudokite [duomenų rinkinių paieškos įrankį](https://www.kaggle.com/datasets), kad surastumėte įdomių duomenų rinkinių ir klasifikuokite 3–5 duomenų rinkinius pagal šiuos kriterijus:
+Naudokite Kaggle [duomenų rinkinių paieškos įrankį](https://www.kaggle.com/datasets) kad rastumėte 3–5 duomenų rinkinius. Patikrinkite kiekvieno duomenų rinkinio licenciją ir prieigos reikalavimus, tada klasifikuokite tikrąjį turinį:
 
-- Ar duomenys yra kiekybiniai ar kokybiniai?
+- Kurie laukai yra kiekybiniai, kokybiniai ar laikiniai? Duomenų rinkinyje gali būti visų trijų tipų laukų.
 - Ar duomenys yra struktūrizuoti, nestruktūrizuoti ar pusiau struktūrizuoti?
 
 ## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ds/quiz/5)

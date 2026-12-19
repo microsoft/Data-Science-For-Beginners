@@ -1,26 +1,49 @@
-# Pilvilaskenta ja Data Science
+# Datatiede pilvessä
 
-![cloud-picture](../../../translated_images/fi/cloud-picture.f5526de3c6c6387b.webp)
+![pilvikuva](../../../translated_images/fi/cloud-picture.f5526de3c6c6387b.webp)
 
-> Kuva: [Jelleke Vanooteghem](https://unsplash.com/@ilumire) palvelusta [Unsplash](https://unsplash.com/s/photos/cloud?orientation=landscape)
+> Kuvaaja: [Jelleke Vanooteghem](https://unsplash.com/@ilumire) palvelusta [Unsplash](https://unsplash.com/s/photos/cloud?orientation=landscape)
 
-Kun käsitellään suuria datamääriä data science -projektissa, pilvilaskenta voi olla todellinen pelin muuttaja. Seuraavien kolmen oppitunnin aikana tutustumme siihen, mitä pilvilaskenta on ja miksi se voi olla erittäin hyödyllistä. Lisäksi tutkimme sydämen vajaatoimintaa koskevaa datasettiä ja rakennamme mallin, joka auttaa arvioimaan sydämen vajaatoiminnan todennäköisyyttä. Käytämme pilvilaskennan voimaa mallin kouluttamiseen, käyttöönottoon ja hyödyntämiseen kahdella eri tavalla: ensimmäinen tapa hyödyntää pelkästään käyttöliittymää Low code/No code -tyylillä, ja toinen tapa käyttää Azure Machine Learning Software Developer Kit (Azure ML SDK) -työkalua.
+Kun data tai koulutustyökuormat kasvavat kannettavan tietokoneen kapasiteettia suuremmiksi, pilviresursseista voi olla apua.
+Näissä kolmessa oppitunnissa esitellään pilvi ja tutustutaan sitten perinteiseen taulukkomuotoiseen
+luokitteluun Azure Machine Learning Studiossa ja tuetussa Python SDK:ssa
+v2 (`azure-ai-ml`). Historiallinen sydämen vajaatoiminnan aineisto kirjaa **kuolemat
+sydämen vajaatoimintaa sairastavien potilaiden seurannan aikana**, ei sydänkohtauksia eikä
+sydämen vajaatoiminnan puhkeamista. Tämä on opetusesimerkki, ei kliininen päätöksentekotyökalu.
 
-![project-schema](../../../translated_images/fi/project-schema.420e56d495624541.webp)
+Molemmilla poluilla on yhteinen data/skeemasopimus ja valinnainen hallittu HTTPS-käyttöönotto.
+Paikallinen valmistelu ja SDK-objektien tarkistukset eivät edellytä Azure-tiliä. Koulutus
+ja käyttöönotto edellyttävät nimenomaista työtilan, käyttöoikeuksien, kiintiön ja budjetin
+hyväksyntää; niitä **ei** ole validoitu offline-tarkistuksissa.
 
-### Aiheet
+![projektin skeema](../../../translated_images/fi/project-schema.420e56d495624541.webp)
 
-1. [Miksi käyttää pilvilaskentaa data science -projekteissa?](17-Introduction/README.md)
-2. [Data Science pilvessä: "Low code/No code" -lähestymistapa](18-Low-Code/README.md)
-3. [Data Science pilvessä: "Azure ML SDK" -lähestymistapa](19-Azure/README.md)
+## Aiheet
 
-### Tekijät
-Nämä oppitunnit on kirjoitettu ☁️ ja 💕 avulla [Maud Levy](https://twitter.com/maudstweets) ja [Tiffany Souterre](https://twitter.com/TiffanySouterre).
+1. [Miksi käyttää pilveä datatieteessä?](17-Introduction/README.md)
+2. [Datatiede pilvessä: ”vähäkoodinen/tai kooditon” tapa ](18-Low-Code/README.md)
+3. [Datatiede pilvessä: ”Azure ML SDK” -tapa ](19-Azure/README.md)
 
-Sydämen vajaatoiminnan ennustamiseen liittyvän projektin data on peräisin [
-Larxel](https://www.kaggle.com/andrewmvd) palvelusta [Kaggle](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data). Data on lisensoitu [Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+## Lisäoppimista halukkaille
+
+Microsoftin [Generatiivinen tekoäly aloittelijoille](https://github.com/microsoft/generative-ai-for-beginners)
+kurssilla perehdytään generatiiviseen tekoälyyn perustuvien sovellusten rakentamiseen. Se on erillinen, valinnainen oppimispolku
+– ei edellytys eikä korvaaja tämän moduulin perinteiselle taulukkomuotoiselle koneoppimiselle
+Azure Machine Learning Studion ja SDK v2:n avulla.
+
+## Kiitokset
+
+Nämä oppitunnit on kirjoitettu pilven ☁️ ja rakkauden 💕 voimin; tekijöinä ovat [Maud Levy](https://twitter.com/maudstweets) ja [Tiffany Souterre](https://twitter.com/TiffanySouterre)
+
+Pilviesimerkeissä käytetään aineistoa [UCI Heart failure clinical records dataset](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records),
+lisenssillä [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Oppitunnissa 19 yksilöidään tarkka lähdetiedosto ja tarkistussumma, joita molemmissa pilvioppitunneissa käytetään. Aineistosta on myös
+saatavilla [Larxelin jakama Kaggle-peiliversio](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data);
+älä korvaa tarkistettua lähdettä huomaamatta peiliversion tavuilla.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

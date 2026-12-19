@@ -1,65 +1,86 @@
-# ਹਵਾਈ ਅੱਡਿਆਂ ਦੇ ਡਾਟਾ ਨੂੰ ਦਿਖਾਉਣਾ
+# ਹਵਾਈ ਅੱਡਿਆਂ ਦਾ ਡਾਟਾ ਦਿਖਾਉਣਾ
 
-ਤੁਹਾਨੂੰ [ਡਾਟਾਬੇਸ](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) ਦਿੱਤਾ ਗਿਆ ਹੈ ਜੋ [SQLite](https://sqlite.org/index.html) 'ਤੇ ਬਣਾਇਆ ਗਿਆ ਹੈ ਅਤੇ ਜਿਸ ਵਿੱਚ ਹਵਾਈ ਅੱਡਿਆਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਹੈ। ਸਕੀਮਾ ਹੇਠਾਂ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਤੁਸੀਂ [Visual Studio Code](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) ਵਿੱਚ [SQLite extension](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਵੱਖ-ਵੱਖ ਸ਼ਹਿਰਾਂ ਦੇ ਹਵਾਈ ਅੱਡਿਆਂ ਦੀ ਜਾਣਕਾਰੀ ਦਿਖਾਉਣਗੇ।
+ਤੁਹਾਨੂੰ ਇੱਕ [ਡਾਟਾਬੇਸ](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) ਉੱਤੇ ਬਣਿਆ [SQLite](https://sqlite.org/index.html) ਦਿੱਤਾ ਗਿਆ ਹੈ, ਜਿਸ ਵਿੱਚ ਹਵਾਈ ਅੱਡਿਆਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਹੈ। ਸਕੀਮਾ ਹੇਠਾਂ ਦਿਖਾਈ ਗਈ ਹੈ। ਤੁਸੀਂ ਵਰਤੋਗੇ [SQLite ਐਕਸਟੈਂਸ਼ਨ](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) ਵਿੱਚ [Visual Studio Code](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) ਵੱਖ-ਵੱਖ ਸ਼ਹਿਰਾਂ ਦੇ ਹਵਾਈ ਅੱਡਿਆਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਦਿਖਾਉਣ ਲਈ।
 
 ## ਹਦਾਇਤਾਂ
 
-ਅਸਾਈਨਮੈਂਟ ਸ਼ੁਰੂ ਕਰਨ ਲਈ, ਤੁਹਾਨੂੰ ਕੁਝ ਕਦਮ ਕਰਨੇ ਪੈਣਗੇ। ਤੁਹਾਨੂੰ ਕੁਝ ਟੂਲਿੰਗ ਇੰਸਟਾਲ ਕਰਨੀ ਪਵੇਗੀ ਅਤੇ ਸੈਂਪਲ ਡਾਟਾਬੇਸ ਡਾਊਨਲੋਡ ਕਰਨਾ ਪਵੇਗਾ।
+ਅਸਾਈਨਮੈਂਟ ਸ਼ੁਰੂ ਕਰਨ ਲਈ, ਤੁਹਾਨੂੰ ਕੁਝ ਕਦਮ ਚੁੱਕਣੇ ਪੈਣਗੇ। ਤੁਹਾਨੂੰ ਕੁਝ ਸੌਫਟਵੇਅਰ ਟੂਲ ਸਥਾਪਤ ਕਰਨੇ ਅਤੇ ਨਮੂਨਾ ਡਾਟਾਬੇਸ ਡਾਊਨਲੋਡ ਕਰਨਾ ਪਵੇਗਾ।
 
-### ਆਪਣੇ ਸਿਸਟਮ ਨੂੰ ਸੈਟਅੱਪ ਕਰੋ
+### ਆਪਣਾ ਸਿਸਟਮ ਸੈੱਟ ਅੱਪ ਕਰੋ
 
-ਤੁਸੀਂ Visual Studio Code ਅਤੇ SQLite extension ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਡਾਟਾਬੇਸ ਨਾਲ ਇੰਟਰੈਕਟ ਕਰ ਸਕਦੇ ਹੋ।
+ਤੁਸੀਂ ਡਾਟਾਬੇਸ ਨਾਲ ਕੰਮ ਕਰਨ ਲਈ Visual Studio Code ਅਤੇ SQLite ਐਕਸਟੈਂਸ਼ਨ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹੋ।
 
-1. [code.visualstudio.com](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) 'ਤੇ ਜਾਓ ਅਤੇ Visual Studio Code ਇੰਸਟਾਲ ਕਰਨ ਲਈ ਹਦਾਇਤਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ
-1. [SQLite extension](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) ਨੂੰ Marketplace ਪੇਜ 'ਤੇ ਦਿੱਤੀਆਂ ਹਦਾਇਤਾਂ ਅਨੁਸਾਰ ਇੰਸਟਾਲ ਕਰੋ
+1. ਇਸ ਵੈੱਬਸਾਈਟ 'ਤੇ ਜਾਓ [code.visualstudio.com](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) ਅਤੇ Visual Studio Code ਸਥਾਪਤ ਕਰਨ ਲਈ ਦਿੱਤੀਆਂ ਹਦਾਇਤਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ
+1. ਸਥਾਪਤ ਕਰੋ [SQLite ਐਕਸਟੈਂਸ਼ਨ](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) Marketplace ਪੰਨੇ 'ਤੇ ਦਿੱਤੀਆਂ ਹਦਾਇਤਾਂ ਅਨੁਸਾਰ ਐਕਸਟੈਂਸ਼ਨ
 
-### ਡਾਟਾਬੇਸ ਡਾਊਨਲੋਡ ਅਤੇ ਖੋਲ੍ਹੋ
+### ਡਾਟਾਬੇਸ ਡਾਊਨਲੋਡ ਕਰਕੇ ਖੋਲ੍ਹੋ
 
-ਅਗਲੇ ਕਦਮ ਵਿੱਚ ਤੁਸੀਂ ਡਾਟਾਬੇਸ ਡਾਊਨਲੋਡ ਅਤੇ ਖੋਲ੍ਹੋਗੇ।
+ਅੱਗੇ, ਤੁਸੀਂ ਡਾਟਾਬੇਸ ਡਾਊਨਲੋਡ ਕਰਕੇ ਖੋਲ੍ਹੋਗੇ।
 
-1. [GitHub ਤੋਂ ਡਾਟਾਬੇਸ ਫਾਈਲ](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) ਡਾਊਨਲੋਡ ਕਰੋ ਅਤੇ ਇਸਨੂੰ ਕਿਸੇ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਸੇਵ ਕਰੋ
+1. ਡਾਊਨਲੋਡ ਕਰੋ [GitHub ਤੋਂ ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) ਅਤੇ ਇਸਨੂੰ ਕਿਸੇ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਸੇਵ ਕਰੋ
 1. Visual Studio Code ਖੋਲ੍ਹੋ
-1. SQLite extension ਵਿੱਚ ਡਾਟਾਬੇਸ ਖੋਲ੍ਹਣ ਲਈ **Ctl-Shift-P** (ਜਾਂ Mac 'ਤੇ **Cmd-Shift-P**) ਦਬਾਓ ਅਤੇ `SQLite: Open database` ਲਿਖੋ
-1. **Choose database from file** ਚੁਣੋ ਅਤੇ ਪਹਿਲਾਂ ਡਾਊਨਲੋਡ ਕੀਤੀ **airports.db** ਫਾਈਲ ਖੋਲ੍ਹੋ
-1. ਡਾਟਾਬੇਸ ਖੋਲ੍ਹਣ ਤੋਂ ਬਾਅਦ (ਤੁਹਾਨੂੰ ਸਕ੍ਰੀਨ 'ਤੇ ਕੋਈ ਅੱਪਡੇਟ ਨਹੀਂ ਦਿਖੇਗੀ), ਇੱਕ ਨਵੀਂ ਕਵੈਰੀ ਵਿੰਡੋ ਬਣਾਓ **Ctl-Shift-P** (ਜਾਂ Mac 'ਤੇ **Cmd-Shift-P**) ਦਬਾ ਕੇ ਅਤੇ `SQLite: New query` ਲਿਖ ਕੇ
+1. SQLite ਐਕਸਟੈਂਸ਼ਨ ਵਿੱਚ ਡਾਟਾਬੇਸ ਖੋਲ੍ਹਣ ਲਈ ਇਹ ਚੁਣੋ **Ctl-Shift-P** (ਜਾਂ **Cmd-Shift-P** Mac ਉੱਤੇ) ਅਤੇ ਟਾਈਪ ਕਰੋ `SQLite: Open database`
+1. ਚੁਣੋ **ਫ਼ਾਈਲ ਵਿੱਚੋਂ ਡਾਟਾਬੇਸ ਚੁਣੋ** ਅਤੇ ਖੋਲ੍ਹੋ **airports.db** ਉਹ ਫ਼ਾਈਲ ਜੋ ਤੁਸੀਂ ਪਹਿਲਾਂ ਡਾਊਨਲੋਡ ਕੀਤੀ ਸੀ
+1. ਡਾਟਾਬੇਸ ਖੋਲ੍ਹਣ ਤੋਂ ਬਾਅਦ (ਤੁਹਾਨੂੰ ਸਕ੍ਰੀਨ 'ਤੇ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ ਦਿੱਸੇਗਾ), ਨਵੀਂ ਕਵੇਰੀ ਵਿੰਡੋ ਬਣਾਉਣ ਲਈ ਇਹ ਚੁਣੋ **Ctl-Shift-P** (ਜਾਂ **Cmd-Shift-P** Mac ਉੱਤੇ) ਅਤੇ ਟਾਈਪ ਕਰੋ `SQLite: New query`
 
-ਜਦੋਂ ਖੁੱਲ ਜਾਵੇ, ਨਵੀਂ ਕਵੈਰੀ ਵਿੰਡੋ ਡਾਟਾਬੇਸ 'ਤੇ SQL ਸਟੇਟਮੈਂਟ ਚਲਾਉਣ ਲਈ ਵਰਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਤੁਸੀਂ **Ctl-Shift-Q** (ਜਾਂ Mac 'ਤੇ **Cmd-Shift-Q**) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਡਾਟਾਬੇਸ 'ਤੇ ਕਵੈਰੀ ਚਲਾ ਸਕਦੇ ਹੋ।
+ਖੁੱਲ੍ਹਣ ਤੋਂ ਬਾਅਦ, ਨਵੀਂ ਕਵੇਰੀ ਵਿੰਡੋ ਦੀ ਵਰਤੋਂ ਡਾਟਾਬੇਸ ਉੱਤੇ SQL ਸਟੇਟਮੈਂਟਾਂ ਚਲਾਉਣ ਲਈ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਤੁਸੀਂ ਕਮਾਂਡ ਵਰਤ ਸਕਦੇ ਹੋ **Ctl-Shift-Q** (ਜਾਂ **Cmd-Shift-Q** Mac ਉੱਤੇ) ਡਾਟਾਬੇਸ ਉੱਤੇ ਕਵੇਰੀਆਂ ਚਲਾਉਣ ਲਈ।
 
 > [!NOTE] 
-> SQLite extension ਬਾਰੇ ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ, ਤੁਸੀਂ [ਦਸਤਾਵੇਜ਼](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) ਦੀ ਸਲਾਹ ਲੈ ਸਕਦੇ ਹੋ
+> SQLite ਐਕਸਟੈਂਸ਼ਨ ਬਾਰੇ ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ, ਤੁਸੀਂ ਇਸਦੇ [ਦਸਤਾਵੇਜ਼](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum)
 
 ## ਡਾਟਾਬੇਸ ਸਕੀਮਾ
 
-ਡਾਟਾਬੇਸ ਦਾ ਸਕੀਮਾ ਇਸ ਦੀ ਟੇਬਲ ਡਿਜ਼ਾਈਨ ਅਤੇ ਬਣਤਰ ਹੈ। **airports** ਡਾਟਾਬੇਸ ਵਿੱਚ ਦੋ ਟੇਬਲ ਹਨ, `cities`, ਜਿਸ ਵਿੱਚ ਯੂਨਾਈਟਿਡ ਕਿੰਗਡਮ ਅਤੇ ਆਇਰਲੈਂਡ ਦੇ ਸ਼ਹਿਰਾਂ ਦੀ ਸੂਚੀ ਹੈ, ਅਤੇ `airports`, ਜਿਸ ਵਿੱਚ ਸਾਰੇ ਹਵਾਈ ਅੱਡਿਆਂ ਦੀ ਸੂਚੀ ਹੈ। ਕਿਉਂਕਿ ਕੁਝ ਸ਼ਹਿਰਾਂ ਵਿੱਚ ਕਈ ਹਵਾਈ ਅੱਡੇ ਹੋ ਸਕਦੇ ਹਨ, ਜਾਣਕਾਰੀ ਸਟੋਰ ਕਰਨ ਲਈ ਦੋ ਟੇਬਲ ਬਣਾਈਆਂ ਗਈਆਂ। ਇਸ ਅਭਿਆਸ ਵਿੱਚ ਤੁਸੀਂ ਵੱਖ-ਵੱਖ ਸ਼ਹਿਰਾਂ ਲਈ ਜਾਣਕਾਰੀ ਦਿਖਾਉਣ ਲਈ ਜੋਇਨ ਦੀ ਵਰਤੋਂ ਕਰੋਗੇ।
+ਡਾਟਾਬੇਸ ਦੀ ਸਕੀਮਾ ਉਸਦੇ ਟੇਬਲਾਂ ਦਾ ਡਿਜ਼ਾਈਨ ਅਤੇ ਬਣਤਰ ਹੁੰਦੀ ਹੈ। **airports** ਡਾਟਾਬੇਸ ਵਿੱਚ ਦੋ ਟੇਬਲ ਹਨ, `cities`ਜਿਸ ਵਿੱਚ ਯੂਨਾਈਟਿਡ ਕਿੰਗਡਮ ਅਤੇ ਆਇਰਲੈਂਡ ਦੇ ਸ਼ਹਿਰਾਂ ਦੀ ਸੂਚੀ ਹੈ, ਅਤੇ `airports`ਜਿਸ ਵਿੱਚ ਸਾਰੇ ਹਵਾਈ ਅੱਡਿਆਂ ਦੀ ਸੂਚੀ ਹੈ। ਕਿਉਂਕਿ ਕੁਝ ਸ਼ਹਿਰਾਂ ਵਿੱਚ ਕਈ ਹਵਾਈ ਅੱਡੇ ਹੋ ਸਕਦੇ ਹਨ, ਇਸ ਲਈ ਜਾਣਕਾਰੀ ਸੰਭਾਲਣ ਵਾਸਤੇ ਦੋ ਟੇਬਲ ਬਣਾਏ ਗਏ ਸਨ। ਇਸ ਅਭਿਆਸ ਵਿੱਚ ਤੁਸੀਂ ਵੱਖ-ਵੱਖ ਸ਼ਹਿਰਾਂ ਦੀ ਜਾਣਕਾਰੀ ਦਿਖਾਉਣ ਲਈ ਜੋੜਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋਗੇ।
 
-| Cities           |
+| ਸ਼ਹਿਰ           |
 | ---------------- |
 | id (PK, integer) |
-| city (text)      |
-| country (text)   |
+| ਸ਼ਹਿਰ (text)      |
+| ਦੇਸ਼ (text)   |
 
-| Airports                         |
+| ਹਵਾਈ ਅੱਡੇ                         |
 | -------------------------------- |
 | id (PK, integer)                 |
-| name (text)                      |
-| code (text)                      |
-| city_id (FK to id in **Cities**) |
+| ਨਾਮ (text)                      |
+| ਕੋਡ (text)                      |
+| city_id (ਵਿੱਚ id ਲਈ FK **ਸ਼ਹਿਰ**) |
 
 ## ਅਸਾਈਨਮੈਂਟ
 
-ਹੇਠਾਂ ਦਿੱਤੀ ਜਾਣਕਾਰੀ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਕਵੈਰੀ ਬਣਾਓ:
+ਹੇਠ ਲਿਖੀ ਜਾਣਕਾਰੀ ਵਾਪਸ ਕਰਨ ਲਈ ਕਵੇਰੀਆਂ ਬਣਾਓ:
 
-1. `Cities` ਟੇਬਲ ਵਿੱਚ ਸਾਰੇ ਸ਼ਹਿਰਾਂ ਦੇ ਨਾਮ
-1. `Cities` ਟੇਬਲ ਵਿੱਚ ਆਇਰਲੈਂਡ ਦੇ ਸਾਰੇ ਸ਼ਹਿਰ
-1. ਸਾਰੇ ਹਵਾਈ ਅੱਡਿਆਂ ਦੇ ਨਾਮ ਉਨ੍ਹਾਂ ਦੇ ਸ਼ਹਿਰ ਅਤੇ ਦੇਸ਼ ਦੇ ਨਾਲ
-1. ਲੰਡਨ, ਯੂਨਾਈਟਿਡ ਕਿੰਗਡਮ ਦੇ ਸਾਰੇ ਹਵਾਈ ਅੱਡੇ
+1. ਸਾਰੇ ਸ਼ਹਿਰਾਂ ਦੇ ਨਾਮ `Cities` ਟੇਬਲ ਵਿੱਚ
+1. ਆਇਰਲੈਂਡ ਦੇ ਸਾਰੇ ਸ਼ਹਿਰ `Cities` ਟੇਬਲ ਵਿੱਚ
+1. ਸਾਰੇ ਹਵਾਈ ਅੱਡਿਆਂ ਦੇ ਨਾਮ, ਉਨ੍ਹਾਂ ਦੇ ਸ਼ਹਿਰ ਅਤੇ ਦੇਸ਼ ਸਮੇਤ
+1. ਯੂਨਾਈਟਿਡ ਕਿੰਗਡਮ ਦੇ ਲੰਡਨ ਵਿੱਚ ਸਾਰੇ ਹਵਾਈ ਅੱਡੇ
 
-## ਰੂਬ੍ਰਿਕ
+## ਮੁਲਾਂਕਣ ਮਾਪਦੰਡ
 
-| ਸ਼ਾਨਦਾਰ | ਯੋਗ | ਸੁਧਾਰ ਦੀ ਲੋੜ |
+| ਸ਼ਾਨਦਾਰ | ਤਸੱਲੀਬਖ਼ਸ਼ | ਸੁਧਾਰ ਦੀ ਲੋੜ ਹੈ |
 | --------- | -------- | ----------------- |
+| ਚਲਾਈਆਂ ਜਾ ਸਕਣ ਵਾਲੀਆਂ ਚਾਰ ਸਿਰਫ਼-ਪੜ੍ਹਨ ਵਾਲੀਆਂ ਕਵੇਰੀਆਂ ਮੰਗੇ ਗਏ ਕਾਲਮ ਅਤੇ ਸਹੀ ਕਤਾਰਾਂ ਵਾਪਸ ਕਰਦੀਆਂ ਹਨ; ਬਿਨਾਂ ਮੇਲ ਵਾਲੇ ਹਵਾਈ ਅੱਡਿਆਂ ਦੀ ਵਿਆਖਿਆ ਕਰਦੀਆਂ ਹਨ | ਘੱਟੋ-ਘੱਟ ਤਿੰਨ ਕਵੇਰੀਆਂ ਕੰਮ ਕਰਦੀਆਂ ਹਨ, ਪਰ ਜੋੜਾਂ ਜਾਂ ਵਿਆਖਿਆ ਨੂੰ ਸਪਸ਼ਟ ਕਰਨ ਦੀ ਲੋੜ ਹੈ | ਤਿੰਨ ਤੋਂ ਘੱਟ ਸਹੀ ਕਵੇਰੀਆਂ, ਜਾਂ ਮੇਲ ਖਾਂਦੀ ਕੁੰਜੀ ਤੋਂ ਬਿਨਾਂ ਜੋੜ |
+
+## ਹਵਾਲਾ ਕਵੇਰੀਆਂ ਅਤੇ ਜਾਂਚਾਂ
+
+ਰਿਪੋਜ਼ਟਰੀ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਸ਼ਾਮਲ ਹੈ `airports.db`; ਕਲੋਨ ਕਰਨ ਤੋਂ ਬਾਅਦ ਡਾਊਨਲੋਡ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ। SQLite-ਸਮਰੱਥ ਐਡੀਟਰ ਜਾਂ Python ਦੀ ਮਿਆਰੀ ਲਾਇਬ੍ਰੇਰੀ `sqlite3` ਇਸਨੂੰ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਕਵੇਰੀ ਕਰ ਸਕਦੀ ਹੈ। ਗਿਣਤੀਆਂ ਮੇਲਾਉਣ ਲਈ ਡਾਟਾਬੇਸ ਵਿੱਚ ਸੋਧ ਨਾ ਕਰੋ।
+
+```sql
+SELECT city FROM cities ORDER BY city;
+SELECT city FROM cities WHERE country = 'Ireland' ORDER BY city;
+SELECT airports.name, cities.city, cities.country
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+ORDER BY airports.name;
+SELECT airports.name, airports.code
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+WHERE cities.city = 'London' AND cities.country = 'United Kingdom'
+ORDER BY airports.name;
+```
+
+ਬੰਡਲ ਕੀਤੇ ਸੰਸਕਰਣ ਲਈ, ਇਹ ਗਿਣਤੀਆਂ ਉਮੀਦ ਕਰੋ: **170**, **16**, **180** ਅਤੇ **6** ਕਤਾਰਾਂ ਹਨ। ਇੱਥੇ 181 ਹਵਾਈ ਅੱਡੇ ਹਨ, ਪਰ ਇੱਕ ਦਾ ਕੋਈ ਮੇਲ ਖਾਂਦਾ ਸ਼ਹਿਰ ਨਹੀਂ ਹੈ; ਅੰਦਰੂਨੀ ਜੋੜ ਉਸਨੂੰ ਬਾਹਰ ਰੱਖਦਾ ਹੈ। ਉਸਨੂੰ ਲੱਭਣ ਲਈ ਵਰਤੋ `LEFT JOIN` ਅਤੇ `WHERE cities.id IS NULL`। ਜਦੋਂ ਕੁੰਜੀਆਂ ਵਿਲੱਖਣ ਨਾ ਹੋਣ ਤਾਂ ਜੋੜ ਨਾਲ ਕਤਾਰਾਂ ਦੀ ਗਿਣਤੀ ਵੀ ਵਧ ਸਕਦੀ ਹੈ, ਇਸ ਲਈ ਟੇਬਲਾਂ ਦੇ ਆਕਾਰ ਬਰਾਬਰ ਮੰਨਣ ਦੀ ਬਜਾਏ ਹਮੇਸ਼ਾ ਕੁੰਜੀਆਂ ਦੀ ਜਾਂਚ ਕਰੋ।
 
 ---
 
-**ਅਸਵੀਕਰਤਾ**:  
-ਇਹ ਦਸਤਾਵੇਜ਼ AI ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀ ਹੋਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਦੇ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਦਿਓ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸੁੱਤੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਇਸਦੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਤ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਇਸ ਅਨੁਵਾਦ ਦੀ ਵਰਤੋਂ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆ ਲਈ ਅਸੀਂ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

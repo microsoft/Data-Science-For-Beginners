@@ -1,17 +1,29 @@
 # Tuki
-## Kuinka raportoida ongelmia ja saada apua  
 
-Tämä projekti käyttää GitHub Issues -järjestelmää virheiden ja ominaisuuspyyntöjen seuraamiseen. Etsi olemassa olevia 
-ongelmia ennen kuin luot uuden, jotta vältät päällekkäisyyksiä. Uusien ongelmien osalta raportoi virheesi tai 
-ominaisuuspyyntösi uutena Issue-merkintänä.
+## Näin ilmoitat ongelmista ja saat apua
 
-Jos tarvitset apua tai sinulla on kysymyksiä projektin käytöstä, luo Issue-merkintä.
+Kurssia tai asennusta koskevissa kysymyksissä kysy
+[erillisellä Discord-kanavalla](https://aka.ms/foundry/discord).
+Voit myös katsoa [Asennusopasta](INSTALLATION.md)
+ja [Vianmääritysopasta](TROUBLESHOOTING.md) saadaksesi apua alkuun pääsemiseen.
 
-## Microsoftin tukikäytäntö  
+Jos kyseessä on toistettavissa oleva oppitunnin tai esimerkin virhe, hae ensin olemassa olevista
+[ongelmista](https://github.com/microsoft/Data-Science-For-Beginners/issues) ennen kuin avaat
+uuden. Ilmoita oppitunti, tiedosto, toistamisvaiheet sekä odotettu ja todellinen toiminta,
+sekä ympäristöversiot. Jos et ole varma, onko kyseessä virhe, kysy
+Discordissa ja kerro, mitä olet kokeillut.
 
-Tuki tälle arkistolle rajoittuu yllä mainittuihin resursseihin.
+Myös ominaisuuspyynnöt ovat tervetulleita Issues-osiossa. Älä sisällytä tunnistetietoja tai yksityisiä
+tietoja ongelmailmoituksiin, Discord-viesteihin tai kuvakaappauksiin. Ilmoita epäillyistä tietoturvahaavoittuvuuksista
+yksityisesti ohjeiden mukaisesti, jotka on kuvattu tiedostossa [SECURITY.md](SECURITY.md).
+
+## Microsoftin tukikäytäntö
+
+Tämän arkiston tuki rajoittuu yllä lueteltuihin resursseihin.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,12 +1,19 @@
-# Panimula sa Lifecycle ng Data Science
+# Panimula sa Siklo ng Buhay ng Data Science
 
 |![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
-| Panimula sa Lifecycle ng Data Science - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
+| Panimula sa Siklo ng Buhay ng Data Science - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 
-## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/26)
+## [Pagsusulit Bago ang Leksyon](https://ff-quizzes.netlify.app/en/ds/quiz/26)
 
-Sa puntong ito, malamang napagtanto mo na ang data science ay isang proseso. Ang prosesong ito ay maaaring hatiin sa 5 yugto:
+## Mga layunin sa pagkatuto at mga paunang kinakailangan
+
+Bumuo sa mga aralin 1–8: pag-ibahin ang mga desisyon sa pagkuha, pagproseso at pagpapanatili;
+magtanong sa mga stakeholder ng mga tanong na masusukat; at tasahin kung sinusuportahan ng isang dataset ang mga ito.
+Gagamitin sa takdang-aralin ang kasamang taxi CSV at ang mga batayan ng pandas mula sa aralin 7
+(o isang viewer ng spreadsheet). Hindi mo kailangan ng cloud account.
+
+Sa puntong ito, malamang na napagtanto mo na ang data science ay isang proseso. Maaaring hatiin ang prosesong ito sa 5 yugto:
 
 - Pagkuha
 - Pagproseso
@@ -14,101 +21,112 @@ Sa puntong ito, malamang napagtanto mo na ang data science ay isang proseso. Ang
 - Komunikasyon
 - Pagpapanatili
 
-Ang araling ito ay nakatuon sa 3 bahagi ng lifecycle: pagkuha, pagproseso, at pagpapanatili.
 
-![Diagram ng lifecycle ng data science](../../../../translated_images/tl/data-science-lifecycle.a1e362637503c4fb.webp)  
-> Larawan mula sa [Berkeley School of Information](https://ischoolonline.berkeley.edu/data-science/what-is-data-science/)
+Nakatuon ang araling ito sa 3 bahagi ng siklo ng buhay: pagkuha, pagproseso at pagpapanatili.
+
+![Diagram ng siklo ng buhay ng data science](../../../../translated_images/tl/data-science-lifecycle.a1e362637503c4fb.webp)
+> Larawan ni [Berkeley School of Information](https://ischoolonline.berkeley.edu/data-science/what-is-data-science/)
 
 ## Pagkuha
 
-Ang unang yugto ng lifecycle ay napakahalaga dahil nakasalalay dito ang mga susunod na yugto. Sa praktikal na aspeto, ito ay dalawang yugto na pinagsama: ang pagkuha ng data at ang pagtukoy sa layunin at mga problemang kailangang tugunan.  
-Ang pagtukoy sa mga layunin ng proyekto ay nangangailangan ng mas malalim na konteksto sa problema o tanong. Una, kailangan nating tukuyin at makuha ang mga taong nangangailangan ng solusyon sa kanilang problema. Maaaring ito ay mga stakeholder sa isang negosyo o mga sponsor ng proyekto, na makakatulong sa pagtukoy kung sino o ano ang makikinabang sa proyekto, pati na rin kung ano at bakit nila ito kailangan. Ang isang malinaw na layunin ay dapat na masusukat at maikakategorya upang matukoy ang katanggap-tanggap na resulta.
+Bago simulan ang takdang-aralin, gamitin ang Python environment ng kurso at buksan
+`notebook.ipynb` na ang direktoryo ng araling ito ang working directory. Hindi kailangan ng Azure
+account: kasama na sa repository ang sample na taxi.
+
+Napakahalaga ng unang yugto ng siklo ng buhay dahil nakasalalay dito ang mga susunod na yugto. Halos dalawang yugto ito na pinagsama: ang pagkuha ng data at ang pagtukoy sa layunin at mga problemang kailangang tugunan. 
+Nangangailangan ng mas malalim na konteksto tungkol sa problema o tanong ang pagtukoy sa mga layunin ng proyekto. Una, kailangan nating tukuyin at kunin ang tulong ng mga taong kailangang malutas ang problema. Maaaring mga stakeholder sila sa isang negosyo o mga sponsor ng proyekto na makatutulong na tukuyin kung sino o ano ang makikinabang sa proyektong ito, gayundin kung ano ang kailangan nila at kung bakit. Dapat masusukat at mabibilang ang isang malinaw na tinukoy na layunin upang matukoy ang katanggap-tanggap na resulta. 
 
 Mga tanong na maaaring itanong ng isang data scientist:
-- Nasubukan na ba ang problemang ito dati? Ano ang natuklasan?
-- Naiintindihan ba ng lahat ang layunin at layunin ng proyekto?
-- Mayroon bang kalabuan, at paano ito mababawasan?
-- Ano ang mga limitasyon?
-- Ano ang posibleng hitsura ng resulta?
-- Gaano karaming mga mapagkukunan (oras, tao, computational) ang magagamit?
 
-Susunod ay ang pagtukoy, pagkolekta, at sa huli ay paggalugad sa data na kinakailangan upang makamit ang mga tinukoy na layunin. Sa hakbang na ito ng pagkuha, kailangang suriin ng mga data scientist ang dami at kalidad ng data. Nangangailangan ito ng ilang paggalugad ng data upang matiyak na ang nakuha ay susuporta sa pag-abot sa nais na resulta.
+-	Nasubukan na bang tugunan ang problemang ito noon? Ano ang natuklasan?
+-	Nauunawaan ba ng lahat ng kasangkot ang layunin at pakay?
+-	May kalabuan ba, at paano ito mababawasan?
+-	Ano ang mga limitasyon?
+-	Ano kaya ang magiging hitsura ng huling resulta?
+-	Gaano karaming mapagkukunan ((oras, tao, kakayahan sa pag-compute)) ang mayroon?
+
+Susunod, tukuyin at kolektahin, at pagkatapos ay suriin, ang data na kailangan upang makamit ang mga tinukoy na layuning ito. Sa yugtong ito ng pagkuha, kailangan ding tasahin ng mga data scientist ang dami at kalidad ng data. Nangangailangan ito ng paunang pagsusuri sa data upang matiyak na susuporta sa pagkamit ng ninanais na resulta ang nakuhang data.  
 
 Mga tanong na maaaring itanong ng isang data scientist tungkol sa data:
-- Anong data ang mayroon na sa akin?
-- Sino ang may-ari ng data na ito?
-- Ano ang mga alalahanin sa privacy?
-- Sapat ba ang data upang malutas ang problemang ito?
-- Ang kalidad ba ng data ay katanggap-tanggap para sa problemang ito?
-- Kung may natuklasang karagdagang impormasyon sa pamamagitan ng data na ito, dapat bang isaalang-alang ang pagbabago o muling pagtukoy sa mga layunin?
+
+-	Anong data ang mayroon na ako?
+-	Sino ang nagmamay-ari ng data na ito?
+-	Ano ang mga alalahanin sa privacy? 
+-	Sapat ba ang mayroon ako upang malutas ang problemang ito?
+-	Katanggap-tanggap ba ang kalidad ng data para sa problemang ito?
+-	Kung may matuklasan akong karagdagang impormasyon sa pamamagitan ng data na ito, dapat ba nating isaalang-alang ang pagbabago o muling pagtukoy sa mga layunin?
 
 ## Pagproseso
 
-Ang yugto ng pagproseso sa lifecycle ay nakatuon sa pagtuklas ng mga pattern sa data pati na rin ang pagmomodelo. Ang ilang mga teknik na ginagamit sa yugto ng pagproseso ay nangangailangan ng mga pamamaraang estadistikal upang matuklasan ang mga pattern. Karaniwan, ito ay magiging isang nakakapagod na gawain para sa isang tao na gawin sa isang malaking dataset, kaya't umaasa sa mga computer upang mapabilis ang proseso. Sa yugtong ito, nagkakaroon ng intersection ang data science at machine learning. Tulad ng natutunan mo sa unang aralin, ang machine learning ay ang proseso ng pagbuo ng mga modelo upang maunawaan ang data. Ang mga modelo ay representasyon ng relasyon sa pagitan ng mga variable sa data na tumutulong sa pagpredict ng mga resulta.
+Nakatuon ang yugto ng pagproseso sa siklo ng buhay sa pagtuklas ng mga pattern sa data at sa pagbuo ng mga modelo. Nangangailangan ng mga pamamaraang pang-estadistika ang ilang teknik na ginagamit sa yugtong ito upang matuklasan ang mga pattern. Karaniwan, magiging nakakapagod para sa tao ang gawaing ito kapag malaki ang dataset, kaya umaasa ito sa mga computer na gagawa ng mabibigat na kalkulasyon upang mapabilis ang proseso. Dito rin nagtatagpo ang data science at machine learning. Gaya ng natutuhan mo sa unang aralin, proseso ang machine learning ng pagbuo ng mga modelo upang maunawaan ang data. Kinakatawan ng mga modelo ang ugnayan ng mga variable sa data at nakatutulong ang mga ito sa paghula ng mga resulta.
 
-Karaniwang mga teknik na ginagamit sa yugtong ito ay saklaw sa kurikulum ng ML for Beginners. Sundan ang mga link upang matuto pa tungkol sa mga ito:
+Tinalakay sa kurikulum ng ML for Beginners ang mga karaniwang teknik na ginagamit sa yugtong ito. Sundan ang mga link upang matuto pa tungkol sa mga ito:
 
-- [Classification](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): Pag-aayos ng data sa mga kategorya para sa mas epektibong paggamit.
-- [Clustering](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering): Paggrupo ng data sa mga magkakatulad na grupo.
-- [Regression](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): Pagtukoy sa mga relasyon sa pagitan ng mga variable upang magpredict o magforecast ng mga halaga.
+- [Pag-uuri](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): Pagsasaayos ng data sa mga kategorya upang mas mahusay itong magamit.
+- [Pagkaklaster](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering): Pagpapangkat ng data sa magkakatulad na pangkat.
+- [Regresyon](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): Pagtukoy sa mga ugnayan ng mga variable upang makahula o makataya ng mga halaga.
 
 ## Pagpapanatili
 
-Sa diagram ng lifecycle, maaaring napansin mo na ang pagpapanatili ay nasa pagitan ng pagkuha at pagproseso. Ang pagpapanatili ay isang tuloy-tuloy na proseso ng pamamahala, pag-iimbak, at pag-secure ng data sa buong proseso ng proyekto at dapat isaalang-alang sa kabuuan ng proyekto.
+Maaaring napansin mo sa diagram ng siklo ng buhay na nasa pagitan ng pagkuha at pagproseso ang pagpapanatili. Tuloy-tuloy na proseso ang pagpapanatili ng pamamahala, pag-iimbak at pagprotekta sa data sa buong proyekto, at dapat itong isaalang-alang sa kabuuan ng proyekto. 
 
 ### Pag-iimbak ng Data
 
-Ang mga konsiderasyon kung paano at saan iniimbak ang data ay maaaring makaapekto sa gastos ng imbakan pati na rin sa performance ng bilis ng pag-access sa data. Ang mga desisyon tulad nito ay malamang na hindi lamang gagawin ng isang data scientist, ngunit maaaring kailanganin nilang gumawa ng mga pagpipilian kung paano gagamitin ang data batay sa kung paano ito iniimbak.
+Maaaring makaapekto sa gastos ng pag-iimbak ng data at sa bilis ng pag-access dito ang mga pagpapasya kung paano at saan ito iimbak. Malamang na hindi lamang data scientist ang magpapasya sa mga ito, ngunit maaaring kailanganin nilang pumili kung paano gagamitin ang data batay sa paraan ng pag-iimbak nito.
 
-Narito ang ilang aspeto ng modernong mga sistema ng imbakan ng data na maaaring makaapekto sa mga pagpipiliang ito:
+Narito ang ilang aspeto ng mga modernong sistema ng pag-iimbak ng data na maaaring makaapekto sa mga pagpiling ito: 
 
-**On premise vs off premise vs public o private cloud**
+**Nasa lokal na lugar kumpara sa labas ng lokal na lugar kumpara sa pampubliko o pribadong cloud**
 
-Ang on premise ay tumutukoy sa pagho-host at pamamahala ng data gamit ang sariling kagamitan, tulad ng pagmamay-ari ng server na may mga hard drive na nag-iimbak ng data, habang ang off premise ay umaasa sa kagamitan na hindi mo pagmamay-ari, tulad ng isang data center. Ang public cloud ay isang popular na opsyon para sa pag-iimbak ng data na hindi nangangailangan ng kaalaman kung paano o saan eksaktong iniimbak ang data, kung saan ang public ay tumutukoy sa isang unified underlying infrastructure na ginagamit ng lahat ng gumagamit ng cloud. Ang ilang mga organisasyon ay may mahigpit na mga patakaran sa seguridad na nangangailangan ng ganap na access sa kagamitan kung saan naka-host ang data at umaasa sa private cloud na nagbibigay ng sariling cloud services. Matututo ka pa tungkol sa data sa cloud sa [mga susunod na aralin](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/5-Data-Science-In-Cloud).
+**Nasa lokal na lugar** ang ibig sabihin nito ay pagho-host at pamamahala ng data sa imprastraktura sa lokasyon ng iyong organisasyon; **nasa labas ng lokal na lugar** ang ibig sabihin nito ay pagho-host nito sa ibang lugar. Ibinabahagi ng mga provider ng pampublikong cloud ang batayang imprastraktura sa iba't ibang customer habang lohikal na pinaghihiwalay ang kanilang mga mapagkukunan. Kailangan mo pa ring pumili ng mga angkop na rehiyon, kontrol sa pag-access, setting ng pagpapanatili ng data at mga hakbang sa proteksyon ng data; hindi inaalis ng paggamit ng cloud ang mga responsibilidad na iyon. Iisang organisasyon ang pinaglilingkuran ng pribadong cloud at maaari itong i-host sa loob o labas ng lokal na lugar. Pag-aaralan mo ang mga pagpiling ito sa [mga aralin tungkol sa cloud](../../5-Data-Science-In-Cloud/README.md).
 
-**Cold vs hot data**
+**Malamig kumpara sa mainit na data**
 
-Kapag sinasanay ang iyong mga modelo, maaaring kailangan mo ng mas maraming training data. Kung kontento ka na sa iyong modelo, darating ang mas maraming data para magamit ang modelo sa layunin nito. Sa anumang kaso, ang gastos ng pag-iimbak at pag-access sa data ay tataas habang dumadami ito. Ang paghihiwalay ng bihirang ginagamit na data, na kilala bilang cold data, mula sa madalas na ginagamit na hot data ay maaaring maging mas murang opsyon sa pag-iimbak ng data sa pamamagitan ng hardware o software services. Kung kailangang ma-access ang cold data, maaaring mas matagal itong makuha kumpara sa hot data.
+Kapag sinasanay mo ang iyong mga modelo, maaaring mangailangan ka ng mas maraming data para sa pagsasanay. Kung kuntento ka na sa iyong modelo, patuloy na darating ang mas maraming data upang magamit ng modelo sa layunin nito. Sa alinmang kaso, tataas ang gastos sa pag-iimbak at pag-access ng data habang nadaragdagan ito. Maaaring mas murang opsyon sa pag-iimbak ng data, gamit ang mga serbisyo ng hardware o software, ang paghihiwalay ng data na bihirang gamitin, na tinatawag na malamig na data, mula sa madalas i-access na mainit na data. Kung kailangang i-access ang malamig na data, maaaring mas matagal itong makuha kumpara sa mainit na data.
 
 ### Pamamahala ng Data
 
-Habang nagtatrabaho ka sa data, maaaring matuklasan mo na ang ilan sa data ay kailangang linisin gamit ang ilang mga teknik na saklaw sa aralin na nakatuon sa [data preparation](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/08-data-preparation) upang makabuo ng mga tumpak na modelo. Kapag may bagong data na dumating, kakailanganin nito ang parehong mga aplikasyon upang mapanatili ang pagkakapareho sa kalidad. Ang ilang mga proyekto ay magsasangkot ng paggamit ng automated na tool para sa cleansing, aggregation, at compression bago ilipat ang data sa huling lokasyon nito. Ang Azure Data Factory ay isang halimbawa ng isa sa mga tool na ito.
+Habang ginagamit mo ang data, maaari mong matuklasan na kailangang linisin ang ilan dito gamit ang mga teknik na tinalakay sa araling nakatuon sa [paghahanda ng data](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/08-data-preparation) upang makabuo ng mga tumpak na modelo. Kapag may bagong data, kakailanganing gumamit ng ilan sa mga parehong pamamaraan upang mapanatili ang pare-parehong kalidad. Kabilang sa ilang proyekto ang paggamit ng awtomatikong tool para sa paglilinis, pagsasama-sama at pag-compress bago ilipat ang data sa huling lokasyon nito. Halimbawa ng ganitong tool ang Azure Data Factory.
 
-### Pag-secure ng Data
+### Pagprotekta sa Data
 
-Isa sa mga pangunahing layunin ng pag-secure ng data ay tiyakin na ang mga nagtatrabaho dito ay may kontrol sa kung ano ang kinokolekta at sa anong konteksto ito ginagamit. Ang pagpapanatiling ligtas ng data ay nangangailangan ng limitadong access sa mga taong nangangailangan nito, pagsunod sa mga lokal na batas at regulasyon, pati na rin ang pagpapanatili ng mga pamantayang etikal, tulad ng saklaw sa [ethics lesson](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/02-ethics).
+Isa sa mga pangunahing layunin ng pagprotekta sa data ang pagtiyak na kontrolado ng mga taong gumagamit nito kung ano ang kinokolekta at kung sa anong konteksto ito ginagamit. Kabilang sa pagpapanatiling ligtas ng data ang paglilimita sa pag-access sa mga taong nangangailangan nito lamang, pagsunod sa mga lokal na batas at regulasyon, at pagpapanatili ng mga pamantayang etikal, gaya ng tinalakay sa [aralin tungkol sa etika](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/02-ethics). 
 
-Narito ang ilang bagay na maaaring gawin ng isang team na may seguridad sa isip:
-- Tiyakin na ang lahat ng data ay naka-encrypt
-- Magbigay ng impormasyon sa mga customer kung paano ginagamit ang kanilang data
-- Tanggalin ang access sa data mula sa mga taong umalis na sa proyekto
-- Payagan lamang ang ilang miyembro ng proyekto na baguhin ang data
+Narito ang ilang hakbang na maaaring gawin ng isang pangkat para mapanatili ang seguridad:
+
+- Tiyaking naka-encrypt ang lahat ng data
+- Ipaalam sa mga customer kung paano ginagamit ang kanilang data
+- Alisin ang access sa data ng mga umalis na sa proyekto 
+- Ilang miyembro lamang ng proyekto ang pahintulutang magbago ng data
+
 
 ## 🚀 Hamon
 
-Maraming bersyon ng Lifecycle ng Data Science, kung saan ang bawat hakbang ay maaaring may iba't ibang pangalan at bilang ng mga yugto ngunit naglalaman ng parehong mga proseso na nabanggit sa araling ito.
+Maraming bersyon ng Siklo ng Buhay ng Data Science. Maaaring magkaiba ang mga pangalan at bilang ng mga yugto sa bawat hakbang, ngunit taglay ng mga ito ang parehong prosesong binanggit sa araling ito.
 
-Suriin ang [Team Data Science Process lifecycle](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) at ang [Cross-industry standard process for data mining](https://www.datascience-pm.com/crisp-dm-2/). Magbanggit ng 3 pagkakatulad at pagkakaiba sa pagitan ng dalawa.
+Suriin ang [siklo ng buhay ng Team Data Science Process](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) at ang [pamantayang proseso ng mga industriya para sa data mining](https://www.datascience-pm.com/crisp-dm-2/). Magbanggit ng 3 pagkakatulad at pagkakaiba ng dalawa.
 
-|Team Data Science Process (TDSP)|Cross-industry standard process for data mining (CRISP-DM)|
+|Team Data Science Process (TDSP)|Pamantayang proseso ng mga industriya para sa data mining (CRISP-DM)|
 |--|--|
-|![Team Data Science Lifecycle](../../../../translated_images/tl/tdsp-lifecycle2.e19029d598e2e73d.webp) | ![Data Science Process Alliance Image](../../../../translated_images/tl/CRISP-DM.8bad2b4c66e62aa7.webp) |
-| Larawan mula sa [Microsoft](https://docs.microsoft.comazure/architecture/data-science-process/lifecycle) | Larawan mula sa [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
+|![Siklo ng Buhay ng Team Data Science](../../../../translated_images/tl/tdsp-lifecycle2.e19029d598e2e73d.webp) | ![Larawan ng Data Science Process Alliance](../../../../translated_images/tl/CRISP-DM.8bad2b4c66e62aa7.webp) |
+| Larawan ni [Microsoft](https://learn.microsoft.com/azure/architecture/data-science-process/lifecycle) | Larawan ni [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/27)
+## [Pagsusulit Pagkatapos ng Leksyon](https://ff-quizzes.netlify.app/en/ds/quiz/27)
 
-## Review at Pag-aaral sa Sarili
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Ang pag-aaplay ng Lifecycle ng Data Science ay nangangailangan ng maraming tungkulin at gawain, kung saan ang ilan ay maaaring nakatuon sa partikular na bahagi ng bawat yugto. Ang Team Data Science Process ay nagbibigay ng ilang mga resources na nagpapaliwanag sa mga uri ng tungkulin at gawain na maaaring mayroon ang isang tao sa isang proyekto.
+Kabilang sa pagsasagawa ng Siklo ng Buhay ng Data Science ang maraming tungkulin at gawain, at maaaring tumuon ang ilan sa mga ito sa mga partikular na bahagi ng bawat yugto. Nagbibigay ang Team Data Science Process ng ilang sangguniang nagpapaliwanag sa mga uri ng tungkulin at gawaing maaaring gampanan ng isang tao sa isang proyekto.
 
-* [Mga tungkulin at gawain sa Team Data Science Process](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)  
-* [Pagganap ng mga gawain sa data science: paggalugad, pagmomodelo, at pag-deploy](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/execute-data-science-tasks)
+* [Mga tungkulin at gawain sa Team Data Science Process](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)
+* [Magsagawa ng mga gawain sa data science: pagsusuri, pagmomodelo at pag-deploy](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/execute-data-science-tasks)
 
-## Takdang Aralin
+## Takdang-aralin
 
-[Pag-aassess ng Dataset](assignment.md)
+[Pagtatasa sa isang Dataset](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang orihinal na wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

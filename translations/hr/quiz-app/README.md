@@ -1,13 +1,14 @@
 # Kvizovi
 
 Ovi su kvizovi kvizovi prije i nakon predavanja za nastavni plan i program iz znanosti o podacima na https://aka.ms/datascience-beginners
+
 ## Dodavanje prevedenog skupa kvizova
 
-Dodajte prijevod kviza stvaranjem odgovarajućih struktura kvizova u mapama `assets/translations`. Kanonski kvizovi nalaze se u `assets/translations/en`. Kvizovi su podijeljeni u nekoliko skupina. Pazite da numeracija odgovara odgovarajućem odjeljku kviza. U ovom nastavnom planu i programu ukupno je 40 kvizova, a brojanje počinje od 0.
+Dodajte prijevod kviza izradom odgovarajućih struktura kviza u `src/assets/translations` mapama. Kanonski kvizovi nalaze se u `src/assets/translations/en`. Kvizovi su podijeljeni u nekoliko skupina. Obavezno uskladite numeraciju s odgovarajućim odjeljkom kviza. U ovom kurikulumu ukupno je 40 kvizova, a brojanje počinje od 0.
 
 Nakon uređivanja prijevoda uredite datoteku index.js u mapi prijevoda kako biste uvezli sve datoteke prema konvencijama u `en`.
 
-Uredite datoteku `index.js` u `assets/translations` kako biste uvezli nove prevedene datoteke.
+Uredite `index.js` datoteku u `src/assets/translations` da biste uvezli nove prevedene datoteke.
 
 Zatim uredite padajući izbornik u `App.vue` u ovoj aplikaciji kako biste dodali svoj jezik. Lokaliziranu kraticu uskladite s nazivom mape za svoj jezik.
 
@@ -17,7 +18,8 @@ Naposljetku uredite sve poveznice na kvizove u prevedenim lekcijama, ako postoje
 
 ## Postavljanje projekta
 
-Koristite Node.js 22.13.0+ (22.x), 24+ (24.x) ili 26+ i npm.
+Upotrijebite Node.js 22.22.2+ (22.x), 24.15.0+ (24.x), ili 26+ i npm.
+Zajedničke provjere isporuke izvršene su s Node.js 22.24.0.
 Pokrenite ove naredbe iz `quiz-app`:
 
 ```sh
@@ -26,13 +28,15 @@ npm ci
 
 ### Kompiliranje i vruće ponovno učitavanje za razvoj
 
-```
+```sh
 npm run serve
 ```
 
+Otvorite adresu koju je ispisao Vite, obično `http://localhost:5173`.
+
 ### Kompiliranje i minimiziranje za produkciju
 
-```
+```sh
 npm run build
 ```
 
@@ -51,7 +55,10 @@ npm test
 npm audit
 ```
 
-Testovi obuhvaćaju usmjeravanje kvizova, odabir lokalizacije, povratne informacije o odgovorima i dovršetak.
+Testovi provjeravaju svih 40 ID-jeva engleskih kvizova i ključeva odgovora, ponašanje svakog pitanja pri
+pogrešnom odgovoru/ponovnom pokušaju/dovršetku, oporavak od nevažećih ID-jeva, odabir jezika,
+Pitanja se nastavljaju prema podacima svakog kviza, a ne prema unaprijed zadanom broju pitanja.
+Po dovršetku se gumbi za odgovore skrivaju.
 
 ### Prilagodba konfiguracije
 
@@ -60,99 +67,56 @@ Aplikacija koristi Vue 3, Vue Router 4, vue-i18n 11 i Vite. Pogledajte
 nisu potrebni. Podaci kvizova i dalje se nalaze u `src/assets/translations`; prikazuju se
 kao običan tekst, a ne kompiliraju se kao predlošci poruka vue-i18n.
 
-Zadana javna osnovna putanja je `/`. Za implementaciju na podputanji pokrenite
+Javni osnovni URL prema zadanim postavkama je `/`. Za implementaciju u podputanju pokrenite
 `npm run build -- --base=/quizzes/` (ili `npm run serve -- --base=/quizzes/`
-za lokalni razvoj). Povijest usmjerivača i URL-ovi resursa koriste tu istu osnovnu putanju.
-Konfigurirajte poslužitelj tako da poslužuje `index.html` za rute povijesti kao što je `/quiz/0`;
-za implementaciju na podputanji ograničite i tu rezervnu rutu na podputanju.
-Postojeće `public/routes.json` i favicon kopiraju se u `dist` bez izmjena.
-Implementirajte `dist`, a ne izvornu mapu. Verzije datoteka `dist` koje se prate ponovno se generiraju
-pomoću `npm run build`; ponovite izgradnju nakon promjena ovisnosti ili izvornog koda.
+za lokalni razvoj). Povijest usmjeravanja i URL-ovi resursa koriste tu istu osnovnu putanju.
+Konfigurirajte poslužitelj tako da poslužuje `index.html` za rute usmjerivača kao što je `/quiz/0`;
+za implementaciju u podputanju, ograničite i to rezervno pravilo na podputanju.
+`public/staticwebapp.config.json` definira rezervno pravilo za povijesno usmjeravanje korijenske implementacije usluge Azure Static
+Web Apps; resursi su izuzeti pa nedostajuće datoteke vraćaju 404.
+Za implementaciju u podputanju promijenite rezervno pravilo poslužitelja na `/quizzes/index.html`.
+Zastarjela `routes.json` konfiguracija se ne upotrebljava.
+Objavite `dist`, a ne izvornu mapu. Datoteke evidentirane u sustavu za nadzor verzija `dist` ponovno se generiraju
+pomoću `npm run build`; ponovno ih izgradite nakon promjena ovisnosti ili izvornog koda.
 
-Podržani su `?loc=en`, `?loc=es` i postojeći djelomični prijevod `?loc=fr`.
-Nepoznati ili ponovljeni parametri lokalizacije vraćaju se na engleski.
-Poveznice na početnu stranicu i kvizove zadržavaju odabranu lokalizaciju.
+`?loc=en`, `?loc=es`, a postojeći djelomični `?loc=fr` prijevodi ostaju
+podržani. Nepoznati ili ponovljeni parametri jezika vraćaju se na engleski.
+Poveznice na početnu stranicu i kviz čuvaju odabrani jezik.
+Nevažeći ID-jevi kvizova prikazuju poveznicu za oporavak umjesto prazne kartice kviza.
+
+Iz korijena repozitorija, `npm run test:browser` izrađuje izolirane produkcijske
+kopije za `/` i `/quizzes/`, testira izravna učitavanja i ponovna učitavanja u Chromiumu, a zatim
+provjerava bočnu traku Docsifyja i lokalne slike. Uklanja svoje međuverzije i
+zaustavlja lokalni poslužitelj čak i u slučaju neuspjeha; nikad ne zamjenjuje praćene `dist` datoteke.
+Dio za Docsify zahtijeva pristup CDN resursima fiksne verzije u `index.html`.
 
 Zahvale: Hvala autorima izvorne verzije ove aplikacije za kvizove: https://github.com/arpan45/simple-quiz-vue
 
 ## Implementacija na Azureu
 
-Evo vodiča korak po korak koji će vam pomoći da započnete:
+Implementacija na Azureu nije obavezna; kurikulum i lokalni kvizovi ne zahtijevaju
+plaćeni resurs u oblaku. Najprije pregledajte odabrani plan, dopuštenja i troškove.
 
-1. Forkajte GitHubov repozitorij
-Provjerite nalazi li se kod vaše statične web-aplikacije u vašem GitHubovu repozitoriju. Forkajte ovaj repozitorij.
+Slijedite trenutačni [vodič za brzi početak za Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+kako biste povezali repozitorij kojim upravljate. Za ovu aplikaciju upotrijebite sljedeće postavke izrade:
 
-2. Stvorite statičnu web-aplikaciju na Azureu
-- Stvorite [Azure račun](http://azure.microsoft.com)
-- Idite na [portal Azure](https://portal.azure.com) 
-- Kliknite „Create a resource” i potražite „Static Web App”.
-- Kliknite „Create”.
+| Postavka | Vrijednost |
+| --- | --- |
+| Lokacija aplikacije | `quiz-app` |
+| Lokacija API-ja | Ostavite prazno; ova kviz-aplikacija nema API |
+| Lokacija izlaza | `dist` |
+| Naredba za izgradnju | `npm run build` |
 
-3. Konfigurirajte statičnu web-aplikaciju
-- Osnovno: Pretplata: Odaberite svoju pretplatu na Azure.
-- Grupa resursa: Stvorite novu grupu resursa ili upotrijebite postojeću.
-- Naziv: Unesite naziv svoje statične web-aplikacije.
-- Regija: Odaberite regiju najbližu svojim korisnicima.
+Pregledajte tijek rada generiran za svoju implementaciju, umjesto kopiranja starog
+predloška tijeka rada. Čuvajte vjerodajnice za implementaciju u tajnama GitHub Actionsa, nikad
+u izvornim datotekama ili izlazima bilježnica. Upotrijebite podržanu verziju Node.js-a koja je opisana
+gore i instalirajte ovisnosti pomoću `npm ci`.
 
-- #### Pojedinosti o implementaciji:
-- Izvor: Odaberite „GitHub”.
-- GitHub račun: Ovlastite Azure da pristupi vašem GitHub računu.
-- Organizacija: Odaberite svoju GitHubovu organizaciju.
-- Repozitorij: Odaberite repozitorij koji sadrži vašu statičnu web-aplikaciju.
-- Grana: Odaberite granu iz koje želite implementirati.
-
-- #### Pojedinosti o izgradnji:
-- Unaprijed postavljene postavke izgradnje: Odaberite okvir s kojim je izrađena vaša aplikacija (npr. React, Angular, Vue itd.).
-- Lokacija aplikacije: Navedite mapu koja sadrži kod vaše aplikacije (npr. / ako se nalazi u korijenskoj mapi).
-- Lokacija API-ja: Ako imate API, navedite njegovu lokaciju (neobavezno).
-- Lokacija izlaza: Navedite mapu u kojoj se generira izlaz izgradnje (npr. build ili dist).
-
-4. Pregledajte i stvorite
-Pregledajte postavke i kliknite „Create”. Azure će postaviti potrebne resurse i stvoriti tijek rada GitHub Actions u vašem repozitoriju.
-
-5. Tijek rada GitHub Actions
-Azure će automatski stvoriti datoteku tijeka rada GitHub Actions u vašem repozitoriju (.github/workflows/azure-static-web-apps-<name>.yml). Taj će tijek rada upravljati postupkom izgradnje i implementacije.
-
-6. Pratite implementaciju
-Otvorite karticu „Actions” u svojem GitHubovu repozitoriju.
-Trebali biste vidjeti pokrenuti tijek rada. Taj će tijek rada izgraditi i implementirati vašu statičnu web-aplikaciju na Azureu.
-Kad se tijek rada dovrši, vaša će aplikacija biti dostupna na navedenom URL-u Azurea.
-
-### Primjer datoteke tijeka rada
-
-Evo primjera kako bi mogla izgledati datoteka tijeka rada GitHub Actions:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Dodatni resursi
-- [Dokumentacija za Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [Dokumentacija za GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+Proces izgradnje kopira `public/staticwebapp.config.json` u `dist`. Pogledajte aktualnu
+[referencu konfiguracije](https://learn.microsoft.com/azure/static-web-apps/configuration)
+za rezervni način navigacije i implementacije na podputanjama. Nakon implementacije otvorite i
+ponovno učitajte izravni URL kviza, primjerice `/quiz/0?loc=en`; potvrdite da URL-ovi nedostajućih resursa
+vraćaju 404, a ne HTML ulaznu stranicu.
 
 ---
 

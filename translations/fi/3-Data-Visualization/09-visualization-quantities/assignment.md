@@ -1,16 +1,20 @@
-# Viivat, hajontakaaviot ja pylväät
+# Viiva-, hajonta- ja pylväskaaviot
 
 ## Ohjeet
 
-Tässä oppitunnissa työskentelit viivakaavioiden, hajontakaavioiden ja pylväskaavioiden parissa esitelläksesi mielenkiintoisia faktoja tästä tietoaineistosta. Tässä tehtävässä syvenny aineistoon löytääksesi faktan tietystä lintulajista. Esimerkiksi, luo muistikirja, jossa visualisoit kaiken mielenkiintoisen datan, jonka voit löytää lumihanhista. Käytä yllä mainittuja kolmea kaaviotyyppiä kertoaksesi tarinan muistikirjassasi.
+Tässä oppitunnissa tutustuit viivakaavioihin, hajontakaavioihin ja pylväskaavioihin. Valitse nyt lajiryhmä, kuten hanhet, ja vertaile niiden kirjattuja mittaustuloksia notebookissa. Kukin rivi vastaa yhtä lajia, joten yhdestä lajista, kuten lumihanhen, ei ole toistuvia havaintoja, joiden perusteella voisi tarkastella jakaumaa tai ajallista kehitystä.
 
-## Arviointikriteerit
+Käytä kaikkia kolmea kaaviotyyppiä tarinan kertomiseen. Selitä, mitä kumpikin akseli mittaa, ja ilmoita mittayksiköt. Järjestä viivakaaviota varten lajit numeerisen mittaustuloksen mukaan ja selitä, miksi pisteiden yhdistäminen on hyödyllistä. Älä anna ymmärtää, että lajien aakkosjärjestys kuvaa aikaa. Kerro yksi aineiston rajoitus ja esitä lyhyt tekstimuotoinen yhteenveto havainnoistasi.
+
+## Arviointiperusteet
 
 Erinomainen | Riittävä | Parannettavaa
 --- | --- | -- |
-Muistikirja sisältää hyvät merkinnät, vahvan tarinankerronnan ja houkuttelevat kaaviot | Muistikirjasta puuttuu yksi näistä elementeistä | Muistikirjasta puuttuu kaksi näistä elementeistä
+Notebook sisältää hyvät merkinnät, vakuuttavaa tarinankerrontaa ja näyttäviä kaavioita | Notebookista puuttuu yksi näistä elementeistä | Notebookista puuttuu kaksi näistä elementeistä
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

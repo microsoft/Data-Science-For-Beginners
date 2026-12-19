@@ -1,40 +1,43 @@
-# Vizualizuojame Proporcijas
+# Proporcijų vizualizavimas
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/lt/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Vizualizuojame Proporcijas - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Proporcijų vizualizavimas – _Sketchnote: [@nitya](https://twitter.com/nitya)_ |
 
-Šioje pamokoje naudosite kitą gamtos tematikos duomenų rinkinį, kad vizualizuotumėte proporcijas, pavyzdžiui, kiek skirtingų grybų rūšių yra tam tikrame grybų duomenų rinkinyje. Panagrinėkime šiuos įdomius grybus naudodami duomenų rinkinį iš Audubon, kuriame pateikiama informacija apie 23 rūšis lakštinių grybų iš Agaricus ir Lepiota šeimų. Eksperimentuosite su skaniais vizualizacijų tipais, tokiais kaip:
+Šioje pamokoje vizualizuosite **proporcijas**: kategorijų reikšmių skaičių, padalytą iš bendro stebėjimų skaičiaus. Agaricus/Lepiota grybų duomenų rinkinyje yra 8 124 hipotetiniai pavyzdžiai ir 23 stulpeliai. Eilučių skaičius nereiškia skirtingų rūšių skaičiaus ir nėra jų paplitimo gamtoje įvertis.
 
-- Pyrago diagramos 🥧
-- Žiedo diagramos 🍩
-- Vaflių diagramos 🧇
+Šie pavyzdžiai skirti mokytis duomenų analizės, o ne spręsti, ar tikrą grybą saugu valgyti. Palyginsite tris būdus, kaip pavaizduoti visumos dalis:
 
-> 💡 Labai įdomus projektas, vadinamas [Charticulator](https://charticulator.com), sukurtas Microsoft Research, siūlo nemokamą „drag and drop“ sąsają duomenų vizualizacijoms. Viename iš jų mokymų taip pat naudojamas šis grybų duomenų rinkinys! Taigi galite tyrinėti duomenis ir tuo pačiu metu mokytis naudotis biblioteka: [Charticulator tutorial](https://charticulator.com/tutorials/tutorial4.html).
+- Skritulinės diagramos 🥧
+- Žiedinės diagramos 🍩
+- Vaflinės diagramos 🧇
 
-## [Prieš paskaitą - testas](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+> 💡 Naudokite šioje pamokoje pateiktus ggplot2 pavyzdžius grybų duomenų rinkiniui tyrinėti. „Microsoft“ [Charticulator saugykla](https://github.com/microsoft/charticulator) yra archyvuota; jos istorinės mokomosios medžiagos nėra privalomas ar prižiūrimas mokymosi kelias.
 
-## Susipažinkite su savo grybais 🍄
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-Grybai yra labai įdomūs. Importuokime duomenų rinkinį, kad juos išnagrinėtume:
+## Susipažinkite su grybais 🍄
+
+Šiame pamokos kataloge paleiskite R su `ggplot2` ir `dplyr` jau įdiegtais paketais; žr. [R parengimo ir patvirtinimo vadovą](../README.md). Šie hipotetiniai grybų pavyzdžiai skirti analizei mokytis, o ne saugiai atpažinti grybus ar nustatyti, ar jie valgomi. Importuokime duomenis:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-Atspausdinama lentelė su puikiais duomenimis analizei:
+
+Išvedama lentelė su puikiais analizei skirtais duomenimis:
 
 
-| klasė     | kepurėlės forma | kepurėlės paviršius | kepurėlės spalva | mėlynės | kvapas    | lakštelių prisitvirtinimas | lakštelių tarpai | lakštelių dydis | lakštelių spalva | kotelio forma | kotelio šaknis | kotelio paviršius virš žiedo | kotelio paviršius po žiedu | kotelio spalva virš žiedo | kotelio spalva po žiedu | šydo tipas | šydo spalva | žiedų skaičius | žiedo tipas | sporų atspaudo spalva | populiacija | buveinė |
-| --------- | -------------- | ------------------- | ---------------- | ------- | --------- | ------------------------- | ---------------- | --------------- | ---------------- | ------------- | ------------- | -------------------------- | -------------------------- | ------------------------ | ------------------------ | ---------- | ---------- | -------------- | ----------- | --------------------- | ----------- | ------- |
-| Nuodingas | Išgaubta       | Lygi                | Ruda             | Mėlynės | Aitrus    | Laisvas                  | Artimi           | Siauri          | Juoda            | Platėjantis   | Lygus         | Lygus                     | Lygus                     | Balta                   | Balta                   | Dalinis    | Balta      | Vienas         | Pakabintas  | Juoda                | Išsibarstę  | Miestas |
-| Valgomas  | Išgaubta       | Lygi                | Geltona          | Mėlynės | Migdolų   | Laisvas                  | Artimi           | Platus          | Juoda            | Platėjantis   | Klubas        | Lygus                     | Lygus                     | Balta                   | Balta                   | Dalinis    | Balta      | Vienas         | Pakabintas  | Ruda                 | Gausus      | Žolynai |
-| Valgomas  | Varpelio       | Lygi                | Balta            | Mėlynės | Anyžinis  | Laisvas                  | Artimi           | Platus          | Ruda             | Platėjantis   | Klubas        | Lygus                     | Lygus                     | Balta                   | Balta                   | Dalinis    | Balta      | Vienas         | Pakabintas  | Ruda                 | Gausus      | Pievos  |
-| Nuodingas | Išgaubta       | Žvynuota            | Balta            | Mėlynės | Aitrus    | Laisvas                  | Artimi           | Siauri          | Ruda             | Platėjantis   | Lygus         | Lygus                     | Lygus                     | Balta                   | Balta                   | Dalinis    | Balta      | Vienas         | Pakabintas  | Juoda                | Išsibarstę  | Miestas |
-| Valgomas  | Išgaubta       | Lygi                | Žalia            | Be mėlynių | Nėra    | Laisvas                  | Tankūs           | Platus          | Juoda            | Smailėjantis  | Lygus         | Lygus                     | Lygus                     | Balta                   | Balta                   | Dalinis    | Balta      | Vienas         | Išnykstantis | Ruda                 | Gausus      | Žolynai |
-| Valgomas  | Išgaubta       | Žvynuota            | Geltona          | Mėlynės | Migdolų   | Laisvas                  | Artimi           | Platus          | Ruda             | Platėjantis   | Klubas        | Lygus                     | Lygus                     | Balta                   | Balta                   | Dalinis    | Balta      | Vienas         | Pakabintas  | Juoda                | Gausus      | Žolynai |
-
-Iškart pastebite, kad visi duomenys yra tekstiniai. Norėsite konvertuoti šiuos duomenis, kad galėtumėte juos naudoti diagramose. Dauguma duomenų, iš tiesų, pateikiami kaip objektai:
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
+| --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
+      
+Stulpeliuose kategorijos aprašomos tekstu. Norėdami nubraižyti proporcijas, suskaičiuokite kiekvienos kategorijos eilutes; kategorijų pavadinimams nereikia priskirti savavališkų skaičių. `names()` pateikiami stulpelių pavadinimai, o ne jų duomenų tipai. Pagal numatytuosius nustatymus, `read.csv()` stulpelių pavadinimuose brūkšnelius pakeičia taškais, todėl kode naudojama `cap.color` o ne `cap-color`:
 
 ```r
 names(mushrooms)
@@ -56,7 +59,8 @@ Rezultatas:
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Paimkite šiuos duomenis ir konvertuokite 'klasės' stulpelį į kategoriją:
+
+Sugrupuokite eilutes pagal stulpelį `class` tada naudokite `n()` pavyzdžiams suskaičiuoti kiekvienoje grupėje:
 
 ```r
 library(dplyr)
@@ -65,30 +69,38 @@ grouped=mushrooms %>%
   summarise(count=n())
 ```
 
-Dabar, jei atspausdinsite grybų duomenis, pamatysite, kad jie buvo suskirstyti į kategorijas pagal nuodingumo/valgymo klasę:
+
+Išveskite naują suvestinę lentelę `grouped`; pradinės eilutės `mushrooms` lieka pasiekiamos:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
-| klasė | kiekis |
+
+| class | count |
 | --------- | --------- |
-| Valgomas  | 4208 |
-| Nuodingas | 3916 |
+| Edible | 4208 |
+| Poisonous| 3916 |
 
-Jei laikysitės šioje lentelėje pateiktos tvarkos kurdami savo klasės kategorijų etiketes, galėsite sukurti pyrago diagramą.
 
-## Pyragas!
+
+Jei kurdami klasių kategorijų žymas laikysitės šioje lentelėje pateiktos tvarkos, galėsite sudaryti skritulinę diagramą. 
+
+## Skritulinės diagramos!
+
+Skritulinė **diagrama** apskritimą padalija į skiltis, kurių dydžiai proporcingi skaičiams. Dvi klasės sudaro vieną visumą iš 8 124 pavyzdžių: 51,8 % valgomų ir 48,2 % nuodingų. Lentelę palikite šalia diagramos, kad skaitytojams nereikėtų vertinti reikšmių pagal skilčių kampus.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Štai pyrago diagrama, rodanti šių duomenų proporcijas pagal šias dvi grybų klases. Labai svarbu teisingai nustatyti etikečių tvarką, ypač čia, todėl būtinai patikrinkite, ar etikečių masyvas sudarytas teisinga tvarka!
 
-![pyrago diagrama](../../../../../translated_images/lt/pie1-wb.685df063673751f4.webp)
+Štai skritulinė diagrama, kurioje pavaizduotos šių duomenų proporcijos pagal dvi grybų klases. Labai svarbu teisingai nustatyti žymų tvarką, ypač šiuo atveju, todėl būtinai patikrinkite, kokia tvarka sudaromas žymų masyvas!
 
-## Žiedai!
+![skritulinė diagrama](../../../../../translated_images/lt/pie1-wb.685df063673751f4.webp)
 
-Šiek tiek vizualiai įdomesnė pyrago diagrama yra žiedo diagrama, kuri yra pyrago diagrama su skylute viduryje. Pažvelkime į mūsų duomenis naudodami šį metodą.
+## Žiedinės diagramos!
+
+Šiek tiek vizualiai įdomesnė skritulinė diagrama yra žiedinė diagrama, kurios viduryje yra skylė. Pažvelkime į duomenis šiuo būdu.
 
 Pažvelkite į įvairias buveines, kuriose auga grybai:
 
@@ -97,78 +109,90 @@ library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-Rezultatas:
-| buveinė | kiekis |
-| --------- | --------- |
-| Žolynai   | 2148 |
-| Lapai     | 832 |
-| Pievos    | 292 |
-| Takai     | 1144 |
-| Miestas   | 368 |
-| Atliekos  | 192 |
-| Mediena   | 3148 |
 
-Čia grupuojate savo duomenis pagal buveinę. Yra 7 buveinės, todėl naudokite jas kaip etiketes savo žiedo diagramai:
+Rezultatas:
+
+| habitat| count |
+| --------- | --------- |
+| Grasses    | 2148 |
+| Leaves| 832 |
+| Meadows    | 292 |
+| Paths| 1144 |
+| Urban    | 368 |
+| Waste| 192 |
+| Wood| 3148 |
+
+
+Čia duomenys grupuojami pagal buveinę. Išvardytos 7 buveinės, todėl naudokite jas kaip žiedinės diagramos žymas:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
-![žiedo diagrama](../../../../../translated_images/lt/donut-wb.34e6fb275da9d834.webp)
+![žiedinė diagrama](../../../../../translated_images/lt/donut-wb.34e6fb275da9d834.webp)
 
-Šis kodas naudoja dvi bibliotekas - ggplot2 ir webr. Naudodami webr bibliotekos PieDonut funkciją, galite lengvai sukurti žiedo diagramą!
+Šiame kode naudojama tik ggplot2: sudėtinė stulpelinė diagrama polinėse koordinatėse tampa žiedu. Žymos paimamos iš to paties buveinės stulpelio kaip ir skaičiai.
 
-Žiedo diagramas R kalboje galima kurti ir naudojant tik ggplot2 biblioteką. Daugiau apie tai galite sužinoti [čia](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) ir išbandyti patys.
+Kai yra septynios kategorijos, horizontali stulpelinė diagrama su žymomis dažnai leidžia jas palyginti lengviau nei skiltys. Prie bet kurios diagramos palikite buveinių skaičių lentelę, kad reikšmės būtų matomos ir nereikėtų pasikliauti spalvomis.
 
-Dabar, kai žinote, kaip grupuoti savo duomenis ir juos rodyti kaip pyragą ar žiedą, galite išbandyti kitus diagramų tipus. Pabandykite vaflių diagramą, kuri yra kitoks kiekių tyrinėjimo būdas.
+Dabar, kai mokate grupuoti duomenis ir pateikti juos skritulinėje arba žiedinėje diagramoje, galite išbandyti ir kitų tipų diagramas. Pabandykite vaflinę diagramą – tai dar vienas būdas tyrinėti kiekius.
 
-## Vafliai!
+## Vaflinės diagramos!
 
-„Vaflio“ tipo diagrama yra kitoks būdas vizualizuoti kiekius kaip 2D kvadratų masyvą. Pabandykite vizualizuoti skirtingus grybų kepurėlių spalvų kiekius šiame duomenų rinkinyje. Norėdami tai padaryti, turite įdiegti pagalbinę biblioteką, vadinamą [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf), ir naudoti ją savo vizualizacijai sukurti:
+Vaflinėje diagramoje proporcijos vaizduojamos kvadratėlių tinkleliu. Ją galime sudaryti naudodami jau įkeltą ggplot2 paketą ir analizės metu neįdiegdami jokio kito paketo.
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
-
-Pasirinkite savo duomenų segmentą grupavimui:
+Pasirinkite duomenų segmentą, kurį norite sugrupuoti:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Sukurkite vaflio diagramą, sukurdami etiketes ir tada grupuodami savo duomenis:
+Sudarykite vaflinę diagramą sukurdami žymas ir sugrupuodami duomenis:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-Naudodami vaflio diagramą, galite aiškiai matyti grybų kepurėlių spalvų proporcijas šiame duomenų rinkinyje. Įdomu tai, kad yra daug grybų su žaliomis kepurėlėmis!
+Didžiausios liekanos metodas pirmiausia paskirsto sveikus langelius, o likusius langelius skiria didžiausioms trupmeninėms dalims. Iš viso 1 000 langelių sudaro 100 %; kiekvienos kategorijos reikšmė nuo tikslios dalies skiriasi mažiau nei vienu langeliu. Spalvų pavadinimai susieti su kategorijomis, o ne su numanoma rikiavimo tvarka.
 
-![vaflio diagrama](../../../../../translated_images/lt/waffle.aaa75c5337735a6e.webp)
+![vaflinė diagrama](../../../../../translated_images/lt/waffle.aaa75c5337735a6e.webp)
 
-Šioje pamokoje išmokote tris būdus, kaip vizualizuoti proporcijas. Pirmiausia reikia suskirstyti savo duomenis į kategorijas, o tada nuspręsti, kuris būdas geriausiai atspindi duomenis - pyragas, žiedas ar vaflis. Visi jie yra „skanūs“ ir suteikia vartotojui greitą duomenų rinkinio apžvalgą.
+Išbandėte tris būdus visumos dalims atvaizduoti. Prieš pasirinkdami vieną, patikrinkite, ar kategorijos nesidubliuoja ir ar jų skaičiai sudaro nurodytą bendrą sumą. Tikslius skaičius pateikite atskirai; kai svarbiau tiksliai palyginti reikšmes, o ne parodyti dalis kaip visumą, naudokite stulpelinę diagramą.
 
 ## 🚀 Iššūkis
 
-Pabandykite atkurti šias skanias diagramas [Charticulator](https://charticulator.com).
+Naudodami ggplot2 palyginkite tų pačių kategorijų skaičius skritulinėje ir stulpelinėje diagramose. Kategorijų žymas ir spalvas išlaikykite vienodas, o paaiškinkite, kurioje diagramoje lengviau palyginti nedidelius skirtumus.
 
-## [Po paskaitos - testas](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Kartais nėra akivaizdu, kada naudoti pyrago, žiedo ar vaflio diagramą. Štai keletas straipsnių šia tema:
+Kartais neaišku, kada naudoti skritulinę, žiedinę ar vaflinę diagramą. Štai keli straipsniai šia tema:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -178,13 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Atlikite tyrimus, kad rastumėte daugiau informacijos apie šį sudėtingą sprendimą.
+Pasidomėkite ir raskite daugiau informacijos, kaip apsispręsti šiuo nelengvu klausimu.
 
 ## Užduotis
 
-[Pabandykite Excel](assignment.md)
+[Išbandykite programoje „Excel“](../../11-visualization-proportions/assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

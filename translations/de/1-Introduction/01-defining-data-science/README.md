@@ -11,6 +11,7 @@
 ## [Quiz vor der Vorlesung](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Was sind Daten?
+
 In unserem Alltag sind wir ständig von Daten umgeben. Der Text, den du gerade liest, sind Daten. Die Liste der Telefonnummern deiner Freunde auf deinem Smartphone sind Daten, ebenso wie die aktuelle Uhrzeit auf deiner Uhr. Als Menschen arbeiten wir ganz selbstverständlich mit Daten, indem wir unser Geld zählen oder Briefe an Freunde schreiben.
 
 Mit der Entwicklung von Computern wurden Daten jedoch noch viel wichtiger. Die Hauptaufgabe von Computern besteht darin, Berechnungen durchzuführen, doch dafür benötigen sie Daten. Daher müssen wir verstehen, wie Computer Daten speichern und verarbeiten.
@@ -33,6 +34,7 @@ Diese Definition hebt die folgenden wichtigen Aspekte von Data Science hervor:
 > Ein weiterer wichtiger Aspekt von Data Science ist die Untersuchung, wie Daten mithilfe von Computern erfasst, gespeichert und verarbeitet werden können. Während die Statistik die mathematischen Grundlagen liefert, wendet Data Science mathematische Konzepte an, um tatsächlich Erkenntnisse aus Daten zu gewinnen.
 
 Eine Möglichkeit (zugeschrieben an [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) , Data Science zu betrachten, besteht darin, sie als eigenständiges wissenschaftliches Paradigma zu verstehen:
+
 * **Empirisch**, wobei wir uns hauptsächlich auf Beobachtungen und Versuchsergebnisse stützen
 * **Theoretisch**, wobei neue Konzepte aus bestehendem wissenschaftlichem Wissen entstehen
 * **Rechnergestützt**, wobei wir neue Prinzipien anhand von rechnergestützten Experimenten entdecken
@@ -45,51 +47,50 @@ Da Daten allgegenwärtig sind, ist auch Data Science selbst ein breites Gebiet, 
 <dl>
 <dt>Datenbanken</dt>
 <dd>
-Eine entscheidende Frage ist, <b>wie die Daten gespeichert werden</b> also wie sie so strukturiert werden können, dass eine schnellere Verarbeitung möglich ist. Es gibt verschiedene Arten von Datenbanken, die strukturierte und unstrukturierte Daten speichern und die <a href="../../2-Working-With-Data/README.md">wir in unserem Kurs behandeln werden</a>.
+Ein wichtiger Aspekt ist <b>wie man</b> die Daten speichert, d. h. wie man sie so strukturiert, dass eine schnellere Verarbeitung möglich ist. Es gibt verschiedene Arten von Datenbanken, die strukturierte und unstrukturierte Daten speichern und die <a href="../../2-Working-With-Data/README.md">wir in unserem Kurs behandeln werden</a>.
 </dd>
 <dt>Big Data</dt>
 <dd>
-Häufig müssen wir sehr große Datenmengen mit relativ einfacher Struktur speichern und verarbeiten. Es gibt spezielle Ansätze und Werkzeuge, um diese Daten verteilt auf einem Computercluster zu speichern und effizient zu verarbeiten.
+Oft müssen wir sehr große Datenmengen mit einer relativ einfachen Struktur speichern und verarbeiten. Es gibt spezielle Ansätze und Werkzeuge, um diese Daten verteilt auf einem Computercluster zu speichern und effizient zu verarbeiten.
 </dd>
 <dt>Maschinelles Lernen</dt>
 <dd>
-Eine Möglichkeit, Daten zu verstehen, besteht darin, <b>ein Modell zu erstellen</b> das ein gewünschtes Ergebnis vorhersagen kann. Die Entwicklung von Modellen aus Daten wird als <b>maschinelles Lernen</b>bezeichnet. Wenn du mehr darüber erfahren möchtest, sieh dir unseren Lehrplan <a href="https://aka.ms/ml-beginners">Machine Learning for Beginners</a> an.
+Eine Möglichkeit, Daten zu verstehen, besteht darin, <b>ein Modell zu erstellen</b> das ein gewünschtes Ergebnis vorhersagen kann. Die Entwicklung von Modellen anhand von Daten wird als <b>maschinelles Lernen</b>. Vielleicht möchten Sie sich unseren <a href="https://aka.ms/ml-beginners">Lehrplan „Maschinelles Lernen für Anfänger“</a> ansehen, um mehr darüber zu erfahren.
 </dd>
 <dt>Künstliche Intelligenz</dt>
 <dd>
-Künstliche Intelligenz (KI) stützt sich ebenfalls auf Daten und umfasst die Entwicklung hochkomplexer Modelle, die menschliche Denkprozesse nachahmen. Maschinelles Lernen ist ein Teilgebiet der KI. KI-Methoden ermöglichen es uns oft, unstrukturierte Daten (z. B. natürliche Sprache) in strukturierte Erkenntnisse umzuwandeln.
+Künstliche Intelligenz (KI) entwickelt Systeme, die Aufgaben wie logisches Denken, Wahrnehmung und Sprachverarbeitung ausführen. Einige Ansätze verwenden gelernte Modelle, andere explizite Regeln. Maschinelles Lernen ist ein Teilgebiet der KI. Diese Systeme können dabei helfen, strukturierte Informationen aus Texten oder Bildern zu extrahieren, aber ihre Vorhersagen belegen kein menschenähnliches Verständnis.
 </dd>
 <dt>Visualisierung</dt>
 <dd>
-Riesige Datenmengen sind für Menschen schwer zu erfassen. Erstellen wir jedoch nützliche Visualisierungen dieser Daten, können wir sie besser verstehen und Schlussfolgerungen ziehen. Daher ist es wichtig, viele Möglichkeiten zur Visualisierung von Informationen zu kennen – ein Thema, das wir in <a href="../../3-Data-Visualization/README.md">Abschnitt 3</a> unseres Kurses behandeln werden. Zu den verwandten Gebieten gehören außerdem <b>Infografiken</b>und <b>Mensch-Computer-Interaktion</b> im Allgemeinen. 
+Riesige Datenmengen sind für Menschen unverständlich, aber sobald wir anhand dieser Daten aussagekräftige Visualisierungen erstellen, können wir die Daten besser verstehen und einige Schlussfolgerungen ziehen. Daher ist es wichtig, viele Möglichkeiten zur Visualisierung von Informationen zu kennen – etwas, das wir in <a href="../../3-Data-Visualization/README.md">Abschnitt 3</a> unseres Kurses behandeln werden. Zu den verwandten Fachgebieten gehören auch <b>Infografiken</b>und <b>Mensch-Computer-Interaktion</b> im Allgemeinen. 
 </dd>
 </dl>
 
 ## Datentypen
 
-Wie bereits erwähnt, sind Daten überall. Wir müssen sie nur auf die richtige Weise erfassen!  Es ist sinnvoll, zwischen **strukturierten** und **unstrukturierten** Daten zu unterscheiden. Erstere liegen normalerweise in einer klar strukturierten Form vor, oft als eine Tabelle oder mehrere Tabellen, während Letztere lediglich eine Sammlung von Dateien sind. Manchmal sprechen wir auch von **semistrukturierten** Daten, die eine Struktur aufweisen, die stark variieren kann.
+Wie bereits erwähnt, sind Daten überall zu finden. Es ist sinnvoll, zwischen **strukturierten** und **unstrukturierten** Darstellungen zu unterscheiden. Strukturierte Daten folgen einem festgelegten Schema, oft in Form einer Tabelle oder einer Sammlung von Tabellen. Unstrukturierte Inhalte wie Prosa oder ein Bild folgen nicht unmittelbar einem tabellarischen Schema. **Semi-strukturierte** Daten verwenden Merkmale wie benannte Felder oder Tags, ohne notwendigerweise einem einheitlichen Tabellenlayout zu folgen. Eine Datei kann beliebige dieser Darstellungsformen enthalten.
 
-| Strukturiert                                                                   | Semistrukturiert                                                                                | Unstrukturiert                            |
+| Strukturiert                                                                   | Halbstrukturiert                                                                                | Unstrukturiert                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Liste von Personen mit ihren Telefonnummern                                      | Wikipedia-Seiten mit Links                                                                     | Text der Encyclopedia Britannica        |
-| Temperatur in allen Räumen eines Gebäudes für jede Minute der letzten 20 Jahre | Sammlung wissenschaftlicher Arbeiten im JSON-Format mit Autoren, Veröffentlichungsdatum und Zusammenfassung | Dateifreigabe mit Unternehmensdokumenten     |
-| Daten zu Alter und Geschlecht aller Personen, die das Gebäude betreten                  | Internetseiten                                                                                 | Unverarbeiteter Videostream einer Überwachungskamera |
+| Liste von Personen mit ihren Telefonnummern                                      | Wikipedia-Seiten mit Links                                                                     | Text der Encyclopaedia Britannica        |
+| Temperatur in allen Räumen eines Gebäudes, jede Minute während der letzten 20 Jahre | Sammlung wissenschaftlicher Arbeiten im JSON-Format mit Autoren, Veröffentlichungsdatum und Zusammenfassung | Dateifreigabe mit Unternehmensdokumenten     |
+| Anzahl der Besucher, die ein Gebäude pro Stunde betreten                              | Internetseiten                                                                                 | Bilder, die mit Genehmigung verwendet werden             |
 
 ## Woher man Daten bekommt
 
 Es gibt viele mögliche Datenquellen, und es ist unmöglich, sie alle aufzulisten! Nennen wir jedoch einige typische Quellen, aus denen du Daten beziehen kannst:
 
 * **Strukturiert**
-  - **Internet der Dinge** (IoT)einschließlich Daten von verschiedenen Sensoren wie Temperatur- oder Drucksensoren liefert viele nützliche Daten. Ist beispielsweise ein Bürogebäude mit IoT-Sensoren ausgestattet, können wir Heizung und Beleuchtung automatisch steuern, um Kosten zu minimieren. 
-  - **Umfragen** die wir Nutzer nach einem Kauf oder dem Besuch einer Website ausfüllen lassen.
-  - **Verhaltensanalyse** kann uns beispielsweise helfen zu verstehen, wie intensiv ein Nutzer eine Website erkundet und was der typische Grund dafür ist, sie zu verlassen.
+  - **Internet der Dinge** (IoT), einschließlich Daten von verschiedenen Sensoren wie Temperatur- oder Drucksensoren, liefert eine große Menge nützlicher Daten. Beispielsweise können wir, wenn ein Bürogebäude mit IoT-Sensoren ausgestattet ist, Heizung und Beleuchtung automatisch steuern, um Kosten zu minimieren. 
+  - **Umfragen** die wir Nutzer nach einem Kauf oder nach dem Besuch einer Website ausfüllen lassen.
+  - **Verhaltensanalyse** kann uns beispielsweise helfen zu verstehen, wie tief ein Nutzer in eine Website einsteigt und was der typische Grund dafür ist, die Website zu verlassen.
 * **Unstrukturiert**
-  - **Texte** können eine reichhaltige Quelle für Erkenntnisse sein, etwa für einen allgemeinen **Stimmungswert**, oder für die Extraktion von Schlüsselwörtern und semantischen Bedeutungen.
-  - **Bilder** oder **Videos**. Ein Video einer Überwachungskamera kann genutzt werden, um das Verkehrsaufkommen auf der Straße einzuschätzen und Menschen über mögliche Staus zu informieren.
-  - Webserver- **Protokolle** können genutzt werden, um zu verstehen, welche Seiten unserer Website am häufigsten und wie lange besucht werden.
-* Semistrukturiert
-  - **Soziale Netzwerkgraphen** können eine hervorragende Datenquelle für Informationen über die Persönlichkeit von Nutzern und die mögliche Wirksamkeit der Informationsverbreitung sein.
-  - Wenn wir eine Reihe von Fotos einer Feier haben, können wir versuchen, Daten zur **Gruppendynamik** zu gewinnen, indem wir einen Graphen der Personen erstellen, die sich gegenseitig fotografieren.
+  - **Texte** können eine reichhaltige Quelle für Erkenntnisse sein, etwa ein allgemeiner **Stimmungswert**, oder das Extrahieren von Schlüsselwörtern und semantischer Bedeutung.
+  - **Bilder** oder **Video**. Ein Video von einer Überwachungskamera kann verwendet werden, um das Verkehrsaufkommen auf der Straße einzuschätzen und Menschen über mögliche Staus zu informieren.
+* **Semistrukturiert**
+  - Webserver **Protokolle**, wie JSON-Datensätze können dabei helfen, Anfragen an verschiedene Seiten zu zählen. Ein Zeitstempel der Anfrage allein sagt uns nicht, wie lange jemand eine Seite gelesen hat.
+  - **Datensätze aus sozialen Netzwerken** können Verbindungen und Interaktionen beschreiben. Sie belegen nicht die Persönlichkeit oder Absichten einer Person. Erfassen und analysieren Sie personenbezogene Daten nur zu einem angemessenen Zweck und mit entsprechender Genehmigung.
 
 Wenn du verschiedene mögliche Datenquellen kennst, kannst du dir unterschiedliche Szenarien überlegen, in denen sich Data-Science-Techniken einsetzen lassen, um die Situation besser zu verstehen und Geschäftsprozesse zu verbessern. 
 
@@ -100,28 +101,28 @@ In Data Science konzentrieren wir uns auf die folgenden Schritte der Datenreise:
 <dl>
 <dt>1) Datenerfassung</dt>
 <dd>
-Der erste Schritt besteht darin, die Daten zu sammeln. In vielen Fällen kann dies ein unkomplizierter Vorgang sein, etwa wenn Daten aus einer Webanwendung in eine Datenbank gelangen. Manchmal müssen wir jedoch spezielle Techniken einsetzen. Beispielsweise kann die Datenmenge von IoT-Sensoren überwältigend sein. Daher empfiehlt es sich, puffernde Endpunkte wie IoT Hub zu verwenden, um alle Daten vor der Weiterverarbeitung zu sammeln.
+Der erste Schritt besteht darin, die Daten zu erfassen. In vielen Fällen ist das ein unkomplizierter Vorgang, etwa wenn Daten aus einer Webanwendung in einer Datenbank eingehen. Manchmal müssen wir jedoch spezielle Techniken einsetzen. Daten von IoT-Sensoren können beispielsweise überwältigend umfangreich sein. Daher empfiehlt es sich, Pufferendpunkte wie IoT Hub zu verwenden, um alle Daten vor der weiteren Verarbeitung zu erfassen.
 </dd>
 <dt>2) Datenspeicherung</dt>
 <dd>
-Die Speicherung von Daten kann eine Herausforderung sein, insbesondere bei Big Data. Bei der Entscheidung, wie Daten gespeichert werden sollen, ist es sinnvoll, die Art späterer Abfragen vorauszusehen. Es gibt mehrere Möglichkeiten, Daten zu speichern:
+Die Speicherung von Daten kann eine Herausforderung sein, insbesondere wenn es um Big Data geht. Bei der Entscheidung, wie Daten gespeichert werden sollen, ist es sinnvoll, bereits zu berücksichtigen, wie Sie die Daten später abfragen möchten. Daten lassen sich auf verschiedene Arten speichern:
 <ul>
-<li>Eine relationale Datenbank speichert eine Sammlung von Tabellen und verwendet eine spezielle Sprache namens SQL, um sie abzufragen. Tabellen sind typischerweise in verschiedenen Gruppen organisiert, die als Schemata bezeichnet werden. In vielen Fällen müssen wir Daten aus ihrer ursprünglichen Form umwandeln, damit sie zum Schema passen.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Eine NoSQL</a> -Datenbank wie <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>erzwingt keine Schemata für Daten und ermöglicht die Speicherung komplexerer Daten, beispielsweise hierarchischer JSON-Dokumente oder Graphen. NoSQL-Datenbanken bieten jedoch nicht die umfangreichen Abfragemöglichkeiten von SQL und können keine referenzielle Integrität erzwingen, also Regeln für die Strukturierung von Daten in Tabellen und die Beziehungen zwischen Tabellen.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> -Speicher wird für große Datensammlungen in roher, unstrukturierter Form verwendet. Data Lakes werden häufig bei Big Data eingesetzt, wenn nicht alle Daten auf eine einzige Maschine passen und von einem Servercluster gespeichert und verarbeitet werden müssen. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> ist ein Datenformat, das häufig im Zusammenhang mit Big Data verwendet wird.</li> 
+<li>Eine relationale Datenbank speichert eine Sammlung von Tabellen und verwendet eine spezielle Sprache namens SQL, um diese abzufragen. Tabellen sind üblicherweise in verschiedenen Gruppen, sogenannten Schemata, organisiert. Oft müssen wir die Daten aus ihrer ursprünglichen Form umwandeln, damit sie dem Schema entsprechen.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> Systeme können Dokumente, Schlüssel-Wert-Paare, Graphen oder andere Modelle speichern. Azure Cosmos DB for NoSQL speichert beispielsweise JSON-Dokumente und unterstützt SQL-ähnliche Abfragen. Die Validierung von Schemata, Verknüpfungen und Beziehungseinschränkungen unterscheidet sich je nach Produkt; ein flexibles Schema macht die Datenvalidierung nicht überflüssig.</li>
+<li>Ein <a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> kann strukturierte, semi-strukturierte und unstrukturierte Daten in ihrer ursprünglichen oder verarbeiteten Form aufnehmen. Für große Sammlungen kann verteilte Verarbeitung erforderlich sein. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>ist beispielsweise ein spaltenorientiertes Format für strukturierte Tabellendaten, das häufig in einem Data Lake gespeichert wird.</li>
 </ul>
 </dd>
 <dt>3) Datenverarbeitung</dt>
 <dd>
-Dies ist der spannendste Teil der Datenreise: Dabei werden Daten aus ihrer ursprünglichen Form in eine Form umgewandelt, die für die Visualisierung/das Modelltraining verwendet werden kann. Bei unstrukturierten Daten wie Texten oder Bildern müssen wir möglicherweise KI-Techniken einsetzen, um <b>Merkmale</b> aus den Daten zu extrahieren und sie so in eine strukturierte Form zu überführen.
+Dies ist der spannendste Teil der Datenreise, bei dem die Daten aus ihrer ursprünglichen Form in eine Form umgewandelt werden, die für die Visualisierung/Modelltraining geeignet ist. Beim Umgang mit unstrukturierten Daten wie Text oder Bildern müssen wir möglicherweise KI-Techniken einsetzen, um <b>Merkmale</b> aus den Daten zu extrahieren und sie so in eine strukturierte Form umzuwandeln.
 </dd>
 <dt>4) Visualisierung / Menschliche Erkenntnisse</dt>
 <dd>
-Um Daten zu verstehen, müssen wir sie oft visualisieren. Wenn wir viele verschiedene Visualisierungstechniken zur Verfügung haben, können wir die passende Ansicht finden, um Erkenntnisse zu gewinnen. Data Scientists müssen häufig mit Daten „spielen“, sie mehrfach visualisieren und nach Zusammenhängen suchen. Außerdem können wir statistische Verfahren nutzen, um Hypothesen zu prüfen oder eine Korrelation zwischen verschiedenen Daten nachzuweisen.   
+Oft müssen wir die Daten visualisieren, um sie zu verstehen. Verschiedene Visualisierungen können Muster, Lücken oder überraschende Werte sichtbar machen. Statistische Verfahren helfen dabei, Hypothesen zu beurteilen und Zusammenhänge zu quantifizieren. Eine beobachtete Korrelation belegt jedoch keinen ursächlichen Zusammenhang.
 </dd>
 <dt>5) Training eines Vorhersagemodells</dt>
 <dd>
-Da das letztendliche Ziel von Data Science darin besteht, Entscheidungen auf Grundlage von Daten treffen zu können, können wir die Techniken des <a href="http://github.com/microsoft/ml-for-beginners">maschinellen Lernens</a> nutzen, um ein Vorhersagemodell zu erstellen. Dieses können wir anschließend verwenden, um Vorhersagen anhand neuer Datensätze mit ähnlichen Strukturen zu treffen.
+Da das letztendliche Ziel der Datenwissenschaft darin besteht, Entscheidungen auf Grundlage von Daten treffen zu können, möchten wir möglicherweise die Techniken des <a href="http://github.com/microsoft/ml-for-beginners">maschinellen Lernens</a> einsetzen, um ein Vorhersagemodell zu erstellen. Anschließend können wir dieses nutzen, um mithilfe neuer Datensätze mit ähnlichen Strukturen Vorhersagen zu treffen.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Wir können zunächst fragen: „Was lässt sich digitalisieren?“ Am einfachst
 
 Wenn wir beginnen, die Ergebnisse von Multiple-Choice-Tests zu analysieren, können wir versuchen herauszufinden, welche Konzepte den Studierenden Schwierigkeiten bereiten, und diese Informationen nutzen, um die Inhalte zu verbessern. Dazu müssen wir Tests so gestalten, dass jede Frage einem bestimmten Konzept oder Wissensbaustein zugeordnet ist.
 
-Wenn wir es noch komplizierter machen wollen, können wir die für jedes Modul benötigte Zeit nach Altersgruppe der Studierenden aufschlüsseln. Vielleicht stellen wir fest, dass manche Altersgruppen unangemessen lange für das Modul brauchen oder dass Studierende abbrechen, bevor sie es abgeschlossen haben. Das kann uns dabei helfen, Altersempfehlungen für das Modul abzugeben und die Unzufriedenheit aufgrund falscher Erwartungen zu verringern.
+Wir könnten Abschlussmuster auch zwischen Lernbedingungen vergleichen, etwa hinsichtlich des Gerätetyps oder des Zugangs zu einem ruhigen Lernbereich, sofern diese Informationen auf angemessene Weise erhoben werden können. Die Bearbeitungszeit allein ist kein Maß für die Fähigkeiten: Vorerfahrung, Barrierefreiheit, Unterbrechungen und Internetverbindung können sie alle beeinflussen. Beziehen Sie freiwilliges Feedback der Lernenden ein, bevor Sie den Kurs ändern, anstatt Lernende aufgrund ihres Alters oder einer anderen demografischen Kategorie auszuschließen.
+
+## Lernziele und Voraussetzungen
+
+Sie beschreiben den Data-Science-Prozess, unterscheiden eine Beobachtung von einer fundierten Schlussfolgerung und verfolgen ein Textbeispiel vom Erfassen bis zur Visualisierung. Statistische Vorkenntnisse sind nicht erforderlich; grundlegende Python-Kenntnisse sind für das optionale Notebook hilfreich. Nutzen Sie die [Installationsanleitung](../../INSTALLATION.md).
+
+Legen Sie vor der Datenerhebung einen Zweck, Berechtigungen und eine Aufbewahrungsfrist fest. Eine nützliche Analyse kann mit einer klaren Visualisierung oder einer Entscheidung enden; das Training eines Vorhersagemodells ist nicht immer notwendig.
 
 ## 🚀 Herausforderung
+
+### Einrichtung und erwartetes Ergebnis
+
+Befolge die [Installationsanleitung](../../INSTALLATION.md) im Stammverzeichnis und installiere die erforderlichen Abhängigkeiten, bevor du den Kernel für dein Notebook auswählst. Führe jedes Notebook aus seinem eigenen Verzeichnis aus. Standardmäßig ist der Live-Zugriff auf Wikipedia erforderlich; das Notebook erklärt, wie du offline einen gespeicherten HTML-Artikel mit `WIKIPEDIA_HTML` bereitstellst. Ein nicht verfügbarer Artikel ist ein blockierter Erfassungsschritt und keine erfolgreich abgeschlossene Analyse ohne Daten.
+
+Das Notebook erzeugt nicht leeren Artikeltext, Keyword-Scores, ein Balkendiagramm und eine Wortwolke unter `outputs` (oder `COURSE_OUTPUT_DIR`). Es überschreibt niemals die versionierte Illustration. Das [Referenz-Notebook](solution/notebook.ipynb) analysiert Machine Learning; die Rangfolge hängt vom abgerufenen Artikel ab. Vergleichen Sie mindestens drei Begriffe und erläutern Sie, warum ein Keyword-Score keine wissenschaftliche Schlussfolgerung ist.
 
 In dieser Herausforderung versuchen wir, Konzepte zu finden, die für den Bereich Data Science relevant sind, indem wir Texte untersuchen. Wir laden einen Wikipedia-Artikel über Data Science herunter, verarbeiten den Text und erstellen dann eine Wortwolke wie diese:
 

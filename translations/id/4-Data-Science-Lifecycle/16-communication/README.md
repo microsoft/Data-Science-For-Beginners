@@ -1,213 +1,261 @@
-# Siklus Hidup Data Science: Komunikasi
+# Siklus Ilmu Data: Komunikasi
 
-|![Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/id/16-Communicating.f1d29cd7984442a4.webp)|
+|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/id/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
-| Siklus Hidup Data Science: Komunikasi - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
+| Siklus Ilmu Data: Komunikasi - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 
-## [Kuis Pra-Kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/30)
+## [Kuis Pra-Pelajaran](https://ff-quizzes.netlify.app/en/ds/quiz/30)
 
-Uji pengetahuan Anda tentang materi yang akan dibahas dengan Kuis Pra-Kuliah di atas!
+Uji pengetahuan Anda tentang materi yang akan dibahas melalui Kuis Pra-Pelajaran di atas!
 
-# Pendahuluan
+## Tujuan pembelajaran dan prasyarat
 
-### Apa itu Komunikasi?
-Mari kita mulai pelajaran ini dengan mendefinisikan apa arti komunikasi. **Berkomunikasi berarti menyampaikan atau bertukar informasi.** Informasi dapat berupa ide, pemikiran, perasaan, pesan, sinyal tersembunyi, data – apa pun yang ingin disampaikan oleh seorang **_pengirim_** (seseorang yang mengirimkan informasi) kepada seorang **_penerima_** (seseorang yang menerima informasi) untuk dipahami. Dalam pelajaran ini, kita akan merujuk pengirim sebagai komunikator, dan penerima sebagai audiens.
+Bangunlah pemahaman berdasarkan pelajaran visualisasi dan analisis Anda pada pelajaran 15. Anda akan
+memilih audiens, mendukung pesan yang jelas dengan bukti, menyajikan penjelasan visual dan teks yang
+visual/jelas, serta menyampaikan ketidakpastian tanpa melebih-lebihkan
+data. Editor dokumen atau Markdown sudah cukup untuk mengerjakan tugas ini.
 
-### Komunikasi Data & Mendongeng
-Kita memahami bahwa tujuan komunikasi adalah untuk menyampaikan atau bertukar informasi. Namun, ketika berkomunikasi menggunakan data, tujuan Anda seharusnya bukan hanya menyampaikan angka kepada audiens Anda. Tujuan Anda adalah menyampaikan sebuah cerita yang didukung oleh data Anda – komunikasi data yang efektif dan mendongeng berjalan beriringan. Audiens Anda lebih mungkin mengingat cerita yang Anda sampaikan daripada angka yang Anda berikan. Di bagian selanjutnya dari pelajaran ini, kita akan membahas beberapa cara untuk menggunakan mendongeng agar dapat menyampaikan data Anda dengan lebih efektif.
+## Pendahuluan
 
-### Jenis-Jenis Komunikasi
-Dalam pelajaran ini, kita akan membahas dua jenis komunikasi yang berbeda, yaitu Komunikasi Satu Arah dan Komunikasi Dua Arah.
+Contoh Emerson dalam pelajaran ini merupakan skenario komunikasi ilustratif,
+bukan bukti tentang organisasi nyata. Gunakan contoh ini untuk berlatih menyesuaikan pesan
+dengan audiens, bukan sebagai kumpulan data empiris untuk menarik kesimpulan umum.
 
-**Komunikasi satu arah** terjadi ketika seorang pengirim menyampaikan informasi kepada penerima tanpa adanya umpan balik atau tanggapan. Kita melihat contoh komunikasi satu arah setiap hari – dalam email massal, ketika berita menyampaikan cerita terbaru, atau bahkan ketika iklan televisi muncul dan memberi tahu Anda mengapa produk mereka hebat. Dalam setiap contoh ini, pengirim tidak mencari pertukaran informasi. Mereka hanya ingin menyampaikan atau memberikan informasi.
+Buku kerja grafis presentasi [opsional](../../../../4-Data-Science-Lifecycle/16-communication/data-communication-emerson-presentation-graphic.xlsx)
+mendukung contoh tersebut. Buka di Excel atau penampil lembar kerja lain yang kompatibel
+untuk memeriksa tata letak lembar kerja dan bagannya; makro tidak diperlukan. Uraikan
+pesannya melalui teks maupun visual. Tugas ini menggunakan kumpulan data yang Anda pilih
+dan cantumkan sumbernya, bukan angka yang belum diverifikasi dari ilustrasi ini.
 
-**Komunikasi dua arah** terjadi ketika semua pihak yang terlibat bertindak sebagai pengirim dan penerima. Seorang pengirim akan memulai dengan menyampaikan informasi kepada penerima, dan penerima akan memberikan umpan balik atau tanggapan. Komunikasi dua arah adalah apa yang biasanya kita pikirkan ketika berbicara tentang komunikasi. Kita biasanya membayangkan orang-orang yang terlibat dalam percakapan – baik secara langsung, melalui panggilan telepon, media sosial, atau pesan teks.
+### Apa Itu Komunikasi?
 
-Ketika berkomunikasi menggunakan data, ada situasi di mana Anda akan menggunakan komunikasi satu arah (misalnya saat presentasi di konferensi atau kepada kelompok besar di mana pertanyaan tidak diajukan langsung setelahnya) dan ada situasi di mana Anda akan menggunakan komunikasi dua arah (misalnya saat menggunakan data untuk meyakinkan beberapa pemangku kepentingan atau untuk meyakinkan rekan tim bahwa waktu dan usaha harus dihabiskan untuk membangun sesuatu yang baru).
+Mari kita mulai pelajaran ini dengan mendefinisikan arti komunikasi. **Berkomunikasi berarti menyampaikan atau bertukar informasi.** Informasi dapat berupa gagasan, pemikiran, perasaan, pesan, sinyal tersembunyi, data—apa pun yang ingin dipahami oleh **_pengirim_** (seseorang yang mengirimkan informasi) kepada **_penerima_** (seseorang yang menerima informasi) pengirim. Dalam pelajaran ini, kita akan menyebut pengirim sebagai komunikator dan penerima sebagai audiens. 
 
-# Komunikasi yang Efektif
+### Komunikasi Data & Bertutur
+
+Kita memahami bahwa tujuan komunikasi adalah menyampaikan atau bertukar informasi. Namun, saat mengomunikasikan data, tujuan Anda seharusnya bukan sekadar menyampaikan angka kepada audiens. Tujuan Anda adalah mengomunikasikan cerita yang didukung oleh data—komunikasi data yang efektif dan penyampaian cerita berjalan beriringan. Audiens lebih mungkin mengingat cerita yang Anda sampaikan daripada angka yang Anda berikan. Nanti dalam pelajaran ini, kita akan membahas beberapa cara menggunakan penyampaian cerita untuk mengomunikasikan data dengan lebih efektif. 
+
+### Jenis Komunikasi
+
+Sepanjang pelajaran ini, kita akan membahas dua jenis komunikasi: komunikasi satu arah dan komunikasi dua arah.
+
+**Komunikasi satu arah** terjadi ketika pengirim mengirimkan informasi kepada penerima tanpa umpan balik atau tanggapan. Kita melihat contoh komunikasi satu arah setiap hari—seperti email massal,/ketika berita menyampaikan kabar terbaru, atau saat iklan televisi muncul dan memberi tahu Anda mengapa produk mereka hebat. Dalam setiap contoh ini, pengirim tidak mengharapkan pertukaran informasi. Mereka hanya ingin menyampaikan atau memberikan informasi.
+
+**Komunikasi dua arah** terjadi ketika semua pihak yang terlibat bertindak sebagai pengirim sekaligus penerima. Pengirim memulai komunikasi dengan penerima, lalu penerima memberikan umpan balik atau tanggapan. Komunikasi dua arah adalah hal yang biasanya kita maksud ketika berbicara tentang komunikasi. Biasanya kita membayangkan orang-orang yang terlibat dalam percakapan—secara langsung, melalui telepon, media sosial, atau pesan teks.
+
+Saat mengomunikasikan data, ada situasi ketika Anda akan menggunakan komunikasi satu arah (misalnya saat melakukan presentasi di konferensi atau di hadapan kelompok besar yang tidak akan mengajukan pertanyaan secara langsung setelahnya) dan ada situasi ketika Anda akan menggunakan komunikasi dua arah (misalnya saat menggunakan data untuk meyakinkan beberapa pemangku kepentingan agar mendukung suatu gagasan, atau meyakinkan rekan satu tim bahwa waktu dan upaya perlu dicurahkan untuk membangun sesuatu yang baru).
+
+## Komunikasi Efektif
 
 ### Tanggung Jawab Anda sebagai Komunikator
-Ketika berkomunikasi, tugas Anda adalah memastikan bahwa penerima Anda memahami informasi yang ingin Anda sampaikan. Ketika Anda berkomunikasi menggunakan data, Anda tidak hanya ingin penerima Anda memahami angka-angka, tetapi juga cerita yang didukung oleh data Anda. Komunikator data yang baik adalah pendongeng yang baik.
 
-Bagaimana cara Anda menceritakan sebuah cerita dengan data? Ada banyak cara – tetapi di bawah ini adalah 6 cara yang akan kita bahas dalam pelajaran ini:
-1. Pahami Audiens Anda, Media Anda, & Metode Komunikasi Anda
-2. Mulailah dengan Tujuan Akhir
-3. Pendekatan Seperti Cerita Nyata
-4. Gunakan Kata & Frasa yang Bermakna
-5. Gunakan Emosi
+Saat berkomunikasi, tugas Anda adalah memastikan bahwa penerima(Anda) memahami informasi yang ingin Anda sampaikan kepada mereka. Saat mengomunikasikan data, Anda tidak hanya ingin penerima mendapatkan angka; Anda ingin mereka memahami cerita yang didukung oleh data Anda. Komunikator data yang baik adalah pendongeng yang baik.
 
-Setiap strategi ini akan dijelaskan lebih rinci di bawah ini.
+Bagaimana cara menyampaikan cerita dengan data? Ada banyak pendekatan; berikut lima pendekatan yang akan kita bahas dalam pelajaran ini.
 
-### 1. Pahami Audiens Anda, Saluran Anda, & Metode Komunikasi Anda
-Cara Anda berkomunikasi dengan anggota keluarga mungkin berbeda dengan cara Anda berkomunikasi dengan teman-teman Anda. Anda mungkin menggunakan kata dan frasa yang berbeda yang lebih mudah dipahami oleh orang yang Anda ajak bicara. Anda harus mengambil pendekatan yang sama ketika berkomunikasi menggunakan data. Pikirkan siapa yang Anda ajak bicara. Pikirkan tujuan mereka dan konteks yang mereka miliki tentang situasi yang Anda jelaskan kepada mereka.
+1.	Pahami Audiens, Media, & Metode Komunikasi Anda
+2.	Mulailah dengan Tujuan Akhir
+3.	Perlakukan Seperti Cerita Sungguhan
+4.	Gunakan Kata & Frasa yang Bermakna
+5.	Gunakan Emosi
 
-Anda mungkin dapat mengelompokkan sebagian besar audiens Anda ke dalam kategori tertentu. Dalam artikel _Harvard Business Review_, “[How to Tell a Story with Data](http://blogs.hbr.org/2013/04/how-to-tell-a-story-with-data/),” Dell Executive Strategist Jim Stikeleather mengidentifikasi lima kategori audiens.
+Setiap strategi ini dijelaskan lebih terperinci di bawah. 
 
-- **Pemula**: pertama kali terpapar pada subjek, tetapi tidak ingin penjelasan yang terlalu disederhanakan
-- **Umum**: sadar akan topik, tetapi mencari pemahaman umum dan tema utama
-- **Manajerial**: pemahaman mendalam yang dapat ditindaklanjuti tentang detail dan hubungan antar elemen dengan akses ke rincian
-- **Ahli**: lebih banyak eksplorasi dan penemuan serta lebih sedikit mendongeng dengan detail yang sangat rinci
-- **Eksekutif**: hanya memiliki waktu untuk memahami signifikansi dan kesimpulan dari probabilitas berbobot
+### 1. Pahami Audiens, Saluran, & Metode Komunikasi Anda
 
-Kategori-kategori ini dapat membantu Anda menentukan cara menyajikan data kepada audiens Anda.
+Cara Anda berkomunikasi dengan anggota keluarga mungkin berbeda dari cara Anda berkomunikasi dengan teman. Anda mungkin menggunakan kata dan frasa berbeda yang lebih mudah dipahami oleh orang yang Anda ajak bicara. Terapkan pendekatan yang sama saat mengomunikasikan data. Pikirkan siapa audiens Anda. Pertimbangkan tujuan mereka dan konteks yang mereka miliki terkait situasi yang Anda jelaskan.
 
-Selain memikirkan kategori audiens Anda, Anda juga harus mempertimbangkan saluran yang Anda gunakan untuk berkomunikasi dengan audiens Anda. Pendekatan Anda harus sedikit berbeda jika Anda menulis memo atau email dibandingkan dengan mengadakan pertemuan atau presentasi di konferensi.
+Anda sering kali dapat mengelompokkan audiens ke dalam kategori umum. Dalam sebuah _artikel Harvard Business Review_ berjudul “[Cara Menyampaikan Cerita dengan Data](https://hbr.org/2013/04/how-to-tell-a-story-with-data),” Jim Stikeleather, Strategis Eksekutif Dell, mengidentifikasi lima kategori audiens.
 
-Selain memahami audiens Anda, mengetahui bagaimana Anda akan berkomunikasi dengan mereka (menggunakan komunikasi satu arah atau dua arah) juga sangat penting.
+ - **Pemula**: baru mengenal topik ini, tetapi tidak ingin
+   penyederhanaan yang berlebihan
+ - **Umum**: mengetahui topiknya, tetapi mencari gambaran umum
+   pemahaman dan tema utama
+ - **Manajerial**: menginginkan pemahaman mendalam yang dapat ditindaklanjuti tentang kerumitan dan
+   keterkaitan, serta akses ke detail
+ - **Pakar**: menginginkan eksplorasi dan penemuan lebih lanjut, serta lebih sedikit penyampaian cerita dengan
+   detail yang sangat banyak
+ - **Eksekutif**: hanya punya waktu untuk memahami signifikansi dan kesimpulan dari
+   probabilitas berbobot
 
-Jika Anda berkomunikasi dengan audiens mayoritas Pemula dan menggunakan komunikasi satu arah, Anda harus terlebih dahulu mendidik audiens dan memberikan konteks yang tepat. Kemudian Anda harus menyajikan data Anda kepada mereka dan menjelaskan apa arti data Anda dan mengapa data Anda penting. Dalam situasi ini, Anda mungkin ingin sangat fokus pada kejelasan, karena audiens Anda tidak akan dapat mengajukan pertanyaan langsung.
+Kategori-kategori ini dapat membantu menentukan cara Anda menyajikan data kepada audiens. 
 
-Jika Anda berkomunikasi dengan audiens mayoritas Manajerial dan menggunakan komunikasi dua arah, Anda mungkin tidak perlu mendidik audiens Anda atau memberikan banyak konteks. Anda mungkin dapat langsung membahas data yang telah Anda kumpulkan dan mengapa data tersebut penting. Namun, dalam skenario ini, Anda harus fokus pada pengaturan waktu dan mengendalikan presentasi Anda. Ketika menggunakan komunikasi dua arah (terutama dengan audiens Manajerial yang mencari "pemahaman mendalam yang dapat ditindaklanjuti tentang detail dan hubungan antar elemen dengan akses ke rincian"), pertanyaan mungkin muncul selama interaksi Anda yang dapat membawa diskusi ke arah yang tidak terkait dengan cerita yang Anda coba sampaikan. Ketika ini terjadi, Anda dapat mengambil tindakan dan mengarahkan kembali diskusi ke cerita Anda.
+Selain memikirkan kategori audiens, Anda juga perlu mempertimbangkan saluran yang digunakan untuk berkomunikasi dengan mereka. Pendekatan Anda sebaiknya sedikit berbeda jika menulis memo atau email dibandingkan dengan mengadakan rapat atau melakukan presentasi di konferensi. 
+
+Selain memahami audiens, mengetahui cara Anda akan berkomunikasi dengan mereka (menggunakan komunikasi satu arah atau dua arah) juga sangat penting.
+
+Jika sebagian besar audiens Anda adalah Pemula dan Anda menggunakan komunikasi satu arah, Anda harus terlebih dahulu memberi mereka pengetahuan dasar dan konteks yang tepat. Kemudian, sajikan data dan jelaskan makna serta pentingnya data tersebut. Dalam situasi ini, Anda mungkin perlu berfokus penuh pada kejelasan, karena audiens tidak akan dapat mengajukan pertanyaan langsung kepada Anda.
+
+Jika sebagian besar audiens Anda adalah kelompok Manajerial dan Anda menggunakan komunikasi dua arah, Anda mungkin tidak perlu mengedukasi audiens atau memberikan banyak konteks. Anda mungkin bisa langsung membahas data yang telah dikumpulkan dan alasan pentingnya data tersebut. Namun, dalam situasi ini, Anda perlu berfokus pada pengaturan waktu dan mengendalikan presentasi. Saat menggunakan komunikasi dua arah (terutama dengan audiens Manajerial yang menginginkan “pemahaman mendalam yang dapat ditindaklanjuti tentang kerumitan dan keterkaitan, serta akses ke detail”) pertanyaan mungkin muncul selama interaksi dan mengarahkan diskusi ke hal yang tidak berkaitan dengan cerita yang ingin Anda sampaikan. Jika ini terjadi, Anda dapat mengarahkan diskusi kembali ke jalur yang sesuai dengan cerita Anda.
+
 
 ### 2. Mulailah dengan Tujuan Akhir
-Memulai dengan tujuan akhir berarti memahami apa yang ingin audiens Anda ambil dari komunikasi Anda sebelum Anda mulai berbicara dengan mereka. Memikirkan dengan matang apa yang ingin audiens Anda pahami sebelumnya dapat membantu Anda menyusun cerita yang dapat diikuti oleh audiens Anda. Memulai dengan tujuan akhir cocok untuk komunikasi satu arah maupun dua arah.
 
-Bagaimana cara memulai dengan tujuan akhir? Sebelum menyampaikan data Anda, tuliskan poin-poin utama yang ingin Anda sampaikan. Kemudian, setiap langkah saat Anda mempersiapkan cerita yang ingin Anda sampaikan dengan data Anda, tanyakan pada diri Anda, "Bagaimana ini terintegrasi ke dalam cerita yang saya sampaikan?"
+Memulai dengan tujuan akhir berarti memahami hal-hal yang Anda ingin audiens pahami sebelum mulai berkomunikasi dengan mereka. Memikirkan terlebih dahulu hal yang ingin Anda sampaikan kepada audiens dapat membantu Anda merangkai cerita yang mudah mereka ikuti. Memulai dengan tujuan akhir cocok untuk komunikasi satu arah maupun dua arah.
 
-Perlu Diingat – Meskipun memulai dengan tujuan akhir adalah ideal, Anda tidak ingin hanya menyampaikan data yang mendukung poin yang ingin Anda sampaikan. Ini disebut Cherry-Picking, yaitu ketika seorang komunikator hanya menyampaikan data yang mendukung argumen mereka dan mengabaikan data lainnya.
+Bagaimana cara memulai dengan tujuan akhir? Sebelum mengomunikasikan data, tuliskan poin-poin utama yang ingin Anda sampaikan. Lalu, setiap kali menyiapkan cerita yang ingin disampaikan dengan data, tanyakan kepada diri sendiri, “Bagaimana bagian ini terhubung dengan cerita yang saya sampaikan?”
 
-Jika semua data yang Anda kumpulkan jelas mendukung poin yang ingin Anda sampaikan, itu bagus. Tetapi jika ada data yang Anda kumpulkan yang tidak mendukung poin Anda, atau bahkan mendukung argumen yang berlawanan, Anda juga harus menyampaikan data tersebut. Jika ini terjadi, jujurlah kepada audiens Anda dan beri tahu mereka mengapa Anda tetap memilih cerita Anda meskipun tidak semua data mendukungnya.
+Perlu diperhatikan – Meskipun ideal untuk memulai dengan tujuan akhir, jangan hanya mengomunikasikan data yang mendukung poin-poin utama yang ingin Anda sampaikan. Tindakan ini disebut memilih-milih data (cherry-picking), yaitu ketika komunikator hanya menyampaikan data yang mendukung argumen yang ingin dibuat dan mengabaikan data lainnya.
 
-### 3. Pendekatan Seperti Cerita Nyata
-Cerita tradisional biasanya memiliki 5 fase. Anda mungkin pernah mendengar fase-fase ini disebut sebagai Eksposisi, Aksi Meningkat, Klimaks, Aksi Menurun, dan Penutup. Atau lebih mudah diingat sebagai Konteks, Konflik, Klimaks, Penutupan, Kesimpulan. Ketika menyampaikan data dan cerita Anda, Anda dapat mengambil pendekatan serupa.
+Sampaikan bukti yang menentang maupun yang mendukung poin-poin utama yang ingin Anda sampaikan. Revisi atau beri batasan pada kesimpulan Anda jika bukti mengharuskannya, dan jelaskan hal-hal yang masih belum pasti. Cerita harus mengikuti bukti, bukan sebaliknya.
 
-Anda dapat memulai dengan konteks, menetapkan latar belakang, dan memastikan audiens Anda berada di halaman yang sama. Kemudian perkenalkan konflik. Mengapa Anda perlu mengumpulkan data ini? Masalah apa yang Anda coba selesaikan? Setelah itu, klimaks. Apa data tersebut? Apa arti data tersebut? Solusi apa yang disarankan oleh data tersebut? Kemudian Anda sampai pada penutupan, di mana Anda dapat mengulangi masalah dan solusi yang diusulkan. Terakhir, kita sampai pada kesimpulan, di mana Anda dapat merangkum poin-poin utama dan langkah-langkah berikutnya yang Anda rekomendasikan kepada tim.
+
+### 3. Perlakukan Seperti Cerita Sungguhan
+
+Cerita tradisional memiliki 5 tahap. Anda mungkin pernah mendengar tahap-tahap ini disebut pengenalan, konflik meningkat, klimaks, konflik mereda, dan penyelesaian. Atau, versi yang lebih mudah diingat: konteks, konflik, klimaks, penyelesaian, kesimpulan. Saat mengomunikasikan data dan cerita Anda, Anda dapat menggunakan pendekatan serupa. 
+
+Anda dapat memulai dengan konteks, membangun latar, dan memastikan semua audiens memiliki pemahaman yang sama. Lalu, perkenalkan konfliknya. Mengapa Anda perlu mengumpulkan data ini? Masalah apa yang ingin Anda selesaikan? Setelah itu, masuk ke klimaks. Apa datanya? Apa makna data tersebut? Solusi apa yang menurut data perlu kita lakukan? Kemudian, sampai pada penyelesaian, saat Anda dapat mengulangi masalah dan solusi yang diusulkan(tersebut). Terakhir, kita sampai pada kesimpulan, saat Anda dapat merangkum poin-poin utama dan langkah selanjutnya yang Anda sarankan agar tim lakukan.
 
 ### 4. Gunakan Kata & Frasa yang Bermakna
-Jika Anda dan saya bekerja bersama pada sebuah produk, dan saya berkata kepada Anda, "Pengguna kita membutuhkan waktu lama untuk mendaftar di platform kita," berapa lama menurut Anda "waktu lama" itu? Satu jam? Seminggu? Sulit untuk mengetahui. Bagaimana jika saya mengatakan itu kepada seluruh audiens? Setiap orang dalam audiens mungkin memiliki gagasan yang berbeda tentang berapa lama waktu yang dibutuhkan pengguna untuk mendaftar di platform kita.
 
-Sebaliknya, bagaimana jika saya berkata, "Pengguna kita membutuhkan waktu rata-rata 3 menit untuk mendaftar dan mulai menggunakan platform kita."
+Jika kita bekerja sama mengembangkan suatu produk dan saya berkata kepada Anda, “Pengguna kita butuh waktu lama untuk mulai menggunakan platform kita,” berapa lama kira-kira “waktu lama” itu menurut Anda? Satu jam? Satu minggu? Sulit diketahui. Bagaimana jika saya mengatakan hal itu kepada seluruh audiens? Setiap orang mungkin memiliki perkiraan berbeda tentang berapa lama waktu yang dibutuhkan pengguna untuk mulai menggunakan platform kita. 
 
-Pesan itu lebih jelas. Ketika berkomunikasi menggunakan data, mudah untuk berpikir bahwa semua orang dalam audiens Anda berpikir seperti Anda. Tetapi itu tidak selalu terjadi. Menyampaikan kejelasan tentang data Anda dan apa artinya adalah salah satu tanggung jawab Anda sebagai komunikator. Jika data atau cerita Anda tidak jelas, audiens Anda akan kesulitan untuk mengikuti, dan kemungkinan besar mereka tidak akan memahami poin-poin utama Anda.
+Sebagai gantinya, bagaimana jika saya berkata, “Rata-rata, pengguna kita hanya butuh 3 menit untuk mendaftar dan mulai menggunakan platform kita.”
 
-Anda dapat menyampaikan data dengan lebih jelas ketika Anda menggunakan kata dan frasa yang bermakna, bukan yang samar. Berikut adalah beberapa contohnya:
+Pesan tersebut lebih jelas. Saat mengomunikasikan data, mudah untuk beranggapan bahwa semua orang di audiens berpikir seperti Anda. Namun, tidak selalu demikian. Memperjelas data dan maknanya adalah salah satu tanggung jawab Anda sebagai komunikator. Jika data atau cerita Anda tidak jelas, audiens akan kesulitan mengikutinya dan kemungkinan mereka memahami poin-poin utama yang ingin Anda sampaikan pun lebih kecil. 
 
-- Kami memiliki tahun yang *mengagumkan*!
-  - Seseorang mungkin berpikir bahwa tahun yang mengagumkan berarti peningkatan pendapatan sebesar 2% - 3%, sementara orang lain mungkin berpikir itu berarti peningkatan sebesar 50% - 60%.
-- Tingkat keberhasilan pengguna kami meningkat *secara dramatis*.
-  - Seberapa besar peningkatan yang dianggap dramatis?
-- Proyek ini akan membutuhkan upaya yang *signifikan*.
-  - Seberapa besar upaya yang dianggap signifikan?
+Anda dapat mengomunikasikan data dengan lebih jelas jika menggunakan kata dan frasa yang bermakna, bukan yang samar. Berikut beberapa contohnya. 
 
-Menggunakan kata-kata yang samar mungkin berguna sebagai pengantar untuk data yang lebih rinci, atau sebagai ringkasan dari cerita yang baru saja Anda sampaikan. Tetapi pertimbangkan untuk memastikan bahwa setiap bagian dari presentasi Anda jelas bagi audiens Anda.
+ - Kita mengalami *luar biasa* tahun! 
+	 - Seseorang mungkin mengartikan tahun yang luar biasa sebagai peningkatan pendapatan sebesar 2%–3%, sementara orang lain mungkin mengartikannya sebagai peningkatan sebesar 50%–60%. 
+ - Tingkat keberhasilan pengguna kita meningkat *drastis*.
+	 - Seberapa besar peningkatan yang dimaksud dengan peningkatan drastis?
+ - Upaya ini akan membutuhkan *besar* besarnya upaya.
+	 - Seberapa besar upaya yang dimaksud dengan upaya besar?
+
+Kata-kata yang samar dapat berguna sebagai pengantar untuk data lanjutan atau sebagai rangkuman cerita yang baru saja Anda sampaikan. Namun, pastikan setiap bagian presentasi Anda jelas bagi audiens. 
+ 
 
 ### 5. Gunakan Emosi
-Emosi adalah kunci dalam mendongeng. Ini bahkan lebih penting ketika Anda menceritakan sebuah cerita dengan data. Ketika Anda berkomunikasi menggunakan data, semuanya berfokus pada poin-poin utama yang ingin Anda sampaikan kepada audiens Anda. Ketika Anda membangkitkan emosi pada audiens, itu membantu mereka berempati dan membuat mereka lebih mungkin untuk mengambil tindakan. Emosi juga meningkatkan kemungkinan bahwa audiens akan mengingat pesan Anda.
 
-Anda mungkin pernah mengalami ini sebelumnya dengan iklan TV. Beberapa iklan sangat menyentuh dan menggunakan emosi sedih untuk terhubung dengan audiens mereka dan membuat data yang mereka sampaikan benar-benar menonjol. Atau, beberapa iklan yang sangat ceria dan bahagia mungkin membuat Anda mengasosiasikan data mereka dengan perasaan bahagia.
+Emosi adalah kunci dalam penyampaian cerita. Hal ini bahkan lebih penting saat Anda menyampaikan cerita dengan data. Saat mengomunikasikan data, semuanya berfokus pada hal-hal yang ingin Anda pahami oleh audiens. Membangkitkan emosi audiens membantu mereka berempati dan membuat mereka lebih mungkin bertindak. Emosi juga meningkatkan kemungkinan audiens mengingat pesan Anda. 
 
-Bagaimana cara menggunakan emosi saat berkomunikasi menggunakan data? Berikut adalah beberapa cara:
+Anda mungkin pernah melihatnya dalam iklan TV. Beberapa iklan bernuansa muram dan menggunakan emosi sedih untuk terhubung dengan audiens serta membuat data yang disajikan benar-benar menonjol. Iklan lainnya mungkin bernada ceria dan bahagia sehingga membuat Anda mengaitkan data mereka dengan perasaan bahagia. 
 
-- Gunakan Testimoni dan Cerita Pribadi
-  - Saat mengumpulkan data, cobalah untuk mengumpulkan data kuantitatif dan kualitatif, dan integrasikan kedua jenis data tersebut saat Anda berkomunikasi. Jika data Anda terutama kuantitatif, carilah cerita dari individu untuk mempelajari lebih lanjut tentang pengalaman mereka dengan apa pun yang data Anda sampaikan.
-- Gunakan Gambar
-  - Gambar membantu audiens membayangkan diri mereka dalam situasi tertentu. Ketika Anda menggunakan gambar, Anda dapat mendorong audiens menuju emosi yang Anda rasa harus mereka miliki tentang data Anda.
-- Gunakan Warna
-  - Warna yang berbeda membangkitkan emosi yang berbeda. Warna-warna populer dan emosi yang mereka bangkitkan adalah sebagai berikut. Perlu diingat, warna dapat memiliki makna yang berbeda di budaya yang berbeda.
-    - Biru biasanya membangkitkan emosi damai dan kepercayaan
-    - Hijau biasanya terkait dengan alam dan lingkungan
-    - Merah biasanya melambangkan gairah dan kegembiraan
-    - Kuning biasanya melambangkan optimisme dan kebahagiaan
+Bagaimana cara menggunakan emosi saat mengomunikasikan data? Berikut beberapa caranya. 
 
-# Studi Kasus Komunikasi
-Emerson adalah seorang Manajer Produk untuk aplikasi seluler. Emerson menyadari bahwa pelanggan mengajukan 42% lebih banyak keluhan dan laporan bug pada akhir pekan. Emerson juga menyadari bahwa pelanggan yang mengajukan keluhan yang tidak dijawab setelah 48 jam memiliki kemungkinan 32% lebih besar untuk memberikan peringkat 1 atau 2 di toko aplikasi.
+ - Gunakan Testimoni dan Kisah Pribadi 
+	- Saat mengumpulkan data, cobalah mengumpulkan data kuantitatif maupun kualitatif, lalu padukan keduanya saat berkomunikasi. Jika data Anda terutama bersifat kuantitatif, carilah kisah dari individu untuk mengetahui lebih banyak tentang pengalaman mereka terkait hal yang ditunjukkan oleh data Anda.
+ - Gunakan Gambar
+	 - Gambar membantu audiens membayangkan diri mereka berada dalam suatu situasi. Saat menggunakan
+	   gambar, Anda dapat mengarahkan emosi audiens
+	   yang menurut Anda seharusnya mereka rasakan tentang data Anda.
+ - Gunakan Warna
+	 - Warna yang berbeda membangkitkan emosi yang berbeda. Berikut warna yang umum digunakan beserta emosi yang ditimbulkannya. Perlu diingat bahwa warna dapat memiliki makna berbeda dalam budaya yang berbeda. 
+		 - Biru biasanya membangkitkan perasaan damai dan percaya
+		 - Hijau biasanya berkaitan dengan alam dan lingkungan
+		 - Merah biasanya melambangkan gairah dan semangat
+		 - Kuning biasanya melambangkan optimisme dan kebahagiaan
 
-Setelah melakukan penelitian, Emerson memiliki beberapa solusi yang akan mengatasi masalah tersebut. Emerson mengatur pertemuan selama 30 menit dengan 3 pemimpin perusahaan untuk menyampaikan data dan solusi yang diusulkan.
+## Studi Kasus Komunikasi
 
-Selama pertemuan ini, tujuan Emerson adalah agar para pemimpin perusahaan memahami bahwa 2 solusi berikut dapat meningkatkan peringkat aplikasi, yang kemungkinan besar akan berkontribusi pada peningkatan pendapatan.
+Emerson adalah Manajer Produk untuk aplikasi seluler yang ingin menyelidiki apakah keterlambatan respons pada akhir pekan berkaitan dengan peringkat yang lebih rendah. Untuk latihan menyampaikan cerita, skenario fiktif ini mengasumsikan bahwa pelanggan yang keluhannya tidak dijawab dalam 48 jam memiliki kemungkinan 32% lebih besar untuk memberikan peringkat 1 atau 2 dibandingkan pelanggan yang keluhannya ditanggapi lebih cepat. Ini adalah asumsi ilustratif, bukan hasil perhitungan dari buku kerja.
 
-**Solusi 1.** Mempekerjakan staf layanan pelanggan untuk bekerja pada akhir pekan
+Bagan pertama dalam buku kerja membandingkan 142 keluhan dengan 100 pujian, bukan akhir pekan dengan hari kerja. Bagan tersebut tidak dapat membuktikan klaim bahwa jumlah keluhan pada akhir pekan 42% lebih banyak. Untuk menyelidiki pertanyaan itu, Emerson memerlukan data keluhan bertanggal, waktu respons, peringkat, serta perbandingan yang sesuai, seperti jumlah keluhan per hari atau per pelanggan aktif.
 
-**Solusi 2.** Membeli sistem tiket layanan pelanggan baru di mana staf layanan pelanggan dapat dengan mudah mengidentifikasi keluhan mana yang telah berada dalam antrean paling lama – sehingga mereka dapat mengetahui mana yang harus segera ditangani.
+Setelah melakukan riset, Emerson memiliki beberapa solusi untuk mengatasi masalah tersebut. Emerson menjadwalkan rapat selama 30 menit dengan 3 pimpinan perusahaan untuk menyampaikan data dan solusi yang diusulkan.
 
-Dalam pertemuan tersebut, Emerson menghabiskan 5 menit menjelaskan mengapa memiliki peringkat rendah di toko aplikasi itu buruk, 10 menit menjelaskan proses penelitian dan bagaimana tren diidentifikasi, 10 menit membahas beberapa keluhan pelanggan terbaru, dan 5 menit terakhir hanya membahas secara singkat 2 solusi potensial.
-Apakah ini cara yang efektif bagi Emerson untuk berkomunikasi selama rapat ini?
+Dalam rapat ini, tujuan Emerson adalah menjelaskan bagaimana dua perubahan yang diusulkan dapat meningkatkan waktu respons dan pengalaman pelanggan. Dampaknya terhadap rating dan pendapatan masih perlu diuji.
 
-Selama rapat, salah satu pemimpin perusahaan terlalu fokus pada 10 menit keluhan pelanggan yang disampaikan oleh Emerson. Setelah rapat, keluhan-keluhan ini adalah satu-satunya hal yang diingat oleh pemimpin tim tersebut. Pemimpin perusahaan lainnya lebih banyak memperhatikan penjelasan Emerson tentang proses penelitian. Pemimpin perusahaan ketiga memang mengingat solusi yang diusulkan oleh Emerson, tetapi tidak yakin bagaimana solusi tersebut dapat diimplementasikan.
+**Solusi 1.** Merekrut staf layanan pelanggan untuk bekerja pada akhir pekan
 
-Dalam situasi di atas, terlihat adanya kesenjangan yang signifikan antara apa yang ingin disampaikan Emerson kepada para pemimpin tim, dan apa yang akhirnya mereka tangkap dari rapat tersebut. Di bawah ini adalah pendekatan lain yang dapat dipertimbangkan oleh Emerson.
+**Solusi 2.** Membeli sistem tiket layanan pelanggan baru agar staf layanan pelanggan dapat dengan mudah mengetahui keluhan mana yang paling lama berada dalam antrean—sehingga mereka tahu keluhan mana yang harus segera ditangani.
 
-Bagaimana Emerson dapat meningkatkan pendekatan ini?  
-Konteks, Konflik, Klimaks, Penutupan, Kesimpulan  
-**Konteks** - Emerson dapat menghabiskan 5 menit pertama untuk memperkenalkan keseluruhan situasi dan memastikan bahwa para pemimpin tim memahami bagaimana masalah tersebut memengaruhi metrik yang penting bagi perusahaan, seperti pendapatan.
+Dalam rapat, Emerson menghabiskan 5 menit menjelaskan mengapa rating rendah di toko aplikasi berdampak buruk, 10 menit menjelaskan proses riset dan cara tren diidentifikasi, 10 menit membahas beberapa keluhan pelanggan terbaru, dan 5 menit terakhir menyinggung sekilas 2 solusi yang mungkin.
 
-Ini dapat disampaikan seperti ini: "Saat ini, peringkat aplikasi kita di app store adalah 2,5. Peringkat di app store sangat penting untuk Optimasi App Store, yang memengaruhi seberapa banyak pengguna yang melihat aplikasi kita dalam pencarian, dan bagaimana aplikasi kita dipandang oleh calon pengguna. Dan tentu saja, jumlah pengguna yang kita miliki berhubungan langsung dengan pendapatan."
+Apakah cara Emerson berkomunikasi dalam rapat ini efektif?
 
-**Konflik** Emerson kemudian dapat melanjutkan dengan berbicara selama sekitar 5 menit tentang konflik.
+Selama rapat, salah satu pimpinan perusahaan terpaku pada 10 menit yang dihabiskan Emerson untuk membahas keluhan pelanggan. Setelah rapat, hanya keluhan-keluhan itu yang diingat pimpinan tersebut. Pimpinan perusahaan lainnya terutama berfokus pada penjelasan Emerson tentang proses riset. Pimpinan perusahaan ketiga memang mengingat solusi yang diusulkan Emerson, tetapi tidak yakin bagaimana solusi tersebut dapat diterapkan. 
 
-Ini dapat disampaikan seperti ini: “Pengguna mengirimkan 42% lebih banyak keluhan dan laporan bug pada akhir pekan. Pelanggan yang mengirimkan keluhan yang tidak ditanggapi dalam waktu 48 jam memiliki kemungkinan 32% lebih kecil untuk memberikan peringkat di atas 2 di app store. Meningkatkan peringkat aplikasi kita di app store menjadi 4 akan meningkatkan visibilitas kita sebesar 20-30%, yang saya perkirakan akan meningkatkan pendapatan sebesar 10%." Tentu saja, Emerson harus siap untuk membenarkan angka-angka ini.
+Dalam situasi di atas, terlihat bahwa ada kesenjangan besar antara hal yang ingin disampaikan Emerson kepada para pimpinan tim dan hal yang akhirnya mereka tangkap dari rapat. Di bawah ini adalah pendekatan lain yang dapat dipertimbangkan Emerson.
 
-**Klimaks** Setelah memberikan dasar-dasar, Emerson kemudian dapat beralih ke Klimaks selama sekitar 5 menit.
+Bagaimana Emerson dapat memperbaiki pendekatan ini? 
+Konteks, Konflik, Klimaks, Penutup, Kesimpulan
+**Konteks** - Emerson dapat menggunakan 5 menit pertama untuk memperkenalkan keseluruhan situasi dan memastikan para pimpinan tim memahami bagaimana masalah tersebut memengaruhi metrik penting bagi perusahaan, seperti pendapatan. 
 
-Emerson dapat memperkenalkan solusi yang diusulkan, menjelaskan bagaimana solusi tersebut akan mengatasi masalah yang telah diuraikan, bagaimana solusi tersebut dapat diimplementasikan ke dalam alur kerja yang ada, berapa biaya solusi tersebut, apa ROI dari solusi tersebut, dan mungkin bahkan menunjukkan beberapa tangkapan layar atau wireframe tentang bagaimana solusi tersebut akan terlihat jika diimplementasikan. Emerson juga dapat membagikan testimoni dari pengguna yang keluhannya ditanggapi lebih dari 48 jam, dan bahkan testimoni dari perwakilan layanan pelanggan saat ini di perusahaan yang memiliki komentar tentang sistem tiket yang ada.
+Situasinya dapat dijabarkan seperti ini: "Saat ini, rating aplikasi kita di toko aplikasi adalah 2,5. Rating di toko aplikasi sangat penting untuk App Store Optimization, yang memengaruhi berapa banyak pengguna yang melihat aplikasi kita di hasil pencarian dan bagaimana calon pengguna memandang aplikasi kita. Dan tentu saja, jumlah pengguna kita berkaitan langsung dengan pendapatan."
 
-**Penutupan** Sekarang Emerson dapat menghabiskan 5 menit untuk mengulang kembali masalah yang dihadapi perusahaan, meninjau kembali solusi yang diusulkan, dan mengulas mengapa solusi tersebut adalah yang paling tepat.
+**Konflik** Selanjutnya, Emerson dapat menggunakan sekitar 5 menit untuk membahas konflik.
 
-**Kesimpulan** Karena ini adalah rapat dengan beberapa pemangku kepentingan di mana komunikasi dua arah akan digunakan, Emerson kemudian dapat merencanakan untuk menyisakan 10 menit untuk sesi tanya jawab, untuk memastikan bahwa segala sesuatu yang membingungkan bagi para pemimpin tim dapat diklarifikasi sebelum rapat selesai.
+Penyampaiannya dapat seperti ini: “Hipotesis kami adalah bahwa keterlambatan respons berkontribusi pada rating yang lebih rendah. Skenario ini mengasumsikan kemungkinan mendapat rating 1 atau 2 sebesar 32% lebih tinggi ketika keluhan tidak dijawab setelah 48 jam. Kita perlu memverifikasi perbandingan itu dan menyelidiki waktu respons pada akhir pekan sebelum merekomendasikan perubahan jumlah staf.” Kenaikan relatif sebesar 32% bukanlah kenaikan 32 poin persentase. Perkiraan apa pun tentang visibilitas atau pendapatan juga memerlukan bukti dan pernyataan ketidakpastian.
 
-Jika Emerson menggunakan pendekatan #2, kemungkinan besar para pemimpin tim akan menangkap dari rapat tersebut apa yang memang ingin disampaikan oleh Emerson – bahwa cara menangani keluhan dan bug dapat ditingkatkan, dan ada 2 solusi yang dapat diterapkan untuk mewujudkan peningkatan tersebut. Pendekatan ini akan jauh lebih efektif dalam menyampaikan data dan cerita yang ingin disampaikan oleh Emerson.
+**Klimaks** Setelah meletakkan dasar pembahasan, Emerson dapat melanjutkan ke bagian Klimaks selama sekitar 5 menit. 
 
-# Kesimpulan  
-### Ringkasan poin utama  
-- Berkomunikasi berarti menyampaikan atau bertukar informasi.  
-- Saat berkomunikasi menggunakan data, tujuan Anda seharusnya bukan hanya menyampaikan angka kepada audiens Anda. Tujuan Anda adalah menyampaikan sebuah cerita yang didasarkan pada data Anda.  
-- Ada 2 jenis komunikasi, Komunikasi Satu Arah (informasi disampaikan tanpa niat untuk mendapatkan tanggapan) dan Komunikasi Dua Arah (informasi disampaikan bolak-balik).  
-- Ada banyak strategi yang dapat Anda gunakan untuk menceritakan sebuah cerita dengan data Anda, 5 strategi yang telah kita bahas adalah:  
-  - Pahami Audiens Anda, Media Anda, & Metode Komunikasi Anda  
-  - Mulailah dengan Akhir dalam Pikiran  
-  - Pendekatan Seperti Sebuah Cerita Nyata  
-  - Gunakan Kata & Frasa yang Bermakna  
-  - Gunakan Emosi  
+Emerson dapat memperkenalkan solusi yang diusulkan, menjelaskan bagaimana solusi tersebut akan mengatasi masalah yang telah dipaparkan, bagaimana solusi itu dapat diterapkan ke dalam alur kerja yang ada, berapa biayanya, berapa ROI-nya, dan bahkan menunjukkan beberapa tangkapan layar atau wireframe yang menggambarkan tampilan solusi tersebut setelah diterapkan. Emerson juga dapat membagikan testimoni dari pengguna yang keluhannya membutuhkan waktu lebih dari 48 jam untuk ditangani, serta testimoni dari staf layanan pelanggan di perusahaan saat ini yang memiliki komentar tentang sistem tiket yang digunakan. 
 
-### Sumber Belajar yang Direkomendasikan  
-[The Five C's of Storytelling - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)  
+**Penutup** Kini Emerson dapat menggunakan 5 menit untuk menyatakan kembali masalah yang dihadapi perusahaan, meninjau kembali solusi yang diusulkan, dan menjelaskan alasan solusi tersebut merupakan pilihan yang tepat. 
 
-[1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)  
+**Kesimpulan** Karena ini adalah rapat dengan beberapa pemangku kepentingan yang melibatkan komunikasi dua arah, Emerson dapat menyediakan 10 menit untuk sesi tanya jawab guna memastikan hal-hal yang membingungkan para pimpinan tim dapat dijelaskan sebelum rapat berakhir. 
 
-[How to Tell a Story with Data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)  
+Jika Emerson menggunakan pendekatan #2, kemungkinan besar para pimpinan tim akan menangkap hal yang memang ingin disampaikan Emerson melalui rapat tersebut—bahwa cara penanganan keluhan dan bug dapat diperbaiki, dan ada 2 solusi yang dapat diterapkan untuk mewujudkannya. Pendekatan ini akan jauh lebih efektif untuk menyampaikan data dan cerita yang ingin disampaikan Emerson.  
 
-[Two-Way Communication: 4 Tips for a More Engaged Workplace (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)  
 
-[6 succinct steps to great data storytelling - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)  
+## Kesimpulan
 
-[How to Tell a Story With Data | Lucidchart Blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)  
+### Ringkasan poin-poin utama
 
-[6 Cs of Effective Storytelling on Social Media | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)  
+ - Berkomunikasi berarti menyampaikan atau bertukar informasi.
+ - Saat mengomunikasikan data, tujuan Anda seharusnya bukan sekadar menyampaikan angka kepada audiens. Tujuan Anda adalah menyampaikan cerita yang didukung oleh data. 
+ - Ada 2 jenis komunikasi: Komunikasi Satu Arah (informasi disampaikan tanpa mengharapkan tanggapan) dan Komunikasi Dua Arah (informasi disampaikan secara timbal balik.)
+ - Ada banyak strategi yang dapat Anda gunakan untuk bercerita dengan data. Berikut 5 strategi yang telah kita bahas:
+	 - Pahami Audiens, Media, & Metode Komunikasi Anda
+	 - Mulailah dengan Tujuan Akhir dalam Pikiran
+	 - Perlakukan seperti Cerita yang Sesungguhnya
+	 - Gunakan Kata & Frasa yang Bermakna
+	 - Gunakan Emosi
 
-[The Importance of Emotions In Presentations | Ethos3 - A Presentation Training and Design Agency](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)  
+### Sumber yang Direkomendasikan untuk Belajar Mandiri
 
-[Data storytelling: linking emotions and rational decisions (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)  
+[Lima C dalam Bercerita - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
 
-[Emotional Advertising: How Brands Use Feelings to Get People to Buy (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)  
+[1.4 Tanggung Jawab Anda sebagai Komunikator – Komunikasi Bisnis untuk Kesuksesan (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)
 
-[Choosing Colors for Your Presentation Slides | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)  
+[Cara Bercerita dengan Data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)
 
-[How To Present Data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)  
+[Komunikasi Dua Arah: 4 Tips untuk Tempat Kerja yang Lebih Terlibat (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)
 
-[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)  
+[6 langkah ringkas untuk penceritaan data yang hebat - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)
 
-[The Power of Story for Your Data (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)  
+[Cara Bercerita dengan Data | Blog Lucidchart](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)
 
-[Common Mistakes in Data Presentation (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)  
+[6 C untuk Bercerita Secara Efektif di Media Sosial | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)
 
-[Infographic: Here are 15 Common Data Fallacies to Avoid (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)  
+[Pentingnya Emosi dalam Presentasi | Ethos3 - Agensi Pelatihan dan Desain Presentasi](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
 
-[Cherry Picking: When People Ignore Evidence that They Dislike – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)  
+[Penceritaan data: menghubungkan emosi dan keputusan rasional (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)
 
-[Tell Stories with Data: Communication in Data Science | by Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)  
+[Iklan Emosional: Cara Merek Memanfaatkan Perasaan agar Orang Membeli (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)
 
-[1. Communicating Data - Communicating Data with Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)  
+[Memilih Warna untuk Slide Presentasi Anda | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)
 
-## [Kuis setelah kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/31)  
+[Cara Menyajikan Data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)
 
-Tinjau kembali apa yang baru saja Anda pelajari dengan Kuis Setelah Kuliah di atas!  
+[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)
 
-## Tugas  
+[Kekuatan Cerita untuk Data Anda (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)
 
-[Market Research](assignment.md)  
+[Kesalahan Umum dalam Penyajian Data (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)
+
+[Infografik: Berikut 15 Kekeliruan Data Umum yang Perlu Dihindari (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)
+
+[Memilih Data yang Mendukung: Ketika Orang Mengabaikan Bukti yang Tidak Mereka Sukai – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)
+
+[Bercerita dengan Data: Komunikasi dalam Ilmu Data | oleh Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)
+
+[1. Mengomunikasikan Data - Mengomunikasikan Data dengan Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)
+
+## [Kuis setelah kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/31)
+
+Tinjau kembali materi yang baru saja Anda pelajari dengan Kuis setelah Kuliah di atas!
+
+
+## Tugas
+
+[Ceritakan sebuah kisah](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang berwenang. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

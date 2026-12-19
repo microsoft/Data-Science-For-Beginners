@@ -11,6 +11,7 @@
 ## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Wat zijn data?
+
 In ons dagelijks leven zijn we voortdurend omringd door data. De tekst die je nu leest, is data. De lijst met telefoonnummers van je vrienden op je smartphone is data, net als de huidige tijd op je horloge. Als mensen werken we van nature met data, bijvoorbeeld door ons geld te tellen of brieven aan onze vrienden te schrijven.
 
 Met de komst van computers werden data echter veel belangrijker. De belangrijkste taak van computers is het uitvoeren van berekeningen, maar daarvoor hebben ze data nodig. Daarom moeten we begrijpen hoe computers data opslaan en verwerken.
@@ -33,6 +34,7 @@ Deze definitie benadrukt de volgende belangrijke aspecten van data science:
 > Een ander belangrijk aspect van data science is dat het onderzoekt hoe data met behulp van computers kunnen worden verzameld, opgeslagen en verwerkt. Terwijl statistiek ons de wiskundige basis geeft, past data science wiskundige concepten toe om daadwerkelijk inzichten uit data te halen.
 
 Een manier (toegeschreven aan [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) om naar data science te kijken, is het te beschouwen als een afzonderlijk wetenschappelijk paradigma:
+
 * **Empirisch**, waarbij we vooral vertrouwen op waarnemingen en resultaten van experimenten
 * **Theoretisch**, waarbij nieuwe concepten voortkomen uit bestaande wetenschappelijke kennis
 * **Computationeel**, waarbij we nieuwe principes ontdekken op basis van computationele experimenten
@@ -45,51 +47,50 @@ Omdat data overal aanwezig zijn, is data science zelf ook een breed vakgebied da
 <dl>
 <dt>Databases</dt>
 <dd>
-Een belangrijke vraag is <b>hoe de data moeten worden opgeslagen</b> oftewel hoe ze zo kunnen worden gestructureerd dat ze sneller kunnen worden verwerkt. Er zijn verschillende soorten databases voor gestructureerde en ongestructureerde data, die <a href="../../2-Working-With-Data/README.md">we in onze cursus zullen behandelen</a>.
+Een cruciale overweging is <b>hoe je</b> de gegevens opslaat, d.w.z. hoe je ze zo structureert dat ze sneller kunnen worden verwerkt. Er zijn verschillende soorten databases die gestructureerde en ongestructureerde gegevens opslaan, die <a href="../../2-Working-With-Data/README.md">we in onze cursus zullen behandelen</a>.
 </dd>
 <dt>Big data</dt>
 <dd>
-Vaak moeten we zeer grote hoeveelheden data met een relatief eenvoudige structuur opslaan en verwerken. Er zijn speciale methoden en hulpmiddelen om die data gedistribueerd op een cluster van computers op te slaan en efficiënt te verwerken.
+Vaak moeten we zeer grote hoeveelheden gegevens met een relatief eenvoudige structuur opslaan en verwerken. Er zijn speciale benaderingen en hulpmiddelen om die gegevens op een computercluster op een gedistribueerde manier op te slaan en efficiënt te verwerken.
 </dd>
 <dt>Machine learning</dt>
 <dd>
-Een manier om inzicht te krijgen in data is om <b>een model te bouwen</b> dat een gewenste uitkomst kan voorspellen. Het ontwikkelen van modellen op basis van data wordt <b>machine learning</b>genoemd. Bekijk eventueel ons curriculum <a href="https://aka.ms/ml-beginners">Machine Learning for Beginners</a> om er meer over te leren.
+Een manier om gegevens te begrijpen is <b>een model te bouwen</b> dat een gewenste uitkomst kan voorspellen. Het ontwikkelen van modellen op basis van gegevens heet <b>machine learning</b>. Misschien wilt u eens kijken naar ons lesprogramma <a href="https://aka.ms/ml-beginners">Machine learning voor beginners</a> om er meer over te leren.
 </dd>
 <dt>Kunstmatige intelligentie</dt>
 <dd>
-Kunstmatige intelligentie (AI) is ook afhankelijk van data en omvat het bouwen van zeer complexe modellen die menselijke denkprocessen nabootsen. Machine learning is een onderdeel van AI. Met AI-methoden kunnen we ongestructureerde data (bijvoorbeeld natuurlijke taal) vaak omzetten in gestructureerde inzichten.
+Kunstmatige intelligentie (KI) ontwikkelt systemen die taken uitvoeren zoals redeneren, waarnemen en taal verwerken. Sommige benaderingen maken gebruik van geleerde modellen; andere van expliciete regels. Machine learning is een onderdeel van AI. Deze systemen kunnen helpen om gestructureerde informatie uit tekst of afbeeldingen te halen, maar hun voorspellingen tonen geen begrip zoals dat van mensen aan.
 </dd>
 <dt>Visualisatie</dt>
 <dd>
-Grote hoeveelheden data zijn voor mensen moeilijk te bevatten, maar door nuttige visualisaties van die data te maken, kunnen we ze beter begrijpen en conclusies trekken. Daarom is het belangrijk om veel manieren te kennen om informatie te visualiseren. Dit behandelen we in <a href="../../3-Data-Visualization/README.md">sectie 3</a> van onze cursus. Verwante vakgebieden zijn onder meer <b>infographics</b>en <b>mens-computerinteractie</b> in het algemeen. 
+Enorme hoeveelheden gegevens zijn voor mensen onbegrijpelijk, maar zodra we met die gegevens nuttige visualisaties maken, kunnen we ze beter begrijpen en conclusies trekken. Daarom is het belangrijk om veel manieren te kennen om informatie te visualiseren — iets wat we zullen behandelen in <a href="../../3-Data-Visualization/README.md">Sectie 3</a> van onze cursus. Aanverwante vakgebieden zijn ook <b>infographics</b>, en <b>mens-computerinteractie</b> in het algemeen. 
 </dd>
 </dl>
 
 ## Soorten data
 
-Zoals we al hebben vermeld, zijn data overal. We moeten ze alleen op de juiste manier vastleggen!  Het is nuttig onderscheid te maken tussen **gestructureerde** en **ongestructureerde** data. De eerste worden meestal in een goed gestructureerde vorm weergegeven, vaak als een of meer tabellen, terwijl de tweede slechts een verzameling bestanden zijn. Soms spreken we ook over **semigestructureerde** data, die een bepaalde structuur hebben die sterk kan variëren.
+Zoals we al hebben vermeld, is data overal. Het is nuttig onderscheid te maken tussen **gestructureerde** en **ongestructureerde** representaties. Gestructureerde data volgt een gedefinieerd schema, vaak in de vorm van een tabel of een verzameling tabellen. Ongestructureerde inhoud, zoals proza of een afbeelding, volgt niet rechtstreeks een tabellair schema. **Semigestructureerde** data maakt gebruik van kenmerken zoals benoemde velden of tags zonder noodzakelijkerwijs één vaste tabelindeling te delen. Een bestand kan elk van deze representaties bevatten.
 
 | Gestructureerd                                                                   | Semigestructureerd                                                                                | Ongestructureerd                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Lijst met personen en hun telefoonnummers                                      | Wikipedia-pagina's met links                                                                     | Tekst van de Encyclopaedia Britannica        |
-| Temperatuur in alle kamers van een gebouw, elke minuut gedurende de afgelopen 20 jaar | Verzameling wetenschappelijke artikelen in JSON-formaat met auteurs, publicatiedatum en samenvatting | Gedeelde bestandsopslag met bedrijfsdocumenten     |
-| Data over de leeftijd en het geslacht van alle personen die het gebouw betreden                  | Internetpagina's                                                                                 | Ruwe videostream van een beveiligingscamera |
+| Lijst met personen en hun telefoonnummers                                      | Wikipedia-pagina's met links                                                                     | Tekst van Encyclopaedia Britannica        |
+| Temperatuur in alle kamers van een gebouw, elke minuut gedurende de afgelopen 20 jaar | Collectie wetenschappelijke artikelen in JSON-indeling, met auteurs, publicatiedatum en samenvatting | Bestandsdeling met bedrijfsdocumenten     |
+| Aantal bezoekers dat per uur een gebouw binnenkomt                              | Internetpagina's                                                                                 | Afbeeldingen die met toestemming zijn gebruikt             |
 
 ## Waar vind je data?
 
 Er zijn veel mogelijke databronnen en het is onmogelijk om ze allemaal op te sommen! Laten we echter enkele gebruikelijke bronnen noemen waar je data kunt vinden:
 
 * **Gestructureerd**
-  - **Internet of Things** (IoT), waaronder data van verschillende sensoren, zoals temperatuur- of druksensoren, levert veel nuttige data op. Als een kantoorgebouw bijvoorbeeld is uitgerust met IoT-sensoren, kunnen we de verwarming en verlichting automatisch regelen om de kosten te beperken. 
-  - **Enquêtes** die we gebruikers vragen in te vullen na een aankoop of een bezoek aan een website.
-  - **Gedragsanalyse** kan ons bijvoorbeeld helpen begrijpen hoe ver een gebruiker een site verkent en wat doorgaans de reden is om de site te verlaten.
+  - **Internet of Things** (IoT), inclusief gegevens van verschillende sensoren, zoals temperatuur- of druksensoren, veel bruikbare gegevens oplevert. Bijvoorbeeld: als een kantoorgebouw is uitgerust met IoT-sensoren, kunnen we de verwarming en verlichting automatisch regelen om de kosten te minimaliseren. 
+  - **Enquêtes** die we gebruikers vragen in te vullen na een aankoop of na een bezoek aan een website.
+  - **Gedragsanalyse** kan bijvoorbeeld helpen begrijpen hoe diep een gebruiker een website verkent en wat de gebruikelijke reden is om de website te verlaten.
 * **Ongestructureerd**
-  - **Teksten** kunnen een rijke bron van inzichten zijn, zoals een algemene **sentimentscore**, of geëxtraheerde trefwoorden en semantische betekenis.
-  - **Afbeeldingen** of **video**. Een video van een beveiligingscamera kan worden gebruikt om de verkeersdrukte op de weg te schatten en mensen te informeren over mogelijke files.
-  - Webserver **logs** kunnen worden gebruikt om te achterhalen welke pagina's van onze site het vaakst worden bezocht en voor hoelang.
-* Semigestructureerd
-  - **Sociale netwerk** grafen kunnen waardevolle databronnen zijn voor informatie over de persoonlijkheid van gebruikers en hun mogelijke effectiviteit bij het verspreiden van informatie.
-  - Als we een verzameling foto's van een feest hebben, kunnen we proberen **groepsdynamiek** data te verkrijgen door een graaf te maken van mensen die samen op foto's staan.
+  - **Teksten** kunnen een rijke bron van inzichten zijn, zoals een algemene **sentimentscore**, of het extraheren van trefwoorden en semantische betekenis.
+  - **Afbeeldingen** of **video**. Een video van een bewakingscamera kan worden gebruikt om het verkeer op de weg in te schatten en mensen te waarschuwen voor mogelijke files.
+* **Semi-gestructureerd**
+  - Webserver **logboeken**, zoals JSON-records, kunnen helpen het aantal verzoeken aan verschillende pagina's te tellen. Alleen aan de hand van het tijdstip van een verzoek weten we niet hoelang iemand een pagina heeft gelezen.
+  - **Gegevens van sociale netwerken** kunnen verbindingen en interacties beschrijven. Ze geven geen uitsluitsel over iemands persoonlijkheid of bedoelingen. Verzamel en analyseer persoonsgegevens alleen voor een passend doel en met toestemming.
 
 Door verschillende mogelijke databronnen te kennen, kun je nadenken over scenario's waarin data-sciencetechnieken kunnen worden toegepast om de situatie beter te begrijpen en bedrijfsprocessen te verbeteren. 
 
@@ -98,30 +99,30 @@ Door verschillende mogelijke databronnen te kennen, kun je nadenken over scenari
 In data science richten we ons op de volgende stappen van het datatraject:
 
 <dl>
-<dt>1) Dataverzameling</dt>
+<dt>1) Gegevensverzameling</dt>
 <dd>
-De eerste stap is het verzamelen van de data. Hoewel dit vaak een eenvoudig proces kan zijn, zoals wanneer data vanuit een webapplicatie in een database terechtkomen, moeten we soms speciale technieken gebruiken. Data van IoT-sensoren kunnen bijvoorbeeld overweldigend zijn. Het is dan verstandig om bufferende eindpunten zoals IoT Hub te gebruiken om alle data te verzamelen voordat ze verder worden verwerkt.
+De eerste stap is het verzamelen van de gegevens. In veel gevallen is dit een eenvoudig proces, zoals gegevens die vanuit een webtoepassing naar een database worden gestuurd. Soms moeten we echter speciale technieken gebruiken. Gegevens van IoT-sensoren kunnen bijvoorbeeld overweldigend zijn. Het is daarom verstandig om bufferende eindpunten, zoals IoT Hub, te gebruiken om alle gegevens te verzamelen voordat ze verder worden verwerkt.
 </dd>
-<dt>2) Dataopslag</dt>
+<dt>2) Gegevensopslag</dt>
 <dd>
-Het opslaan van data kan lastig zijn, vooral als het om big data gaat. Bij de keuze voor een opslagmethode is het verstandig rekening te houden met de manier waarop je de data later wilt bevragen. Er zijn verschillende manieren om data op te slaan:
+Gegevens opslaan kan een uitdaging zijn, vooral als we het over big data hebben. Bij het bepalen hoe je gegevens opslaat, is het verstandig om vooruit te denken over hoe je ze in de toekomst wilt opvragen. Gegevens kunnen op verschillende manieren worden opgeslagen:
 <ul>
-<li>Een relationele database slaat een verzameling tabellen op en gebruikt een speciale taal, SQL, om die te bevragen. Tabellen worden doorgaans ingedeeld in verschillende groepen, schema's genoemd. In veel gevallen moeten we de data vanuit hun oorspronkelijke vorm omzetten zodat ze in het schema passen.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Een NoSQL</a> database, zoals <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, dwingt geen schema's af voor data en maakt het mogelijk complexere data op te slaan, bijvoorbeeld hiërarchische JSON-documenten of grafen. NoSQL-databases beschikken echter niet over de uitgebreide querymogelijkheden van SQL en kunnen geen referentiële integriteit afdwingen: regels voor de structuur van data in tabellen en de relaties tussen tabellen.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> opslag wordt gebruikt voor grote verzamelingen data in ruwe, ongestructureerde vorm. Data lakes worden vaak gebruikt bij big data, wanneer niet alle data op één machine passen en ze door een cluster van servers moeten worden opgeslagen en verwerkt. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> is een dataformaat dat vaak in combinatie met big data wordt gebruikt.</li> 
+<li>Een relationele database slaat een verzameling tabellen op en gebruikt een speciale taal, SQL genaamd, om deze te bevragen. Tabellen worden doorgaans ingedeeld in verschillende groepen die schema's worden genoemd. Vaak moeten we de gegevens van hun oorspronkelijke vorm omzetten zodat ze in het schema passen.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> systemen kunnen documenten, sleutel-waardeparen, grafieken of andere modellen opslaan. Azure Cosmos DB for NoSQL slaat bijvoorbeeld JSON-documenten op en ondersteunt SQL-achtige query's. De validatie van schema's, joins en beperkingen voor relaties verschillen per product; een flexibel schema neemt de noodzaak om gegevens te valideren niet weg.</li>
+<li>Een <a href="https://en.wikipedia.org/wiki/Data_lake">datalake</a> kan gestructureerde, semi-gestructureerde en ongestructureerde gegevens in hun oorspronkelijke of verwerkte vorm bevatten. Voor grote verzamelingen kan gedistribueerde verwerking nodig zijn. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, bijvoorbeeld, is een kolomgericht formaat voor gestructureerde tabelgegevens dat vaak in een datalake wordt opgeslagen.</li>
 </ul>
 </dd>
-<dt>3) Dataverwerking</dt>
+<dt>3) Gegevensverwerking</dt>
 <dd>
-Dit is het spannendste deel van het datatraject: de data worden vanuit hun oorspronkelijke vorm omgezet naar een vorm die kan worden gebruikt voor visualisatie/het trainen van modellen. Bij ongestructureerde data zoals tekst of afbeeldingen moeten we mogelijk AI-technieken gebruiken om <b>kenmerken</b> uit de data te halen en ze zo om te zetten naar een gestructureerde vorm.
+Dit is het spannendste deel van de gegevensreis: hierbij worden gegevens omgezet van hun oorspronkelijke vorm naar een vorm die kan worden gebruikt voor visualisatie/modeltraining. Bij ongestructureerde gegevens, zoals tekst of afbeeldingen, moeten we mogelijk AI-technieken gebruiken om <b>kenmerken</b> uit de gegevens te halen en deze zo om te zetten naar een gestructureerde vorm.
 </dd>
 <dt>4) Visualisatie / Menselijke inzichten</dt>
 <dd>
-Om data te begrijpen, moeten we ze vaak visualiseren. Met veel verschillende visualisatietechnieken tot onze beschikking kunnen we de juiste weergave vinden om tot inzicht te komen. Een data scientist moet vaak met data "spelen", ze meerdere keren visualiseren en naar verbanden zoeken. We kunnen ook statistische technieken gebruiken om een hypothese te toetsen of een correlatie tussen verschillende gegevens aan te tonen.   
+Om gegevens te begrijpen, moeten we ze vaak visualiseren. Verschillende visualisaties kunnen patronen, hiaten of verrassende waarden aan het licht brengen. Statistische technieken helpen hypotheses te toetsen en verbanden te kwantificeren, maar een waargenomen correlatie bewijst geen oorzakelijk verband.
 </dd>
 <dt>5) Een voorspellend model trainen</dt>
 <dd>
-Omdat het uiteindelijke doel van data science is om beslissingen te kunnen nemen op basis van data, kunnen we de technieken van <a href="http://github.com/microsoft/ml-for-beginners">machine learning</a> gebruiken om een voorspellend model te bouwen. Dat model kunnen we vervolgens gebruiken om voorspellingen te doen met nieuwe datasets met vergelijkbare structuren.
+Omdat het uiteindelijke doel van datawetenschap is om beslissingen te kunnen nemen op basis van gegevens, willen we misschien de technieken van <a href="http://github.com/microsoft/ml-for-beginners">Machine Learning</a> gebruiken om een voorspellend model te bouwen. Vervolgens kunnen we dit model gebruiken om voorspellingen te doen met nieuwe gegevenssets met een vergelijkbare structuur.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ We kunnen beginnen met de vraag: "Wat kan worden gedigitaliseerd?" De eenvoudigs
 
 Wanneer we beginnen met het analyseren van de resultaten van meerkeuzetoetsen, kunnen we proberen te bepalen welke concepten studenten moeilijk begrijpen en die informatie gebruiken om de inhoud te verbeteren. Om dat te doen, moeten we toetsen zo ontwerpen dat elke vraag overeenkomt met een bepaald concept of kennisdeel.
 
-Als we het nog ingewikkelder willen maken, kunnen we de tijd die voor elke module nodig is uitzetten tegen de leeftijdscategorie van de studenten. We kunnen ontdekken dat het voor sommige leeftijdscategorieën ongepast lang duurt om de module af te ronden, of dat studenten afhaken voordat ze deze hebben afgerond. Dit kan ons helpen leeftijdsaanbevelingen voor de module te geven en de ontevredenheid van mensen als gevolg van verkeerde verwachtingen te beperken.
+We kunnen voltooiingspatronen ook vergelijken tussen verschillende leeromstandigheden, zoals het type apparaat of de toegang tot een rustige studieplek, wanneer die informatie op passende wijze kan worden verzameld. De voltooiingstijd alleen meet geen vaardigheid: eerdere ervaring, toegankelijkheid, onderbrekingen en connectiviteit kunnen hier allemaal invloed op hebben. Combineer de metingen met vrijwillige feedback van cursisten voordat je de cursus aanpast, in plaats van cursisten uit te sluiten op basis van leeftijd of een andere demografische categorie.
+
+## Leerdoelen en vereiste voorkennis
+
+Je beschrijft het datawetenschapsproces, maakt onderscheid tussen een waarneming en een onderbouwde conclusie, en volgt een tekstvoorbeeld van gegevensverzameling tot visualisatie. Er is geen voorkennis van statistiek vereist; basiskennis van Python is handig voor het optionele notebook. Gebruik de centrale [installatiehandleiding](../../INSTALLATION.md).
+
+Bepaal vóór het verzamelen van gegevens het doel, de benodigde toestemmingen en de bewaartermijn. Een nuttige analyse kan eindigen met een duidelijke visualisatie of een beslissing; het trainen van een voorspellend model is niet altijd nodig.
 
 ## 🚀 Uitdaging
+
+### Installatie en verwacht resultaat
+
+Volg de installatiehandleiding voor de hoofdmap [installatiehandleiding](../../INSTALLATION.md) en installeer de vereiste pakketten voordat je de kernel voor je notebook selecteert. Voer elk notebook uit vanuit de eigen map. Standaard is live toegang tot Wikipedia vereist; in het notebook wordt uitgelegd hoe je offline een opgeslagen HTML-artikel kunt opgeven met `WIKIPEDIA_HTML` als je offline bent. Een niet-beschikbaar artikel is een geblokkeerde ophaalstap, geen lege, succesvol uitgevoerde analyse.
+
+Het notebook genereert niet-lege artikeltekst, keywordscores, een staafdiagram en een woordwolk onder `outputs` (of `COURSE_OUTPUT_DIR`). Het overschrijft nooit de bijgehouden illustratie. De [referentienotebook](solution/notebook.ipynb) analyseert Machine Learning; de rangschikking is afhankelijk van het opgehaalde artikel. Vergelijk ten minste drie woordgroepen en leg uit waarom een keywordscore geen wetenschappelijke conclusie is.
 
 In deze uitdaging proberen we concepten te vinden die relevant zijn voor het vakgebied Data Science door teksten te bekijken. We nemen een Wikipedia-artikel over Data Science, downloaden en verwerken de tekst en maken vervolgens een woordwolk zoals deze:
 

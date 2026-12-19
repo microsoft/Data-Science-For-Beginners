@@ -4,42 +4,55 @@
 |:---:|
 |Definiranje podataka - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
-Podaci su činjenice, informacije, opažanja i mjerenja koja se koriste za otkrivanja i podršku informiranim odlukama. Podatkovna točka je jedinstvena jedinica podataka unutar skupa podataka, koji je zbirka podatkovnih točaka. Skupovi podataka mogu biti u različitim formatima i strukturama, i obično se temelje na svom izvoru ili odakle podaci dolaze. Na primjer, mjesečni prihodi tvrtke mogu biti u proračunskoj tablici, ali podatak o otkucajima srca po satu sa pametnog sata može biti u [JSON](https://stackoverflow.com/a/383699) formatu. Uobičajeno je da znanstvenici podataka rade s različitim vrstama podataka unutar skupa podataka.
+Podaci se sastoje od činjenica, opažanja i mjerenja kojima se istražuju pitanja i podupire donošenje informiranih odluka. Jedna **podatkovna točka** označava pojedinačno opažanje ili vrijednost unutar **skupa podataka**, zbirke povezanih podataka. Skupovi podataka imaju različite formate i strukture ovisno o izvoru i svrsi. Primjerice, mjesečne zarade mogu biti u proračunskoj tablici, dok pametni sat može bilježiti mjerenja otkucaja srca u formatu JavaScript Object Notation (**JSON**), tekstnom formatu za imenovane vrijednosti i ugniježđene objekte. Jedan skup podataka može sadržavati nekoliko vrsta podataka.
 
 Ova lekcija se fokusira na identificiranje i klasifikaciju podataka prema njihovim karakteristikama i izvorima.
 
+## Ciljevi učenja i preduvjeti
+
+Nakon uvodnih lekcija klasificirat ćete prikaze podataka, razlikovati količine od kodova kategorija te objasniti primarne i sekundarne podatke iz perspektive istraživača. Programiranje nije potrebno. Vježbajte obrazlagati klasifikaciju umjesto da pamtite nastavke datoteka.
+
 ## [Predavanje kviz](https://ff-quizzes.netlify.app/en/ds/quiz/4)
+
 ## Kako se podaci opisuje
 
 ### Neobrađeni podaci
-Neobrađeni podaci su podaci koji su došli iz svog izvora u svom izvornom stanju i nisu analizirani niti organizirani. Kako bismo razumjeli što se događa s nekim skupom podataka, potrebno ga je organizirati u format koji mogu razumjeti ljudi kao i tehnologija koju koriste za daljnju analizu. Struktura skupa podataka opisuje kako je organizirana i može se klasificirati kao strukturirana, nestrukturirana i polustrukturirana. Ovi tipovi strukture variraju ovisno o izvoru, ali se konačno uklapaju u ove tri kategorije.
+
+Sirovi podaci podaci su sačuvani u obliku u kojem su prikupljeni, prije transformacija koje se primjenjuju za analizu. Već mogu imati strukturu: izvorni CSV izvoz senzora i dalje je sirovi podatak. Prije izmjena provjerite izvorni format, mjerne jedinice i nedostajuće vrijednosti te sačuvajte izvornu kopiju. Strukturirani, polustrukturirani i nestrukturirani opisuju organizaciju podataka, a ne to jesu li podaci analizirani.
 
 ### Kvantitativni podaci
+
 Kvantitativni podaci su numerička opažanja unutar skupa podataka i mogu se tipično analizirati, mjeriti i matematički koristiti. Neki primjeri kvantitativnih podataka su: populacija neke zemlje, visina osobe ili kvartalni prihodi tvrtke. Uz dodatnu analizu, kvantitativni podaci mogu se koristiti za otkrivanje sezonskih trendova indeksa kvalitete zraka (AQI) ili procjenu vjerojatnosti prometnog špica na uobičajeni radni dan.
 
 ### Kvalitativni podaci
-Kvalitativni podaci, poznati i kao kategorizirani podaci, su podaci koji se ne mogu objektivno mjeriti poput opažanja kvantitativnih podataka. Generalno su razni formati subjektivnih podataka koji bilježe kvalitetu nečega, poput proizvoda ili procesa. Ponekad kvalitativni podaci mogu biti numerički, ali se obično ne koriste matematički, kao što su brojevi telefona ili vremenski oznake. Neki primjeri kvalitativnih podataka su: komentari na video, marka i model automobila ili najdraža boja vaših najbližih prijatelja. Kvalitativni podaci mogu se koristiti za razumijevanje koji proizvodi su najpopularniji kod potrošača ili za prepoznavanje popularnih ključnih riječi u životopisima za posao.
+
+Kvalitativni podaci opisuju kategorije ili svojstva, a ne količine. Kategorije se mogu objektivno zabilježiti (model automobila) ili subjektivno (mišljenje neke osobe). Broj telefona je identifikator, a ne količina: izračunavanje prosjeka brojeva telefona nema korisno značenje. Pohranite identifikatore kao nizove znakova kako biste sačuvali početne nule i međunarodne predbrojeve. Vremenske oznake vremenski su podaci: razlike između vremenskih oznaka mogu mjeriti trajanja. Komentari u slobodnom tekstu kvalitativni su sadržaj, ali ne nužno i fiksni skup kategorija.
 
 ### Strukturirani podaci
-Strukturirani podaci su podaci organizirani u retke i stupce, gdje svaki redak ima isti skup stupaca. Stupci predstavljaju vrijednost određenog tipa i bit će označeni imenom koje opisuje što vrijednost predstavlja, dok retci sadrže stvarne vrijednosti. Stupci često imaju specifičan skup pravila ili ograničenja na vrijednosti kako bi se osiguralo da vrijednosti točno predstavljaju stupac. Na primjer, zamislite proračunsku tablicu kupaca gdje svaki redak mora imati broj telefona i brojevi nikada ne smiju sadržavati slova. Mogu se primijeniti pravila na stupac broja telefona kako bi se osiguralo da nikada nije prazan i sadrži samo brojeve.
+
+Strukturirani podaci slijede definiranu shemu, najčešće organiziranu u retke i stupce. Svaki stupac ima imenovano značenje i očekivani tip. Pravila provjere valjanosti pomažu osigurati korisne vrijednosti: polje za telefonski broj može zahtijevati međunarodni prefiks i odgovarajući broj znamenki, a pohrana vrijednosti kao teksta omogućuje očuvanje `+` i vodećih nula. Pravilo treba odgovarati svrsi i osobama koje su njime obuhvaćene, umjesto da se pretpostavlja kako je format svake zemlje jednak.
 
 Prednost strukturiranih podataka je što se mogu organizirati na način da se mogu povezati s drugim strukturiranim podacima. Međutim, budući da su podaci dizajnirani da budu organizirani na specifičan način, promjene u cjelokupnoj strukturi mogu zahtijevati mnogo truda. Na primjer, dodavanje stupca za e-poštu u tablicu kupaca koji ne smije biti prazan znači da ćete morati osmisliti kako te vrijednosti dodati postojećim redovima kupaca u skupu podataka.
 
-Primjeri strukturiranih podataka: proračunske tablice, relacijske baze podataka, brojevi telefona, bankovni izvodi
+Primjeri strukturiranih podataka: proračunska tablica dosljedno organizirana u tabličnom obliku, relacijska tablica ili izvezene bankovne transakcije s fiksnom shemom. Telefonski broj vrijednost je polja, a ne struktura skupa podataka; skenirani bankovni izvod slika je, a ne tablica, sve dok se njegov sadržaj ne izdvoji.
 
 ### Nestrukturirani podaci
-Nestrukturirani podaci se obično ne mogu kategorizirati u retke ili stupce i nemaju format ili set pravila koja se slijede. Budući da nestrukturirani podaci imaju manje ograničenja svoje strukture, lakše je dodavati nove informacije u usporedbi sa strukturiranim skupom podataka. Ako senzor koji bilježi podatke o barometarskom pritisku svakih 2 minute dobije nadogradnju koja mu sada omogućuje mjerenje i bilježenje temperature, za nestrukturirane podatke nije potrebno mijenjati postojeće podatke. Međutim, to može otežati ili produžiti analizu i istraživanje takvih podataka. Na primjer, znanstvenik koji želi pronaći prosječnu temperaturu za prošli mjesec iz podataka senzora, ali otkrije da je senzor u nekim zapisima unio "e" da označi da je bio pokvaren umjesto očekivanog broja, što znači da su podaci nepotpuni.
+
+Nestrukturirani sadržaj ne uklapa se izravno u fiksnu tablicu polja. Primjeri uključuju tekst komentara korisnika, audiozapis ili fotografiju. Te datoteke i dalje imaju tehničke formate i pravila kodiranja; „nestrukturirano” ne znači „bez ikakve strukture”.
+
+Kako biste analizirali ovaj sadržaj kao tablicu, najprije možete izdvojiti značajke kao što su broj riječi ili dimenzije slike. Sačuvajte izvorni sadržaj i dokumentirajte kako su te značajke izvedene. Zapis senzora s imenovanim poljima temperature i tlaka obično je strukturiran ili polustrukturiran, čak i ako neke vrijednosti nedostaju ili su nevaljane.
 
 Primjeri nestrukturiranih podataka: tekstualne datoteke, tekstualne poruke, video datoteke
 
 ### Polustrukturirani podaci
+
 Polustrukturirani podaci imaju značajke koje ih čine kombinacijom strukturiranih i nestrukturiranih podataka. Obično ne slijede format redaka i stupaca, ali su organizirani na način koji se smatra strukturiranim i mogu slijediti fiksni format ili skup pravila. Struktura varira među izvorima, od jasno definiranih hijerarhija do fleksibilnijih formata koji omogućuju jednostavnu integraciju novih informacija. Metapodaci su indikatori koji pomažu odrediti kako su podaci organizirani i pohranjeni i imate različite nazive ovisno o vrsti podataka. Neki uobičajeni nazivi metapodataka su oznake, elementi, entiteti i atributi. Na primjer, tipična e-mail poruka ima predmet, tijelo i skup primatelja te može biti organizirana po tome tko ju je poslao ili kada.
 
-Primjeri polustrukturiranih podataka: HTML, CSV datoteke, JavaScript Object Notation (JSON)
+Primjeri polustrukturiranih podataka: HTML i ugniježđeni JavaScript Object Notation (JSON). CSV s dosljednim stupcima obično je strukturirani tablični podatak; JSON dokument može biti usklađen i sa strogom shemom. Klasificirajte stvarni prikaz i polja, a ne samo datotečni nastavak. Jedan skup podataka može sadržavati kvantitativne iznose, kategoričke identifikatore i nestrukturirane komentare.
 
 ## Izvori podataka
 
-Izvor podataka je početna lokacija gdje su podaci generirani ili gdje "žive" te varira ovisno o načinu i vremenu prikupljanja. Podatke koje generira korisnik (ili korisnici) nazivamo primarnim podacima, dok sekundarni podaci dolaze iz izvora koji je prikupio podatke za opću uporabu. Na primjer, skupina znanstvenika koji prikuplja opažanja u prašumi smatraju se primarnim izvorom podataka, a ako odluče podijeliti te podatke s drugim znanstvenicima, ti podaci postaju sekundarni za one koji ih koriste.
+Izvor podataka mjesto je na kojem su podaci nastali ili su pribavljeni. **Primarni podaci** prikupljaju se izravno za trenutačno istraživanje istraživača; **sekundarni podaci** prikupljeni su ranije ili ih je prikupio netko drugi pa se ponovno upotrebljavaju. Razlika ovisi o tome tko postavlja pitanje i zašto su podaci prikupljeni, a ne o tome jesu li pristigli putem API-ja ili datoteke. Opažanja iz prašume mogu biti primarni podaci za terenski istraživački tim, a sekundarni za drugi tim koji ih ponovno upotrebljava.
 
 Baze podataka su čest izvor i oslanjaju se na sustav za upravljanje bazama podataka koji domaćini i održavaju podatke gdje korisnici koriste naredbe zvane upiti za istraživanje podataka. Datoteke kao izvori podataka mogu biti audio, slikovne i video datoteke kao i proračunske tablice poput Excela. Internetski izvori su česta lokacija za pohranu podataka, gdje se mogu pronaći baze podataka kao i datoteke. Sučelja za programiranje aplikacija, poznata kao API-ji, omogućuju programerima stvaranje načina za dijeljenje podataka s vanjskim korisnicima putem interneta, dok proces web scrapinga izvlači podatke s web stranice. [Lekcije u radu s podacima](../../../../../../../../../2-Working-With-Data) fokusiraju se na korištenje raznih izvora podataka.
 
@@ -54,9 +67,9 @@ U ovoj lekciji smo naučili:
 
 ## 🚀 Izazov
 
-Kaggle je izvrstan izvor otvorenih skupova podataka. Koristi [alat za pretragu datasetova](https://www.kaggle.com/datasets) da pronađeš zanimljive skupove podataka i klasificiraj 3-5 skupova prema ovim kriterijima:
+Upotrijebite Kaggleov [alat za pretraživanje skupova podataka](https://www.kaggle.com/datasets) kako biste pronašli 3–5 skupova podataka. Provjerite licencu i uvjete pristupa za svaki skup podataka, a zatim klasificirajte njegov stvarni sadržaj:
 
-- Jesu li podaci kvantitativni ili kvalitativni?
+- Koja su polja kvantitativna, kvalitativna ili vremenska? Skup podataka može sadržavati sve tri vrste.
 - Jesu li podaci strukturirani, nestrukturirani ili polustrukturirani?
 
 ## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ds/quiz/5)

@@ -1,41 +1,41 @@
 # Kullanım Kılavuzu
 
-Bu kılavuz, Veri Bilimi için Başlangıç müfredatını kullanmaya yönelik örnekler ve yaygın iş akışlarını sunar.
+Bu kılavuz, Yeni Başlayanlar için Veri Bilimi müfredatını kullanmaya yönelik örnekler ve yaygın iş akışları sunar.
 
 ## İçindekiler
 
-- [Bu Müfredat Nasıl Kullanılır](../..)
-- [Derslerle Çalışmak](../..)
-- [Jupyter Notebooks ile Çalışmak](../..)
-- [Quiz Uygulamasını Kullanmak](../..)
-- [Yaygın İş Akışları](../..)
-- [Kendi Kendine Öğrenenler için İpuçları](../..)
-- [Eğitmenler için İpuçları](../..)
+- [Bu Müfredatı Kullanma](#how-to-use-this-curriculum)
+- [Derslerle Çalışma](#working-with-lessons)
+- [Jupyter Notebooks ile Çalışma](#working-with-jupyter-notebooks)
+- [Quiz Uygulamasını Kullanma](#using-the-quiz-application)
+- [Yaygın İş Akışları](#common-workflows)
+- [Kendi Kendine Öğrenenler İçin İpuçları](#tips-for-self-learners)
+- [Öğretmenler İçin İpuçları](#tips-for-teachers)
 
-## Bu Müfredat Nasıl Kullanılır
+## Bu Müfredatı Kullanma
 
-Bu müfredat esnek bir şekilde tasarlanmıştır ve farklı şekillerde kullanılabilir:
+Bu müfredat esnek olacak şekilde tasarlanmıştır ve çeşitli biçimlerde kullanılabilir:
 
-- **Kendi hızınızda öğrenme**: Dersleri bağımsız olarak kendi hızınızda tamamlayın
-- **Sınıf eğitimi**: Yapılandırılmış bir kurs olarak rehberli eğitimle kullanın
+- **Kendi hızında öğrenme**: Dersleri kendi hızınızda ve bağımsız olarak tamamlayın
+- **Sınıf içi öğretim**: Rehberli öğretimle yapılandırılmış bir kurs olarak kullanın
 - **Çalışma grupları**: Akranlarınızla iş birliği içinde öğrenin
-- **Atölye formatı**: Yoğun kısa süreli öğrenme oturumları
+- **Atölye biçimi**: Kısa süreli yoğun öğrenme oturumları
 
-## Derslerle Çalışmak
+## Derslerle Çalışma
 
-Her ders, öğrenmeyi en üst düzeye çıkarmak için tutarlı bir yapıya sahiptir:
+Öğrenmeyi en üst düzeye çıkarmak için her ders tutarlı bir yapıyı izler:
 
-### Ders Yapısı
+### Dersin Yapısı
 
-1. **Ders Öncesi Quiz**: Mevcut bilginizi test edin
-2. **Sketchnote** (Opsiyonel): Anahtar kavramların görsel özeti
-3. **Video** (Opsiyonel): Ek video içeriği
-4. **Yazılı Ders**: Temel kavramlar ve açıklamalar
+1. **Ders öncesi sınav**: Mevcut bilginizi sınayın
+2. **Görsel not** (İsteğe bağlı): Temel kavramların görsel özeti
+3. **Video** (İsteğe bağlı): Tamamlayıcı video içeriği
+4. **Yazılı ders**: Temel kavramlar ve açıklamalar
 5. **Jupyter Notebook**: Uygulamalı kodlama alıştırmaları
 6. **Ödev**: Öğrendiklerinizi uygulayın
-7. **Ders Sonrası Quiz**: Anlamanızı pekiştirin
+7. **Ders sonrası sınav**: Anlayışınızı pekiştirin
 
-### Bir Ders için Örnek İş Akışı
+### Ders İçin Örnek İş Akışı
 
 ```bash
 # 1. Navigate to the lesson directory
@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -57,9 +57,9 @@ jupyter notebook
 # 7. Take the post-lesson quiz
 ```
 
-## Jupyter Notebooks ile Çalışmak
+## Jupyter Notebooks ile Çalışma
 
-### Jupyter'i Başlatma
+### Jupyter'ı Başlatma
 
 ```bash
 # Activate your virtual environment
@@ -68,16 +68,16 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
 ### Notebook Hücrelerini Çalıştırma
 
-1. **Bir hücreyi çalıştırın**: `Shift + Enter` tuşlarına basın veya "Çalıştır" düğmesine tıklayın
-2. **Tüm hücreleri çalıştırın**: Menüden "Cell" → "Run All" seçeneğini seçin
-3. **Kernel'i yeniden başlatın**: Sorun yaşarsanız "Kernel" → "Restart" seçeneğini seçin
+1. **Bir hücreyi çalıştırma**: Basın `Shift + Enter` veya "Run" düğmesine tıklayın
+2. **Tüm hücreleri çalıştırma**: JupyterLab'de "Run" → "Run All Cells" seçeneğini belirleyin
+3. **Çekirdeği yeniden başlatma**: Sorunla karşılaşırsanız "Kernel" → "Restart" seçeneğini belirleyin
 
-### Örnek: Bir Notebook'ta Veri ile Çalışmak
+### Örnek: Notebook'ta Verilerle Çalışma
 
 ```python
 # Import required libraries
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,20 +95,21 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
 ### Çalışmanızı Kaydetme
 
-- Jupyter periyodik olarak otomatik kaydeder
-- Manuel kaydetme: `Ctrl + S` (macOS'ta `Cmd + S`) tuşlarına basın
-- İlerlemeniz `.ipynb` dosyasında kaydedilir
+- Jupyter belirli aralıklarla otomatik kaydeder
+- Elle kaydetmek için basın: `Ctrl + S` (veya `Cmd + S` macOS'te)
+- İlerlemeniz şu dosyaya kaydedilir: `.ipynb` dosyası
 
-## Quiz Uygulamasını Kullanmak
+## Quiz Uygulamasını Kullanma
 
 ### Quiz Uygulamasını Yerel Olarak Çalıştırma
 
@@ -119,25 +120,25 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
-### Quizleri Çözme
+### Quiz'leri Tamamlama
 
-1. Ders öncesi quizler her dersin başında bağlantı olarak verilmiştir
-2. Ders sonrası quizler her dersin sonunda bağlantı olarak verilmiştir
-3. Her quizde 3 soru bulunur
-4. Quizler öğrenmeyi pekiştirmek için tasarlanmıştır, kapsamlı bir test amacı taşımaz
+1. Ders öncesi quiz'lere her dersin başından bağlantı verilir
+2. Ders sonrası quiz'lere her dersin sonundan bağlantı verilir
+3. Her quiz'de 3 soru bulunur
+4. Quiz'ler, bilgiyi kapsamlı biçimde sınamak için değil, öğrenmeyi pekiştirmek için tasarlanmıştır
 
 ### Quiz Numaralandırması
 
-- Quizler 0-39 arasında numaralandırılmıştır (toplam 40 quiz)
-- Her ders genellikle bir ön ve bir son quiz içerir
-- Quiz URL'leri quiz numarasını içerir: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
+- Quiz'ler 0-39 arasında numaralandırılır (Toplam 40 quiz)
+- Her derste genellikle ders öncesi ve ders sonrası birer quiz bulunur
+- Quiz URL'lerinde quiz numarası bulunur: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
 
 ## Yaygın İş Akışları
 
-### İş Akışı 1: Tamamen Yeni Başlayanlar İçin Yol
+### İş Akışı 1: Yeni Başlayanlar İçin Tamamlanma Rotası
 
 ```bash
 # 1. Set up your environment (see INSTALLATION.md)
@@ -155,9 +156,9 @@ cd 1-Introduction/01-defining-data-science
 # 4. Progress through all 20 lessons sequentially
 ```
 
-### İş Akışı 2: Konuya Özel Öğrenme
+### İş Akışı 2: Belirli Bir Konuda Öğrenme
 
-Belirli bir konuya ilgi duyuyorsanız:
+Belirli bir konuyla ilgileniyorsanız:
 
 ```bash
 # Example: Focus on Data Visualization
@@ -191,12 +192,18 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
 
-## Kendi Kendine Öğrenenler için İpuçları
+Bu öğrenme rotasında Azure ML Studio'da klasik makine öğrenimi ve Azure ML
+SDK v2 kullanılır. Üretken yapay zekâ ayrı ve isteğe bağlı bir konudur:
+[Yeni Başlayanlar İçin Üretken Yapay Zekâ](https://github.com/microsoft/generative-ai-for-beginners)
+üretken yapay zekâ ve Microsoft Foundry'ye giriş için kullanın. Bu, bu dersleri
+tamamlamak için ön koşul değildir.
 
-### Düzenli Kalın
+## Kendi Kendine Öğrenenler İçin İpuçları
+
+### Düzenli Olun
 
 ```bash
 # Create a learning journal
@@ -206,21 +213,20 @@ mkdir my-learning-journal
 echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 ```
 
-### Düzenli Olarak Pratik Yapın
+### Düzenli Pratik Yapın
 
-- Her gün veya hafta için belirli bir zaman ayırın
+- Her gün veya hafta belirli bir zaman ayırın
 - Haftada en az bir dersi tamamlayın
-- Önceki dersleri periyodik olarak gözden geçirin
+- Önceki dersleri düzenli aralıklarla gözden geçirin
 
-### Toplulukla Etkileşim Kurun
+### Topluluğa Katılın
 
-- [Discord topluluğuna](https://aka.ms/ds4beginners/discord) katılın
-- Discord'daki #Data-Science-for-Beginners kanalına katılın [Discord Tartışmaları](https://aka.ms/ds4beginners/discord)
+- Özel [Discord kanalına katılın](https://aka.ms/foundry/discord)
 - İlerlemenizi paylaşın ve sorular sorun
 
-### Kendi Projelerinizi Oluşturun
+### Kendi Projelerinizi Geliştirin
 
-Dersleri tamamladıktan sonra, öğrendiğiniz kavramları kişisel projelerde uygulayın:
+Dersleri tamamladıktan sonra kavramları kişisel projelerde uygulayın:
 
 ```python
 # Example: Analyze your own dataset
@@ -236,40 +242,40 @@ my_data = pd.read_csv('my-project/data.csv')
 # - Analysis (Lesson 15)
 ```
 
-## Eğitmenler için İpuçları
+## Öğretmenler İçin İpuçları
 
 ### Sınıf Kurulumu
 
-1. Ayrıntılı rehberlik için [for-teachers.md](for-teachers.md) dosyasını inceleyin
-2. Paylaşılan bir ortam oluşturun (GitHub Classroom veya Codespaces)
-3. İletişim kanalı oluşturun (Discord, Slack veya Teams)
+1. Ayrıntılı yönergeler için [for-teachers.md](for-teachers.md) dosyasını inceleyin
+2. Codespaces gibi paylaşılan bir ortam ve desteklenen bir ödev yönetim aracı seçin. GitHub Classroom Ağustos 2026'da kullanımdan kaldırıldı; ayrıntılar için bkz. [for-teachers.md](for-teachers.md).
+3. Bir iletişim kanalı belirleyin (Discord, Slack veya Teams)
 
 ### Ders Planlama
 
 **Önerilen 10 Haftalık Program:**
 
-- **Hafta 1-2**: Giriş (Dersler 1-4)
-- **Hafta 3-4**: Veri ile Çalışma (Dersler 5-8)
-- **Hafta 5-6**: Veri Görselleştirme (Dersler 9-13)
-- **Hafta 7-8**: Veri Bilimi Yaşam Döngüsü (Dersler 14-16)
-- **Hafta 9**: Bulut Veri Bilimi (Dersler 17-19)
-- **Hafta 10**: Gerçek Dünya Uygulamaları ve Final Projeleri (Ders 20)
+- **1.-2. hafta**: Giriş (1-4. dersler)
+- **3.-4. hafta**: Verilerle Çalışma (5-8. dersler)
+- **5.-6. hafta**: Veri Görselleştirme (9-13. dersler)
+- **7.-8. hafta**: Veri Bilimi Yaşam Döngüsü (14-16. dersler)
+- **9. hafta**: Bulut Veri Bilimi (17-19. dersler)
+- **10. hafta**: Gerçek Dünya Uygulamaları ve Bitirme Projeleri (20. ders)
 
-### Docsify'ı Çevrimdışı Erişim için Çalıştırma
+### Çevrimdışı Erişim İçin Docsify'ı Çalıştırma
 
 ```bash
 # Serve documentation locally for classroom use
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
-### Ödev Değerlendirme
+### Ödevleri Notlandırma
 
-- Öğrenci notebooklarını tamamlanmış alıştırmalar için inceleyin
-- Quiz skorları üzerinden anlayışı kontrol edin
-- Final projelerini veri bilimi yaşam döngüsü ilkelerine göre değerlendirin
+- Tamamlanan alıştırmalar için öğrenci notebook'larını inceleyin
+- Quiz puanlarıyla kavrayışı kontrol edin
+- Bitirme projelerini veri bilimi yaşam döngüsü ilkelerini kullanarak değerlendirin
 
 ### Ödev Oluşturma
 
@@ -298,6 +304,8 @@ Deliverables:
 ## Çevrimdışı Çalışma
 
 ### Kaynakları İndirme
+
+Pakette bulunan yerel veri kümeleri ve yüklenmiş Python kitaplıkları ağ bağlantısı olmadan kullanılabilir. Belgeler web sitesi yine de CDN kaynaklarını yükler; uzaktaki notebook'lar, videolar, başka yerlerde barındırılan quiz'ler ve Azure alıştırmaları için ayrıca ağ bağlantısı gerekir. Bir kopyanın her kaynağı içerdiğini varsaymak yerine, planladığınız sınıf etkinliklerini önceden çevrimdışı olarak test edin.
 
 ```bash
 # Clone the entire repository
@@ -335,31 +343,41 @@ cd translations/de  # German
 # ... and many more
 ```
 
-Her çeviri, İngilizce versiyonla aynı yapıyı korur.
+Her çeviri, İngilizce sürümle aynı yapıyı korur.
 
 ## Ek Kaynaklar
+
+### Microsoft müfredatlarıyla öğrenmeye devam edin
+
+- [Yeni Başlayanlar İçin Makine Öğrenimi](https://github.com/microsoft/ML-For-Beginners): Veri hazırlama derslerinden sonra klasik regresyon, sınıflandırma, kümeleme ve model değerlendirme konularını derinlemesine inceleyin.
+- [Yeni Başlayanlar İçin Yapay Zekâ](https://github.com/microsoft/AI-For-Beginners): Temel veri iş akışını anladıktan sonra sinir ağlarını, bilgisayarlı görü ve dil işlemeyi keşfedin.
+- [Yeni Başlayanlar İçin Web Geliştirme](https://github.com/microsoft/Web-Dev-For-Beginners): 13. dersteki etkileşimli görselleştirmeyi genişletmeden önce HTML, CSS ve JavaScript becerileri edinin.
+
+Bunlar isteğe bağlı sonraki adımlardır; her dersin ön koşulu değildir. Bu kurstaki bulut öğrenme rotası, klasik tablo verileriyle makine öğrenimi için **Azure Machine Learning** kullanır; güncel Studio iş akışlarını ve SDK v2'yi temel alır ve başka bir yapay zekâ platformuna geçmez.
 
 ### Öğrenmeye Devam Edin
 
 - [Microsoft Learn](https://docs.microsoft.com/learn/) - Ek öğrenme yolları
-- [Student Hub](https://docs.microsoft.com/learn/student-hub) - Öğrenciler için kaynaklar
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Topluluk forumu
+- [Öğrenci Merkezi](https://docs.microsoft.com/learn/student-hub) - Öğrenciler için kaynaklar
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - Bu kurstaki klasik Azure ML öğrenme rotasından ayrı, isteğe bağlı yapay zekâ topluluk forumu
 
 ### İlgili Müfredatlar
 
-- [AI for Beginners](https://aka.ms/ai-beginners)
-- [ML for Beginners](https://aka.ms/ml-beginners)
-- [Web Dev for Beginners](https://aka.ms/webdev-beginners)
-- [Generative AI for Beginners](https://aka.ms/genai-beginners)
+- [Yeni Başlayanlar İçin Yapay Zekâ](https://aka.ms/ai-beginners)
+- [Yeni Başlayanlar İçin Makine Öğrenimi](https://aka.ms/ml-beginners)
+- [Yeni Başlayanlar İçin Web Geliştirme](https://aka.ms/webdev-beginners)
+- [Yeni Başlayanlar İçin Üretken Yapay Zekâ](https://aka.ms/genai-beginners)
 
 ## Yardım Alma
 
-- Yaygın sorunlar için [TROUBLESHOOTING.md](TROUBLESHOOTING.md) dosyasını kontrol edin
-- [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) üzerinde arama yapın
-- [Discord](https://aka.ms/ds4beginners/discord) topluluğumuza katılın
+- Yaygın sorunlar için [TROUBLESHOOTING.md](TROUBLESHOOTING.md) dosyasına bakın
+- GitHub Issues'da [arama yapın](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+- Topluluğumuza [Discord üzerinden katılın](https://aka.ms/ds4beginners/discord)
 - Sorun bildirmek veya katkıda bulunmak için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasını inceleyin
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,35 +1,42 @@
-# Zadanie: Scenariusze Data Science
+# Zadanie: Scenariusze z zakresu nauki o danych
 
-W tym pierwszym zadaniu prosimy Cię, abyś zastanowił się nad jakimś procesem lub problemem z życia codziennego w różnych obszarach tematycznych i pomyślał, jak można go ulepszyć, korzystając z procesu Data Science. Zastanów się nad następującymi kwestiami:
+W tym pierwszym zadaniu prosimy, aby zastanowić się nad rzeczywistym procesem lub problemem z różnych dziedzin oraz nad tym, jak można go usprawnić, korzystając z procesu nauki o danych. Rozważ następujące kwestie:
 
 1. Jakie dane możesz zebrać?
-1. W jaki sposób je zbierzesz?
-1. Jak przechowasz te dane? Jak duże prawdopodobnie będą te dane?
-1. Jakie wnioski możesz wyciągnąć z tych danych? Jakie decyzje będziemy mogli podjąć na ich podstawie?
+1. Jak je zbierzesz?
+1. Jak będziesz przechowywać dane? Jak duży może być ich zbiór?
+1. Jakie wnioski możesz wyciągnąć z tych danych? Jakie decyzje można na ich podstawie podjąć?
+1. Jakie dane są niezbędne, kto może wyrazić zgodę, kto może uzyskać do nich dostęp i kiedy je usuniesz? W jaki sposób proponowana decyzja może postawić kogoś w niekorzystnej sytuacji?
 
-Spróbuj pomyśleć o 3 różnych problemach/procesach i opisać każdy z powyższych punktów dla każdego obszaru tematycznego.
+Spróbuj pomyśleć o 3 różnych problemach/lub procesach i opisz dla każdego z nich powyższe kwestie.
 
-Oto kilka przykładów obszarów tematycznych i problemów, które mogą pomóc Ci zacząć myśleć:
+Oto kilka dziedzin i problemów, które mogą pomóc Ci zacząć:
 
-1. Jak możesz wykorzystać dane, aby ulepszyć proces edukacji dzieci w szkołach?
-1. Jak możesz wykorzystać dane, aby kontrolować szczepienia podczas pandemii?
-1. Jak możesz wykorzystać dane, aby upewnić się, że jesteś produktywny w pracy?
+1. Jak wykorzystać dane, aby usprawnić proces edukacji dzieci w szkołach?
+1. Jak wykorzystać dane do zarządzania szczepieniami podczas pandemii?
+1. Jak wykorzystać dane, aby mieć pewność, że jesteś produktywny w pracy?
 
 ## Instrukcje
 
-Uzupełnij poniższą tabelę (zastąp sugerowane obszary tematyczne swoimi własnymi, jeśli to konieczne):
+Uzupełnij poniższą tabelę (w razie potrzeby zastępując sugerowane dziedziny własnymi):
 
-| Obszar tematyczny | Problem | Jakie dane zebrać | Jak przechowywać dane | Jakie wnioski/decyzje możemy wyciągnąć | 
-|--------------------|---------|-------------------|-----------------------|---------------------------------------|
-| Edukacja           |         |                   |                       |                                       |
-| Szczepienia        |         |                   |                       |                                       |
-| Produktywność      |         |                   |                       |                                       |
+| Dziedzina | Problem | Jakie dane zebrać | Jak przechowywać dane | Jakie wnioski/jakie decyzje możemy podjąć | 
+|----------------|---------|-----------------------|-----------------------|--------------------------------------|
+| Edukacja | | | | |
+| Szczepienia | | | | |
+| Produktywność | | | | |
 
 ## Kryteria oceny
 
-Wzorowe | Wystarczające | Wymaga poprawy
---- | --- | --- |
-Udało się zidentyfikować sensowne źródła danych, sposoby ich przechowywania oraz możliwe decyzje/wnioski dla wszystkich obszarów tematycznych | Niektóre aspekty rozwiązania nie są szczegółowo opisane, przechowywanie danych nie zostało omówione, opisano co najmniej 2 obszary tematyczne | Opisano tylko częściowe rozwiązanie dotyczące danych, uwzględniono tylko jeden obszar tematyczny.
+Wzorowo | Zadowalająco | Wymaga poprawy
+--- | --- | -- |
+Trzy dziedziny obejmują pytanie, metodę zbierania danych i sposób ich przechowywania/plan retencji danych, uzasadniony wniosek, zgodę i ograniczanie szkód | W co najmniej dwóch dziedzinach wskazano wykonalne sposoby zbierania danych i podejmowania decyzji, ale kwestie prywatności lub interpretacji są niepełne | Uwzględniono tylko jedną dziedzinę albo nie uzasadniono sposobu zbierania danych i podejmowanych decyzji |
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+Zobacz [scenariusze referencyjne](solution/assignment.md) po przygotowaniu własnych. Nie trzeba zbierać rzeczywistych danych osobowych.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

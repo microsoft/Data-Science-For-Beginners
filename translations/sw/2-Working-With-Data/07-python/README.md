@@ -9,9 +9,9 @@
 Wakati hifadhidata zinatoa njia za ufanisi sana kuhifadhi data na kuziuliza kwa kutumia lugha za kuuliza, njia yenye kubadilika zaidi ya usindikaji data ni kuandika programu yako mwenyewe ya kudhibiti data. Katika kesi nyingi, kufanya kuuliza hifadhidata itakuwa njia bora zaidi. Hata hivyo, katika baadhi ya matukio ambapo usindikaji wa data wa kina unahitajika, haunawezi kufanyika kwa urahisi kwa kutumia SQL. 
 Usindikaji wa data unaweza kuprogramiwa kwa lugha yoyote ya programu, lakini kuna baadhi ya lugha ambazo ni za kiwango cha juu zaidi kwa lengo la kufanya kazi na data. Wanasayansi wa data kawaida hupendelea mojawapo ya lugha zifuatazo:
 
-* **[Python](https://www.python.org/)**, lugha ya programu yenye matumizi tofauti, ambayo mara nyingi huchukuliwa kuwa mojawapo ya chaguo bora kwa wanaoanza kutokana na urahisi wake. Python ina maktaba nyingi za ziada zinazoweza kusaidia kutatua matatizo mengi ya vitendo, kama vile kutoa data zako kutoka katika arifa ya ZIP, au kubadilisha picha kuwa rangi za kijivu. Mbali na sayansi ya data, Python pia hutumika mara nyingi kwa maendeleo ya wavuti. 
-* **[R](https://www.r-project.org/)** ni chombo cha jadi kilichotengenezwa kwa lengo la usindikaji wa data za takwimu. Pia ina maktaba nyingi (CRAN), na hufanya kuwa chaguo zuri kwa usindikaji wa data. Hata hivyo, R si lugha ya programu ya matumizi mbalimbali, na hutumika kwa nadra nje ya nyanja ya sayansi ya data.
-* **[Julia](https://julialang.org/)** ni lugha nyingine iliyotengenezwa mahsusi kwa sayansi ya data. Inalenga kutoa utendakazi bora zaidi kuliko Python, na hivyo kuwa chombo kizuri kwa majaribio ya kisayansi.
+* **[Python](https://www.python.org/)**, lugha ya programu ya matumizi ya jumla, ambayo mara nyingi huchukuliwa kuwa mojawapo ya chaguo bora kwa wanaoanza kutokana na urahisi wake. Python ina maktaba nyingi za ziada zinazoweza kukusaidia kutatua matatizo mengi ya vitendo, kama vile kutoa data yako kutoka kwenye kumbukumbu ya ZIP au kubadilisha picha iwe ya rangi ya kijivu. Mbali na sayansi ya data, Python pia hutumiwa mara nyingi katika uundaji wa wavuti. 
+* **[R](https://www.r-project.org/)** ni lugha ya programu na mazingira yaliyoundwa kwa ajili ya kompyuta za kitakwimu na michoro. Hifadhi yake ya vifurushi ya CRAN hutoa zana nyingi za uchanganuzi.
+* **[Julia](https://julialang.org/)** ni lugha ya matumizi ya jumla iliyoundwa kwa ajili ya kompyuta za nambari zenye utendaji wa juu. Utendaji hutegemea utekelezaji na aina ya kazi, si lugha pekee.
 
 Katika somo hili, tutazingatia matumizi ya Python kwa usindikaji rahisi wa data. Tutachukua kuwa una uelewa wa msingi wa lugha hii. Ikiwa unataka mafunzo ya kina zaidi ya Python, unaweza kurejelea mojawapo ya rasilimali zifuatazo:
 
@@ -28,24 +28,31 @@ Tutazingatia mifano michache ya usindikaji data, badala ya kutoa muhtasari kamil
 
 ## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/12)
 
+## Malengo ya kujifunza na mahitaji ya awali
+
+Utalinganisha Series kwa faharasa, kuchuja na kupanga DataFrames katika vikundi, kushughulikia hesabu zilizo na faharasa ya muda, na kutoa mifumo rahisi ya istilahi zinazotokea pamoja. Ujuzi wa msingi wa Python na mahitaji ya root ni sharti la awali. Endesha notibuku kutoka saraka ya somo hili; tumia data za ndani za kihistoria za/kubuni kabla ya kujaribu data za hiari za nje.
+
 ## Data ya Jedwali na Dataframes
 
 Tayari umekutana na data za jedwali tulipokuwa tukizungumza kuhusu hifadhidata za uhusiano. Wakati una data nyingi, na ziko katika meza nyingi tofauti zenye uhusiano, ni wazi ina maana kutumia SQL kufanya kazi nazo. Hata hivyo, kuna matukio mengi ambapo tunapokuwa na jedwali la data, na tunahitaji kupata **uelewa** au **uelewa wa kina** juu ya data hii, kama vile mgawanyo, uhusiano kati ya thamani, n.k. Katika sayansi ya data, kuna matukio mengi ambapo tunahitaji kufanya mabadiliko fulani ya data ya awali, ikifuatiwa na uchoraji wa grafu. Hatua hizi mbili zinaweza kufanyika kwa urahisi kwa kutumia Python.
 
 Kuna maktaba kuu mbili zinazosaidia sana Python kwa kazi na data za jedwali:
+
 * **[Pandas](https://pandas.pydata.org/)** hakuwezesha kudhibiti kinachoitwa **Dataframes**, ambavyo vinafananishwa na meza za uhusiano. Unaweza kuwa na safu zenye majina, na kufanya operesheni tofauti juu ya safu, safu za kolamu na dataframes kwa ujumla. 
 * **[Numpy](https://numpy.org/)** ni maktaba ya kufanya kazi na **tensors**, yaani **matindi** yenye vipimo zaidi. Matindi yana thamani za aina ile ile ya msingi, na ni rahisi zaidi kuliko dataframe, lakini yanatoa operesheni zaidi za kihisabati, na huleta mzigo mdogo zaidi.
 
 Pia kuna maktaba zingine chache unazopaswa kujua:
+
 * **[Matplotlib](https://matplotlib.org/)** ni maktaba inayotumiwa kwa uchoraji wa data na kuchora michoro
 * **[SciPy](https://www.scipy.org/)** ni maktaba yenye baadhi ya kazi za kisayansi za ziada. Tayari tumekutana na maktaba hii tulipokuwa tukizungumza kuhusu nafasi na takwimu
 
 Hapa kuna kipande cha msimbo ambacho mara nyingi utatumia kuleta maktaba haya mwanzoni mwa programu yako ya Python:
+
 ```python
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy import ... # unahitaji kubainisha vifurushi vidogo hasa unavyovihitaji
+from scipy import stats
 ``` 
 
 Pandas inalenga dhana chache za msingi.
@@ -66,46 +73,58 @@ print(f"Length of index is {len(idx)}")
 items_sold = pd.Series(np.random.randint(25,50,size=len(idx)),index=idx)
 items_sold.plot()
 ```
+
 ![Mchoro wa Msururu wa Wakati](../../../../translated_images/sw/timeseries-1.80de678ab1cf727e.webp)
 
 Sasa tuseme kwamba kila wiki tunandaa sherehe kwa marafiki, na tunachukua vifurushi 10 vya ziada vya barafu kwa sherehe hiyo. Tunaweza kuunda msururu mwingine, wenye index ya wiki, kuonyesha hilo:
+
 ```python
 additional_items = pd.Series(10,index=pd.date_range(start_date,end_date,freq="W"))
 ```
+
 Tunapoongeza misururu miwili pamoja, tunapata jumla ya idadi:
+
 ```python
 total_items = items_sold.add(additional_items,fill_value=0)
 total_items.plot()
 ```
+
 ![Mchoro wa Msururu wa Wakati](../../../../translated_images/sw/timeseries-2.aae51d575c55181c.webp)
 
-> **Kumbuka** kwamba hatutumii sintaksi rahisi `total_items+additional_items`. Ikiwa tungeifanya, tungepata thamani nyingi za `NaN` (*Sio Nambari*) katika msururu uliopatikana. Hii ni kwa sababu kuna thamani zilizokosekana kwa baadhi ya pointi za index katika msururu wa `additional_items`, na kuongeza `Nan` kwa kitu kingine chochote husababisha `NaN`. Kwa hivyo tunahitaji kubainisha thamani ya `fill_value` wakati wa kuongeza.
+> **Kumbuka** kwamba `items_sold + additional_items` ingetoa `NaN` (*Si Nambari*) katika tarehe zisizopatikana kwenye `additional_items`. pandas hulinganisha Series mbili kwa kutumia lebo zao za tarehe. Hapa `fill_value=0` inafaa kwa sababu kutokuwepo kwa ingizo la kila wiki kunamaanisha pakiti za ziada ni sifuri, si idadi isiyojulikana ya mauzo.
 
 Kwa misururu ya wakati, tunaweza pia **kufanya sampuli upya** msururu huo kwa vipindi tofauti vya wakati. Kwa mfano, tuseme tunataka kuhesabu wastani wa mauzo kila mwezi. Tunaweza kutumia msimbo ifuatayo:
+
 ```python
-monthly = total_items.resample("1M").mean()
+monthly = total_items.resample("1ME").mean()
 ax = monthly.plot(kind='bar')
 ```
+
 ![Wastani wa Msururu wa Wakati Kila Mwezi](../../../../translated_images/sw/timeseries-3.f3147cbc8c624881.webp)
 
 ### DataFrame
 
 DataFrame ni mkusanyo wa misururu yenye index ile ile. Tunaweza kuunganisha misururu kadhaa pamoja kuwa DataFrame:
+
 ```python
 a = pd.Series(range(1,10))
-b = pd.Series(["I","like","to","play","games","and","will","not","change"],index=range(0,9))
+b = pd.Series(["I","like","to","use","Python","and","Pandas","very","much"],index=range(0,9))
 df = pd.DataFrame([a,b])
 ```
+
 Hii itaunda jedwali la wima kama hili:
+
 |     | 0   | 1    | 2   | 3   | 4      | 5   | 6      | 7    | 8    |
 | --- | --- | ---- | --- | --- | ------ | --- | ------ | ---- | ---- |
 | 0   | 1   | 2    | 3   | 4   | 5      | 6   | 7      | 8    | 9    |
 | 1   | I   | like | to  | use | Python | and | Pandas | very | much |
 
 Tunaweza pia kutumia Series kama safu za kolamu, na kubainisha majina ya kolamu kwa kutumia kamusi:
+
 ```python
 df = pd.DataFrame({ 'A' : a, 'B' : b })
 ```
+
 Hii itatupa jedwali kama hili:
 
 |     | A   | B      |
@@ -121,9 +140,11 @@ Hii itatupa jedwali kama hili:
 | 8   | 9   | much   |
 
 **Kumbuka** kwamba tunaweza pia kupata mpangilio huu wa jedwali kwa kubadilisha jedwali la awali kwa kugeuza mistari na safu, mfano kwa kuandika 
+
 ```python
 df = pd.DataFrame([a,b]).T.rename(columns={ 0 : 'A', 1 : 'B' })
 ```
+
 Hapa `.T` inamaanisha operesheni ya kugeuza DataFrame, yaani kubadilisha mistari na safu, na operesheni ya `rename` inatuwezesha kubadilisha majina ya safu ili yaendane na mfano uliopita.
 
 Hapa kuna baadhi ya operesheni muhimu tunaweza kufanya kwa DataFrames:
@@ -135,17 +156,22 @@ Hapa kuna baadhi ya operesheni muhimu tunaweza kufanya kwa DataFrames:
 > **Kumbuka**: Njia ya kuchuja ni ifuatayo. Kauli `df['A']<5` inarudisha series ya boolean, ambayo inaonyesha kama kauli ni `True` au `False` kwa kila kipengele cha series ya awali `df['A']`. Wakati series ya boolean inapotumika kama index, inarudisha sehemu ya mistari katika DataFrame. Kwa hivyo si sahihi kutumia kauli za boolean za Python moja kwa moja, mfano kuandika `df[df['A']>5 and df['A']<7]` itakuwa kosa. Badala yake, unapaswa kutumia operesheni maalum ya `&` kwenye series za boolean, kwa kuandika `df[(df['A']>5) & (df['A']<7)]` (*mabano ni muhimu hapa*).
 
 **Kuunda safu mpya zinazohesabika**. Tunaweza kwa urahisi kuunda safu mpya za DataFrame yetu kwa kutumia kauli yenye mantiki kama hii:
+
 ```python
 df['DivA'] = df['A']-df['A'].mean() 
 ``` 
+
 Mfano huu huhesabu utofauti wa A kutoka wastani wake. Kinachotokea hapa ni kwamba tunahesabu series, kisha kuipa upande wa kushoto, na kuunda safu nyingine. Kwa hivyo, hatuwezi kutumia operesheni zozote ambazo hazilingani na series, mfano, msimbo ufuatao ni mbaya:
+
 ```python
 # Msimbo mbaya -> df['ADescr'] = "Chini" ikiwa df['A'] < 5 vinginevyo "Juu"
 df['LenB'] = len(df['B']) # <- Matokeo mabaya
 ``` 
+
 Mfano huu wa mwisho, ingawa ni sahihi kihisabati, hututoa matokeo mabaya, kwa sababu unapeleka urefu wa series `B` kwa thamani zote kwenye safu, badala ya urefu wa vipengele binafsi kama tulivyokusudia.
 
 Ikiwa tunahitaji kufanya hesabu za kauli ngumu kama hizi, tunaweza kutumia kazi ya `apply`. Mfano wa mwisho unaweza kuandikwa kama ifuatavyo:
+
 ```python
 df['LenB'] = df['B'].apply(lambda x : len(x))
 # au
@@ -167,20 +193,25 @@ Baada ya operesheni zilizo juu, tutakuwa na DataFrame ifuatayo:
 | 8   | 9   | much   | 4.0  | 4    |
 
 **Kuchagua mistari kulingana na nambari** inaweza kufanyika kwa kutumia `iloc`. Kwa mfano, kuchagua mistari 5 ya kwanza kutoka DataFrame:
+
 ```python
 df.iloc[:5]
 ```
 
 **Kukusanya pamoja (Grouping)** hutumika kupata matokeo yanayofanana na *jedwali la mzunguko* katika Excel. Tuseme tunataka kuhesabu wastani wa kolamu `A` kwa kila idadi ya `LenB`. Kisha tunaweza kupeleka DataFrame yetu kulingana na `LenB`, na kuitisha `mean`:
+
 ```python
 df.groupby(by='LenB')[['A','DivA']].mean()
 ```
+
 Ikiwa tunahitaji kuhesabu wastani na idadi ya vipengele katika kundi, tunaweza kutumia kazi ya `aggregate` ngumu zaidi:
+
 ```python
 df.groupby(by='LenB') \
  .aggregate({ 'DivA' : len, 'A' : lambda x: x.mean() }) \
  .rename(columns={ 'DivA' : 'Count', 'A' : 'Mean'})
 ```
+
 Hii inatupa jedwali ifuatayo:
 
 | LenB | Count | Mean     |
@@ -193,11 +224,12 @@ Hii inatupa jedwali ifuatayo:
 
 ### Kupata Data
 
+Tumeona jinsi ya kuunda Series na DataFrames kutoka kwa vitu vya Python. Data inaweza pia kutoka kwenye faili la CSV. Ukiwa kwenye saraka ya somo hili, pakia seti ya data ya asali iliyojumuishwa kwa kutumia:
 
-Tumeona jinsi ilivyo rahisi kutengeneza Series na DataFrames kutoka kwa vitu vya Python. Hata hivyo, data kwa kawaida huja katika fomati ya faili ya maandishi, au jedwali la Excel. Kwa bahati nzuri, Pandas inatupatia njia rahisi ya kupakia data kutoka diski. Kwa mfano, kusoma faili la CSV ni rahisi kama hii:
 ```python
-df = pd.read_csv('file.csv')
+df = pd.read_csv('../../data/honey.csv')
 ```
+
 Tutaona mifano zaidi ya kupakia data, ikijumuisha kuipeleka kutoka tovuti za nje, katika sehemu ya "Changamoto"
 
 
@@ -211,7 +243,7 @@ Muhtasari huu unajumuisha dhana muhimu zaidi za Pandas, hata hivyo, maktaba ni t
 
 ## 🚀 Changamoto 1: Kuchambua Mgawanyo wa COVID
 
-Tatizo la kwanza tutaloligusia ni mfano wa uenezaji wa janga la COVID-19. Ili kufanya hivyo, tutatumia data kuhusu idadi ya watu waliathirika katika nchi tofauti, inayotolewa na [Kituo cha Sayansi ya Mifumo na Uhandisi](https://systems.jhu.edu/) (CSSE) katika [Chuo Kikuu cha Johns Hopkins](https://jhu.edu/). Data ipo katika [Hifadhi hii ya GitHub](https://github.com/CSSEGISandData/COVID-19).
+Kwanza, chunguza **visa vya kihistoria vya COVID-19 vilivyoripotiwa**, kwa kutumia nakala ya data ya Johns Hopkins CSSE iliyojumuishwa, inayohusu **22 Januari–15 Juni 2020**. Hazina ya [awali](https://github.com/CSSEGISandData/COVID-19) ilisitisha masasisho ya kila siku tarehe 10 Machi 2023. Hizi ni idadi zilizoripotiwa, si maambukizi yote wala ufuatiliaji wa sasa. Daftari huchapisha kipindi chake cha tarehe na kusoma jedwali la ndani la idadi ya watu, kwa hivyo uchanganuzi chaguomsingi hufanya kazi bila mtandao.
 
 Kwa sababu tunataka kuonyesha jinsi ya kushughulikia data, tunakuomba ufungue [`notebook-covidspread.ipynb`](notebook-covidspread.ipynb) na kuisoma kutoka juu hadi chini. Unaweza pia kuendesha seli, na kutekeleza changamoto tulizokuachia mwishoni.
 
@@ -223,17 +255,17 @@ Kwa sababu tunataka kuonyesha jinsi ya kushughulikia data, tunakuomba ufungue [`
 
 Ingawa data mara nyingi huja katika muundo wa jedwali, katika baadhi ya matukio tunahitaji kushughulikia data zisizo na muundo mzuri, kwa mfano, maandishi au picha. Katika hali hii, ili kutumia mbinu za kusindika data tulizoziona hapo juu, tunahitaji kwa namna fulani **kutoa** data iliyojengwa vizuri. Hapa kuna mifano michache:
 
-* Kutoa maneno muhimu kutoka maandishi, na kuona mara ngapi maneno hayo yanatokea
-* Kutumia mitandao ya neva kutoa taarifa kuhusu vitu kwenye picha
-* Kupata taarifa juu ya hisia za watu katika picha za video
+* Kutoa maneno muhimu kutoka kwa maandishi na kuona mara ngapi maneno hayo yanatokea
+* Kutumia mitandao ya neva kutoa taarifa kuhusu vitu vilivyo kwenye picha
+* Kutoa vipimo vya picha au lebo za vitu, huku ukikagua ruhusa na kutokuwa na uhakika
 
 ## 🚀 Changamoto 2: Kuchambua Makala za COVID
 
-Katika changamoto hii, tutaendelea na mada ya janga la COVID, na kuzingatia usindikaji wa makala za kisayansi kuhusu mada hii. Kuna Hifadhidata ya [CORD-19](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) zenye makala zaidi ya 7000 (wakati wa kuandika) kuhusu COVID, zinapatikana pamoja na metadata na muhtasari (na kwa takriban nusu yao pia kuna maandishi kamili yanayotolewa).
+Jizoeze kuchakata maandishi kwa kutumia seti ya nane **muhtasari wa kubuni** zilizojumuishwa kwenye daftari. Sampuli hii ndogo, yenye leseni ya hazina ya msimbo, hufanya zoezi la kawaida liweze kurudiwa bila upakuaji mkubwa. Si mkusanyiko halisi wa data za biomedicine na haiwezi kutumika kutoa mapendekezo ya matibabu.
 
-Mfano kamili wa kuchambua hifadhidata hii kwa kutumia huduma ya [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health/?WT.mc_id=academic-77958-bethanycheum) umeelezwa [katika chapisho hili la blogu](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). Tutajadili toleo lililorahisishwa la uchambuzi huu.
+Njia ya hiari ya data halisi hutumia seti ya kihistoria ya [data ya CORD-19](https://github.com/allenai/cord19). Toleo lake la mwisho lilitolewa **2 Juni 2022**, ikiwa na zaidi ya makala milioni moja zilizoorodheshwa kulingana na wasimamizi wake. Pata `metadata.csv` kutoka kwenye maagizo rasmi ya toleo au Kaggle (huenda usajili ukahitajika), kagua leseni za seti ya data na za kila makala, na uweke `CORD19_METADATA` kuwa njia ya faili ya CSV ya ndani. Rekodi URL ya chanzo, tarehe ya toleo, ukubwa wa baiti na digest ya SHA-256. Kumbukumbu kamili ya mwisho imeorodheshwa kuwa **GB 18.7**; epuka kupakua maandishi kamili ili kupata metadata tu. Hakuna upakuaji wa nje unaofanyika kiotomatiki.
 
-> **NOTE**: Hatutoa nakala ya hifadhidata kama sehemu ya hifadhi hii. Huwezi kuhitaji kupakua faili [`metadata.csv`](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge?select=metadata.csv) kwanza kutoka [hifadhidata hii kwenye Kaggle](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge). Inaweza kuhitajika kujiandikisha kwenye Kaggle. Pia unaweza kupakua hifadhidata bila usajili [hapa](https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/historical_releases.html), lakini itajumuisha maandishi kamili yote pamoja na faili ya metadata.
+Njia zote mbili zinahitaji `abstract` na `publish_time` safu wima. Muhtasari usiopatikana hubadilishwa kuwa maandishi tupu; tarehe zisizoweza kuchanganuliwa huripotiwa na kuondolewa kwenye uchanganuzi unaotegemea tarehe, si kwenye hesabu zote za istilahi. Daftari huhesabu kutajwa kwa maneno kamili na kutoa **matriki ya 11 × 7 ya matukio ya pamoja isiyo na thamani hasi**. Kutajwa pamoja si ushahidi kwamba dawa hutibu hali fulani; ukanushaji, upendeleo wa uchapishaji na mabadiliko ya idadi ya machapisho ni muhimu. Hesabu za Januari hazifutwi ili kufanya michoro ionekane laini zaidi.
 
 Fungua [`notebook-papers.ipynb`](notebook-papers.ipynb) na usome kutoka juu hadi chini. Unaweza pia kuendesha seli, na kutekeleza changamoto tulizokuachia mwishoni.
 
@@ -243,15 +275,13 @@ Fungua [`notebook-papers.ipynb`](notebook-papers.ipynb) na usome kutoka juu hadi
 
 Hivi majuzi, mifano ya AI yenye nguvu imeundwa ambayo inaturuhusu kuelewa picha. Kuna kazi nyingi zinazoweza kutatuliwa kwa kutumia mitandao ya neva iliyofundishwa awali, au huduma za wingu. Mifano mingine ni:
 
-* **Uainishaji wa Picha**, ambao unaweza kusaidia kukokotoa picha katika mojawapo ya darasa zilizowekwa kabla. Unaweza kwa urahisi kufundisha waainishaji wako wenyewe wa picha kwa kutumia huduma kama [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum)
-* **Utambuzi wa Vitu** kugundua vitu tofauti kwenye picha. Huduma kama [kompyuta mtazamo](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum) zinaweza kugundua idadi ya vitu kawaida, na unaweza kufundisha mfano wa [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum) kugundua baadhi ya vitu maalum vya umuhimu.
-* **Utambuzi wa Uso**, ikiwa ni pamoja na Utambuzi wa Umri, Jinsia na Hisia. Hii inaweza kufanywa kupitia [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum).
+* **Uainishaji wa picha** huiweka picha katika kategoria iliyobainishwa mapema.
+* **Ugunduzi wa vitu** hubaini mahali vilipo vitu na kutabiri kategoria zake.
+* **Ugunduzi wa nyuso** hubaini mahali zilipo nyuso; ni tofauti na kumtambua mtu na hauthibitishi hisia, utambulisho wa kijinsia, au umri wake.
 
-Huduma zote hizi za wingu zinaweza kuitwa kwa kutumia [Python SDKs](https://docs.microsoft.com/samples/azure-samples/cognitive-services-python-sdk-samples/cognitive-services-python-sdk-samples/?WT.mc_id=academic-77958-bethanycheum), na hivyo zinaweza kuingizwa kwa urahisi katika mtiririko wako wa uchunguzi data.
+Hizi ni dhana za hiari, si sharti la kusanidi huduma ya wingu. [Masomo ya maono ya kompyuta ya AI for Beginners](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/4-ComputerVision) hutoa njia ya ziada ya kujifunza dhana. Kozi hii inajumuisha sayansi ya data ya jadi na Azure Machine Learning kwa mazoezi yake ya baadaye ya wingu.
 
-Hapa kuna mifano ya kuchunguza data kutoka vyanzo vya data za Picha:
-* Katika chapisho la blogu [Jinsi ya Kujifunza Sayansi ya Data bila Kodisha](https://soshnikov.com/azure/how-to-learn-data-science-without-coding/) tunachunguza picha za Instagram, tukijaribu kuelewa ni nini kinachosababisha watu kutoa “likes” zaidi kwa picha. Kwanza tunatoa taarifa nyingi iwezekanavyo kutoka picha kwa kutumia [kompyuta mtazamo](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum), kisha tunatumia [Azure Machine Learning AutoML](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml/?WT.mc_id=academic-77958-bethanycheum) kujenga mfano unaoweza kufasiriwa.
-* Katika [Warsha za Masomo ya Uso](https://github.com/CloudAdvocacy/FaceStudies) tunatumia [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum) kutoa hisia za watu katika picha kutoka matukio, ili kujaribu kuelewa ni nini kinawafanya watu wawe na furaha.
+**Dokezo la huduma (lililokaguliwa Desemba 2026):** Kuhusu Face API, [nyaraka za sifa](https://learn.microsoft.com/en-us/azure/ai-services/face/concept-face-detection) zinasema kwamba vipengele vya kutambua hisia na jinsia vimeondolewa, na uwezo unaohusiana na umri umepunguzwa. Usifuate warsha za zamani zinazoahidi kufanya makisio bila vizuizi. Angalia [muhtasari wa sasa](https://learn.microsoft.com/en-us/azure/ai-services/face/overview-identity) na [sera ya ufikiaji wenye vikwazo](https://learn.microsoft.com/en-us/legal/cognitive-services/computer-vision/limited-access-identity) kabla ya kuzingatia huduma ya bayometriki. Vipengele vya utambuzi vina masharti ya kustahiki na kuidhinishwa. Pata idhini inayofaa, punguza muda wa kuhifadhi data, na epuka kukisia hali za ndani za watu kutokana na mwonekano wao.
 
 ## Hitimisho
 
@@ -262,13 +292,33 @@ Iwe tayari una data yenye muundo au isiyo na muundo, kwa kutumia Python unaweza 
 ## Mapitio & Kujisomea
 
 **Vitabu**
+
 * [Wes McKinney. Python kwa Uchambuzi wa Data: Kusafisha Data kwa Pandas, NumPy, na IPython](https://www.amazon.com/gp/product/1491957662)
 
 **Rasilimali Mtandaoni**
-* Mafunzo rasmi ya [Dakika 10 hadi Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html)
-* [Nyaraka za Uoneshaji wa Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+
+* Rasmi [Dakika 10 za Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html) mafunzo
+* [Nyaraka kuhusu uoneshaji wa data kwa Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+* [ML kwa wanaoanza: kuandaa data kwa regression](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression) huunganisha majedwali na grafu hizi na utabiri wa kawaida; ni nyenzo ya ziada, si mbadala wa somo hili.
+
+### Matokeo ya usanidi na marejeleo
+
+Tumia mwongozo mkuu wa usakinishaji [mwongozo wa usakinishaji](../../INSTALLATION.md) na mahitaji, kisha endesha madaftari ya Python kutoka kwenye saraka hii ya somo. Hakuna daftari linalosakinisha vifurushi. Mfano wa msingi wa kupanga katika vikundi huchagua safu wima za nambari `A` na `DivA` waziwazi; jumla ya hesabu za vikundi ni tisa. `ME` ni masafa ya kusampuli upya mwishoni mwa mwezi. Njia za COVID na synthetic-papers hazihitaji mtandao.
+
+Kwa hiari, [daftari la R](R/notebook.ipynb) hutumia kernel ya R na vifurushi vya `dplyr`, `ggplot2`, `lubridate`, `xts`, `stringr`, na `repr` vifurushi. Iendeshe kutoka `R`; hutumia data iliyozalishwa na haijathibitishwa kwa kuiendesha kwa Python. Sakinisha vitegemezi vya R nje ya daftari, ukifuata maagizo ya mazingira yako ya R.
+
+Kwa `Rscript` na vifurushi hivyo sita vikiwa tayari vinapatikana, endesha kigezo cha uthibitishaji kisichohitaji usakinishaji kutoka kwenye mzizi wa hazina:
+
+```shell
+python 2-Working-With-Data/tests/validate_r.py
+```
+
+Kikimbizaji hutumia maktaba ya kawaida ya Python pekee kutoa kila kisanduku cha msimbo wa R bila kukibadilisha, kisha huendesha `Rscript --vanilla` kwa kutumia daftari hili `R` saraka kama saraka yake ya kufanya kazi. Hukagua tarehe za miaka mirefu, nyongeza 52 za Jumapili, ushughulikiaji wa thamani zinazokosekana, wastani wa kila mwezi, wastani wa vikundi/hesabu, na michoro mitano ya PDF ya ukurasa mmoja. Vielezi vya ggplot vinavyoonekana huchapishwa waziwazi, kulingana na jinsi daftari linavyoonyesha matokeo. Haijazi kamwe mazoezi, haisakinishi vifurushi, wala kuhariri daftari.
+
+Faili za matokeo huhifadhiwa kwenye saraka ya kipekee iliyo chini ya `2-Working-With-Data/tests/artifacts`; tumia `--output-dir <directory>` ili kuchagua mzizi mwingine wa matokeo. Kukosekana kwa R au vifurushi huripoti **IMEZUIWA** kwa hali ya kutoka isiyo sifuri, si mafanikio. Utekelezaji una muda wa kuisha wa sekunde 180. Majaribio ya kimuundo yanaweza kuendeshwa bila R kwa kutumia `python -m unittest discover -s 2-Working-With-Data/tests -p test_r_runner.py -v`, lakini **hazithibitishi** kwamba mifano ya R inaendeshwa.
 
 **Kujifunza Python**
+
 * [Jifunze Python kwa Njia ya Mchezo na Michoro ya Turtle na Fractals](https://github.com/shwars/pycourse)
 * [Chukua Hatua Zako za Kwanza na Python](https://docs.microsoft.com/learn/paths/python-first-steps/?WT.mc_id=academic-77958-bethanycheum) Njia ya Kujifunza katika [Microsoft Learn](http://learn.microsoft.com/?WT.mc_id=academic-77958-bethanycheum)
 

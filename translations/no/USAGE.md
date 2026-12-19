@@ -1,39 +1,39 @@
-# Brukerveiledning
+# Bruksveiledning
 
-Denne veiledningen gir eksempler og vanlige arbeidsflyter for bruk av Data Science for Beginners-læreplanen.
+Denne veiledningen gir eksempler og vanlige arbeidsflyter for bruk av læreplanen Data Science for Beginners.
 
 ## Innholdsfortegnelse
 
-- [Hvordan bruke denne læreplanen](../..)
-- [Arbeide med leksjoner](../..)
-- [Arbeide med Jupyter Notebooks](../..)
-- [Bruke quiz-applikasjonen](../..)
-- [Vanlige arbeidsflyter](../..)
-- [Tips for selvstudenter](../..)
-- [Tips for lærere](../..)
+- [Slik bruker du denne læreplanen](#how-to-use-this-curriculum)
+- [Arbeid med leksjoner](#working-with-lessons)
+- [Arbeid med Jupyter-notatblokker](#working-with-jupyter-notebooks)
+- [Bruke spørreoppgaveappen](#using-the-quiz-application)
+- [Vanlige arbeidsflyter](#common-workflows)
+- [Tips for selvstudium](#tips-for-self-learners)
+- [Tips for lærere](#tips-for-teachers)
 
-## Hvordan bruke denne læreplanen
+## Slik bruker du denne læreplanen
 
-Denne læreplanen er designet for å være fleksibel og kan brukes på flere måter:
+Denne læreplanen er fleksibel og kan brukes på flere måter:
 
-- **Selvstudium**: Jobb gjennom leksjonene uavhengig i ditt eget tempo
-- **Klasseromsundervisning**: Bruk som et strukturert kurs med veiledet undervisning
+- **Læring i eget tempo**: Gå gjennom leksjonene på egen hånd og i ditt eget tempo
+- **Undervisning i klasserom**: Bruk den som et strukturert kurs med veiledet undervisning
 - **Studiegrupper**: Lær sammen med andre
-- **Workshop-format**: Intensiv læring over kort tid
+- **Workshopformat**: Intensive læringsøkter over kort tid
 
-## Arbeide med leksjoner
+## Arbeid med leksjoner
 
-Hver leksjon følger en konsistent struktur for å maksimere læringen:
+Hver leksjon følger en fast struktur for å fremme læring:
 
 ### Leksjonsstruktur
 
-1. **Quiz før leksjonen**: Test din eksisterende kunnskap
-2. **Sketchnote** (Valgfritt): Visuell oppsummering av nøkkelkonsepter
+1. **Spørreoppgave før leksjonen**: Test kunnskapene du allerede har
+2. **Sketchnote** (Valgfritt): Visuell oppsummering av viktige konsepter
 3. **Video** (Valgfritt): Supplerende videoinnhold
-4. **Skriftlig leksjon**: Kjernekonsepter og forklaringer
-5. **Jupyter Notebook**: Praktiske kodeøvelser
+4. **Skriftlig leksjon**: Grunnleggende konsepter og forklaringer
+5. **Jupyter-notatblokk**: Praktiske kodeøvelser
 6. **Oppgave**: Øv på det du har lært
-7. **Quiz etter leksjonen**: Styrk forståelsen din
+7. **Spørreoppgave etter leksjonen**: Styrk forståelsen din
 
 ### Eksempel på arbeidsflyt for en leksjon
 
@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -57,7 +57,7 @@ jupyter notebook
 # 7. Take the post-lesson quiz
 ```
 
-## Arbeide med Jupyter Notebooks
+## Arbeid med Jupyter-notatblokker
 
 ### Starte Jupyter
 
@@ -68,16 +68,16 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
-### Kjøre Notebook-celler
+### Kjøre celler i notatblokken
 
-1. **Utfør en celle**: Trykk `Shift + Enter` eller klikk på "Run"-knappen
-2. **Utfør alle celler**: Velg "Cell" → "Run All" fra menyen
-3. **Start kjerne på nytt**: Velg "Kernel" → "Restart" hvis du støter på problemer
+1. **Kjør en celle**: Trykk på `Shift + Enter` eller klikk på «Run»-knappen
+2. **Kjør alle celler**: I JupyterLab velger du «Run» → «Run All Cells»
+3. **Start kjernen på nytt**: Velg «Kernel» → «Restart» hvis du får problemer
 
-### Eksempel: Arbeide med data i en Notebook
+### Eksempel: Arbeid med data i en notatblokk
 
 ```python
 # Import required libraries
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,22 +95,23 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
 ### Lagre arbeidet ditt
 
 - Jupyter lagrer automatisk med jevne mellomrom
-- Lagre manuelt: Trykk `Ctrl + S` (eller `Cmd + S` på macOS)
-- Fremgangen din lagres i `.ipynb`-filen
+- Lagre manuelt: Trykk på `Ctrl + S` (eller `Cmd + S` på macOS)
+- Fremdriften din lagres i `.ipynb` filen
 
-## Bruke quiz-applikasjonen
+## Bruke spørreoppgaveappen
 
-### Kjøre quiz-appen lokalt
+### Kjøre spørreoppgaveappen lokalt
 
 ```bash
 # Navigate to quiz app directory
@@ -119,25 +120,25 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
-### Ta quizer
+### Ta spørreoppgaver
 
-1. Quiz før leksjonen er lenket øverst i hver leksjon
-2. Quiz etter leksjonen er lenket nederst i hver leksjon
-3. Hver quiz har 3 spørsmål
-4. Quizer er laget for å styrke læringen, ikke for å teste uttømmende
+1. Spørreoppgaver før leksjonen er lenket øverst i hver leksjon
+2. Spørreoppgaver etter leksjonen er lenket nederst i hver leksjon
+3. Hver spørreoppgave har 3 spørsmål
+4. Spørreoppgavene er laget for å styrke læringen, ikke for å teste alt
 
-### Quiz-nummerering
+### Nummerering av spørreoppgaver
 
-- Quizer er nummerert fra 0-39 (totalt 40 quizer)
-- Hver leksjon har vanligvis en quiz før og etter
-- Quiz-URL-er inkluderer quiznummeret: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
+- Spørreoppgavene er nummerert fra 0 til 39 (40 spørreoppgaver totalt)
+- Hver leksjon har vanligvis en spørreoppgave før og etter leksjonen
+- Nettadressene til spørreoppgavene inneholder nummeret: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
 
 ## Vanlige arbeidsflyter
 
-### Arbeidsflyt 1: Fullstendig nybegynnersti
+### Arbeidsflyt 1: Læringsløp for nybegynnere
 
 ```bash
 # 1. Set up your environment (see INSTALLATION.md)
@@ -155,9 +156,9 @@ cd 1-Introduction/01-defining-data-science
 # 4. Progress through all 20 lessons sequentially
 ```
 
-### Arbeidsflyt 2: Emnespesifikk læring
+### Arbeidsflyt 2: Læring om bestemte emner
 
-Hvis du er interessert i et spesifikt emne:
+Hvis du er interessert i et bestemt emne:
 
 ```bash
 # Example: Focus on Data Visualization
@@ -183,7 +184,7 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 # 3. Apply concepts to your own project
 ```
 
-### Arbeidsflyt 4: Skybasert data science
+### Arbeidsflyt 4: Datavitenskap i skyen
 
 ```bash
 # Learn about cloud data science (Lessons 17-19)
@@ -191,12 +192,18 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
 
-## Tips for selvstudenter
+Dette læringsløpet bruker klassisk maskinlæring i Azure ML Studio og Azure ML
+SDK v2. Generativ KI er et separat, valgfritt emne: bruk
+[Generativ KI for nybegynnere](https://github.com/microsoft/generative-ai-for-beginners)
+for en introduksjon til generativ KI og Microsoft Foundry. Det er ikke en
+forutsetning for å fullføre disse leksjonene.
 
-### Hold deg organisert
+## Tips for selvstudium
+
+### Hold orden
 
 ```bash
 # Create a learning journal
@@ -208,19 +215,18 @@ echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 
 ### Øv regelmessig
 
-- Sett av dedikert tid hver dag eller uke
-- Fullfør minst én leksjon per uke
-- Gjennomgå tidligere leksjoner med jevne mellomrom
+- Sett av faste tider hver dag eller uke
+- Fullfør minst én leksjon i uken
+- Gå gjennom tidligere leksjoner med jevne mellomrom
 
-### Engasjer deg i fellesskapet
+### Delta i fellesskapet
 
-- Bli med i [Discord-fellesskapet](https://aka.ms/ds4beginners/discord)
-- Delta i #Data-Science-for-Beginners-kanalen på Discord [Discord Discussions](https://aka.ms/ds4beginners/discord)
+- Bli med i [den dedikerte Discord-kanalen](https://aka.ms/foundry/discord)
 - Del fremgangen din og still spørsmål
 
-### Bygg dine egne prosjekter
+### Lag dine egne prosjekter
 
-Etter å ha fullført leksjonene, bruk konseptene på personlige prosjekter:
+Når du har fullført leksjonene, kan du bruke konseptene i egne prosjekter:
 
 ```python
 # Example: Analyze your own dataset
@@ -238,40 +244,40 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ## Tips for lærere
 
-### Klasseromsoppsett
+### Oppsett av klasserommet
 
-1. Gå gjennom [for-teachers.md](for-teachers.md) for detaljert veiledning
-2. Sett opp et delt miljø (GitHub Classroom eller Codespaces)
-3. Etabler en kommunikasjonskanal (Discord, Slack eller Teams)
+1. Se gjennom [for-teachers.md](for-teachers.md) for detaljert veiledning
+2. Velg et delt miljø, for eksempel Codespaces, og et verktøy for oppgavehåndtering som støttes. GitHub Classroom ble avviklet i august 2026; se [for-teachers.md](for-teachers.md).
+3. Opprett en kommunikasjonskanal (Discord, Slack eller Teams)
 
-### Leksjonsplanlegging
+### Planlegging av leksjoner
 
-**Foreslått 10-ukers plan:**
+**Forslag til en 10-ukers plan:**
 
-- **Uke 1-2**: Introduksjon (Leksjoner 1-4)
-- **Uke 3-4**: Arbeide med data (Leksjoner 5-8)
-- **Uke 5-6**: Datavisualisering (Leksjoner 9-13)
-- **Uke 7-8**: Data science-livssyklus (Leksjoner 14-16)
-- **Uke 9**: Skybasert data science (Leksjoner 17-19)
-- **Uke 10**: Virkelige applikasjoner og avsluttende prosjekter (Leksjon 20)
+- **Uke 1–2**: Introduksjon (Leksjon 1–4)
+- **Uke 3–4**: Arbeid med data (Leksjon 5–8)
+- **Uke 5–6**: Datavisualisering (Leksjon 9–13)
+- **Uke 7–8**: Livssyklusen for datavitenskap (Leksjon 14–16)
+- **Uke 9**: Datavitenskap i skyen (Leksjon 17–19)
+- **Uke 10**: Praktiske anvendelser og avsluttende prosjekter (Leksjon 20)
 
-### Kjøre Docsify for offline tilgang
+### Kjøre Docsify uten nett
 
 ```bash
 # Serve documentation locally for classroom use
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
-### Oppgavevurdering
+### Vurdering av oppgaver
 
-- Gå gjennom studentnotebooks for fullførte øvelser
-- Sjekk forståelsen gjennom quizresultater
-- Vurder avsluttende prosjekter basert på prinsipper for data science-livssyklus
+- Se gjennom studentenes notatblokker for å kontrollere at øvelsene er fullført
+- Kontroller forståelsen ved hjelp av resultatene fra spørreoppgavene
+- Vurder avsluttende prosjekter ved hjelp av prinsippene for livssyklusen i datavitenskap
 
-### Lage oppgaver
+### Opprette oppgaver
 
 ```python
 # Example custom assignment template
@@ -295,9 +301,11 @@ Deliverables:
 """
 ```
 
-## Arbeide offline
+## Arbeid uten nett
 
 ### Last ned ressurser
+
+De medfølgende lokale datasettene og installerte Python-bibliotekene kan brukes uten nettverkstilkobling. Dokumentasjonsnettstedet laster fortsatt inn ressurser fra CDN, og eksterne notatblokker, videoer, spørreoppgaver som ligger på andre nettsteder, og Azure-øvelser har egne nettverkskrav. Test planlagte aktiviteter i klasserommet uten nett på forhånd, i stedet for å anta at en klone inneholder alle ressursene.
 
 ```bash
 # Clone the entire repository
@@ -307,7 +315,7 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Most datasets are included in the repository
 ```
 
-### Kjøre dokumentasjon lokalt
+### Kjør dokumentasjonen lokalt
 
 ```bash
 # Serve with Docsify
@@ -316,16 +324,16 @@ docsify serve
 # Access at localhost:3000
 ```
 
-### Kjøre quiz-appen lokalt
+### Kjør spørreoppgaveappen lokalt
 
 ```bash
 cd quiz-app
 npm run serve
 ```
 
-## Tilgang til oversatt innhold
+## Få tilgang til oversatt innhold
 
-Oversettelser er tilgjengelige på 40+ språk:
+Oversettelser er tilgjengelige på over 40 språk:
 
 ```bash
 # Access translated lessons
@@ -337,29 +345,39 @@ cd translations/de  # German
 
 Hver oversettelse har samme struktur som den engelske versjonen.
 
-## Ekstra ressurser
+## Flere ressurser
+
+### Fortsett med Microsofts læreplaner
+
+- [Maskinlæring for nybegynnere](https://github.com/microsoft/ML-For-Beginners): gå videre med klassisk regresjon, klassifisering, klyngedannelse og modellevaluering etter leksjonene om dataforberedelse.
+- [KI for nybegynnere](https://github.com/microsoft/AI-For-Beginners): utforsk nevrale nettverk, datavisjon og språkbehandling når du har forstått den grunnleggende arbeidsflyten for data.
+- [Webutvikling for nybegynnere](https://github.com/microsoft/Web-Dev-For-Beginners): lær HTML, CSS og JavaScript før du videreutvikler den interaktive visualiseringen i leksjon 13.
+
+Dette er valgfrie neste steg, ikke forutsetninger for alle leksjonene. Læringsløpet for skyen i dette kurset bruker fortsatt **Azure Machine Learning** til klassisk maskinlæring på tabelldata, med oppdaterte arbeidsflyter i Studio og SDK v2; det går ikke over til en annen KI-plattform.
 
 ### Fortsett læringen
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Ytterligere læringsstier
-- [Student Hub](https://docs.microsoft.com/learn/student-hub) - Ressurser for studenter
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Fellesskapsforum
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - Flere læringsløp
+- [Studenthub](https://docs.microsoft.com/learn/student-hub) - Ressurser for studenter
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - Valgfritt KI-forum for fellesskapet, separat fra kursets løp for klassisk Azure ML
 
-### Relaterte læreplaner
+### Beslektede læreplaner
 
-- [AI for Beginners](https://aka.ms/ai-beginners)
-- [ML for Beginners](https://aka.ms/ml-beginners)
-- [Web Dev for Beginners](https://aka.ms/webdev-beginners)
-- [Generative AI for Beginners](https://aka.ms/genai-beginners)
+- [KI for nybegynnere](https://aka.ms/ai-beginners)
+- [ML for nybegynnere](https://aka.ms/ml-beginners)
+- [Webutvikling for nybegynnere](https://aka.ms/webdev-beginners)
+- [Generativ KI for nybegynnere](https://aka.ms/genai-beginners)
 
 ## Få hjelp
 
-- Sjekk [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for vanlige problemer
+- Se [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for vanlige problemer
 - Søk i [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-- Bli med i vår [Discord](https://aka.ms/ds4beginners/discord)
-- Gå gjennom [CONTRIBUTING.md](CONTRIBUTING.md) for å rapportere problemer eller bidra
+- Bli med i [Discord](https://aka.ms/ds4beginners/discord)
+- Se gjennom [CONTRIBUTING.md](CONTRIBUTING.md) for å rapportere problemer eller bidra
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

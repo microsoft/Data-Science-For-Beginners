@@ -1,69 +1,74 @@
-# Visualiseren van hoeveelheden
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
+# Hoeveelheden visualiseren
+
+|![Sketchnote met een samenvatting van manieren om hoeveelheden te visualiseren](../../../../../translated_images/nl/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Visualiseren van hoeveelheden - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
+| Hoeveelheden visualiseren - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 
-In deze les leer je hoe je enkele van de vele beschikbare R-pakketten kunt gebruiken om interessante visualisaties te maken rondom het concept van hoeveelheden. Met behulp van een opgeschoonde dataset over de vogels van Minnesota kun je veel interessante feiten ontdekken over de lokale fauna.  
-## [Quiz voorafgaand aan de les](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+In deze les gebruik je R om metingen te vergelijken en categorieën te tellen in een dataset met vogelsoorten uit Minnesota. Elk van de 443 rijen beschrijft een soort, niet een individuele vogel of een populatieonderzoek. Je onderzoekt ook verdachte metingen in plaats van ervan uit te gaan dat een voorbereide dataset foutloos is.
 
-## Observeer vleugelspanwijdte met ggplot2
-Een uitstekende bibliotheek om zowel eenvoudige als geavanceerde grafieken en diagrammen te maken is [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Over het algemeen omvat het proces van het plotten van gegevens met deze bibliotheken het identificeren van de delen van je dataframe die je wilt gebruiken, het uitvoeren van eventuele noodzakelijke transformaties op die gegevens, het toewijzen van x- en y-aswaarden, het kiezen van het type plot, en vervolgens het weergeven van de plot.
+## [Quiz vóór de les](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-`ggplot2` is een systeem voor het declaratief maken van grafieken, gebaseerd op The Grammar of Graphics. De [Grammar of Graphics](https://en.wikipedia.org/wiki/Ggplot2) is een algemeen schema voor datavisualisatie dat grafieken opdeelt in semantische componenten zoals schalen en lagen. Met andere woorden, de eenvoud waarmee je grafieken kunt maken voor univariate of multivariate gegevens met weinig code maakt `ggplot2` het populairste pakket voor visualisaties in R. De gebruiker vertelt `ggplot2` hoe de variabelen aan esthetiek moeten worden gekoppeld, welke grafische primitieve moet worden gebruikt, en `ggplot2` regelt de rest.
+## Vleugelspanwijdte bekijken met ggplot2
 
-> ✅ Plot = Data + Esthetiek + Geometrie  
-> - Data verwijst naar de dataset  
-> - Esthetiek geeft de variabelen aan die worden bestudeerd (x- en y-variabelen)  
-> - Geometrie verwijst naar het type plot (lijnplot, staafdiagram, enz.)  
+Een uitstekende bibliotheek voor het maken van zowel eenvoudige als geavanceerde grafieken en diagrammen van allerlei soorten is [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). In grote lijnen bestaat het proces van gegevens in deze bibliotheken plotten uit het bepalen welke onderdelen van je dataframe je wilt gebruiken, de benodigde transformaties op die gegevens uitvoeren, de waarden voor de x- en y-as toewijzen, beslissen welk type plot je wilt weergeven en de plot vervolgens tonen.
 
-Kies de beste geometrie (type plot) afhankelijk van je gegevens en het verhaal dat je wilt vertellen met de plot.  
+`ggplot2` volgt de [Grammar of Graphics](https://en.wikipedia.org/wiki/Ggplot2): een manier om een diagram te beschrijven als gegevens, visuele toewijzingen en lagen. Een **esthetische toewijzing** koppelt een kolom aan een visuele eigenschap, zoals de horizontale positie of kleur. Een **geometrie** bepaalt welke markeringen worden getekend, zoals punten, lijnen of staven.
 
-> - Om trends te analyseren: lijn, kolom  
-> - Om waarden te vergelijken: staaf, kolom, taartdiagram, spreidingsdiagram  
-> - Om te laten zien hoe delen zich verhouden tot een geheel: taartdiagram  
-> - Om de verdeling van gegevens te tonen: spreidingsdiagram, staafdiagram  
-> - Om relaties tussen waarden te tonen: lijn, spreidingsdiagram, bubbel  
+> ✅ Plot = gegevens + esthetiek + geometrie
+>
+> - Gegevens verwijzen naar de dataset
+> - Esthetiek geeft aan welke variabelen worden bestudeerd (x- en y-variabelen)
+> - Geometrie verwijst naar het type plot (lijndiagram, staafdiagram enz.)
 
-✅ Bekijk ook deze beschrijvende [cheatsheet](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) voor ggplot2.
+Kies de meest geschikte geometrie (type plot) op basis van je gegevens en het verhaal dat je met de plot wilt vertellen. 
 
-## Maak een lijnplot over vleugelspanwijdte van vogels
+> - Trends in de tijd analyseren: lijn
+> - Categoriewaarden vergelijken: staaf of kolom
+> - Laten zien hoe delen zich tot het geheel verhouden: cirkel
+> - Een numerieke verdeling weergeven: histogram of boxplot
+> - Verbanden tussen twee metingen weergeven: spreidingsdiagram
 
-Open de R-console en importeer de dataset.  
-> Opmerking: De dataset is opgeslagen in de root van deze repo in de `/data` map.
+✅ Bekijk ook deze beschrijvende [spiekbrief](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) voor ggplot2.
 
-Laten we de dataset importeren en de head (bovenste 5 rijen) van de gegevens bekijken.
+## Maak een lijndiagram van de vleugelspanwijdten van vogels
+
+Open de R-console met de map van deze les als werkmap en importeer de dataset. Bereid R voordat je begint voor met `ggplot2` en `dplyr` via de door je instelling goedgekeurde pakketbron. In de voorbeelden worden geen pakketten geïnstalleerd; zie de [instructies voor R-validatie](../README.md).
+> Opmerking: de dataset staat in de hoofdmap van deze repo, in de `/data` map.
+
+Laten we de dataset importeren en de eerste rijen bekijken. R's `head()` toont standaard zes rijen; de tabel hieronder is een fragment van vijf rijen.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
-```  
-De head van de gegevens bevat een mix van tekst en cijfers:
+```
 
-|      | Naam                          | WetenschappelijkeNaam  | Categorie             | Orde         | Familie  | Geslacht    | Beschermingsstatus | MinLengte | MaxLengte | MinLichaamsgewicht | MaxLichaamsgewicht | MinVleugelspan | MaxVleugelspan |
-| ---: | :---------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | -----------------: | -----------------: | -------------: | -------------: |
-|    0 | Zwartbuikfluiteend            | Dendrocygna autumnalis | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |               652  |              1020  |             76 |             94 |
-|    1 | Bruine fluiteend              | Dendrocygna bicolor    | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |               712  |              1050  |             85 |             93 |
-|    2 | Sneeuwgans                    | Anser caerulescens     | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |              2050  |              4050  |            135 |            165 |
-|    3 | Ross' gans                    | Anser rossii           | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |              1066  |              1567  |            113 |            116 |
-|    4 | Grote rietgans                | Anser albifrons        | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |              1930  |              3310  |            130 |            165 |
+De eerste rijen van de gegevens bevatten zowel tekst als getallen:
 
-Laten we beginnen met het plotten van enkele numerieke gegevens met een eenvoudige lijnplot. Stel dat je een overzicht wilt van de maximale vleugelspanwijdte van deze interessante vogels.
+|      | Naam                         | Wetenschappelijke naam         | Categorie              | Orde        | Familie   | Geslacht       | Beschermingsstatus | Minimale lengte | Maximale lengte | Minimale lichaamsmassa | Maximale lichaamsmassa | Minimale vleugelspanwijdte | Maximale vleugelspanwijdte |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Zwarte fluiteend | Dendrocygna autumnalis | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Bruine fluiteend       | Dendrocygna bicolor    | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Sneeuwgans                   | Anser caerulescens     | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross' gans                 | Anser rossii           | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Witvoorhoofdgans  | Anser albifrons        | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Laten we de maximale vleugelspanwijdten plotten. Lengte en vleugelspanwijdte worden uitgedrukt in centimeters (cm), en lichaamsmassa in gram (g). Verdachte waarden worden hieronder onderzocht.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
-```  
-Hier installeer je het `ggplot2` pakket en importeer je het vervolgens in de werkruimte met het commando `library("ggplot2")`. Om een plot te maken in ggplot, gebruik je de functie `ggplot()` en specificeer je de dataset, x- en y-variabelen als attributen. In dit geval gebruiken we de functie `geom_line()` omdat we een lijnplot willen maken.
+```
 
-![MaxWingspan-lineplot](../../../../../translated_images/nl/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
+Hier laad je het reeds geïnstalleerde `ggplot2` pakket met `library("ggplot2")`. `ggplot()` geeft de dataset en de asvariabelen op; `geom_line()` voegt een lijn toe. Vogelnamen vormen geen tijdreeks, dus deze eerste lijn is een verkenning van de waarden en geen bewijs van een trend.
 
-Wat valt je meteen op? Er lijkt minstens één uitschieter te zijn - dat is een behoorlijke vleugelspanwijdte! Een vleugelspanwijdte van meer dan 2000 centimeter komt overeen met meer dan 20 meter - zijn er Pterodactylen in Minnesota? Laten we dit onderzoeken.
+![Lijndiagram van MaxWingspan](../../../../../translated_images/nl/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-Hoewel je snel zou kunnen sorteren in Excel om die uitschieters te vinden, die waarschijnlijk typfouten zijn, gaan we verder met het visualisatieproces vanuit de plot.
+Wat valt je meteen op? Er lijkt minstens één uitschieter te zijn: dat is een behoorlijke vleugelspanwijdte! Een vleugelspanwijdte van meer dan 2000 centimeter is meer dan 20 meter. Vliegen er pterodactyli rond in Minnesota? Laten we dit onderzoeken.
 
-Voeg labels toe aan de x-as om te laten zien om welke soorten vogels het gaat:
+Je zou de metingen in Excel kunnen sorteren om deze ongebruikelijke waarden te vinden. Onderzoek ze hier rechtstreeks in de plot; corrigeer ze niet zonder de bron en de eenheden te controleren.
+
+Voeg labels toe aan de x-as om aan te geven om wat voor vogels het gaat:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -72,30 +77,32 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   xlab("Birds") +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
-```  
-We specificeren de hoek in het `theme` en geven de x- en y-as labels met `xlab()` en `ylab()` respectievelijk. De `ggtitle()` geeft een naam aan de grafiek/plot.
+```
 
-![MaxWingspan-lineplot-improved](../../../../../translated_images/nl/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+We geven de hoek op in de `theme` en de labels voor de x- en y-as in `xlab()` en `ylab()` respectievelijk. De `ggtitle()` geeft de grafiek een naam/plot.
 
-Zelfs met de rotatie van de labels ingesteld op 45 graden, zijn er te veel om te lezen. Laten we een andere strategie proberen: label alleen die uitschieters en plaats de labels binnen de grafiek. Je kunt een spreidingsdiagram gebruiken om meer ruimte te maken voor de labeling:
+![Verbeterd lijndiagram van MaxWingspan](../../../../../translated_images/nl/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+
+Zelfs met de labels onder een hoek van 45 graden zijn het er te veel om te lezen. Laten we een andere strategie proberen: label alleen de uitschieters en plaats de labels in de grafiek. Met een spreidingsdiagram maak je meer ruimte voor de labels:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
-```  
-Wat gebeurt hier? Je hebt de functie `geom_point()` gebruikt om spreidingspunten te plotten. Hiermee heb je labels toegevoegd voor vogels met een `MaxWingspan > 500` en ook de labels op de x-as verborgen om de plot overzichtelijker te maken.  
+  ggtitle("Max Wingspan in Centimeters")
+```
+
+Wat gebeurt hier? Je hebt de functie `geom_point()` gebruikt om spreidingspunten te plotten. Daarmee heb je labels toegevoegd voor vogels waarvan de `MaxWingspan > 500` en ook de labels op de x-as verborgen om de plot overzichtelijker te maken. 
 
 Wat ontdek je?
 
-![MaxWingspan-scatterplot](../../../../../translated_images/nl/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
+![Spreidingsdiagram van MaxWingspan](../../../../../translated_images/nl/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
 
 ## Filter je gegevens
 
-Zowel de Amerikaanse zeearend als de Prairievalk lijken, hoewel waarschijnlijk zeer grote vogels, verkeerd gelabeld te zijn, met een extra 0 toegevoegd aan hun maximale vleugelspanwijdte. Het is onwaarschijnlijk dat je een Amerikaanse zeearend tegenkomt met een vleugelspanwijdte van 25 meter, maar als dat zo is, laat het ons dan weten! Laten we een nieuwe dataframe maken zonder die twee uitschieters:
+De Amerikaanse zeearend en de prairievalk hebben ongewoon grote geregistreerde vleugelspanwijdten. Een **uitschieter** is een waarde die sterk afwijkt van de meeste andere waarden; mogelijk komt dit door een verschil in eenheden, een registratiefout of een echte waarneming. Alleen de grafiek kan ons niet vertellen welke verklaring klopt. Maak een apart dataframe met vleugelspanwijdten onder 500 cm om de overige waarden te vergelijken:
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -107,115 +114,105 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   ggtitle("Max Wingspan in Centimeters") + 
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
-```  
-We hebben een nieuwe dataframe `birds_filtered` gemaakt en vervolgens een spreidingsdiagram geplot. Door uitschieters te filteren, zijn je gegevens nu meer samenhangend en begrijpelijk.
+```
 
-![MaxWingspan-scatterplot-improved](../../../../../translated_images/nl/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
+We hebben een apart dataframe gemaakt `birds_filtered` voor deze illustratie van vleugelspanwijdten. Behoud de oorspronkelijke `birds` gegevens voor tellingen en andere metingen: een verdachte vleugelspanwijdte maakt de categorie of massa van een vogel niet ongeldig. Controleer de eenheden aan de hand van de bron voordat je een waarneming corrigeert of verwijdert.
 
-Nu we een schonere dataset hebben, althans wat betreft vleugelspanwijdte, laten we meer ontdekken over deze vogels.
+![Verbeterd spreidingsdiagram van MaxWingspan](../../../../../translated_images/nl/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Hoewel lijn- en spreidingsdiagrammen informatie kunnen tonen over gegevenswaarden en hun verdelingen, willen we nadenken over de waarden die inherent zijn aan deze dataset. Je zou visualisaties kunnen maken om de volgende vragen over hoeveelheden te beantwoorden:
+Nu de overige vleugelspanwijdten gemakkelijker te vergelijken zijn, keren we voor andere vragen terug naar de volledige dataset.
 
-> Hoeveel categorieën vogels zijn er, en wat zijn hun aantallen?  
-> Hoeveel vogels zijn uitgestorven, bedreigd, zeldzaam of algemeen?  
-> Hoeveel zijn er van de verschillende geslachten en orden in de terminologie van Linnaeus?  
-## Verken staafdiagrammen
+Lijn- en spreidingsdiagrammen kunnen informatie over gegevenswaarden en hun verdelingen tonen, maar we willen ook kijken naar de waarden die inherent zijn aan deze dataset. Je kunt visualisaties maken om de volgende vragen over aantallen te beantwoorden:
 
-Staafdiagrammen zijn praktisch wanneer je groeperingen van gegevens wilt tonen. Laten we de categorieën van vogels in deze dataset verkennen om te zien welke het meest voorkomt qua aantal.  
-Laten we een staafdiagram maken op gefilterde gegevens.
+> - Hoeveel opgenomen soorten behoren tot elke vogelcategorie?
+> - Hoeveel opgenomen soorten hebben elke geregistreerde beschermingsstatus?
+> - Hoeveel opgenomen soorten behoren tot elk geslacht of elke orde (biologische classificatiegroepen)?
+
+## Staafdiagrammen verkennen
+
+Staafdiagrammen zijn handig wanneer je groepen gegevens wilt weergeven. Laten we de vogelcategorieën in deze dataset bekijken om te zien welke op basis van aantallen het meest voorkomt.
+Laten we de soorten in de oorspronkelijke dataset tellen. Stapel lengten, massa's en vleugelspanwijdten niet op elkaar: de verschillende eenheden kunnen niet zinvol bij elkaar worden opgeteld.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
+```
 
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
+De functie [dplyr `count()` functie](https://dplyr.tidyverse.org/reference/count.html) levert één rij per categorie op. `geom_col()` gebruikt deze tellingen als staafhoogten. Samen tellen ze op tot alle 443 soorten.
 
-```  
-In de volgende snippet installeren we de [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) en [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0) pakketten om gegevens te manipuleren en te groeperen om een gestapeld staafdiagram te plotten. Eerst groepeer je de gegevens op de `Category` van de vogel en vat je de kolommen `MinLength`, `MaxLength`, `MinBodyMass`, `MaxBodyMass`, `MinWingspan`, `MaxWingspan` samen. Vervolgens plot je het staafdiagram met het `ggplot2` pakket en specificeer je de kleuren voor de verschillende categorieën en de labels.  
+De categorienamen staan dicht op elkaar op de horizontale as. We kunnen ze beter leesbaar maken zonder de tellingen te veranderen.
 
-![Stacked bar chart](../../../../../translated_images/nl/stacked-bar-chart.0c92264e89da7b39.webp)
-
-Dit staafdiagram is echter onleesbaar omdat er te veel niet-gegroepeerde gegevens zijn. Je moet alleen de gegevens selecteren die je wilt plotten, dus laten we kijken naar de lengte van vogels op basis van hun categorie.
-
-Filter je gegevens om alleen de categorie van de vogel op te nemen.
-
-Omdat er veel categorieën zijn, kun je deze grafiek verticaal weergeven en de hoogte aanpassen om rekening te houden met alle gegevens:
+Omdat er veel categorieën zijn, plaatsen we de labels op de verticale as en gebruiken we horizontale staven:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
-```  
-Je telt eerst unieke waarden in de `Category` kolom en sorteert ze vervolgens in een nieuwe dataframe `birds_count`. Deze gesorteerde gegevens worden vervolgens op hetzelfde niveau gefactoreerd zodat ze op een gesorteerde manier worden geplot. Met `ggplot2` plot je vervolgens de gegevens in een staafdiagram. De `coord_flip()` plot horizontale balken.  
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
+```
 
-![category-length](../../../../../translated_images/nl/category-length.7e34c296690e85d6.webp)
+`count()` telt de rijen voor elke categorie, en `sort = TRUE` sorteert de tellingen van hoog naar laag. Door de niveaus van de factor in te stellen, blijft deze volgorde van categorieën in de grafiek behouden. `coord_flip()` verwisselt de assen om horizontale staven te maken.
 
-Dit staafdiagram geeft een goed overzicht van het aantal vogels in elke categorie. In één oogopslag zie je dat het grootste aantal vogels in deze regio behoort tot de categorie Eenden/Ganzen/Watervogels. Minnesota is het 'land van 10.000 meren', dus dit is niet verrassend!
+![categorie-lengte](../../../../../translated_images/nl/category-length.7e34c296690e85d6.webp)
 
-✅ Probeer enkele andere tellingen op deze dataset. Verrast iets je?
+De categorie Eenden/Ganzen/Watervogels bevat de meeste opgenomen soorten: 45. Dit betekent niet dat deze categorie de meeste individuele vogels in Minnesota omvat; de dataset meet geen populatieomvang. Neem `birds_count` ook als tabel op naast de grafiek, zodat lezers de exacte waarden kunnen achterhalen zonder op de afbeelding te hoeven vertrouwen.
+
+✅ Probeer andere tellingen op deze dataset uit. Valt je iets op?
 
 ## Gegevens vergelijken
 
-Je kunt verschillende vergelijkingen van gegroepeerde gegevens proberen door nieuwe assen te maken. Probeer een vergelijking van de MaxLength van een vogel, gebaseerd op zijn categorie:
+Je kunt verschillende vergelijkingen van gegroepeerde gegevens uitproberen door nieuwe assen te maken. Vergelijk de MaxLength van een vogel op basis van de categorie:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
-```  
-We groeperen de `birds_filtered` gegevens op `Category` en plotten vervolgens een staafdiagram.  
+```
 
-![comparing data](../../../../../translated_images/nl/comparingdata.f486a450d61c7ca5.webp)
+We vatten de oorspronkelijke `birds` gegevens samen op basis van `Category`: de grootste maximale en kleinste minimale lengte in elke categorie, uitgedrukt in centimeters. Deze twee uitersten kunnen bij verschillende soorten horen; ze vormen niet het bereik van één vogel.
 
-Hier is niets verrassends: kolibries hebben de minste MaxLength in vergelijking met pelikanen of ganzen. Het is goed wanneer gegevens logisch zijn!
+![gegevens vergelijken](../../../../../translated_images/nl/comparingdata.f486a450d61c7ca5.webp)
 
-Je kunt interessantere visualisaties van staafdiagrammen maken door gegevens te superponeren. Laten we Minimum en Maximum Lengte superponeren op een gegeven vogelcategorie:
+Vergelijk de waarden met wat je van deze vogels verwacht, maar controleer de tabel voordat je het resultaat aanvaardt. Een grafiek die er aannemelijk uitziet, bewijst niet dat de onderliggende metingen correct zijn.
+
+Je kunt interessantere staafdiagrammen maken door gegevens over elkaar heen te leggen. Laten we de minimale en maximale lengte voor een bepaalde vogelcategorie over elkaar heen leggen:
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MaxLength), stat="identity", position ="identity",  fill='blue') +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
-```  
-![super-imposed values](../../../../../translated_images/nl/superimposed-values.5363f0705a1da416.webp)
+```
+
+![over elkaar heen geplaatste waarden](../../../../../translated_images/nl/superimposed-values.5363f0705a1da416.webp)
+
+De blauwe staaf toont de grootste geregistreerde maximale lengte van de categorie; oranje toont de kleinste geregistreerde minimale lengte. Ze liggen over elkaar heen en worden niet bij elkaar opgeteld. Geef deze waarden in een tabel weer en leg de kleuren uit, zodat lezers niet hoeven te raden wat de twee staven betekenen.
 
 ## 🚀 Uitdaging
 
-Deze vogeldataset biedt een schat aan informatie over verschillende soorten vogels binnen een bepaald ecosysteem. Zoek op internet en kijk of je andere vogelgerichte datasets kunt vinden. Oefen met het maken van grafieken en diagrammen over deze vogels om feiten te ontdekken die je niet kende.  
-## [Quiz na de les](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+Deze vogeldataset bevat een schat aan informatie over verschillende soorten vogels binnen een bepaald ecosysteem. Zoek op internet naar andere datasets over vogels. Oefen met het maken van diagrammen en grafieken over deze vogels om feiten te ontdekken die je nog niet kende.
 
-## Review & Zelfstudie
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-Deze eerste les heeft je wat informatie gegeven over hoe je `ggplot2` kunt gebruiken om hoeveelheden te visualiseren. Doe wat onderzoek naar andere manieren om met datasets te werken voor visualisatie. Zoek en onderzoek datasets die je zou kunnen visualiseren met andere pakketten zoals [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) en [Plotly](https://github.com/plotly/plotly.R#readme).
+## Herhaling en zelfstudie
 
-## Opdracht  
-[Lijnen, Spreidingsdiagrammen en Staafdiagrammen](assignment.md)
+Je hebt `ggplot2` gebruikt om hoeveelheden te visualiseren. Verken voor extra oefening een andere visualisatiebibliotheek, zoals [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) of [Plotly](https://github.com/plotly/plotly.R#readme), en vergelijk hoe die dezelfde gegevens weergeeft.
+
+## Opdracht
+
+[Lijnen, spreidingsdiagrammen en staven](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

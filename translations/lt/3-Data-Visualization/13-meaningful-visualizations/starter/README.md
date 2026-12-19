@@ -1,32 +1,39 @@
 # „Pavojingų ryšių“ duomenų vizualizavimo projektas
 
-Norėdami pradėti, įdiekite npm ir Node.js **20.19+ arba 22.12+**. Įdiekite priklausomybes (`npm ci`), tada paleiskite projektą vietoje (`npm run serve`).
+Naudokite palaikomą Node.js versiją, nurodytą visos saugyklos profilyje faile [INSTALLATION.md](../../../INSTALLATION.md), kuri taip pat atitinka šios programos variklio reikalavimą. npm įtrauktas į Node.js. Vykdykite šias komandas šiame `starter` kataloge.
 
 ## Projekto sąranka
-```
+
+```shell
 npm ci
 ```
 
 ### Kompiliuoja ir automatiškai įkelia pakeitimus kūrimo metu
-```
+
+```shell
 npm run serve
 ```
 
 ### Kompiliuoja ir sumažina failų dydį produkcinei aplinkai
-```
+
+```shell
 npm run build
 ```
 
 ### Tikrina kodą naudodama ESLint
-```
+
+```shell
 npm run lint
 ```
 
 ### Konfigūracijos tinkinimas
+
 Žr. [Vite konfigūracijos nuorodą](https://vite.dev/config/).
 Kūrimo serveris klausosi tik localhost. Produkciniai failai įrašomi į `dist`.
 Vue suderinamumo versija leidžia veikti pamokos `vue-d3-network` komponentui
 neįtraukiant pasenusios Vue CLI priklausomybių grandinės.
+
+`createLinks()` in `src/components/Nodes.vue` sąmoningai neužbaigtas: pradinis variantas rodo 15 atskirų simbolių mazgų, kol jį įgyvendinsite. Vadovaukitės [pamokos tapatybę išsaugančiu algoritmu](../README.md); etaloniniame sprendime yra 176 nuorodos. Žr. [sprendimo patikros instrukcijas](../solution/README.md#validate-the-graph) kuriose aprašomos abiem programoms bendros duomenų rinkinio ir naršyklės patikros.
 
 ---
 

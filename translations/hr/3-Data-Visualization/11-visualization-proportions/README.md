@@ -1,22 +1,24 @@
-# Vizualizacija proporcija
+# Vizualizacija omjera
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hr/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Sketchnote izradio [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hr/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Vizualizacija proporcija - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Vizualizacija omjera – _Sketchnote izradio [@nitya](https://twitter.com/nitya)_ |
 
-U ovoj lekciji koristit ćete drugačiji dataset fokusiran na prirodu kako biste vizualizirali proporcije, poput broja različitih vrsta gljiva u datasetu o gljivama. Istražimo ove fascinantne gljive koristeći dataset preuzet od Audubona koji sadrži detalje o 23 vrste gljiva s listićima iz obitelji Agaricus i Lepiota. Eksperimentirat ćete s ukusnim vizualizacijama poput:
+U ovoj lekciji vizualizirat ćete **omjere**: broj kategorija podijeljen ukupnim brojem opažanja. Skup podataka o gljivama Agaricus/Lepiota sadrži 8.124 hipotetska uzorka s 23 stupca. Broj redaka nije broj različitih vrsta niti procjena njihove zastupljenosti u prirodi.
 
-- Tortnih grafikona 🥧
-- Grafičkih prikaza u obliku prstena 🍩
-- Waffle grafikona 🧇
+Ovi su uzorci namijenjeni učenju analize podataka, a ne donošenju odluke o tome je li neka stvarna gljiva sigurna za jelo. Usporedit ćete tri načina prikazivanja dijelova cjeline:
 
-> 💡 Vrlo zanimljiv projekt pod nazivom [Charticulator](https://charticulator.com) od Microsoft Researcha nudi besplatno sučelje za vizualizaciju podataka putem povlačenja i ispuštanja. U jednom od njihovih tutorijala također koriste ovaj dataset o gljivama! Tako možete istražiti podatke i učiti o biblioteci istovremeno: [Charticulator tutorial](https://charticulator.com/tutorials/tutorial4.html).
+- Tortni grafikoni 🥧
+- Prstenasti grafikoni 🍩
+- Waffle grafikoni 🧇
+
+> 💡 U primjerima s Matplotlibom i PyWaffleom u ovoj lekciji istražite skup podataka o gljivama. Microsoftovo spremište [Charticulator](https://github.com/microsoft/charticulator) je arhivirano; njegovi povijesni vodiči nisu obvezan ni održavan put učenja.
 
 ## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
 ## Upoznajte svoje gljive 🍄
 
-Gljive su vrlo zanimljive. Uvezimo dataset kako bismo ih proučili:
+Gljive su vrlo zanimljive. Uvezimo skup podataka kako bismo ga proučili:
 
 ```python
 import pandas as pd
@@ -24,17 +26,18 @@ import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
 ```
-Ispisuje se tablica s odličnim podacima za analizu:
+
+Ispisuje se tablica s izvrsnim podacima za analizu:
 
 
 | class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| Otrovna   | Konveksna | Glatka      | Smeđa     | Modrice | Oštar   | Slobodna        | Zbijena      | Uska      | Crna       | Šireća      | Jednaka    | Glatka                   | Glatka                   | Bijela                 | Bijela                 | Djelomična| Bijela     | Jedan       | Viseća    | Crna              | Raspršena  | Urbana  |
-| Jestiva    | Konveksna | Glatka      | Žuta      | Modrice | Badem   | Slobodna        | Zbijena      | Široka    | Crna       | Šireća      | Klub       | Glatka                   | Glatka                   | Bijela                 | Bijela                 | Djelomična| Bijela     | Jedan       | Viseća    | Smeđa             | Brojna     | Trava   |
-| Jestiva    | Zvono     | Glatka      | Bijela    | Modrice | Anis    | Slobodna        | Zbijena      | Široka    | Smeđa      | Šireća      | Klub       | Glatka                   | Glatka                   | Bijela                 | Bijela                 | Djelomična| Bijela     | Jedan       | Viseća    | Smeđa             | Brojna     | Livade  |
-| Otrovna   | Konveksna | Ljuskava    | Bijela    | Modrice | Oštar   | Slobodna        | Zbijena      | Uska      | Smeđa      | Šireća      | Jednaka    | Glatka                   | Glatka                   | Bijela                 | Bijela                 | Djelomična| Bijela     | Jedan       | Viseća    | Crna              | Raspršena  | Urbana  |
+| Otrovna | Ispupčena    | Glatka      | Smeđa     | S modricama | Oštrog mirisa | Slobodne            | Zbijene        | Uske    | Crna      | Šireća   | Jednaka      | Glatka                   | Glatka                   | Bijela                  | Bijela                  | Djelomična   | Bijela      | Jedan         | Viseći   | Crna             | Raspršena  | Urbana   |
+| Jestiva    | Ispupčena    | Glatka      | Žuta    | S modricama | Mirisa badema  | Slobodne            | Zbijene        | Široke     | Crna      | Šireća   | Batina       | Glatka                   | Glatka                   | Bijela                  | Bijela                  | Djelomična   | Bijela      | Jedan         | Viseći   | Smeđa             | Brojne   | Trave |
+| Jestiva    | Zvonasta      | Glatka      | Bijela     | S modricama | Mirisa anisa   | Slobodne            | Zbijene        | Široke     | Smeđa      | Šireća   | Batina       | Glatka                   | Glatka                   | Bijela                  | Bijela                  | Djelomična   | Bijela      | Jedan         | Viseći   | Smeđa             | Brojne   | Livade |
+| Otrovna | Ispupčena    | Ljuskava       | Bijela     | S modricama | Oštrog mirisa | Slobodne            | Zbijene        | Uske    | Smeđa      | Šireća   | Jednaka      | Glatka                   | Glatka                   | Bijela                  | Bijela                  | Djelomična   | Bijela      | Jedan         | Viseći   | Crna             | Raspršena  | Urbana   |
 
-Odmah primjećujete da su svi podaci tekstualni. Morat ćete ih konvertirati kako biste ih mogli koristiti u grafikonu. Većina podataka, zapravo, predstavljena je kao objekt:
+Stupci opisuju kategorije tekstom. Da biste prikazali omjere, prebrojite retke u svakoj kategoriji; nazivima kategorija ne morate dodjeljivati proizvoljne brojeve. U nastavnom okruženju kolegija s pandasom 2.3 ti tekstualni stupci koriste `object` dtype (vrstu podataka):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
@@ -51,7 +54,8 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
 ```
-Pretvorite podatke u stupcu 'class' u kategorije:
+
+Novije verzije pandasa umjesto toga mogu zaključiti da je riječ o namjenskom tipu string, pa se gornji popis može razlikovati. Sljedeća neobavezna pretvorba mijenja otkrivene tekstualne stupce u pandasov `category` dtype; koraci brojanja funkcioniraju i s tekstualnim i s kategoričkim stupcima.
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
@@ -59,47 +63,52 @@ mushrooms[cols] = mushrooms[cols].astype('category')
 ```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
 ```
 
-Sada, ako ispišete podatke o gljivama, vidjet ćete da su grupirani u kategorije prema klasi jestivosti/otrovnosti:
+`edibleclass` novi je sažetak grupiran prema klasi jestivih/i otrovnih gljiva; izvorni reci u `mushrooms` ostaju dostupni. `count()` broji neprazne vrijednosti u svakom stupcu. Ovdje se ti brojevi podudaraju jer stupci korišteni za ove grafikone nemaju nedostajućih vrijednosti.
 
 
-|           | cap-shape | cap-surface | cap-color | bruises | odor | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | ... | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
-| --------- | --------- | ----------- | --------- | ------- | ---- | --------------- | ------------ | --------- | ---------- | ----------- | --- | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| class     |           |             |           |         |      |                 |              |           |            |             |     |                          |                        |                        |           |            |             |           |                   |            |         |
-| Jestiva    | 4208      | 4208        | 4208      | 4208    | 4208 | 4208            | 4208         | 4208      | 4208       | 4208        | ... | 4208                     | 4208                   | 4208                   | 4208      | 4208       | 4208        | 4208      | 4208              | 4208       | 4208    |
-| Otrovna   | 3916      | 3916        | 3916      | 3916    | 3916 | 3916            | 3916         | 3916      | 3916       | 3916        | ... | 3916                     | 3916                   | 3916                   | 3916      | 3916       | 3916        | 3916      | 3916              | 3916       | 3916    |
+| Klasa | Broj uzoraka | Udio od 8.124 uzorka |
+| --- | ---: | ---: |
+| Jestiva | 4,208 | 51.8% |
+| Otrovna | 3,916 | 48.2% |
 
-Ako slijedite redoslijed prikazan u ovoj tablici za kreiranje oznaka kategorija klase, možete izraditi tortni grafikon:
+Ova sažeta tablica prikazuje brojanja korištena u nastavku. Izvorni stupac `population` sadrži oznake kategorija kao što je „Raspršena”; `edibleclass['population']` sadrži **broj nepraznih vrijednosti**, a ne izmjerenu populaciju gljiva.
 
-## Torta!
+Ako oznake kategorija za klasu izradite redoslijedom prikazanim u ovoj tablici, možete napraviti tortni grafikon:
+
+## Tortni grafikoni!
+
+Tortni **grafikon** dijeli krug na isječke razmjerne broju vrijednosti. Koristite kategorije koje se međusobno isključuju i zajedno čine navedenu cjelinu. Uz grafikon prikažite tablicu s brojevima kako čitatelji ne bi morali procjenjivati vrijednosti prema kutovima isječaka.
 
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
 ```
-Voila, tortni grafikon koji prikazuje proporcije podataka prema ove dvije klase gljiva. Vrlo je važno pravilno odrediti redoslijed oznaka, posebno ovdje, pa svakako provjerite redoslijed kojim je niz oznaka kreiran!
 
-![tortni grafikon](../../../../3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png)
+Voilà, tortni grafikon koji prikazuje omjere u ovim podacima za ove dvije klase gljiva. Posebno je važno ispravno poredati oznake, stoga svakako provjerite redoslijed kojim je izrađen niz oznaka!
 
-## Prstenovi!
+![tortni grafikon](../../../../translated_images/hr/pie1-wb.e201f2fcc3354131.webp)
 
-Vizualno zanimljiviji tortni grafikon je grafikon u obliku prstena, koji je tortni grafikon s rupom u sredini. Pogledajmo naše podatke koristeći ovu metodu.
+## Prstenasti grafikoni!
 
-Pogledajte različita staništa u kojima gljive rastu:
+Nešto vizualno zanimljivija vrsta tortnog grafikona jest prstenasti grafikon, koji ima rupu u sredini. Pogledajmo svoje podatke na ovaj način.
+
+Pogledajte različita staništa na kojima rastu gljive:
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
 ```
-Ovdje grupirate podatke prema staništu. Ima ih 7, pa ih koristite kao oznake za grafikon u obliku prstena:
+
+Ovdje grupirate podatke prema staništu. Navedeno ih je 7, pa ih upotrijebite kao oznake za prstenasti grafikon:
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -114,67 +123,64 @@ plt.title('Mushroom Habitats')
 plt.show()
 ```
 
-![grafikon u obliku prstena](../../../../3-Data-Visualization/11-visualization-proportions/images/donut-wb.png)
+![prstenasti grafikon](../../../../translated_images/hr/donut-wb.be3c12a22712302b.webp)
 
-Ovaj kod crta grafikon i središnji krug, a zatim dodaje taj središnji krug u grafikon. Uredite širinu središnjeg kruga promjenom `0.40` u drugu vrijednost.
+Ovaj kod dodaje bijeli krug preko središta tortnog grafikona. Promijenite `0.40` da biste prilagodili polumjer rupe, a ne omjere u podacima. Za sedam kategorija vodoravni stupčasti grafikon s oznakama često je lakše usporediti nego isječke.
 
-Grafikoni u obliku prstena mogu se prilagoditi na nekoliko načina kako bi se promijenile oznake. Oznake se posebno mogu istaknuti radi bolje čitljivosti. Saznajte više u [dokumentaciji](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
+Prstenaste grafikone možete prilagoditi na više načina, primjerice promijeniti oznake. Oznake se mogu posebno istaknuti radi čitljivosti. Saznajte više u [dokumentaciji](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
-Sada kada znate kako grupirati podatke i prikazati ih kao tortu ili prsten, možete istražiti druge vrste grafikona. Isprobajte waffle grafikon, koji je samo drugačiji način istraživanja količine.
-## Waffle!
+Sada kada znate grupirati podatke i prikazati ih tortnim ili prstenastim grafikonom, možete istražiti i druge vrste grafikona. Isprobajte waffle grafikon, još jedan način istraživanja količina.
 
-Grafikon tipa 'waffle' je drugačiji način vizualizacije količina kao 2D niz kvadrata. Pokušajte vizualizirati različite količine boja klobuka gljiva u ovom datasetu. Za to trebate instalirati pomoćnu biblioteku pod nazivom [PyWaffle](https://pypi.org/project/pywaffle/) i koristiti Matplotlib:
+## Waffle grafikoni!
 
-```python
-pip install pywaffle
-```
+Waffle grafikon prikazuje omjere kao mrežu kvadrata. Koristite [PyWaffle](https://pywaffle.readthedocs.io/) iz [zajedničkog okruženja kolegija](../../INSTALLATION.md); pripremite ga prije otvaranja bilježnice umjesto da instalirate pakete u ćelijama za analizu.
 
-Odaberite segment svojih podataka za grupiranje:
+Odaberite dio podataka za grupiranje:
 
 ```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
 ```
 
-Izradite waffle grafikon kreiranjem oznaka i zatim grupiranjem podataka:
+Izradite waffle grafikon tako da napravite oznake, a zatim grupirate podatke:
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
 ```
 
-Koristeći waffle grafikon, jasno možete vidjeti proporcije boja klobuka u ovom datasetu gljiva. Zanimljivo je da postoji mnogo gljiva sa zelenim klobukom!
+Svaka od 1.000 pločica predstavlja približno 0,1 % opažanja. Zaokruživanje točnih kvota prema dolje i dodjeljivanje preostalih pločica najvećim decimalnim ostatcima daje ukupno točno 1.000 pločica; udio svake kategorije razlikuje se od točnog udjela za manje od jedne pločice. Oznake i boje slijede isti indeks kategorije pa se ne mogu neprimjetno razići. Ovi hipotetski uzorci služe za analizu, a ne kao smjernice o jestivosti gljiva.
 
-![waffle grafikon](../../../../3-Data-Visualization/11-visualization-proportions/images/waffle.png)
+![waffle grafikon](../../../../translated_images/hr/waffle.5455dbae4ccf17d5.webp)
 
-✅ Pywaffle podržava ikone unutar grafikona koje koriste bilo koju ikonu dostupnu u [Font Awesome](https://fontawesome.com/). Eksperimentirajte kako biste kreirali još zanimljiviji waffle grafikon koristeći ikone umjesto kvadrata.
+✅ PyWaffle podržava i ikone iz uključenih resursa Font Awesome; dostupne ikone ovise o instaliranoj verziji. Ako isprobate ikone, neka im veličina bude dosljedna te tekstom navedite brojeve ili postotke umjesto da se oslanjate samo na boju.
 
-U ovoj lekciji naučili ste tri načina za vizualizaciju proporcija. Prvo, trebate grupirati svoje podatke u kategorije, a zatim odlučiti koji je najbolji način za prikaz podataka - torta, prsten ili waffle. Svi su ukusni i korisniku pružaju trenutan pregled dataset-a.
+Vježbali ste tri načina prikazivanja dijelova cjeline. Prije odabira provjerite preklapaju li se kategorije i zbrajaju li se njihovi brojevi do navedene ukupne vrijednosti. Neka točni brojevi budu dostupni, a za precizne usporedbe koristite stupčasti grafikon umjesto prikaza dijelova cjeline.
 
 ## 🚀 Izazov
 
-Pokušajte ponovno kreirati ove ukusne grafikone u [Charticulator](https://charticulator.com).
+Pomoću Matplotliba usporedite iste brojeve kategorija tortnim i stupčastim grafikonom. Uskladite oznake kategorija i boje te objasnite kojim je grafikonom lakše usporediti male razlike.
+
 ## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Ponekad nije očito kada koristiti tortni, prstenasti ili waffle grafikon. Evo nekoliko članaka za čitanje na ovu temu:
+Ponekad nije očito kada koristiti tortni, prstenasti ili waffle grafikon. Pročitajte ove članke o toj temi:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -184,13 +190,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Istražite kako biste pronašli više informacija o ovoj odluci.
+Istražite i pronađite dodatne informacije koje će vam pomoći pri ovoj nezgodnoj odluci.
 
 ## Zadatak
 
-[Pokušajte u Excelu](assignment.md)
+[Isprobajte u Excelu](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

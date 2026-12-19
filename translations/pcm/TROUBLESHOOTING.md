@@ -1,26 +1,26 @@
-# Troubleshooting Guide
+# Guide to Solve Wahala
 
-Dis guide dey show solution to common wahala wey fit happen wen you dey use Data Science for Beginners curriculum.
+Dis guide get solution to common wahala wey you fit meet as you dey use Data Science for Beginners curriculum.
 
-## Table of Contents
+## List of Contents
 
-- [Python and Jupyter Wahala](../..)
-- [Package and Dependency Wahala](../..)
-- [Jupyter Notebook Wahala](../..)
-- [Quiz Application Wahala](../..)
-- [Git and GitHub Wahala](../..)
-- [Docsify Documentation Wahala](../..)
-- [Data and File Wahala](../..)
-- [Performance Wahala](../..)
-- [How to Get Extra Help](../..)
+- [Wahala with Python and Jupyter](#python-and-jupyter-issues)
+- [Wahala with Packages and Dependencies](#package-and-dependency-issues)
+- [Wahala with Jupyter Notebook](#jupyter-notebook-issues)
+- [Wahala with Quiz Application](#quiz-application-issues)
+- [Wahala with Git and GitHub](#git-and-github-issues)
+- [Wahala with Docsify Documentation](#docsify-documentation-issues)
+- [Wahala with Data and Files](#data-and-file-issues)
+- [Wahala with Performance](#performance-issues)
+- [How to Get More Help](#getting-additional-help)
 
-## Python and Jupyter Wahala
+## Wahala with Python and Jupyter
 
-### Python No Dey or Wrong Version
+### Python No Dey or E Get Wrong Version
 
 **Wahala:** `python: command not found` or wrong Python version
 
-**Solution:**
+**Wetín to do:**
 
 ```bash
 # Check Python version
@@ -36,47 +36,48 @@ alias pip=pip3
 python3 -m pip install jupyter
 ```
 
-**Windows Solution:**
+**Solution for Windows:**
+
 1. Install Python again from [python.org](https://www.python.org/)
-2. Wen you dey install am, tick "Add Python to PATH"
+2. As you dey install am, select "Add Python to PATH"
 3. Restart your terminal/command prompt
 
-### Virtual Environment No Gree Activate
+### Wahala to Activate Virtual Environment
 
-**Wahala:** Virtual environment no gree activate
+**Wahala:** Virtual environment no go activate
 
-**Solution:**
+**Wetín to do:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**Check say e activate:**
+**Check say e don activate:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### Jupyter Kernel Wahala
+### Wahala with Jupyter Kernel
 
-**Wahala:** "Kernel no dey" or "Kernel dey die anyhow"
+**Wahala:** "Kernel no dey" or "Kernel dey stop anyhow"
 
-**Solution:**
+**Wetín to do:**
 
 ```bash
 # Reinstall kernel
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**Wahala:** Wrong Python version for Jupyter
+**Wahala:** Jupyter dey use wrong Python version
 
-**Solution:**
+**Wetín to do:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,13 +105,13 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## Package and Dependency Wahala
+## Wahala with Packages and Dependencies
 
 ### Import Errors
 
 **Wahala:** `ModuleNotFoundError: No module named 'pandas'` (or other packages)
 
-**Solution:**
+**Wetín to do:**
 
 ```bash
 # Ensure virtual environment is activated
@@ -120,17 +122,17 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Pip Installation Wahala
+### Pip Installation No Work
 
-**Wahala:** `pip install` dey fail with permission wahala
+**Wahala:** `pip install` no work because of permission errors
 
-**Solution:**
+**Wetín to do:**
 
 ```bash
 # Use --user flag
@@ -142,96 +144,83 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Wahala:** `pip install` dey fail with SSL certificate wahala
+**Wahala:** `pip install` no work because of SSL certificate errors
 
-**Solution:**
+**Wetín to do:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+Check the system clock, proxy settings, and certificate chain. If na managed network you dey use, ask your administrator for the approved package setup and CA certificate. Make certificate verification dey on; no use `--trusted-host` to bypass trust check wey no dey work. No copy private feed addresses or credentials put inside course files.
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+### Package Version Conflict
 
-### Package Version Wahala
+**Wahala:** Package versions no compatible
 
-**Wahala:** Package versions no dey compatible
-
-**Solution:**
+**Wetín to do:**
 
 ```bash
 # Create fresh virtual environment
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## Jupyter Notebook Wahala
+## Wahala with Jupyter Notebook
 
-### Jupyter No Gree Start
+### Jupyter No Go Start
 
-**Wahala:** `jupyter notebook` command no dey
+**Wahala:** `jupyter lab` command no dey
 
-**Solution:**
+**Wetín to do:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook No Gree Load or Save
+### Notebook No Go Load or Save
 
-**Wahala:** "Notebook no fit load" or save dey fail
+**Wahala:** "Notebook no fit load" or errors as you dey save
 
-**Solution:**
+**Wetín to do:**
 
 1. Check file permissions
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Check say file no spoil
+2. Check whether file don spoil
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Clear Jupyter cache
-```bash
-jupyter notebook --clear-cache
-```
+3. Save copy of your work, then close and open JupyterLab again. If the file itself no be valid JSON, clearing browser cache no go repair am; compare am with the original repository version, but no overwrite work wey you never save.
 
-### Cell No Gree Run
+### Cell No Go Run
 
-**Wahala:** Cell dey stuck for "In [*]" or e dey take forever
+**Wahala:** Cell don hang for "In [*]" or e dey take forever
 
-**Solution:**
+**Wetín to do:**
 
-1. **Interrupt kernel**: Click "Interrupt" button or press `I, I`
+1. **Stop the kernel**: Click "Interrupt" button or press `I, I`
 2. **Restart kernel**: Kernel menu → Restart
-3. **Check say no be infinite loop dey your code**
+3. **Check whether infinite loops dey** inside your code
 4. **Clear output**: Cell → All Output → Clear
 
 ### Plots No Dey Show
 
 **Wahala:** `matplotlib` plots no dey show for notebook
 
-**Solution:**
+**Wetín to do:**
 
 ```python
 # Add magic command at the top of notebook
@@ -244,84 +233,70 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Another way for interactive plots:**
+**Optional interactive plots:** install the compatible `ipympl` backend for your environment before you use the following notebook-only magic. The normal course checks use static plots, so you no need am.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## Quiz Application Wahala
+## Wahala with Quiz Application
 
-### npm install Dey Fail
+### npm ci No Work
 
-**Wahala:** Errors dey happen wen you run `npm install`
+**Wahala:** Errors as you dey run `npm ci`
 
-**Solution:**
+**Wetín to do:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Quiz App No Gree Start
+Keep the lockfile wey dey checked in. No delete am or use `--legacy-peer-deps` to hide dependency conflict. If na authentication or network wahala cause the error, use the package setup wey your organization approve. Put the exact error and runtime versions for your support request, but remove tokens and private host details.
 
-**Wahala:** `npm run serve` dey fail
+### Quiz App No Go Start
 
-**Solution:**
+**Wahala:** `npm run serve` no work
+
+**Wetín to do:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Port Don Already Dey Use
+### Port Dey Use Already
 
-**Wahala:** "Port 8080 don already dey use"
+**Wahala:** The quiz app default port, 5173, don already get something wey dey use am.
 
-**Solution:**
+**Wetín to do:** Use the address wey Vite print; e fit choose another port, or select port wey nobody dey use. No stop another app wey no concern just to free port.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Quiz No Dey Load or Blank Page
+### Quiz No Dey Load or Page Blank
 
-**Wahala:** Quiz app dey load but na blank page e dey show
+**Wahala:** Quiz app load but e show blank page
 
-**Solution:**
+**Wetín to do:**
 
 1. Check browser console for errors (F12)
 2. Clear browser cache and cookies
 3. Try another browser
 4. Make sure say JavaScript dey enabled
-5. Check say ad blockers no dey disturb
+5. Check whether ad blockers dey cause wahala
 
 ```bash
 # Rebuild the app
@@ -329,21 +304,23 @@ npm run build
 npm run serve
 ```
 
-## Git and GitHub Wahala
+## Wahala with Git and GitHub
 
-### Git No Dey Recognize
+### Git No Dey Recognized
 
 **Wahala:** `git: command not found`
 
-**Solution:**
+**Wetín to do:**
 
 **Windows:**
+
 - Install Git from [git-scm.com](https://git-scm.com/)
-- Restart terminal after installation
+- Restart terminal after you install am
 
 **macOS:**
 
-> **Note:** If Homebrew no dey your system, follow the instructions for [https://brew.sh/](https://brew.sh/) to install am first.
+> **Note:** If you never install Homebrew, follow the instructions for [https://brew.sh/](https://brew.sh/) to install am first.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,16 +330,17 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Clone Dey Fail
+### Clone No Work
 
-**Wahala:** `git clone` dey fail with authentication wahala
+**Wahala:** `git clone` no work because of authentication errors
 
-**Solution:**
+**Wetín to do:**
 
 ```bash
 # Use HTTPS URL
@@ -375,9 +353,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 
 ### Permission Denied (publickey)
 
-**Wahala:** SSH key authentication dey fail
+**Wahala:** SSH key authentication no work
 
-**Solution:**
+**Wetín to do:**
 
 ```bash
 # Generate SSH key
@@ -392,13 +370,13 @@ ssh-add ~/.ssh/id_ed25519
 # Add at: https://github.com/settings/keys
 ```
 
-## Docsify Documentation Wahala
+## Wahala with Docsify Documentation
 
 ### Docsify Command No Dey
 
 **Wahala:** `docsify: command not found`
 
-**Solution:**
+**Wetín to do:**
 
 ```bash
 # Install globally
@@ -420,9 +398,9 @@ export PATH="$PATH:/usr/local/bin"
 
 ### Documentation No Dey Load
 
-**Wahala:** Docsify dey serve but content no dey load
+**Wahala:** Docsify dey serve am but the content no dey load
 
-**Solution:**
+**Wetín to do:**
 
 ```bash
 # Ensure you're in the repository root
@@ -441,20 +419,20 @@ docsify serve --port 3000
 
 **Wahala:** Images dey show broken link icon
 
-**Solution:**
+**Wetín to do:**
 
-1. Check say image paths dey correct
+1. Check say image paths dey relative
 2. Make sure say image files dey inside the repository
 3. Clear browser cache
-4. Confirm say file extensions dey match (case-sensitive for some systems)
+4. Check say file extensions match (for some systems, uppercase and lowercase dey matter)
 
-## Data and File Wahala
+## Wahala with Data and Files
 
-### File No Dey Errors
+### File No Found Errors
 
-**Wahala:** `FileNotFoundError` wen you dey load data
+**Wahala:** `FileNotFoundError` as you dey load data
 
-**Solution:**
+**Wetín to do:**
 
 ```python
 import os
@@ -473,11 +451,11 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### CSV Reading Wahala
+### Wahala to Read CSV
 
-**Wahala:** Errors dey happen wen you dey read CSV files
+**Wahala:** Errors as you dey read CSV files
 
-**Solution:**
+**Wetín to do:**
 
 ```python
 import pandas as pd
@@ -498,18 +476,19 @@ df = pd.read_csv('file.csv', delimiter=';')
 
 ### Memory Wahala with Big Datasets
 
-**Wahala:** `MemoryError` wen you dey load big files
+**Wahala:** `MemoryError` as you dey load big files
 
-**Solution:**
+**Wetín to do:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -518,20 +497,21 @@ df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
 df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 ```
 
-## Performance Wahala
+## Wahala with Performance
 
 ### Notebook Dey Slow
 
-**Wahala:** Notebooks dey run very slow
+**Wahala:** Notebooks dey run very slowly
 
-**Solution:**
+**Wetín to do:**
 
 1. **Restart kernel and clear output**
    - Kernel → Restart & Clear Output
 
 2. **Close notebooks wey you no dey use**
 
-3. **Make your code better:**
+3. **Make code work better:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Use sample for big datasets:**
+4. **Use sample from big datasets:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
 ### Browser Dey Crash
 
 **Wahala:** Browser dey crash or e no dey respond
 
-**Solution:**
+**Wetín to do:**
 
 1. Close tabs wey you no dey use
 2. Clear browser cache
-3. Add browser memory (Chrome: `chrome://settings/system`)
+3. Increase browser memory (Chrome: `chrome://settings/system`)
 4. Use JupyterLab instead:
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## How to Get Extra Help
+## How to Get More Help
 
 ### Before You Ask for Help
 
-1. Check dis troubleshooting guide
+1. Check dis guide to solve wahala
 2. Search [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. Read [INSTALLATION.md](INSTALLATION.md) and [USAGE.md](USAGE.md)
-4. Search the error message online
+3. Check [INSTALLATION.md](INSTALLATION.md) and [USAGE.md](USAGE.md)
+4. Try to search the error message online
 
 ### How to Ask for Help
 
-Wen you dey create issue or dey ask for help, include:
+When you dey create issue or ask for help, include:
 
 1. **Operating System**: Windows, macOS, or Linux (which distribution)
 2. **Python Version**: Run `python --version`
 3. **Error Message**: Copy the full error message
-4. **Steps to Reproduce**: Wetin you do before the wahala happen
-5. **Wetin You Don Try**: Solutions wey you don already try
+4. **Steps to Reproduce**: Wetín you do before the error happen
+5. **Wetín You Don Try**: Solutions wey you don already try
 
 **Example:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,15 +577,14 @@ Wen you dey create issue or dey ask for help, include:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
 ### Community Resources
 
-- **GitHub Issues**: [Create an issue](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Join our community](https://aka.ms/ds4beginners/discord)
-- **Discussions**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
+- **GitHub Issues**: [Report lesson or sample bug wey person fit reproduce](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Ask course or setup questions for the special channel](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [Q&A Forums](https://docs.microsoft.com/answers/)
 
 ### Related Documentation
@@ -615,6 +597,6 @@ Wen you dey create issue or dey ask for help, include:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg sabi say automatic translation fit get mistake or no dey accurate well. Di original dokyument for im native language na di main correct source. For important information, e go beta make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,25 +1,34 @@
 # 데이터셋 평가하기
 
-한 고객이 뉴욕시에서 택시 고객의 계절별 소비 습관을 조사하는 데 도움을 요청했습니다.
+고객이 뉴욕시 택시 이용자의 계절별 지출 습관을 조사하는 데 도움을 요청했습니다.
 
-그들은 다음 질문에 대한 답을 알고 싶어합니다: **뉴욕시의 옐로우 택시 승객은 겨울과 여름 중 어느 계절에 운전사에게 더 많은 팁을 주는가?**
+고객은 다음을 알고 싶어 합니다: **뉴욕시의 옐로캡 승객은 겨울과 여름 중 어느 계절에 운전기사에게 더 많은 팁을 주나요?**
 
-귀하의 팀은 데이터 과학 생명주기의 [캡처 단계](Readme.md#Capturing)에 있으며, 귀하는 데이터셋을 처리하는 책임을 맡고 있습니다. 탐색을 위해 노트북과 [데이터](../../../../data/taxi.csv)가 제공되었습니다.
+팀은 데이터 과학 수명 주기의 [수집](README.md#capturing) 단계에 있으며 데이터셋 처리를 담당하고 있습니다. 살펴볼 수 있도록 노트북과 [데이터](../../../../data/taxi.csv) 가 제공되었습니다.
 
-이 디렉터리에는 [노트북](../../../../4-Data-Science-Lifecycle/14-Introduction/notebook.ipynb)이 있으며, 이는 [뉴욕시 택시 및 리무진 위원회](https://docs.microsoft.com/en-us/azure/open-datasets/dataset-taxi-yellow?tabs=azureml-opendatasets)의 옐로우 택시 여행 데이터를 Python을 사용하여 로드합니다. 택시 데이터 파일은 텍스트 편집기나 Excel과 같은 스프레드시트 소프트웨어에서도 열 수 있습니다.
+이 디렉터리에는 [노트북](notebook.ipynb) 이 있으며, Python을 사용해 다음 기관의 옐로캡 운행 데이터를 불러옵니다: [NYC Taxi & Limousine Commission](https://learn.microsoft.com/azure/open-datasets/dataset-taxi-yellow).
+택시 데이터 파일은 텍스트 편집기나 Excel 같은 스프레드시트 소프트웨어에서도 열 수 있습니다.
 
 ## 지침
 
-- 이 데이터셋의 데이터가 질문에 답하는 데 도움이 될 수 있는지 평가하세요.
-- [뉴욕시 오픈 데이터 카탈로그](https://data.cityofnewyork.us/browse?sortBy=most_accessed&utf8=%E2%9C%93)를 탐색하여 고객의 질문에 답하는 데 잠재적으로 도움이 될 추가 데이터셋을 식별하세요.
-- 문제를 더 잘 이해하고 명확히 하기 위해 고객에게 물어볼 3가지 질문을 작성하세요.
+- 이 데이터셋의 데이터가 질문에 답하는 데 도움이 될 수 있는지 평가합니다.
+- NYC Open Data [카탈로그](https://data.cityofnewyork.us/browse). 고객의 질문에 답하는 데 도움이 될 수 있는 추가 데이터셋을 하나 찾아보세요.
+- 문제를 명확히 하기 위해 고객에게 물어볼 질문 세 가지를 작성합니다.
 
-데이터에 대한 추가 정보를 얻으려면 [데이터셋 사전](https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf)과 [사용자 가이드](https://www1.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf)를 참조하세요.
+자세한 내용은 [데이터 사전](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) 과 [사용자 가이드](https://www.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf) 를 참조하세요.
 
 ## 평가 기준
 
-우수 | 적절 | 개선 필요
---- | --- | --- |
+| 기준 | 우수 | 적절 | 개선 필요 |
+| --- | --- | --- | --- |
+| 데이터 적합성 | 날짜, 단위, 누락값, 200행 표본을 확인하고, 이 표본을 NYC의 전체 운행 기록과 구분합니다. 기록된 팁에는 현금 팁이 포함되지 않는다고 설명합니다. | 날짜와 관련 열을 확인하고, 한 가지 이상의 한계를 파악합니다. | 확인 없이 표본이 전체 운행을 대표한다고 가정합니다. |
+| 추가 근거 | 추가 데이터셋을 제시하고, 조인 키와 데이터 범위, 그리고 질문에 답하는 데 도움이 되는 방식을 설명합니다. | 관련 데이터셋과 그 용도를 제시합니다. | 출처를 제시하지 않거나 질문과 연관 짓지 못합니다. |
+| 이해관계자 질문 | ‘더 많이’의 의미를 다루는 서로 다른 질문 세 가지를 합니다 (금액 또는 비율)모집단/기간 및 의도한 의사결정. | 관련 질문 세 가지를 하며, 일부 내용이 겹칩니다. | 관련 질문을 세 개 미만으로 합니다. |
+| 결론 | 계절에 따른 인과 효과를 주장하지 않으면서 추가 근거가 필요한지 타당하게 판단합니다. | 한계를 언급하며 결론을 내립니다. | 근거 없이 어느 계절이 더 많은지 단정합니다. |
 
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 최선을 다하고 있으나, 자동 번역에는 오류나 부정확성이 포함될 수 있습니다. 원본 문서를 해당 언어로 작성된 상태에서 권위 있는 자료로 간주해야 합니다. 중요한 정보에 대해서는 전문적인 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

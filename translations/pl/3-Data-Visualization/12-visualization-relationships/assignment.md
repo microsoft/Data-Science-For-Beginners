@@ -1,14 +1,22 @@
-# Zanurkuj w ul
+# Zajrzyj do ula
 
 ## Instrukcje
 
-W tej lekcji zacząłeś analizować zestaw danych dotyczący pszczół i ich produkcji miodu na przestrzeni czasu, w którym odnotowano spadki populacji kolonii pszczół. Zbadaj ten zestaw danych głębiej i stwórz notatnik, który opowie historię zdrowia populacji pszczół, stan po stanie i rok po roku. Czy odkrywasz coś interesującego w tym zestawie danych?
+W tej lekcji analizowano dane dotyczące produkcji miodu i liczby kolonii pszczelich z lat 1998–2012. Utwórz notatnik porównujący stany i lata, wykorzystując co najmniej trzy różne typy wykresów. Osoby uczące się w ramach ścieżki R mogą skorzystać z opisanego komentarzami skryptu R zawierającego te same wykresy i objaśnienia.
+
+Wybierz pytania, na które można odpowiedzieć na podstawie danych: jak zmieniały się produkcja, wydajność na kolonię lub cena nominalna w danym stanie? Podaj jednostki i wyjaśnij, czy podsumowanie przedstawia sumę, średnią nieważoną czy wydajność ważoną liczbą kolonii. Sprawdź, czy nie brakuje danych dla któregoś stanu lub/roku, zanim porównasz sumy.
+
+Uwzględnij jedno ustalenie i jedno ograniczenie. Liczba kolonii i wydajność miodu nie są bezpośrednimi miarami zdrowia poszczególnych pszczół, chorób ani zespołu masowego ginięcia kolonii. Nie przedstawiaj zależności jako dowodu przyczynowości ani nie ekstrapoluj tych historycznych danych na teraźniejszość.
 
 ## Kryteria oceny
 
-| Wzorowe                                                                                                                                                 | Wystarczające                           | Wymaga poprawy                           |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------- |
-| Przedstawiony jest notatnik z historią opatrzoną co najmniej trzema różnymi wykresami pokazującymi aspekty zestawu danych, stan po stanie i rok po roku | Notatnik nie zawiera jednego z tych elementów | Notatnik nie zawiera dwóch z tych elementów |
+| Wzorowo                                                                                                                                               | Zadowalająco                                 | Wymaga poprawy                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| Przedstawiono notatnik z opowieścią zilustrowaną co najmniej trzema różnymi wykresami ukazującymi różne aspekty zbioru danych, z porównaniami między stanami i między latami | W notatniku brakuje jednego z tych elementów | W notatniku brakuje dwóch z tych elementów |
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

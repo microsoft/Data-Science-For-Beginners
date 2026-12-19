@@ -1,65 +1,86 @@
-# ہوائی اڈے کے ڈیٹا کو دکھانا
+# ہوائی اڈوں کا ڈیٹا دکھانا
 
-آپ کو ایک [ڈیٹا بیس](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) فراہم کیا گیا ہے جو [SQLite](https://sqlite.org/index.html) پر مبنی ہے اور ہوائی اڈوں کے بارے میں معلومات پر مشتمل ہے۔ اس کا اسکیما نیچے دکھایا گیا ہے۔ آپ [Visual Studio Code](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) میں [SQLite extension](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) استعمال کریں گے تاکہ مختلف شہروں کے ہوائی اڈوں کی معلومات دکھا سکیں۔
+آپ کو ایک ایسا [ڈیٹابیس](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) فراہم کیا گیا ہے جو [SQLite پر](https://sqlite.org/index.html) بنا ہے، جس میں ہوائی اڈوں کے بارے میں معلومات ہیں۔ اس کا اسکیما نیچے دکھایا گیا ہے۔ آپ مختلف شہروں کے ہوائی اڈوں کی معلومات دکھانے کے لیے [SQLite ایکسٹینشن](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) کو [Visual Studio Code](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) میں استعمال کریں گے۔
 
 ## ہدایات
 
-اس اسائنمنٹ کو شروع کرنے کے لیے آپ کو چند اقدامات کرنے ہوں گے۔ آپ کو کچھ ٹولز انسٹال کرنے اور نمونہ ڈیٹا بیس ڈاؤنلوڈ کرنے کی ضرورت ہوگی۔
+اس اسائنمنٹ کو شروع کرنے کے لیے آپ کو چند اقدامات کرنے ہوں گے۔ آپ کو کچھ ٹولز انسٹال کرنے اور نمونے کا ڈیٹابیس ڈاؤن لوڈ کرنے کی ضرورت ہوگی۔
 
-### اپنے سسٹم کو سیٹ اپ کریں
+### اپنے سسٹم کی تیاری
 
-آپ Visual Studio Code اور SQLite extension استعمال کر سکتے ہیں تاکہ ڈیٹا بیس کے ساتھ تعامل کریں۔
+آپ ڈیٹابیس کے ساتھ کام کرنے کے لیے Visual Studio Code اور SQLite ایکسٹینشن استعمال کر سکتے ہیں۔
 
-1. [code.visualstudio.com](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) پر جائیں اور Visual Studio Code انسٹال کرنے کے لیے ہدایات پر عمل کریں
-1. [SQLite extension](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) کو انسٹال کریں جیسا کہ Marketplace صفحے پر بتایا گیا ہے
+1. یہاں جائیں [code.visualstudio.com](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) اور Visual Studio Code انسٹال کرنے کے لیے ہدایات پر عمل کریں
+1. انسٹال کریں [SQLite ایکسٹینشن](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) Marketplace صفحے پر دی گئی ہدایات کے مطابق
 
-### ڈیٹا بیس ڈاؤنلوڈ کریں اور کھولیں
+### ڈیٹابیس ڈاؤن لوڈ کریں اور کھولیں
 
-اگلے مرحلے میں آپ ڈیٹا بیس ڈاؤنلوڈ کریں گے اور اسے کھولیں گے۔
+اگلا مرحلہ ڈیٹابیس ڈاؤن لوڈ کرکے کھولنا ہے۔
 
-1. [GitHub سے ڈیٹا بیس فائل](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) ڈاؤنلوڈ کریں اور اسے کسی ڈائریکٹری میں محفوظ کریں
+1. ڈاؤن لوڈ کریں [GitHub سے ڈیٹابیس فائل](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) اور اسے کسی ڈائریکٹری میں محفوظ کریں
 1. Visual Studio Code کھولیں
-1. SQLite extension میں ڈیٹا بیس کھولنے کے لیے **Ctl-Shift-P** (یا میک پر **Cmd-Shift-P**) دبائیں اور `SQLite: Open database` ٹائپ کریں
-1. **Choose database from file** منتخب کریں اور وہ **airports.db** فائل کھولیں جو آپ نے پہلے ڈاؤنلوڈ کی تھی
-1. ڈیٹا بیس کھولنے کے بعد (آپ کو اسکرین پر کوئی اپڈیٹ نظر نہیں آئے گی)، ایک نیا کوئری ونڈو بنانے کے لیے **Ctl-Shift-P** (یا میک پر **Cmd-Shift-P**) دبائیں اور `SQLite: New query` ٹائپ کریں
+1. SQLite ایکسٹینشن میں ڈیٹابیس کھولنے کے لیے منتخب کریں **Ctl-Shift-P** (یا **Cmd-Shift-P** Mac پر) اور ٹائپ کریں `SQLite: Open database`
+1. منتخب کریں **فائل سے ڈیٹابیس منتخب کریں** اور وہ **airports.db** فائل کھولیں جو آپ نے پہلے ڈاؤن لوڈ کی تھی
+1. ڈیٹابیس کھولنے کے بعد (آپ کو اسکرین پر کوئی تبدیلی نظر نہیں آئے گی)، ایک نئی کوئری ونڈو بنانے کے لیے منتخب کریں **Ctl-Shift-P** (یا **Cmd-Shift-P** Mac پر) اور ٹائپ کریں `SQLite: New query`
 
-ایک بار کھلنے کے بعد، نیا کوئری ونڈو ڈیٹا بیس کے خلاف SQL statements چلانے کے لیے استعمال کیا جا سکتا ہے۔ آپ **Ctl-Shift-Q** (یا میک پر **Cmd-Shift-Q**) کمانڈ استعمال کر سکتے ہیں تاکہ ڈیٹا بیس کے خلاف کوئریز چلائیں۔
+کھلنے کے بعد، نئی کوئری ونڈو ڈیٹابیس پر SQL اسٹیٹمنٹس چلانے کے لیے استعمال کی جا سکتی ہے۔ آپ یہ کمانڈ استعمال کر سکتے ہیں **Ctl-Shift-Q** (یا **Cmd-Shift-Q** Mac پر) ڈیٹابیس پر کوئریز چلانے کے لیے۔
 
 > [!NOTE] 
-> SQLite extension کے بارے میں مزید معلومات کے لیے، آپ [دستاویزات](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) دیکھ سکتے ہیں
+> SQLite ایکسٹینشن کے بارے میں مزید معلومات کے لیے آپ اس کی [دستاویزات](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum)
 
-## ڈیٹا بیس اسکیما
+## ڈیٹابیس اسکیما
 
-ڈیٹا بیس کا اسکیما اس کی ٹیبل ڈیزائن اور ساخت ہے۔ **airports** ڈیٹا بیس میں دو ٹیبلز ہیں، `cities`، جو کہ برطانیہ اور آئرلینڈ کے شہروں کی فہرست پر مشتمل ہے، اور `airports`، جو کہ تمام ہوائی اڈوں کی فہرست پر مشتمل ہے۔ چونکہ کچھ شہروں میں متعدد ہوائی اڈے ہو سکتے ہیں، اس معلومات کو محفوظ کرنے کے لیے دو ٹیبلز بنائی گئیں۔ اس مشق میں آپ مختلف شہروں کی معلومات دکھانے کے لیے جوائنز استعمال کریں گے۔
+ڈیٹابیس کا اسکیما اس کے ٹیبلز کے ڈیزائن اور ساخت کو کہتے ہیں۔ **airports** ڈیٹابیس میں دو ٹیبلز ہیں، `cities`، جس میں برطانیہ اور آئرلینڈ کے شہروں کی فہرست ہے، اور `airports`، جس میں تمام ہوائی اڈوں کی فہرست ہے۔ چونکہ کچھ شہروں میں ایک سے زیادہ ہوائی اڈے ہو سکتے ہیں، اس لیے معلومات محفوظ کرنے کے لیے دو ٹیبلز بنائے گئے۔ اس مشق میں آپ مختلف شہروں کی معلومات دکھانے کے لیے جوائنز استعمال کریں گے۔
 
-| Cities           |
+| شہر           |
 | ---------------- |
-| id (PK, integer) |
-| city (text)      |
-| country (text)   |
+| شناخت (پرائمری کی، عدد صحیح) |
+| شہر (متن)      |
+| ملک (متن)   |
 
-| Airports                         |
+| ہوائی اڈے                         |
 | -------------------------------- |
-| id (PK, integer)                 |
-| name (text)                      |
-| code (text)                      |
-| city_id (FK to id in **Cities**) |
+| شناخت (پرائمری کی، عدد صحیح)                 |
+| نام (متن)                      |
+| کوڈ (متن)                      |
+| city_id (میں شناخت سے منسلک فارن کی **شہر**) |
 
 ## اسائنمنٹ
 
-ایسی کوئریز بنائیں جو درج ذیل معلومات واپس کریں:
+درج ذیل معلومات واپس کرنے کے لیے کوئریز بنائیں:
 
-1. `Cities` ٹیبل میں تمام شہروں کے نام
-1. `Cities` ٹیبل میں آئرلینڈ کے تمام شہر
-1. تمام ہوائی اڈوں کے نام ان کے شہر اور ملک کے ساتھ
-1. لندن، برطانیہ کے تمام ہوائی اڈے
+1. تمام شہروں کے نام `Cities` ٹیبل میں
+1. آئرلینڈ کے تمام شہر `Cities` ٹیبل میں
+1. تمام ہوائی اڈوں کے نام، ان کے شہر اور ملک کے ساتھ
+1. برطانیہ کے شہر لندن کے تمام ہوائی اڈے
 
-## روبریک
+## جانچ کا معیار
 
-| مثالی | مناسب | بہتری کی ضرورت |
+| بہترین | مناسب | مزید بہتری درکار |
 | --------- | -------- | ----------------- |
+| چار قابلِ عمل، صرف پڑھنے والی کوئریز مطلوبہ کالم اور درست قطاریں واپس کرتی ہیں؛ غیر مماثل ہوائی اڈوں کی وضاحت کرتی ہیں | کم از کم تین کوئریز کام کرتی ہیں، لیکن جوائنز یا تشریح کے بارے میں وضاحت درکار ہے | تین سے کم کوئریز درست ہیں یا جوائن میں مماثل کلید موجود نہیں |
+
+## حوالہ جاتی کوئریز اور جانچ
+
+ریپوزٹری میں پہلے سے شامل ہے `airports.db`؛ کلون کرنے کے بعد اسے ڈاؤن لوڈ کرنے کی ضرورت نہیں۔ SQLite کے ساتھ کام کرنے والا ایڈیٹر یا Python کی معیاری لائبریری `sqlite3` اسے مقامی طور پر کوئری کر سکتی ہے۔ قطاروں کی تعداد کو برابر کرنے کے لیے ڈیٹابیس میں ترمیم نہ کریں۔
+
+```sql
+SELECT city FROM cities ORDER BY city;
+SELECT city FROM cities WHERE country = 'Ireland' ORDER BY city;
+SELECT airports.name, cities.city, cities.country
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+ORDER BY airports.name;
+SELECT airports.name, airports.code
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+WHERE cities.city = 'London' AND cities.country = 'United Kingdom'
+ORDER BY airports.name;
+```
+
+بنڈل میں شامل ورژن کے لیے، یہ تعداد متوقع ہے: **170**, **16**, **180** اور **6** قطاریں بالترتیب۔ یہاں 181 ہوائی اڈے ہیں، لیکن ایک کا کوئی مماثل شہر نہیں؛ اندرونی جوائن اسے خارج کر دیتا ہے۔ اسے تلاش کرنے کے لیے استعمال کریں `LEFT JOIN` اور `WHERE cities.id IS NULL`۔ جب کلیدیں منفرد نہ ہوں تو جوائن قطاروں کی تعداد بھی بڑھا سکتا ہے، اس لیے ٹیبلز کے سائز برابر فرض کرنے کے بجائے ہمیشہ کلیدوں کا جائزہ لیں۔
 
 ---
 
-**اعلانِ لاتعلقی**:  
-یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کا استعمال کرتے ہوئے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے کوشش کرتے ہیں، لیکن براہ کرم آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا غیر درستیاں ہو سکتی ہیں۔ اصل دستاویز کو اس کی اصل زبان میں مستند ذریعہ سمجھا جانا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے لیے ہم ذمہ دار نہیں ہیں۔
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

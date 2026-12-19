@@ -1,46 +1,49 @@
-# Memvisualkan Peratusan
+# Memvisualisasikan Perkadaran
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ms/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Nota lakaran oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ms/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Memvisualkan Peratusan - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
+|Memvisualisasikan Perkadaran - _Nota lakaran oleh [@nitya](https://twitter.com/nitya)_ |
 
-Dalam pelajaran ini, anda akan menggunakan dataset yang berfokuskan alam semula jadi untuk memvisualkan peratusan, seperti berapa banyak jenis kulat yang terdapat dalam dataset tentang cendawan. Mari kita terokai kulat yang menarik ini menggunakan dataset yang diperoleh daripada Audubon yang menyenaraikan butiran tentang 23 spesies cendawan berinsang dalam keluarga Agaricus dan Lepiota. Anda akan bereksperimen dengan visualisasi yang menarik seperti:
+Dalam pelajaran ini, anda akan memvisualisasikan **perkadaran**: bilangan kategori dibahagikan dengan jumlah pemerhatian. Set data cendawan Agaricus/Lepiota mengandungi 8,124 sampel hipotesis dengan 23 lajur. Bilangan baris bukanlah bilangan spesies yang berbeza atau anggaran kelimpahannya di alam semula jadi.
+
+Sampel ini digunakan untuk mempelajari analisis data, bukan untuk menentukan sama ada cendawan sebenar selamat dimakan. Anda akan membandingkan tiga cara untuk memaparkan bahagian daripada keseluruhan:
 
 - Carta pai 🥧
 - Carta donat 🍩
 - Carta waffle 🧇
 
-> 💡 Satu projek yang sangat menarik dipanggil [Charticulator](https://charticulator.com) oleh Microsoft Research menawarkan antara muka seret dan lepas percuma untuk visualisasi data. Dalam salah satu tutorial mereka, mereka juga menggunakan dataset cendawan ini! Jadi anda boleh meneroka data dan belajar perpustakaan ini pada masa yang sama: [Tutorial Charticulator](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 Gunakan contoh ggplot2 dalam pelajaran ini untuk meneroka set data cendawan. Repositori [Charticulator](https://github.com/microsoft/charticulator) Microsoft telah diarkibkan; tutorial lamanya bukan laluan pembelajaran yang diwajibkan atau diselenggarakan.
 
-## [Kuiz pra-pelajaran](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+## [Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
 ## Kenali cendawan anda 🍄
 
-Cendawan sangat menarik. Mari kita import dataset untuk mengkajinya:
+Mulakan R dalam direktori pelajaran ini dengan `ggplot2` dan `dplyr` yang telah dipasang; lihat [panduan persediaan dan pengesahan R](../README.md). Sampel cendawan hipotesis ini mengajar analisis, bukannya cara mengenal pasti cendawan dengan selamat atau menentukan kebolehmakannya. Mari import sampel ini:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-Sebuah jadual dicetak dengan beberapa data yang hebat untuk dianalisis:
+
+Satu jadual dipaparkan dengan data yang menarik untuk dianalisis:
 
 
-| kelas     | bentuk-tudung | permukaan-tudung | warna-tudung | lebam | bau      | lampiran-insang | jarak-insang | saiz-insang | warna-insang | bentuk-batang | akar-batang | permukaan-batang-atas-cincin | permukaan-batang-bawah-cincin | warna-batang-atas-cincin | warna-batang-bawah-cincin | jenis-tudung | warna-tudung | bilangan-cincin | jenis-cincin | warna-cetakan-spora | populasi | habitat |
-| --------- | ------------- | ---------------- | ------------ | ------ | -------- | --------------- | ------------ | ----------- | ------------ | ------------- | ---------- | -------------------------- | -------------------------- | ------------------------ | ------------------------ | ------------ | ------------ | --------------- | ------------ | ------------------- | -------- | ------- |
-| Beracun   | Cembung       | Licin           | Coklat       | Lebam  | Tajam    | Bebas           | Rapat        | Sempit      | Hitam        | Membesar      | Sama       | Licin                     | Licin                     | Putih                    | Putih                    | Sebahagian   | Putih        | Satu            | Gantung      | Hitam               | Berselerak | Bandar  |
-| Boleh Dimakan | Cembung    | Licin           | Kuning       | Lebam  | Badam    | Bebas           | Rapat        | Lebar       | Hitam        | Membesar      | Kelab      | Licin                     | Licin                     | Putih                    | Putih                    | Sebahagian   | Putih        | Satu            | Gantung      | Coklat              | Banyak    | Rumput |
-| Boleh Dimakan | Loceng     | Licin           | Putih        | Lebam  | Anis     | Bebas           | Rapat        | Lebar       | Coklat       | Membesar      | Kelab      | Licin                     | Licin                     | Putih                    | Putih                    | Sebahagian   | Putih        | Satu            | Gantung      | Coklat              | Banyak    | Padang |
-| Beracun   | Cembung       | Bersisik        | Putih        | Lebam  | Tajam    | Bebas           | Rapat        | Sempit      | Coklat       | Membesar      | Sama       | Licin                     | Licin                     | Putih                    | Putih                    | Sebahagian   | Putih        | Satu            | Gantung      | Hitam               | Berselerak | Bandar 
-| Boleh Dimakan | Cembung   | Licin           | Hijau        | Tiada Lebam | Tiada | Bebas           | Padat        | Lebar       | Hitam        | Tirus         | Sama       | Licin                     | Licin                     | Putih                    | Putih                    | Sebahagian   | Putih        | Satu            | Pudar        | Coklat              | Banyak    | Rumput
-| Boleh Dimakan | Cembung   | Bersisik        | Kuning       | Lebam  | Badam    | Bebas           | Rapat        | Lebar       | Coklat       | Membesar      | Kelab      | Licin                     | Licin                     | Putih                    | Putih                    | Sebahagian   | Putih        | Satu            | Gantung      | Hitam               | Banyak    | Rumput
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
+| --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
       
-Anda segera perasan bahawa semua data adalah berbentuk teks. Anda perlu menukar data ini supaya dapat digunakan dalam carta. Kebanyakan data, sebenarnya, diwakili sebagai objek:
+Lajur-lajur menerangkan kategori menggunakan teks. Untuk memplotkan perkadaran, kira baris dalam setiap kategori; anda tidak perlu memberikan nombor sembarangan kepada nama kategori. `names()` menyenaraikan nama lajur, bukan jenis datanya. Secara lalai, `read.csv()` menukar tanda sempang dalam nama lajur kepada titik, sebab itulah kod menggunakan `cap.color` dan bukannya `cap-color`:
 
 ```r
 names(mushrooms)
 ```
 
-Hasilnya adalah:
+Outputnya ialah:
 
 ```output
 [1] "class"                    "cap.shape"               
@@ -56,7 +59,8 @@ Hasilnya adalah:
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Ambil data ini dan tukarkan kolum 'kelas' kepada kategori:
+
+Kumpulkan baris mengikut lajur `class` , kemudian gunakan `n()` untuk mengira sampel dalam setiap kumpulan:
 
 ```r
 library(dplyr)
@@ -66,112 +70,129 @@ grouped=mushrooms %>%
 ```
 
 
-Sekarang, jika anda mencetak data cendawan, anda dapat melihat bahawa ia telah dikelompokkan ke dalam kategori mengikut kelas beracun/boleh dimakan:
+Cetak ringkasan baharu `grouped`; baris asal dalam `mushrooms` masih tersedia:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
 
-| kelas | bilangan |
+| class | count |
 | --------- | --------- |
-| Boleh Dimakan | 4208 |
-| Beracun | 3916 |
+| Edible | 4208 |
+| Poisonous| 3916 |
 
 
 
-Jika anda mengikuti susunan yang disajikan dalam jadual ini untuk mencipta label kategori kelas anda, anda boleh membina carta pai. 
+Jika anda mengikut susunan dalam jadual ini untuk membuat label kategori kelas, anda boleh membina carta pai. 
 
 ## Pai!
+
+Carta **pai** membahagikan bulatan kepada sektor yang berkadaran dengan bilangan. Kedua-dua kelas membentuk satu keseluruhan yang terdiri daripada 8,124 sampel: 51.8% boleh dimakan dan 48.2% beracun. Letakkan jadual bersebelahan carta supaya pembaca tidak perlu menganggarkan nilai berdasarkan sudut sektor.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Voila, sebuah carta pai yang menunjukkan peratusan data ini mengikut dua kelas cendawan ini. Sangat penting untuk mendapatkan susunan label dengan betul, terutamanya di sini, jadi pastikan anda mengesahkan susunan dengan cara array label dibina!
+
+Voilà, carta pai yang menunjukkan perkadaran data ini mengikut dua kelas cendawan tersebut. Sangat penting untuk menetapkan susunan label dengan betul, terutamanya dalam kes ini, jadi pastikan anda mengesahkan susunan yang digunakan semasa membina tatasusunan label!
 
 ![carta pai](../../../../../translated_images/ms/pie1-wb.685df063673751f4.webp)
 
 ## Donat!
 
-Carta pai yang lebih menarik secara visual adalah carta donat, iaitu carta pai dengan lubang di tengah. Mari kita lihat data kita menggunakan kaedah ini.
+Carta pai yang agak lebih menarik dari segi visual ialah carta donat, iaitu carta pai yang mempunyai lubang di tengah. Mari lihat data kita menggunakan kaedah ini.
 
-Lihat pelbagai habitat di mana cendawan tumbuh:
+Lihat pelbagai habitat tempat cendawan tumbuh:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-Hasilnya adalah:
-| habitat | bilangan |
+
+Outputnya ialah:
+
+| habitat| bilangan |
 | --------- | --------- |
-| Rumput    | 2148 |
-| Daun      | 832 |
-| Padang    | 292 |
-| Laluan    | 1144 |
-| Bandar    | 368 |
-| Sisa      | 192 |
-| Kayu      | 3148 |
+| Grasses    | 2148 |
+| Leaves| 832 |
+| Meadows    | 292 |
+| Paths| 1144 |
+| Urban    | 368 |
+| Waste| 192 |
+| Wood| 3148 |
 
 
-Di sini, anda mengelompokkan data anda mengikut habitat. Terdapat 7 yang disenaraikan, jadi gunakan itu sebagai label untuk carta donat anda:
+Di sini, anda mengumpulkan data mengikut habitat. Terdapat 7 habitat yang disenaraikan, jadi gunakan semua itu sebagai label untuk carta donat anda:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
 ![carta donat](../../../../../translated_images/ms/donut-wb.34e6fb275da9d834.webp)
 
-Kod ini menggunakan dua perpustakaan - ggplot2 dan webr. Dengan menggunakan fungsi PieDonut dari perpustakaan webr, kita boleh mencipta carta donat dengan mudah!
+Kod ini hanya menggunakan ggplot2: lajur bertindan menjadi gelang dalam koordinat kutub. Label diambil daripada lajur habitat yang sama dengan bilangan.
 
-Carta donat dalam R juga boleh dibuat menggunakan hanya perpustakaan ggplot2. Anda boleh belajar lebih lanjut mengenainya [di sini](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) dan mencubanya sendiri.
+Bagi tujuh kategori, carta bar mendatar berlabel selalunya lebih mudah digunakan untuk membuat perbandingan berbanding sektor. Sertakan jadual bilangan habitat bersama salah satu carta supaya nilainya boleh dirujuk tanpa bergantung pada warna.
 
-Sekarang anda tahu cara mengelompokkan data anda dan kemudian memaparkannya sebagai pai atau donat, anda boleh meneroka jenis carta lain. Cuba carta waffle, yang hanya cara berbeza untuk meneroka kuantiti.
+Kini setelah anda tahu cara mengumpulkan data dan memaparkannya sebagai carta pai atau donat, anda boleh meneroka jenis carta lain. Cuba carta waffle, iaitu satu lagi cara untuk meneroka kuantiti.
+
 ## Waffle!
 
-Carta jenis 'waffle' adalah cara berbeza untuk memvisualkan kuantiti sebagai array 2D kotak. Cuba visualkan kuantiti warna tudung cendawan yang berbeza dalam dataset ini. Untuk melakukan ini, anda perlu memasang perpustakaan pembantu yang dipanggil [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) dan menggunakannya untuk menghasilkan visualisasi anda:
+Carta waffle memaparkan perkadaran sebagai grid petak. Kita boleh membinanya dengan ggplot2 yang telah dimuatkan, tanpa memasang pakej lain semasa analisis.
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
-
-Pilih segmen data anda untuk dikelompokkan:
+Pilih segmen data untuk dikumpulkan:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Cipta carta waffle dengan mencipta label dan kemudian mengelompokkan data anda:
+Cipta carta waffle dengan membina label, kemudian mengumpulkan data anda:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-Menggunakan carta waffle, anda dapat melihat dengan jelas peratusan warna tudung dalam dataset cendawan ini. Menariknya, terdapat banyak cendawan bertudung hijau!
+Kaedah baki terbesar bermula dengan jubin penuh, kemudian memperuntukkan jubin yang berbaki kepada pecahan terbesar. Kesemua 1,000 jubin berjumlah 100%; setiap kategori berbeza kurang daripada satu jubin daripada bahagiannya yang tepat. Nama warna dipadankan dengan kategori, bukannya dengan susunan yang diandaikan.
 
 ![carta waffle](../../../../../translated_images/ms/waffle.aaa75c5337735a6e.webp)
 
-Dalam pelajaran ini, anda belajar tiga cara untuk memvisualkan peratusan. Pertama, anda perlu mengelompokkan data anda ke dalam kategori dan kemudian memutuskan cara terbaik untuk memaparkan data - pai, donat, atau waffle. Semua ini menarik dan memberikan pengguna gambaran segera tentang dataset.
+Anda telah mencuba tiga cara untuk memaparkan bahagian daripada keseluruhan. Sebelum memilih satu, pastikan kategori tidak bertindih dan jumlah bilangannya sama dengan jumlah yang dinyatakan. Pastikan bilangan tepat boleh dirujuk dan gunakan carta bar apabila perbandingan yang tepat lebih penting daripada paparan bahagian-keseluruhan.
 
 ## 🚀 Cabaran
 
-Cuba cipta semula carta-carta menarik ini dalam [Charticulator](https://charticulator.com).
-## [Kuiz pasca-pelajaran](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+Gunakan ggplot2 untuk membandingkan bilangan kategori yang sama dalam carta pai dan carta bar. Pastikan label dan warna kategori konsisten, kemudian terangkan carta yang memudahkan perbandingan perbezaan kecil.
 
-## Ulasan & Kajian Kendiri
+## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Kadang-kadang tidak jelas bila untuk menggunakan carta pai, donat, atau waffle. Berikut adalah beberapa artikel untuk dibaca mengenai topik ini:
+## Ulasan & Pembelajaran Kendiri
+
+Kadangkala, tidak jelas bila hendak menggunakan carta pai, donat atau waffle. Berikut ialah beberapa artikel untuk dibaca tentang topik ini:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -181,12 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Lakukan penyelidikan untuk mencari lebih banyak maklumat mengenai keputusan yang sukar ini.
+Buat kajian untuk mendapatkan lebih banyak maklumat tentang pilihan yang sukar ini.
+
 ## Tugasan
 
-[Cuba di Excel](assignment.md)
+[Cuba dalam Excel](../../11-visualization-proportions/assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

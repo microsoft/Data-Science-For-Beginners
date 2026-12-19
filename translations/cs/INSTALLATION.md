@@ -1,55 +1,58 @@
 # Průvodce instalací
 
-Tento průvodce vám pomůže nastavit prostředí pro práci s učebními materiály Data Science for Beginners.
+Tento průvodce vám pomůže nastavit prostředí pro práci s učebním plánem Data Science for Beginners.
 
 ## Obsah
 
-- [Předpoklady](../..)
-- [Možnosti rychlého startu](../..)
-- [Lokální instalace](../..)
-- [Ověření instalace](../..)
+- [Předpoklady](#prerequisites)
+- [Možnosti rychlého spuštění](#quick-start-options)
+- [Místní instalace](#local-installation)
+- [Ověření instalace](#verify-your-installation)
 
 ## Předpoklady
 
 Než začnete, měli byste mít:
 
-- Základní znalosti práce s příkazovým řádkem/terminálem
-- Účet na GitHubu (zdarma)
-- Stabilní internetové připojení pro počáteční nastavení
+- Základní znalost příkazového řádku/terminálu
+- Účet GitHub (zdarma)
+- Stabilní připojení k internetu pro úvodní nastavení
 
-## Možnosti rychlého startu
+## Možnosti rychlého spuštění
 
-### Možnost 1: GitHub Codespaces (doporučeno pro začátečníky)
+### Možnost 1: GitHub Codespaces
 
-Nejjednodušší způsob, jak začít, je GitHub Codespaces, který poskytuje kompletní vývojové prostředí přímo ve vašem prohlížeči.
+GitHub Codespaces poskytuje vývojový počítač ve vašem prohlížeči. Toto úložiště neobsahuje vlastní konfiguraci Dev Containeru, takže otevření Codespace **nenainstaluje** závislosti kurzu.
 
-1. Přejděte na [repozitář](https://github.com/microsoft/Data-Science-For-Beginners)
-2. Klikněte na rozbalovací nabídku **Code**
-3. Vyberte záložku **Codespaces**
+1. Přejděte do [úložiště](https://github.com/microsoft/Data-Science-For-Beginners)
+2. Klikněte na rozevírací nabídku **Code** Klikněte na kartu
+3. Vyberte kartu **Codespaces** Vyberte kartu
 4. Klikněte na **Create codespace on main**
-5. Počkejte, až se prostředí inicializuje (2-3 minuty)
+5. Počkejte, než se prostředí inicializuje, a potom v jeho terminálu postupujte podle kroků 3–5 níže.
 
-Vaše prostředí je nyní připraveno se všemi předinstalovanými závislostmi!
+Zkontrolujte limit Codespaces svého účtu a po dokončení Codespace zastavte. Vývoj v prohlížeči je pohodlný, ale výpočetní prostředky nad rámec vašeho limitu mohou být zpoplatněny.
 
-### Možnost 2: Lokální vývoj
+### Možnost 2: Místní vývoj
 
-Pokud chcete pracovat na svém vlastním počítači, postupujte podle podrobných pokynů níže.
+Pokud chcete pracovat na vlastním počítači, postupujte podle podrobných pokynů níže.
 
-## Lokální instalace
+## Místní instalace
 
-### Krok 1: Instalace Git
+### Krok 1: Nainstalujte Git
 
-Git je nutný pro klonování repozitáře a sledování vašich změn.
+Git je potřeba ke klonování úložiště a sledování změn.
 
 **Windows:**
-- Stáhněte z [git-scm.com](https://git-scm.com/download/win)
-- Spusťte instalátor s výchozím nastavením
+
+- Stáhněte si instalační program z [git-scm.com](https://git-scm.com/download/win)
+- Spusťte instalační program s výchozím nastavením
 
 **macOS:**
+
 - Nainstalujte pomocí Homebrew: `brew install git`
 - Nebo stáhněte z [git-scm.com](https://git-scm.com/download/mac)
 
 **Linux:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -62,7 +65,7 @@ sudo dnf install git
 sudo pacman -S git
 ```
 
-### Krok 2: Klonování repozitáře
+### Krok 2: Naklonujte úložiště
 
 ```bash
 # Clone the repository
@@ -72,118 +75,143 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 cd Data-Science-For-Beginners
 ```
 
-### Krok 3: Instalace Pythonu a Jupyteru
+### Krok 3: Nainstalujte Python a Jupyter
 
-Pro lekce datové vědy je vyžadován Python 3.7 nebo vyšší.
+Reprodukovatelným výukovým základem je **CPython 3.13.5**. Profil závislostí kurzu
+podporuje také Python 3.12 a aktuální opravná vydání Pythonu 3.13;
+CI je kontroluje společně s přesně stanoveným základem v Linuxu a Windows.
+
+**Bezpečnostní upozornění:** 3.13.5 je starší opravné vydání, nikoli nejnovější bezpečnostní
+vydání. Nesnižujte verzi stávajícího udržovaného prostředí jen proto, abyste mohli postupovat podle
+lekcí. Pro novou běžnou práci upřednostněte aktuální podporovanou opravnou verzi 3.13; při reprodukci přesně tohoto výukového základu použijte
+izolované prostředí 3.13.5.
+Stránka vydání [verze 3.13.5](https://www.python.org/downloads/release/python-3135/)
+obsahuje oficiální instalační programy.
+
+Nekombinujte závislosti kurzu se starým globálním prostředím Pythonu.
+Lekce Azure Machine Learning mají samostatné prostředí a seznam
+požadovaných oprávnění v [lekci 19](5-Data-Science-In-Cloud/19-Azure/README.md).
 
 **Windows:**
-1. Stáhněte Python z [python.org](https://www.python.org/downloads/)
-2. Během instalace zaškrtněte "Add Python to PATH"
+
+1. Stáhněte si podporovaný instalační program Pythonu 3.13 z [python.org](https://www.python.org/downloads/), nebo použijte výše odkazované přesné základní vydání.
+2. Během instalace zaškrtněte možnost „Add Python to PATH“
 3. Ověřte instalaci:
+
 ```bash
 python --version
 ```
 
 **macOS:**
+
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
-python3 --version
+python3.13 --version
 ```
 
 **Linux:**
+
 ```bash
-# Most Linux distributions come with Python pre-installed
+# Check your distribution's existing Python version
 python3 --version
-
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
-
-# Fedora
-sudo dnf install python3 python3-pip
 ```
 
-### Krok 4: Nastavení Python prostředí
+Pokud je mimo podporovaný rozsah 3.12/až 3.13, nainstalujte podporovaný interpret
+podle pokynů pro vaši distribuci nebo pomocí schváleného správce verzí.
+Nenahrazujte vlastní Python operačního systému. V systémech macOS/a Linux použijte příkaz
+ověřeného interpretu (například `python3.13`) místo `python`
+při vytváření níže uvedeného virtuálního prostředí.
 
-Doporučuje se použít virtuální prostředí pro izolaci závislostí.
+### Krok 4: Nastavte prostředí Pythonu
+
+Doporučujeme používat virtuální prostředí, abyste měli závislosti oddělené.
 
 ```bash
-# Create a virtual environment
+# From the repository root, create a virtual environment
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+**PowerShell:**
 
-# On macOS/Linux:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**Příkazový řádek:**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**macOS/Linux:**
+
+```bash
 source venv/bin/activate
 ```
 
-### Krok 5: Instalace Python balíčků
+Pokud vaše organizace omezuje aktivaci v PowerShellu, neměňte jeho zásady: v následujících příkazech použijte `.\venv\Scripts\python.exe` místo `python` .
 
-Nainstalujte požadované knihovny pro datovou vědu:
+### Krok 5: Nainstalujte balíčky Pythonu
+
+Nainstalujte kontrolovaný profil závislostí do virtuálního prostředí:
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### Krok 6: Instalace Node.js a npm (pro aplikaci kvízu)
+`requirements.in` uvádí přímé závislosti; `requirements.txt` zaznamenává vyřešené verze. Konfiguraci balíčků vaší organizace ponechte mimo toto úložiště. Nekopírujte tokeny ani adresy soukromých registrů do souborů projektu. Lekce R vyžadují samostatnou instalaci R a balíčky uvedené v jejich [průvodci nastavením](3-Data-Visualization/R/README.md); instalací balíčků Pythonu se R nenainstaluje.
 
-Aplikace kvízu vyžaduje Node.js a npm.
+### Krok 6: Nainstalujte Node.js a npm (pro aplikaci Quiz App)
+
+Použijte **Node.js 22.24 nebo novější podporovanou verzi LTS, která splňuje požadavky jednotlivých aplikací `engines` verzi**, společně s npm. Node je potřeba pro kvíz, webový projekt vizualizace a export do PDF, nikoli pro úvodní skripty Pythonu.
 
 **Windows/macOS:**
-- Stáhněte z [nodejs.org](https://nodejs.org/) (doporučena verze LTS)
-- Spusťte instalátor
+
+- Stáhněte z [nodejs.org](https://nodejs.org/) (doporučuje se verze LTS)
+- Spusťte instalační program
 
 **Linux:**
+Postupujte podle [oficiálních pokynů k instalaci Node.js](https://nodejs.org/en/download)
+pro vaši distribuci nebo použijte schváleného správce verzí. Ověřte, že vybraná
+verze splňuje `engines` požadavky projektu; výchozí balíček distribuce
+může být starší. Nepředávejte neověřený stažený soubor přímo privilegovanému shellu.
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
 
-### Krok 7: Instalace závislostí aplikace kvízu
+### Krok 7: Nainstalujte závislosti aplikace Quiz App
 
 ```bash
 # Navigate to quiz app directory
 cd quiz-app
 
-# Install dependencies
-npm install
+# Install the exact locked dependencies
+npm ci
 
 # Return to root directory
 cd ..
 ```
 
-### Krok 8: Instalace Docsify (volitelné)
+### Krok 8: Nainstalujte Docsify (Volitelné)
 
-Pro offline přístup k dokumentaci:
+Chcete-li dokumentaci zobrazit lokálně:
 
 ```bash
 npm install -g docsify-cli
 ```
 
+Místní hostování není totéž co provoz offline: prostředky CDN Docsify, videa, externí odkazy a cloudové služby stále vyžadují přístup k síti.
+
 ## Ověření instalace
 
-### Test Pythonu a Jupyteru
+### Otestujte Python a Jupyter
 
 ```bash
 # Activate your virtual environment if not already activated
@@ -192,13 +220,23 @@ venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
 
-# Start Jupyter Notebook
-jupyter notebook
+# Start JupyterLab
+jupyter lab
 ```
 
-Váš prohlížeč by se měl otevřít s rozhraním Jupyter. Nyní můžete přejít k jakémukoli souboru `.ipynb` v lekcích.
+V prohlížeči by se mělo otevřít rozhraní Jupyter. Otevřete soubor `.ipynb` lekce a vyberte jádro Pythonu z virtuálního prostředí. Před spuštěním **Run All**. postupujte podle pokynů lekce týkajících se pracovního adresáře: mnoho notebooků načítá data relativně ke svému vlastnímu adresáři.
 
-### Test aplikace kvízu
+V kořenovém adresáři úložiště ověřte úvodní příklady:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+Informace o [VALIDATION.md](VALIDATION.md) pro anglický notebook a rozsah ověřování R, webových a cloudových částí. Úspěšná místní kontrola neověřuje placené operace Azure.
+
+### Otestujte kvízovou aplikaci
 
 ```bash
 # Navigate to quiz app
@@ -208,45 +246,42 @@ cd quiz-app
 npm run serve
 ```
 
-Aplikace kvízu by měla být dostupná na `http://localhost:8080` (nebo na jiném portu, pokud je 8080 obsazen).
+Otevřete adresu vypsanou nástrojem Vite, obvykle `http://localhost:5173`. Pokud je tento port obsazený, Vite může vybrat jiný port.
 
-### Test serveru dokumentace
+### Otestujte dokumentační server
 
 ```bash
 # From the root directory of the repository
 docsify serve
 ```
 
-Dokumentace by měla být dostupná na `http://localhost:3000`.
+Dokumentace by měla být dostupná na adrese `http://localhost:3000`.
 
-## Použití Dev Containers ve VS Code
+## Použití VS Code
 
-Pokud máte nainstalovaný Docker, můžete použít Dev Containers ve VS Code:
+Nainstalujte rozšíření Python a Jupyter pro VS Code, otevřete úložiště a vyberte interpret uvnitř `venv`. Můžete použít stejné příkazy jako při výše uvedené místní instalaci.
 
-1. Nainstalujte [Docker Desktop](https://www.docker.com/products/docker-desktop)
-2. Nainstalujte [Visual Studio Code](https://code.visualstudio.com/)
-3. Nainstalujte rozšíření [Remote - Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-4. Otevřete repozitář ve VS Code
-5. Stiskněte `F1` a vyberte "Remote-Containers: Reopen in Container"
-6. Počkejte, až se kontejner vytvoří (pouze při prvním spuštění)
+V úložišti není zahrnuta konfigurace `.devcontainer` . Pokud se rozhodnete ji vytvořit, nainstalujte stejný profil závislostí a před sdílením se třídou jej ověřte; samotná volba „Reopen in Container“ není úplným nastavením kurzu.
 
 ## Další kroky
 
-- Prozkoumejte [README.md](README.md) pro přehled učebních materiálů
-- Přečtěte si [USAGE.md](USAGE.md) pro běžné pracovní postupy a příklady
-- Zkontrolujte [TROUBLESHOOTING.md](TROUBLESHOOTING.md), pokud narazíte na problémy
-- Projděte [CONTRIBUTING.md](CONTRIBUTING.md), pokud chcete přispět
+- Projděte si soubor [README.md](README.md) s přehledem učebního plánu
+- Přečtěte si [USAGE.md](USAGE.md) s běžnými pracovními postupy a příklady
+- Podívejte se do [TROUBLESHOOTING.md](TROUBLESHOOTING.md) pokud narazíte na problémy
+- Projděte si [CONTRIBUTING.md](CONTRIBUTING.md) pokud chcete přispět
 
-## Získání pomoci
+## Potřebujete pomoc?
 
 Pokud narazíte na problémy:
 
-1. Zkontrolujte průvodce [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
-2. Vyhledejte existující [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. Připojte se k naší [Discord komunitě](https://aka.ms/ds4beginners/discord)
-4. Vytvořte nový issue s podrobnými informacemi o vašem problému
+1. Podívejte se do průvodce [TROUBLESHOOTING.md](TROUBLESHOOTING.md) s řešením potíží
+2. Vyhledejte existující [problémy na GitHubu](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Připojte se k naší komunitě [na Discordu](https://aka.ms/ds4beginners/discord)
+4. Vytvořte nový problém s podrobnými informacemi o potížích, na které jste narazili
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

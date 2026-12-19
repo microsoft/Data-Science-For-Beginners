@@ -1,14 +1,22 @@
-# Tauche in den Bienenstock ein
+# Tauche ein in den Bienenstock
 
 ## Anweisungen
 
-In dieser Lektion hast du begonnen, einen Datensatz über Bienen und ihre Honigproduktion über einen Zeitraum zu betrachten, in dem die Bienenkolonien insgesamt Verluste erlitten haben. Gehe tiefer in diesen Datensatz und erstelle ein Notebook, das die Geschichte der Gesundheit der Bienenpopulation, Bundesstaat für Bundesstaat und Jahr für Jahr, erzählen kann. Entdeckst du etwas Interessantes in diesem Datensatz?
+In dieser Lektion hast du die gemeldete Honigproduktion und die Anzahl der Bienenvölker von 1998 bis 2012 untersucht. Erstelle ein Notebook, in dem Bundesstaaten und Jahre anhand von mindestens drei verschiedenen Diagrammtypen verglichen werden. Lernende im R-Track können ein kommentiertes R-Skript mit denselben Diagrammen und Erläuterungen verwenden.
+
+Wähle Fragen, die sich anhand der Daten beantworten lassen: Wie haben sich die Produktion eines Bundesstaats, der Ertrag pro Bienenvolk oder der Nominalpreis verändert? Gib die Einheiten an und erkläre, ob es sich bei einer Zusammenfassung um eine Summe, einen ungewichteten Mittelwert oder einen nach Anzahl der Bienenvölker gewichteten Ertrag handelt. Prüfe, ob die Abdeckung nach Bundesstaaten/und Jahren Lücken aufweist, bevor du Gesamtwerte vergleichst.
+
+Führe eine Erkenntnis und eine Einschränkung auf. Die Anzahl der Bienenvölker und der Honigertrag sind keine direkten Messwerte für die Gesundheit einzelner Bienen, Krankheiten oder das Kolonie-Kollaps-Syndrom. Beschreibe einen Zusammenhang nicht als Beweis für eine Ursache und extrapoliere diese historischen Aufzeichnungen nicht auf die Gegenwart.
 
 ## Bewertungskriterien
 
-| Vorbildlich                                                                                                                                             | Ausreichend                              | Verbesserungswürdig                      |
+| Hervorragend                                                                                                                                               | Ausreichend                                 | Verbesserungsbedarf                        |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
-| Ein Notebook wird präsentiert, das eine Geschichte mit mindestens drei verschiedenen Diagrammen erzählt, die Aspekte des Datensatzes, Bundesstaat für Bundesstaat und Jahr für Jahr, zeigen | Das Notebook fehlt in einem dieser Elemente | Das Notebook fehlt in zwei dieser Elemente |
+| Ein Notebook wird mit einer Geschichte präsentiert, die anhand von mindestens drei verschiedenen Diagrammen Aspekte des Datensatzes nach Bundesstaat und Jahr veranschaulicht | Dem Notebook fehlt eines dieser Elemente | Dem Notebook fehlen zwei dieser Elemente |
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

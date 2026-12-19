@@ -1,17 +1,18 @@
-# การแสดงภาพการกระจายตัวของข้อมูล
+# การแสดงภาพการแจกแจง
 
-|![ภาพสเก็ตช์โดย [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/th/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| การแสดงภาพการกระจายตัวของข้อมูล - _ภาพสเก็ตช์โดย [@nitya](https://twitter.com/nitya)_ |
+| การแสดงภาพการแจกแจง - _ภาพสเก็ตช์โดย [@nitya](https://twitter.com/nitya)_ |
 
-ในบทเรียนก่อนหน้านี้ คุณได้เรียนรู้ข้อเท็จจริงที่น่าสนใจเกี่ยวกับชุดข้อมูลเกี่ยวกับนกในรัฐมินนิโซตา คุณพบข้อมูลที่ผิดพลาดโดยการแสดงภาพจุดที่อยู่นอกกรอบ และได้ดูความแตกต่างระหว่างหมวดหมู่นกโดยพิจารณาจากความยาวสูงสุดของพวกมัน
+ในบทเรียนก่อนหน้า คุณได้ตรวจสอบค่าความกว้างปีกที่น่าสงสัยและเปรียบเทียบหมวดหมู่นกตามความยาว ในบทเรียนนี้ คุณจะสำรวจการแจกแจงของค่าที่วัดได้ในสปีชีส์ที่ระบุไว้ ค่าที่น่าสงสัยควรได้รับการตรวจสอบ แต่ค่าผิดปกติไม่ได้เป็นข้อผิดพลาดโดยอัตโนมัติ
 
 ## [แบบทดสอบก่อนเรียน](https://ff-quizzes.netlify.app/en/ds/quiz/18)
+
 ## สำรวจชุดข้อมูลนก
 
-อีกวิธีหนึ่งในการเจาะลึกข้อมูลคือการดูการกระจายตัวของข้อมูล หรือวิธีที่ข้อมูลถูกจัดเรียงตามแกนตัวอย่าง เช่น คุณอาจต้องการเรียนรู้เกี่ยวกับการกระจายตัวทั่วไปของความกว้างปีกสูงสุดหรือมวลร่างกายสูงสุดของนกในรัฐมินนิโซตาในชุดข้อมูลนี้
+อีกวิธีหนึ่งในการสำรวจข้อมูลคือดูการแจกแจง หรือวิธีที่ข้อมูลเรียงตัวไปตามแกน ตัวอย่างเช่น คุณอาจต้องการเรียนรู้การแจกแจงโดยทั่วไปของความกว้างปีกสูงสุดหรือมวลตัวสูงสุดของนกในรัฐมินนิโซตาจากชุดข้อมูลนี้ 
 
-มาค้นพบข้อเท็จจริงบางอย่างเกี่ยวกับการกระจายตัวของข้อมูลในชุดข้อมูลนี้กัน ในไฟล์ _notebook.ipynb_ ที่อยู่ในโฟลเดอร์บทเรียนนี้ ให้ import Pandas, Matplotlib และข้อมูลของคุณ:
+มาค้นหาข้อเท็จจริงเกี่ยวกับการแจกแจงของข้อมูลในชุดข้อมูลนี้กัน ในไฟล์ _notebook.ipynb_ ที่โฟลเดอร์รากของบทเรียนนี้ ให้นำเข้า Pandas, Matplotlib และข้อมูลของคุณ:
 
 ```python
 import pandas as pd
@@ -20,15 +21,16 @@ birds = pd.read_csv('../../data/birds.csv')
 birds.head()
 ```
 
-|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+|      | ชื่อ                         | ชื่อวิทยาศาสตร์         | หมวดหมู่              | อันดับ        | วงศ์   | สกุล       | สถานะการอนุรักษ์ | ความยาวต่ำสุด | ความยาวสูงสุด | มวลตัวต่ำสุด | มวลตัวสูงสุด | ความกว้างปีกต่ำสุด | ความกว้างปีกสูงสุด |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | เป็ดผิวดำ | Dendrocygna autumnalis | เป็ด/ห่าน/นกน้ำ | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | เป็ดผิวสีน้ำตาล       | Dendrocygna bicolor    | เป็ด/ห่าน/นกน้ำ | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | ห่านหิมะ                   | Anser caerulescens     | เป็ด/ห่าน/นกน้ำ | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | ห่านรอสส์                 | Anser rossii           | เป็ด/ห่าน/นกน้ำ | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | ห่านหน้าขาวใหญ่  | Anser albifrons        | เป็ด/ห่าน/นกน้ำ | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-โดยทั่วไป คุณสามารถดูการกระจายตัวของข้อมูลได้อย่างรวดเร็วโดยใช้ scatter plot เหมือนที่เราเคยทำในบทเรียนก่อนหน้านี้:
+
+โดยทั่วไป คุณสามารถดูการกระจายของข้อมูลได้อย่างรวดเร็วด้วยแผนภาพกระจาย ดังที่เราทำในบทเรียนก่อนหน้า:
 
 ```python
 birds.plot(kind='scatter',x='MaxLength',y='Order',figsize=(12,8))
@@ -39,44 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
-![max length per order](../../../../3-Data-Visualization/10-visualization-distributions/images/scatter-wb.png)
 
-นี่เป็นภาพรวมของการกระจายตัวทั่วไปของความยาวร่างกายต่อลำดับของนก แต่ไม่ใช่วิธีที่เหมาะสมที่สุดในการแสดงการกระจายตัวที่แท้จริง งานนี้มักจะทำโดยการสร้าง Histogram
+![ความยาวสูงสุดแยกตามอันดับ](../../../../translated_images/th/scatter-wb.9d98b0ed7f0388af.webp)
 
-## การทำงานกับ Histogram
+แต่ละจุดแทนความยาวสูงสุดเป็นเซนติเมตรของสปีชีส์หนึ่งชนิด โดยจัดกลุ่มตามอันดับทางชีววิทยา หากต้องการดูว่ามีกี่สปีชีส์อยู่ในแต่ละช่วงของค่าที่วัด ให้ใช้ฮิสโตแกรม
 
-Matplotlib มีวิธีที่ดีมากในการแสดงภาพการกระจายตัวของข้อมูลโดยใช้ Histogram ซึ่งเป็นกราฟที่คล้ายกับกราฟแท่งที่การกระจายตัวสามารถเห็นได้จากการเพิ่มขึ้นและลดลงของแท่ง เพื่อสร้าง Histogram คุณต้องมีข้อมูลเชิงตัวเลข ในการสร้าง Histogram คุณสามารถวาดกราฟโดยกำหนดชนิดเป็น 'hist' สำหรับ Histogram กราฟนี้แสดงการกระจายตัวของ MaxBodyMass สำหรับช่วงข้อมูลตัวเลขทั้งหมดในชุดข้อมูล โดยการแบ่งข้อมูลที่ได้รับออกเป็นกลุ่มย่อย (bins) จะสามารถแสดงการกระจายตัวของค่าข้อมูลได้:
+## การทำงานกับฮิสโตแกรม
 
-```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
-plt.show()
-```
-![distribution over the entire dataset](../../../../3-Data-Visualization/10-visualization-distributions/images/dist1-wb.png)
-
-ดังที่คุณเห็น นกส่วนใหญ่ในชุดข้อมูลกว่า 400 ตัวนี้มีมวลร่างกายสูงสุดต่ำกว่า 2000 ลองเปลี่ยนพารามิเตอร์ `bins` เป็นค่าที่สูงขึ้น เช่น 30 เพื่อดูข้อมูลเพิ่มเติม:
+ฮิสโตแกรม **ฮิสโตแกรม** แบ่งค่าตัวเลขออกเป็นช่วงที่เรียกว่า **ช่วงชั้น**, จากนั้นนับจำนวนข้อมูลในแต่ละช่วง ซึ่งต่างจากแผนภูมิแท่งที่ใช้หมวดหมู่ที่มีชื่อ แกนนอนของฮิสโตแกรมจะเป็นมาตราส่วนตัวเลข ในที่นี้ `kind='hist'` ใช้สร้างฮิสโตแกรมของมวลตัวสูงสุด โดยแต่ละแถวจะนับหนึ่งสปีชีส์ ไม่ใช่นกแต่ละตัว
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![distribution over the entire dataset with larger bins param](../../../../3-Data-Visualization/10-visualization-distributions/images/dist2-wb.png)
 
-กราฟนี้แสดงการกระจายตัวในลักษณะที่ละเอียดขึ้นเล็กน้อย คุณสามารถสร้างกราฟที่ไม่เอียงไปทางซ้ายมากนักโดยเลือกข้อมูลเฉพาะในช่วงที่กำหนด:
+![การแจกแจงของชุดข้อมูลทั้งหมด](../../../../translated_images/th/dist1-wb.0d0cac82e2974fbb.webp)
 
-กรองข้อมูลของคุณเพื่อเลือกเฉพาะนกที่มีมวลร่างกายต่ำกว่า 60 และแสดง 40 `bins`:
+สปีชีส์ส่วนใหญ่ที่ระบุมีมวลตัวสูงสุดต่ำกว่า 2,000 กรัม ลองใช้ 30 ช่วงชั้นแทน 10 เพื่อดูรายละเอียดที่มากขึ้น การเลือกช่วงชั้นจะเปลี่ยนการแสดงผล ไม่ได้เปลี่ยนข้อมูลที่สังเกตได้:
+
+```python
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
+plt.show()
+```
+
+![การแจกแจงของชุดข้อมูลทั้งหมดโดยใช้พารามิเตอร์ช่วงชั้นที่กว้างขึ้น](../../../../translated_images/th/dist2-wb.2c0a7a3499b2fbf5.webp)
+
+การแจกแจงทั้งหมดมีลักษณะ **เบ้ขวา**: ข้อมูลส่วนใหญ่อยู่ใกล้ค่าต่ำ โดยมีหางยาวไปทางมวลที่มากขึ้น หากต้องการศึกษาสปีชีส์ขนาดเล็ก ให้เลือกชุดย่อย แต่ต้องอธิบายตัวกรองให้ชัดเจน เพราะแผนภูมิใหม่จะไม่ได้แสดงสปีชีส์ทั้งหมดอีกต่อไป
+
+เลือกสปีชีส์ที่มีมวลตัวสูงสุดมากกว่า 1 กรัมและน้อยกว่า 60 กรัม แล้วใช้ 40 ช่วงชั้น:
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
-![filtered histogram](../../../../3-Data-Visualization/10-visualization-distributions/images/dist3-wb.png)
 
-✅ ลองใช้ตัวกรองและจุดข้อมูลอื่น ๆ เพื่อดูการกระจายตัวของข้อมูลทั้งหมด ลบตัวกรอง `['MaxBodyMass']` เพื่อแสดงการกระจายตัวที่มีการติดป้ายกำกับ
+![ฮิสโตแกรมที่กรองข้อมูลแล้ว](../../../../translated_images/th/dist3-wb.64b88db7f9780200.webp)
 
-Histogram ยังมีการปรับปรุงสีและการติดป้ายกำกับที่น่าสนใจให้ลองใช้:
+✅ หากต้องการกลับไปดูการแจกแจงทั้งหมด ให้พล็อต `birds['MaxBodyMass']` แทนที่จะใช้ `filteredBirds['MaxBodyMass']`การเลือกคอลัมน์และการกรองแถวเป็นการดำเนินการคนละอย่าง
 
-สร้าง Histogram แบบ 2D เพื่อเปรียบเทียบความสัมพันธ์ระหว่างการกระจายตัวสองแบบ ลองเปรียบเทียบ `MaxBodyMass` กับ `MaxLength` Matplotlib มีวิธีในตัวเพื่อแสดงการบรรจบกันโดยใช้สีที่สว่างขึ้น:
+ฮิสโตแกรมยังมีการปรับปรุงสีและป้ายกำกับที่น่าลองใช้อีกด้วย:
+
+ฮิสโตแกรม **2 มิติ** ฮิสโตแกรม 2 มิติแบ่งแกนตัวเลขสองแกนออกเป็นช่วงชั้นรูปสี่เหลี่ยม สีของแต่ละสี่เหลี่ยมแสดงจำนวนข้อมูลที่อยู่ในคู่ช่วงนั้น ลองเปรียบเทียบมวลตัวสูงสุดเป็นกรัมกับความยาวสูงสุดเป็นเซนติเมตร:
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -84,60 +93,56 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-ดูเหมือนว่าจะมีความสัมพันธ์ที่คาดหวังระหว่างสององค์ประกอบนี้ตามแกนที่คาดไว้ โดยมีจุดบรรจบที่แข็งแกร่งจุดหนึ่ง:
 
-![2D plot](../../../../3-Data-Visualization/10-visualization-distributions/images/2D-wb.png)
+แถบสีแสดงจำนวนสปีชีส์ ไม่ใช่ความแรงของสหสัมพันธ์ ตรวจดูว่าข้อมูลกระจุกตัวตรงไหน แล้วตรวจสอบว่าความสัมพันธ์ที่เห็นยังคงอยู่หรือไม่เมื่อเลือกช่วงชั้นแบบอื่น
 
-Histogram ทำงานได้ดีโดยค่าเริ่มต้นสำหรับข้อมูลเชิงตัวเลข แล้วถ้าคุณต้องการดูการกระจายตัวตามข้อมูลข้อความล่ะ?
+![แผนภาพ 2 มิติ](../../../../translated_images/th/2D-wb.ae22fdd33936507a.webp)
 
-## สำรวจชุดข้อมูลเพื่อดูการกระจายตัวโดยใช้ข้อมูลข้อความ
+โดยปกติฮิสโตแกรมทำงานได้ดีกับข้อมูลตัวเลข แล้วถ้าต้องการดูการแจกแจงตามข้อมูลข้อความล่ะ 
 
-ชุดข้อมูลนี้ยังมีข้อมูลที่ดีเกี่ยวกับหมวดหมู่นก รวมถึงสกุล สปีชีส์ และวงศ์ รวมถึงสถานะการอนุรักษ์ ลองเจาะลึกข้อมูลการอนุรักษ์นี้ดู การกระจายตัวของนกตามสถานะการอนุรักษ์เป็นอย่างไร?
+## สำรวจการแจกแจงของข้อมูลข้อความในชุดข้อมูล 
 
-> ✅ ในชุดข้อมูลนี้ มีการใช้คำย่อหลายคำเพื่ออธิบายสถานะการอนุรักษ์ คำย่อเหล่านี้มาจาก [IUCN Red List Categories](https://www.iucnredlist.org/) ซึ่งเป็นองค์กรที่จัดทำรายการสถานะของสปีชีส์
+ชุดข้อมูลนี้ยังมีข้อมูลที่ดีเกี่ยวกับหมวดหมู่ของนก สกุล สปีชีส์ และวงศ์ รวมถึงสถานะการอนุรักษ์ มาสำรวจข้อมูลการอนุรักษ์นี้กัน นกมีการแจกแจงตามสถานะการอนุรักษ์อย่างไร
+
+> ✅ ในชุดข้อมูลนี้มีการใช้ตัวย่อหลายแบบเพื่อระบุสถานะการอนุรักษ์ ตัวย่อเหล่านี้มาจาก [หมวดหมู่บัญชีแดงของ IUCN](https://www.iucnredlist.org/)ซึ่งเป็นองค์กรที่จัดทำรายการสถานะของสปีชีส์
 > 
 > - CR: ใกล้สูญพันธุ์อย่างยิ่ง
 > - EN: ใกล้สูญพันธุ์
-> - EX: สูญพันธุ์
-> - LC: ไม่เป็นที่กังวล
+> - EX: สูญพันธุ์แล้ว
+> - LC: มีความเสี่ยงต่ำ
 > - NT: ใกล้ถูกคุกคาม
-> - VU: มีความเสี่ยง
+> - VU: มีแนวโน้มใกล้สูญพันธุ์
 
-เนื่องจากค่าดังกล่าวเป็นข้อความ คุณจะต้องทำการแปลงเพื่อสร้าง Histogram โดยใช้ dataframe ที่กรองแล้ว แสดงสถานะการอนุรักษ์ควบคู่กับความกว้างปีกขั้นต่ำ คุณเห็นอะไรบ้าง?
+จัดกลุ่มค่าความกว้างปีกต่ำสุดที่เป็นตัวเลขตามสถานะการอนุรักษ์ ใช้ขอบช่วงชั้นชุดเดียวกันสำหรับทุกกลุ่มเพื่อให้เปรียบเทียบจำนวนได้ ที่นี่เรา **ซ้อน** จำนวนเข้าด้วยกัน: ความสูงรวมแสดงจำนวนสปีชีส์ทั้งหมดในช่วงชั้นนั้น ส่วนการ **ซ้อนทับ**, จะแสดงแท่งโปร่งแสงวางทับกันโดยไม่รวมความสูงเข้าด้วยกัน แกน y แสดงจำนวน ไม่ใช่ความกว้างปีกหรือมวล
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
-![wingspan and conservation collation](../../../../3-Data-Visualization/10-visualization-distributions/images/histogram-conservation-wb.png)
+![การรวบรวมความกว้างปีกและสถานะการอนุรักษ์](../../../../translated_images/th/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-ดูเหมือนว่าจะไม่มีความสัมพันธ์ที่ดีระหว่างความกว้างปีกขั้นต่ำและสถานะการอนุรักษ์ ลองทดสอบองค์ประกอบอื่น ๆ ในชุดข้อมูลโดยใช้วิธีนี้ คุณสามารถลองใช้ตัวกรองที่แตกต่างกันได้ คุณพบความสัมพันธ์หรือไม่?
+ตัวอย่างที่กรองแล้วมีสปีชีส์ LC 179 ชนิด, NT 10 ชนิด, VU 3 ชนิด และ EN 1 ชนิด ส่วน EX และ CR ไม่มีข้อมูล จำนวนดิบจึงสะท้อนกลุ่ม LC เป็นส่วนใหญ่ ไม่ได้เป็นหลักฐานว่าความกว้างปีกทำนายสถานะการอนุรักษ์ได้ ควรเปรียบเทียบสัดส่วนหรือใช้ตัวกรองอื่นก่อนสรุป ภาพประกอบเก่าด้านบนจัดทำก่อนมีการใช้ช่วงชั้นร่วมกันและการซ้อนแท่ง แผนภูมิปัจจุบันของคุณควรมีป้ายกำกับและจำนวนตามที่ระบุในโค้ด
 
-## กราฟความหนาแน่น
+## แผนภาพความหนาแน่น
 
-คุณอาจสังเกตเห็นว่า Histogram ที่เราดูมาจนถึงตอนนี้มีลักษณะเป็น 'ขั้นบันได' และไม่ได้ไหลอย่างราบรื่นในลักษณะโค้ง เพื่อแสดงกราฟความหนาแน่นที่ราบรื่นขึ้น คุณสามารถลองใช้กราฟความหนาแน่น
+การประมาณความหนาแน่นแบบเคอร์เนล **การประมาณความหนาแน่นแบบเคอร์เนล (KDE)** ใช้วาดค่าประมาณแบบเรียบของการแจกแจงตัวเลข แกนแนวตั้งคือความหนาแน่นของความน่าจะเป็น ไม่ใช่จำนวน โดยพื้นที่ใต้เส้นโค้งที่ปรับให้เป็นมาตรฐานมีค่าเท่ากับ 1 ซึ่งไม่เกี่ยวกับความหนาแน่นประชากรนกที่ต้องนับจำนวนนกแต่ละตัวต่อหน่วยพื้นที่
 
-ในการทำงานกับกราฟความหนาแน่น ลองทำความคุ้นเคยกับไลบรารีการวาดกราฟใหม่ [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html)
+หากต้องการใช้แผนภาพความหนาแน่น ให้ทำความคุ้นเคยกับไลบรารีสร้างแผนภาพตัวใหม่ [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
-โหลด Seaborn และลองสร้างกราฟความหนาแน่นพื้นฐาน:
+เมื่อนำเข้า Seaborn แล้ว ลองสร้างแผนภาพความหนาแน่นพื้นฐาน:
 
 ```python
 import seaborn as sns
@@ -145,65 +150,81 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
-![Density plot](../../../../3-Data-Visualization/10-visualization-distributions/images/density1.png)
 
-คุณสามารถเห็นได้ว่ากราฟนี้สะท้อนกราฟก่อนหน้านี้สำหรับข้อมูลความกว้างปีกขั้นต่ำ เพียงแต่ดูราบรื่นขึ้นเล็กน้อย ตามเอกสารของ Seaborn "เมื่อเทียบกับ Histogram, KDE สามารถสร้างกราฟที่ดูไม่รกและตีความได้ง่ายกว่า โดยเฉพาะเมื่อวาดการกระจายตัวหลายแบบ แต่มีโอกาสที่จะเกิดการบิดเบือนหากการกระจายตัวพื้นฐานมีขอบเขตหรือไม่ราบรื่น เช่นเดียวกับ Histogram คุณภาพของการแสดงผลยังขึ้นอยู่กับการเลือกพารามิเตอร์การปรับให้ราบรื่นที่ดี" [source](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) กล่าวคือ จุดที่อยู่นอกกรอบจะทำให้กราฟของคุณแสดงผลผิดปกติ
+![แผนภาพความหนาแน่น](../../../../translated_images/th/density1.8801043bd4af2567.webp)
 
-หากคุณต้องการกลับไปดูเส้น MaxBodyMass ที่เป็นขั้นบันไดในกราฟที่สองที่คุณสร้าง คุณสามารถทำให้มันราบรื่นได้ดีโดยสร้างใหม่ด้วยวิธีนี้:
+เส้นโค้งสรุปค่าความกว้างปีกต่ำสุดชุดเดียวกับฮิสโตแกรม แต่ความสูงของเส้นไม่สามารถเปรียบเทียบโดยตรงกับแท่งแสดงจำนวนได้ ดังที่ [เอกสารประกอบของ Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) อธิบายไว้ การปรับให้เรียบอาจซ่อนโครงสร้างหรือขยายออกไปนอกขอบเขตที่เป็นไปได้ ค่าที่สังเกตได้ผิดปกติเป็นเหตุให้ตรวจสอบข้อมูล ไม่ใช่เหตุให้ลบออกโดยอัตโนมัติ
+
+ตอนนี้ลองประมาณการแจกแจงของมวลตัวสูงสุด วิธีนี้ประมาณความหนาแน่นจากข้อมูลที่สังเกตได้โดยตรง ไม่ได้ปรับความสูงของฮิสโตแกรมที่มีอยู่ให้เรียบ:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
-![smooth bodymass line](../../../../3-Data-Visualization/10-visualization-distributions/images/density2.png)
 
-หากคุณต้องการเส้นที่ราบรื่น แต่ไม่ราบรื่นเกินไป ให้แก้ไขพารามิเตอร์ `bw_adjust`:
+![เส้นมวลตัวแบบเรียบ](../../../../translated_images/th/density2.8e7647257060ff54.webp)
+
+ค่า **แบนด์วิดท์** ควบคุมการปรับให้เรียบ ค่าที่น้อยกว่า `bw_adjust` จะแสดงความแปรผันเฉพาะจุดได้มากขึ้น ส่วนค่าที่มากกว่าจะปรับให้เรียบมากขึ้น ไม่มีการตั้งค่าใดแม่นยำกว่าโดยอัตโนมัติ:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
-![less smooth bodymass line](../../../../3-Data-Visualization/10-visualization-distributions/images/density3.png)
 
-✅ อ่านเกี่ยวกับพารามิเตอร์ที่มีอยู่สำหรับกราฟประเภทนี้และทดลองใช้!
+![เส้นมวลตัวที่เรียบน้อยกว่า](../../../../translated_images/th/density3.84ae27da82f31e6b.webp)
 
-กราฟประเภทนี้ให้การแสดงภาพที่อธิบายได้อย่างสวยงาม ด้วยโค้ดเพียงไม่กี่บรรทัด ตัวอย่างเช่น คุณสามารถแสดงความหนาแน่นของมวลร่างกายสูงสุดต่อลำดับของนก:
+✅ อ่านเกี่ยวกับพารามิเตอร์ที่ใช้ได้กับแผนภาพชนิดนี้ แล้วลองปรับค่า!
+
+เปรียบเทียบการแจกแจงมวลตัวตามอันดับทางชีววิทยา เมื่อใช้ `common_norm=False`เส้นโค้งของแต่ละกลุ่มจะมีพื้นที่เท่ากับ 1 จึงเป็นการเปรียบเทียบรูปทรงแทนขนาดของกลุ่ม ควรวางตารางจำนวนไว้ข้างแผนภาพเพื่อแสดงว่ามีข้อมูลรองรับแต่ละเส้นโค้งมากน้อยเพียงใด:
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
 ```
 
-![bodymass per order](../../../../3-Data-Visualization/10-visualization-distributions/images/density4.png)
+![มวลตัวแยกตามอันดับ](../../../../translated_images/th/density4.e9d6c033f15c500f.webp)
 
-คุณยังสามารถทำแผนที่ความหนาแน่นของตัวแปรหลายตัวในกราฟเดียว ลองเปรียบเทียบความยาวสูงสุดและความยาวขั้นต่ำของนกกับสถานะการอนุรักษ์ของพวกมัน:
+คุณยังสามารถเปรียบเทียบตัวแปรสองตัวได้ด้วย การประมาณความหนาแน่นแบบเคอร์เนล (KDE) ต้องมีข้อมูลที่แปรผันเพียงพอ ให้แสดงสปีชีส์ทั้งหมดเป็นจุด แต่ประมาณความหนาแน่นเฉพาะกลุ่มที่มีข้อมูลอย่างน้อยห้ารายการและมีเมทริกซ์ความแปรปรวนร่วมที่ไม่เอกฐาน (การแปรผันในทั้งสองทิศทาง)เงื่อนไขป้องกันนี้มีไว้เพื่อการสอน ไม่ได้รับประกันความน่าเชื่อถือทางสถิติ
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
-![multiple densities, superimposed](../../../../3-Data-Visualization/10-visualization-distributions/images/multi.png)
+![เส้นความหนาแน่นหลายเส้นซ้อนทับกัน](../../../../translated_images/th/multi.56548caa9eae8d0f.webp)
 
-บางทีอาจคุ้มค่าที่จะวิจัยว่ากลุ่มของนกที่ 'มีความเสี่ยง' ตามความยาวของพวกมันมีความหมายหรือไม่
+ข้อมูลที่สังเกตได้ทั้งสามรายการของกลุ่มมีแนวโน้มใกล้สูญพันธุ์ และหนึ่งรายการของกลุ่มใกล้สูญพันธุ์ ยังคงแสดงเป็นจุด ไม่ใช่เส้นระดับความหนาแน่นที่ไม่น่าเชื่อถือ ควรค้นคว้าว่าตัวอย่างที่มีขนาดใหญ่ขึ้นจะรองรับการจัดกลุ่มที่เห็นได้หรือไม่ ก่อนที่จะตีความ
 
-## 🚀 ความท้าทาย
+## 🚀 โจทย์ท้าทาย
 
-Histogram เป็นกราฟประเภทที่ซับซ้อนกว่ากราฟ scatterplot, bar chart หรือ line chart แบบพื้นฐาน ลองค้นหาตัวอย่างการใช้ Histogram ที่ดีบนอินเทอร์เน็ต พวกมันถูกใช้ในลักษณะใด แสดงอะไร และมักถูกใช้ในสาขาหรือพื้นที่การศึกษาประเภทใด?
+ค้นหาตัวอย่างการใช้ฮิสโตแกรมในสาขาอื่น มีการพล็อตค่าที่วัดอะไร แต่ละช่วงชั้นนับอะไร และความกว้างของช่วงชั้นส่งผลต่อเรื่องราวที่นำเสนออย่างไร แผนภูมิที่ซับซ้อนกว่าไม่ได้มีประโยชน์มากกว่าโดยอัตโนมัติ
 
 ## [แบบทดสอบหลังเรียน](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## ทบทวนและศึกษาด้วยตนเอง
+## ทบทวนและศึกษาเพิ่มเติมด้วยตนเอง
 
-ในบทเรียนนี้ คุณได้ใช้ Matplotlib และเริ่มทำงานกับ Seaborn เพื่อแสดงกราฟที่ซับซ้อนมากขึ้น ลองค้นคว้าเกี่ยวกับ `kdeplot` ใน Seaborn ซึ่งเป็น "กราฟความหนาแน่นความน่าจะเป็นต่อเนื่องในหนึ่งหรือหลายมิติ" อ่านเอกสาร [ที่นี่](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) เพื่อทำความเข้าใจวิธีการทำงาน
+ในบทเรียนนี้ คุณใช้ Matplotlib และเริ่มใช้ Seaborn เพื่อแสดงแผนภูมิที่ซับซ้อนยิ่งขึ้น ลองค้นคว้าเกี่ยวกับ `kdeplot` ใน Seaborn ซึ่งเป็น “เส้นโค้งความหนาแน่นความน่าจะเป็นต่อเนื่องในหนึ่งมิติหรือหลายมิติ” อ่าน [เอกสารประกอบ](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) เพื่อทำความเข้าใจวิธีการทำงาน
 
-## งานที่ได้รับมอบหมาย
+## งานที่มอบหมาย
 
-[ใช้ทักษะของคุณ](assignment.md)
+[นำทักษะของคุณไปใช้](assignment.md)
 
 ---
 
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้การแปลมีความถูกต้อง แต่โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่แม่นยำ เอกสารต้นฉบับในภาษาดั้งเดิมควรถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้บริการแปลภาษาจากผู้เชี่ยวชาญ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดซึ่งเกิดจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
-# راهنمای رفع مشکلات
+# راهنمای عیب‌یابی
 
-این راهنما راه‌حل‌هایی برای مشکلات رایج که ممکن است هنگام کار با دوره آموزشی «علم داده برای مبتدیان» با آن مواجه شوید ارائه می‌دهد.
+این راهنما راه‌حل‌هایی برای مشکلات رایجی ارائه می‌دهد که ممکن است هنگام کار با برنامهٔ درسی علم داده برای مبتدیان با آن‌ها روبه‌رو شوید.
 
 ## فهرست مطالب
 
-- [مشکلات پایتون و Jupyter](../..)
-- [مشکلات بسته‌ها و وابستگی‌ها](../..)
-- [مشکلات Jupyter Notebook](../..)
-- [مشکلات برنامه آزمون](../..)
-- [مشکلات Git و GitHub](../..)
-- [مشکلات مستندات Docsify](../..)
-- [مشکلات داده‌ها و فایل‌ها](../..)
-- [مشکلات عملکرد](../..)
-- [دریافت کمک بیشتر](../..)
+- [مشکلات Python و Jupyter](#python-and-jupyter-issues)
+- [مشکلات بسته‌ها و وابستگی‌ها](#package-and-dependency-issues)
+- [مشکلات دفترچه‌های Jupyter](#jupyter-notebook-issues)
+- [مشکلات برنامهٔ آزمون](#quiz-application-issues)
+- [مشکلات Git و GitHub](#git-and-github-issues)
+- [مشکلات مستندات Docsify](#docsify-documentation-issues)
+- [مشکلات داده‌ها و فایل‌ها](#data-and-file-issues)
+- [مشکلات عملکرد](#performance-issues)
+- [دریافت راهنمایی بیشتر](#getting-additional-help)
 
-## مشکلات پایتون و Jupyter
+## مشکلات Python و Jupyter
 
-### پایتون پیدا نمی‌شود یا نسخه اشتباه است
+### پیدا نشدن Python یا نسخهٔ نادرست
 
-**مشکل:** `python: command not found` یا نسخه اشتباه پایتون
+**مشکل:** `python: command not found` یا نسخهٔ نادرست Python
 
 **راه‌حل:**
 
@@ -36,10 +36,11 @@ alias pip=pip3
 python3 -m pip install jupyter
 ```
 
-**راه‌حل برای ویندوز:**
-1. پایتون را از [python.org](https://www.python.org/) دوباره نصب کنید.
-2. هنگام نصب، گزینه "Add Python to PATH" را انتخاب کنید.
-3. ترمینال/خط فرمان خود را مجدداً راه‌اندازی کنید.
+**راه‌حل Windows:**
+
+1. نصب دوبارهٔ Python از [python.org](https://www.python.org/)
+2. هنگام نصب، گزینهٔ «Add Python to PATH» را علامت بزنید
+3. پایانه را دوباره راه‌اندازی کنید/خط فرمان
 
 ### مشکلات فعال‌سازی محیط مجازی
 
@@ -47,34 +48,34 @@ python3 -m pip install jupyter
 
 **راه‌حل:**
 
-**ویندوز:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+**Windows:**
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**تأیید فعال‌سازی:**
+**بررسی فعال بودن:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### مشکلات کرنل Jupyter
+### مشکلات هستهٔ Jupyter
 
-**مشکل:** "Kernel پیدا نشد" یا "Kernel مدام از کار می‌افتد"
+**مشکل:** «هسته پیدا نشد» یا «هسته مرتب از کار می‌افتد»
 
 **راه‌حل:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**مشکل:** نسخه اشتباه پایتون در Jupyter
+**مشکل:** نسخهٔ نادرست Python در Jupyter
 
 **راه‌حل:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -107,7 +109,7 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 
 ### خطاهای Import
 
-**مشکل:** `ModuleNotFoundError: No module named 'pandas'` (یا سایر بسته‌ها)
+**مشکل:** `ModuleNotFoundError: No module named 'pandas'` (یا بسته‌های دیگر)
 
 **راه‌حل:**
 
@@ -120,15 +122,15 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### شکست نصب Pip
+### شکست در نصب pip
 
-**مشکل:** `pip install` با خطاهای دسترسی شکست می‌خورد
+**مشکل:** `pip install` به‌دلیل خطاهای دسترسی ناموفق است
 
 **راه‌حل:**
 
@@ -142,21 +144,15 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**مشکل:** `pip install` با خطاهای گواهی SSL شکست می‌خورد
+**مشکل:** `pip install` به‌دلیل خطاهای گواهی SSL ناموفق است
 
 **راه‌حل:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+ساعت سیستم، تنظیمات پروکسی و زنجیرهٔ گواهی را بررسی کنید. در شبکه‌ای که مدیریت می‌شود، پیکربندی بسته و گواهی CA تأییدشده را از مدیر سیستم خود بخواهید. تأیید گواهی را فعال نگه دارید؛ برای دور زدن بررسی اعتماد ناموفق از `--trusted-host` استفاده نکنید. نشانی‌های خصوصی مخزن بسته یا اطلاعات اعتبارنامه را در فایل‌های دوره کپی نکنید.
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+### ناسازگاری نسخه‌های بسته‌ها
 
-### تضاد نسخه‌های بسته‌ها
-
-**مشکل:** نسخه‌های ناسازگار بسته‌ها
+**مشکل:** نسخه‌های بسته ناسازگارند
 
 **راه‌حل:**
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## مشکلات Jupyter Notebook
+## مشکلات دفترچه‌های Jupyter
 
-### Jupyter اجرا نمی‌شود
+### Jupyter شروع نمی‌شود
 
-**مشکل:** دستور `jupyter notebook` پیدا نمی‌شود
+**مشکل:** `jupyter lab` دستور پیدا نشد
 
 **راه‌حل:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook بارگیری یا ذخیره نمی‌شود
+### دفترچه بارگیری یا ذخیره نمی‌شود
 
-**مشکل:** "Notebook بارگیری نشد" یا خطاهای ذخیره‌سازی
+**مشکل:** «بارگیری دفترچه ناموفق بود» یا خطاهای ذخیره‌سازی
 
 **راه‌حل:**
 
-1. بررسی مجوزهای فایل
+1. مجوزهای فایل را بررسی کنید
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. بررسی خرابی فایل
+2. خراب بودن فایل را بررسی کنید
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. پاک کردن کش Jupyter
-```bash
-jupyter notebook --clear-cache
-```
+3. پس از ذخیرهٔ یک نسخه از کارتان، JupyterLab را ببندید و دوباره باز کنید. اگر خود فایل JSON معتبری نیست، پاک کردن حافظهٔ پنهان مرورگر آن را تعمیر نمی‌کند؛ فایل را با نسخهٔ اصلی مخزن مقایسه کنید، بی‌آنکه کار ذخیره‌نشدهٔ خود را بازنویسی کنید.
 
 ### سلول اجرا نمی‌شود
 
-**مشکل:** سلول روی "In [*]" گیر کرده یا زمان زیادی می‌برد
+**مشکل:** سلول روی «In [*]» گیر کرده یا اجرای آن بیش از حد طول می‌کشد
 
 **راه‌حل:**
 
-1. **کرنل را متوقف کنید:** دکمه "Interrupt" را کلیک کنید یا `I, I` را فشار دهید.
-2. **کرنل را مجدداً راه‌اندازی کنید:** منوی Kernel → Restart
-3. **بررسی حلقه‌های بی‌نهایت** در کد خود
-4. **پاک کردن خروجی:** Cell → All Output → Clear
+1. **اجرای هسته را متوقف کنید**: روی دکمهٔ «Interrupt» کلیک کنید یا کلید `I, I`
+2. **هسته را دوباره راه‌اندازی کنید**: منوی Kernel → Restart
+3. **وجود حلقه‌های بی‌نهایت را بررسی کنید** در کدتان
+4. **خروجی را پاک کنید**: Cell → All Output → Clear
 
 ### نمودارها نمایش داده نمی‌شوند
 
-**مشکل:** نمودارهای `matplotlib` در Notebook نمایش داده نمی‌شوند
+**مشکل:** `matplotlib` نمودارها در دفترچه نمایش داده نمی‌شوند
 
 **راه‌حل:**
 
@@ -244,84 +233,70 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**جایگزین برای نمودارهای تعاملی:**
+**نمودارهای تعاملی اختیاری:** مورد سازگار را نصب کنید `ipympl` پیش از استفاده از دستور جادویی زیر که فقط برای دفترچه است، backend را در محیط خود نصب کنید. بررسی‌های استاندارد دوره از نمودارهای ایستا استفاده می‌کنند و به آن نیازی ندارند.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## مشکلات برنامه آزمون
+## مشکلات برنامهٔ آزمون
 
-### شکست npm install
+### اجرای npm ci ناموفق است
 
-**مشکل:** خطاها هنگام `npm install`
+**مشکل:** خطاها هنگام اجرا `npm ci`
 
 **راه‌حل:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### برنامه آزمون اجرا نمی‌شود
+فایل قفل ثبت‌شده در مخزن را نگه دارید. آن را حذف نکنید و از `--legacy-peer-deps` برای پنهان کردن تعارض وابستگی استفاده نکنید. اگر خطا به احراز هویت یا شبکه مربوط است، از پیکربندی بستهٔ تأییدشدهٔ سازمان خود استفاده کنید. متن دقیق خطا و نسخه‌های محیط اجرا را در درخواست پشتیبانی بگنجانید، اما توکن‌ها و جزئیات میزبان خصوصی را حذف کنید.
 
-**مشکل:** `npm run serve` شکست می‌خورد
+### برنامهٔ آزمون شروع نمی‌شود
+
+**مشکل:** `npm run serve` با شکست مواجه می‌شود
 
 **راه‌حل:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### پورت قبلاً استفاده شده است
+### درگاه از قبل در حال استفاده است
 
-**مشکل:** "Port 8080 قبلاً استفاده شده است"
+**مشکل:** درگاه پیش‌فرض برنامهٔ آزمون، یعنی 5173، از قبل در حال استفاده است.
 
-**راه‌حل:**
+**راه‌حل:** از نشانی‌ای استفاده کنید که Vite نمایش می‌دهد؛ ممکن است درگاه دیگری انتخاب کند. یا صریحاً یک درگاه آزاد انتخاب کنید. فقط برای آزاد کردن یک درگاه، برنامهٔ نامرتبطی را متوقف نکنید.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
 ### آزمون بارگیری نمی‌شود یا صفحه خالی است
 
-**مشکل:** برنامه آزمون بارگیری می‌شود اما صفحه خالی نمایش می‌دهد
+**مشکل:** برنامهٔ آزمون بارگیری می‌شود اما صفحه خالی نشان می‌دهد
 
 **راه‌حل:**
 
-1. کنسول مرورگر را برای خطاها بررسی کنید (F12)
-2. کش و کوکی‌های مرورگر را پاک کنید
+1. کنسول مرورگر را برای یافتن خطا بررسی کنید (F12)
+2. حافظهٔ پنهان و کوکی‌های مرورگر را پاک کنید
 3. مرورگر دیگری را امتحان کنید
-4. مطمئن شوید جاوااسکریپت فعال است
-5. بررسی کنید آیا افزونه‌های مسدودکننده تبلیغات مشکل ایجاد می‌کنند
+4. مطمئن شوید JavaScript فعال است
+5. بررسی کنید مسدودکننده‌های تبلیغات تداخلی ایجاد نکرده باشند
 
 ```bash
 # Rebuild the app
@@ -337,13 +312,15 @@ npm run serve
 
 **راه‌حل:**
 
-**ویندوز:**
-- Git را از [git-scm.com](https://git-scm.com/) نصب کنید.
-- پس از نصب، ترمینال را مجدداً راه‌اندازی کنید.
+**Windows:**
+
+- Git را از این نشانی نصب کنید [git-scm.com](https://git-scm.com/)
+- پس از نصب، پایانه را دوباره راه‌اندازی کنید
 
 **macOS:**
 
-> **توجه:** اگر Homebrew نصب نشده است، دستورالعمل‌های [https://brew.sh/](https://brew.sh/) را برای نصب آن دنبال کنید.
+> **توجه:** اگر Homebrew را نصب نکرده‌اید، دستورالعمل‌های این نشانی را دنبال کنید [https://brew.sh/](https://brew.sh/) تا ابتدا آن را نصب کنید.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,14 +330,15 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### شکست Clone
+### کلون‌سازی ناموفق است
 
-**مشکل:** `git clone` با خطاهای احراز هویت شکست می‌خورد
+**مشکل:** `git clone` به‌دلیل خطاهای احراز هویت ناموفق است
 
 **راه‌حل:**
 
@@ -375,7 +353,7 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 
 ### دسترسی رد شد (publickey)
 
-**مشکل:** احراز هویت کلید SSH شکست می‌خورد
+**مشکل:** احراز هویت با کلید SSH ناموفق است
 
 **راه‌حل:**
 
@@ -394,7 +372,7 @@ ssh-add ~/.ssh/id_ed25519
 
 ## مشکلات مستندات Docsify
 
-### دستور Docsify پیدا نمی‌شود
+### دستور Docsify پیدا نشد
 
 **مشکل:** `docsify: command not found`
 
@@ -418,9 +396,9 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### مستندات بارگیری نمی‌شود
+### مستندات بارگیری نمی‌شوند
 
-**مشکل:** Docsify اجرا می‌شود اما محتوا بارگیری نمی‌شود
+**مشکل:** Docsify اجرا می‌شود، اما محتوا بارگیری نمی‌شود
 
 **راه‌حل:**
 
@@ -439,18 +417,18 @@ docsify serve --port 3000
 
 ### تصاویر نمایش داده نمی‌شوند
 
-**مشکل:** تصاویر آیکون لینک شکسته نمایش می‌دهند
+**مشکل:** تصاویر با نماد پیوند خراب نمایش داده می‌شوند
 
 **راه‌حل:**
 
-1. بررسی کنید مسیر تصاویر نسبی باشد.
-2. مطمئن شوید فایل‌های تصاویر در مخزن وجود دارند.
-3. کش مرورگر را پاک کنید.
-4. بررسی کنید پسوند فایل‌ها مطابقت داشته باشد (حساس به حروف بزرگ و کوچک در برخی سیستم‌ها).
+1. بررسی کنید مسیرهای تصاویر نسبی باشند
+2. مطمئن شوید فایل‌های تصویر در مخزن وجود دارند
+3. حافظهٔ پنهان مرورگر را پاک کنید
+4. مطمئن شوید پسوندهای فایل مطابقت دارند (در بعضی سیستم‌ها به بزرگی و کوچکی حروف حساس است)
 
 ## مشکلات داده‌ها و فایل‌ها
 
-### خطاهای فایل پیدا نشد
+### خطاهای پیدا نشدن فایل
 
 **مشکل:** `FileNotFoundError` هنگام بارگیری داده‌ها
 
@@ -475,7 +453,7 @@ print(os.path.exists('data/filename.csv'))
 
 ### خطاهای خواندن CSV
 
-**مشکل:** خطاها هنگام خواندن فایل‌های CSV
+**مشکل:** خطا هنگام خواندن فایل‌های CSV
 
 **راه‌حل:**
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### خطاهای حافظه با مجموعه داده‌های بزرگ
+### خطاهای حافظه با مجموعه‌داده‌های بزرگ
 
 **مشکل:** `MemoryError` هنگام بارگیری فایل‌های بزرگ
 
 **راه‌حل:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## مشکلات عملکرد
 
-### عملکرد کند Notebook
+### عملکرد کند دفترچه
 
-**مشکل:** Notebook‌ها بسیار کند اجرا می‌شوند
+**مشکل:** اجرای دفترچه‌ها بسیار کند است
 
 **راه‌حل:**
 
-1. **کرنل را مجدداً راه‌اندازی کنید و خروجی را پاک کنید**
+1. **هسته را دوباره راه‌اندازی و خروجی را پاک کنید**
    - Kernel → Restart & Clear Output
 
-2. **Notebook‌های استفاده نشده را ببندید**
+2. **دفترچه‌های بلااستفاده را ببندید**
 
 3. **کد را بهینه کنید:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **نمونه‌گیری از مجموعه داده‌های بزرگ:**
+4. **از نمونه‌برداری از مجموعه‌داده‌های بزرگ استفاده کنید:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### کرش مرورگر
+### مرورگر از کار می‌افتد
 
-**مشکل:** مرورگر کرش می‌کند یا پاسخ نمی‌دهد
+**مشکل:** مرورگر از کار می‌افتد یا پاسخ‌گو نمی‌شود
 
 **راه‌حل:**
 
-1. تب‌های استفاده نشده را ببندید.
-2. کش مرورگر را پاک کنید.
-3. حافظه مرورگر را افزایش دهید (Chrome: `chrome://settings/system`)
-4. به جای آن از JupyterLab استفاده کنید:
+1. زبانه‌های بلااستفاده را ببندید
+2. حافظهٔ پنهان مرورگر را پاک کنید
+3. حافظهٔ مرورگر را افزایش دهید (Chrome: `chrome://settings/system`)
+4. به‌جای آن از JupyterLab استفاده کنید:
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## دریافت کمک بیشتر
+## دریافت راهنمایی بیشتر
 
-### قبل از درخواست کمک
+### پیش از درخواست کمک
 
-1. این راهنمای رفع مشکلات را بررسی کنید.
-2. در [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) جستجو کنید.
-3. [INSTALLATION.md](INSTALLATION.md) و [USAGE.md](USAGE.md) را مرور کنید.
-4. پیام خطا را به صورت آنلاین جستجو کنید.
+1. این راهنمای عیب‌یابی را بررسی کنید
+2. در [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. جست‌وجو کنید [INSTALLATION.md](INSTALLATION.md) و [USAGE.md](USAGE.md)
+4. پیام خطا را در اینترنت جست‌وجو کنید
 
-### نحوه درخواست کمک
+### چگونه درخواست کمک کنیم
 
-هنگام ایجاد یک Issue یا درخواست کمک، موارد زیر را شامل کنید:
+هنگام ایجاد یک issue یا درخواست کمک، این موارد را بگنجانید:
 
-1. **سیستم عامل:** ویندوز، macOS یا لینوکس (کدام توزیع)
-2. **نسخه پایتون:** دستور `python --version` را اجرا کنید.
-3. **پیام خطا:** پیام خطا را به طور کامل کپی کنید.
-4. **مراحل بازتولید:** کاری که قبل از وقوع خطا انجام دادید.
-5. **آنچه امتحان کرده‌اید:** راه‌حل‌هایی که قبلاً امتحان کرده‌اید.
+1. **سیستم‌عامل**: Windows، macOS یا Linux (و توزیع آن)
+2. **نسخهٔ Python**: اجرا کنید `python --version`
+3. **پیام خطا**: متن کامل پیام خطا را کپی کنید
+4. **مراحل بازتولید**: پیش از رخ دادن خطا چه کارهایی انجام دادید
+5. **کارهایی که امتحان کرده‌اید**: راه‌حل‌هایی که پیش‌تر امتحان کرده‌اید
 
-**مثال:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+**نمونه:**
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ jupyter lab
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### منابع جامعه
+### منابع انجمن
 
-- **GitHub Issues:** [ایجاد یک Issue](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord:** [به جامعه ما بپیوندید](https://aka.ms/ds4beginners/discord)
-- **Discussions:** [بحث‌های GitHub](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn:** [فروم‌های پرسش و پاسخ](https://docs.microsoft.com/answers/)
+- **GitHub Issues**: [گزارش اشکال بازتولیدپذیر در درس یا نمونه](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [پرسش‌های مربوط به دوره یا راه‌اندازی را در کانال اختصاصی مطرح کنید](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [انجمن‌های پرسش‌وپاسخ](https://docs.microsoft.com/answers/)
 
 ### مستندات مرتبط
 
 - [INSTALLATION.md](INSTALLATION.md) - دستورالعمل‌های راه‌اندازی
-- [USAGE.md](USAGE.md) - نحوه استفاده از دوره آموزشی
-- [CONTRIBUTING.md](CONTRIBUTING.md) - نحوه مشارکت
+- [USAGE.md](USAGE.md) - نحوهٔ استفاده از برنامهٔ درسی
+- [CONTRIBUTING.md](CONTRIBUTING.md) - نحوهٔ مشارکت
 - [README.md](README.md) - نمای کلی پروژه
 
 ---
 
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما تلاش می‌کنیم دقت را حفظ کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌ها باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حساس، توصیه می‌شود از ترجمه حرفه‌ای انسانی استفاده کنید. ما مسئولیتی در قبال سوء تفاهم‌ها یا تفسیرهای نادرست ناشی از استفاده از این ترجمه نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

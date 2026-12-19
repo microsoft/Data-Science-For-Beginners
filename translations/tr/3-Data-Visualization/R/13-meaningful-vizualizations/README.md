@@ -1,173 +1,171 @@
-# Anlamlı Görselleştirmeler Yapmak
+# Anlamlı Görselleştirmeler Oluşturma
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/tr/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Anlamlı Görselleştirmeler - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Anlamlı Görselleştirmeler - _Sketchnote çizimi: [@nitya](https://twitter.com/nitya)_ |
 
-> "Veriyi yeterince zorlayın, her şeyi itiraf eder." -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> “Veriye yeterince uzun süre işkence ederseniz, size her şeyi itiraf eder” -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-Bir veri bilimcisinin temel becerilerinden biri, sahip olduğunuz soruları yanıtlamaya yardımcı olacak anlamlı bir veri görselleştirmesi oluşturma yeteneğidir. Verilerinizi görselleştirmeden önce, önceki derslerde yaptığınız gibi temizlenmiş ve hazırlanmış olduğundan emin olmanız gerekir. Bundan sonra, verileri en iyi şekilde nasıl sunacağınızı belirlemeye başlayabilirsiniz.
+Bir veri bilimcisinin temel becerilerinden biri, merak ettiğiniz soruları yanıtlamaya yardımcı olan anlamlı bir veri görselleştirmesi oluşturabilmektir. Verilerinizi görselleştirmeden önce, önceki derslerde yaptığınız gibi verilerin temizlenip hazırlandığından emin olmanız gerekir. Ardından verileri en iyi nasıl sunacağınıza karar vermeye başlayabilirsiniz.
 
 Bu derste şunları gözden geçireceksiniz:
 
-1. Doğru grafik türünü nasıl seçersiniz
-2. Yanıltıcı grafiklerden nasıl kaçınırsınız
-3. Renklerle nasıl çalışılır
-4. Grafiklerinizi okunabilirlik için nasıl şekillendirirsiniz
-5. Animasyonlu veya 3D grafik çözümleri nasıl oluşturulur
-6. Yaratıcı bir görselleştirme nasıl yapılır
+1. Doğru grafik türünü seçme
+2. Yanıltıcı grafiklerden kaçınma
+3. Renklerle çalışma
+4. Grafiklerinizi okunaklı olacak şekilde biçimlendirme
+5. Animasyon veya 3B'nin ne zaman yararlı, ne zaman verileri belirsizleştirici olduğunu anlama
+6. Yaratıcı bir görselleştirme oluşturma
 
-## [Ders Öncesi Test](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Ders Öncesi Kısa Sınav](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
 ## Doğru grafik türünü seçin
 
-Önceki derslerde, Matplotlib ve Seaborn kullanarak her türlü ilginç veri görselleştirmesi oluşturmayı denediniz. Genel olarak, sorduğunuz soruya uygun [doğru grafik türünü](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) bu tabloyu kullanarak seçebilirsiniz:
+Önceki derslerde ggplot2 ve temel R kullanarak grafikler oluşturdunuz. Sorduğunuz soruya uygun [grafik türünü](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) şu tabloyu kullanarak seçin:
 
-| Yapmanız gereken:          | Kullanmanız gereken:            |
+| Yapmanız gereken:               | Kullanmanız gereken:                 |
 | -------------------------- | ------------------------------- |
-| Zaman içindeki veri eğilimlerini gösterin | Çizgi                          |
-| Kategorileri karşılaştırın | Çubuk, Pasta                    |
-| Toplamları karşılaştırın   | Pasta, Yığılmış Çubuk           |
-| İlişkileri gösterin        | Dağılım, Çizgi, Facet, Çift Çizgi |
-| Dağılımları gösterin       | Dağılım, Histogram, Kutu        |
-| Oranları gösterin          | Pasta, Donut, Waffle            |
+| Zaman içindeki veri eğilimlerini gösterme | Çizgi grafiği                            |
+| Kategorileri karşılaştırma         | Sıfır taban çizgisi olan çubuk grafik        |
+| Toplamları ve parçaları karşılaştırma   | Çubuk grafik, yığılmış çubuk grafik                |
+| İlişkileri gösterme         | Dağılım grafiği; grupları karşılaştırmak için fasetler kullanın |
+| Dağılımları gösterme         | Histogram, kutu grafiği, keman grafiği          |
+| Oranları gösterme           | Çubuk grafik; tek bir bütünün birkaç parçası için pasta, halka veya waffle grafiği |
 
-> ✅ Verilerinizin yapısına bağlı olarak, belirli bir grafiğin desteklemesi için metinden sayısala dönüştürmeniz gerekebilir.
+> ✅ Grafiğe dökmeden önce sayısal metinleri sayılara dönüştürün; birimleri ve eksik değerleri kontrol edin. Çizgileri yalnızca gözlemleri birbirine bağlamanın anlamı olduğu durumlarda, örneğin bir zaman dizisinde kullanın; kategori adları kendiliğinden sürekli bir ölçek oluşturmaz.
 
-## Yanıltmadan kaçının
+## Yanıltıcılıktan kaçının
 
-Bir veri bilimcisi doğru veri için doğru grafiği seçmekte dikkatli olsa bile, veriler genellikle bir noktayı kanıtlamak için, çoğu zaman verilerin kendisini baltalama pahasına, yanıltıcı bir şekilde sunulabilir. Yanıltıcı grafikler ve infografikler için birçok örnek vardır!
+Bir veri bilimcisi doğru veriler için doğru grafiği seçmeye özen gösterse bile, verileri bir noktayı kanıtlayacak şekilde sunmanın ve çoğu zaman verilerin özünü çarpıtmanın pek çok yolu vardır. Yanıltıcı grafik ve infografik örnekleri çoktur!
 
-[![Alberto Cairo'dan How Charts Lie](../../../../../translated_images/tr/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
+[![Alberto Cairo'nun Grafikler Nasıl Yalan Söyler kitabı](../../../../../translated_images/tr/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 Yanıltıcı grafikler hakkında bir konferans konuşması için yukarıdaki görsele tıklayın
+> 🎥 Yanıltıcı grafikler hakkındaki konferans konuşmasını izlemek için yukarıdaki görsele tıklayın
 
-Bu grafik, X eksenini ters çevirerek tarihe dayalı olarak gerçeğin tam tersini gösteriyor:
+Bu grafik, tarihlere dayanarak gerçeğin tersini göstermek için X eksenini tersine çeviriyor:
 
 ![kötü grafik 1](../../../../../translated_images/tr/bad-chart-1.596bc93425a8ac30.webp)
 
-[Bu grafik](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) daha da yanıltıcıdır, çünkü göz sağa çekilerek COVID vakalarının zamanla azaldığı sonucuna varır. Ancak, tarihlere dikkatlice bakarsanız, bu yanıltıcı düşüş eğilimini vermek için yeniden düzenlendiklerini görürsünüz.
+[Bu grafik](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) daha da yanıltıcı; çünkü göz, zaman içinde çeşitli ilçelerdeki COVID vakalarının azaldığı sonucuna varmak üzere sağa yöneliyor. Oysa tarihlere dikkatlice bakarsanız, bu yanıltıcı düşüş eğilimini oluşturmak için tarihlerin yeniden sıralandığını görürsünüz.
 
 ![kötü grafik 2](../../../../../translated_images/tr/bad-chart-2.62edf4d2f30f4e51.webp)
 
-Bu kötü şöhretli örnek, yanıltmak için renk ve ters çevrilmiş bir Y ekseni kullanır: Silah dostu yasaların geçmesinden sonra silahlı ölümlerin arttığı sonucuna varmak yerine, göz tam tersinin doğru olduğunu düşünmek için kandırılır:
+Bu örnekte renk ve ters çevrilmiş bir dikey eksen kullanılıyor: ölüm sayıları arttıkça grafikte daha aşağıda görünüyor. Bu, artışın azalış gibi algılanmasına yol açabilir. Grafikte bir yasanın yürürlüğe girdiği zamanın gösterilmesi, tek başına yasanın değişikliğe neden olduğunu kanıtlamaz:
 
 ![kötü grafik 3](../../../../../translated_images/tr/bad-chart-3.e201e2e915a230bc.webp)
 
-Bu garip grafik, oranın nasıl manipüle edilebileceğini komik bir şekilde gösteriyor:
+Bu tuhaf grafik, oranların nasıl manipüle edilebileceğini gülünç bir biçimde gösteriyor:
 
 ![kötü grafik 4](../../../../../translated_images/tr/bad-chart-4.8872b2b881ffa96c.webp)
 
-Karşılaştırılamaz olanı karşılaştırmak, başka bir gölgeli numaradır. [Harika bir web sitesi](https://tylervigen.com/spurious-correlations), Maine'deki boşanma oranı ile margarin tüketimi gibi şeyleri ilişkilendiren 'uydurma korelasyonlar' sergiliyor. Bir Reddit grubu da verilerin [çirkin kullanımlarını](https://www.reddit.com/r/dataisugly/top/?t=all) topluyor.
+Bir **sahte korelasyon** anlamlı bir nedensel ilişki kurmayan, görünürdeki istatistiksel bir ilişkidir. [Sahte Korelasyonlar](https://tylervigen.com/spurious-correlations) bunu, boşanma oranları ve margarin tüketimi gibi birbiriyle ilgisiz zaman serileriyle gösteriyor. Bir Reddit grubu da [yanıltıcı veya kafa karıştırıcı grafikleri](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-Gözün yanıltıcı grafiklerle ne kadar kolay kandırılabileceğini anlamak önemlidir. Veri bilimcisinin niyeti iyi olsa bile, çok fazla kategori gösteren bir pasta grafiği gibi kötü bir grafik türü seçimi yanıltıcı olabilir.
+topluyor. Gözün yanıltıcı grafiklerle ne kadar kolay aldatılabileceğini anlamak önemlidir. Veri bilimcisinin niyeti iyi olsa bile, çok fazla kategori gösteren pasta grafik gibi kötü bir grafik türü seçmek yanıltıcı olabilir.
 
 ## Renk
 
-Yukarıdaki 'Florida silah şiddeti' grafiğinde gördüğünüz gibi, renk, özellikle ggplot2 ve RColorBrewer gibi çeşitli onaylanmış renk kütüphaneleri ve paletleriyle gelen kütüphaneler kullanılmadan tasarlanan grafiklerde, grafiklere ek bir anlam katmanı sağlayabilir. Bir grafiği elle yapıyorsanız, biraz [renk teorisi](https://colormatters.com/color-and-design/basic-color-theory) çalışması yapın.
+Yukarıdaki “Florida'da silahlı şiddet” grafiğinde rengin grafiklere, özellikle de çeşitli denetlenmiş renk kitaplıkları ve paletleriyle gelen ggplot2 ve RColorBrewer gibi kitaplıklar kullanılarak hazırlanmamış olanlara, nasıl ek bir anlam katmanı kazandırabildiğini gördünüz. Elle grafik hazırlıyorsanız, biraz [renk kuramı](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Grafik tasarlarken, erişilebilirliğin görselleştirmenin önemli bir yönü olduğunu unutmayın. Bazı kullanıcılar renk körü olabilir - grafiğiniz görme engelli kullanıcılar için iyi görüntüleniyor mu?
+> ✅ Yalnızca renge güvenmeyin. Doğrudan etiketler, birbirinden ayırt edilebilir işaretçi şekilleri veya çizgi stilleri, yeterli kontrast ve bir metin özeti ya da veri tablosu ekleyin. İpuçları, üzerine gelmeden erişilebilen bilgileri tamamlamalı, onların yerini almamalıdır.
 
-Grafiğiniz için renk seçerken dikkatli olun, çünkü renk, istemediğiniz bir anlam taşıyabilir. Yukarıdaki 'boy uzunluğu' grafiğindeki 'pembe kadınlar', grafiğin kendisinin tuhaflığını artıran belirgin bir 'feminen' anlam taşır.
+Renklerin anlamı kültürlere ve bağlamlara göre değişir; kırmızı her zaman tehlike, yeşil de başarı anlamına gelmez. Okuyucuların anlamı kendilerinin çıkarmasını beklemek yerine, eşleştirmeyi etiketlerle açıklayın.
 
-[Renk anlamı](https://colormatters.com/color-symbolism/the-meanings-of-colors) dünyanın farklı yerlerinde farklı olabilir ve genellikle tonlarına göre anlam değiştirir. Genel olarak, renk anlamları şunları içerir:
+Değişken türünüze uygun bir palet seçin:
 
-| Renk   | Anlam               |
-| ------ | ------------------- |
-| kırmızı | güç                 |
-| mavi    | güven, sadakat      |
-| sarı    | mutluluk, dikkat    |
-| yeşil   | ekoloji, şans, kıskançlık |
-| mor     | mutluluk            |
-| turuncu | canlılık            |
+| Değişken | Palet | Örnek |
+| --- | --- | --- |
+| Sıralanmamış kategoriler | Örtük bir sıralama anlamı taşımayan, birbirinden ayırt edilebilir renkler | Kuş türleri |
+| Sıralı sayısal değerler | Ardışık: açıktan koyuya net bir geçiş | Düşükten yükseğe üretim |
+| Anlamlı bir orta noktanın çevresindeki değerler | Ayrışan: nötr bir merkezden iki yöne ayrılma | Sıfırın altındaki veya üzerindeki değişim |
 
-Özel renklerle bir grafik oluşturmanız gerekiyorsa, grafiklerinizin hem erişilebilir olduğundan hem de seçtiğiniz rengin iletmeye çalıştığınız anlamla uyumlu olduğundan emin olun.
+## Grafiklerinizi okunaklı olacak şekilde biçimlendirme
 
-## Grafiklerinizi okunabilirlik için şekillendirme
+Okunamayan grafikler anlamlı değildir. Etiketlerin okunaklı kalmasını sağlayacak bir boyut seçin. Eyalet adları gibi uzun etiketleri olan kategorik bir değişkeniniz varsa yatay çubuk grafikler kullanın veya grafiği daha küçük panellere bölün.
 
-Grafikler okunabilir değilse anlamlı değildir! Verilerinizle iyi ölçeklenecek şekilde grafiğinizin genişliğini ve yüksekliğini şekillendirmeyi düşünmek için bir an durun. Eğer bir değişken (örneğin tüm 50 eyalet) gösterilmesi gerekiyorsa, mümkünse bunları Y ekseninde dikey olarak gösterin, böylece yatay kaydırmalı bir grafik oluşmasın.
+Eksenlerinizi etiketleyin, gerekiyorsa bir açıklama ekleyin ve verilerin daha iyi anlaşılması için ipuçları sunun.
 
-Eksenlerinizi etiketleyin, gerekirse bir açıklama ekleyin ve verilerin daha iyi anlaşılması için araç ipuçları sunun.
+Etiketler uzunsa, döndürmeden önce satırlara bölmeyi deneyin. İsteğe bağlı [plot3D paketi](https://cran.r-project.org/web/packages/plot3D/index.html) üç boyutlu verileri çizebilir; ancak perspektif noktaları gizleyebilir ve karşılaştırmaları çarpıtabilir. Üçüncü boyut sorunuzu yanıtlamadığı sürece iki boyutlu bir görünümü veya küçük panelleri tercih edin. Bu ders için plot3D'yi yüklemeniz gerekmez.
 
-Verileriniz X ekseninde metinsel ve ayrıntılıysa, daha iyi okunabilirlik için metni açılı hale getirebilirsiniz. [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html), verileriniz destekliyorsa 3D grafikler sunar. Bununla sofistike veri görselleştirmeleri üretilebilir.
+![3B grafikler](../../../../../translated_images/tr/3d.db1734c151eee87d.webp)
 
-![3d grafikler](../../../../../translated_images/tr/3d.db1734c151eee87d.webp)
+## Animasyon ve 3B grafik gösterimi
 
-## Animasyon ve 3D grafik gösterimi
+Animasyon, okuyucuların bir geçişi izlemesine yardımcı olabilir; ancak dikkatlerini dağıtabilir veya karşılaştırmaları akılda tutmayı zorlaştırabilir. Animasyonlu bir grafik tasarlarken duraklatma denetimleri sunun, hareket azaltma tercihlerini dikkate alın ve statik bir özet sağlayın.
 
-Bugün en iyi veri görselleştirmelerinden bazıları animasyonludur. Shirley Wu, '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)' gibi D3 ile yapılmış harika örnekler sunar; burada her çiçek bir filmin görselleştirmesidir. Guardian için başka bir örnek ise 'bussed out', NYC'nin evsiz sorununu insanları şehirden otobüsle çıkararak nasıl ele aldığını göstermek için görselleştirmeleri Greensock ve D3 ile birleştiren bir interaktif deneyimdir.
+Tarihî bir örnek, The Guardian'ın *Otobüslerle Taşınanlar*, çalışmasıdır. Bu çalışma, ABD genelinde evsizlik yaşayan kişileri başka yerlere taşıyan programları incelemek için etkileşimli haritaları ve grafikleri kaydırmalı bir makaleyle birleştirir. Bunu, güncel bir kitaplık kurulum kılavuzu olarak değil, bir hikâye anlatımı örneği olarak değerlendirin.
 
-![otobüsle taşınma](../../../../../translated_images/tr/busing.8157cf1bc89a3f65.webp)
+![otobüsle taşıma](../../../../../translated_images/tr/busing.8157cf1bc89a3f65.webp)
 
-> "Bussed Out: How America Moves its Homeless" [the Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Görselleştirmeler Nadieh Bremer & Shirley Wu tarafından.
+> “Otobüslerle Taşınanlar: Amerika Evsizleri Nasıl Taşıyor?” başlıklı yazı [The Guardian'dan](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Görselleştirmeler: Nadieh Bremer ve Shirley Wu
 
-Bu ders, bu güçlü görselleştirme kütüphanelerini öğretmek için yeterli derinliğe sahip olmasa da, bir Vue.js uygulamasında D3 kullanarak "Tehlikeli İlişkiler" kitabının animasyonlu bir sosyal ağ görselleştirmesini görüntülemek için bir kütüphane denemeyi deneyin.
+Bu ders, bu güçlü görselleştirme kitaplıklarını ayrıntılı olarak öğretmek için yeterli kapsamda olmasa da, bir kitap olan “Dangerous Liaisons”ın animasyonlu bir sosyal ağ görselleştirmesini göstermek üzere bir kitaplık kullanarak Vue.js uygulamasında D3'ü deneyin.
 
-> "Les Liaisons Dangereuses", bir dizi mektup olarak sunulan bir roman, yani bir epistolar romanıdır. 1782'de Choderlos de Laclos tarafından yazılmıştır ve 18. yüzyılın sonlarında Fransız aristokrasisinin iki rakip kahramanı olan Vicomte de Valmont ve Marquise de Merteuil'ün ahlaki açıdan iflas etmiş sosyal manevralarını anlatır. İkisi de sonunda yok olur, ancak büyük bir sosyal zarar vermeden önce değil. Roman, intikam planlamak veya sadece sorun çıkarmak için çevrelerindeki çeşitli insanlara yazılan bir dizi mektup olarak gelişir. Bu mektupların bir görselleştirmesini oluşturarak anlatının anahtar figürlerini görsel olarak keşfedin.
+> *Les Liaisons Dangereuses* (1782), Choderlos de Laclos'un yazdığı, bir **mektup romanıdır**: ; mektuplar aracılığıyla anlatılan bir hikâyedir. Karakterleri arasında Vicomte de Valmont ve Marquise de Merteuil bulunur. Gönderenleri ve alıcıları eşleştirmek, grafiği hikâyenin eksiksiz bir anlatımı olarak görmeden kimin kiminle iletişim kurduğunu keşfetmenizi sağlar.
 
-Bir sosyal ağın animasyonlu bir görünümünü gösterecek bir web uygulamasını tamamlayacaksınız. Bu, Vue.js ve D3 kullanarak bir [ağ görselleştirmesi](https://github.com/emiliorizzo/vue-d3-network) oluşturmak için yapılmış bir kütüphane kullanır. Uygulama çalışırken, düğümleri ekranda sürükleyerek verileri karıştırabilirsiniz.
+Bir web uygulamasını [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3 ve Vue'nun uyumluluk derlemesini kullanarak tamamlayacaksınız. Bir **düğüm** bir karakteri temsil eder; bir **bağlantı**, veya kenar, bir mektubu temsil eder. Kuvvet benzetimli bir düzen, okunaklı bir yerleşim oluşturmak için düğümleri hareket ettirir. Düğümleri sürüklemek, temel yazışma verilerini değil, konumlarını değiştirir. Mesafeler bir yerleşim tercihidir; arkadaşlık veya önem ölçüsü değildir.
 
-![ilişkiler](../../../../../translated_images/tr/liaisons.90ce7360bcf84765.webp)
+Eski grafik bileşeni bu alıştırma için korunmuştur; yerel bir Vue 3 uygulaması olarak sunulmamaktadır. Harici bir eğitimdeki sürümleri kullanmak yerine projeye dahil edilmiş bağımlılıkları kullanın. Animasyonlu görünüm, erişilebilirliğe yönelik eksiksiz bir alternatif sunmaz: Başkaları için uyarlarken gönderen-alıcı tablosu ve metin özeti ekleyin.
 
-## Proje: D3.js kullanarak bir ağ göstermek için bir grafik oluşturun
+![liaisons](../../../../../translated_images/tr/liaisons.90ce7360bcf84765.webp)
 
-> Bu ders klasörü, referansınız için tamamlanmış projeyi bulabileceğiniz bir `solution` klasörü içerir.
+## Proje: D3.js kullanarak bir ağı gösteren grafik oluşturma
 
-1. Başlangıç klasörünün kökündeki README.md dosyasındaki talimatları izleyin. Proje bağımlılıklarını yüklemeden önce makinenizde NPM ve Node.js'nin çalıştığından emin olun.
+> Bu R öğrenme yolu, JavaScript öğrenme yoluyla aynı [başlangıç projesini](../../13-meaningful-visualizations/starter/README.md) ve [çözümü](../../13-meaningful-visualizations/solution/README.md) paylaşır; ayrı yerel web uygulamaları yoktur.
 
-2. `starter/src` klasörünü açın. Orada, numaralandırılmış, 'to' ve 'from' açıklamalarıyla birlikte romandaki tüm mektupları içeren bir .json dosyasını bulabileceğiniz bir `assets` klasörü bulacaksınız.
+1. Yukarıda bağlantısı verilen ortak başlangıç projesi README dosyasındaki talimatları izleyin. Proje bağımlılıklarını yüklemeden önce npm ve desteklenen bir Node.js sürümünün yüklü olduğundan emin olun.
 
-3. Görselleştirmeyi etkinleştirmek için `components/Nodes.vue` dosyasındaki kodu tamamlayın. `createLinks()` adlı yöntemi bulun ve aşağıdaki iç içe döngüyü ekleyin.
+2. Açın `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Klasöründe, 'to' ve 'from' açıklamalarıyla numaralandırılmış mektuplar bulunur. `assets` klasörü
 
-.json nesnesini döngüye alarak mektupların 'to' ve 'from' verilerini yakalayın ve görselleştirme kütüphanesinin tüketebilmesi için `links` nesnesini oluşturun:
+3. Tamamlayın `createLinks()` içindeki `components/Nodes.vue` aşağıdaki eşleştirme tablosunu kullanarak. İsimler tam olarak eşleşmelidir; her iki veri kümesinde de tutarlı biçimde kullanılan `Cécile Volanges` ((ilk mektuptaki özgün yazım da dahil) `Cécile de Volanges`).
+
+Karakter adlarından düğüm kimliklerine bir eşleştirme oluşturun, ardından `links` dizisinde her mektup için bir girdi oluşturun. Tanınmayan adları reddedin; aksi takdirde bir mektup sessizce yanlış karaktere bağlanabilir:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Uygulamanızı terminalden çalıştırın (npm run serve) ve görselleştirmenin keyfini çıkarın!
+Üyeliği şu yöntemle kontrol edin: `Map.has`: düğüm kimliği `0` geçerlidir; ancak bilinmeyen bir ad, önceki mektubun uç noktalarını yeniden kullanmak yerine hataya yol açmalıdır. Diziyi yeniden oluşturmak, kenarları çoğaltmak yerine mevcut dizinin yerini alır. Grafiğin regresyon komutunu ve 15 düğüm arasındaki beklenen 176 bağlantıyı görmek için [ortak derse](../../13-meaningful-visualizations/README.md) bakın.
 
-## 🚀 Zorluk
+Çalıştırın `npm run serve` ortak başlangıç projesi dizininden ve grafiği inceleyin. Ağı yorumlamadan önce birkaç bağlantıyı mektup kayıtlarıyla karşılaştırın.
 
-İnternette yanıltıcı görselleştirmeler keşfetmek için bir tur atın. Yazar kullanıcıyı nasıl yanıltıyor ve bu kasıtlı mı? Görselleştirmeleri düzeltmeyi deneyin ve nasıl görünmeleri gerektiğini gösterin.
+## 🚀 Meydan Okuma
 
-## [Ders Sonrası Test](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+Yanıltıcı görselleştirmeleri keşfetmek için internette dolaşın. Yazar kullanıcıyı nasıl yanıltıyor; bunu kasıtlı mı yapıyor? Görselleştirmeleri olması gerektiği gibi göstermek için düzeltmeyi deneyin.
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## [Ders Sonrası Kısa Sınav](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-Yanıltıcı veri görselleştirme hakkında bazı makaleler okuyun:
+## Gözden Geçirme ve Bireysel Çalışma
+
+Yanıltıcı veri görselleştirmeleri hakkında okuyabileceğiniz bazı makaleler:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Tarihi varlıklar ve eserler için bu ilginç görselleştirmelere bir göz atın:
+Tarihî varlıkların ve eserlerin bu görselleştirmelerini inceleyin:
 
 https://handbook.pubpub.org/
 
-Animasyonun görselleştirmelerinizi nasıl geliştirebileceğiyle ilgili bu makaleye göz atın:
+Animasyonun görselleştirmelerinizi nasıl geliştirebileceğini anlatan bu makaleye göz atın:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## Ödev
 
-[Kendi özel görselleştirmenizi oluşturun](assignment.md)
+[Kendi özel görselleştirmenizi oluşturun](../../13-meaningful-visualizations/assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

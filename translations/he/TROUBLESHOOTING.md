@@ -1,22 +1,22 @@
 # מדריך לפתרון בעיות
 
-מדריך זה מספק פתרונות לבעיות נפוצות שעשויות להתרחש בעת עבודה עם תוכנית הלימודים "מדעי הנתונים למתחילים".
+המדריך הזה מציע פתרונות לבעיות נפוצות שעשויות להתעורר במהלך העבודה עם תוכנית הלימודים Data Science for Beginners.
 
-## תוכן עניינים
+## תוכן העניינים
 
-- [בעיות Python ו-Jupyter](../..)
-- [בעיות חבילות ותלויות](../..)
-- [בעיות במחברת Jupyter](../..)
-- [בעיות באפליקציית השאלונים](../..)
-- [בעיות Git ו-GitHub](../..)
-- [בעיות תיעוד Docsify](../..)
-- [בעיות נתונים וקבצים](../..)
-- [בעיות ביצועים](../..)
-- [קבלת עזרה נוספת](../..)
+- [בעיות ב-Python וב-Jupyter](#python-and-jupyter-issues)
+- [בעיות בחבילות ובתלויות](#package-and-dependency-issues)
+- [בעיות במחברות Jupyter](#jupyter-notebook-issues)
+- [בעיות ביישום החידונים](#quiz-application-issues)
+- [בעיות ב-Git וב-GitHub](#git-and-github-issues)
+- [בעיות בתיעוד Docsify](#docsify-documentation-issues)
+- [בעיות בנתונים ובקבצים](#data-and-file-issues)
+- [בעיות בביצועים](#performance-issues)
+- [קבלת עזרה נוספת](#getting-additional-help)
 
-## בעיות Python ו-Jupyter
+## בעיות ב-Python וב-Jupyter
 
-### Python לא נמצא או גרסה שגויה
+### Python לא נמצא או שגרסתו שגויה
 
 **בעיה:** `python: command not found` או גרסת Python שגויה
 
@@ -37,44 +37,45 @@ python3 -m pip install jupyter
 ```
 
 **פתרון ל-Windows:**
-1. התקן מחדש את Python מ-[python.org](https://www.python.org/)
-2. במהלך ההתקנה, סמן "Add Python to PATH"
-3. הפעל מחדש את הטרמינל/שורת הפקודה
+
+1. התקינו מחדש את Python מתוך [python.org](https://www.python.org/)
+2. במהלך ההתקנה, סמנו את האפשרות "Add Python to PATH"
+3. הפעילו מחדש את המסוף/שורת הפקודה
 
 ### בעיות בהפעלת סביבה וירטואלית
 
-**בעיה:** הסביבה הווירטואלית לא מופעלת
+**בעיה:** אי אפשר להפעיל את הסביבה הווירטואלית
 
 **פתרון:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**אימות הפעלה:**
+**אימות ההפעלה:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### בעיות Kernel ב-Jupyter
+### בעיות בליבת Jupyter
 
-**בעיה:** "Kernel לא נמצא" או "Kernel ממשיך לקרוס"
+**בעיה:** "הליבה לא נמצאה" או "הליבה מפסיקה לפעול שוב ושוב"
 
 **פתרון:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
 **בעיה:** גרסת Python שגויה ב-Jupyter
 
 **פתרון:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,7 +105,7 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## בעיות חבילות ותלויות
+## בעיות בחבילות ובתלויות
 
 ### שגיאות ייבוא
 
@@ -120,13 +122,13 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### כשלי התקנה של pip
+### כשלים בהתקנה באמצעות Pip
 
 **בעיה:** `pip install` נכשל עם שגיאות הרשאה
 
@@ -142,21 +144,15 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**בעיה:** `pip install` נכשל עם שגיאות תעודת SSL
+**בעיה:** `pip install` נכשל עם שגיאות של אישור SSL
 
 **פתרון:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+בדקו את שעון המערכת, את הגדרות שרת ה-proxy ואת שרשרת האישורים. ברשת מנוהלת, בקשו ממנהל המערכת את הגדרות החבילות ואת אישור ה-CA המאושרים. השאירו את אימות האישורים מופעל; אל תשתמשו ב `--trusted-host` כדי לעקוף בדיקת אמון שנכשלה. אל תעתיקו כתובות של מאגרי חבילות פרטיים או פרטי התחברות לקובצי הקורס.
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+### התנגשויות בין גרסאות של חבילות
 
-### קונפליקטים בין גרסאות חבילות
-
-**בעיה:** גרסאות חבילות לא תואמות
+**בעיה:** גרסאות חבילות שאינן תואמות
 
 **פתרון:**
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## בעיות במחברת Jupyter
+## בעיות במחברות Jupyter
 
 ### Jupyter לא מופעל
 
-**בעיה:** הפקודה `jupyter notebook` לא נמצאה
+**בעיה:** `jupyter lab` הפקודה לא נמצאה
 
 **פתרון:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
 ### המחברת לא נטענת או לא נשמרת
 
-**בעיה:** "Notebook failed to load" או שגיאות שמירה
+**בעיה:** "טעינת המחברת נכשלה" או שגיאות בשמירה
 
 **פתרון:**
 
-1. בדוק הרשאות קבצים
+1. בדקו את הרשאות הקובץ
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. בדוק אם הקובץ פגום
+2. בדקו אם הקובץ פגום
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. נקה את המטמון של Jupyter
-```bash
-jupyter notebook --clear-cache
-```
+3. סגרו את JupyterLab ופתחו אותו מחדש לאחר ששמרתם עותק של העבודה. אם הקובץ עצמו אינו JSON תקין, ניקוי מטמון הדפדפן לא יתקן אותו; השוו אותו לגרסה המקורית במאגר בלי לדרוס עבודה שלא נשמרה.
 
-### תא לא מבוצע
+### תא לא מתבצע
 
-**בעיה:** תא תקוע על "In [*]" או לוקח זמן רב מדי
+**בעיה:** התא תקוע במצב "In [*]" או שהביצוע נמשך לנצח
 
 **פתרון:**
 
-1. **הפסק את ה-Kernel**: לחץ על כפתור "Interrupt" או לחץ `I, I`
-2. **הפעל מחדש את ה-Kernel**: תפריט Kernel → Restart
-3. **בדוק לולאות אינסופיות** בקוד שלך
-4. **נקה פלט**: Cell → All Output → Clear
+1. **הפסיקו את פעולת הליבה**: לחצו על הלחצן "Interrupt" או הקישו `I, I`
+2. **הפעילו מחדש את הליבה**: בתפריט Kernel → Restart
+3. **בדקו אם יש לולאות אינסופיות** בקוד שלכם
+4. **נקו את הפלט**: Cell → All Output → Clear
 
-### גרפים לא מוצגים
+### התרשימים לא מוצגים
 
-**בעיה:** גרפי `matplotlib` לא מוצגים במחברת
+**בעיה:** `matplotlib` התרשימים לא מופיעים במחברת
 
 **פתרון:**
 
@@ -244,36 +233,31 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**חלופה לגרפים אינטראקטיביים:**
+**תרשימים אינטראקטיביים אופציונליים:** התקינו את `ipympl` המתאים בסביבה שלכם לפני השימוש בפקודת הקסם הבאה, שפועלת רק במחברות. בדיקות הקורס הרגילות משתמשות בתרשימים סטטיים ואינן דורשות זאת.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## בעיות באפליקציית השאלונים
+## בעיות ביישום החידונים
 
-### npm install נכשל
+### הפקודה npm ci נכשלת
 
-**בעיה:** שגיאות במהלך `npm install`
+**בעיה:** שגיאות במהלך `npm ci`
 
 **פתרון:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### אפליקציית השאלונים לא מופעלת
+השאירו את קובץ הנעילה שנכלל במאגר. אל תמחקו אותו ואל תשתמשו ב `--legacy-peer-deps` כדי להסתיר התנגשות בין תלויות. אם השגיאה קשורה לאימות או לרשת, השתמשו בהגדרות החבילות המאושרות של הארגון שלכם. כללו בפנייה לתמיכה את השגיאה המדויקת ואת גרסאות סביבת הריצה, אך הסירו אסימונים ופרטים של מארחים פרטיים.
+
+### יישום החידון לא מופעל
 
 **בעיה:** `npm run serve` נכשל
 
@@ -281,47 +265,38 @@ npm install --legacy-peer-deps
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### פורט כבר בשימוש
+### הפורט כבר בשימוש
 
-**בעיה:** "Port 8080 is already in use"
+**בעיה:** פורט ברירת המחדל של יישום החידון, 5173, כבר נמצא בשימוש.
 
-**פתרון:**
+**פתרון:** השתמשו בכתובת ש-Vite מציג, שעשויה להשתמש בפורט אחר, או בחרו במפורש פורט פנוי. אל תסיימו תהליך של יישום אחר רק כדי לפנות פורט.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### שאלון לא נטען או דף ריק
+### החידון לא נטען או שהדף ריק
 
-**בעיה:** אפליקציית השאלונים נטענת אך מציגה דף ריק
+**בעיה:** יישום החידון נטען, אך מציג דף ריק
 
 **פתרון:**
 
-1. בדוק שגיאות בקונסול של הדפדפן (F12)
-2. נקה מטמון ועוגיות בדפדפן
-3. נסה דפדפן אחר
-4. ודא ש-JavaScript מופעל
-5. בדוק אם חסמי פרסומות מפריעים
+1. בדקו אם יש שגיאות במסוף הדפדפן (F12)
+2. נקו את המטמון ואת קובצי ה-cookie של הדפדפן
+3. נסו דפדפן אחר
+4. ודאו ש-JavaScript מופעל
+5. בדקו אם חוסמי פרסומות מפריעים
 
 ```bash
 # Rebuild the app
@@ -329,7 +304,7 @@ npm run build
 npm run serve
 ```
 
-## בעיות Git ו-GitHub
+## בעיות ב-Git וב-GitHub
 
 ### Git לא מזוהה
 
@@ -338,12 +313,14 @@ npm run serve
 **פתרון:**
 
 **Windows:**
-- התקן Git מ-[git-scm.com](https://git-scm.com/)
-- הפעל מחדש את הטרמינל לאחר ההתקנה
+
+- התקינו את Git מתוך [git-scm.com](https://git-scm.com/)
+- הפעילו מחדש את המסוף לאחר ההתקנה
 
 **macOS:**
 
-> **הערה:** אם Homebrew לא מותקן, עקוב אחר ההוראות ב-[https://brew.sh/](https://brew.sh/) להתקנה.
+> **הערה:** אם Homebrew אינו מותקן אצלכם, פעלו לפי ההוראות ב [https://brew.sh/](https://brew.sh/) כדי להתקין אותו תחילה.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,12 +330,13 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### כשלי שיבוט
+### השיבוט נכשל
 
 **בעיה:** `git clone` נכשל עם שגיאות אימות
 
@@ -373,9 +351,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### הרשאה נדחתה (publickey)
+### ההרשאה נדחתה (publickey)
 
-**בעיה:** אימות מפתח SSH נכשל
+**בעיה:** אימות באמצעות מפתח SSH נכשל
 
 **פתרון:**
 
@@ -392,9 +370,9 @@ ssh-add ~/.ssh/id_ed25519
 # Add at: https://github.com/settings/keys
 ```
 
-## בעיות תיעוד Docsify
+## בעיות בתיעוד Docsify
 
-### פקודת Docsify לא נמצאה
+### הפקודה Docsify לא נמצאה
 
 **בעיה:** `docsify: command not found`
 
@@ -420,7 +398,7 @@ export PATH="$PATH:/usr/local/bin"
 
 ### התיעוד לא נטען
 
-**בעיה:** Docsify מופעל אך התוכן לא נטען
+**בעיה:** Docsify פועל, אך התוכן לא נטען
 
 **פתרון:**
 
@@ -437,20 +415,20 @@ docsify serve --port 3000
 # Check browser console for errors (F12)
 ```
 
-### תמונות לא מוצגות
+### התמונות לא מוצגות
 
-**בעיה:** תמונות מציגות אייקון קישור שבור
+**בעיה:** בתמונות מופיע סמל של קישור שבור
 
 **פתרון:**
 
-1. בדוק שהנתיבים לתמונות יחסיים
-2. ודא שקבצי התמונות קיימים במאגר
-3. נקה מטמון בדפדפן
-4. בדוק שהסיומות תואמות (רגישות לאותיות במערכות מסוימות)
+1. בדקו שנתיבי התמונות יחסיים
+2. ודאו שקובצי התמונות קיימים במאגר
+3. נקו את מטמון הדפדפן
+4. ודאו שסיומות הקבצים תואמות (בחלק מהמערכות יש הבחנה בין אותיות גדולות לקטנות)
 
-## בעיות נתונים וקבצים
+## בעיות בנתונים ובקבצים
 
-### שגיאות קובץ לא נמצא
+### שגיאות של קובץ שלא נמצא
 
 **בעיה:** `FileNotFoundError` בעת טעינת נתונים
 
@@ -473,9 +451,9 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### שגיאות קריאה של CSV
+### שגיאות בקריאת CSV
 
-**בעיה:** שגיאות בקריאת קבצי CSV
+**בעיה:** שגיאות בקריאת קובצי CSV
 
 **פתרון:**
 
@@ -503,13 +481,14 @@ df = pd.read_csv('file.csv', delimiter=';')
 **פתרון:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -518,20 +497,21 @@ df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
 df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 ```
 
-## בעיות ביצועים
+## בעיות בביצועים
 
-### ביצועים איטיים במחברת
+### ביצועים איטיים של המחברת
 
-**בעיה:** מחברות פועלות באיטיות רבה
+**בעיה:** המחברות פועלות לאט מאוד
 
 **פתרון:**
 
-1. **הפעל מחדש את ה-Kernel ונקה פלט**
+1. **הפעילו מחדש את הליבה ונקו את הפלט**
    - Kernel → Restart & Clear Output
 
-2. **סגור מחברות לא בשימוש**
+2. **סגרו מחברות שאינן בשימוש**
 
-3. **ייעל את הקוד:**
+3. **בצעו אופטימיזציה לקוד:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,22 +523,24 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **דגום מערכי נתונים גדולים:**
+4. **דגמו מערכי נתונים גדולים:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### קריסות דפדפן
+### הדפדפן קורס
 
-**בעיה:** הדפדפן קורס או הופך ללא מגיב
+**בעיה:** הדפדפן קורס או מפסיק להגיב
 
 **פתרון:**
 
-1. סגור כרטיסיות לא בשימוש
-2. נקה מטמון בדפדפן
-3. הגדל את זיכרון הדפדפן (Chrome: `chrome://settings/system`)
-4. השתמש ב-JupyterLab במקום:
+1. סגרו כרטיסיות שאינן בשימוש
+2. נקו את מטמון הדפדפן
+3. הגדילו את הזיכרון הזמין לדפדפן (Chrome: `chrome://settings/system`)
+4. השתמשו ב-JupyterLab במקום:
+
 ```bash
 pip install jupyterlab
 jupyter lab
@@ -566,27 +548,28 @@ jupyter lab
 
 ## קבלת עזרה נוספת
 
-### לפני בקשת עזרה
+### לפני שמבקשים עזרה
 
-1. בדוק את מדריך פתרון הבעיות הזה
-2. חפש [בעיות ב-GitHub](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. עיין ב-[INSTALLATION.md](INSTALLATION.md) וב-[USAGE.md](USAGE.md)
-4. נסה לחפש את הודעת השגיאה באינטרנט
+1. עיינו במדריך הזה לפתרון בעיות
+2. חפשו ב [בעיות ב-GitHub](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. עיינו בקובץ [INSTALLATION.md](INSTALLATION.md) ובקובץ [USAGE.md](USAGE.md)
+4. נסו לחפש את הודעת השגיאה באינטרנט
 
 ### איך לבקש עזרה
 
-כאשר יוצרים בעיה או מבקשים עזרה, כלול:
+כשפותחים דיווח על בעיה או מבקשים עזרה, כללו את הפרטים הבאים:
 
-1. **מערכת הפעלה**: Windows, macOS או Linux (איזו הפצה)
-2. **גרסת Python**: הפעל `python --version`
-3. **הודעת שגיאה**: העתק את הודעת השגיאה המלאה
-4. **שלבים לשחזור**: מה עשית לפני שהשגיאה התרחשה
-5. **מה ניסית**: פתרונות שכבר ניסית
+1. **מערכת הפעלה**: Windows, macOS או Linux (כולל ההפצה)
+2. **גרסת Python**: הריצו `python --version`
+3. **הודעת שגיאה**: העתיקו את הודעת השגיאה המלאה
+4. **שלבים לשחזור**: מה עשיתם לפני שהשגיאה הופיעה
+5. **מה כבר ניסיתם**: פתרונות שכבר ניסיתם
 
 **דוגמה:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,15 +577,14 @@ jupyter lab
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### משאבי קהילה
+### משאבי הקהילה
 
-- **בעיות ב-GitHub**: [צור בעיה](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [הצטרף לקהילה שלנו](https://aka.ms/ds4beginners/discord)
-- **דיונים**: [דיונים ב-GitHub](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
+- **בעיות ב-GitHub**: [דווחו על באג שניתן לשחזר בשיעור או בדוגמה](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [שאלו שאלות על הקורס או על ההתקנה בערוץ הייעודי](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [פורומי שאלות ותשובות](https://docs.microsoft.com/answers/)
 
 ### תיעוד קשור
@@ -610,9 +592,11 @@ jupyter lab
 - [INSTALLATION.md](INSTALLATION.md) - הוראות התקנה
 - [USAGE.md](USAGE.md) - איך להשתמש בתוכנית הלימודים
 - [CONTRIBUTING.md](CONTRIBUTING.md) - איך לתרום
-- [README.md](README.md) - סקירת הפרויקט
+- [README.md](README.md) - סקירה כללית של הפרויקט
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,37 +1,42 @@
-# Feladat: Adattudományi Forgatókönyvek
+# Feladat: Adattudományi helyzetek
 
-Ebben az első feladatban arra kérünk, hogy gondolj át néhány valós életbeli folyamatot vagy problémát különböző problématerületeken, és hogy hogyan tudnád ezeket javítani az adattudományi folyamat segítségével. Gondolj az alábbiakra:
+Ebben az első feladatban arra kérünk, hogy gondolj végig egy valós életből vett folyamatot vagy problémát különböző problématerületeken, és azt, hogyan javíthatnál rajta az adattudományi folyamat segítségével. Gondold át a következőket:
 
-1. Milyen adatokat tudsz gyűjteni?
-1. Hogyan gyűjtenéd ezeket az adatokat?
-1. Hogyan tárolnád az adatokat? Mekkora valószínűleg az adatok mérete?
-1. Milyen betekintéseket nyerhetnél ezekből az adatokból? Milyen döntéseket tudnánk hozni az adatok alapján?
+1. Milyen adatokat gyűjthetsz?
+1. Hogyan gyűjtenéd be őket?
+1. Hogyan tárolnád az adatokat? Mekkora lehet az adatmennyiség?
+1. Milyen következtetéseket vonhatsz le ezekből az adatokból? Milyen döntéseket hozhatunk az adatok alapján?
+1. Mennyi a szükséges minimális adatmennyiség, ki járulhat hozzá, ki férhet hozzá, és mikor törlöd az adatokat? Hogyan hozhatna hátrányos helyzetbe valakit a javasolt döntés?
 
-Próbálj meg 3 különböző problémát/folyamatot átgondolni, és írd le a fenti pontokat mindegyik problématerületre.
+Próbálj meg 3 különböző problémára/folyamatra gondolni, és írd le a fenti pontokat mindegyik problématerületre.
 
-Az alábbiakban néhány problématerület és probléma található, amelyek segíthetnek az elindulásban:
+Íme néhány problématerület és probléma, amelyek segíthetnek az ötletelésben:
 
-1. Hogyan használhatod az adatokat az iskolai oktatási folyamat javítására?
-1. Hogyan használhatod az adatokat a járvány alatti oltások ellenőrzésére?
-1. Hogyan használhatod az adatokat annak biztosítására, hogy hatékonyan dolgozol?
+1. Hogyan használhatod az adatokat az iskolai oktatás javítására?
+1. Hogyan használhatod az adatokat a védőoltások beadásának nyomon követésére a világjárvány idején?
+1. Hogyan használhatod az adatokat annak ellenőrzésére, hogy hatékonyan dolgozol-e?
 
 ## Útmutató
 
-Töltsd ki az alábbi táblázatot (ha szükséges, cseréld le a javasolt problématerületeket sajátjaidra):
+Töltsd ki a következő táblázatot (szükség esetén cseréld le a javasolt problématerületeket a sajátjaidra):
 
-| Problématerület | Probléma | Milyen adatokat gyűjteni | Hogyan tárolni az adatokat | Milyen betekintések/döntések hozhatók | 
-|------------------|----------|--------------------------|----------------------------|---------------------------------------|
-| Oktatás         |          |                          |                            |                                       |
-| Oltás           |          |                          |                            |                                       |
-| Produktivitás   |          |                          |                            |                                       |
+| Problématerület | Probléma | Milyen adatokat gyűjtsünk? | Hogyan tároljuk az adatokat? | Milyen következtetések/és döntések vonhatók le? | 
+|----------------|---------|-----------------------|-----------------------|--------------------------------------|
+| Oktatás | | | | |
+| Védőoltás | | | | |
+| Hatékonyság | | | | |
 
-## Értékelési Kritériumok
+## Értékelési szempontok
 
-Kiemelkedő | Megfelelő | Fejlesztésre szorul
---- | --- | --- |
-Az illető képes volt ésszerű adatforrásokat, adattárolási módokat és lehetséges döntéseket/betekintéseket azonosítani minden problématerületre | A megoldás egyes aspektusai nincsenek részletezve, az adattárolás nem kerül megvitatásra, legalább 2 problématerület leírásra került | Csak az adatmegoldás egyes részei kerültek leírásra, csak egy problématerület került figyelembe vételre.
+Kiváló | Megfelelő | Fejlesztendő
+--- | --- | -- |
+Három területhez tartozik kérdés, adatgyűjtési módszer és adattárolás/és -megőrzési terv, megalapozott következtetés, hozzájárulás és a károk mérséklése | Legalább két területen megvalósítható az adatgyűjtés és a döntéshozatal, de az adatvédelem vagy az értelmezés hiányos | Csak egy terület szerepel, vagy az adatgyűjtés és a döntések nincsenek megindokolva |
+
+Lásd a [referencia-forgatókönyveket](solution/assignment.md) miután elkészítetted a sajátodat. Valódi személyes adatok gyűjtésére nincs szükség.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,339 +1,418 @@
-# Data Science i molnet: "Low code/No code"-metoden
-
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
-|:---:|
-| Data Science i molnet: Low Code - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
-
-Innehållsförteckning:
-
-- [Data Science i molnet: "Low code/No code"-metoden](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Quiz före föreläsningen](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [1. Introduktion](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.1 Vad är Azure Machine Learning?](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.2 Projektet för att förutsäga hjärtsvikt:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.3 Datasetet för hjärtsvikt:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [2. Low code/No code-träning av en modell i Azure ML Studio](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.1 Skapa en Azure ML-arbetsyta](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.2 Beräkningsresurser](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.1 Välja rätt alternativ för dina beräkningsresurser](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.2 Skapa en beräkningskluster](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.3 Ladda datasetet](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.4 Low code/No code-träning med AutoML](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [3. Low code/No code-modellimplementering och användning av endpoints](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.1 Modellimplementering](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.2 Användning av endpoints](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [🚀 Utmaning](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Quiz efter föreläsningen](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Granskning & Självstudier](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Uppgift](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  
-## [Quiz före föreläsningen](https://ff-quizzes.netlify.app/en/ds/quiz/34)
-
-## 1. Introduktion
-### 1.1 Vad är Azure Machine Learning?
-
-Azure-molnplattformen består av över 200 produkter och molntjänster som är utformade för att hjälpa dig att skapa nya lösningar. Dataforskare lägger mycket tid på att utforska och förbereda data samt att testa olika algoritmer för modellträning för att skapa exakta modeller. Dessa uppgifter är tidskrävande och kan ofta leda till ineffektiv användning av dyr hårdvara.
-
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) är en molnbaserad plattform för att bygga och driva lösningar för maskininlärning i Azure. Den innehåller ett brett utbud av funktioner som hjälper dataforskare att förbereda data, träna modeller, publicera prediktiva tjänster och övervaka deras användning. Framför allt ökar den effektiviteten genom att automatisera många av de tidskrävande uppgifterna som är förknippade med modellträning, och den gör det möjligt att använda molnbaserade beräkningsresurser som kan skalas effektivt för att hantera stora datamängder, med kostnader endast när resurserna används.
-
-Azure ML erbjuder alla verktyg som utvecklare och dataforskare behöver för sina arbetsflöden inom maskininlärning. Dessa inkluderar:
-
-- **Azure Machine Learning Studio**: En webbportal i Azure Machine Learning för low-code och no-code-alternativ för modellträning, implementering, automatisering, spårning och hantering av tillgångar. Studion integreras med Azure Machine Learning SDK för en smidig upplevelse.
-- **Jupyter Notebooks**: Snabbt prototypa och testa ML-modeller.
-- **Azure Machine Learning Designer**: Möjliggör drag-and-drop-moduler för att bygga experiment och sedan implementera pipelines i en low-code-miljö.
-- **Automated machine learning UI (AutoML)**: Automatiserar iterativa uppgifter för utveckling av maskininlärningsmodeller, vilket möjliggör skapande av ML-modeller med hög skala, effektivitet och produktivitet, samtidigt som modellkvaliteten bibehålls.
-- **Data Labelling**: Ett assisterat ML-verktyg för att automatiskt märka data.
-- **Maskininlärningstillägg för Visual Studio Code**: Ger en fullständig utvecklingsmiljö för att bygga och hantera ML-projekt.
-- **Maskininlärning CLI**: Ger kommandon för att hantera Azure ML-resurser från kommandoraden.
-- **Integration med open-source-ramverk** som PyTorch, TensorFlow, Scikit-learn och många fler för träning, implementering och hantering av hela processen för maskininlärning.
-- **MLflow**: Ett open-source-bibliotek för att hantera livscykeln för dina experiment inom maskininlärning. **MLFlow Tracking** är en komponent i MLflow som loggar och spårar dina träningskörningsmetrik och modellartefakter, oavsett experimentets miljö.
-
-### 1.2 Projektet för att förutsäga hjärtsvikt:
-
-Att skapa och bygga projekt är utan tvekan det bästa sättet att testa dina färdigheter och kunskaper. I denna lektion ska vi utforska två olika sätt att bygga ett datavetenskapsprojekt för att förutsäga hjärtsvikt i Azure ML Studio, genom Low code/No code och genom Azure ML SDK, som visas i följande schema:
-
-![projekt-schema](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/project-schema.PNG)
-
-Varje metod har sina egna fördelar och nackdelar. Low code/No code-metoden är enklare att börja med eftersom den innebär interaktion med en GUI (grafiskt användargränssnitt) och kräver ingen tidigare kodkunskap. Denna metod möjliggör snabb testning av projektets genomförbarhet och skapande av POC (Proof Of Concept). Men när projektet växer och behöver bli produktionsklart är det inte hållbart att skapa resurser via GUI. Då behöver vi programmera och automatisera allt, från skapandet av resurser till implementeringen av en modell. Här blir kunskap om hur man använder Azure ML SDK avgörande.
-
-|                   | Low code/No code | Azure ML SDK              |
-|-------------------|------------------|---------------------------|
-| Kodkunskap        | Ej nödvändig     | Nödvändig                 |
-| Utvecklingstid    | Snabb och enkel  | Beror på kodkunskap       |
-| Produktionsklar   | Nej              | Ja                        |
-
-### 1.3 Datasetet för hjärtsvikt: 
-
-Kardiovaskulära sjukdomar (CVD) är den främsta dödsorsaken globalt och står för 31% av alla dödsfall världen över. Miljö- och beteenderiskfaktorer som tobaksanvändning, ohälsosam kost och fetma, fysisk inaktivitet och skadlig alkoholkonsumtion kan användas som funktioner för uppskattningsmodeller. Att kunna uppskatta sannolikheten för att utveckla en CVD kan vara mycket användbart för att förebygga attacker hos högriskpersoner.
-
-Kaggle har gjort ett [dataset för hjärtsvikt](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data) offentligt tillgängligt, som vi ska använda för detta projekt. Du kan ladda ner datasetet nu. Det är ett tabellformat dataset med 13 kolumner (12 funktioner och 1 målvariabel) och 299 rader. 
-
-|    | Variabelnamn              | Typ             | Beskrivning                                               | Exempel           |
-|----|---------------------------|-----------------|-----------------------------------------------------------|-------------------|
-| 1  | age                       | numerisk        | Patientens ålder                                         | 25                |
-| 2  | anaemia                   | boolean         | Minskning av röda blodkroppar eller hemoglobin           | 0 eller 1         |
-| 3  | creatinine_phosphokinase  | numerisk        | Nivå av CPK-enzym i blodet                               | 542               |
-| 4  | diabetes                  | boolean         | Om patienten har diabetes                                | 0 eller 1         |
-| 5  | ejection_fraction         | numerisk        | Procentandel blod som lämnar hjärtat vid varje kontraktion | 45                |
-| 6  | high_blood_pressure       | boolean         | Om patienten har högt blodtryck                         | 0 eller 1         |
-| 7  | platelets                 | numerisk        | Trombocyter i blodet                                     | 149000            |
-| 8  | serum_creatinine          | numerisk        | Nivå av serumkreatinin i blodet                         | 0.5               |
-| 9  | serum_sodium              | numerisk        | Nivå av serumnatrium i blodet                           | jun               |
-| 10 | sex                       | boolean         | Kvinna eller man                                         | 0 eller 1         |
-| 11 | smoking                   | boolean         | Om patienten röker                                      | 0 eller 1         |
-| 12 | time                      | numerisk        | Uppföljningsperiod (dagar)                              | 4                 |
-|----|---------------------------|-----------------|-----------------------------------------------------------|-------------------|
-| 21 | DEATH_EVENT [Målvariabel] | boolean         | Om patienten dör under uppföljningsperioden             | 0 eller 1         |
-
-När du har datasetet kan vi börja projektet i Azure.
-
-## 2. Low code/No code-träning av en modell i Azure ML Studio
-### 2.1 Skapa en Azure ML-arbetsyta
-För att träna en modell i Azure ML måste du först skapa en Azure ML-arbetsyta. Arbetsytan är den översta resursen för Azure Machine Learning och ger en central plats för att arbeta med alla artefakter du skapar när du använder Azure Machine Learning. Arbetsytan håller en historik över alla träningskörningar, inklusive loggar, metrik, utdata och en ögonblicksbild av dina skript. Du använder denna information för att avgöra vilken träningskörning som producerar den bästa modellen. [Läs mer](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-Det rekommenderas att använda den mest uppdaterade webbläsaren som är kompatibel med ditt operativsystem. Följande webbläsare stöds:
-
-- Microsoft Edge (Den nya Microsoft Edge, senaste versionen. Inte Microsoft Edge legacy)
-- Safari (senaste versionen, endast Mac)
-- Chrome (senaste versionen)
-- Firefox (senaste versionen)
-
-För att använda Azure Machine Learning, skapa en arbetsyta i din Azure-prenumeration. Du kan sedan använda denna arbetsyta för att hantera data, beräkningsresurser, kod, modeller och andra artefakter relaterade till dina arbetsflöden inom maskininlärning.
-
-> **_OBS:_** Din Azure-prenumeration kommer att debiteras en liten summa för datalagring så länge som Azure Machine Learning-arbetsytan finns i din prenumeration, så vi rekommenderar att du tar bort arbetsytan när du inte längre använder den.
-
-1. Logga in på [Azure-portalen](https://ms.portal.azure.com/) med de Microsoft-uppgifter som är kopplade till din Azure-prenumeration.
-2. Välj **＋Skapa en resurs**
-   
-   ![arbetsyta-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-1.PNG)
-
-   Sök efter Machine Learning och välj Machine Learning-kortet
-
-   ![arbetsyta-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-2.PNG)
-
-   Klicka på skapa-knappen
-
-   ![arbetsyta-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-3.PNG)
-
-   Fyll i inställningarna enligt följande:
-   - Prenumeration: Din Azure-prenumeration
-   - Resursgrupp: Skapa eller välj en resursgrupp
-   - Arbetsytans namn: Ange ett unikt namn för din arbetsyta
-   - Region: Välj den geografiska regionen närmast dig
-   - Lagringskonto: Notera det nya standardlagringskontot som kommer att skapas för din arbetsyta
-   - Nyckelvalv: Notera det nya standardnyckelvalvet som kommer att skapas för din arbetsyta
-   - Application insights: Notera den nya standardresursen för application insights som kommer att skapas för din arbetsyta
-   - Containerregister: Ingen (ett kommer att skapas automatiskt första gången du implementerar en modell till en container)
-
-    ![arbetsyta-4](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-4.PNG)
-
-   - Klicka på skapa + granska och sedan på skapa-knappen
-3. Vänta på att din arbetsyta ska skapas (detta kan ta några minuter). Gå sedan till den i portalen. Du kan hitta den via Azure-tjänsten Machine Learning.
-4. På översiktssidan för din arbetsyta, starta Azure Machine Learning Studio (eller öppna en ny webbläsarflik och navigera till https://ml.azure.com), och logga in på Azure Machine Learning Studio med ditt Microsoft-konto. Om du blir ombedd, välj din Azure-katalog och prenumeration samt din Azure Machine Learning-arbetsyta.
-   
-![arbetsyta-5](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-5.PNG)
-
-5. I Azure Machine Learning Studio, växla ☰-ikonen längst upp till vänster för att visa de olika sidorna i gränssnittet. Du kan använda dessa sidor för att hantera resurserna i din arbetsyta.
-
-![arbetsyta-6](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-6.PNG)
-
-Du kan hantera din arbetsyta via Azure-portalen, men för dataforskare och ingenjörer inom maskininlärningsdrift erbjuder Azure Machine Learning Studio ett mer fokuserat användargränssnitt för att hantera arbetsytans resurser.
-
-### 2.2 Beräkningsresurser
-
-Beräkningsresurser är molnbaserade resurser där du kan köra modellträning och datautforskningsprocesser. Det finns fyra typer av beräkningsresurser du kan skapa:
-
-- **Beräkningsinstanser**: Utvecklingsarbetsstationer som dataforskare kan använda för att arbeta med data och modeller. Detta innebär skapandet av en virtuell maskin (VM) och start av en notebook-instans. Du kan sedan träna en modell genom att kalla på en beräkningskluster från notebooken.
-- **Beräkningskluster**: Skalbara kluster av virtuella maskiner för on-demand bearbetning av experimentkod. Du kommer att behöva detta när du tränar en modell. Beräkningskluster kan också använda specialiserade GPU- eller CPU-resurser.
-- **Inferenskluster**: Implementeringsmål för prediktiva tjänster som använder dina tränade modeller.
-- **Bifogad beräkningsresurs**: Länkar till befintliga Azure-beräkningsresurser, såsom virtuella maskiner eller Azure Databricks-kluster.
-
-#### 2.2.1 Välja rätt alternativ för dina beräkningsresurser
-
-Det finns några viktiga faktorer att tänka på när du skapar en beräkningsresurs, och dessa val kan vara avgörande.
-
-**Behöver du CPU eller GPU?**
-
-En CPU (Central Processing Unit) är den elektroniska kretsen som utför instruktioner i ett datorprogram. En GPU (Graphics Processing Unit) är en specialiserad elektronisk krets som kan köra grafikrelaterad kod i mycket hög hastighet.
-
-Den huvudsakliga skillnaden mellan CPU- och GPU-arkitektur är att en CPU är designad för att hantera ett brett spektrum av uppgifter snabbt (mätt i CPU-klockfrekvens), men är begränsad i antalet samtidiga uppgifter som kan köras. GPU:er är designade för parallell databehandling och är därför mycket bättre på djupinlärningsuppgifter.
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| Mindre kostsam                          | Dyrare                     |
-| Lägre nivå av samtidighet               | Högre nivå av samtidighet  |
-| Långsammare vid träning av djupinlärningsmodeller | Optimal för djupinlärning |
-
-**Klusterstorlek**
-
-Större kluster är dyrare men ger bättre respons. Om du har tid men begränsad budget bör du börja med ett mindre kluster. Omvänt, om du har pengar men ont om tid, bör du börja med ett större kluster.
-
-**VM-storlek**
-
-Beroende på dina tids- och budgetbegränsningar kan du variera storleken på RAM, disk, antal kärnor och klockfrekvens. Att öka alla dessa parametrar blir dyrare, men ger bättre prestanda.
-
-**Dedikerade eller lågprioriterade instanser?**
-
-En lågprioriterad instans innebär att den är avbrytbar: Microsoft Azure kan i princip ta dessa resurser och tilldela dem till en annan uppgift, vilket avbryter ditt jobb. En dedikerad instans, eller icke-avbrytbar, innebär att jobbet aldrig kommer att avslutas utan ditt tillstånd. Detta är ytterligare en övervägning mellan tid och pengar, eftersom avbrytbara instanser är billigare än dedikerade.
-
-#### 2.2.2 Skapa ett beräkningskluster
-
-I [Azure ML-arbetsytan](https://ml.azure.com/) som vi skapade tidigare, gå till "Compute" och du kommer att kunna se de olika beräkningsresurserna vi just diskuterade (dvs. beräkningsinstanser, beräkningskluster, inferenskluster och bifogade beräkningar). För detta projekt behöver vi ett beräkningskluster för modellträning. I Studio, klicka på menyn "Compute", sedan fliken "Compute cluster" och klicka på knappen "+ New" för att skapa ett beräkningskluster.
-
-![22](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-1.PNG)
-
-1. Välj dina alternativ: Dedikerad vs lågprioriterad, CPU eller GPU, VM-storlek och antal kärnor (du kan behålla standardinställningarna för detta projekt).
-2. Klicka på knappen "Next".
-
-![23](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-2.PNG)
-
-3. Ge klustret ett namn.
-4. Välj dina alternativ: Minsta/maximala antal noder, inaktiva sekunder innan nedskalning, SSH-åtkomst. Observera att om det minsta antalet noder är 0, sparar du pengar när klustret är inaktivt. Observera att ju högre antal maximala noder, desto kortare blir träningstiden. Det rekommenderade maximala antalet noder är 3.  
-5. Klicka på knappen "Create". Detta steg kan ta några minuter.
-
-![29](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-3.PNG)
-
-Fantastiskt! Nu när vi har ett beräkningskluster behöver vi ladda upp data till Azure ML Studio.
-
-### 2.3 Ladda upp datasetet
-
-1. I [Azure ML-arbetsytan](https://ml.azure.com/) som vi skapade tidigare, klicka på "Datasets" i vänstermenyn och klicka på knappen "+ Create dataset" för att skapa ett dataset. Välj alternativet "From local files" och välj det Kaggle-dataset vi laddade ner tidigare.
-   
-   ![24](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-1.PNG)
-
-2. Ge ditt dataset ett namn, en typ och en beskrivning. Klicka på "Next". Ladda upp data från filer. Klicka på "Next".
-   
-   ![25](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-2.PNG)
-
-3. I schemat, ändra datatypen till Boolean för följande funktioner: anaemia, diabetes, high blood pressure, sex, smoking och DEATH_EVENT. Klicka på "Next" och sedan på "Create".
-   
-   ![26](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-3.PNG)
-
-Bra! Nu när datasetet är på plats och beräkningsklustret är skapat kan vi börja träna modellen!
-
-### 2.4 Lågkod/Ingen kod-träning med AutoML
-
-Traditionell utveckling av maskininlärningsmodeller är resurskrävande, kräver betydande domänkunskap och tid för att producera och jämföra dussintals modeller. Automatiserad maskininlärning (AutoML) är processen att automatisera de tidskrävande, iterativa uppgifterna vid utveckling av maskininlärningsmodeller. Det gör det möjligt för dataforskare, analytiker och utvecklare att bygga ML-modeller med hög skala, effektivitet och produktivitet, samtidigt som modellkvaliteten upprätthålls. Det minskar tiden det tar att få produktionsklara ML-modeller, med stor enkelhet och effektivitet. [Läs mer](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. I [Azure ML-arbetsytan](https://ml.azure.com/) som vi skapade tidigare, klicka på "Automated ML" i vänstermenyn och välj datasetet du just laddade upp. Klicka på "Next".
-
-   ![27](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-1.PNG)
-
-2. Ange ett nytt experimentnamn, målkollumnen (DEATH_EVENT) och beräkningsklustret vi skapade. Klicka på "Next".
-   
-   ![28](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-2.PNG)
-
-3. Välj "Classification" och klicka på "Finish". Detta steg kan ta mellan 30 minuter och 1 timme, beroende på storleken på ditt beräkningskluster.
-    
-    ![30](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-3.PNG)
-
-4. När körningen är klar, klicka på fliken "Automated ML", klicka på din körning och klicka på algoritmen i kortet "Best model summary".
-    
-    ![31](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-4.PNG)
-
-Här kan du se en detaljerad beskrivning av den bästa modellen som AutoML genererade. Du kan också utforska andra modeller som genererades i fliken "Models". Ta några minuter för att utforska modellerna i "Explanations (preview)"-knappen. När du har valt den modell du vill använda (här väljer vi den bästa modellen som valts av AutoML), kommer vi att se hur vi kan distribuera den.
-
-## 3. Lågkod/Ingen kod-modellutplacering och endpoint-konsumtion
-### 3.1 Modellutplacering
-
-Gränssnittet för automatiserad maskininlärning gör det möjligt att distribuera den bästa modellen som en webbtjänst i några få steg. Utplacering innebär att integrera modellen så att den kan göra förutsägelser baserat på ny data och identifiera potentiella möjligheter. För detta projekt innebär utplacering till en webbtjänst att medicinska applikationer kommer att kunna använda modellen för att göra liveförutsägelser om deras patienters risk för hjärtinfarkt.
-
-I beskrivningen av den bästa modellen, klicka på knappen "Deploy".
-    
-![deploy-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-1.PNG)
-
-15. Ge den ett namn, en beskrivning, beräkningstyp (Azure Container Instance), aktivera autentisering och klicka på "Deploy". Detta steg kan ta cirka 20 minuter att slutföra. Utplaceringsprocessen innefattar flera steg, inklusive registrering av modellen, generering av resurser och konfigurering av dem för webbtjänsten. Ett statusmeddelande visas under "Deploy status". Välj "Refresh" regelbundet för att kontrollera utplaceringsstatusen. Den är distribuerad och körs när statusen är "Healthy".
-
-![deploy-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-2.PNG)
-
-16. När den har distribuerats, klicka på fliken "Endpoint" och klicka på den endpoint du just distribuerade. Här kan du hitta alla detaljer du behöver veta om endpointen.
-
-![deploy-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-3.PNG)
-
-Fantastiskt! Nu när vi har en modell distribuerad kan vi börja konsumera endpointen.
-
-### 3.2 Konsumtion av endpoint
-
-Klicka på fliken "Consume". Här hittar du REST-endpointen och ett Python-skript i konsumtionsalternativet. Ta dig tid att läsa Python-koden.
-
-Detta skript kan köras direkt från din lokala maskin och kommer att konsumera din endpoint.
-
-![35](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/consumption-1.PNG)
-
-Ta en stund att granska dessa två kodrader:
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
+# Datavetenskap i molnet: vägen med lite kod/och utan kod
+
+## Introduktion
+
+Du har övat på att samla in, analysera och kommunicera data. Använd nu samma
+beslut i **Azure Machine Learning Studio** för att konfigurera ett klassiskt
+tabellbaserat AutoML-experiment. AutoML testar algoritmer och inställningar; du avgör fortfarande
+om data, mål och utvärdering är lämpliga.
+
+Den lokala förberedelsen kan slutföras utan ett Azure-konto. Träning och
+valfri distribution använder betalda resurser och kräver uttryckligt godkännande.
+Dataskapande, begränsad träning, granskning av resultat och modellregistrering har
+kontrollerats i en fullständig webbläsare. Valfri driftsättning klarade SDK- och HTTPS-kontroller,
+men webbläsarens testpanel rapporterade ett nätverksfel. Distributions- och
+valideringsposten nedan förklarar den begränsningen. UI-etiketter kan variera; använd de
+länkade officiella guiderna och dokumentera skillnader i stället för att gissa dig igenom en
+betald åtgärd.
+
+[Quiz före lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+
+## Lärandemål
+
+Du kommer att beskriva ett klassificeringsproblem, granska en versionshanterad datatillgång,
+konfigurera en liten AutoML-sökning och tolka dess valideringsresultat. Dessa
+färdigheter kan användas i lektion 19:s arbetsflöde med Python SDK v2 på samma plattform.
+
+Du får också lära dig att skilja träning från valfri inferens och att föra en
+städningslogg. En lyckad åtgärd i gränssnittet är inget bevis för att en modell är
+säker eller användbar för den avsedda populationen.
+
+## Begreppslig grund
+
+Ett **experiment** grupperar relaterade träningsjobb. Ett **jobb** är en specifik körning,
+och dess **underordnade jobb** är försöken som testar olika modeller. En **data
+tillgång** namnger en datamängd och version så att du senare kan spåra indata.
+
+Vårt exempel använder den historiska datamängden Heart Failure Clinical Records.
+`DEATH_EVENT` är dödsfall under uppföljningen bland patienter som redan hade hjärtsvikt
+– inte en hjärtinfarkt och inte insjuknande i hjärtsvikt. Detta är endast en
+övning för lärande, inte en medicinsk prediktionstjänst. Uppföljningsperioderna varierar,
+kohorten är liten och en binär klassificeringsövning ersätter inte överlevnadsanalys
+eller klinisk validering.
+
+```text
+Define prediction time → validate data → separate final test rows
+→ configure AutoML → inspect validation results → record lineage
+→ optionally test HTTPS inference → verify cleanup
 ```
-Variabeln `url` är REST-endpointen som finns i konsumtionsfliken och variabeln `api_key` är den primära nyckeln som också finns i konsumtionsfliken (endast om du har aktiverat autentisering). Detta är hur skriptet kan konsumera endpointen.
 
-18. När du kör skriptet bör du se följande utdata:
-    ```python
-    b'"{\\"result\\": [true]}"'
-    ```
-Detta betyder att förutsägelsen av hjärtsvikt för den givna datan är sann. Detta är logiskt eftersom om du tittar närmare på datan som automatiskt genereras i skriptet, är allt satt till 0 och falskt som standard. Du kan ändra datan med följande inmatningsprov:
+## 1. Förstå och förbered data
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
+Börja med att avgöra vilka uppgifter som skulle finnas tillgängliga när en prediktion görs. I den här
+övningen använder vi baslinjemätningar och utesluter uppföljningstid `time`.
+Att inkludera ett mätvärde som blir känt först senare är **läckage av information vid
+prediktionstillfället**: det kan få valideringen att se bättre ut utan att hjälpa en verklig prediktion.
+
+Den ursprungliga CSV-filen har dessa 13 kolumner. Behåll numeriska binära kolumner som 0/1;
+ändra dem inte godtyckligt till strängar eller booleska JSON-värden mellan
+träning och inferens.
+
+| Kolumn | Betydelse / enheter |
+| --- | --- |
+| `age` | Ålder i år |
+| `anaemia` | Minskning av röda blodkroppar eller hemoglobin, kodad som 0/1 |
+| `creatinine_phosphokinase` | CPK-enzymnivå, mcg/L enligt källbeskrivningen |
+| `diabetes` | Diabetesindikator, 0/1 |
+| `ejection_fraction` | Andelen blod som lämnar hjärtat vid varje sammandragning |
+| `high_blood_pressure` | Hypertoniindikator, 0/1 |
+| `platelets` | Trombocyter, kilotrombocyter/mL enligt källbeskrivningen |
+| `serum_creatinine` | Serumkreatinin, mg/dL |
+| `serum_sodium` | Serumnatrium, mEq/L |
+| `sex` | Källans binära könskodning; dra inte slutsatser om en heltäckande könsdefinition |
+| `smoking` | Rökindikator, 0/1 |
+| `time` | Uppföljningsperiod i dagar; uteslut från baslinjens prediktorer |
+| `DEATH_EVENT` | Dödsfall under uppföljningen, 0/1; mål, aldrig en indatafunktion |
+
+Använd [UCI-datamängden](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+([nedladdnings-ZIP-filen](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+En [Kaggle-spegel](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+är en alternativ källa endast om CSV-filen stämmer med kontrollsumman nedan.
+Ange [CC BY 4.0-erkännandet](https://creativecommons.org/licenses/by/4.0/)
+och ange källan: Chicco och Jurman (2020), *Maskininlärning kan förutsäga
+överlevnad hos patienter med hjärtsvikt utifrån enbart serumkreatinin och ejektionsfraktion
+ensamt*. Den ursprungliga kliniska kohorten beskrivs i den länkade
+dokumentationen för datamängden. Artikelns titel är inte ett kliniskt godkännande.
+
+Den kontrollerade källan innehåller **299 rader, 203 nollor och 96 ettor i målet**. Dess CSV-fils
+SHA-256 är:
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+Använd [de lokala förberedelseanvisningarna i lektion 19](../19-Azure/README.md#acquire-and-prepare-the-data)
+för att få den exakta uppdelningen med 239 rader för träning och/60 rader för test. Att köra den lilla lokala
+hjälpfunktionen är en valfri förberedelse för den här lektionen med lite kod, inte Azure SDK-träning.
+En lärare kan tillhandahålla de förberedda mapparna och manifestet till deltagare som
+föredrar ett helt UI-baserat arbetsflöde. Byt inte i tysthet ut datamängden mot en overifierad
+variant.
+
+Ladda endast upp `artifacts/train` mappen. Den innehåller `records.csv`, med 11
+baslinjeprediktorer och `DEATH_EVENT`, samt en `MLTable` fil. `MLTable` är en liten
+textfil med läsanvisningar: den anger CSV-filen och dess avgränsare,
+kodning, rubriker och heltalstyp för `DEATH_EVENT`. CSV-text innehåller inte
+kolumntyper. Utan en uttrycklig konvertering till heltal kan Studio härleda decimaltal som
+etiketter och avvisa dem för klassificering, även när alla värden är 0 eller 1.
+Studios **Table (mltable)** arbetsflöde kräver den här filen tillsammans med data;
+det räcker inte att bara ladda upp CSV-filen.
+
+Kontrollera att den här mappen bara innehåller de två filerna och att `time` har
+tagits bort från CSV-filen. Behåll `artifacts/test/records.csv` och `request.json` lokala
+för den slutliga utvärderingen. Det finns 19 positiva testfall. Ladda inte upp hela
+artefaktmappen, eftersom den skulle blanda tränings- och testrader.
+
+## 2. Konfigurera ett litet Studio-experiment
+
+Innan du går in i Studio ska ni komma överens om en befintlig arbetsyta, prenumeration,/resurs
+grupp, region, administratörsgodkända behörigheter, CPU-kvot, kostnadsbudget
+och ansvarig för rensning. Skapa inte en arbetsyta eller begär en bred Owner-roll
+bara för att kringgå ett behörighetsfel. Ett prenumerationserbjudande eller en kredit
+garanterar inte att experimentet är kostnadsfritt.
+
+Logga in på [Azure Machine Learning Studio](https://ml.azure.com) först efter
+godkännande. Den [officiella handledningen utan kod](https://learn.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?view=azureml-api-2)
+beskriver skärmarna för att skapa jobb, men använder en **annan datamängd**. En del av
+distributionsexemplen på den sidan beskriver fortfarande ACI/med inaktiverad autentisering
+för driftsättning; **använd inte de inställningarna här**. Vår valfria distribution följer i stället
+den aktuella guiden för hanterade MLflow-slutpunkter.
+
+Använd en fullständig webbläsare för interaktiv inloggning och slutför eventuella Windows Hello-,
+säkerhetsnyckel- eller multifaktoruppmaningar där. Kontrollera **Profil** och **Byt
+katalog** så att webbläsaren använder det godkända kontot, katalogen och prenumerationen.
+Autentisering med Azure CLI är separat: en fungerande CLI-session bekräftar inte
+vilket konto Studio använder.
+
+1. Välj den godkända arbetsytan. Gå till **Redigering → Automatiserad ML → Nytt
+   Automatiserat ML-jobb**. Den kontrollerade guiden grupperar inställningarna under **Tränings
+   metod**, **Grundläggande inställningar**, **Uppgiftstyp och data**, **Uppgiftsinställningar**,
+   **Beräkning** och **Granska**. Välj automatiserad träning om du blir ombedd att välja metod.
+2. Under **Grundläggande inställningar**, namnger du ett experiment, till exempel `heart-failure-education`
+   och ger jobbet ett unikt namn som du dokumenterar.
+3. Under **Uppgiftstyp och data**, väljer du **Klassificering**. För en ny tillgång
+   väljer du **Skapa** och ger den namnet `heart-failure-baseline-studio`. Om namnet
+   redan finns låter du jobbvägvisaren vara öppen och öppnar arbetsytans **Data**
+   lista på en annan webbläsarflik. Välj den befintliga tillgången och välj
+   **Ny version** i stället för att skapa en dubblett med samma namn. I båda arbetsflödena behåller du
+   **Table (mltable)** som typ och väljer sedan **Från lokala filer**.
+4. Välj det godkända datalagret och därefter **Ladda upp mapp** och välj endast
+   `artifacts/train`. Dess `MLTable` måste referera till `./records.csv` med kommatecken som
+   avgränsare, UTF-8-kodning, rubriker på första raden och heltalskonvertering för
+   `DEATH_EVENT`; förberedelsehjälpen skriver dessa inställningar. Bekräfta att båda
+   filerna har laddats upp och att
+   **Skriv över om den redan finns** är avmarkerat. Detta arbetsflöde använder `MLTable`
+   läsanvisningarna i stället för en separat skärm för CSV-format.
+5. Granska och skapa tillgången. En ny tillgång börjar med version `1`; en korrigering
+   skapar en ny version. Dokumentera dess typ, ID och version. Gå tillbaka till jobbvägvisaren,
+   välj **Uppdatera** datalistan och välj uttryckligen tillgången igen:
+   en uppdatering kan behålla det tidigare valet. Skriv inte över filer
+   som ligger till grund för en tidigare version. Det separata namnet förhindrar förväxling med lektion 19:s
+   `heart-failure-baseline-train:1` MLTable. Kontrollera att källfilen har 239 rader
+   och 12 numeriska kolumner, med båda målkategorierna och utan `time`, och granska
+   kolumnerna som Studio läser in innan träningen.
+6. Välj `DEATH_EVENT` som mål och kontrollera att Studio anger typen heltal,
+   inte **Decimal**. Välj **AUCWeighted** som primärt mått
+   (SDK-stavning: `AUC_weighted`). Välj **k-faldig korsvalidering** och ange
+   **Antal korsvalideringar** till **3**. Om du ändrar datavalet kan detta fält
+   återställas, så kontrollera det igen före inskickning. Låt **Testdata** vara
+   **None**; använd inte den undanhållna testfilen för modellval.
+7. Öppna **Visa ytterligare konfigurationsinställningar**. Avmarkera **Förklara bästa
+   modell** och **Aktivera stapling av ensembler**. Inaktivera **Använd alla modeller som stöds
+   modeller**, och välj sedan **LogisticRegression** och **RandomForest** under
+   **Tillåtna modeller**. Lämna det valfria fältet **Positiv klassetikett** tomt för
+   automatiskt val. Det är en modellinställning, inte ett inloggningsfält: stäng
+   förslag från lösenordshanteraren och ta bort eventuella automatiskt ifyllda kontouppgifter.
+   Spara inställningarna. Dokumentera en motsvarande blocklista om gränssnittet
+   erbjuder det i stället.
+8. Fäll ut **Begränsningar**. Ange **Maximalt antal försök** till **3**, **Maximalt antal samtidiga försök**
+   till **1**, **Maximalt antal noder** till **1**, **Tidsgräns för experiment (minuter)** till **20**
+   och **Tidsgräns för iteration (minuter)** till **15**. Det kontrollerade Studio-gränssnittet
+   avvisar iterationstidsgränser under 15 minuter; kopiera inte SDK-exemplets
+   femminutersgräns till det här fältet. Kontrollera om det visas meddelanden om fältvalidering
+   innan du fortsätter.
+9. Välj ett godkänt CPU- **beräkningskluster**, med minst **0**, högst **1** nod,
+   och **120 sekunder** innan nedskalning vid inaktivitet. Använd inte en beräkningsinstans som körs permanent
+   eller ogranskade standardinställningar för serverlös beräkning. Välj faktisk SKU
+   först efter att ha kontrollerat minne, pris, regional kapacitet och kvot.
+10. Granska alla inställningar innan du **skickar in träningsjobbet**. Om det aktuella gränssnittet inte kan
+    uttrycka begränsningarna ska du avbryta före inskickning och använda den uttryckliga SDK v2-
+    konfigurationen i lektion 19 i stället för att godta obegränsade standardinställningar.
+
+Det kontrollerade Studio-gränssnittet visar en omkopplare för stapling, men ingen separat omkopplare för röstning.
+Båda metoderna kombinerar tränade modeller; att endast inaktivera stapling visar inte
+att röstning är inaktiverad. Ett jobb med röstningsensemble kan lägga till arbete efter
+sökförsöken. SDK-profilen i lektion 19 inaktiverar uttryckligen båda metoderna och
+använder femminutersgränser för försöken. Välj den profil som passar din godkända
+budget i stället för att behandla konfigurationerna som likvärdiga.
+
+Övervaka jobbet och kostnaden. Om körningen inte är klar efter 30 minuter väggtid ska du avbryta
+den i Studio, verifiera avbrytandet och sedan rensa upp. Sökningens tidsgränser är ingen
+hård utgiftsgräns: etablering, förklaringar och andra åtgärder kan ta extra tid
+och medföra extra kostnader. En liten budget kan helt rimligt ta slut utan att en modell blir färdig.
+
+## 3. Granska resultatet, inte bara topplistan
+
+När det överordnade jobbet har statusen **Slutfört**, öppnar du **Modeller + underordnade jobb** och granskar
+det valda försöks **mått**. Dokumentera ID:n för det överordnade jobbet och det underordnade jobbet, träningsdata-
+versionen, den lösta miljöversionen, måttet och valideringsmetoden.
+Granska förväxlingsmatrisen och återkallelsen för varje klass, liksom AUC.
+
+”Bäst” betyder bäst bland de försökta modellerna enligt det här måttet – inte bäst möjligt,
+opartisk eller kliniskt giltig. Funktionsförklaringar beskriver den anpassade modellens
+beteende, inte orsakssamband. Att skapa förklaringar är ett valfritt
+jobb med separat budget.
+
+I det valda underordnade jobbets **Utdata + loggar**, letar du upp MLflow-modellmappen
+som innehåller `MLmodel`, dess signatur, `conda.yaml`, `python_env.yaml`,
+`requirements.txt` och den sparade modellen. Läs körningens metadata tillsammans med
+funktionsnamnen; träningskörningen är separat från din lokala Python-
+miljö.
+
+Öppna det underordnade jobbets verktygsfält och välj **Fler kommandon → Registrera modell**. Välj den namngivna
+utdata som innehåller mappen, bekräfta **MLflow** som typ och ange ett modell-
+namn och version. Granska innan du väljer **Registrera**. Följ länken för lyckad registrering och kontrollera
+modellens typ, version och länken **Skapad av jobb** mot det valda underordnade jobbet.
+Om artefakterna saknas ska du undersöka jobbet i stället för att välja en annan
+slumpmässig pickle. Jämför med
+[den officiella registreringsguiden](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+
+## 4. Valfri HTTPS-distribution och rensning
+
+Du kan slutföra utbildningslektionen utan att låta en webbtjänst fortsätta köras.
+Distribution är valfri och har separata kvot-/behörighets-/och budgetkrav.
+Hanterade onlinetjänster kan debiteras även när inga förfrågningar kommer in.
+
+Om du vill prova inferens använder du **Endpoints → Real-time endpoints → Create** och väljer
+den registrerade MLflow-modellen. Välj **More options** i stället för att direkt
+skicka in panelen för snabbdistribution: standardinställningen var markerad för tre instanser.
+Under **Endpoint**, väljer du ett unikt namn, **Managed** compute och **Microsoft Entra
+tokenbaserad (Azure AD)** autentisering (`aad_token`). Kontrollera att den inloggade
+identiteten har behörighet att poängsätta. Granska distributions- och beräkningsinställningarna,
+inklusive exakt en godkänd tjänstinstans, innan du skickar in något.
+
+MLflow-distribution utan kod kan skapa en poängsättningsmiljö utifrån modellen.
+Granska dess beroenden och organisationens godkända paketkällor innan du
+tillåter en version. Lektion 19 tillhandahåller i stället en matchad Microsoft-kurerad
+miljö med en uttrycklig poängsättningsadapter och verifierar de nedladdade modell-
+artefakterna.
+
+I den avancerade guiden har steget **Code + environment** en växel för **Customize environment
+och poängsättningsskript** . För den uttryckliga vägen väljer du
+[poängsättningsadaptern från lektion 19](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) och den exakta kurerade
+miljöversion som registrerats för modellen. Ersätt den inte med den senaste versionen i väljaren. I det granskade gränssnittet
+visades `ai-ml-automl:65` , men
+filtrering efter modellens matchade version `41` gav inga resultat. Den
+versionshanterade registerwebbsidan och SDK-referensen fanns fortfarande tillgängliga. Om den version eller de autentiseringsinställningar som krävs inte är tillgängliga i guiden ska du avbryta innan
+och i stället använda den uttryckliga SDK-konfigurationen från lektion 19 efter godkännande. Du ska inte
+**Deploy** och använda den uttryckliga SDK-konfigurationen från lektion 19 efter godkännande. Du ska inte
+inaktivera autentisering eller skapa en ersättningsmiljö som inte har granskats.
+
+Anteckna om distributionen skapades via Studio eller SDK. Kontrollera sedan
+den faktiska tjänstemiljön och modellsignaturen mot begäran med 11 egenskaper.
+Vänta tills distributionen har statusen **Succeeded**; i det granskade gränssnittet
+visades inte **Test** medan distributionen fortfarande skapades. Öppna **Test**,
+välj uttryckligen den avsedda distributionen och klistra in den förberedda `request.json`.
+Det här kortare exemplet visar samma struktur med en rad:
+
+```json
+{
+  "input_data": {
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
     ],
+    "index": [0],
+    "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
+  }
 }
 ```
-Skriptet bör returnera:
-    ```python
-    b'"{\\"result\\": [true, false]}"'
-    ```
 
-Grattis! Du har just konsumerat den distribuerade modellen och tränat den i Azure ML!
+Raden ovan är syntetisk och visar endast strukturen. Ta aldrig med målvariabeln
+eller uppföljningsperioden i begäran. Det här `input_data` formatet matchar MLflows distribution utan kod
+och adaptern från lektion 19; andra anpassade skript kan kräva ett annat format. Kontrollera att
+slutpunkts-URI:n börjar med
+HTTPS **TLS-verifiering är aktiverad och**, klistra aldrig in autentiseringsuppgifter i en sparad notebook.
+klistra aldrig in autentiseringsuppgifter i en sparad notebook.
 
-> **_NOTE:_** När du är klar med projektet, glöm inte att ta bort alla resurser.
-## 🚀 Utmaning
+Välj **Test** och granska det faktiska svaret. Om panelen visar
+**Network Error**, ska du inte räkna meddelandet som en prediktion eller ändra
+autentisering, TLS eller webbläsarskydd för att få det att försvinna. Dokumentera
+webbläsarfelet separat från eventuella auktoriserade SDK-/HTTPS-kontroller. Under
+valideringen lyckades en begäran med en rad från den reserverade testmängden via
+autentiserad HTTPS, men samma begäran i Studio visade
+**Failed to test model: Network Error**.
 
-Titta noga på modellförklaringarna och detaljerna som AutoML genererade för de bästa modellerna. Försök att förstå varför den bästa modellen är bättre än de andra. Vilka algoritmer jämfördes? Vilka är skillnaderna mellan dem? Varför presterar den bästa modellen bättre i detta fall?
+Förvänta dig en klassetikett per rad, inte en garanterad `[true, false]` sekvens. En nolla
+betyder att den tränade modellen valde klassen ”ingen registrerad död under uppföljningsperioden”;
+det intygar inte att en person är säker eller inte kommer att få en hjärtinfarkt. Använd
+de faktiska etiketterna i den undanhållna testmängden en gång för att rapportera noggrannhet, recall och en baslinje baserad på majoritetsklassen. Dokumentera osäkerheten i stället för att justera modellen efter den slutliga testmängden.
+Dokumentera osäkerheten i stället för att justera modellen efter den slutliga testmängden.
 
-## [Efterföreläsningsquiz](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+Efter testning – eller efter en misslyckad distribution – tar du bort **endast den här övningens**
+slutpunkt och distributioner. Avbryt oavslutade jobb, ta bort det dedikerade träningsklustret och stoppa
+ta bort beräkningsinstanser som skapats separat. Kontrollera att dessa/namn saknas och att inga noder körs. Spara ett kvitto på rensningen. Uppladdade
+data, modellresurser, lagring, registeravbildningar och loggar kan fortfarande debiteras;
+att arkivera resurser innebär inte att deras data har raderats. Radering av hela resursgruppen
+kräver separat bekräftelse på att alla resurser tillhör den här övningen.
+Radering med mjuk borttagning i Azure ML kan reservera ett borttaget arbetsytenamn. Använd ett
+nytt namn för en ny tillfällig övning i stället för att återställa eller rensa en
+arbetsyta vars ägarskap du inte har verifierat.
+arbetsyta vars ägarskap du inte har verifierat.
 
-## Granskning och självstudier
+## Sätta ihop helheten
 
-I denna lektion lärde du dig hur man tränar, distribuerar och konsumerar en modell för att förutsäga risken för hjärtsvikt på ett lågkod/ingen kod-sätt i molnet. Om du inte har gjort det ännu, fördjupa dig i modellförklaringarna som AutoML genererade för de bästa modellerna och försök att förstå varför den bästa modellen är bättre än de andra.
+Studio och SDK v2 uttrycker samma ML-beslut, även när deras guider för dataresurser
+skiljer sig åt. Spara originalets datahash, manifestet för den förberedda uppdelningen och de exakta
+resurs-ID:na/versionerna, jobb-/miljö-/och modell-ID:na, utvärderingen och rensningen tillsammans.
 
-Du kan gå längre in i lågkod/ingen kod AutoML genom att läsa denna [dokumentation](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Den 11 december 2026 laddade genomgången i den fullständiga webbläsaren upp de förberedda tränings-
+data, skapade en korrigerad version av en resurs med heltalsmål och skickade in ett begränsat
+Studio-jobb. Det slutfördes på cirka 12 minuter. Resultattavlan innehöll två
+RandomForest-försök och en vinnande VotingEnsemble, med korsvalideringsbaserad
+viktad AUC **0.7644**. Vinnarens mätvärden, MLflow-filer och körningsmetadata
+granskades innan modellen registrerades via Studio.
 
-## Uppgift
+Den råa förväxlingsmatrisen slog samman de tre valideringsvecken. Raderna visar sanna
+etiketter och kolumnerna förutsagda etiketter:
 
-[Lågkod/Ingen kod-datavetenskapsprojekt på Azure ML](assignment.md)
+| Sann klass | Förutsagd 0 | Förutsagd 1 |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
+
+För klass 1 är **recall** andelen faktiska positiva fall som hittas:
+`38 / (39 + 38)`, eller **49.35%**. Det är en användbar varning för att inte bedöma
+modellen enbart utifrån AUC. Dessa antal beskriver raderna i korsvalideringen av träningsdata,
+inte den undanhållna testmängden med 60 rader. Kvoter beräknade från sammanlagda antal kan också
+skilja sig från Studios medelvärden av mätvärdena per veck.
+
+Guiden för slutpunkter granskades separat: Entra-autentisering och ett anpassat
+poängsättningsskript var tillgängliga, men den exakta kurerade körningsmiljön fanns inte med.
+Den godkända SDK-reservlösningen distribuerade Studio-registrerade modellen med kursens
+adapter och exakta körningsmiljö. Både SDK-anrop och autentiserad HTTPS gav
+samma 60 prediktioner för den undanhållna testmängden. Förfrågningar med saknade kolumner och för stora heltalsvärden
+avvisades med HTTP 424 och modellstatus 400 och räknades inte som prediktioner.
+
+På den orörda testmängden var noggrannheten **71.67%**, jämfört med en **68.33%**
+baslinje baserad på majoritetsklassen. Recall för dödsklassen var **26.32%** (5 av 19 fall);
+recall för klassen utan dödsfall var **92.68%** (38 av 41). Detta är andra rader och
+mätvärden än korsvalideringsresultaten ovan. Endast klassetiketter
+samlades in, så ingen AUC för den undanhållna testmängden beräknades.
+
+Den inbyggda fliken Test granskades efter distributionen. En begäran som användaren startade
+visade **Failed to test model: Network Error**, så inferens i webbläsaren är fortfarande
+overifierad trots att tjänstekontrollerna lyckades. Detta är inte ett påstående om
+distribution enbart via gränssnittet eller om att gränssnittet fungerade från början till slut. Se lektion 19 för resultaten från den separat
+SDK-tränade modellen. Du måste fortfarande verifiera din egen kvot, dina behörigheter, miljö-
+kompatibilitet, distribution, kostnad och rensning; en
+tidigare kontroll är ingen garanti och utgör ingen klinisk validering.
+
+## Övningsdags
+
+Slutför [uppgiften](assignment.md). Om molnåtkomst inte är tillgänglig skickar du in
+ett datakontrakt och en kommenterad konfigurationsplan där de praktiska stegen uttryckligen
+markeras som blockerade; hitta inte på skärmbilder eller mätvärden.
+
+Mer bakgrund om klassisk ML finns i Microsofts
+[klassificeringskurs ML for Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+Den kompletterar utvärderingsbegreppen utan att ändra plattformen i den här lektionen.
+
+Om du vill utforska ett separat valfritt ämne kan du läsa Microsofts
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners).
+Lektionerna om generativa AI-program ersätter inte det här klassiska Azure ML-
+Studio-experimentet och lägger inte till några krav i uppgiften.
+
+## Genomgång av lösningen
+
+Jämför din konfiguration med tabellen och de begränsade jobbinställningarna i
+[lektion 19](../19-Azure/README.md). Referensen innehåller kontroller av lokala förfrågningar
+och ett valfritt, skyddat Azure-arbetsflöde. En annan vinnande algoritm eller
+prediktion är inte i sig ett fel.
+
+Kontrollera i stället att målvariabeln/och egenskaperna är korrekta, att testmängden hölls undan,
+att mätvärdena är ändliga, att härkomsten är dokumenterad och att rensningen är verifierad. Saknad kvot
+eller en misslyckad träningskörning ska dokumenteras ärligt.
+
+## Kunskapskontroll
+
+1. Varför ska en uppföljningsmätning uteslutas från en baslinjeprediktion?
+2. Varför visar inte ett högt validerings-AUC att modellen är kliniskt användbar?
+
+## Sammanfattning av kapitlet
+
+Du kopplade beslut om datauppsättningen till Studios AutoML-arbetsflöde och lärde dig att
+skilja ett litet utbildningsexperiment från ett operativt system. I
+nästa lektion uttrycker du samma beslut med det SDK v2 som stöds.
+
+[Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+
+## Repetition och självstudier
+
+Källor granskade 11 december 2026:
+
+- [Konfigurera AutoML](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2).
+- [Hanterade MLflow-slutpunkter och indataformat](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+- [Autentisera onlineslutpunkter](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2).
+- [UCI-datauppsättning och attribuering](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
+
+Äldre skärmbilder i databasen är historiska illustrationer, inte belägg
+för hur det aktuella gränssnittet fungerar. Det antyds inte att Azure Container Instances ska tas ur bruk;
+kursen använder nu autentiserade hanterade slutpunkter.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

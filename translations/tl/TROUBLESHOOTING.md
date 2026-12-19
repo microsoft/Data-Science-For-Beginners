@@ -1,22 +1,22 @@
-# Gabay sa Pag-aayos ng Problema
+# Gabay sa Pag-troubleshoot
 
-Ang gabay na ito ay nagbibigay ng mga solusyon sa mga karaniwang isyu na maaaring maranasan habang ginagamit ang kurikulum ng Data Science for Beginners.
+Nagbibigay ang gabay na ito ng mga solusyon sa mga karaniwang problemang maaari mong maranasan habang ginagamit ang kurikulum ng Data Science for Beginners.
 
-## Talaan ng Nilalaman
+## Talaan ng mga Nilalaman
 
-- [Mga Isyu sa Python at Jupyter](../..)
-- [Mga Isyu sa Package at Dependency](../..)
-- [Mga Isyu sa Jupyter Notebook](../..)
-- [Mga Isyu sa Quiz Application](../..)
-- [Mga Isyu sa Git at GitHub](../..)
-- [Mga Isyu sa Docsify Documentation](../..)
-- [Mga Isyu sa Data at File](../..)
-- [Mga Isyu sa Performance](../..)
-- [Pagkuha ng Karagdagang Tulong](../..)
+- [Mga Isyu sa Python at Jupyter](#python-and-jupyter-issues)
+- [Mga Isyu sa Package at Dependency](#package-and-dependency-issues)
+- [Mga Isyu sa Jupyter Notebook](#jupyter-notebook-issues)
+- [Mga Isyu sa Quiz Application](#quiz-application-issues)
+- [Mga Isyu sa Git at GitHub](#git-and-github-issues)
+- [Mga Isyu sa Dokumentasyon ng Docsify](#docsify-documentation-issues)
+- [Mga Isyu sa Data at File](#data-and-file-issues)
+- [Mga Isyu sa Performance](#performance-issues)
+- [Paghingi ng Karagdagang Tulong](#getting-additional-help)
 
 ## Mga Isyu sa Python at Jupyter
 
-### Hindi Natagpuan ang Python o Mali ang Bersyon
+### Hindi Nahanap ang Python o Maling Bersyon
 
 **Problema:** `python: command not found` o maling bersyon ng Python
 
@@ -37,8 +37,9 @@ python3 -m pip install jupyter
 ```
 
 **Solusyon para sa Windows:**
-1. I-reinstall ang Python mula sa [python.org](https://www.python.org/)
-2. Sa panahon ng pag-install, i-check ang "Add Python to PATH"
+
+1. I-install muli ang Python mula sa [python.org](https://www.python.org/)
+2. Habang nag-i-install, lagyan ng tsek ang “Add Python to PATH”
 3. I-restart ang iyong terminal/command prompt
 
 ### Mga Isyu sa Pag-activate ng Virtual Environment
@@ -48,33 +49,33 @@ python3 -m pip install jupyter
 **Solusyon:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**I-verify ang activation:**
+**Tiyaking naka-activate ito:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### Mga Isyu sa Kernel ng Jupyter
+### Mga Isyu sa Jupyter Kernel
 
-**Problema:** "Kernel not found" o "Kernel keeps dying"
+**Problema:** “Hindi nahanap ang kernel” o “Patuloy na humihinto ang kernel”
 
 **Solusyon:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
 **Problema:** Maling bersyon ng Python sa Jupyter
 
 **Solusyon:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -107,7 +109,7 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 
 ### Mga Error sa Import
 
-**Problema:** `ModuleNotFoundError: No module named 'pandas'` (o iba pang mga package)
+**Problema:** `ModuleNotFoundError: No module named 'pandas'` (o iba pang package)
 
 **Solusyon:**
 
@@ -120,7 +122,7 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
@@ -128,7 +130,7 @@ python -c "import pandas; print(pandas.__version__)"
 
 ### Mga Pagkabigo sa Pag-install ng Pip
 
-**Problema:** Nabigo ang `pip install` dahil sa mga error sa permiso
+**Problema:** `pip install` nabibigo dahil sa mga error sa pahintulot
 
 **Solusyon:**
 
@@ -142,21 +144,15 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Problema:** Nabigo ang `pip install` dahil sa mga SSL certificate errors
+**Problema:** `pip install` nabibigo dahil sa mga error sa SSL certificate
 
 **Solusyon:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+Tingnan ang orasan ng system, mga setting ng proxy, at chain ng certificate. Kung pinamamahalaan ang network, hingin sa iyong administrator ang aprubadong configuration ng package at CA certificate. Panatilihing naka-enable ang pag-verify ng certificate; huwag gamitin ang `--trusted-host` upang lampasan ang nabigong pagsusuri sa pinagkakatiwalaang koneksyon. Huwag kopyahin ang mga pribadong address ng feed o kredensyal sa mga file ng kurso.
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+### Mga Hindi Pagkakatugma ng Bersyon ng Package
 
-### Mga Konflikto sa Bersyon ng Package
-
-**Problema:** Hindi magkatugma ang mga bersyon ng package
+**Problema:** Mga bersyon ng package na hindi magkatugma
 
 **Solusyon:**
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ## Mga Isyu sa Jupyter Notebook
 
-### Hindi Nag-i-start ang Jupyter
+### Hindi Magsimula ang Jupyter
 
-**Problema:** `jupyter notebook` command not found
+**Problema:** `jupyter lab` hindi nahanap ang command
 
 **Solusyon:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Hindi Naglo-load o Nagsa-save ang Notebook
+### Hindi Mag-load o Mag-save ang Notebook
 
-**Problema:** "Notebook failed to load" o mga error sa pag-save
+**Problema:** “Hindi ma-load ang notebook” o mga error sa pag-save
 
 **Solusyon:**
 
-1. Suriin ang mga permiso ng file
+1. Suriin ang mga pahintulot ng file
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Suriin kung may corruption sa file
+2. Tingnan kung sira ang file
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. I-clear ang cache ng Jupyter
-```bash
-jupyter notebook --clear-cache
-```
+3. Isara at buksan muli ang JupyterLab pagkatapos mag-save ng kopya ng iyong gawain. Kung hindi wastong JSON ang mismong file, hindi ito maaayos sa pag-clear ng cache ng browser; ihambing ito sa orihinal na bersyon sa repository nang hindi pinapatungan ang iyong hindi pa nase-save na gawain.
 
-### Hindi Nag-e-execute ang Cell
+### Hindi Tumakbo ang Cell
 
-**Problema:** Cell stuck sa "In [*]" o sobrang tagal
+**Problema:** Na-stuck ang cell sa “In [*]” o napakatagal tumakbo
 
 **Solusyon:**
 
-1. **I-interrupt ang kernel**: I-click ang "Interrupt" button o pindutin ang `I, I`
-2. **I-restart ang kernel**: Kernel menu → Restart
-3. **Suriin kung may infinite loops** sa iyong code
+1. **I-interrupt ang kernel**: I-click ang button na “Interrupt” o pindutin ang `I, I`
+2. **I-restart ang kernel**: Menu ng Kernel → Restart
+3. **Suriin kung may walang-hanggang loop** sa iyong code
 4. **I-clear ang output**: Cell → All Output → Clear
 
-### Hindi Nagpapakita ang Plots
+### Hindi Lumalabas ang mga Plot
 
-**Problema:** Hindi nagpapakita ang `matplotlib` plots sa notebook
+**Problema:** `matplotlib` hindi lumalabas ang mga plot sa notebook
 
 **Solusyon:**
 
@@ -244,84 +233,70 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternatibo para sa interactive plots:**
+**Opsyonal na mga interactive na plot:** i-install ang katugmang `ipympl` backend sa iyong environment bago gamitin ang sumusunod na magic na para lamang sa notebook. Gumagamit ang karaniwang pagsusuri ng kurso ng mga static na plot at hindi ito kailangan.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
 ## Mga Isyu sa Quiz Application
 
-### Nabigo ang npm install
+### Nabibigo ang npm ci
 
-**Problema:** Mga error sa panahon ng `npm install`
+**Problema:** Mga error habang isinasagawa ang `npm ci`
 
 **Solusyon:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Hindi Nag-i-start ang Quiz App
+Panatilihin ang lockfile na kasama sa repository. Huwag itong burahin o gamitin ang `--legacy-peer-deps` upang pagtakpan ang salungatan sa dependency. Kung may kaugnayan ang error sa pagpapatotoo o network, gamitin ang aprubadong setup ng package ng iyong organisasyon. Isama sa kahilingan ng suporta ang eksaktong error at mga bersyon ng runtime, ngunit alisin ang mga token at detalye ng pribadong host.
 
-**Problema:** Nabigo ang `npm run serve`
+### Hindi Magsimula ang Quiz App
+
+**Problema:** `npm run serve` nabibigo
 
 **Solusyon:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Port na Ginagamit Na
+### Ginagamit na ang Port
 
-**Problema:** "Port 8080 is already in use"
+**Problema:** Ginagamit na ang default na port ng quiz app na 5173.
 
-**Solusyon:**
+**Solusyon:** Gamitin ang address na ipinakita ng Vite, na maaaring pumili ng ibang port, o tahasang pumili ng hindi ginagamit na port. Huwag ihinto ang ibang application para lamang makapagbakante ng port.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Hindi Naglo-load o Blangkong Pahina ang Quiz
+### Hindi Naglo-load ang Quiz o Blangkong Pahina
 
-**Problema:** Naglo-load ang quiz app pero blangkong pahina ang ipinapakita
+**Problema:** Naglo-load ang quiz app ngunit blangko ang ipinapakita
 
 **Solusyon:**
 
-1. Suriin ang console ng browser para sa mga error (F12)
+1. Tingnan kung may mga error sa console ng browser (F12)
 2. I-clear ang cache at cookies ng browser
-3. Subukan ang ibang browser
-4. Siguraduhing naka-enable ang JavaScript
-5. Suriin kung may ad blockers na nakakaabala
+3. Sumubok ng ibang browser
+4. Tiyaking naka-enable ang JavaScript
+5. Tingnan kung nakakasagabal ang mga ad blocker
 
 ```bash
 # Rebuild the app
@@ -331,19 +306,21 @@ npm run serve
 
 ## Mga Isyu sa Git at GitHub
 
-### Hindi Nakikilala ang Git
+### Hindi Kinikilala ang Git
 
 **Problema:** `git: command not found`
 
 **Solusyon:**
 
 **Windows:**
+
 - I-install ang Git mula sa [git-scm.com](https://git-scm.com/)
-- I-restart ang terminal pagkatapos ng pag-install
+- I-restart ang terminal pagkatapos mag-install
 
 **macOS:**
 
-> **Tandaan:** Kung wala kang Homebrew, sundin ang mga tagubilin sa [https://brew.sh/](https://brew.sh/) para i-install ito.
+> **Paalala:** Kung hindi naka-install ang Homebrew, sundin ang mga tagubilin sa [https://brew.sh/](https://brew.sh/) upang i-install muna ito.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,14 +330,15 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Nabigo ang Clone
+### Nabibigo ang Clone
 
-**Problema:** Nabigo ang `git clone` dahil sa mga authentication errors
+**Problema:** `git clone` nabibigo dahil sa mga error sa pagpapatotoo
 
 **Solusyon:**
 
@@ -373,9 +351,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### Permission Denied (publickey)
+### Tinanggihan ang Pahintulot (publickey)
 
-**Problema:** Nabigo ang SSH key authentication
+**Problema:** Nabibigo ang pagpapatotoo gamit ang SSH key
 
 **Solusyon:**
 
@@ -392,9 +370,9 @@ ssh-add ~/.ssh/id_ed25519
 # Add at: https://github.com/settings/keys
 ```
 
-## Mga Isyu sa Docsify Documentation
+## Mga Isyu sa Dokumentasyon ng Docsify
 
-### Hindi Nakikilala ang Docsify Command
+### Hindi Nahanap ang Docsify Command
 
 **Problema:** `docsify: command not found`
 
@@ -420,7 +398,7 @@ export PATH="$PATH:/usr/local/bin"
 
 ### Hindi Naglo-load ang Dokumentasyon
 
-**Problema:** Nagsa-serve ang Docsify pero hindi naglo-load ang content
+**Problema:** Naghahatid ng dokumentasyon ang Docsify pero hindi naglo-load ang nilalaman
 
 **Solusyon:**
 
@@ -437,20 +415,20 @@ docsify serve --port 3000
 # Check browser console for errors (F12)
 ```
 
-### Hindi Nagpapakita ang Mga Imahe
+### Hindi Lumalabas ang mga Larawan
 
-**Problema:** Nagpapakita ng broken link icon ang mga imahe
+**Problema:** Sirang link na icon ang ipinapakita sa mga larawan
 
 **Solusyon:**
 
-1. Suriin kung relative ang mga path ng imahe
-2. Siguraduhing umiiral ang mga file ng imahe sa repository
+1. Tiyaking relative ang mga path ng larawan
+2. Tiyaking nasa repository ang mga file ng larawan
 3. I-clear ang cache ng browser
-4. I-verify kung tugma ang mga file extension (case-sensitive sa ilang sistema)
+4. Tiyaking magkatugma ang mga extension ng file (case-sensitive sa ilang system)
 
 ## Mga Isyu sa Data at File
 
-### Mga Error sa File Not Found
+### Mga Error na Hindi Nahanap ang File
 
 **Problema:** `FileNotFoundError` kapag naglo-load ng data
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Mga Error sa Memorya sa Malalaking Dataset
+### Mga Error sa Memory sa Malalaking Dataset
 
 **Problema:** `MemoryError` kapag naglo-load ng malalaking file
 
 **Solusyon:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -522,16 +501,17 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ### Mabagal na Performance ng Notebook
 
-**Problema:** Mabagal ang takbo ng mga notebook
+**Problema:** Napakabagal tumakbo ng mga notebook
 
 **Solusyon:**
 
 1. **I-restart ang kernel at i-clear ang output**
    - Kernel → Restart & Clear Output
 
-2. **Isara ang mga hindi ginagamit na notebook**
+2. **Isara ang mga notebook na hindi ginagamit**
 
 3. **I-optimize ang code:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Sample ang malalaking dataset:**
+4. **Gumamit ng sample mula sa malalaking dataset:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Pag-crash ng Browser
+### Nagka-crash ang Browser
 
 **Problema:** Nagka-crash o hindi tumutugon ang browser
 
 **Solusyon:**
 
-1. Isara ang mga hindi ginagamit na tab
+1. Isara ang mga tab na hindi ginagamit
 2. I-clear ang cache ng browser
-3. Dagdagan ang memorya ng browser (Chrome: `chrome://settings/system`)
-4. Gumamit ng JupyterLab:
+3. Dagdagan ang memory ng browser (Chrome: `chrome://settings/system`)
+4. Sa halip, gamitin ang JupyterLab:
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## Pagkuha ng Karagdagang Tulong
+## Paghingi ng Karagdagang Tulong
 
 ### Bago Humingi ng Tulong
 
-1. Suriin ang gabay na ito sa pag-aayos ng problema
-2. Maghanap sa [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. Basahin ang [INSTALLATION.md](INSTALLATION.md) at [USAGE.md](USAGE.md)
-4. Subukang hanapin ang error message online
+1. Tingnan ang gabay sa pag-troubleshoot na ito
+2. Maghanap sa [Mga Isyu sa GitHub](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Suriin ang [INSTALLATION.md](INSTALLATION.md) at [USAGE.md](USAGE.md)
+4. Subukang hanapin online ang mensahe ng error
 
 ### Paano Humingi ng Tulong
 
 Kapag gumagawa ng isyu o humihingi ng tulong, isama ang:
 
-1. **Operating System**: Windows, macOS, o Linux (alin na distribution)
-2. **Python Version**: Patakbuhin ang `python --version`
-3. **Error Message**: Kopyahin ang kumpletong error message
-4. **Mga Hakbang para Ulitin**: Ano ang ginawa mo bago nangyari ang error
-5. **Mga Sinubukan Mo Na**: Mga solusyon na sinubukan mo na
+1. **Operating System**: Windows, macOS, o Linux (kung aling distribution)
+2. **Bersyon ng Python**: Patakbuhin ang `python --version`
+3. **Mensahe ng Error**: Kopyahin ang buong mensahe ng error
+4. **Mga Hakbang para Muling Magkaroon ng Error**: Ang ginawa mo bago nangyari ang error
+5. **Mga Nasubukan Mo Na**: Mga solusyong sinubukan mo na
 
 **Halimbawa:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Kapag gumagawa ng isyu o humihingi ng tulong, isama ang:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### Mga Resource ng Komunidad
+### Mga Mapagkukunan ng Komunidad
 
-- **GitHub Issues**: [Gumawa ng isyu](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Sumali sa aming komunidad](https://aka.ms/ds4beginners/discord)
-- **Discussions**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [Q&A Forums](https://docs.microsoft.com/answers/)
+- **Mga Isyu sa GitHub**: [Mag-ulat ng bug sa lesson o sample na maaaring muling maulit](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Magtanong tungkol sa kurso o setup sa nakatalagang channel](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Mga Forum ng Q&A](https://docs.microsoft.com/answers/)
 
 ### Kaugnay na Dokumentasyon
 
-- [INSTALLATION.md](INSTALLATION.md) - Mga tagubilin sa setup
+- [INSTALLATION.md](INSTALLATION.md) - Mga tagubilin sa pag-setup
 - [USAGE.md](USAGE.md) - Paano gamitin ang kurikulum
 - [CONTRIBUTING.md](CONTRIBUTING.md) - Paano mag-ambag
 - [README.md](README.md) - Pangkalahatang-ideya ng proyekto
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

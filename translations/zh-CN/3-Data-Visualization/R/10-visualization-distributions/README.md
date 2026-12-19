@@ -1,174 +1,191 @@
 # 可视化分布
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 绘制的速记图](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/10-Visualizing-Distributions.png)|
+|![概述分布和直方图的速写笔记](../../../../../translated_images/zh-CN/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| 可视化分布 - _速记图作者 [@nitya](https://twitter.com/nitya)_ |
+| 可视化分布 - _速写笔记作者： [@nitya](https://twitter.com/nitya)_ |
 
-在上一节课中，你学习了关于明尼苏达州鸟类数据集的一些有趣事实。通过可视化异常值，你发现了一些错误数据，并通过最大长度观察了鸟类类别之间的差异。
+在上一课中，你调查了可疑的翼展数值，并按长度比较了不同鸟类类别。现在，你将探索所列物种的测量值如何分布。可疑数值值得调查；离群值并不一定是错误。
 
-## [课前测验](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/18)
+## [课前测验](https://ff-quizzes.netlify.app/en/ds/quiz/18)
+
 ## 探索鸟类数据集
 
-另一种深入了解数据的方法是查看其分布，即数据如何沿轴排列。例如，你可能想了解这个数据集中鸟类的最大翼展或最大体重的一般分布情况。
+深入了解数据的另一种方法是查看其分布，也就是数据沿某个轴的组织方式。例如，你可能想了解此数据集中明尼苏达州鸟类的最大翼展或最大体重的总体分布。 
 
-让我们来发现一些关于这个数据集分布的事实。在你的 R 控制台中，导入 `ggplot2` 和数据库。像上一节一样，从数据库中移除异常值。
+在本课目录中启动 R，并确保已安装 `ggplot2` 。 (请参阅 [R 安装与验证指南](../README.md))。绘制体重直方图时请保留所有鸟类：第 09 课中仅筛选有翼展数据的条件不适用于体重。
 
 ```r
 library(ggplot2)
 
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 
-birds_filtered <- subset(birds, MaxWingspan < 500)
+birds_filtered <- birds
 head(birds_filtered)
 ```
-|      | 名称                         | 学名                   | 类别                  | 目           | 科       | 属          | 保护状态           | 最小长度 | 最大长度 | 最小体重     | 最大体重     | 最小翼展     | 最大翼展     |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | 黑腹叫鸭                     | Dendrocygna autumnalis | 鸭/鹅/水禽            | 雁形目       | 鸭科     | 栖鸭属      | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | 棕腹叫鸭                     | Dendrocygna bicolor    | 鸭/鹅/水禽            | 雁形目       | 鸭科     | 栖鸭属      | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | 雪鹅                         | Anser caerulescens     | 鸭/鹅/水禽            | 雁形目       | 鸭科     | 雁属        | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | 罗氏鹅                       | Anser rossii           | 鸭/鹅/水禽            | 雁形目       | 鸭科     | 雁属        | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | 大白额雁                     | Anser albifrons        | 鸭/鹅/水禽            | 雁形目       | 鸭科     | 雁属        | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-通常，你可以通过使用散点图快速查看数据的分布方式，就像我们在上一节课中所做的那样：
+|      | 名称                         | 学名         | 类别              | 目        | 科   | 属       | 保护状态 | 最小体长 | 最大体长 | 最小体重 | 最大体重 | 最小翼展 | 最大翼展 |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | 黑腹树鸭 | Dendrocygna autumnalis | 鸭/雁/水禽 | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | 黄褐树鸭       | Dendrocygna bicolor    | 鸭/雁/水禽 | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | 雪雁                   | Anser caerulescens     | 鸭/雁/水禽 | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | 罗斯雁                 | Anser rossii           | 鸭/雁/水禽 | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | 大白额雁  | Anser albifrons        | 鸭/雁/水禽 | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+通常，你可以像上一课那样，通过散点图快速查看数据的分布情况：
 
 ```r
 ggplot(data=birds_filtered, aes(x=Order, y=MaxLength,group=1)) +
   geom_point() +
   ggtitle("Max Length per order") + coord_flip()
 ```
-![每目最大长度](../../../../../translated_images/zh-CN/max-length-per-order.e5b283d952c78c12.webp)
 
-这提供了每个鸟类目身体长度的一般分布概览，但这并不是显示真实分布的最佳方式。通常通过创建直方图来完成这一任务。
+![各目最大体长](../../../../../translated_images/zh-CN/max-length-per-order.e5b283d952c78c12.webp)
+
+每个点代表一个物种的最大体长（单位：厘米），并按生物学上的目分组。若想了解某个测量值的各个范围内有多少个物种，可以使用直方图。
 
 ## 使用直方图
 
-`ggplot2` 提供了非常好的方法来使用直方图可视化数据分布。这种图表类似于柱状图，通过柱子的升降可以看到分布情况。要构建直方图，你需要数值数据。构建直方图时，可以将图表类型定义为“hist”以表示直方图。此图表显示整个数据集范围内最大体重的分布。通过将数据数组划分为较小的区间，它可以显示数据值的分布：
+一个 <strong>直方图</strong> 会将数值划分为称为 <strong>分箱</strong>, 的区间，然后统计每个区间中的观测值数量。与显示命名类别的条形图不同，直方图的横轴采用数值刻度。在 ggplot2 中， `geom_histogram()` 用于绘制这些条形。这里每行统计一个物种，而不是一只鸟。
 
 ```r
 ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=10)+ylab('Frequency')
+  geom_histogram(bins=10)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
+
 ![整个数据集的分布](../../../../../translated_images/zh-CN/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
 
-如你所见，这个数据集中的 400 多种鸟类大多数最大体重都在 2000 以下。通过将 `bins` 参数更改为更高的数字，例如 30，可以获得更多数据洞察：
+所列物种中，大多数最大体重低于 2,000 克。试试使用 30 个分箱而不是 10 个，看看更精细的细节。分箱的选择会改变图表的呈现方式，但不会改变底层观测值：
 
 ```r
-ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + geom_histogram(bins=30)+ylab('Frequency')
+ggplot(data = birds_filtered, aes(x = MaxBodyMass)) +
+  geom_histogram(bins=30)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![30个区间的分布](../../../../../translated_images/zh-CN/distribution-30bins.6a3921ea7a421bf7.webp)
+![30 个分箱的分布](../../../../../translated_images/zh-CN/distribution-30bins.6a3921ea7a421bf7.webp)
 
-此图表以更细致的方式显示分布。通过确保仅选择特定范围内的数据，可以创建一个偏向左侧较少的图表：
+总体分布呈 <strong>右偏</strong>: 状态：大多数观测值集中在较小数值一端，较大体重一侧则拖着长尾。若要研究较小的物种，可以选取一个子集——但要清楚说明筛选条件，因为新的图表不再代表所有物种。
 
-过滤数据，仅获取体重低于 60 的鸟类，并显示 30 个 `bins`：
+筛选数据，仅保留最大体重超过 1 克且低于 60 克的鸟类，并绘制 40 个分箱的 `bins`:
 
 ```r
 birds_filtered_1 <- subset(birds_filtered, MaxBodyMass > 1 & MaxBodyMass < 60)
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=30)+ylab('Frequency')
+  geom_histogram(bins=40)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![过滤后的直方图](../../../../../translated_images/zh-CN/filtered-histogram.6bf5d2bfd8253322.webp)
+![筛选后直方图](../../../../../translated_images/zh-CN/filtered-histogram.6bf5d2bfd8253322.webp)
 
-✅ 尝试其他过滤器和数据点。要查看数据的完整分布，请移除 `['MaxBodyMass']` 过滤器以显示带标签的分布。
+✅ 若要恢复全部 443 个物种，请使用 `data=birds` 而不是 `data=birds_filtered_1`。使用 `aes(x=MaxBodyMass)` 来选择相同的测量值。
 
-直方图还提供了一些不错的颜色和标签增强功能可以尝试：
+还可以试着为直方图添加一些颜色和标签：
 
-创建一个二维直方图来比较两个分布之间的关系。让我们比较 `MaxBodyMass` 和 `MaxLength`。`ggplot2` 提供了一种内置方法，通过更亮的颜色显示收敛：
+一个 <strong>二维直方图</strong> 会将两个数值轴划分为矩形分箱。每个矩形的颜色表示落入相应范围组合中的观测值数量。比较最大体重（克）与最大体长（厘米）：
 
 ```r
 ggplot(data=birds_filtered_1, aes(x=MaxBodyMass, y=MaxLength) ) +
   geom_bin2d() +scale_fill_continuous(type = "viridis")
 ```
-可以看到这两个元素沿预期轴存在预期的相关性，其中一个点的收敛特别强：
+
+颜色刻度表示物种数量，而非相关性的强弱。检查观测值聚集的位置，然后换用不同的分箱设置，确认明显的关系是否依然存在。
 
 ![二维图](../../../../../translated_images/zh-CN/2d-plot.c504786f439bd7eb.webp)
 
-直方图默认适用于数值数据。如果需要根据文本数据查看分布该怎么办？
+直方图通常很适合数值数据。如果你想根据文本数据查看分布，该怎么办？ 
 
-## 使用文本数据探索数据集分布
+## 探索数据集中的文本数据分布 
 
-此数据集还包括关于鸟类类别及其属、种、科以及保护状态的良好信息。让我们深入了解这些保护信息。根据保护状态，鸟类的分布情况如何？
+此数据集还包含有关鸟类类别、属、种和科以及保护状态的信息。让我们深入了解这些保护信息。根据保护状态，鸟类的分布情况如何？
 
-> ✅ 在数据集中，使用了一些缩写来描述保护状态。这些缩写来自 [IUCN 红色名录类别](https://www.iucnredlist.org/)，这是一个记录物种状态的组织。
+> ✅ 数据集中使用了若干缩写来描述保护状态。这些缩写来自 [IUCN 濒危物种红色名录等级](https://www.iucnredlist.org/)，该组织对物种的状态进行编目。
 > 
-> - CR: 极危
-> - EN: 濒危
-> - EX: 灭绝
-> - LC: 无危
-> - NT: 近危
-> - VU: 易危
+> - CR：极危
+> - EN：濒危
+> - EX：灭绝
+> - LC：无危
+> - NT：近危
+> - VU：易危
 
-这些是基于文本的值，因此需要进行转换以创建直方图。使用过滤后的鸟类数据框，显示其保护状态及其最小翼展。你看到了什么？
+按保护状态分组最小翼展，并使用统一的分箱边界。堆叠直方图会将计数垂直累加；叠加直方图则会将透明条形相互覆盖，而不累加高度。保留原有状态代码，并根据名称映射标签，不要依赖其偶然的排列顺序。
 
 ```r
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EX'] <- 'x1' 
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'CR'] <- 'x2'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EN'] <- 'x3'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'NT'] <- 'x4'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'VU'] <- 'x5'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'LC'] <- 'x6'
-
+status_labels <- c(EX="Extinct", CR="Critically Endangered", EN="Endangered",
+                   NT="Near Threatened", VU="Vulnerable", LC="Least Concern")
+status_colors <- c(EX="red", CR="orange", EN="gold", NT="green", VU="blue", LC="grey")
+bin_edges <- seq(min(birds_filtered_1$MinWingspan), max(birds_filtered_1$MinWingspan), length.out=21)
 ggplot(data=birds_filtered_1, aes(x = MinWingspan, fill = ConservationStatus)) +
-  geom_histogram(position = "identity", alpha = 0.4, bins = 20) +
-  scale_fill_manual(name="Conservation Status",values=c("red","green","blue","pink"),labels=c("Endangered","Near Threathened","Vulnerable","Least Concern"))
+  geom_histogram(position="stack", breaks=bin_edges) +
+  scale_fill_manual(name="Conservation status", values=status_colors, labels=status_labels) +
+  labs(x="Minimum wingspan (cm)", y="Number of species")
 ```
 
-![翼展与保护状态的关联](../../../../../translated_images/zh-CN/wingspan-conservation-collation.4024e9aa6910866a.webp)
+![翼展与保护状态汇总](../../../../../translated_images/zh-CN/wingspan-conservation-collation.4024e9aa6910866a.webp)
 
-最小翼展与保护状态之间似乎没有明显的相关性。使用此方法测试数据集中的其他元素。你可以尝试不同的过滤器。是否发现任何相关性？
+这个包含 193 个物种的子集中，LC=179、NT=10、VU=3、EN=1。原始计数主要反映 LC 组的情况；它们不能证明翼展能够预测保护状态。历史图像展示的是早期版本；请使用当前代码中的统一分箱标签和总数。
 
 ## 密度图
 
-你可能注意到我们迄今为止看到的直方图是“阶梯状”的，并没有平滑地呈弧形。要显示更平滑的密度图，可以尝试密度图。
+一种 **核密度估计 (（KDE）)** 会绘制数值分布的平滑估计曲线。其纵轴表示概率密度，而非计数：归一化曲线下的面积为 1。这与鸟类种群密度无关；后者需要统计单位面积内的鸟类个体数量。
 
-现在让我们来使用密度图！
+使用 `geom_density()` 估计最小翼展的分布：
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MinWingspan)) + 
   geom_density()
 ```
+
 ![密度图](../../../../../translated_images/zh-CN/density-plot.675ccf865b76c690.webp)
 
-你可以看到此图与之前的最小翼展数据图相呼应；它只是稍微平滑了一些。如果你想重新创建第二个图表中那个不平滑的最大体重线，可以通过这种方法很好地将其平滑化：
+这条曲线概括了与直方图相同的最小翼展观测值，但其高度不能直接与条形的计数相比。平滑处理可能会掩盖结构，或延伸到有效测量范围之外。现在根据观测值估计最大体重的分布：
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density()
 ```
-![体重密度](../../../../../translated_images/zh-CN/bodymass-smooth.d31ce526d82b0a1f.webp)
 
-如果你想要一个平滑但不过于平滑的线条，可以编辑 `adjust` 参数：
+![体重密度图](../../../../../translated_images/zh-CN/bodymass-smooth.d31ce526d82b0a1f.webp)
+
+“ <strong>带宽</strong> ” `adjust` 控制平滑程度。较小的值会显示更多局部变化；较大的值会带来更强的平滑效果。两种设置都不一定更准确：
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density(adjust = 1/5)
 ```
-![较少平滑的体重](../../../../../translated_images/zh-CN/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-✅ 阅读有关此类图表可用参数的内容并进行实验！
+![较少平滑的体重分布](../../../../../translated_images/zh-CN/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-这种图表提供了非常直观的可视化。例如，通过几行代码，你可以显示每个鸟类目最大体重的密度：
+✅ 阅读有关此类图表可用参数的资料并进行尝试!
+
+按生物学上的目比较体重分布。每组曲线下面积均为 1，因此比较的是形状，而非各组大小。请在图表旁附上计数表，以展示每条曲线所依据的数据量：
 
 ```r
-ggplot(data=birds_filtered_1,aes(x = MaxBodyMass, fill = Order)) +
+density_groups <- split(birds_filtered_1, birds_filtered_1$Order)
+density_groups <- Filter(function(group) nrow(group) >= 5 &&
+                           length(unique(group$MaxBodyMass)) > 1, density_groups)
+density_birds <- do.call(rbind, density_groups)
+ggplot(data=density_birds,aes(x = MaxBodyMass, fill = Order)) +
   geom_density(alpha=0.5)
 ```
-![每目体重](../../../../../translated_images/zh-CN/bodymass-per-order.9d2b065dd931b928.webp)
+
+只有至少包含五个不同观测值的组才会绘制密度曲线。这项教学中的保护措施可避免根据单个观测值拟合平滑曲线；但它并非统计学上的保证。对于较小的组，请改用点来查看。
+![各目体重分布](../../../../../translated_images/zh-CN/bodymass-per-order.9d2b065dd931b928.webp)
 
 ## 🚀 挑战
 
-直方图是一种比基本散点图、柱状图或折线图更复杂的图表类型。上网搜索直方图的优秀使用案例。它们是如何使用的，展示了什么内容，以及它们通常在哪些领域或研究领域中使用？
+找出其他领域中使用直方图的例子。图中绘制的是什么测量值？每个分箱统计的是什么？分箱宽度会如何影响所呈现的结论？图表更复杂，并不意味着它更有用。
 
-## [课后测验](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/19)
+## [课后测验](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
 ## 复习与自学
 
-在本课中，你使用了 `ggplot2` 并开始展示更复杂的图表。研究一下 `geom_density_2d()`，它是一种“一维或多维的连续概率密度曲线”。阅读 [文档](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) 以了解其工作原理。
+你使用了 `ggplot2` 来比较数值分布。若要进一步练习，请探索 `geom_density_2d()`；它会绘制两个数值变量的估计密度等高线。阅读 [文档](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) ，并将等高线与相同观测值的散点图进行比较。
 
 ## 作业
 
-[应用你的技能](assignment.md)
+[运用你的技能](assignment.md)
 
-**免责声明**：  
-本文档使用AI翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。原始语言的文档应被视为权威来源。对于关键信息，建议使用专业人工翻译。我们不对因使用此翻译而产生的任何误解或误读承担责任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

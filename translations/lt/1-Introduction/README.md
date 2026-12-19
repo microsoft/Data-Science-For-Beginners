@@ -1,22 +1,24 @@
-# Įvadas į Duomenų Mokslą
+# Įvadas į duomenų mokslą
 
-![duomenys veiksme](../../../translated_images/lt/data.48e22bb7617d8d92.webp)  
+![Duomenys veiksme](../../../translated_images/lt/data.48e22bb7617d8d92.webp)
 > Nuotrauka: <a href="https://unsplash.com/@dawson2406?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Stephen Dawson</a> iš <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+  
+Šiose pamokose sužinosite, kaip apibrėžiamas duomenų mokslas, ir susipažinsite su etiniais aspektais, į kuriuos turi atsižvelgti duomenų mokslininkas. Taip pat sužinosite, kaip apibrėžiami duomenys, ir šiek tiek susipažinsite su statistika bei tikimybių teorija – pagrindinėmis duomenų mokslo akademinėmis sritimis.
 
-Šiose pamokose sužinosite, kaip apibrėžiamas Duomenų Mokslas, ir susipažinsite su etiniais aspektais, kuriuos privalo apsvarstyti duomenų mokslininkas. Taip pat sužinosite, kas yra duomenys, ir šiek tiek apie statistiką bei tikimybes – pagrindines Duomenų Mokslo akademines sritis.
+## Temos
 
-### Temos
+1. [Duomenų mokslo apibrėžimas](01-defining-data-science/README.md)
+2. [Duomenų mokslo etika](02-ethics/README.md)
+3. [Duomenų apibrėžimas](03-defining-data/README.md)
+4. [Įvadas į statistiką ir tikimybių teoriją](04-stats-and-probability/README.md)
 
-1. [Duomenų Mokslo Apibrėžimas](01-defining-data-science/README.md)  
-2. [Duomenų Mokslo Etika](02-ethics/README.md)  
-3. [Duomenų Apibrėžimas](03-defining-data/README.md)  
-4. [Įvadas į Statistiką ir Tikimybes](04-stats-and-probability/README.md)  
+## Padėkos
 
-### Autoriai
-
-Šios pamokos buvo parašytos su ❤️ [Nitya Narasimhan](https://twitter.com/nitya) ir [Dmitry Soshnikov](https://twitter.com/shwars).
+Šias pamokas su ❤️ parašė [Nitya Narasimhan](https://twitter.com/nitya) ir [Dmitry Soshnikov](https://twitter.com/shwars).
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojame kreiptis į profesionalius vertėjus. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,46 +1,49 @@
-# Arányok vizualizálása
+# Az arányok szemléltetése
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/hu/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Vázlat: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/hu/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Arányok vizualizálása - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Az arányok szemléltetése – _Vázlat: [@nitya](https://twitter.com/nitya)_ |
 
-Ebben a leckében egy természetközpontú adatállományt fogsz használni, hogy vizualizáld az arányokat, például azt, hogy hány különböző gombafaj található egy adott adatállományban a gombákról. Fedezzük fel ezeket a lenyűgöző gombákat egy Audubon által összeállított adatállomány segítségével, amely 23 lemezes gombafajt tartalmaz az Agaricus és Lepiota családokból. Kísérletezni fogsz ínycsiklandó vizualizációkkal, mint például:
+Ebben a leckében a következőt fogja szemléltetni: **arányok**: az egyes kategóriák elemszáma osztva a megfigyelések teljes számával. Az Agaricus/Lepiota gombák adathalmaza 8124 hipotetikus mintát tartalmaz, 23 oszloppal. A sorok száma nem az egyes fajok számát és nem is a természetben előforduló mennyiségük becslését jelenti.
 
-- Torta diagramok 🥧
-- Fánk diagramok 🍩
-- Waffle diagramok 🧇
+Ezek a minták az adatelemzés tanulását szolgálják, nem pedig annak eldöntését, hogy egy valódi gomba biztonságosan fogyasztható-e. A teljesség részeinek megjelenítésére három módszert hasonlít össze:
 
-> 💡 Egy nagyon érdekes projekt, a [Charticulator](https://charticulator.com) a Microsoft Research-től, ingyenes drag-and-drop felületet kínál adatvizualizációkhoz. Az egyik oktatóanyagukban szintén ezt a gomba adatállományt használják! Így egyszerre fedezheted fel az adatokat és tanulhatod meg a könyvtár használatát: [Charticulator oktatóanyag](https://charticulator.com/tutorials/tutorial4.html).
+- Kördiagramok 🥧
+- Fánkdiagramok 🍩
+- Wafflediagramok 🧇
 
-## [Előadás előtti kvíz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+> 💡 A lecke ggplot2-példáival fedezze fel a gombák adathalmazát. A Microsoft [Charticulator-adattára](https://github.com/microsoft/charticulator) archiválva van; korábbi oktatóanyagai nem jelentenek kötelező vagy karbantartott tanulási útvonalat.
 
-## Ismerd meg a gombáidat 🍄
+## [Óra előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-A gombák nagyon érdekesek. Importáljunk egy adatállományt, hogy tanulmányozhassuk őket:
+## Ismerkedjen meg a gombákkal 🍄
+
+Indítsa el az R-t ebben a leckekönyvtárban a következővel: `ggplot2` és `dplyr` már telepítve van; lásd az [R beállítási és ellenőrzési útmutatót](../README.md). Ezek a hipotetikus gombaminták az elemzést tanítják, nem a biztonságos azonosítást vagy a fogyaszthatóságot. Importáljuk őket:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-Egy táblázat jelenik meg, amely remek elemzési adatokat tartalmaz:
+
+A rendszer kiír egy táblázatot, amely remekül használható adatelemzésre:
 
 
-| osztály   | kalap-alak | kalap-felület | kalap-szín | zúzódások | illat    | lemez-csatlakozás | lemez-távolság | lemez-méret | lemez-szín | szár-alak | szár-gyökér | szár-felület-gyűrű-felett | szár-felület-gyűrű-alatt | szár-szín-gyűrű-felett | szár-szín-gyűrű-alatt | fátyol-típus | fátyol-szín | gyűrű-szám | gyűrű-típus | spóra-nyomat-szín | populáció | élőhely |
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| Mérgező   | Domború   | Sima        | Barna     | Zúzódik | Erős    | Szabad          | Szoros       | Keskeny   | Fekete     | Vastagodó   | Egyenlő    | Sima                     | Sima                     | Fehér                  | Fehér                  | Részleges  | Fehér      | Egy         | Függőleges | Fekete            | Szórványos | Városi  |
-| Ehető     | Domború   | Sima        | Sárga     | Zúzódik | Mandula | Szabad          | Szoros       | Széles    | Fekete     | Vastagodó   | Klub       | Sima                     | Sima                     | Fehér                  | Fehér                  | Részleges  | Fehér      | Egy         | Függőleges | Barna             | Számos     | Füves   |
-| Ehető     | Harang    | Sima        | Fehér     | Zúzódik | Ánizs   | Szabad          | Szoros       | Széles    | Barna      | Vastagodó   | Klub       | Sima                     | Sima                     | Fehér                  | Fehér                  | Részleges  | Fehér      | Egy         | Függőleges | Barna             | Számos     | Rét     |
-| Mérgező   | Domború   | Pikkelyes   | Fehér     | Zúzódik | Erős    | Szabad          | Szoros       | Keskeny   | Barna      | Vastagodó   | Egyenlő    | Sima                     | Sima                     | Fehér                  | Fehér                  | Részleges  | Fehér      | Egy         | Függőleges | Fekete            | Szórványos | Városi 
-| Ehető     | Domború   | Sima        | Zöld      | Nem zúzódik | Nincs | Szabad          | Zsúfolt     | Széles    | Fekete     | Keskenyedő | Egyenlő    | Sima                     | Sima                     | Fehér                  | Fehér                  | Részleges  | Fehér      | Egy         | Elillanó  | Barna             | Bőséges    | Füves   |
-| Ehető     | Domború   | Pikkelyes   | Sárga     | Zúzódik | Mandula | Szabad          | Szoros       | Széles    | Barna      | Vastagodó   | Klub       | Sima                     | Sima                     | Fehér                  | Fehér                  | Részleges  | Fehér      | Egy         | Függőleges | Fekete            | Számos     | Füves   
-
-Rögtön észreveheted, hogy az összes adat szöveges. Az adatokat át kell alakítanod, hogy diagramon használhatóak legyenek. Valójában az adatok többsége objektumként van ábrázolva:
+| Mérgező | Domború    | Sima      | Barna     | Sérülésre elszíneződik | Csípős | Szabad            | Szoros        | Keskeny    | Fekete      | Szélesedő   | Egyenlő      | Sima                   | Sima                   | Fehér                  | Fehér                  | Részleges   | Fehér      | Egy         | Csüngő   | Fekete             | Elszórt  | Városi   |
+| Ehető    | Domború    | Sima      | Sárga    | Sérülésre elszíneződik | Mandulaillatú  | Szabad            | Szoros        | Széles     | Fekete      | Szélesedő   | Bunkós       | Sima                   | Sima                   | Fehér                  | Fehér                  | Részleges   | Fehér      | Egy         | Csüngő   | Barna             | Számos   | Füves területek |
+| Ehető    | Harang alakú      | Sima      | Fehér     | Sérülésre elszíneződik | Ánizsillatú   | Szabad            | Szoros        | Széles     | Barna      | Szélesedő   | Bunkós       | Sima                   | Sima                   | Fehér                  | Fehér                  | Részleges   | Fehér      | Egy         | Csüngő   | Barna             | Számos   | Rét |
+| Mérgező | Domború | Pikkelyes | Fehér | Sérülésre elszíneződik | Csípős | Szabad | Szoros | Keskeny | Barna | Szélesedő | Egyenlő | Sima | Sima | Fehér | Fehér | Részleges | Fehér | Egy | Csüngő | Fekete | Elszórt | Városi |
+| Ehető | Domború | Sima | Zöld | Nem színeződik el sérülésre | Nincs | Szabad | Sűrű | Széles | Fekete | Elkeskenyedő | Egyenlő | Sima | Sima | Fehér | Fehér | Részleges | Fehér | Egy | Elillanó | Barna | Bőséges | Füves területek |
+| Ehető | Domború | Pikkelyes | Sárga | Sérülésre elszíneződik | Mandulaillatú | Szabad | Szoros | Széles | Barna | Szélesedő | Bunkós | Sima | Sima | Fehér | Fehér | Részleges | Fehér | Egy | Csüngő | Fekete | Számos | Füves területek |
+      
+Az oszlopok szöveggel írják le a kategóriákat. Az arányok ábrázolásához számolja meg a kategóriákba tartozó sorokat; nem kell tetszőleges számokat rendelnie a kategórianevekhez. `names()` az oszlopneveket sorolja fel, nem az adattípusukat. Alapértelmezés szerint a `read.csv()` az oszlopnevekben a kötőjeleket pontokra cseréli, ezért használja a kód a következőt: `cap.color` a következő helyett: `cap-color`:
 
 ```r
 names(mushrooms)
 ```
 
-Az eredmény:
+A kimenet:
 
 ```output
 [1] "class"                    "cap.shape"               
@@ -56,7 +59,8 @@ Az eredmény:
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Konvertáld az 'osztály' oszlopot kategóriává:
+
+Csoportosítsa a sorokat a `class` oszlop szerint, majd használja a következőt: `n()` a minták csoportonkénti megszámlálásához:
 
 ```r
 library(dplyr)
@@ -65,111 +69,130 @@ grouped=mushrooms %>%
   summarise(count=n())
 ```
 
-Most, ha kinyomtatod a gomba adatokat, láthatod, hogy azokat kategóriákba csoportosították a mérgező/ehető osztály szerint:
+
+Írassa ki az új összesítést `grouped`; az eredeti sorok a `mushrooms` helyen továbbra is elérhetők:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
 
-| osztály | darabszám |
+| class | count |
 | --------- | --------- |
-| Ehető     | 4208     |
-| Mérgező   | 3916     |
+| Ehető | 4208 |
+| Mérgező| 3916 |
 
 
-Ha követed a táblázatban bemutatott sorrendet az osztály kategória címkék létrehozásához, készíthetsz egy torta diagramot.
 
-## Torta!
+Ha a kategóriacímkéket a táblázatban bemutatott sorrendben használja, kördiagramot készíthet. 
+
+## Kördiagram!
+
+A **kördiagram** a kör egyes szeleteit az elemszámokkal arányosan jeleníti meg. A két kategória együtt alkotja a 8124 minta egészét: 51,8% ehető és 48,2% mérgező. A táblázatot tegye az ábra mellé, hogy az olvasóknak ne kelljen a szeletek szögeiből megbecsülniük az értékeket.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Voilá, egy torta diagram, amely bemutatja az adatok arányait a gombák két osztálya szerint. Nagyon fontos, hogy a címkék sorrendje helyes legyen, különösen itt, ezért ellenőrizd a címke tömb létrehozásának sorrendjét!
 
-![torta diagram](../../../../../translated_images/hu/pie1-wb.685df063673751f4.webp)
+Íme, a kördiagram, amely az adatok arányait mutatja be a gombák két kategóriája szerint. Különösen fontos, hogy a címkék sorrendje helyes legyen, ezért ellenőrizze, milyen sorrendben épül fel a címketömb.!
 
-## Fánkok!
+![kördiagram](../../../../../translated_images/hu/pie1-wb.685df063673751f4.webp)
 
-Egy vizuálisan érdekesebb torta diagram a fánk diagram, amely egy lyukkal rendelkező torta diagram. Nézzük meg az adatainkat ezzel a módszerrel.
+## Fánkdiagramok!
 
-Nézd meg a különböző élőhelyeket, ahol a gombák nőnek:
+A fánkdiagram egy valamivel látványosabb kördiagram: középen lyukas kördiagram. Nézzük meg az adatainkat ezzel a módszerrel.
+
+Nézzük meg, milyen élőhelyeken nőnek a gombák:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-Az eredmény:
-| élőhely | darabszám |
+
+A kimenet:
+
+| habitat| count |
 | --------- | --------- |
-| Füves     | 2148     |
-| Levelek   | 832      |
-| Rét       | 292      |
-| Ösvények  | 1144     |
-| Városi    | 368      |
-| Hulladék  | 192      |
-| Fa        | 3148     |
+| Füves területek    | 2148 |
+| Avartakaró| 832 |
+| Rétek    | 292 |
+| Ösvények| 1144 |
+| Városi területek    | 368 |
+| Hulladék| 192 |
+| Erdő| 3148 |
 
 
-Itt az adatokat élőhely szerint csoportosítod. Hét élőhely van felsorolva, ezeket használd címkékként a fánk diagramhoz:
+Itt élőhely szerint csoportosítja az adatokat. Hét kategória van felsorolva, ezeket használja a fánkdiagram címkéiként:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
-![fánk diagram](../../../../../translated_images/hu/donut-wb.34e6fb275da9d834.webp)
+![fánkdiagram](../../../../../translated_images/hu/donut-wb.34e6fb275da9d834.webp)
 
-Ez a kód két könyvtárat használ - ggplot2 és webr. A webr könyvtár PieDonut függvényével könnyen készíthetünk fánk diagramot!
+Ez a kód kizárólag a ggplot2-t használja: a halmozott oszlop poláris koordinátákban gyűrűvé alakul. A címkék ugyanabból a habitat oszlopból származnak, mint az elemszámok.
 
-Fánk diagramokat R-ben csak a ggplot2 könyvtár segítségével is lehet készíteni. Erről többet megtudhatsz [itt](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html), és kipróbálhatod magad.
+Hét kategória esetén a feliratozott vízszintes oszlopdiagramon gyakran könnyebb összehasonlítani az értékeket, mint a szeleteken. Bármelyik ábra mellé tegye oda az élőhelyek elemszámát tartalmazó táblázatot, hogy az értékek színektől való függés nélkül is elérhetők legyenek.
 
-Most, hogy tudod, hogyan csoportosítsd az adatokat, majd jelenítsd meg őket torta vagy fánk diagramként, felfedezhetsz más típusú diagramokat is. Próbálj ki egy waffle diagramot, amely egy másik módja a mennyiségek vizualizálásának.
-## Waffle!
+Most, hogy már tudja, hogyan csoportosítsa és kör- vagy fánkdiagramon jelenítse meg az adatokat, más típusú diagramokat is felfedezhet. Próbálja ki a wafflediagramot, amely egy másik módja a mennyiségek szemléltetésének.
 
-A 'waffle' típusú diagram egy másik módja a mennyiségek vizualizálásának, egy 2D négyzetes tömb formájában. Próbáld meg vizualizálni a gombakalap színek különböző mennyiségeit ebben az adatállományban. Ehhez telepítened kell egy segédkönyvtárat, a [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) könyvtárat, és használnod kell a vizualizáció létrehozásához:
+## Wafflediagramok!
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
+A wafflediagram négyzetrácsként jeleníti meg az arányokat. Az elemzés során már betöltött ggplot2-vel is elkészíthetjük, anélkül, hogy újabb csomagot telepítenénk.
 
-Válassz ki egy adat szegmenst a csoportosításhoz:
+Válassza ki az adatok egy részét a csoportosításhoz:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Hozz létre egy waffle diagramot címkék létrehozásával, majd csoportosítsd az adatokat:
+Készítsen wafflediagramot címkék létrehozásával, majd az adatok csoportosításával:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-A waffle diagram segítségével egyértelműen láthatod a gombakalap színek arányait ebben az adatállományban. Érdekes módon sok zöld kalapú gomba van!
+A legnagyobb maradék módszere először egész csempéket oszt ki, majd a megmaradó csempéket a legnagyobb törtrészekhez rendeli. Az 1000 csempe összege 100%; az egyes kategóriák értéke kevesebb mint egy csempével tér el a pontos arányuktól. A színnevek a kategóriákhoz vannak rendelve, nem egy feltételezett rendezési sorrendhez.
 
-![waffle diagram](../../../../../translated_images/hu/waffle.aaa75c5337735a6e.webp)
+![wafflediagram](../../../../../translated_images/hu/waffle.aaa75c5337735a6e.webp)
 
-Ebben a leckében három módot tanultál meg az arányok vizualizálására. Először csoportosítanod kell az adatokat kategóriákba, majd eldönteni, hogy melyik a legjobb módja az adatok megjelenítésének - torta, fánk vagy waffle. Mindegyik ínycsiklandó, és azonnali pillanatképet nyújt az adatállományról.
+Három módszert próbált ki a teljesség részeinek megjelenítésére. Mielőtt választ, ellenőrizze, hogy a kategóriák nem fedik át egymást, és az elemszámaik összege megegyezik-e a megadott teljes értékkel. A pontos elemszámok maradjanak elérhetők; ha a precíz összehasonlítás fontosabb a teljesség részeinek bemutatásánál, használjon oszlopdiagramot.
 
 ## 🚀 Kihívás
 
-Próbáld meg újra létrehozni ezeket az ínycsiklandó diagramokat a [Charticulator](https://charticulator.com) segítségével.
-## [Előadás utáni kvíz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+A ggplot2 segítségével hasonlítsa össze ugyanazokat a kategóriaelemszámokat kördiagramon és oszlopdiagramon. A kategóriacímkék és a színek legyenek következetesek, majd magyarázza el, melyik diagramon könnyebb összehasonlítani a kis eltéréseket.
 
-## Áttekintés és önálló tanulás
+## [Óra utáni kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Néha nem egyértelmű, hogy mikor használjunk torta, fánk vagy waffle diagramot. Íme néhány cikk, amit elolvashatsz a témában:
+## Ismétlés és önálló tanulás
+
+Nem mindig egyértelmű, mikor érdemes kör-, fánk- vagy wafflediagramot használni. Íme néhány olvasnivaló a témában:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -179,12 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Végezz kutatást, hogy további információkat találj erről a nehéz döntésről.
+Keressen további információkat erről a nehéz döntésről.
+
 ## Feladat
 
-[Próbáld ki Excelben](assignment.md)
+[Próbálja ki Excelben](../../11-visualization-proportions/assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

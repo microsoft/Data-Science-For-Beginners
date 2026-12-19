@@ -11,6 +11,7 @@
 ## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Mis on andmed?
+
 Igapäevaelus ümbritsevad meid pidevalt andmed. Tekst, mida praegu loed, on andmed.  Sinu nutitelefonis olev sõprade telefoninumbrite loend on samuti andmed, nagu ka kellal kuvatav praegune kellaaeg. Inimestena kasutame andmeid loomulikul viisil, näiteks loendame oma raha või kirjutame sõpradele kirju.
 
 Arvutite loomisega muutusid andmed aga palju kriitilisemaks.  Arvutite peamine ülesanne on teha arvutusi, kuid selleks vajavad nad andmeid.  Seega peame mõistma, kuidas arvutid andmeid salvestavad ja töötlevad.
@@ -33,6 +34,7 @@ See määratlus toob esile andmeteaduse järgmised olulised aspektid:
 > Andmeteaduse teine oluline aspekt on uurida, kuidas saab andmeid arvutite abil koguda, salvestada ja töödelda.  Statistika annab meile matemaatilised alused, andmeteadus aga rakendab matemaatilisi mõisteid, et andmetest tegelikult arusaamu tuletada.
 
 Üks viis andmeteaduse käsitlemiseks (mida omistatakse [Jim Grayle](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) on pidada seda eraldiseisvaks teadusparadigmaks:
+
 * **Empiiriline**, kus tugineme peamiselt vaatlustele ja katsete tulemustele
 * **Teoreetiline**, kus olemasolevatest teadmistest kujunevad uued mõisted
 * **Arvutuslik**, kus avastame uusi põhimõtteid arvutuskatsete põhjal
@@ -45,51 +47,50 @@ Kuna andmeid leidub kõikjal, on ka andmeteadus ise lai valdkond, mis puudutab p
 <dl>
 <dt>Andmebaasid</dt>
 <dd>
-Oluline küsimus on, <b>kuidas andmeid salvestada</b>, st kuidas neid struktureerida, et neid saaks kiiremini töödelda.  Olemas on eri tüüpi andmebaase, mis salvestavad struktureeritud ja struktureerimata andmeid; nendega <a href="../../2-Working-With-Data/README.md">tutvume kursuse jooksul</a>.
+Oluline küsimus on <b>kuidas andmeid talletada</b> ehk kuidas neid struktureerida viisil, mis võimaldab kiiremat töötlemist. On eri tüüpi andmebaase, mis talletavad struktureeritud ja struktureerimata andmeid, mida <a href="../../2-Working-With-Data/README.md">käsitleme oma kursusel</a>.
 </dd>
 <dt>Suurandmed</dt>
 <dd>
-Sageli peame salvestama ja töötlema väga suuri andmehulki, mille struktuur on suhteliselt lihtne.  Nende andmete hajutatud salvestamiseks arvutiklastris ja tõhusaks töötlemiseks on olemas spetsiaalsed lähenemisviisid ja tööriistad.
+Sageli peame talletama ja töötlema väga suuri andmehulki, mille struktuur on suhteliselt lihtne. Nende andmete hajutatud talletamiseks arvutiklastris ja tõhusaks töötlemiseks on olemas spetsiaalsed lähenemisviisid ja tööriistad.
 </dd>
 <dt>Masinõpe</dt>
 <dd>
-Üks viis andmete mõistmiseks on <b>luua mudel</b>, mis suudab soovitud tulemust ennustada.  Andmetest mudelite loomist nimetatakse <b>masinõppeks</b>. Selle kohta lisateabe saamiseks võid tutvuda meie <a href="https://aka.ms/ml-beginners">algajatele mõeldud masinõppe</a> õppekavaga.
+Üks viis andmete mõistmiseks on <b>luua mudel</b> mis suudab soovitud tulemust ennustada. Andmetest mudelite loomist nimetatakse <b>masinõppeks</b>. Soovi korral võid tutvuda meie <a href="https://aka.ms/ml-beginners">Masinõpe algajatele</a> õppekavaga, et selle kohta rohkem teada saada.
 </dd>
 <dt>Tehisintellekt</dt>
 <dd>
-Tehisintellekt (AI) tugineb samuti andmetele ning hõlmab suure keerukusega mudelite loomist, mis jäljendavad inimese mõtteprotsesse.  Masinõpe on üks tehisintellekti valdkond. Tehisintellekti meetodid võimaldavad meil sageli struktureerimata andmetest (nt loomulikust keelest) struktureeritud arusaamu tuletada.
+Tehisintellekt (TI) arendab süsteeme, mis täidavad selliseid ülesandeid nagu arutlemine, tajumine ja keeletöötlus. Mõned lähenemisviisid kasutavad õpitud mudeleid, teised aga selgesõnalisi reegleid. Masinõpe on üks tehisintellekti valdkond. Need süsteemid võivad aidata tekstist või piltidelt struktureeritud teavet eraldada, kuid nende ennustused ei näita inimlikku arusaamist.
 </dd>
 <dt>Visualiseerimine</dt>
 <dd>
-Inimene ei suuda tohutuid andmehulki mõista, kuid kui loome nende andmete põhjal kasulikke visualiseeringuid, saame andmetest paremini aru ja järeldusi teha. Seega on oluline tunda paljusid teabe visualiseerimise viise – seda käsitleme kursuse <a href="../../3-Data-Visualization/README.md">3. osas</a>. Seotud valdkondade hulka kuuluvad ka <b>infograafika</b> ja üldiselt <b>inimese ja arvuti suhtlus</b>. 
+Tohutud andmehulgad on inimesele arusaamatud, kuid kui loome nende põhjal kasulikke visualiseeringuid, saame andmetest paremini aru ja teha järeldusi. Seetõttu on oluline teada paljusid teabe visualiseerimise viise – seda käsitleme <a href="../../3-Data-Visualization/README.md">3. peatükis</a> meie kursusel. Seotud valdkondade hulka kuuluvad ka <b>infograafika</b>, samuti <b>inimese ja arvuti interaktsioon</b> üldiselt. 
 </dd>
 </dl>
 
 ## Andmetüübid
 
-Nagu juba mainisime, leidub andmeid kõikjal.  Peame need lihtsalt õigel viisil salvestama!  Kasulik on eristada **struktureeritud** ja **struktureerimata** andmeid. Esimesed on tavaliselt esitatud hästi struktureeritud kujul, sageli tabeli või tabelite kogumina, teised aga on lihtsalt failide kogum.  Mõnikord räägime ka **poolstruktureeritud** andmetest, millel on mingisugune struktuur, kuid see võib suuresti varieeruda.
+Nagu juba mainisime, on andmeid kõikjal. Kasulik on teha vahet **struktureeritud** ja **struktureerimata** esitustel. Struktureeritud andmed järgivad kindlaks määratud skeemi, sageli tabeli või tabelikogumina. Struktureerimata sisu, näiteks proosa või pilt, ei järgi otseselt tabeliskeemi. **Poolstruktureeritud** andmed kasutavad selliseid tunnuseid nagu nimetatud väljad või sildid, ilma et neil tingimata oleks üks kindel tabelipaigutus. Fail võib sisaldada ükskõik millist neist esitustest.
 
 | Struktureeritud                                                                   | Poolstruktureeritud                                                                                | Struktureerimata                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Inimeste loend koos nende telefoninumbritega                                      | Linkidega Wikipedia leheküljed                                                                     | Encyclopædia Britannica tekst        |
-| Temperatuur hoone kõigis ruumides iga minuti järel viimase 20 aasta jooksul | Teadustööde kogu JSON-vormingus koos autorite, avaldamiskuupäeva ja kokkuvõttega | Ettevõtte dokumentidega failijagamisruum     |
-| Kõigi hoonesse sisenevate inimeste vanuse ja soo andmed                  | Interneti-leheküljed                                                                                 | Valvekaamera töötlemata videovoog |
+| Inimeste loend koos nende telefoninumbritega                                      | Vikipeedia lehed linkidega                                                                     | Encyclopedia Britannica tekst        |
+| Hoone kõigi ruumide temperatuur igal minutil viimase 20 aasta jooksul | Teadusartiklite kogu JSON-vormingus koos autorite, avaldamiskuupäeva ja kokkuvõttega | Ettevõtte dokumentidega failijagamisala     |
+| Hoonesse sisenevate külastajate arv tundide kaupa                              | Internetilehed                                                                                 | Loa alusel kasutatud pildid             |
 
 ## Kust andmeid saada
 
 Andmetel on palju võimalikke allikaid ja neid kõiki pole võimalik loetleda! Mainime aga mõningaid tüüpilisi kohti, kust andmeid saada:
 
 * **Struktureeritud**
-  - **Asjade internet** (IoT), sealhulgas eri andurite, näiteks temperatuuri- või rõhuandurite andmed, pakub palju kasulikku teavet.  Näiteks kui büroohoone on varustatud IoT-anduritega, saame kulude minimeerimiseks kütmist ja valgustust automaatselt juhtida. 
-  - **Küsitlused**, mille palume kasutajatel täita pärast ostu sooritamist või veebisaidi külastamist.
-  - **Käitumise analüüs** aitab näiteks mõista, kui süvitsi kasutaja saidil liigub ja mis on tavaliselt saidilt lahkumise põhjus.
+  - **Asjade internet** (IoT), sealhulgas eri anduritelt, näiteks temperatuuri- või rõhuanduritelt saadud andmed, pakub palju kasulikku teavet. Näiteks kui büroohoone on varustatud asjade interneti anduritega, saame kulude minimeerimiseks kütmist ja valgustust automaatselt juhtida. 
+  - **Küsitlused** mida palume kasutajatel täita pärast ostu või veebisaidi külastamist.
+  - **Käitumise analüüs** võib näiteks aidata meil mõista, kui põhjalikult kasutaja veebisaidiga tutvub ja mis on tüüpiline põhjus veebisaidilt lahkumiseks.
 * **Struktureerimata**
-  - **Tekstid** võivad olla rikkalik arusaamade allikas, näiteks üldise **sentimendiskoori** leidmiseks või märksõnade ja semantilise tähenduse eraldamiseks.
-  - **Pildid** või **video**. Valvekaamera videopilti saab kasutada liiklustiheduse hindamiseks teel ja inimeste hoiatamiseks võimalike liiklusummikute eest.
-  - Veebiserveri **logide** abil saab teada, milliseid meie saidi lehti külastatakse kõige sagedamini ja kui kaua seal viibitakse.
-* Poolstruktureeritud
-  - **Sotsiaalvõrgustike** graafikud võivad olla suurepärane teabeallikas kasutajate isiksuse ja teabe levitamise võimaliku tõhususe kohta.
-  - Kui meil on peolt terve hulk fotosid, võime proovida eraldada **rühmadünaamika** andmeid, luues graafiku inimestest, kes üksteisest pilte teevad.
+  - **Tekstid** võivad olla rikkalik teadmiste allikas, näiteks üldine **sentimendiskoor**, või märksõnade ja semantilise tähenduse eraldamine.
+  - **Pildid** või **videod**. Valvekaamera video abil saab hinnata liiklust teel ja teavitada inimesi võimalikest liiklusummikutest.
+* **Poolstruktureeritud**
+  - Veebiserveri **logid**, näiteks JSON-kirjed, võivad aidata loendada päringuid eri lehtedele. Üksnes päringu ajatempel ei ütle meile, kui kaua keegi lehte luges.
+  - **Sotsiaalvõrgustike kirjed** võivad kirjeldada seoseid ja suhtlust. Need ei näita kellegi isiksust ega kavatsusi. Koguge ja analüüsige isikuandmeid ainult asjakohasel eesmärgil ja loal.
 
 Teades andmete erinevaid võimalikke allikaid, võid mõelda eri olukordadele, kus andmeteaduse tehnikaid saab rakendada olukorra paremaks mõistmiseks ja äriprotsesside täiustamiseks. 
 
@@ -98,30 +99,30 @@ Teades andmete erinevaid võimalikke allikaid, võid mõelda eri olukordadele, k
 Andmeteaduses keskendume andmete teekonna järgmistele etappidele:
 
 <dl>
-<dt>1) Andmete hankimine</dt>
+<dt>1) Andmete kogumine</dt>
 <dd>
-Esimene samm on andmete kogumine.  Paljudel juhtudel on see lihtne protsess, näiteks andmete saabumine veebirakendusest andmebaasi, kuid mõnikord tuleb kasutada spetsiaalseid tehnikaid. Näiteks võib IoT-anduritest saabuvate andmete hulk olla tohutu, mistõttu on hea tava kasutada puhverdavaid lõpp-punkte, näiteks IoT Hubi, et koguda kõik andmed enne nende edasist töötlemist.
+Esimene samm on andmete kogumine. Sageli on see lihtne protsess, näiteks kui veebi rakendusest jõuavad andmed andmebaasi, kuid mõnikord tuleb kasutada eritehnikaid. Näiteks võib IoT-andurite andmemaht olla väga suur, mistõttu on hea tava kasutada puhverdamiseks selliseid lõpp-punkte nagu IoT Hub, et koguda kõik andmed enne nende edasist töötlemist.
 </dd>
-<dt>2) Andmete salvestamine</dt>
+<dt>2) Andmete talletamine</dt>
 <dd>
-Andmete salvestamine võib olla keeruline, eriti suurandmete puhul.  Andmete salvestamise üle otsustades tasub ette mõelda, kuidas soovid neid tulevikus pärida.  Andmeid saab salvestada mitmel viisil:
+Andmete talletamine võib olla keeruline, eriti kui räägime suurandmetest. Andmete talletamise viisi otsustamisel tasub mõelda sellele, kuidas soovite neid tulevikus pärida. Andmeid saab talletada mitmel viisil:
 <ul>
-<li>Relatsiooniandmebaas salvestab tabelite kogu ja kasutab nende pärimiseks spetsiaalset keelt nimega SQL. Tavaliselt korraldatakse tabelid eri rühmadesse, mida nimetatakse skeemideks. Paljudel juhtudel tuleb andmed algsest vormist skeemiga sobivasse vormi teisendada.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a>-andmebaas, näiteks <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, ei kehtesta andmetele skeeme ning võimaldab salvestada keerukamaid andmeid, näiteks hierarhilisi JSON-dokumente või graafe. NoSQL-andmebaasidel pole aga SQL-i rikkalikke päringuvõimalusi ning need ei saa tagada viiteterviklust ehk reegleid selle kohta, kuidas andmed tabelites struktureeritakse ja millised on tabelitevahelised seosed.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Andmejärve</a> salvestusruumi kasutatakse suurte töötlemata ja struktureerimata andmete kogude jaoks. Andmejärvi kasutatakse sageli suurandmete puhul, kui kõik andmed ei mahu ühte arvutisse ning neid tuleb salvestada ja töödelda serveriklastris. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> on andmevorming, mida kasutatakse sageli koos suurandmetega.</li> 
+<li>Relatsiooniandmebaas talletab tabelikogumi ja kasutab nende pärimiseks spetsiaalset keelt SQL. Tavaliselt korraldatakse tabelid eri rühmadesse, mida nimetatakse skeemideks. Sageli tuleb andmed algsest vormist teisendada skeemile vastavaks.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> süsteemid saavad talletada dokumente, võtme-väärtuse paare, graafe või muid andmemudeleid. Näiteks Azure Cosmos DB for NoSQL talletab JSON-dokumente ja toetab SQL-i laadseid päringuid. Skeemi valideerimine, ühendamised ja seoste piirangud erinevad olenevalt tootest; paindlik skeem ei vabasta andmete valideerimise vajadusest.</li>
+<li>Üks <a href="https://en.wikipedia.org/wiki/Data_lake">andmejärv</a> võib sisaldada struktureeritud, poolstruktureeritud ja struktureerimata andmeid algsel või töödeldud kujul. Suurte andmekogumite töötlemiseks võib vaja minna hajustöötlust. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, näiteks, on veerupõhine vorming tabelina esitatud struktureeritud andmete jaoks, mida talletatakse sageli andmejärves.</li>
 </ul>
 </dd>
 <dt>3) Andmete töötlemine</dt>
 <dd>
-See on andmete teekonna kõige põnevam etapp, kus andmed teisendatakse algsest vormist visualiseerimiseks või mudeli treenimiseks sobivasse vormi.  Struktureerimata andmete, näiteks teksti või piltidega töötades peame võib-olla kasutama andmetest <b>tunnuste</b> eraldamiseks tehisintellekti tehnikaid, teisendades need seeläbi struktureeritud vormi.
+See on andmete teekonna kõige põnevam osa, mis hõlmab andmete teisendamist algsest vormist kujule, mida saab kasutada visualiseerimiseks/või mudeli treenimiseks. Struktureerimata andmete, näiteks teksti või piltide käsitlemisel võib olla vaja kasutada tehisintellekti tehnikaid, et andmetest eraldada <b>tunnuseid</b> ja muuta need seeläbi struktureeritud kujule.
 </dd>
-<dt>4) Visualiseerimine / inimeste arusaamad</dt>
+<dt>4) Visualiseerimine / Inimeste tehtavad järeldused</dt>
 <dd>
-Andmete mõistmiseks tuleb neid sageli visualiseerida.  Kui meie tööriistakastis on palju erinevaid visualiseerimistehnikaid, saame valida õige vaate, et mõni arusaam esile tuua.  Andmeteadlane peab sageli andmetega katsetama, neid korduvalt visualiseerima ja seoseid otsima.  Samuti võime kasutada statistilisi meetodeid hüpoteesi kontrollimiseks või andmeosade vahelise korrelatsiooni tõestamiseks.   
+Sageli tuleb andmete mõistmiseks neid visualiseerida. Erinevad visualiseeringud võivad tuua esile mustreid, lünki või üllatavaid väärtusi. Statistilised meetodid aitavad hüpoteese hinnata ja seoseid kvantifitseerida, kuid täheldatud korrelatsioon ei tõenda põhjuslikku seost.
 </dd>
-<dt>5) Ennustusmudeli treenimine</dt>
+<dt>5) Ennustava mudeli treenimine</dt>
 <dd>
-Kuna andmeteaduse lõppeesmärk on võimaldada andmete põhjal otsuseid teha, võime ennustusmudeli loomiseks kasutada <a href="http://github.com/microsoft/ml-for-beginners">masinõppe</a> tehnikaid.  Seejärel saame mudeli abil teha ennustusi uute sarnase struktuuriga andmekogumite põhjal.
+Kuna andmeteaduse lõppeesmärk on võimaldada andmete põhjal otsuseid teha, võime soovida kasutada <a href="http://github.com/microsoft/ml-for-beginners">masinõppe</a> tehnikaid ennustava mudeli loomiseks. Seejärel saame mudelit kasutada uute, sarnase struktuuriga andmekogumite põhjal ennustuste tegemiseks.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Alustuseks võiksime küsida: „Mida saab digitaliseerida?”  Kõige lihtsam o
 
 Kui hakkame valikvastustega testide tulemusi analüüsima, saame püüda kindlaks teha, milliste mõistete mõistmisega on õpilastel raskusi, ja kasutada seda teavet sisu täiustamiseks. Selleks peame testid kavandama nii, et iga küsimus oleks seotud kindla mõiste või teadmisteplokiga.
 
-Kui tahame asja veelgi keerulisemaks teha, võime kõrvutada iga mooduli läbimiseks kulunud aega õpilaste vanuserühmaga. Võime avastada, et mõne vanuserühma puhul kulub mooduli läbimiseks ebamõistlikult palju aega või et õpilased katkestavad enne selle lõpetamist. See aitab meil anda moodulile vanusesoovitusi ja vähendada inimeste rahulolematust valede ootuste tõttu.
+Võime võrrelda ka kursuse läbimise mustreid eri õppimistingimustes, näiteks seadme tüübi või vaikse õppimiskoha kasutamise võimaluse järgi, kui seda teavet saab asjakohaselt koguda. Kursuse läbimiseks kuluv aeg üksi ei mõõda võimekust: seda võivad mõjutada varasem kogemus, ligipääsetavus, katkestused ja ühenduvus. Enne kursuse muutmist ühendage mõõtmistulemused õppijate vabatahtliku tagasisidega, selle asemel et õppijaid vanuse või mõne muu demograafilise kategooria alusel kõrvale jätta.
+
+## Õpieesmärgid ja eeldused
+
+Kirjeldad andmeteaduse protsessi, eristad vaatlust põhjendatud järeldusest ning jälgid tekstinäite teekonda hankimisest visualiseerimiseni. Eelteadmisi statistikast pole vaja; valikulise märkmiku kasutamisel on abiks Pythoni algteadmised. Kasuta juurtaseme [paigaldusjuhendit](../../INSTALLATION.md).
+
+Enne andmete kogumist määrake kindlaks eesmärk, load ja säilitustähtaeg. Kasulik analüüs võib piirduda selge visualiseeringu või otsusega; ennustava mudeli treenimine pole alati vajalik.
 
 ## 🚀 Väljakutse
+
+### Seadistus ja eeldatav tulemus
+
+Järgige juurkausta [installimisjuhendit](../../INSTALLATION.md) ja installige selle sõltuvused enne märkmiku tuuma valimist. Käivitage iga märkmik oma kataloogist. Vaikimisi on vaja reaalajas juurdepääsu Wikipediale; märkmik selgitab, kuidas anda salvestatud HTML-artikkel ette väärtusega `WIKIPEDIA_HTML` kui töötate võrguühenduseta. Kättesaamatu artikkel tähendab, et andmete hankimine on blokeeritud, mitte seda, et analüüs oleks edukalt tühi.
+
+Märkmik loob kataloogis mitte-tühja artikliteksti, märksõnade skoorid, tulpdiagrammi ja sõnapilve `outputs` (või `COURSE_OUTPUT_DIR`). See ei kirjuta kunagi jälgitavat illustratsiooni üle. Viite [märkmik](solution/notebook.ipynb) analüüsib masinõpet; pingeread sõltuvad hangitud artiklist. Võrdle vähemalt kolme fraasi ja selgita, miks märksõna skoor ei ole teaduslik järeldus.
 
 Selles väljakutses püüame tekstide põhjal leida andmeteaduse valdkonnaga seotud mõisteid. Võtame Wikipedia artikli andmeteaduse kohta, laadime teksti alla ja töötleme seda ning koostame seejärel sellise sõnapilve:
 

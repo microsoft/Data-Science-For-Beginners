@@ -1,78 +1,78 @@
-# Rad s podacima: Relacijske baze podataka
+# Rad s podacima: relacijske baze podataka
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hr/05-RelationalData.af50f5a3e50f7456.webp)|
+|![ Sketchnote autora [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hr/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
-| Rad s podacima: Relacijske baze podataka - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Rad s podacima: relacijske baze podataka – _Sketchnote autora [@nitya](https://twitter.com/nitya)_ |
 
-Vjerojatno ste u prošlosti koristili proračunsku tablicu za pohranu informacija. Imali ste skup redaka i stupaca, gdje su redci sadržavali informacije (ili podatke), a stupci su opisivali informacije (ponekad nazvane metapodacima). Relacijska baza podataka izgrađena je na ovom osnovnom principu stupaca i redaka u tablicama, što vam omogućuje da imate informacije raspoređene preko više tablica. To vam omogućuje rad s složenijim podacima, izbjegavanje dupliciranja i fleksibilnost u načinu na koji istražujete podatke. Istražimo koncepte relacijske baze podataka.
+Vjerojatno ste u prošlosti koristili proračunsku tablicu za pohranu informacija. Imali ste skup redaka i stupaca, pri čemu su retci sadržavali informacije (ili podatke), a stupci su opisivali informacije (koje se ponekad nazivaju metapodacima). Relacijska baza podataka temelji se na ovom osnovnom načelu stupaca i redaka u tablicama, što vam omogućuje raspoređivanje informacija u više tablica. Tako možete raditi sa složenijim podacima, izbjeći dupliciranje i fleksibilnije istraživati podatke. Istražimo koncepte relacijske baze podataka.
 
 ## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ds/quiz/8)
 
-## Sve počinje s tablicama
+## Sve počinje tablicama
 
-Relacijska baza podataka u svojoj je srži sastavljena od tablica. Baš kao i kod proračunske tablice, tablica je zbirka stupaca i redaka. Redak sadrži podatke ili informacije s kojima želimo raditi, poput imena grada ili količine oborina. Stupci opisuju podatke koje pohranjuju.
+U srži relacijske baze podataka nalaze se tablice. Kao i proračunska tablica, tablica je skup stupaca i redaka. Redak sadrži podatke ili informacije s kojima želimo raditi, primjerice naziv grada ili količinu oborina. Stupci opisuju podatke koje pohranjuju.
 
-Započnimo naše istraživanje stvaranjem tablice za pohranu informacija o gradovima. Mogli bismo započeti s njihovim imenom i državom. To biste mogli pohraniti u tablicu na sljedeći način:
+Započnimo istraživanje izradom tablice za pohranu informacija o gradovima. Možemo početi njihovim nazivom i državom. Te bismo podatke mogli pohraniti u tablicu ovako:
 
 | Grad     | Država       |
 | -------- | ------------- |
-| Tokyo    | Japan         |
-| Atlanta  | Sjedinjene Države |
+| Tokio    | Japan         |
+| Atlanta  | Sjedinjene Američke Države |
 | Auckland | Novi Zeland   |
 
-Primijetite da nazivi stupaca **grad**, **država** i **populacija** opisuju pohranjene podatke, a svaki redak sadrži informacije o jednom gradu.
+Primijetite da nazivi stupaca **Grad** i **Država** opisuju pohranjene podatke, a svaki redak sadrži informacije o jednom gradu.
 
 ## Nedostaci pristupa s jednom tablicom
 
-Vjerojatno vam gornja tablica izgleda relativno poznato. Počnimo dodavati dodatne podatke u našu rastuću bazu podataka - godišnje oborine (u milimetrima). Usredotočit ćemo se na godine 2018., 2019. i 2020. Ako bismo to dodali za Tokyo, moglo bi izgledati ovako:
+Vjerojatno vam se gornja tablica čini prilično poznatom. Dodajmo u našu bazu podataka u nastajanju još neke podatke – godišnju količinu oborina (u milimetrima). Usredotočit ćemo se na 2018., 2019. i 2020. godinu. Kad bismo ih dodali za Tokio, to bi moglo izgledati ovako:
 
 | Grad  | Država | Godina | Količina |
 | ----- | ------- | ---- | ------ |
-| Tokyo | Japan   | 2020 | 1690   |
-| Tokyo | Japan   | 2019 | 1874   |
-| Tokyo | Japan   | 2018 | 1445   |
+| Tokio | Japan   | 2020 | 1690   |
+| Tokio | Japan   | 2019 | 1874   |
+| Tokio | Japan   | 2018 | 1445   |
 
-Što primjećujete u našoj tablici? Možda primjećujete da dupliciramo ime i državu grada iznova i iznova. To bi moglo zauzeti dosta prostora za pohranu i uglavnom je nepotrebno imati više kopija. Uostalom, Tokyo ima samo jedno ime koje nas zanima.
+Što primjećujete u našoj tablici? Možda ste primijetili da stalno iznova ponavljamo naziv grada i države. To može zauzeti prilično mnogo prostora za pohranu, a uglavnom nije potrebno imati više kopija. Tokio ipak ima samo jedan naziv koji nas zanima.
 
-OK, pokušajmo nešto drugo. Dodajmo nove stupce za svaku godinu:
+Dobro, pokušajmo nešto drugo. Dodajmo novi stupac za svaku godinu:
 
 | Grad     | Država       | 2018 | 2019 | 2020 |
 | -------- | ------------- | ---- | ---- | ---- |
-| Tokyo    | Japan         | 1445 | 1874 | 1690 |
-| Atlanta  | Sjedinjene Države | 1779 | 1111 | 1683 |
+| Tokio    | Japan         | 1445 | 1874 | 1690 |
+| Atlanta  | Sjedinjene Američke Države | 1779 | 1111 | 1683 |
 | Auckland | Novi Zeland   | 1386 | 942  | 1176 |
 
-Iako se ovime izbjegava dupliciranje redaka, pojavljuju se drugi izazovi. Morali bismo mijenjati strukturu naše tablice svaki put kad dođe nova godina. Osim toga, kako naši podaci rastu, imati godine kao stupce otežat će dohvaćanje i izračunavanje vrijednosti.
+Time se izbjegava dupliciranje redaka, ali pojavljuje se nekoliko drugih poteškoća. Morali bismo mijenjati strukturu tablice svaki put kad se pojavi nova godina. Osim toga, kako se količina podataka povećava, godine u stupcima otežat će dohvaćanje i izračunavanje vrijednosti.
 
-Zato nam trebaju više tablica i odnosi. Razdvajanjem podataka možemo izbjeći dupliciranje i imati veću fleksibilnost u radu s podacima.
+Zato su nam potrebne višestruke tablice i odnosi među njima. Razdvajanjem podataka možemo izbjeći dupliciranje i fleksibilnije raditi s njima.
 
 ## Koncepti odnosa
 
-Vratimo se našim podacima i odlučimo kako ih želimo podijeliti. Znamo da želimo pohraniti ime i državu za naše gradove, pa će to vjerojatno najbolje funkcionirati u jednoj tablici.
+Vratimo se našim podacima i odlučimo kako ih želimo razdvojiti. Znamo da želimo pohraniti naziv i državu naših gradova pa će vjerojatno biti najbolje da ih smjestimo u jednu tablicu.
 
 | Grad     | Država       |
 | -------- | ------------- |
-| Tokyo    | Japan         |
-| Atlanta  | Sjedinjene Države |
+| Tokio    | Japan         |
+| Atlanta  | Sjedinjene Američke Države |
 | Auckland | Novi Zeland   |
 
-No prije nego što stvorimo sljedeću tablicu, moramo shvatiti kako ćemo referencirati svaki grad. Trebamo neki oblik identifikatora, ID-a ili (u tehničkim terminima baza podataka) primarni ključ. Primarni ključ je vrijednost koja se koristi za identifikaciju jednog specifičnog retka u tablici. Iako bi to moglo biti temeljeno na samoj vrijednosti (na primjer, mogli bismo koristiti ime grada), gotovo uvijek bi to trebao biti broj ili neki drugi identifikator. Ne želimo da se ID ikada mijenja jer bi to prekinulo odnos. U većini slučajeva primarni ključ ili ID bit će automatski generirani broj.
+No prije nego što izradimo sljedeću tablicu, trebamo smisliti kako ćemo upućivati na svaki grad. Potreban nam je neki oblik identifikatora, ID-a ili (u terminologiji baza podataka) primarnog ključa. Primarni ključ vrijednost je kojom se identificira određeni redak u tablici. Iako bi se mogao temeljiti na samoj vrijednosti (primjerice, mogli bismo upotrijebiti naziv grada), gotovo uvijek bi trebao biti broj ili neki drugi identifikator. Ne želimo da se ID ikad promijeni jer bi se time prekinuo odnos. U većini ćete slučajeva vidjeti da je primarni ključ ili ID automatski generiran broj.
 
-> ✅ Primarni ključ se često skraćuje kao PK
+> ✅ Primarni ključ često se skraćuje kao PK
 
-### gradovi
+### cities
 
 | city_id | Grad     | Država       |
 | ------- | -------- | ------------- |
-| 1       | Tokyo    | Japan         |
-| 2       | Atlanta  | Sjedinjene Države |
+| 1       | Tokio    | Japan         |
+| 2       | Atlanta  | Sjedinjene Američke Države |
 | 3       | Auckland | Novi Zeland   |
 
-> ✅ Primijetit ćete da tijekom ovog lekcije koristimo pojmove "id" i "primarni ključ" naizmjenično. Koncepti ovdje vrijede i za DataFrameove, koje ćete istražiti kasnije. DataFrameovi ne koriste terminologiju "primarni ključ", no primijetit ćete da se ponašaju na sličan način.
+> ✅ U ovim je tablicama svaki `city_id` primarni ključ: mora biti jedinstven i ne smije biti null. Indeks pandas DataFramea, koji će biti predstavljen kasnije, nije automatski primarni ključ; pandas dopušta duplicirane oznake indeksa, osim ako ih ne provjerite ili ograničite.
 
-Nakon što smo stvorili tablicu gradova, pohranimo podatke o oborinama. Umjesto da dupliciramo pune informacije o gradu, možemo koristiti ID. Također bismo trebali osigurati da nova tablica ima stupac *id*, jer sve tablice trebaju imati id ili primarni ključ.
+Nakon što smo izradili tablicu cities, pohranimo podatke o oborinama. Umjesto da ponavljamo potpuni opis svakog grada, možemo upotrijebiti njegov ID. Ovdje svakom zapisu o oborinama dodjeljujemo `rainfall_id` primarni ključ. Primarni ključ može se sastojati i od nekoliko stupaca: za jedno godišnje mjerenje po gradu, `(city_id, year)` može biti jedinstvena kombinacija.
 
-### oborine
+### rainfall
 
 | rainfall_id | city_id | Godina | Količina |
 | ----------- | ------- | ---- | ------ |
@@ -86,16 +86,16 @@ Nakon što smo stvorili tablicu gradova, pohranimo podatke o oborinama. Umjesto 
 | 8           | 3       | 2019 | 942    |
 | 9           | 3       | 2020 | 1176   |
 
-Primijetite stupac **city_id** unutar novostvorene tablice **oborine**. Ovaj stupac sadrži vrijednosti koje referenciraju ID-eve u tablici **gradovi**. U tehničkim terminima relacijskih podataka, ovo se naziva **strani ključ**; to je primarni ključ iz druge tablice. Možete ga jednostavno smatrati referencom ili pokazivačem. **city_id** 1 referencira Tokyo.
+Primijetite stupac **city_id** u novostvorenoj tablici **rainfall** . Taj stupac sadrži vrijednosti koje upućuju na ID-ove u tablici **cities** . U terminologiji relacijskih baza podataka to se naziva **stranim ključem**; ; riječ je o primarnom ključu iz druge tablice. Možete ga jednostavno smatrati referencom ili pokazivačem. **city_id** 1 upućuje na Tokio.
 
 > [!NOTE] 
-> Strani ključ se često skraćuje kao FK
+> Strani ključ često se skraćuje kao FK
 
 ## Dohvaćanje podataka
 
-S našim podacima razdvojenim u dvije tablice, možda se pitate kako ih dohvatiti. Ako koristimo relacijsku bazu podataka poput MySQL, SQL Server ili Oracle, možemo koristiti jezik nazvan Structured Query Language ili SQL. SQL (ponekad izgovaran kao "sequel") je standardni jezik za dohvaćanje i izmjenu podataka u relacijskoj bazi podataka.
+Budući da su naši podaci razdvojeni u dvije tablice, možda se pitate kako ih dohvatiti. Ako koristimo relacijsku bazu podataka kao što su MySQL, SQL Server ili Oracle, možemo se poslužiti jezikom koji se zove Structured Query Language ili SQL. SQL (ponekad se izgovara „sequel”) standardni je jezik za dohvaćanje i izmjenu podataka u relacijskoj bazi podataka.
 
-Za dohvaćanje podataka koristite naredbu `SELECT`. U svojoj srži, vi **birate** stupce koje želite vidjeti **iz** tablice u kojoj se nalaze. Ako želite prikazati samo imena gradova, mogli biste koristiti sljedeće:
+Za dohvaćanje podataka upotrebljavate naredbu `SELECT`. U svojoj osnovi, njome **select** odabirete stupce koje želite vidjeti **from** tablicu u kojoj se oni nalaze. Ako želite prikazati samo nazive gradova, možete upotrijebiti sljedeće:
 
 ```sql
 SELECT city
@@ -107,12 +107,12 @@ FROM cities;
 -- Auckland
 ```
 
-`SELECT` je mjesto gdje navodite stupce, a `FROM` je mjesto gdje navodite tablice.
+`SELECT` služi za navođenje stupaca, a `FROM` za navođenje tablica.
 
 > [!NOTE] 
-> SQL sintaksa nije osjetljiva na velika i mala slova, što znači da `select` i `SELECT` znače isto. Međutim, ovisno o vrsti baze podataka koju koristite, stupci i tablice mogu biti osjetljivi na velika i mala slova. Kao rezultat, najbolja praksa je uvijek tretirati sve u programiranju kao da je osjetljivo na velika i mala slova. Prilikom pisanja SQL upita uobičajena je konvencija da ključne riječi pišete velikim slovima.
+> Sintaksa SQL-a ne razlikuje velika i mala slova, što znači da `select` i `SELECT` znače isto. No, ovisno o vrsti baze podataka koju koristite, u nazivima stupaca i tablica može se razlikovati velika i mala slova. Zato je najbolje da se u programiranju prema svemu uvijek odnosite kao da se velika i mala slova razlikuju. Uobičajeno je da se ključne riječi u SQL upitima pišu velikim slovima.
 
-Gornji upit prikazat će sve gradove. Zamislimo da želimo prikazati samo gradove u Novom Zelandu. Trebamo neki oblik filtra. SQL ključna riječ za to je `WHERE`, ili "gdje je nešto istinito".
+Gornji upit prikazat će sve gradove. Zamislimo da želimo prikazati samo gradove na Novom Zelandu. Potreban nam je neki oblik filtra. SQL ključna riječ za to je `WHERE`, odnosno „gdje je nešto istinito”.
 
 ```sql
 SELECT city
@@ -123,31 +123,35 @@ WHERE country = 'New Zealand';
 -- Auckland
 ```
 
+## Ishodi učenja i preduvjeti
+
+Koristeći se gore predstavljenim tablicama, odabirat ćete stupce, filtrirati retke i spajati zapise pomoću ključeva. Za čitanje nisu potrebni račun ni poslužitelj baze podataka. Za zadatak upotrijebite priloženu datoteku SQLite i lokalni SQLite klijent; referentni upiti objašnjavaju očekivani broj zapisa i one koji se ne podudaraju.
+
 ## Spajanje podataka
 
-Do sada smo dohvaćali podatke iz jedne tablice. Sada želimo spojiti podatke iz obje tablice, **gradovi** i **oborine**. To se radi *spajanjem* tablica. Učinit ćete spoj između dvije tablice i uskladiti vrijednosti iz stupca svake tablice.
+Dosad smo dohvaćali podatke iz jedne tablice. Sada želimo povezati podatke iz tablica **cities** i **rainfall**. To se postiže tako da ih *spojimo* međusobno. Time ćete zapravo stvoriti spoj između dviju tablica i povezati vrijednosti iz jednog stupca svake tablice.
 
-U našem primjeru, uskladit ćemo stupac **city_id** u tablici **oborine** sa stupcem **city_id** u tablici **gradovi**. Time ćemo povezati vrijednost oborina s pripadajućim gradom. Vrsta spajanja koju ćemo napraviti naziva se *inner* join, što znači da ako neki redci nemaju podudaranje u drugoj tablici, neće biti prikazani. U našem slučaju svaki grad ima podatke o oborinama, pa će sve biti prikazano.
+U našem ćemo primjeru povezati stupac **city_id** u tablici **rainfall** sa stupcem **city_id** u tablici **cities**. Time će se količina oborina povezati s odgovarajućim gradom. Vrsta spajanja koju ćemo izvesti zove se *unutarnje* spajanje, što znači da se neće prikazati retci koji se ne podudaraju ni s jednim retkom iz druge tablice. U našem slučaju svaki grad ima podatke o oborinama pa će se prikazati sve.
 
-Dohvatimo oborine za 2019. godinu za sve naše gradove.
+Dohvatimo količinu oborina za 2019. godinu za sve naše gradove.
 
-Radit ćemo to u koracima. Prvi korak je spojiti podatke zajedno tako da naznačimo stupce za spoj - **city_id** kao što je ranije istaknuto.
+To ćemo učiniti u nekoliko koraka. Prvi je korak spojiti podatke tako da navedemo stupce koji će činiti spoj – **city_id** kao što je prethodno istaknuto.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
-    INNER JOIN rainfall ON cities.city_id = rainfall.city_id
+    INNER JOIN rainfall ON cities.city_id = rainfall.city_id;
 ```
 
-Istaknuli smo dva stupca koja želimo i činjenicu da želimo spojiti tablice preko **city_id**. Sada možemo dodati `WHERE` naredbu da filtriramo samo godinu 2019.
+Istaknuli smo dva stupca koja želimo odabrati i činjenicu da tablice želimo spojiti prema stupcu **city_id**. Sada možemo dodati naredbu `WHERE` za filtriranje tako da ostanu samo podaci za 2019. godinu.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
     INNER JOIN rainfall ON cities.city_id = rainfall.city_id
-WHERE rainfall.year = 2019
+WHERE rainfall.year = 2019;
 
 -- Output
 
@@ -160,23 +164,21 @@ WHERE rainfall.year = 2019
 
 ## Sažetak
 
-Relacijske baze podataka usredotočene su na dijeljenje informacija između više tablica koje se zatim ponovno spajaju za prikaz i analizu. To pruža visoku razinu fleksibilnosti za izvođenje izračuna i druge manipulacije podacima. Vidjeli ste osnovne koncepte relacijske baze podataka i kako napraviti spoj između dvije tablice.
+Relacijske baze podataka temelje se na razdvajanju informacija u više tablica, koje se zatim ponovno povezuju radi prikaza i analize. To omogućuje veliku fleksibilnost pri izvođenju izračuna i drugim obradama podataka. Upoznali ste osnovne koncepte relacijske baze podataka i način spajanja dviju tablica.
 
 ## 🚀 Izazov
 
-Postoji mnogo relacijskih baza podataka dostupnih na internetu. Možete istraživati podatke koristeći vještine koje ste naučili iznad.
-
-## Kviz nakon predavanja
+Na internetu su dostupne brojne relacijske baze podataka. Podatke možete istražiti primjenom vještina koje ste dosad naučili.
 
 ## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ds/quiz/9)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Na [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) dostupno je nekoliko resursa za nastavak istraživanja SQL-a i koncepata relacijskih baza podataka
+Dostupno je nekoliko resursa na stranici [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) koji će vam pomoći da nastavite istraživati SQL i koncepte relacijskih baza podataka
 
-- [Opisati koncepte relacijskih podataka](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
-- [Početak rada s upitima u Transact-SQL-u](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Transact-SQL je verzija SQL-a)
-- [SQL sadržaj na Microsoft Learn](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
+- [Opišite koncepte relacijskih podataka](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
+- [Počnite postavljati upite pomoću Transact-SQL-a](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Transact-SQL je inačica SQL-a)
+- [Sadržaji o SQL-u na Microsoft Learnu](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
 
 ## Zadatak
 
@@ -185,6 +187,6 @@ Na [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-be
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Odricanje od odgovornosti**:
-Ovaj dokument preveden je pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo postići točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni ljudski prijevod. Ne snosimo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

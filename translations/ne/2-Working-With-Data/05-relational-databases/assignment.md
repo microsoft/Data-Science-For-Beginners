@@ -1,64 +1,86 @@
-# एयरपोर्ट डेटा देखाउने
+# विमानस्थलसम्बन्धी डेटा देखाउँदै
 
-तपाईंलाई [डाटाबेस](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) प्रदान गरिएको छ जुन [SQLite](https://sqlite.org/index.html) मा आधारित छ र यसमा एयरपोर्टहरूको जानकारी समावेश छ। स्कीमा तल देखाइएको छ। तपाईंले [SQLite एक्सटेन्सन](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) लाई [Visual Studio Code](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) मा प्रयोग गरेर विभिन्न शहरहरूको एयरपोर्टहरूको जानकारी देखाउनु पर्नेछ।
+तपाईंलाई एउटा [डेटाबेस](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) मा निर्मित [SQLite](https://sqlite.org/index.html) प्रदान गरिएको छ, जसमा विमानस्थलसम्बन्धी जानकारी छ। यसको स्किमा तल देखाइएको छ। विभिन्न सहरका विमानस्थलसम्बन्धी जानकारी देखाउन तपाईं [SQLite एक्स्टेन्सन](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) लाई [Visual Studio Code](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) मा प्रयोग गर्नुहुनेछ।
 
 ## निर्देशनहरू
 
-यस असाइनमेन्ट सुरु गर्नका लागि, तपाईंले केही चरणहरू पूरा गर्नुपर्नेछ। तपाईंले केही उपकरणहरू स्थापना गर्नुपर्नेछ र नमूना डाटाबेस डाउनलोड गर्नुपर्नेछ।
+यो असाइनमेन्ट सुरु गर्न तपाईंले केही चरणहरू पूरा गर्नुपर्नेछ। केही उपकरणहरू इन्स्टल गर्नुपर्नेछ र नमुना डेटाबेस डाउनलोड गर्नुपर्नेछ।
 
 ### आफ्नो प्रणाली सेटअप गर्नुहोस्
 
-तपाईंले Visual Studio Code र SQLite एक्सटेन्सन प्रयोग गरेर डाटाबेससँग अन्तरक्रिया गर्न सक्नुहुन्छ।
+डेटाबेससँग काम गर्न तपाईं Visual Studio Code र SQLite एक्स्टेन्सन प्रयोग गर्न सक्नुहुन्छ।
 
-1. [code.visualstudio.com](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) मा जानुहोस् र Visual Studio Code स्थापना गर्न निर्देशनहरू पालना गर्नुहोस्।
-1. [SQLite एक्सटेन्सन](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) स्थापना गर्नुहोस् जसरी Marketplace पृष्ठमा निर्देशन दिइएको छ।
+1. यहाँ जानुहोस् [code.visualstudio.com](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) र Visual Studio Code इन्स्टल गर्न दिइएका निर्देशनहरू पालना गर्नुहोस्
+1. इन्स्टल गर्नुहोस् [SQLite एक्स्टेन्सन](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) र Marketplace पृष्ठमा दिइएका निर्देशनहरू पालना गर्नुहोस्
 
-### डाटाबेस डाउनलोड र खोल्नुहोस्
+### डेटाबेस डाउनलोड गरेर खोल्नुहोस्
 
-अब तपाईंले डाटाबेस डाउनलोड र खोल्नु पर्नेछ।
+अब तपाईं डेटाबेस डाउनलोड गरेर खोल्नुहुनेछ।
 
-1. [GitHub बाट डाटाबेस फाइल](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) डाउनलोड गर्नुहोस् र यसलाई कुनै डाइरेक्टरीमा सुरक्षित गर्नुहोस्।
-1. Visual Studio Code खोल्नुहोस्।
-1. SQLite एक्सटेन्सनमा डाटाबेस खोल्न **Ctl-Shift-P** (वा Mac मा **Cmd-Shift-P**) चयन गर्नुहोस् र `SQLite: Open database` टाइप गर्नुहोस्।
-1. **Choose database from file** चयन गर्नुहोस् र पहिले डाउनलोड गरिएको **airports.db** फाइल खोल्नुहोस्।
-1. डाटाबेस खोलिसकेपछि (स्क्रिनमा कुनै अपडेट देखिने छैन), नयाँ क्वेरी विन्डो सिर्जना गर्न **Ctl-Shift-P** (वा Mac मा **Cmd-Shift-P**) चयन गर्नुहोस् र `SQLite: New query` टाइप गर्नुहोस्।
+1. डाउनलोड गर्नुहोस् [GitHub बाट डेटाबेस फाइल](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) र यसलाई कुनै निर्देशिकामा सुरक्षित गर्नुहोस्
+1. Visual Studio Code खोल्नुहोस्
+1. SQLite एक्स्टेन्सनमा डेटाबेस खोल्न **Ctl-Shift-P** (वा **Cmd-Shift-P** Mac मा) चयन गरेर टाइप गर्नुहोस् `SQLite: Open database`
+1. छान्नुहोस् **फाइलबाट डेटाबेस छान्नुहोस्** र तपाईंले पहिले डाउनलोड गर्नुभएको **airports.db** फाइल खोल्नुहोस्
+1. डेटाबेस खोलेपछि (स्क्रिनमा कुनै परिवर्तन देख्नुहुने छैन), नयाँ क्वेरी विन्डो बनाउन चयन गर्नुहोस् **Ctl-Shift-P** (वा **Cmd-Shift-P** Mac मा) र टाइप गर्नुहोस् `SQLite: New query`
 
-एकपटक खोलिसकेपछि, नयाँ क्वेरी विन्डो डाटाबेसमा SQL स्टेटमेन्टहरू चलाउन प्रयोग गर्न सकिन्छ। तपाईंले **Ctl-Shift-Q** (वा Mac मा **Cmd-Shift-Q**) कमाण्ड प्रयोग गरेर डाटाबेसमा क्वेरीहरू चलाउन सक्नुहुन्छ।
+खोलेपछि, नयाँ क्वेरी विन्डो डेटाबेसमा SQL कथनहरू चलाउन प्रयोग गर्न सकिन्छ। डेटाबेसमा क्वेरी चलाउन तपाईं यो आदेश प्रयोग गर्न सक्नुहुन्छ **Ctl-Shift-Q** (वा **Cmd-Shift-Q** Mac मा) .
 
 > [!NOTE] 
-> SQLite एक्सटेन्सनको बारेमा थप जानकारीको लागि, तपाईं [डकुमेन्टेसन](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) परामर्श गर्न सक्नुहुन्छ।
+> SQLite एक्स्टेन्सनबारे थप जानकारीका लागि, तपाईं यसको [दस्तावेज](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum)
 
-## डाटाबेस स्कीमा
+## डेटाबेस स्किमा
 
-डाटाबेसको स्कीमा यसको टेबल डिजाइन र संरचना हो। **airports** डाटाबेसमा दुई टेबलहरू छन्, `cities`, जसमा युनाइटेड किंगडम र आयरल्याण्डका शहरहरूको सूची छ, र `airports`, जसमा सबै एयरपोर्टहरूको सूची छ। किनभने केही शहरहरूमा धेरै एयरपोर्टहरू हुन सक्छन्, दुई टेबलहरू जानकारी भण्डारण गर्न सिर्जना गरिएको हो। यस अभ्यासमा तपाईंले विभिन्न शहरहरूको जानकारी देखाउनको लागि जोइनहरू प्रयोग गर्नुहुनेछ।
+डेटाबेसको स्किमा भनेको यसको तालिकाको डिजाइन र संरचना हो। **airports** डेटाबेसमा दुईवटा तालिका छन्, `cities`, जसमा युनाइटेड किङ्डम र आयरल्यान्डका सहरहरूको सूची छ, र `airports`, जसमा सबै विमानस्थलहरूको सूची छ। केही सहरमा एकभन्दा बढी विमानस्थल हुन सक्ने भएकाले जानकारी भण्डारण गर्न दुईवटा तालिका बनाइएका छन्। यो अभ्यासमा तपाईं विभिन्न सहरहरूको जानकारी देखाउन जोड (join) प्रयोग गर्नुहुनेछ।
 
-| Cities           |
+| सहरहरू           |
 | ---------------- |
 | id (PK, integer) |
 | city (text)      |
 | country (text)   |
 
-| Airports                         |
+| विमानस्थलहरू                         |
 | -------------------------------- |
 | id (PK, integer)                 |
 | name (text)                      |
 | code (text)                      |
-| city_id (FK to id in **Cities**) |
+| city_id (को FK **Cities**) |
 
 ## असाइनमेन्ट
 
-निम्न जानकारी फिर्ता गर्नका लागि क्वेरीहरू सिर्जना गर्नुहोस्:
+निम्न जानकारी फर्काउने क्वेरीहरू बनाउनुहोस्:
 
-1. `Cities` टेबलमा सबै शहरका नामहरू।
-1. `Cities` टेबलमा आयरल्याण्डका सबै शहरहरू।
-1. सबै एयरपोर्टका नामहरू तिनका शहर र देशसहित।
-1. लन्डन, युनाइटेड किंगडमका सबै एयरपोर्टहरू।
+1. तालिकाका सबै सहरका नामहरू `Cities` तालिकामा
+1. तालिकामा रहेका आयरल्यान्डका सबै सहरहरू `Cities` तालिकामा
+1. सहर र देशसहित सबै विमानस्थलका नामहरू
+1. युनाइटेड किङ्डमको लन्डनका सबै विमानस्थलहरू
 
-## मूल्यांकन मापदण्ड
+## मूल्याङ्कन मापदण्ड
 
 | उत्कृष्ट | पर्याप्त | सुधार आवश्यक |
+| --------- | -------- | ----------------- |
+| चारवटा चलाउन मिल्ने, पढ्ने-मात्र क्वेरीले अनुरोध गरिएका स्तम्भ र सही पङ्क्तिहरू फर्काउँछन्; मेल नखाने विमानस्थलहरूबारे व्याख्या गर्छन् | कम्तीमा तीनवटा क्वेरीले काम गर्छन्, तर जोड वा व्याख्याबारे थप स्पष्टता आवश्यक छ | तीनभन्दा कम क्वेरी सही छन् वा मिल्ने कुञ्जीबिनाको जोड गरिएको छ |
+
+## सन्दर्भ क्वेरीहरू र जाँचहरू
+
+रिपोजिटरीमा पहिले नै `airports.db`समावेश छ; क्लोन गरेपछि डाउनलोड गर्न आवश्यक छैन। SQLite चलाउन सक्ने सम्पादक वा Python को मानक लाइब्रेरीको `sqlite3` प्रयोग गरेर यसलाई स्थानीय रूपमा क्वेरी गर्न सकिन्छ। संख्या मिलाउन डेटाबेस सम्पादन नगर्नुहोस्।
+
+```sql
+SELECT city FROM cities ORDER BY city;
+SELECT city FROM cities WHERE country = 'Ireland' ORDER BY city;
+SELECT airports.name, cities.city, cities.country
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+ORDER BY airports.name;
+SELECT airports.name, airports.code
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+WHERE cities.city = 'London' AND cities.country = 'United Kingdom'
+ORDER BY airports.name;
+```
+
+सँगै दिइएको संस्करणका लागि, अपेक्षा गर्नुहोस् **170**, **16**, **180** र **6** पङ्क्तिहरू क्रमशः। त्यहाँ 181 वटा विमानस्थल छन्, तर एउटाको पनि मिल्ने सहर छैन; इनर जोइनले त्यसलाई हटाउँछ। यसलाई खोज्न `LEFT JOIN` र `WHERE cities.id IS NULL`प्रयोग गर्नुहोस्। कुञ्जीहरू अद्वितीय नभए जोडले पङ्क्तिहरूको सङ्ख्या पनि बढाउन सक्छ, त्यसैले तालिकाको आकार समान हुन्छ भनेर मान्नुको सट्टा सधैँ कुञ्जीहरू जाँच्नुहोस्।
 
 ---
 
-**अस्वीकरण**:  
-यो दस्तावेज AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरेर अनुवाद गरिएको छ। हामी शुद्धताको लागि प्रयास गर्छौं, तर कृपया ध्यान दिनुहोस् कि स्वचालित अनुवादमा त्रुटिहरू वा अशुद्धताहरू हुन सक्छ। यसको मूल भाषा मा रहेको मूल दस्तावेजलाई आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीको लागि, व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न हुने कुनै पनि गलतफहमी वा गलत व्याख्याको लागि हामी जिम्मेवार हुनेछैनौं।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+यो दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरेर अनुवाद गरिएको हो। हामी सही हुन प्रयास गर्छौं, तर कृपया जानकार हुनुस् कि स्वचालित अनुवादमा त्रुटिहरू वा अशुद्धताहरू हुन सक्छन्। मूल दस्तावेज़ यसको मूल भाषामा आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीका लागि व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलत बुझाइ वा त्रुटिको लागि हामी जिम्मेवार छैनौं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

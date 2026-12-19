@@ -1,62 +1,70 @@
-# Adatok kezelése: Nem-relációs adatok
+# Munka adatokkal: nem relációs adatok
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/06-NoSQL.42a91ea0cd5769fe.webp)|
+|![ Sketchnote készítette: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
-|NoSQL adatok kezelése - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Munka NoSQL-adatokkal – _Sketchnote készítette: [@nitya](https://twitter.com/nitya)_ |
 
 ## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/10)
 
-Az adatok nem korlátozódnak relációs adatbázisokra. Ez a lecke a nem-relációs adatokra összpontosít, és bemutatja az alapokat a táblázatok és a NoSQL kapcsán.
+Az adatok tárolása nem korlátozódik a relációs adatbázisokra. Ez a lecke a nem relációs adatokra összpontosít, és a táblázatok, valamint a NoSQL alapjait tárgyalja.
+
+## Tanulási célok és előfeltételek
+
+Az 05. leckében tanultakra építve hasonlítsa össze a táblázatos munkafüzeteket a JSON-dokumentumokkal, számítsa ki a nyereséget cellahivatkozásokkal, és szűrje a dokumentumok mezőit. A táblázatos feladathoz Excelre vagy LibreOffice Calcre lesz szüksége. Az opcionális, helyi Cosmos DB-feladat platformfüggő követelményei alább olvashatók, és nem igényel Azure-előfizetést.
 
 ## Táblázatok
 
-A táblázatok népszerű módjai az adatok tárolásának és vizsgálatának, mivel kevesebb előkészületet igényelnek a használatuk. Ebben a leckében megismerheted a táblázatok alapvető elemeit, valamint a képleteket és függvényeket. Az példák Microsoft Excel segítségével lesznek bemutatva, de a legtöbb rész és téma hasonló elnevezésekkel és lépésekkel rendelkezik más táblázatkezelő szoftverek esetében is.
+A táblázatok jól ismert megoldást kínálnak az adatok tárolására és feltárására anélkül, hogy előbb adatbázist kellene beállítani. Ebben a leckében megismerheti az alapvető összetevőiket, képleteiket és függvényeiket. A példák Microsoft Excelt használnak; más táblázatkezelő alkalmazások gyakran hasonló funkciókat kínálnak más néven.
 
-![Egy üres Microsoft Excel munkafüzet két munkalappal](../../../../2-Working-With-Data/06-non-relational/images/parts-of-spreadsheet.png)
+![Üres Microsoft Excel-munkafüzet két munkalappal](../../../../translated_images/hu/parts-of-spreadsheet.120711c82aa18a45.webp)
 
-A táblázat egy fájl, amely elérhető a számítógép, eszköz vagy felhő alapú fájlrendszerben. Maga a szoftver lehet böngésző alapú vagy telepíthető alkalmazás, illetve letölthető applikáció. Az Excelben ezek a fájlok **munkafüzetként** vannak definiálva, és ezt a terminológiát fogjuk használni a lecke további részében.
+A táblázat egy fájl, amely elérhető a számítógép, az eszköz vagy a felhőalapú fájlrendszer fájlrendszerében. Maga a szoftver lehet böngészőalapú alkalmazás, vagy olyan alkalmazás, amelyet számítógépre kell telepíteni, illetve appként le kell tölteni. Az Excelben ezeket a fájlokat **munkafüzeteknek** is nevezik, és a lecke további részében ezt a szóhasználatot alkalmazzuk.
 
-Egy munkafüzet egy vagy több **munkalapot** tartalmaz, ahol minden munkalap fülekkel van megjelölve. Egy munkalapon belül találhatók a téglalap alakú **cellák**, amelyek az adatokat tartalmazzák. Egy cella egy sor és oszlop metszéspontjában helyezkedik el, ahol az oszlopokat betűkkel, a sorokat pedig számokkal jelölik. Néhány táblázat az első néhány sorban fejlécet tartalmaz, amely leírja az adott cellában található adatokat.
+Egy munkafüzet egy vagy több **munkalapot**, tartalmaz, amelyeket fülek jelölnek. A munkalap **cellákból**, áll, amelyek értékeket vagy képleteket tartalmaznak. A cella egy sor és egy oszlop metszéspontja: az oszlopok betűjelölést, a sorok számjelölést kapnak. Például a `B3` a B oszlop 3. sorában lévő cella. A fejléc cellái írják le, hogy mit jelentenek egy sor vagy oszlop értékei.
 
-Az Excel munkafüzet alapvető elemeivel egy példát fogunk használni a [Microsoft Templates](https://templates.office.com/) oldalról, amely egy készletkezelésre fókuszál, hogy bemutassuk a táblázatok további részeit.
+E fogalmak gyakorlásához a mellékelt készletpéldát használjuk, amelyet eredetileg a [Microsoft-sablonok](https://templates.office.com/).
 
-### Készletkezelés
+### Készlet kezelése 
 
-A "InventoryExample" nevű táblázatfájl egy formázott táblázat, amely egy készlet elemeit tartalmazza, és három munkalapot foglal magában, ahol a fülek nevei: "Inventory List", "Inventory Pick List" és "Bin Lookup". Az Inventory List munkalap 4. sora a fejléc, amely leírja az egyes cellák értékét az oszlopokban.
+Az „InventoryExample” nevű táblázatfájl egy formázott készletnyilvántartás, amely három munkalapot tartalmaz. A fülek felirata „Inventory List”, „Inventory Pick List” és „Bin Lookup”. Az Inventory List munkalap 4. sora a fejléc, amely leírja az egyes fejlécoszlopok celláinak értékét.
 
-![Egy kiemelt képlet egy példakészlet listájából a Microsoft Excelben](../../../../2-Working-With-Data/06-non-relational/images/formula-excel.png)
+Nyisson meg egy másolatot ebből: `InventoryExample.xltm` az Excelben úgy, hogy a **makrók le vannak tiltva**. A képletek megtekintéséhez nincs szükség VBA-ra. LibreOffice Calcban vizsgálja meg a képleteket, de számítson némi formázási eltérésre; sem a fájl betöltése, sem a gyorsítótárazott érték megtekintése nem igazolja, hogy az újraszámítás megtörtént.
 
-Vannak olyan esetek, amikor egy cella értéke más cellák értékeitől függ, hogy meghatározza saját értékét. Az Inventory List táblázat nyomon követi az egyes elemek költségét a készletben, de mi van akkor, ha tudni szeretnénk a teljes készlet értékét? [**Képletek**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) hajtanak végre műveleteket a cellaadatokon, és ebben a példában a készlet költségének kiszámítására használják. Ez a táblázat egy képletet használ az Inventory Value oszlopban, hogy kiszámítsa az egyes elemek értékét a QTY fejléc alatti mennyiség és a COST fejléc alatti költség szorzásával. Egy cellára duplán kattintva vagy kiemelve látható a képlet. Észre fogod venni, hogy a képletek egy egyenlőségjellel kezdődnek, amelyet a számítás vagy művelet követ.
+![Kiemelt képlet a Microsoft Excel egyik készletpéldájából](../../../../translated_images/hu/formula-excel.ad1068c220892f5e.webp)
 
-![Egy kiemelt függvény egy példakészlet listájából a Microsoft Excelben](../../../../2-Working-With-Data/06-non-relational/images/function-excel.png)
+Előfordul, hogy egy cella értéke más cellák értékeitől függ. Az Inventory List táblázat minden készletbeli tétel költségét nyilvántartja, de mi van akkor, ha a teljes készlet értékét szeretnénk megtudni? [**A képletek**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) műveleteket végeznek a cellák adataival; ebben a példában a készlet értékének kiszámítására szolgálnak. A táblázat az Inventory Value oszlopban képletet használ az egyes tételek értékének kiszámításához: megszorozza a QTY fejléc alatti mennyiséget a COST fejléc alatti cellákban szereplő költségekkel. Egy cellára duplán kattintva vagy kijelölve megjelenik a képlet. Észreveheti, hogy a képletek egy egyenlőségjellel kezdődnek, amelyet a számítás vagy művelet követ. 
 
-Egy másik képletet is használhatunk, hogy összeadjuk az Inventory Value értékeit, és megkapjuk a teljes értéket. Ez kiszámítható lenne az egyes cellák összeadásával, de ez fárasztó feladat lehet. Az Excel rendelkezik [**függvényekkel**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89), vagyis előre definiált képletekkel, amelyek cellaértékeken végeznek számításokat. A függvények argumentumokat igényelnek, amelyek a számításokhoz szükséges értékek. Ha egy függvény több argumentumot igényel, akkor azokat meghatározott sorrendben kell megadni, különben a függvény nem számítja ki helyesen az értéket. Ebben a példában a SUM függvényt használjuk, amely az Inventory Value értékeit használja argumentumként, hogy összeadja azokat, és az eredményt a 3. sor, B oszlop (B3) alatt jeleníti meg.
+![Kiemelt függvény a Microsoft Excel egyik készletpéldájából](../../../../translated_images/hu/function-excel.be2ae4feddc10ca0.webp)
+
+Az Inventory Value oszlop összegzéséhez használja az Excel [**SZUM függvényét**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89). A függvény egy elnevezett számítás; az **argumentumai** az általa használt értékek vagy cellatartományok. Például a `=SUM(D5:D10)` összeadja a D5–D10 cellák értékeit. A készletpéldában vizsgálja meg a `B3` képletét, hogy lássa, mely készletérték-cellák járulnak hozzá az összeghez.
 
 ## NoSQL
 
-A NoSQL egy gyűjtőfogalom a nem-relációs adatok tárolásának különböző módjaira, és értelmezhető "nem-SQL", "nem-relációs" vagy "nem csak SQL" kifejezésként. Ezeket az adatbázis-rendszereket négy típusba lehet sorolni.
+A NoSQL gyűjtőfogalom a nem relációs adatok tárolásának különféle módjaira; jelentése lehet „nem SQL”, „nem relációs” vagy „nem csak SQL”. Az ilyen típusú adatbázis-rendszerek négy típusba sorolhatók.
 
-![Egy kulcs-érték adatbázis grafikus ábrázolása, amely négy egyedi numerikus kulcsot mutat, amelyek négy különböző értékhez kapcsolódnak](../../../../2-Working-With-Data/06-non-relational/images/kv-db.png)
-> Forrás: [Michał Białecki Blog](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
+![Kulcs-érték adattár grafikus ábrázolása, amely négy egyedi numerikus kulcsot és a hozzájuk rendelt négy különböző értéket mutatja](../../../../translated_images/hu/kv-db.e8f2b75686bbdfcb.webp)
+> Forrás: [Michał Białecki blogja](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
 
-A [Kulcs-érték](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) adatbázisok egyedi kulcsokat párosítanak, amelyek egyedi azonosítók, és egy értékhez kapcsolódnak. Ezeket a párokat egy [hash táblában](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) tárolják egy megfelelő hash függvény segítségével.
+[A kulcs-érték](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) adatbázisok egyedi kulcsokat párosítanak értékekkel; a kulcs egy értékhez rendelt egyedi azonosító. Ezeket a párokat [hash-tábla](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) segítségével tárolják, megfelelő hashfüggvénnyel.
 
-![Egy gráf adatbázis grafikus ábrázolása, amely emberek, érdeklődési körök és helyek közötti kapcsolatokat mutat](../../../../2-Working-With-Data/06-non-relational/images/graph-db.png)
+
+![Gráf adattár grafikus ábrázolása, amely az emberek, érdeklődési köreik és helyszíneik közötti kapcsolatokat mutatja](../../../../translated_images/hu/graph-db.d13629152f79a9da.webp)
 > Forrás: [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-A [Gráf](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) adatbázisok az adatok közötti kapcsolatokat írják le, és csomópontok és élek gyűjteményeként vannak ábrázolva. Egy csomópont egy entitást képvisel, például egy diákot vagy bankszámlakivonatot. Az élek két entitás közötti kapcsolatot jelentenek. Minden csomópontnak és élnek vannak tulajdonságai, amelyek további információkat nyújtanak róluk.
+[A gráf](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) adatbázisok az adatok közötti kapcsolatokat írják le, és csomópontok, valamint élek gyűjteményeként ábrázolhatók. A csomópont egy entitást képvisel, vagyis valamit, ami a valóságban létezik, például egy diákot vagy bankszámlakivonatot. Az élek két entitás közötti kapcsolatot jelölnek. Minden csomópontnak és élnek vannak tulajdonságai, amelyek további információkat adnak meg róluk.
 
-![Egy oszlopos adatbázis grafikus ábrázolása, amely egy ügyféladatbázist mutat két oszlopcsaláddal: Identity és Contact Info](../../../../2-Working-With-Data/06-non-relational/images/columnar-db.png)
+![Oszlopos adattár grafikus ábrázolása, amely egy ügyfél-adatbázist mutat két oszlopcsaláddal: Identity és Contact Info](../../../../translated_images/hu/columnar-db.ffcfe73c3e9063a8.webp)
 
-Az [Oszlopos](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) adatbázisok az adatokat oszlopokba és sorokba szervezik, hasonlóan a relációs adatstruktúrához, de minden oszlop csoportokba van osztva, amelyeket oszlopcsaládnak neveznek, ahol az egy oszlop alatti összes adat kapcsolódik egymáshoz, és egy egységként lekérhető vagy módosítható.
+[Az oszlopos](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) adattárak az adatokat oszlopokba és sorokba rendezik, a relációs adatstruktúrákhoz hasonlóan, de minden oszlop oszlopcsaládoknak nevezett csoportokra van osztva. Egy oszlopban az összes adat összefügg egymással, és egy egységként kérdezhető le, illetve módosítható. 
 
-### Dokumentum Adattárolók az Azure Cosmos DB-vel
 
-A [Dokumentum](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) adattárolók a kulcs-érték adattároló koncepciójára épülnek, és mezők és objektumok sorozatából állnak. Ebben a részben a dokumentum adatbázisokat fogjuk felfedezni a Cosmos DB emulátor segítségével.
+### Dokumentumtárolók az Azure Cosmos DB-vel 
 
-Az Azure Cosmos DB adatbázis megfelel a "Nem Csak SQL" definíciónak, ahol a Cosmos DB dokumentum adatbázisa SQL-t használ az adatok lekérdezésére. Az [előző lecke](../05-relational-databases/README.md) az SQL alapjait tárgyalja, és itt néhány ugyanazt a lekérdezést alkalmazhatjuk egy dokumentum adatbázisra. A Cosmos DB Emulátort fogjuk használni, amely lehetővé teszi, hogy helyileg, a számítógépen hozzunk létre és fedezzünk fel egy dokumentum adatbázist. További információ az Emulátorról [itt](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21).
+[A dokumentum](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) adattárak a kulcs-érték adattárak koncepciójára épülnek, és mezők, valamint objektumok sorozatából állnak. Ebben a részben a Cosmos DB-emulátorral ismerkedünk meg a dokumentum-adatbázisokkal. 
 
-Egy dokumentum mezők és objektumértékek gyűjteménye, ahol a mezők leírják, hogy mit képvisel az objektumérték. Az alábbiakban egy dokumentum példája látható.
+Az Azure Cosmos DB for NoSQL JSON-dokumentumokat tárol, és SQL-szerű lekérdezési nyelvet támogat. `SELECT` és `WHERE` ismerős lesz az [előző leckéből](../05-relational-databases/README.md), de ez nem ugyanaz az SQL-dialektus vagy relációs modell. A Cosmos DB-illesztések például egy elemen belül működnek, nem a tárolók között, ahogy a relációs illesztések a táblák között. A helyi Cosmos DB Emulatort fogjuk használni a dokumentumok importálásának és lekérdezésének gyakorlásához.
+
+A dokumentum mezők és objektumértékek gyűjteménye; a mezők írják le, hogy mit jelöl az objektumérték. Az alábbi példa egy dokumentumot mutat be.
 
 ```json
 {
@@ -71,37 +79,39 @@ Egy dokumentum mezők és objektumértékek gyűjteménye, ahol a mezők leírj�
 }
 ```
 
-A dokumentum érdekes mezői: `firstname`, `id` és `age`. A többi mezőt a Cosmos DB generálta.
+A dokumentum érdekes mezői: `firstname`, `id`, valamint `age`. A többi, aláhúzásjeleket tartalmazó mezőt a Cosmos DB hozta létre.
 
-#### Adatok felfedezése a Cosmos DB Emulátorral
+#### Adatok feltárása a Cosmos DB Emulátorral
 
-Az emulátort letöltheted és telepítheted [Windowsra itt](https://aka.ms/cosmosdb-emulator). További információ a macOS és Linux rendszeren való futtatásról [itt található](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21#run-on-linux-macos).
+Használja helyben az **Azure Cosmos DB for NoSQL** emulátort, ne fizetős Azure-fiókot. A [hivatalos telepítési útmutató](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-develop-emulator) Windows-telepítőt biztosít (64 bites Windows 10/vagy 11, illetve Windows Server 2019 rendszerhez; a telepítéshez rendszergazdai jogosultság szükséges, továbbá legalább 2 GB RAM és 10 GB lemezterület). Az útmutató alapján indítsa el az emulátort, és nyissa meg a helyi Data Explorert. Csak olyan gépre telepítse, amelyen jogosult tanúsítványokat és tűzfalszabályokat módosítani.
 
-Az emulátor egy böngészőablakot indít el, ahol az Explorer nézet lehetővé teszi a dokumentumok felfedezését.
+Linux- és/macOS-felhasználóként tekintse át az [emulátorváltozatokat és korlátaikat](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator) valamint a [Linux-emulátor dokumentációját](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux), ne feltételezze, hogy a Windows-lépések változtatás nélkül működnek. A változatok platform- és funkciótámogatása eltérő. Kövesse a tanúsítványok importálására vonatkozó útmutatást; ne tiltsa le a TLS-ellenőrzést. Ezeket a forrásutasításokat 2026 decemberében ellenőriztük; az emulátor felületét a frissítés során nem próbáltuk ki.
 
-![A Cosmos DB Emulátor Explorer nézete](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-explorer.png)
+Az emulátor megnyit egy böngészőablakot, ahol az Explorer nézetben fedezheti fel a dokumentumokat.
 
-Ha követed az útmutatót, kattints a "Start with Sample" gombra, hogy létrehozz egy mintaadatbázist, amelynek neve SampleDB. Ha kibontod a SampleDB-t az nyílra kattintva, találsz egy `Persons` nevű tárolót. Egy tároló egy gyűjteményt tartalmaz, amely a tárolóban lévő dokumentumokat jelenti. Felfedezheted a négy egyedi dokumentumot az `Items` alatt.
+![A Cosmos DB Emulator Explorer nézete](../../../../translated_images/hu/cosmosdb-emulator-explorer.a1c80b1347206fe2.webp)
 
-![Mintaadatok felfedezése a Cosmos DB Emulátorban](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons.png)
+Hozzon létre egy helyi adatbázist a megadott néven: `SampleDB` és egy tárolót a megadott néven: `Persons` az alábbi particionálókulccsal: `/id`. Egy tároló dokumentumokat tartalmaz. Az eredmények reprodukálhatósága érdekében használja a következő hat rekordot: `PersonsData.json`, **ne** a „Start with Sample” verziófüggő adatkészletet. A **New Item**, lehetőséggel illesszen be egyszerre egy objektumot, és adjon hozzá egy egyedi karakterlánc-azonosítót `id` (`"person-1"` és `"person-6"`)közé, majd mentse. Ne másolja be a külső JSON-tömböt egyetlen elemként. Tömeges feltöltési felület használatakor ellenőrizze, hogy hat külön dokumentumot importál-e, és egyedi karakterlánc-azonosítókat hoz létre vagy őriz meg.
+
+![Mintadatok feltárása a Cosmos DB Emulátorban](../../../../translated_images/hu/cosmosdb-emulator-persons.bf640586a7077c89.webp)
 
 #### Dokumentumadatok lekérdezése a Cosmos DB Emulátorral
 
-A mintaadatokat SQL-lekérdezéssel is lekérdezhetjük, ha a második bal oldali gombra kattintasz ("New SQL Query").
+A mintadatokat úgy is lekérdezhetjük, hogy az új SQL Query gombra kattintunk, amely a (balról a második gomb).
 
-`SELECT * FROM c` visszaadja az összes dokumentumot a tárolóban. Adjunk hozzá egy where záradékot, hogy megtaláljuk azokat, akik fiatalabbak 40 évnél.
+`SELECT * FROM c` a tároló összes dokumentumát adja vissza. Adjunk hozzá egy where záradékot, és keressük meg az összes 40 évnél fiatalabb személyt.
 
 `SELECT * FROM c where c.age < 40`
 
-![Egy SELECT lekérdezés futtatása a mintaadatokon a Cosmos DB Emulátorban, hogy megtaláljuk azokat a dokumentumokat, amelyek age mezője kisebb mint 40](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons-query.png)
+ ![SELECT lekérdezés futtatása a Cosmos DB Emulator mintadatain, a 40-nél kisebb age mezőértékű dokumentumok megkereséséhez](../../../../translated_images/hu/cosmosdb-emulator-persons-query.6905ebb497e3cd04.webp)
 
-A lekérdezés két dokumentumot ad vissza, észreveheted, hogy az age mező értéke mindkét dokumentumban kisebb mint 40.
+A mellékelt hat személy adataival a lekérdezés **négy** dokumentumot ad vissza: Christophe, Prema, Arthur és Zoe. A régebbi képernyőképen más mintaadatok láthatók; az eredménynek a mellékelt rekordok alapján kell alakulnia.
 
-#### JSON és Dokumentumok
+#### JSON és dokumentumok
 
-Ha ismered a JavaScript Object Notation (JSON) formátumot, észre fogod venni, hogy a dokumentumok hasonlítanak a JSON-ra. Ebben a könyvtárban található egy `PersonsData.json` fájl, amely további adatokat tartalmaz, és feltölthető a Persons tárolóba az Emulátorban az `Upload Item` gomb segítségével.
+A JSON objektumokat, tömböket és primitív értékeket jelenít meg. A `PersonsData.json` fájl tartalmazza a fent használt hat objektumot. Importálás előtt ellenőrizze, hogy az azonosítók egyedi karakterláncok-e, és hogy meg van-e adva a particionálókulcs; egy JSON-válasz nem automatikusan érvényes adatbázis-elem.
 
-A legtöbb esetben az API-k által visszaadott JSON-adatok közvetlenül áthelyezhetők és tárolhatók dokumentum adatbázisokban. Az alábbiakban egy másik dokumentum látható, amely a Microsoft Twitter-fiókjának tweetjeit képviseli, amelyeket a Twitter API segítségével nyertek ki, majd beillesztettek a Cosmos DB-be.
+Előfordulhat, hogy egy API JSON-válaszát elő kell készíteni, mielőtt adatbázis-elemmé válhat: ellenőrizze a szerkezetét, az azonosítóját, a particionálókulcsát és a fenntartott mezőket. Az alábbi történeti példa egy, a Microsoft Twitter-fiókjából lekért, majd dokumentumként tárolt tweetet mutat be.
 
 ```json
 {
@@ -113,37 +123,72 @@ A legtöbb esetben az API-k által visszaadott JSON-adatok közvetlenül áthely
     "_etag": "\"00000000-0000-0000-9f84-a0958ad901d7\"",
     "_attachments": "attachments/",
     "_ts": 1630537000
+}
 ```
 
-A dokumentum érdekes mezői: `created_at`, `id` és `text`.
+A dokumentum érdekes mezői: `created_at`, `id`, valamint `text`.
+
+Ez egy **2021-es történeti Twitter-pillanatkép**, nem pedig arra vonatkozó utasítás, hogy hívja meg a mai X/Twitter API-t. Nincs szükség API-fiókra. A mellékelt tweetobjektumok importálásakor őrizze meg a karakterlánc típusú `id`, `text` és `created_at`mezőket; hagyja ki a Cosmos által létrehozott `_rid`, `_self`, `_etag`, `_attachments` és `_ts` mezőket. Az emulátor maga hozza létre a metaadatokat.
 
 ## 🚀 Kihívás
 
-Van egy `TwitterData.json` fájl, amelyet feltölthetsz a SampleDB adatbázisba. Javasolt, hogy egy külön tárolóba add hozzá. Ez az alábbi módon történhet:
 
-1. Kattints az új tároló gombra a jobb felső sarokban
-1. Válaszd ki a meglévő adatbázist (SampleDB), és hozz létre egy tároló azonosítót
-1. Állítsd be a partíciókulcsot `/id`-re
-1. Kattints az OK gombra (a nézet többi információját figyelmen kívül hagyhatod, mivel ez egy kis adatállomány, amely helyileg fut a gépeden)
-1. Nyisd meg az új tárolódat, és töltsd fel a Twitter Data fájlt az `Upload Item` gombbal
+Használja a következő tíz történeti rekordot: `TwitterData.json` külön tárolóban:
 
-Próbálj ki néhány SELECT lekérdezést, hogy megtaláld azokat a dokumentumokat, amelyek szövegmezőjében szerepel a Microsoft. Tipp: próbáld ki a [LIKE kulcsszót](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character).
+1. Készítsen külön munkapéldányt a JSON-fájlból. Minden objektumban tartsa meg a következő mezőket: `id`, `text` és `created_at`; távolítsa el a fent felsorolt, Cosmos által létrehozott mezőket.
+1. Válassza a **New Container**, lehetőséget, válassza ki a meglévő `SampleDB` adatbázist, majd adja meg a tároló nevét: `Tweets`.
+1. Állítsa be a particionálókulcsot: `/id`. Ellenőrizze, hogy a **helyi emulátort**, használja, ne pedig egy számlázott Azure-fiókot.
+1. Nyissa meg a `Tweets` fájlt, és használja az **Upload Item** lehetőséget a megtisztított példány importálásához. Ha az emulátorváltozat nem támogatja a tömeges feltöltést, használja a **New Item** lehetőséget minden egyes objektumhoz.
+1. Futtassa a `SELECT * FROM c` parancsot, és ellenőrizze, hogy **tíz különálló elem**, jött-e létre, mindegyik az eredeti, egyedi karakterlánc típusú `id`azonosítójával. Ne mentse a külső tömböt egyetlen elemként.
+
+Próbáljon meg néhány SELECT-lekérdezést futtatni, hogy megkeresse azokat a dokumentumokat, amelyek szövegmezőjében szerepel a Microsoft. Tipp: próbálja meg használni a [LIKE kulcsszót](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)
+
+Referencia-lekérdezés: `SELECT c.id, c.text FROM c WHERE c.text LIKE '%Microsoft%'`. A kis- és nagybetűk kezelése egyezzen az itt láthatóval: a tíz mellékelt tweetobjektum közül hat tartalmazza a következőt: `Microsoft`. Ha az emulátor nem érhető el, akkor is megvizsgálhatja a JSON-t, és alkalmazhat egy ezzel egyenértékű Python-szűrést (`'Microsoft' in item['text']`) az adatok megértéséhez, de ez **nem igazolja** a Cosmos-lekérdezések végrehajtását.
+
+### Opcionális futásidejű ellenőrzés
+
+A karbantartói segédprogram [`validate_cosmos.py`](../../../../2-Working-With-Data/tests/validate_cosmos.py) ezeket az importálásokat és lekérdezéseket egy már futó **NoSQL** végponton hajtja végre. Emulátoros módban egyedi nevű ellenőrző adatbázist hoz létre, ellenőrzi a `/id` particionálókulcsokat és a dokumentumok oda-vissza útját, majd csak ezt az adatbázist törli. Azt is ellenőrzi, hogy egy duplikált elem HTTP 409-es, egy hibás lekérdezés pedig HTTP 400-as választ eredményez-e. Nem telepít emulátort, nem hoz létre Azure-fiókot, és nem ellenőrzi a Data Explorer felületét.
+
+A tár gyökérkönyvtárából telepítse az opcionális függőségeket egy elkülönített környezetbe:
+
+```shell
+python -m pip install -r 2-Working-With-Data/tests/requirements-cosmos.txt
+python 2-Working-With-Data/tests/validate_cosmos.py --run
+```
+
+Futtatás előtt adja meg `COSMOS_KEY` értékét bizalmasan, a környezeti változók között, és állítsa be a `COSMOS_ENDPOINT` változót az emulátor HTTPS-végpontjára (alapértelmezése: `https://localhost:8081/`). Kövesse a hivatalos tanúsítványimportálási útmutatót; a `COSMOS_CA_BUNDLE` egy megbízható PEM-tanúsítványcsomagra mutathat. Soha ne tiltsa le a TLS-ellenőrzést, és ne véglegesítsen kulcsokat. Az elvárt darabszámok: **6 személy, 4 negyven év alatti, 10 tweet és 6 kis- és nagybetűérzékeny Microsoft-egyezés**. A hiányzó függőségek vagy konfigurációk miatt az ellenőrzés blokkoltként jelenik meg, nem sikeresként.
+
+A felhőtesztelés különálló, kifejezetten engedélyezett karbantartói munkafolyamat, amely a **kulcs nélküli Microsoft Entra-hitelesítést**, nem `COSMOS_KEY`. `dsbeg-validate-*` NoSQL-fiókot, egy `dsbeg-validation-*` adatbázist és üres `Persons`/`Tweets` partíciókulccsal rendelkező konténereket `/id` az Azure felügyeleti API-jain keresztül. Az Entra adatsíkra vonatkozó jogosultságai nem helyettesítik az adatbázisok és konténerek létrehozásához szükséges felügyeleti jogosultságokat. Használja a [Cosmos DB natív adatsík-szerepköreire vonatkozó útmutatót](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control), a beépített Data Contributor szerepkört erre a dedikált adatbázisra korlátozva.
+
+Miután ellenőrizte a bejelentkezett CLI-identitást és az előfizetést, adja meg biztonságosan a végpontot, majd futtassa:
+
+```shell
+python 2-Working-With-Data/tests/validate_cosmos.py --run --allow-cloud --entra --subscription "<verified-subscription>" --database "<dedicated-database>" --report "<report-path>"
+```
+
+Ebben a módban a segédprogram csak importálja és lekérdezi az adatokat; nem hozza létre és nem törli az előkészített adatbázist. Az erőforrás tulajdonosának törölnie kell a dedikált fiók/erőforráscsoportját egy `finally` takarítási folyamat részeként, és külön ellenőriznie kell, hogy az erőforrás már nem létezik, akkor is, ha az ellenőrzés sikertelen. A sikeres API-jelentés nem igazolja, hogy a takarítás megtörtént. Ehhez az ellenőrzéshez soha ne adjon előfizetés-szintű jogosultságokat.
+
+A felhőtesztelés költségekkel járhat, és az eredménye nem bizonyítja, hogy a helyi emulátor vagy annak felhasználói felülete működik. A szokásos pull requestek nem hozhatnak létre felhő-erőforrásokat, és nem kaphatnak Azure-hitelesítő adatokat. Futtathatják a standard könyvtári tesztfixture-t és az izolációs teszteket a következő paranccsal `python -m unittest discover -s 2-Working-With-Data/tests -p test_cosmos.py -v`.
 
 ## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/11)
 
-## Áttekintés és önálló tanulás
 
-- Vannak további formázási és funkciók a táblázatban, amelyeket ez a lecke nem tárgyal. A Microsoftnak van egy [nagy dokumentációs és videókönyvtára](https://support.microsoft.com/excel) az Excelről, ha többet szeretnél megtudni.
 
-- Ez az architekturális dokumentáció részletezi a nem-relációs adatok különböző típusainak jellemzőit: [Nem-relációs adatok és NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+## Ismétlés és önálló tanulás
 
-- A Cosmos DB egy felhőalapú nem-relációs adatbázis, amely képes tárolni a lecke során említett különböző NoSQL típusokat. Tudj meg többet ezekről a típusokról ebben a [Cosmos DB Microsoft Learn modulban](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/).
+- A táblázathoz további formázások és funkciók is tartoznak, amelyekre ez a lecke nem tér ki. A Microsoftnak van egy [nagy dokumentációs és videótára](https://support.microsoft.com/excel) az Excelről, ha többet szeretne megtudni.
+
+- Ez az architekturális dokumentáció részletezi a nem relációs adatok különböző típusainak jellemzőit: [Nem relációs adatok és NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+
+- A Cosmos DB egy felhőalapú, nem relációs adatbázis, amely az ebben a leckében említett különböző NoSQL-típusokat is képes tárolni. Tudjon meg többet ezekről a típusokról ebben a [Cosmos DB Microsoft Learn-modulban](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)
 
 ## Feladat
 
-[Soda Profits](assignment.md)
+[Soda nyeresége](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

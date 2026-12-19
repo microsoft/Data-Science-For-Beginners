@@ -2,172 +2,170 @@
 
 |![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/sk/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Zmysluplné vizualizácie - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
+| Zmysluplné vizualizácie – _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 
-> "Ak budete dáta mučiť dostatočne dlho, priznajú čokoľvek." -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> „Ak budete údaje dostatočne dlho mučiť, priznajú sa k čomukoľvek“ – [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-Jednou zo základných zručností dátového vedca je schopnosť vytvoriť zmysluplnú vizualizáciu dát, ktorá pomáha odpovedať na otázky, ktoré si kladiete. Predtým, než začnete dáta vizualizovať, je potrebné ich vyčistiť a pripraviť, ako ste to robili v predchádzajúcich lekciách. Potom môžete začať rozhodovať, ako najlepšie dáta prezentovať.
+Jednou zo základných zručností dátového vedca je schopnosť vytvoriť zmysluplnú vizualizáciu údajov, ktorá pomôže odpovedať na otázky, ktoré vás zaujímajú. Pred vizualizáciou údajov sa musíte uistiť, že sú vyčistené a pripravené, ako ste to urobili v predchádzajúcich lekciách. Potom môžete začať rozhodovať o tom, ako údaje čo najlepšie prezentovať.
 
-V tejto lekcii si prejdete:
+V tejto lekcii si zopakujete:
 
 1. Ako vybrať správny typ grafu
 2. Ako sa vyhnúť zavádzajúcim grafom
 3. Ako pracovať s farbami
-4. Ako upraviť grafy pre lepšiu čitateľnosť
-5. Ako vytvoriť animované alebo 3D grafy
+4. Ako upraviť grafy tak, aby boli čitateľné
+5. Kedy pomáha animácia alebo 3D zobrazenie a kedy zakrýva údaje
 6. Ako vytvoriť kreatívnu vizualizáciu
 
-## [Kvíz pred lekciou](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
 ## Vyberte správny typ grafu
 
-V predchádzajúcich lekciách ste experimentovali s vytváraním rôznych zaujímavých vizualizácií dát pomocou knižníc Matplotlib a Seaborn. Vo všeobecnosti môžete vybrať [správny typ grafu](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) pre otázku, ktorú si kladiete, pomocou tejto tabuľky:
+V predchádzajúcich lekciách ste pomocou ggplot2 a základného R vytvárali grafy. Pomocou tejto tabuľky vyberte [správny typ grafu](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) pre otázku, na ktorú hľadáte odpoveď:
 
-| Potrebujete:               | Mali by ste použiť:            |
-| -------------------------- | ----------------------------- |
-| Ukázať trendy v čase       | Čiarový graf                  |
-| Porovnať kategórie         | Stĺpcový, Koláčový graf       |
-| Porovnať celkové hodnoty   | Koláčový, Stohovaný stĺpcový  |
-| Ukázať vzťahy              | Bodový, Čiarový, Facet, Dual Line |
-| Ukázať distribúcie         | Bodový, Histogram, Boxplot    |
-| Ukázať proporcie           | Koláčový, Donut, Waffle       |
+| Potrebujete:               | Použite:                 |
+| -------------------------- | ------------------------------- |
+| Zobraziť trendy údajov v čase | Čiarový graf                            |
+| Porovnať kategórie         | Stĺpcový graf s nulovou základnou čiarou        |
+| Porovnať súčty a ich časti   | Stĺpcový alebo skladaný stĺpcový graf                |
+| Zobraziť vzťahy         | Bodový graf; na porovnanie skupín použite facety |
+| Zobraziť rozdelenia         | Histogram, krabicový alebo husľový graf          |
+| Zobraziť podiely           | Stĺpcový graf; pre niekoľko častí jedného celku koláčový, prstencový alebo vafľový graf |
 
-> ✅ V závislosti od štruktúry vašich dát môže byť potrebné ich previesť z textového na číselný formát, aby ste mohli použiť konkrétny typ grafu.
+> ✅ Pred vykreslením preveďte číselné hodnoty uložené ako text na čísla a skontrolujte jednotky a chýbajúce hodnoty. Čiarový graf použite len vtedy, keď má spájanie pozorovaní zmysel, napríklad pri časovom rade; názvy kategórií samy osebe netvoria spojitú škálu.
 
 ## Vyhnite sa zavádzaniu
 
-Aj keď dátový vedec starostlivo vyberie správny graf pre správne dáta, existuje mnoho spôsobov, ako môžu byť dáta prezentované tak, aby podporili určitý názor, často na úkor samotných dát. Existuje veľa príkladov zavádzajúcich grafov a infografík!
+Aj keď dátový vedec starostlivo vyberie správny graf pre správne údaje, existuje veľa spôsobov, ako údaje zobraziť tak, aby podporili určitý názor, často na úkor samotných údajov. Existuje veľa príkladov zavádzajúcich grafov a infografík!
 
-[![Ako grafy klamú od Alberta Caira](../../../../../translated_images/sk/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "Ako grafy klamú")
+[![Ako grafy klamú, Alberto Cairo](../../../../../translated_images/sk/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 Kliknite na obrázok vyššie pre konferenčný prejav o zavádzajúcich grafoch
+> 🎥 Kliknutím na obrázok vyššie si pozriete prednášku o zavádzajúcich grafoch
 
-Tento graf prevracia os X, aby ukázal opak pravdy na základe dátumu:
+Tento graf obracia os X, aby podľa dátumov zobrazil opak skutočnosti:
 
 ![zlý graf 1](../../../../../translated_images/sk/bad-chart-1.596bc93425a8ac30.webp)
 
-[Tento graf](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) je ešte zavádzajúcejší, pretože oko je vedené k záveru, že počet prípadov COVID klesal v rôznych okresoch. Ak sa však pozriete bližšie na dátumy, zistíte, že boli preusporiadané, aby vytvorili tento zavádzajúci klesajúci trend.
+[Tento graf](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) je ešte zavádzajúcejší, pretože oko sa prirodzene posúva doprava a vedie k záveru, že počet prípadov COVID-19 v jednotlivých okresoch časom klesol. Ak sa však pozorne pozriete na dátumy, zistíte, že boli poprehadzované, aby vytvorili tento zavádzajúci klesajúci trend.
 
 ![zlý graf 2](../../../../../translated_images/sk/bad-chart-2.62edf4d2f30f4e51.webp)
 
-Tento notoricky známy príklad používa farbu A prevrátenú os Y na zavádzanie: namiesto záveru, že počet úmrtí na strelné zbrane vzrástol po prijatí legislatívy podporujúcej zbrane, oko je oklamané, aby si myslelo opak:
+Tento príklad používa farbu a obrátenú zvislú os: vyššie počty úmrtí sa zobrazujú nižšie na stránke. Nárast tak môže vyzerať ako pokles. Samotné uvedenie času prijatia zákona v grafe nedokazuje, že zákon zmenu spôsobil:
 
 ![zlý graf 3](../../../../../translated_images/sk/bad-chart-3.e201e2e915a230bc.webp)
 
-Tento zvláštny graf ukazuje, ako môže byť proporcia manipulovaná, a to až do komického efektu:
+Tento nezvyčajný graf ukazuje, ako možno manipulovať s pomermi, až doslova na smiech:
 
 ![zlý graf 4](../../../../../translated_images/sk/bad-chart-4.8872b2b881ffa96c.webp)
 
-Porovnávanie neporovnateľného je ďalší pochybný trik. Existuje [úžasná webová stránka](https://tylervigen.com/spurious-correlations) venovaná 'falošným koreláciám', ktorá zobrazuje 'fakty' korelujúce veci ako rozvodovosť v Maine a spotrebu margarínu. Skupina na Reddite tiež zbiera [škaredé použitia](https://www.reddit.com/r/dataisugly/top/?t=all) dát.
+Falošná **korelácia** je zdanlivá štatistická súvislosť, ktorá nedokazuje zmysluplný príčinný vzťah. [Falošné korelácie](https://tylervigen.com/spurious-correlations) to ilustrujú nesúvisiacimi časovými radmi, napríklad mierou rozvodovosti a spotrebou margarínu. Skupina na Reddite zhromažďuje aj [zavádzajúce alebo mätúce grafy](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-Je dôležité pochopiť, ako ľahko môže byť oko oklamané zavádzajúcimi grafmi. Aj keď má dátový vedec dobrý úmysel, výber zlého typu grafu, ako napríklad koláčového grafu s príliš veľa kategóriami, môže byť zavádzajúci.
+Je dôležité uvedomiť si, ako ľahko možno oko zavádzať klamlivými grafmi. Aj keď má dátový vedec dobrý úmysel, nesprávny typ grafu, napríklad koláčový graf s priveľa kategóriami, môže zavádzať.
 
 ## Farby
 
-Ako ste videli na grafe 'Florida gun violence', farba môže poskytnúť ďalšiu vrstvu významu grafom, najmä tým, ktoré nie sú navrhnuté pomocou knižníc ako ggplot2 a RColorBrewer, ktoré obsahujú rôzne overené farebné knižnice a palety. Ak vytvárate graf ručne, trochu si naštudujte [teóriu farieb](https://colormatters.com/color-and-design/basic-color-theory).
+Na grafe „Násilie so strelnými zbraňami na Floride“ vyššie ste videli, ako môžu farby dodať grafom ďalšiu vrstvu významu, najmä ak nie sú vytvorené pomocou knižníc, ako sú ggplot2 a RColorBrewer, ktoré obsahujú rôzne overené knižnice farieb a palety. Ak vytvárate graf ručne, venujte chvíľu štúdiu [teórie farieb](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Pri navrhovaní grafov majte na pamäti, že prístupnosť je dôležitým aspektom vizualizácie. Niektorí vaši používatelia môžu byť farboslepí - zobrazuje sa váš graf dobre pre používateľov so zrakovým postihnutím?
+> ✅ Nespoliehajte sa iba na farby. Používajte priame popisy, rozlíšiteľné tvary značiek alebo štýly čiar, dostatočný kontrast a textové zhrnutie alebo tabuľku údajov. Tipy po umiestnení kurzora majú dopĺňať informácie, nie nahrádzať tie, ktoré sú dostupné bez neho.
 
-Buďte opatrní pri výbere farieb pre váš graf, pretože farba môže niesť význam, ktorý ste nemali v úmysle. 'Ružové dámy' v grafe 'výška' vyššie nesú výrazne 'ženský' priradený význam, ktorý pridáva k bizarnosti samotného grafu.
+Význam farieb sa líši podľa kultúry a kontextu; červená neznamená vždy nebezpečenstvo a zelená úspech. Súvislosť vysvetlite pomocou popisov namiesto toho, aby ste očakávali, že si ju čitatelia domyslia.
 
-Hoci [význam farieb](https://colormatters.com/color-symbolism/the-meanings-of-colors) sa môže líšiť v rôznych častiach sveta a má tendenciu meniť sa podľa odtieňa, vo všeobecnosti farby znamenajú:
+Vyberte paletu podľa typu premennej, ktorú máte:
 
-| Farba  | Význam              |
-| ------ | ------------------- |
-| červená| sila                |
-| modrá  | dôvera, lojalita    |
-| žltá   | šťastie, opatrnosť  |
-| zelená | ekológia, šťastie, závisť |
-| fialová| šťastie             |
-| oranžová| energia            |
+| Premenná | Paleta | Príklad |
+| --- | --- | --- |
+| Neusporiadané kategórie | Odlišné farby bez naznačeného poradia | Druhy vtákov |
+| Usporiadané číselné hodnoty | Sekvenčná: zreteľný prechod od svetlej po tmavú | Produkcia od nízkej po vysokú |
+| Hodnoty okolo významného stredového bodu | Divergentná: dva smery od neutrálneho stredu | Zmena pod nulou alebo nad ňou |
 
-Ak máte za úlohu vytvoriť graf s vlastnými farbami, uistite sa, že vaše grafy sú prístupné a farba, ktorú vyberiete, zodpovedá významu, ktorý sa snažíte sprostredkovať.
+## Úprava grafov pre lepšiu čitateľnosť
 
-## Úprava grafov pre čitateľnosť
+Grafy nemajú zmysel, ak sa nedajú čítať. Zvoľte veľkosť, pri ktorej zostanú popisy dobre čitateľné. Ak má kategorická premenná veľa dlhých popisov, napríklad názvov štátov, použite vodorovné stĺpce alebo rozdeľte graf na menšie panely.
 
-Grafy nie sú zmysluplné, ak nie sú čitateľné! Zvážte úpravu šírky a výšky grafu tak, aby dobre zodpovedali vašim dátam. Ak je potrebné zobraziť jednu premennú (napríklad všetkých 50 štátov), zobrazte ich vertikálne na osi Y, ak je to možné, aby ste sa vyhli horizontálnemu posúvaniu grafu.
+Označte osi, v prípade potreby pridajte legendu a ponúknite tipy po umiestnení kurzora, ktoré uľahčia pochopenie údajov.
 
-Označte svoje osi, poskytnite legendu, ak je to potrebné, a ponúknite tooltipy pre lepšie pochopenie dát.
-
-Ak sú vaše dáta textové a na osi X príliš dlhé, môžete text nakloniť pre lepšiu čitateľnosť. [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) ponúka 3D vykresľovanie, ak to vaše dáta podporujú. Pomocou neho je možné vytvoriť sofistikované vizualizácie dát.
+Ak sú popisy dlhé, skúste ich zalomiť ešte pred otočením. Voliteľný balík [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) dokáže vykresliť trojrozmerné údaje, perspektíva však môže zakryť body a skresliť porovnania. Pokiaľ tretí rozmer neodpovedá na vašu otázku, uprednostnite dvojrozmerné zobrazenie alebo menšie panely. V tejto lekcii nie je potrebné inštalovať plot3D.
 
 ![3D grafy](../../../../../translated_images/sk/3d.db1734c151eee87d.webp)
 
-## Animácia a 3D zobrazenie grafov
+## Animácia a 3D grafy
 
-Niektoré z najlepších vizualizácií dát sú dnes animované. Shirley Wu vytvorila úžasné vizualizácie pomocou D3, ako napríklad '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', kde každý kvet predstavuje vizualizáciu filmu. Ďalším príkladom pre Guardian je 'bussed out', interaktívny zážitok kombinujúci vizualizácie s Greensock a D3 spolu s článkom vo formáte scrollytelling, ktorý ukazuje, ako NYC rieši problém bezdomovcov tým, že ich presúva mimo mesta.
+Animácia môže čitateľom pomôcť sledovať zmenu, ale môže tiež odpútavať pozornosť alebo sťažovať zapamätanie porovnaní. Pri návrhu animovaného grafu ponúknite ovládanie pozastavenia, rešpektujte nastavenie obmedzenia pohybu a poskytnite statické zhrnutie.
 
-![busing](../../../../../translated_images/sk/busing.8157cf1bc89a3f65.webp)
+Historickým príkladom je projekt denníka The Guardian s názvom *Bussed Out*, ktorý spája interaktívne mapy a grafy s článkom, po ktorom sa posúvate, a skúma programy presídľovania ľudí bez domova po celých Spojených štátoch. Berte ho ako príklad rozprávania príbehu, nie ako aktuálny návod na nastavenie knižnice.
 
-> "Bussed Out: Ako Amerika presúva svojich bezdomovcov" od [Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Vizualizácie od Nadieh Bremer & Shirley Wu
+![preprava autobusmi](../../../../../translated_images/sk/busing.8157cf1bc89a3f65.webp)
 
-Hoci táto lekcia nie je dostatočne podrobná na to, aby vás naučila tieto výkonné knižnice na vizualizáciu, skúste si vyskúšať D3 v aplikácii Vue.js pomocou knižnice na zobrazenie vizualizácie knihy "Nebezpečné známosti" ako animovanej sociálnej siete.
+> „Bussed Out: How America Moves its Homeless“ z denníka [The Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Vizualizácie vytvorili Nadieh Bremer a Shirley Wu
 
-> "Les Liaisons Dangereuses" je epistolárny román, teda román prezentovaný ako séria listov. Napísaný v roku 1782 Choderlosom de Laclos, rozpráva príbeh zákerných, morálne skazených spoločenských intríg dvoch hlavných postáv francúzskej aristokracie koncom 18. storočia, vikomta de Valmont a markízy de Merteuil. Obaja nakoniec zahynú, ale nie bez toho, aby spôsobili veľké spoločenské škody. Román sa odvíja ako séria listov písaných rôznym ľuďom v ich kruhoch, plánujúcich pomstu alebo jednoducho spôsobujúcich problémy. Vytvorte vizualizáciu týchto listov, aby ste objavili hlavných aktérov príbehu vizuálne.
+Táto lekcia neumožňuje podrobne predstaviť tieto výkonné knižnice na vizualizáciu, no môžete si vyskúšať D3 vo Vue.js aplikácii a pomocou knižnice zobraziť knihu „Nebezpečné známosti“ ako animovanú sociálnu sieť.
 
-Dokončíte webovú aplikáciu, ktorá zobrazí animovaný pohľad na túto sociálnu sieť. Používa knižnicu, ktorá bola vytvorená na [vizualizáciu siete](https://github.com/emiliorizzo/vue-d3-network) pomocou Vue.js a D3. Keď aplikácia beží, môžete uzly na obrazovke presúvať a meniť usporiadanie dát.
+> *Nebezpečné známosti* (1782), ktorých autorom je Choderlos de Laclos, sú **román v listoch**: príbeh rozprávaný prostredníctvom listov. Medzi postavy patria vikomt de Valmont a markíza de Merteuil. Zobrazením odosielateľov a príjemcov môžete skúmať, kto s kým komunikuje, bez toho, aby ste graf považovali za úplný obraz príbehu.
 
-![liaisons](../../../../../translated_images/sk/liaisons.90ce7360bcf84765.webp)
+Dokončíte webovú aplikáciu s použitím [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3 a kompatibilnej zostavy Vue. Uzol **node** predstavuje postavu; **spojenie**, alebo hrana predstavuje list. Simulácia síl premiestňuje uzly tak, aby vzniklo čitateľné rozloženie. Potiahnutím uzlov zmeníte ich polohu, nie podkladové údaje o korešpondencii. Vzdialenosti sú voľbou rozloženia, nie mierou priateľstva alebo dôležitosti.
 
-## Projekt: Vytvorte graf na zobrazenie siete pomocou D3.js
+Starší grafový komponent je v tomto cvičení ponechaný, nejde však o natívnu implementáciu pre Vue 3. Použite závislosti projektu, ktoré sú súčasťou repozitára, namiesto toho, aby ste ich nahradili verziami z externého návodu. Animované zobrazenie neposkytuje úplnú prístupnú alternatívu: pri úprave pre iných používateľov pridajte tabuľku odosielateľov a príjemcov aj textové zhrnutie.
 
-> Tento priečinok lekcie obsahuje priečinok `solution`, kde nájdete dokončený projekt pre vašu referenciu.
+![vzťahy](../../../../../translated_images/sk/liaisons.90ce7360bcf84765.webp)
 
-1. Postupujte podľa pokynov v súbore README.md v koreňovom priečinku priečinka starter. Uistite sa, že máte na svojom zariadení nainštalované NPM a Node.js pred inštaláciou závislostí projektu.
+## Projekt: Vytvorte graf znázorňujúci sieť pomocou D3.js
 
-2. Otvorte priečinok `starter/src`. Nájdete priečinok `assets`, kde je .json súbor so všetkými listami z románu, očíslovanými, s anotáciami 'to' a 'from'.
+> Táto vetva s R využíva rovnaký JavaScriptový [štartovací projekt](../../13-meaningful-visualizations/starter/README.md) aj [riešenie](../../13-meaningful-visualizations/solution/README.md) ako vetva s Pythonom; nejde o samostatné lokálne webové aplikácie.
 
-3. Dokončite kód v `components/Nodes.vue`, aby ste umožnili vizualizáciu. Nájdite metódu s názvom `createLinks()` a pridajte nasledujúcu vnorenú slučku.
+1. Postupujte podľa pokynov v súbore README spoločného štartovacieho projektu, na ktorý odkazuje text vyššie. Pred inštaláciou závislostí projektu sa uistite, že máte npm a podporovanú verziu Node.js.
 
-Prejdite objekt .json, aby ste zachytili údaje 'to' a 'from' pre listy a vytvorili objekt `links`, ktorý môže knižnica na vizualizáciu použiť:
+2. Otvorte `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Jeho `assets` priečinok obsahuje očíslované listy s anotáciami „komu“ a „od koho“.
+
+3. Doplňte `createLinks()` v `components/Nodes.vue` pomocou nasledujúcej vyhľadávacej tabuľky. Mená sa musia presne zhodovať; obe množiny údajov dôsledne používajú `Cécile Volanges` (vrátane listu 1, ktorého meno bolo pôvodne napísané `Cécile de Volanges`).
+
+Vytvorte vyhľadávaciu tabuľku mien postáv a ID uzlov a potom pridajte do poľa `links` jeden záznam pre každý list. Neznáme mená odmietnite, namiesto toho, aby ste list potichu priradili nesprávnej postave:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Spustite svoju aplikáciu z terminálu (npm run serve) a užite si vizualizáciu!
+Členstvo overte pomocou `Map.has`: ID uzla `0` je platné, no neznáme meno musí vyvolať chybu namiesto opätovného použitia koncových bodov predchádzajúceho listu. Pri opätovnom zostavení pole nahraďte namiesto duplikovania hrán. Pozrite si [spoločnú lekciu](../../13-meaningful-visualizations/README.md) s príkazom na regresné testovanie grafu a očakávanými 176 spojeniami medzi 15 uzlami.
+
+Spustite `npm run serve` zo spoločného priečinka štartovacieho projektu a prezrite si graf. Pred interpretáciou siete porovnajte niekoľko spojení so záznamami listov.
 
 ## 🚀 Výzva
 
-Prejdite si internet a objavte zavádzajúce vizualizácie. Ako autor klame používateľa a je to úmyselné? Skúste opraviť vizualizácie, aby ste ukázali, ako by mali vyzerať.
+Preskúmajte internet a nájdite zavádzajúce vizualizácie. Ako autor oklame používateľa a je to zámerné? Skúste vizualizácie opraviť tak, aby ukazovali správny obraz.
 
-## [Kvíz po lekcii](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-## Prehľad a samoštúdium
+## Zopakovanie a samoštúdium
 
-Tu sú niektoré články na prečítanie o zavádzajúcich vizualizáciách dát:
+Tu je niekoľko článkov o zavádzajúcich vizualizáciách údajov:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Pozrite si tieto zaujímavé vizualizácie historických artefaktov:
+Preskúmajte tieto vizualizácie historických majetkov a artefaktov:
 
 https://handbook.pubpub.org/
 
-Prečítajte si tento článok o tom, ako animácia môže zlepšiť vaše vizualizácie:
+Prečítajte si tento článok o tom, ako môže animácia vylepšiť vaše vizualizácie:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## Zadanie
 
-[Vytvorte si vlastnú vizualizáciu](assignment.md)
+[Vytvorte si vlastnú vizualizáciu](../../13-meaningful-visualizations/assignment.md)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

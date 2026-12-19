@@ -1,32 +1,39 @@
 # Projekt vizualizacije podatkov Dangerous Liaisons
 
-Za začetek namestite npm in Node.js **20.19+ or 22.12+**. Namestite odvisnosti (`npm ci`) in nato projekt zaženite lokalno (`npm run serve`).
+Uporabite podprto izdajo Node.js iz profila za celotno skladišče v [INSTALLATION.md](../../../INSTALLATION.md), ki izpolnjuje tudi zahtevo te aplikacije glede okolja izvajanja. npm je vključen v Node.js. Naslednje ukaze zaženite iz tega `starter` imenika.
 
 ## Nastavitev projekta
-```
+
+```shell
 npm ci
 ```
 
 ### Prevaja in sproti znova nalaga spremembe za razvoj
-```
+
+```shell
 npm run serve
 ```
 
 ### Prevaja in pomanjša za produkcijo
-```
+
+```shell
 npm run build
 ```
 
 ### Preveri kodo z ESLint
-```
+
+```shell
 npm run lint
 ```
 
 ### Prilagajanje konfiguracije
+
 Oglejte si [referenco za konfiguracijo Vite](https://vite.dev/config/).
 Razvojni strežnik posluša samo na localhost. Produkcijske datoteke se zapišejo v `dist`.
 Združljiva različica Vue ohranja delovanje komponente `vue-d3-network` v lekciji
 brez ohranjanja zastarele verige odvisnosti Vue CLI.
+
+`createLinks()` in `src/components/Nodes.vue` je namerno nedokončan: začetni projekt prikazuje 15 ločenih vozlišč posameznih znakov, dokler ga ne implementirate. Upoštevajte [algoritem lekcije za varno obravnavo identitet](../README.md); referenčna rešitev ima 176 povezav. Oglejte si [navodila za preverjanje rešitve](../solution/README.md#validate-the-graph) za preverjanje nabora podatkov in preverjanja v brskalniku, ki so skupna obema aplikacijama.
 
 ---
 

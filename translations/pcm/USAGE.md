@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -68,14 +68,14 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
 ### Running Notebook Cells
 
-1. **Run one cell**: Press `Shift + Enter` or click di "Run" button
-2. **Run all cells**: Go "Cell" → "Run All" for di menu
-3. **Restart kernel**: Go "Kernel" → "Restart" if problem dey
+1. **Run one cell**: Press `Shift + Enter` or click the "Run" button
+2. **Run all cells**: For JupyterLab, select "Run" → "Run All Cells"
+3. **Restart kernel**: Select "Kernel" → "Restart" if you get any problem
 
 ### Example: Working with Data in a Notebook
 
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,10 +95,11 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
@@ -119,7 +120,7 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
 ### Taking Quizzes
@@ -191,8 +192,14 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
+
+Dis track dey use classical machine learning for Azure ML Studio and Azure ML
+SDK v2. Generative AI na separate, optional topic: use
+[Generative AI for People Wey Just Begin](https://github.com/microsoft/generative-ai-for-beginners)
+to get introduction to generative AI and Microsoft Foundry. E no be one
+thing wey you must do before you fit complete these lessons.
 
 ## Tips for Self-Learners
 
@@ -214,9 +221,8 @@ echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 
 ### Engage with the Community
 
-- Join di [Discord community](https://aka.ms/ds4beginners/discord)
-- Participate for #Data-Science-for-Beginners Channel for Discord [Discord Discussions](https://aka.ms/ds4beginners/discord)
-- Share wetin you don learn and ask questions
+- Join di [Discord channel wey dem set aside](https://aka.ms/foundry/discord)
+- Share how far you don reach and ask questions
 
 ### Build Your Own Projects
 
@@ -240,9 +246,9 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ### Classroom Setup
 
-1. Check [for-teachers.md](for-teachers.md) for detailed guide
-2. Set up shared environment (GitHub Classroom or Codespaces)
-3. Create communication channel (Discord, Slack, or Teams)
+1. Read [for-teachers.md](for-teachers.md) for more detailed guidance
+2. Choose one shared environment, like Codespaces, and one supported tool to manage assignments. GitHub Classroom stop dey available for August 2026; see [for-teachers.md](for-teachers.md).
+3. Set up one communication channel (Discord, Slack, or Teams)
 
 ### Lesson Planning
 
@@ -262,7 +268,7 @@ my_data = pd.read_csv('my-project/data.csv')
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
 ### Assignment Grading
@@ -298,6 +304,8 @@ Deliverables:
 ## Working Offline
 
 ### Download Resources
+
+You fit use the local datasets wey dey inside the package and the Python libraries wey you don install without internet connection. The documentation website still dey load CDN assets, and remote notebooks, videos, quizzes wey dey host for other places, and Azure exercises get their own network requirements. Test the classroom activities wey you plan to do offline before time, no just assume say clone get every resource.
 
 ```bash
 # Clone the entire repository
@@ -339,11 +347,19 @@ Each translation dey follow di same structure as di English version.
 
 ## Additional Resources
 
+### Continue wit Microsoft curricula
+
+- [Machine Learning for People Wey Just Dey Start](https://github.com/microsoft/ML-For-Beginners): learn classical regression, classification, clustering, and model evaluation more deeply after the lessons on preparing data.
+- [AI for People Wey Just Dey Start](https://github.com/microsoft/AI-For-Beginners): explore neural networks, computer vision, and language processing after you don understand the basic data workflow.
+- [Web Development for People Wey Just Dey Start](https://github.com/microsoft/Web-Dev-For-Beginners): build your HTML, CSS, and JavaScript skills before you extend the interactive visualization for lesson 13.
+
+Dis na optional next steps, dem no be prerequisite for every lesson. Di cloud track for dis course still na **Azure Machine Learning** for classical tabular ML, wey dey use current Studio workflows and SDK v2; e no dey switch go another AI platform.
+
 ### Continue Learning
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - More learning paths
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - Extra learning paths
 - [Student Hub](https://docs.microsoft.com/learn/student-hub) - Resources for students
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Community forum
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - Optional AI community forum, wey dey separate from this course's classical Azure ML track
 
 ### Related Curricula
 
@@ -362,6 +378,6 @@ Each translation dey follow di same structure as di English version.
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu don dey translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg sabi say automated translations fit get mistake or no correct well. Di original docu for im native language na di main correct source. For important information, e good make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

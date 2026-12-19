@@ -1,94 +1,102 @@
 # Prisidėjimas prie „Data Science for Beginners“
 
-Ačiū, kad domitės prisidėjimu prie „Data Science for Beginners“ mokymo programos! Mes džiaugiamės bendruomenės indėliu.
+Dėkojame, kad domitės mokymo programa „Data Science for Beginners“ ir norite prie jos prisidėti! Kviečiame bendruomenę prisidėti.
 
 ## Turinys
 
-- [Elgesio kodeksas](../..)
-- [Kaip galiu prisidėti?](../..)
-- [Pradžia](../..)
-- [Prisidėjimo gairės](../..)
-- [„Pull Request“ procesas](../..)
-- [Stiliaus gairės](../..)
-- [Autoriaus licencijos sutartis](../..)
+- [Elgesio kodeksas](#code-of-conduct)
+- [Kaip galiu prisidėti?](#how-can-i-contribute)
+- [Darbo pradžia](#getting-started)
+- [Prisidėjimo gairės](#contribution-guidelines)
+- [Pakeitimų užklausos teikimo procesas](#pull-request-process)
+- [Stiliaus gairės](#style-guidelines)
+- [Pagalbininkų licencijos sutartis](#contributor-license-agreement)
 
 ## Elgesio kodeksas
 
-Šis projektas laikosi [Microsoft atvirojo kodo elgesio kodekso](https://opensource.microsoft.com/codeofconduct/).  
-Daugiau informacijos rasite [Elgesio kodekso DUK](https://opensource.microsoft.com/codeofconduct/faq/)  
-arba susisiekite el. paštu [opencode@microsoft.com](mailto:opencode@microsoft.com), jei turite papildomų klausimų ar komentarų.
+Šiame projekte taikomas [„Microsoft“ atvirojo kodo elgesio kodeksas](https://opensource.microsoft.com/codeofconduct/).
+Daugiau informacijos rasite [elgesio kodekso DUK](https://opensource.microsoft.com/codeofconduct/faq/)
+arba susisiekite el. paštu [opencode@microsoft.com](mailto:opencode@microsoft.com) jei turite papildomų klausimų ar pastabų.
 
 ## Kaip galiu prisidėti?
 
-### Klaidų pranešimas
+### Pranešimas apie klaidas
 
-Prieš kurdami klaidų pranešimus, patikrinkite esamus klausimus, kad išvengtumėte pasikartojimų. Kurdamas klaidų pranešimą, pateikite kuo daugiau detalių:
+Klausimų apie kursą ar sąranką užduokite
+[specialiame „Discord“ kanale](https://aka.ms/foundry/discord).
+Jei radote atkuriamą pamokos ar pavyzdžio klaidą, patikrinkite esamas
+[problemas](https://github.com/microsoft/Data-Science-For-Beginners/issues) kad nedubliuotumėte įrašo.
+Jei nesate tikri, ar tai klaida, paklauskite „Discord“ ir pasidalykite, ką bandėte.
+Kurdami pranešimą apie klaidą, pateikite kuo daugiau informacijos:
 
-- **Naudokite aiškų ir aprašomąjį pavadinimą**
-- **Aprašykite tikslius veiksmus, kaip atkurti problemą**
-- **Pateikite konkrečius pavyzdžius** (kodo fragmentus, ekrano nuotraukas)
-- **Aprašykite stebėtą elgesį ir tai, ko tikėjotės**
-- **Įtraukite savo aplinkos detales** (OS, Python versija, naršyklė)
+- **Pasirinkite aiškų ir išsamų pavadinimą**
+- **Aprašykite tikslius veiksmus, kuriuos atlikus problema pasikartoja**
+- **Pateikite konkrečių pavyzdžių** (kodo fragmentų, ekrano kopijų)
+- **Aprašykite pastebėtą elgseną ir tai, ko tikėjotės**
+- **Pateikite informaciją apie savo aplinką** (OS, Python versija, naršyklė)
 
-### Pasiūlymų teikimas
+Pranešimuose ar ekrano kopijose nenurodykite prisijungimo duomenų ar privačios informacijos. Apie įtariamas
+saugumo spragas praneškite privačiai, kaip aprašyta faile [SECURITY.md](SECURITY.md).
 
-Pasiūlymai dėl patobulinimų visada laukiami! Teikdami pasiūlymus:
+### Pasiūlymai dėl patobulinimų
 
-- **Naudokite aiškų ir aprašomąjį pavadinimą**
-- **Pateikite išsamų pasiūlymo aprašymą**
+Laukiame pasiūlymų dėl patobulinimų! Teikdami pasiūlymus dėl patobulinimų:
+
+- **Pasirinkite aiškų ir išsamų pavadinimą**
+- **Išsamiai aprašykite siūlomą patobulinimą**
 - **Paaiškinkite, kodėl šis patobulinimas būtų naudingas**
-- **Nurodykite panašias funkcijas kituose projektuose, jei taikoma**
+- **Jei taikoma, išvardykite panašias kitų projektų funkcijas**
 
 ### Prisidėjimas prie dokumentacijos
 
-Dokumentacijos patobulinimai visada vertinami:
+Visada vertiname dokumentacijos patobulinimus:
 
-- **Taisykite rašybos ir gramatikos klaidas**
-- **Gerinkite paaiškinimų aiškumą**
-- **Pridėkite trūkstamą dokumentaciją**
+- **Ištaisykite rašybos ir gramatikos klaidas**
+- **Padarykite paaiškinimus aiškesnius**
+- **Papildykite trūkstamą dokumentaciją**
 - **Atnaujinkite pasenusią informaciją**
-- **Pridėkite pavyzdžių ar naudojimo atvejų**
+- **Pridėkite pavyzdžių arba naudojimo atvejų**
 
-### Kodo prisidėjimas
+### Prisidėjimas prie kodo
 
-Mes laukiame kodo indėlio, įskaitant:
+Kviečiame prisidėti prie kodo, įskaitant:
 
-- **Naujas pamokas ar pratimus**
+- **Naujas pamokas ar užduotis**
 - **Klaidų taisymus**
-- **Esamų užrašų patobulinimus**
+- **Esamų bloknotų patobulinimus**
 - **Naujus duomenų rinkinius ar pavyzdžius**
-- **Klausimų programėlės patobulinimus**
+- **Viktorinų programos patobulinimus**
 
-## Pradžia
+## Darbo pradžia
 
-### Būtinos sąlygos
+### Būtinosios sąlygos
 
-Prieš prisidedant, įsitikinkite, kad turite:
+Prieš prisidėdami įsitikinkite, kad turite:
 
-1. GitHub paskyrą
-2. Git įdiegtą jūsų sistemoje
-3. Python 3.7+ ir Jupyter įdiegtą
-4. Node.js ir npm (klausimų programėlės indėliui)
-5. Susipažinimą su mokymo programos struktūra
+1. „GitHub“ paskyrą
+2. Savo sistemoje įdiegtą „Git“
+3. Python 3.12 arba 3.13 ir pagrindinę `requirements.txt` aplinką vietinėms Python pamokoms
+4. Node.js ir npm (jei prisidedate prie viktorinų programos)
+5. Mokymo programos struktūros išmanymą
 
-Žr. [INSTALLATION.md](INSTALLATION.md) išsamias diegimo instrukcijas.
+Žr. [INSTALLATION.md](INSTALLATION.md) išsamias sąrankos instrukcijas.
 
-### Fork ir Clone
+### Sukurkite šaką ir klonuokite saugyklą
 
-1. **Fork** projektą GitHub
-2. **Clone** savo fork lokaliai:
+1. **Sukurkite saugyklos šaką** „GitHub“ svetainėje
+2. **Klonuokite savo šaką** į vietinį kompiuterį:
    ```bash
    git clone https://github.com/YOUR-USERNAME/Data-Science-For-Beginners.git
    cd Data-Science-For-Beginners
    ```
-3. **Pridėkite upstream nuotolinį**:
+3. **Pridėkite pradinę nuotolinę saugyklą**:
    ```bash
    git remote add upstream https://github.com/microsoft/Data-Science-For-Beginners.git
    ```
 
 ### Sukurkite šaką
 
-Sukurkite naują šaką savo darbui:
+Savo darbui sukurkite naują šaką:
 
 ```bash
 git checkout -b feature/your-feature-name
@@ -97,6 +105,7 @@ git checkout -b fix/your-bug-fix
 ```
 
 Šakų pavadinimų konvencijos:
+
 - `feature/` - Naujos funkcijos ar pamokos
 - `fix/` - Klaidų taisymai
 - `docs/` - Dokumentacijos pakeitimai
@@ -106,37 +115,37 @@ git checkout -b fix/your-bug-fix
 
 ### Pamokų turiniui
 
-Prisidedant pamokomis ar keičiant esamas:
+Prisidėdami prie pamokų arba keisdami esamas pamokas:
 
 1. **Laikykitės esamos struktūros**:
    - README.md su pamokos turiniu
-   - Jupyter užrašų knygelė su pratimais
+   - Jupyter bloknotas su užduotimis
    - Užduotis (jei taikoma)
-   - Nuoroda į prieš ir po klausimus
+   - Nuoroda į priešpamokines ir popamokines viktorinas
 
 2. **Įtraukite šiuos elementus**:
-   - Aiškius mokymosi tikslus
-   - Žingsnis po žingsnio paaiškinimus
-   - Kodo pavyzdžius su komentarais
-   - Pratimus praktikai
-   - Nuorodas į papildomus išteklius
+   - Aiškūs mokymosi tikslai
+   - Nuoseklūs paaiškinimai
+   - Kodo pavyzdžiai su komentarais
+   - Praktinės užduotys
+   - Nuorodos į papildomus išteklius
 
 3. **Užtikrinkite prieinamumą**:
-   - Naudokite aiškią, paprastą kalbą
-   - Pateikite alternatyvų tekstą vaizdams
+   - Vartokite aiškią ir paprastą kalbą
+   - Pateikite vaizdų alternatyvųjį tekstą
    - Įtraukite kodo komentarus
    - Atsižvelkite į skirtingus mokymosi stilius
 
-### Jupyter užrašų knygelėms
+### Jupyter bloknotams
 
-1. **Išvalykite visus išvesties duomenis** prieš įsipareigojimą:
+1. **Išvalykite visus rezultatus** prieš pateikdami pakeitimus:
    ```bash
    jupyter nbconvert --clear-output --inplace notebook.ipynb
    ```
 
-2. **Įtraukite markdown langelius** su paaiškinimais
+2. **Įtraukite „Markdown“ langelių** su paaiškinimais
 
-3. **Naudokite nuoseklų formatavimą**:
+3. **Nuosekliai formatuokite**:
    ```python
    # Import libraries at the top
    import pandas as pd
@@ -148,7 +157,7 @@ Prisidedant pamokomis ar keičiant esamas:
    # Follow PEP 8 style guidelines
    ```
 
-4. **Išbandykite savo užrašų knygelę** visiškai prieš pateikimą
+4. **Išbandykite bloknotą** prieš pateikdami jį visiškai
 
 ### Python kodui
 
@@ -170,14 +179,14 @@ def calculate_mean(data):
     return sum(data) / len(data)
 ```
 
-### Klausimų programėlės indėliui
+### Viktorinų programos pakeitimams
 
-Keičiant klausimų programėlę:
+Keisdami viktorinų programą:
 
-1. **Išbandykite lokaliai**:
+1. **Išbandykite vietoje**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
 
@@ -186,105 +195,106 @@ Keičiant klausimų programėlę:
    npm run lint
    ```
 
-3. **Sėkmingai sukurkite**:
+3. **Sėkmingai atlikite kūrimo procesą**:
    ```bash
    npm run build
    ```
 
-4. **Laikykitės Vue.js stiliaus gairių** ir esamų šablonų
+4. **Laikykitės „Vue.js“ stiliaus vadovo** ir esamų šablonų
 
 ### Vertimams
 
-Pridedant ar atnaujinant vertimus:
+Pridėdami arba atnaujindami vertimus:
 
-1. Laikykitės struktūros aplanke `translations/`
-2. Naudokite kalbos kodą kaip aplanko pavadinimą (pvz., `fr` prancūzų kalbai)
-3. Išlaikykite tą pačią failų struktūrą kaip anglų versijoje
-4. Atnaujinkite klausimų nuorodas, kad įtrauktumėte kalbos parametrą: `?loc=fr`
-5. Išbandykite visas nuorodas ir formatavimą
+1. Laikykitės struktūros, pateiktos aplanke `translations/` aplanką
+2. Kaip aplanko pavadinimą naudokite kalbos kodą (pvz., `fr` prancūzų kalbai)
+3. Išlaikykite tokią pačią failų struktūrą kaip angliškoje versijoje
+4. Atnaujinkite viktorinų nuorodas, įtraukdami kalbos parametrą: `?loc=fr`
+5. Patikrinkite visas nuorodas ir formatavimą
 
-## „Pull Request“ procesas
+## Pakeitimų užklausos teikimo procesas
 
-### Prieš pateikimą
+### Prieš pateikdami
 
-1. **Atnaujinkite savo šaką** su naujausiais pakeitimais:
+1. **Atnaujinkite savo šaką** naujausiais pakeitimais:
    ```bash
    git fetch upstream
    git rebase upstream/main
    ```
 
-2. **Išbandykite savo pakeitimus**:
-   - Paleiskite visus pakeistus užrašus
-   - Išbandykite klausimų programėlę, jei ji buvo pakeista
-   - Patikrinkite, ar visos nuorodos veikia
-   - Patikrinkite rašybos ir gramatikos klaidas
+2. **Išbandykite pakeitimus**:
+   - Paleiskite visus pakeistus bloknotus
+   - Jei keitėte viktorinų programą, ją išbandykite
+   - Patikrinkite, ar veikia visos nuorodos
+   - Patikrinkite, ar nėra rašybos ir gramatikos klaidų
 
-3. **Įsipareigokite savo pakeitimus**:
+3. **Įrašykite pakeitimus**:
    ```bash
    git add .
    git commit -m "Brief description of changes"
    ```
    
-   Rašykite aiškius įsipareigojimų pranešimus:
-   - Naudokite esamą laiką („Pridėti funkciją“, o ne „Pridėta funkcija“)
-   - Naudokite imperatyvų toną („Perkelti žymeklį į...“, o ne „Perkelia žymeklį į...“)
-   - Pirmą eilutę apribokite iki 72 simbolių
-   - Nurodykite klausimus ir „pull request“, jei taikoma
+   Rašykite aiškius pakeitimų įrašų pranešimus:
+   - Vartokite esamąjį laiką („Add feature“, o ne „Added feature“)
+   - Vartokite liepiamąją nuosaką („Move cursor to...“, o ne „Moves cursor to...“)
+   - Pirmąją eilutę apribokite iki 72 simbolių
+   - Jei tinka, nurodykite problemas ir pakeitimų užklausas
 
-4. **Įkelkite į savo fork**:
+4. **Nusiųskite pakeitimus į savo šaką**:
    ```bash
    git push origin feature/your-feature-name
    ```
 
-### „Pull Request“ kūrimas
+### Pakeitimų užklausos kūrimas
 
-1. Eikite į [projektą](https://github.com/microsoft/Data-Science-For-Beginners)
+1. Eikite į [saugyklą](https://github.com/microsoft/Data-Science-For-Beginners)
 2. Spustelėkite „Pull requests“ → „New pull request“
 3. Spustelėkite „compare across forks“
-4. Pasirinkite savo fork ir šaką
+4. Pasirinkite savo šaką ir atšaką
 5. Spustelėkite „Create pull request“
 
-### PR pavadinimo formatas
+### Pakeitimų užklausos pavadinimo formatas
 
-Naudokite aiškius, aprašomuosius pavadinimus pagal šį formatą:
+Naudokite aiškius, išsamius pavadinimus pagal šį formatą:
 
-```
+```text
 [Component] Brief description
 ```
 
 Pavyzdžiai:
-- `[Pamoka 7] Taisyti Python užrašų knygelės importavimo klaidą`
-- `[Klausimų programėlė] Pridėti vokiečių kalbos vertimą`
-- `[Dokumentai] Atnaujinti README su naujomis būtinosiomis sąlygomis`
-- `[Taisyti] Ištaisyti duomenų kelią vizualizacijos pamokoje`
 
-### PR aprašymas
+- `[Lesson 7] Fix Python notebook import error`
+- `[Quiz App] Add German translation`
+- `[Docs] Update README with new prerequisites`
+- `[Fix] Correct data path in visualization lesson`
 
-Įtraukite į savo PR aprašymą:
+### Pakeitimų užklausos aprašas
+
+Pakeitimų užklausos apraše nurodykite:
 
 - **Kas**: Kokius pakeitimus atlikote?
-- **Kodėl**: Kodėl šie pakeitimai būtini?
+- **Kodėl**: Kodėl šie pakeitimai reikalingi?
 - **Kaip**: Kaip įgyvendinote pakeitimus?
 - **Testavimas**: Kaip išbandėte pakeitimus?
-- **Ekrano nuotraukos**: Įtraukite ekrano nuotraukas vizualiems pakeitimams
-- **Susiję klausimai**: Nuoroda į susijusius klausimus (pvz., „Fixes #123“)
+- **Ekrano kopijos**: Jei atlikote vizualinių pakeitimų, pridėkite ekrano kopijų
+- **Susijusios problemos**: Nuoroda į susijusias problemas (pvz., „Fixes #123")
 
 ### Peržiūros procesas
 
-1. **Automatiniai patikrinimai** bus vykdomi jūsų PR
-2. **Prižiūrėtojai peržiūrės** jūsų indėlį
-3. **Atsakykite į atsiliepimus**, atlikdami papildomus įsipareigojimus
-4. Kai bus patvirtinta, **prižiūrėtojas sujungs** jūsų PR
+1. **Automatinės patikros** bus vykdomos jūsų pakeitimų užklausai
+2. **Palaikytojai peržiūrės** jūsų indėlį
+3. **Atsižvelkite į pastabas** atlikdami papildomus pakeitimus
+4. Kai pakeitimai bus patvirtinti, **palaikytojas juos sujungs** su pagrindine šaka
 
-### Po PR sujungimo
+### Sujungus pakeitimų užklausą
 
-1. Ištrinkite savo šaką:
+1. Panaikinkite savo šaką:
    ```bash
    git branch -d feature/your-feature-name
    git push origin --delete feature/your-feature-name
    ```
 
-2. Atnaujinkite savo fork:
+2. Atnaujinkite savo šaką:
    ```bash
    git checkout main
    git pull upstream main
@@ -293,25 +303,25 @@ Pavyzdžiai:
 
 ## Stiliaus gairės
 
-### Markdown
+### „Markdown“
 
-- Naudokite nuoseklius antraščių lygius
-- Įtraukite tuščias eilutes tarp skyrių
-- Naudokite kodo blokus su kalbos specifikatoriais:
+- Nuosekliai naudokite antraščių lygius
+- Tarp skilčių palikite tuščias eilutes
+- Kodo blokuose nurodykite kalbą:
   ````markdown
   ```python
   import pandas as pd
   ```
   ````
-- Pridėkite alternatyvų tekstą vaizdams: `![Alt text](../../translated_images/lt/image.4ee84a82b5e4c9e6651b13fd27dcf615e427ec584929f2cef7167aa99151a77a.png)`
-- Išlaikykite pagrįstą eilutės ilgį (apie 80–100 simbolių)
+- Pridėkite vaizdų alternatyvųjį tekstą: `![Alt text](image.png)`
+- Pasirūpinkite, kad eilučių ilgis būtų tinkamas (apie 80–100 simbolių)
 
 ### Python
 
-- Laikykitės PEP 8 stiliaus gairių
+- Laikykitės PEP 8 stiliaus vadovo
 - Naudokite prasmingus kintamųjų pavadinimus
-- Pridėkite docstring funkcijoms
-- Įtraukite tipų užuominas, kur tinkama:
+- Pridėkite funkcijų dokumentacijos eilutes
+- Jei tinka, nurodykite tipus:
   ```python
   def process_data(df: pd.DataFrame) -> pd.DataFrame:
       """Process the input dataframe."""
@@ -320,40 +330,43 @@ Pavyzdžiai:
 
 ### JavaScript/Vue.js
 
-- Laikykitės Vue.js 2 stiliaus gairių
+- Laikykitės esamų „Vue.js 3“ komponentų šablonų
 - Naudokite pateiktą ESLint konfigūraciją
-- Rašykite modulius, pakartotinai naudojamus komponentus
-- Pridėkite komentarus sudėtingai logikai
+- Rašykite modulinius, pakartotinai naudojamus komponentus
+- Sudėtingą logiką paaiškinkite komentarais
 
-### Failų organizavimas
+### Failų tvarkymas
 
-- Laikykite susijusius failus kartu
-- Naudokite aprašomuosius failų pavadinimus
+- Susijusius failus laikykite kartu
+- Naudokite informatyvius failų pavadinimus
 - Laikykitės esamos katalogų struktūros
-- Neįsipareigokite nereikalingų failų (.DS_Store, .pyc, node_modules ir kt.)
+- Nedėkite nereikalingų failų į saugyklą (.DS_Store, .pyc, node_modules, ir kt.)
 
-## Autoriaus licencijos sutartis
+## Pagalbininkų licencijos sutartis
 
-Šis projektas priima indėlius ir pasiūlymus. Dauguma indėlių reikalauja, kad jūs  
-sutiktumėte su Autoriaus licencijos sutartimi (CLA), patvirtinančia, kad turite teisę  
-ir iš tikrųjų suteikiate mums teisę naudoti jūsų indėlį. Daugiau informacijos rasite  
+Šiame projekte laukiame indėlio ir pasiūlymų. Teikiant daugumą indėlių reikia
+sutikti su pagalbininkų licencijos sutartimi ((CLA)) ir patvirtinti, kad turite teisę,
+taip pat suteikti mums teisę naudoti jūsų indėlį. Išsamesnės informacijos rasite
 https://cla.microsoft.com.
 
-Kai pateiksite „pull request“, CLA-bot automatiškai nustatys, ar jums reikia  
-pateikti CLA, ir atitinkamai pažymės PR (pvz., etikete, komentaru). Tiesiog vykdykite  
-bot pateiktas instrukcijas. Tai reikės padaryti tik vieną kartą visiems projektams, naudojantiems mūsų CLA.
+Kai pateiksite pakeitimų užklausą, CLA robotas automatiškai nustatys, ar jums reikia
+pateikti CLA, ir atitinkamai pažymės pakeitimų užklausą (pvz., pridės žymą ar komentarą). Tiesiog vykdykite
+roboto pateiktas instrukcijas. Tai reikės atlikti tik vieną kartą visose saugyklose, kuriose naudojama mūsų CLA.
 
-## Klausimai?
+## Klausimų?
 
-- Patikrinkite mūsų [Discord kanalo #data-science-for-beginners](https://aka.ms/ds4beginners/discord)
-- Prisijunkite prie mūsų [Discord bendruomenės](https://aka.ms/ds4beginners/discord)
-- Peržiūrėkite esamus [klausimus](https://github.com/microsoft/Data-Science-For-Beginners/issues) ir [pull requests](https://github.com/microsoft/Data-Science-For-Beginners/pulls)
+Jei reikia pagalbos dėl kurso ar sąrankos, klauskite
+[specialiame „Discord“ kanale](https://aka.ms/foundry/discord).
+Žr. [SUPPORT.md](SUPPORT.md) sąrankos vadovus ir
+instrukcijas, kaip pranešti apie atkuriamas klaidas arba pasiūlyti funkcijų.
 
 ## Ačiū!
 
-Jūsų indėlis daro šią mokymo programą geresnę visiems. Ačiū, kad skiriate laiko prisidėti!
+Jūsų indėlis padeda tobulinti šią mokymo programą visiems. Dėkojame, kad skyrėte laiko prisidėti.!
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus aiškinimus, kilusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

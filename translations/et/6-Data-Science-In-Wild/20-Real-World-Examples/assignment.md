@@ -1,41 +1,103 @@
-# Uuri Planetary Computer andmehulka
+# Uuri andmestikku Planetary Computeris
 
 ## Juhised
 
-Selles õppetükis rääkisime erinevatest andmeteaduse rakendusvaldkondadest – süvenesime näidetesse, mis on seotud teadusuuringute, jätkusuutlikkuse ja digitaalse humanitaarteadusega. Selles ülesandes uurid ühte neist näidetest põhjalikumalt ja rakendad oma teadmisi andmete visualiseerimise ja analüüsi kohta, et saada jätkusuutlikkuse andmetest uusi teadmisi.
+Kasuta avalikku [kataloogi](https://planetarycomputer.microsoft.com/catalog) ja
+[Explorerit](https://planetarycomputer.microsoft.com/explore) et uurida üht
+väikest korratavat jätkusuutlikkuse näidet. Selle põhitegevuse jaoks pole vaja Azure’i tellimust, kontot,
+rakendust ega hallatavat Hubi.
 
-[Planetary Computer](https://planetarycomputer.microsoft.com/) projektil on andmehulgad ja API-d, millele saab konto loomisega ligi pääseda – taotle kontot, kui soovid proovida ülesande lisasammu. Veebileht pakub ka [Explorer](https://planetarycomputer.microsoft.com/explore) funktsiooni, mida saab kasutada ilma kontot loomata.
+1. Loe [Exploreri juhendit](https://planetarycomputer.microsoft.com/docs/overview/explorer/)
+   ning kogumiku kirjeldust, litsentsi, pakkujaid, ühikuid ja ruumilist lahutust.
+2. Vali [Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2)
+   või mõni muu dokumenteeritud kogumik. Piiritletud näite jaoks kasuta Seattle’i
+   piirkonda (pikkuskraadid -122.4 kuni -122.2; laiuskraadid 47.5 kuni 47.7) ning 2023. aasta juulit.
+3. Renderda enne päringu laiendamist üks stseen. Märgi üles kogumiku/üksuse ID,
+   piirdekast, kuupäevad, valitud ribad,/värviskaala ja kasutuskuupäev. Ära
+   laadi alla tervet kogumikku.
+4. Lisa ekraanipilt ja sama nähtava tõendusmaterjali tekstiline kirjeldus.
+   Erista oma tähelepanekuid hüpoteesidest, mille kontrollimiseks on vaja rohkem andmeid.
 
-`Sammud:`
-Explorer-liides (näidatud alloleval ekraanipildil) võimaldab valida andmehulgad (pakutud valikute hulgast), eelseadistatud päringu (andmete filtreerimiseks) ja renderdamisvõimaluse (asjakohase visualiseerimise loomiseks). Selles ülesandes on sinu ülesanne:
+### Avalike metaandmete alternatiiv
 
- 1. Loe [Explorer dokumentatsiooni](https://planetarycomputer.microsoft.com/docs/overview/explorer/) – mõista valikuid.
- 2. Uuri andmehulkade [kataloogi](https://planetarycomputer.microsoft.com/catalog) – saa teada iga andmehulgaga seotud eesmärk.
- 3. Kasuta Explorerit – vali huvipakkuv andmehulk, sobiv päring ja renderdamisvõimalus.
+Järgnev Pythoni standardteegi näide loeb kõige rohkem ühe lehe ühe
+üksusega. Selleks on vaja internetiühendust, kuid mitte sisselogimist ega tasulist arvutusvõimsust. See ei laadi alla
+satelliidipilte ega tõenda, et Explorer need renderdas.
 
-![Planetary Computer Explorer](../../../../translated_images/et/planetary-computer-explorer.c1e95a9b053167d6.webp)
+```python
+import json
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
-`Sinu ülesanne:`
-Uuri nüüd brauseris loodud visualiseerimist ja vasta järgmistele küsimustele:
- * Millised _omadused_ on andmehulkadel?
- * Milliseid _teadmisi_ või tulemusi visualiseerimine pakub?
- * Millised on nende teadmiste _mõjud_ projekti jätkusuutlikkuse eesmärkidele?
- * Millised on visualiseerimise _piirangud_ (st millist teavet sa ei saanud)?
- * Kui saaksid toorandmed, milliseid _alternatiivseid visualiseeringuid_ sa looksid ja miks?
+parameters = urlencode({
+    "collections": "landsat-c2-l2",
+    "bbox": "-122.4,47.5,-122.2,47.7",
+    "datetime": "2023-07-01T00:00:00Z/2023-07-31T23:59:59Z",
+    "limit": 1,
+})
+url = "https://planetarycomputer.microsoft.com/api/stac/v1/search?" + parameters
+with urlopen(url, timeout=30) as response:
+    items = json.load(response)["features"]
+for item in items:
+    print(item["id"], item["properties"]["datetime"], item["bbox"])
+    preview = item["assets"].get("rendered_preview")
+    if preview:
+        print(preview["href"])
+```
 
-`Lisapunktid:`
-Taotle kontot – ja logi sisse, kui see on heaks kiidetud.
- * Kasuta _Launch Hub_ valikut, et avada toorandmed Notebookis.
- * Uuri andmeid interaktiivselt ja rakenda alternatiivseid visualiseeringuid, mida sa välja mõtlesid.
- * Analüüsi nüüd oma kohandatud visualiseeringuid – kas suutsid tuletada teadmisi, mida varem ei saanud?
+See päring tagastas `LC08_L2SP_046027_20230731_02_T1` 11. detsembril 2026 toimunud
+ülevaatuse käigus. Kataloogi järjestus või sisu võib muutuda; märgi üles tegelikult saadud üksus, mida
+saad, selle ID-d peale surumata. Stseeni jalajälg võib ulatuda kaugemale kui
+taotletud piirdekast. Metaandmed kirjeldavad vaatlust, mitte keskkonnaalast
+järeldust.
 
-## Hindamiskriteeriumid
+Ava tagastatud HTTPS-i eelvaatelink, et vaadata seda üht stseeni ilma täiseraldusvõimega rasterribasid alla laadimata.
+Näite 1,24 MB PNG-fail laaditi ülevaatuse ajal alla ja
+vaadati visuaalselt üle: sellel on näha vett, hoonestatud alasid, taimestikku,
+mägesid ja üksikuid eredaid pilvi/ning lund. Need tähelepanekud ei tõenda
+maakasutuse muutust ega kliimatrendi. Märgi üles valitud punane,/roheline,/sinine riba ja
+värviseaded tagastatud lingis; interaktiivse Exploreri toimivuse kontroll on
+eraldi.
 
-Näidiskvaliteet | Piisav | Vajab parandamist
---- | --- | -- |
-Kõigile viiele põhiküsimusele vastati. Õpilane tuvastas selgelt, kuidas praegused ja alternatiivsed visualiseeringud võiksid anda teadmisi jätkusuutlikkuse eesmärkide või tulemuste kohta.| Õpilane vastas vähemalt kolmele põhiküsimusele põhjalikult, näidates, et tal oli praktiline kogemus Exploreriga.| Õpilane ei vastanud mitmele küsimusele või andis ebapiisavaid vastuseid – viidates sellele, et ülesandele ei tehtud sisulist katset.|
+### Võrguühenduseta alternatiiv
+
+Kui teenus, brauser või võrk pole saadaval, kasuta seda komplektis olevat ajaloolist
+Exploreri illustratsiooni. Märgista see kui **ajalooline illustratsioon, mitte värske päring.**.
+Kirjelda ainult nähtavat; märgi kogumik/ja kuupäev/ning ribade üksikasjad
+teadmata olevaks ja selgita, mida peaksid kontrollima. Saad vastata samale viiele
+küsimusele, kuid ei tohi väita, et tegu on uue keskkonnamõõtmise või praeguse kasutajaliidese
+valideerimisega.
+
+![Võrguühenduseta kriitika jaoks kasutatud ajalooline Planetary Computer Exploreri liides](../../../../translated_images/et/planetary-computer-explorer.c1e95a9b053167d6.webp)
+
+## Ülesanne
+
+Vasta kõigile viiele küsimusele:
+
+1. Millised tunnused, ühikud ning ruumiline/ja ajaline katvus on andmestikul?
+2. Milliseid tähelepanekuid visualiseering toetab ja mis jääb hüpoteesiks?
+3. Kuidas võiksid need tähelepanekud aidata jätkusuutlikkuse küsimuse uurimisel?
+4. Millised piirangud tulenevad eraldusvõimest, pilvedest, valimist, ajavahemikust või renderdusest?
+5. Milline alternatiivne visualiseering oleks abiks ja milliseid lisaandmeid see vajaks?
+
+## Valikuline jätkuülesanne
+
+Kasuta kogumiku dokumenteeritud näidismärkmikku **oma kohalikus arvutis** et
+uurida väikest alamhulka ja luua alternatiivne visualiseering. Loe esmalt selle
+sõltuvus-, allalaadimismahu- ja litsentsinõudeid. Allkirjastatud varade URL-id
+võivad aeguda; kasuta dokumenteeritud Planetary Computeri allkirjastamise töövoogu, mitte
+ära avalda tokeneid. Pilvetöötlus pole vajalik ega ole selle
+ülesandega lubatud.
+
+## Hindamisrubriik
+
+| Suurepärane | Piisav | Vajab parandamist |
+| --- | --- | --- |
+| Vastab kõigile viiele küsimusele; märgib üles korratava päringu/renderduse valikud või märgistab selgelt võrguühenduseta alternatiivi; viitab litsentsile,/pakkujale; eristab tähelepanekuid, ebakindlust ja jätkusuutlikkuse hüpoteese; esitab tekstilise alternatiivi. | Vastab kõigile viiele küsimusele, toob allika ja nimetab mõningaid piiranguid, kuid korratavuse või tõlgenduse kohta on vaja rohkem üksikasju. | Jätab küsimusi või allika omistamist märkimata, esitab ajaloolise pildi värske tõendusena või teeb visualiseeringuga põhjendamata järeldusi. |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

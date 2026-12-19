@@ -9,9 +9,9 @@
 Podczas gdy bazy danych oferują bardzo efektywne sposoby przechowywania danych i ich zapytań za pomocą języków zapytań, najbardziej elastycznym sposobem przetwarzania danych jest napisanie własnego programu do manipulacji danymi. W wielu przypadkach wykonanie zapytania do bazy danych jest bardziej efektywne. Jednak w pewnych sytuacjach, gdy potrzebne jest bardziej złożone przetwarzanie danych, nie można tego łatwo zrobić za pomocą SQL.
 Przetwarzanie danych można programować w dowolnym języku programowania, ale istnieją pewne języki, które są wyższego poziomu pod względem pracy z danymi. Naukowcy zajmujący się danymi zazwyczaj preferują jeden z następujących języków:
 
-* **[Python](https://www.python.org/)**, ogólnego przeznaczenia język programowania, który często uważany jest za jedną z najlepszych opcji dla początkujących ze względu na swoją prostotę. Python posiada wiele dodatkowych bibliotek, które mogą pomóc rozwiązać wiele praktycznych problemów, takich jak wyciąganie danych z archiwum ZIP czy konwersja obrazu na skalę szarości. Oprócz data science, Python jest często używany do tworzenia stron internetowych.
-* **[R](https://www.r-project.org/)** to tradycyjne narzędzie stworzone z myślą o statystycznym przetwarzaniu danych. Zawiera także ogromne repozytorium bibliotek (CRAN), co czyni go dobrym wyborem do przetwarzania danych. Jednak R nie jest językiem ogólnego przeznaczenia i rzadko bywa używany poza dziedziną data science.
-* **[Julia](https://julialang.org/)** to kolejny język opracowany specjalnie dla nauki o danych. Ma oferować lepszą wydajność niż Python, co czyni go świetnym narzędziem do eksperymentów naukowych.
+* **[Python](https://www.python.org/)**, język programowania ogólnego przeznaczenia, często uznawany za jeden z najlepszych wyborów dla początkujących ze względu na swoją prostotę. Python ma wiele dodatkowych bibliotek, które mogą pomóc w rozwiązywaniu różnych praktycznych problemów, takich jak wyodrębnianie danych z archiwum ZIP czy konwertowanie obrazu do skali szarości. Oprócz nauki o danych Python jest też często używany do tworzenia stron internetowych. 
+* **[R](https://www.r-project.org/)** to język programowania i środowisko przeznaczone do obliczeń statystycznych oraz tworzenia grafiki. Repozytorium pakietów CRAN udostępnia wiele narzędzi do analizy.
+* **[Julia](https://julialang.org/)** to język ogólnego przeznaczenia zaprojektowany z myślą o wydajnych obliczeniach numerycznych. Wydajność zależy od implementacji i rodzaju obciążenia, a nie tylko od języka.
 
 W tej lekcji skupimy się na używaniu Pythona do prostego przetwarzania danych. Zakładamy podstawową znajomość języka. Jeśli chcesz głębsze wprowadzenie do Pythona, możesz sięgnąć po jedną z poniższych zasobów:
 
@@ -28,24 +28,31 @@ Skupimy się na kilku przykładach przetwarzania danych, zamiast przedstawiać p
 
 ## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ds/quiz/12)
 
+## Cele nauczania i wymagania wstępne
+
+Wyrównasz obiekty Series według indeksu, przefiltrujesz i pogrupujesz obiekty DataFrames, obsłużysz zliczenia indeksowane czasem i wyodrębnisz proste współwystępowanie terminów. Wymagania wstępne to podstawowa znajomość Pythona oraz wymagania z katalogu głównego. Uruchamiaj notatniki z katalogu tej lekcji; przed próbą użycia opcjonalnych danych zewnętrznych skorzystaj z lokalnych historycznych zestawów/syntetycznych danych wejściowych.
+
 ## Dane tabelaryczne i DataFrame'y
 
 Już zetknąłeś się z danymi tabelarycznymi, rozmawiając o relacyjnych bazach danych. Gdy masz dużo danych i są one zawarte w wielu powiązanych tabelach, zdecydowanie warto użyć SQL do ich przetwarzania. Jednak istnieje wiele przypadków, gdy mamy tabelę danych i potrzebujemy uzyskać pewne **zrozumienie** lub **wgląd** w te dane, takie jak rozkład, korelacje między wartościami itd. W nauce o danych często zachodzi potrzeba wykonania transformacji oryginalnych danych, a następnie ich wizualizacji. Oba te kroki można z łatwością wykonać przy użyciu Pythona.
 
 W Pythonie istnieją dwie najważniejsze biblioteki, które pomogą Ci obsługiwać dane tabelaryczne:
+
 * **[Pandas](https://pandas.pydata.org/)** pozwala na manipulację tak zwanymi **DataFrame'ami**, które są analogiczne do tabel relacyjnych. Możesz mieć nazwane kolumny i wykonać różne operacje na wierszach, kolumnach oraz na DataFrame'ach w ogóle.
 * **[Numpy](https://numpy.org/)** to biblioteka do pracy z **tensorami**, tzn. wielowymiarowymi **tablicami** danych. Tablica ma wartości tego samego typu i jest prostsza niż DataFrame, ale oferuje więcej operacji matematycznych oraz stwarza mniejsze obciążenie.
 
 Są też inne biblioteki, które warto znać:
+
 * **[Matplotlib](https://matplotlib.org/)** to biblioteka używana do wizualizacji danych i rysowania wykresów
 * **[SciPy](https://www.scipy.org/)** to biblioteka z dodatkowymi funkcjami naukowymi. Już mieliśmy z nią do czynienia, rozmawiając o prawdopodobieństwie i statystyce
 
 Oto przykładowy fragment kodu, którego zwykle używasz, aby zaimportować te biblioteki na początku programu w Pythonie:
+
 ```python
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy import ... # musisz określić dokładne podpakiety, których potrzebujesz
+from scipy import stats
 ``` 
 
 Pandas opiera się na kilku podstawowych pojęciach.
@@ -66,46 +73,58 @@ print(f"Length of index is {len(idx)}")
 items_sold = pd.Series(np.random.randint(25,50,size=len(idx)),index=idx)
 items_sold.plot()
 ```
+
 ![Wykres szeregów czasowych](../../../../translated_images/pl/timeseries-1.80de678ab1cf727e.webp)
 
 Załóżmy, że co tydzień organizujemy imprezę dla przyjaciół i zabieramy dodatkowe 10 opakowań lodów. Możemy utworzyć inną serię indeksowaną według tygodnia, by to zobrazować:
+
 ```python
 additional_items = pd.Series(10,index=pd.date_range(start_date,end_date,freq="W"))
 ```
+
 Kiedy dodamy dwie serie, otrzymamy całkowitą liczbę:
+
 ```python
 total_items = items_sold.add(additional_items,fill_value=0)
 total_items.plot()
 ```
+
 ![Wykres szeregów czasowych](../../../../translated_images/pl/timeseries-2.aae51d575c55181c.webp)
 
-> **Uwaga**: Nie używamy prostego zapisu `total_items+additional_items`. Gdybyśmy to zrobili, w wynikowej serii pojawiłoby się dużo wartości `NaN` (*Not a Number*). Dzieje się tak, ponieważ w serii `additional_items` brakuje wartości dla niektórych punktów indeksu, a dodawanie `NaN` do czegokolwiek daje `NaN`. Dlatego podczas dodawania musimy określić parametr `fill_value`.
+> **Uwaga** że `items_sold + additional_items` spowodowałoby `NaN` (*nie jest liczbą*) w datach nieobecnych w `additional_items`. pandas dopasowuje obie serie według etykiet dat. Tutaj `fill_value=0` jest odpowiednie, ponieważ brak wpisu tygodniowego oznacza zero dodatkowych opakowań, a nie nieznaną liczbę sprzedaży.
 
 W przypadku szeregów czasowych możemy także **próbkować ponownie** dane z różnymi interwałami czasowymi. Na przykład, jeśli chcemy obliczyć średnią sprzedaż miesięczną, możemy użyć następującego kodu:
+
 ```python
-monthly = total_items.resample("1M").mean()
+monthly = total_items.resample("1ME").mean()
 ax = monthly.plot(kind='bar')
 ```
+
 ![Średnie miesięczne szeregów czasowych](../../../../translated_images/pl/timeseries-3.f3147cbc8c624881.webp)
 
 ### DataFrame
 
 DataFrame to zasadniczo kolekcja Series o tym samym indeksie. Możemy połączyć kilka Series w jeden DataFrame:
+
 ```python
 a = pd.Series(range(1,10))
-b = pd.Series(["I","like","to","play","games","and","will","not","change"],index=range(0,9))
+b = pd.Series(["I","like","to","use","Python","and","Pandas","very","much"],index=range(0,9))
 df = pd.DataFrame([a,b])
 ```
+
 To stworzy tabelę poziomą taką jak ta:
+
 |     | 0   | 1    | 2   | 3   | 4      | 5   | 6      | 7    | 8    |
 | --- | --- | ---- | --- | --- | ------ | --- | ------ | ---- | ---- |
 | 0   | 1   | 2    | 3   | 4   | 5      | 6   | 7      | 8    | 9    |
 | 1   | I   | like | to  | use | Python | and | Pandas | very | much |
 
 Możemy też użyć Series jako kolumn i określić nazwy kolumn za pomocą słownika:
+
 ```python
 df = pd.DataFrame({ 'A' : a, 'B' : b })
 ```
+
 To da nam tabelę taką jak ta:
 
 |     | A   | B      |
@@ -121,9 +140,11 @@ To da nam tabelę taką jak ta:
 | 8   | 9   | much   |
 
 **Uwaga**: tę samą organizację tabeli możemy uzyskać przez transpozycję poprzedniej tabeli, np. pisząc
+
 ```python
 df = pd.DataFrame([a,b]).T.rename(columns={ 0 : 'A', 1 : 'B' })
 ```
+
 Tutaj `.T` oznacza operację transpozycji DataFrame, czyli zamianę wierszy z kolumnami, a `rename` pozwala nam zmienić nazwy kolumn, aby pasowały do poprzedniego przykładu.
 
 Oto kilka najważniejszych operacji, które możemy wykonywać na DataFrame'ach:
@@ -135,17 +156,22 @@ Oto kilka najważniejszych operacji, które możemy wykonywać na DataFrame'ach:
 > **Uwaga**: Filtrowanie działa w ten sposób, że wyrażenie `df['A']<5` zwraca serię wartości logicznych (`True` albo `False`) dla każdego elementu oryginalnej serii `df['A']`. Gdy taka seria logiczna jest używana jako indeks, zwraca podzbiór wierszy DataFrame'a. Dlatego nie można pisać dowolnego wyrażenia logicznego Pythona, np. `df[df['A']>5 and df['A']<7]` jest błędne. Zamiast tego należy użyć specjalnej operacji `&` dla serii logicznych, pisząc `df[(df['A']>5) & (df['A']<7)]` (*nawiasy są tu istotne*).
 
 **Tworzenie nowych kolumn obliczeniowych**. Możemy łatwo tworzyć nowe kolumny oparte na obliczeniach w naszym DataFrame, używając intuicyjnych wyrażeń jak to:
+
 ```python
 df['DivA'] = df['A']-df['A'].mean() 
 ``` 
+
 Ten przykład oblicza odchylenie wartości A od jej średniej. Właściwie to tworzymy serię, którą następnie przypisujemy z lewej strony, tworząc kolejną kolumnę. Nie możemy więc używać operacji niekompatybilnych z seriami, na przykład poniższy kod jest błędny:
+
 ```python
 # Niepoprawny kod -> df['ADescr'] = "Low" jeśli df['A'] < 5 w przeciwnym razie "Hi"
 df['LenB'] = len(df['B']) # <- Niepoprawny wynik
 ``` 
+
 Ten przykład, mimo że jest składniowo poprawny, daje zły wynik, ponieważ przypisuje długość serii `B` do wszystkich wartości w kolumnie, a nie długość poszczególnych elementów, jak zamierzaliśmy.
 
 Jeśli potrzebujemy obliczyć złożone wyrażenia, możemy użyć funkcji `apply`. Ostatni przykład można napisać tak:
+
 ```python
 df['LenB'] = df['B'].apply(lambda x : len(x))
 # lub
@@ -167,20 +193,25 @@ Po tych operacjach otrzymamy następujący DataFrame:
 | 8   | 9   | much   | 4.0  | 4    |
 
 **Wybór wierszy na podstawie indeksów** możemy wykonać przy pomocy `iloc`. Na przykład, aby wybrać pierwsze 5 wierszy z DataFrame:
+
 ```python
 df.iloc[:5]
 ```
 
 **Grupowanie** jest często stosowane, aby uzyskać rezultat podobny do *tabel przestawnych* w Excelu. Załóżmy, że chcemy obliczyć średnią kolumny `A` dla każdej wartości `LenB`. Możemy wtedy pogrupować DataFrame po `LenB` i wywołać `mean`:
+
 ```python
 df.groupby(by='LenB')[['A','DivA']].mean()
 ```
+
 Jeśli potrzebujemy wyliczyć średnią i liczbę elementów w grupie, możemy użyć bardziej zaawansowanej funkcji `aggregate`:
+
 ```python
 df.groupby(by='LenB') \
  .aggregate({ 'DivA' : len, 'A' : lambda x: x.mean() }) \
  .rename(columns={ 'DivA' : 'Count', 'A' : 'Mean'})
 ```
+
 Otrzymamy tabelę:
 
 | LenB | Count | Mean     |
@@ -193,11 +224,12 @@ Otrzymamy tabelę:
 
 ### Pozyskiwanie danych
 
+Widzieliśmy już, jak tworzyć obiekty Series i DataFrame z obiektów Pythona. Dane mogą również pochodzić z pliku CSV. Uruchom poniższe polecenie w katalogu tej lekcji, aby wczytać dołączony zbiór danych dotyczący miodu:
 
-Widzieliśmy, jak łatwo jest tworzyć Series i DataFrames z obiektów Pythona. Jednak dane zazwyczaj pochodzą w formie pliku tekstowego lub tabeli Excel. Na szczęście Pandas oferuje nam prosty sposób na wczytanie danych z dysku. Na przykład, odczyt pliku CSV jest tak prosty jak to:
 ```python
-df = pd.read_csv('file.csv')
+df = pd.read_csv('../../data/honey.csv')
 ```
+
 Zobaczymy więcej przykładów ładowania danych, w tym pobierania ich z zewnętrznych stron internetowych, w sekcji "Challenge"
 
 
@@ -211,7 +243,7 @@ Ta przeglądowa sekcja omawia najważniejsze koncepcje Pandas, jednak biblioteka
 
 ## 🚀 Wyzwanie 1: Analiza rozprzestrzeniania się COVID
 
-Pierwszym problemem, na którym się skupimy, jest modelowanie rozprzestrzeniania się epidemii COVID-19. W tym celu użyjemy danych o liczbie zakażonych osób w różnych krajach, dostarczonych przez [Center for Systems Science and Engineering](https://systems.jhu.edu/) (CSSE) na [Johns Hopkins University](https://jhu.edu/). Zbiór danych jest dostępny w [tym repozytorium GitHub](https://github.com/CSSEGISandData/COVID-19).
+Najpierw zapoznaj się z **historycznymi danymi o zgłoszonych przypadkach COVID-19**, korzystając z dołączonego zrzutu danych Johns Hopkins CSSE obejmującego **22 stycznia–15 czerwca 2020 r.**. To [repozytorium źródłowe](https://github.com/CSSEGISandData/COVID-19) zaprzestało codziennych aktualizacji 10 marca 2023 r. Są to zgłoszone liczby, a nie wszystkie zakażenia ani dane z bieżącego nadzoru epidemiologicznego. Notatnik wyświetla zakres dat i odczytuje lokalny plik z danymi o populacji, dzięki czemu domyślna analiza działa offline.
 
 Ponieważ chcemy pokazać, jak radzić sobie z danymi, zachęcamy do otwarcia [`notebook-covidspread.ipynb`](notebook-covidspread.ipynb) i przeczytania go od początku do końca. Możesz także wykonywać komórki i spróbować wyzwań, które zostawiliśmy dla Ciebie na końcu.
 
@@ -223,17 +255,17 @@ Ponieważ chcemy pokazać, jak radzić sobie z danymi, zachęcamy do otwarcia [`
 
 Chociaż dane bardzo często występują w formie tabeli, w niektórych przypadkach musimy pracować z mniej ustrukturyzowanymi danymi, na przykład tekstem lub obrazami. W takim przypadku, aby zastosować techniki przetwarzania danych omówione powyżej, musimy jakoś **wydobyć** dane ustrukturyzowane. Oto kilka przykładów:
 
-* Wydobywanie słów kluczowych z tekstu i sprawdzanie, jak często się pojawiają
-* Użycie sieci neuronowych do wydobycia informacji o obiektach na obrazku
-* Uzyskiwanie informacji o emocjach osób na nagraniu wideo
+* Wyodrębnianie słów kluczowych z tekstu i sprawdzanie, jak często się pojawiają
+* Wykorzystywanie sieci neuronowych do wyodrębniania informacji o obiektach na obrazie
+* Wyodrębnianie wymiarów obrazu lub etykiet obiektów przy jednoczesnym sprawdzaniu uprawnień i niepewności
 
 ## 🚀 Wyzwanie 2: Analiza artykułów naukowych o COVID
 
-W tym wyzwaniu kontynuujemy temat pandemii COVID i skupimy się na przetwarzaniu artykułów naukowych na ten temat. Dostępny jest [CORD-19 Dataset](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) z ponad 7000 (w chwili pisania) artykułów o COVID, dostępnych wraz z metadanymi i abstraktami (a dla około połowy z nich dostępny jest także pełny tekst).
+Ćwicz przetwarzanie tekstu na przykładzie ośmiu **fikcyjnych abstraktów** osadzonych w notatniku. Ten niewielki zestaw danych testowych, objęty licencją repozytorium, sprawia, że domyślne ćwiczenie można powtórzyć bez pobierania dużych plików. Nie jest to rzeczywisty korpus biomedyczny i nie może służyć do formułowania zaleceń dotyczących leczenia.
 
-Pełny przykład analizy tego zbioru danych za pomocą usługi kognitywnej [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health/?WT.mc_id=academic-77958-bethanycheum) jest opisany [w tym wpisie na blogu](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). Omówimy uproszczoną wersję tej analizy.
+Opcjonalna ścieżka korzystająca z rzeczywistych danych wykorzystuje historyczny [zbiór danych CORD-19](https://github.com/allenai/cord19). Jego ostatnie wydanie ukazało się **2 czerwca 2022 r.**, z ponad milionem zindeksowanych artykułów według jego opiekunów. Pobierz `metadata.csv` z oficjalnych instrukcji dotyczących wydania lub z serwisu Kaggle (może być wymagana rejestracja), przejrzyj licencje zbioru danych i poszczególnych artykułów oraz ustaw `CORD19_METADATA` na lokalną ścieżkę do pliku CSV. Zapisz adres URL źródła, datę wydania, rozmiar w bajtach i sumę kontrolną SHA-256. Ostatnie kompletne archiwum ma według wykazu rozmiar **18,7 GB**; unikaj pobierania pełnych tekstów wyłącznie w celu uzyskania metadanych. Żadne pobieranie zewnętrzne nie odbywa się automatycznie.
 
-> **UWAGA**: Nie dostarczamy kopii zbioru danych jako części tego repozytorium. Najpierw może być konieczne pobranie pliku [`metadata.csv`](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge?select=metadata.csv) z [tego zbioru danych na Kaggle](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge). Może być wymagana rejestracja w Kaggle. Możesz także pobrać zbiór danych bez rejestracji [stąd](https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/historical_releases.html), ale będzie on zawierał wszystkie pełne teksty oprócz pliku metadanych.
+Obie ścieżki wymagają `abstract` oraz `publish_time` kolumn. Brakujące abstrakty są zastępowane pustym tekstem; nieparsowalne daty są zgłaszane i pomijane w analizach uwzględniających daty, ale nie we wszystkich zliczeniach terminów. Notatnik zlicza wzmianki o całych słowach i tworzy **nieujemną macierz współwystępowania 11 × 7**. Wspomnienie dwóch terminów razem nie dowodzi, że lek leczy dane schorzenie; znaczenie mają negacja, stronniczość publikacyjna i zmieniająca się liczba publikacji. Zliczeń ze stycznia nie usuwa się, by wykresy wyglądały na gładsze.
 
 Otwórz [`notebook-papers.ipynb`](notebook-papers.ipynb) i przeczytaj go od początku do końca. Możesz także wykonywać komórki i spróbować wyzwań, które zostawiliśmy dla Ciebie na końcu.
 
@@ -243,15 +275,13 @@ Otwórz [`notebook-papers.ipynb`](notebook-papers.ipynb) i przeczytaj go od pocz
 
 Ostatnio zostały opracowane bardzo potężne modele AI, które pozwalają nam rozumieć obrazy. Istnieje wiele zadań, które można rozwiązać za pomocą wstępnie wytrenowanych sieci neuronowych lub usług chmurowych. Oto kilka przykładów:
 
-* **Klasyfikacja obrazów**, która pomaga kategoryzować obraz do jednej z wstępnie zdefiniowanych klas. Możesz łatwo trenować własne klasyfikatory obrazów, korzystając z usług takich jak [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum)
-* **Detekcja obiektów** w celu wykrywania różnych obiektów na obrazie. Usługi takie jak [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum) mogą wykrywać wiele powszechnych obiektów, a możesz trenować model [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum), aby wykrywał konkretne interesujące obiekty.
-* **Wykrywanie twarzy**, w tym rozpoznawanie wieku, płci i emocji. Można to zrobić za pomocą [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum).
+* **Klasyfikacja obrazów** przypisuje obraz do wcześniej zdefiniowanej kategorii.
+* **Wykrywanie obiektów** lokalizuje obiekty i przewiduje ich kategorie.
+* **Wykrywanie twarzy** lokalizuje twarze; różni się od identyfikowania osoby i nie pozwala ustalić jej emocji, tożsamości płciowej ani wieku.
 
-Wszystkie te usługi chmurowe można wywoływać za pomocą [Python SDK](https://docs.microsoft.com/samples/azure-samples/cognitive-services-python-sdk-samples/cognitive-services-python-sdk-samples/?WT.mc_id=academic-77958-bethanycheum), dzięki czemu łatwo można je włączyć do swojego przepływu pracy eksploracji danych.
+Są to opcjonalne koncepcje, a nie wymóg udostępniania usługi w chmurze. Lekcje [widzenia komputerowego w kursie AI for Beginners](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/4-ComputerVision) zapewniają dodatkową ścieżkę koncepcyjną. Ten kurs zachowuje klasyczną naukę o danych oraz usługę Azure Machine Learning na potrzeby późniejszych ćwiczeń w chmurze.
 
-Oto kilka przykładów eksploracji danych pochodzących ze źródeł obrazowych:
-* W wpisie na blogu [Jak uczyć się Data Science bez kodowania](https://soshnikov.com/azure/how-to-learn-data-science-without-coding/) analizujemy zdjęcia z Instagrama, próbując zrozumieć, co powoduje, że ludzie dają więcej lajków na zdjęcie. Najpierw wydobywamy jak najwięcej informacji z obrazów za pomocą [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum), a następnie używamy [Azure Machine Learning AutoML](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml/?WT.mc_id=academic-77958-bethanycheum), aby zbudować interpretowalny model.
-* W [Warsztatach Badań Twarzy](https://github.com/CloudAdvocacy/FaceStudies) korzystamy z [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum), aby wydobywać emocje ludzi na zdjęciach z wydarzeń, próbując zrozumieć, co sprawia, że ludzie są szczęśliwi.
+**Nota serwisowa (sprawdzono w grudniu 2026 r.):** Dokumentacja Face API dotycząca [atrybutów](https://learn.microsoft.com/en-us/azure/ai-services/face/concept-face-detection) stwierdza, że funkcje rozpoznawania emocji i płci zostały wycofane, a funkcje związane z wiekiem są ograniczone. Nie korzystaj ze starszych warsztatów obiecujących nieograniczone wnioskowanie. Sprawdź [aktualny przegląd](https://learn.microsoft.com/en-us/azure/ai-services/face/overview-identity) i [zasady ograniczonego dostępu](https://learn.microsoft.com/en-us/legal/cognitive-services/computer-vision/limited-access-identity) przed rozważeniem usługi biometrycznej. Funkcje rozpoznawania podlegają wymogom kwalifikacyjnym i zatwierdzeniu. Uzyskaj odpowiednią zgodę, ogranicz okres przechowywania i unikaj wnioskowania o stanach wewnętrznych ludzi na podstawie wyglądu.
 
 ## Podsumowanie
 
@@ -262,13 +292,33 @@ Niezależnie od tego, czy masz już dane ustrukturyzowane, czy nieustrukturyzowa
 ## Przegląd i samodzielna nauka
 
 **Książki**
+
 * [Wes McKinney. Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython](https://www.amazon.com/gp/product/1491957662)
 
 **Zasoby online**
-* Oficjalny samouczek [10 minutes to Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html)
-* [Dokumentacja o Pandas Visualization](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+
+* Oficjalny [10 minut z Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html) samouczek
+* [Dokumentacja dotycząca wizualizacji w Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+* [Uczenie maszynowe dla początkujących: przygotowywanie danych do regresji](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression) łączy te tabele i wykresy z klasycznym przewidywaniem; jest materiałem uzupełniającym, a nie zastępuje tej lekcji.
+
+### Konfiguracja i wyniki referencyjne
+
+Skorzystaj z głównego [przewodnika instalacji](../../INSTALLATION.md) oraz wymagań, a następnie uruchom notatniki Pythona z katalogu tej lekcji. Żaden notatnik nie instaluje pakietów. Podstawowy przykład grupowania jawnie wybiera pola numeryczne `A` i `DivA` jako kolumny; liczebności grup sumują się do dziewięciu. `ME` to częstotliwość resamplingu na koniec miesiąca. Ścieżki dotyczące COVID i syntetycznych artykułów nie wymagają sieci.
+
+Opcjonalny [notatnik R](R/notebook.ipynb) korzysta z jądra R oraz `dplyr`, `ggplot2`, `lubridate`, `xts`, `stringr`, oraz `repr` pakiety. Uruchom go z poziomu `R`; korzysta z wygenerowanych danych i nie jest weryfikowany za pomocą uruchomienia w Pythonie. Zainstaluj zależności R poza notatnikiem, postępując zgodnie z instrukcjami dotyczącymi Twojego środowiska R.
+
+Mając `Rscript` i te sześć pakietów już dostępnych, uruchom procedurę walidacji niewymagającą instalacji z katalogu głównego repozytorium:
+
+```shell
+python 2-Working-With-Data/tests/validate_r.py
+```
+
+Runner używa wyłącznie biblioteki standardowej Pythona do wyodrębnienia każdej komórki kodu R bez zmian, a następnie uruchamia `Rscript --vanilla` w katalogu tego notatnika `R` jako katalogu roboczym. Sprawdza daty lat przestępnych, 52 dodania niedziel, obsługę brakujących wartości, średnie miesięczne, średnie grupowe/liczebności oraz pięć jednostronicowych wykresów PDF. Widoczne wyrażenia ggplot są jawnie wypisywane, zgodnie z zachowaniem wyświetlania notatnika. Nigdy nie uzupełnia ćwiczeń, nie instaluje pakietów ani nie edytuje notatnika.
+
+Artefakty są przechowywane w unikatowym katalogu podrzędnym względem `2-Working-With-Data/tests/artifacts`; użyj `--output-dir <directory>` aby wybrać inny katalog główny artefaktów. Brak R lub pakietów zgłasza **BLOCKED** z niezerowym kodem zakończenia, a nie jako zaliczone. Wykonanie ma limit czasu wynoszący 180 sekund. Testy strukturalne można uruchomić bez R za pomocą `python -m unittest discover -s 2-Working-With-Data/tests -p test_r_runner.py -v`, ale one **nie** potwierdzają, że przykłady R dają się uruchomić.
 
 **Nauka Pythona**
+
 * [Ucz się Pythona w zabawny sposób z grafiką Turtle i fraktalami](https://github.com/shwars/pycourse)
 * [Zrób pierwsze kroki z Pythonem](https://docs.microsoft.com/learn/paths/python-first-steps/?WT.mc_id=academic-77958-bethanycheum) - ścieżka nauki na [Microsoft Learn](http://learn.microsoft.com/?WT.mc_id=academic-77958-bethanycheum)
 

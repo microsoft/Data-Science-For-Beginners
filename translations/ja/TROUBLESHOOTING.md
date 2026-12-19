@@ -1,26 +1,26 @@
 # トラブルシューティングガイド
 
-このガイドでは、Data Science for Beginners カリキュラムを使用する際に遭遇する可能性のある一般的な問題の解決策を提供します。
+このガイドでは、「初学者向けデータサイエンス」カリキュラムの利用中によく発生する問題の解決方法を紹介します。
 
 ## 目次
 
-- [PythonとJupyterの問題](../..)
-- [パッケージと依存関係の問題](../..)
-- [Jupyter Notebookの問題](../..)
-- [クイズアプリケーションの問題](../..)
-- [GitとGitHubの問題](../..)
-- [Docsifyドキュメントの問題](../..)
-- [データとファイルの問題](../..)
-- [パフォーマンスの問題](../..)
-- [追加のヘルプを得る方法](../..)
+- [PythonとJupyterの問題](#python-and-jupyter-issues)
+- [パッケージと依存関係の問題](#package-and-dependency-issues)
+- [Jupyter Notebookの問題](#jupyter-notebook-issues)
+- [クイズアプリケーションの問題](#quiz-application-issues)
+- [GitとGitHubの問題](#git-and-github-issues)
+- [Docsifyドキュメントの問題](#docsify-documentation-issues)
+- [データとファイルの問題](#data-and-file-issues)
+- [パフォーマンスの問題](#performance-issues)
+- [追加のサポートを受ける](#getting-additional-help)
 
 ## PythonとJupyterの問題
 
-### Pythonが見つからない、またはバージョンが間違っている
+### Pythonが見つからない、またはバージョンが違う
 
-**問題:** `python: command not found` またはPythonのバージョンが間違っている
+**問題:** `python: command not found` またはPythonのバージョンが違う
 
-**解決策:**
+**解決方法:**
 
 ```bash
 # Check Python version
@@ -36,47 +36,48 @@ alias pip=pip3
 python3 -m pip install jupyter
 ```
 
-**Windowsでの解決策:**
-1. [python.org](https://www.python.org/) からPythonを再インストールする
-2. インストール時に「Add Python to PATH」をチェックする
-3. ターミナル/コマンドプロンプトを再起動する
+**Windowsでの解決方法:**
 
-### 仮想環境のアクティベーションの問題
+1. Pythonを再インストールします。 [python.org](https://www.python.org/)
+2. インストール中に「Add Python to PATH」にチェックを入れます
+3. ターミナルを再起動します/コマンドプロンプト
 
-**問題:** 仮想環境がアクティベートされない
+### 仮想環境を有効化できない
 
-**解決策:**
+**問題:** 仮想環境を有効化できない
+
+**解決方法:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**アクティベーションの確認:**
+**有効化を確認する:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
 ### Jupyterカーネルの問題
 
-**問題:** 「カーネルが見つからない」または「カーネルが頻繁に死ぬ」
+**問題:** 「カーネルが見つかりません」または「カーネルが繰り返し停止します」
 
-**解決策:**
+**解決方法:**
 
 ```bash
 # Reinstall kernel
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**問題:** JupyterでPythonのバージョンが間違っている
+**問題:** JupyterでPythonのバージョンが違う
 
-**解決策:**
+**解決方法:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -107,9 +109,9 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 
 ### インポートエラー
 
-**問題:** `ModuleNotFoundError: No module named 'pandas'`（または他のパッケージ）
+**問題:** `ModuleNotFoundError: No module named 'pandas'` (またはその他のパッケージ)
 
-**解決策:**
+**解決方法:**
 
 ```bash
 # Ensure virtual environment is activated
@@ -120,17 +122,17 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Pipインストールの失敗
+### Pipのインストールに失敗する
 
-**問題:** `pip install` が権限エラーで失敗する
+**問題:** `pip install` 権限エラーで失敗する
 
-**解決策:**
+**解決方法:**
 
 ```bash
 # Use --user flag
@@ -142,96 +144,83 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**問題:** `pip install` がSSL証明書エラーで失敗する
+**問題:** `pip install` SSL証明書エラーで失敗する
 
-**解決策:**
+**解決方法:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+システム時刻、プロキシ設定、証明書チェーンを確認してください。管理されたネットワークを利用している場合は、承認済みのパッケージ設定とCA証明書について管理者に問い合わせてください。証明書の検証は有効のままにしてください。失敗する信頼性チェックを回避するために `--trusted-host` を使用しないでください。非公開のフィードアドレスや認証情報をコースのファイルにコピーしないでください。
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+### パッケージのバージョンの競合
 
-### パッケージバージョンの競合
+**問題:** 互換性のないパッケージのバージョン
 
-**問題:** パッケージのバージョンが互換性がない
-
-**解決策:**
+**解決方法:**
 
 ```bash
 # Create fresh virtual environment
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ## Jupyter Notebookの問題
 
 ### Jupyterが起動しない
 
-**問題:** `jupyter notebook` コマンドが見つからない
+**問題:** `jupyter lab` コマンドが見つからない
 
-**解決策:**
+**解決方法:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebookが読み込めない、または保存できない
+### ノートブックを読み込めない、または保存できない
 
-**問題:** 「Notebookの読み込みに失敗」または保存エラー
+**問題:** 「ノートブックを読み込めませんでした」または保存エラー
 
-**解決策:**
+**解決方法:**
 
-1. ファイルの権限を確認する
+1. ファイルのアクセス許可を確認する
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. ファイルの破損を確認する
+2. ファイルが破損していないか確認する
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Jupyterのキャッシュをクリアする
-```bash
-jupyter notebook --clear-cache
-```
+3. 作業内容のコピーを保存してから、JupyterLabを終了して再起動してください。ファイル自体が無効なJSONの場合、ブラウザーのキャッシュを消去しても修復されません。未保存の作業を上書きしないように注意しながら、元のリポジトリのバージョンと比較してください。
 
-### セルが実行されない
+### セルを実行できない
 
-**問題:** セルが「In [*]」のまま止まる、または非常に時間がかかる
+**問題:** セルが「In [*]」のまま停止する、または実行に非常に時間がかかる
 
-**解決策:**
+**解決方法:**
 
-1. **カーネルを中断する**: 「Interrupt」ボタンをクリックするか、`I, I` を押す
-2. **カーネルを再起動する**: カーネルメニュー → 再起動
-3. **コード内の無限ループを確認する**
-4. **出力をクリアする**: セル → 全ての出力 → クリア
+1. <strong>カーネルを中断する</strong>: 「Interrupt」ボタンをクリックするか、 `I, I`
+2. <strong>カーネルを再起動する</strong>: 「Kernel」メニュー →「Restart」
+3. <strong>無限ループがないか確認する</strong> コード内に
+4. <strong>出力を消去する</strong>: 「Cell」→「All Output」→「Clear」
 
 ### プロットが表示されない
 
-**問題:** `matplotlib` のプロットがNotebookに表示されない
+**問題:** `matplotlib` ノートブックにプロットが表示されない
 
-**解決策:**
+**解決方法:**
 
 ```python
 # Add magic command at the top of notebook
@@ -244,84 +233,70 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**インタラクティブなプロットの代替案:**
+**対話型プロット（任意）:** 互換性のあるものをインストールします `ipympl` 以下のノートブック専用マジックを使う前に、環境にバックエンドをインストールしてください。標準のコース確認では静的プロットを使用するため、これは必要ありません。
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
 ## クイズアプリケーションの問題
 
-### npm installが失敗する
+### npm ciが失敗する
 
-**問題:** `npm install` 実行時にエラーが発生する
+**問題:** 実行中のエラー `npm ci`
 
-**解決策:**
+**解決方法:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
+
+リポジトリに登録されているロックファイルをそのまま使用してください。削除したり、依存関係の競合を隠すために `--legacy-peer-deps` を使用したりしないでください。認証またはネットワークが原因のエラーの場合は、組織で承認されているパッケージ設定を使用してください。サポートを依頼する際は、正確なエラーと実行環境のバージョンを記載し、トークンや非公開ホストの詳細は削除してください。
 
 ### クイズアプリが起動しない
 
-**問題:** `npm run serve` が失敗する
+**問題:** `npm run serve` 失敗する
 
-**解決策:**
+**解決方法:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### ポートが既に使用中
+### ポートがすでに使用されている
 
-**問題:** 「ポート8080が既に使用中」
+**問題:** クイズアプリのデフォルトポート5173がすでに使用されています。
 
-**解決策:**
+**解決方法:** Viteが表示するアドレスを使用してください。別のポートが選ばれる場合があります。または、明示的に未使用のポートを選択してください。ポートを空けるためだけに、無関係なアプリケーションを終了しないでください。
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### クイズが読み込まれない、または空白のページが表示される
+### クイズが読み込まれない、またはページが真っ白になる
 
-**問題:** クイズアプリは読み込まれるが空白のページが表示される
+**問題:** クイズアプリは読み込まれるが、ページが真っ白になる
 
-**解決策:**
+**解決方法:**
 
-1. ブラウザのコンソールでエラーを確認する（F12）
-2. ブラウザのキャッシュとクッキーをクリアする
-3. 別のブラウザを試す
+1. ブラウザーのコンソールでエラーを確認する (F12)
+2. ブラウザーのキャッシュとCookieを消去する
+3. 別のブラウザーを試す
 4. JavaScriptが有効になっていることを確認する
-5. 広告ブロッカーが干渉していないか確認する
+5. 広告ブロッカーが妨げていないか確認する
 
 ```bash
 # Rebuild the app
@@ -335,15 +310,17 @@ npm run serve
 
 **問題:** `git: command not found`
 
-**解決策:**
+**解決方法:**
 
 **Windows:**
-- [git-scm.com](https://git-scm.com/) からGitをインストールする
-- インストール後にターミナルを再起動する
+
+- Gitを次のサイトからインストールします [git-scm.com](https://git-scm.com/)
+- インストール後、ターミナルを再起動します
 
 **macOS:**
 
-> **Note:** Homebrewがインストールされていない場合は、[https://brew.sh/](https://brew.sh/) の指示に従って最初にインストールしてください。
+> **注意:** Homebrewがインストールされていない場合は、次の手順に従って [https://brew.sh/](https://brew.sh/) まずインストールしてください。
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,16 +330,17 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### クローンが失敗する
+### クローンに失敗する
 
-**問題:** `git clone` が認証エラーで失敗する
+**問題:** `git clone` 認証エラーで失敗する
 
-**解決策:**
+**解決方法:**
 
 ```bash
 # Use HTTPS URL
@@ -373,11 +351,11 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### パーミッション拒否 (publickey)
+### アクセスが拒否されました (publickey)
 
-**問題:** SSHキー認証が失敗する
+**問題:** SSHキー認証に失敗する
 
-**解決策:**
+**解決方法:**
 
 ```bash
 # Generate SSH key
@@ -398,7 +376,7 @@ ssh-add ~/.ssh/id_ed25519
 
 **問題:** `docsify: command not found`
 
-**解決策:**
+**解決方法:**
 
 ```bash
 # Install globally
@@ -420,9 +398,9 @@ export PATH="$PATH:/usr/local/bin"
 
 ### ドキュメントが読み込まれない
 
-**問題:** Docsifyが提供されるがコンテンツが読み込まれない
+**問題:** Docsifyは起動するが、コンテンツが読み込まれない
 
-**解決策:**
+**解決方法:**
 
 ```bash
 # Ensure you're in the repository root
@@ -439,22 +417,22 @@ docsify serve --port 3000
 
 ### 画像が表示されない
 
-**問題:** 画像が壊れたリンクアイコンとして表示される
+**問題:** 画像が壊れたリンクアイコンで表示される
 
-**解決策:**
+**解決方法:**
 
-1. 画像パスが相対パスであることを確認する
-2. 画像ファイルがリポジトリ内に存在することを確認する
-3. ブラウザのキャッシュをクリアする
-4. ファイル拡張子が一致していることを確認する（システムによっては大文字小文字が区別される）
+1. 画像のパスが相対パスになっていることを確認する
+2. 画像ファイルがリポジトリ内にあることを確認する
+3. ブラウザーのキャッシュを消去する
+4. ファイル拡張子が一致していることを確認する (一部のシステムでは大文字と小文字が区別されます)
 
 ## データとファイルの問題
 
 ### ファイルが見つからないエラー
 
-**問題:** データを読み込む際に`FileNotFoundError`が発生する
+**問題:** `FileNotFoundError` データの読み込み時に
 
-**解決策:**
+**解決方法:**
 
 ```python
 import os
@@ -473,11 +451,11 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### CSV読み込みエラー
+### CSVの読み込みエラー
 
-**問題:** CSVファイルの読み込み時にエラーが発生する
+**問題:** CSVファイルの読み込みエラー
 
-**解決策:**
+**解決方法:**
 
 ```python
 import pandas as pd
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### 大規模データセットでのメモリエラー
+### 大規模なデータセットでメモリエラーが発生する
 
-**問題:** 大きなファイルを読み込む際に`MemoryError`が発生する
+**問題:** `MemoryError` 大きなファイルの読み込み時に
 
-**解決策:**
+**解決方法:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## パフォーマンスの問題
 
-### Notebookのパフォーマンスが遅い
+### ノートブックの動作が遅い
 
-**問題:** Notebookの実行速度が非常に遅い
+**問題:** ノートブックの実行が非常に遅い
 
-**解決策:**
+**解決方法:**
 
-1. **カーネルを再起動して出力をクリアする**
-   - カーネル → 再起動 & 出力をクリア
+1. <strong>カーネルを再起動して出力を消去する</strong>
+   - 「Kernel」→「Restart & Clear Output」
 
-2. **使用していないNotebookを閉じる**
+2. <strong>使用していないノートブックを閉じる</strong>
 
 3. **コードを最適化する:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **大規模データセットをサンプリングする:**
+4. **大規模なデータセットをサンプリングする:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### ブラウザがクラッシュする
+### ブラウザーがクラッシュする
 
-**問題:** ブラウザがクラッシュする、または応答しなくなる
+**問題:** ブラウザーがクラッシュする、または応答しなくなる
 
-**解決策:**
+**解決方法:**
 
 1. 使用していないタブを閉じる
-2. ブラウザのキャッシュをクリアする
-3. ブラウザのメモリを増やす（Chrome: `chrome://settings/system`）
-4. JupyterLabを使用する:
+2. ブラウザーのキャッシュを消去する
+3. ブラウザーのメモリを増やす (Chromeの場合： `chrome://settings/system`)
+4. 代わりにJupyterLabを使用する：
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## 追加のヘルプを得る方法
+## 追加のサポートを受ける
 
-### ヘルプを求める前に
+### サポートを依頼する前に
 
 1. このトラブルシューティングガイドを確認する
-2. [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) を検索する
-3. [INSTALLATION.md](INSTALLATION.md) と [USAGE.md](USAGE.md) を確認する
+2. 検索する [GitHubのIssue](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. 確認する [INSTALLATION.md](INSTALLATION.md) と [USAGE.md](USAGE.md)
 4. エラーメッセージをオンラインで検索してみる
 
-### ヘルプを求める方法
+### サポートの依頼方法
 
-問題を報告する際やヘルプを求める際には、以下を含めてください:
+Issueを作成したり、サポートを依頼したりする際は、次の情報を含めてください。
 
-1. **オペレーティングシステム**: Windows、macOS、またはLinux（どのディストリビューションか）
-2. **Pythonのバージョン**: `python --version` を実行する
-3. **エラーメッセージ**: 完全なエラーメッセージをコピーする
-4. **再現手順**: エラーが発生する前に行った操作
-5. **試したこと**: 既に試した解決策
+1. <strong>オペレーティングシステム</strong>: Windows、macOS、またはLinux (使用しているディストリビューション)
+2. **Pythonのバージョン**: 次のコマンドを実行します `python --version`
+3. <strong>エラーメッセージ</strong>: エラーメッセージ全体をコピーする
+4. <strong>再現手順</strong>: エラーが発生する前に行った操作
+5. <strong>試したこと</strong>: すでに試した解決方法
 
 **例:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ jupyter lab
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### コミュニティリソース
+### コミュニティのリソース
 
-- **GitHub Issues**: [問題を作成する](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [コミュニティに参加する](https://aka.ms/ds4beginners/discord)
-- **ディスカッション**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
+- **GitHubのIssue**: [再現可能なレッスンやサンプルのバグを報告する](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [専用チャンネルでコースやセットアップに関する質問をする](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [Q&Aフォーラム](https://docs.microsoft.com/answers/)
 
 ### 関連ドキュメント
 
 - [INSTALLATION.md](INSTALLATION.md) - セットアップ手順
-- [USAGE.md](USAGE.md) - カリキュラムの使用方法
-- [CONTRIBUTING.md](CONTRIBUTING.md) - 貢献方法
-- [README.md](README.md) - プロジェクト概要
+- [USAGE.md](USAGE.md) - カリキュラムの使い方
+- [CONTRIBUTING.md](CONTRIBUTING.md) - 貢献する方法
+- [README.md](README.md) - プロジェクトの概要
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された文書を正式な情報源としてお考えください。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当方は一切の責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

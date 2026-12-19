@@ -1,176 +1,191 @@
-# Pagpapakita ng Pamamahagi
+# Paglalarawan ng mga Distribusyon
 
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/10-Visualizing-Distributions.png)|
+|![Sketchnote na nagbubuod sa mga distribusyon at histogram](../../../../../translated_images/tl/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Pagpapakita ng Pamamahagi - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
+| Paglalarawan ng mga Distribusyon - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 
-Sa nakaraang aralin, natutunan mo ang ilang kawili-wiling impormasyon tungkol sa dataset ng mga ibon sa Minnesota. Nakakita ka ng maling datos sa pamamagitan ng pagpapakita ng mga outlier at tiningnan ang mga pagkakaiba sa pagitan ng mga kategorya ng ibon batay sa kanilang maximum na haba.
+Sa nakaraang aralin, siniyasat mo ang mga kahina-hinalang halaga ng wingspan at inihambing ang mga kategorya ng ibon batay sa haba. Dito, susuriin mo kung paano ipinamamahagi ang mga sukat sa mga nakalistang species. Dapat siyasatin ang kahina-hinalang halaga; hindi awtomatikong nangangahulugang mali ang isang outlier.
 
-## [Pre-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/18)
-## Tuklasin ang dataset ng mga ibon
+## [Pagsusulit bago ang leksiyon](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-Isa pang paraan upang suriin ang datos ay sa pamamagitan ng pagtingin sa pamamahagi nito, o kung paano nakaayos ang datos sa isang axis. Halimbawa, maaaring gusto mong malaman ang pangkalahatang pamamahagi, para sa dataset na ito, ng maximum na wingspan o maximum na body mass ng mga ibon sa Minnesota.
+## Suriin ang dataset ng mga ibon
 
-Tuklasin natin ang ilang impormasyon tungkol sa pamamahagi ng datos sa dataset na ito. Sa iyong R console, i-import ang `ggplot2` at ang database. Alisin ang mga outlier mula sa database tulad ng ginawa sa nakaraang paksa.
+Ang isa pang paraan para masuri ang data ay tingnan ang distribusyon nito, o kung paano nakaayos ang data sa isang axis. Halimbawa, maaaring gusto mong malaman ang pangkalahatang distribusyon sa dataset na ito ng maximum na wingspan o maximum na body mass ng mga ibon sa Minnesota. 
+
+Simulan ang R sa direktoryo ng araling ito gamit ang `ggplot2` na naka-install na (tingnan ang [gabay sa pagse-set up at pagpapatunay ng R](../README.md)). Isama ang lahat ng ibon sa mga histogram ng body mass: hindi naaangkop sa mass ang filter na para sa wingspan lamang sa aralin 09.
 
 ```r
 library(ggplot2)
 
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 
-birds_filtered <- subset(birds, MaxWingspan < 500)
+birds_filtered <- birds
 head(birds_filtered)
 ```
-|      | Pangalan                     | Pangalan Siyentipiko    | Kategorya             | Order        | Pamilya  | Genus       | Kalagayan ng Konserbasyon | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :------------------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                         |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                         |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                         |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                         |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                         |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Sa pangkalahatan, maaari mong mabilisang tingnan kung paano nakapamahagi ang datos sa pamamagitan ng paggamit ng scatter plot tulad ng ginawa natin sa nakaraang aralin:
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Sa pangkalahatan, mabilis mong masusuri kung paano ipinamamahagi ang data gamit ang scatter plot, gaya ng ginawa natin sa nakaraang aralin:
 
 ```r
 ggplot(data=birds_filtered, aes(x=Order, y=MaxLength,group=1)) +
   geom_point() +
   ggtitle("Max Length per order") + coord_flip()
 ```
-![max length per order](../../../../../translated_images/tl/max-length-per-order.e5b283d952c78c12.webp)
 
-Ipinapakita nito ang pangkalahatang pamamahagi ng haba ng katawan bawat Order ng ibon, ngunit hindi ito ang pinakamainam na paraan upang ipakita ang tunay na pamamahagi. Ang gawaing ito ay karaniwang ginagawa sa pamamagitan ng paglikha ng Histogram.
+![maximum na haba ayon sa order](../../../../../translated_images/tl/max-length-per-order.e5b283d952c78c12.webp)
 
-## Paggamit ng histograms
+Kinakatawan ng bawat punto ang maximum na haba ng isang species sa sentimetro, na pinangkat ayon sa biyolohikal na order. Para makita kung ilang species ang nasa bawat saklaw ng isang sukat, gumamit ng histogram.
 
-Nag-aalok ang `ggplot2` ng mahusay na paraan upang ipakita ang pamamahagi ng datos gamit ang Histograms. Ang ganitong uri ng tsart ay parang bar chart kung saan makikita ang pamamahagi sa pamamagitan ng pagtaas at pagbaba ng mga bar. Upang makabuo ng histogram, kailangan mo ng numeric na datos. Upang makabuo ng Histogram, maaari kang mag-plot ng tsart na tinutukoy ang uri bilang 'hist' para sa Histogram. Ang tsart na ito ay nagpapakita ng pamamahagi ng MaxBodyMass para sa buong saklaw ng numeric na datos sa dataset. Sa pamamagitan ng paghahati ng array ng datos sa mas maliliit na bins, maaari nitong ipakita ang pamamahagi ng mga halaga ng datos:
+## Paggamit ng mga histogram
+
+Ang isang **histogram** ay naghahati sa mga numerikong halaga sa mga agwat na tinatawag na **mga bin**, at binibilang ang mga obserbasyon sa bawat agwat. Di-gaya ng bar chart ng mga pinangalanang kategorya, sumusunod sa numerikong iskala ang pahalang nitong axis. Sa ggplot2, `geom_histogram()` iginuguhit ang mga bar na ito. Dito, binibilang ng bawat row ang isang species, hindi ang isang indibidwal na ibon.
 
 ```r
 ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=10)+ylab('Frequency')
+  geom_histogram(bins=10)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
-![distribution over entire dataset](../../../../../translated_images/tl/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
 
-Makikita mo na karamihan sa 400+ na ibon sa dataset na ito ay nasa saklaw na mas mababa sa 2000 para sa kanilang Max Body Mass. Makakuha ng mas maraming insight sa datos sa pamamagitan ng pagbabago ng `bins` parameter sa mas mataas na numero, tulad ng 30:
+![distribusyon sa buong dataset](../../../../../translated_images/tl/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
+
+Karamihan sa mga nakalistang species ay may maximum na body mass na mas mababa sa 2,000 g. Subukan ang 30 bin sa halip na 10 para makita ang mas detalyadong pagkakaiba. Binabago ng pagpili ng mga bin ang pagpapakita, hindi ang mga batayang obserbasyon:
 
 ```r
-ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + geom_histogram(bins=30)+ylab('Frequency')
+ggplot(data = birds_filtered, aes(x = MaxBodyMass)) +
+  geom_histogram(bins=30)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![distribution-30bins](../../../../../translated_images/tl/distribution-30bins.6a3921ea7a421bf7.webp)
+![distribusyon-gamit-ang-30-bin](../../../../../translated_images/tl/distribution-30bins.6a3921ea7a421bf7.webp)
 
-Ipinapakita ng tsart na ito ang pamamahagi sa mas detalyadong paraan. Ang isang tsart na hindi masyadong skewed sa kaliwa ay maaaring malikha sa pamamagitan ng pagtiyak na pipiliin mo lamang ang datos sa loob ng isang ibinigay na saklaw:
+Ang buong distribusyon ay **nakahilig pakanan**: karamihan sa mga obserbasyon ay malapit sa mababang dulo, na may mahabang buntot patungo sa mas malalaking mass. Para pag-aralan ang mas maliliit na species, pumili ng subset—ngunit malinaw na ilarawan ang filter, dahil hindi na kinakatawan ng bagong chart ang lahat ng species.
 
-I-filter ang iyong datos upang makuha lamang ang mga ibon na ang body mass ay mas mababa sa 60, at ipakita ang 30 `bins`:
+I-filter ang data para ang mga ibong may maximum na body mass na higit sa 1 at mas mababa sa 60 gramo lamang ang matira, at magpakita ng 40 `bins`:
 
 ```r
 birds_filtered_1 <- subset(birds_filtered, MaxBodyMass > 1 & MaxBodyMass < 60)
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=30)+ylab('Frequency')
+  geom_histogram(bins=40)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![filtered histogram](../../../../../translated_images/tl/filtered-histogram.6bf5d2bfd8253322.webp)
+![na-filter na histogram](../../../../../translated_images/tl/filtered-histogram.6bf5d2bfd8253322.webp)
 
-✅ Subukan ang iba pang mga filter at puntos ng datos. Upang makita ang buong pamamahagi ng datos, alisin ang `['MaxBodyMass']` filter upang ipakita ang mga labeled distributions.
+✅ Para makabalik sa lahat ng 443 species, gamitin ang `data=birds` sa halip na `data=birds_filtered_1`. Panatilihin ang `aes(x=MaxBodyMass)` para piliin ang parehong sukat.
 
-Nag-aalok ang histogram ng magagandang enhancement sa kulay at labeling na maaari mong subukan:
+May ilang magagandang pagpapahusay din sa kulay at mga label ng histogram na maaari mong subukan:
 
-Gumawa ng 2D histogram upang ihambing ang relasyon sa pagitan ng dalawang pamamahagi. Ihambing natin ang `MaxBodyMass` vs. `MaxLength`. Nag-aalok ang `ggplot2` ng built-in na paraan upang ipakita ang convergence gamit ang mas maliwanag na kulay:
+Ang **2D histogram** ay naghahati sa dalawang numerikong axis sa mga parihabang bin. Ipinapakita ng kulay ng bawat parihaba kung ilang obserbasyon ang nasa pares na saklaw na iyon. Ihambing ang maximum na body mass sa gramo at maximum na haba sa sentimetro:
 
 ```r
 ggplot(data=birds_filtered_1, aes(x=MaxBodyMass, y=MaxLength) ) +
   geom_bin2d() +scale_fill_continuous(type = "viridis")
 ```
-Mukhang may inaasahang ugnayan sa pagitan ng dalawang elementong ito sa isang inaasahang axis, na may isang partikular na malakas na punto ng convergence:
+
+Ipinapakita ng iskala ng kulay ang bilang ng mga species, hindi ang lakas ng ugnayan. Suriin kung saan nagkukumpol ang mga obserbasyon, at pagkatapos ay tingnan kung nananatili ang tila ugnayan kapag nag-iba ang mga pagpili ng bin.
 
 ![2d plot](../../../../../translated_images/tl/2d-plot.c504786f439bd7eb.webp)
 
-Ang histograms ay mahusay na gumagana bilang default para sa numeric na datos. Paano kung kailangan mong makita ang pamamahagi ayon sa text na datos?
+Karaniwang mahusay gumana ang mga histogram para sa numerikong data. Paano kung gusto mong makita ang mga distribusyon batay sa tekstuwal na data? 
 
-## Tuklasin ang dataset para sa pamamahagi gamit ang text na datos 
+## Suriin ang distribusyon ng tekstuwal na data sa dataset 
 
-Ang dataset na ito ay naglalaman din ng magagandang impormasyon tungkol sa kategorya ng ibon at ang genus, species, at pamilya nito pati na rin ang kalagayan ng konserbasyon nito. Tuklasin natin ang impormasyon ng konserbasyon na ito. Ano ang pamamahagi ng mga ibon ayon sa kanilang kalagayan ng konserbasyon?
+Mayroon ding kapaki-pakinabang na impormasyon ang dataset na ito tungkol sa kategorya ng ibon, genus, species, at pamilya nito, pati na rin sa katayuan nito sa konserbasyon. Suriin natin ang impormasyong ito tungkol sa konserbasyon. Ano ang distribusyon ng mga ibon ayon sa katayuan ng mga ito sa konserbasyon?
 
-> ✅ Sa dataset, ilang acronyms ang ginagamit upang ilarawan ang kalagayan ng konserbasyon. Ang mga acronyms na ito ay mula sa [IUCN Red List Categories](https://www.iucnredlist.org/), isang organisasyon na nagkatalogo ng kalagayan ng mga species.
+> ✅ Sa dataset, gumagamit ng ilang daglat para ilarawan ang katayuan sa konserbasyon. Nagmula ang mga daglat na ito sa [Mga Kategorya ng IUCN Red List](https://www.iucnredlist.org/), isang organisasyong nagtatala ng katayuan ng mga species.
 > 
-> - CR: Critically Endangered
-> - EN: Endangered
-> - EX: Extinct
-> - LC: Least Concern
-> - NT: Near Threatened
-> - VU: Vulnerable
+> - CR: Nasa Kritikal na Panganib
+> - EN: Nanganganib
+> - EX: Nalipol
+> - LC: Pinakamababang Panganib
+> - NT: Malapit Nang Malagay sa Panganib
+> - VU: Bulnerable
 
-Ang mga ito ay text-based na halaga kaya kailangan mong gumawa ng transform upang makabuo ng histogram. Gamit ang filteredBirds dataframe, ipakita ang kalagayan ng konserbasyon nito kasabay ng Minimum Wingspan. Ano ang nakikita mo?
+Pangkatin ang minimum na wingspan ayon sa katayuan sa konserbasyon, gamit ang magkakatulad na hangganan ng bin. Pinagsasama ng stacked histogram ang mga bilang nang patayo; pinapatong naman ng overlay ang mga transparent na bar nang hindi pinagdaragdag ang taas ng mga ito. Panatilihin ang orihinal na code ng katayuan at itugma ang mga label ayon sa pangalan, hindi ayon sa nagkataong pagkakasunod-sunod ng mga ito.
 
 ```r
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EX'] <- 'x1' 
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'CR'] <- 'x2'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EN'] <- 'x3'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'NT'] <- 'x4'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'VU'] <- 'x5'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'LC'] <- 'x6'
-
+status_labels <- c(EX="Extinct", CR="Critically Endangered", EN="Endangered",
+                   NT="Near Threatened", VU="Vulnerable", LC="Least Concern")
+status_colors <- c(EX="red", CR="orange", EN="gold", NT="green", VU="blue", LC="grey")
+bin_edges <- seq(min(birds_filtered_1$MinWingspan), max(birds_filtered_1$MinWingspan), length.out=21)
 ggplot(data=birds_filtered_1, aes(x = MinWingspan, fill = ConservationStatus)) +
-  geom_histogram(position = "identity", alpha = 0.4, bins = 20) +
-  scale_fill_manual(name="Conservation Status",values=c("red","green","blue","pink"),labels=c("Endangered","Near Threathened","Vulnerable","Least Concern"))
+  geom_histogram(position="stack", breaks=bin_edges) +
+  scale_fill_manual(name="Conservation status", values=status_colors, labels=status_labels) +
+  labs(x="Minimum wingspan (cm)", y="Number of species")
 ```
 
-![wingspan and conservation collation](../../../../../translated_images/tl/wingspan-conservation-collation.4024e9aa6910866a.webp)
+![pagsasama-sama ng wingspan at katayuan sa konserbasyon](../../../../../translated_images/tl/wingspan-conservation-collation.4024e9aa6910866a.webp)
 
-Mukhang walang magandang ugnayan sa pagitan ng minimum wingspan at kalagayan ng konserbasyon. Subukan ang iba pang mga elemento ng dataset gamit ang pamamaraang ito. Maaari kang mag-eksperimento sa iba't ibang filter. May nakikita ka bang ugnayan?
+May 193 species ang subset: LC=179, NT=10, VU=3 at EN=1. Karamihan sa mga hilaw na bilang ay mula sa pangkat na LC; hindi nito pinatutunayang nakapaghuhula ng katayuan sa konserbasyon ang wingspan. Ipinapakita ng mga lumang larawan ang mga naunang bersyon; gamitin ang mga label ng magkakatulad na bin at kabuuan mula sa kasalukuyang code.
 
-## Density plots
+## Mga density plot
 
-Maaaring napansin mo na ang mga histogram na tiningnan natin hanggang ngayon ay 'stepped' at hindi dumadaloy nang maayos sa isang arc. Upang ipakita ang mas maayos na density chart, maaari kang gumamit ng density plot.
+Ang **kernel density estimate (KDE)** ay gumuguhit ng makinis na pagtatantiya ng numerikong distribusyon. Probability density ang ipinapakita ng patayong axis, hindi bilang: 1 ang lawak sa ilalim ng isang na-normalize na kurba. Wala itong kaugnayan sa densidad ng populasyon ng ibon, na mangangailangan ng bilang ng mga indibidwal na ibon sa bawat yunit ng lawak.
 
-Subukan natin ang density plot ngayon!
+Gamitin ang `geom_density()` para tantiyahin ang distribusyon ng minimum na wingspan:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MinWingspan)) + 
   geom_density()
 ```
+
 ![density plot](../../../../../translated_images/tl/density-plot.675ccf865b76c690.webp)
 
-Makikita mo kung paano ginagaya ng plot ang naunang isa para sa Minimum Wingspan na datos; medyo mas maayos lang ito. Kung nais mong balikan ang jagged MaxBodyMass line sa pangalawang tsart na ginawa mo, maaari mo itong gawing mas maayos sa pamamagitan ng muling paggawa nito gamit ang pamamaraang ito:
+Binubuod ng kurba ang parehong mga obserbasyon ng minimum na wingspan gaya ng histogram, ngunit hindi direktang maihahambing sa taas nito ang bilang sa bar. Maaaring matakpan ng pagpapakinis ang estruktura o lumampas ito sa mga wastong hangganan ng sukat. Tantiyahin naman ngayon ang distribusyon ng maximum na body mass mula sa mga obserbasyon nito:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density()
 ```
-![bodymass density](../../../../../translated_images/tl/bodymass-smooth.d31ce526d82b0a1f.webp)
 
-Kung nais mo ng maayos, ngunit hindi masyadong maayos na linya, i-edit ang `adjust` parameter:
+![density ng body mass](../../../../../translated_images/tl/bodymass-smooth.d31ce526d82b0a1f.webp)
+
+Kinokontrol ng **bandwidth** ang pagpapakinis. Mas maraming lokal na pagkakaiba ang `adjust` ipinapakita ng mas maliit na halaga; mas pinapakinis naman ng mas malaking halaga. Walang alinman sa mga setting na ito ang awtomatikong mas tumpak:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density(adjust = 1/5)
 ```
-![less smooth bodymass](../../../../../translated_images/tl/less-smooth-bodymass.10f4db8b683cc17d.webp)
+
+![mas kaunting pagpapakinis sa body mass](../../../../../translated_images/tl/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
 ✅ Basahin ang tungkol sa mga parameter na magagamit para sa ganitong uri ng plot at mag-eksperimento!
 
-Ang ganitong uri ng tsart ay nag-aalok ng magagandang paliwanag na visualizations. Sa ilang linya ng code, halimbawa, maaari mong ipakita ang max body mass density bawat Order ng ibon:
+Ihambing ang mga distribusyon ng body mass ayon sa biyolohikal na order. May lawak na 1 ang kurba ng bawat pangkat, kaya mga hugis ang inihahambing mo, hindi laki ng mga pangkat. Magtabi ng talahanayan ng bilang sa plot para ipakita kung gaano karaming data ang sumusuporta sa bawat kurba:
 
 ```r
-ggplot(data=birds_filtered_1,aes(x = MaxBodyMass, fill = Order)) +
+density_groups <- split(birds_filtered_1, birds_filtered_1$Order)
+density_groups <- Filter(function(group) nrow(group) >= 5 &&
+                           length(unique(group$MaxBodyMass)) > 1, density_groups)
+density_birds <- do.call(rbind, density_groups)
+ggplot(data=density_birds,aes(x = MaxBodyMass, fill = Order)) +
   geom_density(alpha=0.5)
 ```
-![bodymass per order](../../../../../translated_images/tl/bodymass-per-order.9d2b065dd931b928.webp)
+
+Mga pangkat lamang na may hindi bababa sa limang nagkakaibang obserbasyon ang bibigyan ng density curve. Iniiwasan ng pananggalang na ito para sa pagtuturo ang pag-aangkop ng makinis na kurba sa iisang obserbasyon; hindi ito garantiyang estadistikal. Suriin na lamang ang maliliit na pangkat gamit ang mga punto.
+![body mass ayon sa order](../../../../../translated_images/tl/bodymass-per-order.9d2b065dd931b928.webp)
 
 ## 🚀 Hamon
 
-Ang histograms ay mas sopistikadong uri ng tsart kaysa sa mga basic scatterplots, bar charts, o line charts. Maghanap sa internet ng magagandang halimbawa ng paggamit ng histograms. Paano sila ginagamit, ano ang kanilang ipinapakita, at sa anong mga larangan o lugar ng pag-aaral sila karaniwang ginagamit?
+Maghanap ng mga halimbawa ng histogram na ginagamit sa ibang larangan. Anong sukat ang inilalarawan, ano ang binibilang ng bawat bin, at paano naaapektuhan ng lapad ng bin ang ipinahihiwatig nito? Hindi awtomatikong mas kapaki-pakinabang ang mas komplikadong chart.
 
-## [Post-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/19)
+## [Pagsusulit pagkatapos ng leksiyon](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Review & Self Study
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Sa araling ito, ginamit mo ang `ggplot2` at nagsimulang magpakita ng mas sopistikadong mga tsart. Mag-research tungkol sa `geom_density_2d()` isang "continuous probability density curve in one or more dimensions". Basahin ang [documentation](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) upang maunawaan kung paano ito gumagana.
+Ginamit mo ang `ggplot2` para ihambing ang mga numerikong distribusyon. Para sa karagdagang pagsasanay, suriin ang `geom_density_2d()`, na gumuguhit ng mga contour line ng tinantiyang densidad para sa dalawang numerikong baryabol. Basahin ang [dokumentasyon](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) at ihambing ang mga contour sa scatterplot ng parehong mga obserbasyon.
 
-## Takdang Aralin
+## Takdang-aralin
 
 [Ilapat ang iyong mga kasanayan](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,213 +1,261 @@
-# Veri Bilimi Yaşam Döngüsü: İletişim
+# Veri Bilimi Yaşam Döngüsü: İletişimunication
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/tr/16-Communicating.f1d29cd7984442a4.webp)|
+|![ Sketchnote hazırlayan [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/tr/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
-| Veri Bilimi Yaşam Döngüsü: İletişim - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Veri Bilimi Yaşam Döngüsü: İletişim - _Sketchnote’u hazırlayan [@nitya](https://twitter.com/nitya)_ |
 
-## [Ders Öncesi Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/30)
+## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ds/quiz/30)
 
-Yukarıdaki Ders Öncesi Quiz ile gelecek konular hakkındaki bilginizi test edin!
+Yukarıdaki Ders Öncesi Test ile öğrenecekleriniz hakkındaki bilginizi sınayın!
 
-# Giriş
+## Öğrenme hedefleri ve ön koşullar
+
+Görselleştirme derslerinden ve 15. dersteki analizinizden yararlanarak
+bir hedef kitle seçin, açık bir mesajı kanıtlarla destekleyin, erişilebilir bir
+görsel/metinsel açıklama sunun ve verileri abartmadan belirsizliği aktarın. Ödev için bir belge düzenleyici veya Markdown düzenleyici yeterlidir.
+veriler. Ödev için bir belge düzenleyici veya Markdown düzenleyici yeterlidir.
+
+## Giriş
+
+Bu dersteki Emerson örnekleri, iletişim senaryolarını açıklamak amacıyla verilmiştir;
+gerçek bir kuruluş hakkında kanıt sunmaz. Bunları genel sonuçlar çıkarmaya yarayan ampirik bir veri kümesi olarak değil, mesajı
+hedef kitleye uyarlama pratiği yapmak için kullanın.
+
+İsteğe bağlı [sunum grafiği çalışma kitabı](../../../../4-Data-Science-Lifecycle/16-communication/data-communication-emerson-presentation-graphic.xlsx)
+bu örneği destekler. Çalışma sayfasını ve grafik düzenini incelemek için dosyayı Excel’de veya uyumlu başka bir elektronik tablo görüntüleyicisinde açın; makro gerekmez. Mesajı
+görsel olarak olduğu kadar metinle de açıklayın. Ödevde, bu örnekteki doğrulanmamış rakamlar değil, seçip
+kaynak göstereceğiniz bir veri kümesi kullanılacaktır.
+kaynak gösterdiğiniz bir veri kümesi kullanılır; bu örnekteki doğrulanmamış rakamlar kullanılmaz.
 
 ### İletişim Nedir?
-Bu derse iletişim kavramını tanımlayarak başlayalım. **İletişim, bilgi aktarmak veya bilgi alışverişinde bulunmaktır.** Bilgi, fikirler, düşünceler, duygular, mesajlar, gizli sinyaller, veriler – bir **_göndericinin_** (bilgi gönderen kişi) bir **_alıcıya_** (bilgi alan kişi) anlamasını istediği her şey olabilir. Bu derste, göndericilere iletişimciler, alıcılara ise hedef kitle olarak atıfta bulunacağız.
 
-### Veri İletişimi ve Hikaye Anlatımı
-İletişim kurarken amacın bilgi aktarmak veya bilgi alışverişinde bulunmak olduğunu anlıyoruz. Ancak veri iletişimi yaparken amacınız sadece rakamları hedef kitlenize iletmek olmamalıdır. Amacınız, verilerinizden ilham alan bir hikaye anlatmak olmalıdır - etkili veri iletişimi ve hikaye anlatımı birbiriyle iç içedir. Hedef kitleniz, verdiğiniz bir rakamdan çok anlattığınız bir hikayeyi hatırlama olasılığı daha yüksektir. Bu derste, verilerinizi daha etkili bir şekilde iletmek için hikaye anlatımını nasıl kullanabileceğinizi ele alacağız.
+Bu derse iletişimin ne anlama geldiğini tanımlayarak başlayalım. **İletişim kurmak, bilgi aktarmak veya bilgi alışverişinde bulunmaktır.** Bilgi; fikirler, düşünceler, duygular, mesajlar, gizli sinyaller, veriler, yani bir **_göndericinin_** (bilgi gönderen biri) bir **_alıcı_** (bilgi alan biri) tarafından anlaşılmasını istediği her şey olabilir. Bu derste göndericilerden iletişim kuranlar, alıcılardan ise hedef kitle olarak söz edeceğiz. 
+
+### Veri İletişimi ve Hikâye Anlatımı
+
+İletişim kurarken amacın bilgi aktarmak veya bilgi alışverişinde bulunmak olduğunu biliyoruz. Ancak verileri aktarırken amacınız, hedef kitlenize yalnızca sayıları iletmek olmamalıdır. Amacınız, verilerinizden beslenen bir hikâye anlatmak olmalıdır; etkili veri iletişimi ve hikâye anlatımı el ele gider. Hedef kitlenizin, verdiğiniz bir sayıyı değil, anlattığınız bir hikâyeyi hatırlama olasılığı daha yüksektir. Bu dersin ilerleyen bölümlerinde, verilerinizi daha etkili bir şekilde aktarmak için hikâye anlatımından nasıl yararlanabileceğinizi ele alacağız. 
 
 ### İletişim Türleri
-Bu ders boyunca iki farklı iletişim türü tartışılacaktır: Tek Yönlü İletişim ve Çift Yönlü İletişim.
 
-**Tek yönlü iletişim**, bir göndericinin bir alıcıya bilgi gönderdiği, ancak herhangi bir geri bildirim veya yanıt almadığı durumlarda gerçekleşir. Tek yönlü iletişim örneklerini her gün görüyoruz – toplu e-postalarda, haberlerin en son hikayeleri aktardığı durumlarda veya bir televizyon reklamı çıktığında ve ürünlerinin neden harika olduğunu anlattığında. Bu durumların her birinde, gönderici bilgi alışverişi aramıyor. Sadece bilgi aktarmayı veya iletmeyi amaçlıyor.
+Bu derste iki farklı iletişim türü ele alınacak: tek yönlü iletişim ve iki yönlü iletişim.
 
-**Çift yönlü iletişim**, tüm tarafların hem gönderici hem de alıcı olarak hareket ettiği durumlarda gerçekleşir. Bir gönderici, bir alıcıya iletişim kurarak başlar ve alıcı geri bildirim veya yanıt verir. Çift yönlü iletişim, genellikle iletişimden bahsettiğimizde düşündüğümüz şeydir. İnsanların yüz yüze, telefon görüşmesi, sosyal medya veya mesajlaşma yoluyla bir konuşmaya dahil olduğunu düşünürüz.
+**Tek yönlü iletişim** bir göndericinin, herhangi bir geri bildirim veya yanıt almadan bir alıcıya bilgi göndermesiyle gerçekleşir. Tek yönlü iletişim örneklerini her gün görürüz: toplu/e-postalarda, haberlerde en son gelişmeler aktarılırken ya da televizyondaki bir reklamda ürünün neden harika olduğu anlatılırken olduğu gibi. Bu örneklerin hiçbirinde gönderici bilgi alışverişi arayışında değildir. Yalnızca bilgi aktarmayı veya iletmeyi amaçlar.
 
-Veri iletişimi yaparken, tek yönlü iletişim kullanacağınız durumlar (örneğin bir konferansta sunum yapmak veya doğrudan soru sorulmayacak büyük bir gruba hitap etmek) ve çift yönlü iletişim kullanacağınız durumlar (örneğin birkaç paydaşı ikna etmek veya bir takım arkadaşını yeni bir şey inşa etmek için zaman ve çaba harcamaya ikna etmek) olacaktır.
+**İki yönlü iletişim** sürece katılan herkesin hem gönderici hem de alıcı olarak hareket etmesiyle gerçekleşir. Gönderici önce alıcıyla iletişim kurar, alıcı da geri bildirimde bulunur veya yanıt verir. İletişimden söz ettiğimizde geleneksel olarak aklımıza iki yönlü iletişim gelir. Genellikle insanların yüz yüze, telefonla, sosyal medyada veya mesajlaşarak sohbet ettiğini düşünürüz.
 
-# Etkili İletişim
+Veri iletişiminde tek yönlü iletişim kullanacağınız durumlar olacaktır (örneğin bir konferansta ya da sonrasında doğrudan soru sorulmayacak büyük bir gruba sunum yaparken) ve iki yönlü iletişim kullanacağınız durumlar da olacaktır (örneğin birkaç paydaşı ikna edip desteklerini almak veya yeni bir şey geliştirmek için zaman ve emek harcanması gerektiğine bir takım arkadaşınızı ikna etmek amacıyla verileri kullanırken).
 
-### İletişimci Olarak Sorumluluklarınız
-İletişim kurarken, alıcılarınızın istediğiniz bilgiyi aldığından emin olmak sizin sorumluluğunuzdur. Veri iletişimi yaparken, alıcılarınızın sadece rakamları değil, verilerinizden ilham alan bir hikayeyi almasını istersiniz. İyi bir veri iletişimcisi, iyi bir hikaye anlatıcısıdır.
+## Etkili İletişim
 
-Peki, verilerle nasıl hikaye anlatılır? Sonsuz yollar vardır – ancak bu derste ele alacağımız 6 yol aşağıda sıralanmıştır:
-1. Hedef Kitlenizi, Kanalınızı ve İletişim Yönteminizi Anlayın
-2. Sonu Başta Düşünün
-3. Gerçek Bir Hikaye Gibi Yaklaşın
-4. Anlamlı Kelimeler ve İfadeler Kullanın
-5. Duyguyu Kullanın
+### Bir iletişim kuran olarak sorumluluklarınız
 
-Bu stratejilerin her biri aşağıda daha ayrıntılı olarak açıklanmıştır.
+İletişim kurarken, alıcı(larınızın) vermek istediğiniz bilgiyi aldığından emin olmak sizin görevinizdir. Veri aktarırken alıcılarınızın yalnızca sayıları almasını istemezsiniz; verilerinizden beslenen bir hikâyeyi anlamalarını istersiniz. İyi bir veri iletişimcisi, iyi bir hikâye anlatıcısıdır.
+
+Verilerle nasıl hikâye anlatılır? Bunun birçok yolu vardır; aşağıda bu derste ele alacağımız beş yaklaşım bulunuyor.
+
+1.	Hedef Kitlenizi, Ortamınızı ve İletişim Yönteminizi Anlayın
+2.	Sonunu Düşünerek Başlayın
+3.	Gerçek Bir Hikâye Gibi Ele Alın
+4.	Anlamlı Sözcükler ve İfadeler Kullanın
+5.	Duyguları Kullanın
+
+Bu stratejilerin her biri aşağıda daha ayrıntılı olarak açıklanmıştır. 
 
 ### 1. Hedef Kitlenizi, Kanalınızı ve İletişim Yönteminizi Anlayın
-Aile üyelerinizle iletişim kurma şekliniz muhtemelen arkadaşlarınızla iletişim kurma şeklinizden farklıdır. Muhtemelen konuştuğunuz kişilerin daha iyi anlayacağı farklı kelimeler ve ifadeler kullanıyorsunuzdur. Veri iletişimi yaparken de aynı yaklaşımı benimsemelisiniz. Kime iletişim kurduğunuzu düşünün. Onların hedeflerini ve açıklamakta olduğunuz durumla ilgili bağlamlarını düşünün.
 
-Hedef kitlenizin çoğunu bir kategori içinde gruplandırabilirsiniz. _Harvard Business Review_ makalesinde, “[Verilerle Nasıl Hikaye Anlatılır](http://blogs.hbr.org/2013/04/how-to-tell-a-story-with-data/),” Dell İcra Stratejisti Jim Stikeleather beş hedef kitle kategorisi tanımlıyor:
+Aile üyelerinizle iletişim kurma biçiminiz muhtemelen arkadaşlarınızla iletişim kurma biçiminizden farklıdır. Konuştuğunuz kişilerin anlama olasılığı daha yüksek olan farklı sözcükler ve ifadeler kullanırsınız. Verileri aktarırken de aynı yaklaşımı benimsemelisiniz. Kiminle iletişim kurduğunuzu düşünün. Onların hedeflerini ve açıkladığınız durumla ilgili bağlamı göz önünde bulundurun.
 
-- **Acemi**: Konuya ilk kez maruz kalan, ancak aşırı basitleştirme istemeyen
-- **Genelci**: Konuya aşina olan, ancak genel bir anlayış ve ana temalar arayan
-- **Yönetici**: Ayrıntılarla birlikte karmaşıklıklar ve ilişkiler hakkında derinlemesine, uygulanabilir bir anlayış arayan
-- **Uzman**: Daha fazla keşif ve daha az hikaye anlatımı, büyük ayrıntılarla
-- **Yönetici**: Sadece anlam ve olasılıkların sonuçlarını hızlıca kavrayacak zamanı olan
+Hedef kitlenizi genellikle geniş kategorilere ayırabilirsiniz. Bir _Harvard Business Review_ makalesinde, “[Verilerle Hikâye Nasıl Anlatılır](https://hbr.org/2013/04/how-to-tell-a-story-with-data)” başlıklı yazıda Dell’in Yönetici Stratejisti Jim Stikeleather, beş hedef kitle kategorisi tanımlıyor.
 
-Bu kategoriler, verilerinizi hedef kitlenize nasıl sunacağınızı şekillendirebilir.
+ - **Acemi**: konuyla ilk kez karşılaşıyor, ancak aşırı
+   basitleştirme istemiyor
+ - **Genel bilgi sahibi**: konunun farkında, ancak genel bir bakış arıyor
+   ve temel konuları anlamak istiyor
+ - **Yönetici**: ayrıntıları ve aralarındaki ilişkileri derinlemesine, eyleme dönüştürülebilir biçimde anlamak istiyor;
+   ayrıntılara erişimi var
+ - **Uzman**: daha fazla keşif ve inceleme, daha az hikâye anlatımı ve
+   çok sayıda ayrıntı istiyor
+ - **Üst düzey yönetici**: önemini ve ağırlıklandırılmış olasılıklara ilişkin sonuçları kavramaya
+   yalnızca zaman ayırabiliyor
 
-Hedef kitlenizin kategorisini düşünmenin yanı sıra, onlarla iletişim kurmak için kullandığınız kanalı da göz önünde bulundurmalısınız. Bir not veya e-posta yazmak ile bir toplantı yapmak veya bir konferansta sunum yapmak arasında yaklaşımınız biraz farklı olmalıdır.
+Bu kategoriler, verileri hedef kitlenize nasıl sunacağınızı belirlemenize yardımcı olabilir. 
 
-Hedef kitlenizi anlamanın yanı sıra, onlarla nasıl iletişim kuracağınızı (tek yönlü iletişim mi yoksa çift yönlü mü kullanacağınızı) bilmek de kritik öneme sahiptir.
+Hedef kitlenizin kategorisini düşünmenin yanı sıra, onunla iletişim kurmak için kullandığınız kanalı da göz önünde bulundurmalısınız. Bir not veya e-posta yazarken izleyeceğiniz yaklaşım, toplantı yaparken ya da konferansta sunum yaparken izleyeceğiniz yaklaşımdan biraz farklı olmalıdır. 
 
-Eğer çoğunlukla Acemi bir hedef kitleyle iletişim kuruyorsanız ve tek yönlü iletişim kullanıyorsanız, önce hedef kitlenizi eğitmeniz ve onlara uygun bağlam sağlamanız gerekir. Ardından verilerinizi sunmalı, verilerinizin ne anlama geldiğini ve neden önemli olduğunu açıklamalısınız. Bu durumda, netlik sağlama konusunda çok odaklanmanız gerekebilir, çünkü hedef kitleniz size doğrudan soru soramayacaktır.
+Hedef kitlenizi anlamanın yanı sıra, onlarla nasıl iletişim kuracağınızı bilmek de (tek yönlü mü yoksa iki yönlü iletişim mi kullanacağınız) kritik önem taşır.
 
-Eğer çoğunlukla Yönetici bir hedef kitleyle iletişim kuruyorsanız ve çift yönlü iletişim kullanıyorsanız, hedef kitlenizi eğitmeniz veya onlara çok fazla bağlam sağlamanız gerekmeyebilir. Muhtemelen topladığınız verileri ve neden önemli olduğunu tartışmaya doğrudan geçebilirsiniz. Ancak bu senaryoda, zamanlama ve sunumunuzu kontrol etme konusunda odaklanmalısınız. Çift yönlü iletişim kullanırken (özellikle "karmaşıklıklar ve ilişkiler hakkında uygulanabilir bir anlayış arayan" Yönetici bir hedef kitleyle), etkileşim sırasında ortaya çıkabilecek sorular, anlatmaya çalıştığınız hikayeyle ilgisi olmayan bir yöne tartışmayı götürebilir. Bu olduğunda, harekete geçebilir ve tartışmayı hikayenizle uyumlu bir şekilde yeniden yönlendirebilirsiniz.
+Hedef kitlenizin çoğunluğu konuyla yeni tanışan kişilerden oluşuyorsa ve tek yönlü iletişim kullanıyorsanız, önce hedef kitlenizi bilgilendirmeniz ve onlara uygun bağlamı sunmanız gerekir. Ardından verilerinizi sunmalı, ne anlama geldiğini ve neden önemli olduğunu anlatmalısınız. Bu durumda, mesajı olabildiğince açık kılmaya odaklanmanız gerekebilir; çünkü hedef kitleniz size doğrudan soru soramayacaktır.
 
-### 2. Sonu Başta Düşünün
-Sonu başta düşünmek, hedef kitleniz için istediğiniz çıkarımları iletişim kurmaya başlamadan önce anlamak demektir. Hedef kitlenizin neyi anlamasını istediğinizi önceden düşünmek, onların takip edebileceği bir hikaye oluşturmanıza yardımcı olabilir. Sonu başta düşünmek, hem tek yönlü iletişim hem de çift yönlü iletişim için uygundur.
+Hedef kitlenizin çoğunluğu yöneticilerden oluşuyorsa ve iki yönlü iletişim kullanıyorsanız, muhtemelen hedef kitlenizi bilgilendirmeniz veya onlara fazla bağlam sunmanız gerekmez. Topladığınız verileri ve bunların neden önemli olduğunu doğrudan tartışmaya başlayabilirsiniz. Ancak bu senaryoda zamanlamaya ve sunumunuzu yönetmeye odaklanmalısınız. İki yönlü iletişim kullanırken (özellikle “ayrıntılara erişerek karmaşıklıkları ve ilişkileri eyleme dönüştürülebilir biçimde anlamak” isteyen yönetici bir kitleyle iletişim kurarken) etkileşiminiz sırasında, konuşmayı anlatmaya çalıştığınız hikâyeyle ilgisi olmayan bir yöne çekebilecek sorular ortaya çıkabilir. Böyle bir durumda harekete geçerek konuşmayı yeniden hikâyenizin izine döndürebilirsiniz.
 
-Sonu başta düşünmek nasıl yapılır? Verilerinizi iletmeden önce, ana çıkarımlarınızı yazın. Ardından, verilerinizle anlatmak istediğiniz hikayeyi hazırlarken her adımda kendinize şu soruyu sorun: "Bu, anlatmak istediğim hikayeye nasıl entegre oluyor?"
 
-Dikkatli olun – Sonu başta düşünmek ideal olsa da, yalnızca hedef çıkarımlarınızı destekleyen verileri iletmek istemezsiniz. Bunu yapmak, bir iletişimcinin yalnızca yapmak istediği noktayı destekleyen verileri ilettiği ve diğer tüm verileri görmezden geldiği "Seçmece" olarak adlandırılır.
+### 2. Sonunu Düşünerek Başlayın
 
-Topladığınız tüm veriler açıkça hedef çıkarımlarınızı destekliyorsa, harika. Ancak topladığınız veriler hedef çıkarımlarınızı desteklemiyorsa veya hatta ana çıkarımlarınıza karşı bir argümanı destekliyorsa, bu verileri de iletmelisiniz. Bu durumda, hedef kitlenize açık olun ve tüm veriler hikayenizi desteklemese bile neden hikayenize bağlı kalmayı seçtiğinizi açıklayın.
+Sonunu düşünerek başlamak, hedef kitlenizle iletişim kurmaya başlamadan önce onların aklında kalmasını istediğiniz noktaları belirlemek anlamına gelir. Hedef kitlenizin neyi aklında tutmasını istediğinizi önceden dikkatlice düşünmek, takip edebilecekleri bir hikâye oluşturmanıza yardımcı olur. Sonunu düşünerek başlamak hem tek yönlü hem de iki yönlü iletişim için uygundur.
 
-### 3. Gerçek Bir Hikaye Gibi Yaklaşın
-Geleneksel bir hikaye 5 aşamada gerçekleşir. Bu aşamaları Açıklama, Yükselen Eylem, Doruk Noktası, Düşen Eylem ve Sonuç olarak duymuş olabilirsiniz. Ya da daha kolay hatırlanabilir olan Bağlam, Çatışma, Doruk Noktası, Kapanış ve Sonuç. Verilerinizi ve hikayenizi iletirken benzer bir yaklaşım benimseyebilirsiniz.
+Sonunu düşünerek nasıl başlarsınız? Verilerinizi aktarmadan önce temel mesajlarınızı yazın. Ardından, verilerinizle anlatmak istediğiniz hikâyeyi hazırlarken her aşamada kendinize şunu sorun: “Bu, anlattığım hikâyeye nasıl katkı sağlıyor?”
 
-Bağlamla başlayabilir, sahneyi hazırlayabilir ve hedef kitlenizin aynı sayfada olduğundan emin olabilirsiniz. Ardından çatışmayı tanıtabilirsiniz. Bu verileri neden toplamanız gerekti? Hangi sorunları çözmeye çalışıyordunuz? Daha sonra doruk noktasına gelirsiniz. Veriler nedir? Veriler ne anlama geliyor? Veriler bize hangi çözümleri öneriyor? Ardından kapanışa geçersiniz, burada sorunu ve önerilen çözüm(ler)i tekrar edebilirsiniz. Son olarak, ana çıkarımlarınızı ve ekibin atmasını önerdiğiniz sonraki adımları özetleyebileceğiniz sonuca gelirsiniz.
+Dikkatli olun – Sonunu düşünerek başlamak ideal olsa da yalnızca hedeflediğiniz mesajları destekleyen verileri aktarmak istemezsiniz. Buna seçmeci veri kullanımı denir: İletişim kuran kişinin yalnızca anlatmak istediği noktayı destekleyen verileri aktarıp diğer tüm verileri göz ardı etmesi.
 
-### 4. Anlamlı Kelimeler ve İfadeler Kullanın
-Eğer bir ürün üzerinde birlikte çalışıyorsak ve size "Kullanıcılarımız platformumuza kaydolup giriş yaparken uzun zaman harcıyor" dersem, "uzun zaman"ın ne kadar olduğunu tahmin edersiniz? Bir saat mi? Bir hafta mı? Bilmek zor. Peki bunu tüm bir hedef kitleye söylesem? Hedef kitlenin her bir üyesi, kullanıcıların platformumuza giriş yapmasının ne kadar sürdüğüne dair farklı bir fikir edinebilir.
+Hedeflediğiniz mesajları destekleyen kanıtların yanı sıra onlara meydan okuyan kanıtları da aktarın. Kanıtlar gerektiriyorsa sonuçlarınızı gözden geçirin veya koşullara bağlayın ve nelerin belirsiz kaldığını açıklayın. Hikâye kanıtları izlemelidir; tersi değil.
 
-Bunun yerine, "Kullanıcılarımız platformumuza kaydolup giriş yaparken ortalama olarak 3 dakika harcıyor" dersem ne olur?
 
-Bu mesaj daha net olur. Veri iletişimi yaparken, hedef kitlenizin sizin gibi düşündüğünü varsaymak kolay olabilir. Ancak bu her zaman doğru değildir. Verileriniz ve ne anlama geldiği konusunda netlik sağlamak, bir iletişimci olarak sorumluluklarınızdan biridir. Veriler veya hikayeniz net değilse, hedef kitlenizin takip etmesi zor olur ve ana çıkarımlarınızı anlamaları daha az olasıdır.
+### 3. Gerçek Bir Hikâye Gibi Ele Alın
 
-Anlamlı kelimeler ve ifadeler kullanarak verileri daha net bir şekilde iletebilirsiniz. Aşağıda birkaç örnek verilmiştir:
+Geleneksel bir hikâye beş aşamadan oluşur. Bu aşamaları serim, yükselen olaylar, doruk noktası, düşen olaylar ve sonuç olarak duymuş olabilirsiniz. Ya da akılda tutması daha kolay olan bağlam, çatışma, doruk noktası, çözülme ve sonuç şeklinde. Verilerinizi aktarırken ve hikâyenizi anlatırken benzer bir yaklaşım izleyebilirsiniz. 
 
-- Harika bir yıl geçirdik!
-	- Bir kişi harika bir yılın %2 - %3'lük bir gelir artışı anlamına geldiğini düşünebilirken, bir diğeri %50 - %60'lık bir artış anlamına geldiğini düşünebilir.
-- Kullanıcılarımızın başarı oranları *dramatik* bir şekilde arttı.
-	- Dramatik bir artış ne kadar büyük bir artış anlamına gelir?
-- Bu girişim *önemli* çaba gerektirecek.
-	- Önemli çaba ne kadar çaba anlamına gelir?
+Bağlamı vererek başlayabilir, sahneyi kurabilir ve hedef kitlenizin konuya hâkim olduğundan emin olabilirsiniz. Ardından çatışmayı ortaya koyun. Bu verileri neden toplamanız gerekti? Hangi sorunları çözmeye çalışıyordunuz? Sonra doruk noktasına geçin. Veriler neler? Ne anlama geliyorlar? Hangi çözümlere ihtiyacımız olduğunu gösteriyorlar? Ardından çözüm aşamasına gelirsiniz; burada sorunu ve önerilen çözüm(lerini)yineleyebilirsiniz. Son olarak, temel mesajlarınızı ve ekibin atmasını önerdiğiniz sonraki adımları özetleyebileceğiniz sonuç bölümüne gelirsiniz.
 
-Belirsiz kelimeler, daha fazla veri geleceğinin bir giriş cümlesi olarak veya anlattığınız hikayenin bir özeti olarak faydalı olabilir. Ancak sunumunuzun her bölümünün hedef kitleniz için net olduğundan emin olmayı düşünün.
+### 4. Anlamlı Sözcükler ve İfadeler Kullanın
 
-### 5. Duyguyu Kullanın
-Duygu, hikaye anlatımında anahtardır. Verilerle hikaye anlatırken daha da önemlidir. Veri iletişimi yaparken, her şey hedef kitlenizin almasını istediğiniz çıkarımlara odaklanır. Bir hedef kitlede bir duygu uyandırdığınızda, onların empati kurmasına yardımcı olur ve harekete geçme olasılıklarını artırır. Duygu ayrıca bir hedef kitlenin mesajınızı hatırlama olasılığını artırır.
+Seninle bir ürün üzerinde birlikte çalıştığımızı ve sana “Kullanıcılarımızın platformumuza alışması uzun sürüyor” dediğimi düşün. Sence “uzun süre” ne kadar eder? Bir saat mi? Bir hafta mı? Bunu bilmek zor. Peki bunu tüm bir kitleye söyleseydim ne olurdu? Hedef kitlenin her üyesi, kullanıcıların platformumuza alışmasının ne kadar sürdüğü konusunda farklı bir fikre sahip olabilirdi. 
 
-Bunu daha önce TV reklamlarında yaşamış olabilirsiniz. Bazı reklamlar çok hüzünlüdür ve hedef kitleleriyle bağlantı kurmak ve sundukları verileri gerçekten öne çıkarmak için üzgün bir duygu kullanır. Ya da bazı reklamlar çok neşeli ve mutlu olabilir, bu da verilerini mutlu bir hisle ilişkilendirmenizi sağlar.
+Bunun yerine, “Kullanıcılarımızın platformumuza kaydolup alışması ortalama 3 dakika sürüyor” desem nasıl olur?
 
-Veri iletişimi yaparken duyguyu nasıl kullanırsınız? Aşağıda birkaç yol verilmiştir:
+Bu mesaj daha açık. Veri aktarırken, hedef kitlenizdeki herkesin sizinle aynı şekilde düşündüğünü varsaymak kolaydır. Ancak bu her zaman böyle değildir. Verileriniz ve ne anlama geldikleri konusunda açıklık sağlamak, bir iletişimci olarak sorumluluklarınızdan biridir. Veriler veya hikâyeniz açık değilse hedef kitleniz anlatılanları takip etmekte zorlanır ve temel mesajlarınızı anlama olasılıkları azalır. 
 
-- Tanıklıklar ve Kişisel Hikayeler Kullanın
-	- Veri toplarken, hem nicel hem de nitel veriler toplamaya çalışın ve iletişim kurarken her iki tür veriyi de entegre edin. Verileriniz ağırlıklı olarak nicel ise, bireylerden hikayeler arayarak verilerinizin size ne söylediği hakkında daha fazla bilgi edinin.
-- Görseller Kullanın
-	- Görseller, bir hedef kitlenin kendini bir durumda görmesine yardımcı olur. Görseller kullandığınızda, hedef kitlenizi verileriniz hakkında sahip olmaları gerektiğini düşündüğünüz duyguya yönlendirebilirsiniz.
-- Renk Kullanın
-	- Farklı renkler farklı duygular uyandırır. Popüler renkler ve uyandırdıkları duygular aşağıda verilmiştir. Dikkat edin, renkler farklı kültürlerde farklı anlamlara sahip olabilir.
-		- Mavi genellikle huzur ve güven duyguları uyandırır
-		- Yeşil genellikle doğa ve çevre ile ilişkilidir
-		- Kırmızı genellikle tutku ve heyecan anlamına gelir
-		- Sarı genellikle iyimserlik ve mutluluk anlamına gelir
+Belirsiz ifadeler yerine anlamlı sözcükler ve ifadeler kullanarak verileri daha açık aktarabilirsiniz. Aşağıda birkaç örnek verilmiştir. 
 
-# İletişim Vaka Çalışması
-Emerson, bir mobil uygulama için Ürün Müdürü. Emerson, müşterilerin hafta sonları %42 daha fazla şikayet ve hata raporu gönderdiğini fark etti. Emerson ayrıca, bir şikayet 48 saat içinde yanıtlanmazsa, müşterilerin uygulamaya 1 veya 2 yıldız verme olasılığının %32 daha yüksek olduğunu fark etti.
+ - Şimdiye kadarki *etkileyici* yılımız! 
+	 - Bir kişi, etkileyici bir yılın gelirde %2-%3 artış anlamına geldiğini düşünebilirken bir başkası %50-%60 artış anlamına geldiğini düşünebilir. 
+ - Kullanıcılarımızın başarı oranları *önemli ölçüde*.
+	 - arttı. Önemli ölçüde artış ne kadar büyük bir artıştır?
+ - Bu girişim *önemli miktarda* emek gerektirecek.
+	 - Ne kadar emek önemli miktardadır?
 
-Araştırma yaptıktan sonra, Emerson sorunu çözmek için birkaç çözüm buldu. Emerson, verileri ve önerilen çözümleri iletmek için şirketin 3 lideriyle 30 dakikalık bir toplantı ayarladı.
+Belirsiz sözcükler, daha fazla veriye geçiş yapmak veya az önce anlattığınız hikâyeyi özetlemek için yararlı olabilir. Ancak sunumunuzun her bölümünün hedef kitleniz için açık olduğundan emin olun. 
+ 
 
-Bu toplantıda Emerson’un hedefi, şirket liderlerinin aşağıdaki 2 çözümün uygulamanın derecelendirmesini iyileştirebileceğini anlamalarını sağlamaktır, bu da muhtemelen daha yüksek gelir anlamına gelecektir.
+### 5. Duyguları Kullanın
 
-**Çözüm 1.** Hafta sonları çalışacak müşteri hizmetleri temsilcileri işe alın
+Hikâye anlatımında duygular çok önemlidir. Verilerle hikâye anlatırken daha da önem kazanırlar. Veri aktarırken odak noktanız, hedef kitlenizin aklında kalmasını istediğiniz mesajlardır. Hedef kitlenizde bir duygu uyandırmak empati kurmalarına yardımcı olur ve harekete geçme olasılıklarını artırır. Duygular ayrıca hedef kitlenizin mesajınızı hatırlama olasılığını da yükseltir. 
 
-**Çözüm 2.** Müşteri hizmetleri temsilcilerinin hangi şikayetlerin en uzun süredir beklediğini kolayca belirleyebileceği yeni bir müşteri hizmetleri biletleme sistemi satın alın.
+Bunu daha önce televizyon reklamlarında görmüş olabilirsiniz. Bazı reklamlar oldukça kasvetlidir; hedef kitleleriyle bağ kurmak ve sundukları verileri gerçekten öne çıkarmak için üzüntü duygusunu kullanırlar. Bazı reklamlarsa neşeli ve pozitif bir havadadır; sundukları verileri mutlu bir duyguyla ilişkilendirmenizi sağlayabilirler. 
 
-Toplantıda Emerson, uygulama mağazasında düşük bir derecelendirmeye sahip olmanın neden kötü olduğunu açıklamak için 5 dakika, araştırma sürecini ve trendlerin nasıl belirlendiğini açıklamak için 10 dakika, bazı son müşteri şikayetlerini gözden geçirmek için 10 dakika ve son 5 dakikayı 2 olası çözümü hızlıca geçmek için harcıyor.
-Emerson bu toplantıda etkili bir şekilde iletişim kurabildi mi?
+Verileri aktarırken duyguları nasıl kullanabilirsiniz? Aşağıda birkaç yol bulabilirsiniz. 
 
-Toplantı sırasında, bir şirket lideri Emerson’un müşteri şikayetlerini ele aldığı 10 dakikaya takılıp kaldı. Toplantı sonrasında, bu liderin hatırladığı tek şey bu şikayetler oldu. Bir başka şirket lideri ise daha çok Emerson’un araştırma sürecini anlatmasına odaklandı. Üçüncü şirket lideri, Emerson’un önerdiği çözümleri hatırladı ancak bu çözümlerin nasıl uygulanabileceğinden emin olamadı.
+ - Görüşlerden ve Kişisel Hikâyelerden Yararlanın 
+	- Veri toplarken hem nicel hem de nitel veriler toplamaya çalışın ve iletişim kurarken her iki veri türünü de kullanın. Verileriniz çoğunlukla nicelse, verilerin anlattığı deneyimi daha iyi anlamak için kişilerden hikâyeler dinleyin.
+ - Görseller Kullanın
+	 - Görseller, hedef kitlenizin kendisini bir durumun içinde görmesine yardımcı olur. Görseller kullandığınızda, hedef kitlenizi
+	   verileriniz hakkında hissetmeleri gerektiğini düşündüğünüz
+	   duyguya yönlendirebilirsiniz.
+ - Renk Kullanın
+	 - Farklı renkler farklı duygular uyandırır. Yaygın renkler ve uyandırdıkları duygular aşağıda verilmiştir. Renklerin farklı kültürlerde farklı anlamlara gelebileceğini unutmayın. 
+		 - Mavi genellikle huzur ve güven duyguları uyandırır
+		 - Yeşil genellikle doğa ve çevreyle ilişkilendirilir
+		 - Kırmızı genellikle tutku ve heyecanı çağrıştırır
+		 - Sarı genellikle iyimserlik ve mutluluk duyguları uyandırır
 
-Yukarıdaki durumda, Emerson’un takım liderlerinin toplantıdan almasını istediği şey ile onların gerçekten aldığı şey arasında önemli bir fark olduğunu görebilirsiniz. Aşağıda Emerson’un düşünebileceği başka bir yaklaşım yer alıyor.
+## İletişim Vaka Çalışması
 
-Emerson bu yaklaşımı nasıl geliştirebilir?  
-Bağlam, Çatışma, Doruk Noktası, Kapanış, Sonuç  
-**Bağlam** - Emerson, ilk 5 dakikayı tüm durumu tanıtarak ve takım liderlerinin sorunların şirket için kritik olan metrikleri (örneğin gelir) nasıl etkilediğini anlamalarını sağlayarak geçirebilir.
+Emerson, hafta sonlarındaki yanıt gecikmelerinin düşük puanlarla ilişkili olup olmadığını araştırmak isteyen bir mobil uygulama Ürün Yöneticisidir. Hikâye anlatma pratiği için bu kurgusal senaryoda, şikâyetlerine 48 saat içinde yanıt verilmeyen müşterilerin 1 veya 2 puan verme olasılığının, şikâyetlerine daha erken yanıt verilen müşterilere kıyasla %32 daha yüksek olduğu varsayılıyor. Bu, açıklayıcı bir varsayımdır; çalışma kitabından hesaplanmış bir sonuç değildir.
 
-Bu şekilde açıklanabilir: "Şu anda, uygulamamızın mağaza puanı 2.5. Uygulama mağazası puanları, Uygulama Mağazası Optimizasyonu için kritik öneme sahiptir ve bu da uygulamamızın aramalarda kaç kullanıcı tarafından görüldüğünü ve potansiyel kullanıcılar tarafından nasıl algılandığını etkiler. Ve tabii ki, sahip olduğumuz kullanıcı sayısı doğrudan gelirle bağlantılıdır."
+Çalışma kitabındaki ilk grafik, 142 şikâyeti 100 teşekkür mesajıyla karşılaştırıyor; hafta sonlarını hafta içi günlerle karşılaştırmıyor. Bu grafik hafta sonları şikâyetlerin %42 daha fazla olduğu iddiasını destekleyemez. Bu soruyu araştırmak için Emerson’ın tarih bilgisi içeren şikâyetlere, yanıt sürelerine, puanlara ve günlük şikâyet sayısı ya da etkin müşteri başına şikâyet gibi uygun bir karşılaştırma ölçütüne ihtiyacı olur.
 
-**Çatışma** Emerson, ardından yaklaşık 5 dakika boyunca çatışmadan bahsedebilir.
+Araştırma yaptıktan sonra Emerson, sorunu çözecek birkaç çözüm bulur. Emerson, verileri ve önerilen çözümleri paylaşmak için şirketin 3 yöneticisiyle 30 dakikalık bir toplantı ayarlar.
 
-Şöyle açıklanabilir: “Kullanıcılar hafta sonları %42 daha fazla şikayet ve hata raporu gönderiyor. Şikayeti 48 saat içinde yanıtlanmayan müşteriler, uygulamamıza mağazada 2’nin üzerinde bir puan verme olasılığı %32 daha az. Uygulama mağazası puanımızı 4’e çıkarmak, görünürlüğümüzü %20-30 artırır ve bunun geliri %10 artıracağını öngörüyorum." Tabii ki, Emerson bu rakamları gerekçelendirmeye hazır olmalıdır.
+Bu toplantıda Emerson'ın amacı, önerilen iki değişikliğin yanıt sürelerini ve müşteri deneyimini nasıl iyileştirebileceğini açıklamaktır. Bu değişikliklerin puanlar ve gelir üzerindeki etkilerinin yine de test edilmesi gerekir.
 
-**Doruk Noktası** Temelleri attıktan sonra, Emerson yaklaşık 5 dakika boyunca Doruk Noktası’na geçebilir.
+**Çözüm 1.** Hafta sonları çalışacak müşteri hizmetleri temsilcileri işe almak
 
-Emerson, önerilen çözümleri tanıtabilir, bu çözümlerin belirtilen sorunları nasıl ele alacağını, mevcut iş akışlarına nasıl entegre edilebileceğini, maliyetlerini, bu çözümlerin yatırım getirisini ve hatta uygulanırsa nasıl görüneceğine dair bazı ekran görüntüleri veya taslaklar gösterebilir. Emerson ayrıca, şikayetleri 48 saatten uzun sürede yanıtlanan kullanıcıların görüşlerini ve mevcut müşteri hizmetleri temsilcilerinden birinin mevcut biletleme sistemi hakkındaki yorumlarını paylaşabilir.
+**Çözüm 2.** Müşteri hizmetleri temsilcilerinin kuyrukta en uzun süredir bekleyen şikâyetleri kolayca belirleyebileceği yeni bir müşteri hizmetleri talep takip sistemi satın almak; böylece hangilerine öncelikle yanıt vermeleri gerektiğini anlayabilirler.
 
-**Kapanış** Şimdi Emerson, şirketin karşılaştığı sorunları yeniden ifade etmek, önerilen çözümleri tekrar gözden geçirmek ve neden bu çözümlerin doğru olduğunu incelemek için 5 dakika harcayabilir.
+Toplantıda Emerson, uygulama mağazasındaki düşük puanın neden kötü olduğunu açıklamaya 5 dakika, araştırma sürecini ve eğilimlerin nasıl belirlendiğini anlatmaya 10 dakika, yakın tarihli müşteri şikâyetlerini gözden geçirmeye 10 dakika, olası 2 çözümün üzerinden şöyle bir geçmeye ise son 5 dakikasını ayırır.
 
-**Sonuç** Bu, birkaç paydaşın bulunduğu ve iki yönlü iletişimin kullanılacağı bir toplantı olduğundan, Emerson toplantı bitmeden önce takım liderlerinin kafasını karıştıran herhangi bir şeyi netleştirebilmek için 10 dakika soru-cevap bölümü planlayabilir.
+Emerson'ın bu toplantıda iletişim kurma biçimi etkili miydi?
 
-Eğer Emerson ikinci yaklaşımı benimserse, takım liderlerinin toplantıdan Emerson’un iletmek istediği mesajı tam olarak alması çok daha olasıdır – şikayetlerin ve hataların ele alınma biçiminin geliştirilebileceği ve bu iyileştirmeyi sağlamak için uygulanabilecek 2 çözüm olduğu. Bu yaklaşım, Emerson’un iletmek istediği veriyi ve hikayeyi daha etkili bir şekilde aktarmasını sağlayacaktır.
+Toplantı sırasında şirket yöneticilerinden biri, Emerson'ın ele aldığı 10 dakikalık müşteri şikâyetlerine takılıp kaldı. Toplantıdan sonra bu yöneticinin aklında kalan tek şey bu şikâyetlerdi. Diğer bir yönetici ise ağırlıklı olarak Emerson'ın araştırma sürecini anlatmasına odaklandı. Üçüncü yönetici, Emerson'ın önerdiği çözümleri hatırladı ancak bunların nasıl uygulanabileceğinden emin değildi. 
 
-# Sonuç  
-### Ana Noktaların Özeti  
-- İletişim kurmak, bilgi aktarmak veya paylaşmaktır.  
-- Verileri iletişim kurarken amacınız sadece rakamları aktarmak olmamalıdır. Amacınız, verilerinizin şekillendirdiği bir hikaye anlatmak olmalıdır.  
-- İletişimin 2 türü vardır: Tek Yönlü İletişim (bilgi bir yanıt beklenmeden aktarılır) ve Çift Yönlü İletişim (bilgi karşılıklı olarak aktarılır).  
-- Verilerinizle bir hikaye anlatmak için kullanabileceğiniz birçok strateji vardır. İncelediğimiz 5 strateji şunlardır:  
-  - Kitlenizi, Ortamınızı ve İletişim Yönteminizi Anlayın  
-  - Sonu Aklınızda Bulundurarak Başlayın  
-  - Gerçek Bir Hikaye Gibi Yaklaşın  
-  - Anlamlı Kelimeler ve İfadeler Kullanın  
-  - Duyguları Kullanın  
+Yukarıdaki durumda, Emerson'ın yöneticilerin aklında kalmasını istediği şeylerle toplantıdan akıllarında kalanlar arasında önemli bir fark olduğunu görebilirsiniz. Aşağıda, Emerson'ın değerlendirebileceği başka bir yaklaşım yer alıyor.
 
-### Kendi Kendine Çalışma için Önerilen Kaynaklar  
-[The Five C's of Storytelling - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)  
+Emerson bu yaklaşımı nasıl iyileştirebilir? 
+Bağlam, Çatışma, Doruk Noktası, Kapanış, Sonuç
+**Bağlam** - Emerson, ilk 5 dakikayı tüm durumu tanıtmaya ve yöneticilerin sorunların gelir gibi şirket için kritik ölçütleri nasıl etkilediğini anladığından emin olmaya ayırabilir. 
 
-[1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)  
+Şöyle ifade edilebilir: "Şu anda uygulamamızın uygulama mağazasındaki puanı 2,5. Uygulama mağazası puanları, aramada uygulamamızı kaç kullanıcının göreceğini ve potansiyel kullanıcıların uygulamamızı nasıl değerlendireceğini etkileyen Uygulama Mağazası Optimizasyonu açısından kritik öneme sahiptir. Elbette kullanıcı sayımız da doğrudan gelirle bağlantılıdır."
 
-[How to Tell a Story with Data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)  
+**Çatışma** Emerson daha sonra yaklaşık 5 dakika boyunca çatışma konusuna geçebilir.
 
-[Two-Way Communication: 4 Tips for a More Engaged Workplace (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)  
+Şöyle diyebilir: “Varsayımımız, yanıt vermedeki gecikmelerin düşük puanlara katkıda bulunduğu yönünde. Senaryoda, bir şikâyet 48 saat sonra hâlâ yanıtlanmamışsa 1 veya 2 puan verilme olasılığının %32 daha yüksek olduğu varsayılıyor. Personel değişikliği önermeden önce bu karşılaştırmayı doğrulamamız ve hafta sonlarındaki yanıt sürelerini incelememiz gerekiyor.” Göreli olarak %32'lik bir artış, 32 yüzde puanlık bir artış değildir. Görünürlük veya gelirle ilgili her türlü tahmin de kanıtlarla desteklenmeli ve belirsizliği belirtilmelidir.
 
-[6 succinct steps to great data storytelling - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)  
+**Doruk Noktası** Temeli attıktan sonra Emerson, yaklaşık 5 dakika boyunca Doruk Noktası'na geçebilir. 
 
-[How to Tell a Story With Data | Lucidchart Blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)  
+Emerson önerilen çözümleri tanıtabilir, bu çözümlerin belirtilen sorunları nasıl gidereceğini, mevcut iş akışlarına nasıl uygulanabileceğini, maliyetlerini ve yatırım getirilerinin ne olacağını açıklayabilir; hatta çözümlerin uygulanmış hâlinin ekran görüntülerini veya taslaklarını gösterebilir. Emerson, şikâyetlerinin yanıtlanması 48 saatten uzun süren kullanıcılardan alınan görüşleri ve şirketin mevcut talep takip sistemi hakkındaki yorumlarını paylaşan mevcut bir müşteri hizmetleri temsilcisinin görüşünü de paylaşabilir. 
 
-[6 Cs of Effective Storytelling on Social Media | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)  
+**Kapanış** Emerson artık 5 dakikasını şirketin karşı karşıya olduğu sorunları yeniden ifade etmeye, önerilen çözümlere dönüp bakmaya ve bu çözümlerin neden doğru seçenekler olduğunu gözden geçirmeye ayırabilir. 
 
-[The Importance of Emotions In Presentations | Ethos3 - A Presentation Training and Design Agency](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)  
+**Sonuç** Bu, iki yönlü iletişimin kullanılacağı ve az sayıda paydaşın katıldığı bir toplantı olduğundan Emerson, sorular için 10 dakika ayırmayı planlayabilir. Böylece toplantı bitmeden önce yöneticilerin kafasını karıştıran konular açıklığa kavuşturulabilir. 
 
-[Data storytelling: linking emotions and rational decisions (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)  
+Emerson 2. yaklaşımı #benimserse, yöneticilerin toplantıdan Emerson'ın amaçladığı mesajla ayrılmaları çok daha olasıdır: Şikâyetlerin ve hataların ele alınma biçimi iyileştirilebilir ve bu iyileştirmeyi sağlamak için uygulanabilecek 2 çözüm vardır. Bu yaklaşım, Emerson'ın aktarmak istediği verileri ve hikâyeyi iletmek açısından çok daha etkili olacaktır.  
 
-[Emotional Advertising: How Brands Use Feelings to Get People to Buy (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)  
 
-[Choosing Colors for Your Presentation Slides | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)  
+## Sonuç
 
-[How To Present Data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)  
+### Ana noktaların özeti
 
-[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)  
+ - İletişim kurmak, bilgi aktarmak veya paylaşmaktır.
+ - Verileri aktarırken amacınız, dinleyicilerinize yalnızca sayıları sunmak olmamalıdır. Amacınız, verilerinizin ışığında şekillenen bir hikâye anlatmak olmalıdır. 
+ - İletişimin 2 türü vardır: Tek Yönlü İletişim (bilgi, yanıt alınması amaçlanmadan aktarılır) ve İki Yönlü İletişim (bilgi karşılıklı olarak aktarılır.)
+ - Verilerinizle bir hikâye anlatmak için kullanabileceğiniz pek çok strateji vardır. Ele aldığımız 5 strateji şunlardır:
+	 - Hedef Kitlenizi, Ortamınızı ve İletişim Yönteminizi Anlayın
+	 - Sonucu En Başta Düşünün
+	 - Gerçek Bir Hikâyeymiş Gibi Yaklaşın
+	 - Anlamlı Sözcükler ve İfadeler Kullanın
+	 - Duyguları Kullanın
 
-[The Power of Story for Your Data (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)  
+### Bireysel Çalışma İçin Önerilen Kaynaklar
 
-[Common Mistakes in Data Presentation (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)  
+[Hikâye Anlatıcılığının Beş C'si - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
 
-[Infographic: Here are 15 Common Data Fallacies to Avoid (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)  
+[1.4 Bir İletişimci Olarak Sorumluluklarınız – Başarılı İş İletişimi (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)
 
-[Cherry Picking: When People Ignore Evidence that They Dislike – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)  
+[Verilerle Hikâye Anlatma (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)
 
-[Tell Stories with Data: Communication in Data Science | by Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)  
+[İki Yönlü İletişim: Daha Katılımcı Bir İş Yeri İçin 4 İpucu (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)
 
-[1. Communicating Data - Communicating Data with Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)  
+[Harika bir veri hikâyesi anlatmak için 6 özlü adım - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)
 
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ds/quiz/31)  
+[Verilerle Hikâye Anlatma | Lucidchart Blogu](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)
 
-Yukarıdaki Ders Sonrası Test ile öğrendiklerinizi gözden geçirin!  
+[Sosyal Medyada Etkili Hikâye Anlatımının 6 C'si | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)
 
-## Ödev  
+[Sunumlarda Duyguların Önemi | Ethos3 - Sunum Eğitimi ve Tasarım Ajansı](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
 
-[Pazar Araştırması](assignment.md)  
+[Veri hikâyesi anlatımı: duyguları ve akılcı kararları ilişkilendirmek (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)
+
+[Duygusal Reklamcılık: Markalar İnsanları Satın Almaya Yöneltmek İçin Duyguları Nasıl Kullanıyor? (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)
+
+[Sunum Slaytları İçin Renk Seçimi | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)
+
+[Veriler Nasıl Sunulur? [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)
+
+[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)
+
+[Verileriniz İçin Hikâyenin Gücü (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)
+
+[Veri Sunumunda Sık Yapılan Hatalar (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)
+
+[İnfografik: Kaçınılması Gereken 15 Yaygın Veri Yanılgısı (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)
+
+[İşine Gelmeyen Kanıtları Görmezden Gelmek: Cherry Picking – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)
+
+[Verilerle Hikâyeler Anlatın: Veri Biliminde İletişim | Sonali Verghese tarafından | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)
+
+[1. Verileri İletişim Kurarak Aktarmak - Tableau ile Veri İletişimi [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)
+
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ds/quiz/31)
+
+Yukarıdaki Ders Sonrası Kısa Sınav ile öğrendiklerinizi gözden geçirin!
+
+
+## Ödev
+
+[Bir hikâye anlat](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlama veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

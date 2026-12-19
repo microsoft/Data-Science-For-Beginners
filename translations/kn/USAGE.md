@@ -38,23 +38,23 @@
 ### ಪಾಠದ ಉದಾಹರಣಾ ಕಾರ್ಯಪ್ರವಾಹ
 
 ```bash
-# 1. ಪಾಠ ಡೈರೆಕ್ಟರಿಗೆ ನಾವಿಗೇಟ್ ಮಾಡಿ
+# 1. Navigate to the lesson directory
 cd 1-Introduction/01-defining-data-science
 
-# 2. README.md ಓದಿ
-# README.md ಅನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್ ಅಥವಾ ಸಂಪಾದಕದಲ್ಲಿ ತೆರೆಯಿರಿ
+# 2. Read the README.md
+# Open README.md in your browser or editor
 
-# 3. ಪೂರ್ವ-ಪಾಠ ಕ್ವಿಜ್ ತೆಗೆದುಕೊಳ್ಳಿ
-# README ನಲ್ಲಿ ಕ್ವಿಜ್ ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಿ
+# 3. Take the pre-lesson quiz
+# Click the quiz link in the README
 
-# 4. ಜುಪೈಟರ್ ನೋಟ್ಬುಕ್ ತೆರೆಯಿರಿ (ಲಭ್ಯವಿದ್ದರೆ)
-jupyter notebook
+# 4. Open the Jupyter notebook (if available)
+jupyter lab
 
-# 5. ನೋಟ್ಬುಕ್‌ನ ವ್ಯಾಯಾಮಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ
+# 5. Complete the exercises in the notebook
 
-# 6. ನಿಯೋಜನೆ ಮೇಲೆ ಕೆಲಸ ಮಾಡಿ
+# 6. Work on the assignment
 
-# 7. ಪಾಠದ ನಂತರದ ಕ್ವಿಜ್ ತೆಗೆದುಕೊಳ್ಳಿ
+# 7. Take the post-lesson quiz
 ```
 
 ## ಜುಪೈಟರ್ ನೋಟ್ಬುಕ್‌ಗಳೊಂದಿಗೆ ಕೆಲಸ ಮಾಡುವುದು
@@ -62,43 +62,44 @@ jupyter notebook
 ### ಜುಪೈಟರ್ ಪ್ರಾರಂಭಿಸುವುದು
 
 ```bash
-# ನಿಮ್ಮ ವರ್ಚುವಲ್ ಪರಿಸರವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ
-source venv/bin/activate  # macOS/Linux ನಲ್ಲಿ
-# ಅಥವಾ
-venv\Scripts\activate  # Windows ನಲ್ಲಿ
+# Activate your virtual environment
+source venv/bin/activate  # On macOS/Linux
+# OR
+venv\Scripts\activate  # On Windows
 
-# ರೆಪೊಸಿಟರಿ ರೂಟ್‌ನಿಂದ Jupyter ಪ್ರಾರಂಭಿಸಿ
-jupyter notebook
+# Start Jupyter from the repository root
+jupyter lab
 ```
 
 ### ನೋಟ್ಬುಕ್ ಸೆಲ್‌ಗಳನ್ನು ಚಾಲನೆ ಮಾಡುವುದು
 
-1. **ಸೆಲ್ ಅನ್ನು ಕಾರ್ಯಗತಗೊಳಿಸಿ**: `Shift + Enter` ಒತ್ತಿ ಅಥವಾ "Run" ಬಟನ್ ಕ್ಲಿಕ್ ಮಾಡಿ
-2. **ಎಲ್ಲಾ ಸೆಲ್‌ಗಳನ್ನು ಕಾರ್ಯಗತಗೊಳಿಸಿ**: ಮೆನುದಿಂದ "Cell" → "Run All" ಆಯ್ಕೆಮಾಡಿ
-3. **ಕರ್ಣಲ್ ಮರುಪ್ರಾರಂಭಿಸಿ**: ಸಮಸ್ಯೆ ಎದುರಾದರೆ "Kernel" → "Restart" ಆಯ್ಕೆಮಾಡಿ
+1. **ಸೆಲ್ ಅನ್ನು ಕಾರ್ಯಗತಗೊಳಿಸಿ**: ಒತ್ತಿ `Shift + Enter` ಅಥವಾ "Run" ಬಟನ್ ಕ್ಲಿಕ್ ಮಾಡಿ
+2. **ಎಲ್ಲಾ ಸೆಲ್‌ಗಳನ್ನು ಕಾರ್ಯಗತಗೊಳಿಸಿ**: JupyterLab ನಲ್ಲಿ, "Run" → "Run All Cells" ಆಯ್ಕೆಮಾಡಿ
+3. **ಕರ್ನಲ್ ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ**: ಸಮಸ್ಯೆಗಳು ಎದುರಾದರೆ "Kernel" → "Restart" ಆಯ್ಕೆಮಾಡಿ
 
 ### ಉದಾಹರಣೆ: ನೋಟ್ಬುಕ್‌ನಲ್ಲಿ ಡೇಟಾ ಜೊತೆ ಕೆಲಸ ಮಾಡುವುದು
 
 ```python
-# ಅಗತ್ಯ ಲೈಬ್ರರಿಗಳನ್ನು ಆಮದುಮಾಡಿ
+# Import required libraries
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# ಡೇಟಾಸೆಟ್ ಅನ್ನು ಲೋಡ್ ಮಾಡಿ
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
-# ಡೇಟಾವನ್ನು ಅನ್ವೇಷಿಸಿ
+# Explore the data
 df.head()
 df.info()
 df.describe()
 
-# ದೃಶ್ಯೀಕರಣವನ್ನು ರಚಿಸಿ
+# Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
@@ -113,13 +114,13 @@ plt.show()
 ### ಕ್ವಿಜ್ ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಚಾಲನೆ ಮಾಡುವುದು
 
 ```bash
-# ಕ್ವಿಜ್ ಅಪ್ಲಿಕೇಶನ್ ಡೈರೆಕ್ಟರಿಗೆ ನಾವಿಗೇಟ್ ಮಾಡಿ
+# Navigate to quiz app directory
 cd quiz-app
 
-# ಡೆವಲಪ್‌ಮೆಂಟ್ ಸರ್ವರ್ ಪ್ರಾರಂಭಿಸಿ
+# Start the development server
 npm run serve
 
-# http://localhost:8080 ನಲ್ಲಿ ಪ್ರವೇಶಿಸಿ
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
 ### ಕ್ವಿಜ್‌ಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳುವುದು
@@ -186,13 +187,19 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 ### ಕಾರ್ಯಪ್ರವಾಹ 4: ಕ್ಲೌಡ್ ಆಧಾರಿತ ಡೇಟಾ ಸೈನ್ಸ್
 
 ```bash
-# ಕ್ಲೌಡ್ ಡೇಟಾ ಸೈನ್ಸ್ ಬಗ್ಗೆ ತಿಳಿದುಕೊಳ್ಳಿ (ಪಾಠಗಳು 17-19)
+# Learn about cloud data science (Lessons 17-19)
 cd 5-Data-Science-In-Cloud
 
-# 17: ಕ್ಲೌಡ್ ಡೇಟಾ ಸೈನ್ಸ್ ಪರಿಚಯ
-# 18: ಕಡಿಮೆ-ಕೋಡ್ ಎಂಎಲ್ ಉಪಕರಣಗಳು
-# 19: ಅಜೂರ್ ಮೆಷಿನ್ ಲರ್ನಿಂಗ್ ಸ್ಟುಡಿಯೋ
+# 17: Introduction to Cloud Data Science
+# 18: Low-Code ML Tools
+# 19: Azure Machine Learning SDK v2
 ```
+
+ಈ ಟ್ರ್ಯಾಕ್ Azure ML Studio ಮತ್ತು Azure ML ನಲ್ಲಿ ಶಾಸ್ತ್ರೀಯ ಯಂತ್ರ ಕಲಿಕೆಯನ್ನು ಬಳಸುತ್ತದೆ
+SDK v2. ಜನರೇಟಿವ್ AI ಪ್ರತ್ಯೇಕ, ಐಚ್ಛಿಕ ವಿಷಯವಾಗಿದೆ: ಪರಿಚಯಕ್ಕಾಗಿ ಬಳಸಿ
+[ಆರಂಭಿಕರಿಗಾಗಿ ಜನರೇಟಿವ್ AI](https://github.com/microsoft/generative-ai-for-beginners)
+ಜನರೇಟಿವ್ AI ಮತ್ತು Microsoft Foundry ಕುರಿತು ತಿಳಿದುಕೊಳ್ಳಲು. ಇದು
+ಈ ಪಾಠಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಪೂರ್ವಾಪೇಕ್ಷಿತವಲ್ಲ.
 
 ## ಸ್ವಯಂ ಅಧ್ಯಯನಕ್ಕಾಗಿ ಸಲಹೆಗಳು
 
@@ -214,8 +221,7 @@ echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 
 ### ಸಮುದಾಯದೊಂದಿಗೆ ಸಂವಹನ ಮಾಡಿ
 
-- [Discord ಸಮುದಾಯ](https://aka.ms/ds4beginners/discord) ಸೇರಿ
-- Discord ನಲ್ಲಿ #Data-Science-for-Beginners ಚಾನೆಲ್‌ನಲ್ಲಿ ಭಾಗವಹಿಸಿ [Discord ಚರ್ಚೆಗಳು](https://aka.ms/ds4beginners/discord)
+- ಸೇರಿ [ಮೀಸಲಾದ Discord ಚಾನಲ್‌ಗೆ](https://aka.ms/foundry/discord)
 - ನಿಮ್ಮ ಪ್ರಗತಿಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ ಮತ್ತು ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಿ
 
 ### ನಿಮ್ಮ ಸ್ವಂತ ಯೋಜನೆಗಳನ್ನು ನಿರ್ಮಿಸಿ
@@ -240,9 +246,9 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ### ತರಗತಿ ವ್ಯವಸ್ಥೆ
 
-1. ವಿವರವಾದ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ [for-teachers.md](for-teachers.md) ಪರಿಶೀಲಿಸಿ
-2. ಹಂಚಿಕೊಂಡ ಪರಿಸರವನ್ನು ಸ್ಥಾಪಿಸಿ (GitHub Classroom ಅಥವಾ Codespaces)
-3. ಸಂವಹನ ಚಾನೆಲ್ ಸ್ಥಾಪಿಸಿ (Discord, Slack, ಅಥವಾ Teams)
+1. ಪರಿಶೀಲಿಸಿ [for-teachers.md](for-teachers.md) ವಿವರವಾದ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ
+2. Codespaces ನಂತಹ ಹಂಚಿಕೆಯ ಪರಿಸರವನ್ನು ಮತ್ತು ಬೆಂಬಲಿತ ನಿಯೋಜನೆ-ನಿರ್ವಹಣಾ ಸಾಧನವನ್ನು ಆಯ್ಕೆಮಾಡಿ. GitHub Classroom 2026ರ ಆಗಸ್ಟ್‌ನಲ್ಲಿ ಸ್ಥಗಿತಗೊಂಡಿತು; ನೋಡಿ [for-teachers.md](for-teachers.md).
+3. ಸಂವಹನ ಚಾನಲ್ ಅನ್ನು ಸ್ಥಾಪಿಸಿ (Discord, Slack, ಅಥವಾ Teams)
 
 ### ಪಾಠ ಯೋಜನೆ
 
@@ -258,11 +264,11 @@ my_data = pd.read_csv('my-project/data.csv')
 ### ಆಫ್‌ಲೈನ್ ಪ್ರವೇಶಕ್ಕಾಗಿ Docsify ಚಾಲನೆ
 
 ```bash
-# ತರಗತಿ ಬಳಕೆಗೆ ಸ್ಥಳೀಯವಾಗಿ ಡಾಕ್ಯುಮೆಂಟೇಶನ್ ಸೇವೆ ನೀಡುವುದು
+# Serve documentation locally for classroom use
 docsify serve
 
-# ವಿದ್ಯಾರ್ಥಿಗಳು localhost:3000 ನಲ್ಲಿ ಪ್ರವೇಶಿಸಬಹುದು
-# ಪ್ರಾಥಮಿಕ ಸೆಟಪ್ ನಂತರ ಇಂಟರ್ನೆಟ್ ಅಗತ್ಯವಿಲ್ಲ
+# Students can access at localhost:3000
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
 ### ಕಾರ್ಯನಿರ್ವಹಣೆ ಮೌಲ್ಯಮಾಪನ
@@ -298,6 +304,8 @@ Deliverables:
 ## ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುವುದು
 
 ### ಸಂಪನ್ಮೂಲಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
+
+ಒಟ್ಟಿಗೆ ಸೇರಿಸಲಾದ ಸ್ಥಳೀಯ ಡೇಟಾಸೆಟ್‌ಗಳು ಮತ್ತು ಸ್ಥಾಪಿಸಲಾದ Python ಲೈಬ್ರರಿಗಳನ್ನು ನೆಟ್‌ವರ್ಕ್ ಸಂಪರ್ಕವಿಲ್ಲದೆ ಬಳಸಬಹುದು. ದಸ್ತಾವೇಜೀಕರಣ ವೆಬ್‌ಸೈಟ್ ಇನ್ನೂ CDN ಸಂಪನ್ಮೂಲಗಳನ್ನು ಲೋಡ್ ಮಾಡುತ್ತದೆ; ಬೇರೆಡೆ ಹೋಸ್ಟ್ ಮಾಡಲಾದ ರಿಮೋಟ್ ನೋಟ್‌ಬುಕ್‌ಗಳು, ವೀಡಿಯೊಗಳು, ಕ್ವಿಜ್‌ಗಳು ಮತ್ತು Azure ಅಭ್ಯಾಸಗಳಿಗೆ ಪ್ರತ್ಯೇಕ ನೆಟ್‌ವರ್ಕ್ ಅವಶ್ಯಕತೆಗಳಿವೆ. ಕ್ಲೋನ್ ಮಾಡಿದ ಪ್ರತಿಯಲ್ಲಿ ಪ್ರತಿಯೊಂದು ಸಂಪನ್ಮೂಲವೂ ಇರುತ್ತದೆ ಎಂದು ಊಹಿಸದೆ, ನೀವು ಯೋಜಿಸಿರುವ ತರಗತಿ ಚಟುವಟಿಕೆಗಳನ್ನು ಮುಂಚಿತವಾಗಿ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಪರೀಕ್ಷಿಸಿ.
 
 ```bash
 # ಸಂಪೂರ್ಣ ರೆಪೊಸಿಟರಿಯನ್ನು ಕ್ಲೋನ್ ಮಾಡಿ
@@ -339,11 +347,19 @@ cd translations/de  # ಜರ್ಮನ್
 
 ## ಹೆಚ್ಚುವರಿ ಸಂಪನ್ಮೂಲಗಳು
 
+### Microsoft ಪಠ್ಯಕ್ರಮಗಳೊಂದಿಗೆ ಮುಂದುವರಿಯಿರಿ
+
+- [ಆರಂಭಿಕರಿಗಾಗಿ ಯಂತ್ರ ಕಲಿಕೆ](https://github.com/microsoft/ML-For-Beginners): ದತ್ತಾಂಶ ಸಿದ್ಧತೆ ಪಾಠಗಳ ನಂತರ ಶಾಸ್ತ್ರೀಯ ಪ್ರತಿಗಮನ, ವರ್ಗೀಕರಣ, ಗುಂಪುಗೊಳಿಸುವಿಕೆ ಮತ್ತು ಮಾದರಿ ಮೌಲ್ಯಮಾಪನವನ್ನು ಇನ್ನಷ್ಟು ಆಳವಾಗಿ ಕಲಿಯಿರಿ.
+- [ಆರಂಭಿಕರಿಗಾಗಿ ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ](https://github.com/microsoft/AI-For-Beginners): ಮೂಲಭೂತ ದತ್ತಾಂಶ ಕಾರ್ಯಪ್ರವಾಹವನ್ನು ಅರ್ಥಮಾಡಿಕೊಂಡ ನಂತರ ನರಜಾಲಗಳು, ಕಂಪ್ಯೂಟರ್ ದೃಷ್ಟಿ ಮತ್ತು ಭಾಷಾ ಸಂಸ್ಕರಣೆಯನ್ನು ಅನ್ವೇಷಿಸಿ.
+- [ಆರಂಭಿಕರಿಗಾಗಿ ವೆಬ್ ಅಭಿವೃದ್ಧಿ](https://github.com/microsoft/Web-Dev-For-Beginners): 13ನೇ ಪಾಠದ ಸಂವಾದಾತ್ಮಕ ದೃಶ್ಯೀಕರಣವನ್ನು ವಿಸ್ತರಿಸುವ ಮೊದಲು HTML, CSS ಮತ್ತು JavaScript ಕೌಶಲ್ಯಗಳನ್ನು ಬೆಳೆಸಿಕೊಳ್ಳಿ.
+
+ಇವು ಐಚ್ಛಿಕ ಮುಂದಿನ ಹಂತಗಳು; ಪ್ರತಿಯೊಂದು ಪಾಠಕ್ಕೂ ಪೂರ್ವಾಪೇಕ್ಷೆಗಳಲ್ಲ. ಈ ಕೋರ್ಸ್‌ನ ಕ್ಲೌಡ್ ಟ್ರ್ಯಾಕ್ ಇನ್ನೂ **Azure Machine Learning** ಶಾಸ್ತ್ರೀಯ ಟ್ಯಾಬ್ಯುಲರ್ ML‌ಗಾಗಿ, ಪ್ರಸ್ತುತ Studio ಕಾರ್ಯಪ್ರವಾಹಗಳು ಮತ್ತು SDK v2 ಜೊತೆಗೆ, ಅದೇ ಆಗಿ ಉಳಿದಿದೆ; ಇದು ಬೇರೆ AI ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗೆ ಬದಲಾಗುವುದಿಲ್ಲ.
+
 ### ಅಧ್ಯಯನ ಮುಂದುವರಿಸಿ
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - ಹೆಚ್ಚುವರಿ ಅಧ್ಯಯನ ಮಾರ್ಗಗಳು
-- [ವಿದ್ಯಾರ್ಥಿ ಹಬ್](https://docs.microsoft.com/learn/student-hub) - ವಿದ್ಯಾರ್ಥಿಗಳಿಗಾಗಿ ಸಂಪನ್ಮೂಲಗಳು
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - ಸಮುದಾಯ ವೇದಿಕೆ
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - ಹೆಚ್ಚುವರಿ ಕಲಿಕಾ ಮಾರ್ಗಗಳು
+- [Student Hub](https://docs.microsoft.com/learn/student-hub) - ವಿದ್ಯಾರ್ಥಿಗಳಿಗಾಗಿ ಸಂಪನ್ಮೂಲಗಳು
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - ಐಚ್ಛಿಕ AI ಸಮುದಾಯ ವೇದಿಕೆ, ಈ ಕೋರ್ಸ್‌ನ ಸಾಂಪ್ರದಾಯಿಕ Azure ML ಟ್ರ್ಯಾಕ್‌ನಿಂದ ಪ್ರತ್ಯೇಕವಾಗಿದೆ
 
 ### ಸಂಬಂಧಿತ ಪಠ್ಯಕ್ರಮಗಳು
 
@@ -362,6 +378,6 @@ cd translations/de  # ಜರ್ಮನ್
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸ್ವೀಕರಣ**:  
-ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯಿಗಾಗಿ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ತಪ್ಪುಗಳು ಇರಬಹುದು ಎಂದು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅಧಿಕೃತ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಮಹತ್ವದ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವಿಕೆ ಅಥವಾ ತಪ್ಪು ವಿವರಣೆಗಳಿಗೆ ನಾವು ಹೊಣೆಗಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

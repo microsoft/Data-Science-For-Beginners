@@ -1,32 +1,39 @@
 # Proyek visualisasi data Dangerous Liaisons
 
-Untuk memulai, instal npm dan Node.js **20.19+ or 22.12+**. Instal dependensi (`npm ci`), lalu jalankan proyek secara lokal (`npm run serve`).
+Gunakan rilis Node.js yang didukung dari profil yang berlaku di seluruh repositori di [INSTALLATION.md](../../../INSTALLATION.md), yang juga memenuhi persyaratan engine aplikasi ini. npm disertakan dengan Node.js. Jalankan perintah berikut dari `starter` direktori ini.
 
 ## Penyiapan proyek
-```
+
+```shell
 npm ci
 ```
 
 ### Kompilasi dan muat ulang otomatis untuk pengembangan
-```
+
+```shell
 npm run serve
 ```
 
 ### Kompilasi dan minimalkan untuk produksi
-```
+
+```shell
 npm run build
 ```
 
 ### Periksa kode dengan ESLint
-```
+
+```shell
 npm run lint
 ```
 
 ### Sesuaikan konfigurasi
+
 Lihat [referensi konfigurasi Vite](https://vite.dev/config/).
 Server pengembangan hanya mendengarkan di localhost. File produksi ditulis ke `dist`.
 Build kompatibilitas Vue menjaga komponen `vue-d3-network` dalam pelajaran tetap berfungsi
 tanpa mempertahankan rangkaian dependensi Vue CLI yang sudah usang.
+
+`createLinks()` di `src/components/Nodes.vue` sengaja belum diselesaikan: starter menampilkan 15 simpul karakter yang terpisah sampai Anda mengimplementasikannya. Ikuti [algoritme lesson yang menjaga identitas](../README.md); solusi referensi memiliki 176 tautan. Lihat [petunjuk validasi solusi](../solution/README.md#validate-the-graph) untuk pemeriksaan dataset dan browser yang digunakan bersama oleh kedua aplikasi.
 
 ---
 

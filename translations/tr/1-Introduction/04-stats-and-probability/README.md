@@ -1,271 +1,290 @@
-# İstatistik ve Olasılığa Kısa Bir Giriş
+# İstatistiğe Kısa Bir Girişcs and Probability
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/04-Statistics-Probability.cfc569d84a9f1867.webp)|
+|![ SSketchnote tarafından [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
-| İstatistik ve Olasılık - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| İstatistik ve Olasılık - _Sketchnote: [@nitya](https://twitter.com/nitya)_ |
 
-İstatistik ve Olasılık Teorisi, Matematiğin birbiriyle yakından ilişkili ve Veri Bilimi açısından oldukça önemli iki alanıdır. Matematik hakkında derin bir bilgiye sahip olmadan veriyle çalışmak mümkün olsa da, en azından bazı temel kavramları bilmek her zaman daha iyidir. Burada, başlangıç yapmanıza yardımcı olacak kısa bir giriş sunacağız.
+İstatistik ve Olasılık Teorisi, matematiğin birbiriyle yakından ilişkili ve Veri Bilimi açısından son derece önemli iki alanıdır. Matematik hakkında derinlemesine bilgi sahibi olmadan da verilerle çalışmak mümkündür; ancak en azından bazı temel kavramları bilmek yine de daha iyidir. Burada, başlamanıza yardımcı olacak kısa bir giriş sunacağız.
 
-[![Tanıtım Videosu](../../../../translated_images/tr/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
+[![Giriş Videosu](../../../../translated_images/tr/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
 
-## [Ders Öncesi Testi](https://ff-quizzes.netlify.app/en/ds/quiz/6)
+
+## Öğrenme hedefleri ve ön koşullar
+
+Verileri özetlemek için ortalamaları ve grafikleri kullanın, güven aralıklarını ve p-değerlerini dikkatle yorumlayın ve doğrusal korelasyonu nedensellikten ayırın. Okumayı takip edebilmek için 03. derse ve temel aritmetik bilgisine aşina olmak yeterlidir. Python alıştırmaları için kök dizindeki [kurulum kılavuzunu](../../INSTALLATION.md) izleyin ve bu dizindeki ana not defterini çalıştırın (referans ödevini `solution`).
+
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
 ## Olasılık ve Rastgele Değişkenler
 
-**Olasılık**, bir **olayın** ne kadar olası olduğunu ifade eden 0 ile 1 arasında bir sayıdır. Pozitif sonuçların (olaya yol açan sonuçlar) sayısının, tüm sonuçların sayısına bölünmesiyle tanımlanır; burada tüm sonuçların eşit olasılıkla gerçekleştiği varsayılır. Örneğin, bir zar attığımızda, çift bir sayı gelme olasılığı 3/6 = 0.5'tir.
+**Olasılık** bir olayın ne kadar olası olduğunu ifade eden, 0 ile 1 arasında bir sayıdır. Bir **olayın** gerçekleşmesine yol açan olumlu sonuçların sayısının (toplam sonuç sayısına)bölünmesiyle tanımlanır; bu tanım tüm sonuçların eşit olasılıklı olduğunu varsayar. Örneğin, zar attığımızda çift sayı gelme olasılığı 3/6 = 0.5.
 
-Olaylardan bahsederken **rastgele değişkenler** kullanırız. Örneğin, bir zar attığımızda elde edilen sayıyı temsil eden rastgele değişken, 1 ile 6 arasında değerler alır. 1'den 6'ya kadar olan sayı kümesine **örnek uzayı** denir. Rastgele bir değişkenin belirli bir değeri alma olasılığından bahsedebiliriz, örneğin P(X=3)=1/6.
+Olaylardan söz ederken **rastgele değişkenler**. kullanırız. Örneğin, zar atıldığında gelen sayıyı temsil eden rastgele değişken 1 ile 6 arasında değerler alır. 1 ile 6 arasındaki sayılar kümesine **örnek uzay**. denir. Bir rastgele değişkenin belirli bir değeri alma olasılığından da söz edebiliriz; örneğin P(X=3)=1/6.
 
-Önceki örnekteki rastgele değişken **ayrık** olarak adlandırılır, çünkü sayılabilir bir örnek uzayına sahiptir, yani ayrı ayrı değerler sıralanabilir. Örnek uzayının gerçek sayıların bir aralığı veya tüm gerçek sayı kümesi olduğu durumlar da vardır. Bu tür değişkenlere **sürekli** denir. İyi bir örnek, otobüsün varış zamanı olabilir.
+Önceki örnekteki rastgele değişkene **kesikli**, denir; çünkü örnek uzayı sayılabilirdir, yani ayrı değerler tek tek sıralanabilir. Bazı durumlarda örnek uzayı bir gerçek sayılar aralığı ya da gerçek sayıların tamamıdır. Bu tür değişkenlere **sürekli**. değişkenler denir. Otobüsün varış zamanı buna iyi bir örnektir.
 
 ## Olasılık Dağılımı
 
-Ayrık rastgele değişkenler durumunda, her olayın olasılığını P(X) fonksiyonu ile tanımlamak kolaydır. Örnek uzayı *S*'den her bir değer *s* için, 0 ile 1 arasında bir sayı verir ve tüm olaylar için P(X=s) değerlerinin toplamı 1 olur.
+Kesikli rastgele değişkenlerde her olayın olasılığını P işleviyle açıklamak kolaydır(X). Her değer için *s* örnek uzayından *S* bir sayı verir; böylece P değerlerinin toplamı(X=s) tüm olaylar için 1 olur.
 
-En bilinen ayrık dağılım **uniform dağılım**dır; burada N elemanlı bir örnek uzayı vardır ve her bir eleman için olasılık 1/N'dir.
+En bilinen kesikli dağılım **eşit dağılımdır**, ; bu dağılımda N elemanlı bir örnek uzayındaki her elemanın olasılığı eşittir ve her biri için olasılık 1/N'dir. 
 
-Sürekli bir değişkenin olasılık dağılımını tanımlamak daha zordur; bu değişkenin değerleri [a,b] aralığından veya tüm gerçek sayı kümesi ℝ'den alınır. Örneğin, otobüsün varış zamanını ele alalım. Aslında, tam olarak belirli bir varış zamanı *t* için, otobüsün tam o anda varma olasılığı 0'dır!
+Sürekli bir değişkenin olasılık dağılımını açıklamak daha zordur; değişkenin değerleri bir aralıktan [a,b]ya da gerçek sayıların tamamından &Ropf;alınabilir. Otobüsün varış zamanı örneğini ele alalım. Aslında otobüsün tam olarak belirli bir varış zamanında gelme olasılığı *t*, sıfırdır!
 
-> Şimdi biliyorsunuz ki olasılığı 0 olan olaylar gerçekleşir ve oldukça sık! En azından her otobüs geldiğinde!
+> Artık olasılığı 0 olan olayların gerçekleşebildiğini biliyorsunuz; bu durum oldukça sık görülür! en azından otobüsün her gelişinde!
 
-Bir değişkenin belirli bir değer aralığına düşme olasılığından bahsedebiliriz, örneğin P(t<sub>1</sub>≤X<t<sub>2</sub>). Bu durumda, olasılık dağılımı **olasılık yoğunluk fonksiyonu** p(x) ile tanımlanır, öyle ki:
+Yalnızca bir değişkenin belirli bir değer aralığına düşme olasılığından söz edebiliriz; ör. P(t<sub>1</sub>&le;X&lt;t<sub>2</sub>). Bu durumda olasılık dağılımı, bir **olasılık yoğunluk fonksiyonu** p(x)ile tanımlanır ve şu koşulu sağlar:
 
 ![P(t_1\le X<t_2)=\int_{t_1}^{t_2}p(x)dx](../../../../translated_images/tr/probability-density.a8aad29f17a14afb.webp)
+  
+Eşit dağılımın sürekli karşılığına **sürekli eşit dağılım**, denir ve bu dağılım sonlu bir aralık üzerinde tanımlanır. X değerinin uzunluğu l olan bir aralığa düşme olasılığı l ile orantılıdır ve bu olasılık, aralık genişledikçe 1'e kadar artar.
 
-Sürekli uniform dağılımın bir analogu, sonlu bir aralıkta tanımlanır. X'in uzunluğu *l* olan bir aralığa düşme olasılığı *l* ile orantılıdır ve 1'e kadar yükselir.
-
-Bir diğer önemli dağılım **normal dağılım**dır ve aşağıda daha ayrıntılı olarak ele alacağız.
+Bir diğer önemli dağılım **normal dağılımdır**, ve aşağıda bunu daha ayrıntılı ele alacağız.
 
 ## Ortalama, Varyans ve Standart Sapma
 
-Bir rastgele değişken X'in n örneğini alalım: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. **Ortalama** (veya **aritmetik ortalama**) değeri, geleneksel şekilde (x<sub>1</sub>+x<sub>2</sub>+x<sub>n</sub>)/n olarak tanımlanabilir. Örnek boyutunu büyüttükçe (yani n→∞ sınırını aldığımızda), dağılımın ortalamasını (aynı zamanda **beklenti** olarak adlandırılır) elde ederiz. Beklentiyi **E**(x) ile göstereceğiz.
+Bir X rastgele değişkeninin n değerini gözlemlediğimizi varsayalım: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Bu değerlerin **ortalaması** (ya da **aritmetik ortalaması**) şöyledir: (x<sub>1</sub>+x<sub>2</sub>+...+x<sub>n</sub>)/n. Anakütle ortalamasına **beklenen değer**, de denir ve **E**(X)ile gösterilir. Uygun örnekleme varsayımları altında, örneklem büyüdükçe örneklem ortalaması bu beklenen değere yaklaşır; büyük sayılar yasasında bu varsayımlara geri döneceğiz.
 
-> Herhangi bir ayrık dağılım için, {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} değerleri ve bunlara karşılık gelen olasılıklar p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub> ile, beklenti E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub> olacaktır.
+> Herhangi bir kesikli dağılımda, değerler {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} ve bunlara karşılık gelen olasılıklar p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>ise beklenen değerin E değerine eşit olduğu gösterilebilir(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
 
-Değerlerin ne kadar yayıldığını belirlemek için varyansı hesaplayabiliriz: σ<sup>2</sup> = ∑(x<sub>i</sub> - μ)<sup>2</sup>/n, burada μ dizinin ortalamasıdır. σ değeri **standart sapma**, σ<sup>2</sup> ise **varyans** olarak adlandırılır.
+Değerlerin ne kadar yayıldığını belirlemek için varyansı hesaplayabiliriz &sigma;<sup>2</sup> = &sum;(x<sub>i</sub> - &mu;)<sup>2</sup>/n; burada &mu; dizinin ortalamasıdır. Bu değer &sigma; olarak adlandırılır **standart sapma**, ve &sigma;<sup>2</sup> ise **varyans**.
+
+Bu formül, gözlemlenen değerlerin varyansını tanımlar (NumPy'nin varsayılanı). Anakütle varyansını bir örneklemden tahmin ederken, paydası `n - 1`olan örneklem varyansını kullanın; pandas `var()` ve `std()` bu kuralı varsayılan olarak kullanır. Varyansın birimi kareli birimdir; standart sapmanın birimi ise özgün birimdir.
 
 ## Mod, Medyan ve Çeyrekler
 
-Bazen ortalama, veriler için "tipik" değeri yeterince temsil etmez. Örneğin, birkaç aşırı değer tamamen aralık dışındaysa, bunlar ortalamayı etkileyebilir. İyi bir gösterge ise **medyan**dır; verilerin yarısının altında, diğer yarısının üstünde olduğu bir değerdir.
+Bazen ortalama, “tipik” bir değeri yeterince iyi temsil etmez: birkaç uç gözlem ortalamayı önemli ölçüde değiştirebilir. **Medyan** sıralanmış değerlerin ortadaki değeridir; gözlem sayısı çiftse genellikle ortadaki iki değerin ortalaması alınır. Eşit değerler de hesaba katıldığında, gözlemlerin en az yarısı medyana eşit ya da ondan küçük, en az yarısı da medyana eşit ya da ondan büyüktür.
 
-Veri dağılımını anlamamıza yardımcı olmak için **çeyreklerden** bahsetmek faydalıdır:
+Veri dağılımını anlamamıza yardımcı olması için **çeyreklerden**:
 
-* Birinci çeyrek, veya Q1, verilerin %25'inin altında olduğu bir değerdir
-* Üçüncü çeyrek, veya Q3, verilerin %75'inin altında olduğu bir değerdir
+* söz etmek yararlıdır. Birinci çeyrek ya da Q1, verilerin %25'inin altında kaldığı değerdir
+* Üçüncü çeyrek ya da Q3, verilerin %75'inin altında kaldığı değerdir
 
-Medyan ve çeyrekler arasındaki ilişkiyi grafiksel olarak **kutu grafiği** adı verilen bir diyagramda gösterebiliriz:
+Medyan ve çeyrekler arasındaki ilişkiyi görsel olarak **kutu grafiği**:
 
-<img src="../../../../translated_images/tr/boxplot_explanation.4039b7de08780fd4.webp" alt="Kutu Grafiği Açıklaması" width="50%">
+<img src="../../../../translated_images/tr/boxplot_explanation.4039b7de08780fd4.webp" alt="Box Plot Explanation" width="50%">
 
-Burada ayrıca **çeyrekler arası aralık** IQR=Q3-Q1 ve **aykırı değerler** - [Q1-1.5*IQR,Q3+1.5*IQR] sınırlarının dışında kalan değerler - hesaplanır.
+adı verilen bir diyagramla gösterebiliriz. Burada ayrıca **çeyrekler arası açıklığı** IQR=Q3-Q1 olarak hesaplar ve sözde **aykırı değerleri** — sınırların dışında kalan değerleri — belirleriz. [Q1-1.5*IQR,Q3+1.5*IQR].
 
-Az sayıda olası değer içeren sonlu bir dağılım için, en sık görülen "tipik" değer, **mod** olarak adlandırılır. Mod genellikle kategorik verilere uygulanır, örneğin renklere. İki grup insan olduğunu düşünün - biri kırmızıyı, diğeri maviyi tercih ediyor. Renkleri sayılarla kodlarsak, favori renk için ortalama değer turuncu-yeşil spektrumunda bir yerde olur, bu da hiçbir grubun gerçek tercihlerini yansıtmaz. Ancak mod, ya bir renk ya da her iki renk olur; eğer oy veren kişi sayısı eşitse (bu durumda örnek **çok modlu** olarak adlandırılır).
+Mod **en sık gözlemlenen değerdir ve en sevilen renk gibi kategorik veriler için kullanışlıdır. Kırmızı 1, mavi 2 olarak kodlanmışsa bu kodların ortalaması, anlamlı bir favori rengi ifade etmez; kodlar gelişigüzel etiketlerdir. Mod, en popüler renktir. En yüksek sayıda gözlem iki ya da daha fazla renkte eşitse birden fazla mod vardır.** Mod, en sık gözlemlenen değerdir ve en sevilen renk gibi kategorik veriler için kullanışlıdır. Kırmızı 1, mavi 2 olarak kodlanmışsa bu kodların ortalaması, anlamlı bir favori rengi ifade etmez; kodlar gelişigüzel etiketlerdir. Mod, en popüler renktir. En yüksek sayıda gözlem iki ya da daha fazla renkte eşitse birden fazla mod vardır.
 
 ## Gerçek Dünya Verileri
 
-Gerçek hayattan veri analiz ettiğimizde, bu veriler tam anlamıyla rastgele değişkenler olmayabilir; yani bilinmeyen sonuçlarla deneyler yapmıyoruz. Örneğin, bir beyzbol takımı ve oyuncularının boy, kilo ve yaş gibi vücut verilerini ele alalım. Bu sayılar tam olarak rastgele olmasa da, yine de aynı matematiksel kavramları uygulayabiliriz. Örneğin, insanların kilolarının bir dizisi, bir rastgele değişkenden alınan değerler dizisi olarak düşünülebilir. Aşağıda [Major League Baseball](http://mlb.mlb.com/index.jsp) oyuncularının [bu veri setinden](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) alınan gerçek kilolarının dizisi verilmiştir (kolaylık sağlamak için yalnızca ilk 20 değer gösterilmiştir):
+Gerçek yaşamdan verileri incelerken, çoğu zaman bunlar tam anlamıyla rastgele değişkenler değildir; çünkü sonucu bilinmeyen deneyler yapmıyoruz. Örneğin, bir beyzbol oyuncuları takımını ve boy, kilo ve yaş gibi vücut özelliklerini ele alalım. Bu sayılar tam olarak rastgele değildir; yine de aynı matematiksel kavramları uygulayabiliriz. Örneğin, kişilerin kilolarından oluşan bir dizi, bir rastgele değişkenden çekilmiş değerler dizisi olarak düşünülebilir. Aşağıda, gerçek beyzbol oyuncularının kilolarından oluşan dizi yer alıyor; veriler [Major League Baseball](http://mlb.mlb.com/index.jsp)kurumundan alınmış ve [bu veri kümesinden](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (alınmıştır. Kolaylık olması için yalnızca ilk 20 değer gösterilmiştir):
 
-```
+```text
 [180.0, 215.0, 210.0, 210.0, 188.0, 176.0, 209.0, 200.0, 231.0, 180.0, 188.0, 180.0, 185.0, 160.0, 180.0, 185.0, 197.0, 189.0, 185.0, 219.0]
 ```
 
-> **Not**: Bu veri setiyle çalışma örneğini görmek için [ilgili notebook'a](notebook.ipynb) göz atabilirsiniz. Bu ders boyunca bir dizi zorluk da bulunmaktadır ve bu notebook'a kod ekleyerek tamamlayabilirsiniz. Veriler üzerinde nasıl işlem yapacağınızı bilmiyorsanız endişelenmeyin - Python kullanarak veriyle çalışma konusuna daha sonra geri döneceğiz. Jupyter Notebook'ta kod çalıştırmayı bilmiyorsanız, [bu makaleye](https://soshnikov.com/education/how-to-execute-notebooks-from-github/) göz atabilirsiniz.
+> **Not**: Bu veri kümesiyle çalışma örneğini görmek için [ilgili not defterine](notebook.ipynb)göz atın. Bu ders boyunca çeşitli alıştırmalar da bulunuyor; not defterine kod ekleyerek bunları tamamlayabilirsiniz. Verilerle nasıl çalışacağınızdan emin değilseniz endişelenmeyin; daha sonra Python kullanarak verilerle çalışmaya geri döneceğiz. Jupyter Notebook'ta kodu nasıl çalıştıracağınızı bilmiyorsanız [bu makaleye](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-İşte verilerimiz için ortalama, medyan ve çeyrekleri gösteren kutu grafiği:
+göz atın. Verilerimiz için ortalamayı, medyanı ve çeyrekleri gösteren kutu grafiği şöyle:
 
 ![Kilo Kutu Grafiği](../../../../translated_images/tr/weight-boxplot.1dbab1c03af26f8a.webp)
 
-Verilerimiz farklı oyuncu **rolleri** hakkında bilgi içerdiğinden, rollere göre kutu grafiği de yapabiliriz - bu, parametre değerlerinin roller arasında nasıl farklılık gösterdiği hakkında fikir edinmemizi sağlar. Bu sefer boyu ele alacağız:
+Verilerimiz oyuncuların farklı **pozisyonları**, hakkında bilgi içerdiğinden, pozisyona göre de kutu grafiği çizebiliriz. Bu, parametre değerlerinin pozisyonlar arasında nasıl farklılaştığını anlamamıza yardımcı olur. Bu kez boyu ele alacağız:
 
-![Role göre kutu grafiği](../../../../translated_images/tr/boxplot_byrole.036b27a1c3f52d42.webp)
+![Pozisyona göre kutu grafiği](../../../../translated_images/tr/boxplot_byrole.036b27a1c3f52d42.webp)
 
-Bu diyagram, ortalama olarak birinci basemenlerin boyunun ikinci basemenlerden daha yüksek olduğunu göstermektedir. Bu dersin ilerleyen bölümlerinde bu hipotezi daha resmi bir şekilde nasıl test edebileceğimizi ve verilerimizin bu durumu göstermek için istatistiksel olarak anlamlı olduğunu nasıl kanıtlayabileceğimizi öğreneceğiz.
+Bu diyagram, bu örneklemdeki birinci kale oyuncularının ortalama olarak ikinci kale oyuncularından daha uzun olduğunu düşündürüyor. Daha sonra, bu karşılaştırmanın varsayımlarını ve sınırlarını belirterek farkı daha biçimsel bir şekilde sınayacağız.
 
-> Gerçek dünya verileriyle çalışırken, tüm veri noktalarının bir olasılık dağılımından alınan örnekler olduğunu varsayarız. Bu varsayım, makine öğrenimi tekniklerini uygulamamıza ve çalışan tahmin modelleri oluşturmamıza olanak tanır.
+> Olasılık modeli, gözlemler hakkında akıl yürütmemize yardımcı olabilir; ancak verilerin nasıl toplandığını da dikkate almalıyız. Kayıtlar birbirine bağımlı olabilir ya da temsili olmayabilir. İstatistiksel bir yöntem uygulamak, tek başına, bir tahmini güvenilir kılmaz.
 
-Verilerimizin dağılımını görmek için **histogram** adı verilen bir grafik çizebiliriz. X ekseni, farklı kilo aralıklarını (sözde **binler**) içerir ve dikey eksen, rastgele değişken örneğimizin belirli bir aralıkta olduğu zamanların sayısını gösterir.
+Verilerimizin dağılımını görmek için **histogram**. adlı bir grafik çizebiliriz. X ekseninde farklı kilo aralıkları (olarak adlandırılan **aralıklar**)yer alır; dikey eksen ise rastgele değişken örneklemimizin belirli bir aralıkta kaç kez bulunduğunu gösterir. 
 
 ![Gerçek dünya verilerinin histogramı](../../../../translated_images/tr/weight-histogram.bfd00caf7fc30b14.webp)
 
-Bu histogramdan, tüm değerlerin belirli bir ortalama kilonun etrafında toplandığını ve bu kilodan uzaklaştıkça, o değerdeki kiloların daha az sıklıkla karşılaşıldığını görebilirsiniz. Yani, bir beyzbol oyuncusunun kilosunun ortalama kilodan çok farklı olması oldukça olasılık dışıdır. Kiloların varyansı, kiloların ortalamadan ne kadar farklı olma olasılığını gösterir.
+Bu histogramdan, tüm değerlerin belirli bir ortalama kilo etrafında toplandığını ve bu kilodan uzaklaştıkça o değere sahip kilolarla daha az karşılaşıldığını görebilirsiniz. Yani bir beyzbol oyuncusunun kilosunun ortalama kilodan çok farklı olması oldukça düşük olasılıklıdır. Kiloların varyansı, kiloların ortalamadan ne ölçüde farklılaşabileceğini gösterir.
 
-> Eğer beyzbol liginden olmayan diğer insanların kilolarını alırsak, dağılım muhtemelen farklı olacaktır. Ancak, dağılımın şekli aynı kalacak, sadece ortalama ve varyans değişecektir. Bu nedenle, modelimizi beyzbol oyuncuları üzerinde eğitirsek, üniversite öğrencilerine uygulandığında yanlış sonuçlar vermesi muhtemeldir, çünkü altta yatan dağılım farklıdır.
-
+> Üniversite öğrencileri gibi farklı bir anakütlenin ortalaması, varyansı **ve dağılım biçimi**. farklı olabilir. Beyzbol oyuncuları üzerinde eğitilmiş bir model, bu anakütle için kendiliğinden uygun hâle gelmez. Bir veri kümesinde kimlerin temsil edildiğini incelemek için nedenlerden biri budur.
+>
 ## Normal Dağılım
 
-Yukarıda gördüğümüz kilo dağılımı oldukça tipiktir ve gerçek dünyadan birçok ölçüm aynı türde bir dağılımı takip eder, ancak farklı ortalama ve varyanslarla. Bu dağılıma **normal dağılım** denir ve istatistikte çok önemli bir rol oynar.
+Yukarıda gördüğümüz kilo dağılımı oldukça tipiktir. Gerçek dünyadaki birçok ölçüm, ortalama ve varyansları farklı olsa da benzer bir dağılım türünü izler. Bu dağılıma **normal dağılım**, denir ve istatistikte çok önemli bir rol oynar.
 
-Normal dağılım kullanmak, potansiyel beyzbol oyuncularının rastgele kilolarını üretmenin doğru bir yoludur. Ortalama kilo `mean` ve standart sapma `std` değerlerini bildiğimizde, 1000 kilo örneği şu şekilde üretebiliriz:
+Normal dağılım, bazı ölçümler için yararlı bir yaklaşımdır; tüm ölçümlerin bu dağılıma uyduğu anlamına gelmez. Bu yaklaşımın uygunluğunu kontrol ettikten sonra, gözlemlenen ortalama ve standart sapmayı kullanarak kiloları simüle edebiliriz:
+
 ```python
 samples = np.random.normal(mean,std,1000)
 ``` 
 
-Üretilen örneklerin histogramını çizersek, yukarıda gösterilen resme çok benzeyen bir görüntü görürüz. Örnek sayısını ve bin sayısını artırırsak, ideal bir normal dağılıma daha yakın bir görüntü oluşturabiliriz:
+Oluşturulan örneklemlerin histogramını çizersek, yukarıda gösterilene çok benzeyen bir şekil görürüz. Örneklem sayısını ve aralık sayısını artırırsak, ideale daha yakın bir normal dağılım şekli elde edebiliriz:
 
-![Ortalama=0 ve std.dev=1 ile Normal Dağılım](../../../../translated_images/tr/normal-histogram.dfae0d67c202137d.webp)
+![Ortalama=0 ve std.sapma=1 olan Normal Dağılım](../../../../translated_images/tr/normal-histogram.dfae0d67c202137d.webp)
 
-*Ortalama=0 ve std.dev=1 ile Normal Dağılım*
+*Ortalama=0 ve std.sapma=1 olan Normal Dağılım*
 
 ## Güven Aralıkları
 
-Beyzbol oyuncularının kilolarından bahsederken, tüm beyzbol oyuncularının ideal kilo olasılık dağılımına (sözde **popülasyon**) karşılık gelen belirli bir **rastgele değişken W** olduğunu varsayarız. Kilo dizimiz, **örnek** olarak adlandırdığımız tüm beyzbol oyuncularının bir alt kümesine karşılık gelir. İlginç bir soru şu: W'nin dağılım parametrelerini, yani popülasyonun ortalama ve varyansını bilebilir miyiz?
+Beyzbol oyuncularının kilolarından söz ederken, tüm beyzbol oyuncularının kilolarının ideal olasılık dağılımına karşılık gelen belirli bir **W rastgele değişkeninin** bulunduğunu varsayıyoruz (; bu dağılıma **anakütle**)denir. Kilo dizimiz, tüm beyzbol oyuncularının bir alt kümesine karşılık gelir; buna **örneklem**. diyoruz. İlginç bir soru şu: W dağılımının parametrelerini, yani anakütlenin ortalamasını ve varyansını bilebilir miyiz?
 
-En kolay cevap, örneğimizin ortalama ve varyansını hesaplamak olacaktır. Ancak, rastgele örneğimizin tüm popülasyonu doğru bir şekilde temsil etmediği durumlar olabilir. Bu nedenle **güven aralığı** hakkında konuşmak mantıklıdır.
+En kolay yanıt, örneklemimizin ortalamasını ve varyansını hesaplamak olurdu. Ancak rastgele örneklemimizin anakütlenin tamamını doğru biçimde temsil etmemesi mümkündür. Bu nedenle **güven aralığından**.
 
-> **Güven aralığı**, örneğimizin verdiği gerçek popülasyon ortalamasının belirli bir olasılıkla (veya **güven seviyesi**) doğru olduğu tahminidir.
+> söz etmek anlamlıdır. Bir **%95 güven aralığı** varsayımları altında, tekrarlanan bağımsız örneklemlerin yaklaşık %95'inde sabit anakütle ortalamasını içerecek bir yöntemle oluşturulur. Bu, oyuncuların %95'inin aralıkta bulunduğu ya da hesaplanmış bir aralığın ortalamayı içerme olasılığının %95 olduğu anlamına gelmez.
 
-Varsayalım bir örnek X...
+Tekrarlanan örneklemlerde örneklem ortalaması ve aralık uç noktaları değişir; anakütle ortalaması &mu; değişmez. Temsili bir örnekleme sürecine ve uygun bağımsızlık varsayımlarına ihtiyacımız vardır. Dar bir aralık, yanlı örneklemeyi düzeltemez.
 
-1</sub>, ..., X<sub>n</sub> dağılımımızdan alınmıştır. Dağılımımızdan her örnek aldığımızda, farklı bir ortalama değeri μ elde ederiz. Bu nedenle, μ bir rastgele değişken olarak kabul edilebilir. Güven p'ye sahip bir **güven aralığı**, (L<sub>p</sub>,R<sub>p</sub>) değer çiftidir ve **P**(L<sub>p</sub>≤μ≤R<sub>p</sub>) = p, yani ölçülen ortalama değerin bu aralıkta olma olasılığı p'ye eşittir.
+Not defterinde bir **Student t aralığı**. kullanılır. Bağımsız ve normal dağılımlı gözlemler için, tahmin edilen standart sapma kullanılarak standartlaştırılmış örneklem ortalaması Student t dağılımını izler. Diğer anakütleler için bu yalnızca bir yaklaşım olabilir; örneklem büyüklüğünü, çarpıklığı ve bağımlılığı inceleyin.
 
-Bu güven aralıklarının nasıl hesaplandığını detaylı bir şekilde tartışmak kısa girişimizin ötesine geçer. Daha fazla ayrıntıyı [Wikipedia'da](https://en.wikipedia.org/wiki/Confidence_interval) bulabilirsiniz. Kısaca, hesaplanan örnek ortalamasının, popülasyonun gerçek ortalamasına göre dağılımını tanımlarız ve bu dağılıma **student dağılımı** denir.
+> **İlginç bilgi**: Student dağılımı, makalesini “Student” takma adıyla yayımlayan matematikçi William Sealy Gosset'in adını taşır. Guinness bira fabrikasında çalışıyordu ve anlatılanlardan birine göre işvereni, ham maddelerin kalitesini belirlemek için istatistiksel testler kullandıklarının genel kamuoyu tarafından bilinmesini istemiyordu.
 
-> **İlginç bir bilgi**: Student dağılımı, matematikçi William Sealy Gosset'in takma adı "Student" ile yayınladığı makalesinden adını almıştır. Kendisi Guinness bira fabrikasında çalışıyordu ve bir versiyona göre, işvereni, ham maddelerin kalitesini belirlemek için istatistiksel testler kullandıklarını genel halkın bilmesini istemiyordu.
+Güven düzeyi p için pozitif `(1+p)/2` Student t dağılımının A kantilini, `n-1` serbestlik derecesiyle alın. Aralık X&pm;A*D/&radic;√n şeklindedir; burada X örneklem ortalaması, D ise örneklem standart sapmasıdır.
 
-Popülasyonumuzun ortalamasını μ güven p ile tahmin etmek istiyorsak, bir Student dağılımının *(1-p)/2'nci yüzdelik dilimini* almamız gerekir. Bu değer tablolar aracılığıyla veya istatistiksel yazılımların (ör. Python, R vb.) yerleşik fonksiyonları kullanılarak hesaplanabilir. Daha sonra μ için aralık X±A*D/√n olarak verilir; burada X, örnekten elde edilen ortalama, D ise standart sapmadır.
+> **Not**: Ayrıca önemli bir kavram olan [serbestlik derecesinin](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics))açıklamasını da atlıyoruz; bu kavram Student dağılımıyla ilişkilidir. Bu kavramı daha ayrıntılı anlamak için istatistik üzerine daha kapsamlı kitaplara başvurabilirsiniz.
 
-> **Not**: Ayrıca, Student dağılımıyla ilgili önemli bir kavram olan [serbestlik dereceleri](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)) tartışmasını da atlıyoruz. Bu kavramı daha derinlemesine anlamak için daha kapsamlı istatistik kitaplarına başvurabilirsiniz.
+Ağırlıklar ve boylar için güven aralığı hesaplama örneği [ilgili not defterlerinde](notebook.ipynb).
 
-Ağırlıklar ve boylar için güven aralığı hesaplama örneği [eşlik eden defterlerde](notebook.ipynb) verilmiştir.
+| p | Ortalama ağırlık |
+|-----|-----------|
+| 0.85 | 201.69±0.94 |
+| 0.90 | 201.69±1.08 |
+| 0.95 | 201.69±1.28 |
 
-| p | Ağırlık Ortalaması |
-|-----|-------------------|
-| 0.85 | 201.73±0.94      |
-| 0.90 | 201.73±1.08      |
-| 0.95 | 201.73±1.28      |
+Ağırlıklar pound, boylar ise inç cinsindendir. Birlikte sunulan TSV dosyasında **önce boy, sonra ağırlık**. Önceki oyuncunun değerinden bir ağırlık uydurmak yerine, eksik olan tek ağırlık değerini dışarıda bırakıyoruz; bu aralıklara 1.033 gözlemlenmiş ağırlık katkıda bulunuyor.
 
-Dikkat edin ki güven olasılığı arttıkça, güven aralığı genişler.
+Güven olasılığı yükseldikçe güven aralığının genişlediğine dikkat edin. 
 
-## Hipotez Testi
+## Hipotez Testi 
 
-Beyzbol oyuncuları veri setimizde, aşağıdaki gibi özetlenebilecek farklı oyuncu rolleri bulunmaktadır (bu tablonun nasıl hesaplandığını görmek için [eşlik eden deftere](notebook.ipynb) bakın):
+Beyzbol oyuncuları veri kümemizde farklı oyuncu rolleri vardır; bunlar aşağıda özetlenmiştir (bu [tabloyu nasıl hesaplayacağınızı görmek için](notebook.ipynb) ilgili not defterine göz atın):
 
 | Rol | Boy | Ağırlık | Sayı |
-|------|-----|---------|------|
-| Catcher | 72.723684 | 204.328947 | 76 |
+|------|--------|--------|-------|
+| Yakalama oyuncusu | 72.723684 | 204.328947 | 76 |
 | Designated_Hitter | 74.222222 | 220.888889 | 18 |
 | First_Baseman | 74.000000 | 213.109091 | 55 |
-| Outfielder | 73.010309 | 199.113402 | 194 |
+| Dış saha oyuncusu | 73.010309 | 199.113402 | 194 |
 | Relief_Pitcher | 74.374603 | 203.517460 | 315 |
 | Second_Baseman | 71.362069 | 184.344828 | 58 |
-| Shortstop | 71.903846 | 182.923077 | 52 |
+| Kısa durdurucu | 71.903846 | 182.923077 | 52 |
 | Starting_Pitcher | 74.719457 | 205.163636 | 221 |
 | Third_Baseman | 73.044444 | 200.955556 | 45 |
 
-İlk kalecilerin ortalama boylarının, ikinci kalecilerinkinden daha yüksek olduğunu fark edebiliriz. Bu nedenle, **ilk kalecilerin ikinci kalecilerden daha uzun olduğu** sonucuna varabiliriz.
+Birinci kalecilerin ortalama boyunun ikinci kalecilerinkinden daha fazla olduğunu görebiliriz. Bu nedenle şu sonuca varmak isteyebiliriz: **birinci kaleciler ikinci kalecilerden daha uzundur**.
 
-> Bu ifade **bir hipotez** olarak adlandırılır, çünkü bu durumun gerçekten doğru olup olmadığını bilmiyoruz.
+> Bu ifadeye **hipotez**, denir; çünkü bunun gerçekten doğru olup olmadığını bilmiyoruz.
 
-Ancak, bu sonuca varıp varamayacağımız her zaman açık değildir. Yukarıdaki tartışmadan, her ortalamanın bir güven aralığına sahip olduğunu ve bu farkın sadece istatistiksel bir hata olabileceğini biliyoruz. Hipotezimizi test etmek için daha resmi bir yönteme ihtiyacımız var.
+Ancak bu sonuca varıp varamayacağımız her zaman açık değildir. Yukarıdaki tartışmadan, her ortalamayla ilişkili bir güven aralığı bulunduğunu ve dolayısıyla bu farkın yalnızca istatistiksel bir hatadan kaynaklanabileceğini biliyoruz. Hipotezimizi sınamak için daha biçimsel bir yönteme ihtiyacımız var.
 
-İlk ve ikinci kalecilerin boyları için güven aralıklarını ayrı ayrı hesaplayalım:
+Birinci ve ikinci kalecilerin boyları için güven aralıklarını ayrı ayrı hesaplayalım:
 
-| Güven | İlk Kaleciler | İkinci Kaleciler |
-|-------|---------------|------------------|
-| 0.85  | 73.62..74.38  | 71.04..71.69     |
-| 0.90  | 73.56..74.44  | 70.99..71.73     |
-| 0.95  | 73.47..74.53  | 70.92..71.81     |
+| Güven düzeyi | Birinci kaleciler | İkinci kaleciler |
+|------------|---------------|----------------|
+| 0.85 | 73.62..74.38 | 71.04..71.69 |
+| 0.90 | 73.56..74.44 | 70.99..71.73 |
+| 0.95 | 73.47..74.53 | 70.92..71.81 |
 
-Hiçbir güven seviyesinde aralıkların örtüşmediğini görebiliriz. Bu, ilk kalecilerin ikinci kalecilerden daha uzun olduğu hipotezimizi kanıtlar.
+Gösterilen aralıklar örtüşmüyor; bu da bir fark olabileceğine işaret ediyor. Ayrı aralıkları karşılaştırmak, farkı sınamakla aynı şey değildir ve iki yaklaşım da her oyuncu ya da her anakütle hakkında bir iddiayı kanıtlamaz.
 
-Daha resmi olarak, çözmeye çalıştığımız problem, **iki olasılık dağılımının aynı olup olmadığını** veya en azından aynı parametrelere sahip olup olmadığını görmektir. Dağılıma bağlı olarak, bunun için farklı testler kullanmamız gerekir. Dağılımlarımızın normal olduğunu biliyorsak, **[Student t-testi](https://en.wikipedia.org/wiki/Student%27s_t-test)** uygulayabiliriz.
+Daha biçimsel olarak çözmeye çalıştığımız problem, **iki olasılık dağılımının aynı olup olmadığını**, ya da en azından parametrelerinin aynı olup olmadığını belirlemektir. Dağılıma bağlı olarak bunun için farklı testler kullanmamız gerekir. Dağılımlarımızın normal olduğunu biliyorsak **[Student t-testini](https://en.wikipedia.org/wiki/Student%27s_t-test)**. 
 
-Student t-testinde, varyansı dikkate alarak ortalamalar arasındaki farkı gösteren **t-değeri** hesaplanır. T-değerinin **student dağılımını** takip ettiği gösterilmiştir, bu da bize belirli bir güven seviyesi **p** için eşik değerini verir (bu hesaplanabilir veya sayısal tablolardan bulunabilir). Daha sonra t-değerini bu eşik değerle karşılaştırarak hipotezi onaylar veya reddederiz.
+kullanabiliriz. Burada **Welch'in iki örneklemli t-testini**, kullanıyoruz; bu test, anakütle varyanslarının eşit olduğunu varsaymaz. Sıfır hipotezi, iki anakütlenin ortalama boylarının eşit olduğudur. t-istatistiği, gözlemlenen ortalama farkını tahmin edilen standart hatasına göre ifade eder.
 
-Python'da, `ttest_ind` fonksiyonunu içeren **SciPy** paketini kullanabiliriz (ve birçok başka yararlı istatistiksel fonksiyon!). Bu fonksiyon bizim için t-değerini hesaplar ve ayrıca güven p-değerinin tersine bakar, böylece sadece güven seviyesine bakarak sonuca varabiliriz.
+SciPy'nin `ttest_ind(..., equal_var=False)` fonksiyonu bir t-istatistiği ve iki taraflı p-değeri döndürür. p-değeri, **sıfır hipotezinin ve test varsayımlarının geçerli olduğunu varsayarsak,**, gözlemlenenden en az onun kadar uç bir sonuç elde etme olasılığıdır. Sıfır hipotezinin doğru olma olasılığı değildir. Test etmeden önce bir anlamlılık düzeyi belirleyin ve p-değerinin yanı sıra farkı inç cinsinden de bildirin.
 
-Örneğin, ilk ve ikinci kalecilerin boyları arasındaki karşılaştırmamız bize şu sonuçları verir:
+Örneğin, birinci ve ikinci kalecilerin boylarını karşılaştırdığımızda şu sonuçları elde ederiz: 
+
 ```python
 from scipy.stats import ttest_ind
 
-tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Designated_Hitter',['Height']],equal_var=False)
+tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Second_Baseman',['Height']],equal_var=False)
 print(f"T-value = {tval[0]:.2f}\nP-value: {pval[0]}")
 ```
-```
+
+```text
 T-value = 7.65
 P-value: 9.137321189738925e-12
 ```
-Bizim durumumuzda, p-değeri oldukça düşüktür, bu da ilk kalecilerin daha uzun olduğuna dair güçlü bir kanıt olduğunu gösterir.
 
-Ayrıca test etmek isteyebileceğimiz farklı hipotez türleri de vardır, örneğin:
-* Belirli bir örneğin bir dağılıma uyduğunu kanıtlamak. Bizim durumumuzda boyların normal dağıldığını varsaydık, ancak bu resmi bir istatistiksel doğrulama gerektirir.
-* Bir örnek ortalamasının önceden tanımlanmış bir değere karşılık geldiğini kanıtlamak
-* Birden fazla örneğin ortalamalarını karşılaştırmak (ör. farklı yaş gruplarındaki mutluluk seviyeleri arasındaki fark nedir)
+Küçük p-değeri, test varsayımları altında ortalama boyların eşit olduğu hipotezine karşı kanıt oluşturur. Bu örneklemde birinci kalecilerin ortalama boyu yaklaşık 2,64 inç daha fazladır. Bu gözlemsel karşılaştırma, bir pozisyonda oynamanın boy farkına neden olduğunu göstermez.
+
+Sınamak isteyebileceğimiz başka hipotez türleri de vardır; örneğin:
+
+* Gözlemlenen verilerin belirtilen bir dağılımla uyumlu olup olmadığını değerlendirmek; hipotezi reddedememek, o dağılımı kanıtlamaz.
+* Bir anakütle ortalamasını belirtilen bir değerle karşılaştırmak
+* Birden çok örneklemin ortalamalarını karşılaştırmak (ör. farklı yaş gruplarındaki mutluluk düzeyleri arasındaki fark nedir)
 
 ## Büyük Sayılar Yasası ve Merkezi Limit Teoremi
 
-Normal dağılımın bu kadar önemli olmasının nedenlerinden biri, **merkezi limit teoremi** olarak adlandırılır. Bağımsız N değeri X<sub>1</sub>, ..., X<sub>N</sub>'den oluşan büyük bir örneklemimiz olduğunu varsayalım ve bu değerler herhangi bir dağılımdan μ ortalaması ve σ<sup>2</sup> varyansı ile alınmış olsun. Daha sonra, yeterince büyük N için (diğer bir deyişle, N→∞ olduğunda), Σ<sub>i</sub>X<sub>i</sub>'nin ortalaması normal dağılım gösterir ve ortalaması μ, varyansı ise σ<sup>2</sup>/N olur.
+Merkezi **limit teoremi** ortalamalar için normal yaklaşımların neden ortaya çıktığını açıklar. Sonlu ortalamaya &mu; ve sonlu, pozitif varyansa &sigma;<sup>2</sup>sahip bağımsız ve özdeş dağılımlı gözlemler için standartlaştırılmış örneklem ortalaması, N büyüdükçe normal dağılıma yaklaşır. N yeterince büyük olduğunda örneklem ortalaması `(X₁ + ... + Xₙ)/N` ortalaması μ olan yaklaşık bir normal dağılıma &mu; ve varyansı &sigma;<sup>2</sup>/N olan
 
-> Merkezi limit teoremini başka bir şekilde yorumlamak gerekirse, herhangi bir rastgele değişken değerlerinin toplamının ortalamasını hesapladığınızda, dağılım ne olursa olsun normal dağılıma ulaşırsınız.
+> Bu teorem, tekrarlanan örneklem ortalamalarının dağılımıyla ilgilidir; ilk gözlemlerin dağılımıyla değil. Ek koşullar olmadan keyfî bağımlı gözlemlere veya sonsuz varyanslı dağılımlara uygulanamaz.
 
-Merkezi limit teoreminden ayrıca şu sonuç çıkar: N→∞ olduğunda, örnek ortalamasının μ'ye eşit olma olasılığı 1 olur. Bu, **büyük sayılar yasası** olarak bilinir.
+Büyük **sayılar yasası** ise farklı bir sonuçtur: uygun varsayımlar altında örneklem ortalaması, örneklem boyutu arttıkça &mu; değerine istediğimiz kadar yaklaşır. Sonlu bir örneklemde tam eşitlik vaat etmez.
 
 ## Kovaryans ve Korelasyon
 
-Veri Bilimi'nin yaptığı şeylerden biri, veriler arasındaki ilişkileri bulmaktır. İki dizinin **korelasyon** gösterdiğini, aynı anda benzer davranış sergilediklerinde, yani ya birlikte artıp azaldıklarında ya da biri artarken diğerinin azaldığında söyleriz. Diğer bir deyişle, iki dizi arasında bir ilişki var gibi görünür.
+Veri biliminin yaptığı işlerden biri veriler arasındaki ilişkileri bulmaktır. İki dizi, **ilişkili** olduklarında, aynı anda benzer davranış sergilerler; yani ya yükselip/eşzamanlı olarak düşerler ya da biri yükselirken diğeri düşer ve bunun tersi de olur. Başka bir deyişle, iki dizi arasında bir ilişki varmış gibi görünür.
 
-> Korelasyon, iki dizi arasında nedensel bir ilişki olduğunu mutlaka göstermez; bazen her iki değişken de dış bir nedene bağlı olabilir veya iki dizinin korelasyonu tamamen tesadüfi olabilir. Ancak, güçlü matematiksel korelasyon, iki değişkenin bir şekilde bağlantılı olduğuna dair iyi bir göstergedir.
+> Korelasyon tek başına nedensel bir ilişkiyi kanıtlamaz. Karıştırıcı değişkenler, seçim etkileri ve rastlantı bir ilişki ortaya çıkarabilir. Bir korelasyonu yorumlamadan önce verileri görselleştirin ve nasıl toplandıklarını inceleyin.
 
-Matematiksel olarak, iki rastgele değişken arasındaki ilişkiyi gösteren ana kavram **kovaryans**tır ve şu şekilde hesaplanır: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Her iki değişkenin ortalama değerlerinden sapmalarını hesaplarız ve ardından bu sapmaların çarpımını alırız. Eğer her iki değişken birlikte sapıyorsa, çarpım her zaman pozitif bir değer olur ve bu pozitif bir kovaryansa eklenir. Eğer değişkenler uyumsuz bir şekilde sapıyorsa (yani biri ortalamanın altına düşerken diğeri ortalamanın üstüne çıkıyorsa), her zaman negatif sayılar elde ederiz ve bu negatif bir kovaryansa eklenir. Eğer sapmalar bağımsızsa, yaklaşık olarak sıfıra eklenir.
+ Matematiksel olarak, iki rassal değişken arasındaki ilişkiyi gösteren temel kavram **kovaryanstır**, ve şu şekilde hesaplanır: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Her iki değişkenin de ortalama değerlerinden sapmasını hesaplar, ardından bu sapmaları çarparız. Her iki değişken de birlikte sapıyorsa çarpım her zaman pozitif olur ve pozitif kovaryansa katkıda bulunur. Değişkenlerin sapmaları uyumsuz olduğunda, (yani biri ortalamanın altına düşerken diğeri ortalamanın üzerine çıktığında,)her zaman negatif sayılar elde ederiz; bunlar da negatif kovaryansa katkıda bulunur. Sapmalar birbirine bağlı değilse toplamları yaklaşık sıfır olur.
 
-Kovaryansın mutlak değeri, korelasyonun ne kadar büyük olduğunu bize pek söylemez, çünkü gerçek değerlerin büyüklüğüne bağlıdır. Bunu normalize etmek için, kovaryansı her iki değişkenin standart sapmasına bölebiliriz ve **korelasyonu** elde ederiz. Güzel olan şey, korelasyonun her zaman [-1,1] aralığında olmasıdır; burada 1, değerler arasında güçlü pozitif korelasyonu, -1 güçlü negatif korelasyonu ve 0 hiçbir korelasyon olmadığını (değişkenlerin bağımsız olduğunu) gösterir.
+Kovaryans ölçü birimlerine bağlıdır. Her iki standart sapmaya bölündüğünde **Pearson korelasyonu**, elde edilir. Her iki değişkenin varyansı sıfırdan farklıysa korelasyon -1 ile 1 arasındadır. 1 ve -1 değerleri sırasıyla mükemmel pozitif ve negatif doğrusal ilişkileri, 0 ise doğrusal bir ilişki olmadığını gösterir; **bağımsızlığı değil.**. Örneğin, X'in simetrik dağılıma sahip olduğu durumlarda X ile X²'nin korelasyonu sıfır olabilir; yine de bu değişkenler bağımlıdır.
 
-**Örnek**: Yukarıda bahsedilen veri setinden beyzbol oyuncularının ağırlıkları ve boyları arasındaki korelasyonu hesaplayabiliriz:
+**Örnek**: Yukarıda bahsedilen veri kümesindeki beyzbol oyuncularının ağırlıkları ile boyları arasındaki korelasyonu hesaplayabiliriz:
+
 ```python
-print(np.corrcoef(weights,heights))
-```
-Sonuç olarak, şu şekilde bir **korelasyon matrisi** elde ederiz:
-```
-array([[1.        , 0.52959196],
-       [0.52959196, 1.        ]])
+complete = df[['Weight', 'Height']].dropna()
+print(complete.corr().to_numpy())
 ```
 
-> Korelasyon matrisi C, S<sub>1</sub>, ..., S<sub>n</sub> giriş dizilerinin herhangi bir sayısı için hesaplanabilir. C<sub>ij</sub> değeri, S<sub>i</sub> ve S<sub>j</sub> arasındaki korelasyonu ifade eder ve köşegen elemanlar her zaman 1'dir (bu aynı zamanda S<sub>i</sub>'nin kendi kendine korelasyonudur).
+Sonuç olarak **şu tür bir korelasyon matrisi** elde ederiz:
 
-Bizim durumumuzda, 0.53 değeri, bir kişinin ağırlığı ile boyu arasında bir miktar korelasyon olduğunu gösterir. Ayrıca, ilişkiyi görsel olarak görmek için bir değeri diğerine karşı dağılım grafiği yapabiliriz:
+```text
+[[1.         0.53188586]
+ [0.53188586 1.        ]]
+```
+
+> Bir korelasyon matrisi C'de C<sub>ij</sub> değişkenler S<sub>i</sub> ve S<sub>j</sub>arasındaki korelasyondur. Değişkenin varyansı sıfırdan farklıysa ve yeterli sayıda geçerli gözlem varsa köşegen değerleri 1 olur. Sabit sütunlar veya gözlem sayısı yetersiz sütunlar tanımsız (`NaN`) değerler de üretebilir.
+
+Bizim durumumuzda 0,53 değeri, kişinin ağırlığı ile boyu arasında bir miktar korelasyon olduğunu gösteriyor. İlişkiyi görsel olarak incelemek için bir değeri diğerine karşı gösteren bir saçılım grafiği de oluşturabiliriz:
 
 ![Ağırlık ve boy arasındaki ilişki](../../../../translated_images/tr/weight-height-relationship.3f06bde4ca2aba99.webp)
 
-> Korelasyon ve kovaryans ile ilgili daha fazla örnek [eşlik eden defterde](notebook.ipynb) bulunabilir.
+> Korelasyon ve kovaryansla ilgili daha fazla örneği [ilgili not defterinde](notebook.ipynb).
 
 ## Sonuç
 
 Bu bölümde şunları öğrendik:
 
-* Verilerin temel istatistiksel özellikleri, örneğin ortalama, varyans, mod ve çeyrekler
-* Rastgele değişkenlerin farklı dağılımları, normal dağılım dahil
-* Farklı özellikler arasındaki korelasyonu nasıl bulacağımız
-* Bazı hipotezleri kanıtlamak için matematik ve istatistiklerin sağlam araçlarını nasıl kullanacağımız
-* Verilen bir veri örneği için rastgele değişkenin güven aralıklarını nasıl hesaplayacağımız
+* ortalama, varyans, mod ve çeyrekler gibi verilerin temel istatistiksel özelliklerini
+* normal dağılım da dahil olmak üzere rassal değişkenlerin farklı dağılımlarını
+* farklı özellikler arasındaki korelasyonun nasıl bulunacağını
+* kanıt iddiasında bulunmadan, hipotezlere ilişkin kanıtları değerlendirmek için istatistiksel testlerin nasıl kullanılacağını,
+* bir veri örneklemi verildiğinde rassal değişken için güven aralıklarının nasıl hesaplanacağını
 
-Bu, olasılık ve istatistik içinde var olan konuların kesinlikle kapsamlı bir listesi olmasa da, bu kursa iyi bir başlangıç yapmanız için yeterli olmalıdır.
+Bu, olasılık ve istatistik alanındaki konuların kesinlikle kapsamlı bir listesi olmasa da bu derse iyi bir başlangıç yapmanız için yeterli olmalıdır.
 
 ## 🚀 Meydan Okuma
 
-Defterdeki örnek kodu kullanarak şu hipotezleri test edin:
-1. İlk kaleciler, ikinci kalecilerden daha yaşlıdır.
-2. İlk kaleciler, üçüncü kalecilerden daha uzundur.
-3. Shortstop'lar, ikinci kalecilerden daha uzundur.
+Not defterindeki örnek kodu kullanarak şu hipotezleri de sınayın: 
 
-## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ds/quiz/7)
+1. Birinci kaleciler ikinci kalecilerden daha yaşlıdır
+2. Birinci kaleciler üçüncü kalecilerden daha uzundur
+3. Kısa durdurucular ikinci kalecilerden daha uzundur
 
-## İnceleme ve Kendi Kendine Çalışma
+## [Ders sonu sınavı](https://ff-quizzes.netlify.app/en/ds/quiz/7)
 
-Olasılık ve istatistik, kendi kursunu hak eden çok geniş bir konudur. Teoriye daha derinlemesine dalmak istiyorsanız, aşağıdaki kitaplardan bazılarını okumaya devam edebilirsiniz:
+## Gözden Geçirme ve Bireysel Çalışma
 
-1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) (New York Üniversitesi) tarafından yazılmış harika ders notları [Probability and Statistics for Data Science](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (çevrimiçi olarak mevcut)
-1. [Peter ve Andrew Bruce. Practical Statistics for Data Scientists.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[R'de örnek kod](https://github.com/andrewgbruce/statistics-for-data-scientists)].
-1. [James D. Miller. Statistics for Data Science](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[R'de örnek kod](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
+Olasılık ve istatistik, başlı başına bir dersi hak edecek kadar geniş bir konudur. Kuramı daha derinlemesine incelemek isterseniz aşağıdaki kitaplardan bazılarını okumaya devam edebilirsiniz:
+
+1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) New York Üniversitesi'nden, harika ders notlarına sahiptir [Veri Bilimi için Olasılık ve İstatistik](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (çevrimiçi olarak erişilebilir)
+1. [Peter ve Andrew Bruce. Veri Bilimcileri için Pratik İstatistik.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[R'da örnek kod](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
+1. [James D. Miller. Veri Bilimi için İstatistik](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[R'da örnek kod](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
 
 ## Ödev
 
 [Küçük Diyabet Çalışması](assignment.md)
 
-## Katkılar
+## Katkıda Bulunanlar
 
-Bu ders, [Dmitry Soshnikov](http://soshnikov.com) tarafından ♥️ ile hazırlanmıştır.
+Bu ders ♥️ ile hazırlanmıştır: [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

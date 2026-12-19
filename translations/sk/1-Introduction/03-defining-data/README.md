@@ -4,42 +4,55 @@
 |:---:|
 |Definovanie údajov - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 
-Údaje sú fakty, informácie, pozorovania a merania, ktoré sa používajú na objavovanie a podporu informovaných rozhodnutí. Dátový bod je jediná jednotka údajov v rámci dátovej sady, čo je zbierka dátových bodov. Dátové súbory môžu mať rôzne formáty a štruktúry a zvyčajne sú založené na ich zdroji alebo odkiaľ údaje pochádzajú. Napríklad mesačný zárobok firmy môže byť v tabuľke, ale hodinové údaje o srdcovom tepe z chytrých hodiniek môžu byť vo formáte [JSON](https://stackoverflow.com/a/383699). Je bežné, že dátoví vedci pracujú s rôznymi typmi údajov v rámci dátovej sady.
+Údaje pozostávajú z faktov, pozorovaní a meraní, ktoré sa používajú na skúmanie otázok a podporu informovaných rozhodnutí. Jeden **dátový bod** je jedno pozorovanie alebo hodnota v rámci **súboru údajov**, zbierka súvisiacich údajov. Súbory údajov majú rôzne formáty a štruktúry v závislosti od svojho zdroja a účelu. Napríklad mesačné zárobky môžu byť v tabuľke, zatiaľ čo inteligentné hodinky môžu zaznamenávať merania srdcovej frekvencie v jazyku JavaScript Object Notation (**JSON**), textovom formáte pre pomenované hodnoty a vnorené objekty. Jeden súbor údajov môže obsahovať viacero typov údajov.
 
 Táto lekcia sa zameriava na identifikáciu a klasifikáciu údajov podľa ich charakteristík a zdrojov.
 
+## Ciele učenia a predpoklady
+
+Po úvodných lekciách budete klasifikovať reprezentácie, rozlišovať kvantitatívne údaje od kódov kategórií a vysvetľovať primárne a sekundárne údaje z pohľadu výskumníka. Programovanie nie je potrebné. Precvičujte si zdôvodňovanie klasifikácie namiesto memorovania prípon súborov.
+
 ## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ds/quiz/4)
+
 ## Ako sa údaje opisujú
 
 ### Neupravené údaje
-Neupravené údaje sú údaje, ktoré pochádzajú zo svojho zdroja v pôvodnom stave a neboli analyzované ani organizované. Aby bolo možné pochopiť, čo sa s dátovou sadou deje, je potrebné ich usporiadať do formátu, ktorý môžu pochopiť nielen ľudia, ale aj technológie, ktoré ich budú ďalej analyzovať. Štruktúra dátovej sady popisuje, ako je organizovaná a môže byť klasifikovaná ako štruktúrovaná, neštruktúrovaná alebo pološtruktúrovaná. Tieto typy štruktúr sa líšia v závislosti od zdroja, ale nakoniec zapadajú do týchto troch kategórií.
+
+Nespracované údaje sú údaje uchovávané v podobe, v akej boli zhromaždené, ešte pred transformáciami použitými pri analýze. Už môžu mať určitú štruktúru: pôvodný export údajov zo senzora do CSV je stále nespracovanými údajmi. Pred úpravou skontrolujte zdrojový formát, jednotky a chýbajúce hodnoty a zachovajte si pôvodnú kópiu. Pojmy štruktúrované, čiastočne štruktúrované a neštruktúrované opisujú organizáciu údajov, nie to, či už boli analyzované.
 
 ### Kvantitatívne údaje
+
 Kvantitatívne údaje sú numerické pozorovania v rámci dátovej sady, ktoré sa typicky dajú analyzovať, merať a používať matematicky. Niektoré príklady kvantitatívnych údajov sú: populácia krajiny, výška osoby alebo štvrťročné zárobky firmy. S dodatočnou analýzou by sa kvantitatívne údaje mohli použiť na objavenie sezónnych trendov indexu kvality ovzdušia (AQI) alebo na odhad pravdepodobnosti dopravnej špičky v typický pracovný deň.
 
 ### Kvalitatívne údaje
-Kvalitatívne údaje, známe tiež ako kategorizované údaje, sú údaje, ktoré sa nedajú objektívne merať ako pozorovania kvantitatívnych údajov. Väčšinou ide o rôzne formáty subjektívnych údajov, ktoré zachytávajú kvalitu niečoho, napríklad produktu alebo procesu. Niekedy sú kvalitatívne údaje číselné, ale obvykle sa matematicky nepoužívajú, napríklad telefónne čísla alebo časové značky. Niektoré príklady kvalitatívnych údajov sú: komentáre k videám, značka a model auta alebo obľúbená farba vašich najbližších priateľov. Kvalitatívne údaje by sa mohli použiť na pochopenie toho, ktoré produkty majú spotrebitelia najradšej, alebo na identifikáciu populárnych kľúčových slov v životopisoch pri žiadostiach o zamestnanie.
+
+Kvalitatívne údaje opisujú kategórie alebo vlastnosti, nie množstvá. Kategórie možno objektívne zaznamenať (model auta) alebo subjektívne (názor človeka). Telefónne číslo je identifikátor, nie množstvo: priemerovanie telefónnych čísel nemá užitočný význam. Identifikátory ukladajte ako reťazce, aby sa zachovali úvodné nuly a medzinárodné predvoľby. Časové značky sú časové údaje: rozdiely medzi časovými značkami môžu merať trvanie. Komentáre vo voľnom texte sú kvalitatívnym obsahom, ale nemusia predstavovať pevnú množinu kategórií.
 
 ### Štruktúrované údaje
-Štruktúrované údaje sú údaje organizované do riadkov a stĺpcov, kde každý riadok má rovnaký súbor stĺpcov. Stĺpce predstavujú hodnoty určitého typu a sú identifikované menom, ktoré popisuje, čo hodnota predstavuje, zatiaľ čo riadky obsahujú skutočné hodnoty. Stĺpce často majú špecifické pravidlá alebo obmedzenia pre hodnoty, aby sa zabezpečilo, že hodnoty presne reprezentujú stĺpec. Napríklad si predstavte tabuľku zákazníkov, kde každý riadok musí mať telefónne číslo a tieto telefónne čísla nesmú obsahovať abecedné znaky. Môžu tam byť pravidlá pre stĺpec telefónneho čísla, aby nikdy nebol prázdny a obsahoval len čísla.
+
+Štruktúrované údaje sa riadia definovanou schémou, zvyčajne v podobe riadkov a stĺpcov. Každý stĺpec má pomenovaný význam a očakávaný typ. Validačné pravidlá pomáhajú zaistiť užitočné hodnoty: pole telefónneho čísla môže vyžadovať medzinárodnú predvoľbu a vhodný počet číslic, pričom sa hodnota ukladá ako text, aby sa zachovali `+` a úvodné nuly. Pravidlo by malo zodpovedať účelu a ľuďom, ktorých sa týka, namiesto predpokladu, že formát je rovnaký vo všetkých krajinách.
 
 Výhodou štruktúrovaných údajov je, že môžu byť organizované tak, aby boli prepojené s inými štruktúrovanými údajmi. Avšak pretože sú navrhnuté byť organizované špecifickým spôsobom, zmeny ich celkovej štruktúry môžu byť náročné na realizáciu. Napríklad pridať stĺpec emailovú adresu do tabuľky zákazníkov, kde tento stĺpec nesmie byť prázdny, znamená, že budete musieť vymyslieť spôsob, ako tieto hodnoty pridať k existujúcim riadkom zákazníkov v dátovej sade.
 
-Príklady štruktúrovaných údajov: tabuľky, relačné databázy, telefónne čísla, bankové výpisy
+Príklady štruktúrovaných údajov: tabuľkový procesor s jednotnou tabuľkovou štruktúrou, relačná tabuľka alebo exportované bankové transakcie s pevne stanovenou schémou. Telefónne číslo je hodnota poľa, nie štruktúra súboru údajov; naskenovaný bankový výpis je obrázok, nie tabuľka, kým sa z neho neextrahuje obsah.
 
 ### Neštruktúrované údaje
-Neštruktúrované údaje sa zvyčajne nedajú kategorizovať do riadkov alebo stĺpcov a neobsahujú formát ani súbor pravidiel, ktorým by sa mali riadiť. Pretože neštruktúrované údaje majú menej obmedzení vo svojej štruktúre, je jednoduchšie pridávať nové informácie v porovnaní so štruktúrovanou dátovou sadou. Ak senzor zaznamenávajúci údaje o barometrickom tlaku každé 2 minúty dostane aktualizáciu, ktorá mu umožní merať a zaznamenať teplotu, nemusí meniť existujúce údaje, ak sú neštruktúrované. Avšak to môže spôsobiť, že analýza alebo skúmanie takýchto údajov bude trvať dlhšie. Napríklad vedec, ktorý chce získať priemernú teplotu za predchádzajúci mesiac zo senzorových údajov, objaví, že senzor zaznamenal v niektorých údajoch "e" na označenie, že bol poškodený, namiesto typického čísla, čo znamená, že údaje sú neúplné.
+
+Neštruktúrovaný obsah sa nedá priamo zaradiť do pevnej tabuľky polí. Príkladmi sú text v komentári zákazníka, zvuková nahrávka alebo fotografia. Tieto súbory majú stále technické formáty a pravidlá kódovania; „neštruktúrovaný“ neznamená „bez akejkoľvek štruktúry.“
+
+Ak chcete tento obsah analyzovať ako tabuľku, môžete najprv extrahovať vlastnosti, ako sú počty slov alebo rozmery obrázkov. Pôvodný obsah zachovajte a zdokumentujte, ako ste tieto vlastnosti odvodili. Záznam zo senzora s pomenovanými poľami pre teplotu a tlak má zvyčajne štruktúrovanú alebo čiastočne štruktúrovanú podobu, aj keď niektoré hodnoty chýbajú alebo sú neplatné.
 
 Príklady neštruktúrovaných údajov: textové súbory, textové správy, video súbory
 
 ### Pološtruktúrované údaje
+
 Pološtruktúrované údaje majú charakteristiky, ktoré ich robia kombináciou štruktúrovaných a neštruktúrovaných údajov. Zvyčajne nezodpovedajú formátu riadkov a stĺpcov, ale sú organizované spôsobom, ktorý sa považuje za štruktúrovaný a môžu nasledovať pevný formát alebo súbor pravidiel. Štruktúra sa líši medzi zdrojmi, od dobre definovanej hierarchie až po niečo flexibilnejšie, čo umožňuje ľahkú integráciu nových informácií. Metadáta sú indikátory, ktoré pomáhajú rozhodnúť, ako sú údaje organizované a uložené, a majú rôzne názvy podľa typu údajov. Niektoré bežné názvy metadát sú značky, prvky, entity a atribúty. Napríklad typická emailová správa má predmet, telo a súbor príjemcov a môže byť organizovaná podľa toho, kto ju poslal alebo kedy bola odoslaná.
 
-Príklady pološtruktúrovaných údajov: HTML, CSV súbory, JavaScript Object Notation (JSON)
+Príklady polostruktúrovaných údajov: HTML a vnorený zápis JavaScript Object Notation (JSON). Súbor CSV s konzistentnými stĺpcami je zvyčajne štruktúrovanými tabuľkovými údajmi; dokument JSON môže tiež zodpovedať prísnej schéme. Klasifikujte skutočnú reprezentáciu a polia, nie iba príponu názvu súboru. Jedna množina údajov môže obsahovať kvantitatívne hodnoty, kategorické identifikátory a neštruktúrované komentáre.
 
 ## Zdroje údajov
 
-Zdroj údajov je počiatočné miesto, kde boli údaje vytvorené alebo kde „žijú“, a líši sa v závislosti od toho, ako a kedy boli zozbierané. Údaje generované používateľmi sa nazývajú primárne údaje, zatiaľ čo sekundárne údaje pochádzajú zo zdroja, ktorý údaje zhromaždil na všeobecné použitie. Napríklad skupina vedcov zhromažďujúcich pozorovania v dažďovom pralese sa považuje za primárny zdroj, a ak sa rozhodnú zdieľať tieto údaje s inými vedcami, budú pre týchto používateľov sekundárne.
+Zdroj údajov je miesto, kde sa údaje vytvorili alebo získali. **Primárne údaje** sa zhromažďujú priamo pre aktuálnu štúdiu výskumníka; **sekundárne údaje** boli zhromaždené predtým alebo niekým iným a znova sa používajú. Rozdiel závisí od toho, kto kladie otázku a prečo boli údaje zhromaždené, nie od toho, či prišli cez API alebo v súbore. Pozorovania dažďového pralesa môžu byť primárnymi údajmi pre tím terénneho výskumu a sekundárnymi údajmi pre iný tím, ktorý ich opätovne používa.
 
 Databázy sú bežným zdrojom a spoľahnú sa na systém správy databáz na hosťovanie a údržbu údajov, kde používatelia používajú príkazy nazývané dotazy na prieskum údajov. Súbory ako zdroje údajov môžu byť audio, obrazové a video súbory, ako aj tabuľky ako Excel. Internetové zdroje sú bežným miestom na ukladanie údajov, kde sa nachádzajú databázy aj súbory. Aplikačné programovacie rozhrania, známe ako API, umožňujú programátorom vytvárať spôsoby zdieľania údajov s externými používateľmi cez internet, zatiaľ čo proces webového škrabania získava údaje z webovej stránky. [Lekcie v sekcii Práca s údajmi](../../../../../../../../../2-Working-With-Data) sa zameriavajú na používanie rôznych zdrojov údajov.
 
@@ -54,10 +67,10 @@ V tejto lekcii sme sa naučili:
 
 ## 🚀 Výzva
 
-Kaggle je vynikajúci zdroj otvorených dátových súborov. Použite [nástroj na vyhľadávanie datasetov](https://www.kaggle.com/datasets) na nájdenie niekoľkých zaujímavých datasetov a klasifikujte 3-5 datasetov podľa týchto kritérií:
+Použite nástroj Kaggle na vyhľadávanie [súborov údajov](https://www.kaggle.com/datasets) a nájdite 3–5 súborov údajov. Skontrolujte licenciu a požiadavky na prístup pri každom z nich a potom klasifikujte ich skutočný obsah:
 
-- Sú údaje kvantitatívne alebo kvalitatívne?
-- Sú údaje štruktúrované, neštruktúrované alebo pološtruktúrované?
+- Ktoré polia sú kvantitatívne, kvalitatívne alebo časové? Súbor údajov môže obsahovať všetky tri typy.
+- Sú údaje štruktúrované, neštruktúrované alebo polostruktúrované?
 
 ## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ds/quiz/5)
 

@@ -1,147 +1,180 @@
 # Ilmu Data di Dunia Nyata
 
-| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/20-DataScience-RealWorld.976976229ee11342.webp) |
+| ![ Catatan sketsa oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
-|               Ilmu Data di Dunia Nyata - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_               |
+|               Ilmu Data di Dunia Nyata - _Catatan sketsa oleh [@nitya](https://twitter.com/nitya)_               |
 
-Kita hampir sampai di akhir perjalanan pembelajaran ini!
+Kita hampir sampai di akhir perjalanan belajar ini!
 
-Kita mulai dengan definisi ilmu data dan etika, mengeksplorasi berbagai alat & teknik untuk analisis dan visualisasi data, meninjau siklus hidup ilmu data, dan melihat bagaimana skalabilitas dan otomatisasi alur kerja ilmu data dapat dilakukan dengan layanan komputasi awan. Jadi, Anda mungkin bertanya: _"Bagaimana tepatnya saya dapat menerapkan semua pembelajaran ini ke dalam konteks dunia nyata?"_
+Kita memulai dengan definisi ilmu data dan etika, menjelajahi berbagai alat dan teknik untuk analisis dan visualisasi data, meninjau siklus hidup ilmu data, serta melihat cara meningkatkan skala dan mengotomatisasi alur kerja ilmu data dengan layanan komputasi awan. Jadi, Anda mungkin bertanya-tanya: _"Bagaimana tepatnya saya menerapkan semua yang telah dipelajari ini dalam konteks dunia nyata?"_
 
-Dalam pelajaran ini, kita akan mengeksplorasi aplikasi ilmu data di dunia nyata di berbagai industri dan menyelami contoh spesifik dalam konteks penelitian, humaniora digital, dan keberlanjutan. Kita juga akan melihat peluang proyek mahasiswa dan menyimpulkan dengan sumber daya yang berguna untuk membantu Anda melanjutkan perjalanan pembelajaran Anda!
+Dalam pelajaran ini, kita akan menjelajahi penerapan ilmu data di berbagai industri dan mendalami contoh-contoh khusus dalam konteks penelitian, humaniora digital, dan keberlanjutan. Kita akan melihat peluang proyek bagi siswa dan menutupnya dengan sumber daya yang berguna untuk membantu Anda melanjutkan perjalanan belajar!
 
-## Kuis Pra-Kuliah
+## Kuis Prakuliah
 
-## [Kuis pra-kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/38)
+## [Kuis prakuliah](https://ff-quizzes.netlify.app/en/ds/quiz/38)
 
 ## Ilmu Data + Industri
 
-Berkat demokratisasi AI, pengembang kini lebih mudah merancang dan mengintegrasikan pengambilan keputusan berbasis AI serta wawasan berbasis data ke dalam pengalaman pengguna dan alur kerja pengembangan. Berikut beberapa contoh bagaimana ilmu data "diterapkan" dalam aplikasi dunia nyata di berbagai industri:
+Berkat demokratisasi AI, pengembang kini lebih mudah merancang dan mengintegrasikan pengambilan keputusan berbasis AI dan wawasan berbasis data ke dalam pengalaman pengguna dan alur kerja pengembangan. Berikut beberapa contoh bagaimana ilmu data "diterapkan" dalam aplikasi dunia nyata di berbagai industri:
 
- * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) menggunakan ilmu data untuk menghubungkan istilah pencarian dengan tren flu. Meskipun pendekatan ini memiliki kekurangan, hal ini meningkatkan kesadaran akan kemungkinan (dan tantangan) prediksi kesehatan berbasis data.
+ * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) menggunakan ilmu data untuk mengaitkan istilah pencarian dengan tren flu. Meskipun pendekatan ini memiliki kelemahan, pendekatan tersebut meningkatkan kesadaran akan kemungkinan (dan tantangan) prediksi layanan kesehatan berbasis data.
 
- * [Prediksi Rute UPS](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) - menjelaskan bagaimana UPS menggunakan ilmu data dan pembelajaran mesin untuk memprediksi rute optimal untuk pengiriman, dengan mempertimbangkan kondisi cuaca, pola lalu lintas, tenggat waktu pengiriman, dan lainnya.
+ * [Prediksi Rute UPS](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) - menjelaskan cara UPS menggunakan ilmu data dan pembelajaran mesin untuk memprediksi rute pengiriman yang optimal, dengan mempertimbangkan kondisi cuaca, pola lalu lintas, tenggat pengiriman, dan lainnya.
 
- * [Visualisasi Rute Taksi NYC](http://chriswhong.github.io/nyctaxi/) - data yang dikumpulkan menggunakan [Freedom Of Information Laws](https://chriswhong.com/open-data/foil_nyc_taxi/) membantu memvisualisasikan satu hari dalam kehidupan taksi NYC, membantu kita memahami bagaimana mereka menavigasi kota yang sibuk, pendapatan yang mereka hasilkan, dan durasi perjalanan selama periode 24 jam.
+ * [Visualisasi Rute Taksi NYC](http://chriswhong.github.io/nyctaxi/) - data yang dikumpulkan menggunakan [Undang-Undang Kebebasan Informasi](https://chriswhong.com/open-data/foil_nyc_taxi/) membantu memvisualisasikan aktivitas taksi NYC selama sehari, sehingga kita dapat memahami cara taksi menavigasi kota yang sibuk, pendapatan yang dihasilkan, dan durasi perjalanan selama setiap periode 24 jam.
 
- * [Uber Data Science Workbench](https://eng.uber.com/dsw/) - menggunakan data (lokasi penjemputan & pengantaran, durasi perjalanan, rute yang disukai, dll.) yang dikumpulkan dari jutaan perjalanan Uber *setiap hari* untuk membangun alat analitik data yang membantu dalam penentuan harga, keselamatan, deteksi penipuan, dan keputusan navigasi.
+ * [Uber Data Science Workbench](https://eng.uber.com/dsw/) - menggunakan data (tentang lokasi penjemputan dan pengantaran, durasi perjalanan, rute pilihan, dan sebagainya) yang dikumpulkan dari jutaan perjalanan Uber *setiap hari* untuk membangun alat analitik data yang membantu pengambilan keputusan terkait harga, keselamatan, deteksi penipuan, dan navigasi.
 
- * [Analitik Olahraga](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) - berfokus pada _analitik prediktif_ (analisis tim dan pemain - seperti [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) - dan manajemen penggemar) dan _visualisasi data_ (dasbor tim & penggemar, permainan, dll.) dengan aplikasi seperti pencarian bakat, perjudian olahraga, dan manajemen inventaris/venue.
+ * [Analitik Olahraga](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) - berfokus pada _analitik prediktif_ (analisis tim dan pemain - contohnya [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) - dan pengelolaan penggemar) serta _visualisasi data_ (dasbor tim dan penggemar, pertandingan, dan sebagainya) dengan penerapan seperti pencarian bakat, perjudian olahraga, dan pengelolaan inventaris/tempat pertandingan.
 
- * [Ilmu Data di Perbankan](https://data-flair.training/blogs/data-science-in-banking/) - menyoroti nilai ilmu data di industri keuangan dengan aplikasi mulai dari pemodelan risiko dan deteksi penipuan, hingga segmentasi pelanggan, prediksi waktu nyata, dan sistem rekomendasi. Analitik prediktif juga mendorong langkah-langkah penting seperti [skor kredit](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
+ * [Ilmu Data dalam Perbankan](https://data-flair.training/blogs/data-science-in-banking/) - menyoroti nilai ilmu data dalam industri keuangan dengan penerapan mulai dari pemodelan risiko dan deteksi penipuan hingga segmentasi pelanggan, prediksi waktu nyata, dan sistem rekomendasi. Analitik prediktif juga mendukung ukuran penting seperti [skor kredit](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
 
- * [Ilmu Data di Kesehatan](https://data-flair.training/blogs/data-science-in-healthcare/) - menyoroti aplikasi seperti pencitraan medis (misalnya, MRI, X-Ray, CT-Scan), genomik (sekuensing DNA), pengembangan obat (penilaian risiko, prediksi keberhasilan), analitik prediktif (perawatan pasien & logistik pasokan), pelacakan & pencegahan penyakit, dll.
+ * [Ilmu Data dalam Layanan Kesehatan](https://data-flair.training/blogs/data-science-in-healthcare/) - menyoroti penerapan seperti pencitraan medis (misalnya, MRI, X-Ray, CT-Scan), genomika (pengurutan DNA), pengembangan obat (penilaian risiko, prediksi keberhasilan), analitik prediktif (perawatan pasien dan logistik pasokan), pelacakan dan pencegahan penyakit, dan sebagainya.
 
-![Aplikasi Ilmu Data di Dunia Nyata](../../../../translated_images/id/data-science-applications.4e5019cd8790ebac.webp) Kredit Gambar: [Data Flair: 6 Amazing Data Science Applications ](https://data-flair.training/blogs/data-science-applications/)
+![Penerapan Ilmu Data di Dunia Nyata](../../../../translated_images/id/data-science-applications.4e5019cd8790ebac.webp) Kredit Gambar: [Data Flair: 6 Penerapan Ilmu Data yang Menakjubkan ](https://data-flair.training/blogs/data-science-applications/)
 
-Gambar tersebut menunjukkan domain lain dan contoh penerapan teknik ilmu data. Ingin mengeksplorasi aplikasi lainnya? Lihat bagian [Review & Self Study](../../../../6-Data-Science-In-Wild/20-Real-World-Examples) di bawah ini.
+Gambar ini menunjukkan bidang dan contoh lain penerapan teknik ilmu data. Ingin menjelajahi penerapan lainnya? Lihat bagian [Tinjauan dan Belajar Mandiri](?id=review-amp-self-study) di bawah ini.
 
 ## Ilmu Data + Penelitian
 
-| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/20-DataScience-Research.da434814c51b4ef8.webp) |
+| ![ Catatan sketsa oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Ilmu Data & Penelitian - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_              |
+|              Ilmu Data dan Penelitian - _Catatan sketsa oleh [@nitya](https://twitter.com/nitya)_              |
 
-Sementara aplikasi dunia nyata sering kali berfokus pada kasus penggunaan industri dalam skala besar, aplikasi dan proyek _penelitian_ dapat berguna dari dua perspektif:
+Meskipun penerapan di dunia nyata sering berfokus pada kasus penggunaan industri berskala besar, _penelitian_ dan proyeknya dapat bermanfaat dari dua sudut pandang:
 
-* _peluang inovasi_ - mengeksplorasi prototipe cepat konsep lanjutan dan pengujian pengalaman pengguna untuk aplikasi generasi berikutnya.
-* _tantangan penerapan_ - menyelidiki potensi bahaya atau konsekuensi yang tidak diinginkan dari teknologi ilmu data dalam konteks dunia nyata.
+* _peluang inovasi_ - menjelajahi pembuatan prototipe cepat untuk konsep-konsep canggih dan pengujian pengalaman pengguna bagi aplikasi generasi berikutnya.
+* _tantangan penerapan_ - menyelidiki potensi kerugian atau konsekuensi yang tidak diinginkan dari teknologi ilmu data dalam konteks dunia nyata.
 
-Bagi mahasiswa, proyek penelitian ini dapat memberikan peluang pembelajaran dan kolaborasi yang dapat meningkatkan pemahaman Anda tentang topik tersebut, serta memperluas kesadaran dan keterlibatan Anda dengan orang atau tim yang relevan yang bekerja di bidang yang diminati. Jadi, seperti apa proyek penelitian itu dan bagaimana mereka dapat memberikan dampak?
+Bagi siswa, proyek penelitian ini dapat memberikan peluang belajar dan berkolaborasi yang meningkatkan pemahaman tentang topik tersebut, serta memperluas wawasan dan keterlibatan dengan orang atau tim yang bekerja di bidang yang diminati. Jadi, seperti apa proyek penelitian itu dan bagaimana proyek tersebut dapat memberikan dampak?
 
-Mari kita lihat satu contoh - [MIT Gender Shades Study](http://gendershades.org/overview.html) dari Joy Buolamwini (MIT Media Labs) dengan [makalah penelitian utama](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) yang ditulis bersama dengan Timnit Gebru (saat itu di Microsoft Research) yang berfokus pada:
+Mari kita lihat satu contoh - [Studi MIT Gender Shades](http://gendershades.org/overview.html) oleh Joy Buolamwini (MIT Media Labs) dengan [makalah penelitian utamanya](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) yang ditulis bersama Timnit Gebru (saat itu di Microsoft Research) yang berfokus pada 
 
- * **Apa:** Tujuan proyek penelitian adalah _mengevaluasi bias yang ada dalam algoritma analisis wajah otomatis dan dataset_ berdasarkan jenis kelamin dan warna kulit.
- * **Mengapa:** Analisis wajah digunakan di area seperti penegakan hukum, keamanan bandara, sistem perekrutan, dan lainnya - konteks di mana klasifikasi yang tidak akurat (misalnya, karena bias) dapat menyebabkan potensi kerugian ekonomi dan sosial bagi individu atau kelompok yang terkena dampak. Memahami (dan menghilangkan atau mengurangi) bias adalah kunci untuk keadilan dalam penggunaan.
- * **Bagaimana:** Peneliti menyadari bahwa tolok ukur yang ada sebagian besar menggunakan subjek berkulit terang, dan mengkurasi dataset baru (1000+ gambar) yang _lebih seimbang_ berdasarkan jenis kelamin dan warna kulit. Dataset ini digunakan untuk mengevaluasi akurasi tiga produk klasifikasi gender (dari Microsoft, IBM & Face++).
+ * **Apa:** Tujuan proyek penelitian ini adalah _mengevaluasi bias dalam algoritma dan kumpulan data analisis wajah otomatis_ berdasarkan gender dan jenis kulit. 
+ * **Mengapa:** Analisis wajah digunakan dalam bidang seperti penegakan hukum, keamanan bandara, sistem perekrutan, dan lainnya - konteks di mana klasifikasi yang tidak akurat (misalnya, akibat bias) dapat menimbulkan kerugian ekonomi dan sosial bagi individu atau kelompok yang terdampak. Memahami (dan menghilangkan atau mengurangi) bias merupakan kunci keadilan dalam penggunaannya.
+ * **Bagaimana:** Peneliti menyadari bahwa tolok ukur yang ada sebagian besar menggunakan subjek berkulit lebih terang, lalu menyusun kumpulan data baru (lebih dari 1000 gambar) yang _lebih seimbang_ berdasarkan gender dan jenis kulit. Kumpulan data tersebut digunakan untuk mengevaluasi akurasi tiga produk klasifikasi gender (dari Microsoft, IBM dan Face++). 
 
-Hasil menunjukkan bahwa meskipun akurasi klasifikasi keseluruhan baik, terdapat perbedaan yang mencolok dalam tingkat kesalahan antara berbagai subkelompok - dengan **kesalahan penggolongan gender** lebih tinggi pada perempuan atau orang dengan warna kulit lebih gelap, yang menunjukkan adanya bias.
+Hasilnya menunjukkan bahwa meskipun akurasi klasifikasi secara keseluruhan baik, terdapat perbedaan tingkat kesalahan yang nyata di antara berbagai subkelompok - dengan **kesalahan identifikasi gender** yang lebih tinggi pada perempuan atau orang dengan jenis kulit lebih gelap, yang menunjukkan adanya bias.
 
-**Hasil Utama:** Meningkatkan kesadaran bahwa ilmu data membutuhkan lebih banyak _dataset yang representatif_ (subkelompok yang seimbang) dan lebih banyak _tim yang inklusif_ (latar belakang yang beragam) untuk mengenali dan menghilangkan atau mengurangi bias seperti ini lebih awal dalam solusi AI. Upaya penelitian seperti ini juga berperan penting dalam banyak organisasi dalam mendefinisikan prinsip dan praktik untuk _AI yang bertanggung jawab_ guna meningkatkan keadilan di seluruh produk dan proses AI mereka.
+**Hasil Utama:** Meningkatkan kesadaran bahwa ilmu data membutuhkan _kumpulan data yang lebih representatif_ (subkelompok yang seimbang) dan _tim yang lebih inklusif_ (dengan latar belakang yang beragam) untuk mengenali dan menghilangkan atau mengurangi bias tersebut lebih awal dalam solusi AI. Upaya penelitian seperti ini juga berperan penting dalam membantu banyak organisasi menetapkan prinsip dan praktik untuk _AI yang bertanggung jawab_ guna meningkatkan keadilan di seluruh produk dan proses AI mereka.
 
-**Ingin mempelajari upaya penelitian yang relevan di Microsoft?**
 
-* Lihat [Proyek Penelitian Microsoft](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) tentang Kecerdasan Buatan.
-* Jelajahi proyek mahasiswa dari [Microsoft Research Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/).
-* Lihat proyek [Fairlearn](https://fairlearn.org/) dan inisiatif [AI yang Bertanggung Jawab](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6).
+**Ingin mempelajari upaya penelitian terkait di Microsoft?** 
+
+* Lihat [Proyek Microsoft Research](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) tentang Kecerdasan Buatan.
+* Jelajahi proyek siswa dari [Microsoft Research Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/).
+* Lihat proyek [Fairlearn](https://fairlearn.org/) dan inisiatif [AI yang Bertanggung Jawab](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) tersebut.
+
+
 
 ## Ilmu Data + Humaniora
 
-| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
+| ![ Catatan sketsa oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Ilmu Data & Humaniora Digital - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_              |
+|              Ilmu Data dan Humaniora Digital - _Catatan sketsa oleh [@nitya](https://twitter.com/nitya)_              |
 
-Humaniora Digital [didefinisikan](https://digitalhumanities.stanford.edu/about-dh-stanford) sebagai "sebuah kumpulan praktik dan pendekatan yang menggabungkan metode komputasi dengan penyelidikan humanistik". [Proyek Stanford](https://digitalhumanities.stanford.edu/projects) seperti _"rebooting history"_ dan _"poetic thinking"_ menggambarkan hubungan antara [Humaniora Digital dan Ilmu Data](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) - menekankan teknik seperti analisis jaringan, visualisasi informasi, analisis spasial dan teks yang dapat membantu kita meninjau kembali dataset sejarah dan sastra untuk mendapatkan wawasan dan perspektif baru.
 
-*Ingin mengeksplorasi dan memperluas proyek di bidang ini?*
+Humaniora Digital [telah didefinisikan](https://digitalhumanities.stanford.edu/about-dh-stanford) sebagai "kumpulan praktik dan pendekatan yang menggabungkan metode komputasi dengan penyelidikan humanistik". [Proyek Stanford](https://digitalhumanities.stanford.edu/projects) seperti _"memulai ulang sejarah"_ dan _"pemikiran puitis"_ menggambarkan hubungan antara [Humaniora Digital dan Ilmu Data](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) - dengan menekankan teknik seperti analisis jaringan, visualisasi informasi, analisis spasial, dan analisis teks yang dapat membantu kita meninjau kembali kumpulan data sejarah dan sastra untuk memperoleh wawasan dan perspektif baru.
 
-Lihat ["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) - contoh hebat dari [Jen Looper](https://twitter.com/jenlooper) yang bertanya bagaimana kita dapat menggunakan ilmu data untuk meninjau kembali puisi yang sudah dikenal dan mengevaluasi ulang maknanya serta kontribusi penulisnya dalam konteks baru. Misalnya, _bisakah kita memprediksi musim di mana sebuah puisi ditulis dengan menganalisis nada atau sentimennya_ - dan apa yang hal ini katakan tentang keadaan pikiran penulis selama periode tersebut?
+*Ingin menjelajahi dan mengembangkan proyek di bidang ini?*
 
-Untuk menjawab pertanyaan itu, kita mengikuti langkah-langkah siklus hidup ilmu data:
- * [`Akuisisi Data`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - untuk mengumpulkan dataset yang relevan untuk analisis. Pilihan termasuk menggunakan API (misalnya, [Poetry DB API](https://poetrydb.org/index.html)) atau scraping halaman web (misalnya, [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) menggunakan alat seperti [Scrapy](https://scrapy.org/).
- * [`Pembersihan Data`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - menjelaskan bagaimana teks dapat diformat, disanitasi, dan disederhanakan menggunakan alat dasar seperti Visual Studio Code dan Microsoft Excel.
- * [`Analisis Data`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - menjelaskan bagaimana kita dapat mengimpor dataset ke dalam "Notebook" untuk analisis menggunakan paket Python (seperti pandas, numpy, dan matplotlib) untuk mengorganisasi dan memvisualisasikan data.
- * [`Analisis Sentimen`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - menjelaskan bagaimana kita dapat mengintegrasikan layanan cloud seperti Text Analytics, menggunakan alat low-code seperti [Power Automate](https://flow.microsoft.com/en-us/) untuk alur kerja pemrosesan data otomatis.
+Lihat ["Emily Dickinson dan Metrum Suasana Hati"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671), panduan historis oleh [Jen Looper](https://twitter.com/jenlooper). Panduan ini mengeksplorasi bagaimana analisis teks dapat membantu kita mengajukan pertanyaan baru tentang puisi yang sudah dikenal, seperti apakah skor sentimen berbeda di antara puisi yang dikaitkan dengan musim yang berbeda. Skor sentimen menggambarkan interpretasi model terhadap teks: skor tersebut tidak menetapkan kondisi mental penulis atau menunjukkan bahwa suatu musim menyebabkan perubahan nada.
 
-Menggunakan alur kerja ini, kita dapat mengeksplorasi dampak musiman pada sentimen puisi, dan membantu kita membentuk perspektif kita sendiri tentang penulisnya. Cobalah sendiri - lalu perluas notebook untuk mengajukan pertanyaan lain atau memvisualisasikan data dengan cara baru!
+Gunakan panduan ini untuk membahas tahapan siklus hidup berikut, alih-alih menganggap pengaturan layanan lamanya sebagai petunjuk penerapan saat ini:
 
-> Anda dapat menggunakan beberapa alat dalam [Digital Humanities toolkit](https://github.com/Digital-Humanities-Toolkit) untuk mengejar jalur penyelidikan ini.
+ * [`Data Acquisition`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - untuk mengumpulkan kumpulan data yang relevan untuk analisis. Pilihannya termasuk menggunakan API ( misalnya, [Poetry DB API](https://poetrydb.org/index.html)) atau melakukan scraping halaman web  (misalnya, [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) menggunakan alat seperti [Scrapy](https://scrapy.org/).
+ * [`Data Cleaning`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - menjelaskan cara teks dapat diformat, dibersihkan, dan disederhanakan menggunakan alat dasar seperti Visual Studio Code dan Microsoft Excel.
+ * [`Data Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - menjelaskan cara kita mengimpor kumpulan data ke dalam "Notebooks" untuk dianalisis menggunakan paket Python (seperti pandas, numpy, dan matplotlib) untuk mengatur dan memvisualisasikan data.
+ * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - menggambarkan integrasi Text Analytics historis. Bandingkan hasilnya dengan pembacaan puisi oleh manusia dan pertimbangkan bagaimana bahasa kiasan, konteks sejarah, dan bias seleksi memengaruhi interpretasi.
+
+Analisis sentimen dan penambangan opini Azure Language [dijadwalkan dihentikan pada 31 Maret 2029](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview). Panduan layanan mengarahkan proyek baru ke Microsoft Foundry. Untuk pengantar opsional tentang topik terpisah tersebut, lihat [Generative AI untuk Pemula](https://github.com/microsoft/generative-ai-for-beginners); pelajaran komputasi awan dalam kursus ini tetap menggunakan Azure Machine Learning klasik.
+
+Gunakan teknik analisis dan visualisasi lokal dari pelajaran sebelumnya untuk membandingkan pola teks, mendokumentasikan ketidakpastian, dan mengajukan pertanyaan lain. Penerapan di cloud tidak diperlukan untuk diskusi ini.
+
+> Anda dapat menggunakan beberapa alat dalam [perangkat Humaniora Digital](https://github.com/Digital-Humanities-Toolkit) untuk menelusuri berbagai arah penyelidikan ini
+
 
 ## Ilmu Data + Keberlanjutan
 
-| ![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/20-DataScience-Sustainability.d4097bc684431da6.webp) |
+Untuk kegiatan ini, gunakan pelajaran tentang siklus hidup dan visualisasi untuk mengevaluasi
+contoh geospasial publik. Anda akan mencatat kueri dengan batasan tertentu, menafsirkan
+visualisasi, dan menjelaskan keterbatasannya. Peramban sudah cukup; tugas ini
+juga menawarkan tinjauan luring ketika layanan publik tidak dapat digunakan.
+
+| ![ Catatan sketsa oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Ilmu Data & Keberlanjutan - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_              |
+|              Ilmu Data dan Keberlanjutan - _Catatan sketsa oleh [@nitya](https://twitter.com/nitya)_              |
 
-[Agenda 2030 untuk Pembangunan Berkelanjutan](https://sdgs.un.org/2030agenda) - yang diadopsi oleh semua anggota Perserikatan Bangsa-Bangsa pada tahun 2015 - mengidentifikasi 17 tujuan termasuk yang berfokus pada **Melindungi Planet** dari degradasi dan dampak perubahan iklim. Inisiatif [Keberlanjutan Microsoft](https://www.microsoft.com/en-us/sustainability) mendukung tujuan-tujuan ini dengan mengeksplorasi cara-cara di mana solusi teknologi dapat mendukung dan membangun masa depan yang lebih berkelanjutan dengan [fokus pada 4 tujuan](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - menjadi karbon negatif, air positif, nol limbah, dan bio-diversitas pada tahun 2030.
+Agenda [2030 untuk Pembangunan Berkelanjutan](https://sdgs.un.org/2030agenda) - yang diadopsi oleh seluruh anggota Perserikatan Bangsa-Bangsa pada tahun 2015 - menetapkan 17 tujuan, termasuk tujuan yang berfokus pada **Perlindungan Planet** dari degradasi dan dampak perubahan iklim. Inisiatif [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) mendukung tujuan-tujuan ini dengan menjelajahi cara solusi teknologi dapat mendukung dan membangun masa depan yang lebih berkelanjutan dengan [berfokus pada 4 tujuan](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - menjadi negatif karbon, positif air, tanpa limbah, dan berkeanekaragaman hayati pada tahun 2030.
 
-Mengatasi tantangan ini secara skala besar dan tepat waktu membutuhkan pemikiran skala cloud - dan data dalam jumlah besar. Inisiatif [Planetary Computer](https://planetarycomputer.microsoft.com/) menyediakan 4 komponen untuk membantu ilmuwan data dan pengembang dalam upaya ini:
+Mengatasi tantangan ini memerlukan pilihan yang cermat mengenai skala dan bukti.
+Mulailah dengan [Katalog Planetary Computer](https://planetarycomputer.microsoft.com/catalog)
+dan [Explorer](https://planetarycomputer.microsoft.com/explore)publik, bukan
+lingkungan komputasi berbayar. Dengan [STAC API](https://planetarycomputer.microsoft.com/docs/reference/stac/)
+Anda dapat mencari metadata berdasarkan lokasi dan tanggal. STAC berarti SpatioTemporal Asset
+Catalog: cara standar untuk menjelaskan di mana dan kapan observasi geospasial tersedia.
 
- * [Katalog Data](https://planetarycomputer.microsoft.com/catalog) - dengan petabyte data Sistem Bumi (gratis & di-host di Azure).
- * [Planetary API](https://planetarycomputer.microsoft.com/docs/reference/stac/) - untuk membantu pengguna mencari data yang relevan di berbagai ruang dan waktu.
- * [Hub](https://planetarycomputer.microsoft.com/docs/overview/environment/) - lingkungan terkelola untuk ilmuwan memproses dataset geospasial besar.
- * [Aplikasi](https://planetarycomputer.microsoft.com/applications) - menampilkan kasus penggunaan & alat untuk wawasan keberlanjutan.
-**Proyek Planetary Computer saat ini dalam tahap pratinjau (per September 2021)** - berikut cara Anda dapat mulai berkontribusi pada solusi keberlanjutan menggunakan ilmu data.
+Sebagai contoh dengan batasan tertentu, periksa
+[Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2),
+pilih area kecil di sekitar Seattle dan rentang tanggal pada Juli 2023, lalu render satu
+citra. Catat koleksi/ID item, area, tanggal, kanal, dan pilihan rendering.
+Tutupan awan, resolusi sensor, musim, dan skala warna yang dipilih semuanya dapat memengaruhi
+kesimpulan yang dapat Anda tarik. Satu gambar tidak membuktikan adanya tren iklim.
 
-* [Ajukan akses](https://planetarycomputer.microsoft.com/account/request) untuk memulai eksplorasi dan terhubung dengan rekan-rekan.
-* [Jelajahi dokumentasi](https://planetarycomputer.microsoft.com/docs/overview/about) untuk memahami dataset dan API yang didukung.
-* Jelajahi aplikasi seperti [Pemantauan Ekosistem](https://analytics-lab.org/ecosystemmonitoring/) untuk mendapatkan inspirasi ide aplikasi.
+Bagian [tugas](assignment.md) mencakup kueri metadata publik untuk satu item dan
+alternatif berupa ilustrasi lokal. Keduanya tidak memerlukan langganan Azure atau akun
+Hub. Baca lisensi dan atribusi penyedia setiap koleksi sebelum menyalin
+aset; akses publik tidak berarti setiap kumpulan data memiliki ketentuan penggunaan ulang yang sama.
+Pengunduhan raster berukuran besar, pemrosesan, dan transfer data keluar tetap dapat menimbulkan biaya.
 
-Pikirkan bagaimana Anda dapat menggunakan visualisasi data untuk mengungkapkan atau memperkuat wawasan yang relevan dalam bidang seperti perubahan iklim dan deforestasi. Atau pikirkan bagaimana wawasan tersebut dapat digunakan untuk menciptakan pengalaman pengguna baru yang memotivasi perubahan perilaku menuju gaya hidup yang lebih berkelanjutan.
+Pada 11 Desember 2026, API katalog publik mengembalikan
+metadata untuk contoh dengan batasan tersebut, dan `rendered_preview` PNG-nya diambil serta diperiksa secara visual.
+Hal itu mengonfirmasi jalur API publik/pratinjau untuk satu citra, bukan setiap koleksi atau
+antarmuka Explorer interaktif. Halaman Katalog/Explorer mengembalikan kerangka aplikasi
+JavaScript; hal itu saja **tidak** memvalidasi interaksi di peramban.
+[Planetary Computer Hub dihentikan pada 6 Juni 2024](https://github.com/microsoft/PlanetaryComputer/discussions/347);
+pemberitahuan penghentiannya membedakan layanan komputasi terkelola tersebut dari
+data dan API publik. Petunjuk Hub lama bukan prasyarat untuk pelajaran ini.
+  
+Pikirkan bagaimana Anda dapat menggunakan visualisasi data untuk mengungkap atau memperkuat wawasan yang relevan tentang berbagai topik seperti perubahan iklim dan deforestasi. Atau pikirkan bagaimana wawasan dapat digunakan untuk menciptakan pengalaman pengguna baru yang mendorong perubahan perilaku demi kehidupan yang lebih berkelanjutan. 
 
-## Ilmu Data + Mahasiswa
+## Sains Data + Mahasiswa
 
-Kami telah membahas aplikasi dunia nyata di industri dan penelitian, serta mengeksplorasi contoh aplikasi ilmu data dalam humaniora digital dan keberlanjutan. Jadi, bagaimana Anda dapat membangun keterampilan Anda dan berbagi keahlian sebagai pemula dalam ilmu data?
+Kita telah membahas penerapan di dunia nyata dalam industri dan penelitian, serta menelusuri contoh penerapan sains data dalam humaniora digital dan keberlanjutan. Jadi, bagaimana Anda dapat mengembangkan keterampilan dan membagikan keahlian sebagai pemula di bidang sains data?
 
-Berikut beberapa contoh proyek ilmu data mahasiswa untuk menginspirasi Anda.
+Berikut beberapa contoh proyek mahasiswa di bidang sains data sebagai inspirasi.
 
-* [MSR Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) dengan GitHub [proyek](https://github.com/msr-ds3) yang mengeksplorasi topik seperti:
-   - [Bias Rasial dalam Penggunaan Kekerasan oleh Polisi](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [Github](https://github.com/msr-ds3/stop-question-frisk)
-   - [Keandalan Sistem Subway NYC](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [Github](https://github.com/msr-ds3/nyctransit)
-* [Digitalisasi Budaya Material: Mengeksplorasi distribusi sosial-ekonomi di Sirkap](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc) - dari [Ornella Altunyan](https://twitter.com/ornelladotcom) dan tim di Claremont, menggunakan [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
+ * [MSR Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) bersama GitHub [proyek](https://github.com/msr-ds3) yang menjelajahi topik seperti:
+    - [Bias Rasial dalam Penggunaan Kekuatan oleh Polisi](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [Github](https://github.com/msr-ds3/stop-question-frisk)
+    - [Keandalan Sistem Kereta Bawah Tanah NYC](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [Github](https://github.com/msr-ds3/nyctransit)
+ * [Digitalisasi Budaya Material: Menjelajahi Distribusi Sosial Ekonomi di Sirkap](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc)- dari [Ornella Altunyan](https://twitter.com/ornelladotcom) dan tim di Claremont, menggunakan [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
 
 ## 🚀 Tantangan
 
-Cari artikel yang merekomendasikan proyek ilmu data yang ramah pemula - seperti [50 topik ini](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) atau [21 ide proyek ini](https://www.intellspot.com/data-science-project-ideas) atau [16 proyek ini dengan kode sumber](https://data-flair.training/blogs/data-science-project-ideas/) yang dapat Anda analisis dan modifikasi. Jangan lupa untuk menulis blog tentang perjalanan belajar Anda dan berbagi wawasan dengan kami semua.
+Carilah artikel yang merekomendasikan proyek sains data yang ramah bagi pemula—seperti [50 bidang topik ini](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) atau [21 ide proyek ini](https://www.intellspot.com/data-science-project-ideas) atau [16 proyek ini dengan kode sumber](https://data-flair.training/blogs/data-science-project-ideas/) yang dapat Anda uraikan dan kreasikan ulang. Dan jangan lupa menulis blog tentang perjalanan belajar Anda serta membagikan wawasan kepada kita semua.
 
-## Kuis Pasca-Kuliah
+## Kuis Setelah Kuliah
 
-## [Kuis pasca-kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/39)
+## [Kuis setelah kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/39)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-Ingin mengeksplorasi lebih banyak kasus penggunaan? Berikut beberapa artikel yang relevan:
-* [17 Aplikasi dan Contoh Ilmu Data](https://builtin.com/data-science/data-science-applications-examples) - Jul 2021
-* [11 Aplikasi Ilmu Data yang Menakjubkan di Dunia Nyata](https://myblindbird.com/data-science-applications-real-world/) - Mei 2021
-* [Ilmu Data di Dunia Nyata](https://towardsdatascience.com/data-science-in-the-real-world/home) - Koleksi Artikel
-* [12 Aplikasi Ilmu Data Dunia Nyata dengan Contoh](https://www.scaler.com/blog/data-science-applications/) - Mei 2024
-* Ilmu Data Dalam: [Pendidikan](https://data-flair.training/blogs/data-science-in-education/), [Pertanian](https://data-flair.training/blogs/data-science-in-agriculture/), [Keuangan](https://data-flair.training/blogs/data-science-in-finance/), [Film](https://data-flair.training/blogs/data-science-at-movies/), [Perawatan Kesehatan](https://onlinedegrees.sandiego.edu/data-science-health-care/) & lainnya.
+Ingin menjelajahi lebih banyak penerapan? Berikut beberapa artikel yang relevan:
+
+ * [17 Penerapan dan Contoh Sains Data](https://builtin.com/data-science/data-science-applications-examples) - Jul 2021
+ * [11 Penerapan Sains Data Menakjubkan di Dunia Nyata](https://myblindbird.com/data-science-applications-real-world/) - Mei 2021
+ * [Sains Data di Dunia Nyata](https://towardsdatascience.com/data-science-in-the-real-world/home) - Kumpulan Artikel
+ * [12 Penerapan Sains Data di Dunia Nyata beserta Contohnya](https://www.scaler.com/blog/data-science-applications/) - Mei 2024
+ * Sains Data di: [Pendidikan](https://data-flair.training/blogs/data-science-in-education/), [Pertanian](https://data-flair.training/blogs/data-science-in-agriculture/), [Keuangan](https://data-flair.training/blogs/data-science-in-finance/), [Film](https://data-flair.training/blogs/data-science-at-movies/), [Layanan Kesehatan](https://onlinedegrees.sandiego.edu/data-science-health-care/) & lainnya.
 
 ## Tugas
 
-[Eksplorasi Dataset Planetary Computer](assignment.md)
+[Jelajahi Dataset Komputer Planet](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang berwenang. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa terjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

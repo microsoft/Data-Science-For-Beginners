@@ -1,26 +1,34 @@
 ## Menulis Studi Kasus Etika Data
 
-## Instruksi
+## Petunjuk
 
 Anda telah mempelajari berbagai [Tantangan Etika Data](README.md#2-ethics-challenges) dan melihat beberapa contoh [Studi Kasus](README.md#3-case-studies) yang mencerminkan tantangan etika data dalam konteks dunia nyata.
 
-Dalam tugas ini, Anda akan menulis studi kasus Anda sendiri yang mencerminkan tantangan etika data dari pengalaman Anda sendiri, atau dari konteks dunia nyata yang relevan dan Anda kenal. Ikuti langkah-langkah berikut:
+Dalam tugas ini, Anda akan menulis studi kasus sendiri yang mencerminkan tantangan etika data dari pengalaman Anda sendiri atau dari konteks dunia nyata yang relevan dan Anda kenal. Ikuti langkah-langkah berikut:
 
-1. `Pilih Tantangan Etika Data`. Lihat [contoh dalam pelajaran](README.md#2-ethics-challenges) atau jelajahi contoh daring seperti [Deon Checklist](https://deon.drivendata.org/examples/) untuk mendapatkan inspirasi.
+1. `Pick a Data Ethics Challenge`. Lihat [contoh-contoh dalam pelajaran](README.md#2-ethics-challenges) atau telusuri contoh daring seperti [Daftar Periksa Deon](https://deon.drivendata.org/examples/) untuk mendapatkan inspirasi.
 
-2. `Deskripsikan Contoh Dunia Nyata`. Pikirkan tentang situasi yang pernah Anda dengar (berita utama, studi penelitian, dll.) atau alami (komunitas lokal), di mana tantangan spesifik ini terjadi. Pikirkan tentang pertanyaan etika data yang terkait dengan tantangan tersebut - dan diskusikan potensi kerugian atau konsekuensi yang tidak diinginkan yang muncul karena masalah ini. Bonus poin: pikirkan tentang solusi atau proses potensial yang dapat diterapkan di sini untuk membantu menghilangkan atau mengurangi dampak buruk dari tantangan ini.
+2. `Describe a Real World Example`. Identifikasi pihak-pihak yang terdampak, data yang dikumpulkan, pihak yang mengambil keputusan, dan setidaknya dua potensi bahaya. Pisahkan fakta terdokumentasi dari interpretasi Anda. Usulkan mitigasi untuk setiap bahaya, siapa yang akan menerapkannya, dan bagaimana Anda akan memeriksa apakah mitigasi tersebut berhasil. Bahas satu risiko yang masih tersisa.
 
-3. `Sediakan Daftar Sumber Terkait`. Bagikan satu atau lebih sumber (tautan ke artikel, posting blog pribadi atau gambar, makalah penelitian daring, dll.) untuk membuktikan bahwa ini adalah kejadian dunia nyata. Bonus poin: bagikan sumber yang juga menunjukkan potensi kerugian & konsekuensi dari insiden tersebut, atau menyoroti langkah-langkah positif yang diambil untuk mencegah terulangnya kejadian ini.
+3. `Provide a Related Resources list`. Bagikan satu atau beberapa sumber (tautan ke artikel, tulisan blog pribadi atau gambar, makalah penelitian daring, dan sebagainya) untuk membuktikan bahwa ini benar-benar terjadi di dunia nyata. Poin bonus: bagikan sumber yang juga menampilkan potensi bahaya dan konsekuensi dari insiden tersebut, atau menyoroti langkah positif yang diambil untuk mencegah terulangnya kejadian.
 
 
 
 ## Rubrik
 
-Unggul | Memadai | Perlu Peningkatan
+Cantumkan tanggal dan setidaknya satu sumber primer (misalnya keputusan regulator atau laporan yang diterbitkan organisasi). Jangan sertakan data pribadi privat dari pengalaman Anda sendiri.
+
+Sangat Baik | Memadai | Perlu Perbaikan
 --- | --- | -- |
-Satu atau lebih tantangan etika data diidentifikasi. <br/> <br/> Studi kasus dengan jelas mendeskripsikan insiden dunia nyata yang mencerminkan tantangan tersebut, dan menyoroti konsekuensi atau kerugian yang tidak diinginkan yang ditimbulkannya. <br/><br/> Terdapat setidaknya satu sumber yang ditautkan untuk membuktikan bahwa ini terjadi. | Satu tantangan etika data diidentifikasi. <br/><br/> Setidaknya satu kerugian atau konsekuensi yang relevan dibahas secara singkat. <br/><br/> Namun, diskusi terbatas atau kurang bukti tentang kejadian dunia nyata. | Sebuah tantangan data diidentifikasi. <br/><br/> Namun, deskripsi atau sumber tidak cukup mencerminkan tantangan tersebut atau membuktikan kejadian dunia nyata. |
+Mengidentifikasi pemangku kepentingan, dua bahaya, bukti bertanggal, dua langkah mitigasi yang dapat diterapkan, dan risiko residual; membedakan fakta dari interpretasi | Mengidentifikasi insiden yang didukung bukti, pemangku kepentingan, setidaknya satu bahaya, dan langkah mitigasi yang layak | Tidak memiliki bukti pendukung, pihak yang terdampak, atau langkah mitigasi yang layak |
+
+## Pendekatan contoh referensi
+
+Untuk penyelesaian FTC dengan Facebook pada 2019 yang dibahas dalam pelajaran, kutip keputusan FTC, bukan mengaitkannya dengan kebocoran data yang terjadi kemudian. Jelaskan risiko berbagi data yang tidak diungkapkan dan persetujuan yang tidak efektif; usulkan pembatasan pengumpulan data dan proses persetujuan yang diaudit secara independen. Audit dapat memeriksa kepatuhan, tetapi tidak dengan sendirinya memastikan bahwa pengguna memahami setiap konsekuensinya.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

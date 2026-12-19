@@ -1,28 +1,38 @@
-# Kazi ya Usindikaji wa Takwimu kwa Python
+# Kazi ya Usindikaji wa Data kwa Python
 
-Katika kazi hii, tutakuomba uelezee zaidi kuhusu msimbo ambao tumeanza kuunda katika changamoto zetu. Kazi hii ina sehemu mbili:
+Katika kazi hii, tutakuomba uendeleze msimbo ambao tumeanza kuandika katika changamoto zetu. Kazi hii ina sehemu mbili:
 
-## Uundaji wa Mfano wa Kuenea kwa COVID-19
+## Uundaji wa Muundo wa Kuenea kwa COVID-19
 
- - [ ] Chora grafu za *R* kwa nchi 5-6 tofauti kwenye grafu moja kwa kulinganisha, au kwa kutumia grafu kadhaa kando kwa kando.
- - [ ] Angalia jinsi idadi ya vifo na waliopona inavyohusiana na idadi ya kesi za maambukizi.
- - [ ] Tafuta muda wa kawaida wa ugonjwa kwa kuhusisha kwa macho kiwango cha maambukizi na kiwango cha vifo na kutafuta kasoro fulani. Huenda ukahitaji kuangalia nchi tofauti ili kugundua hilo.
- - [ ] Hesabu kiwango cha vifo na jinsi kinavyobadilika kwa muda. *Huenda ukahitaji kuzingatia muda wa ugonjwa kwa siku ili kuhamisha mfululizo wa muda mmoja kabla ya kufanya mahesabu.*
+ - [ ] Chora uwiano wa ukuaji wa visa vilivyoripotiwa kwa kipindi cha siku nne katika nchi 5–6, kwa tarehe zinazolingana; uweke wazi kuwa ni kiashirio tu, si makadirio ya Rₜ yaliyothibitishwa
+ - [ ] Angalia jinsi idadi ya vifo na waliopona inavyohusiana na idadi ya visa vya maambukizi.
+ - [ ] Linganisha mikondo ya visa iliyosogezwa/na vifo, na jadili ucheleweshaji na hitilafu za uripoti. Eleza kwa nini mikondo ya jumla haiwezi kubainisha muda wa ugonjwa wa mtu mmoja mmoja.
+ - [ ] Kokotoa uwiano wa kimaelezo wa vifo vilivyoripotiwa/kwa visa vilivyoripotiwa, ukishughulikia wazi thamani sifuri/na data zinazokosekana. Eleza kwa nini uwiano huo si kiwango cha vifo miongoni mwa walioambukizwa, na jinsi utambuzi usiokamilika wa visa na ufuatiliaji unavyouathiri.
 
 ## Uchambuzi wa Makala za COVID-19
 
-- [ ] Unda matriki ya kuonekana pamoja ya dawa tofauti, na angalia ni dawa zipi zinazoonekana mara nyingi pamoja (yaani, zilizotajwa katika muhtasari mmoja). Unaweza kurekebisha msimbo wa kuunda matriki ya kuonekana pamoja kwa dawa na magonjwa.
-- [ ] Onyesha matriki hii kwa kutumia ramani ya joto.
-- [ ] Kama lengo la ziada, onyesha kuonekana pamoja kwa dawa kwa kutumia [chord diagram](https://en.wikipedia.org/wiki/Chord_diagram). [Maktaba hii](https://pypi.org/project/chord/) inaweza kukusaidia kuchora chord diagram.
-- [ ] Kama lengo lingine la ziada, toa dozi za dawa tofauti (kama **400mg** katika *chukua 400mg ya chloroquine kila siku*) kwa kutumia misemo ya kawaida, na unda dataframe inayoonyesha dozi tofauti za dawa tofauti. **Kumbuka**: zingatia thamani za nambari ambazo ziko karibu na jina la dawa kwa maandishi.
+- [ ] Tengeneza matriksi ya kutokea kwa pamoja kwa dawa mbalimbali, na uone ni dawa zipi hutajwa pamoja mara nyingi (yaani, zimetajwa katika muhtasari mmoja). Unaweza kurekebisha msimbo wa kutengeneza matriksi ya kutokea kwa pamoja kwa dawa na utambuzi.
+- [ ] Onyesha matriksi hii kwa kutumia ramani-joto.
+- [ ] Kama lengo la ziada, onyesha kutokea kwa pamoja kwa dawa kwa kutumia [mchoro wa chord](https://en.wikipedia.org/wiki/Chord_diagram). [Maktaba hii](https://pypi.org/project/chord/) inaweza kukusaidia kuchora mchoro wa chord.
+- [ ] Kama lengo lingine la ziada, toa dozi za dawa mbalimbali (kama vile **400mg** katika *tumia 400mg ya klorokwini kila siku*) kwa kutumia misemo ya kawaida, na utengeneze dataframe inayoonyesha dozi mbalimbali za dawa tofauti. **Kumbuka**: kuzingatia thamani za namba zilizo karibu na jina la dawa ndani ya matini.
 
-## Rubric
+## Vigezo vya Upimaji
 
 Bora Zaidi | Inaridhisha | Inahitaji Kuboresha
 --- | --- | -- |
-Majukumu yote yamekamilika, yameonyeshwa kwa picha na kuelezewa, ikiwa ni pamoja na angalau moja ya malengo mawili ya ziada | Zaidi ya majukumu 5 yamekamilika, hakuna malengo ya ziada yaliyofanywa, au matokeo hayako wazi | Chini ya majukumu 5 (lakini zaidi ya 3) yamekamilika, vielelezo havisaidii kuonyesha hoja
+Hukamilisha kazi zote nne za mfululizo wa wakati na uchanganuzi wa kutokea kwa pamoja kwa dawa/kwa kutumia ramani-joto, huripoti chanzo cha data na vikwazo vyake, na hukagua sifa muhimu zinazopaswa kudumu | Hukamilisha angalau kazi nne za msingi kwa michoro inayoeleweka na kueleza baadhi ya vikwazo | Kazi za msingi zisizofikia nne, au hitimisho la kitabibu/kuhusu sababu na matokeo ambalo halijaungwa mkono na data hizi |
+
+Malengo ya ziada ni ya hiari na hayahitajiki ili kupata alama zote. Tumia muhtasari sanisi chaguomsingi au toleo halisi la CORD-19 lililotambuliwa wazi; usiwahi kuwasilisha matokeo sanisi kana kwamba ni matokeo ya utafiti wa tiba.
+
+## Ukaguzi wa Marejeo
+
+Kwa/kutokea kwa pamoja kwa dawa, tengeneza matriksi ya jozi zenye uwepo au kutokuwepo kwa dawa `present = df[medications].gt(0).to_numpy(dtype=int)` na ukokotoe `present.T @ present`. Matokeo ni 11 × 11, yana ulinganifu, si hasi, na thamani za ulalo wake ni sawa na idadi ya mihtasari inayotaja kila dawa. Kutajwa mara nyingi katika muhtasari mmoja huhesabiwa mara moja tu.
+
+Kwa COVID-19, jumla ya kila nchi kwa/tarehe lazima iwe sawa na jumla ya safu za mikoa yake. Acha vipindi vya uwiano wa ukuaji vikosekane ikiwa vigawanyo ni sifuri au marekebisho ya uripoti ni hasi. Taja tarehe halisi za picha ya data, na tofautisha hesabu za kihistoria zilizoripotiwa na hali za sasa. Maelezo mazuri ya kutokuwa na uhakika ni muhimu zaidi kuliko mkunjo unaoonekana laini.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

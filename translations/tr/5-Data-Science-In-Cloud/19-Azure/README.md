@@ -1,303 +1,380 @@
-# Bulutta Veri Bilimi: "Azure ML SDK" Yöntemi
+# Bulutta Veri Bilimi&#58; Azure Machine Learning SDK v2
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/19-DataScience-Cloud.177b38fb86301fc6.webp)|
-|:---:|
-| Bulutta Veri Bilimi: Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+## Giriş
 
-İçindekiler:
+18&#46; derste, bir eğitim
+deneyini tanımlamak için Azure Machine Learning Studio&#39;yu kullandınız&#46; Burada aynı klasik tablo sınıflandırma görevini
+Python&#39;da tanımlıyorsunuz&#46; Platform hâlâ **Azure Machine Learning**, farklı bir yapay zekâ
+hizmeti değil&#46;
 
-- [Bulutta Veri Bilimi: "Azure ML SDK" Yöntemi](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Ders Öncesi Test](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [1. Giriş](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.1 Azure ML SDK Nedir?](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.2 Kalp yetmezliği tahmin projesi ve veri seti tanıtımı](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [2. Azure ML SDK ile Model Eğitimi](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.1 Azure ML çalışma alanı oluşturma](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.2 Hesaplama örneği oluşturma](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.3 Veri Setini Yükleme](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.4 Not Defteri Oluşturma](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.5 Model Eğitimi](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.1 Çalışma alanı, deney, hesaplama kümesi ve veri seti ayarları](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.2 AutoML Yapılandırması ve Eğitim](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [3. Azure ML SDK ile Model Dağıtımı ve Uç Nokta Tüketimi](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.1 En iyi modeli kaydetme](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.2 Model Dağıtımı](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.3 Uç nokta tüketimi](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [🚀 Meydan Okuma](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Ders Sonrası Test](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Gözden Geçirme ve Kendi Kendine Çalışma](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Ödev](../../../../5-Data-Science-In-Cloud/19-Azure)
+Yerelden başlayın&#58; oturum açmadan veya para harcamadan verileri doğrulayabilir ve SDK nesneleri oluşturabilirsiniz&#46; Eğitim ve isteğe bağlı dağıtım, ayrı ve açıkça
+yetkilendirilmiş adımlardır&#46;
+Çevrimdışı kontroller, bulut işinin veya uç noktanın **çalıştığını
+kanıtlamaz&#46;.**
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ds/quiz/36)
+[Ders öncesi sınav](https://ff-quizzes.netlify.app/en/ds/quiz/36)
 
-## 1. Giriş
+## Öğrenme Hedefleri
 
-### 1.1 Azure ML SDK Nedir?
+Yaşam döngüsünün yakalama, analiz ve bakım aşamalarını
+sürümlenmiş Azure ML varlıklarıyla ilişkilendireceksiniz&#46; Sürüm, hangi girdilerin bir sonuç ürettiğini belirlemeyi mümkün kılan
+adlandırılmış bir anlık görüntüdür&#46;
 
-Veri bilimciler ve yapay zeka geliştiricileri, Azure Machine Learning SDK'sını kullanarak Azure Machine Learning hizmeti ile makine öğrenimi iş akışları oluşturur ve çalıştırır. Bu hizmetle Jupyter Notebooks, Visual Studio Code veya tercih ettiğiniz Python IDE gibi herhangi bir Python ortamında etkileşim kurabilirsiniz.
+Dersin sonunda, veri sızıntısını önleyen bir bölme hazırlayabilir, sınırlandırılmış bir AutoML
+işini, veri/işi/ortamı/ve model kökenini izleyebilir; isteğe bağlı, kimlik doğrulaması gerektiren yönetilen bir uç noktayı nasıl test edip
+kaldıracağınızı açıklayabilirsiniz&#46;
 
-SDK'nın temel alanları şunlardır:
+## Kavramların Temeli
 
-- Makine öğrenimi deneylerinde kullanılan veri setlerinin yaşam döngüsünü keşfetmek, hazırlamak ve yönetmek.
-- Makine öğrenimi deneylerinizi izlemek, günlük kaydı yapmak ve düzenlemek için bulut kaynaklarını yönetmek.
-- Modelleri yerel olarak veya GPU hızlandırmalı model eğitimi dahil bulut kaynaklarını kullanarak eğitmek.
-- Yapılandırma parametrelerini ve eğitim verilerini kabul eden otomatik makine öğrenimini kullanmak. Algoritmalar ve hiperparametre ayarları arasında otomatik olarak iterasyon yaparak tahminler için en iyi modeli bulur.
-- Eğitilmiş modellerinizi RESTful hizmetlere dönüştürerek herhangi bir uygulamada tüketilebilecek web hizmetleri olarak dağıtmak.
+Hedef değişken `DEATH_EVENT` şu anlama gelir&#58; **kalp yetmezliği olan hastalarda takip süresi boyunca ölüm
+durumu**. Kalp krizi veya kalp yetmezliğinin başlangıcı anlamına gelmez&#46; Bu
+küçük, geçmişe dönük veri kümesi eğitim amaçlıdır; tanı, triyaj veya tedavi için değildir&#46;
+Değişken takip süreleri ve seçilmiş popülasyon, genellenebilirliği sınırlar&#46;
 
-[Azure Machine Learning SDK hakkında daha fazla bilgi edinin](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+Tahmin değişkenlerinden `time` (takip süresini) çıkarıyoruz; çünkü önerilen başlangıç tahmin zamanında bu süre bilinmiyor&#46;
+Bunu çıkarmak, bu alıştırmayı doğrulanmış bir klinik modele dönüştürmez&#46;
+Özelliklerin anlamları, kaynak atıfları ve eşleşen Studio ayarları için [18&#46; derse](../18-Low-Code/README.md) bakın
+&#46;
 
-[Önceki derste](../18-Low-Code/README.md), düşük kodlu/yok kodlu bir yaklaşımla bir modeli nasıl eğiteceğimizi, dağıtacağımızı ve tüketeceğimizi gördük. Kalp Yetmezliği veri setini kullanarak bir kalp yetmezliği tahmin modeli oluşturduk. Bu derste, aynı işlemi Azure Machine Learning SDK kullanarak yapacağız.
-
-![proje şeması](../../../../5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG)
-
-### 1.2 Kalp yetmezliği tahmin projesi ve veri seti tanıtımı
-
-Kalp yetmezliği tahmin projesi ve veri seti tanıtımı için [buraya](../18-Low-Code/README.md) göz atın.
-
-## 2. Azure ML SDK ile Model Eğitimi
-### 2.1 Azure ML çalışma alanı oluşturma
-
-Basitlik açısından, bir Jupyter not defteri üzerinde çalışacağız. Bu, zaten bir Çalışma Alanı ve bir hesaplama örneğiniz olduğu anlamına gelir. Eğer zaten bir Çalışma Alanınız varsa, doğrudan **2.3 Not Defteri Oluşturma** bölümüne geçebilirsiniz.
-
-Eğer yoksa, bir çalışma alanı oluşturmak için [önceki dersteki](../18-Low-Code/README.md) **2.1 Azure ML çalışma alanı oluşturma** bölümündeki talimatları takip edin.
-
-### 2.2 Hesaplama örneği oluşturma
-
-Daha önce oluşturduğumuz [Azure ML çalışma alanına](https://ml.azure.com/) gidin ve hesaplama menüsüne tıklayın. Burada mevcut hesaplama kaynaklarını göreceksiniz.
-
-![hesaplama-örneği-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/compute-instance-1.PNG)
-
-Bir Jupyter not defteri sağlamak için bir hesaplama örneği oluşturalım. 
-1. + Yeni düğmesine tıklayın. 
-2. Hesaplama örneğinize bir ad verin.
-3. Seçeneklerinizi belirleyin: CPU veya GPU, VM boyutu ve çekirdek sayısı.
-4. Oluştur düğmesine tıklayın.
-
-Tebrikler, bir hesaplama örneği oluşturdunuz! Bu hesaplama örneğini [Not Defteri Oluşturma bölümünde](../../../../5-Data-Science-In-Cloud/19-Azure) kullanacağız.
-
-### 2.3 Veri Setini Yükleme
-Eğer veri setini henüz yüklemediyseniz, [önceki dersteki](../18-Low-Code/README.md) **2.3 Veri Setini Yükleme** bölümüne bakın.
-
-### 2.4 Not Defteri Oluşturma
-
-> **_NOT:_** Bir sonraki adım için ya sıfırdan yeni bir not defteri oluşturabilir ya da [önceden oluşturduğumuz not defterini](../../../../5-Data-Science-In-Cloud/19-Azure/notebook.ipynb) Azure ML Studio'ya yükleyebilirsiniz. Yüklemek için, "Not Defteri" menüsüne tıklayın ve not defterini yükleyin.
-
-Not defterleri, veri bilimi sürecinin çok önemli bir parçasıdır. Keşifsel Veri Analizi (EDA) yapmak, bir hesaplama kümesine model eğitimi çağrısı yapmak, bir tahmin kümesine uç nokta dağıtımı çağrısı yapmak için kullanılabilirler.
-
-Bir not defteri oluşturmak için, Jupyter not defteri örneğini çalıştıran bir hesaplama düğümüne ihtiyacımız var. [Azure ML çalışma alanına](https://ml.azure.com/) geri dönün ve Hesaplama örneklerine tıklayın. Daha önce oluşturduğumuz [hesaplama örneğini](../../../../5-Data-Science-In-Cloud/19-Azure) listede görmelisiniz.
-
-1. Uygulamalar bölümünde Jupyter seçeneğine tıklayın. 
-2. "Evet, anladım" kutusunu işaretleyin ve Devam düğmesine tıklayın.
-![not-defteri-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-1.PNG)
-3. Bu, Jupyter not defteri örneğinizle yeni bir tarayıcı sekmesi açmalıdır. "Yeni" düğmesine tıklayarak bir not defteri oluşturun.
-
-![not-defteri-2](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-2.PNG)
-
-Artık bir not defterimiz olduğuna göre, Azure ML SDK ile modeli eğitmeye başlayabiliriz.
-
-### 2.5 Model Eğitimi
-
-Öncelikle, herhangi bir şüpheniz olduğunda [Azure ML SDK belgelerine](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) başvurun. Bu belgeler, bu derste göreceğimiz modülleri anlamak için gerekli tüm bilgileri içerir.
-
-#### 2.5.1 Çalışma alanı, deney, hesaplama kümesi ve veri seti ayarları
-
-Aşağıdaki kodu kullanarak `workspace`'i yapılandırma dosyasından yüklemeniz gerekiyor:
-
-```python
-from azureml.core import Workspace
-ws = Workspace.from_config()
+```text
+source CSV + checksum → fixed train/test split → versioned training data
+                                            → AutoML parent/child jobs
+                                            → resolved training environment
+                                            → versioned MLflow model
+                                            → optional HTTPS deployment
 ```
 
-Bu, çalışma alanını temsil eden `Workspace` türünde bir nesne döndürür. Ardından, aşağıdaki kodu kullanarak bir `deney` oluşturmanız gerekiyor:
+## 1&#46; Yerel ortamınızı hazırlayın
 
-```python
-from azureml.core import Experiment
-experiment_name = 'aml-experiment'
-experiment = Experiment(ws, experiment_name)
-```
-Bir çalışma alanından deney almak veya oluşturmak için, deney adını kullanarak istekte bulunursunuz. Deney adı 3-36 karakter arasında olmalı, bir harf veya sayı ile başlamalı ve yalnızca harfler, sayılar, alt çizgiler ve tireler içermelidir. Çalışma alanında deney bulunmazsa, yeni bir deney oluşturulur.
+Not defterleri için dersin Python ortamını kullanın&#46; Ek
+[bulut profilini](../../../../5-Data-Science-In-Cloud/19-Azure/requirements.txt) üretim uygulamasını çalıştıran ortam yerine yalıtılmış bir ortama
+yükleyin&#46; Python 3&#46;10–3&#46;13 bu istemci paketi gereksinimlerini karşılar; uzaktan yönetilen AutoML eğitim ortamı
+farklı bir ortamdır&#46;
+11 Aralık 2026&#39;da
 
-Şimdi, aşağıdaki kodu kullanarak eğitim için bir hesaplama kümesi oluşturmanız gerekiyor. Bu adım birkaç dakika sürebilir.
+kontrol edilen kararlı genel sürümler **şunlardır&#58;** ve
+`azure-ai-ml==1.35.2` SDK v2, API neslidir; `azure-identity==1.27.1`&#34;SDK v2&#34; API neslidir; paketin
+sürümünün `1.x` SDK v1 olduğu **anlamına** gelmez&#46; Kullanımdan kaldırılmış
+`azureml.core`/`azureml-sdk` yol kullanılmıyor&#46; Eski `AutoMLConfig`,
+`AciWebservice` veya `Model.deploy` örneklerini bu not defterine kopyalamayın&#46;
 
-```python
-from azureml.core.compute import AmlCompute
+Şuradan `5-Data-Science-In-Cloud/19-Azure`:
 
-aml_name = "heart-f-cluster"
-try:
-    aml_compute = AmlCompute(ws, aml_name)
-    print('Found existing AML compute context.')
-except:
-    print('Creating new AML compute context.')
-    aml_config = AmlCompute.provisioning_configuration(vm_size = "Standard_D2_v2", min_nodes=1, max_nodes=3)
-    aml_compute = AmlCompute.create(ws, name = aml_name, provisioning_configuration = aml_config)
-    aml_compute.wait_for_completion(show_output = True)
-
-cts = ws.compute_targets
-compute_target = cts[aml_name]
+```console
+python -m pip install -r requirements.txt
+python -m unittest discover -s . -p test_cloud_workflow.py -v
 ```
 
-Veri setini çalışma alanından veri seti adını kullanarak şu şekilde alabilirsiniz:
+Bu testler, ağ bağlantısı engellenmişken gerçek SDK varlıklarını oluşturup serileştirir&#46;
+Ayrıca hatalı puanlama girdilerini reddeder&#46; Kimlik doğrulaması yapmaz, işler göndermez
+veya hizmet izinlerini doğrulamaz&#46;
 
-```python
-dataset = ws.datasets['heart-failure-records']
-df = dataset.to_pandas_dataframe()
-df.describe()
-```
-#### 2.5.2 AutoML Yapılandırması ve Eğitim
+### Verileri edinin ve hazırlayın
 
-AutoML yapılandırmasını ayarlamak için [AutoMLConfig sınıfını](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.automlconfig(class)?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) kullanın.
+UCI Heart Failure Clinical Records ZIP dosyasını [indirin](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)
+ve ayıklayın `heart_failure_clinical_records_dataset.csv` içine `artifacts/source`.
+Alternatif olarak aynı baytları [dersin Kaggle yansısından](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
+edinin&#46; Kişisel hasta verilerini yüklemeyin&#46; Kaynak baytları şu SHA&#45;256 özetiyle karşılaştırılarak doğrulandı&#58;
 
-Belgelerde açıklandığı gibi, üzerinde oynayabileceğiniz birçok parametre bulunmaktadır. Bu proje için aşağıdaki parametreleri kullanacağız:
-
-- `experiment_timeout_minutes`: Deneyin otomatik olarak durdurulmadan ve sonuçların otomatik olarak kullanılabilir hale getirilmeden önce çalışmasına izin verilen maksimum süre (dakika cinsinden).
-- `max_concurrent_iterations`: Deney için izin verilen maksimum eş zamanlı eğitim iterasyonu sayısı.
-- `primary_metric`: Deneyin durumunu belirlemek için kullanılan birincil metrik.
-- `compute_target`: Otomatik Makine Öğrenimi deneyini çalıştırmak için kullanılan Azure Machine Learning hesaplama hedefi.
-- `task`: Çalıştırılacak görev türü. Değerler 'classification', 'regression' veya 'forecasting' olabilir.
-- `training_data`: Deneyde kullanılacak eğitim verileri. Hem eğitim özelliklerini hem de bir etiket sütununu (isteğe bağlı olarak bir örnek ağırlıkları sütunu) içermelidir.
-- `label_column_name`: Etiket sütununun adı.
-- `path`: Azure Machine Learning proje klasörünün tam yolu.
-- `enable_early_stopping`: Kısa vadede skor iyileşmiyorsa erken sonlandırmayı etkinleştirip etkinleştirmeyeceğinizi belirtir.
-- `featurization`: Özellik oluşturma adımının otomatik olarak mı yapılacağını, yoksa özelleştirilmiş bir özellik oluşturmanın mı kullanılacağını belirtir.
-- `debug_log`: Hata ayıklama bilgilerini yazmak için kullanılan günlük dosyası.
-
-```python
-from azureml.train.automl import AutoMLConfig
-
-project_folder = './aml-project'
-
-automl_settings = {
-    "experiment_timeout_minutes": 20,
-    "max_concurrent_iterations": 3,
-    "primary_metric" : 'AUC_weighted'
-}
-
-automl_config = AutoMLConfig(compute_target=compute_target,
-                             task = "classification",
-                             training_data=dataset,
-                             label_column_name="DEATH_EVENT",
-                             path = project_folder,  
-                             enable_early_stopping= True,
-                             featurization= 'auto',
-                             debug_log = "automl_errors.log",
-                             **automl_settings
-                            )
-```
-Yapılandırmanızı ayarladıktan sonra, aşağıdaki kodu kullanarak modeli eğitebilirsiniz. Bu adım, küme boyutunuza bağlı olarak bir saate kadar sürebilir.
-
-```python
-remote_run = experiment.submit(automl_config)
-```
-Farklı deneyleri göstermek için RunDetails widget'ını çalıştırabilirsiniz.
-```python
-from azureml.widgets import RunDetails
-RunDetails(remote_run).show()
-```
-## 3. Azure ML SDK ile Model Dağıtımı ve Uç Nokta Tüketimi
-
-### 3.1 En iyi modeli kaydetme
-
-`remote_run`, [AutoMLRun](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) türünde bir nesnedir. Bu nesne, en iyi çalışmayı ve ilgili uyarlanmış modeli döndüren `get_output()` yöntemini içerir.
-
-```python
-best_run, fitted_model = remote_run.get_output()
-```
-En iyi model için kullanılan parametreleri sadece fitted_model'i yazdırarak görebilir ve en iyi modelin özelliklerini [get_properties()](https://docs.microsoft.com/python/api/azureml-core/azureml.core.run(class)?view=azure-ml-py#azureml_core_Run_get_properties?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) yöntemiyle inceleyebilirsiniz.
-
-```python
-best_run.get_properties()
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
 ```
 
-Şimdi modeli [register_model](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?view=azure-ml-py#register-model-model-name-none--description-none--tags-none--iteration-none--metric-none-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) yöntemiyle kaydedin.
-```python
-model_name = best_run.properties['model_name']
-script_file_name = 'inference/score.py'
-best_run.download_file('outputs/scoring_file_v_1_0_0.py', 'inference/score.py')
-description = "aml heart failure project sdk"
-model = best_run.register_model(model_name = model_name,
-                                model_path = './outputs/',
-                                description = description,
-                                tags = None)
+Hazırlama betiği [bu sağlama toplamını, kaynak dosyadaki 13](../../../../5-Data-Science-In-Cloud/19-Azure/cloud_workflow.py) sütunu, sonlu sayısal değerleri, 299 satırı ve hedef sınıf sayılarını
+&#40;203 sıfır, 96 bir&#41; (kontrol eder&#46;).
+Farklı bir indirme sessizce sürüm 1 olarak kabul edilmemeli, araştırılmalıdır&#46;
+
+```console
+python cloud_workflow.py artifacts/source/heart_failure_clinical_records_dataset.csv --output artifacts
 ```
-### 3.2 Model Dağıtımı
 
-En iyi model kaydedildikten sonra, [InferenceConfig](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model.inferenceconfig?view=azure-ml-py?ocid=AID3041109) sınıfını kullanarak modeli dağıtabilirsiniz. InferenceConfig, dağıtım için kullanılan özel bir ortamın yapılandırma ayarlarını temsil eder. [AciWebservice](https://docs.microsoft.com/python/api/azureml-core/azureml.core.webservice.aciwebservice?view=azure-ml-py) sınıfı, Azure Container Instances üzerinde bir web hizmeti uç noktası olarak dağıtılmış bir makine öğrenimi modelini temsil eder. Dağıtılmış bir hizmet, bir model, betik ve ilgili dosyalardan oluşturulur. Ortaya çıkan web hizmeti, bir yük dengeleyici, HTTP uç noktası ve bir REST API içerir. Bu API'ye veri gönderebilir ve model tarafından döndürülen tahmini alabilirsiniz.
+Betik, eğitim için 239 ve elde tutulan test için 60 satır yazar; her CSV&#39;nin yanına bir `MLTable` dosyası
+`request.json` ve `data-manifest.json`oluşturur&#46; MLTable, bir tablonun nasıl okunacağını açıklar&#46;
+Her dosyada açıkça `DEATH_EVENT` tam sayıya dönüştürülür&#58; CSV metni sütun türlerini
+bildirmez ve Studio, sınıflandırma için çıkarımla belirlenen ondalık hedefleri reddeder&#46;
+Bu okuma yönergesi CSV değerlerini yeniden yazmaz&#46;
+SDK, klasörü yalnızca verileri açıkça kaydettiğinizde yükler&#46;
 
-Model, [deploy](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model(class)?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false--show-output-false-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) yöntemiyle dağıtılır.
+Bölme, her hedef sınıf içinde 42 tohumunu kullanır; test kümesinde 19 pozitif örnek bulunur&#46;
+Bu test kümesini model seçiminin dışında tutun&#46; Hazırlanan CSV&#39;ler, hedef değişkene ek olarak 11 temel
+tahmin değişkeni içerir; hiçbiri `time`.
+
+### Not defterlerini açın
+
+Bu derse ait dizinden [yönlendirmeli not defterini](notebook.ipynb) çalıştırın&#46; İstek biçimini sınamak için yalnızca sentetik girdilerle başlar; klinik
+kanıtları taklit etme amacı taşımaz&#46; Şunu çalıştırın&#58;
+başvuru not defterini [de](solution/notebook.ipynb) dizininden çalıştırın; `solution`;
+üst dizindeki yardımcı dosyayı ve yapıtları açıkça bulur&#46;
+
+Tüm başvuru bulut anahtarları varsayılan olarak `False`değerindedir&#46; Aşağıdaki
+koşul karşılanana kadar devre dışı bırakın&#46; Bulut işlemlerini etkinleştirdikten sonra &#34;Tümünü çalıştır&#34; seçeneğini kullanmayın&#46;
+
+## 2&#46; Küçük ölçekli bir eğitim çalıştırmasını yetkilendirin
+
+Mevcut ve açıkça onaylanmış bir Azure ML çalışma alanı kullanın&#46; Oturum açmadan önce aboneliğini,
+kaynak grubunu, bölgesini, yönetici tarafından onaylanmış izinleri, CPU kotasını ve
+parasal bütçeyi kararlaştırın&#46; Not defteri çalışma alanı oluşturmaz veya
+rol atamaz&#46; Yöneticiden yalnızca gerekli çalışma alanı verileri/işi,
+işlem ve (gerekirse) uç nokta işlemleri için izin isteyin; abonelik genelinde Sahip erişimi istemeyin&#46;
+
+Yetkilendirme sonrasında, makinenizde Azure CLI ile kimlik doğrulaması yapın ve
+onaylanmış aboneliği seçin&#46; Başvuru örneği `AzureCliCredential` kullanır; böylece
+ilgisiz kimlik bilgilerini denemek yerine, bilinçli olarak yaptığınız oturum açma işlemini kullanır&#46; Yerel kabuğunuzda
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZUREML_WORKSPACE_NAME` ve
+`AZUREML_TRAINING_SKU` değerlerini ayarlayın&#46; Bu tanımlayıcılar yapılandırma değerleridir,
+gizli bilgi değildir; not defterine asla belirteç veya kimlik bilgisi koymayın&#46;
+
+SKU, bölgesel kullanılabilirlik, bellek, fiyat ve kota kontrol edildikten sonra bilinçli olarak seçilmelidir&#46;
+Örneğin, `Standard_DS3_v2` gibi bir CPU boyutu
+kapasite veya sabit fiyat garantisi değildir&#46;
+
+| Ayar | Ders varsayılanı | Nedeni |
+| --- | --- | --- |
+| Eğitim düğümleri | En az 0, en fazla 1 | Boştaki eğitim işlem kaynaklarını küçültür&#46; |
+| Boşta küçültme | 120 saniye | Sürekli açık en az bir düğüm bulundurmayı önler&#46; |
+| Deneme eşzamanlılığı | 1 | Eşzamanlı eğitimi sınırlar&#46; |
+| AutoML zaman aşımı / deneme zaman aşımı | 20 / 5 dakika | Aramayı sınırlar; işe yarar bir model garanti edilmez&#46; |
+| Deneme sayısı / doğrulama katı | 3 / 3 | Yalnızca eğitim verileri üzerinde çapraz doğrulama kullanan küçük bir arama&#46; |
+| Topluluk / açıklanabilirlik işleri | Başlangıçta devre dışı | Ana zaman aşımının dışında ek iş yapılmasını önler&#46; |
+| Not defteri işlem örneği | Gerekli değil | Başka bir VM kiralamak yerine yerel olarak düzenleyin&#46; |
+| Çevrimiçi dağıtım | Kapalı | Sağlanan çıkarım hizmeti, boşta olsa bile ücretlendirmeye neden olabilir&#46; |
+
+Zaman aşımları parasal bir üst sınır değildir&#58; kuyrukta bekleme,/sağlama, depolama ve temizleme işlemleri geçen süreyi uzatabilir&#46;
+Başvuru örneği ayrıca tamamlanmamış bir eğitim işini 30 dakikalık yerel izleme süresinden sonra iptal eder&#46;
+Maliyet Yönetimi&#39;nde ve Studio&#39;da işi izleyin; not defterinin bağlantısını kesmek
+uzak işi **iptal** etmez&#46;
+
+## 3&#46; İşi oluşturun, inceleyin ve izini sürün
+
+Yardımcı işlev, Azure&#39;a hiçbir şey göndermeden bir iş oluşturur&#46; Küçük bir nesneyle başlayın&#58;
 
 ```python
-from azureml.core.model import InferenceConfig, Model
-from azureml.core.webservice import AciWebservice
-
-inference_config = InferenceConfig(entry_script=script_file_name, environment=best_run.get_environment())
-
-aciconfig = AciWebservice.deploy_configuration(cpu_cores = 1,
-                                               memory_gb = 1,
-                                               tags = {'type': "automl-heart-failure-prediction"},
-                                               description = 'Sample service for AutoML Heart Failure Prediction')
-
-aci_service_name = 'automl-hf-sdk'
-aci_service = Model.deploy(ws, aci_service_name, [model], inference_config, aciconfig)
-aci_service.wait_for_deployment(True)
-print(aci_service.state)
+from cloud_workflow import build_training_job
+job = build_training_job("approved-compute", "azureml:heart-failure-baseline-train:1", "ds19-example")
 ```
-Bu adım birkaç dakika sürebilir.
 
-### 3.3 Uç nokta tüketimi
+Başvuru örneği, hazırlanan klasörü açıkça sürümlenmiş bir MLTable olarak kaydeder,
+ardından döndürülen varlık kimliğini bu işleve iletir&#46; Sınıflandırma kullanır;
+`AUC_weighted` üç katlı çapraz doğrulama uygular&#46; AUC, eşikler genelinde sıralama başarımını ölçer;
+kalibre edilmiş bireysel bir olasılık veya klinik onay değildir&#46;
+Sınıfa özgü geri çağırmayı, karışıklık matrisini ve popülasyon kısıtlamalarını da inceleyin&#46;
 
-Uç noktanızı bir örnek giriş oluşturarak tüketebilirsiniz:
+Bir **Tamamlandı** durumundaki üst işten sonra, Studio&#39;daki **Models + child jobs** bölümünü kullanarak
+seçilen denemeyi inceleyin&#46; Tam çocuk işinin adını ve 0 ile 1 arasında sonlu bir birincil ölçüt değerini kaydedin&#46;
+Seçiminizi elde tutulan test sonuçlarına bakarak yapmayın&#46;
+Başvuru örneği, ikinci bir yerel AutoML
+MLflow çalışma zamanı eklemek yerine,/söz konusu çocuk işi incelemenizi özellikle ister&#46;
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
+bölümündeki **Çıktılar &#43; günlükler**, kısmında `outputs/mlflow-model` klasöründe şunların bulunduğunu doğrulayın&#58;
+`MLmodel`, model imzası ve `conda.yaml`dosyası&#46; Not defteri,
+tahminî bir pickle dosyası yerine bu klasörü açık bir model adı ve sürümü kullanarak kaydeder&#46;
+Ardından, kayıtlı modeli model varlığı API&#39;si aracılığıyla indirir ve
+modeli açmadan özellik imzasını, bağımlılık dosyasının konumunu ve dosya özetlerini denetler&#46;
+Bu yaklaşım ayrıca, bazı AutoML çalıştırmaları için desteklenmeyen çocuk işi alma işlemini kendi içinde çağıran `jobs.download()`kullanımından kaçınır&#46;
+Seçilen işin, bu üst iş altında listelenen tamamlanmış bir çocuk işi olduğunu doğrular&#46;
+Bazı AutoML çocuk işleri SDK aracılığıyla listelenebilir, ancak
+ile alınamaz&#46;
+`jobs.get(child_name)`Başvuru örneği, desteklenmeyen bu alma işlemini değil, listelemeyi kullanır&#46; Listelemede ortam bilgisi yoksa seçilen işin Studio&#39;da çözümlenmiş sürümlü
+Ortam
+başvurusunu **içine kopyalayın&#46;** Tahminî bir sürüm veya `REVIEWED_ENVIRONMENT_ID`.
+etiketi kullanmayın&#46; `latest` Başvuru örneği, iyi biçimlendirilmiş ancak var olmayan bir kimliğin yeterli olmadığını dikkate alarak,
 
-test_sample = str.encode(json.dumps(data))
-```
-Ve ardından bu girişi tahmin için modelinize gönderebilirsiniz:
-```python
-response = aci_service.run(input_data=test_sample)
-response
-```
-Bu, `'{"result": [false]}'` çıktısını vermelidir. Bu, uç noktaya gönderdiğimiz hasta girdisinin `false` tahminini oluşturduğu anlamına gelir, yani bu kişinin kalp krizi geçirme olasılığı düşük.
+ortamın tam sürümünü kayıt defterinde veya geçerli çalışma alanında arar&#46;
+Çözümlenmiş ortam kimliğini ve kökenini; veri, üst iş, çocuk işi ve model kimlikleriyle birlikte
+dosyasına kaydeder&#46;
+Ortam tanımını, oluşturulan eğitim kodunu ve model bağımlılık dosyalarını `lineage.json`çalıştırma kanıtlarınızla birlikte saklayın&#46;
+İncelemeyle belirlenen ortam başvurusunun SDK&#39;dan otomatik olarak çıkarıldığı iddia edilmez&#46;
+Başvuru örneği, mevcut bir
+dosyasının üzerine yazmayı reddeder&#46; Başka bir çalıştırma başlatmadan önce temizleme işlemini tamamlayıp doğrulayın; ardından makbuzu, kanıt dizininizde kendi çalıştırma kimliği altında saklayın&#46; Başarısız bir not defteri oturumundan sonra kaynakları bulmanın yolu bu olduğundan, bu kontrolü atlamak için tamamlanmamış bir makbuzu asla silmeyin&#46;
 
-Tebrikler! Azure ML SDK ile Azure ML üzerinde eğitilmiş ve dağıtılmış modeli başarıyla kullandınız!
+AutoML, yönetilen eğitim ortamını seçer; yerel olarak sabitlenen bir SDK uzak çalışma zamanını sabitlemez&#46; `lineage.json`Bu nedenle onu uydurma bir &#34;latest&#34; imajıyla geçersiz kılmayın&#46;
+Kesin yeniden eğitim tekrarlanabilirliği için ayrı bir komut işi oluşturmadan önce dışa aktarılan eğitim kodunu ve çözümlenmiş ortamı inceleyin&#46;
+4&#46; İsteğe bağlı yönetilen HTTPS çıkarımı ve temizleme
+Başvuru örneği, kayıtlı bir MLflow modelini
 
-> **_NOT:_** Projeyi tamamladıktan sonra tüm kaynakları silmeyi unutmayın.
+açık bir puanlama bağdaştırıcısıyla
+ve çözümlenmiş eğitim ortamıyla eşleştirir&#46;
+Bu AutoML örneğinde eşleşen, Microsoft tarafından derlenen ortamı kullanın ve dışa aktarılan modeli ve çıkarım sunucusunu desteklediğini doğrulayın&#46;
+Bir imaj etiketi uydurmayın veya paketleri incelenmemiş bir kapsayıcı derlemesine yüklemeyin&#46;
 
-## 🚀 Zorluk
+## Bu, otomatik kodsuz ortam oluşturma değil, belgelenmiş özel puanlama yoludur&#46;
 
-SDK ile yapabileceğiniz birçok şey var, ne yazık ki bu ders kapsamında hepsini inceleyemiyoruz. Ama iyi haber, SDK dokümantasyonunu nasıl hızlıca gözden geçireceğinizi öğrenmek, kendi başınıza çok yol almanızı sağlayabilir. Azure ML SDK dokümantasyonuna göz atın ve size iş akışı olarak çalıştırılabilecek adımlar koleksiyonu oluşturmaya olanak tanıyan `Pipeline` sınıfını bulun.
+Bağdaştırıcı, doğrulanmış modeli bir kez yükler, özellik adlarını model imzasından okur, istekleri doğrular ve sayısal sınıf etiketleri döndürür&#46; `python_function` Paket yüklemez&#46; Yalnızca eğitim ortamı sağlamak, otomatik olarak oluşturulan bir çıkarım kapsayıcısının başlayacağını kanıtlamaz&#46;
+[Çekirdek sayısını değil,](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) yönetilen uç nokta kota rezervasyonunu
+kontrol edin&#46; %20 örnek rezervasyonuna tabi SKU&#39;larda,
+yukarı yuvarlama sonrasında tek bir örnek için iki örneklik kota gerekir&#46; Dört çekirdekli bir
+örnek bu nedenle doğrulamada altı değil, kullanılabilir sekiz aile çekirdeği gerektiriyordu&#46;
+Hem çalışma zamanı bellek gereksinimlerini hem de gerçek kotayı karşılayan onaylı bir SKU seçin;
 
-**İPUCU:** [SDK dokümantasyonu](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) sayfasına gidin ve arama çubuğuna "Pipeline" gibi anahtar kelimeler yazın. Arama sonuçlarında `azureml.pipeline.core.Pipeline` sınıfını bulmalısınız.
+bu kontrolü atlamayın veya daha küçük bir örneğin her zaman çalışacağını varsaymayın&#46;
+Yardımcı işlev, dağıtımdan önce indirilen yapıtların özetlerini yeniden denetler&#46;
+Hazırlanmış
+JSON&#39;u göndermeden önce model imzasını kontrol edin&#46;
+Oluşturulan puanlama betiğinin
 
-## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+zarfı, [farklı bir](https://learn.microsoft.com/azure/machine-learning/reference-managed-online-endpoints-vm-sku-list?view=azureml-api-2),
+sözleşmedir&#46;
+Ayrı olarak onaylanmış sunum kotası DS3_v2
+ve bütçe varsa,
+değerini ayarlayın
+ve
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+dağıtımı etkinleştirin&#46; Yönetilen uç noktada Microsoft Entra kimlik doğrulaması,
+tek örnek ve HTTPS kullanılır&#46; Çağıran kimliğin ayrıca uygun uç nokta puanlama izni `input_data` olmalıdır&#46; TLS doğrulamasını devre dışı bırakmayın veya taşıyıcı belirteçleri yazdırmayın&#46;
+Not defteri, HTTPS puanlama URI&#39;sini doğrular, belirtilen dağıtımı çağırır ve her girdi için bir 0 `Inputs` veya 1 sonucu olup olmadığını denetler&#46; **Belirli etiketleri** garanti etmez&#46; Eksik sütun içeren istekler doğrulamadan geçmemelidir; Azure
 
-Bu derste, Azure ML SDK ile bulutta kalp yetmezliği riskini tahmin eden bir modeli nasıl eğiteceğinizi, dağıtacağınızı ve kullanacağınızı öğrendiniz. Azure ML SDK hakkında daha fazla bilgi için bu [dokümantasyona](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) göz atın. Azure ML SDK ile kendi modelinizi oluşturmaya çalışın.
+doğrudan HTTP 400/veya 422 döndürebilir ya da model hatasını belirten bir üstbilgiyle HTTP 424 döndürebilir; bu durumda hata kodu `AZUREML_SERVING_SKU` 422&#39;dir&#46; Kimlik doğrulama hataları, hatalı girdi testlerinin başarılı olduğu anlamına gelmez&#46;
+Dağıtım başarısız olduğunda yardımcı işlev, temizleme öncesinde tanılama günlüklerini yerel olarak kaydetmeye çalışır&#46;
+(`aad_token`)Bu dosyaları gizli tutun&#46; Kapsayıcı başlatma hatası, kota kaynaklı olduğunu varsaymayı veya kimlik doğrulamayı zayıflatmayı değil, çalışma zamanı tanılamasını gerektirir&#46;
+Elde tutulan etiketleri bir kez kullanarak doğruluğu ve sınıfa özgü geri çağırmayı; çoğunluk sınıfı temel değerini ve test kümesinin küçük boyutunu da belirterek raporlayın&#46;
+Bu test kümesine tekrar tekrar göre ayar yapmak, onu başka bir doğrulama kümesine dönüştürür&#46;
+İsteğe bağlı model açıklamaları ek iş gerektirir ve nedenselliği değil, uydurulmuş modeli açıklar&#46;/Başvuru örneğinin açıkça onaylanmış temizleme işlemini, hatalar sonrasında bile çalıştırın&#46;
+Yalnızca bu çalıştırmanın benzersiz adlarına ve sahiplik etiketlerine sahip uç noktayı ve eğitim kümesini siler&#46;
+Uç noktanın silinmesi, dağıtımlarını da kaldırır&#46;/Silme işlemini onaylayın ve çalışan işler, düğümler ve ayrıca oluşturulmuş olabilecek işlem örnekleri için Studio&#39;yu inceleyin&#46;
+400/Model ve
+veri varlıkları, yüklenen blob&#39;lar, kayıt defteri imajları ve günlükler kalabilir ve ücret doğurabilir&#46;
+Bir varlığı arşivlemek, depolanan baytlarını silmez&#46;
+Bir kaynak grubunun tamamını yalnızca ayrıca onaylanmış, özel bir kaynak temizleme süreciyle silin; bu not defterini kullanmayın&#46;
 
-## Ödev
+Azure ML
+çalışma alanının geçici silinmesi,
+meta verileri tutabilir ve silinen çalışma alanının adını 14 gün boyunca ayırabilir&#46;
+Kaynak grubunu kaldırmak, adın hemen yeniden kullanılabileceği anlamına gelmez&#46;
 
-[Azure ML SDK kullanarak Veri Bilimi projesi](assignment.md)
+Ayrıca yetkilendirilmiş, geçici bir çalışma alanı için
+kaynak grubunu kaldırmadan önce kalıcı silme işlemini inceleyin;
+mevcut bir
+paylaşılan çalışma alanını, ad
+çakışmasını/atlatmak amacıyla asla
+kalıcı olarak silmeyin&#46;
+Onaylanmış kaynak temizleme sürecini izleyin&#46;
+Bu not defterini kullanmayın&#46;
+
+Azure ML [çalışma alanının geçici olarak silinmesi](https://learn.microsoft.com/azure/machine-learning/concept-soft-delete?view=azureml-api-2)
+meta verileri tutabilir ve silinmiş bir çalışma alanının adını 14 gün boyunca ayırabilir&#46; Kaynak grubunu kaldırmak, adın hemen yeniden kullanılabileceği anlamına gelmez&#46;
+Ayrıca
+yetkilendirilmiş, geçici bir çalışma alanı için kalıcı silme işlemini inceleyin; **kaynak grubunu** kaldırmadan önce
+mevcut bir/paylaşılan çalışma alanını ad
+çakışmasını atlatmak için asla silmeyin&#46;
+
+## Hepsini Bir Araya Getirmek
+
+Artık iki farklı türde kanıtınız var: yerel şema/API kontrolleri ve
+yalnızca yetkili yürütmeden sonra elde edilen canlı hizmet sonuçları. Bunları ayrı ayrı kaydedin.
+Kaynak karma değerini, türetilmiş bölme karma değerlerini, tam varlık/ortam/iş kimliklerini,
+metriği, model imzasını, yanıt biçimini ve temizleme makbuzunu bir arada tutun.
+
+11 Aralık 2026'da yalıtılmış klasik Azure ML kontrolleri, veri kaydını,
+sınırlandırılmış üç AutoML denemesinin tümünü, model kaydını ve indirilen beş
+model dosyasının doğrulanmasını tamamladı. Açıkça tanımlanmış puanlama bağdaştırıcısı bir DS2_v2
+örneğine, çözümlenmiş Microsoft tarafından sağlanan ortamla dağıtıldı ve kimliği doğrulanmış bir HTTPS uç noktası üzerinden 60
+sayısal tahmin döndürdü.
+
+Ayrılmış test kümesindeki doğruluk **70%**, iken, karşılaştırılan **68.3%** çoğunluk sınıfı
+temel değeri idi. Ölüm sınıfının duyarlılığı yalnızca **36.8%**; iken ölüm dışı sınıfın duyarlılığı
+**85.4%**. Eğitimde çapraz doğrulama AUC değeri olan **0.7738** farklı satırlarda hesaplanan
+farklı bir metriktir. Bu küçük kohorttan elde edilen sonuçlar klinik doğrulama niteliğinde değildir.
+
+İlk hatalı istek kontrolü, SDK'da bir hata ayrıştırma hatasını ortaya çıkardı; çünkü
+bağdaştırıcı, kod ve mesaj içeren bir nesne yerine bir hata dizesi
+döndürüyordu. Bu düzeltmeden sonra, sınırlandırılmış bir canlı takip kontrolü hem SDK
+çağrısını hem de doğrudan kimliği doğrulanmış HTTPS erişimini doğruladı. Her ikisi de geçerli girdi için aynı 60 tahmini
+döndürdü. Eksik sütun ve aşırı büyük tamsayı içeren isteklerin her biri
+model durumu 400 ve yapılandırılmış bir hata ile HTTP 424 `InvalidRequest` döndürdü. Burada
+424, modelin girdiyi reddettiğini bildirir; bunlar başarılı tahminler veya kimlik doğrulama hataları değil,
+beklenen ret kontrolleridir.
+
+Takip kontrolünde doğrulanmış model ve tam olarak aynı önceden oluşturulmuş ortam
+yeniden eğitime gerek kalmadan kullanıldı ve puanlama kaynağının karma değeri yayımlanan bağdaştırıcıyla eşleşti.
+Uç nokta ve özel çalışma alanı kaldırıldı; kaynak grubunun artık bulunmadığı
+bağımsız olarak doğrulandı. Daha önce yaşanan kapsayıcı başlatma ve sunum kotası hataları
+beklenen negatif testler değil, geçmişte gerçekten yaşanmış hatalardır.
+
+Daha sonra tarayıcı üzerinden yapılan ayrı ve kapsamlı bir uygulamada sürümlenmiş eğitim
+varlığı oluşturuldu, Studio üzerinden gönderilen sınırlandırılmış bir iş tamamlandı ve işin metrikleri,
+karışıklık matrisi, beş MLflow dosyası ve çalışma zamanı meta verileri incelendi. Kazanan
+VotingEnsemble Studio üzerinden kaydedildi. Çapraz doğrulama AUC değeri
+**0.7644**; idi; bu çalıştırmayı yukarıda değerlendirilen SDK ile eğitilmiş modelle karıştırmayın.
+Bkz. [18. dersin adım adım anlatımı](../18-Low-Code/README.md#putting-it-together)
+arayüz yapılandırması ve yorumlama için.
+
+Gelişmiş uç nokta sihirbazı Entra kimlik doğrulamasını ve özel puanlamayı sunuyordu,
+ancak hazır ortam seçicisinde modelin çözümlenmiş sürümü listelenmiyordu.
+Sürümlenmiş kayıt defteri sayfasına erişim devam ediyordu. Onaylanmış bir SDK yedek yöntemi
+tam olarak bu ortamı ve değiştirilmemiş bağdaştırıcıyı
+Studio'da kaydedilen modelle dağıttı. SDK çağrısı ve kimliği doğrulanmış HTTPS yine
+birbirleriyle eşleşen 60 tahmin döndürdü ve hatalı girdili iki durumun her biri
+model durumu 400 ve şu hata ile HTTP 424 döndürdü: `InvalidRequest`.
+
+Studio ile eğitilen bu model için ayrılmış test kümesindeki doğruluk **71.67%** iken, karşılaştırılan
+aynı temel değer **68.33%** idi. Ölüm sınıfının duyarlılığı **26.32%** ve ölüm dışı sınıfın
+duyarlılığı **92.68%**. idi. Daha yüksek doğruluk, ölüm sınıfının daha iyi tanındığı anlamına
+gelmiyordu. Bu sonuçlar önceki SDK ile eğitilmiş RandomForest modeline değil,
+ayrı VotingEnsemble çalıştırmasına aittir. Toplanan sınıf etiketlerinden
+ayrılmış test kümesi için AUC hesaplanmadı.
+
+Yerleşik Studio **Test** sekmesi dağıtım tamamlandığında göründü.
+Kullanıcının tetiklediği tek satırlık istekte **Model test edilemedi: Ağ Hatası**,
+görüntülendi; oysa aynı istek kimliği doğrulanmış HTTPS üzerinden başarılı oldu. Bu nedenle
+tarayıcı üzerinden çıkarım doğrulanmış değildir; hizmetin başarısı arayüzdeki
+hatayı ortadan kaldırmaz. Bildirmeden çalışma zamanlarını değiştirmeyin, kimlik doğrulamayı devre dışı bırakmayın veya
+tarayıcı korumalarını zayıflatmayın. Her çalıştırma için kapsamı belirli temizleme makbuzlarını saklayın; nihai
+bulut faturalandırması henüz doğrulanmamıştır.
+
+## Uygulama Zamanı
+
+Şu [ödevi](assignment.md)tamamlayın. Azure erişiminiz yoksa yerel
+kontrolleri ve gözden geçirilmiş bir iş belirtimini gönderin; canlı adımların engellendiğini açıkça belirtin.
+Bu, yararlı bir kanıttır; modelin dağıtıldığı iddiası değildir.
+
+Sınıflandırma ve değerlendirme açıklamanızı Microsoft'un şu kaynağıyla karşılaştırın:
+[Yeni Başlayanlar için ML sınıflandırma dersleri](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+Bu tamamlayıcı klasik ML materyali Azure ML platformunun yerini almaz.
+
+Daha sonra üretken yapay zekâ uygulamaları geliştirmek isterseniz, Microsoft'un
+[Yeni Başlayanlar için Üretken Yapay Zekâ](https://github.com/microsoft/generative-ai-for-beginners)
+kaynağı isteğe bağlı, ayrı bir öğrenme yoludur. Buradaki modeller ve uygulama iş akışları,
+bu dersteki klasik Azure ML SDK v2 denemesinin yerini tutmaz.
+
+## Çözümün Adım Adım İncelenmesi
+
+Şu [referans not defteri](solution/notebook.ipynb) hazırlama, eğitim,
+seçim/kayıt, dağıtım ve temizleme aşamalarını birbirinden ayırır. Her aşamayı etkinleştirmeden önce açıklama hücresini
+okuyun. Yardımcı, rehberli not defteriyle paylaşılır; bu nedenle
+bunların yük şeması ve güvenli iş ayarları birbirinden bağımsız olarak farklılaşamaz.
+
+Beklenen yerel sonuçlar: 239/60 eğitim/test satırı, hedef/takip sütunlarının
+isteklerde bulunmaması ve çevrimdışı testlerin geçmesi. Canlı çalıştırmaların kazananları, metrikleri ve tahmin
+etiketleri çalıştırmaya bağlıdır; hatalar ve kullanılamayan kotalar bildirilmelidir.
+
+## Bilgi Kontrolü
+
+1. Neden `time` öğesinin dışlanması, klinik geçerliliği kanıtlamadan tahmin zamanındaki veri sızıntısını azaltır?
+2. Minimum düğüm sayısı sıfır olan bir eğitim kümesi boşta kaldıktan sonra hangi maliyetler devam edebilir?
+
+## Bölüm Özeti
+
+Bir veri sözleşmesini sınırlandırılmış, sürümlenmiş bir AutoML iş akışına bağladınız ve
+yerel kanıtların sınırını öğrendiniz. Sırada, 20. derste gerçek dünya uygulamalarındaki kanıtların
+nasıl sorgulanacağı ele alınıyor.
+
+[Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+
+## Kaynaklar ve sürüm incelemesi
+
+11 Aralık 2026'da incelendi:
+
+- [Azure ML sürüm geçmişi](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ml/azure-ai-ml/CHANGELOG.md) ve [Azure Identity sürüm geçmişi](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md): yukarıda sabitlenmiş güncel kararlı istemci sürümleri; henüz yayımlanmamış sürümler kurulum hedefi değildir.
+- [PyYAML sürümleri](https://github.com/yaml/pyyaml/releases): sabitlenmiş ayrıştırıcı, dışa aktarılan model meta verilerini şununla okur: `safe_load`; profil, tüm geçişli bağımlılıkları kapsayan bir kilit dosyası değildir.
+- [SDK v2 ile AutoML yapılandırma](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2): MLTable, sınıflandırma ve sınırlar.
+- [Resmî tablo verileriyle AutoML örneği](https://github.com/Azure/azureml-examples/tree/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing): alt işler ve oluşturulan yapıtlar; veri kümesi bizimkinden farklıdır.
+- [MLflow yönetilen uç nokta kılavuzu](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2): kayıtlı modeller, kodsuz ve açıkça tanımlanmış özel puanlama ve `input_data`.
+- [Uç nokta kimlik doğrulaması](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) ve [çalışma alanı izinleri](https://learn.microsoft.com/azure/machine-learning/how-to-assign-roles?view=azureml-api-2).
+- [SDK v1 destek bildirimi](https://learn.microsoft.com/previous-versions/azure/machine-learning/how-to-deploy-azure-container-instance?view=azureml-api-1): destek 30 Haziran 2026'da sona erdi; bu, mevcut tüm v1 işlerinin çalışmayı durdurduğu anlamına gelmez.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

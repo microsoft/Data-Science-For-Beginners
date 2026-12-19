@@ -38,23 +38,23 @@
 ### పాఠానికి ఉదాహరణ వర్క్‌ఫ్లో
 
 ```bash
-# 1. పాఠం డైరెక్టరీకి నావిగేట్ చేయండి
+# 1. Navigate to the lesson directory
 cd 1-Introduction/01-defining-data-science
 
-# 2. README.md చదవండి
-# README.md ను మీ బ్రౌజర్ లేదా ఎడిటర్‌లో తెరవండి
+# 2. Read the README.md
+# Open README.md in your browser or editor
 
-# 3. పూర్వ పాఠం క్విజ్ తీసుకోండి
-# READMEలోని క్విజ్ లింక్‌పై క్లిక్ చేయండి
+# 3. Take the pre-lesson quiz
+# Click the quiz link in the README
 
-# 4. జూపిటర్ నోట్‌బుక్ (ఉపలబ్ధి ఉంటే) తెరవండి
-jupyter notebook
+# 4. Open the Jupyter notebook (if available)
+jupyter lab
 
-# 5. నోట్‌బుక్‌లోని వ్యాయామాలు పూర్తి చేయండి
+# 5. Complete the exercises in the notebook
 
-# 6. అసైన్‌మెంట్‌పై పని చేయండి
+# 6. Work on the assignment
 
-# 7. పాఠం తర్వాత క్విజ్ తీసుకోండి
+# 7. Take the post-lesson quiz
 ```
 
 ## జుపిటర్ నోట్బుక్స్‌తో పని చేయడం
@@ -62,43 +62,44 @@ jupyter notebook
 ### జుపిటర్ ప్రారంభించడం
 
 ```bash
-# మీ వర్చువల్ ఎన్విరాన్‌మెంట్‌ను సక్రియం చేయండి
-source venv/bin/activate  # macOS/Linux పై
-# లేదా
-venv\Scripts\activate  # Windows పై
+# Activate your virtual environment
+source venv/bin/activate  # On macOS/Linux
+# OR
+venv\Scripts\activate  # On Windows
 
-# రిపాజిటరీ రూట్ నుండి Jupyter ప్రారంభించండి
-jupyter notebook
+# Start Jupyter from the repository root
+jupyter lab
 ```
 
 ### నోట్బుక్ సెల్స్ నడపడం
 
-1. **ఒక సెల్ నడపండి**: `Shift + Enter` నొక్కండి లేదా "Run" బటన్ క్లిక్ చేయండి
-2. **అన్ని సెల్స్ నడపండి**: మెనూ నుండి "Cell" → "Run All" ఎంచుకోండి
-3. **కర్నెల్ రీస్టార్ట్ చేయండి**: సమస్యలు ఎదురైతే "Kernel" → "Restart" ఎంచుకోండి
+1. **ఒక సెల్‌ను అమలు చేయండి**: నొక్కండి `Shift + Enter` లేదా "Run" బటన్‌ను క్లిక్ చేయండి
+2. **అన్ని సెల్‌లను అమలు చేయండి**: JupyterLabలో, "Run" → "Run All Cells" ఎంచుకోండి
+3. **కెర్నల్‌ను పునఃప్రారంభించండి**: సమస్యలు ఎదురైతే, "Kernel" → "Restart" ఎంచుకోండి
 
 ### ఉదాహరణ: నోట్బుక్‌లో డేటాతో పని చేయడం
 
 ```python
-# అవసరమైన లైబ్రరీలను దిగుమతి చేసుకోండి
+# Import required libraries
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# డేటాసెట్‌ను లోడ్ చేయండి
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
-# డేటాను అన్వేషించండి
+# Explore the data
 df.head()
 df.info()
 df.describe()
 
-# ఒక విజువలైజేషన్ సృష్టించండి
+# Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
@@ -113,13 +114,13 @@ plt.show()
 ### క్విజ్ యాప్‌ను లోకల్‌గా నడపడం
 
 ```bash
-# క్విజ్ యాప్ డైరెక్టరీకి నావిగేట్ చేయండి
+# Navigate to quiz app directory
 cd quiz-app
 
-# డెవలప్‌మెంట్ సర్వర్ ప్రారంభించండి
+# Start the development server
 npm run serve
 
-# http://localhost:8080 వద్ద యాక్సెస్ చేయండి
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
 ### క్విజ్‌లు తీసుకోవడం
@@ -186,13 +187,19 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 ### వర్క్‌ఫ్లో 4: క్లౌడ్ ఆధారిత డేటా సైన్స్
 
 ```bash
-# క్లౌడ్ డేటా సైన్స్ గురించి తెలుసుకోండి (పాఠాలు 17-19)
+# Learn about cloud data science (Lessons 17-19)
 cd 5-Data-Science-In-Cloud
 
-# 17: క్లౌడ్ డేటా సైన్స్ పరిచయం
-# 18: లో-కోడ్ ఎంఎల్ టూల్స్
-# 19: అజ్యూర్ మెషీన్ లెర్నింగ్ స్టూడియో
+# 17: Introduction to Cloud Data Science
+# 18: Low-Code ML Tools
+# 19: Azure Machine Learning SDK v2
 ```
+
+ఈ ట్రాక్ Azure ML Studio మరియు Azure ML
+SDK v2లో సాంప్రదాయ మెషిన్ లెర్నింగ్‌ను ఉపయోగిస్తుంది. జనరేటివ్ AI ఒక ప్రత్యేకమైన, ఐచ్ఛిక అంశం: ఉపయోగించండి
+[ప్రారంభకుల కోసం జనరేటివ్ AI](https://github.com/microsoft/generative-ai-for-beginners)
+జనరేటివ్ AI మరియు Microsoft Foundry గురించి పరిచయం కోసం. ఇది
+ఈ పాఠాలను పూర్తి చేయడానికి ముందస్తు అవసరం కాదు.
 
 ## స్వీయ-అభ్యాసకులకు సూచనలు
 
@@ -214,8 +221,7 @@ echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 
 ### కమ్యూనిటీతో పాల్గొనండి
 
-- [Discord కమ్యూనిటీ](https://aka.ms/ds4beginners/discord)లో చేరండి
-- Discordలో #Data-Science-for-Beginners ఛానెల్‌లో పాల్గొనండి [Discord చర్చలు](https://aka.ms/ds4beginners/discord)
+- చేరండి [ప్రత్యేక Discord ఛానెల్‌లో](https://aka.ms/foundry/discord)
 - మీ పురోగతిని పంచుకోండి మరియు ప్రశ్నలు అడగండి
 
 ### మీ స్వంత ప్రాజెక్టులను నిర్మించండి
@@ -240,9 +246,9 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ### తరగతి సెటప్
 
-1. వివరమైన మార్గదర్శకానికి [for-teachers.md](for-teachers.md) ను సమీక్షించండి
-2. ఒక పంచుకున్న వాతావరణాన్ని ఏర్పాటు చేయండి (GitHub Classroom లేదా Codespaces)
-3. ఒక కమ్యూనికేషన్ ఛానెల్‌ను ఏర్పాటు చేయండి (Discord, Slack, లేదా Teams)
+1. సమీక్షించండి [for-teachers.md](for-teachers.md) వివరణాత్మక మార్గదర్శకత్వం కోసం
+2. Codespaces వంటి భాగస్వామ్య వాతావరణాన్ని, అలాగే మద్దతు ఉన్న అసైన్‌మెంట్ నిర్వహణ సాధనాన్ని ఎంచుకోండి. GitHub Classroom 2026 ఆగస్టులో నిలిపివేయబడింది; చూడండి [for-teachers.md](for-teachers.md).
+3. సంప్రదింపు మార్గాన్ని ఏర్పాటు చేయండి (Discord, Slack లేదా Teams)
 
 ### పాఠం ప్రణాళిక
 
@@ -258,11 +264,11 @@ my_data = pd.read_csv('my-project/data.csv')
 ### ఆఫ్‌లైన్ యాక్సెస్ కోసం Docsify నడపడం
 
 ```bash
-# తరగతి గదిలో ఉపయోగానికి స్థానికంగా డాక్యుమెంటేషన్ అందించండి
+# Serve documentation locally for classroom use
 docsify serve
 
-# విద్యార్థులు localhost:3000 వద్ద యాక్సెస్ చేయవచ్చు
-# ప్రారంభ సెటప్ తర్వాత ఇంటర్నెట్ అవసరం లేదు
+# Students can access at localhost:3000
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
 ### అసైన్‌మెంట్ గ్రేడింగ్
@@ -298,6 +304,8 @@ Deliverables:
 ## ఆఫ్‌లైన్‌లో పని చేయడం
 
 ### వనరులను డౌన్లోడ్ చేయండి
+
+బండిల్‌గా అందించిన స్థానిక డేటాసెట్‌లు, ఇన్‌స్టాల్ చేసిన Python లైబ్రరీలను నెట్‌వర్క్ కనెక్షన్ లేకుండానే ఉపయోగించవచ్చు. డాక్యుమెంటేషన్ వెబ్‌సైట్ ఇప్పటికీ CDN ఆస్తులను లోడ్ చేస్తుంది; అలాగే రిమోట్ నోట్‌బుక్‌లు, వీడియోలు, ఇతర చోట్ల హోస్ట్ చేసిన క్విజ్‌లు, Azure వ్యాయామాలకు ప్రత్యేక నెట్‌వర్క్ అవసరాలు ఉంటాయి. క్లోన్‌లో ప్రతి వనరూ ఉంటుందని అనుకోకుండా, తరగతి గది కార్యకలాపాలను ముందుగానే ఆఫ్‌లైన్‌లో పరీక్షించండి.
 
 ```bash
 # మొత్తం రిపోజిటరీని క్లోన్ చేయండి
@@ -339,11 +347,19 @@ cd translations/de  # జర్మన్
 
 ## అదనపు వనరులు
 
+### Microsoft పాఠ్యప్రణాళికలతో కొనసాగించండి
+
+- [ప్రారంభకుల కోసం యంత్ర అభ్యాసం](https://github.com/microsoft/ML-For-Beginners): డేటా సిద్ధీకరణ పాఠాల తర్వాత సాంప్రదాయ రిగ్రెషన్, వర్గీకరణ, క్లస్టరింగ్ మరియు నమూనా మూల్యాంకనంపై మరింత లోతుగా నేర్చుకోండి.
+- [ప్రారంభకుల కోసం కృత్రిమ మేధస్సు](https://github.com/microsoft/AI-For-Beginners): ప్రాథమిక డేటా వర్క్‌ఫ్లోను అర్థం చేసుకున్న తర్వాత న్యూరల్ నెట్‌వర్క్‌లు, కంప్యూటర్ విజన్ మరియు భాషా ప్రాసెసింగ్‌ను అన్వేషించండి.
+- [ప్రారంభకుల కోసం వెబ్ అభివృద్ధి](https://github.com/microsoft/Web-Dev-For-Beginners): 13వ పాఠంలోని ఇంటరాక్టివ్ విజువలైజేషన్‌ను విస్తరించే ముందు HTML, CSS మరియు JavaScript నైపుణ్యాలను పెంపొందించుకోండి.
+
+ఇవి ఐచ్ఛిక తదుపరి దశలు; ప్రతి పాఠానికి ముందస్తు అవసరాలు కావు. ఈ కోర్సులోని క్లౌడ్ ట్రాక్ **Azure Machine Learning** సాంప్రదాయ ట్యాబ్యులర్ ML కోసం, ప్రస్తుత Studio వర్క్‌ఫ్లోలు మరియు SDK v2తో అలాగే కొనసాగుతుంది; ఇది వేరే AI ప్లాట్‌ఫారమ్‌కు మారదు.
+
 ### నేర్చుకోవడం కొనసాగించండి
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - అదనపు నేర్చుకునే మార్గాలు
-- [Student Hub](https://docs.microsoft.com/learn/student-hub) - విద్యార్థుల కోసం వనరులు
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - కమ్యూనిటీ ఫోరం
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - అదనపు అభ్యాస మార్గాలు
+- [విద్యార్థి హబ్](https://docs.microsoft.com/learn/student-hub) - విద్యార్థుల కోసం వనరులు
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - ఈ కోర్సులోని సంప్రదాయ Azure ML ట్రాక్‌కు వేరుగా ఉండే ఐచ్ఛిక AI కమ్యూనిటీ ఫోరమ్
 
 ### సంబంధిత పాఠ్యాంశాలు
 
@@ -362,6 +378,6 @@ cd translations/de  # జర్మన్
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టత**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పిదాలు ఉండవచ్చు. అసలు పత్రం దాని స్వదేశీ భాషలోనే అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదం వాడకంలో ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పుదారుల కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

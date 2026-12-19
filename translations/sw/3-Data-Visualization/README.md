@@ -1,33 +1,40 @@
-# Uakisi
+# Uwasilishaji wa data kwa taswira
 
-![nyuki juu ya ua la lavenda](../../../translated_images/sw/bee.0aa1d91132b12e3a.webp)
+![nyuki kwenye ua la lavenda](../../../translated_images/sw/bee.0aa1d91132b12e3a.webp)
 > Picha na <a href="https://unsplash.com/@jenna2980?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Jenna Lee</a> kwenye <a href="https://unsplash.com/s/photos/bees-in-a-meadow?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
 
-Kuakisi data ni moja ya kazi muhimu zaidi kwa mwanasayansi wa data. Picha zina thamani ya maneno 1000, na uakisi unaweza kukusaidia kutambua aina zote za sehemu za kuvutia katika data yako kama vile miinuko, data zisizo za kawaida, makundi, mwelekeo, na zaidi, ambavyo vinaweza kukusaidia kuelewa hadithi ambayo data yako inajaribu kusimulia.
 
-Katika masomo haya matano, utachunguza data iliyotokana na asili na kuunda uakisi wa kuvutia na wa kupendeza kwa kutumia mbinu mbalimbali.
+Kuwasilisha data kwa taswira ni mojawapo ya kazi muhimu zaidi za mwanasayansi wa data. Picha zina thamani ya maneno 1000, na taswira inaweza kukusaidia kutambua mambo mengi ya kuvutia katika data yako, kama vile vilele, thamani zisizo za kawaida, makundi, mielekeo na mengine mengi, ambayo yanaweza kukusaidia kuelewa simulizi ambalo data yako inajaribu kueleza.
 
-| Namba ya Mada | Mada | Somo Lililounganishwa | Mwandishi |
-| :-----------: | :--: | :------------------: | :-------: |
-| 1. | Kuakisi idadi | <ul> <li> [Python](09-visualization-quantities/README.md)</li>  <li>[R](../../../3-Data-Visualization/R/09-visualization-quantities) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
-| 2. | Kuakisi usambazaji | <ul> <li> [Python](10-visualization-distributions/README.md)</li>  <li>[R](../../../3-Data-Visualization/R/10-visualization-distributions) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
-| 3. | Kuakisi uwiano | <ul> <li> [Python](11-visualization-proportions/README.md)</li>  <li>[R](../../../3-Data-Visualization) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
-| 4. | Kuakisi mahusiano | <ul> <li> [Python](12-visualization-relationships/README.md)</li>  <li>[R](../../../3-Data-Visualization) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
-| 5. | Kuunda Uakisi wa Maana | <ul> <li> [Python](13-meaningful-visualizations/README.md)</li>  <li>[R](../../../3-Data-Visualization) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
+Katika masomo haya matano, utachunguza data iliyokusanywa kutoka kwa maumbile na kuunda taswira za kuvutia na nzuri kwa kutumia mbinu mbalimbali.
 
-### Shukrani
+Andaa [mazingira ya Python yanayotumiwa kwa pamoja](../INSTALLATION.md) kabla ya kufungua daftari (pandas, NumPy, Matplotlib, Seaborn na PyWaffle). Endesha kila daftari huku saraka yake ikiwa saraka ya sasa ya kufanya kazi: mifano ya README ya somo hutumia `../../data`, ilhali daftari rejea katika `solution` hutumia `../../../data`. Daftari za mwanzo zenye vichwa pekee zimekusudiwa kukuachia uchanganuzi. Kwa vifurushi vya R, saraka za kufanya kazi na ukaguzi wa utekelezaji, fuata [mwongozo wa usanidi wa R](R/README.md).
 
-Masomo haya ya uakisi yaliandikwa kwa 🌸 na [Jen Looper](https://twitter.com/jenlooper), [Jasleen Sondhi](https://github.com/jasleen101010) na [Vidushi Gupta](https://github.com/Vidushi-Gupta).
+Endesha ukaguzi maalumu wa Python kutoka kwenye mzizi wa hazina kwa kutumia `python -m unittest discover -s 3-Data-Visualization/tests -v`. Hukagua daftari nne za rejea, daftari la uhusiano, na vizuizi vya masomo ya Python kwa Kiingereza, huhifadhi michoro iliyotolewa katika saraka iliyopuuzwa `artifacts`, na hukagua matokeo ya nambari. Kwa mazoezi zaidi ya utabiri wa kitamaduni, mradi wa Microsoft wa [Kujifunza kwa Mashine kwa Wanaoanza](https://github.com/microsoft/ML-For-Beginners) unajenga juu ya ujuzi huu wa kuchunguza data.
 
-🍯 Data ya Uzalishaji wa Asali Marekani imetolewa kutoka mradi wa Jessica Li kwenye [Kaggle](https://www.kaggle.com/jessicali9530/honey-production). [Data](https://usda.library.cornell.edu/concern/publications/rn301137d) hii imetokana na [Idara ya Kilimo ya Marekani](https://www.nass.usda.gov/About_NASS/index.php).
+| Nambari ya Mada | Mada | Somo Lililounganishwa | Mwandishi |
+| :-----------: | :--: | :-----------: | :----: |
+| 1. | Kuonyesha kiasi | <ul> <li> [Python](09-visualization-quantities/README.md)</li>  <li>[R](../../../3-Data-Visualization/R/09-visualization-quantities) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
+| 2. | Kuonyesha usambazaji | <ul> <li> [Python](10-visualization-distributions/README.md)</li>  <li>[R](../../../3-Data-Visualization/R/10-visualization-distributions) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
+| 3. | Kuonyesha uwiano | <ul> <li> [Python](11-visualization-proportions/README.md)</li>  <li>[R](R/11-visualization-proportions/README.md) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
+| 4. | Kuonyesha uhusiano | <ul> <li> [Python](12-visualization-relationships/README.md)</li>  <li>[R](R/12-visualization-relationships/README.md) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
+| 5. | Kuunda Taswira Zenye Maana | <ul> <li> [Python](13-meaningful-visualizations/README.md)</li>  <li>[R](R/13-meaningful-vizualizations/README.md) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
 
-🍄 Data ya uyoga pia imetolewa kutoka [Kaggle](https://www.kaggle.com/hatterasdunton/mushroom-classification-updated-dataset) iliyorekebishwa na Hatteras Dunton. Seti hii ya data inajumuisha maelezo ya sampuli za kinadharia zinazohusiana na spishi 23 za uyoga wenye mapezi katika Familia ya Agaricus na Lepiota. Uyoga ulitolewa kutoka kwa The Audubon Society Field Guide to North American Mushrooms (1981). Seti hii ya data ilitolewa kwa UCI ML 27 mwaka 1987.
+## Shukrani
 
-🦆 Data ya Ndege wa Minnesota imetoka [Kaggle](https://www.kaggle.com/hannahcollins/minnesota-birds) iliyokusanywa kutoka [Wikipedia](https://en.wikipedia.org/wiki/List_of_birds_of_Minnesota) na Hannah Collins.
+Masomo haya ya uwasilishaji wa data kwa taswira yaliandikwa kwa 🌸 na [Jen Looper](https://twitter.com/jenlooper), [Jasleen Sondhi](https://github.com/jasleen101010) na [Vidushi Gupta](https://github.com/Vidushi-Gupta).
 
-Seti hizi zote za data zimetolewa chini ya leseni ya [CC0: Creative Commons](https://creativecommons.org/publicdomain/zero/1.0/).
+🍯 Data ya uzalishaji wa asali nchini Marekani imetokana na mradi wa Jessica Li kwenye [Kaggle](https://www.kaggle.com/jessicali9530/honey-production). [data](https://usda.library.cornell.edu/concern/publications/rn301137d) imetokana na [Idara ya Kilimo ya Marekani](https://www.nass.usda.gov/About_NASS/index.php).
+
+🍄 Uyoga wa Agaricus/na data ya uyoga wa Lepiota imetokana na [Kaggle](https://www.kaggle.com/hatterasdunton/mushroom-classification-updated-dataset), iliyorekebishwa na Hatteras Dunton. Inaeleza sampuli za kubuni zinazolingana na spishi 23 za uyoga wenye lamela, kwa msingi wa *Mwongozo wa Shamba wa Jumuiya ya Audubon wa Uyoga wa Amerika Kaskazini* (1981). Seti asilia ya data ilitolewa kwa Hazina ya UCI ya Kujifunza kwa Mashine mwaka wa 1987. Hili ni zoezi la uchanganuzi, si mwongozo wa kutambua uyoga unaoweza kuliwa.
+
+🦆 Data ya ndege wa Minnesota imetoka [Kaggle](https://www.kaggle.com/hannahcollins/minnesota-birds) iliyokusanywa kutoka [Wikipedia](https://en.wikipedia.org/wiki/List_of_birds_of_Minnesota) na Hannah Collins.
+
+Seti hizi zote za data zimepewa leseni ya [CC0: Creative Commons](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia huduma ya tafsiri ya kibinadamu ya kitaalamu. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

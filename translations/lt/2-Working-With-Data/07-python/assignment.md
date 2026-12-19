@@ -1,28 +1,38 @@
-# Užduotis duomenų apdorojimui su Python
+# Python duomenų apdorojimo užduotis
 
-Šioje užduotyje prašysime jūsų išplėtoti kodą, kurį pradėjome kurti mūsų iššūkiuose. Užduotis susideda iš dviejų dalių:
+Šioje užduotyje paprašysime jūsų išplėtoti kodą, kurį pradėjome kurti ankstesnėse užduotyse. Užduotį sudaro dvi dalys:
 
 ## COVID-19 plitimo modeliavimas
 
- - [ ] Nubraižykite *R* grafikus 5-6 skirtingoms šalims viename grafike, kad būtų galima palyginti, arba naudokite kelis grafikus šalia vienas kito.
- - [ ] Išanalizuokite, kaip mirčių ir pasveikimų skaičius koreliuoja su užsikrėtusiųjų skaičiumi.
- - [ ] Išsiaiškinkite, kiek laiko trunka tipinė liga, vizualiai koreliuodami užsikrėtimo ir mirčių rodiklius bei ieškodami tam tikrų anomalijų. Jums gali tekti analizuoti skirtingas šalis, kad tai nustatytumėte.
- - [ ] Apskaičiuokite mirtingumo rodiklį ir kaip jis keičiasi laikui bėgant. *Galbūt norėsite atsižvelgti į ligos trukmę dienomis, kad galėtumėte perkelti vieną laiko seką prieš atlikdami skaičiavimus.*
+ - [ ] Pavaizduokite 5–6 šalių keturių dienų registruotų atvejų augimo santykį tomis pačiomis datomis; nurodykite, kad tai tik pakaitinis rodiklis, o ne patvirtintas Rₜ įvertis
+ - [ ] Pažiūrėkite, kaip mirčių ir pasveikimų skaičius koreliuoja su užsikrėtusiųjų skaičiumi.
+ - [ ] Palyginkite paslinktas atvejų/ir mirčių kreives, aptarkite registravimo vėlavimus bei anomalijas. Paaiškinkite, kodėl pagal agreguotas kreives negalima nustatyti, kiek truko konkretaus žmogaus liga.
+ - [ ] Apskaičiuokite aprašomąjį registruotų mirčių/ir registruotų atvejų santykį, aiškiai apdorodami nulines/ir trūkstamas reikšmes. Paaiškinkite, kodėl tai nėra mirtingumo nuo infekcijos rodiklis ir kaip nevisiškas atvejų nustatymas bei stebėsena jį veikia.
 
-## COVID-19 mokslinių straipsnių analizė
+## COVID-19 straipsnių analizė
 
-- [ ] Sukurkite skirtingų vaistų ko-pasirodymo matricą ir pažiūrėkite, kurie vaistai dažnai minimi kartu (t. y. paminėti viename santraukoje). Galite modifikuoti kodą, skirtą ko-pasirodymo matricai kurti vaistams ir diagnozėms.
-- [ ] Vizualizuokite šią matricą naudodami šilumos žemėlapį.
-- [ ] Papildoma užduotis: vizualizuokite vaistų ko-pasirodymą naudodami [chord diagramą](https://en.wikipedia.org/wiki/Chord_diagram). [Ši biblioteka](https://pypi.org/project/chord/) gali padėti jums nubrėžti chord diagramą.
-- [ ] Kita papildoma užduotis: ištraukite skirtingų vaistų dozes (pvz., **400mg** iš *vartokite 400mg chloroquine kasdien*) naudodami reguliarias išraiškas ir sukurkite duomenų rėmelį, kuriame būtų parodytos skirtingos vaistų dozės. **Pastaba**: apsvarstykite skaitines reikšmes, kurios yra arti vaisto pavadinimo tekste.
+- [ ] Sukurkite skirtingų vaistų bendro pasireiškimo matricą ir pažiūrėkite, kurie vaistai dažnai pasitaiko kartu (t. y. paminėti vienoje santraukoje). Galite modifikuoti vaistų ir diagnozių bendro pasireiškimo matricos sudarymo kodą.
+- [ ] Pavaizduokite šią matricą šilumos žemėlapyje.
+- [ ] Kaip papildomą užduotį galite pavaizduoti vaistų bendrą pasireiškimą naudodami [akordų diagramą](https://en.wikipedia.org/wiki/Chord_diagram). [Ši biblioteka](https://pypi.org/project/chord/) gali padėti nubraižyti akordų diagramą.
+- [ ] Kaip dar vieną papildomą užduotį išskirkite skirtingų vaistų dozes (pavyzdžiui, **400mg** pavyzdyje *kasdien vartoti 400mg chlorokvino*) naudodami reguliariąsias išraiškas ir sukurkite duomenų lentelę, kurioje būtų nurodytos skirtingų vaistų dozės. **Pastaba**: atsižvelkite į skaitines reikšmes, esančias tekste netoli vaisto pavadinimo.
 
 ## Vertinimo kriterijai
 
-Puikiai | Pakankamai | Reikia patobulinimų
+Puikiai | Pakankamai | Reikia tobulinti
 --- | --- | -- |
-Visos užduotys atliktos, grafiškai iliustruotos ir paaiškintos, įskaitant bent vieną iš dviejų papildomų užduočių | Atlikta daugiau nei 5 užduotys, papildomos užduotys neatliktos arba rezultatai nėra aiškūs | Atlikta mažiau nei 5 (bet daugiau nei 3) užduotys, vizualizacijos nepadeda pademonstruoti esmės
+Atlieka keturias laiko eilučių užduotis ir sudaro vaistų bendro pasireiškimo/šilumos žemėlapį, nurodo duomenų šaltinį ir apribojimus bei patikrina prasmingas invariantines savybes | Atlieka bent keturias pagrindines užduotis, pateikia įskaitomus grafikus ir nurodo kai kuriuos apribojimus | Atlieka mažiau nei keturias pagrindines užduotis arba pateikia medicinines/priežastines išvadas, nepagrįstas šiais duomenimis |
+
+Papildomos užduotys neprivalomos ir nebūtinos norint gauti visą įvertinimą. Naudokite numatytąsias sintetines santraukas arba aiškiai nurodytą tikrą CORD-19 leidimą; niekada nepateikite sintetinių rezultatų kaip biomedicininių išvadų.
+
+## Kontroliniai patikrinimai
+
+Vaistų/bendro pasireiškimo atveju sudarykite dvejetainę buvimo matricą `present = df[medications].gt(0).to_numpy(dtype=int)` ir apskaičiuokite `present.T @ present`. Rezultatas yra 11 × 11 dydžio, simetriškas ir neneigiamas, o jo įstrižainės reikšmės lygios santraukų, kuriose paminėtas kiekvienas vaistas, skaičiui. Pakartotiniai paminėjimai vienoje santraukoje skaičiuojami tik vieną kartą.
+
+COVID-19 atveju kiekvienos šalies/datos agreguota reikšmė turi būti lygi tos šalies provincijų eilučių sumai. Augimo santykio laiko langų reikšmes palikite trūkstamas, kai vardikliai lygūs nuliui arba koreguoti registravimo duomenys yra neigiami. Nurodykite tikrąsias momentinės duomenų kopijos datas ir atskirkite istorinius registruotus skaičius nuo dabartinės padėties. Geras neapibrėžtumo paaiškinimas svarbesnis už vizualiai glotnią kreivę.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

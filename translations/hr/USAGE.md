@@ -1,41 +1,41 @@
 # Vodič za korištenje
 
-Ovaj vodič pruža primjere i uobičajene radne procese za korištenje kurikuluma "Data Science for Beginners".
+Ovaj vodič sadrži primjere i uobičajene tijekove rada za korištenje kurikuluma Znanost o podacima za početnike.
 
 ## Sadržaj
 
-- [Kako koristiti ovaj kurikulum](../..)
-- [Rad s lekcijama](../..)
-- [Rad s Jupyter Notebookovima](../..)
-- [Korištenje aplikacije za kviz](../..)
-- [Uobičajeni radni procesi](../..)
-- [Savjeti za samostalne učenike](../..)
-- [Savjeti za nastavnike](../..)
+- [Kako koristiti ovaj kurikulum](#how-to-use-this-curriculum)
+- [Rad s lekcijama](#working-with-lessons)
+- [Rad s Jupyter bilježnicama](#working-with-jupyter-notebooks)
+- [Korištenje aplikacije za kvizove](#using-the-quiz-application)
+- [Uobičajeni tijekovi rada](#common-workflows)
+- [Savjeti za samostalno učenje](#tips-for-self-learners)
+- [Savjeti za nastavnike](#tips-for-teachers)
 
 ## Kako koristiti ovaj kurikulum
 
-Ovaj kurikulum je dizajniran da bude fleksibilan i može se koristiti na više načina:
+Ovaj je kurikulum osmišljen tako da bude fleksibilan i da se može koristiti na više načina:
 
-- **Samostalno učenje**: Radite kroz lekcije neovisno, vlastitim tempom
+- **Samostalno učenje**: Samostalno prolazite lekcije vlastitim tempom
 - **Nastava u učionici**: Koristite ga kao strukturirani tečaj uz vođenu nastavu
-- **Studijske grupe**: Učite surađujući s kolegama
-- **Radionice**: Intenzivne kratkoročne sesije učenja
+- **Studijske grupe**: Učite zajedno s kolegama
+- **Radionički format**: Intenzivne kratkoročne sesije učenja
 
 ## Rad s lekcijama
 
-Svaka lekcija slijedi dosljednu strukturu kako bi se maksimiziralo učenje:
+Svaka lekcija ima dosljednu strukturu za što učinkovitije učenje:
 
 ### Struktura lekcije
 
-1. **Kviz prije lekcije**: Testirajte svoje postojeće znanje
-2. **Sketchnote** (Opcionalno): Vizualni sažetak ključnih pojmova
-3. **Video** (Opcionalno): Dodatni video sadržaj
-4. **Pisani materijal**: Osnovni pojmovi i objašnjenja
-5. **Jupyter Notebook**: Praktične vježbe kodiranja
-6. **Zadatak**: Vježbajte ono što ste naučili
+1. **Kviz prije lekcije**: Provjerite svoje postojeće znanje
+2. **Sketchnote** (Neobavezno): vizualni sažetak ključnih pojmova
+3. **Videozapis** (Neobavezno): dodatni videosadržaj
+4. **Pisani dio lekcije**: Ključni pojmovi i objašnjenja
+5. **Jupyter bilježnica**: Praktične vježbe programiranja
+6. **Zadatak**: Uvježbajte naučeno
 7. **Kviz nakon lekcije**: Učvrstite svoje razumijevanje
 
-### Primjer radnog procesa za lekciju
+### Primjer tijeka rada za lekciju
 
 ```bash
 # 1. Navigate to the lesson directory
@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -57,7 +57,7 @@ jupyter notebook
 # 7. Take the post-lesson quiz
 ```
 
-## Rad s Jupyter Notebookovima
+## Rad s Jupyter bilježnicama
 
 ### Pokretanje Jupytera
 
@@ -68,16 +68,16 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
-### Pokretanje ćelija u Notebooku
+### Pokretanje ćelija bilježnice
 
-1. **Izvršite ćeliju**: Pritisnite `Shift + Enter` ili kliknite gumb "Run"
-2. **Izvršite sve ćelije**: Odaberite "Cell" → "Run All" iz izbornika
-3. **Ponovno pokrenite kernel**: Odaberite "Kernel" → "Restart" ako naiđete na probleme
+1. **Pokrenite ćeliju**: Pritisnite `Shift + Enter` ili kliknite gumb "Run"
+2. **Pokrenite sve ćelije**: U JupyterLabu odaberite "Run" → "Run All Cells"
+3. **Ponovno pokrenite kernel**: Ako naiđete na probleme, odaberite "Kernel" → "Restart"
 
-### Primjer: Rad s podacima u Notebooku
+### Primjer: Rad s podacima u bilježnici
 
 ```python
 # Import required libraries
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,22 +95,23 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
-### Spremanje vašeg rada
+### Spremanje rada
 
-- Jupyter automatski sprema periodično
-- Ručno spremanje: Pritisnite `Ctrl + S` (ili `Cmd + S` na macOS-u)
-- Vaš napredak se sprema u `.ipynb` datoteku
+- Jupyter automatski povremeno sprema bilježnicu
+- Ručno spremanje: pritisnite `Ctrl + S` (ili `Cmd + S` na sustavu macOS)
+- Vaš se napredak sprema u datoteku `.ipynb` datoteka
 
-## Korištenje aplikacije za kviz
+## Korištenje aplikacije za kvizove
 
-### Pokretanje aplikacije za kviz lokalno
+### Lokalno pokretanje aplikacije za kvizove
 
 ```bash
 # Navigate to quiz app directory
@@ -119,25 +120,25 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
-### Polaganje kvizova
+### Rješavanje kvizova
 
-1. Kvizovi prije lekcije nalaze se na vrhu svake lekcije
-2. Kvizovi nakon lekcije nalaze se na dnu svake lekcije
+1. Poveznice na kvizove prije lekcije nalaze se na vrhu svake lekcije
+2. Poveznice na kvizove nakon lekcije nalaze se na dnu svake lekcije
 3. Svaki kviz ima 3 pitanja
-4. Kvizovi su osmišljeni da učvrste učenje, a ne da iscrpno testiraju
+4. Kvizovi su osmišljeni za učvršćivanje znanja, a ne za iscrpno testiranje
 
-### Numeracija kvizova
+### Numeriranje kvizova
 
-- Kvizovi su numerirani od 0-39 (ukupno 40 kvizova)
+- Kvizovi su označeni brojevima od 0 do 39 (ukupno 40 kvizova)
 - Svaka lekcija obično ima kviz prije i nakon lekcije
 - URL-ovi kvizova uključuju broj kviza: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
 
-## Uobičajeni radni procesi
+## Uobičajeni tijekovi rada
 
-### Radni proces 1: Put za potpune početnike
+### Tijek rada 1: Put za potpune početnike
 
 ```bash
 # 1. Set up your environment (see INSTALLATION.md)
@@ -155,7 +156,7 @@ cd 1-Introduction/01-defining-data-science
 # 4. Progress through all 20 lessons sequentially
 ```
 
-### Radni proces 2: Učenje specifičnih tema
+### Tijek rada 2: Učenje određene teme
 
 Ako vas zanima određena tema:
 
@@ -171,7 +172,7 @@ cd 3-Data-Visualization
 # - Lesson 13: Meaningful Visualizations
 ```
 
-### Radni proces 3: Učenje temeljeno na projektima
+### Tijek rada 3: Učenje temeljeno na projektima
 
 ```bash
 # 1. Review the Data Science Lifecycle lessons (14-16)
@@ -183,7 +184,7 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 # 3. Apply concepts to your own project
 ```
 
-### Radni proces 4: Data Science u oblaku
+### Tijek rada 4: Znanost o podacima u oblaku
 
 ```bash
 # Learn about cloud data science (Lessons 17-19)
@@ -191,12 +192,18 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
 
-## Savjeti za samostalne učenike
+Ovaj se smjer bavi klasičnim strojnim učenjem u okruženju Azure ML Studio i uz Azure ML
+SDK v2. Generativna umjetna inteligencija zasebna je neobavezna tema: koristite
+[Generativna umjetna inteligencija za početnike](https://github.com/microsoft/generative-ai-for-beginners)
+za uvod u generativnu umjetnu inteligenciju i Microsoft Foundry. To nije
+preduvjet za dovršetak ovih lekcija.
 
-### Ostanite organizirani
+## Savjeti za samostalno učenje
+
+### Budite organizirani
 
 ```bash
 # Create a learning journal
@@ -208,19 +215,18 @@ echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 
 ### Redovito vježbajte
 
-- Odvojite posvećeno vrijeme svaki dan ili tjedan
-- Završite barem jednu lekciju tjedno
-- Povremeno pregledajte prethodne lekcije
+- Odvojite vrijeme za učenje svaki dan ili tjedan
+- Dovršite barem jednu lekciju tjedno
+- Povremeno ponovite prethodne lekcije
 
-### Sudjelujte u zajednici
+### Uključite se u zajednicu
 
-- Pridružite se [Discord zajednici](https://aka.ms/ds4beginners/discord)
-- Sudjelujte u kanalu #Data-Science-for-Beginners na Discordu [Discord Discussions](https://aka.ms/ds4beginners/discord)
+- Pridružite se [namjenskom kanalu na Discordu](https://aka.ms/foundry/discord)
 - Podijelite svoj napredak i postavljajte pitanja
 
 ### Izradite vlastite projekte
 
-Nakon završetka lekcija, primijenite pojmove na osobne projekte:
+Nakon što dovršite lekcije, primijenite pojmove na osobnim projektima:
 
 ```python
 # Example: Analyze your own dataset
@@ -238,38 +244,38 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ## Savjeti za nastavnike
 
-### Postavljanje učionice
+### Priprema učionice
 
-1. Pregledajte [for-teachers.md](for-teachers.md) za detaljne upute
-2. Postavite zajedničko okruženje (GitHub Classroom ili Codespaces)
-3. Uspostavite komunikacijski kanal (Discord, Slack ili Teams)
+1. Pogledajte [for-teachers.md](for-teachers.md) za detaljne smjernice
+2. Odaberite zajedničko okruženje, kao što je Codespaces, i podržani alat za upravljanje zadacima. GitHub Classroom prestao je s radom u kolovozu 2026.; pogledajte [for-teachers.md](for-teachers.md).
+3. Uspostavite kanal za komunikaciju (Discord, Slack ili Teams)
 
 ### Planiranje lekcija
 
 **Predloženi raspored za 10 tjedana:**
 
-- **Tjedan 1-2**: Uvod (Lekcije 1-4)
-- **Tjedan 3-4**: Rad s podacima (Lekcije 5-8)
-- **Tjedan 5-6**: Vizualizacija podataka (Lekcije 9-13)
-- **Tjedan 7-8**: Životni ciklus Data Science-a (Lekcije 14-16)
-- **Tjedan 9**: Data Science u oblaku (Lekcije 17-19)
-- **Tjedan 10**: Primjene u stvarnom svijetu i završni projekti (Lekcija 20)
+- **1.–2. tjedan**: Uvod (Lekcije 1–4)
+- **3.–4. tjedan**: Rad s podacima (Lekcije 5–8)
+- **5.–6. tjedan**: Vizualizacija podataka (Lekcije 9–13)
+- **7.–8. tjedan**: Životni ciklus znanosti o podacima (Lekcije 14–16)
+- **9. tjedan**: Znanost o podacima u oblaku (Lekcije 17–19)
+- **10. tjedan**: Primjene u stvarnom svijetu i završni projekti (Lekcija 20)
 
-### Pokretanje Docsify-a za offline pristup
+### Pokretanje Docsifyja za pristup izvan mreže
 
 ```bash
 # Serve documentation locally for classroom use
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
 ### Ocjenjivanje zadataka
 
-- Pregledajte studentske notebookove za dovršene vježbe
-- Provjerite razumijevanje kroz rezultate kvizova
-- Procijenite završne projekte koristeći principe životnog ciklusa Data Science-a
+- Pregledajte studentske bilježnice i provjerite jesu li vježbe dovršene
+- Provjerite razumijevanje na temelju rezultata kvizova
+- Ocijenite završne projekte primjenom načela životnog ciklusa znanosti o podacima
 
 ### Izrada zadataka
 
@@ -295,9 +301,11 @@ Deliverables:
 """
 ```
 
-## Rad offline
+## Rad izvan mreže
 
 ### Preuzimanje resursa
+
+Uključeni lokalni skupovi podataka i instalirane biblioteke Pythona mogu se koristiti bez mrežne veze. Web-mjesto s dokumentacijom i dalje učitava resurse s CDN-a, a udaljene bilježnice, videozapisi, kvizovi hostirani drugdje i vježbe za Azure imaju zasebne mrežne zahtjeve. Unaprijed isprobajte planirane aktivnosti u učionici izvan mreže i nemojte pretpostavljati da klon sadržava sve resurse.
 
 ```bash
 # Clone the entire repository
@@ -307,7 +315,7 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Most datasets are included in the repository
 ```
 
-### Pokretanje dokumentacije lokalno
+### Lokalno pokretanje dokumentacije
 
 ```bash
 # Serve with Docsify
@@ -316,7 +324,7 @@ docsify serve
 # Access at localhost:3000
 ```
 
-### Pokretanje aplikacije za kviz lokalno
+### Lokalno pokretanje aplikacije za kvizove
 
 ```bash
 cd quiz-app
@@ -335,31 +343,41 @@ cd translations/de  # German
 # ... and many more
 ```
 
-Svaki prijevod zadržava istu strukturu kao i engleska verzija.
+Svaki prijevod ima istu strukturu kao i engleska verzija.
 
 ## Dodatni resursi
 
+### Nastavite s kurikulumima tvrtke Microsoft
+
+- [Strojno učenje za početnike](https://github.com/microsoft/ML-For-Beginners): produbite znanje o klasičnoj regresiji, klasifikaciji, grupiranju i evaluaciji modela nakon lekcija o pripremi podataka.
+- [Umjetna inteligencija za početnike](https://github.com/microsoft/AI-For-Beginners): istražite neuronske mreže, računalni vid i obradu jezika nakon što usvojite osnove tijeka rada s podacima.
+- [Web-razvoj za početnike](https://github.com/microsoft/Web-Dev-For-Beginners): usvojite vještine rada s HTML-om, CSS-om i JavaScriptom prije nego što proširite interaktivnu vizualizaciju iz lekcije 13.
+
+Ovo su neobavezni sljedeći koraci, a ne preduvjeti za svaku lekciju. Smjer rada u oblaku u ovom tečaju i dalje se temelji na usluzi **Azure Machine Learning** za klasično strojno učenje s tabličnim podacima, uz aktualne tijekove rada u Studiju i SDK v2; ne prelazi na drugu platformu za umjetnu inteligenciju.
+
 ### Nastavite učiti
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Dodatni putovi učenja
-- [Student Hub](https://docs.microsoft.com/learn/student-hub) - Resursi za studente
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Forum zajednice
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - Dodatni obrazovni putovi
+- [Studentsko središte](https://docs.microsoft.com/learn/student-hub) - Resursi za studente
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - Neobavezni forum zajednice za umjetnu inteligenciju, odvojen od smjera klasičnog strojnog učenja Azure u ovom tečaju
 
 ### Povezani kurikulumi
 
-- [AI for Beginners](https://aka.ms/ai-beginners)
-- [ML for Beginners](https://aka.ms/ml-beginners)
-- [Web Dev for Beginners](https://aka.ms/webdev-beginners)
-- [Generative AI for Beginners](https://aka.ms/genai-beginners)
+- [Umjetna inteligencija za početnike](https://aka.ms/ai-beginners)
+- [Strojno učenje za početnike](https://aka.ms/ml-beginners)
+- [Web-razvoj za početnike](https://aka.ms/webdev-beginners)
+- [Generativna umjetna inteligencija za početnike](https://aka.ms/genai-beginners)
 
-## Dobivanje pomoći
+## Zatražite pomoć
 
-- Provjerite [TROUBLESHOOTING.md](TROUBLESHOOTING.md) za uobičajene probleme
+- Pogledajte [TROUBLESHOOTING.md](TROUBLESHOOTING.md) za uobičajene probleme
 - Pretražite [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
 - Pridružite se našem [Discordu](https://aka.ms/ds4beginners/discord)
-- Pregledajte [CONTRIBUTING.md](CONTRIBUTING.md) za prijavu problema ili doprinos
+- Pogledajte [CONTRIBUTING.md](CONTRIBUTING.md) za prijavu problema ili doprinos projektu
 
 ---
 
-**Izjava o odricanju odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,49 +1,63 @@
-# Ang Lifecycle ng Data Science: Pagsusuri
+# Siklo ng Data Science: Pagsusuri
 
 |![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
-| Lifecycle ng Data Science: Pagsusuri - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
+| Siklo ng Data Science: Pagsusuri - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 
-## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/28)
+## [Pagsusulit Bago ang Lektyur](https://ff-quizzes.netlify.app/en/ds/quiz/28)
 
-Ang pagsusuri sa lifecycle ng data ay nagkukumpirma kung ang data ay makakasagot sa mga tanong na iminungkahi o makakalutas ng isang partikular na problema. Ang hakbang na ito ay maaari ring magpokus sa pagkumpirma kung ang isang modelo ay tamang tumutugon sa mga tanong at problemang ito. Ang araling ito ay nakatuon sa Exploratory Data Analysis o EDA, na mga teknik para tukuyin ang mga katangian at relasyon sa loob ng data at maaaring gamitin upang ihanda ang data para sa pagmomodelo.
+## Mga layunin sa pagkatuto at mga paunang kailangan
 
-Gagamit tayo ng isang halimbawa ng dataset mula sa [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) upang ipakita kung paano ito maiaangkop gamit ang Python at ang Pandas library. Ang dataset na ito ay naglalaman ng bilang ng ilang karaniwang salita na matatagpuan sa mga email, at ang mga pinagmulan ng mga email na ito ay hindi kilala. Gamitin ang [notebook](notebook.ipynb) sa direktoryong ito upang sumabay.
+Gamitin ang Python environment ng kurso at simulan ang notebook sa lesson na ito
+na direktoryo. Batay sa mga lesson 7 at 14, ibuod, kumuha ng mga sample, at
+magtanong sa data; tukuyin ang mga hindi pagkakatugma; at ipaliwanag kung bakit hindi kusang nagpapatunay ng sanhi o pagiging kinatawan ang mga pattern.
+nang mag-isa.
+
+Sinusuri ng pagsusuri sa siklo ng data kung masusuportahan ng makukuhang data ang sagot sa isang tanong. Maaaring ipakita nito na kailangan ng higit pa o ibang ebidensiya. Maaari ring suriin sa hakbang na ito kung tinutugunan ng isang modelo ang nilalayong problema. Nakatuon ang lesson na ito sa Exploratory Data Analysis (EDA): mga teknik para tumuklas ng mga katangian, ugnayan, at limitasyon bago magmodelo.
+
+ Gagamit tayo ng halimbawang dataset mula sa [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) para ipakita kung paano ito magagamit sa Python at sa library na Pandas. Naglalaman ang dataset na ito ng bilang ng ilang karaniwang salitang matatagpuan sa mga email; hindi kilala ang mga pinagmulan ng mga email na ito. Gamitin ang [notebook](notebook.ipynb) sa direktoryong ito para makasabay.
 
 ## Exploratory Data Analysis
 
-Ang yugto ng pagkuha sa lifecycle ay kung saan kinokolekta ang data pati na rin ang mga problema at tanong na kailangang sagutin, ngunit paano natin malalaman kung ang data ay makakatulong sa pagsuporta sa resulta? 
-Tandaan na maaaring itanong ng isang data scientist ang mga sumusunod na tanong kapag nakuha na ang data:
-- May sapat ba akong data upang malutas ang problemang ito?
-- Ang kalidad ba ng data ay katanggap-tanggap para sa problemang ito?
-- Kung makadiskubre ako ng karagdagang impormasyon mula sa data na ito, dapat ba nating isaalang-alang ang pagbabago o muling pagtukoy sa mga layunin?
-Ang Exploratory Data Analysis ay ang proseso ng pag-unawa sa data at maaaring gamitin upang sagutin ang mga tanong na ito, pati na rin tukuyin ang mga hamon sa pagtatrabaho sa dataset. Magpokus tayo sa ilang mga teknik na ginagamit upang makamit ito.
+Sa yugto ng pagkuha sa siklo, kinukuha ang data at tinutukoy ang mga problemang haharapin at mga tanong na sasagutin; pero paano natin malalaman kung makatutulong ang data para makamit ang ninanais na resulta? 
+Tandaan na maaaring itanong ng isang data scientist ang mga sumusunod kapag kinukuha ang data:
 
-## Data Profiling, Descriptive Statistics, at Pandas
-Paano natin masusuri kung may sapat tayong data upang malutas ang problemang ito? Ang data profiling ay maaaring magbigay ng buod at mangalap ng pangkalahatang impormasyon tungkol sa ating dataset sa pamamagitan ng mga teknik ng descriptive statistics. Ang data profiling ay tumutulong sa atin na maunawaan kung ano ang mayroon tayo, at ang descriptive statistics ay tumutulong sa atin na maunawaan kung gaano karami ang mayroon tayo.
+-   Sapat ba ang data ko para malutas ang problemang ito?
+-   Katanggap-tanggap ba ang kalidad ng data para sa problemang ito?
+-   Kung makatuklas ako ng karagdagang impormasyon mula sa data na ito, dapat ba nating isaalang-alang ang pagbabago o muling pagtukoy sa mga layunin?
+Ang Exploratory Data Analysis ay proseso ng pagkilala sa data, at magagamit ito para sagutin ang mga tanong na ito at tukuyin ang mga hamon sa paggamit ng dataset. Talakayin natin ang ilan sa mga teknik na ginagamit para magawa ito.
 
-Sa ilang mga nakaraang aralin, ginamit natin ang Pandas upang magbigay ng ilang descriptive statistics gamit ang [`describe()` function](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html). Nagbibigay ito ng bilang, pinakamataas at pinakamababang halaga, mean, standard deviation, at mga quantile sa numerikal na data. Ang paggamit ng descriptive statistics tulad ng `describe()` function ay makakatulong sa iyong masuri kung gaano karami ang mayroon ka at kung kailangan mo pa ng higit.
+## Pag-profile ng Data, Descriptive Statistics, at Pandas
 
-## Sampling at Querying
-Ang pag-explore sa lahat ng bagay sa isang malaking dataset ay maaaring maging napaka-ubos ng oras at karaniwang iniiwan sa isang computer upang gawin. Gayunpaman, ang sampling ay isang kapaki-pakinabang na kasangkapan sa pag-unawa sa data at nagbibigay-daan sa atin na magkaroon ng mas mahusay na pag-unawa sa kung ano ang nasa dataset at kung ano ang kinakatawan nito. Sa pamamagitan ng sample, maaari kang mag-aplay ng probabilidad at estadistika upang makabuo ng ilang pangkalahatang konklusyon tungkol sa iyong data. Bagama’t walang tiyak na panuntunan kung gaano karaming data ang dapat mong i-sample, mahalagang tandaan na mas maraming data ang iyong i-sample, mas tiyak ang iyong magiging pangkalahatang konklusyon tungkol sa data. 
-Ang Pandas ay may [`sample()` function sa library nito](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) kung saan maaari kang magpasa ng argumento kung gaano karaming random na sample ang nais mong makuha at gamitin.
+Paano natin susuriin kung sapat ang data natin para malutas ang problemang ito? Maaaring ibuod at tipunin ng pag-profile ng data ang ilang pangkalahatang impormasyon tungkol sa dataset natin sa pamamagitan ng mga teknik ng descriptive statistics. Tinutulungan tayo ng pag-profile ng data na maunawaan kung ano ang mayroon tayo, samantalang tinutulungan tayo ng descriptive statistics na maunawaan kung gaano karami ang mayroon tayo. 
 
-Ang pangkalahatang pag-query sa data ay makakatulong sa iyong sagutin ang ilang pangkalahatang tanong at teorya na maaaring mayroon ka. Sa kaibahan sa sampling, ang mga query ay nagbibigay-daan sa iyo na magkaroon ng kontrol at magpokus sa mga partikular na bahagi ng data na may mga tanong ka tungkol dito. 
-Ang [`query()` function](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) sa Pandas library ay nagbibigay-daan sa iyong pumili ng mga column at makatanggap ng mga simpleng sagot tungkol sa data sa pamamagitan ng mga row na nakuha.
+Sa mga nakaraang lesson, ginamit natin ang [`describe()` pamamaraan](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html) ng pandas para ibuod ang mga numerikal na column. Iniuulat nito ang bilang ng mga hindi nawawalang value, minimum at maximum na value, mean, standard deviation, at mga quantile. Nakakatulong ang mga buod na ito para siyasatin ang saklaw at mga di-pangkaraniwang value, pero hindi nito kusang pinatutunayan na sapat o kinatawan ang data.
 
-## Pag-explore gamit ang Visualizations
-Hindi mo kailangang maghintay hanggang ang data ay lubos na nalinis at nasuri bago magsimulang lumikha ng mga visualization. Sa katunayan, ang pagkakaroon ng visual na representasyon habang nag-eexplore ay makakatulong sa pagtukoy ng mga pattern, relasyon, at problema sa data. Bukod dito, ang mga visualization ay nagbibigay ng paraan ng komunikasyon sa mga hindi kasali sa pamamahala ng data at maaaring maging isang pagkakataon upang ibahagi at linawin ang mga karagdagang tanong na hindi natugunan sa yugto ng pagkuha. Tingnan ang [seksyon sa Visualizations](../../../../../../../../../3-Data-Visualization) upang matuto nang higit pa tungkol sa ilang mga sikat na paraan ng pag-explore gamit ang visual.
+## Pagkuha ng Sample at Pagtatanong sa Data
 
-## Pag-explore upang Tukuyin ang mga Inconsistencies
-Ang lahat ng mga paksa sa araling ito ay makakatulong sa pagtukoy ng mga nawawala o hindi tugmang halaga, ngunit ang Pandas ay nagbibigay ng mga function upang suriin ang ilan sa mga ito. Ang [isna() o isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) ay maaaring suriin ang mga nawawalang halaga. Isang mahalagang bahagi ng pag-explore para sa mga halagang ito sa loob ng iyong data ay ang pag-alam kung bakit sila naging ganoon sa simula. Makakatulong ito sa iyong magpasya kung anong [mga aksyon ang dapat gawin upang malutas ang mga ito](/2-Working-With-Data/08-data-preparation/notebook.ipynb).
+Maaaring magtagal ang pagsusuri sa lahat ng laman ng isang malaking dataset. Ang sample ay mas maliit na pagpili ng data na tumutulong sa atin na siyasatin ito. Maaaring mabawasan ng mas malaki at mahusay na idinisenyong sample ang kawalang-katiyakan dahil sa pagkakataon, pero hindi naitatama ng laki lamang ang pagkiling sa pagpili. Para makapagpalahat sa isang populasyon, kailangang maunawaan kung paano pinili ang mga obserbasyon. Ginagamit ng notebook ang `random_state=42` para maulit ang pagsisiyasat sa sampung row; hindi nito ginagawang kinatawan ng lahat ang pinagmulan ng mga email.
+May function ang Pandas na [`sample()` sa library nito](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) kung saan maaari kang magpasa ng argumento para tukuyin kung ilang random na sample ang gusto mong makuha at gamitin. 
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/29)
+Makakatulong ang pangkalahatang pagtatanong sa data para masagot ang ilan sa mga pangkalahatang tanong at palagay mo. Di-gaya ng pagkuha ng sample, nagbibigay-daan ang mga query na kontrolin at ituon ang pagsusuri sa mga partikular na bahagi ng data na may mga tanong ka tungkol dito. 
+Ang [`query()` pamamaraan](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) ay nagsasala ng **mga row** gamit ang isang kundisyon. Sa notebook, `email_df.query("the < to")` pinipili ang mga email na mas maraming beses naglalaman ng “to” kaysa sa “the”. Hiwalay na operasyon ang pagpili ng mga column, gaya ng `email_df[["the", "to"]]`.
 
-## Takdang-Aralin
+## Pagsusuri Gamit ang mga Visualization
 
-[Pag-explore para sa mga sagot](assignment.md)
+Hindi mo kailangang hintaying lubusang malinis at masuri ang data bago gumawa ng mga visualization. Sa katunayan, makakatulong ang biswal na representasyon habang nagsusuri para matukoy ang mga pattern, ugnayan, at problema sa data. Bukod dito, nagbibigay ang mga visualization ng paraan para makipag-ugnayan sa mga taong hindi namamahala sa data, at pagkakataon itong magbahagi at maglinaw ng mga karagdagang tanong na hindi natalakay sa yugto ng pagkuha. Sumangguni sa [seksyon tungkol sa mga Visualization](../../3-Data-Visualization/README.md) para matuto pa tungkol sa ilang popular na paraan ng biswal na pagsusuri.
+
+## Pagsusuri para matukoy ang mga hindi pagkakatugma
+
+Makakatulong ang lahat ng paksa sa lesson na ito para matukoy ang mga nawawala o hindi magkakatugmang value, pero may mga function ang pandas para tingnan ang ilan sa mga ito. [isna() o isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) ay maaaring gamitin para tingnan kung may mga nawawalang value. Mahalagang bahagi ng pagsisiyasat sa mga value na ito sa data mo ang pag-alam kung bakit naging ganoon ang mga ito noong una. Makakatulong ito sa pagpapasya kung anong [mga hakbang ang gagawin para lutasin ang mga ito](../../2-Working-With-Data/08-data-preparation/notebook.ipynb).
+
+## [Pagsusulit Pagkatapos ng Lektyur](https://ff-quizzes.netlify.app/en/ds/quiz/29)
+
+## Takdang-aralin
+
+[Pagsisiyasat para makahanap ng mga sagot](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang orihinal na wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,62 +1,70 @@
-# Trabajando con Datos: Datos No Relacionales
+# Trabajo con datos: no relacionalesl Data
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/06-NoSQL.42a91ea0cd5769fe.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
-|Trabajando con Datos NoSQL - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
+|Trabajar con datos NoSQL - _Apunte visual de [@nitya](https://twitter.com/nitya)_ |
 
-## [Cuestionario Previo a la Clase](https://ff-quizzes.netlify.app/en/ds/quiz/10)
+## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ds/quiz/10)
 
-Los datos no están limitados a bases de datos relacionales. Esta lección se centra en datos no relacionales y cubrirá los conceptos básicos de hojas de cálculo y NoSQL.
+Los datos no se limitan a las bases de datos relacionales. Esta lección se centra en los datos no relacionales y cubrirá los fundamentos de las hojas de cálculo y NoSQL.
 
-## Hojas de Cálculo
+## Objetivos de aprendizaje y requisitos previos
 
-Las hojas de cálculo son una forma popular de almacenar y explorar datos porque requieren menos trabajo para configurarse y comenzar. En esta lección aprenderás los componentes básicos de una hoja de cálculo, así como fórmulas y funciones. Los ejemplos se ilustrarán con Microsoft Excel, pero la mayoría de las partes y temas tendrán nombres y pasos similares en comparación con otros programas de hojas de cálculo.
+Partiendo de la lección 05, compararemos libros de hojas de cálculo tabulares con documentos JSON, calcularemos beneficios mediante referencias a celdas y filtraremos campos de documentos. El ejercicio con hojas de cálculo requiere Excel o LibreOffice Calc. El ejercicio opcional local con Cosmos DB tiene requisitos específicos de cada plataforma que se indican más adelante y no requiere una suscripción a Azure.
 
-![Un libro de trabajo vacío de Microsoft Excel con dos hojas](../../../../2-Working-With-Data/06-non-relational/images/parts-of-spreadsheet.png)
+## Hojas de cálculo
 
-Una hoja de cálculo es un archivo y será accesible en el sistema de archivos de una computadora, dispositivo o sistema de archivos basado en la nube. El software en sí puede ser basado en navegador o una aplicación que debe instalarse en una computadora o descargarse como una app. En Excel, estos archivos también se definen como **libros de trabajo** y esta terminología se usará durante el resto de la lección.
+Las hojas de cálculo son una forma conocida de almacenar y explorar datos sin tener que configurar primero una base de datos. En esta lección aprenderás sus componentes básicos, fórmulas y funciones. Los ejemplos usan Microsoft Excel; otras aplicaciones de hojas de cálculo suelen ofrecer funciones similares con nombres distintos.
 
-Un libro de trabajo contiene una o más **hojas**, donde cada hoja está etiquetada por pestañas. Dentro de una hoja hay rectángulos llamados **celdas**, que contienen los datos reales. Una celda es la intersección de una fila y una columna, donde las columnas están etiquetadas con caracteres alfabéticos y las filas con números. Algunas hojas de cálculo contienen encabezados en las primeras filas para describir los datos en una celda.
+![Un libro de Microsoft Excel vacío con dos hojas de cálculo](../../../../translated_images/es/parts-of-spreadsheet.120711c82aa18a45.webp)
 
-Con estos elementos básicos de un libro de trabajo de Excel, usaremos un ejemplo de [Microsoft Templates](https://templates.office.com/) enfocado en un inventario para recorrer algunas partes adicionales de una hoja de cálculo.
+Una hoja de cálculo es un archivo al que se puede acceder desde el sistema de archivos de una computadora, dispositivo o sistema de archivos en la nube. El software puede estar basado en el navegador o ser una aplicación que debe instalarse en una computadora o descargarse como aplicación. En Excel, estos archivos también se denominan **libros** y se utilizará esta terminología durante el resto de la lección.
 
-### Gestionando un Inventario
+Un libro contiene una o más **hojas de cálculo**, cada una identificada por una pestaña. Una hoja de cálculo contiene **celdas**, que contienen valores o fórmulas. Una celda es la intersección de una fila y una columna: las columnas se identifican con letras y las filas con números. Por ejemplo, `B3` es la celda de la columna B, fila 3. Las celdas de encabezado describen el significado de los valores de una fila o columna.
 
-El archivo de hoja de cálculo llamado "InventoryExample" es una hoja de cálculo formateada de artículos dentro de un inventario que contiene tres hojas, donde las pestañas están etiquetadas como "Inventory List", "Inventory Pick List" y "Bin Lookup". La fila 4 de la hoja Inventory List es el encabezado, que describe el valor de cada celda en la columna del encabezado.
+Para practicar estos conceptos, usaremos el ejemplo de inventario incluido, distribuido originalmente a través de [Plantillas de Microsoft](https://templates.office.com/).
 
-![Una fórmula resaltada de un ejemplo de lista de inventario en Microsoft Excel](../../../../2-Working-With-Data/06-non-relational/images/formula-excel.png)
+### Administrar un inventario 
 
-Hay casos en los que una celda depende de los valores de otras celdas para generar su valor. La hoja de cálculo Inventory List realiza un seguimiento del costo de cada artículo en su inventario, pero ¿qué pasa si necesitamos saber el valor de todo el inventario? [**Fórmulas**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) realizan acciones sobre los datos de las celdas y se utilizan para calcular el costo del inventario en este ejemplo. Esta hoja de cálculo utilizó una fórmula en la columna Inventory Value para calcular el valor de cada artículo multiplicando la cantidad bajo el encabezado QTY y su costo por las celdas bajo el encabezado COST. Al hacer doble clic o resaltar una celda, se mostrará la fórmula. Notarás que las fórmulas comienzan con un signo igual, seguido del cálculo u operación.
+El archivo de hoja de cálculo llamado "InventoryExample" es una hoja de cálculo con formato que contiene artículos de un inventario y tres hojas de cálculo, cuyas pestañas se llaman "Inventory List", "Inventory Pick List" y "Bin Lookup". La fila 4 de la hoja Inventory List es el encabezado, que describe el valor de cada celda de la columna de encabezado.
 
-![Una función resaltada de un ejemplo de lista de inventario en Microsoft Excel](../../../../2-Working-With-Data/06-non-relational/images/function-excel.png)
+Abre una copia de `InventoryExample.xltm` en Excel con las **macros deshabilitadas**. El ejercicio de lectura de fórmulas no requiere VBA. En LibreOffice Calc, revisa las fórmulas, pero ten en cuenta que puede haber algunas diferencias de formato; ni cargar el archivo ni ver un valor almacenado en caché confirma que se haya recalculado.
 
-Podemos usar otra fórmula para sumar todos los valores de Inventory Value y obtener su valor total. Esto podría calcularse sumando cada celda para generar la suma, pero eso puede ser una tarea tediosa. Excel tiene [**funciones**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89), o fórmulas predefinidas para realizar cálculos sobre los valores de las celdas. Las funciones requieren argumentos, que son los valores necesarios para realizar estos cálculos. Cuando las funciones requieren más de un argumento, deben enumerarse en un orden particular o la función puede no calcular el valor correcto. Este ejemplo utiliza la función SUM y utiliza los valores de Inventory Value como argumento para generar el total que se encuentra en la fila 3, columna B (también conocida como B3).
+![Una fórmula resaltada de una lista de inventario de ejemplo en Microsoft Excel](../../../../translated_images/es/formula-excel.ad1068c220892f5e.webp)
+
+Hay casos en los que el valor de una celda depende de los valores de otras celdas. La hoja de cálculo Inventory List lleva un registro del costo de cada artículo del inventario, pero ¿qué ocurre si necesitamos conocer el valor de todo lo que hay en el inventario? [**Las fórmulas**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) realizan operaciones con los datos de las celdas y se usan para calcular el costo del inventario en este ejemplo. Esta hoja de cálculo utiliza una fórmula en la columna Inventory Value para calcular el valor de cada artículo, multiplicando la cantidad bajo el encabezado QTY por sus costos en las celdas bajo el encabezado COST. Al hacer doble clic en una celda o resaltarla, se muestra la fórmula. Verás que las fórmulas empiezan con un signo igual, seguido del cálculo o la operación. 
+
+![Una función resaltada de una lista de inventario de ejemplo en Microsoft Excel](../../../../translated_images/es/function-excel.be2ae4feddc10ca0.webp)
+
+Para sumar la columna Inventory Value, usa la función [**SUM**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89). Una función es un cálculo con nombre; sus **argumentos** son los valores o rangos de celdas que utiliza. Por ejemplo, `=SUM(D5:D10)` suma los valores de las celdas D5 a D10. En el ejemplo de inventario, revisa la fórmula de `B3` para ver qué celdas de valor del inventario se incluyen en el total.
 
 ## NoSQL
 
-NoSQL es un término general para las diferentes formas de almacenar datos no relacionales y puede interpretarse como "no SQL", "no relacional" o "no solo SQL". Estos tipos de sistemas de bases de datos pueden clasificarse en 4 tipos.
+NoSQL es un término general que abarca las distintas formas de almacenar datos no relacionales y puede interpretarse como "no SQL", "no relacional" o "no solo SQL". Estos tipos de sistemas de bases de datos pueden clasificarse en 4 categorías.
 
-![Representación gráfica de un almacén de datos clave-valor que muestra 4 claves numéricas únicas asociadas con 4 valores diversos](../../../../2-Working-With-Data/06-non-relational/images/kv-db.png)
-> Fuente de [Blog de Michał Białecki](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
+![Representación gráfica de un almacén de datos de clave-valor que muestra 4 claves numéricas únicas asociadas a 4 valores distintos](../../../../translated_images/es/kv-db.e8f2b75686bbdfcb.webp)
+> Fuente: [Blog de Michał Białecki](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
 
-Las bases de datos [clave-valor](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) emparejan claves únicas, que son un identificador único asociado con un valor. Estos pares se almacenan utilizando una [tabla hash](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) con una función de hash adecuada.
+[Clave-valor](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) Las bases de datos emparejan claves únicas, que son identificadores únicos asociados a un valor. Estos pares se almacenan mediante una [tabla hash](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) con una función hash adecuada.
 
-![Representación gráfica de un almacén de datos de grafos que muestra las relaciones entre personas, sus intereses y ubicaciones](../../../../2-Working-With-Data/06-non-relational/images/graph-db.png)
-> Fuente de [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-Las bases de datos [de grafos](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) describen relaciones en los datos y se representan como una colección de nodos y aristas. Un nodo representa una entidad, algo que existe en el mundo real como un estudiante o un estado de cuenta bancario. Las aristas representan la relación entre dos entidades. Cada nodo y arista tienen propiedades que proporcionan información adicional sobre cada uno.
+![Representación gráfica de un almacén de datos de grafos que muestra las relaciones entre personas, sus intereses y sus ubicaciones](../../../../translated_images/es/graph-db.d13629152f79a9da.webp)
+> Fuente: [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-![Representación gráfica de un almacén de datos columnar que muestra una base de datos de clientes con dos familias de columnas llamadas Identidad e Información de Contacto](../../../../2-Working-With-Data/06-non-relational/images/columnar-db.png)
+[Los grafos](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) describen las relaciones entre los datos y se representan como una colección de nodos y aristas. Un nodo representa una entidad, algo que existe en el mundo real, como un estudiante o un extracto bancario. Las aristas representan la relación entre dos entidades. Cada nodo y arista tiene propiedades que proporcionan información adicional sobre ellos.
 
-Los [almacenes de datos columnar](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) organizan los datos en columnas y filas como una estructura de datos relacional, pero cada columna se divide en grupos llamados familias de columnas, donde todos los datos bajo una columna están relacionados y pueden recuperarse y modificarse en una sola unidad.
+![Representación gráfica de un almacén de datos columnar que muestra una base de datos de clientes con dos familias de columnas llamadas Identity y Contact Info](../../../../translated_images/es/columnar-db.ffcfe73c3e9063a8.webp)
 
-### Almacenes de Datos Documentales con Azure Cosmos DB
+[Los almacenes de datos](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) columnares organizan los datos en columnas y filas, como una estructura de datos relacional, pero cada columna se divide en grupos llamados familias de columnas, donde todos los datos de una columna están relacionados y se pueden recuperar y modificar como una unidad. 
 
-Los [almacenes de datos documentales](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) se basan en el concepto de un almacén de datos clave-valor y están compuestos por una serie de campos y objetos. Esta sección explorará las bases de datos documentales con el emulador de Cosmos DB.
 
-Una base de datos de Cosmos DB se ajusta a la definición de "No Solo SQL", donde la base de datos documental de Cosmos DB utiliza SQL para consultar los datos. La [lección anterior](../05-relational-databases/README.md) sobre SQL cubre los conceptos básicos del lenguaje, y podremos aplicar algunas de las mismas consultas a una base de datos documental aquí. Usaremos el emulador de Cosmos DB, que nos permite crear y explorar una base de datos documental localmente en una computadora. Lee más sobre el emulador [aquí](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21).
+### Almacenes de datos de documentos con Azure Cosmos DB 
 
-Un documento es una colección de campos y valores de objetos, donde los campos describen lo que representa el valor del objeto. A continuación se muestra un ejemplo de un documento.
+[Los almacenes de datos de](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) documentos se basan en el concepto de almacén de datos de clave-valor y están compuestos por una serie de campos y objetos. En esta sección exploraremos las bases de datos de documentos con el emulador de Cosmos DB. 
+
+Azure Cosmos DB for NoSQL almacena documentos JSON y admite un lenguaje de consulta similar a SQL. `SELECT` y `WHERE` te resultará familiar por la [lección anterior](../05-relational-databases/README.md), pero no es el mismo dialecto de SQL ni el mismo modelo relacional. Por ejemplo, las uniones de Cosmos DB operan dentro de un elemento, no entre contenedores como las uniones relacionales entre tablas. Usaremos el emulador local de Cosmos DB para practicar la importación y las consultas de documentos.
+
+Un documento es una colección de campos y valores de objeto, donde los campos describen lo que representa el valor del objeto. A continuación se muestra un ejemplo de documento.
 
 ```json
 {
@@ -71,37 +79,39 @@ Un documento es una colección de campos y valores de objetos, donde los campos 
 }
 ```
 
-Los campos de interés en este documento son: `firstname`, `id` y `age`. El resto de los campos con guiones bajos fueron generados por Cosmos DB.
+Los campos de interés de este documento son: `firstname`, `id`, y `age`. El resto de los campos con guiones bajos fueron generados por Cosmos DB.
 
-#### Explorando Datos con el Emulador de Cosmos DB
+#### Explorar datos con el emulador de Cosmos DB
 
-Puedes descargar e instalar el emulador [para Windows aquí](https://aka.ms/cosmosdb-emulator). Consulta esta [documentación](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21#run-on-linux-macos) para opciones sobre cómo ejecutar el emulador en macOS y Linux.
+Usa localmente el emulador de **Azure Cosmos DB for NoSQL** , no una cuenta de Azure de pago. La [guía de configuración oficial](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-develop-emulator) proporciona un instalador para Windows (Windows 10/de 64 bits, 11 o Windows Server 2019, instalación con permisos administrativos, al menos 2 GB de RAM y 10 GB de espacio en disco). Sigue esa guía para iniciar el emulador y abrir su Explorador de datos local. Instálalo únicamente en una máquina en la que tengas permiso para cambiar certificados y reglas del firewall.
 
-El emulador lanza una ventana del navegador, donde la vista Explorer te permite explorar documentos.
+Los usuarios de Linux/y macOS deben consultar las [variantes y limitaciones del emulador](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator) y la [documentación del emulador para Linux](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux), en lugar de dar por sentado que los pasos para Windows funcionan sin cambios. Las variantes difieren en cuanto a plataformas y funciones compatibles. Sigue las instrucciones para importar certificados; no desactives la validación TLS. Estas instrucciones de origen se revisaron en diciembre de 2026; no se probó la interfaz del emulador durante esta actualización.
 
-![La vista Explorer del Emulador de Cosmos DB](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-explorer.png)
+El emulador abre una ventana del navegador, donde la vista Explorer permite explorar documentos.
 
-Si estás siguiendo los pasos, haz clic en "Start with Sample" para generar una base de datos de ejemplo llamada SampleDB. Si expandes SampleDB haciendo clic en la flecha, encontrarás un contenedor llamado `Persons`. Un contenedor contiene una colección de elementos, que son los documentos dentro del contenedor. Puedes explorar los cuatro documentos individuales bajo `Items`.
+![La vista Explorer del emulador de Cosmos DB](../../../../translated_images/es/cosmosdb-emulator-explorer.a1c80b1347206fe2.webp)
 
-![Explorando datos de ejemplo en el Emulador de Cosmos DB](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons.png)
+Crea una base de datos local llamada `SampleDB` y un contenedor llamado `Persons` con la clave de partición `/id`. Un contenedor almacena documentos. Para que los resultados sean reproducibles, usa los seis registros de `PersonsData.json`, **en lugar de** un conjunto de datos “Start with Sample” que depende de la versión. Con **New Item**, pega un objeto a la vez y añade una cadena única `id` (`"person-1"` a `"person-6"`), luego guárdalo. No copies el arreglo JSON externo en un único elemento. Si usas una interfaz para cargar datos en bloque, verifica que importe seis documentos distintos y genere o conserve identificadores de cadena únicos.
 
-#### Consultando Datos Documentales con el Emulador de Cosmos DB
+![Explorar datos de ejemplo en el emulador de Cosmos DB](../../../../translated_images/es/cosmosdb-emulator-persons.bf640586a7077c89.webp)
 
-También podemos consultar los datos de ejemplo haciendo clic en el botón de nueva consulta SQL (segundo botón desde la izquierda).
+#### Consultar datos de documentos con el emulador de Cosmos DB
 
-`SELECT * FROM c` devuelve todos los documentos en el contenedor. Agreguemos una cláusula WHERE y encontremos a todos los menores de 40 años.
+También podemos consultar los datos de ejemplo haciendo clic en el nuevo botón SQL Query (el segundo botón desde la izquierda).
+
+`SELECT * FROM c` devuelve todos los documentos del contenedor. Añadamos una cláusula where y busquemos a todas las personas menores de 40 años.
 
 `SELECT * FROM c where c.age < 40`
 
-![Ejecutando una consulta SELECT en datos de ejemplo en el Emulador de Cosmos DB para encontrar documentos que tienen un valor de campo de edad menor a 40](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons-query.png)
+ ![Ejecutar una consulta SELECT sobre datos de ejemplo en el emulador de Cosmos DB para encontrar documentos cuyo campo de edad tenga un valor inferior a 40](../../../../translated_images/es/cosmosdb-emulator-persons-query.6905ebb497e3cd04.webp)
 
-La consulta devuelve dos documentos, observa que el valor de edad para cada documento es menor a 40.
+Con las seis personas incluidas, la consulta devuelve **cuatro** documentos: Christophe, Prema, Arthur y Zoe. La captura de pantalla anterior muestra otro conjunto de datos; los resultados deben corresponder a los registros incluidos.
 
-#### JSON y Documentos
+#### JSON y documentos
 
-Si estás familiarizado con JavaScript Object Notation (JSON), notarás que los documentos se parecen a JSON. Hay un archivo `PersonsData.json` en este directorio con más datos que puedes cargar en el contenedor Persons en el emulador mediante el botón `Upload Item`.
+JSON representa objetos, arreglos y valores primitivos. El `PersonsData.json` archivo contiene los seis objetos usados anteriormente. Confirma que los identificadores sean cadenas únicas y comprueba la clave de partición antes de importar; una respuesta JSON no es automáticamente un elemento válido de la base de datos.
 
-En la mayoría de los casos, las APIs que devuelven datos JSON pueden transferirse directamente y almacenarse en bases de datos documentales. A continuación se muestra otro documento, que representa tweets de la cuenta de Twitter de Microsoft que se recuperaron utilizando la API de Twitter y luego se insertaron en Cosmos DB.
+Puede que sea necesario preparar la respuesta JSON de una API antes de convertirla en un elemento de base de datos: comprueba su estructura, identificador, clave de partición y campos reservados. El ejemplo histórico a continuación representa un tuit recuperado de la cuenta de Twitter de Microsoft y almacenado como documento.
 
 ```json
 {
@@ -113,37 +123,72 @@ En la mayoría de los casos, las APIs que devuelven datos JSON pueden transferir
     "_etag": "\"00000000-0000-0000-9f84-a0958ad901d7\"",
     "_attachments": "attachments/",
     "_ts": 1630537000
+}
 ```
 
-Los campos de interés en este documento son: `created_at`, `id` y `text`.
+Los campos de interés de este documento son: `created_at`, `id`, y `text`.
+
+Esta es una **captura histórica de Twitter de 2021**, , no una instrucción para llamar a la API de X/Twitter actual. No se necesita una cuenta de API. Al importar los objetos de tuits proporcionados, conserva sus valores de cadena `id`, `text` y `created_at`; omite los campos generados por Cosmos `_rid`, `_self`, `_etag`, `_attachments` y `_ts` . El emulador genera sus propios metadatos.
 
 ## 🚀 Desafío
 
-Hay un archivo `TwitterData.json` que puedes cargar en la base de datos SampleDB. Se recomienda que lo agregues a un contenedor separado. Esto se puede hacer de la siguiente manera:
 
-1. Haciendo clic en el botón de nuevo contenedor en la parte superior derecha.
-1. Seleccionando la base de datos existente (SampleDB) y creando un id de contenedor para el contenedor.
-1. Configurando la clave de partición como `/id`.
-1. Haciendo clic en OK (puedes ignorar el resto de la información en esta vista, ya que este es un conjunto de datos pequeño que se ejecuta localmente en tu máquina).
-1. Abre tu nuevo contenedor y carga el archivo de datos de Twitter con el botón `Upload Item`.
+Usa los diez registros históricos de `TwitterData.json` en un contenedor independiente:
 
-Intenta ejecutar algunas consultas SELECT para encontrar los documentos que tienen "Microsoft" en el campo de texto. Pista: intenta usar la [palabra clave LIKE](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character).
+1. Crea una copia de trabajo independiente del archivo JSON. Para cada objeto, conserva `id`, `text` y `created_at`; elimina los campos generados por Cosmos indicados anteriormente.
+1. Selecciona **New Container**, elige la base de datos existente `SampleDB` y asigna un nombre al contenedor `Tweets`.
+1. Establece la clave de partición en `/id`. Confirma que estás usando el **emulador local**, y no una cuenta de Azure con cargos.
+1. Abre `Tweets` y usa **Upload Item** para importar tu copia depurada. Si tu variante del emulador no permite la carga en bloque, usa **New Item** para cada objeto.
+1. Ejecuta `SELECT * FROM c` y verifica que haya **diez elementos distintos**, cada uno con su cadena única original `id`. No guardes el arreglo externo como un único elemento.
 
-## [Cuestionario Posterior a la Clase](https://ff-quizzes.netlify.app/en/ds/quiz/11)
+Prueba a ejecutar algunas consultas select para encontrar los documentos que contienen Microsoft en el campo de texto. Sugerencia: intenta usar la palabra clave [LIKE](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)
 
-## Revisión y Autoestudio
+Consulta de referencia: `SELECT c.id, c.text FROM c WHERE c.text LIKE '%Microsoft%'`. Respeta las mayúsculas y minúsculas que se muestran aquí: seis de los diez objetos de tuits proporcionados contienen `Microsoft`. Si el emulador no está disponible, puedes inspeccionar el JSON y aplicar un filtro Python equivalente (`'Microsoft' in item['text']`) para entender los datos, pero esto **no valida** la ejecución de consultas de Cosmos.
 
-- Hay algunos formatos y características adicionales agregados a esta hoja de cálculo que esta lección no cubre. Microsoft tiene una [gran biblioteca de documentación y videos](https://support.microsoft.com/excel) sobre Excel si estás interesado en aprender más.
+### Validación opcional en tiempo de ejecución
 
-- Esta documentación arquitectónica detalla las características de los diferentes tipos de datos no relacionales: [Datos No Relacionales y NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data).
+El ayudante de mantenimiento [`validate_cosmos.py`](../../../../2-Working-With-Data/tests/validate_cosmos.py) realiza estas importaciones y consultas en un punto de conexión **NoSQL** que ya esté en ejecución. En el modo emulador, crea una base de datos de validación con un nombre único, comprueba las claves de partición y los recorridos de ida y vuelta de los documentos y, luego, elimina únicamente esa base de datos. También comprueba que se rechace un elemento duplicado con HTTP 409 y una consulta mal formada con HTTP 400. No instala un emulador, aprovisiona una cuenta de Azure ni valida la interfaz del Explorador de datos. `/id` Desde la raíz del repositorio, instala las dependencias opcionales en un entorno aislado:
 
-- Cosmos DB es una base de datos no relacional basada en la nube que también puede almacenar los diferentes tipos de NoSQL mencionados en esta lección. Aprende más sobre estos tipos en este [Módulo de Microsoft Learn sobre Cosmos DB](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/).
+Antes de ejecutarlo, proporciona
+
+```shell
+python -m pip install -r 2-Working-With-Data/tests/requirements-cosmos.txt
+python 2-Working-With-Data/tests/validate_cosmos.py --run
+```
+
+de forma privada mediante tu entorno y establece `COSMOS_KEY` como el punto de conexión HTTPS de tu emulador `COSMOS_ENDPOINT` el valor predeterminado es (. Sigue las instrucciones oficiales para importar certificados; `https://localhost:8081/`)puede apuntar a un paquete de certificados PEM de confianza. Nunca desactives la verificación TLS ni confirmes claves en el repositorio. Los recuentos esperados son `COSMOS_CA_BUNDLE` 6 personas, 4 menores de 40 años, 10 tuits y 6 coincidencias de Microsoft que distinguen entre mayúsculas y minúsculas **. Si faltan dependencias o configuración, el resultado indica una comprobación bloqueada, no aprobada.**. Missing dependencies or configuration report a blocked check, not a pass.
+
+Las pruebas en la nube son una ruta independiente para mantenedores, autorizada explícitamente, y utilizan **autenticación sin clave de Microsoft Entra**, no `COSMOS_KEY`. Un mantenedor autorizado primero debe preparar una cuenta específica de `dsbeg-validate-*` NoSQL, una `dsbeg-validation-*` base de datos y contenedores vacíos `Persons`/`Tweets` con clave de partición `/id` a través de las API de administración de Azure. Los permisos del plano de datos de Entra no reemplazan los permisos de administración necesarios para crear bases de datos y contenedores. Usa la [guía nativa sobre roles del plano de datos de Cosmos DB](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control), limitando el rol integrado de Colaborador de datos a esa base de datos específica.
+
+Después de confirmar la identidad de la CLI con la sesión iniciada y la suscripción, proporciona el punto de conexión de forma privada y ejecuta:
+
+```shell
+python 2-Working-With-Data/tests/validate_cosmos.py --run --allow-cloud --entra --subscription "<verified-subscription>" --database "<dedicated-database>" --report "<report-path>"
+```
+
+En este modo, el asistente solo importa y consulta datos; no crea ni elimina la base de datos preparada. El propietario del recurso debe eliminar el grupo de recursos dedicado/en una `finally` ruta de limpieza y verificar de forma independiente que ya no esté presente, incluso si falla la validación. Un informe de API satisfactorio no certifica que se haya realizado la limpieza. Nunca concedas permisos para toda la suscripción para esta comprobación.
+
+Las pruebas en la nube pueden generar cargos, y sus resultados no demuestran que el emulador local o su interfaz de usuario funcionen. Las solicitudes de incorporación de cambios habituales no deben aprovisionar recursos en la nube ni recibir credenciales de Azure. Pueden ejecutar las pruebas de aislamiento y de fixtures de la biblioteca estándar con `python -m unittest discover -s 2-Working-With-Data/tests -p test_cosmos.py -v`.
+
+## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ds/quiz/11)
+
+
+
+## Repaso y estudio autónomo
+
+- Esta hoja de cálculo incluye algunas características y opciones de formato adicionales que no se tratan en esta lección. Microsoft tiene una [amplia biblioteca de documentación y videos](https://support.microsoft.com/excel) sobre Excel, por si te interesa aprender más.
+
+- Esta documentación de arquitectura detalla las características de los distintos tipos de datos no relacionales: [Datos no relacionales y NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+
+- Cosmos DB es una base de datos no relacional en la nube que también puede almacenar los distintos tipos de NoSQL mencionados en esta lección. Obtén más información sobre estos tipos en este [módulo de Microsoft Learn sobre Cosmos DB](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)
 
 ## Tarea
 
-[Soda Profits](assignment.md)
+[Ganancias de Soda](assignment.md)
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

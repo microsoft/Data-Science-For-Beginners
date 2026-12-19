@@ -1,169 +1,183 @@
-# Visualisoi jakaumia
+# Jakaumien visualisointi
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/10-Visualizing-Distributions.png)|
+|![Sketchnote jakaumista ja histogrammeista](../../../../../translated_images/fi/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Jakaumien visualisointi - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Jakaumien visualisointi – _Sketchnote, tekijä [@nitya](https://twitter.com/nitya)_ |
 
-Edellisessä oppitunnissa opit mielenkiintoisia asioita Minnesotan lintudatasta. Löysit virheellisiä tietoja visualisoimalla poikkeamia ja tarkastelit lintukategorioiden eroja niiden maksimipituuden perusteella.
+Edellisessä oppitunnissa tutkit epäilyttäviä siipien kärkivälin arvoja ja vertailit linturyhmiä pituuden perusteella. Tässä tarkastelet, miten mitta-arvot jakautuvat lueteltujen lajien kesken. Epäilyttävä arvo kannattaa tutkia, mutta poikkeava arvo ei ole automaattisesti virhe.
 
-## [Esiluennon kysely](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/18)
-## Tutki lintudataa
+## [Ennakkotietovisa](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-Toinen tapa tutkia dataa on tarkastella sen jakaumaa eli sitä, miten data on järjestetty akselilla. Ehkä haluaisit esimerkiksi oppia, miten tämän datasetin lintujen maksimisiipiväli tai maksimikehon massa jakautuu yleisesti.
+## Tutki lintuaineistoa
 
-Tutkitaanpa joitakin faktoja tämän datasetin jakaumista. Tuo `ggplot2` ja tietokanta R-konsoliisi. Poista poikkeamat tietokannasta samalla tavalla kuin edellisessä aiheessa.
+Toinen tapa perehtyä aineistoon on tarkastella sen jakaumaa eli sitä, miten aineisto jakautuu akselille. Haluaisit ehkä esimerkiksi selvittää Minnesotan lintujen enimmäissiipien kärkivälin tai enimmäisruumiinpainon yleisen jakauman. 
+
+Käynnistä R tämän oppitunnin hakemistossa niin, että `ggplot2` on jo asennettu (katso [R:n asennus- ja validointiopasta](../README.md)). Säilytä kaikki linnut ruumiinpainoa kuvaavissa histogrammeissa: oppitunnin 09 suodatus, joka rajasi aineiston vain siipien kärkivälin arvoihin, ei koske ruumiinpainoa.
 
 ```r
 library(ggplot2)
 
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 
-birds_filtered <- subset(birds, MaxWingspan < 500)
+birds_filtered <- birds
 head(birds_filtered)
 ```
-|      | Nimi                         | TieteellinenNimi       | Kategoria             | Lahko        | Heimo    | Suku        | Suojelustatus       | MinPituus | MaxPituus | MinKehonMassa | MaxKehonMassa | MinSiipiväli | MaxSiipiväli |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ------------: | ------------: | -----------: | -----------: |
-|    0 | Mustavatsaviheltäjäsorsa     | Dendrocygna autumnalis | Sorsat/hanhet/vesilinnut | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |           652 |          1020 |           76 |           94 |
-|    1 | Ruostoviheltäjäsorsa         | Dendrocygna bicolor    | Sorsat/hanhet/vesilinnut | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |           712 |          1050 |           85 |           93 |
-|    2 | Lumihanhi                    | Anser caerulescens     | Sorsat/hanhet/vesilinnut | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |          2050 |          4050 |          135 |          165 |
-|    3 | Rossin hanhi                 | Anser rossii           | Sorsat/hanhet/vesilinnut | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |          1066 |          1567 |          113 |          116 |
-|    4 | Tundrahanhi                  | Anser albifrons        | Sorsat/hanhet/vesilinnut | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |          1930 |          3310 |          130 |          165 |
 
-Yleisesti ottaen voit nopeasti tarkastella datan jakaumaa käyttämällä hajontakaaviota, kuten teimme edellisessä oppitunnissa:
+|      | Nimi                         | Tieteellinen nimi         | Luokka              | Lahko        | Heimo   | Suku       | Suojelun tila | Vähimmäispituus | Enimmäispituus | Vähimmäisruumiinpaino | Enimmäisruumiinpaino | Vähimmäissiipien kärkiväli | Enimmäissiipien kärkiväli |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Yleisesti ottaen voit tarkastella nopeasti aineiston jakaumaa hajontakuvion avulla, kuten teimme edellisessä oppitunnissa:
 
 ```r
 ggplot(data=birds_filtered, aes(x=Order, y=MaxLength,group=1)) +
   geom_point() +
   ggtitle("Max Length per order") + coord_flip()
 ```
-![maksimipituus per lahko](../../../../../translated_images/fi/max-length-per-order.e5b283d952c78c12.webp)
 
-Tämä antaa yleiskuvan kehon pituuden jakaumasta lintulahkoittain, mutta se ei ole paras tapa esittää todellisia jakaumia. Tätä tehtävää varten käytetään yleensä histogrammia.
+![lahkoittaiset enimmäispituudet](../../../../../translated_images/fi/max-length-per-order.e5b283d952c78c12.webp)
 
-## Työskentely histogrammien kanssa
+Kukin piste kuvaa yhden lajin enimmäispituutta senttimetreinä, ryhmiteltynä biologisen lahkon mukaan. Jos haluat nähdä, kuinka moni laji sijoittuu mittausarvojen eri vaihteluväleihin, käytä histogrammia.
 
-`ggplot2` tarjoaa erinomaisia tapoja visualisoida datan jakaumia histogrammien avulla. Tämä kaaviotyyppi muistuttaa pylväsdiagrammia, jossa jakauma näkyy pylväiden nousuina ja laskuina. Histogrammin luomiseen tarvitset numeerista dataa. Histogrammin luomiseksi voit piirtää kaavion määrittämällä tyypiksi 'hist' histogrammia varten. Tämä kaavio näyttää MaxBodyMass-jakauman koko datasetin numeerisen datan osalta. Jakamalla data pienempiin osiin (binseihin) se voi näyttää datan arvojen jakauman:
+## Histogrammien käyttö
+
+Histogrammi **histogrammi** jakaa numeeriset arvot väleihin, joita kutsutaan **luokiksi**, ja laskee havaintojen määrän kussakin välissä. Toisin kuin nimettyjä luokkia kuvaavassa pylväskaaviossa, sen vaaka-akseli noudattaa numeerista asteikkoa. ggplot2:ssa `geom_histogram()` piirtää nämä pylväät. Tässä kukin rivi vastaa yhtä lajia, ei yksittäistä lintua.
 
 ```r
 ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=10)+ylab('Frequency')
+  geom_histogram(bins=10)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
-![jakauma koko datasetissä](../../../../../translated_images/fi/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
 
-Kuten näet, suurin osa tämän datasetin yli 400 linnusta kuuluu alle 2000:n Max Body Mass -alueeseen. Saat lisää tietoa datasta muuttamalla `bins`-parametrin suuremmaksi, esimerkiksi 30:ksi:
+![jakauma koko aineistossa](../../../../../translated_images/fi/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
+
+Useimpien lueteltujen lajien enimmäisruumiinpaino on alle 2 000 g. Kokeile 30 luokkaa 10:n sijaan, niin näet tarkempia yksityiskohtia. Luokkien valinta muuttaa esitystä, ei taustalla olevia havaintoja:
 
 ```r
-ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + geom_histogram(bins=30)+ylab('Frequency')
+ggplot(data = birds_filtered, aes(x = MaxBodyMass)) +
+  geom_histogram(bins=30)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![jakauma-30bins](../../../../../translated_images/fi/distribution-30bins.6a3921ea7a421bf7.webp)
+![jakauma-30-luokkaa](../../../../../translated_images/fi/distribution-30bins.6a3921ea7a421bf7.webp)
 
-Tämä kaavio näyttää jakauman hieman tarkemmin. Vähemmän vasemmalle vinoutunut kaavio voidaan luoda varmistamalla, että valitset vain tietyn alueen sisällä olevan datan:
+Koko jakauma on **oikealle vino**: suurin osa havainnoista on pienessä päässä, ja suurempiin massoihin ulottuu pitkä häntä. Jos haluat tutkia pienempiä lajeja, valitse osajoukko – mutta kuvaile suodatus selkeästi, sillä uusi kaavio ei enää kuvaa kaikkia lajeja.
 
-Suodata dataa saadaksesi vain ne linnut, joiden kehon massa on alle 60, ja näytä 30 `bins`:
+Suodata aineistosta mukaan vain linnut, joiden enimmäisruumiinpaino on yli 1 ja alle 60 grammaa, ja näytä 40 `bins`:
 
 ```r
 birds_filtered_1 <- subset(birds_filtered, MaxBodyMass > 1 & MaxBodyMass < 60)
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=30)+ylab('Frequency')
+  geom_histogram(bins=40)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
 ![suodatettu histogrammi](../../../../../translated_images/fi/filtered-histogram.6bf5d2bfd8253322.webp)
 
-✅ Kokeile muita suodattimia ja datapisteitä. Näyttääksesi datan koko jakauman, poista `['MaxBodyMass']`-suodatin ja näytä nimettyjä jakaumia.
+✅ Palataksesi kaikkiin 443 lajiin, käytä `data=birds` tämän sijaan `data=birds_filtered_1`. Säilytä `aes(x=MaxBodyMass)` valitaksesi saman mittauksen.
 
-Histogrammi tarjoaa myös mukavia väri- ja nimikointiparannuksia, joita voit kokeilla:
+Histogrammiin voi myös kokeilla mukavia väri- ja otsikointiparannuksia:
 
-Luo 2D-histogrammi vertaillaksesi kahden jakauman välistä suhdetta. Verrataan `MaxBodyMass` ja `MaxLength`. `ggplot2` tarjoaa sisäänrakennetun tavan näyttää yhtymäkohdat kirkkaampien värien avulla:
+Kaksiulotteinen histogrammi **2D-histogrammi** jakaa kaksi numeerista akselia suorakulmaisiin luokkiin. Kunkin suorakulmion väri ilmaisee, kuinka monta havaintoa kyseiseen vaihteluvälien pariin osuu. Vertaa enimmäisruumiinpainoa grammoina ja enimmäispituutta senttimetreinä:
 
 ```r
 ggplot(data=birds_filtered_1, aes(x=MaxBodyMass, y=MaxLength) ) +
   geom_bin2d() +scale_fill_continuous(type = "viridis")
 ```
-Näyttää siltä, että näiden kahden elementin välillä on odotettu korrelaatio odotetun akselin mukaisesti, ja yksi erityisen vahva yhtymäkohta:
 
-![2d kaavio](../../../../../translated_images/fi/2d-plot.c504786f439bd7eb.webp)
+Väriasteikko kertoo lajien määrän, ei korrelaation voimakkuutta. Tarkastele, mihin havainnot kasaantuvat, ja selvitä sitten, säilyykö näennäinen yhteys, kun luokkien valintaa muutetaan.
 
-Histogrammit toimivat oletuksena hyvin numeeriselle datalle. Entä jos haluat nähdä jakaumia tekstidatan perusteella? 
-## Tutki datasettiä jakaumien osalta tekstidatan avulla 
+![2D-kuvaaja](../../../../../translated_images/fi/2d-plot.c504786f439bd7eb.webp)
 
-Tämä datasetti sisältää myös hyvää tietoa lintukategoriasta sekä niiden suvusta, lajista ja heimosta sekä suojelustatuksesta. Tutkitaanpa tätä suojelustatustietoa. Mikä on lintujen jakauma niiden suojelustatuksen mukaan?
+Histogrammit toimivat oletusarvoisesti hyvin numeeriselle aineistolle. Entä jos haluat tarkastella tekstimuotoisten tietojen mukaisia jakaumia? 
 
-> ✅ Datasetissä käytetään useita lyhenteitä kuvaamaan suojelustatusta. Nämä lyhenteet tulevat [IUCN:n uhanalaisuusluokituksista](https://www.iucnredlist.org/), joka luokittelee lajien tilaa.
+## Tutki tekstimuotoisten tietojen jakaumia aineistossa 
+
+Aineisto sisältää myös hyödyllisiä tietoja lintujen luokasta, suvusta, lajista ja heimosta sekä suojelun tilasta. Perehdytään näihin suojelutietoihin. Miten lintujen jakauma vaihtelee suojelun tilan mukaan?
+
+> ✅ Aineistossa suojelun tilaa kuvataan useilla lyhenteillä. Nämä lyhenteet ovat peräisin organisaation [IUCN:n uhanalaisuusluokituksesta](https://www.iucnredlist.org/), joka luetteloi lajien suojelutilanteita.
 > 
-> - CR: Äärimmäisen uhanalainen
-> - EN: Erittäin uhanalainen
-> - EX: Sukupuuttoon kuollut
-> - LC: Elinvoimainen
-> - NT: Silmälläpidettävä
-> - VU: Vaarantunut
+> - CR: äärimmäisen uhanalainen
+> - EN: erittäin uhanalainen
+> - EX: hävinnyt
+> - LC: elinvoimainen
+> - NT: silmälläpidettävä
+> - VU: vaarantunut
 
-Nämä ovat tekstipohjaisia arvoja, joten sinun täytyy tehdä muunnos histogrammin luomiseksi. Käytä filteredBirds-dataframea ja näytä sen suojelustatus yhdessä minimisiipivälin kanssa. Mitä huomaat? 
+Ryhmittele vähimmäissiipien kärkivälit suojelun tilan mukaan käyttämällä yhteisiä luokkarajoja. Pinottu histogrammi lisää lukumäärät pystysuunnassa; päällekkäin piirretyssä histogrammissa läpinäkyvät pylväät asetetaan toistensa päälle lisäämättä niiden korkeuksia yhteen. Säilytä alkuperäiset suojeluluokkakoodit ja yhdistä nimet nimien, älä niiden sattumanvaraisen järjestyksen, perusteella.
 
 ```r
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EX'] <- 'x1' 
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'CR'] <- 'x2'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EN'] <- 'x3'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'NT'] <- 'x4'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'VU'] <- 'x5'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'LC'] <- 'x6'
-
+status_labels <- c(EX="Extinct", CR="Critically Endangered", EN="Endangered",
+                   NT="Near Threatened", VU="Vulnerable", LC="Least Concern")
+status_colors <- c(EX="red", CR="orange", EN="gold", NT="green", VU="blue", LC="grey")
+bin_edges <- seq(min(birds_filtered_1$MinWingspan), max(birds_filtered_1$MinWingspan), length.out=21)
 ggplot(data=birds_filtered_1, aes(x = MinWingspan, fill = ConservationStatus)) +
-  geom_histogram(position = "identity", alpha = 0.4, bins = 20) +
-  scale_fill_manual(name="Conservation Status",values=c("red","green","blue","pink"),labels=c("Endangered","Near Threathened","Vulnerable","Least Concern"))
+  geom_histogram(position="stack", breaks=bin_edges) +
+  scale_fill_manual(name="Conservation status", values=status_colors, labels=status_labels) +
+  labs(x="Minimum wingspan (cm)", y="Number of species")
 ```
 
-![siipiväli ja suojelustatus](../../../../../translated_images/fi/wingspan-conservation-collation.4024e9aa6910866a.webp)
+![siipien kärkiväli ja suojelutietojen yhdistäminen](../../../../../translated_images/fi/wingspan-conservation-collation.4024e9aa6910866a.webp)
 
-Näyttää siltä, ettei minimisiipivälin ja suojelustatuksen välillä ole selvää korrelaatiota. Testaa datasetin muita elementtejä tällä menetelmällä. Voit kokeilla myös erilaisia suodattimia. Löydätkö mitään korrelaatiota?
+Lajien 193 yksilön osajoukossa LC=179, NT=10, VU=3 ja EN=1. Raakalukemat kuvastavat pääasiassa LC-ryhmää; ne eivät todista, että siipien kärkiväli ennustaisi suojelun tilaa. Historialliset kuvat näyttävät aiempia versioita; käytä nykyisen koodin yhteisiä luokkamerkintöjä ja summia.
 
-## Tiheyskäyrät
+## Tiheyskuvaajat
 
-Olet ehkä huomannut, että tähän mennessä tarkastellut histogrammit ovat "askelmaisia" eivätkä virtaa tasaisesti kaarena. Näyttääksesi tasaisemman tiheyskäyrän voit kokeilla tiheyskäyrää.
+Ytimen tiheysestimaatti **ytimen tiheysestimaatti (KDE)** piirtää numeerisen jakauman tasoitetun estimaatin. Pystyakseli kuvaa todennäköisyystiheyttä, ei lukumäärää: normalisoidun käyrän alainen pinta-ala on 1. Tämä ei liity lintupopulaation tiheyteen, joka edellyttäisi yksittäisten lintujen määrän laskemista pinta-alayksikköä kohti.
 
-Työskennellään nyt tiheyskäyrien parissa!
+Käytä `geom_density()` arvioidaksesi vähimmäissiipien kärkivälin jakaumaa:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MinWingspan)) + 
   geom_density()
 ```
-![tiheyskäyrä](../../../../../translated_images/fi/density-plot.675ccf865b76c690.webp)
 
-Näet, kuinka käyrä muistuttaa aiempaa minimisiipivälin kaaviota; se on vain hieman tasaisempi. Jos haluat tarkastella uudelleen sitä epätasaista MaxBodyMass-käyrää, jonka loit toisessa kaaviossa, voit tasoittaa sen hyvin luomalla sen uudelleen tällä menetelmällä:
+![tiheyskuvaaja](../../../../../translated_images/fi/density-plot.675ccf865b76c690.webp)
+
+Käyrä tiivistää samat vähimmäissiipien kärkiväliä koskevat havainnot kuin histogrammi, mutta sen korkeus ei ole suoraan verrattavissa pylvään lukumäärään. Tasoittaminen voi peittää rakenteita tai ulottaa käyrän mittauksen sallittujen rajojen ulkopuolelle. Arvioi nyt enimmäisruumiinpainon jakauma sen havaintojen perusteella:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density()
 ```
-![kehon massan tiheys](../../../../../translated_images/fi/bodymass-smooth.d31ce526d82b0a1f.webp)
 
-Jos haluat tasaisen, mutta ei liian tasaisen käyrän, muokkaa `adjust`-parametria: 
+![ruumiinpainon tiheys](../../../../../translated_images/fi/bodymass-smooth.d31ce526d82b0a1f.webp)
+
+Kaistanleveys **kaistanleveys** säätelee tasoitusta. Pienempi `adjust` tuo esiin paikallista vaihtelua tarkemmin; suurempi arvo tasoittaa enemmän. Kumpikaan asetus ei ole automaattisesti tarkempi:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density(adjust = 1/5)
 ```
-![vähemmän tasainen kehon massa](../../../../../translated_images/fi/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-✅ Lue tämän kaaviotyypin käytettävissä olevista parametreista ja kokeile!
+![vähemmän tasoitettu ruumiinpaino](../../../../../translated_images/fi/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-Tämä kaaviotyyppi tarjoaa kauniita ja selittäviä visualisointeja. Esimerkiksi muutamalla koodirivillä voit näyttää lintulahkojen maksimikehon massan tiheyden:
+✅ Lue tämän tyyppisen kuvaajan käytettävissä olevista parametreista ja kokeile niitä!
+
+Vertaa ruumiinpainon jakaumia biologisen lahkon mukaan. Kunkin ryhmän käyrän alainen pinta-ala on 1, joten vertailet muotoja ryhmien kokojen sijaan. Pidä kuvaajan rinnalla lukumäärätaulukko, josta näkyy, kuinka paljon aineistoa kunkin käyrän taustalla on:
 
 ```r
-ggplot(data=birds_filtered_1,aes(x = MaxBodyMass, fill = Order)) +
+density_groups <- split(birds_filtered_1, birds_filtered_1$Order)
+density_groups <- Filter(function(group) nrow(group) >= 5 &&
+                           length(unique(group$MaxBodyMass)) > 1, density_groups)
+density_birds <- do.call(rbind, density_groups)
+ggplot(data=density_birds,aes(x = MaxBodyMass, fill = Order)) +
   geom_density(alpha=0.5)
 ```
-![kehon massa per lahko](../../../../../translated_images/fi/bodymass-per-order.9d2b065dd931b928.webp)
+
+Tiheyskäyrä piirretään vain ryhmille, joissa on vähintään viisi toisistaan poikkeavaa havaintoa. Tämä opetustarkoituksiin tehty rajaus estää tasoitetun käyrän sovittamisen yhteen havaintoon; se ei ole tilastollinen takuu. Tarkastele pieniä ryhmiä sen sijaan pisteiden avulla.
+![ruumiinpaino lahkoittain](../../../../../translated_images/fi/bodymass-per-order.9d2b065dd931b928.webp)
 
 ## 🚀 Haaste
 
-Histogrammit ovat kehittyneempiä kaaviotyyppejä kuin perushajontakaaviot, pylväsdiagrammit tai viivakaaviot. Etsi internetistä hyviä esimerkkejä histogrammien käytöstä. Miten niitä käytetään, mitä ne osoittavat ja millä aloilla tai tutkimusalueilla niitä yleensä käytetään?
+Etsi esimerkkejä histogrammien käytöstä jollakin toisella alalla. Mitä mittausta kuvataan, mitä kukin luokka laskee ja miten luokan leveys vaikuttaa tulkintaan? Monimutkaisempi kaavio ei ole automaattisesti hyödyllisempi.
 
-## [Jälkiluennon kysely](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/19)
+## [Loppukysely](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
 ## Kertaus ja itseopiskelu
 
-Tässä oppitunnissa käytit `ggplot2`:ta ja aloitit kehittyneempien kaavioiden luomisen. Tee tutkimusta `geom_density_2d()`-funktiosta, joka on "jatkuva todennäköisyystiheyskäyrä yhdessä tai useammassa ulottuvuudessa". Lue [dokumentaatio](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) ymmärtääksesi, miten se toimii.
+Käytit `ggplot2` numeeristen jakaumien vertailuun. Harjoittele lisää tutkimalla `geom_density_2d()`, joka piirtää kahden numeerisen muuttujan estimoidun tiheyden tasa-arvokäyriä. Lue [dokumentaatio](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) ja vertaa tasa-arvokäyriä samoista havainnoista tehtyyn hajontakuvioon.
 
 ## Tehtävä
 
@@ -171,5 +185,7 @@ Tässä oppitunnissa käytit `ggplot2`:ta ja aloitit kehittyneempien kaavioiden 
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä johtuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

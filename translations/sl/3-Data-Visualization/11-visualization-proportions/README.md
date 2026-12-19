@@ -1,22 +1,24 @@
 # Vizualizacija deležev
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Vizualizacija deležev - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Vizualizacija deležev – _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_ |
 
-V tej lekciji boste uporabili naravno usmerjen nabor podatkov za vizualizacijo deležev, na primer koliko različnih vrst gliv je v določenem naboru podatkov o gobah. Raziskali bomo te fascinantne glive z uporabo nabora podatkov, pridobljenega iz Audubona, ki vsebuje podrobnosti o 23 vrstah gob z lističi iz družin Agaricus in Lepiota. Eksperimentirali boste z okusnimi vizualizacijami, kot so:
+V tej lekciji boste vizualizirali **deleže**: število primerov v kategoriji, deljeno s skupnim številom opazovanj. Nabor podatkov o gobah Agaricus/Lepiota vsebuje 8.124 hipotetičnih vzorcev z 23 stolpci. Število vrstic ne predstavlja števila različnih vrst ali ocene njihove pogostosti v naravi.
 
-- Tabelni diagrami 🥧
-- Krožni diagrami 🍩
-- Waffle diagrami 🧇
+Ti vzorci so namenjeni učenju analize podatkov, ne pa odločanju o tem, ali je prava goba varna za uživanje. Primerjali boste tri načine prikaza delov celote:
 
-> 💡 Zelo zanimiv projekt z imenom [Charticulator](https://charticulator.com) od Microsoft Research ponuja brezplačen vmesnik za vizualizacijo podatkov z metodo povleci in spusti. V enem od njihovih vaj uporabljajo tudi ta nabor podatkov o gobah! Tako lahko raziskujete podatke in hkrati spoznate knjižnico: [Charticulator tutorial](https://charticulator.com/tutorials/tutorial4.html).
+- Tortni grafikoni 🥧
+- Kolobarni grafikoni 🍩
+- Grafikoni waffle 🧇
 
-## [Predlekcijski kviz](https://ff-quizzes.netlify.app/en/ds/quiz/20)
+> 💡 Za raziskovanje nabora podatkov o gobah uporabite primere z Matplotlib in PyWaffle v tej lekciji. Microsoftov [repozitorij Charticulator](https://github.com/microsoft/charticulator) je arhiviran; njegove starejše vadnice niso obvezna ali vzdrževana učna pot.
 
-## Spoznajte svoje gobe 🍄
+## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-Gobe so zelo zanimive. Uvozimo nabor podatkov, da jih preučimo:
+## Spoznajmo gobe 🍄
+
+Gobe so zelo zanimive. Uvozimo nabor podatkov in ga preučimo:
 
 ```python
 import pandas as pd
@@ -24,23 +26,24 @@ import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
 ```
-Izpiše se tabela z odličnimi podatki za analizo:
+
+Izpiše se tabela z nekaj odličnimi podatki za analizo:
 
 
 | class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| Strupena  | Konveksna | Gladka      | Rjava     | Modrice | Ostra   | Prosta          | Tesna        | Ozka      | Črna       | Širša       | Enaka      | Gladka                   | Gladka                   | Bela                   | Bela                   | Delna     | Bela       | Ena         | Viseča    | Črna              | Razpršena  | Urbana  |
-| Užitna    | Konveksna | Gladka      | Rumena    | Modrice | Mandelj | Prosta          | Tesna        | Široka    | Črna       | Širša       | Klub       | Gladka                   | Gladka                   | Bela                   | Bela                   | Delna     | Bela       | Ena         | Viseča    | Rjava             | Številna   | Trava   |
-| Užitna    | Zvonec    | Gladka      | Bela      | Modrice | Janež   | Prosta          | Tesna        | Široka    | Rjava      | Širša       | Klub       | Gladka                   | Gladka                   | Bela                   | Bela                   | Delna     | Bela       | Ena         | Viseča    | Rjava             | Številna   | Travniki |
-| Strupena  | Konveksna | Luskasta    | Bela      | Modrice | Ostra   | Prosta          | Tesna        | Ozka      | Rjava      | Širša       | Enaka      | Gladka                   | Gladka                   | Bela                   | Bela                   | Delna     | Bela       | Ena         | Viseča    | Črna              | Razpršena  | Urbana  |
+| Strupena | Izbočena    | Gladka      | Rjava     | Ima poškodbe | Oster | Prosto            | Tesno        | Ozka    | Črna      | Razširjajoč se   | Enaka      | Gladka                   | Gladka                   | Bela                  | Bela                  | Delna   | Bela      | Ena         | Viseča   | Črna             | Razpršena  | Urbano   |
+| Užitna    | Izbočena    | Gladka      | Rumena    | Ima poškodbe | Mandljeva  | Prosto            | Tesno        | Široka     | Črna      | Razširjajoč se   | Kijasta       | Gladka                   | Gladka                   | Bela                  | Bela                  | Delna   | Bela      | Ena         | Viseča   | Rjava             | Številna   | Trave |
+| Užitna    | Zvonasta      | Gladka      | Bela     | Ima poškodbe | Janeževa   | Prosto            | Tesno        | Široka     | Rjava      | Razširjajoč se   | Kijasta       | Gladka                   | Gladka                   | Bela                  | Bela                  | Delna   | Bela      | Ena         | Viseča   | Rjava             | Številna   | Travniki |
+| Strupena | Izbočena    | Luskasta       | Bela     | Ima poškodbe | Oster | Prosto            | Tesno        | Ozka    | Rjava      | Razširjajoč se   | Enaka      | Gladka                   | Gladka                   | Bela                  | Bela                  | Delna   | Bela      | Ena         | Viseča   | Črna             | Razpršena  | Urbano   |
 
-Takoj opazite, da so vsi podatki besedilni. Te podatke boste morali pretvoriti, da jih boste lahko uporabili v diagramu. Večina podatkov je dejansko predstavljena kot objekt:
+Stolpci opisujejo kategorije z besedilom. Za prikaz deležev preštejte vrstice v vsaki kategoriji; imen kategorij vam ni treba poljubno pretvoriti v števila. V učnem okolju tečaja s pandas 2.3 ti besedilni stolpci uporabljajo `object` dtype (podatkovni tip):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
 ```
 
-Rezultat je:
+Izpis je:
 
 ```output
 Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
@@ -51,7 +54,8 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
 ```
-Pretvorite podatke in stolpec 'class' spremenite v kategorijo:
+
+Novejše različice pandas lahko namesto tega samodejno sklepajo na namenski besedilni dtype, zato se zgornji seznam lahko razlikuje. Z naslednjo neobvezno pretvorbo zaznane besedilne stolpce pretvorite v pandasov `category` dtype; koraki štetja delujejo tako z besedilnimi kot s kategoričnimi stolpci.
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
@@ -59,47 +63,52 @@ mushrooms[cols] = mushrooms[cols].astype('category')
 ```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
 ```
 
-Če zdaj izpišete podatke o gobah, lahko vidite, da so razvrščeni v kategorije glede na razred strupenosti/užitnosti:
+`edibleclass` je nov povzetek, razvrščen po razredu užitnosti/strupenosti; izvirne vrstice v `mushrooms` ostanejo na voljo. `count()` prešteje neprazne vnose v vsakem stolpcu. Tukaj se ta števila ujemajo, ker v stolpcih, uporabljenih za te grafikone, ni manjkajočih vnosov.
 
 
-|           | cap-shape | cap-surface | cap-color | bruises | odor | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | ... | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
-| --------- | --------- | ----------- | --------- | ------- | ---- | --------------- | ------------ | --------- | ---------- | ----------- | --- | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| class     |           |             |           |         |      |                 |              |           |            |             |     |                          |                        |                        |           |            |             |           |                   |            |         |
-| Užitna    | 4208      | 4208        | 4208      | 4208    | 4208 | 4208            | 4208         | 4208      | 4208       | 4208        | ... | 4208                     | 4208                   | 4208                   | 4208      | 4208       | 4208        | 4208      | 4208              | 4208       | 4208    |
-| Strupena  | 3916      | 3916        | 3916      | 3916    | 3916 | 3916            | 3916         | 3916      | 3916       | 3916        | ... | 3916                     | 3916                   | 3916                   | 3916      | 3916       | 3916        | 3916      | 3916              | 3916       | 3916    |
+| Razred | Število vzorcev | Delež od 8.124 vzorcev |
+| --- | ---: | ---: |
+| Užitna | 4,208 | 51.8% |
+| Strupena | 3,916 | 48.2% |
 
-Če sledite vrstnemu redu, predstavljenemu v tej tabeli, da ustvarite oznake kategorij razreda, lahko ustvarite tabelni diagram:
+Ta pregledna tabela povzema števila, uporabljena spodaj. Izvorni stolpec `population` vsebuje oznake kategorij, kot je »Razpršena«; `edibleclass['population']` vsebuje **število nepraznih vnosov,**, ne pa izmerjene populacije gob.
 
-## Tabela!
+Če za oznake kategorij uporabite vrstni red iz te tabele, lahko izdelate tortni grafikon:
+
+## Tortni grafikoni!
+
+Tortni **grafikon** krog razdeli na izseke, sorazmerne s števili. Uporabite kategorije, ki se medsebojno izključujejo in skupaj sestavljajo navedeno celoto. Ob grafikonu prikažite tudi tabelo s števili, da bralcem ne bo treba ocenjevati vrednosti glede na kote izsekov.
 
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
 ```
-Voila, tabelni diagram, ki prikazuje deleže teh podatkov glede na dva razreda gob. Zelo pomembno je, da je vrstni red oznak pravilen, še posebej tukaj, zato preverite vrstni red, s katerim je ustvarjen niz oznak!
 
-![tabelni diagram](../../../../3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png)
+Voilà, tortni grafikon prikazuje deleže teh podatkov glede na ta dva razreda gob. Zelo pomembno je, da je vrstni red oznak pravilen, še posebej tukaj, zato preverite vrstni red pri sestavljanju polja z oznakami!
 
-## Krogi!
+![tortni grafikon](../../../../translated_images/sl/pie1-wb.e201f2fcc3354131.webp)
 
-Malce bolj vizualno zanimiv tabelni diagram je krožni diagram, ki je tabelni diagram z luknjo na sredini. Poglejmo naše podatke s to metodo.
+## Kolobarni grafikoni!
 
-Oglejte si različna življenjska okolja, kjer rastejo gobe:
+Kolobarni grafikon je nekoliko zanimivejši tortni grafikon z luknjo na sredini. Oglejmo si podatke s to metodo.
+
+Oglejte si različna okolja, v katerih rastejo gobe:
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
 ```
-Tukaj razvrščate podatke glede na življenjsko okolje. Naštetih je 7, zato jih uporabite kot oznake za krožni diagram:
+
+Tukaj podatke razvrstite po okolju. Na seznamu je 7 okolij, zato jih uporabite kot oznake za kolobarni grafikon:
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -114,67 +123,64 @@ plt.title('Mushroom Habitats')
 plt.show()
 ```
 
-![krožni diagram](../../../../3-Data-Visualization/11-visualization-proportions/images/donut-wb.png)
+![kolobarni grafikon](../../../../translated_images/sl/donut-wb.be3c12a22712302b.webp)
 
-Ta koda nariše diagram in osrednji krog, nato pa ta osrednji krog doda v diagram. Širino osrednjega kroga lahko spremenite tako, da spremenite `0.40` v drugo vrednost.
+Ta koda čez sredino tortnega grafikona nariše bel krog. Spremenite `0.40` za prilagoditev polmera luknje, ne pa osnovnih deležev. Pri sedmih kategorijah je označeni vodoravni stolpčni grafikon pogosto lažje primerjati kot izseke.
 
-Krožni diagrami se lahko prilagodijo na več načinov, da spremenijo oznake. Oznake je mogoče posebej poudariti za boljšo berljivost. Več o tem si preberite v [dokumentaciji](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
+Kolobarne grafikone lahko na več načinov prilagodite, da spremenite oznake. Zlasti oznake lahko poudarite, da so lažje berljive. Več informacij najdete v [dokumentaciji](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
-Zdaj, ko veste, kako razvrstiti podatke in jih nato prikazati kot tabelo ali krog, lahko raziščete druge vrste diagramov. Poskusite waffle diagram, ki je le drugačen način raziskovanja količine.
-## Waffle!
+Zdaj, ko veste, kako razvrstiti podatke in jih prikazati kot tortni ali kolobarni grafikon, lahko raziščete še druge vrste grafikonov. Preizkusite grafikon waffle, ki je le drugačen način prikaza količin.
 
-Diagram tipa 'waffle' je drugačen način vizualizacije količin kot 2D matrika kvadratov. Poskusite vizualizirati različne količine barv gobjih klobukov v tem naboru podatkov. Za to morate namestiti pomožno knjižnico z imenom [PyWaffle](https://pypi.org/project/pywaffle/) in uporabiti Matplotlib:
+## Grafikoni waffle!
 
-```python
-pip install pywaffle
-```
+Grafikon »waffle« prikazuje deleže kot mrežo kvadratkov. Uporabite [PyWaffle](https://pywaffle.readthedocs.io/) iz [skupnega okolja tečaja](../../INSTALLATION.md); pripravite ga pred odpiranjem zvezka, namesto da pakete nameščate v celicah za analizo.
 
-Izberite segment svojih podatkov za razvrščanje:
+Izberite segment podatkov za razvrščanje:
 
 ```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
 ```
 
-Ustvarite waffle diagram tako, da ustvarite oznake in nato razvrstite svoje podatke:
+Izdelajte grafikon waffle tako, da ustvarite oznake in nato razvrstite podatke:
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
 ```
 
-Z uporabo waffle diagrama lahko jasno vidite deleže barv klobukov v tem naboru podatkov o gobah. Zanimivo je, da je veliko gob z zelenimi klobuki!
+Vsaka od 1.000 ploščic predstavlja približno 0,1 % opazovanj. Če zaokrožite natančne kvote navzdol in preostale ploščice dodelite kategorijam z največjimi ulomljenimi ostanki, bo skupno število natančno 1.000; delež vsake kategorije se bo od njenega natančnega deleža razlikoval za manj kot eno ploščico. Oznake in barve sledijo istemu indeksu kategorije, zato se ne morejo neopazno razhajati. Ti hipotetični vzorci so namenjeni analizi, nikoli pa presoji o užitnosti gob.
 
-![waffle diagram](../../../../3-Data-Visualization/11-visualization-proportions/images/waffle.png)
+![grafikon waffle](../../../../translated_images/sl/waffle.5455dbae4ccf17d5.webp)
 
-✅ Pywaffle podpira ikone znotraj diagramov, ki uporabljajo katero koli ikono, ki je na voljo v [Font Awesome](https://fontawesome.com/). Eksperimentirajte in ustvarite še bolj zanimiv waffle diagram z uporabo ikon namesto kvadratov.
+✅ PyWaffle podpira tudi ikone iz priloženih virov Font Awesome; razpoložljive ikone so odvisne od nameščene različice. Če preizkusite ikone, ohranite njihovo velikost enotno ter poleg njih navedite števila ali odstotke v besedilu, namesto da se zanašate samo na barve.
 
-V tej lekciji ste se naučili treh načinov vizualizacije deležev. Najprej morate razvrstiti podatke v kategorije in nato odločiti, kateri je najboljši način za prikaz podatkov - tabela, krog ali waffle. Vsi so okusni in uporabniku takoj ponudijo vpogled v nabor podatkov.
+Vadili ste tri načine prikazovanja delov celote. Preden izberete enega, preverite, ali se kategorije ne prekrivajo in ali se njihova števila seštejejo v navedeno skupno vrednost. Omogočite dostop do natančnih števil in uporabite stolpčni grafikon, kadar so natančne primerjave pomembnejše od prikaza delov celote.
 
 ## 🚀 Izziv
 
-Poskusite ponovno ustvariti te okusne diagrame v [Charticulator](https://charticulator.com).
-## [Po-lekcijski kviz](https://ff-quizzes.netlify.app/en/ds/quiz/21)
+Z Matplotlib primerjajte števila za iste kategorije v tortnem in stolpčnem grafikonu. Ohranite enake oznake kategorij in barve ter pojasnite, s katerim grafikonom lažje primerjamo majhne razlike.
 
-## Pregled in samostojno učenje
+## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Včasih ni očitno, kdaj uporabiti tabelo, krog ali waffle diagram. Tukaj je nekaj člankov za branje na to temo:
+## Ponovitev in samostojni študij
+
+Včasih ni očitno, kdaj uporabiti tortni, kolobarni ali grafikon waffle. Preberite nekaj člankov o tej temi:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -184,12 +190,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Raziskujte in poiščite več informacij o tej težki odločitvi.
+Raziščite še druge vire, da izveste več o tej zapleteni odločitvi.
+
 ## Naloga
 
-[Poskusite v Excelu](assignment.md)
+[Preizkusite v Excelu](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

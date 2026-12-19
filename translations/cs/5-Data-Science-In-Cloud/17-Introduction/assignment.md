@@ -2,15 +2,17 @@
 
 ## Pokyny
 
-V této lekci jste se dozvěděli, že existuje několik významných poskytovatelů cloudových služeb. Proveďte průzkum trhu a zjistěte, co každý z nich může nabídnout datovým vědcům. Jsou jejich nabídky srovnatelné? Napište práci, ve které popíšete nabídky tří nebo více těchto poskytovatelů cloudových služeb.
+V této lekci jste se dozvěděli, že existuje několik významných poskytovatelů cloudových služeb. Porovnejte alespoň tři poskytovatele s využitím datovaných oficiálních zdrojů o službách a cenách. Porovnávejte stejnou pracovní zátěž a stejné předpoklady ohledně regionu, včetně úložiště, trénování, inferencí, přenosu dat, řízení přístupu a úklidu. Vysvětlete sdílenou odpovědnost: které úkoly spadají na poskytovatele a které zůstávají na vás? Pouze rešerše; vytváření účtů ani zřizování placených zdrojů není vyžadováno.
 
-## Hodnocení
+## Kritéria hodnocení
 
-Vynikající | Přiměřené | Potřebuje zlepšení
+Vynikající | Dostatečné | Je třeba zlepšit
 --- | --- | -- |
-Jednostránková práce popisuje nabídky tří poskytovatelů cloudových služeb pro datovou vědu a rozlišuje mezi nimi. | Je předložena kratší práce. | Je předložena práce bez dokončené analýzy.
+Jednostránkové srovnání zahrnuje alespoň tři poskytovatele, cituje datované oficiální zdroje a uvádí předpoklady týkající se pracovní zátěže/a regionu a vysvětluje kompromisy v oblasti nákladů, soukromí a provozu. | Porovnává tři poskytovatele a uvádí zdroje, ale některé předpoklady nebo odpovědnosti nejsou jasné. | Neuvádí poskytovatele, zdroje ani srovnání za stejných podmínek.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

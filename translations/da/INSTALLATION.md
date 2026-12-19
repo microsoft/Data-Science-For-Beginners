@@ -1,13 +1,13 @@
 # Installationsvejledning
 
-Denne vejledning hjælper dig med at opsætte dit miljø til at arbejde med Data Science for Beginners-kurset.
+Denne vejledning hjælper dig med at konfigurere dit miljø til at arbejde med undervisningsforløbet Data Science for Beginners.
 
 ## Indholdsfortegnelse
 
-- [Forudsætninger](../..)
-- [Hurtige Startmuligheder](../..)
-- [Lokal Installation](../..)
-- [Bekræft Din Installation](../..)
+- [Forudsætninger](#prerequisites)
+- [Muligheder for hurtig start](#quick-start-options)
+- [Lokal installation](#local-installation)
+- [Kontrollér din installation](#verify-your-installation)
 
 ## Forudsætninger
 
@@ -15,41 +15,44 @@ Før du begynder, bør du have:
 
 - Grundlæggende kendskab til kommandolinjen/terminalen
 - En GitHub-konto (gratis)
-- Stabil internetforbindelse til den første opsætning
+- En stabil internetforbindelse til den indledende opsætning
 
-## Hurtige Startmuligheder
+## Muligheder for hurtig start
 
-### Mulighed 1: GitHub Codespaces (Anbefales til begyndere)
+### Mulighed 1: GitHub Codespaces
 
-Den nemmeste måde at komme i gang på er med GitHub Codespaces, som giver et komplet udviklingsmiljø direkte i din browser.
+GitHub Codespaces stiller en udviklingsmaskine til rådighed i din browser. Dette repository indeholder ikke en tilpasset Dev Container-konfiguration, så når du åbner et Codespace, installeres kursets afhængigheder **ikke** automatisk.
 
 1. Gå til [repositoryet](https://github.com/microsoft/Data-Science-For-Beginners)
-2. Klik på **Code**-dropdown-menuen
-3. Vælg fanen **Codespaces**
+2. Klik på rullemenuen **Code** for at åbne den
+3. Vælg fanen **Codespaces** i menuen
 4. Klik på **Create codespace on main**
-5. Vent på, at miljøet initialiseres (2-3 minutter)
+5. Vent på, at miljøet initialiseres, og følg derefter trin 3-5 nedenfor i dets terminal.
 
-Dit miljø er nu klar med alle nødvendige afhængigheder forudinstalleret!
+Kontrollér din kontos Codespaces-kvote, og stop dit Codespace, når du er færdig. Browserbaseret udvikling er praktisk, men beregningsressourcer ud over din kvote kan medføre gebyrer.
 
-### Mulighed 2: Lokal Udvikling
+### Mulighed 2: Lokal udvikling
 
 Hvis du vil arbejde på din egen computer, skal du følge de detaljerede instruktioner nedenfor.
 
-## Lokal Installation
+## Lokal installation
 
-### Trin 1: Installer Git
+### Trin 1: Installér Git
 
-Git er nødvendigt for at klone repositoryet og spore dine ændringer.
+Git er nødvendigt for at klone repositoryet og holde styr på dine ændringer.
 
 **Windows:**
+
 - Download fra [git-scm.com](https://git-scm.com/download/win)
-- Kør installationsprogrammet med standardindstillinger
+- Kør installationsprogrammet med standardindstillingerne
 
 **macOS:**
-- Installer via Homebrew: `brew install git`
+
+- Installér via Homebrew: `brew install git`
 - Eller download fra [git-scm.com](https://git-scm.com/download/mac)
 
 **Linux:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -62,7 +65,7 @@ sudo dnf install git
 sudo pacman -S git
 ```
 
-### Trin 2: Klon Repositoryet
+### Trin 2: Klon repositoryet
 
 ```bash
 # Clone the repository
@@ -72,116 +75,141 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 cd Data-Science-For-Beginners
 ```
 
-### Trin 3: Installer Python og Jupyter
+### Trin 3: Installér Python og Jupyter
 
-Python 3.7 eller nyere er påkrævet til data science-lektionerne.
+Den reproducerbare referenceversion til undervisningen er **CPython 3.13.5**. Kursets afhængighedsprofil
+understøtter også Python 3.12 og aktuelle vedligeholdelsesversioner af Python 3.13;
+CI kontrollerer disse sammen med den præcise referenceversion på Linux og Windows.
+
+**Sikkerhedsbemærkning:** 3.13.5 er en ældre patchversion, ikke den seneste
+sikkerhedsversion. Nedgradér ikke et eksisterende, vedligeholdt miljø alene for at følge
+lektionerne. Foretræk en aktuel, understøttet 3.13-patchversion til nyt dagligt arbejde; brug et
+isoleret 3.13.5-miljø, når du vil genskabe den præcise referenceversion til undervisningen.
+Siden for [3.13.5-udgivelsen](https://www.python.org/downloads/release/python-3135/)
+indeholder de officielle installationsprogrammer.
+
+Kombinér ikke kursets afhængigheder med et gammelt globalt Python-miljø.
+Lektionerne om Azure Machine Learning har en separat tjekliste for miljø og tilladelser
+i [lektion 19](5-Data-Science-In-Cloud/19-Azure/README.md).
 
 **Windows:**
-1. Download Python fra [python.org](https://www.python.org/downloads/)
-2. Under installationen, marker "Add Python to PATH"
-3. Bekræft installationen:
+
+1. Download et understøttet Python 3.13-installationsprogram fra [python.org](https://www.python.org/downloads/), eller brug den præcise referenceversion, der er linket til ovenfor.
+2. Markér "Add Python to PATH" under installationen
+3. Kontrollér installationen:
+
 ```bash
 python --version
 ```
 
 **macOS:**
+
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
-python3 --version
+python3.13 --version
 ```
 
 **Linux:**
+
 ```bash
-# Most Linux distributions come with Python pre-installed
+# Check your distribution's existing Python version
 python3 --version
-
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
-
-# Fedora
-sudo dnf install python3 python3-pip
 ```
 
-### Trin 4: Opsæt Python-miljø
+Hvis den ligger uden for det understøttede 3.12/3.13-interval, skal du installere en understøttet fortolker
+ved hjælp af din distributions instruktioner eller en godkendt versionshåndtering.
+Erstat ikke operativsystemets egen Python. På macOS/Linux skal du bruge den
+kontrollerede fortolkers kommando (for eksempel `python3.13`) i stedet for `python`
+til at oprette det virtuelle miljø nedenfor.
 
-Det anbefales at bruge et virtuelt miljø for at holde afhængigheder isolerede.
+### Trin 4: Konfigurér Python-miljøet
+
+Det anbefales at bruge et virtuelt miljø til at holde afhængighederne isoleret.
 
 ```bash
-# Create a virtual environment
+# From the repository root, create a virtual environment
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+**PowerShell:**
 
-# On macOS/Linux:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**Kommandoprompt:**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**macOS/Linux:**
+
+```bash
 source venv/bin/activate
 ```
 
-### Trin 5: Installer Python-pakker
+Hvis din organisation begrænser aktivering i PowerShell, skal du ikke ændre dens politik: Brug `.\venv\Scripts\python.exe` i stedet for `python` i de efterfølgende kommandoer.
 
-Installer de nødvendige data science-biblioteker:
+### Trin 5: Installér Python-pakker
+
+Installér den indtjekkede afhængighedsprofil i dit virtuelle miljø:
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### Trin 6: Installer Node.js og npm (Til Quiz App)
+`requirements.in` angiver de direkte afhængigheder; `requirements.txt` indeholder de fastlagte versioner. Hold din organisations pakkekonfiguration uden for dette repository. Kopiér ikke tokens eller private registry-adresser til projektfiler. R-lektioner kræver en separat R-installation og de pakker, der er angivet i deres [opsætningsvejledning](3-Data-Visualization/R/README.md); installation af Python-pakker installerer ikke R.
 
-Quiz-applikationen kræver Node.js og npm.
+### Trin 6: Installér Node.js og npm (Til quizappen)
+
+Brug **Node.js 22.24 eller en nyere understøttet LTS-version, der opfylder hver apps `engines` krav**, sammen med npm. Node er nødvendigt til quizzen, webprojektet til visualisering og PDF-eksport, men ikke til de indledende Python-scripts.
 
 **Windows/macOS:**
+
 - Download fra [nodejs.org](https://nodejs.org/) (LTS-version anbefales)
 - Kør installationsprogrammet
 
 **Linux:**
+Følg de [officielle installationsinstruktioner for Node.js](https://nodejs.org/en/download)
+for din distribution eller en godkendt versionshåndtering. Kontrollér, at den valgte
+version opfylder projektets `engines` krav; en distributions standardpakke
+kan være ældre. Send ikke et download, der ikke er gennemgået, direkte til en shell med forhøjede rettigheder.
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
 
-### Trin 7: Installer Quiz App-afhængigheder
+### Trin 7: Installér quizappens afhængigheder
 
 ```bash
 # Navigate to quiz app directory
 cd quiz-app
 
-# Install dependencies
-npm install
+# Install the exact locked dependencies
+npm ci
 
 # Return to root directory
 cd ..
 ```
 
-### Trin 8: Installer Docsify (Valgfrit)
+### Trin 8: Installér Docsify (Valgfrit)
 
-For offline adgang til dokumentation:
+Sådan serverer du dokumentationen lokalt:
 
 ```bash
 npm install -g docsify-cli
 ```
 
-## Bekræft Din Installation
+Lokal hosting er ikke det samme som offlinebrug: Docsifys CDN-ressourcer, videoer, eksterne links og cloudtjenester kræver stadig netværksadgang.
+
+## Kontrollér din installation
 
 ### Test Python og Jupyter
 
@@ -192,13 +220,23 @@ venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
 
-# Start Jupyter Notebook
-jupyter notebook
+# Start JupyterLab
+jupyter lab
 ```
 
-Din browser bør åbne med Jupyter-grænsefladen. Du kan nu navigere til enhver lektions `.ipynb`-fil.
+Din browser bør åbne med Jupyter-grænsefladen. Åbn en lektions `.ipynb` fil, og vælg det virtuelle miljøs Python-kerne. Genstart kernen før **Run All**. Følg lektionens instruktioner om arbejdsmappe: Mange notebooks indlæser data relativt til deres egen mappe.
 
-### Test Quiz-applikationen
+Kontrollér de indledende eksempler fra repositoryets rodmappe:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+Se [VALIDATION.md](VALIDATION.md) for afgrænsningerne for validering af engelsksprogede notebooks, R, web og cloud. En vellykket lokal kontrol validerer ikke betalte Azure-operationer.
+
+### Test quizappen
 
 ```bash
 # Navigate to quiz app
@@ -208,9 +246,9 @@ cd quiz-app
 npm run serve
 ```
 
-Quiz-applikationen bør være tilgængelig på `http://localhost:8080` (eller en anden port, hvis 8080 er optaget).
+Åbn den adresse, som Vite viser, normalt `http://localhost:5173`. Hvis porten er optaget, kan Vite vælge en anden port.
 
-### Test Dokumentationsserveren
+### Test dokumentationsserveren
 
 ```bash
 # From the root directory of the repository
@@ -219,34 +257,31 @@ docsify serve
 
 Dokumentationen bør være tilgængelig på `http://localhost:3000`.
 
-## Brug af VS Code Dev Containers
+## Brug af VS Code
 
-Hvis du har Docker installeret, kan du bruge VS Code Dev Containers:
+Installér VS Codes Python- og Jupyter-udvidelser, åbn repositoryet, og vælg fortolkeren i `venv`. Du kan bruge de samme kommandoer som ved den lokale installation ovenfor.
 
-1. Installer [Docker Desktop](https://www.docker.com/products/docker-desktop)
-2. Installer [Visual Studio Code](https://code.visualstudio.com/)
-3. Installer [Remote - Containers-udvidelsen](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-4. Åbn repositoryet i VS Code
-5. Tryk `F1` og vælg "Remote-Containers: Reopen in Container"
-6. Vent på, at containeren bygges (kun første gang)
+Der findes ingen indtjekket `.devcontainer` konfiguration. Hvis du vælger at oprette en, skal du installere den samme afhængighedsprofil og kontrollere den, før du deler den med et hold; "Reopen in Container" alene er ikke en komplet kursusopsætning.
 
-## Næste Skridt
+## Næste trin
 
-- Udforsk [README.md](README.md) for et overblik over kurset
+- Udforsk [README.md](README.md) for at få et overblik over undervisningsforløbet
 - Læs [USAGE.md](USAGE.md) for almindelige arbejdsgange og eksempler
-- Tjek [TROUBLESHOOTING.md](TROUBLESHOOTING.md), hvis du støder på problemer
-- Gennemgå [CONTRIBUTING.md](CONTRIBUTING.md), hvis du vil bidrage
+- Se [TROUBLESHOOTING.md](TROUBLESHOOTING.md) hvis du støder på problemer
+- Gennemgå [CONTRIBUTING.md](CONTRIBUTING.md) hvis du vil bidrage
 
-## Få Hjælp
+## Få hjælp
 
 Hvis du støder på problemer:
 
-1. Tjek [TROUBLESHOOTING.md](TROUBLESHOOTING.md)-guiden
-2. Søg efter eksisterende [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. Deltag i vores [Discord-community](https://aka.ms/ds4beginners/discord)
-4. Opret en ny issue med detaljeret information om dit problem
+1. Se vejledningen [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for fejlfinding
+2. Søg i eksisterende [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Bliv medlem af vores [Discord-fællesskab](https://aka.ms/ds4beginners/discord)
+4. Opret et nyt issue med detaljerede oplysninger om dit problem
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at sikre nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

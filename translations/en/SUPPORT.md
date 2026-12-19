@@ -1,15 +1,29 @@
 # Support
-## How to report issues and seek assistance  
 
-This project utilizes GitHub Issues to manage bug reports and feature requests. Before submitting a new issue, please check the existing ones to avoid duplicates. If you need to report a new issue, submit your bug or feature request as a new Issue.
+## How to file issues and get help
 
-For assistance or questions regarding the use of this project, please create an issue.
+For course or setup questions, ask in the
+[dedicated Discord channel](https://aka.ms/foundry/discord).
+You can also check the [Installation Guide](INSTALLATION.md)
+and [Troubleshooting Guide](TROUBLESHOOTING.md) for help getting started.
 
-## Microsoft Support Policy  
+For a reproducible lesson or sample bug, search the existing
+[issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) before opening
+a new one. Include the lesson, file, steps to reproduce, expected and actual behavior,
+and environment versions. If you are unsure whether the problem is a bug, ask in
+Discord and share what you tried.
 
-Support for this repository is restricted to the resources mentioned above.
+Feature requests are also welcome in Issues. Do not include credentials or private
+data in issues, Discord messages or screenshots. Report suspected security vulnerabilities
+privately as described in [SECURITY.md](SECURITY.md).
+
+## Microsoft Support Policy
+
+Support for this repository is limited to the resources listed above.
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

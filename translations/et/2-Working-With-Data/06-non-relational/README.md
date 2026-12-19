@@ -1,62 +1,70 @@
-# Töötamine andmetega: Mitte-relatsioonilised andmed
+# Andmetega töötamine: mitterelatsioonilised andmed
 
-|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/06-NoSQL.42a91ea0cd5769fe.webp)|
+|![ Visuaalse märkme autor [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
-|Töötamine NoSQL andmetega - _Sketchnote autorilt [@nitya](https://twitter.com/nitya)_ |
+|NoSQL-andmetega töötamine – _Visuaalse märkme autor [@nitya](https://twitter.com/nitya)_ |
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/10)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/10)
 
-Andmed ei piirdu ainult relatsiooniliste andmebaasidega. See õppetund keskendub mitte-relatsioonilistele andmetele ja hõlmab tabelarvutuste ning NoSQL-i põhitõdesid.
+Andmed ei piirdu relatsiooniliste andmebaasidega. Selles õppetunnis keskendutakse mitterelatsioonilistele andmetele ning käsitletakse arvutustabelite ja NoSQL-i põhitõdesid.
 
-## Tabelarvutused
+## Õpieesmärgid ja eeldused
 
-Tabelarvutused on populaarne viis andmete salvestamiseks ja uurimiseks, kuna nende seadistamine ja kasutuselevõtt nõuab vähem tööd. Selles õppetunnis õpid tabelarvutuse põhikomponente, samuti valemeid ja funktsioone. Näited illustreeritakse Microsoft Exceliga, kuid enamik osasid ja teemasid on sarnaste nimede ja sammudega võrreldavad teiste tabelarvutustarkvaradega.
+Lähtume õppetunnist 05, et võrrelda tabelikujulisi töövihikuid JSON-dokumentidega, arvutada lahtriviidete abil kasumit ning filtreerida dokumendi välju. Arvutustabeli harjutuseks on vaja Excelit või LibreOffice Calci. Valikuliseks kohalikuks Cosmos DB harjutuseks kehtivad allpool platvormipõhised nõuded ning Azure'i tellimust pole vaja.
 
-![Tühi Microsoft Exceli töövihik kahe töölehega](../../../../translated_images/et/parts-of-spreadsheet.120711c82aa18a45.webp)
+## Arvutustabelid
 
-Tabelarvutus on fail, mis on ligipääsetav arvuti, seadme või pilvepõhise failisüsteemi failisüsteemis. Tarkvara ise võib olla brauseripõhine või rakendus, mis tuleb arvutisse installida või rakendusena alla laadida. Excelis nimetatakse neid faile **töövihikuteks** ja seda terminoloogiat kasutatakse kogu õppetunni vältel.
+Arvutustabelid on tuttav viis andmete salvestamiseks ja uurimiseks ilma andmebaasi esmalt seadistamata. Selles õppetunnis tutvud nende põhikomponentide, valemite ja funktsioonidega. Näidetes kasutatakse Microsoft Excelit; teised arvutustabelirakendused pakuvad sageli sarnaseid võimalusi, kuigi eri nimetuste all.
 
-Töövihik sisaldab ühte või mitut **töölehte**, kus iga tööleht on tähistatud vahekaartidega. Töölehel on ristkülikud, mida nimetatakse **lahtriteks**, mis sisaldavad tegelikke andmeid. Lahter on rea ja veeru ristumiskoht, kus veerud on tähistatud tähestikuliste tähemärkidega ja read numbriliselt. Mõned tabelarvutused sisaldavad esimestel ridadel päiseid, mis kirjeldavad lahtris olevaid andmeid.
+![Tühi Microsoft Exceli töövihik, milles on kaks töölehte](../../../../translated_images/et/parts-of-spreadsheet.120711c82aa18a45.webp)
 
-Nende Exceli töövihiku põhielementidega kasutame näidet [Microsofti mallidest](https://templates.office.com/), mis keskendub inventarile, et tutvuda tabelarvutuse täiendavate osadega.
+Arvutustabel on fail, millele pääseb ligi arvuti või seadme failisüsteemist või pilvepõhisest failisüsteemist. Tarkvara võib töötada brauseris või olla arvutisse installitav rakendus või rakendusena allalaaditav. Excelis nimetatakse neid faile ka **töövihikuteks** ning seda terminit kasutatakse ülejäänud õppetunnis.
 
-### Inventari haldamine
+Töövihik sisaldab üht või mitut **töölehte**, millest igaüht tähistab sakk. Tööleht koosneb **lahtritest**, mis sisaldavad väärtusi või valemeid. Lahter on rea ja veeru ristumiskoht: veerud tähistatakse tähtedega ja read numbritega. Näiteks `B3` on veerus B ja reas 3 asuv lahter. Päiselahtrid kirjeldavad, mida reas või veerus olevad väärtused tähendavad.
 
-Tabelarvutusfail nimega "InventoryExample" on vormindatud inventari esemete tabelarvutus, mis sisaldab kolme töölehte, kus vahekaardid on tähistatud "Inventory List", "Inventory Pick List" ja "Bin Lookup". Inventari loendi töölehe 4. rida on päis, mis kirjeldab iga lahtri väärtust päiseveerus.
+Nende mõistete harjutamiseks kasutame komplektis olevat laonäidet, mida levitati algselt saidi kaudu [Microsoft Templates](https://templates.office.com/).
 
-![Näide inventari loendi valemist Microsoft Excelis](../../../../translated_images/et/formula-excel.ad1068c220892f5e.webp)
+### Laoseisu haldamine 
 
-On juhtumeid, kus lahtri väärtus sõltub teiste lahtrite väärtustest, et genereerida oma väärtus. Inventari loendi tabelarvutus jälgib iga inventari eseme maksumust, kuid mis siis, kui me peame teadma kogu inventari väärtust? [**Valemid**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) teostavad toiminguid lahtriandmetega ja neid kasutatakse inventari maksumuse arvutamiseks selles näites. See tabelarvutus kasutab valemit inventari väärtuse veerus, et arvutada iga eseme väärtus, korrutades koguse päise QTY all ja selle maksumuse päise COST all olevate lahtritega. Lahtri topeltklõpsamine või esiletõstmine näitab valemit. Näed, et valemid algavad võrdusmärgiga, millele järgneb arvutus või toiming.
+Arvutustabelifail „InventoryExample” sisaldab vormindatud laoartiklite loendit ja kolme töölehte, mille sakkide nimed on „Inventory List”, „Inventory Pick List” ja „Bin Lookup”. Töölehe „Inventory List” 4. rida on päiserida, mis kirjeldab iga päiseveeru lahtri väärtust.
 
-![Näide inventari loendi funktsioonist Microsoft Excelis](../../../../translated_images/et/function-excel.be2ae4feddc10ca0.webp)
+Ava faili koopia `InventoryExample.xltm` Excelis, kus on **makrod keelatud**. Valemite lugemise harjutuseks pole VBA-d vaja. LibreOffice Calc’is uuri valemeid, kuid arvesta mõningate vorminguerinevustega; faili laadimine ega vahemällu salvestatud väärtuse vaatamine ei kinnita ümberarvutamist.
 
-Me saame kasutada teist valemit, et liita kõik inventari väärtuse lahtrid kokku ja saada selle koguväärtus. Seda võiks arvutada, liites iga lahtri, et genereerida summa, kuid see võib olla tülikas ülesanne. Excelil on [**funktsioonid**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89), ehk eelmääratud valemid, mis teostavad arvutusi lahtriandmetega. Funktsioonid vajavad argumente, mis on vajalikud väärtused nende arvutuste tegemiseks. Kui funktsioonid vajavad rohkem kui ühte argumenti, tuleb need loetleda kindlas järjekorras, vastasel juhul ei pruugi funktsioon arvutada õiget väärtust. Selles näites kasutatakse SUM-funktsiooni ja inventari väärtuse väärtusi argumendina, et genereerida kogusumma, mis on loetletud rea 3, veeru B all (tuntud ka kui B3).
+![Microsoft Exceli näidislaoseisu loendi esiletõstetud valem](../../../../translated_images/et/formula-excel.ad1068c220892f5e.webp)
+
+Mõnikord sõltub lahtri väärtus teiste lahtrite väärtustest. Töölehel „Inventory List” jälgitakse iga laoartikli maksumust, aga mis siis, kui tahame teada kogu laoseisu väärtust? [**Valemid**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) teevad lahtriandmetega toiminguid ning selles näites kasutatakse neid laoseisu maksumuse arvutamiseks. Selle arvutustabeli veerus „Inventory Value” kasutati valemit, mis arvutab iga artikli väärtuse, korrutades päise QTY all oleva koguse veeru COST all olevate lahtrite maksumusega. Lahtril topeltklõpsates või selle esile tõstes kuvatakse valem. Märkad, et valemid algavad võrdusmärgiga, millele järgneb arvutus või tehe. 
+
+![Microsoft Exceli näidislaoseisu loendi esiletõstetud funktsioon](../../../../translated_images/et/function-excel.be2ae4feddc10ca0.webp)
+
+Veeru „Inventory Value” summa leidmiseks kasuta Exceli [**SUM-funktsiooni**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89). Funktsioon on nimega arvutus; selle **argumendid** on väärtused või lahtrivahemikud, mida see kasutab. Näiteks `=SUM(D5:D10)` liidab kokku lahtrite D5 kuni D10 väärtused. Laonäites uuri valemit lahtris `B3` et näha, millised laoseisu väärtuse lahtrid kogusummasse panustavad.
 
 ## NoSQL
 
-NoSQL on üldtermin erinevate viiside kohta mitte-relatsiooniliste andmete salvestamiseks ja seda võib tõlgendada kui "mitte-SQL", "mitte-relatsiooniline" või "mitte ainult SQL". Selliseid andmebaasisüsteeme saab kategoriseerida nelja tüüpi.
+NoSQL on katusmõiste mitterelatsiooniliste andmete salvestamise eri viiside kohta ning seda võib tõlgendada kui „mitte-SQL”, „mitterelatsiooniline” või „mitte ainult SQL”. Seda tüüpi andmebaasisüsteemid jagunevad nelja tüüpi.
 
-![Graafiline kujutis võtme-väärtuse andmehoidlast, mis näitab 4 unikaalset numbrilist võtit, mis on seotud 4 erineva väärtusega](../../../../translated_images/et/kv-db.e8f2b75686bbdfcb.webp)
+![Võti-väärtus-andmehoidla skeem, kus neli ainulaadset numbrilist võtit on seotud nelja eri väärtusega](../../../../translated_images/et/kv-db.e8f2b75686bbdfcb.webp)
 > Allikas: [Michał Białecki Blog](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
 
-[Võtme-väärtuse](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) andmebaasid seovad unikaalsed võtmed, mis on unikaalsed identifikaatorid, väärtusega. Need paarid salvestatakse [hash-tabelis](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) sobiva hash-funktsiooniga.
+[Võti-väärtus](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) andmebaasides seotakse kordumatud võtmed väärtustega. Võti on kordumatu identifikaator, mis on seotud väärtusega. Neid paare salvestatakse [räsitabeli](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) abil, kasutades sobivat räsifunktsiooni.
 
-![Graafiline kujutis graafi andmehoidlast, mis näitab inimeste, nende huvide ja asukohtade vahelisi seoseid](../../../../translated_images/et/graph-db.d13629152f79a9da.webp)
+
+![Graafandmehoidla skeem, kus on näidatud inimeste, nende huvide ja asukohtade vahelised seosed](../../../../translated_images/et/graph-db.d13629152f79a9da.webp)
 > Allikas: [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-[Graafi](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) andmebaasid kirjeldavad andmete seoseid ja on esitatud sõlmede ja servade kogumina. Sõlm esindab üksust, midagi, mis eksisteerib pärismaailmas, näiteks õpilane või pangaväljavõte. Servad esindavad kahe üksuse vahelist seost. Igal sõlmel ja serval on omadused, mis annavad täiendavat teavet iga sõlme ja serva kohta.
+[Graafandmebaasid](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) kirjeldavad andmetevahelisi seoseid ning neid kujutatakse sõlmede ja servade kogumina. Sõlm tähistab olemit ehk midagi pärismaailmas eksisteerivat, näiteks õpilast või pangaväljavõtet. Servad kujutavad kahe olemi vahelist seost. Igal sõlmel ja serval on omadused, mis annavad sõlmede ja servade kohta lisateavet.
 
-![Graafiline kujutis veerupõhisest andmehoidlast, mis näitab kliendi andmebaasi kahe veeruperekonnaga nimega Identiteet ja Kontaktinfo](../../../../translated_images/et/columnar-db.ffcfe73c3e9063a8.webp)
+![Veergandmehoidla skeem, kus on kliendiandmebaas kahe veeruperega: Identity ja Contact Info](../../../../translated_images/et/columnar-db.ffcfe73c3e9063a8.webp)
 
-[Veerupõhised](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) andmehoidlad korraldavad andmeid veergudesse ja ridadesse nagu relatsiooniline andmestruktuur, kuid iga veerg jagatakse gruppidesse, mida nimetatakse veeruperekonnaks, kus kõik ühe veeru andmed on seotud ja neid saab ühes üksuses hankida ja muuta.
+[Veerupõhised](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) andmehoidlad korraldavad andmeid veergudesse ja ridadesse nagu relatsioonilised andmestruktuurid, kuid iga veerg on jaotatud rühmadeks, mida nimetatakse veeruperedeks. Ühe veeru kõik seotud andmed saab kätte ja neid saab muuta ühe tervikuna. 
 
-### Dokumentide andmehoidlad Azure Cosmos DB-ga
 
-[Dokumentide](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) andmehoidlad põhinevad võtme-väärtuse andmehoidla kontseptsioonil ja koosnevad väljade ja objektide kogumist. Selles jaotises uuritakse dokumentide andmebaase Cosmos DB emulaatoriga.
+### Dokumendiandmete hoidlad Azure Cosmos DB-ga 
 
-Cosmos DB andmebaas vastab "mitte ainult SQL" definitsioonile, kus Cosmos DB dokumentide andmebaas tugineb SQL-ile andmete pärimiseks. [Eelmine õppetund](../05-relational-databases/README.md) SQL-i kohta hõlmab keele põhitõdesid ja me saame rakendada mõningaid samu päringuid dokumentide andmebaasis siin. Kasutame Cosmos DB emulaatorit, mis võimaldab meil luua ja uurida dokumentide andmebaasi kohapeal arvutis. Loe emulaatori kohta lähemalt [siin](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21).
+[Dokumendiandmete](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) hoidlad põhinevad võtme-väärtus-andmehoidla kontseptsioonil ning koosnevad väljade ja objektide kogumist. Selles jaotises uuritakse dokumentandmebaase Cosmos DB emulaatoriga. 
 
-Dokument on väljade ja objektiväärtuste kogum, kus väljad kirjeldavad, mida objektiväärtus esindab. Allpool on näide dokumendist.
+Azure Cosmos DB for NoSQL salvestab JSON-dokumente ja toetab SQL-i laadset päringukeelt. `SELECT` ning `WHERE` on tuttav [eelmisest õppetunnist](../05-relational-databases/README.md), kuid see ei ole sama SQL-dialekt ega relatsiooniline mudel. Näiteks toimivad Cosmos DB ühendamised ühe üksuse piires, mitte konteinerite vahel nii, nagu relatsioonilised ühendamised toimivad tabelite vahel. Harjutame dokumentide importimist ja päringuid kohaliku Cosmos DB emulaatoriga.
+
+Dokument koosneb väljade ja objektiväärtuste kogumist, kus väljad kirjeldavad, mida objektiväärtus tähistab. Allpool on üks dokumendinäide.
 
 ```json
 {
@@ -71,37 +79,39 @@ Dokument on väljade ja objektiväärtuste kogum, kus väljad kirjeldavad, mida 
 }
 ```
 
-Selle dokumendi huvipakkuvad väljad on: `firstname`, `id` ja `age`. Ülejäänud väljad koos allkriipsudega genereeriti Cosmos DB poolt.
+Selles dokumendis pakuvad huvi järgmised väljad: `firstname`, `id`ja `age`. Ülejäänud allkriipsudega väljad genereeris Cosmos DB.
 
 #### Andmete uurimine Cosmos DB emulaatoriga
 
-Saate emulaatori alla laadida ja installida [Windowsi jaoks siit](https://aka.ms/cosmosdb-emulator). Vaadake [dokumentatsiooni](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21#run-on-linux-macos) võimaluste kohta, kuidas emulaatorit macOS-i ja Linuxi jaoks käivitada.
+Kasuta kohalikult **Azure Cosmos DB for NoSQL-i** emulaatorit, mitte tasulist Azure'i kontot. Emulaatori [ametlik seadistusjuhend](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-develop-emulator) sisaldab Windowsi installerit (64-bitine Windows 10/11 või Windows Server 2019, installimine administraatoriõigustes, vähemalt 2 GB muutmälu ja 10 GB kettaruumi). Järgi juhendit emulaatori käivitamiseks ja kohaliku Data Exploreri avamiseks. Paigalda see ainult masinasse, kus sul on õigus muuta sertifikaate ja tulemüüri reegleid.
 
-Emulaator avab brauseriakna, kus Explorer vaade võimaldab dokumente uurida.
+Linuxi- ja/macOS-i kasutajad peaksid tutvuma [emulaatori variantide ja piirangutega](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator) ning [Linuxi emulaatori dokumentatsiooniga](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux), selle asemel et eeldada, et Windowsi juhised toimivad muutmata kujul. Variandid erinevad platvormi ja funktsioonide toe poolest. Järgi sertifikaadi importimise juhiseid; ära lülita TLS-i valideerimist välja. Neid lähtematerjale vaadati viimati üle 2026. aasta detsembris; emulaatori kasutajaliidest selle värskenduse käigus ei katsetatud.
 
-![Cosmos DB emulaatori Explorer vaade](../../../../translated_images/et/cosmosdb-emulator-explorer.a1c80b1347206fe2.webp)
+Emulaator avab brauseriakna, kus Exploreri vaates saab dokumente uurida.
 
-Kui järgite juhiseid, klõpsake "Start with Sample", et genereerida näidisandmebaas nimega SampleDB. Kui laiendate SampleDB-d, klõpsates noolel, leiate konteineri nimega `Persons`. Konteiner sisaldab esemete kogumit, mis on konteineri dokumendid. Saate uurida nelja individuaalset dokumenti `Items` all.
+![Cosmos DB emulaatori Exploreri vaade](../../../../translated_images/et/cosmosdb-emulator-explorer.a1c80b1347206fe2.webp)
+
+Loo kohalik andmebaas nimega `SampleDB` ja konteiner nimega `Persons` ning määra partitsioonivõtmeks `/id`. Konteiner sisaldab dokumente. Tulemuste korratavuse tagamiseks kasuta kuut kirjet, mis on pärit `PersonsData.json`, **mitte** versioonist sõltuvast „Alusta näidisandmetega” andmestikust. Valikuga **Uus üksus**, kleebi objektid ükshaaval ja lisa kordumatu string `id` (`"person-1"` kuni `"person-6"`)ning salvesta. Ära kleebi välist JSON-massiivi ühe üksusena. Hulgilaadimise kasutajaliidese korral veendu, et see impordib kuus eraldi dokumenti ning loob või säilitab kordumatud string-ID-d.
 
 ![Näidisandmete uurimine Cosmos DB emulaatoris](../../../../translated_images/et/cosmosdb-emulator-persons.bf640586a7077c89.webp)
 
-#### Dokumentide andmete pärimine Cosmos DB emulaatoriga
+#### Dokumendiandmete päringud Cosmos DB emulaatoriga
 
-Saame ka näidisandmeid pärida, klõpsates uue SQL Query nupul (teine nupp vasakult).
+Samuti saame näidisandmetest päringu teha, klõpsates uut SQL Query nuppu (teisest nupust vasakul).
 
-`SELECT * FROM c` tagastab kõik dokumendid konteineris. Lisame where klausli ja otsime kõiki, kes on nooremad kui 40.
+`SELECT * FROM c` tagastab kõik konteineris olevad dokumendid. Lisame WHERE-klausli ja otsime kõiki alla 40-aastaseid.
 
 `SELECT * FROM c where c.age < 40`
 
-![SELECT päringu käivitamine näidisandmetel Cosmos DB emulaatoris, et leida dokumendid, mille age-väärtus on väiksem kui 40](../../../../translated_images/et/cosmosdb-emulator-persons-query.6905ebb497e3cd04.webp)
+ ![SELECT-päringu käivitamine Cosmos DB emulaatori näidisandmetel, et leida dokumendid, mille välja age väärtus on alla 40](../../../../translated_images/et/cosmosdb-emulator-persons-query.6905ebb497e3cd04.webp)
 
-Päring tagastab kaks dokumenti, märkige, et iga dokumendi age-väärtus on väiksem kui 40.
+Kuue komplektis oleva inimese korral tagastab päring **neli** dokumenti: Christophe, Prema, Arthur ja Zoe. Vanemal ekraanipildil on teistsugune näidis; sinu tulemus peaks vastama komplektis olevatele kirjetele.
 
 #### JSON ja dokumendid
 
-Kui olete tuttav JavaScript Object Notation (JSON) formaadiga, märkate, et dokumendid näevad välja sarnased JSON-iga. Selles kataloogis on `PersonsData.json` fail, mille saate üles laadida Persons konteinerisse emulaatoris, kasutades `Upload Item` nuppu.
+JSON esitab objekte, massiive ja primitiivväärtusi. Fail `PersonsData.json` sisaldab ülal kasutatud kuut objekti. Enne importimist kontrolli kordumatuid string-ID-sid ja partitsioonivõtit; JSON-vastus ei ole automaatselt sobiv andmebaasiüksus.
 
-Enamasti saab API-d, mis tagastavad JSON-andmeid, otse üle kanda ja salvestada dokumentide andmebaasidesse. Allpool on veel üks dokument, mis esindab Microsofti Twitteri konto säutse, mis saadi Twitter API abil ja sisestati Cosmos DB-sse.
+API JSON-vastus võib vajada ettevalmistamist, enne kui sellest saab andmebaasiüksus: kontrolli selle struktuuri, identifikaatorit, partitsioonivõtit ja reserveeritud välju. Allpool olev ajalooline näide kujutab üht Microsofti Twitteri kontolt saadud ja dokumendina salvestatud säutsu.
 
 ```json
 {
@@ -113,37 +123,72 @@ Enamasti saab API-d, mis tagastavad JSON-andmeid, otse üle kanda ja salvestada 
     "_etag": "\"00000000-0000-0000-9f84-a0958ad901d7\"",
     "_attachments": "attachments/",
     "_ts": 1630537000
+}
 ```
 
-Selle dokumendi huvipakkuvad väljad on: `created_at`, `id` ja `text`.
+Selles dokumendis pakuvad huvi järgmised väljad: `created_at`, `id`ja `text`.
+
+See on **ajalooline Twitteri hetktõmmis aastast 2021**, mitte juhis tänapäevase X-i/Twitteri API kasutamiseks. API kontot pole vaja. Esitatud säutsuobjektide importimisel säilita nende string `id`, `text` ja `created_at`; jäta Cosmosi loodud väljad `_rid`, `_self`, `_etag`, `_attachments` ja `_ts` välja. Emulaator loob oma metaandmed ise.
 
 ## 🚀 Väljakutse
 
-Kataloogis on `TwitterData.json` fail, mille saate üles laadida SampleDB andmebaasi. Soovitatav on lisada see eraldi konteinerisse. Seda saab teha järgmiselt:
 
-1. Klõpsake paremas ülanurgas uue konteineri nupul
-1. Valige olemasolev andmebaas (SampleDB), looge konteineri ID konteinerile
-1. Määrake partitsioonivõti `/id`
-1. Klõpsake OK (võite ignoreerida ülejäänud teavet selles vaates, kuna tegemist on väikese andmekogumiga, mis töötab kohapeal teie arvutis)
-1. Avage oma uus konteiner ja laadige Twitter Data fail üles `Upload Item` nupuga
+Kasuta kümmet ajaloolist kirjet failis `TwitterData.json` eraldi konteineris:
 
-Proovige käivitada mõned SELECT päringud, et leida dokumendid, mille tekstiväljas on Microsoft. Vihje: proovige kasutada [LIKE märksõna](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character).
+1. Tee JSON-failist eraldi töökoopia. Säilita igas objektis `id`, `text` ja `created_at`; eemalda eespool loetletud Cosmosi loodud väljad.
+1. Vali **Uus konteiner**, vali olemasolev `SampleDB` andmebaas ja pane konteinerile nimeks `Tweets`.
+1. Määra partitsioonivõtmeks `/id`. Veendu, et kasutad **kohalikku emulaatorit**, mitte arveldatavat Azure'i kontot.
+1. Ava `Tweets` ja kasuta **Laadi üksus üles** puhastatud koopia importimiseks. Kui sinu emulaatori variandil puudub hulgilaadimine, kasuta iga objekti jaoks valikut **Uus üksus** .
+1. Käivita `SELECT * FROM c` ja kontrolli, et seal oleks **kümme eraldi üksust**, ning igal neist oleks algne kordumatu string `id`. Ära salvesta välist massiivi ühe üksusena.
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/11)
+Proovi käivitada mõni SELECT-päring, et leida dokumendid, mille tekstiväljal leidub sõna Microsoft. Vihje: proovi kasutada märksõna [LIKE](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)
+
+Näidispäring: `SELECT c.id, c.text FROM c WHERE c.text LIKE '%Microsoft%'`. Sobita siin näidatud suurtähtede ja väiketähtedega: kümnest esitatud säutsuobjektist kuus sisaldavad `Microsoft`. Kui emulaator pole saadaval, saad siiski JSON-i uurida ja rakendada samaväärset Pythoni filtrit (`'Microsoft' in item['text']`) andmete mõistmiseks, kuid see **ei valideeri** Cosmose päringu käivitamist.
+
+### Valikuline käitusaegne valideerimine
+
+Haldaja abiskript [`validate_cosmos.py`](../../../../2-Working-With-Data/tests/validate_cosmos.py) teeb need impordid ja päringud juba töötavas **NoSQL-i** lõpp-punktis. Emulaatorirežiimis loob see kordumatu nimega valideerimisandmebaasi, kontrollib `/id` partitsioonivõtmeid ja dokumentide edasi-tagasi teisendamist ning kustutab seejärel ainult selle andmebaasi. Samuti kontrollib see, et duplikaatüksuse tagasilükkamisel saadakse HTTP 409 ja vigase päringu korral HTTP 400. See ei paigalda emulaatorit, loo Azure'i kontot ega valideeri Data Exploreri kasutajaliidest.
+
+Paigalda hoidla juurkataloogis valikulised sõltuvused isoleeritud keskkonda:
+
+```shell
+python -m pip install -r 2-Working-With-Data/tests/requirements-cosmos.txt
+python 2-Working-With-Data/tests/validate_cosmos.py --run
+```
+
+Enne käivitamist määra `COSMOS_KEY` keskkonna kaudu privaatselt ning seadista `COSMOS_ENDPOINT` emulaatori HTTPS-i lõpp-punktiks (vaikimisi on selleks `https://localhost:8081/`). Järgi ametlikke sertifikaadi importimise juhiseid; `COSMOS_CA_BUNDLE` võib viidata usaldatud PEM-sertifikaatide komplektile. Ära kunagi lülita TLS-i kontrollimist välja ega salvesta võtmeid hoidlasse. Oodatavad arvud on **6 inimest, 4 alla 40-aastast, 10 säutsu ja 6 tõstutundlikku vastet sõnale Microsoft**. Puuduvad sõltuvused või seadistus teatatakse blokeeritud kontrollina, mitte õnnestumisena.
+
+Pilve testimine on eraldi, selgesõnaliselt volitatud hooldaja töövoog ja kasutab **võtmeta Microsoft Entra autentimist**, mitte `COSMOS_KEY`. Volitatud hooldaja peab esmalt ette valmistama spetsiaalse `dsbeg-validate-*` NoSQL-konto, `dsbeg-validation-*` andmebaasi ja tühjad `Persons`/`Tweets` konteinerid partitsioonivõtmega `/id` Azure'i haldusliideste kaudu. Entra andmekihi õigused ei asenda andmebaaside ja konteinerite loomiseks vajalikke haldusõigusi. Kasutage [Cosmos DB natiivseid andmekihi rollide juhiseid](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control), piirates sisseehitatud Data Contributor rolli kasutamist selle spetsiaalse andmebaasiga.
+
+Pärast sisselogitud CLI-identiteedi ja tellimuse kinnitamist sisestage lõpp-punkt privaatselt ja käivitage:
+
+```shell
+python 2-Working-With-Data/tests/validate_cosmos.py --run --allow-cloud --entra --subscription "<verified-subscription>" --database "<dedicated-database>" --report "<report-path>"
+```
+
+Selles režiimis impordib abifunktsioon ainult andmeid ja teeb nende kohta päringuid; see ei loo ettevalmistatud andmebaasi ega kustuta seda. Ressursi omanik peab kustutama spetsiaalse konto/ressursirühma `finally` puhastustoimingu käigus ning kontrollima sõltumatult, et seda enam pole, isegi kui valideerimine ebaõnnestub. Edukas API-aruanne ei tõenda, et puhastamine toimus. Ärge andke selle kontrolli jaoks kogu tellimust hõlmavaid õigusi.
+
+Pilvetestimine võib põhjustada kulusid ja selle tulemus ei tõenda, et kohalik emulaator või selle kasutajaliides töötab. Tavalised pull request'id ei tohi pilveressursse ette valmistada ega saada Azure'i mandaate. Nendes saab käivitada standardteegi fikstuuri- ja isoleeritustestid, kasutades `python -m unittest discover -s 2-Working-With-Data/tests -p test_cosmos.py -v`.
+
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ds/quiz/11)
+
+
 
 ## Ülevaade ja iseseisev õppimine
 
-- Selles tabelarvutuses on lisatud mõningaid täiendavaid vormindusi ja funktsioone, mida see õppetund ei käsitle. Microsoftil on [suur dokumentatsiooni ja videote raamatukogu](https://support.microsoft.com/excel) Exceli kohta, kui olete huvitatud rohkem õppimisest.
+- Selles arvutustabelis on täiendavaid vormindusi ja funktsioone, mida see õppetund ei käsitle. Microsoftil on [suur dokumentatsiooni- ja videote kogu](https://support.microsoft.com/excel) Exceli kohta, kui soovite rohkem teada saada.
 
-- See arhitektuuriline dokumentatsioon kirjeldab erinevat tüüpi mitte-relatsiooniliste andmete omadusi: [Mitte-relatsioonilised andmed ja NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+- See arhitektuuridokumentatsioon kirjeldab eri tüüpi mitterelatsiooniliste andmete omadusi: [Mitterelatsioonilised andmed ja NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
 
-- Cosmos DB on pilvepõhine mitte-relatsiooniline andmebaas, mis suudab salvestada ka erinevaid NoSQL tüüpe, mida selles õppetunnis mainiti. Lisateavet nende tüüpide kohta leiate [Cosmos DB Microsoft Learn moodulist](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/).
+- Cosmos DB on pilvepõhine mitterelatsiooniline andmebaas, kuhu saab salvestada ka selles õppetunnis mainitud eri NoSQL-i tüüpe. Lisateavet nende tüüpide kohta leiate sellest [Cosmos DB Microsoft Learn moodulist](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)
 
 ## Ülesanne
 
-[Sooda kasumid](assignment.md)
+[Karastusjookide kasum](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

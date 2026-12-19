@@ -1,80 +1,80 @@
-# Working with Data: Relational Databases
+# 資料處理：關聯式資料庫tabases
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-HK/05-RelationalData.af50f5a3e50f7456.webp)|
+|![ Sketchnote b日 [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-HK/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
-| Working With Data: Relational Databases - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| 資料處理：關聯式資料庫 - _Sketchnote 繪圖： [@nitya](https://twitter.com/nitya)_ |
 
-你很可能過去曾使用過試算表來儲存資訊。你有一組列和欄，其中列包含資訊（或資料），欄則描述該資訊（有時稱為元資料）。關聯式資料庫建立在這個以欄和列為核心的原則上，允許你將資訊分散在多個表格中。這讓你能處理更複雜的資料，避免重複，並在探索資料時擁有更大的彈性。讓我們來探討關聯式資料庫的概念。
+你過去很可能用試算表儲存資料。試算表由一組列和欄組成，列中包含 (資訊或資料)，而欄則描述這些資訊 (有時稱為中繼資料)。關聯式資料庫以表格中的列和欄這項核心原則為基礎，讓你可以將資料分散在多個資料表中。這樣便能處理更複雜的資料、避免重複，並靈活地探索資料。讓我們一起探索關聯式資料庫的概念。
 
-## [課前小測驗](https://ff-quizzes.netlify.app/en/ds/quiz/8)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ds/quiz/8)
 
-## 一切從表格開始
+## 一切由資料表開始
 
-關聯式資料庫的核心是表格。就像試算表一樣，表格是欄和列的集合。列包含我們想要處理的資料或資訊，例如城市名稱或降雨量。欄則描述它們所儲存的資料。
+關聯式資料庫的核心是資料表。就像試算表一樣，資料表由欄和列組成。列包含我們想要處理的資料或資訊，例如城市名稱或降雨量。欄則描述所儲存的資料。
 
-讓我們開始探索，建立一個用來儲存城市資訊的表格。我們可能會從城市名稱和國家開始。你可以將它儲存在表格中，如下所示：
+讓我們先建立一個資料表，儲存城市的資料，從城市名稱和所屬國家開始。你可以將資料存放在如下的資料表中：
 
-| City     | Country       |
+| 城市     | 國家／地區       |
 | -------- | ------------- |
-| Tokyo    | Japan         |
-| Atlanta  | United States |
-| Auckland | New Zealand   |
+| 東京    | 日本         |
+| 亞特蘭大  | 美國 |
+| 奧克蘭 | 紐西蘭   |
 
-注意欄位名稱 **city**、**country** 和 **population** 描述所儲存的資料，每一列包含一個城市的資訊。
+請留意欄名 <strong>城市</strong> 和 **國家／地區** 描述所儲存的資料，而每一列都包含一個城市的資料。
 
-## 單一表格方法的缺點
+## 只用一個資料表的不足之處
 
-你可能覺得上面的表格相當熟悉。讓我們開始為我們逐漸擴充的資料庫新增一些資料——年度降雨量（以毫米計）。我們將專注於2018、2019和2020年。如果我們要為東京新增資料，可能會長這樣：
+上面的資料表對你來說很可能相當熟悉。現在讓我們為這個逐漸擴大的資料庫加入更多資料——每年的降雨量 (（以毫米計）)。我們會集中探討 2018、2019 和 2020 年。如果要加入東京的資料，資料表可能會如下所示：
 
-| City  | Country | Year | Amount |
+| 城市  | 國家／地區 | 年份 | 數量 |
 | ----- | ------- | ---- | ------ |
-| Tokyo | Japan   | 2020 | 1690   |
-| Tokyo | Japan   | 2019 | 1874   |
-| Tokyo | Japan   | 2018 | 1445   |
+| 東京 | 日本   | 2020 | 1690   |
+| 東京 | 日本   | 2019 | 1874   |
+| 東京 | 日本   | 2018 | 1445   |
 
-你注意到我們的表格有什麼嗎？你可能會注意到我們不斷重複城市的名稱和國家。這可能會佔用相當多的儲存空間，而且多份複本大多是不必要的。畢竟，東京只有一個我們感興趣的名稱。
+你留意到資料表有甚麼問題嗎？你可能會發現，我們一再重複城市名稱和所屬國家。這會佔用不少儲存空間，而且大多數重複資料都沒有必要。畢竟，我們關心的東京名稱只有一個。
 
-好，讓我們試試別的方法。為每一年新增欄位：
+好，讓我們試試另一種做法。為每一年新增一個欄：
 
-| City     | Country       | 2018 | 2019 | 2020 |
+| 城市     | 國家／地區       | 2018 | 2019 | 2020 |
 | -------- | ------------- | ---- | ---- | ---- |
-| Tokyo    | Japan         | 1445 | 1874 | 1690 |
-| Atlanta  | United States | 1779 | 1111 | 1683 |
-| Auckland | New Zealand   | 1386 | 942  | 1176 |
+| 東京    | 日本         | 1445 | 1874 | 1690 |
+| 亞特蘭大  | 美國 | 1779 | 1111 | 1683 |
+| 奧克蘭 | 紐西蘭   | 1386 | 942  | 1176 |
 
-雖然這避免了列的重複，但也帶來其他幾個挑戰。每當有新的一年時，我們需要修改表格結構。此外，隨著資料增長，將年份作為欄位會讓檢索和計算數值變得更複雜。
+雖然這樣可以避免重複資料列，卻帶來其他問題。每逢有新年份，我們就需要修改資料表結構。此外，隨着資料增加，把年份設為欄會令擷取和計算數值變得更麻煩。
 
-這就是為什麼我們需要多個表格和關聯。透過拆分資料，我們可以避免重複，並在處理資料時擁有更大的彈性。
+因此我們需要多個資料表和它們之間的關聯。將資料拆分開來，就能避免重複，並更靈活地處理資料。
 
 ## 關聯的概念
 
-讓我們回到資料，決定如何拆分。我們知道想要儲存城市的名稱和國家，所以這可能最適合放在同一個表格中。
+讓我們回到資料，看看該如何拆分。我們知道要儲存城市名稱及其所屬國家，因此最好將這些資料放在一個資料表中。
 
-| City     | Country       |
+| 城市     | 國家／地區       |
 | -------- | ------------- |
-| Tokyo    | Japan         |
-| Atlanta  | United States |
-| Auckland | New Zealand   |
+| 東京    | 日本         |
+| 亞特蘭大  | 美國 |
+| 奧克蘭 | 紐西蘭   |
 
-但在建立下一個表格之前，我們需要找出如何參考每個城市。我們需要某種識別碼、ID 或（在技術資料庫術語中）主鍵。主鍵是用來識別表格中特定一列的值。雖然這可以基於值本身（例如我們可以使用城市名稱），但它幾乎總是應該是數字或其他識別碼。我們不希望 id 會改變，因為那會破壞關聯。你會發現大多數情況下主鍵或 id 是自動產生的數字。
+不過，在建立下一個資料表之前，我們需要想想如何參照每個城市。我們需要某種識別碼，亦即 ID，或 (以資料庫術語來說) 主鍵。主鍵是用來識別資料表中某一特定列的值。雖然主鍵可以根據某個值本身而定 (例如使用城市名稱)，但幾乎總是應該使用數字或其他識別碼。我們不希望 ID 有任何變動，否則會破壞資料表之間的關聯。你會發現，大多數情況下，主鍵或 ID 都是自動產生的數字。
 
-> ✅ 主鍵常縮寫為 PK
+> ✅ 主鍵通常簡稱為 PK
 
-### cities
+### 城市
 
-| city_id | City     | Country       |
+| city_id | 城市     | 國家／地區       |
 | ------- | -------- | ------------- |
-| 1       | Tokyo    | Japan         |
-| 2       | Atlanta  | United States |
-| 3       | Auckland | New Zealand   |
+| 1       | 東京    | 日本         |
+| 2       | 亞特蘭大  | 美國 |
+| 3       | 奧克蘭 | 紐西蘭   |
 
-> ✅ 你會注意到在本課程中我們交替使用「id」和「主鍵」這兩個詞。這些概念也適用於你稍後會探索的 DataFrames。DataFrames 不使用「主鍵」這個術語，但你會發現它們的行為非常相似。
+> ✅ 在這些資料表中，每個 `city_id` 都是主鍵：必須是唯一且不可為空值。稍後會介紹的 pandas DataFrame 索引並非自動成為主鍵；除非你進行檢查或限制，否則 pandas 允許索引標籤重複。
 
-建立了 cities 表格後，讓我們儲存降雨量。與其重複城市的完整資訊，我們可以使用 id。我們也應該確保新建立的表格也有一個 *id* 欄位，因為所有表格都應該有 id 或主鍵。
+建立好城市資料表後，讓我們儲存降雨量資料。與其重複每個城市的完整描述，我們可以參照其 ID。在這裏，我們為每筆降雨量紀錄設定一個 `rainfall_id` 主鍵。主鍵亦可以由多個欄組成：若每個城市每年只有一筆測量紀錄， `(city_id, year)` 便可用欄值的唯一組合來識別。
 
-### rainfall
+### 降雨量
 
-| rainfall_id | city_id | Year | Amount |
+| rainfall_id | city_id | 年份 | 數量 |
 | ----------- | ------- | ---- | ------ |
 | 1           | 1       | 2018 | 1445   |
 | 2           | 1       | 2019 | 1874   |
@@ -86,16 +86,16 @@
 | 8           | 3       | 2019 | 942    |
 | 9           | 3       | 2020 | 1176   |
 
-注意新建立的 **rainfall** 表格中的 **city_id** 欄位。這欄包含參考 **cities** 表格中 ID 的值。在技術關聯資料術語中，這稱為 **外鍵**；它是另一個表格的主鍵。你可以把它想成參考或指標。**city_id** 1 參考東京。
+請留意新建資料表中的 **city_id** 欄 <strong>降雨量</strong> 。此欄包含參照 <strong>城市</strong> 資料表中 ID 的值。以關聯式資料的術語來說，這稱為 <strong>外鍵</strong>; ；它是來自另一個資料表的主鍵。你可以將它理解為參照或指標。 **city_id** 1 參照東京。
 
 > [!NOTE] 
-> 外鍵常縮寫為 FK
+> 外鍵通常簡稱為 FK
 
-## 取回資料
+## 擷取資料
 
-將資料分成兩個表格後，你可能想知道如何取回它。如果我們使用像 MySQL、SQL Server 或 Oracle 這樣的關聯式資料庫，我們可以使用一種叫做結構化查詢語言（Structured Query Language，簡稱 SQL）的語言。SQL（有時讀作 sequel）是用來取回和修改關聯式資料庫中資料的標準語言。
+將資料分成兩個資料表後，你可能會想知道如何擷取資料。如果使用 MySQL、SQL Server 或 Oracle 等關聯式資料庫，就可以使用一種稱為結構化查詢語言（Structured Query Language，簡稱 SQL）的語言。SQL (有時讀作 sequel) 是一種用來擷取及修改關聯式資料庫資料的標準語言。
 
-要取回資料，你使用 `SELECT` 指令。基本上，你**選擇**想要看到的欄位，**從**它們所在的表格中取出。如果你只想顯示城市名稱，可以使用以下語法：
+要擷取資料，可以使用 `SELECT`指令。基本上，你會 <strong>選取</strong> 想要查看的欄 <strong>並指定</strong> 這些欄所在的資料表。如果只想顯示城市名稱，可以使用以下查詢：
 
 ```sql
 SELECT city
@@ -107,12 +107,12 @@ FROM cities;
 -- Auckland
 ```
 
-`SELECT` 是列出欄位的地方，`FROM` 是列出表格的地方。
+`SELECT` 是列出欄的位置，而 `FROM` 是列出資料表的位置。
 
 > [!NOTE] 
-> SQL 語法不區分大小寫，意即 `select` 和 `SELECT` 意思相同。但根據你使用的資料庫類型，欄位和表格名稱可能區分大小寫。因此，最佳實務是將程式碼中的所有東西都視為區分大小寫。撰寫 SQL 查詢時，常見慣例是將關鍵字全部大寫。
+> SQL 語法不區分大小寫，也就是說 `select` 和 `SELECT` 的意思相同。不過，視乎所使用的資料庫類型，欄名和資料表名稱可能區分大小寫。因此，編寫程式時，最好一律把所有內容都視為區分大小寫。編寫 SQL 查詢時，常見慣例是將關鍵字全部寫成大寫。
 
-上述查詢會顯示所有城市。假設我們只想顯示紐西蘭的城市，我們需要某種過濾條件。SQL 的關鍵字是 `WHERE`，意即「在某條件為真時」。
+上述查詢會顯示所有城市。假設我們只想顯示紐西蘭的城市，就需要使用某種篩選方式。SQL 中用來篩選的關鍵字是 `WHERE`，意思是「符合某個條件」。
 
 ```sql
 SELECT city
@@ -123,31 +123,35 @@ WHERE country = 'New Zealand';
 -- Auckland
 ```
 
+## 學習目標和先備知識
+
+使用上文介紹的資料表，你會選取欄、篩選資料列，並以鍵值連接紀錄。閱讀本文不需要帳戶或資料庫伺服器。完成作業時，請使用隨附的 SQLite 檔案和本機 SQLite 用戶端；參考查詢會說明預期的筆數和未能配對的資料列。
+
 ## 連接資料
 
-到目前為止，我們只從單一表格取回資料。現在我們想將 **cities** 和 **rainfall** 的資料合併。這是透過*連接*它們來完成的。你會在兩個表格之間建立一個接縫，並將每個表格中某欄的值配對。
+到目前為止，我們一直從單一資料表擷取資料。現在，我們想將以下兩個資料表的資料合併 <strong>城市</strong> 和 <strong>降雨量</strong>. 這可以透過 <em>連接</em> 它們來完成。實際上，你會在兩個資料表之間建立接合處，並配對各資料表中某個欄的值。
 
-在我們的例子中，我們會將 **rainfall** 中的 **city_id** 欄與 **cities** 中的 **city_id** 欄配對。這會將降雨量與其對應的城市匹配。這種連接稱為*內部*連接（inner join），意即如果有任何列在另一個表格中找不到匹配，它們就不會被顯示。在我們的情況中，每個城市都有降雨量資料，所以全部都會顯示。
+在這個例子中，我們會將 **city_id** 欄（位於 <strong>降雨量</strong> 資料表）與 **city_id** 欄（位於 <strong>城市</strong>. 資料表）配對。這樣便能將降雨量與相應的城市配對。我們會使用稱為 <em>內部</em> 連接的方式，也就是說，若某些資料列找不到另一個資料表中的相符資料，就不會顯示。在這個例子中，每個城市都有降雨量資料，因此所有資料都會顯示。
 
-讓我們取回所有城市2019年的降雨量。
+讓我們擷取所有城市在 2019 年的降雨量。
 
-我們將分步驟進行。第一步是透過指定接縫的欄位——前面提到的 **city_id**，將資料連接起來。
+我們會分步完成。第一步是指定接合處的欄，以連接資料—— **city_id** 如前所述。
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
-    INNER JOIN rainfall ON cities.city_id = rainfall.city_id
+    INNER JOIN rainfall ON cities.city_id = rainfall.city_id;
 ```
 
-我們已標示出想要的兩個欄位，以及我們想用 **city_id** 連接表格。現在我們可以加上 `WHERE` 語句，過濾出只有2019年的資料。
+我們已標示要選取的兩個欄，以及要用來連接資料表的 **city_id**. 現在可以加入 `WHERE` 陳述式，只篩選出 2019 年的資料。
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
     INNER JOIN rainfall ON cities.city_id = rainfall.city_id
-WHERE rainfall.year = 2019
+WHERE rainfall.year = 2019;
 
 -- Output
 
@@ -160,22 +164,20 @@ WHERE rainfall.year = 2019
 
 ## 總結
 
-關聯式資料庫的核心是將資訊分散在多個表格中，然後再將它們合併以供顯示和分析。這提供了高度的彈性來執行計算和其他資料操作。你已經看過關聯式資料庫的核心概念，以及如何在兩個表格之間執行連接。
+關聯式資料庫的核心做法是將資料分散在多個資料表中，再將資料合併以供顯示和分析。這種做法提供高度靈活性，讓你能夠進行計算及以其他方式處理資料。你已學習關聯式資料庫的核心概念，以及如何連接兩個資料表。
 
 ## 🚀 挑戰
 
-網路上有許多關聯式資料庫可供使用。你可以利用上述學到的技能來探索資料。
+網上有許多不同的關聯式資料庫。你可以運用以上學到的技能探索其中的資料。
 
-## 課後小測驗
+## [課後測驗](https://ff-quizzes.netlify.app/en/ds/quiz/9)
 
-## [課後小測驗](https://ff-quizzes.netlify.app/en/ds/quiz/9)
+## 複習及自學
 
-## 複習與自學
+以下網站提供多項資源，讓你可以繼續探索 SQL 和關聯式資料庫概念： [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) 供你繼續探索 SQL 和關聯式資料庫概念
 
-在 [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) 上有多個資源，讓你繼續探索 SQL 和關聯式資料庫的概念
-
-- [描述關聯資料的概念](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
-- [開始使用 Transact-SQL 查詢](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum)（Transact-SQL 是 SQL 的一個版本）
+- [描述關聯式資料的概念](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
+- [開始使用 Transact-SQL 進行查詢](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Transact-SQL 是 SQL 的一種版本)
 - [Microsoft Learn 上的 SQL 內容](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
 
 ## 作業
@@ -185,6 +187,6 @@ WHERE rainfall.year = 2019
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**：  
-本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於確保準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議採用專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或誤釋承擔責任。
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

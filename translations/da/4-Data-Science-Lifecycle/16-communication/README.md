@@ -1,217 +1,261 @@
-# Data Science Livscyklus: Kommunikation
+# Datavidenskabens livscyklus: Kommunikation
 
 |![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/da/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
-| Data Science Livscyklus: Kommunikation - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
+| Datavidenskabens livscyklus: Kommunikation – _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 
-## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/30)
+## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/30)
 
-Test din viden om det kommende emne med Pre-Lecture Quiz ovenfor!
+Test din viden om det kommende stof med quizzen ovenfor!
 
-# Introduktion
+## Læringsmål og forudsætninger
 
-### Hvad er Kommunikation?
-Lad os starte denne lektion med at definere, hvad det betyder at kommunikere. **At kommunikere er at formidle eller udveksle information.** Information kan være ideer, tanker, følelser, beskeder, skjulte signaler, data – alt hvad en **_afsender_** (en person, der sender information) ønsker, at en **_modtager_** (en person, der modtager information) skal forstå. I denne lektion vil vi referere til afsendere som kommunikatører og modtagere som publikum.
+Byg videre på lektionerne om visualisering og din analyse i lektion 15. Du skal
+vælge en målgruppe, understøtte et klart budskab med dokumentation, præsentere en tilgængelig
+visuel/tekstforklaring og kommunikere usikkerhed uden at overdrive
+dataene. En dokumenteditor eller Markdown-editor er tilstrækkelig til opgaven.
 
-### Datakommunikation & Historiefortælling
-Vi forstår, at målet med kommunikation er at formidle eller udveksle information. Men når du kommunikerer data, bør dit mål ikke blot være at videregive tal til dit publikum. Dit mål bør være at fortælle en historie, der er informeret af dine data – effektiv datakommunikation og historiefortælling går hånd i hånd. Dit publikum er mere tilbøjeligt til at huske en historie, du fortæller, end et tal, du giver. Senere i denne lektion vil vi gennemgå nogle måder, hvorpå du kan bruge historiefortælling til at kommunikere dine data mere effektivt.
+## Introduktion
 
-### Typer af Kommunikation
-I løbet af denne lektion vil vi diskutere to forskellige typer kommunikation: Envejskommunikation og Tovejskommunikation.
+Eksemplerne med Emerson i denne lektion er illustrative kommunikationsscenarier,
+ikke dokumentation om en virkelig organisation. Brug dem til at øve dig i at tilpasse et budskab
+til en målgruppe, ikke som et empirisk datasæt til generelle konklusioner.
 
-**Envejskommunikation** sker, når en afsender sender information til en modtager uden nogen feedback eller respons. Vi ser eksempler på envejskommunikation hver dag – i masse-e-mails, når nyhederne leverer de seneste historier, eller når en tv-reklame fortæller dig, hvorfor deres produkt er fantastisk. I hver af disse tilfælde søger afsenderen ikke en udveksling af information, men blot at formidle eller levere information.
+Den valgfrie [arbejdsbog med præsentationsgrafik](../../../../4-Data-Science-Lifecycle/16-communication/data-communication-emerson-presentation-graphic.xlsx)
+understøtter eksemplet. Åbn den i Excel eller et andet kompatibelt regnearksprogram
+for at se regnearkets og diagrammets layout; makroer er ikke nødvendige. Beskriv
+budskabet både med tekst og visuelt. Opgaven bruger et datasæt, du selv vælger
+og angiver som kilde, ikke ubekræftede tal fra denne illustration.
 
-**Tovejskommunikation** sker, når alle involverede parter fungerer som både afsendere og modtagere. En afsender begynder med at kommunikere til en modtager, og modtageren giver feedback eller en respons. Tovejskommunikation er det, vi traditionelt tænker på, når vi taler om kommunikation. Vi tænker ofte på folk, der er engageret i en samtale – enten personligt, via et telefonopkald, sociale medier eller tekstbeskeder.
+### Hvad er kommunikation?
 
-Når du kommunikerer data, vil der være tilfælde, hvor du bruger envejskommunikation (tænk på at præsentere ved en konference eller for en stor gruppe, hvor spørgsmål ikke stilles direkte bagefter) og tilfælde, hvor du bruger tovejskommunikation (tænk på at bruge data til at overbevise nogle interessenter om en idé eller for at overbevise en kollega om at investere tid og ressourcer i at bygge noget nyt).
+Lad os begynde denne lektion med at definere, hvad det vil sige at kommunikere. **At kommunikere er at formidle eller udveksle information.** Information kan være idéer, tanker, følelser, budskaber, skjulte signaler, data – alt, hvad en **_afsender_** (en person, der sender information) ønsker, at en **_modtager_** (en person, der modtager information) forstår. I denne lektion omtaler vi afsendere som kommunikatører og modtagere som målgruppen. 
 
-# Effektiv Kommunikation
+### Datakommunikation og historiefortælling
+
+Vi ved, at formålet med kommunikation er at formidle eller udveksle information. Men når du kommunikerer data, bør målet ikke blot være at videregive tal til målgruppen. Målet bør være at formidle en historie, der er baseret på dine data – effektiv datakommunikation og historiefortælling går hånd i hånd. Målgruppen husker sandsynligvis en historie, du fortæller, bedre end et tal, du giver. Senere i denne lektion gennemgår vi nogle måder, du kan bruge historiefortælling til at kommunikere dine data mere effektivt på. 
+
+### Kommunikationstyper
+
+I denne lektion gennemgår vi to forskellige kommunikationstyper: envejskommunikation og tovejskommunikation.
+
+**Envejskommunikation** finder sted, når en afsender sender information til en modtager uden nogen form for feedback eller svar. Vi ser eksempler på envejskommunikation hver dag – i masse/mails, når nyhederne bringer de seneste historier, eller når en tv-reklame fortæller dig, hvorfor produktet er fantastisk. I alle disse tilfælde søger afsenderen ikke at udveksle information. Afsenderen ønsker kun at formidle eller videregive information.
+
+**Tovejskommunikation** finder sted, når alle involverede parter både er afsendere og modtagere. En afsender indleder kommunikationen med en modtager, og modtageren giver feedback eller svarer. Tovejskommunikation er det, vi traditionelt tænker på, når vi taler om kommunikation. Vi forestiller os som regel mennesker, der taler sammen – enten ansigt til ansigt eller over telefon, på sociale medier eller via sms.
+
+Når du kommunikerer data, vil der være situationer, hvor du bruger envejskommunikation (tænk på en præsentation på en konference eller for en stor gruppe, hvor der ikke stilles spørgsmål umiddelbart bagefter) og situationer, hvor du bruger tovejskommunikation (tænk på at bruge data til at overbevise nogle få interessenter om at bakke op eller til at overbevise en kollega om, at det er værd at bruge tid og kræfter på at bygge noget nyt).
+
+## Effektiv kommunikation
 
 ### Dit ansvar som kommunikatør
-Når du kommunikerer, er det dit ansvar at sikre, at dine modtagere tager den information med sig, som du ønsker, de skal tage med sig. Når du kommunikerer data, vil du ikke bare have, at dine modtagere tager tal med sig – du vil have, at de tager en historie med sig, der er informeret af dine data. En god datakommunikatør er en god historiefortæller.
 
-Hvordan fortæller du en historie med data? Der er uendelige måder – men nedenfor er 6, som vi vil tale om i denne lektion:
-1. Forstå dit publikum, din kanal og din kommunikationsmetode
-2. Begynd med slutningen i tankerne
-3. Tilgang det som en faktisk historie
-4. Brug meningsfulde ord og sætninger
-5. Brug følelser
+Når du kommunikerer, er det dit ansvar at sikre, at dine(r) modtagere får den information med sig, som du ønsker, de skal få med sig. Når du kommunikerer data, vil du ikke blot have, at modtagerne tager tallene med sig; du vil have, at de tager en historie baseret på dine data med sig. En god datakommunikatør er en god historiefortæller.
 
-Hver af disse strategier forklares mere detaljeret nedenfor.
+Hvordan fortæller man en historie med data? Der er mange tilgange; nedenfor gennemgår vi fem, som vi ser nærmere på i denne lektion.
 
-### 1. Forstå dit publikum, din kanal og din kommunikationsmetode
-Den måde, du kommunikerer med familiemedlemmer, er sandsynligvis anderledes end den måde, du kommunikerer med dine venner. Du bruger sandsynligvis forskellige ord og sætninger, som de mennesker, du taler med, er mere tilbøjelige til at forstå. Du bør tage samme tilgang, når du kommunikerer data. Tænk over, hvem du kommunikerer til. Tænk over deres mål og den kontekst, de har omkring den situation, du forklarer dem.
+1.	Forstå din målgruppe, dit medie og din kommunikationsmetode
+2.	Begynd med slutmålet for øje
+3.	Grib det an som en rigtig historie
+4.	Brug meningsfulde ord og udtryk
+5.	Brug følelser
 
-Du kan sandsynligvis gruppere størstedelen af dit publikum inden for en kategori. I en _Harvard Business Review_-artikel, “[How to Tell a Story with Data](http://blogs.hbr.org/2013/04/how-to-tell-a-story-with-data/),” identificerer Dell Executive Strategist Jim Stikeleather fem kategorier af publikum:
+Hver af disse strategier forklares mere detaljeret nedenfor. 
 
-- **Nybegyndere**: første eksponering for emnet, men ønsker ikke en
-  oversimplificering
-- **Generalister**: bekendt med emnet, men søger en oversigt og de vigtigste temaer
-- **Ledere**: dybdegående, handlingsorienteret forståelse af detaljer og
-  sammenhænge med adgang til detaljer
-- **Eksperter**: mere udforskning og opdagelse og mindre historiefortælling med
-  stor detaljegrad
-- **Direktører**: har kun tid til at forstå betydningen og konklusionerne af
-  vægtede sandsynligheder
+### 1. Forstå din målgruppe, din kanal og din kommunikationsmetode
 
-Disse kategorier kan informere den måde, du præsenterer data for dit publikum.
+Den måde, du kommunikerer med familiemedlemmer på, er sandsynligvis anderledes end den måde, du kommunikerer med venner på. Du bruger sikkert andre ord og udtryk, som de personer, du taler med, bedre forstår. Du bør gøre det samme, når du kommunikerer data. Tænk over, hvem du kommunikerer med. Overvej deres mål og den kontekst, de har i forhold til den situation, du forklarer dem.
 
-Ud over at tænke på dit publikums kategori bør du også overveje den kanal, du bruger til at kommunikere med dit publikum. Din tilgang bør være lidt anderledes, hvis du skriver et notat eller en e-mail vs. holder et møde eller præsenterer ved en konference.
+Du kan ofte inddele din målgruppe i brede kategorier. I en _artikel i Harvard Business Review_ med titlen »[Sådan fortæller du en historie med data](https://hbr.org/2013/04/how-to-tell-a-story-with-data)« identificerer Dell Executive Strategist Jim Stikeleather fem målgruppekategorier.
 
-På toppen af at forstå dit publikum er det også kritisk at vide, hvordan du vil kommunikere med dem (ved hjælp af envejskommunikation eller tovejskommunikation).
+ - **Nybegynder**: har kun lige stiftet bekendtskab med emnet, men ønsker ikke
+   en overforenkling
+ - **Generalist**: kender til emnet, men ønsker et overblik
+   og forståelse af de vigtigste temaer
+ - **Leder**: ønsker en dybdegående og anvendelig forståelse af detaljer og
+   sammenhænge samt adgang til detaljer
+ - **Ekspert**: ønsker mere udforskning og opdagelse og mindre historiefortælling med
+   mange detaljer
+ - **Direktør**: har kun tid til at få overblik over betydningen og konklusionerne af
+   vægtede sandsynligheder
 
-Hvis du kommunikerer med et publikum, der primært består af nybegyndere, og du bruger envejskommunikation, skal du først uddanne publikum og give dem den rette kontekst. Derefter skal du præsentere dine data for dem og forklare, hvad dine data betyder, og hvorfor de er vigtige. I dette tilfælde vil du måske være laserfokuseret på at skabe klarhed, fordi dit publikum ikke vil kunne stille dig direkte spørgsmål.
+Disse kategorier kan være med til at forme den måde, du præsenterer data for målgruppen på. 
 
-Hvis du kommunikerer med et publikum, der primært består af ledere, og du bruger tovejskommunikation, behøver du sandsynligvis ikke at uddanne dit publikum eller give dem meget kontekst. Du kan muligvis gå direkte til at diskutere de data, du har indsamlet, og hvorfor de er vigtige. I dette scenarie bør du dog fokusere på timing og kontrol af din præsentation. Når du bruger tovejskommunikation (især med et lederpublikum, der søger en "handlingsorienteret forståelse af detaljer og sammenhænge med adgang til detaljer"), kan der opstå spørgsmål under din interaktion, som kan føre diskussionen i en retning, der ikke relaterer sig til den historie, du prøver at fortælle. Når dette sker, kan du tage handling og bringe diskussionen tilbage på sporet med din historie.
+Ud over at overveje målgruppens kategori bør du også tænke på, hvilken kanal du bruger til at kommunikere med målgruppen. Din tilgang bør være lidt anderledes, hvis du skriver et notat eller en e-mail, end hvis du holder et møde eller præsenterer på en konference. 
 
-### 2. Begynd med slutningen i tankerne
-At begynde med slutningen i tankerne betyder at forstå dine ønskede takeaways for dit publikum, før du begynder at kommunikere med dem. At være bevidst om, hvad du ønsker, dit publikum skal tage med sig på forhånd, kan hjælpe dig med at skabe en historie, som dit publikum kan følge. At begynde med slutningen i tankerne er passende for både envejskommunikation og tovejskommunikation.
+Ud over at forstå målgruppen er det også afgørende at vide, hvordan du vil kommunikere med den (med envejskommunikation eller tovejskommunikation) .
 
-Hvordan begynder du med slutningen i tankerne? Før du kommunikerer dine data, skal du skrive dine nøglebudskaber ned. Derefter, hver eneste skridt på vejen, mens du forbereder den historie, du vil fortælle med dine data, skal du spørge dig selv: "Hvordan integrerer dette sig i den historie, jeg fortæller?"
+Hvis du kommunikerer med en målgruppe, der for størstedelens vedkommende består af nybegyndere, og bruger envejskommunikation, skal du først oplyse målgruppen og give den den rette kontekst. Derefter skal du præsentere dine data og fortælle, hvad de betyder, og hvorfor de er vigtige. I dette tilfælde bør du fokusere skarpt på at skabe klarhed, da målgruppen ikke kan stille dig direkte spørgsmål.
 
-Vær opmærksom – Selvom det er ideelt at starte med slutningen i tankerne, vil du ikke kun kommunikere de data, der understøtter dine ønskede takeaways. Dette kaldes Cherry-Picking, hvilket sker, når en kommunikatør kun kommunikerer data, der understøtter det punkt, de prøver at lave, og ignorerer alle andre data.
+Hvis du kommunikerer med en målgruppe, der for størstedelens vedkommende består af ledere, og bruger tovejskommunikation, behøver du sandsynligvis ikke at oplyse målgruppen eller give den meget kontekst. Du kan måske gå direkte til at drøfte de data, du har indsamlet, og hvorfor de er vigtige. I dette tilfælde bør du dog fokusere på tidsstyring og på at styre din præsentation. Når du bruger tovejskommunikation (især med en ledermålgruppe, der ønsker en »anvendelig forståelse af detaljer og sammenhænge samt adgang til detaljer«) kan der opstå spørgsmål under samtalen, som får diskussionen ind på et spor, der ikke hænger sammen med den historie, du prøver at fortælle. Når det sker, kan du gribe ind og få diskussionen tilbage på sporet af din historie.
 
-Hvis alle de data, du har indsamlet, klart understøtter dine ønskede takeaways, er det fantastisk. Men hvis der er data, du har indsamlet, der ikke understøtter dine takeaways, eller endda understøtter et argument imod dine nøglebudskaber, bør du også kommunikere disse data. Hvis dette sker, skal du være ærlig over for dit publikum og lade dem vide, hvorfor du vælger at holde fast i din historie, selvom alle data ikke nødvendigvis understøtter den.
 
-### 3. Tilgang det som en faktisk historie
-En traditionel historie sker i 5 faser. Du har måske hørt disse faser udtrykt som Eksposition, Stigende Handling, Klimaks, Faldende Handling og Afslutning. Eller de lettere at huske: Kontekst, Konflikt, Klimaks, Afslutning, Konklusion. Når du kommunikerer dine data og din historie, kan du tage en lignende tilgang.
+### 2. Begynd med slutmålet for øje
 
-Du kan begynde med kontekst, sætte scenen og sikre, at dit publikum er på samme side. Derefter introducerer du konflikten. Hvorfor havde du brug for at indsamle disse data? Hvilke problemer forsøgte du at løse? Derefter kommer klimaks. Hvad er dataene? Hvad betyder dataene? Hvilke løsninger fortæller dataene os, at vi har brug for? Derefter kommer afslutningen, hvor du kan gentage problemet og de foreslåede løsninger. Til sidst kommer vi til konklusionen, hvor du kan opsummere dine nøglebudskaber og de næste skridt, du anbefaler, at teamet tager.
+At begynde med slutmålet for øje betyder, at du ved, hvad du ønsker, at målgruppen skal tage med sig, før du begynder at kommunikere med den. Hvis du på forhånd overvejer, hvad du ønsker, at målgruppen skal tage med sig, kan det hjælpe dig med at skabe en historie, som den kan følge. At begynde med slutmålet for øje er relevant for både envejskommunikation og tovejskommunikation.
 
-### 4. Brug meningsfulde ord og sætninger
-Hvis du og jeg arbejdede sammen på et produkt, og jeg sagde til dig "Vores brugere tager lang tid om at onboarde på vores platform," hvor lang tid ville du så estimere, at "lang tid" er? En time? En uge? Det er svært at vide. Hvad hvis jeg sagde det til et helt publikum? Alle i publikum kunne ende med en forskellig idé om, hvor lang tid brugere tager om at onboarde på vores platform.
+Hvordan begynder du med slutmålet for øje? Skriv dine vigtigste pointer ned, før du kommunikerer dine data. Spørg derefter dig selv undervejs, mens du forbereder den historie, du vil fortælle med dine data: »Hvordan passer dette ind i den historie, jeg fortæller?«
 
-I stedet, hvad hvis jeg sagde "Vores brugere tager i gennemsnit 3 minutter om at tilmelde sig og onboarde på vores platform."
+Vær opmærksom – Selv om det er ideelt at begynde med slutmålet for øje, bør du ikke kun kommunikere de data, der understøtter dine ønskede pointer. Det kaldes cherry-picking og sker, når en kommunikatør kun formidler data, der understøtter den pointe, vedkommende prøver at fremføre, og ignorerer alle andre data.
 
-Den besked er mere klar. Når du kommunikerer data, kan det være nemt at tro, at alle i dit publikum tænker ligesom dig. Men det er ikke altid tilfældet. At skabe klarhed omkring dine data og hvad de betyder er en af dine opgaver som kommunikatør. Hvis dataene eller din historie ikke er klare, vil dit publikum have svært ved at følge med, og det er mindre sandsynligt, at de vil forstå dine nøglebudskaber.
+Formidl både den dokumentation, der udfordrer dine ønskede pointer, og den, der understøtter dem. Revider eller nuancer din konklusion, når dokumentationen kræver det, og forklar, hvad der fortsat er usikkert. Historien skal følge dokumentationen, ikke omvendt.
 
-Du kan kommunikere data mere klart, når du bruger meningsfulde ord og sætninger i stedet for vage. Nedenfor er nogle eksempler.
 
-- Vi havde et *imponerende* år!
-  - En person kunne tro, at et imponerende år betyder en stigning på 2% - 3% i omsætning, og en anden kunne tro, det betyder en stigning på 50% - 60%.
-- Vores brugeres succesrater steg *markant*.
-  - Hvor stor en stigning er en markant stigning?
-- Denne opgave vil kræve *betydelig* indsats.
-  - Hvor meget indsats er betydelig?
+### 3. Grib det an som en rigtig historie
 
-At bruge vage ord kan være nyttigt som en introduktion til flere data, der kommer, eller som en opsummering af den historie, du lige har fortalt. Men overvej at sikre, at hver del af din præsentation er klar for dit publikum.
+En traditionel historie består af fem faser. Du har måske hørt dem omtalt som eksposition, stigende handling, klimaks, faldende handling og afslutning. Eller med de lettere huskelige betegnelser: kontekst, konflikt, klimaks, afrunding og konklusion. Når du kommunikerer dine data og fortæller din historie, kan du gribe det an på en lignende måde. 
+
+Du kan begynde med konteksten, sætte scenen og sikre dig, at målgruppen er med på, hvad det drejer sig om. Introducer derefter konflikten. Hvorfor havde du brug for at indsamle disse data? Hvilke problemer forsøgte du at løse? Derefter kommer klimakset. Hvad viser dataene? Hvad betyder de? Hvilke løsninger fortæller dataene os, at vi har brug for? Så når du til afrundingen, hvor du kan gentage problemet og den foreslåede løsning(er). Til sidst kommer konklusionen, hvor du kan opsummere dine vigtigste pointer og de næste skridt, du anbefaler, at teamet tager.
+
+### 4. Brug meningsfulde ord og udtryk
+
+Hvis du og jeg arbejdede sammen på et produkt, og jeg sagde til dig: »Det tager lang tid for vores brugere at komme i gang med vores platform«, hvor lang tid ville du så gætte på, at »lang tid« betyder? En time? En uge? Det er svært at vide. Hvad nu, hvis jeg sagde det til en hel målgruppe? Alle i målgruppen kunne ende med forskellige forestillinger om, hvor lang tid det tager brugerne at komme i gang med vores platform. 
+
+Hvad nu, hvis jeg i stedet sagde: »Det tager i gennemsnit 3 minutter for vores brugere at tilmelde sig og komme i gang med vores platform«?
+
+Det budskab er tydeligere. Når du kommunikerer data, kan du nemt komme til at tro, at alle i målgruppen tænker ligesom dig. Men det er ikke altid tilfældet. Det er dit ansvar som kommunikatør at skabe klarhed om dine data og deres betydning. Hvis dataene eller din historie ikke er tydelig, får målgruppen svært ved at følge med, og der er mindre sandsynlighed for, at den forstår dine vigtigste pointer. 
+
+Du kan kommunikere data tydeligere ved at bruge meningsfulde ord og udtryk i stedet for vage formuleringer. Nedenfor er nogle eksempler. 
+
+ - Vi havde et *imponerende* år! 
+	 - Én person kan mene, at et imponerende år betyder en omsætningsstigning på 2–3 %, mens en anden kan mene, at det betyder en stigning på 50–60 %. 
+ - Vores brugeres succesrate steg *dramatisk*.
+	 - Hvor stor er en dramatisk stigning?
+ - Denne opgave vil kræve en *betydelig* indsats.
+	 - Hvor stor en indsats er betydelig?
+
+Vage ord kan være nyttige som introduktion til flere data, der følger, eller som opsummering af den historie, du lige har fortalt. Men overvej at sikre, at alle dele af din præsentation er tydelige for målgruppen. 
+ 
 
 ### 5. Brug følelser
-Følelser er nøglen i historiefortælling. Det er endnu vigtigere, når du fortæller en historie med data. Når du kommunikerer data, er alt fokuseret på de takeaways, du ønsker, dit publikum skal have. Når du vækker en følelse hos et publikum, hjælper det dem med at føle empati og gør dem mere tilbøjelige til at handle. Følelser øger også sandsynligheden for, at et publikum vil huske din besked.
 
-Du har måske oplevet dette før med tv-reklamer. Nogle reklamer er meget alvorlige og bruger en trist følelse til at forbinde med deres publikum og få de data, de præsenterer, til virkelig at skille sig ud. Eller nogle reklamer er meget optimistiske og glade og kan få dig til at forbinde deres data med en glad følelse.
+Følelser er afgørende for historiefortælling. De er endnu vigtigere, når du fortæller en historie med data. Når du kommunikerer data, handler det hele om de pointer, du ønsker, at målgruppen skal tage med sig. Når du vækker følelser hos målgruppen, hjælper det dem med at leve sig ind i historien og gør det mere sandsynligt, at de handler. Følelser øger også sandsynligheden for, at målgruppen husker dit budskab. 
 
-Hvordan bruger du følelser, når du kommunikerer data? Nedenfor er et par måder.
+Du har måske oplevet dette før i tv-reklamer. Nogle reklamer er meget alvorlige og bruger tristhed til at skabe forbindelse til målgruppen og få de data, de præsenterer, til virkelig at træde frem. Andre reklamer er meget muntre og glade og kan få dig til at forbinde deres data med en glad følelse. 
 
-- Brug testimonials og personlige historier
-  - Når du indsamler data, prøv at indsamle både kvantitative og kvalitative data og integrer begge typer data, når du kommunikerer. Hvis dine data primært er kvantitative, søg historier fra individer for at lære mere om deres oplevelse med det, dine data fortæller dig.
-- Brug billeder
-  - Billeder hjælper et publikum med at se sig selv i en situation. Når du bruger billeder, kan du skubbe et publikum mod den følelse, du føler, de bør have om dine data.
-- Brug farver
-  - Forskellige farver vækker forskellige følelser. Populære farver og de følelser, de vækker, er nedenfor. Vær opmærksom på, at farver kan have forskellige betydninger i forskellige kulturer.
-    - Blå vækker normalt følelser af fred og tillid
-    - Grøn er normalt relateret til naturen og miljøet
-    - Rød er normalt passion og spænding
-    - Gul er normalt optimisme og glæde
+Hvordan bruger du følelser, når du kommunikerer data? Her er et par måder. 
 
-# Kommunikationscase
-Emerson er produktchef for en mobilapp. Emerson har bemærket, at kunder indsender 42% flere klager og fejlrapporter i weekenden. Emerson har også bemærket, at kunder, der indsender en klage, som ikke besvares inden for 48 timer, er 32% mere tilbøjelige til at give appen en vurdering på 1 eller 2 i app-butikken.
+ - Brug udtalelser og personlige historier 
+	- Når du indsamler data, så prøv at indsamle både kvantitative og kvalitative data, og integrer begge typer, når du kommunikerer. Hvis dine data primært er kvantitative, så indhent historier fra enkeltpersoner for at lære mere om deres oplevelser med det, dine data fortæller dig.
+ - Brug billeder
+	 - Billeder hjælper målgruppen med at forestille sig selv i en situation. Når du bruger
+	   billeder, kan du påvirke målgruppens følelser
+	   for det, du mener, den bør føle om dine data.
+ - Brug farver
+	 - Forskellige farver vækker forskellige følelser. Nedenfor kan du se populære farver og de følelser, de vækker. Husk, at farver kan have forskellige betydninger i forskellige kulturer. 
+		 - Blå vækker som regel følelser af ro og tillid
+		 - Grøn forbindes som regel med natur og miljø
+		 - Rød forbindes som regel med lidenskab og begejstring
+		 - Gul forbindes som regel med optimisme og glæde
 
-Efter at have lavet research har Emerson et par løsninger, der vil adressere problemet. Emerson arrangerer et 30-minutters møde med de 3 virksomhedsledere for at kommunikere dataene og de foreslåede løsninger.
+## Case om kommunikation
 
-Under dette møde er Emersons mål at få virksomhedsledere til at forstå, at de 2 løsninger nedenfor kan forbedre appens vurdering, hvilket sandsynligvis vil føre til højere omsætning.
+Emerson er produktchef for en mobilapp og vil undersøge, om forsinkelser i svar i weekenden hænger sammen med lavere bedømmelser. For at øve historiefortælling antager dette fiktive scenarie, at kunder, hvis klager ikke besvares inden for 48 timer, er 32 % mere tilbøjelige til at give bedømmelsen 1 eller 2 end kunder, hvis klager besvares hurtigere. Dette er en illustrativ antagelse, ikke et resultat beregnet ud fra arbejdsbogen.
 
-**Løsning 1.** Ansæt kundeservicemedarbejdere til at arbejde i weekenden
+Det første diagram i arbejdsbogen sammenligner 142 klager med 100 komplimenter, ikke weekender med hverdage. Det kan ikke underbygge en påstand om 42 % flere klager i weekenden. For at undersøge det spørgsmål skulle Emerson bruge daterede klager, svartider, bedømmelser og en passende sammenligning, f.eks. klager pr. dag eller pr. aktiv kunde.
 
-**Løsning 2.** Køb et nyt kundeservice-ticketingsystem, hvor kundeservicemedarbejdere nemt kan identificere, hvilke klager der har været i køen længst – så de kan se, hvilke der skal adresseres mest umiddelbart.
+Efter at have undersøgt sagen har Emerson et par løsninger, der kan løse problemet. Emerson indkalder de tre virksomhedsansvarlige til et møde på 30 minutter for at gennemgå dataene og de foreslåede løsninger.
 
-I mødet bruger Emerson 5 minutter på at forklare, hvorfor det er dårligt at have en lav vurdering i app-butikken, 10 minutter på at forklare forskningsprocessen og hvordan tendenserne blev identificeret, 10 minutter på at gennemgå nogle af de seneste kundeklager og de sidste 5 minutter på hurtigt at nævne de 2 potentielle løsninger.
-Var dette en effektiv måde for Emerson at kommunikere under dette møde?
+Under mødet vil Emerson forklare, hvordan de to foreslåede ændringer kan forbedre svartiderne og kundeoplevelsen. Deres effekt på vurderinger og omsætning skal dog stadig afprøves.
 
-Under mødet fokuserede en af virksomhedens ledere udelukkende på de 10 minutters kundeklager, som Emerson gennemgik. Efter mødet var disse klager det eneste, denne leder kunne huske. En anden leder fokuserede primært på Emersons beskrivelse af forskningsprocessen. Den tredje leder huskede de løsninger, som Emerson foreslog, men var usikker på, hvordan disse løsninger kunne implementeres.
+**Løsning 1.** Ansæt kundeservicemedarbejdere til at arbejde i weekenderne
 
-I situationen ovenfor kan man se, at der var en betydelig forskel mellem, hvad Emerson ønskede, at lederne skulle tage med sig, og hvad de faktisk tog med sig fra mødet. Nedenfor er en anden tilgang, som Emerson kunne overveje.
+**Løsning 2.** Køb et nyt system til håndtering af kundeservicesager, hvor medarbejderne nemt kan se, hvilke klager der har ligget længst i køen – så de kan afgøre, hvilke de skal tage sig af først.
 
-Hvordan kunne Emerson forbedre denne tilgang?  
-Kontekst, Konflikt, Klimaks, Afslutning, Konklusion  
-**Kontekst** - Emerson kunne bruge de første 5 minutter på at introducere hele situationen og sikre, at lederne forstår, hvordan problemerne påvirker vigtige virksomhedsmål, som f.eks. omsætning.
+Under mødet bruger Emerson 5 minutter på at forklare, hvorfor en lav vurdering i appbutikken er dårlig, 10 minutter på at forklare researchprocessen og hvordan tendenserne blev identificeret, 10 minutter på at gennemgå nogle af de seneste kundeklager og de sidste 5 minutter på hurtigt at skitsere de to mulige løsninger.
 
-Det kunne præsenteres sådan: "I øjeblikket er vores apps vurdering i app-butikken 2,5. Vurderinger i app-butikken er afgørende for App Store-optimering, som påvirker, hvor mange brugere der ser vores app i søgninger, og hvordan vores app opfattes af potentielle brugere. Og selvfølgelig er antallet af brugere direkte knyttet til omsætningen."
+Var dette en effektiv måde for Emerson at kommunikere på under mødet?
 
-**Konflikt** Emerson kunne derefter bruge de næste 5 minutter på at tale om konflikten.
+Under mødet hæftede en af de virksomhedsansvarlige sig ved de 10 minutter, Emerson brugte på at gennemgå kundeklager. Efter mødet var klagerne det eneste, denne leder kunne huske. En anden virksomhedsansvarlig fokuserede primært på Emersons beskrivelse af researchprocessen. Den tredje huskede godt de løsninger, Emerson foreslog, men var usikker på, hvordan de kunne implementeres. 
 
-Det kunne lyde sådan: "Brugere indsender 42% flere klager og fejlrapporter i weekenderne. Kunder, der indsender en klage, som ikke besvares inden for 48 timer, er 32% mindre tilbøjelige til at give vores app en vurdering over 2 i app-butikken. Hvis vi forbedrer vores apps vurdering i app-butikken til 4, vil det forbedre vores synlighed med 20-30%, hvilket jeg vurderer vil øge omsætningen med 10%." Emerson bør naturligvis være klar til at underbygge disse tal.
+I situationen ovenfor kan du se, at der var en betydelig forskel på det, Emerson ønskede, at de virksomhedsansvarlige skulle tage med sig, og det, de faktisk tog med sig fra mødet. Nedenfor er en anden fremgangsmåde, som Emerson kunne overveje.
 
-**Klimaks** Efter at have lagt grundlaget kunne Emerson derefter gå videre til klimaks i cirka 5 minutter.
+Hvordan kunne Emerson forbedre denne fremgangsmåde? 
+Kontekst, konflikt, klimaks, afrunding, konklusion
+**Kontekst** - Emerson kunne bruge de første 5 minutter på at præsentere hele situationen og sikre sig, at de virksomhedsansvarlige forstår, hvordan problemerne påvirker nøgletal, der er afgørende for virksomheden, såsom omsætningen. 
 
-Emerson kunne introducere de foreslåede løsninger, forklare, hvordan disse løsninger vil adressere de nævnte problemer, hvordan de kan implementeres i eksisterende arbejdsgange, hvad løsningerne koster, hvad ROI for løsningerne ville være, og måske endda vise nogle skærmbilleder eller wireframes af, hvordan løsningerne ville se ud, hvis de blev implementeret. Emerson kunne også dele udtalelser fra brugere, der har ventet over 48 timer på at få deres klage behandlet, og en udtalelse fra en nuværende kundeservicemedarbejder i virksomheden, der har kommentarer til det nuværende ticket-system.
+Det kunne formuleres sådan: "I øjeblikket er vores app vurderet til 2,5 i appbutikken. Vurderinger i appbutikken er afgørende for App Store-optimering, som påvirker, hvor mange brugere der ser vores app i søgeresultaterne, og hvordan potentielle brugere opfatter den. Og selvfølgelig hænger antallet af brugere, vi har, direkte sammen med omsætningen."
 
-**Afslutning** Nu kan Emerson bruge 5 minutter på at gentage de problemer, virksomheden står overfor, genbesøge de foreslåede løsninger og gennemgå, hvorfor disse løsninger er de rette.
+**Konflikt** Emerson kunne derefter bruge de næste cirka 5 minutter på at tale om konflikten.
 
-**Konklusion** Da dette er et møde med nogle få interessenter, hvor tovejskommunikation vil blive brugt, kunne Emerson planlægge at afsætte 10 minutter til spørgsmål for at sikre, at alt, der var forvirrende for lederne, bliver afklaret, inden mødet er slut.
+Det kunne lyde sådan: “Vores hypotese er, at forsinkelser i svar bidrager til lavere vurderinger. Scenariet antager en 32 % større sandsynlighed for en vurdering på 1 eller 2, når en klage ikke besvares inden for 48 timer. Vi skal bekræfte denne sammenligning og undersøge svartiderne i weekenderne, før vi anbefaler en ændring af bemandingen.” En relativ stigning på 32 % er ikke en stigning på 32 procentpoint. Enhver prognose for synlighed eller omsætning kræver også dokumentation og en tydelig angivelse af usikkerheden.
 
-Hvis Emerson tog tilgang #2, er det meget mere sandsynligt, at lederne vil tage præcis det med sig fra mødet, som Emerson ønskede – nemlig at måden, klager og fejl håndteres på, kan forbedres, og at der er 2 løsninger, der kan implementeres for at opnå denne forbedring. Denne tilgang ville være en langt mere effektiv måde at kommunikere de data og den historie, som Emerson ønsker at formidle.
+**Klimaks** Når Emerson har lagt grundlaget, kan vedkommende bruge cirka 5 minutter på klimakset. 
 
-# Konklusion  
-### Opsummering af hovedpunkter  
-- At kommunikere er at formidle eller udveksle information.  
-- Når du kommunikerer data, bør dit mål ikke blot være at videregive tal til dit publikum. Dit mål bør være at formidle en historie, der er informeret af dine data.  
-- Der er 2 typer kommunikation: Envejskommunikation (information formidles uden intention om et svar) og Tovejskommunikation (information formidles frem og tilbage).  
-- Der er mange strategier, du kan bruge til at fortælle en historie med dine data. De 5 strategier, vi gennemgik, er:  
-  - Forstå dit publikum, dit medie og din kommunikationsmetode  
-  - Begynd med slutningen i tankerne  
-  - Tilgang det som en faktisk historie  
-  - Brug meningsfulde ord og sætninger  
-  - Brug følelser  
+Emerson kunne præsentere de foreslåede løsninger og forklare, hvordan de vil løse de beskrevne problemer, hvordan de kan indarbejdes i de eksisterende arbejdsgange, hvad de koster, og hvilket investeringsafkast de vil give. Emerson kunne måske også vise skærmbilleder eller skitser af, hvordan løsningerne ville se ud, hvis de blev implementeret. Emerson kunne desuden dele udtalelser fra brugere, der har måttet vente mere end 48 timer på at få deres klage behandlet, og en udtalelse fra en nuværende kundeservicemedarbejder i virksomheden om det nuværende sagsbehandlingssystem. 
 
-### Anbefalede ressourcer til selvstudie  
-[The Five C's of Storytelling - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)  
+**Afrunding** Nu kan Emerson bruge 5 minutter på at gentage de problemer, virksomheden står over for, gennemgå de foreslåede løsninger igen og forklare, hvorfor netop disse løsninger er de rigtige. 
 
-[1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)  
+**Konklusion** Da dette er et møde med nogle få interessenter, hvor der vil være dialog, kan Emerson afsætte 10 minutter til spørgsmål for at sikre, at eventuelle uklarheder for de virksomhedsansvarlige bliver afklaret, inden mødet slutter. 
 
-[How to Tell a Story with Data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)  
+Hvis Emerson anvendte tilgang #2, er der langt større sandsynlighed for, at de virksomhedsansvarlige tager præcis det med sig fra mødet, som Emerson havde til hensigt: at håndteringen af klager og fejl kan forbedres, og at der findes to løsninger, som kan gennemføres for at opnå denne forbedring. Denne fremgangsmåde ville være langt mere effektiv til at formidle de data og den fortælling, Emerson gerne vil dele.  
 
-[Two-Way Communication: 4 Tips for a More Engaged Workplace (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)  
 
-[6 succinct steps to great data storytelling - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)  
+## Konklusion
 
-[How to Tell a Story With Data | Lucidchart Blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)  
+### Opsummering af hovedpunkterne
 
-[6 Cs of Effective Storytelling on Social Media | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)  
+ - At kommunikere er at formidle eller udveksle information.
+ - Når du kommunikerer data, bør målet ikke blot være at videregive tal til dit publikum. Målet bør være at formidle en fortælling, der bygger på dine data. 
+ - Der findes to typer kommunikation: envejs-kommunikation (information formidles uden forventning om et svar) og tovejskommunikation (information udveksles frem og tilbage.)
+ - Der er mange strategier, du kan bruge til at fortælle en historie med dine data. Her er 5 af de strategier, vi har gennemgået:
+	 - Forstå dit publikum, dit medie og din kommunikationsform
+	 - Begynd med målet for øje
+	 - Grib det an som en rigtig historie
+	 - Brug meningsfulde ord og vendinger
+	 - Brug følelser
 
-[The Importance of Emotions In Presentations | Ethos3 - A Presentation Training and Design Agency](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)  
+### Anbefalede ressourcer til selvstudium
 
-[Data storytelling: linking emotions and rational decisions (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)  
+[Fortællekunstens fem C’er – Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
 
-[Emotional Advertising: How Brands Use Feelings to Get People to Buy (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)  
+[1.4 Dit ansvar som formidler – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)
 
-[Choosing Colors for Your Presentation Slides | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)  
+[Sådan fortæller du en historie med data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)
 
-[How To Present Data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)  
+[Tovejskommunikation: 4 tips til en mere engageret arbejdsplads (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)
 
-[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)  
+[6 korte trin til effektiv datafortælling – BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)
 
-[The Power of Story for Your Data (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)  
+[Sådan fortæller du en historie med data | Lucidcharts blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)
 
-[Common Mistakes in Data Presentation (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)  
+[De 6 C’er bag effektiv historiefortælling på sociale medier | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)
 
-[Infographic: Here are 15 Common Data Fallacies to Avoid (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)  
+[Betydningen af følelser i præsentationer | Ethos3 – et bureau for præsentationstræning og -design](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
 
-[Cherry Picking: When People Ignore Evidence that They Dislike – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)  
+[Datafortælling: forbindelsen mellem følelser og rationelle beslutninger (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)
 
-[Tell Stories with Data: Communication in Data Science | by Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)  
+[Følelsesbetonet reklame: Sådan bruger brands følelser til at få folk til at købe (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)
 
-[1. Communicating Data - Communicating Data with Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)  
+[Vælg farver til dine præsentationsslides | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/31)  
+[Sådan præsenterer du data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)
 
-Gennemgå det, du lige har lært, med quizzen ovenfor!  
+[Microsoft Word – Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)
 
-## Opgave  
+[Fortællingens kraft i formidlingen af dine data (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)
 
-[Markedsundersøgelse](assignment.md)  
+[Almindelige fejl i datapræsentationer (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)
+
+[Infografik: Her er 15 almindelige fejlslutninger om data, du bør undgå (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)
+
+[Cherry picking: Når folk ignorerer beviser, de ikke bryder sig om – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)
+
+[Fortæl historier med data: Kommunikation inden for datavidenskab | af Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)
+
+[1. Kommunikation af data – Kommunikation af data med Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)
+
+## [Quiz efter forelæsningen](https://ff-quizzes.netlify.app/en/ds/quiz/31)
+
+Gennemgå det, du lige har lært, med quizzen efter forelæsningen ovenfor!
+
+
+## Opgave
+
+[Fortæl en historie](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
-# Wizualizacja relacji: Wszystko o miodzie 🍯
+# Wizualizacja zależności: wszystko obout Honey 🍯
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
+|![ Sketchnnotatka autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Wizualizacja relacji - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
+|Wizualizacja zależności — _notatka autorstwa [@nitya](https://twitter.com/nitya)_ |
 
-Kontynuując nasz fokus na naturę w badaniach, odkryjmy ciekawe wizualizacje, które pokazują relacje między różnymi rodzajami miodu, na podstawie danych pochodzących z [Departamentu Rolnictwa Stanów Zjednoczonych](https://www.nass.usda.gov/About_NASS/index.php).
+Kontynuując przykłady związane z przyrodą, przyjrzyj się zależnościom między produkcją miodu, liczbą kolonii, wydajnością i ceną, korzystając ze zbioru danych opracowanego na podstawie danych [Departamentu Rolnictwa Stanów Zjednoczonych](https://www.nass.usda.gov/About_NASS/index.php). Wiersze opisują stany i lata, a nie odmiany miodu.
 
-Ten zbiór danych, zawierający około 600 pozycji, przedstawia produkcję miodu w wielu stanach USA. Można na przykład przeanalizować liczbę kolonii, wydajność na kolonię, całkowitą produkcję, zapasy, cenę za funt oraz wartość wyprodukowanego miodu w danym stanie w latach 1998-2012, z jednym wierszem na każdy rok dla każdego stanu.
+Ten historyczny zbiór danych zawiera 626 obserwacji z 44 stanów USA z lat 1998–2012, po jednym wierszu dla każdego stanu raportującego dane w danym/roku. Zakres danych różni się w zależności od roku. Ceny podano w nominalnych USD za funt (bez korekty o inflację); produkcję mierzy się w funtach, a wydajność — w funtach na kolonię. Te obserwacje mogą ujawnić korelacje, ale nie pozwalają ustalić przyczyn zmian w kondycji pszczół ani opisać obecnej sytuacji.
 
-Ciekawie będzie zwizualizować relację między produkcją w danym stanie w danym roku a, na przykład, ceną miodu w tym stanie. Alternatywnie, można zwizualizować relację między wydajnością miodu na kolonię w różnych stanach. Ten zakres czasowy obejmuje niszczycielski okres 'CCD' (Colony Collapse Disorder), który po raz pierwszy zaobserwowano w 2006 roku (http://npic.orst.edu/envir/ccd.html), co czyni ten zbiór danych szczególnie wartym analizy. 🐝
+Możesz sprawdzić, jak produkcja i cena zmieniają się w obrębie jednego stanu, albo porównać wydajność na kolonię w różnych stanach. Ten okres pokrywa się z doniesieniami o [zespole masowego ginięcia rodzin pszczelich](https://npic.orst.edu/envir/ccd.html), ale ten zbiór danych nie zawiera bezpośrednich pomiarów tego zjawiska, chorób ani kondycji poszczególnych pszczół.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ds/quiz/22)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-W tej lekcji możesz użyć biblioteki Seaborn, którą już wcześniej stosowałeś, jako świetnego narzędzia do wizualizacji relacji między zmiennymi. Szczególnie interesująca jest funkcja `relplot` w Seaborn, która pozwala na szybkie tworzenie wykresów punktowych i liniowych, aby zwizualizować '[relacje statystyczne](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)', co pozwala naukowcom danych lepiej zrozumieć, jak zmienne są ze sobą powiązane.
+Na tej lekcji możesz użyć biblioteki Seaborn, którą znasz już z wcześniejszych zajęć, do wizualizacji zależności między zmiennymi. Szczególnie przydatna jest `relplot` funkcja, która pozwala szybko wizualizować „[zależności statystyczne](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)” za pomocą wykresów punktowych i liniowych, ułatwiając analitykowi danych zrozumienie powiązań między zmiennymi.
 
 ## Wykresy punktowe
 
-Użyj wykresu punktowego, aby pokazać, jak cena miodu zmieniała się rok po roku w poszczególnych stanach. Seaborn, korzystając z `relplot`, wygodnie grupuje dane stanowe i wyświetla punkty danych zarówno dla danych kategorycznych, jak i liczbowych.
+Użyj wykresu punktowego, aby pokazać, jak z roku na rok zmieniała się cena miodu w poszczególnych stanach. Seaborn, używając `relplot`, wygodnie grupuje dane według stanu i wyświetla punkty danych zarówno dla danych kategorialnych, jak i liczbowych. 
 
-Zacznijmy od zaimportowania danych i biblioteki Seaborn:
+Zacznijmy od zaimportowania danych i Seaborn:
 
 ```python
 import pandas as pd
@@ -27,9 +27,10 @@ import seaborn as sns
 honey = pd.read_csv('../../data/honey.csv')
 honey.head()
 ```
-Zauważysz, że dane o miodzie zawierają kilka interesujących kolumn, w tym rok i cenę za funt. Przyjrzyjmy się tym danym, pogrupowanym według stanów USA:
 
-| state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
+Zwróć uwagę, że dane o miodzie zawierają kilka interesujących kolumn, między innymi rok i cenę za funt. Przyjrzyjmy się tym danym w podziale na stany USA:
+
+| stan | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | rok |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
 | AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
 | AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
@@ -37,25 +38,28 @@ Zauważysz, że dane o miodzie zawierają kilka interesujących kolumn, w tym ro
 | CA    | 450000 | 83          | 37350000  | 12326000 | 0.62       | 23157000  | 1998 |
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 
-Stwórz podstawowy wykres punktowy, aby pokazać relację między ceną za funt miodu a stanem jego pochodzenia. Ustaw oś `y` na tyle wysoką, aby wyświetlić wszystkie stany:
+
+Utwórz podstawowy wykres punktowy, aby pokazać zależność między ceną miodu za funt a stanem USA, z którego pochodzi. Ustaw odpowiednią wysokość `y` osi, aby wyświetlić wszystkie stany:
 
 ```python
 sns.relplot(x="priceperlb", y="state", data=honey, height=15, aspect=.5);
 ```
-![scatterplot 1](../../../../translated_images/pl/scatter1.5e1aa5fd6706c5d1.webp)
 
-Teraz pokaż te same dane z kolorystyką nawiązującą do miodu, aby zobrazować, jak cena zmienia się na przestrzeni lat. Możesz to zrobić, dodając parametr 'hue', który pokaże zmiany rok po roku:
+![wykres punktowy 1](../../../../translated_images/pl/scatter1.5e1aa5fd6706c5d1.webp)
 
-> ✅ Dowiedz się więcej o [paletach kolorów dostępnych w Seaborn](https://seaborn.pydata.org/tutorial/color_palettes.html) - wypróbuj piękną paletę tęczową!
+Teraz przedstaw te same dane, używając palety barw kojarzących się z miodem, aby pokazać zmiany ceny na przestrzeni lat. Możesz to zrobić, dodając parametr „hue”, który pozwoli zobrazować zmiany z roku na rok:
+
+> ✅ W przypadku wartości uporządkowanych, takich jak rok, wybierz paletę sekwencyjną z wyraźnym przejściem od jasnych do ciemnych barw. Zobacz [przewodnik Seaborn po paletach kolorów](https://seaborn.pydata.org/tutorial/color_palettes.html). Pozostaw legendę i alternatywę tabelaryczną; kolor sam w sobie nie jest dostępny dla wszystkich czytelników.
 
 ```python
 sns.relplot(x="priceperlb", y="state", hue="year", palette="YlOrBr", data=honey, height=15, aspect=.5);
 ```
-![scatterplot 2](../../../../translated_images/pl/scatter2.c0041a58621ca702.webp)
 
-Dzięki tej zmianie kolorystyki możesz zauważyć wyraźny wzrost ceny na przestrzeni lat. Jeśli spojrzysz na próbkę danych (na przykład dla stanu Arizona), zobaczysz wzorzec wzrostu cen rok po roku, z kilkoma wyjątkami:
+![wykres punktowy 2](../../../../translated_images/pl/scatter2.c0041a58621ca702.webp)
 
-| state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
+Sprawdź rzeczywiste wartości dla wybranego stanu, zamiast polegać wyłącznie na kolorach. Nominalna cena w Arizonie pod koniec badanego okresu jest wyższa niż na jego początku, ale nie rośnie każdego roku:
+
+| stan | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | rok |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
 | AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
 | AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
@@ -73,51 +77,56 @@ Dzięki tej zmianie kolorystyki możesz zauważyć wyraźny wzrost ceny na przes
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-Innym sposobem wizualizacji tego wzrostu jest użycie rozmiaru zamiast koloru. Dla osób z daltonizmem może to być lepsza opcja. Zmień wizualizację, aby pokazać wzrost ceny poprzez zwiększenie obwodu punktów:
+
+Rok można też zakodować rozmiarem punktów zamiast kolorem. Większe punkty oznaczają późniejsze lata, a nie wyższe ceny; położenie w poziomie nadal pokazuje cenę. Legenda rozmiarów ułatwia czytelnikom rozróżnienie obu sposobów kodowania:
 
 ```python
 sns.relplot(x="priceperlb", y="state", size="year", data=honey, height=15, aspect=.5);
 ```
-Możesz zauważyć, że rozmiar punktów stopniowo się zwiększa.
 
-![scatterplot 3](../../../../translated_images/pl/scatter3.3c160a3d1dcb36b3.webp)
+Widać, że punkty stopniowo zwiększają rozmiar.
 
-Czy to prosty przypadek podaży i popytu? Czy z powodu takich czynników jak zmiany klimatyczne i zapaść kolonii dostępność miodu maleje z roku na rok, a cena rośnie?
+![wykres punktowy 3](../../../../translated_images/pl/scatter3.3c160a3d1dcb36b3.webp)
 
-Aby odkryć korelację między niektórymi zmiennymi w tym zbiorze danych, przyjrzyjmy się wykresom liniowym.
+Czy zmiany w produkcji mogą pomóc wyjaśnić wzorce cen? To pytanie do zbadania, a nie gotowy wniosek. Same te dane nie pozwalają rozdzielić wpływu podaży, popytu, inflacji, zmian w raportowaniu ani czynników środowiskowych. Zacznij od porównania podsumowań rocznych.
 
 ## Wykresy liniowe
 
-Pytanie: Czy istnieje wyraźny wzrost ceny miodu za funt rok po roku? Najłatwiej to odkryć, tworząc pojedynczy wykres liniowy:
+Pytanie: Czy cena miodu za funt wyraźnie rośnie z roku na rok? Najłatwiej to sprawdzić, tworząc pojedynczy wykres liniowy:
 
 ```python
-sns.relplot(x="year", y="priceperlb", kind="line", data=honey);
+annual = honey.groupby('year', as_index=False).agg(
+    mean_price=('priceperlb', 'mean'), totalprod=('totalprod', 'sum'),
+    numcol=('numcol', 'sum'), states=('state', 'nunique'))
+annual['yieldpercol'] = annual['totalprod'] / annual['numcol']
+sns.relplot(x='year', y='mean_price', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Mean state price (USD/lb)')
 ```
-Odpowiedź: Tak, z pewnymi wyjątkami w okolicach roku 2003:
 
-![line chart 1](../../../../translated_images/pl/line1.f36eb465229a3b1f.webp)
+Średnia cena w stanach zasadniczo rośnie w całym badanym okresie, ale nie w każdym roku. Na przykład wzrasta z około $1.37/za funt w 2002 r. do $1.49/za funt w 2003 r., po czym spada do $1.28/za funt w 2004 r. Zmienia się też liczba stanów raportujących dane — w 2004 r. spada z 44 do 41.
 
-✅ Ponieważ Seaborn agreguje dane w jednej linii, wyświetla "wiele pomiarów dla każdej wartości x, rysując średnią i 95% przedział ufności wokół średniej". [Źródło](https://seaborn.pydata.org/tutorial/relational.html). To czasochłonne zachowanie można wyłączyć, dodając `ci=None`.
+![wykres liniowy 1](../../../../translated_images/pl/line1.f36eb465229a3b1f.webp)
 
-Pytanie: Czy w 2003 roku można również zauważyć wzrost podaży miodu? Co jeśli spojrzysz na całkowitą produkcję rok po roku?
+✅ Przed utworzeniem wykresu jawnie agregujemy dane: `mean_price` to nieważona średnia cen raportowanych przez stany, a nie średnia krajowa ważona wielkością produkcji. `totalprod` i `numcol` to sumy dla stanów raportujących dane. `yieldpercol` to całkowita produkcja podzielona przez łączną liczbę kolonii (wydajność ważona liczbą kolonii). `estimator=None, errorbar=None` zapobiega ponownej agregacji lub dodaniu bootstrapowego przedziału ufności. Przedział wokół średniej dla stanów nie wyrażałby niepewności dotyczącej sumy krajowej. Zobacz [samouczek Seaborn dotyczący zależności](https://seaborn.pydata.org/tutorial/relational.html).
+
+Czy produkcja miodu w stanach raportujących dane wzrosła, czy spadła w latach 2002–2003? Porównaj sumy roczne:
 
 ```python
-sns.relplot(x="year", y="totalprod", kind="line", data=honey);
+sns.relplot(x='year', y='totalprod', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Reporting-state production (lb)')
 ```
 
-![line chart 2](../../../../translated_images/pl/line2.a5b3493dc01058af.webp)
+![wykres liniowy 2](../../../../translated_images/pl/line2.a5b3493dc01058af.webp)
 
-Odpowiedź: Niekoniecznie. Jeśli spojrzysz na całkowitą produkcję, wydaje się, że w tym konkretnym roku faktycznie wzrosła, mimo że ogólnie rzecz biorąc ilość produkowanego miodu maleje w tych latach.
+Produkcja wzrosła ze 171 265 000 lb w 2002 r. do 181 372 000 lb w 2003 r.; w obu latach dane raportowały 44 stany. W tym okresie wzrosły zarówno produkcja, jak i średnia cena w stanach, więc proste wyjaśnienie „mniejsza produkcja oznacza wyższą cenę” nie pasuje do tego porównania.
 
-Pytanie: W takim razie, co mogło spowodować wzrost ceny miodu w okolicach roku 2003?
+To porównanie nie pozwala ustalić przyczyny zmiany ceny. Następnie przyjrzyj się obserwacjom dla poszczególnych stanów, aby sprawdzić, jakie wzorce skrywają sumy roczne.
 
-Aby to odkryć, możesz zbadać siatkę wykresów (facet grid).
+## Siatki wykresów
 
-## Siatki wykresów (Facet grids)
+Siatka **wykresów** powiela ten sam wykres w osobnych panelach dla grup obserwacji. Tutaj każdy panel przedstawia jeden rok, z tymi samymi zmiennymi i skalami osi, co ułatwia porównania. Piętnaście paneli rocznych to już dużo: nie dziel danych jednocześnie według stanu i roku, chyba że czytelnicy nadal będą w stanie zrozumieć wynik.
 
-Siatki wykresów pozwalają na podział danych na mniejsze części (w naszym przypadku możesz wybrać 'rok', aby uniknąć zbyt wielu podziałów). Seaborn może następnie stworzyć wykres dla każdej z tych części, co ułatwia porównanie. Czy rok 2003 wyróżnia się w tego typu porównaniu?
-
-Stwórz siatkę wykresów, kontynuując użycie `relplot`, jak zaleca [dokumentacja Seaborn](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid).
+Utwórz siatkę wykresów, nadal korzystając z `relplot` zgodnie z zaleceniami [dokumentacji Seaborn](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid). 
 
 ```python
 sns.relplot(
@@ -125,55 +134,58 @@ sns.relplot(
     x="yieldpercol", y="numcol",
     col="year", 
     col_wrap=3,
-    kind="line"
-    )
+    kind="scatter"
+    ).set_axis_labels('Yield per colony (lb)', 'Number of colonies')
 ```
-Na tej wizualizacji możesz porównać wydajność na kolonię i liczbę kolonii rok po roku, obok siebie, z ustawieniem wrap na 3 dla kolumn:
 
-![facet grid](../../../../translated_images/pl/facet.6a34851dcd540050.webp)
+Każdy punkt to obserwacja dla stanu i/roku. Nie łącz linią różnych stanów — na tej osi nie mają naturalnej kolejności. Porównaj wydajność i liczbę kolonii w każdym roku, układając po trzy panele w rzędzie:
 
-Dla tego zbioru danych nic szczególnego nie wyróżnia się w odniesieniu do liczby kolonii i ich wydajności rok po roku oraz stan po stanie. Czy istnieje inny sposób na znalezienie korelacji między tymi dwiema zmiennymi?
+![siatka wykresów](../../../../translated_images/pl/facet.6a34851dcd540050.webp)
+
+Poszukaj stanów o nietypowo dużej liczbie kolonii lub wysokiej wydajności, a interesujące punkty sprawdź w tabeli. Podobieństwo paneli nie dowodzi, że warunki się nie zmieniły.
 
 ## Wykresy z dwiema liniami
 
-Spróbuj stworzyć wykres z wieloma liniami, nakładając na siebie dwa wykresy liniowe, używając funkcji 'despine' w Seaborn, aby usunąć górne i prawe osie, oraz `ax.twinx` [pochodzącej z Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html). Twinx pozwala na współdzielenie osi x i wyświetlanie dwóch osi y. Wyświetl wydajność na kolonię i liczbę kolonii, nakładając je na siebie:
+Wykres **liniowy z dwiema osiami** ma jedną wspólną oś poziomą, ale osobną skalę pionową dla każdej serii. Funkcja Matplotliba [`ax.twinx()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html) pozwala porównać całkowitą liczbę kolonii z wydajnością na kolonię, wyrażonymi w różnych jednostkach. Odczytuj każdą linię względem właściwej, opisanej osi:
 
 ```python
 fig, ax = plt.subplots(figsize=(12,6))
-lineplot = sns.lineplot(x=honey['year'], y=honey['numcol'], data=honey, 
-                        label = 'Number of bee colonies', legend=False)
-sns.despine()
-plt.ylabel('# colonies')
-plt.title('Honey Production Year over Year');
+sns.lineplot(data=annual, x='year', y='numcol', ax=ax, estimator=None, errorbar=None,
+             label='Reporting-state colonies', legend=False)
+ax.set(xlabel='Year', ylabel='Total colonies', title='Honey production, 1998–2012')
 
 ax2 = ax.twinx()
-lineplot2 = sns.lineplot(x=honey['year'], y=honey['yieldpercol'], ax=ax2, color="r", 
-                         label ='Yield per colony', legend=False) 
-sns.despine(right=False)
-plt.ylabel('colony yield')
+sns.lineplot(data=annual, x='year', y='yieldpercol', ax=ax2, color='r',
+             estimator=None, errorbar=None, label='Colony-weighted yield', legend=False)
+ax2.set_ylabel('Yield per colony (lb)')
 ax.figure.legend();
 ```
-![superimposed plots](../../../../translated_images/pl/dual-line.a4c28ce659603fab.webp)
 
-Chociaż nic szczególnego nie rzuca się w oczy w okolicach roku 2003, pozwala to zakończyć tę lekcję na nieco bardziej optymistycznej nucie: mimo ogólnego spadku liczby kolonii, ich liczba stabilizuje się, nawet jeśli wydajność na kolonię maleje.
+![wykresy nałożone na siebie](../../../../translated_images/pl/dual-line.a4c28ce659603fab.webp)
 
-Do boju, pszczoły! 🐝❤️
+Osie mają niezależnie dobrane skale: przecięcia linii nie oznaczają równych wartości ani związku przyczynowego. Mniej dwuznaczną alternatywą mogą być osobne, wyrównane pionowo wykresy. Powyższe obrazy historyczne przedstawiają wcześniejsze wersje; aktualne, wykonywalne przykłady pokazują teraz jawne sumy dla stanów raportujących dane, wydajność ważoną i wykresy punktowe w układzie fasetowym. Interpretuj wyłącznie dane z lat 1998–2012 i sprawdź `annual['states']` zmiany w zakresie danych.
+
+Naprzód, pszczoły!!
+
+🐝❤️
 
 ## 🚀 Wyzwanie
 
-W tej lekcji dowiedziałeś się więcej o zastosowaniach wykresów punktowych i siatek wykresów, w tym siatek typu facet. Wyzwanie dla Ciebie: stwórz siatkę wykresów, używając innego zbioru danych, być może takiego, którego używałeś wcześniej w tych lekcjach. Zwróć uwagę, ile czasu zajmuje ich tworzenie i jak ważne jest ostrożne dobieranie liczby siatek do rysowania przy użyciu tych technik.
+Na tej lekcji poznano kolejne zastosowania wykresów punktowych i siatek wykresów liniowych, w tym siatki fasetowe. Podejmij wyzwanie i utwórz siatkę fasetową z użyciem innego zbioru danych, być może takiego, z którego korzystano przed tymi lekcjami. Zwróć uwagę, ile czasu zajmuje jej utworzenie i jak ważne jest, by starannie dobrać liczbę siatek do narysowania przy użyciu tych technik.
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ds/quiz/23)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Wykresy liniowe mogą być proste lub dość złożone. Przeczytaj trochę w [dokumentacji Seaborn](https://seaborn.pydata.org/generated/seaborn.lineplot.html) o różnych sposobach ich budowy. Spróbuj ulepszyć wykresy liniowe, które stworzyłeś w tej lekcji, korzystając z innych metod wymienionych w dokumentacji.
+Wykresy liniowe mogą być proste lub dość złożone. Przeczytaj trochę [dokumentacji Seaborn](https://seaborn.pydata.org/generated/seaborn.lineplot.html) o różnych sposobach ich tworzenia. Spróbuj rozbudować wykresy liniowe utworzone na tej lekcji, wykorzystując inne metody opisane w dokumentacji.
 
 ## Zadanie
 
-[Zanurz się w ulu](assignment.md)
+[Zajrzyj do ula](assignment.md)
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

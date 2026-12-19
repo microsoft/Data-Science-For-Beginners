@@ -1,41 +1,103 @@
-# Jelajahi Dataset Planetary Computer
+# Jelajahi dataset Planetary Computer
 
-## Instruksi
+## Petunjuk
 
-Dalam pelajaran ini, kita membahas berbagai domain aplikasi ilmu data - dengan penjelasan mendalam tentang contoh-contoh terkait penelitian, keberlanjutan, dan humaniora digital. Dalam tugas ini, Anda akan mengeksplorasi salah satu contoh tersebut secara lebih mendalam, dan menerapkan beberapa pembelajaran Anda tentang visualisasi dan analisis data untuk mendapatkan wawasan tentang data keberlanjutan.
+Gunakan [Katalog publik](https://planetarycomputer.microsoft.com/catalog) dan
+[Explorer](https://planetarycomputer.microsoft.com/explore) untuk menyelidiki satu
+contoh kecil tentang keberlanjutan yang dapat direproduksi. Tidak diperlukan langganan Azure, pengajuan
+akun, atau Hub terkelola untuk kegiatan utama ini.
 
-Proyek [Planetary Computer](https://planetarycomputer.microsoft.com/) memiliki dataset dan API yang dapat diakses dengan akun - ajukan permintaan untuk mendapatkan akses jika Anda ingin mencoba langkah bonus dari tugas ini. Situs ini juga menyediakan fitur [Explorer](https://planetarycomputer.microsoft.com/explore) yang dapat Anda gunakan tanpa membuat akun.
+1. Baca [panduan Explorer](https://planetarycomputer.microsoft.com/docs/overview/explorer/)
+   serta deskripsi, lisensi, penyedia, satuan, dan resolusi suatu koleksi.
+2. Pilih [Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2)
+   atau koleksi lain yang terdokumentasi. Untuk contoh dengan batas yang jelas, gunakan wilayah Seattle
+   dengan (bujur -122.4 hingga -122.2; lintang 47.5 hingga 47.7) dan Juli 2023.
+3. Render satu citra sebelum memperluas kueri. Catat ID koleksi/item,
+   kotak pembatas, tanggal, pita yang dipilih/skala warna, dan tanggal akses. Jangan
+   mengunduh seluruh koleksi.
+4. Sertakan tangkapan layar dan deskripsi teks dari bukti visual yang sama.
+   Bedakan pengamatan Anda dari hipotesis yang memerlukan lebih banyak data.
 
-`Langkah-langkah:`
-Antarmuka Explorer (ditampilkan dalam tangkapan layar di bawah) memungkinkan Anda memilih dataset (dari opsi yang tersedia), kueri preset (untuk memfilter data), dan opsi rendering (untuk membuat visualisasi yang relevan). Dalam tugas ini, tugas Anda adalah:
+### Alternatif metadata publik
 
- 1. Baca [dokumentasi Explorer](https://planetarycomputer.microsoft.com/docs/overview/explorer/) - pahami opsinya.
- 2. Jelajahi [Katalog dataset](https://planetarycomputer.microsoft.com/catalog) - pelajari tujuan masing-masing.
- 3. Gunakan Explorer - pilih dataset yang menarik, pilih kueri dan opsi rendering yang relevan.
+Contoh Python berikut menggunakan pustaka standar dan membaca paling banyak satu halaman dengan satu
+item. Contoh ini memerlukan internet, tetapi tidak memerlukan login atau komputasi berbayar. Contoh ini tidak mengunduh
+raster satelit atau membuktikan bahwa Explorer telah merendernya.
 
-![The Planetary Computer Explorer](../../../../translated_images/id/planetary-computer-explorer.c1e95a9b053167d6.webp)
+```python
+import json
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
-`Tugas Anda:`
-Sekarang pelajari visualisasi yang ditampilkan di browser dan jawab pertanyaan berikut:
- * Apa _fitur_ yang dimiliki dataset tersebut?
- * Apa _wawasan_ atau hasil yang diberikan oleh visualisasi tersebut?
- * Apa _implikasi_ dari wawasan tersebut terhadap tujuan keberlanjutan proyek?
- * Apa _keterbatasan_ dari visualisasi tersebut (yaitu, wawasan apa yang tidak Anda dapatkan)?
- * Jika Anda bisa mendapatkan data mentah, _visualisasi alternatif_ apa yang akan Anda buat, dan mengapa?
+parameters = urlencode({
+    "collections": "landsat-c2-l2",
+    "bbox": "-122.4,47.5,-122.2,47.7",
+    "datetime": "2023-07-01T00:00:00Z/2023-07-31T23:59:59Z",
+    "limit": 1,
+})
+url = "https://planetarycomputer.microsoft.com/api/stac/v1/search?" + parameters
+with urlopen(url, timeout=30) as response:
+    items = json.load(response)["features"]
+for item in items:
+    print(item["id"], item["properties"]["datetime"], item["bbox"])
+    preview = item["assets"].get("rendered_preview")
+    if preview:
+        print(preview["href"])
+```
 
-`Poin Bonus:`
-Ajukan permohonan akun - dan masuk setelah diterima.
- * Gunakan opsi _Launch Hub_ untuk membuka data mentah di Notebook.
- * Jelajahi data secara interaktif, dan terapkan visualisasi alternatif yang Anda pikirkan.
- * Sekarang analisis visualisasi kustom Anda - apakah Anda berhasil mendapatkan wawasan yang sebelumnya terlewatkan?
+Kueri ini mengembalikan `LC08_L2SP_046027_20230731_02_T1` selama peninjauan pada 11 Desember 2026.
+Urutan atau isi Katalog dapat berubah; catat item aktual yang Anda
+terima alih-alih memaksakan ID tersebut. Cakupan citra dapat melampaui
+kotak pembatas yang diminta. Metadata menjelaskan suatu pengamatan, bukan
+kesimpulan lingkungan.
+
+Buka tautan pratinjau HTTPS yang dikembalikan untuk melihat satu citra tersebut tanpa mengunduh
+pita raster beresolusi penuhnya. PNG contoh berukuran 1,24 MB diambil dan
+diperiksa secara visual selama peninjauan: gambar tersebut menunjukkan perairan, kawasan terbangun, vegetasi,
+pegunungan, serta awan cerah yang tersebar/salju. Pengamatan tersebut tidak membuktikan
+perubahan penggunaan lahan atau tren iklim. Catat pita merah/hijau/biru yang dipilih dan
+pengaturan warna dalam tautan yang dikembalikan; penerimaan oleh Explorer interaktif tetap merupakan
+pemeriksaan terpisah.
+
+### Alternatif luring
+
+Jika layanan, peramban, atau jaringan tidak tersedia, gunakan ilustrasi historis
+Explorer yang disertakan ini. Beri label **ilustrasi historis, bukan kueri baru**.
+Jelaskan hanya apa yang terlihat; tandai rincian koleksi/tanggal/pita yang tidak diketahui sebagai
+tidak diketahui dan jelaskan apa yang perlu Anda verifikasi. Anda dapat menjawab lima
+pertanyaan yang sama, tetapi tidak boleh mengklaim adanya pengukuran lingkungan baru atau validasi
+UI saat ini.
+
+![Antarmuka historis Planetary Computer Explorer yang digunakan untuk kritik luring](../../../../translated_images/id/planetary-computer-explorer.c1e95a9b053167d6.webp)
+
+## Tugas Anda
+
+Jawab kelima pertanyaan berikut:
+
+1. Fitur, satuan, serta cakupan spasial/temporal apa yang dimiliki dataset tersebut?
+2. Pengamatan apa yang didukung oleh visualisasi tersebut, dan apa yang masih berupa hipotesis?
+3. Bagaimana pengamatan tersebut dapat memberikan informasi untuk menjawab pertanyaan tentang keberlanjutan?
+4. Keterbatasan apa yang timbul akibat resolusi, awan, pengambilan sampel, rentang tanggal, atau rendering?
+5. Visualisasi alternatif apa yang akan membantu, dan data tambahan apa yang diperlukannya?
+
+## Pengembangan opsional
+
+Gunakan notebook contoh yang didokumentasikan untuk koleksi tersebut di **komputer lokal Anda** untuk
+menjelajahi subset kecil dan membuat visualisasi alternatif. Baca terlebih dahulu
+persyaratan dependensi, ukuran unduhan, dan lisensinya. URL aset yang ditandatangani
+dapat kedaluwarsa; gunakan alur kerja penandatanganan Planetary Computer yang terdokumentasi alih-alih
+memublikasikan token. Pemrosesan cloud tidak diperlukan dan tidak diizinkan dalam
+tugas ini.
 
 ## Rubrik
 
-Unggul | Memadai | Perlu Perbaikan
---- | --- | -- |
-Kelima pertanyaan inti dijawab. Mahasiswa dengan jelas mengidentifikasi bagaimana visualisasi saat ini dan alternatif dapat memberikan wawasan tentang tujuan atau hasil keberlanjutan.| Mahasiswa menjawab setidaknya 3 pertanyaan teratas dengan sangat rinci, menunjukkan bahwa mereka memiliki pengalaman praktis dengan Explorer. | Mahasiswa gagal menjawab beberapa pertanyaan, atau memberikan detail yang tidak memadai - menunjukkan bahwa tidak ada upaya yang berarti untuk menyelesaikan proyek |
+| Sangat baik | Memadai | Perlu ditingkatkan |
+| --- | --- | --- |
+| Menjawab kelima pertanyaan; mencatat kueri/pilihan render yang dapat direproduksi atau memberi label yang jelas pada alternatif luring; mencantumkan lisensi/penyedia; membedakan pengamatan, ketidakpastian, dan hipotesis keberlanjutan; menyediakan alternatif teks. | Menjawab kelima pertanyaan dengan sumber dan beberapa keterbatasan, tetapi reproduktibilitas atau interpretasi memerlukan detail tambahan. | Tidak menjawab sebagian pertanyaan atau tidak mencantumkan atribusi, menyajikan gambar historis sebagai bukti baru, atau menarik kesimpulan yang tidak didukung oleh visualisasi. |
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

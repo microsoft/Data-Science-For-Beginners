@@ -1,27 +1,49 @@
 # ਕਲਾਉਡ ਵਿੱਚ ਡਾਟਾ ਸਾਇੰਸ
 
-![cloud-picture](../../../translated_images/pa/cloud-picture.f5526de3c6c6387b.webp)
+![ਕਲਾਉਡ-ਤਸਵੀਰ](../../../translated_images/pa/cloud-picture.f5526de3c6c6387b.webp)
 
-> ਫੋਟੋ [Jelleke Vanooteghem](https://unsplash.com/@ilumire) ਵੱਲੋਂ [Unsplash](https://unsplash.com/s/photos/cloud?orientation=landscape) ਤੋਂ
+> ਤਸਵੀਰ ਖਿੱਚੀ [Jelleke Vanooteghem](https://unsplash.com/@ilumire) ਵੱਲੋਂ [Unsplash](https://unsplash.com/s/photos/cloud?orientation=landscape)
 
-ਜਦੋਂ ਵੱਡੇ ਡਾਟਾ ਨਾਲ ਡਾਟਾ ਸਾਇੰਸ ਕਰਨ ਦੀ ਗੱਲ ਆਉਂਦੀ ਹੈ, ਤਾਂ ਕਲਾਉਡ ਇੱਕ ਬਹੁਤ ਵੱਡਾ ਬਦਲਾਅ ਲਿਆ ਸਕਦਾ ਹੈ। ਅਗਲੇ ਤਿੰਨ ਪਾਠਾਂ ਵਿੱਚ, ਅਸੀਂ ਦੇਖਾਂਗੇ ਕਿ ਕਲਾਉਡ ਕੀ ਹੈ ਅਤੇ ਇਹ ਕਿਵੇਂ ਬਹੁਤ ਮਦਦਗਾਰ ਹੋ ਸਕਦਾ ਹੈ। ਅਸੀਂ ਇੱਕ ਹਾਰਟ ਫੇਲਿਅਰ ਡਾਟਾਸੈਟ ਦੀ ਵੀ ਜਾਂਚ ਕਰਾਂਗੇ ਅਤੇ ਇੱਕ ਮਾਡਲ ਬਣਾਉਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਾਂਗੇ ਜੋ ਕਿਸੇ ਵਿਅਕਤੀ ਦੇ ਹਾਰਟ ਫੇਲਿਅਰ ਹੋਣ ਦੀ ਸੰਭਾਵਨਾ ਦਾ ਅੰਕਲਨ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰੇ। ਅਸੀਂ ਕਲਾਉਡ ਦੀ ਤਾਕਤ ਦਾ ਇਸਤੇਮਾਲ ਕਰਕੇ ਮਾਡਲ ਨੂੰ ਟ੍ਰੇਨ, ਡਿਪਲੌਇ ਅਤੇ ਦੋ ਵੱਖ-ਵੱਖ ਤਰੀਕਿਆਂ ਨਾਲ ਕਨਜ਼ਿਊਮ ਕਰਾਂਗੇ। ਇੱਕ ਤਰੀਕਾ ਸਿਰਫ ਯੂਜ਼ਰ ਇੰਟਰਫੇਸ ਦੀ ਵਰਤੋਂ ਕਰਕੇ "ਲੋ ਕੋਡ/ਨੋ ਕੋਡ" ਢੰਗ ਵਿੱਚ, ਅਤੇ ਦੂਜਾ ਤਰੀਕਾ Azure Machine Learning Software Developer Kit (Azure ML SDK) ਦੀ ਵਰਤੋਂ ਕਰਕੇ।
+ਜਦੋਂ ਡਾਟਾ ਜਾਂ ਟ੍ਰੇਨਿੰਗ ਦੇ ਕੰਮ ਲੈਪਟਾਪ ਦੀ ਸਮਰੱਥਾ ਤੋਂ ਵੱਧ ਜਾਂਦੇ ਹਨ, ਤਾਂ ਕਲਾਉਡ ਸਰੋਤ ਮਦਦਗਾਰ ਹੋ ਸਕਦੇ ਹਨ।
+ਇਹ ਤਿੰਨ ਪਾਠ ਕਲਾਉਡ ਨਾਲ ਜਾਣ-ਪਛਾਣ ਕਰਵਾਉਂਦੇ ਹਨ, ਫਿਰ ਕਲਾਸੀਕਲ ਟੇਬੂਲਰ ਵਰਗੀਕਰਨ ਦੀ ਪੜਚੋਲ ਕਰਦੇ ਹਨ
+Azure Machine Learning Studio ਅਤੇ ਸਮਰਥਿਤ Python SDK
+v2 (`azure-ai-ml`). ਇਤਿਹਾਸਕ ਦਿਲ ਦੀ ਨਾਕਾਮੀ ਵਾਲੇ ਡਾਟਾਸੈੱਟ ਵਿੱਚ ਦਰਜ ਹੈ **ਮੌਤ
+ਦਿਲ ਦੀ ਨਾਕਾਮੀ ਵਾਲੇ ਮਰੀਜ਼ਾਂ ਵਿੱਚ ਫਾਲੋ-ਅੱਪ ਦੌਰਾਨ**, ਨਾ ਕਿ ਦਿਲ ਦੇ ਦੌਰੇ ਜਾਂ
+ਦਿਲ ਦੀ ਨਾਕਾਮੀ ਦੀ ਸ਼ੁਰੂਆਤ। ਇਹ ਇੱਕ ਸਿੱਖਿਆਤਮਕ ਉਦਾਹਰਨ ਹੈ, ਕਲੀਨਿਕਲ ਫ਼ੈਸਲੇ ਲੈਣ ਦਾ ਸਾਧਨ ਨਹੀਂ।
 
-![project-schema](../../../translated_images/pa/project-schema.420e56d495624541.webp)
+ਦੋਵੇਂ ਰਾਹ ਇੱਕ ਡਾਟਾ/ਸਕੀਮਾ ਇਕਰਾਰਨਾਮਾ ਅਤੇ ਵਿਕਲਪਿਕ ਪ੍ਰਬੰਧਿਤ HTTPS ਡਿਪਲੌਇਮੈਂਟ ਸਾਂਝੇ ਕਰਦੇ ਹਨ।
+ਸਥਾਨਕ ਤਿਆਰੀ ਅਤੇ SDK-ਆਬਜੈਕਟ ਜਾਂਚਾਂ ਲਈ Azure ਖਾਤੇ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ। ਲਾਈਵ ਟ੍ਰੇਨਿੰਗ
+ਅਤੇ ਡਿਪਲੌਇਮੈਂਟ ਲਈ ਸਪਸ਼ਟ ਵਰਕਸਪੇਸ, ਅਨੁਮਤੀਆਂ, ਕੋਟਾ ਅਤੇ ਬਜਟ ਦੀ
+ਮਨਜ਼ੂਰੀ ਲੋੜੀਂਦੀ ਹੈ; ਇਨ੍ਹਾਂ ਦੀ **ਨਹੀਂ** ਔਫਲਾਈਨ ਜਾਂਚਾਂ ਰਾਹੀਂ ਪੁਸ਼ਟੀ ਕੀਤੀ ਗਈ ਹੈ।
 
-### ਵਿਸ਼ੇ
+![ਪ੍ਰੋਜੈਕਟ-ਸਕੀਮਾ](../../../translated_images/pa/project-schema.420e56d495624541.webp)
 
-1. [ਡਾਟਾ ਸਾਇੰਸ ਲਈ ਕਲਾਉਡ ਕਿਉਂ ਵਰਤਿਆ ਜਾਵੇ?](17-Introduction/README.md)
-2. [ਕਲਾਉਡ ਵਿੱਚ ਡਾਟਾ ਸਾਇੰਸ: "ਲੋ ਕੋਡ/ਨੋ ਕੋਡ" ਤਰੀਕਾ](18-Low-Code/README.md)
-3. [ਕਲਾਉਡ ਵਿੱਚ ਡਾਟਾ ਸਾਇੰਸ: "Azure ML SDK" ਤਰੀਕਾ](19-Azure/README.md)
+## ਵਿਸ਼ੇ
 
-### ਸ਼੍ਰੇਯ
+1. [ਡਾਟਾ ਸਾਇੰਸ ਲਈ ਕਲਾਉਡ ਦੀ ਵਰਤੋਂ ਕਿਉਂ ਕਰੀਏ?](17-Introduction/README.md)
+2. [ਕਲਾਉਡ ਵਿੱਚ ਡਾਟਾ ਸਾਇੰਸ: “ਘੱਟ-ਕੋਡ/ਬਿਨਾਂ-ਕੋਡ” ਤਰੀਕਾ ](18-Low-Code/README.md)
+3. [ਕਲਾਉਡ ਵਿੱਚ ਡਾਟਾ ਸਾਇੰਸ: “Azure ML SDK” ਤਰੀਕਾ ](19-Azure/README.md)
 
-ਇਹ ਪਾਠ ☁️ ਅਤੇ 💕 ਨਾਲ [Maud Levy](https://twitter.com/maudstweets) ਅਤੇ [Tiffany Souterre](https://twitter.com/TiffanySouterre) ਵੱਲੋਂ ਲਿਖੇ ਗਏ ਹਨ।
+## ਵਿਕਲਪਿਕ ਹੋਰ ਸਿੱਖਿਆ
 
-ਹਾਰਟ ਫੇਲਿਅਰ ਪ੍ਰਡਿਕਸ਼ਨ ਪ੍ਰੋਜੈਕਟ ਲਈ ਡਾਟਾ [
-Larxel](https://www.kaggle.com/andrewmvd) ਤੋਂ [Kaggle](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data) 'ਤੇ ਲਿਆ ਗਿਆ ਹੈ। ਇਹ [Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) ਅਧੀਨ ਲਾਇਸੰਸ ਕੀਤਾ ਗਿਆ ਹੈ।
+Microsoft ਦਾ [ਜਨਰੇਟਿਵ AI ਫ਼ਾਰ ਬਿਗਿਨਰਜ਼](https://github.com/microsoft/generative-ai-for-beginners)
+ਜਨਰੇਟਿਵ-AI ਐਪਲੀਕੇਸ਼ਨਾਂ ਬਣਾਉਣ ਦੀ ਪੜਚੋਲ ਕਰਦਾ ਹੈ। ਇਹ ਇੱਕ ਵੱਖਰਾ, ਵਿਕਲਪਿਕ ਸਿੱਖਣ ਦਾ
+ਰਾਹ ਹੈ—ਇਸ ਮੋਡੀਊਲ ਦੇ ਕਲਾਸੀਕਲ ਟੇਬੂਲਰ ML ਲਈ ਨਾ ਤਾਂ ਪੂਰਵ-ਸ਼ਰਤ ਹੈ ਅਤੇ ਨਾ ਹੀ ਬਦਲ
+Azure Machine Learning Studio ਅਤੇ SDK v2 ਨਾਲ।
+
+## ਸ਼ੁਕਰਾਨੇ
+
+ਇਹ ਪਾਠ ☁️ ਅਤੇ 💕 ਨਾਲ ਲਿਖੇ ਗਏ ਹਨ, ਵੱਲੋਂ [Maud Levy](https://twitter.com/maudstweets) ਅਤੇ [Tiffany Souterre](https://twitter.com/TiffanySouterre)
+
+ਕਲਾਉਡ ਦੀਆਂ ਉਦਾਹਰਨਾਂ ਵਿੱਚ ਵਰਤਿਆ ਗਿਆ ਹੈ [UCI Heart failure clinical records dataset](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records),
+ਜੋ ਇਸ ਲਾਇਸੈਂਸ ਅਧੀਨ ਹੈ [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+ਪਾਠ 19 ਵਿੱਚ ਦੋਵੇਂ ਕਲਾਉਡ ਪਾਠਾਂ ਵੱਲੋਂ ਵਰਤੀ ਗਈ ਸਹੀ ਸਰੋਤ ਫ਼ਾਈਲ ਅਤੇ ਚੈਕਸਮ ਦੀ ਪਛਾਣ ਕੀਤੀ ਗਈ ਹੈ। ਡਾਟਾਸੈੱਟ ਦਾ ਇੱਕ
+ਹੋਰ ਵੀ ਹੈ [Kaggle ਮਿਰਰ, ਜੋ Larxel ਵੱਲੋਂ ਸਾਂਝਾ ਕੀਤਾ ਗਿਆ ਹੈ](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data);
+ਜਾਂਚੇ ਗਏ ਸਰੋਤ ਦੇ ਬਾਈਟਾਂ ਦੀ ਥਾਂ ਚੁੱਪਚਾਪ ਮਿਰਰ ਦੇ ਬਾਈਟ ਨਾ ਵਰਤੋ।
 
 ---
 
-**ਅਸਵੀਕਰਤੀ**:  
-ਇਹ ਦਸਤਾਵੇਜ਼ AI ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਹਾਲਾਂਕਿ ਅਸੀਂ ਸਹੀਅਤ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਦਿਓ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸੁਚਤਤਾਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼, ਜੋ ਇਸਦੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਹੈ, ਨੂੰ ਅਧਿਕਾਰਤ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਇਸ ਅਨੁਵਾਦ ਦੀ ਵਰਤੋਂ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆ ਲਈ ਅਸੀਂ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,45 +1,49 @@
-# Visualisierung von Proportionen
+# Proportionen visualisieren
 
 |![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/de/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Visualisierung von Proportionen - _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
+|Proportionen visualisieren – _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
 
-In dieser Lektion wirst du ein naturbezogenes Datenset verwenden, um Proportionen zu visualisieren, wie z. B. die Anzahl der verschiedenen Pilzarten in einem Datenset über Pilze. Lass uns diese faszinierenden Pilze mit einem Datenset erkunden, das von Audubon stammt und Details zu 23 Arten von Lamellenpilzen aus den Familien Agaricus und Lepiota enthält. Du wirst mit köstlichen Visualisierungen experimentieren, wie:
+In dieser Lektion visualisierst du **Anteile**: Kategorieanzahlen geteilt durch die Gesamtzahl der Beobachtungen. Der Agaricus-/Lepiota-Pilzdatensatz enthält 8.124 hypothetische Stichproben mit 23 Spalten. Die Anzahl der Zeilen entspricht weder der Anzahl unterschiedlicher Arten noch einer Schätzung ihrer Häufigkeit in der Natur.
 
-- Tortendiagramme 🥧
-- Donut-Diagramme 🍩
-- Waffel-Diagramme 🧇
+Diese Stichproben dienen dem Erlernen der Datenanalyse und nicht der Entscheidung, ob ein echter Pilz essbar ist. Du vergleichst drei Möglichkeiten, Teile eines Ganzen darzustellen:
 
-> 💡 Ein sehr interessantes Projekt namens [Charticulator](https://charticulator.com) von Microsoft Research bietet eine kostenlose Drag-and-Drop-Oberfläche für Datenvisualisierungen. In einem ihrer Tutorials verwenden sie ebenfalls dieses Pilz-Datenset! Du kannst also die Daten erkunden und gleichzeitig die Bibliothek kennenlernen: [Charticulator-Tutorial](https://charticulator.com/tutorials/tutorial4.html).
+- Kreisdiagramme 🥧
+- Ringdiagramme 🍩
+- Waffeldiagramme 🧇
 
-## [Quiz vor der Lektion](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+> 💡 Nutze die ggplot2-Beispiele in dieser Lektion, um den Pilzdatensatz zu erkunden. Microsofts [Charticulator-Repository](https://github.com/microsoft/charticulator) ist archiviert; die zugehörigen historischen Tutorials sind kein erforderlicher oder gepflegter Lernpfad.
+
+## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
 ## Lerne deine Pilze kennen 🍄
 
-Pilze sind sehr interessant. Lass uns ein Datenset importieren, um sie zu untersuchen:
+Starte R in diesem Lektionsverzeichnis mit `ggplot2` und `dplyr` bereits installiert; siehe die [Anleitung zur R-Einrichtung und -Validierung](../README.md). Diese hypothetischen Pilzstichproben dienen dem Erlernen der Analyse, nicht der sicheren Bestimmung oder der Einschätzung der Essbarkeit. Importieren wir sie:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-Eine Tabelle wird ausgegeben, die großartige Daten für die Analyse enthält:
 
-| Klasse     | Hutform   | Hutoberfläche | Hutfarbe  | Druckstellen | Geruch   | Lamellenansatz | Lamellenabstand | Lamellengröße | Lamellenfarbe | Stielform   | Stielbasis | Stieloberfläche über dem Ring | Stieloberfläche unter dem Ring | Stielfarbe über dem Ring | Stielfarbe unter dem Ring | Schleierart | Schleierfarbe | Ringanzahl | Ringart   | Sporenabdruckfarbe | Population | Lebensraum |
+Eine Tabelle mit einigen interessanten Daten für die Analyse wird ausgegeben:
+
+
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| Giftig    | Konvex    | Glatt       | Braun     | Druckstellen | Stechend | Frei            | Eng          | Schmal    | Schwarz    | Vergrößernd | Gleichmäßig | Glatt                   | Glatt                   | Weiß                   | Weiß                   | Teilweise | Weiß       | Eins        | Hängend   | Schwarz           | Vereinzelt | Urban   |
-| Essbar    | Konvex    | Glatt       | Gelb      | Druckstellen | Mandel  | Frei            | Eng          | Breit     | Schwarz    | Vergrößernd | Keulenförmig | Glatt                   | Glatt                   | Weiß                   | Weiß                   | Teilweise | Weiß       | Eins        | Hängend   | Braun             | Zahlreich  | Gräser  |
-| Essbar    | Glockenförmig | Glatt   | Weiß      | Druckstellen | Anis    | Frei            | Eng          | Breit     | Braun      | Vergrößernd | Keulenförmig | Glatt                   | Glatt                   | Weiß                   | Weiß                   | Teilweise | Weiß       | Eins        | Hängend   | Braun             | Zahlreich  | Wiesen  |
-| Giftig    | Konvex    | Schuppig    | Weiß      | Druckstellen | Stechend | Frei            | Eng          | Schmal    | Braun      | Vergrößernd | Gleichmäßig | Glatt                   | Glatt                   | Weiß                   | Weiß                   | Teilweise | Weiß       | Eins        | Hängend   | Schwarz           | Vereinzelt | Urban   |
-| Essbar    | Konvex    | Glatt       | Grün      | Keine Druckstellen | Kein Geruch | Frei | Gedrängt | Breit | Schwarz | Verjüngend | Gleichmäßig | Glatt | Glatt | Weiß | Weiß | Teilweise | Weiß | Eins | Vergänglich | Braun | Reichlich | Gräser |
-| Essbar    | Konvex    | Schuppig    | Gelb      | Druckstellen | Mandel  | Frei | Eng | Breit | Braun | Vergrößernd | Keulenförmig | Glatt | Glatt | Weiß | Weiß | Teilweise | Weiß | Eins | Hängend | Schwarz | Zahlreich | Gräser |
-
-Sofort fällt auf, dass alle Daten textuell sind. Du musst diese Daten umwandeln, um sie in einem Diagramm verwenden zu können. Tatsächlich sind die meisten Daten als Objekt dargestellt:
+| Giftig | Gewölbt    | Glatt      | Braun     | Druckstellen | Stechend | Frei            | Dicht        | Schmal    | Schwarz      | Vergrößernd   | Gleich      | Glatt                   | Glatt                   | Weiß                  | Weiß                  | Teilweise   | Weiß      | Eins         | Herabhängend   | Schwarz             | Verstreut  | Städtisch   |
+| Essbar    | Gewölbt    | Glatt      | Gelb    | Druckstellen | Mandel  | Frei            | Dicht        | Breit     | Schwarz      | Vergrößernd   | Keulenförmig       | Glatt                   | Glatt                   | Weiß                  | Weiß                  | Teilweise   | Weiß      | Eins         | Herabhängend   | Braun             | Zahlreich   | Gräser |
+| Essbar    | Glockenförmig      | Glatt      | Weiß     | Druckstellen | Anis   | Frei            | Dicht        | Breit     | Braun      | Vergrößernd   | Keulenförmig       | Glatt                   | Glatt                   | Weiß                  | Weiß                  | Teilweise   | Weiß      | Eins         | Herabhängend   | Braun             | Zahlreich   | Wiesen |
+| Giftig | Gewölbt | Schuppig | Weiß | Druckstellen | Stechend | Frei | Dicht | Schmal | Braun | Vergrößernd | Gleich | Glatt | Glatt | Weiß | Weiß | Teilweise | Weiß | Eins | Herabhängend | Schwarz | Verstreut | Städtisch |
+| Essbar | Gewölbt | Glatt | Grün | Keine Druckstellen | Keine | Frei | Gedrängt | Breit | Schwarz | Sich verjüngend | Gleich | Glatt | Glatt | Weiß | Weiß | Teilweise | Weiß | Eins | Vergänglich | Braun | Reichlich | Gräser |
+| Essbar | Gewölbt | Schuppig | Gelb | Druckstellen | Mandel | Frei | Dicht | Breit | Braun | Vergrößernd | Keulenförmig | Glatt | Glatt | Weiß | Weiß | Teilweise | Weiß | Eins | Herabhängend | Schwarz | Zahlreich | Gräser |
+      
+Die Spalten beschreiben Kategorien als Text. Um Anteile darzustellen, zählst du die Zeilen in jeder Kategorie; du musst den Kategorienamen keine willkürlichen Zahlen zuweisen. `names()` listet die Spaltennamen und nicht ihre Datentypen auf. Standardmäßig `read.csv()` ersetzt Bindestriche in Spaltennamen durch Punkte. Deshalb verwendet der Code `cap.color` anstelle von `cap-color`:
 
 ```r
 names(mushrooms)
 ```
 
-Die Ausgabe ist:
+Die Ausgabe lautet:
 
 ```output
 [1] "class"                    "cap.shape"               
@@ -55,7 +59,8 @@ Die Ausgabe ist:
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Nimm diese Daten und konvertiere die Spalte 'Klasse' in eine Kategorie:
+
+Gruppiere die Zeilen nach der `class` Spalte und verwende dann `n()` um die Stichproben in jeder Gruppe zu zählen:
 
 ```r
 library(dplyr)
@@ -64,110 +69,130 @@ grouped=mushrooms %>%
   summarise(count=n())
 ```
 
-Wenn du nun die Pilzdaten ausgibst, siehst du, dass sie nach den Kategorien giftig/essbar gruppiert wurden:
+
+Gib die neue Zusammenfassung aus `grouped`; die ursprünglichen Zeilen in `mushrooms` sind weiterhin verfügbar:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
-| Klasse | Anzahl |
+
+| class | count |
 | --------- | --------- |
-| Essbar   | 4208 |
-| Giftig   | 3916 |
+| Essbar | 4208 |
+| Giftig| 3916 |
 
-Wenn du die Reihenfolge in dieser Tabelle befolgst, um deine Kategorien für die Klasse zu erstellen, kannst du ein Tortendiagramm erstellen.
 
-## Torte!
+
+Wenn du die Klassenkategorien in der Reihenfolge dieser Tabelle anordnest, kannst du ein Kreisdiagramm erstellen. 
+
+## Kreisdiagramm!
+
+Ein **Kreisdiagramm** teilt einen Kreis in Segmente auf, deren Größe den Anzahlen entspricht. Die beiden Klassen bilden zusammen eine Gesamtmenge von 8.124 Stichproben: 51,8 % sind essbar und 48,2 % giftig. Zeige die Tabelle neben dem Diagramm, damit die Lesenden die Werte nicht anhand der Segmentwinkel schätzen müssen.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Voila, ein Tortendiagramm, das die Proportionen dieser Daten entsprechend den beiden Pilzklassen zeigt. Es ist sehr wichtig, die Reihenfolge der Labels korrekt zu setzen, besonders hier, also überprüfe unbedingt die Reihenfolge, in der das Label-Array erstellt wird!
 
-![Tortendiagramm](../../../../../translated_images/de/pie1-wb.685df063673751f4.webp)
+Voilà, ein Kreisdiagramm, das die Anteile dieser Daten für die beiden Pilzklassen zeigt. Es ist sehr wichtig, die Beschriftungen in der richtigen Reihenfolge anzugeben. Überprüfe daher unbedingt die Reihenfolge, in der das Beschriftungsarray erstellt wird.!
 
-## Donuts!
+![Kreisdiagramm](../../../../../translated_images/de/pie1-wb.685df063673751f4.webp)
 
-Ein optisch etwas interessanteres Tortendiagramm ist ein Donut-Diagramm, ein Tortendiagramm mit einem Loch in der Mitte. Lass uns unsere Daten mit dieser Methode betrachten.
+## Ringdiagramme!
 
-Schau dir die verschiedenen Lebensräume an, in denen Pilze wachsen:
+Ein visuell etwas interessanteres Kreisdiagramm ist ein Ringdiagramm, also ein Kreisdiagramm mit einem Loch in der Mitte. Sehen wir uns unsere Daten mit dieser Methode an.
+
+Sieh dir die verschiedenen Lebensräume an, in denen Pilze wachsen:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-Die Ausgabe ist:
-| Lebensraum | Anzahl |
+
+Die Ausgabe lautet:
+
+| habitat| count |
 | --------- | --------- |
 | Gräser    | 2148 |
-| Blätter   | 832 |
+| Blätter| 832 |
 | Wiesen    | 292 |
-| Wege      | 1144 |
-| Urban     | 368 |
-| Abfall    | 192 |
-| Holz      | 3148 |
+| Wege| 1144 |
+| Städtisch    | 368 |
+| Abfall| 192 |
+| Wald| 3148 |
 
-Hier gruppierst du deine Daten nach Lebensraum. Es gibt 7 gelistete Lebensräume, also verwende diese als Labels für dein Donut-Diagramm:
+
+Hier gruppierst du deine Daten nach Lebensraum. Es sind sieben aufgeführt; verwende sie als Beschriftungen für dein Ringdiagramm:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
-![Donut-Diagramm](../../../../../translated_images/de/donut-wb.34e6fb275da9d834.webp)
+![Ringdiagramm](../../../../../translated_images/de/donut-wb.34e6fb275da9d834.webp)
 
-Dieser Code verwendet die beiden Bibliotheken ggplot2 und webr. Mit der PieDonut-Funktion der webr-Bibliothek können wir ein Donut-Diagramm einfach erstellen!
+Dieser Code verwendet nur ggplot2: Ein gestapeltes Säulendiagramm wird in Polarkoordinaten zu einem Ring. Die Beschriftungen stammen aus derselben Lebensraumspalte wie die Anzahlen.
 
-Donut-Diagramme in R können auch nur mit der ggplot2-Bibliothek erstellt werden. Du kannst mehr darüber [hier](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) erfahren und es selbst ausprobieren.
+Bei sieben Kategorien ist ein beschriftetes horizontales Balkendiagramm oft leichter zu vergleichen als Segmente. Zeige die Tabelle mit den Anzahlen der Lebensräume zusammen mit einem der beiden Diagramme, damit die Werte auch ohne Rückgriff auf Farben verfügbar bleiben.
 
-Jetzt, da du weißt, wie du deine Daten gruppierst und sie als Torte oder Donut darstellst, kannst du andere Diagrammtypen erkunden. Probiere ein Waffel-Diagramm aus, das eine andere Möglichkeit bietet, Mengen darzustellen.
+Nachdem du nun weißt, wie du deine Daten gruppierst und anschließend als Kreis- oder Ringdiagramm darstellst, kannst du weitere Diagrammtypen erkunden. Probiere ein Waffeldiagramm aus – eine andere Möglichkeit, Mengen darzustellen.
 
-## Waffeln!
+## Waffeldiagramme!
 
-Ein 'Waffel'-Diagramm ist eine andere Möglichkeit, Mengen als 2D-Array von Quadraten zu visualisieren. Versuche, die verschiedenen Mengen von Pilzhutfarben in diesem Datenset zu visualisieren. Dazu musst du eine Hilfsbibliothek namens [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) installieren und sie verwenden, um deine Visualisierung zu erstellen:
+Ein Waffeldiagramm stellt Anteile als Raster aus Quadraten dar. Wir können es mit dem bereits geladenen ggplot2 erstellen, ohne während der Analyse ein weiteres Paket zu installieren.
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
-
-Wähle einen Abschnitt deiner Daten aus, um ihn zu gruppieren:
+Wähle einen Teil deiner Daten aus, den du gruppieren möchtest:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Erstelle ein Waffel-Diagramm, indem du Labels erstellst und dann deine Daten gruppierst:
+Erstelle ein Waffeldiagramm, indem du Beschriftungen erstellst und anschließend deine Daten gruppierst:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-Mit einem Waffel-Diagramm kannst du die Proportionen der Hutfarben in diesem Pilz-Datenset deutlich sehen. Interessanterweise gibt es viele Pilze mit grünen Hüten!
+Bei der Methode der größten Reste werden zunächst ganze Kacheln vergeben; die übrigen Kacheln gehen dann an die größten Bruchteile. Die 1.000 Kacheln ergeben zusammen 100 %; der Anteil jeder Kategorie weicht um weniger als eine Kachel von ihrem exakten Wert ab. Die Farbnamen sind den Kategorien zugeordnet und nicht einer angenommenen Sortierreihenfolge.
 
-![Waffel-Diagramm](../../../../../translated_images/de/waffle.aaa75c5337735a6e.webp)
+![Waffeldiagramm](../../../../../translated_images/de/waffle.aaa75c5337735a6e.webp)
 
-In dieser Lektion hast du drei Möglichkeiten gelernt, Proportionen zu visualisieren. Zuerst musst du deine Daten in Kategorien gruppieren und dann entscheiden, welche die beste Möglichkeit ist, die Daten darzustellen - Torte, Donut oder Waffel. Alle sind köstlich und bieten dem Benutzer einen sofortigen Überblick über ein Datenset.
+Du hast drei Möglichkeiten kennengelernt, Teile eines Ganzen darzustellen. Prüfe vor der Auswahl, ob sich die Kategorien nicht überschneiden und ob ihre Anzahlen der angegebenen Gesamtzahl entsprechen. Halte die exakten Anzahlen bereit und verwende ein Balkendiagramm, wenn präzise Vergleiche wichtiger sind als die Darstellung von Anteilen eines Ganzen.
 
 ## 🚀 Herausforderung
 
-Versuche, diese köstlichen Diagramme in [Charticulator](https://charticulator.com) nachzubilden.
+Vergleiche mit ggplot2 dieselben Kategorieanzahlen in einem Kreis- und einem Balkendiagramm. Verwende durchgehend dieselben Kategorienamen und Farben und erkläre, mit welchem Diagramm sich kleine Unterschiede leichter vergleichen lassen.
 
-## [Quiz nach der Lektion](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-## Rückblick & Selbststudium
+## Wiederholung und Selbststudium
 
-Manchmal ist es nicht offensichtlich, wann man ein Torten-, Donut- oder Waffel-Diagramm verwenden sollte. Hier sind einige Artikel zu diesem Thema:
+Manchmal ist nicht klar, wann ein Kreis-, Ring- oder Waffeldiagramm verwendet werden sollte. Hier sind einige Artikel zu diesem Thema:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -177,11 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Recherchiere, um mehr Informationen zu dieser schwierigen Entscheidung zu finden.
+Recherchiere selbst weiter, um mehr über diese knifflige Entscheidung zu erfahren.
 
 ## Aufgabe
 
-[Probiere es in Excel aus](assignment.md)
+[Probiere es in Excel aus](../../11-visualization-proportions/assignment.md)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

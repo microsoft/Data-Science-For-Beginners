@@ -1,26 +1,34 @@
-## Napíšte prípadovú štúdiu o etike dát
+## Napíšte prípadovú štúdiu o etike údajov
 
 ## Pokyny
 
-Naučili ste sa o rôznych [výzvach etiky dát](README.md#2-ethics-challenges) a videli ste niekoľko príkladov [prípadových štúdií](README.md#3-case-studies), ktoré odrážajú výzvy etiky dát v reálnych situáciách.
+Naučili ste sa o rôznych [výzvach v oblasti etiky údajov](README.md#2-ethics-challenges) a videli ste niekoľko príkladov [prípadových štúdií](README.md#3-case-studies) o výzvach v oblasti etiky údajov v skutočnom svete.
 
-V tejto úlohe napíšete vlastnú prípadovú štúdiu, ktorá odráža výzvu etiky dát z vašej vlastnej skúsenosti alebo z relevantného reálneho kontextu, ktorý poznáte. Stačí postupovať podľa týchto krokov:
+V tejto úlohe napíšete vlastnú prípadovú štúdiu o výzve v oblasti etiky údajov, s ktorou ste sa stretli, alebo o výzve zo skutočného sveta, ktorú dobre poznáte. Postupujte podľa týchto krokov:
 
-1. `Vyberte výzvu etiky dát`. Pozrite si [príklady z lekcie](README.md#2-ethics-challenges) alebo preskúmajte online príklady, ako napríklad [Deon Checklist](https://deon.drivendata.org/examples/) pre inšpiráciu.
+1. `Pick a Data Ethics Challenge`. Pozrite si [príklady z lekcie](README.md#2-ethics-challenges) alebo vyhľadajte online príklady, napríklad [kontrolný zoznam Deon](https://deon.drivendata.org/examples/) pre inšpiráciu.
 
-2. `Opíšte príklad z reálneho sveta`. Zamyslite sa nad situáciou, o ktorej ste počuli (správy, výskumná štúdia atď.) alebo ktorú ste zažili (lokálna komunita), kde sa táto konkrétna výzva vyskytla. Premýšľajte o otázkach etiky dát súvisiacich s touto výzvou – a diskutujte o potenciálnych škodách alebo neúmyselných dôsledkoch, ktoré vznikajú kvôli tomuto problému. Bonusové body: zamyslite sa nad možnými riešeniami alebo procesmi, ktoré by tu mohli byť aplikované na elimináciu alebo zmiernenie negatívneho dopadu tejto výzvy.
+2. `Describe a Real World Example`. Určte, koho sa situácia dotýka, aké údaje sa zhromažďovali, kto rozhodoval a aké sú aspoň dve možné škody. Oddeľte doložené fakty od vlastnej interpretácie. Navrhnite spôsob zmiernenia každej škody, uveďte, kto ho zrealizuje, a vysvetlite, ako overíte, či pomáha. Uveďte jedno zostávajúce riziko.
 
-3. `Poskytnite zoznam súvisiacich zdrojov`. Zdieľajte jeden alebo viac zdrojov (odkazy na článok, osobný blogový príspevok alebo obrázok, online výskumný dokument atď.), ktoré dokazujú, že išlo o skutočný prípad. Bonusové body: zdieľajte zdroje, ktoré tiež ukazujú potenciálne škody a dôsledky z incidentu, alebo zdôrazňujú pozitívne kroky podniknuté na zabránenie jeho opakovaniu.
+3. `Provide a Related Resources list`. Zdieľajte jeden alebo viac zdrojov (odkazy na článok, osobný blogový príspevok, obrázok, online výskumnú prácu a podobne) ktoré dokazujú, že išlo o skutočnú udalosť. Body navyše získate za zdieľanie zdrojov, ktoré zároveň poukazujú na možné škody a následky incidentu alebo zdôrazňujú pozitívne kroky podniknuté na zabránenie jeho opakovaniu.
 
 
 
 ## Hodnotiace kritériá
 
-Vynikajúce | Dostatočné | Potrebuje zlepšenie
+Uveďte dátum a aspoň jeden primárny zdroj (napríklad rozhodnutie regulačného orgánu alebo zverejnenú správu organizácie). Neuvádzajte súkromné osobné údaje zo svojej vlastnej skúsenosti.
+
+Vynikajúce | Dostatočné | Vyžaduje zlepšenie
 --- | --- | -- |
-Identifikované sú jedna alebo viac výziev etiky dát. <br/> <br/> Prípadová štúdia jasne opisuje incident z reálneho sveta, ktorý odráža túto výzvu, a zdôrazňuje nežiaduce dôsledky alebo škody, ktoré spôsobil. <br/><br/> Existuje aspoň jeden prepojený zdroj, ktorý dokazuje, že sa to stalo. | Identifikovaná je jedna výzva etiky dát. <br/><br/> Aspoň jeden relevantný škodlivý dôsledok je stručne diskutovaný. <br/><br/> Diskusia je však obmedzená alebo chýba dôkaz o reálnom výskyte. | Identifikovaná je výzva etiky dát. <br/><br/> Opis alebo zdroje však dostatočne neodrážajú výzvu alebo nedokazujú jej výskyt v reálnom svete. |
+Určuje zainteresované strany, dve škody, datované dôkazy, dve konkrétne opatrenia na zmiernenie a zostávajúce riziko; rozlišuje fakty od interpretácie | Opisuje doložený incident, zainteresované strany, aspoň jednu škodu a uskutočniteľné opatrenie na jej zmiernenie | Chýbajú podporné dôkazy, dotknuté osoby alebo uskutočniteľné opatrenie na zmiernenie |
+
+## Príklad prístupu k uvedeniu zdrojov
+
+Pri dohode FTC s Facebookom z roku 2019 uvedenej v lekcii citujte rozhodnutie FTC, nie neskoršie porušenie ochrany údajov. Vysvetlite riziká nezverejneného zdieľania údajov a neúčinného súhlasu; navrhnite obmedzenie zhromažďovania údajov a nezávisle auditovaný proces získavania súhlasu. Audit môže overiť súlad s pravidlami, ale sám osebe nedokazuje, že používatelia rozumejú všetkým dôsledkom.
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

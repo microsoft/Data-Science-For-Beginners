@@ -1,37 +1,42 @@
-# Tehtävä: Tieteenalojen skenaariot
+# Tehtävä: datatieteen skenaariot
 
-Tässä ensimmäisessä tehtävässä pyydämme sinua pohtimaan joitakin tosielämän prosesseja tai ongelmia eri ongelma-alueilla ja sitä, kuinka voit parantaa niitä käyttämällä tieteenalan prosessia. Mieti seuraavia kysymyksiä:
+Tässä ensimmäisessä tehtävässä pyydämme sinua pohtimaan jotakin todellisen elämän prosessia tai ongelmaa eri ongelma-alueilla ja sitä, miten voit parantaa sitä datatieteen prosessin avulla. Mieti seuraavia kysymyksiä:
 
-1. Mitä dataa voit kerätä?
-1. Kuinka keräisit sen?
-1. Kuinka tallentaisit datan? Kuinka suurta data todennäköisesti on?
-1. Mitä oivalluksia tästä datasta voisi saada? Mitä päätöksiä voisimme tehdä datan perusteella?
+1. Mitä tietoja voit kerätä?
+1. Miten keräisit ne?
+1. Miten tallentaisit tiedot? Kuinka paljon tietoa todennäköisesti kertyy?
+1. Mitä oivalluksia voisit saada näistä tiedoista? Millaisia päätöksiä voisimme tehdä niiden perusteella?
+1. Mikä on tarvittava vähimmäismäärä tietoa, kuka voi antaa suostumuksen, kenellä on pääsy tietoihin ja milloin poistat ne? Miten ehdotettu päätös voisi asettaa jonkun epäedulliseen asemaan?
 
-Yritä miettiä 3 erilaista ongelmaa/prosessia ja kuvaile yllä olevat kohdat jokaiselle ongelma-alueelle.
+Yritä miettiä kolmea erilaista ongelmaa/tai prosessia ja kuvaile yllä mainitut asiat kunkin ongelma-alueen osalta.
 
-Tässä on joitakin ongelma-alueita ja ongelmia, jotka voivat auttaa sinua pääsemään alkuun:
+Tässä on esimerkkejä ongelma-alueista ja ongelmista, joiden avulla pääset alkuun:
 
-1. Kuinka voit käyttää dataa parantaaksesi lasten koulutusta kouluissa?
-1. Kuinka voit käyttää dataa pandemian aikaisen rokotuksen hallintaan?
-1. Kuinka voit käyttää dataa varmistaaksesi, että olet tuottelias työssäsi?
+1. Miten voit käyttää tietoja koulujen lasten koulutusprosessin parantamiseen?
+1. Miten voit käyttää tietoja rokotusten hallintaan pandemian aikana?
+1. Miten voit käyttää tietoja varmistaaksesi, että olet työssäsi tuottava?
 
 ## Ohjeet
 
-Täytä seuraava taulukko (korvaa ehdotetut ongelma-alueet omillasi tarvittaessa):
+Täytä seuraava taulukko (korvaa tarvittaessa ehdotetut ongelma-alueet omillasi):
 
-| Ongelma-alue | Ongelma | Mitä dataa kerätä | Kuinka tallentaa data | Mitä oivalluksia/päätöksiä voimme tehdä | 
-|--------------|---------|-------------------|-----------------------|-----------------------------------------|
-| Koulutus     |         |                   |                       |                                         |
-| Rokotus      |         |                   |                       |                                         |
-| Tuottavuus   |         |                   |                       |                                         |
+| Ongelma-alue | Ongelma | Kerättävät tiedot | Tietojen tallennustapa | Oivallukset/tehtävät päätökset | 
+|----------------|---------|-----------------------|-----------------------|--------------------------------------|
+| Koulutus | | | | |
+| Rokottaminen | | | | |
+| Tuottavuus | | | | |
 
 ## Arviointikriteerit
 
-Erinomainen | Riittävä | Parannettavaa
+Erinomainen | Riittävä | Kaipaa parannusta
 --- | --- | -- |
-On onnistuttu tunnistamaan järkevät datalähteet, datan tallennustavat ja mahdolliset päätökset/oivallukset kaikille ongelma-alueille | Joitakin ratkaisun osa-alueita ei ole kuvattu yksityiskohtaisesti, datan tallennusta ei ole käsitelty, vähintään 2 ongelma-aluetta on kuvattu | Vain osia dataratkaisusta on kuvattu, vain yksi ongelma-alue on käsitelty.
+Kolme ongelma-aluetta sisältää kysymyksen, keruumenetelmän ja tallennuksen/säilytyssuunnitelman, perustellun oivalluksen, suostumuksen ja haittojen lieventämisen | Vähintään kahdella ongelma-alueella on toteuttamiskelpoiset tiedot ja päätökset, mutta yksityisyydensuoja tai tulkinta on puutteellinen | Vain yksi ongelma-alue, tai tietojen keräämistä ja päätöksiä ei ole perusteltu |
+
+Katso [esimerkkiskenaariot](solution/assignment.md) kun olet ensin laatinut omasi. Todellisten henkilötietojen keräämistä ei vaadita.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,264 +1,289 @@
-# Úvod do datové etiky
+# Úvod do etiky dat
 
 |![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/02-Ethics.728d166895302ab0.webp)|
 |:---:|
-| Etika datové vědy - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
+| Etika datové vědy – _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 
 ---
 
-Jsme všichni datoví občané žijící ve světě plném dat.
+Všichni jsme občany datového světa, v němž jsou data všudypřítomná.
 
-Tržní trendy naznačují, že do roku 2022 bude 1 z 3 velkých organizací nakupovat a prodávat svá data prostřednictvím online [tržišť a burz](https://www.gartner.com/smarterwithgartner/gartner-top-10-trends-in-data-and-analytics-for-2020/). Jako **vývojáři aplikací** zjistíme, že je snazší a levnější integrovat poznatky založené na datech a automatizaci řízenou algoritmy do každodenních uživatelských zkušeností. Ale jak se AI stává všudypřítomnou, budeme také muset pochopit potenciální škody způsobené [zneužitím](https://www.youtube.com/watch?v=TQHs8SA1qpk) těchto algoritmů ve velkém měřítku.
+Datová tržiště umožňují organizacím vyměňovat si datové soubory. Jako **vývojáři aplikací**, můžeme do uživatelských prostředí integrovat poznatky založené na datech a automatizaci řízenou algoritmy, ale samotná dostupnost nezaručuje oprávnění k použití, kvalitu ani vhodnost. Musíme také zvážit možné škody, když se algoritmy používají ve velkém měřítku.
 
-Trendy naznačují, že do roku 2025 budeme generovat a spotřebovávat více než [180 zettabytů](https://www.statista.com/statistics/871513/worldwide-data-created/) dat. Pro **datové vědce** tento výbuch informací poskytuje bezprecedentní přístup k osobním a behaviorálním datům. S tím přichází moc vytvářet podrobné uživatelské profily a jemně ovlivňovat rozhodování – často způsoby, které podporují [iluzi svobodné volby](https://www.datasciencecentral.com/the-pareto-set-and-the-paradox-of-choice/). Zatímco to může být použito k nasměrování uživatelů k preferovaným výsledkům, také to vyvolává zásadní otázky o ochraně dat, autonomii a etických hranicích algoritmického vlivu.
+Pro **datové vědce**, umožňují rozsáhlé soubory osobních a behaviorálních údajů podrobné profilování. Takové profily mohou ovlivňovat rozhodnutí, aniž by lidé chápali jakým způsobem. To vyvolává otázky týkající se soukromí, autonomie, informovaného souhlasu a toho, zda je vůbec nutné údaje shromažďovat. Zde uvedené principy nezávisí na konkrétní předpovědi celosvětového objemu dat.
 
-Datová etika je nyní _nezbytným zábradlím_ pro datovou vědu a inženýrství, které nám pomáhá minimalizovat potenciální škody a nechtěné důsledky našich akcí založených na datech. [Gartnerův Hype Cycle pro AI](https://www.gartner.com/smarterwithgartner/2-megatrends-dominate-the-gartner-hype-cycle-for-artificial-intelligence-2020/) identifikuje relevantní trendy v digitální etice, odpovědné AI a správě AI jako klíčové faktory pro větší megatrendy kolem _demokratizace_ a _industrializace_ AI.
+Etika dat je _nezbytnou pojistkou_ pro datovou vědu a inženýrství, která nám pomáhá minimalizovat možné škody a nezamýšlené důsledky. Následující ilustrace společnosti Gartner z roku 2020 je historickým příkladem zájmu odvětví o tyto otázky, nikoli aktuální předpovědí.
 
-![Gartnerův Hype Cycle pro AI - 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
+![Hype Cycle společnosti Gartner pro AI – 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
 
-V této lekci prozkoumáme fascinující oblast datové etiky – od základních konceptů a výzev po případové studie a aplikované koncepty AI, jako je správa – které pomáhají vytvořit kulturu etiky v týmech a organizacích pracujících s daty a AI.
-
-
+V této lekci prozkoumáme fascinující oblast etiky dat – od základních pojmů a výzev až po případové studie a praktické koncepty AI, jako je řízení – které pomáhají zavádět etickou kulturu v týmech a organizacích pracujících s daty a AI.
 
 
-## [Kvíz před přednáškou](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
+
+
+## Cíle výuky a předpoklady
+
+Navážeme na proces datové vědy z lekce 01, abychom určili, koho se mohou rozhodnutí dotknout, rozlišili etické obavy od právních závěrů a navrhli praktická ochranná opatření. Není potřeba programovat ani mít účet. Historické příklady ilustrují principy; nejde o aktuální právní poradenství.
+
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
 
 ## Základní definice
 
-Začněme pochopením základní terminologie.
+Začněme tím, že si vysvětlíme základní terminologii.
 
-Slovo "etika" pochází z [řeckého slova "ethikos"](https://en.wikipedia.org/wiki/Ethics) (a jeho kořene "ethos"), což znamená _charakter nebo morální povaha_. 
+Slovo „etika“ pochází z [řeckého slova „ethikos“](https://en.wikipedia.org/wiki/Ethics) (a jeho kořene „ethos“) ve významu _charakter či mravní povaha_. 
 
-**Etika** se týká sdílených hodnot a morálních principů, které řídí naše chování ve společnosti. Etika není založena na zákonech, ale na široce přijímaných normách toho, co je "správné vs. špatné". Nicméně etické úvahy mohou ovlivnit iniciativy korporátní správy a vládní regulace, které vytvářejí více pobídek k dodržování pravidel.
+**Etika** se zabývá sdílenými hodnotami a morálními principy, které řídí naše chování ve společnosti. Etika se nezakládá na zákonech, ale na
+široce přijímaných normách toho, co je „správné a špatné“. Etické aspekty však mohou ovlivňovat iniciativy v oblasti správy a řízení společností i vládní regulace, které vytvářejí větší motivaci k dodržování pravidel.
 
-**Datová etika** je [nová odnož etiky](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1), která "studuje a hodnotí morální problémy související s _daty, algoritmy a odpovídajícími praktikami_". Zde se **"data"** zaměřují na akce související s generováním, zaznamenáváním, kurátorstvím, zpracováním, šířením, sdílením a používáním, **"algoritmy"** se zaměřují na AI, agenty, strojové učení a roboty a **"praktiky"** se zaměřují na témata jako odpovědné inovace, programování, hacking a etické kodexy.
+**Etika dat** je [novým odvětvím etiky](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1) které „zkoumá a hodnotí morální problémy související s _daty, algoritmy a souvisejícími postupy_". Zde se pojem **"data"** vztahuje k činnostem spojeným s vytvářením, zaznamenáváním, správou, zpracováním, šířením, sdílením a používáním dat, **"algoritmy"** se týkají AI, agentů, strojového učení a robotů a **"postupy"** se týkají témat, jako jsou odpovědné inovace, programování, hacking a etické kodexy.
 
-**Aplikovaná etika** je [praktická aplikace morálních úvah](https://en.wikipedia.org/wiki/Applied_ethics). Je to proces aktivního zkoumání etických otázek v kontextu _reálných akcí, produktů a procesů_ a přijímání nápravných opatření, aby tyto zůstaly v souladu s našimi definovanými etickými hodnotami.
+**Aplikovaná etika** je [praktickým uplatněním morálních hledisek](https://en.wikipedia.org/wiki/Applied_ethics). Jde o proces zkoumání etických problémů v _reálných činnostech, produktech a procesech_, a následného přijímání nápravných opatření, která je udržují v souladu s našimi etickými hodnotami.
 
-**Kultura etiky** se týká [_operacionalizace_ aplikované etiky](https://hbr.org/2019/05/how-to-design-an-ethical-organization), aby bylo zajištěno, že naše etické principy a praktiky jsou přijímány konzistentním a škálovatelným způsobem napříč celou organizací. Úspěšné kultury etiky definují etické principy na úrovni celé organizace, poskytují smysluplné pobídky k dodržování pravidel a posilují normy etiky tím, že podporují a zesilují požadované chování na každé úrovni organizace.
+**Etická kultura** se zabývá [_uvedením do praxe_ aplikované etiky](https://hbr.org/2019/05/how-to-design-an-ethical-organization) a zajišťuje, aby se naše etické principy a postupy důsledně a v rozšiřitelném měřítku uplatňovaly v celé organizaci. Úspěšné etické kultury definují etické principy platné pro celou organizaci, poskytují smysluplné pobídky k jejich dodržování a posilují etické normy tím, že podporují a rozvíjejí žádoucí chování na všech úrovních organizace.
 
 
-## Koncepty etiky
+## Etické koncepty
 
-V této sekci budeme diskutovat koncepty jako **sdílené hodnoty** (principy) a **etické výzvy** (problémy) pro datovou etiku – a prozkoumáme **případové studie**, které vám pomohou pochopit tyto koncepty v reálných kontextech.
+V této části probereme koncepty, jako jsou **sdílené hodnoty** (principy) a **etické výzvy** (problémy) v oblasti etiky dat – a prozkoumáme **případové studie** které vám pomohou pochopit tyto koncepty v reálných souvislostech.
 
-### 1. Principy etiky
+### 1. Etické principy
 
-Každá strategie datové etiky začíná definováním _etických principů_ – "sdílených hodnot", které popisují přijatelné chování a řídí souladné akce v našich projektech zaměřených na data a AI. Tyto principy můžete definovat na individuální nebo týmové úrovni. Nicméně většina velkých organizací je stanovuje v _etickém AI_ prohlášení nebo rámci, který je definován na korporátní úrovni a důsledně prosazován napříč všemi týmy.
+Každá strategie etiky dat začíná definováním _etických principů_ – „sdílených hodnot“, které popisují přijatelné chování a určují, jak mají naše projekty s daty a AI postupovat v souladu s pravidly. Lze je definovat na úrovni jednotlivce nebo týmu. Většina velkých organizací je však uvádí v _etické AI_ a formuluje je v poslání či rámci stanoveném na podnikové úrovni a důsledně uplatňovaném ve všech týmech.
 
-**Příklad:** Prohlášení Microsoftu o [odpovědné AI](https://www.microsoft.com/en-us/ai/responsible-ai) zní: _"Jsme odhodláni k rozvoji AI řízené etickými principy, které staví lidi na první místo"_ – identifikující 6 etických principů v rámci níže:
+**Příklad:** Poslání společnosti Microsoft v oblasti [odpovědné AI](https://www.microsoft.com/en-us/ai/responsible-ai) zní: _"Zavázali jsme se k rozvoji AI řízené etickými principy, které staví člověka na první místo"_ – níže uvedený rámec určuje 6 etických principů:
 
-![Odpovědná AI v Microsoftu](https://docs.microsoft.com/en-gb/azure/cognitive-services/personalizer/media/ethics-and-responsible-use/ai-values-future-computed.png)
+![Odpovědná AI ve společnosti Microsoft](https://docs.microsoft.com/en-gb/azure/cognitive-services/personalizer/media/ethics-and-responsible-use/ai-values-future-computed.png)
 
-Pojďme si stručně prozkoumat tyto principy. _Transparentnost_ a _odpovědnost_ jsou základní hodnoty, na kterých jsou postaveny ostatní principy – začněme tedy zde:
+Pojďme si tyto principy krátce představit. _Transparentnost_ a _odpovědnost_ jsou základní hodnoty, na kterých stojí ostatní principy – začněme tedy jimi:
 
-* [**Odpovědnost**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) činí praktiky _odpovědnými_ za jejich operace s daty a AI a za dodržování těchto etických principů.
-* [**Transparentnost**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) zajišťuje, že akce s daty a AI jsou _srozumitelné_ (interpretovatelné) pro uživatele, vysvětlující co a proč za rozhodnutími.
-* [**Spravedlnost**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) – zaměřuje se na zajištění, že AI zachází _se všemi lidmi_ spravedlivě, řešící jakékoli systémové nebo implicitní socio-technické předsudky v datech a systémech.
-* [**Spolehlivost a bezpečnost**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – zajišťuje, že AI se chová _konzistentně_ s definovanými hodnotami, minimalizuje potenciální škody nebo nechtěné důsledky.
-* [**Soukromí a bezpečnost**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – jde o pochopení původu dat a poskytování _ochrany soukromí dat_ uživatelům.
-* [**Inkluzivita**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – jde o navrhování AI řešení s úmyslem, přizpůsobující je tak, aby splňovala _širokou škálu lidských potřeb_ a schopností.
+* [**Odpovědnost**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) činí odborníky _odpovědnými_ za jejich činnost v oblasti dat a AI a za dodržování těchto etických principů.
+* [**Transparentnost**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) zajišťuje, že činnosti týkající se dat a AI jsou pro uživatele _srozumitelné_ (interpretovatelné) a že vysvětlují, co se děje a proč se přijímají daná rozhodnutí.
+* [**Spravedlnost**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) – jejím cílem je zajistit, aby AI přistupovala ke _všem lidem_ spravedlivě a aby se řešila případná systémová či implicitní sociotechnická zkreslení v datech a systémech.
+* [**Spolehlivost a bezpečnost**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – zajišťují, že se AI chová _konzistentně_ v souladu s definovanými hodnotami a minimalizuje možné škody či nezamýšlené důsledky.
+* [**Soukromí a zabezpečení**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – jejich součástí je porozumění původu a historii dat a poskytování _ochrany soukromí uživatelů a souvisejících záruk_ uživatelům.
+* [**Inkluzivita**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – jejím cílem je záměrně navrhovat řešení AI a přizpůsobovat je tak, aby vyhovovala _široké škále lidských potřeb_ a schopností.
 
-> 🚨 Zamyslete se nad tím, jaké by mohlo být vaše prohlášení o datové etice. Prozkoumejte rámce etické AI od jiných organizací – zde jsou příklady od [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles) a [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/). Jaké sdílené hodnoty mají společné? Jak se tyto principy vztahují k AI produktům nebo průmyslu, ve kterém působí?
+> 🚨 Zamyslete se nad tím, jak by mohlo znít vaše poslání v oblasti etiky dat. Prozkoumejte rámce etické AI dalších organizací – příklady najdete u společností [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles)a [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/). Jaké sdílené hodnoty mají společné? Jak tyto principy souvisejí s produkty AI nebo odvětvím, v němž působí?
 
-### 2. Výzvy etiky
+### 2. Etické výzvy
 
-Jakmile máme definované etické principy, dalším krokem je vyhodnotit naše akce s daty a AI, zda jsou v souladu s těmito sdílenými hodnotami. Zamyslete se nad svými akcemi ve dvou kategoriích: _sběr dat_ a _návrh algoritmů_. 
+Jakmile definujeme etické principy, dalším krokem je vyhodnotit naše činnosti související s daty a AI a zjistit, zda jsou v souladu s těmito sdílenými hodnotami. Zamyslete se nad svými činnostmi ve dvou kategoriích: _shromažďování dat_ a _návrh algoritmů_. 
 
-Při sběru dat budou akce pravděpodobně zahrnovat **osobní údaje** nebo osobně identifikovatelné informace (PII) pro identifikovatelné živé jednotlivce. To zahrnuje [různé položky neosobních dat](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en), které _společně_ identifikují jednotlivce. Etické výzvy se mohou týkat _ochrany dat_, _vlastnictví dat_ a souvisejících témat, jako je _informovaný souhlas_ a _práva duševního vlastnictví_ uživatelů.
+Při shromažďování dat se činnosti pravděpodobně budou týkat **osobních údajů** nebo osobně identifikovatelných údajů (PII) o identifikovatelných žijících osobách. Patří sem [různé položky neosobních údajů](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en) které _v souhrnu_ umožňují určit totožnost jednotlivce. Etické výzvy mohou souviset s _ochranou soukromí při práci s daty_, _vlastnictvím dat_, a souvisejícími tématy, jako jsou _informovaný souhlas_ a _práva duševního vlastnictví_ uživatelů.
 
-Při návrhu algoritmů budou akce zahrnovat sběr a kurátorství **datových sad**, poté jejich použití k trénování a nasazení **datových modelů**, které předpovídají výsledky nebo automatizují rozhodování v reálných kontextech. Etické výzvy mohou vzniknout z _předsudků v datových sadách_, _problémů s kvalitou dat_, _nespravedlnosti_ a _zkreslení_ v algoritmech – včetně některých problémů, které jsou systémové povahy.
+Při návrhu algoritmů se budou činnosti týkat shromažďování a správy **datových souborů**, a jejich následného použití k trénování a nasazení **datových modelů** které předpovídají výsledky nebo automatizují rozhodnutí v reálných situacích. Etické výzvy mohou vznikat v souvislosti se _zkreslením datových souborů_, _kvalitou dat_ problémy, _nespravedlností_ a _zkresleným zobrazováním skutečnosti_ v algoritmech – včetně problémů, které mají systémovou povahu.
 
-V obou případech etické výzvy zdůrazňují oblasti, kde naše akce mohou narazit na konflikt s našimi sdílenými hodnotami. Abychom tyto obavy detekovali, zmírnili, minimalizovali nebo eliminovali, musíme klást morální otázky typu "ano/ne" související s našimi akcemi a poté přijmout nápravná opatření podle potřeby. Podívejme se na některé etické výzvy a morální otázky, které vyvolávají:
+V obou případech etické výzvy upozorňují na oblasti, v nichž se naše činy mohou dostat do konfliktu se sdílenými hodnotami. Abychom tyto problémy odhalili, zmírnili, minimalizovali nebo odstranili, musíme si klást morální otázky typu „ano/ne“ týkající se našich činností a podle potřeby přijmout nápravná opatření. Podívejme se na některé etické výzvy a morální otázky, které vyvolávají:
 
 
 #### 2.1 Vlastnictví dat
 
-Sběr dat často zahrnuje osobní údaje, které mohou identifikovat subjekty dat. [Vlastnictví dat](https://permission.io/blog/data-ownership) se týká _kontroly_ a [_uživatelských práv_](https://permission.io/blog/data-ownership) souvisejících s vytvářením, zpracováním a šířením dat. 
+Shromažďování dat často zahrnuje osobní údaje, které mohou identifikovat subjekty údajů. [Vlastnictví dat](https://permission.io/blog/data-ownership) se týká _kontroly_ a [_práv uživatelů_](https://permission.io/blog/data-ownership) souvisejících s vytvářením, zpracováním a šířením dat. 
 
-Morální otázky, které musíme klást, jsou: 
- * Kdo vlastní data? (uživatel nebo organizace)
- * Jaká práva mají subjekty dat? (např. přístup, vymazání, přenositelnost)
+Musíme si položit tyto morální otázky: 
+
+ * Kdo vlastní data? (uživatel, nebo organizace)
+ * Jaká práva mají subjekty údajů? (např. přístup, výmaz, přenositelnost)
  * Jaká práva mají organizace? (např. oprava škodlivých uživatelských recenzí)
 
 #### 2.2 Informovaný souhlas
 
-[Informovaný souhlas](https://legaldictionary.net/informed-consent/) definuje akt, kdy uživatelé souhlasí s akcí (např. sběrem dat) s _plným pochopením_ relevantních faktů, včetně účelu, potenciálních rizik a alternativ. 
+[Informovaný souhlas](https://legaldictionary.net/informed-consent/) označuje situaci, kdy uživatelé souhlasí s určitou činností (například se shromažďováním dat) a přitom mají _úplné informace_ o relevantních skutečnostech, včetně účelu, možných rizik a alternativ. 
 
-Otázky k prozkoumání zde jsou:
- * Dal uživatel (subjekt dat) povolení ke sběru a použití dat?
- * Rozuměl uživatel účelu, pro který byla data sbírána?
- * Rozuměl uživatel potenciálním rizikům z jejich účasti?
+Zde se můžeme zabývat těmito otázkami:
+
+ * Udělit uživatel (subjekt údajů) souhlas se shromažďováním a používáním dat?
+ * Rozuměl uživatel účelu, pro který byla data shromážděna?
+ * Rozuměl uživatel možným rizikům spojeným se svou účastí?
 
 #### 2.3 Duševní vlastnictví
 
-[Duševní vlastnictví](https://en.wikipedia.org/wiki/Intellectual_property) se týká nehmotných výtvorů vzniklých z lidské iniciativy, které mohou _mít ekonomickou hodnotu_ pro jednotlivce nebo firmy. 
+[Duševní vlastnictví](https://en.wikipedia.org/wiki/Intellectual_property) označuje nehmotné výtvory vzniklé lidskou činností, které mohou mít _ekonomickou hodnotu_ pro jednotlivce či podniky. 
 
-Otázky k prozkoumání zde jsou:
- * Měla sbíraná data ekonomickou hodnotu pro uživatele nebo firmu?
- * Má zde **uživatel** duševní vlastnictví?
- * Má zde **organizace** duševní vlastnictví?
+Zde se můžeme zabývat těmito otázkami:
+
+ * Měla shromážděná data ekonomickou hodnotu pro uživatele nebo podnik?
+ * Má **uživatel** v tomto případě práva duševního vlastnictví?
+ * Má **organizace** v tomto případě práva duševního vlastnictví?
  * Pokud tato práva existují, jak je chráníme?
 
-#### 2.4 Ochrana dat
+#### 2.4 Ochrana soukromí při práci s daty
 
-[Ochrana dat](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) nebo informační soukromí se týká zachování soukromí uživatelů a ochrany identity uživatelů ve vztahu k osobně identifikovatelným informacím. 
+[Ochrana soukromí při práci s daty](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) neboli informační soukromí označuje zachování soukromí uživatelů a ochranu jejich totožnosti při nakládání s osobně identifikovatelnými údaji. 
 
-Otázky k prozkoumání zde jsou:
- * Jsou osobní data uživatelů zabezpečena proti hackům a únikům?
- * Jsou data uživatelů přístupná pouze autorizovaným uživatelům a kontextům?
- * Je anonymita uživatelů zachována při sdílení nebo šíření dat?
- * Může být uživatel de-identifikován z anonymizovaných datových sad?
+Zde se můžeme zabývat těmito otázkami:
+
+ * Jsou (osobní) údaje uživatelů zabezpečené proti hackerským útokům a únikům?
+ * Mají k údajům uživatelů přístup pouze oprávnění uživatelé a pouze v povolených situacích?
+ * Zachovává se anonymita uživatelů při sdílení nebo šíření dat?
+ * Může někdo znovu určit totožnost osoby propojením tohoto datového souboru s dalšími informacemi?
 
 
 #### 2.5 Právo být zapomenut
 
-[Právo být zapomenut](https://en.wikipedia.org/wiki/Right_to_be_forgotten) nebo [právo na vymazání](https://www.gdpreu.org/right-to-be-forgotten/) poskytuje uživatelům dodatečnou ochranu osobních dat. Konkrétně dává uživatelům právo požadovat smazání nebo odstranění osobních dat z internetových vyhledávání a jiných míst, _za specifických okolností_ – umožňující jim nový začátek online bez toho, aby byly jejich minulé akce proti nim použity.
+Právo [být zapomenut](https://en.wikipedia.org/wiki/Right_to_be_forgotten) neboli [právo na výmaz](https://www.gdpreu.org/right-to-be-forgotten/) poskytuje uživatelům další ochranu osobních údajů. Konkrétně jim dává právo požádat o vymazání nebo odstranění osobních údajů z internetových vyhledávání a dalších míst, _za určitých okolností_ – a umožňuje jim tak začít na internetu znovu, aniž by jim byly připomínány jejich minulé činy.
 
-Otázky k prozkoumání zde jsou:
- * Umožňuje systém subjektům dat požadovat vymazání?
- * Měl by odvolání souhlasu uživatele spustit automatické vymazání?
- * Byla data sbírána bez souhlasu nebo nezákonnými prostředky?
- * Jsme v souladu s vládními regulacemi pro ochranu dat?
+Zde se můžeme zabývat těmito otázkami:
+
+ * Umožňuje systém subjektům údajů požádat o výmaz?
+ * Mělo by odvolání souhlasu uživatele automaticky spustit výmaz dat?
+ * Byla data shromážděna bez souhlasu nebo nezákonným způsobem?
+ * Dodržujeme vládní předpisy na ochranu soukromí při práci s daty?
 
 
-#### 2.6 Předsudky v datových sadách
+#### 2.6 Zkreslení datových souborů
 
-Předsudky v datových sadách nebo [předsudky při sběru](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) se týkají výběru _nereprezentativního_ podmnožiny dat pro vývoj algoritmů, což vytváří potenciální nespravedlnost ve výsledcích pro různé skupiny. Typy předsudků zahrnují výběrové nebo vzorkovací předsudky, dobrovolnické předsudky a předsudky nástrojů. 
+Zkreslení datového souboru neboli [zkreslení výběru](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) se týká výběru _nereprezentativní_ podmnožiny dat pro vývoj algoritmu, což může vést k nespravedlivým výsledkům pro různé skupiny. Mezi typy zkreslení patří zkreslení výběrem či vzorkováním, zkreslení dobrovolníků a zkreslení měřicích nástrojů. 
 
-Otázky k prozkoumání zde jsou:
- * Rekrutovali jsme reprezentativní sadu subjektů dat?
- * Testovali jsme naši sbíranou nebo kurátorovanou datovou sadu na různé předsudky?
- * Můžeme zmírnit nebo odstranit jakékoli objevené předsudky?
+Zde se můžeme zabývat těmito otázkami:
+
+ * Získali jsme reprezentativní skupinu subjektů údajů?
+ * Testovali jsme shromážděný nebo sestavený datový soubor na různá zkreslení?
+ * Můžeme zjištěná zkreslení zmírnit nebo odstranit?
 
 #### 2.7 Kvalita dat
 
-[Kvalita dat](https://lakefs.io/data-quality-testing/) se zaměřuje na validitu kurátorované datové sady použité k vývoji našich algoritmů, kontroluje, zda funkce a záznamy splňují požadavky na úroveň přesnosti a konzistence potřebné pro náš AI účel.
+[Kvalita dat](https://lakefs.io/data-quality-testing/) se zabývá platností upraveného datového souboru používaného k vývoji našich algoritmů a ověřuje, zda jeho vlastnosti a záznamy splňují požadovanou úroveň přesnosti a konzistence pro zamýšlený účel AI.
 
-Otázky k prozkoumání zde jsou:
- * Zachytili jsme validní _funkce
-* Jsou informace zachyceny _přesně_ tak, aby odrážely realitu?
+Zde se můžeme zabývat těmito otázkami:
+
+ * Zaznamenali jsme platné _vlastnosti_ pro náš případ použití?
+ * Byla data zaznamenávána _konzistentně_ z různých zdrojů dat?
+ * Je datový soubor _úplný_ pro různé podmínky či scénáře?
+ * Jsou zaznamenané informace _přesné_ a odpovídají skutečnosti?
 
 #### 2.8 Spravedlnost algoritmů
 
-[Spravedlnost algoritmů](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) zkoumá, zda návrh algoritmu systematicky nediskriminuje určité podskupiny subjektů, což může vést k [potenciálním škodám](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) v _alokaci_ (kdy jsou zdroje odmítnuty nebo zadrženy pro danou skupinu) a _kvalitě služeb_ (kdy AI není tak přesná pro některé podskupiny jako pro jiné).
+[Spravedlnost algoritmů](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) ověřuje, zda návrh algoritmu systematicky nediskriminuje určité podskupiny subjektů údajů, což může vést k [možným škodám](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) při _přidělování_ (zdrojů, které jsou této skupině odepřeny nebo zadržovány,) a _kvalitě služeb_ (kdy je AI pro některé podskupiny méně přesná než pro jiné). 
 
-Otázky k zamyšlení:
-* Hodnotili jsme přesnost modelu pro různé podskupiny a podmínky?
-* Zkoumali jsme systém kvůli potenciálním škodám (např. stereotypizaci)?
-* Můžeme upravit data nebo přeškolit modely, abychom zmírnili identifikované škody?
+Zde se můžeme zabývat těmito otázkami:
 
-Prozkoumejte zdroje, jako jsou [kontrolní seznamy spravedlnosti AI](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA), abyste se dozvěděli více.
+ * Vyhodnotili jsme přesnost modelu pro různé podskupiny a podmínky?
+ * Prověřili jsme systém z hlediska možných škod (např. stereotypizace)?
+ * Můžeme upravit data nebo modely znovu natrénovat, abychom zmírnili zjištěné škody?
 
-#### 2.9 Zkreslení dat
+Další informace najdete například v materiálech [kontrolní seznamy spravedlnosti AI](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA) .
 
-[Zkreslení dat](https://www.sciencedirect.com/topics/computer-science/misrepresentation) se zaměřuje na otázku, zda komunikujeme poznatky z poctivě hlášených dat klamavým způsobem, abychom podpořili požadovaný narativ.
+#### 2.9 Zkreslené zobrazování skutečnosti
 
-Otázky k zamyšlení:
-* Hlášíme neúplná nebo nepřesná data?
-* Vizualizujeme data způsobem, který vede k zavádějícím závěrům?
-* Používáme selektivní statistické techniky k manipulaci s výsledky?
-* Existují alternativní vysvětlení, která mohou nabídnout jiný závěr?
+[Zkreslené zobrazování dat](https://www.sciencedirect.com/topics/computer-science/misrepresentation) se zabývá otázkou, zda sdělujeme poznatky z poctivě vykázaných dat klamavým způsobem, abychom podpořili žádoucí výklad. 
+
+Zde se můžeme zabývat těmito otázkami:
+
+ * Uvádíme neúplná nebo nepřesná data?
+ * Vizualizujeme data způsobem, který vede k zavádějícím závěrům?
+ * Používáme selektivní statistické metody k manipulaci s výsledky?
+ * Existují alternativní vysvětlení, která by mohla vést k jinému závěru?
 
 #### 2.10 Svobodná volba
 
-[Iluze svobodné volby](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) nastává, když systémy "architektury volby" používají algoritmy rozhodování k ovlivnění lidí, aby přijali preferovaný výsledek, zatímco jim zdánlivě dávají možnosti a kontrolu. Tyto [temné vzory](https://www.darkpatterns.org/) mohou způsobit sociální a ekonomické škody uživatelům. Protože rozhodnutí uživatelů ovlivňují profily chování, tyto akce mohou potenciálně řídit budoucí volby, které mohou zesílit nebo rozšířit dopad těchto škod.
+K [iluzi svobodné volby](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) dochází, když „architektura voleb“ systému využívá algoritmy pro rozhodování k tomu, aby lidi nenápadně směrovala k preferovanému výsledku, a přitom budila dojem, že jim nabízí možnosti a kontrolu. Tyto [temné vzorce](https://www.darkpatterns.org/) mohou uživatelům způsobit sociální a ekonomickou újmu. Protože rozhodnutí uživatelů ovlivňují profily jejich chování, mohou tyto postupy určovat budoucí volby a zesilovat nebo rozšiřovat dopad takových škod.
 
-Otázky k zamyšlení:
-* Rozuměl uživatel důsledkům svého rozhodnutí?
-* Byl uživatel informován o (alternativních) možnostech a jejich výhodách a nevýhodách?
-* Může uživatel později zvrátit automatizované nebo ovlivněné rozhodnutí?
+Zde se můžeme zabývat těmito otázkami:
+
+ * Rozuměl uživatel důsledkům svého rozhodnutí?
+ * Věděl uživatel o (alternativních) možnostech a výhodách i nevýhodách každé z nich?
+ * Může uživatel později zvrátit automatizovanou nebo ovlivněnou volbu?
 
 ### 3. Případové studie
 
-Abychom uvedli tyto etické výzvy do kontextu reálného světa, je užitečné podívat se na případové studie, které zdůrazňují potenciální škody a důsledky pro jednotlivce a společnost, pokud jsou tyto etické problémy přehlíženy.
+Abychom tyto etické výzvy zasadili do skutečného kontextu, je užitečné podívat se na případové studie, které poukazují na možné škody a důsledky pro jednotlivce i společnost, pokud se takové etické prohřešky přehlížejí. 
 
 Zde je několik příkladů:
 
-| Etická výzva | Případová studie | 
+| Etická výzva | Případová studie  | 
 |--- |--- |
-| **Informovaný souhlas** | 1972 - [Studie syfilis v Tuskegee](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) - Afroameričtí muži, kteří se studie zúčastnili, byli slibováni bezplatnou lékařskou péči, _ale byli podvedeni_ výzkumníky, kteří jim neřekli o jejich diagnóze ani o dostupnosti léčby. Mnoho subjektů zemřelo a jejich partneři nebo děti byli ovlivněni; studie trvala 40 let. | 
-| **Ochrana dat** | 2007 - [Netflix data prize](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) poskytla výzkumníkům _10M anonymizovaných hodnocení filmů od 50K zákazníků_, aby pomohla zlepšit doporučovací algoritmy. Výzkumníci však byli schopni propojit anonymizovaná data s osobně identifikovatelnými daty v _externích datových sadách_ (např. komentáře na IMDb) - efektivně "de-anonymizovali" některé předplatitele Netflixu.|
-| **Sběr dat s předsudky** | 2013 - Město Boston [vyvinulo Street Bump](https://www.boston.gov/transportation/street-bump), aplikaci, která umožnila občanům hlásit výmoly, což městu poskytlo lepší údaje o silnicích pro identifikaci a opravu problémů. Nicméně [lidé z nižších příjmových skupin měli menší přístup k autům a telefonům](https://hbr.org/2013/04/the-hidden-biases-in-big-data), což jejich problémy na silnicích činilo v této aplikaci neviditelnými. Vývojáři spolupracovali s akademiky na _problémech spravedlivého přístupu a digitálních rozdílů_. |
-| **Spravedlnost algoritmů** | 2018 - MIT [Gender Shades Study](http://gendershades.org/overview.html) hodnotila přesnost AI produktů pro klasifikaci pohlaví, odhalila mezery v přesnosti pro ženy a osoby jiné barvy pleti. [Apple Card z roku 2019](https://www.wired.com/story/the-apple-card-didnt-see-genderand-thats-the-problem/) se zdála nabízet méně úvěru ženám než mužům. Oba případy ilustrují problémy algoritmické zaujatosti vedoucí k socio-ekonomickým škodám.|
-| **Zkreslení dat** | 2020 - [Ministerstvo zdravotnictví státu Georgia zveřejnilo grafy COVID-19](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening), které se zdály zavádět občany ohledně trendů potvrzených případů s nechronologickým uspořádáním na ose x. To ilustruje zkreslení prostřednictvím vizualizačních triků. |
-| **Iluze svobodné volby** | 2020 - Vzdělávací aplikace [ABCmouse zaplatila 10M USD za urovnání stížnosti FTC](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/), kde byli rodiče uvězněni v platbách za předplatné, které nemohli zrušit. To ilustruje temné vzory v architektuře volby, kde byli uživatelé ovlivněni směrem k potenciálně škodlivým rozhodnutím. |
-| **Ochrana dat a práva uživatelů** | 2021 - Facebook [Únik dat](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) odhalil data 530M uživatelů, což vedlo k urovnání ve výši 5B USD s FTC. Nicméně odmítl informovat uživatele o úniku, čímž porušil práva uživatelů na transparentnost a přístup k datům. |
+| **Informovaný souhlas** | 1972 - [Tuskegee study syfilis](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) Afroamerickým mužům, kteří se studie účastnili, byla slíbena bezplatná lékařská péče, _ale byli oklamáni_ výzkumníky, kteří je neinformovali o jejich diagnóze ani o dostupnosti léčby. Mnoho účastníků zemřelo a jejich partneři či děti byli také zasaženi; studie trvala 40 let. | 
+| **Ochrana soukromí dat** |  2007 – [datová soutěž Netflixu](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) poskytla výzkumníkům _10 milionů anonymizovaných hodnocení filmů od 50 tisíc zákazníků_ za účelem zlepšení algoritmů doporučování. Výzkumníci však dokázali propojit anonymizovaná data s osobními údaji v _externích souborech dat_ (například v komentářích na IMDb) a tak některé předplatitele Netflixu fakticky „deanonymizovat“.|
+| **Zkreslení při sběru dat**  | 2013 – město Boston [vyvinulo aplikaci Street Bump](https://www.boston.gov/transportation/street-bump), která občanům umožňovala hlásit výmoly, díky čemuž město získávalo lepší údaje o silnicích a mohlo problémy najít a opravit. Jenže [lidé s nižšími příjmy měli horší přístup k autům a telefonům](https://hbr.org/2013/04/the-hidden-biases-in-big-data), takže problémy s jejich silnicemi zůstávaly v této aplikaci neviditelné. Vývojáři spolupracovali s akademiky na _řešení nerovného přístupu a digitální propasti_ v zájmu spravedlnosti. |
+| **Algoritmická spravedlnost** | 2018 – studie [Gender Shades](http://gendershades.org/overview.html) měřila rozdíly v chybovosti mezi hodnocenými skupinami podle odstínu pleti a binárního pohlaví v komerčních klasifikátorech. Samostatné stížnosti z roku 2019 týkající se karty Apple Card vznesly obavy ohledně spravedlnosti; [vyšetřování newyorského regulačního úřadu z roku 2021](https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202103231) však **nenašlo** důkazy o nezákonné diskriminaci, odhalilo ale nedostatky v transparentnosti a zákaznickém servisu. Rozlišujte mezi obviněním, naměřeným rozdílem a právním závěrem. |
+| **Zkreslování dat** | 2020 – [Ministerstvo zdravotnictví státu Georgia zveřejnilo grafy o covidu-19](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening) které zřejmě uváděly občany v omyl ohledně trendů potvrzených případů tím, že na ose x nebyly údaje seřazeny chronologicky. Jde o příklad zkreslování pomocí grafických triků. |
+| **Iluze svobodné volby** | 2020 – výuková aplikace [ABCmouse zaplatila $10 milionů dolarů za vyřešení stížnosti FTC](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/) v níž byli rodiče nuceni platit za předplatné, které nemohli zrušit. Jde o temné vzorce v architektuře volby, které uživatele směrovaly k potenciálně škodlivým rozhodnutím. |
+| **Ochrana soukromí dat a práva uživatelů** | 2021 – zprávy o tom, že [došlo k úniku dat Facebooku týkajících se více než 530 milionů uživatelů](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) vyvolaly otázky ohledně informování a transparentnosti. Příčinou samostatné dohody o [2019 $pokutě FTC ve výši 5 miliard dolarů za porušení ochrany soukromí](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook)však nebyly. Rozlišujte mezi doloženými událostmi, právními závěry a vlastním etickým hodnocením. |
 
-Chcete prozkoumat více případových studií? Podívejte se na tyto zdroje:
-* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - etické dilemata napříč různými odvětvími.
-* [Kurz etiky datové vědy](https://www.coursera.org/learn/data-science-ethics#syllabus) - prozkoumány významné případové studie.
-* [Kde se věci pokazily](https://deon.drivendata.org/examples/) - kontrolní seznam Deon s příklady.
+Chcete prozkoumat další případové studie? Podívejte se na tyto zdroje:
 
-> 🚨 Zamyslete se nad případovými studiemi, které jste viděli - zažili jste nebo byli ovlivněni podobnou etickou výzvou ve svém životě? Dokážete si představit alespoň jednu další případovou studii, která ilustruje jednu z etických výzev, o kterých jsme v této sekci diskutovali?
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) – etická dilemata z různých odvětví. 
+* [Kurz Etika datové vědy](https://www.coursera.org/learn/data-science-ethics#syllabus) – rozbor významných případových studií.
+* [Kde se věci pokazily](https://deon.drivendata.org/examples/) – kontrolní seznam deon s příklady
+
+> 🚨 Zamyslete se nad případovými studiemi, se kterými jste se setkali – zažili jste podobnou etickou výzvu ve svém životě nebo se vás nějak dotkla? Napadá vás alespoň jedna další případová studie, která ilustruje některou z etických výzev probíraných v této části?
 
 ## Aplikovaná etika
 
-Hovořili jsme o etických konceptech, výzvách a případových studiích v kontextu reálného světa. Ale jak začít _aplikovat_ etické principy a postupy ve svých projektech? A jak _zprovoznit_ tyto postupy pro lepší řízení? Pojďme prozkoumat některá řešení z reálného světa:
+Mluvili jsme o etických konceptech, výzvách a případových studiích ze skutečného světa. Jak ale začít _uplatňovat_ etické zásady a postupy v našich projektech? A jak tyto postupy _uvést do praxe_ pro lepší správu a řízení? Podívejme se na řešení z praxe: 
 
 ### 1. Profesní kodexy
 
-Profesní kodexy nabízejí jednu možnost, jak organizace mohou "motivovat" členy k podpoře svých etických principů a poslání. Kodexy jsou _morálními pokyny_ pro profesní chování, které pomáhají zaměstnancům nebo členům činit rozhodnutí v souladu s principy jejich organizace. Jsou však účinné pouze tehdy, pokud členové dobrovolně dodržují; mnoho organizací však nabízí další odměny a sankce, aby motivovaly členy k dodržování.
+Profesní kodexy představují jednu z možností, jak mohou organizace „motivovat“ členy k dodržování etických zásad a poslání organizace. Kodexy jsou _morálními pokyny_ pro profesní chování, které zaměstnancům či členům pomáhají rozhodovat se v souladu se zásadami jejich organizace. Jejich účinnost závisí na dobrovolném dodržování ze strany členů; mnoho organizací však nabízí další odměny a sankce, aby členy k dodržování motivovaly.
 
-Příklady zahrnují:
+Příklady:
 
-* [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) Etický kodex
-* [Data Science Association](http://datascienceassn.org/code-of-conduct.html) Kodex chování (vytvořen 2013)
-* [ACM Code of Ethics and Professional Conduct](https://www.acm.org/code-of-ethics) (od roku 1993)
+ * [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) etický kodex
+ * [Data Science Association](http://datascienceassn.org/code-of-conduct.html) kodex chování (vytvořen v roce 2013)
+ * [Etický kodex a kodex profesního chování ACM](https://www.acm.org/code-of-ethics) (platí od roku 1993)
 
-> 🚨 Jste členem profesní organizace pro inženýry nebo datové vědce? Prozkoumejte jejich web, zda definují profesní kodex etiky. Co říká o jejich etických principech? Jak motivují členy k dodržování kodexu?
+> 🚨 Jste členem profesní organizace zaměřené na technické obory nebo datovou vědu? Navštivte její web a zjistěte, zda má profesní etický kodex. Co to vypovídá o jejích etických zásadách? Jak členy „motivuje“ k dodržování kodexu?
 
 ### 2. Etické kontrolní seznamy
 
-Zatímco profesní kodexy definují požadované _etické chování_ od praktikujících, mají [známé omezení](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) při vynucování, zejména u rozsáhlých projektů. Místo toho mnoho odborníků na datovou vědu [prosazuje kontrolní seznamy](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md), které mohou **propojit principy s praxí** deterministickým a akceschopným způsobem.
+Profesní kodexy sice definují požadované _etické chování_ od odborníků, mají však [známé nedostatky](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) při prosazování, zejména u rozsáhlých projektů. Mnozí odborníci na datovou vědu proto [doporučují používat kontrolní seznamy](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md), které mohou **propojit zásady s praxí** konkrétnějším a lépe proveditelným způsobem. 
 
-Kontrolní seznamy převádějí otázky na úkoly "ano/ne", které lze zprovoznit, což umožňuje jejich sledování jako součást standardních pracovních postupů při vydávání produktů.
+Kontrolní seznamy převádějí otázky na úkoly typu „ano/ne“, které lze uvést do praxe a sledovat jako součást standardního procesu vydávání produktu. 
 
-Příklady zahrnují:
-* [Deon](https://deon.drivendata.org/) - obecný kontrolní seznam etiky dat vytvořený na základě [doporučení z průmyslu](https://deon.drivendata.org/#checklist-citations) s nástrojem příkazového řádku pro snadnou integraci.
-* [Kontrolní seznam auditu ochrany soukromí](https://cyber.harvard.edu/ecommerce/privacyaudit.html) - poskytuje obecné pokyny pro nakládání s informacemi z právního a sociálního hlediska.
-* [Kontrolní seznam spravedlnosti AI](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) - vytvořený odborníky na AI na podporu přijetí a integrace kontrol spravedlnosti do vývojových cyklů AI.
-* [22 otázek pro etiku v datech a AI](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) - otevřenější rámec, strukturovaný pro počáteční zkoumání etických problémů v designu, implementaci a organizačních kontextech.
+Příklady:
 
-### 3. Etické regulace
+ * [Deon](https://deon.drivendata.org/) – univerzální kontrolní seznam etiky dat vytvořený na základě [doporučení z oboru](https://deon.drivendata.org/#checklist-citations) s nástrojem příkazového řádku pro snadné začlenění.
+ * [Kontrolní seznam pro audit ochrany soukromí](https://cyber.harvard.edu/ecommerce/privacyaudit.html) – nabízí obecné pokyny pro nakládání s informacemi z hlediska právních a společenských rizik.
+ * [Kontrolní seznam pro spravedlnost AI](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) – vytvořili jej odborníci na AI, aby podpořili zavádění a začleňování kontrol spravedlnosti do vývojových cyklů AI.
+ * [22 otázek k etice v datech a AI](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) – otevřenější rámec určený k prvotnímu prozkoumání etických problémů při návrhu, implementaci a v organizačním kontextu.
 
-Etika je o definování sdílených hodnot a dělání správné věci _dobrovolně_. **Dodržování předpisů** je o _dodržování zákona_, pokud je definován. **Řízení** obecně pokrývá všechny způsoby, jakými organizace fungují, aby prosazovaly etické principy a dodržovaly stanovené zákony.
+### 3. Etické předpisy
 
-Dnes řízení probíhá ve dvou formách v rámci organizací. Za prvé, jde o definování **etických principů AI** a zavedení postupů pro zprovoznění přijetí napříč všemi projekty souvisejícími s AI v organizaci. Za druhé, jde o dodržování všech vládou nařízených **regulací ochrany dat** pro regiony, ve kterých organizace působí.
+Etika se zabývá vymezováním sdílených hodnot a konáním správných věcí _dobrovolně_. **Dodržování předpisů** znamená _jednat v souladu se zákonem_ tam, kde je to stanoveno. **Správa a řízení** v širším smyslu zahrnují všechny způsoby, jimiž organizace prosazují etické zásady a dodržují platné zákony.
 
-Příklady regulací ochrany dat a soukromí:
+Správa a řízení mají dnes v organizacích dvě podoby. Zaprvé jde o vymezení zásad **etické AI** a zavedení postupů, které umožní jejich uplatňování ve všech projektech souvisejících s AI v organizaci. Zadruhé jde o dodržování všech vládou stanovených předpisů na ochranu **dat** v regionech, kde organizace působí.
 
-* `1974`, [US Privacy Act](https://www.justice.gov/opcl/privacy-act-1974) - reguluje _sběr, použití a zveřejnění_ osobních informací federální vládou.
-* `1996`, [US Health Insurance Portability & Accountability Act (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) - chrání osobní zdravotní údaje.
-* `1998`, [US Children's Online Privacy Protection Act (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) - chrání soukromí dat dětí mladších 13 let.
-* `2018`, [General Data Protection Regulation (GDPR)](https://gdpr-info.eu/) - poskytuje práva uživatelů, ochranu dat a soukromí.
-* `2018`, [California Consumer Privacy Act (CCPA)](https://www.oag.ca.gov/privacy/ccpa) - dává spotřebitelům více _práv_ nad jejich (osobními) daty.
-* `2021`, Čína [Zákon o ochraně osobních údajů](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) právě schválila, čímž vytvořila jednu z nejsilnějších regulací online ochrany dat na světě.
+Příklady předpisů na ochranu dat a soukromí:
 
-> 🚨 Evropská unie definovala GDPR (General Data Protection Regulation), který zůstává jednou z nejvlivnějších regulací ochrany dat dnes. Věděli jste, že také definuje [8 práv uživatelů](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) na ochranu digitálního soukromí a osobních dat občanů? Zjistěte, co to jsou a proč jsou důležitá.
+ * `1974`, [Americký zákon o ochraně soukromí](https://www.justice.gov/opcl/privacy-act-1974) – upravuje _shromažďování, používání a zpřístupňování osobních údajů._ federální vládou.
+ * `1996`, [Americký zákon o přenositelnosti a odpovědnosti zdravotního pojištění (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) – chrání osobní zdravotní údaje.
+ * `1998`, [Americký zákon o ochraně soukromí dětí na internetu (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) – chrání soukromí údajů dětí mladších 13 let.
+ * `2018`, [Obecné nařízení o ochraně osobních údajů (GDPR)](https://gdpr-info.eu/) – zajišťuje práva uživatelů a ochranu dat i soukromí.
+ * `2018`, [Kalifornský zákon o ochraně soukromí spotřebitelů (CCPA)](https://www.oag.ca.gov/privacy/ccpa) poskytuje spotřebitelům více _práv_ k jejich (osobním) údajům.
+ * `2021`, čínský [zákon o ochraně osobních údajů](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) byl přijat a vstoupil v platnost 1. listopadu 2021. Jde o historický milník, nikoli o souhrn všech aktuálních povinností. Ověřte si, jaké znění zákona a pokyny regulačních orgánů platí pro vaši jurisdikci a k danému datu.
+
+> 🚨 Evropská unie přijala GDPR, (obecné nařízení o ochraně osobních údajů,) které dnes patří k nejvlivnějším předpisům na ochranu soukromí dat. Věděli jste, že také vymezuje [8 práv uživatelů](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) na ochranu digitálního soukromí a osobních údajů občanů? Zjistěte, o jaká práva jde a proč jsou důležitá.
+
 
 ### 4. Etická kultura
 
-Všimněte si, že stále existuje nehmotná mezera mezi _dodržováním předpisů_ (dělání dostatečného pro splnění "litery zákona") a řešením [systémových problémů](https://www.coursera.org/learn/data-science-ethics/home/week/4) (jako je zkostnatělost, informační asymetrie a distribuční nespravedlnost), které mohou urychlit zneužití AI.
+Všimněte si, že mezi _dodržováním předpisů_ (– tedy tím, že se „splní požadavky zákona“ –) a řešením [systémových problémů](https://www.coursera.org/learn/data-science-ethics/home/week/4) (jako jsou zkostnatělost, informační asymetrie a nerovné rozdělování) zůstává nehmotná propast, která může urychlit zneužívání AI. 
 
-To druhé vyžaduje [spolupráci na definování etických kultur](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f), které budují emocionální spojení a konzistentní sdílené hodnoty _napříč organizacemi_ v průmyslu. To vyžaduje více [formalizovaných kultur etiky dat](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) v organizacích - umožňující _komukoli_ [zatáhnout za Andon šňůru](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (aby včas upozornil na etické problémy) a učinit _etické hodnocení_ (např. při náboru) klíčovým kritériem pro formování týmů v projektech AI.
+To druhé vyžaduje [společné přístupy k vytváření etické kultury](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f) budující emocionální vazby a trvalé sdílené hodnoty _napříč organizacemi_ v daném odvětví. K tomu je zapotřebí více [formalizovaných kultur etiky dat](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) v organizacích, které umožňují _komukoli_ zatáhnout za [Andonovu šňůru](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (a včas upozornit na etické obavy) během procesu, a také začlenit _etická hodnocení_ (například při náboru) jako jedno z hlavních kritérií sestavování týmů pro projekty AI.
 
 ---
+
 ## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
-## Přehled a samostudium
 
-Kurzy a knihy pomáhají pochopit základní etické koncepty a výzvy, zatímco případové studie a nástroje pomáhají s aplikovanými etickými postupy v kontextu reálného světa. Zde je několik zdrojů, kde začít.
-* [Machine Learning For Beginners](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) - lekce o spravedlnosti od Microsoftu.
-* [Principy odpovědné AI](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) - bezplatná vzdělávací cesta od Microsoft Learn.
-* [Etika a datová věda](https://resources.oreilly.com/examples/0636920203964) - e-kniha od O'Reilly (M. Loukides, H. Mason a kol.)
-* [Etika datové vědy](https://www.coursera.org/learn/data-science-ethics#syllabus) - online kurz od University of Michigan.
-* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - případové studie od University of Texas.
+## Opakování a samostudium 
 
-# Zadání
+Kurzy a knihy pomáhají porozumět základním etickým konceptům a výzvám, zatímco případové studie a nástroje pomáhají uplatňovat etické postupy v reálném světě. Zde je několik zdrojů, kterými můžete začít.
 
-[Vypracujte případovou studii o etice dat](assignment.md)
+* [Strojové učení pro začátečníky](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) – lekce o spravedlnosti od Microsoftu.
+* [Zásady odpovědné AI](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) – bezplatná vzdělávací cesta od Microsoft Learn.
+* [Etika a datová věda](https://resources.oreilly.com/examples/0636920203964) – elektronická kniha od O’Reilly (M. Loukides, H. Mason a další)
+* [Etika datové vědy](https://www.coursera.org/learn/data-science-ethics#syllabus) – online kurz Michiganské univerzity.
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) – případové studie Texaské univerzity.
+
+## Zadání
+
+[Napište případovou studii z etiky dat](assignment.md)
 
 ---
 
-**Upozornění**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za závazný zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

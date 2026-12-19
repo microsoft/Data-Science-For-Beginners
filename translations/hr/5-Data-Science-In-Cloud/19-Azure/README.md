@@ -1,304 +1,380 @@
-# Data Science u oblaku: Put "Azure ML SDK"
+# Znanost o podacima u oblaku: Azure Machine Learning SDK v2
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hr/19-DataScience-Cloud.177b38fb86301fc6.webp)|
-|:---:|
-| Data Science u oblaku: Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+## Uvod
 
-Sadržaj:
+U 18. lekciji upotrijebili ste Azure Machine Learning Studio za opis
+eksperimenta treniranja. Ovdje isti klasični zadatak tablične klasifikacije opisujete u
+Pythonu. Platforma je i dalje **Azure Machine Learning**, a ne druga
+usluga umjetne inteligencije.
 
-- [Data Science u oblaku: Put "Azure ML SDK"](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Pre-lecture kviz](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [1. Uvod](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.1 Što je Azure ML SDK?](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.2 Projekt predviđanja zatajenja srca i uvod u skup podataka](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [2. Treniranje modela pomoću Azure ML SDK-a](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.1 Kreiranje Azure ML radnog prostora](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.2 Kreiranje računalnog instance](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.3 Učitavanje skupa podataka](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.4 Kreiranje bilježnica](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.5 Treniranje modela](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.1 Postavljanje radnog prostora, eksperimenta, računalnog klastera i skupa podataka](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.2 Konfiguracija AutoML-a i treniranje](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [3. Implementacija modela i korištenje krajnje točke pomoću Azure ML SDK-a](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.1 Spremanje najboljeg modela](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.2 Implementacija modela](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.3 Korištenje krajnje točke](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [🚀 Izazov](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Post-lecture kviz](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Pregled i samostalno učenje](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Zadatak](../../../../5-Data-Science-In-Cloud/19-Azure)
+Počnite lokalno: možete provjeriti podatke i stvoriti SDK objekte bez prijave
+i trošenja novca. Treniranje i neobavezna implementacija zasebni su, izričito
+odobreni koraci. **Izvanmrežne provjere ne dokazuju da posao u oblaku ili krajnja točka
+rade.**
 
-## [Pre-lecture kviz](https://ff-quizzes.netlify.app/en/ds/quiz/36)
+[Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ds/quiz/36)
 
-## 1. Uvod
+## Ciljevi učenja
 
-### 1.1 Što je Azure ML SDK?
+Povezat ćete faze prikupljanja, analize i održavanja životnog ciklusa s
+verzioniranim resursima Azure ML-a. Verzija je imenovana snimka koja omogućuje
+utvrđivanje ulaznih podataka koji su proizveli rezultat.
 
-Data znanstvenici i AI developeri koriste Azure Machine Learning SDK za izgradnju i pokretanje radnih tijekova strojnog učenja pomoću Azure Machine Learning usluge. Možete komunicirati s uslugom u bilo kojem Python okruženju, uključujući Jupyter Notebooks, Visual Studio Code ili vaš omiljeni Python IDE.
+Na kraju ćete moći pripremiti podjelu koja uzima u obzir curenje podataka, opisati ograničeni AutoML
+posao, pratiti podrijetlo podataka/posla/okruženja/modela te objasniti kako testirati i
+ukloniti neobaveznu upravljanu krajnju točku s autentifikacijom.
 
-Ključna područja SDK-a uključuju:
+## Temeljni pojmovi
 
-- Istraživanje, pripremu i upravljanje životnim ciklusom vaših skupova podataka koji se koriste u eksperimentima strojnog učenja.
-- Upravljanje resursima u oblaku za praćenje, zapisivanje i organizaciju vaših eksperimenata strojnog učenja.
-- Treniranje modela lokalno ili korištenjem resursa u oblaku, uključujući treniranje modela ubrzano GPU-om.
-- Korištenje automatiziranog strojnog učenja, koje prihvaća parametre konfiguracije i podatke za treniranje. Automatski iterira kroz algoritme i postavke hiperparametara kako bi pronašao najbolji model za predviđanja.
-- Implementacija web usluga za pretvaranje vaših treniranih modela u RESTful usluge koje se mogu koristiti u bilo kojoj aplikaciji.
+Ciljna varijabla `DEATH_EVENT` znači **smrt tijekom praćenja među pacijentima sa zatajenjem
+srca**. Ne znači srčani udar ni nastup zatajenja srca. Ovaj
+mali povijesni skup podataka služi za učenje, a ne za dijagnozu, trijažu ili liječenje.
+Različita razdoblja praćenja i odabrana populacija ograničavaju mogućnost generalizacije.
 
-[Više o Azure Machine Learning SDK-u](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+Iz prediktora izostavljamo `time` (trajanje praćenja) jer ono nije poznato u
+predloženom početnom trenutku predviđanja. Njegovo uklanjanje ne pretvara ovu vježbu
+u validirani klinički model. U [18. lekciji](../18-Low-Code/README.md) potražite
+značenja značajki, podatke o izvoru i odgovarajuće postavke u Studiju.
 
-U [prethodnoj lekciji](../18-Low-Code/README.md), vidjeli smo kako trenirati, implementirati i koristiti model na način s malo ili bez koda. Koristili smo skup podataka o zatajenju srca za generiranje modela predviđanja zatajenja srca. U ovoj lekciji ćemo učiniti isto, ali koristeći Azure Machine Learning SDK.
-
-![project-schema](../../../../5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG)
-
-### 1.2 Projekt predviđanja zatajenja srca i uvod u skup podataka
-
-Pogledajte [ovdje](../18-Low-Code/README.md) uvod u projekt predviđanja zatajenja srca i skup podataka.
-
-## 2. Treniranje modela pomoću Azure ML SDK-a
-### 2.1 Kreiranje Azure ML radnog prostora
-
-Radi jednostavnosti, radit ćemo u jupyter bilježnici. To podrazumijeva da već imate radni prostor i računalni instance. Ako već imate radni prostor, možete odmah prijeći na odjeljak 2.3 Kreiranje bilježnice.
-
-Ako ne, slijedite upute u odjeljku **2.1 Kreiranje Azure ML radnog prostora** u [prethodnoj lekciji](../18-Low-Code/README.md) za kreiranje radnog prostora.
-
-### 2.2 Kreiranje računalnog instance
-
-U [Azure ML radnom prostoru](https://ml.azure.com/) koji smo ranije kreirali, idite na izbornik za računalne resurse i vidjet ćete različite dostupne računalne resurse.
-
-![compute-instance-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/compute-instance-1.PNG)
-
-Kreirajmo računalni instance za postavljanje jupyter bilježnice. 
-1. Kliknite na gumb + New. 
-2. Dajte ime svom računalnom instanceu.
-3. Odaberite opcije: CPU ili GPU, veličinu VM-a i broj jezgri.
-4. Kliknite na gumb Create.
-
-Čestitamo, upravo ste kreirali računalni instance! Koristit ćemo ovaj računalni instance za kreiranje bilježnice u odjeljku [Kreiranje bilježnica](../../../../5-Data-Science-In-Cloud/19-Azure).
-
-### 2.3 Učitavanje skupa podataka
-Pogledajte [prethodnu lekciju](../18-Low-Code/README.md) u odjeljku **2.3 Učitavanje skupa podataka** ako još niste učitali skup podataka.
-
-### 2.4 Kreiranje bilježnica
-
-> **_NAPOMENA:_** Za sljedeći korak možete kreirati novu bilježnicu od nule ili možete učitati [bilježnicu koju smo kreirali](../../../../5-Data-Science-In-Cloud/19-Azure/notebook.ipynb) u vašem Azure ML Studiju. Za učitavanje, jednostavno kliknite na izbornik "Notebook" i učitajte bilježnicu.
-
-Bilježnice su vrlo važan dio procesa data znanosti. Mogu se koristiti za provođenje analize istraživačkih podataka (EDA), pozivanje računalnog klastera za treniranje modela, pozivanje klastera za inferenciju za implementaciju krajnje točke.
-
-Za kreiranje bilježnice, trebamo računalni čvor koji poslužuje instancu jupyter bilježnice. Vratite se na [Azure ML radni prostor](https://ml.azure.com/) i kliknite na Računalni instance. Na popisu računalnih instanci trebali biste vidjeti [računalni instance koji smo ranije kreirali](../../../../5-Data-Science-In-Cloud/19-Azure). 
-
-1. U odjeljku Applications kliknite na opciju Jupyter. 
-2. Označite okvir "Yes, I understand" i kliknite na gumb Continue.
-![notebook-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-1.PNG)
-3. Ovo bi trebalo otvoriti novu karticu preglednika s vašom instancom jupyter bilježnice. Kliknite na gumb "New" za kreiranje bilježnice.
-
-![notebook-2](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-2.PNG)
-
-Sada kada imamo bilježnicu, možemo započeti treniranje modela pomoću Azure ML SDK-a.
-
-### 2.5 Treniranje modela
-
-Prije svega, ako ikada imate sumnju, pogledajte [dokumentaciju Azure ML SDK-a](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Sadrži sve potrebne informacije za razumijevanje modula koje ćemo vidjeti u ovoj lekciji.
-
-#### 2.5.1 Postavljanje radnog prostora, eksperimenta, računalnog klastera i skupa podataka
-
-Trebate učitati `workspace` iz konfiguracijske datoteke koristeći sljedeći kod:
-
-```python
-from azureml.core import Workspace
-ws = Workspace.from_config()
+```text
+source CSV + checksum → fixed train/test split → versioned training data
+                                            → AutoML parent/child jobs
+                                            → resolved training environment
+                                            → versioned MLflow model
+                                            → optional HTTPS deployment
 ```
 
-Ovo vraća objekt tipa `Workspace` koji predstavlja radni prostor. Zatim trebate kreirati `experiment` koristeći sljedeći kod:
+## 1. Pripremite lokalno okruženje
 
-```python
-from azureml.core import Experiment
-experiment_name = 'aml-experiment'
-experiment = Experiment(ws, experiment_name)
-```
-Za dobivanje ili kreiranje eksperimenta iz radnog prostora, zatražite eksperiment koristeći ime eksperimenta. Ime eksperimenta mora imati 3-36 znakova, početi slovom ili brojem i može sadržavati samo slova, brojeve, donje crte i crtice. Ako eksperiment nije pronađen u radnom prostoru, kreira se novi eksperiment.
+Za bilježnice upotrijebite Python okruženje kolegija. Instalirajte dodatni
+[profil za oblak](../../../../5-Data-Science-In-Cloud/19-Azure/requirements.txt) u izolirano okruženje, a ne u
+okruženje koje pokreće produkcijsku aplikaciju. Python 3.10–3.13 ispunjava
+zahtjeve tih klijentskih paketa; daljinski upravljano okruženje za treniranje AutoML-a
+zasebno je okruženje.
 
-Sada trebate kreirati računalni klaster za treniranje koristeći sljedeći kod. Imajte na umu da ovaj korak može potrajati nekoliko minuta. 
+Stabilna javna izdanja provjerena **11. prosinca 2026.** su
+`azure-ai-ml==1.35.2` i `azure-identity==1.27.1`. „SDK v2” označava generaciju API-ja;
+verzija paketa `1.x` ne **čini** ga SDK-om v1. Više se ne upotrebljava povučeni
+`azureml.core`/`azureml-sdk` pristup. Nemojte kopirati njegove primjere za `AutoMLConfig`,
+`AciWebservice` ili `Model.deploy` u ovu bilježnicu.
 
-```python
-from azureml.core.compute import AmlCompute
+Iz `5-Data-Science-In-Cloud/19-Azure`:
 
-aml_name = "heart-f-cluster"
-try:
-    aml_compute = AmlCompute(ws, aml_name)
-    print('Found existing AML compute context.')
-except:
-    print('Creating new AML compute context.')
-    aml_config = AmlCompute.provisioning_configuration(vm_size = "Standard_D2_v2", min_nodes=1, max_nodes=3)
-    aml_compute = AmlCompute.create(ws, name = aml_name, provisioning_configuration = aml_config)
-    aml_compute.wait_for_completion(show_output = True)
-
-cts = ws.compute_targets
-compute_target = cts[aml_name]
+```console
+python -m pip install -r requirements.txt
+python -m unittest discover -s . -p test_cloud_workflow.py -v
 ```
 
-Skup podataka možete dobiti iz radnog prostora koristeći ime skupa podataka na sljedeći način:
+Ovi testovi stvaraju i serijaliziraju stvarne SDK entitete uz blokiranu mrežnu komunikaciju.
+Također odbacuju neispravne ulazne podatke za predviđanje. Ne provode autentifikaciju, ne šalju
+poslove i ne provjeravaju dopuštenja za uslugu.
 
-```python
-dataset = ws.datasets['heart-failure-records']
-df = dataset.to_pandas_dataframe()
-df.describe()
-```
-#### 2.5.2 Konfiguracija AutoML-a i treniranje
+### Nabavite i pripremite podatke
 
-Za postavljanje konfiguracije AutoML-a koristite [AutoMLConfig klasu](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.automlconfig(class)?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Preuzmite [ZIP arhivu UCI Heart Failure Clinical Records](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)
+i izdvojite `heart_failure_clinical_records_dataset.csv` u `artifacts/source`.
+Iste bajtove možete nabaviti i iz [Kaggleova zrcala kolegija](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
+Nemojte prenositi osobne podatke pacijenata. Bajtovi izvora provjereni su prema ovom SHA-256 sažetku:
 
-Kako je opisano u dokumentaciji, postoji mnogo parametara s kojima možete eksperimentirati. Za ovaj projekt koristit ćemo sljedeće parametre:
-
-- `experiment_timeout_minutes`: Maksimalno vrijeme (u minutama) koje je eksperimentu dopušteno da traje prije nego što se automatski zaustavi i rezultati automatski postanu dostupni.
-- `max_concurrent_iterations`: Maksimalan broj istovremenih iteracija treniranja dopuštenih za eksperiment.
-- `primary_metric`: Primarna metrika koja se koristi za određivanje statusa eksperimenta.
-- `compute_target`: Cilj računalnog resursa Azure Machine Learning za pokretanje eksperimenta automatiziranog strojnog učenja.
-- `task`: Vrsta zadatka koji se pokreće. Vrijednosti mogu biti 'classification', 'regression' ili 'forecasting' ovisno o vrsti problema automatiziranog strojnog učenja koji se rješava.
-- `training_data`: Podaci za treniranje koji će se koristiti unutar eksperimenta. Trebali bi sadržavati značajke za treniranje i stupac oznaka (opcionalno stupac težina uzorka).
-- `label_column_name`: Ime stupca oznaka.
-- `path`: Puna putanja do mape projekta Azure Machine Learning.
-- `enable_early_stopping`: Hoće li se omogućiti rano zaustavljanje ako se rezultat ne poboljšava u kratkom roku.
-- `featurization`: Indikator za automatsko provođenje koraka featurizacije ili ne, ili korištenje prilagođene featurizacije.
-- `debug_log`: Datoteka za zapisivanje informacija o otklanjanju pogrešaka.
-
-```python
-from azureml.train.automl import AutoMLConfig
-
-project_folder = './aml-project'
-
-automl_settings = {
-    "experiment_timeout_minutes": 20,
-    "max_concurrent_iterations": 3,
-    "primary_metric" : 'AUC_weighted'
-}
-
-automl_config = AutoMLConfig(compute_target=compute_target,
-                             task = "classification",
-                             training_data=dataset,
-                             label_column_name="DEATH_EVENT",
-                             path = project_folder,  
-                             enable_early_stopping= True,
-                             featurization= 'auto',
-                             debug_log = "automl_errors.log",
-                             **automl_settings
-                            )
-```
-Sada kada ste postavili konfiguraciju, možete trenirati model koristeći sljedeći kod. Ovaj korak može trajati do sat vremena, ovisno o veličini vašeg klastera.
-
-```python
-remote_run = experiment.submit(automl_config)
-```
-Možete pokrenuti RunDetails widget za prikaz različitih eksperimenata.
-```python
-from azureml.widgets import RunDetails
-RunDetails(remote_run).show()
-```
-## 3. Implementacija modela i korištenje krajnje točke pomoću Azure ML SDK-a
-
-### 3.1 Spremanje najboljeg modela
-
-`remote_run` je objekt tipa [AutoMLRun](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Ovaj objekt sadrži metodu `get_output()` koja vraća najbolju iteraciju i odgovarajući trenirani model.
-
-```python
-best_run, fitted_model = remote_run.get_output()
-```
-Možete vidjeti parametre korištene za najbolji model jednostavnim ispisivanjem fitted_model i pregledati svojstva najboljeg modela koristeći metodu [get_properties()](https://docs.microsoft.com/python/api/azureml-core/azureml.core.run(class)?view=azure-ml-py#azureml_core_Run_get_properties?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-
-```python
-best_run.get_properties()
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
 ```
 
-Sada registrirajte model koristeći metodu [register_model](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?view=azure-ml-py#register-model-model-name-none--description-none--tags-none--iteration-none--metric-none-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-```python
-model_name = best_run.properties['model_name']
-script_file_name = 'inference/score.py'
-best_run.download_file('outputs/scoring_file_v_1_0_0.py', 'inference/score.py')
-description = "aml heart failure project sdk"
-model = best_run.register_model(model_name = model_name,
-                                model_path = './outputs/',
-                                description = description,
-                                tags = None)
+Skripta [za pripremu](../../../../5-Data-Science-In-Cloud/19-Azure/cloud_workflow.py) provjerava ovaj kontrolni zbroj, 13 izvornih
+stupaca, konačne numeričke vrijednosti, 299 redaka i broj ciljnih vrijednosti (203 nule, 96 jedinica).
+Drugačiju preuzetu datoteku treba istražiti, a ne prešutno prihvatiti kao verziju 1.
+
+```console
+python cloud_workflow.py artifacts/source/heart_failure_clinical_records_dataset.csv --output artifacts
 ```
-### 3.2 Implementacija modela
 
-Nakon što je najbolji model spremljen, možemo ga implementirati koristeći klasu [InferenceConfig](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model.inferenceconfig?view=azure-ml-py?ocid=AID3041109). InferenceConfig predstavlja postavke konfiguracije za prilagođeno okruženje koje se koristi za implementaciju. Klasa [AciWebservice](https://docs.microsoft.com/python/api/azureml-core/azureml.core.webservice.aciwebservice?view=azure-ml-py) predstavlja model strojnog učenja implementiran kao krajnja točka web usluge na Azure Container Instances. Implementirana usluga kreira se iz modela, skripte i povezanih datoteka. Rezultirajuća web usluga je uravnotežena HTTP krajnja točka s REST API-jem. Možete poslati podatke ovom API-ju i primiti predviđanje koje vraća model.
+Zapisuje 239 redaka za treniranje i 60 izdvojenih redaka, datoteku `MLTable` pokraj svakog CSV-a,
+`request.json` i `data-manifest.json`. MLTable opisuje kako čitati tablicu.
+Svaka datoteka izričito pretvara `DEATH_EVENT` u cijeli broj: CSV tekst ne
+deklarira vrste stupaca, a Studio odbacuje izvedene decimalne ciljne vrijednosti za
+klasifikaciju. Ova uputa za čitanje ne mijenja vrijednosti u CSV-u.
+SDK prenosi mapu samo kada izričito registrirate podatke.
 
-Model se implementira koristeći metodu [deploy](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model(class)?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false--show-output-false-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Podjela upotrebljava početnu vrijednost 42 unutar svake ciljne klase, uz 19 pozitivnih testnih slučajeva.
+Taj testni skup nemojte upotrebljavati pri odabiru modela. Pripremljene CSV datoteke sadrže 11 početnih
+prediktora i ciljnu varijablu; nijedna ne sadrži `time`.
+
+### Otvorite bilježnice
+
+Pokrenite [vođenu bilježnicu](notebook.ipynb) iz direktorija ove lekcije. Ona počinje
+sintetičkim ulazom isključivo radi testiranja formata zahtjeva, a ne radi simuliranja kliničkih
+dokaza. Pokrenite [referentnu bilježnicu](solution/notebook.ipynb) iz `solution`;
+ona izričito pronalazi pomoćni modul i artefakte u nadređenom direktoriju.
+
+Sve referentne sklopke za oblak prema zadanim su postavkama postavljene na `False`. Ostavite ih isključenima dok se
+ne ispuni sljedeći uvjet. Nemojte upotrebljavati „Run all” nakon omogućavanja operacija u oblaku.
+
+## 2. Odobrite malo treniranje
+
+Upotrijebite postojeći, izričito odobreni radni prostor Azure ML-a. Prije prijave dogovorite njegovu pretplatu,
+grupu resursa, regiju, dopuštenja koja je odobrio administrator, CPU kvotu i
+novčani proračun. Bilježnica nikada ne stvara radni prostor ni
+ne dodjeljuje uloge. Od administratora zatražite samo potrebne operacije nad podacima/poslovima,
+računalnim resursima i (prema potrebi) krajnjim točkama radnog prostora, a ne pristup s ulogom Owner na razini cijele pretplate.
+
+Nakon odobrenja autentificirajte se pomoću Azure CLI-ja na svojem računalu i odaberite
+odobrenu pretplatu. Referentna bilježnica upotrebljava `AzureCliCredential` kako bi
+koristila tu namjernu prijavu umjesto pokušaja s nepovezanim vjerodajnicama. Postavite
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZUREML_WORKSPACE_NAME` i
+`AZUREML_TRAINING_SKU` u svojoj lokalnoj ljusci. Ti su identifikatori konfiguracija,
+a ne tajne; nikada ne stavljajte tokene ni vjerodajnice u bilježnicu.
+
+SKU treba odabrati promišljeno nakon provjere dostupnosti u regiji, memorije,
+cijene i kvote. CPU veličina kao što je `Standard_DS3_v2` primjer je, a ne
+jamstvo kapaciteta ili fiksne cijene.
+
+| Postavka | Zadana vrijednost kolegija | Razlog |
+| --- | --- | --- |
+| Čvorovi za treniranje | Najmanje 0, najviše 1 | Smanjenje broja neaktivnih računalnih resursa za treniranje. |
+| Smanjenje nakon neaktivnosti | 120 sekundi | Izbjegavanje stalno uključenog minimalnog čvora. |
+| Istodobnost pokušaja | 1 | Ograničavanje istodobnog treniranja. |
+| Vremensko ograničenje AutoML-a / vremensko ograničenje pokušaja | 20 / 5 minuta | Ograničavanje pretraživanja; koristan model nije zajamčen. |
+| Pokušaji / podskupovi za validaciju | 3 / 3 | Malo pretraživanje s unakrsnom validacijom samo na podacima za treniranje. |
+| Ansambl / poslovi objašnjivosti | U početku onemogućeno | Izbjegavanje dodatnog rada izvan glavnog vremenskog ograničenja. |
+| Računalna instanca za bilježnicu | Nije potrebna | Lokalna orkestracija umjesto najma dodatnog VM-a. |
+| Mrežna implementacija | Isključena | Dodijeljeni resursi za inferenciju mogu se naplaćivati čak i kada miruju. |
+
+Vremenska ograničenja nisu novčani limit: čekanje u redu/dodjela resursa, pohrana i čišćenje mogu
+produljiti proteklo vrijeme. Referentna bilježnica dodatno otkazuje nedovršeni posao treniranja
+nakon 30-minutnog razdoblja lokalnog praćenja. Pratite Cost Management i
+posao u Studiju; prekid veze s bilježnicom **ne** otkazuje udaljeni posao.
+
+## 3. Izgradite, pregledajte i pratite posao
+
+Pomoćni modul gradi posao bez slanja u Azure. Počnite s malim objektom:
 
 ```python
-from azureml.core.model import InferenceConfig, Model
-from azureml.core.webservice import AciWebservice
-
-inference_config = InferenceConfig(entry_script=script_file_name, environment=best_run.get_environment())
-
-aciconfig = AciWebservice.deploy_configuration(cpu_cores = 1,
-                                               memory_gb = 1,
-                                               tags = {'type': "automl-heart-failure-prediction"},
-                                               description = 'Sample service for AutoML Heart Failure Prediction')
-
-aci_service_name = 'automl-hf-sdk'
-aci_service = Model.deploy(ws, aci_service_name, [model], inference_config, aciconfig)
-aci_service.wait_for_deployment(True)
-print(aci_service.state)
+from cloud_workflow import build_training_job
+job = build_training_job("approved-compute", "azureml:heart-failure-baseline-train:1", "ds19-example")
 ```
-Ovaj korak bi trebao trajati nekoliko minuta.
 
-### 3.3 Korištenje krajnje točke
+Referentna bilježnica registrira pripremljenu mapu kao izričito verzionirani MLTable,
+a zatim prosljeđuje vraćeni ID resursa ovoj funkciji. Upotrebljava klasifikaciju,
+`AUC_weighted` i trostruku unakrsnu validaciju. AUC mjeri rangiranje preko
+pragova; nije kalibrirana vjerojatnost za pojedinca ni kliničko odobrenje.
+Pregledajte i odziv po klasama, matricu zabune i ograničenja populacije.
 
-Krajnju točku koristite kreiranjem uzorka ulaznih podataka:
+Nakon što nadređeni posao ima status **Completed** upotrijebite Studijev odjeljak **Models + child jobs** za pregled
+odabranog pokušaja. Zabilježite točan naziv njegova podređenog posla i konačnu primarnu metriku
+između 0 i 1. Nemojte odabirati na temelju rezultata izdvojenog testnog skupa.
+Referentna bilježnica namjerno traži da pregledate taj podređeni posao umjesto uvođenja
+drugog lokalnog AutoML/MLflow izvršnog okruženja.
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
+U odjeljku **Outputs + logs**, provjerite sadrži li mapa `outputs/mlflow-model` datoteku
+`MLmodel`, potpis modela i njegov `conda.yaml`. Bilježnica registrira
+tu mapu, a ne nagađanu pickle datoteku, uz izričit naziv i verziju modela.
+Zatim preuzima registrirani model putem API-ja za resurse modela i provjerava
+potpis značajki, lokaciju datoteke ovisnosti i sažetke datoteka bez
+deserijalizacije modela. Time se izbjegava i `jobs.download()`, koji interno poziva
+nepodržano dohvaćanje podređenog posla za neka AutoML izvršavanja.
+Provjerava se je li odabrani posao dovršeni podređeni posao naveden pod ovim nadređenim poslom.
+Neki podređeni AutoML poslovi mogu se izlistati putem SDK-a, ali se ne mogu dohvatiti pomoću
+`jobs.get(child_name)`. Referentna bilježnica koristi popis, a ne to nepodržano
+dohvaćanje. Ako popis izostavlja okruženje, kopirajte razriješenu
+verzioniranu referencu **Environment** odabranog posla iz Studija u `REVIEWED_ENVIRONMENT_ID`.
+Nemojte je zamijeniti nagađanom verzijom ili oznakom `latest` .
 
-test_sample = str.encode(json.dumps(data))
-```
-Zatim možete poslati ovaj ulaz svom modelu za predviđanje:
-```python
-response = aci_service.run(input_data=test_sample)
-response
-```
-Ovo bi trebalo prikazati `'{"result": [false]}'`. To znači da je unos pacijenta koji smo poslali na endpoint generirao predikciju `false`, što znači da ova osoba vjerojatno neće doživjeti srčani udar.
+Referentna bilježnica traži tu točnu verziju okruženja u njegovu registru ili u
+trenutačnom radnom prostoru; ispravno oblikovan, ali nepostojeći ID nije dovoljan.
+Bilježi razriješeni ID okruženja i njegovo podrijetlo zajedno s ID-ovima podataka,
+nadređenog posla, podređenog posla i modela u `lineage.json`. Sačuvajte definiciju
+okruženja, generirani kod za treniranje i datoteke ovisnosti modela uz
+dokumentaciju o izvršavanju. Ne tvrdi se da je ručno pregledana referenca okruženja
+automatski izvedena iz SDK-a.
 
-Čestitamo! Upravo ste iskoristili model koji je implementiran i treniran na Azure ML pomoću Azure ML SDK-a!
+Referentna bilježnica odbija prebrisati postojeći `lineage.json`. Prije pokretanja
+novog izvršavanja dovršite i provjerite čišćenje, a zatim sačuvajte tu potvrdu pod ID-om
+izvršavanja u direktoriju dokumentacije. Nikada nemojte ukloniti nedovršenu potvrdu samo kako biste zaobišli
+ovu provjeru; ona vam omogućuje pronalaženje resursa nakon neuspjele sesije bilježnice.
 
+AutoML odabire svoje upravljano okruženje za treniranje; lokalno fiksirana verzija SDK-a ne
+fiksira to udaljeno izvršno okruženje. Nemojte ga zamijeniti izmišljenom slikom „latest”.
+Za strogu ponovljivost ponovnog treniranja pregledajte izvezeni kod za treniranje i
+razriješeno okruženje prije izgradnje zasebnog naredbenog posla.
 
-> **_NOTE:_** Kada završite projekt, ne zaboravite obrisati sve resurse.
+## 4. Neobavezna upravljana HTTPS inferencija i čišćenje
 
-## 🚀 Izazov
+Referentna bilježnica povezuje registrirani MLflow `python_function` model s
+[izričitim adapterom za predviđanje](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) i razriješenim okruženjem
+za treniranje. Za ovaj AutoML primjer upotrijebite odgovarajuće okruženje koje održava Microsoft
+i provjerite podržava li izvezeni model i poslužitelj
+za inferenciju. Nemojte izmišljati oznaku slike ni instalirati pakete u neprovjerenu
+izgradnju spremnika.
 
-Postoji mnogo drugih stvari koje možete raditi putem SDK-a, nažalost, ne možemo ih sve obraditi u ovoj lekciji. Ali dobra vijest je da vas učenje kako brzo pregledavati dokumentaciju SDK-a može daleko odvesti. Pogledajte dokumentaciju Azure ML SDK-a i pronađite klasu `Pipeline` koja vam omogućuje kreiranje cjevovoda. Cjevovod je zbirka koraka koji se mogu izvršiti kao tijek rada.
+Ovo je dokumentirani postupak prilagođenog predviđanja, a ne automatsko generiranje okruženja
+bez pisanja koda. Adapter jednom učitava provjereni model, čita nazive njegovih značajki
+iz potpisa modela, provjerava zahtjeve i vraća numeričke oznake klasa.
+Ne instalira pakete. Samo navođenje okruženja za treniranje ne
+dokazuje da će se automatski generirani spremnik za inferenciju pokrenuti.
 
-**SAVJET:** Idite na [SDK dokumentaciju](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) i upišite ključne riječi u traku za pretraživanje, poput "Pipeline". Trebali biste vidjeti klasu `azureml.pipeline.core.Pipeline` u rezultatima pretraživanja.
+Provjerite [rezervaciju kvote za upravljanu krajnju točku](https://learn.microsoft.com/azure/machine-learning/reference-managed-online-endpoints-vm-sku-list?view=azureml-api-2),
+a ne samo broj jezgri jednog VM-a. Za SKU-ove na koje se odnosi rezerva od 20 % instanci,
+jedna instanca nakon zaokruživanja naviše zahtijeva kvotu za dvije. Stoga je četverojezgrenom SKU-u DS3_v2
+tijekom validacije trebalo osam dostupnih jezgri u obitelji, a ne šest. Odaberite
+odobreni SKU koji zadovoljava i memorijske potrebe izvršavanja i stvarnu kvotu;
+nemojte zaobilaziti ovu provjeru ni pretpostaviti da će manja instanca uvijek raditi.
 
-## [Post-lecture kviz](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+Pomoćni modul ponovno provjerava sažetke preuzetih artefakata prije implementacije. Provjerite
+potpis modela prije slanja pripremljenog `input_data` JSON-a. Omotnica
+generirane skripte za predviđanje `Inputs` predstavlja **drugačiji** ugovor.
 
-## Pregled i samostalno učenje
+Uz zasebno odobrenu kvotu/proračun za posluživanje, postavite `AZUREML_SERVING_SKU` i
+omogućite implementaciju. Upravljana krajnja točka koristi autentifikaciju Microsoft Entra
+(`aad_token`), jednu instancu i HTTPS. Identitet koji poziva također treba
+odgovarajuće dopuštenje za predviđanje na krajnjoj točki. Nemojte onemogućavati provjeru TLS-a ni
+ispisivati bearer tokene. Bilježnica provjerava HTTPS URI za predviđanje, poziva
+određenu implementaciju i provjerava jedan rezultat 0/1 po ulazu. Nikada ne jamči
+određene oznake. Zahtjevi kojima nedostaju stupci moraju pasti na validaciji; Azure može
+izravno vratiti HTTP 400/422 ili HTTP 424 sa zaglavljem pogreške modela koje navodi
+400/422. Neuspjesi autentifikacije nisu uspješni testovi neispravnog ulaza.
+Kada implementacija ne uspije, pomoćni modul pokušava lokalno spremiti dijagnostičke zapisnike
+prije čišćenja. Čuvajte ih kao povjerljive podatke. Neuspješno pokretanje spremnika zahtijeva dijagnostiku
+izvršnog okruženja, a ne slabiju autentifikaciju ni pretpostavku da je uzrok kvota.
 
-U ovoj lekciji naučili ste kako trenirati, implementirati i koristiti model za predviđanje rizika od zatajenja srca pomoću Azure ML SDK-a u oblaku. Pogledajte ovu [dokumentaciju](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) za dodatne informacije o Azure ML SDK-u. Pokušajte kreirati vlastiti model pomoću Azure ML SDK-a.
+Jednom upotrijebite izdvojene oznake kako biste izvijestili o točnosti i odzivu po klasama,
+uključujući osnovnu vrijednost većinske klase i malu veličinu testnog skupa. Opetovano
+podešavanje prema ovom testnom skupu pretvorilo bi ga u još jedan validacijski skup. Neobavezna
+objašnjenja modela zahtijevaju dodatni rad i objašnjavaju prilagođeni model, a ne uzročnost.
 
-## Zadatak
+Pokrenite izričito potvrđeno čišćenje referentne bilježnice čak i nakon neuspjeha. Ono
+briše samo krajnju točku i klaster za treniranje s jedinstvenim nazivima
+i oznakama vlasništva ovog izvršavanja. Brisanjem krajnje točke uklanjaju se njezine implementacije. Potvrdite brisanje
+i u Studiju provjerite aktivne poslove, čvorove i sve zasebno stvorene računalne
+instance. Resursi modela/podataka, preneseni blobovi, slike u registru i zapisnici mogu
+ostati i stvarati troškove. Arhiviranje resursa ne znači brisanje njegovih pohranjenih
+bajtova. Cijelu grupu resursa izbrišite samo zasebno odobrenim
+postupkom čišćenja namjenskih resursa, a ne ovom bilježnicom.
 
-[Projekt iz Data Sciencea koristeći Azure ML SDK](assignment.md)
+Azure ML [meko brisanje radnog prostora](https://learn.microsoft.com/azure/machine-learning/concept-soft-delete?view=azureml-api-2)
+može zadržati metapodatke i rezervirati naziv izbrisanog radnog prostora 14 dana. Uklanjanje
+grupe resursa ne znači da se naziv može odmah ponovno upotrijebiti. Za zasebno
+odobreni jednokratni radni prostor razmotrite trajno brisanje **prije** uklanjanja
+njegove grupe resursa; nikada nemojte trajno izbrisati postojeći/zajednički radni prostor kako biste zaobišli sukob
+naziva.
+
+## Povežimo sve
+
+lokalne provjere sheme/API&#45;ja i,
+tek nakon odobrenog izvršavanja, rezultate usluge uživo&#46; Zabilježite ih odvojeno&#46;
+Zajedno čuvajte hash izvora, hashove izvedenih podjela, točan ID sredstva/okruženja/i posla,
+metrike, potpis modela, oblik odgovora i potvrdu o čišćenju&#46;
+
+11&#46; prosinca 2026&#46; izolirane provjere klasičnog Azure ML&#45;a dovršile su registraciju podataka,
+sva tri ograničena ispitivanja AutoML&#45;a, registraciju modela i provjeru pet
+preuzetih datoteka modela&#46; Eksplicitni adapter za bodovanje implementiran je na DS2_v2
+instanci s razriješenim okruženjem koje je pripremio Microsoft i vratio je 60
+numeričkih predviđanja putem autentificirane HTTPS krajnje točke&#46;
+
+Točnost na izdvojenom skupu iznosila je **70%**, u usporedbi s **68.3%** većinskom klasom
+kao osnovnom linijom&#46; Odziv za klasu smrti iznosio je samo **36.8%**; odziv za klasu koja nije smrt bio je
+**85.4%**. AUC unakrsne validacije pri treniranju od **0.7738** druga je metrika
+izračunata na drugim redcima&#46; Ovi rezultati na maloj kohorti nisu klinička validacija&#46;
+
+Prva provjera neispravnog zahtjeva otkrila je pogrešku pri raščlanjivanju pogrešaka SDK&#45;a jer
+je adapter vratio niz pogreške umjesto objekta s kodom i
+porukom&#46; Nakon tog ispravka, ograničena naknadna provjera uživo potvrdila je i poziv SDK&#45;a
+i izravni autentificirani HTTPS&#46; Oba su vratila ista 60 predviđanja
+za valjani unos&#46; Zahtjevi s nedostajućim stupcem i prevelikim cijelim brojem vratili su
+HTTP 424 sa statusom modela 400 i strukturiranom `InvalidRequest` pogreškom&#46; Ovdje
+424 označava da je model odbio unos; riječ je o očekivanim provjerama odbijanja,
+a ne o uspješnim predviđanjima ili neuspjesima autentifikacije&#46;
+
+Naknadna provjera ponovno je upotrijebila provjereni model i točno unaprijed izrađeno okruženje, bez
+ponovnog treniranja, a hash izvornog koda za bodovanje podudarao se s objavljenim adapterom&#46; Krajnja točka
+i namjenski radni prostor uklonjeni su, a nepostojanje grupe resursa neovisno je
+provjereno&#46; Raniji neuspjesi pri pokretanju spremnika i zbog kvote posluživanja
+i dalje su stvarni povijesni neuspjesi, a ne očekivani negativni testovi&#46;
+
+Zaseban cjelovit obilazak u pregledniku naknadno je izradio verzionirano sredstvo za treniranje,
+dovršio ograničeni posao poslan putem Studija i pregledao njegove metrike,
+matricu zabune, pet datoteka MLflowa i metapodatke izvođenja&#46; Pobjednički
+VotingEnsemble registriran je putem Studija&#46; Njegov AUC unakrsne validacije bio je
+**0.7644**; nemojte taj posao zamijeniti s gore procijenjenim modelom RandomForest treniranim putem SDK&#45;a&#46;
+Pogledajte [obilazak u lekciji 18](../18-Low-Code/README.md#putting-it-together)
+za konfiguraciju korisničkog sučelja i tumačenje&#46;
+
+Napredni čarobnjak za krajnju točku prikazao je autentifikaciju Entra i prilagođeno bodovanje,
+ali njegov odabir pripremljenih okruženja nije prikazao razriješenu verziju modela&#46;
+Stranica verzioniranog registra ostala je dostupna&#46; Odobrena zamjenska opcija putem SDK&#45;a
+implementirala je upravo to okruženje i neizmijenjeni adapter s modelom
+registriranim putem Studija&#46; Poziv SDK&#45;a i autentificirani HTTPS ponovno su vratili
+60 podudarnih predviđanja, a oba slučaja neispravnog unosa vratila su HTTP 424 sa
+statusom modela 400 i `InvalidRequest`.
+
+Za ovaj model treniran putem Studija točnost na izdvojenom skupu iznosila je **71.67%** u odnosu na
+istu **68.33%** osnovnu liniju&#46; Odziv za klasu smrti iznosio je **26.32%** i odziv za klasu koja nije smrt
+iznosio je **92.68%**. Veća točnost nije značila i bolje prepoznavanje
+klase smrti&#46; Ovi rezultati pripadaju zasebnom izvođenju VotingEnsemblea,
+a ne ranijem modelu RandomForest treniranom putem SDK&#45;a&#46; AUC na izdvojenom skupu nije izračunat na temelju
+prikupljenih oznaka klasa&#46;
+
+Izvorna kartica **Test** u Studiju pojavila se nakon dovršetka implementacije&#46; Njezin
+zahtjev za jedan redak, pokrenut korisnikom, prikazao je poruku **Neuspješno testiranje modela&#58; mrežna pogreška**,
+iako je isti zahtjev uspio putem autentificiranog HTTPS&#45;a&#46; Stoga izvođenje predviđanja u pregledniku
+nije provjereno; uspjeh usluge ne poništava neuspjeh korisničkog sučelja&#46;
+Nemojte neprimjetno mijenjati izvođenje, onemogućavati autentifikaciju ni oslabljivati
+zaštitu preglednika&#46; Sačuvajte potvrde o ograničenom čišćenju za svako izvođenje; konačni
+troškovi oblaka još nisu provjereni&#46;
+
+## Vrijeme za vježbu
+
+Dovršite [zadatak](assignment.md)&#46; Bez pristupa Azureu predajte lokalne
+provjere i pregledanu specifikaciju posla te izričito označite blokirane korake uživo&#46;
+To su korisni dokazi, a ne tvrdnja da je model implementiran&#46;
+
+Usporedite svoje objašnjenje klasifikacije i evaluacije s Microsoftovim
+[lekcijama o klasifikaciji u sklopu ML for Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+Ovaj dodatni materijal o klasičnom strojnome učenju ne zamjenjuje platformu Azure ML&#46;
+
+Ako kasnije poželite izrađivati aplikacije generativne umjetne inteligencije, Microsoftov
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+neobavezna je, zasebna putanja učenja&#46; Njezini modeli i tijekovi rada za aplikacije
+nisu zamjena za eksperiment klasičnog Azure ML SDK v2 iz ove lekcije&#46;
+
+## Vodič kroz rješenje
+
+Referentna [bilježnica](solution/notebook.ipynb) odvaja pripremu, treniranje,
+odabir,/registraciju, implementaciju i čišćenje&#46; Pročitajte ćeliju s objašnjenjem
+prije nego što omogućite svaki korak&#46; Pomoćna funkcija dijeli se s vođenom bilježnicom, pa
+se njihove sheme sadržaja i sigurne postavke poslova ne mogu neovisno razići&#46;
+
+Očekivani lokalni rezultati su 239/redaka za treniranje i 60/redaka za testiranje, bez ciljnih/stupaca za naknadnu provjeru
+u zahtjevima te uspješni izvanmrežni testovi&#46; Pobjednici, metrike i oznake predviđanja uživo
+ovise o izvođenju; neuspjehe i nedostupnu kvotu potrebno je prijaviti&#46;
+
+## Provjera znanja
+
+1. Zašto isključivanje značajke `time` smanjuje curenje informacija u vrijeme predviđanja, ali ne dokazuje kliničku valjanost?
+2. Koji troškovi mogu ostati i nakon što neaktivni klaster za treniranje prijeđe na nultu minimalnu veličinu?
+
+## Sažetak poglavlja
+
+Povezali ste ugovor o podacima s ograničenim, verzioniranim tijekovima rada AutoML&#45;a i saznali
+gdje prestaju lokalni dokazi&#46; Sljedeće, lekcija 20 istražuje kako propitivati dokaze
+u primjenama u stvarnom svijetu&#46;
+
+[Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+
+## Izvori i pregled verzija
+
+Pregledano 11&#46; prosinca 2026&#46;&#58;
+
+- [Povijest izdanja Azure ML&#45;a](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ml/azure-ai-ml/CHANGELOG.md) i [Povijest izdanja Azure Identityja](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md)&#58; trenutačne stabilne verzije klijenta navedene su iznad; neobjavljena izdanja nisu namijenjena instalaciji&#46;
+- [Izdanja PyYAML&#45;a](https://github.com/yaml/pyyaml/releases)&#58; prikvačeni parser čita izvezene metapodatke modela pomoću `safe_load`; profil nije potpuna zaključana datoteka svih tranzitivnih ovisnosti&#46;
+- [Konfiguriranje AutoML&#45;a pomoću SDK&#45;a v2](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2)&#58; MLTable, klasifikacija i ograničenja&#46;
+- [Službeni primjer tabličnog AutoML&#45;a](https://github.com/Azure/azureml-examples/tree/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing)&#58; podređeni poslovi i generirani artefakti; njegov skup podataka razlikuje se od našega&#46;
+- [Vodič za upravljanu krajnju točku MLflowa](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2)&#58; registrirani modeli, bodovanje bez koda i eksplicitno prilagođeno bodovanje te `input_data`.
+- [Autentifikacija krajnje točke](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) i [dozvole radnog prostora](https://learn.microsoft.com/azure/machine-learning/how-to-assign-roles?view=azureml-api-2).
+- [Obavijest o podršci za SDK v1](https://learn.microsoft.com/previous-versions/azure/machine-learning/how-to-deploy-azure-container-instance?view=azureml-api-1)&#58; podrška je završila 30&#46; lipnja 2026&#46;; to ne znači da je svaki postojeći posao v1 prestao s izvođenjem&#46;
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

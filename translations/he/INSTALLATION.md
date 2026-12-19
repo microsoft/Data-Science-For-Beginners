@@ -1,55 +1,58 @@
 # מדריך התקנה
 
-מדריך זה יעזור לך להגדיר את סביבת העבודה שלך כדי לעבוד עם תוכנית הלימודים של מדעי הנתונים למתחילים.
+המדריך הזה יעזור לכם להגדיר את הסביבה שלכם לעבודה עם תוכנית הלימודים Data Science for Beginners.
 
-## תוכן עניינים
+## תוכן העניינים
 
-- [דרישות מוקדמות](../..)
-- [אפשרויות התחלה מהירה](../..)
-- [התקנה מקומית](../..)
-- [אימות ההתקנה](../..)
+- [דרישות מקדימות](#prerequisites)
+- [אפשרויות להתחלה מהירה](#quick-start-options)
+- [התקנה מקומית](#local-installation)
+- [אימות ההתקנה](#verify-your-installation)
 
-## דרישות מוקדמות
+## דרישות מקדימות
 
-לפני שתתחיל, עליך לוודא שיש לך:
+לפני שמתחילים, כדאי שיהיו לכם:
 
-- היכרות בסיסית עם שורת הפקודה/טרמינל
-- חשבון GitHub (חינמי)
-- חיבור אינטרנט יציב לצורך ההגדרה הראשונית
+- היכרות בסיסית עם שורת הפקודה/מסוף
+- חשבון GitHub (בחינם)
+- חיבור אינטרנט יציב להגדרה הראשונית
 
-## אפשרויות התחלה מהירה
+## אפשרויות להתחלה מהירה
 
-### אפשרות 1: GitHub Codespaces (מומלץ למתחילים)
+### אפשרות 1: GitHub Codespaces
 
-הדרך הקלה ביותר להתחיל היא עם GitHub Codespaces, המספק סביבת פיתוח מלאה בדפדפן שלך.
+GitHub Codespaces מספק סביבת פיתוח בדפדפן. המאגר הזה אינו כולל הגדרת Dev Container מותאמת אישית, ולכן פתיחת Codespace **אינה** מתקינה את התלויות של הקורס.
 
-1. עבור אל [הריפוזיטורי](https://github.com/microsoft/Data-Science-For-Beginners)
-2. לחץ על תפריט הנפתח **Code**
-3. בחר בלשונית **Codespaces**
+1. נווט אל [המאגר](https://github.com/microsoft/Data-Science-For-Beginners)
+2. לחץ על התפריט הנפתח **Code** (קוד)
+3. בחר בכרטיסייה **Codespaces** (סביבות קוד)
 4. לחץ על **Create codespace on main**
-5. המתן עד שסביבת העבודה תתאפס (2-3 דקות)
+5. המתן עד שהסביבה תאותחל, ואז בצע את שלבים 3–5 להלן במסוף שלה.
 
-סביבת העבודה שלך מוכנה עכשיו עם כל התלויות מותקנות מראש!
+בדוק את מכסת Codespaces בחשבון שלך ועצור את סביבת Codespace כשתסיים. פיתוח בדפדפן נוח, אך שימוש במשאבי מחשוב מעבר למכסה שלך עלול להיות כרוך בתשלום.
 
 ### אפשרות 2: פיתוח מקומי
 
-לעבודה על המחשב שלך, עקוב אחר ההוראות המפורטות למטה.
+כדי לעבוד במחשב שלך, פעל לפי ההוראות המפורטות להלן.
 
 ## התקנה מקומית
 
-### שלב 1: התקן Git
+### שלב 1: התקנת Git
 
-Git נדרש כדי לשכפל את הריפוזיטורי ולעקוב אחר השינויים שלך.
+דרוש Git כדי לשכפל את המאגר ולעקוב אחר השינויים שלך.
 
 **Windows:**
-- הורד מ-[git-scm.com](https://git-scm.com/download/win)
-- הפעל את ההתקנה עם ההגדרות ברירת המחדל
+
+- הורד מ- [git-scm.com](https://git-scm.com/download/win)
+- הפעל את תוכנית ההתקנה עם הגדרות ברירת המחדל
 
 **macOS:**
+
 - התקן באמצעות Homebrew: `brew install git`
-- או הורד מ-[git-scm.com](https://git-scm.com/download/mac)
+- או הורד מ- [git-scm.com](https://git-scm.com/download/mac)
 
 **Linux:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -62,7 +65,7 @@ sudo dnf install git
 sudo pacman -S git
 ```
 
-### שלב 2: שכפל את הריפוזיטורי
+### שלב 2: שכפול המאגר
 
 ```bash
 # Clone the repository
@@ -72,118 +75,143 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 cd Data-Science-For-Beginners
 ```
 
-### שלב 3: התקן Python ו-Jupyter
+### שלב 3: התקנת Python ו-Jupyter
 
-נדרש Python 3.7 או גרסה גבוהה יותר עבור שיעורי מדעי הנתונים.
+בסיס ההוראה שניתן לשחזור הוא **CPython 3.13.5**. פרופיל התלויות של הקורס
+תומך גם ב-Python 3.12 ובגרסאות תחזוקה עדכניות של Python 3.13;
+CI בודק אותן לצד גרסת הבסיס המדויקת ב-Linux וב-Windows.
+
+**הערת אבטחה:** 3.13.5 היא גרסת תיקון ישנה יותר, ולא גרסת האבטחה העדכנית ביותר
+שיצאה. אל תחזור לגרסה ישנה יותר של סביבת עבודה קיימת ומתוחזקת רק כדי לעקוב אחר
+השיעורים. לעבודה יומיומית חדשה, עדיף להשתמש בגרסת תיקון נתמכת ועדכנית של 3.13; השתמש
+בסביבת 3.13.5 מבודדת כשצריך לשחזר בדיוק את בסיס ההוראה הזה.
+דף הגרסה של [3.13.5](https://www.python.org/downloads/release/python-3135/)
+מספק את תוכניות ההתקנה הרשמיות שלה.
+
+אל תשלב את תלויות הקורס עם סביבת Python גלובלית ישנה.
+בשיעורי Azure Machine Learning יש סביבת עבודה נפרדת ורשימת בדיקה של הרשאות
+ב- [שיעור 19](5-Data-Science-In-Cloud/19-Azure/README.md).
 
 **Windows:**
-1. הורד את Python מ-[python.org](https://www.python.org/downloads/)
-2. במהלך ההתקנה, סמן "Add Python to PATH"
+
+1. הורד תוכנית התקנה נתמכת של Python 3.13 מ- [python.org](https://www.python.org/downloads/), או השתמש בגרסת הבסיס המדויקת המקושרת למעלה.
+2. במהלך ההתקנה, סמן את האפשרות "Add Python to PATH"
 3. אמת את ההתקנה:
+
 ```bash
 python --version
 ```
 
 **macOS:**
+
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
-python3 --version
+python3.13 --version
 ```
 
 **Linux:**
+
 ```bash
-# Most Linux distributions come with Python pre-installed
+# Check your distribution's existing Python version
 python3 --version
-
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
-
-# Fedora
-sudo dnf install python3 python3-pip
 ```
 
-### שלב 4: הגדר סביבת Python
+אם הגרסה אינה בטווח הנתמך 3.12–/3.13, התקן מפרש נתמך
+בהתאם להוראות ההפצה שלך או באמצעות מנהל גרסאות מאושר.
+אל תחליף את Python שמגיע עם מערכת ההפעלה. ב-macOS/וב-Linux, השתמש בפקודה של
+המפרש שאומת (לדוגמה `python3.13`) במקום `python`
+כדי ליצור את הסביבה הווירטואלית בהמשך.
+
+### שלב 4: הגדרת סביבת Python
 
 מומלץ להשתמש בסביבה וירטואלית כדי לשמור על התלויות מבודדות.
 
 ```bash
-# Create a virtual environment
+# From the repository root, create a virtual environment
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+**PowerShell:**
 
-# On macOS/Linux:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**שורת הפקודה:**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**macOS/Linux:**
+
+```bash
 source venv/bin/activate
 ```
 
-### שלב 5: התקן חבילות Python
+אם הארגון שלך מגביל את ההפעלה ב-PowerShell, אל תשנה את המדיניות שלו: השתמש ב- `.\venv\Scripts\python.exe` במקום `python` בפקודות הבאות.
 
-התקן את ספריות מדעי הנתונים הנדרשות:
+### שלב 5: התקנת חבילות Python
+
+התקן את פרופיל התלויות שבמאגר לתוך הסביבה הווירטואלית שלך:
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### שלב 6: התקן Node.js ו-npm (עבור אפליקציית השאלון)
+`requirements.in` מפרט את התלויות הישירות; `requirements.txt` מתעד את הגרסאות שנפתרו. השאר את הגדרות החבילות של הארגון שלך מחוץ למאגר הזה. אל תעתיק אסימונים או כתובות של מאגרים פרטיים לקובצי הפרויקט. לשיעורי R דרושה התקנת R נפרדת והחבילות המפורטות ב- [מדריך ההגדרה](3-Data-Visualization/R/README.md); התקנת חבילות Python אינה מתקינה את R.
 
-אפליקציית השאלון דורשת Node.js ו-npm.
+### שלב 6: התקנת Node.js ו-npm (עבור אפליקציית החידון)
+
+השתמש ב- **Node.js 22.24 או בגרסת LTS נתמכת חדשה יותר שעומדת בדרישה של כל אפליקציה `engines` שלה**, עם npm. נדרש Node עבור החידון, פרויקט האינטרנט להמחשה חזותית וייצוא PDF, אך לא עבור סקריפטי Python למתחילים.
 
 **Windows/macOS:**
-- הורד מ-[nodejs.org](https://nodejs.org/) (מומלץ גרסת LTS)
-- הפעל את ההתקנה
+
+- הורד מ- [nodejs.org](https://nodejs.org/) (מומלץ להשתמש בגרסת LTS)
+- הפעל את תוכנית ההתקנה
 
 **Linux:**
+פעל לפי [הוראות ההתקנה הרשמיות של Node.js](https://nodejs.org/en/download)
+עבור ההפצה שלך או השתמש במנהל גרסאות מאושר. ודא שהגרסה שנבחרה
+עומדת בדרישת `engines` הפרויקט; גרסת ברירת המחדל של הפצה עשויה
+להיות ישנה יותר. אל תעביר הורדה שלא נבדקה אל מעטפת עם הרשאות גבוהות.
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
 
-### שלב 7: התקן תלויות אפליקציית השאלון
+### שלב 7: התקנת התלויות של אפליקציית החידון
 
 ```bash
 # Navigate to quiz app directory
 cd quiz-app
 
-# Install dependencies
-npm install
+# Install the exact locked dependencies
+npm ci
 
 # Return to root directory
 cd ..
 ```
 
-### שלב 8: התקן Docsify (אופציונלי)
+### שלב 8: התקנת Docsify (אופציונלי)
 
-לגישה לא מקוונת לתיעוד:
+כדי להציג את התיעוד באופן מקומי:
 
 ```bash
 npm install -g docsify-cli
 ```
 
+אירוח מקומי אינו זהה לעבודה ללא חיבור לאינטרנט: נכסי CDN של Docsify, סרטונים, קישורים חיצוניים ושירותי ענן עדיין דורשים חיבור לרשת.
+
 ## אימות ההתקנה
 
-### בדוק את Python ו-Jupyter
+### בדיקת Python ו-Jupyter
 
 ```bash
 # Activate your virtual environment if not already activated
@@ -192,13 +220,23 @@ venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
 
-# Start Jupyter Notebook
-jupyter notebook
+# Start JupyterLab
+jupyter lab
 ```
 
-הדפדפן שלך אמור להיפתח עם ממשק Jupyter. כעת תוכל לנווט לכל קובץ `.ipynb` של שיעור.
+הדפדפן אמור להיפתח עם ממשק Jupyter. פתח קובץ של שיעור ובחר את ליבת Python של הסביבה הווירטואלית. הפעל מחדש את הליבה לפני `.ipynb` הפעלת **הכול**. פעל לפי ההוראות של השיעור לגבי ספריית העבודה: מחברות רבות טוענות נתונים ביחס לספרייה שבה הן נמצאות.
 
-### בדוק את אפליקציית השאלון
+משורש המאגר, אמת את הדוגמאות למתחילים:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+עיין ב- [VALIDATION.md](VALIDATION.md) למידע על גבולות האימות של מחברות באנגלית, R, אינטרנט וענן. בדיקה מקומית שעברה בהצלחה אינה מאמתת פעולות Azure בתשלום.
+
+### בדיקת אפליקציית החידון
 
 ```bash
 # Navigate to quiz app
@@ -208,9 +246,9 @@ cd quiz-app
 npm run serve
 ```
 
-אפליקציית השאלון אמורה להיות זמינה בכתובת `http://localhost:8080` (או פורט אחר אם 8080 תפוס).
+פתח את הכתובת שהודפסה על ידי Vite, בדרך כלל `http://localhost:5173`. אם הפורט הזה תפוס, ייתכן ש-Vite יבחר פורט אחר.
 
-### בדוק את שרת התיעוד
+### בדיקת שרת התיעוד
 
 ```bash
 # From the root directory of the repository
@@ -219,34 +257,31 @@ docsify serve
 
 התיעוד אמור להיות זמין בכתובת `http://localhost:3000`.
 
-## שימוש במכולות פיתוח של VS Code
+## שימוש ב-VS Code
 
-אם התקנת Docker, תוכל להשתמש במכולות פיתוח של VS Code:
+התקן את ההרחבות Python ו-Jupyter של VS Code, פתח את המאגר ובחר את המפרש שבתוך `venv`. אפשר להשתמש באותן פקודות כמו בהתקנה המקומית שלמעלה.
 
-1. התקן את [Docker Desktop](https://www.docker.com/products/docker-desktop)
-2. התקן את [Visual Studio Code](https://code.visualstudio.com/)
-3. התקן את [הרחבת Remote - Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-4. פתח את הריפוזיטורי ב-VS Code
-5. לחץ `F1` ובחר "Remote-Containers: Reopen in Container"
-6. המתן עד שהמכולה תיבנה (רק בפעם הראשונה)
+אין קובץ הגדרה של `.devcontainer` שנכלל במאגר. אם תבחר ליצור קובץ כזה, התקן את אותו פרופיל תלויות ואמת אותו לפני שתשתף אותו עם כיתה; האפשרות “Reopen in Container” לבדה אינה מספקת הגדרה מלאה של סביבת הקורס.
 
-## צעדים הבאים
+## השלבים הבאים
 
-- חקור את [README.md](README.md) לקבלת סקירה כללית של תוכנית הלימודים
-- קרא את [USAGE.md](USAGE.md) עבור תהליכי עבודה ודוגמאות נפוצים
-- בדוק את [TROUBLESHOOTING.md](TROUBLESHOOTING.md) אם נתקלת בבעיות
-- עיין ב-[CONTRIBUTING.md](CONTRIBUTING.md) אם ברצונך לתרום
+- עיין בקובץ [README.md](README.md) לסקירה כללית של תוכנית הלימודים
+- קרא את [USAGE.md](USAGE.md) למידע על תהליכי עבודה נפוצים ודוגמאות
+- עיין ב- [TROUBLESHOOTING.md](TROUBLESHOOTING.md) אם נתקלת בבעיות
+- עיין ב- [CONTRIBUTING.md](CONTRIBUTING.md) אם ברצונך לתרום
 
 ## קבלת עזרה
 
 אם נתקלת בבעיות:
 
-1. בדוק את מדריך [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
-2. חפש בעיות קיימות ב-[GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. הצטרף לקהילת [Discord שלנו](https://aka.ms/ds4beginners/discord)
-4. צור בעיה חדשה עם מידע מפורט על הבעיה שלך
+1. עיין במדריך [TROUBLESHOOTING.md](TROUBLESHOOTING.md) לפתרון בעיות
+2. חפש ב- [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. הצטרף לקהילת [Discord](https://aka.ms/ds4beginners/discord)
+4. צור issue חדש עם מידע מפורט על הבעיה שלך
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

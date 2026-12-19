@@ -1,144 +1,152 @@
-# Una Breve Introduzione alla Statistica e alla Probabilità
+# Breve introduzione alla statisticacs and Probability
 
-|![ Sketchnote di [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/it/04-Statistics-Probability.cfc569d84a9f1867.webp)|
+|![ Ssketchnote di [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/it/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
-| Statistica e Probabilità - _Sketchnote di [@nitya](https://twitter.com/nitya)_ |
+| Statistica e probabilità - _Sketchnote di [@nitya](https://twitter.com/nitya)_ |
 
-La Statistica e la Teoria della Probabilità sono due aree della Matematica strettamente correlate e molto rilevanti per la Data Science. È possibile lavorare con i dati senza una conoscenza approfondita della matematica, ma è comunque meglio conoscere almeno alcuni concetti di base. Qui presenteremo una breve introduzione che ti aiuterà a iniziare.
+La teoria della statistica e delle probabilità sono due aree della matematica strettamente correlate e molto rilevanti per la scienza dei dati. È possibile lavorare con i dati senza una conoscenza approfondita della matematica, ma è comunque meglio conoscere almeno alcuni concetti di base. Qui presenteremo una breve introduzione che ti aiuterà a iniziare.
 
-[![Video Introduttivo](../../../../translated_images/it/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
+[![Video introduttivo](../../../../translated_images/it/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
 
-## [Quiz Pre-lezione](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
-## Probabilità e Variabili Casuali
+## Obiettivi didattici e prerequisiti
 
-**Probabilità** è un numero compreso tra 0 e 1 che esprime quanto è probabile che si verifichi un **evento**. È definita come il numero di risultati positivi (che portano all'evento), diviso per il numero totale di risultati, supponendo che tutti i risultati siano ugualmente probabili. Ad esempio, quando lanciamo un dado, la probabilità di ottenere un numero pari è 3/6 = 0.5.
+Usa medie e grafici per riassumere i dati, interpreta con cautela gli intervalli di confidenza e i valori p e distingui la correlazione lineare dalla causalità. Per la lettura bastano una conoscenza della lezione 03 e le nozioni di aritmetica di base. Per esercitarti con Python, segui la [guida all’installazione](../../INSTALLATION.md) e avvia il notebook principale da questa directory (l’esercitazione di riferimento da `solution`).
 
-Quando parliamo di eventi, utilizziamo **variabili casuali**. Ad esempio, la variabile casuale che rappresenta il numero ottenuto lanciando un dado può assumere valori da 1 a 6. L'insieme dei numeri da 1 a 6 è chiamato **spazio campionario**. Possiamo parlare della probabilità che una variabile casuale assuma un certo valore, ad esempio P(X=3)=1/6.
+## [Quiz preliminare](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
-La variabile casuale nell'esempio precedente è chiamata **discreta**, perché ha uno spazio campionario numerabile, ovvero ci sono valori separati che possono essere enumerati. Ci sono casi in cui lo spazio campionario è un intervallo di numeri reali o l'intero insieme dei numeri reali. Tali variabili sono chiamate **continue**. Un buon esempio è l'orario di arrivo di un autobus.
+## Probabilità e variabili casuali
 
-## Distribuzione di Probabilità
+**La probabilità** è un numero compreso tra 0 e 1 che esprime quanto è probabile che si verifichi un **evento** . È definita come il numero di esiti favorevoli (che portano al verificarsi dell’evento), diviso per il numero totale di esiti, supponendo che tutti gli esiti siano ugualmente probabili. Per esempio, quando lanciamo un dado, la probabilità di ottenere un numero pari è 3/6 = 0.5.
 
-Nel caso di variabili casuali discrete, è facile descrivere la probabilità di ciascun evento tramite una funzione P(X). Per ogni valore *s* dello spazio campionario *S*, essa fornirà un numero compreso tra 0 e 1, tale che la somma di tutti i valori di P(X=s) per tutti gli eventi sarà pari a 1.
+Quando parliamo di eventi, usiamo **variabili casuali**. Per esempio, la variabile casuale che rappresenta il numero ottenuto lanciando un dado può assumere valori da 1 a 6. L’insieme dei numeri da 1 a 6 è detto **spazio campionario**. Possiamo parlare della probabilità che una variabile casuale assuma un certo valore, per esempio P(X=3)=1/6.
 
-La distribuzione discreta più nota è la **distribuzione uniforme**, in cui c'è uno spazio campionario di N elementi, con probabilità uguale di 1/N per ciascuno di essi.
+La variabile casuale dell’esempio precedente è detta **discreta**, perché ha uno spazio campionario numerabile, cioè i suoi valori sono distinti ed elencabili. In alcuni casi lo spazio campionario è un intervallo di numeri reali, o l’intero insieme dei numeri reali. Queste variabili sono dette **continue**. Un buon esempio è l’orario di arrivo dell’autobus.
 
-È più difficile descrivere la distribuzione di probabilità di una variabile continua, con valori estratti da un intervallo [a,b] o dall'intero insieme dei numeri reali ℝ. Consideriamo il caso dell'orario di arrivo di un autobus. In realtà, per ogni orario esatto di arrivo *t*, la probabilità che un autobus arrivi esattamente a quell'ora è 0!
+## Distribuzione di probabilità
 
-> Ora sai che eventi con probabilità 0 accadono, e molto spesso! Almeno ogni volta che arriva l'autobus!
+Nel caso delle variabili casuali discrete, è facile descrivere la probabilità di ciascun evento tramite una funzione P(X). Per ogni valore *s* dello spazio campionario *S* essa assegna un numero da 0 a 1, in modo che la somma di tutti i valori di P(X=s) per tutti gli eventi sia uguale a 1.
 
-Possiamo solo parlare della probabilità che una variabile cada in un determinato intervallo di valori, ad esempio P(t<sub>1</sub>≤X<t<sub>2</sub>). In questo caso, la distribuzione di probabilità è descritta da una **funzione di densità di probabilità** p(x), tale che
+La distribuzione discreta più nota è la **distribuzione uniforme**, in cui lo spazio campionario contiene N elementi, ciascuno con probabilità pari a 1/N. 
+
+È più difficile descrivere la distribuzione di probabilità di una variabile continua, i cui valori sono estratti da un certo intervallo [a,b], oppure dall’intero insieme dei numeri reali &Ropf;. Consideriamo l’orario di arrivo dell’autobus. In effetti, la probabilità che l’autobus arrivi a un orario esatto *t*, è pari a 0!
+
+> Ora sai che gli eventi con probabilità 0 si verificano, e anche molto spesso! almeno ogni volta che arriva l’autobus!
+
+Possiamo parlare soltanto della probabilità che una variabile ricada in un determinato intervallo di valori, ad esempio P(t<sub>1</sub>&le;X&lt;t<sub>2</sub>). In questo caso, la distribuzione di probabilità è descritta da una **funzione di densità di probabilità** p(x), tale che
 
 ![P(t_1\le X<t_2)=\int_{t_1}^{t_2}p(x)dx](../../../../translated_images/it/probability-density.a8aad29f17a14afb.webp)
+  
+L’analogo continuo della distribuzione uniforme è detto **uniforme continua**, ed è definito su un intervallo finito. La probabilità che il valore X ricada in un intervallo di lunghezza l è proporzionale a l e cresce fino a 1.
 
-Un analogo continuo della distribuzione uniforme è chiamato **uniforme continuo**, che è definito su un intervallo finito. La probabilità che il valore X cada in un intervallo di lunghezza l è proporzionale a l e cresce fino a 1.
+Un’altra distribuzione importante è la **distribuzione normale**, di cui parleremo più in dettaglio qui sotto.
 
-Un'altra distribuzione importante è la **distribuzione normale**, di cui parleremo più dettagliatamente di seguito.
+## Media, varianza e deviazione standard
 
-## Media, Varianza e Deviazione Standard
+Supponiamo di osservare n valori di una variabile casuale X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. La loro **media** (o **media aritmetica**) è (x<sub>1</sub>+x<sub>2</sub>+...+x<sub>n</sub>)/n. La media della popolazione è detta anche **valore atteso**, e si indica con **E**(X). In base ad adeguate ipotesi sul campionamento, la media campionaria si avvicina a questo valore atteso man mano che il campione cresce; riprenderemo queste ipotesi nella legge dei grandi numeri.
 
-Supponiamo di estrarre una sequenza di n campioni di una variabile casuale X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Possiamo definire il valore **medio** (o **media aritmetica**) della sequenza nel modo tradizionale come (x<sub>1</sub>+x<sub>2</sub>+x<sub>n</sub>)/n. Aumentando la dimensione del campione (ovvero prendendo il limite con n→∞), otterremo la media (chiamata anche **aspettativa**) della distribuzione. Denoteremo l'aspettativa con **E**(x).
+> Si può dimostrare che, per qualsiasi distribuzione discreta con valori {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} e probabilità corrispondenti p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, il valore atteso è pari a E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
 
-> Si può dimostrare che per qualsiasi distribuzione discreta con valori {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} e probabilità corrispondenti p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, l'aspettativa sarà E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
+Per individuare quanto sono dispersi i valori, possiamo calcolare la varianza &sigma;<sup>2</sup> = &sum;(x<sub>i</sub> - &mu;)<sup>2</sup>/n, dove &mu; è la media della sequenza. Il valore &sigma; è detto **deviazione standard**, e &sigma;<sup>2</sup> è detta **varianza**.
 
-Per identificare quanto i valori siano dispersi, possiamo calcolare la varianza σ<sup>2</sup> = ∑(x<sub>i</sub> - μ)<sup>2</sup>/n, dove μ è la media della sequenza. Il valore σ è chiamato **deviazione standard**, e σ<sup>2</sup> è chiamato **varianza**.
+Questa formula descrive la varianza dei valori osservati (predefinita di NumPy). Quando si stima la varianza della popolazione a partire da un campione, si usa la varianza campionaria con denominatore `n - 1`; pandas `var()` e `std()` usano questa convenzione per impostazione predefinita. La varianza ha unità al quadrato; la deviazione standard ha le unità originali.
 
-## Moda, Mediana e Quartili
+## Moda, mediana e quartili
 
-A volte, la media non rappresenta adeguatamente il valore "tipico" dei dati. Ad esempio, quando ci sono alcuni valori estremi completamente fuori scala, possono influenzare la media. Un'altra buona indicazione è la **mediana**, un valore tale che metà dei punti dati sono inferiori a esso e l'altra metà - superiori.
+A volte la media non rappresenta adeguatamente un valore «tipico»: alcune osservazioni estreme possono spostarla in modo significativo. La **mediana** è il valore centrale dopo aver ordinato i dati; se il numero di osservazioni è pari, di solito si calcola la media dei due valori centrali. Almeno metà delle osservazioni è minore o uguale a essa e almeno metà è maggiore o uguale, inclusi i valori uguali.
 
-Per aiutarci a comprendere la distribuzione dei dati, è utile parlare di **quartili**:
+Per comprendere la distribuzione dei dati, è utile parlare di **quartili**:
 
-* Il primo quartile, o Q1, è un valore tale che il 25% dei dati è inferiore a esso
-* Il terzo quartile, o Q3, è un valore tale che il 75% dei dati è inferiore a esso
+* Il primo quartile, o Q1, è un valore al di sotto del quale si trova il 25% dei dati
+* Il terzo quartile, o Q3, è un valore al di sotto del quale si trova il 75% dei dati
 
-Graficamente possiamo rappresentare la relazione tra mediana e quartili in un diagramma chiamato **box plot**:
+Possiamo rappresentare graficamente la relazione tra mediana e quartili in un diagramma chiamato **diagramma a scatola e baffi**:
 
-<img src="../../../../translated_images/it/boxplot_explanation.4039b7de08780fd4.webp" alt="Spiegazione del Box Plot" width="50%">
+<img src="../../../../translated_images/it/boxplot_explanation.4039b7de08780fd4.webp" alt="Box Plot Explanation" width="50%">
 
-Qui calcoliamo anche l'**intervallo interquartile** IQR=Q3-Q1 e i cosiddetti **outlier** - valori che si trovano al di fuori dei limiti [Q1-1.5*IQR,Q3+1.5*IQR].
+Calcoliamo anche l’ **intervallo interquartile** IQR=Q3-Q1 e i cosiddetti **valori anomali** : valori che si trovano al di fuori dei limiti [Q1-1.5*IQR,Q3+1.5*IQR].
 
-Per una distribuzione finita che contiene un numero limitato di valori possibili, un buon valore "tipico" è quello che appare più frequentemente, chiamato **moda**. È spesso applicato ai dati categoriali, come i colori. Consideriamo una situazione in cui abbiamo due gruppi di persone: alcuni che preferiscono fortemente il rosso e altri che preferiscono il blu. Se codifichiamo i colori con numeri, il valore medio per il colore preferito sarebbe da qualche parte nello spettro arancione-verde, che non indica la reale preferenza di nessuno dei due gruppi. Tuttavia, la moda sarebbe uno dei colori, o entrambi i colori, se il numero di persone che li preferisce è uguale (in questo caso chiamiamo il campione **multimodale**).
+La **moda** è il valore osservato più frequentemente ed è utile per i dati categorici, come i colori preferiti. Se il rosso è codificato come 1 e il blu come 2, la media di questi codici non rappresenta un colore preferito significativo: i codici sono etichette arbitrarie. La moda è il colore più popolare. Se due o più colori hanno la frequenza massima, ci sono più mode.
 
-## Dati del Mondo Reale
+## Dati del mondo reale
 
-Quando analizziamo dati reali, spesso non sono variabili casuali in senso stretto, nel senso che non eseguiamo esperimenti con risultati sconosciuti. Ad esempio, consideriamo una squadra di giocatori di baseball e i loro dati fisici, come altezza, peso ed età. Questi numeri non sono esattamente casuali, ma possiamo comunque applicare gli stessi concetti matematici. Ad esempio, una sequenza di pesi delle persone può essere considerata una sequenza di valori estratti da una variabile casuale. Di seguito è riportata la sequenza dei pesi di veri giocatori di baseball della [Major League Baseball](http://mlb.mlb.com/index.jsp), tratta da [questo dataset](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (per comodità, sono mostrati solo i primi 20 valori):
+Quando analizziamo dati del mondo reale, spesso non si tratta di variabili casuali in senso stretto, perché non conduciamo esperimenti il cui risultato è sconosciuto. Per esempio, consideriamo una squadra di giocatori di baseball e i loro dati fisici, come altezza, peso ed età. Questi numeri non sono propriamente casuali, ma possiamo comunque applicare gli stessi concetti matematici. Per esempio, una sequenza di pesi di persone può essere considerata una sequenza di valori estratti da una variabile casuale. Di seguito è riportata la sequenza dei pesi di giocatori di baseball reali provenienti dalla [Major League Baseball](http://mlb.mlb.com/index.jsp), estratti da [questo set di dati](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (per comodità, sono mostrati solo i primi 20 valori):
 
-```
+```text
 [180.0, 215.0, 210.0, 210.0, 188.0, 176.0, 209.0, 200.0, 231.0, 180.0, 188.0, 180.0, 185.0, 160.0, 180.0, 185.0, 197.0, 189.0, 185.0, 219.0]
 ```
 
-> **Nota**: Per vedere un esempio di lavoro con questo dataset, dai un'occhiata al [notebook allegato](notebook.ipynb). Ci sono anche una serie di sfide in questa lezione, e puoi completarle aggiungendo del codice a quel notebook. Se non sei sicuro di come operare sui dati, non preoccuparti: torneremo a lavorare con i dati usando Python in un secondo momento. Se non sai come eseguire il codice in Jupyter Notebook, dai un'occhiata a [questo articolo](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+> **Nota**: Per vedere un esempio di utilizzo di questo set di dati, consulta il [notebook correlato](notebook.ipynb). Nel corso della lezione sono presenti anche diversi esercizi, che puoi svolgere aggiungendo del codice a quel notebook. Se non sai come lavorare con i dati, non preoccuparti: più avanti riprenderemo l’argomento usando Python. Se non sai come eseguire codice in Jupyter Notebook, consulta [questo articolo](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-Ecco il box plot che mostra media, mediana e quartili per i nostri dati:
+Ecco il diagramma a scatola e baffi che mostra media, mediana e quartili dei nostri dati:
 
-![Box Plot del Peso](../../../../translated_images/it/weight-boxplot.1dbab1c03af26f8a.webp)
+![Diagramma a scatola e baffi dei pesi](../../../../translated_images/it/weight-boxplot.1dbab1c03af26f8a.webp)
 
-Poiché i nostri dati contengono informazioni sui diversi **ruoli** dei giocatori, possiamo anche creare un box plot per ruolo - questo ci permetterà di capire come i valori dei parametri differiscono tra i ruoli. Questa volta considereremo l'altezza:
+Poiché i nostri dati contengono informazioni sui diversi **ruoli**, dei giocatori, possiamo anche creare un diagramma a scatola e baffi per ciascun ruolo: ci aiuterà a capire come variano i valori dei parametri tra i ruoli. Questa volta considereremo l’altezza:
 
-![Box plot per ruolo](../../../../translated_images/it/boxplot_byrole.036b27a1c3f52d42.webp)
+![Diagramma a scatola e baffi per ruolo](../../../../translated_images/it/boxplot_byrole.036b27a1c3f52d42.webp)
 
-Questo diagramma suggerisce che, in media, l'altezza dei giocatori di prima base è maggiore rispetto a quella dei giocatori di seconda base. Più avanti in questa lezione impareremo come possiamo testare questa ipotesi in modo più formale e come dimostrare che i nostri dati sono statisticamente significativi per mostrarlo.
+Questo diagramma suggerisce che, in questo campione, i prima base sono in media più alti dei seconda base. In seguito verificheremo la differenza in modo più formale, esplicitando le ipotesi e i limiti di questo confronto.
 
-> Quando lavoriamo con dati reali, assumiamo che tutti i punti dati siano campioni estratti da una distribuzione di probabilità. Questa assunzione ci permette di applicare tecniche di machine learning e costruire modelli predittivi funzionanti.
+> Un modello probabilistico può aiutarci a ragionare sulle osservazioni, ma dobbiamo considerare come sono stati raccolti i dati. I record possono essere dipendenti o non rappresentativi. L’applicazione di un metodo statistico, da sola, non rende affidabile una previsione.
 
-Per vedere quale sia la distribuzione dei nostri dati, possiamo tracciare un grafico chiamato **istogramma**. L'asse X conterrà un numero di diversi intervalli di peso (i cosiddetti **bin**), e l'asse verticale mostrerà il numero di volte in cui il campione della variabile casuale è stato all'interno di un determinato intervallo.
+Per vedere com’è distribuito il nostro insieme di dati, possiamo tracciare un grafico chiamato **istogramma**. L’asse X rappresenta diversi intervalli di peso (i cosiddetti **intervalli**), mentre l’asse verticale mostra quante volte il campione della nostra variabile casuale è ricaduto in un determinato intervallo. 
 
-![Istogramma dei dati reali](../../../../translated_images/it/weight-histogram.bfd00caf7fc30b14.webp)
+![Istogramma dei dati del mondo reale](../../../../translated_images/it/weight-histogram.bfd00caf7fc30b14.webp)
 
-Da questo istogramma puoi vedere che tutti i valori sono centrati attorno a un certo peso medio, e più ci si allontana da quel peso, meno pesi di quel valore vengono incontrati. Ovvero, è molto improbabile che il peso di un giocatore di baseball sia molto diverso dal peso medio. La varianza dei pesi mostra l'entità con cui i pesi tendono a differire dalla media.
+Da questo istogramma si vede che tutti i valori sono concentrati attorno a un certo peso medio e che, più ci si allontana da quel peso, meno spesso si incontrano valori simili. In altre parole, è molto improbabile che il peso di un giocatore di baseball sia molto diverso dal peso medio. La varianza dei pesi indica quanto è probabile che i pesi si discostino dalla media.
 
-> Se prendiamo i pesi di altre persone, non appartenenti alla lega di baseball, la distribuzione sarà probabilmente diversa. Tuttavia, la forma della distribuzione sarà la stessa, ma la media e la varianza cambieranno. Quindi, se addestriamo il nostro modello sui giocatori di baseball, è probabile che dia risultati errati quando applicato agli studenti di un'università, perché la distribuzione sottostante è diversa.
+> Una popolazione diversa, come quella degli studenti universitari, può avere una media e una varianza diverse **e una forma diversa**. Un modello addestrato sui giocatori di baseball non è automaticamente adatto a quella popolazione. Per questo è importante esaminare chi è rappresentato in un set di dati.
+>
+## Distribuzione normale
 
-## Distribuzione Normale
+La distribuzione dei pesi che abbiamo visto sopra è molto comune e molte misurazioni del mondo reale seguono lo stesso tipo di distribuzione, ma con media e varianza diverse. Questa distribuzione è detta **distribuzione normale**, e svolge un ruolo molto importante in statistica.
 
-La distribuzione dei pesi che abbiamo visto sopra è molto tipica, e molte misurazioni del mondo reale seguono lo stesso tipo di distribuzione, ma con media e varianza diverse. Questa distribuzione è chiamata **distribuzione normale**, e gioca un ruolo molto importante nella statistica.
+La distribuzione normale è un’approssimazione utile per alcune misurazioni, non una regola valida per tutte. Dopo aver verificato che l’approssimazione sia adeguata, possiamo simulare i pesi usando la media e la deviazione standard osservate:
 
-Utilizzare la distribuzione normale è un modo corretto per generare pesi casuali di potenziali giocatori di baseball. Una volta che conosciamo il peso medio `mean` e la deviazione standard `std`, possiamo generare 1000 campioni di peso nel seguente modo:
 ```python
 samples = np.random.normal(mean,std,1000)
-```
+``` 
 
-Se tracciamo l'istogramma dei campioni generati, vedremo un'immagine molto simile a quella mostrata sopra. E se aumentiamo il numero di campioni e il numero di bin, possiamo generare un'immagine di una distribuzione normale più vicina all'ideale:
+Tracciando l’istogramma dei campioni generati, vedremo un’immagine molto simile a quella mostrata sopra. Aumentando il numero di campioni e il numero di intervalli, possiamo ottenere un’immagine della distribuzione normale più vicina a quella ideale:
 
-![Distribuzione Normale con media=0 e dev.stand=1](../../../../translated_images/it/normal-histogram.dfae0d67c202137d.webp)
+![Distribuzione normale con media=0 e dev. standard=1](../../../../translated_images/it/normal-histogram.dfae0d67c202137d.webp)
 
-*Distribuzione Normale con media=0 e dev.stand=1*
+*Distribuzione normale con media=0 e dev. standard=1*
 
-## Intervalli di Confidenza
+## Intervalli di confidenza
 
-Quando parliamo dei pesi dei giocatori di baseball, assumiamo che ci sia una certa **variabile casuale W** che corrisponde alla distribuzione di probabilità ideale dei pesi di tutti i giocatori di baseball (la cosiddetta **popolazione**). La nostra sequenza di pesi corrisponde a un sottoinsieme di tutti i giocatori di baseball che chiamiamo **campione**. Una domanda interessante è: possiamo conoscere i parametri della distribuzione di W, ovvero la media e la varianza della popolazione?
+Quando parliamo dei pesi dei giocatori di baseball, supponiamo che esista una certa **variabile casuale W** che corrisponde alla distribuzione di probabilità ideale dei pesi di tutti i giocatori di baseball (la cosiddetta **popolazione**). La nostra sequenza di pesi corrisponde a un sottoinsieme di tutti i giocatori di baseball, che chiamiamo **campione**. Una domanda interessante è: possiamo conoscere i parametri della distribuzione di W, cioè la media e la varianza della popolazione?
 
-La risposta più semplice sarebbe calcolare la media e la varianza del nostro campione. Tuttavia, potrebbe accadere che il nostro campione casuale non rappresenti accuratamente l'intera popolazione. Pertanto, ha senso parlare di **intervallo di confidenza**.
+La risposta più semplice sarebbe calcolare la media e la varianza del nostro campione. Tuttavia, può succedere che il campione casuale non rappresenti accuratamente l’intera popolazione. Perciò ha senso parlare di **intervallo di confidenza**.
 
-> **Intervallo di confidenza** è la stima della vera media della popolazione dato il nostro campione, che è accurata con una certa probabilità (o **livello di confidenza**).
+> Un **intervallo di confidenza del 95%** è prodotto da una procedura che, in circa il 95% dei campioni indipendenti ripetuti, includerebbe la media fissa della popolazione, date le ipotesi del modello. Non significa che il 95% dei giocatori ricada nell’intervallo, né che un intervallo già calcolato abbia una probabilità del 95% di contenere la media.
 
-Supponiamo di avere un campione X
+In campioni ripetuti, la media campionaria e gli estremi dell’intervallo variano; la media della popolazione &mu; no. Sono necessari un processo di campionamento rappresentativo e ipotesi di indipendenza adeguate. Un intervallo stretto non può correggere un campionamento distorto.
 
-1</sub>, ..., X<sub>n</sub> dalla nostra distribuzione. Ogni volta che estraiamo un campione dalla nostra distribuzione, otteniamo un valore medio μ diverso. Pertanto, μ può essere considerato una variabile casuale. Un **intervallo di confidenza** con confidenza p è una coppia di valori (L<sub>p</sub>,R<sub>p</sub>), tale che **P**(L<sub>p</sub>≤μ≤R<sub>p</sub>) = p, ovvero la probabilità che il valore medio misurato rientri nell'intervallo è uguale a p.
+Il notebook usa un **intervallo t di Student**. Per osservazioni indipendenti e distribuite normalmente, la media campionaria standardizzata usando la deviazione standard stimata segue una distribuzione t di Student. Per altre popolazioni può essere un’approssimazione; valuta la dimensione del campione, l’asimmetria e la dipendenza.
 
-Va oltre la nostra breve introduzione discutere in dettaglio come vengono calcolati questi intervalli di confidenza. Alcuni dettagli aggiuntivi possono essere trovati [su Wikipedia](https://en.wikipedia.org/wiki/Confidence_interval). In breve, definiamo la distribuzione del valore medio del campione calcolato rispetto alla media reale della popolazione, che è chiamata **distribuzione dello studente**.
+> **Curiosità**: La distribuzione t di Student prende il nome dal matematico William Sealy Gosset, che pubblicò il suo articolo usando lo pseudonimo «Student». Lavorava nel birrificio Guinness e, secondo una delle versioni, il suo datore di lavoro non voleva che il pubblico sapesse che usavano test statistici per determinare la qualità delle materie prime.
 
-> **Fatto interessante**: La distribuzione dello studente prende il nome dal matematico William Sealy Gosset, che pubblicò il suo articolo sotto lo pseudonimo "Student". Lavorava nella birreria Guinness e, secondo una delle versioni, il suo datore di lavoro non voleva che il pubblico sapesse che stavano usando test statistici per determinare la qualità delle materie prime.
+Per un livello di confidenza p, prendi il quantile positivo `(1+p)/2` A della distribuzione t di Student con `n-1` gradi di libertà. L'intervallo è X&pm;A*D/&radic;n, dove X è la media campionaria e D è la deviazione standard campionaria.
 
-Se vogliamo stimare la media μ della nostra popolazione con confidenza p, dobbiamo prendere il *(1-p)/2-esimo percentile* di una distribuzione dello studente A, che può essere ottenuto da tabelle o calcolato utilizzando alcune funzioni integrate di software statistico (es. Python, R, ecc.). Quindi l'intervallo per μ sarebbe dato da X±A*D/√n, dove X è la media ottenuta del campione, D è la deviazione standard.
+> **Nota**: Omettiamo anche la trattazione di un concetto importante, quello dei [gradi di libertà](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), importante in relazione alla distribuzione t di Student. Per approfondire questo concetto, puoi consultare testi di statistica più completi.
 
-> **Nota**: Omettiamo anche la discussione di un concetto importante chiamato [gradi di libertà](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), che è rilevante in relazione alla distribuzione dello studente. Puoi consultare libri più completi sulla statistica per comprendere meglio questo concetto.
-
-Un esempio di calcolo dell'intervallo di confidenza per pesi e altezze è fornito nei [notebook allegati](notebook.ipynb).
+Un esempio di calcolo degli intervalli di confidenza per pesi e altezze è disponibile nei [notebook di accompagnamento](notebook.ipynb).
 
 | p | Media del peso |
 |-----|-----------|
-| 0.85 | 201.73±0.94 |
-| 0.90 | 201.73±1.08 |
-| 0.95 | 201.73±1.28 |
+| 0.85 | 201.69±0.94 |
+| 0.90 | 201.69±1.08 |
+| 0.95 | 201.69±1.28 |
 
-Nota che maggiore è la probabilità di confidenza, più ampio è l'intervallo di confidenza.
+I pesi sono espressi in libbre e le altezze in pollici. Il file TSV incluso contiene **prima l'altezza e poi il peso**. Omettiamo l'unico peso mancante invece di inventare un valore basandoci sul giocatore precedente; per questi intervalli vengono usati 1.033 pesi osservati.
 
-## Test delle ipotesi
+Nota che maggiore è il livello di confidenza, più ampio è l'intervallo di confidenza. 
 
-Nel nostro dataset di giocatori di baseball, ci sono diversi ruoli dei giocatori, che possono essere riassunti di seguito (guarda il [notebook allegato](notebook.ipynb) per vedere come questa tabella può essere calcolata):
+## Verifica delle ipotesi 
+
+Nel nostro insieme di dati sui giocatori di baseball, ci sono diversi ruoli, che possono essere riassunti come segue (consulta il [notebook di accompagnamento](notebook.ipynb) per vedere come si calcola questa tabella):
 
 | Ruolo | Altezza | Peso | Conteggio |
 |------|--------|--------|-------|
@@ -152,120 +160,131 @@ Nel nostro dataset di giocatori di baseball, ci sono diversi ruoli dei giocatori
 | Starting_Pitcher | 74.719457 | 205.163636 | 221 |
 | Third_Baseman | 73.044444 | 200.955556 | 45 |
 
-Possiamo notare che le altezze medie dei primi basemen sono maggiori di quelle dei second basemen. Pertanto, potremmo essere tentati di concludere che **i primi basemen sono più alti dei second basemen**.
+Possiamo notare che l'altezza media dei giocatori di prima base è maggiore di quella dei giocatori di seconda base. Potremmo quindi essere tentati di concludere che **i giocatori di prima base sono più alti di quelli di seconda base**.
 
-> Questa affermazione è chiamata **un'ipotesi**, perché non sappiamo se il fatto sia effettivamente vero o meno.
+> Questa affermazione è detta **ipotesi**, perché non sappiamo se sia effettivamente vera o meno.
 
-Tuttavia, non è sempre ovvio se possiamo trarre questa conclusione. Dalla discussione sopra sappiamo che ogni media ha un intervallo di confidenza associato e quindi questa differenza potrebbe essere solo un errore statistico. Abbiamo bisogno di un modo più formale per testare la nostra ipotesi.
+Tuttavia, non è sempre ovvio se possiamo giungere a questa conclusione. Dalla discussione precedente sappiamo che a ogni media è associato un intervallo di confidenza e che, quindi, questa differenza potrebbe essere semplicemente un errore statistico. Ci serve un metodo più formale per verificare la nostra ipotesi.
 
-Calcoliamo gli intervalli di confidenza separatamente per le altezze dei primi e second basemen:
+Calcoliamo separatamente gli intervalli di confidenza per le altezze dei giocatori di prima e di seconda base:
 
-| Confidenza | Primi Basemen | Second Basemen |
+| Livello di confidenza | Giocatori di prima base | Giocatori di seconda base |
 |------------|---------------|----------------|
 | 0.85 | 73.62..74.38 | 71.04..71.69 |
 | 0.90 | 73.56..74.44 | 70.99..71.73 |
 | 0.95 | 73.47..74.53 | 70.92..71.81 |
 
-Possiamo vedere che in nessun caso gli intervalli si sovrappongono. Questo prova la nostra ipotesi che i primi basemen sono più alti dei second basemen.
+Gli intervalli mostrati non si sovrappongono, il che suggerisce una differenza. Confrontare intervalli separati non equivale a verificare una differenza, e nessuno dei due approcci dimostra un'affermazione valida per ogni giocatore o per l'intera popolazione.
 
-Più formalmente, il problema che stiamo risolvendo è vedere se **due distribuzioni di probabilità sono uguali**, o almeno hanno gli stessi parametri. A seconda della distribuzione, dobbiamo utilizzare test diversi per questo. Se sappiamo che le nostre distribuzioni sono normali, possiamo applicare il **[test t di Student](https://en.wikipedia.org/wiki/Student%27s_t-test)**.
+Più formalmente, il problema che stiamo affrontando consiste nel verificare se **due distribuzioni di probabilità sono uguali**, o almeno se hanno gli stessi parametri. A seconda della distribuzione, dobbiamo usare test diversi. Se sappiamo che le nostre distribuzioni sono normali, possiamo applicare il **[test t di Student](https://en.wikipedia.org/wiki/Student%27s_t-test)**. 
 
-Nel test t di Student, calcoliamo il cosiddetto **valore t**, che indica la differenza tra le medie, tenendo conto della varianza. È dimostrato che il valore t segue la **distribuzione dello studente**, che ci consente di ottenere il valore soglia per un dato livello di confidenza **p** (questo può essere calcolato o consultato nelle tabelle numeriche). Confrontiamo quindi il valore t con questa soglia per approvare o rifiutare l'ipotesi.
+Qui usiamo il **test t di Welch per due campioni**, che non presuppone varianze uguali nella popolazione. La sua ipotesi nulla è che le medie delle altezze delle due popolazioni siano uguali. La statistica t esprime la differenza osservata tra le medie in rapporto al relativo errore standard stimato.
 
-In Python, possiamo utilizzare il pacchetto **SciPy**, che include la funzione `ttest_ind` (oltre a molte altre utili funzioni statistiche!). Essa calcola il valore t per noi e fa anche il reverse lookup del valore di confidenza p, così possiamo semplicemente guardare la confidenza per trarre la conclusione.
+Il metodo di SciPy `ttest_ind(..., equal_var=False)` restituisce una statistica t e un valore p a due code. Il valore p è la probabilità, **supponendo vera l'ipotesi nulla e valide le assunzioni del test,**, di ottenere un risultato almeno altrettanto estremo di quello osservato. Non è la probabilità che l'ipotesi nulla sia vera. Scegli un livello di significatività prima di effettuare il test e riporta la differenza in pollici oltre al valore p.
 
-Ad esempio, il nostro confronto tra le altezze dei primi e second basemen ci dà i seguenti risultati: 
+Per esempio, il confronto tra le altezze dei giocatori di prima e di seconda base dà i seguenti risultati: 
+
 ```python
 from scipy.stats import ttest_ind
 
-tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Designated_Hitter',['Height']],equal_var=False)
+tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Second_Baseman',['Height']],equal_var=False)
 print(f"T-value = {tval[0]:.2f}\nP-value: {pval[0]}")
 ```
-```
+
+```text
 T-value = 7.65
 P-value: 9.137321189738925e-12
 ```
-Nel nostro caso, il valore p è molto basso, il che significa che ci sono forti evidenze a supporto del fatto che i primi basemen siano più alti.
 
-Ci sono anche altri tipi di ipotesi che potremmo voler testare, ad esempio:
-* Dimostrare che un dato campione segue una distribuzione. Nel nostro caso abbiamo assunto che le altezze siano distribuite normalmente, ma ciò necessita di una verifica statistica formale.
-* Dimostrare che il valore medio di un campione corrisponde a un valore predefinito.
-* Confrontare le medie di un numero di campioni (es. qual è la differenza nei livelli di felicità tra diversi gruppi di età).
+Il valore p basso costituisce un'evidenza contro l'uguaglianza delle altezze medie, date le assunzioni del test. In questo campione, i giocatori di prima base sono in media circa 2,64 pollici più alti. Questo confronto osservazionale non dimostra che il ruolo causi una differenza di altezza.
 
-## Legge dei grandi numeri e Teorema del limite centrale
+Esistono anche altri tipi di ipotesi che potremmo voler verificare, per esempio:
 
-Uno dei motivi per cui la distribuzione normale è così importante è il cosiddetto **teorema del limite centrale**. Supponiamo di avere un grande campione di N valori indipendenti X<sub>1</sub>, ..., X<sub>N</sub>, campionati da qualsiasi distribuzione con media μ e varianza σ<sup>2</sup>. Quindi, per N sufficientemente grande (in altre parole, quando N→∞), la media Σ<sub>i</sub>X<sub>i</sub> sarebbe distribuita normalmente, con media μ e varianza σ<sup>2</sup>/N.
+* Valutare se i dati osservati sono compatibili con una distribuzione specificata; non rifiutarla non dimostra che quella distribuzione sia corretta.
+* Verificare una media della popolazione rispetto a un valore specificato
+* Confrontare le medie di più campioni (ad esempio, qual è la differenza nei livelli di felicità tra i diversi gruppi di età)
 
-> Un altro modo per interpretare il teorema del limite centrale è dire che indipendentemente dalla distribuzione, quando calcoli la media di una somma di valori di qualsiasi variabile casuale ottieni una distribuzione normale.
+## Legge dei grandi numeri e teorema del limite centrale
 
-Dal teorema del limite centrale segue anche che, quando N→∞, la probabilità che la media del campione sia uguale a μ diventa 1. Questo è noto come **la legge dei grandi numeri**.
+Il **teorema del limite centrale** spiega perché si ricorre ad approssimazioni normali per le medie. Per osservazioni indipendenti e identicamente distribuite, con media finita &mu; e varianza positiva finita &sigma;<sup>2</sup>, la media campionaria standardizzata tende a una distribuzione normale all'aumentare di N. Per N sufficientemente grande, la media campionaria `(X₁ + ... + Xₙ)/N` è approssimativamente normale, con media &mu; e varianza &sigma;<sup>2</sup>/N.
 
-## Covarianza e Correlazione
+> Questo riguarda la distribuzione delle medie campionarie ottenute ripetendo il campionamento, non la distribuzione delle osservazioni originali. Non si applica a osservazioni dipendenti arbitrarie o a distribuzioni con varianza infinita, salvo condizioni aggiuntive.
 
-Una delle cose che la Data Science fa è trovare relazioni tra i dati. Diciamo che due sequenze **correlano** quando mostrano un comportamento simile nello stesso momento, ovvero aumentano/diminuiscono simultaneamente, oppure una sequenza aumenta quando l'altra diminuisce e viceversa. In altre parole, sembra esserci una relazione tra due sequenze.
+La **legge dei grandi numeri** è un risultato distinto: sotto ipotesi adeguate, la media campionaria si avvicina arbitrariamente a &mu; all'aumentare della dimensione del campione. Non garantisce un'uguaglianza esatta in un campione finito.
 
-> La correlazione non indica necessariamente una relazione causale tra due sequenze; a volte entrambe le variabili possono dipendere da una causa esterna, oppure può essere puramente casuale che le due sequenze siano correlate. Tuttavia, una forte correlazione matematica è una buona indicazione che due variabili siano in qualche modo connesse.
+## Covarianza e correlazione
 
-Matematicamente, il concetto principale che mostra la relazione tra due variabili casuali è la **covarianza**, che viene calcolata così: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Calcoliamo la deviazione di entrambe le variabili dai loro valori medi e poi il prodotto di queste deviazioni. Se entrambe le variabili deviano insieme, il prodotto sarà sempre un valore positivo, che si sommerà a una covarianza positiva. Se entrambe le variabili deviano in modo non sincronizzato (cioè una scende sotto la media quando l'altra sale sopra la media), otterremo sempre numeri negativi, che si sommeranno a una covarianza negativa. Se le deviazioni non sono dipendenti, si sommeranno a circa zero.
+Uno degli obiettivi della scienza dei dati è trovare relazioni tra i dati. Diciamo che due sequenze sono **correlate** quando mostrano un comportamento simile nello stesso momento, cioè quando entrambe/salgono o scendono simultaneamente, oppure quando una sequenza sale mentre l'altra scende, e viceversa. In altre parole, sembra esserci una relazione tra le due sequenze.
 
-Il valore assoluto della covarianza non ci dice molto su quanto sia grande la correlazione, perché dipende dalla magnitudine dei valori effettivi. Per normalizzarlo, possiamo dividere la covarianza per la deviazione standard di entrambe le variabili, ottenendo la **correlazione**. La cosa positiva è che la correlazione è sempre nell'intervallo [-1,1], dove 1 indica una forte correlazione positiva tra i valori, -1 una forte correlazione negativa e 0 nessuna correlazione (variabili indipendenti).
+> La correlazione, da sola, non dimostra l'esistenza di una relazione causale. Variabili confondenti, effetti di selezione e casualità possono produrre un'associazione. Prima di interpretare una correlazione, rappresenta i dati graficamente ed esamina come sono stati raccolti.
 
-**Esempio**: Possiamo calcolare la correlazione tra pesi e altezze dei giocatori di baseball dal dataset menzionato sopra:
+ Matematicamente, il concetto principale che descrive la relazione tra due variabili casuali è la **covarianza**, che si calcola così: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Calcoliamo lo scarto di entrambe le variabili rispetto ai rispettivi valori medi e poi moltiplichiamo questi scarti. Se entrambe le variabili si discostano nello stesso senso, il prodotto sarà sempre positivo e la somma darà una covarianza positiva. Se gli scarti delle due variabili sono in opposizione (cioè una scende sotto la media mentre l'altra sale sopra la media), otterremo sempre numeri negativi, la cui somma darà una covarianza negativa. Se gli scarti non sono dipendenti, la loro somma sarà approssimativamente zero.
+
+La covarianza dipende dalle unità di misura. Dividendo per entrambe le deviazioni standard si ottiene la **correlazione di Pearson**, compresa tra -1 e 1 quando entrambe le variabili hanno varianza diversa da zero. I valori 1 e -1 indicano relazioni lineari positive e negative perfette; 0 indica l'assenza di una relazione lineare, **non l'indipendenza**. Per esempio, X e X² possono avere correlazione zero per una distribuzione simmetrica di X pur essendo dipendenti.
+
+**Esempio**: Possiamo calcolare la correlazione tra pesi e altezze dei giocatori di baseball usando l'insieme di dati menzionato sopra:
+
 ```python
-print(np.corrcoef(weights,heights))
-```
-Come risultato, otteniamo una **matrice di correlazione** come questa:
-```
-array([[1.        , 0.52959196],
-       [0.52959196, 1.        ]])
+complete = df[['Weight', 'Height']].dropna()
+print(complete.corr().to_numpy())
 ```
 
-> La matrice di correlazione C può essere calcolata per qualsiasi numero di sequenze di input S<sub>1</sub>, ..., S<sub>n</sub>. Il valore di C<sub>ij</sub> è la correlazione tra S<sub>i</sub> e S<sub>j</sub>, e gli elementi diagonali sono sempre 1 (che è anche l'autocorrelazione di S<sub>i</sub>).
+Otteniamo così una **matrice di correlazione** come questa:
 
-Nel nostro caso, il valore 0.53 indica che c'è una certa correlazione tra il peso e l'altezza di una persona. Possiamo anche creare un grafico a dispersione di un valore rispetto all'altro per vedere la relazione visivamente:
+```text
+[[1.         0.53188586]
+ [0.53188586 1.        ]]
+```
+
+> In una matrice di correlazione C, C<sub>ij</sub> è la correlazione tra le variabili S<sub>i</sub> e S<sub>j</sub>. Gli elementi sulla diagonale sono 1 quando la variabile ha varianza diversa da zero e un numero sufficiente di osservazioni valide. Le colonne costanti o con un numero insufficiente di osservazioni possono invece dare valori (`NaN`) non definiti.
+
+Nel nostro caso, il valore 0,53 indica che esiste una certa correlazione tra il peso e l'altezza di una persona. Possiamo anche tracciare un diagramma a dispersione di un valore rispetto all'altro per osservare visivamente la relazione:
 
 ![Relazione tra peso e altezza](../../../../translated_images/it/weight-height-relationship.3f06bde4ca2aba99.webp)
 
-> Altri esempi di correlazione e covarianza possono essere trovati nel [notebook allegato](notebook.ipynb).
+> Altri esempi di correlazione e covarianza si trovano nel [notebook di accompagnamento](notebook.ipynb).
 
 ## Conclusione
 
-In questa sezione, abbiamo imparato:
+In questa sezione abbiamo imparato:
 
 * le proprietà statistiche di base dei dati, come media, varianza, moda e quartili
-* le diverse distribuzioni delle variabili casuali, inclusa la distribuzione normale
+* le diverse distribuzioni di variabili casuali, inclusa la distribuzione normale
 * come trovare la correlazione tra diverse proprietà
-* come utilizzare un apparato matematico e statistico per dimostrare alcune ipotesi
-* come calcolare intervalli di confidenza per una variabile casuale dato un campione di dati
+* come usare i test statistici per valutare le evidenze a sostegno di ipotesi, senza presentarle come prove
+* come calcolare gli intervalli di confidenza per una variabile casuale a partire da un campione di dati
 
-Sebbene questa non sia una lista esaustiva di argomenti che esistono all'interno della probabilità e della statistica, dovrebbe essere sufficiente per darti un buon inizio in questo corso.
+Anche se questo non è certo un elenco esaustivo degli argomenti di probabilità e statistica, dovrebbe essere sufficiente per offrirti un buon punto di partenza per questo corso.
 
 ## 🚀 Sfida
 
-Usa il codice di esempio nel notebook per testare altre ipotesi:
-1. I primi basemen sono più anziani dei second basemen
-2. I primi basemen sono più alti dei third basemen
-3. Gli shortstops sono più alti dei second basemen
+Usa il codice di esempio nel notebook per verificare altre ipotesi: 
+
+1. I giocatori di prima base sono più anziani di quelli di seconda base
+2. I giocatori di prima base sono più alti di quelli di terza base
+3. Gli interbase sono più alti dei giocatori di seconda base
 
 ## [Quiz post-lezione](https://ff-quizzes.netlify.app/en/ds/quiz/7)
 
-## Revisione e Studio Autonomo
+## Ripasso e studio autonomo
 
-La probabilità e la statistica sono un argomento così ampio che merita un corso a sé. Se sei interessato ad approfondire la teoria, potresti voler continuare a leggere alcuni dei seguenti libri:
+La probabilità e la statistica sono argomenti così vasti da meritare un corso a sé. Se ti interessa approfondire la teoria, puoi proseguire la lettura con alcuni dei seguenti libri:
 
-1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) della New York University ha ottimi appunti di lezione [Probability and Statistics for Data Science](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (disponibili online)
-1. [Peter e Andrew Bruce. Practical Statistics for Data Scientists.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[codice di esempio in R](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
-1. [James D. Miller. Statistics for Data Science](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[codice di esempio in R](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
+1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) della New York University ha preparato ottimi appunti delle lezioni [Probabilità e statistica per la scienza dei dati](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (disponibile online)
+1. [Peter e Andrew Bruce. Statistica pratica per data scientist.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[codice di esempio in R](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
+1. [James D. Miller. Statistica per la scienza dei dati](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[codice di esempio in R](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
 
 ## Compito
 
-[Small Diabetes Study](assignment.md)
+[Piccolo studio sul diabete](assignment.md)
 
-## Crediti
+## Riconoscimenti
 
-Questa lezione è stata scritta con ♥️ da [Dmitry Soshnikov](http://soshnikov.com)
+Questa lezione è stata realizzata con ♥️ da [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche potrebbero contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale eseguita da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

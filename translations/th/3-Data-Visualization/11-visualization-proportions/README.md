@@ -1,30 +1,34 @@
-# การแสดงภาพสัดส่วน
+# การแสดงสัดส่วนด้วยภาพ
 
-|![ภาพสเก็ตช์โดย [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/th/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|การแสดงภาพสัดส่วน - _ภาพสเก็ตช์โดย [@nitya](https://twitter.com/nitya)_ |
+|การแสดงสัดส่วนด้วยภาพ - _สเก็ตช์โน้ตโดย [@nitya](https://twitter.com/nitya)_ |
 
-ในบทเรียนนี้ คุณจะได้ใช้ชุดข้อมูลที่เกี่ยวกับธรรมชาติในการแสดงภาพสัดส่วน เช่น การดูว่ามีเห็ดประเภทต่าง ๆ กี่ชนิดในชุดข้อมูลเกี่ยวกับเห็ด มาสำรวจเห็ดที่น่าสนใจเหล่านี้ผ่านชุดข้อมูลจาก Audubon ซึ่งมีรายละเอียดเกี่ยวกับเห็ด 23 สายพันธุ์ในตระกูล Agaricus และ Lepiota คุณจะได้ทดลองสร้างภาพที่น่าสนใจ เช่น:
+ในบทเรียนนี้ คุณจะได้แสดง **สัดส่วน**: จำนวนรายการในแต่ละหมวดหมู่หารด้วยจำนวนข้อมูลทั้งหมด ชุดข้อมูลเห็ด Agaricus/Lepiota มีตัวอย่างสมมติ 8,124 รายการ และมี 23 คอลัมน์ จำนวนแถวไม่ใช่จำนวนชนิดพันธุ์ที่แตกต่างกัน และไม่ได้ใช้ประมาณความชุกชุมของเห็ดในธรรมชาติ
 
-- แผนภูมิวงกลม 🥧  
-- แผนภูมิวงแหวน 🍩  
-- แผนภูมิแบบวาฟเฟิล 🧇  
+ตัวอย่างเหล่านี้มีไว้เพื่อเรียนรู้การวิเคราะห์ข้อมูล ไม่ใช่เพื่อใช้ตัดสินว่าเห็ดจริงกินได้อย่างปลอดภัยหรือไม่ คุณจะเปรียบเทียบวิธีแสดงส่วนต่าง ๆ ของทั้งหมด 3 แบบ ได้แก่
 
-> 💡 โครงการที่น่าสนใจมากชื่อ [Charticulator](https://charticulator.com) โดย Microsoft Research มีอินเทอร์เฟซแบบลากและวางสำหรับการสร้างภาพข้อมูลฟรี ในหนึ่งในบทเรียนของพวกเขายังใช้ชุดข้อมูลเห็ดนี้ด้วย! คุณสามารถสำรวจข้อมูลและเรียนรู้การใช้ไลบรารีไปพร้อมกัน: [บทเรียน Charticulator](https://charticulator.com/tutorials/tutorial4.html)
+- แผนภูมิวงกลม 🥧
+- แผนภูมิโดนัท 🍩
+- แผนภูมิวาฟเฟิล 🧇
+
+> 💡 ใช้ตัวอย่าง Matplotlib และ PyWaffle ในบทเรียนนี้เพื่อสำรวจชุดข้อมูลเห็ด คลังเก็บของ Microsoft [Charticulator repository](https://github.com/microsoft/charticulator) ถูกเก็บถาวรแล้ว บทเรียนในอดีตของคลังนี้ไม่ใช่เส้นทางการเรียนรู้ที่จำเป็นหรือมีการดูแลปรับปรุง
 
 ## [แบบทดสอบก่อนเรียน](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-## ทำความรู้จักกับเห็ดของคุณ 🍄
+## มาทำความรู้จักเห็ดกัน 🍄
 
-เห็ดเป็นสิ่งที่น่าสนใจมาก มานำเข้าชุดข้อมูลเพื่อศึกษาเกี่ยวกับมันกันเถอะ:
+เห็ดน่าสนใจมาก มานำเข้าชุดข้อมูลเพื่อศึกษากัน:
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
-```  
-ตารางข้อมูลจะถูกพิมพ์ออกมาพร้อมข้อมูลที่น่าสนใจสำหรับการวิเคราะห์:
+```
+
+ตารางที่พิมพ์ออกมามีข้อมูลดี ๆ สำหรับการวิเคราะห์:
+
 
 | class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
@@ -33,11 +37,11 @@ mushrooms.head()
 | Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
 | Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
 
-ทันทีที่เห็น คุณจะสังเกตได้ว่าข้อมูลทั้งหมดเป็นข้อความ คุณจะต้องแปลงข้อมูลนี้เพื่อให้สามารถใช้ในแผนภูมิได้ ข้อมูลส่วนใหญ่ในความเป็นจริงถูกแสดงเป็นออบเจ็กต์:
+คอลัมน์เหล่านี้อธิบายหมวดหมู่ด้วยข้อความ หากต้องการสร้างกราฟสัดส่วน ให้นับแถวในแต่ละหมวดหมู่ ไม่จำเป็นต้องกำหนดตัวเลขขึ้นเองให้กับชื่อหมวดหมู่ ในโปรไฟล์การสอน pandas 2.3 ของหลักสูตร คอลัมน์ข้อความเหล่านี้ใช้ `object` dtype (ชนิดข้อมูล):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
-```  
+```
 
 ผลลัพธ์คือ:
 
@@ -49,55 +53,62 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'stalk-color-below-ring', 'veil-type', 'veil-color', 'ring-number',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
-```  
-นำข้อมูลนี้มาแปลงคอลัมน์ 'class' ให้เป็นหมวดหมู่:
+```
+
+pandas เวอร์ชันใหม่กว่าอาจอนุมานชนิดข้อมูล string โดยเฉพาะได้ ดังนั้นรายการด้านบนอาจแตกต่างกัน การแปลงแบบไม่บังคับต่อไปนี้จะเปลี่ยนคอลัมน์ข้อความที่ตรวจพบให้เป็น `category` dtype ของ pandas; ขั้นตอนการนับใช้ได้กับทั้งคอลัมน์ข้อความและคอลัมน์ประเภทหมวดหมู่
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
 mushrooms[cols] = mushrooms[cols].astype('category')
-```  
+```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
-```  
+```
 
-ตอนนี้ หากคุณพิมพ์ข้อมูลเห็ดออกมา คุณจะเห็นว่ามันถูกจัดกลุ่มเป็นหมวดหมู่ตามคลาสที่เป็นพิษ/กินได้:
+`edibleclass` เป็นสรุปใหม่ที่จัดกลุ่มตามคลาส edible/และ poisonous; แถวเดิมใน `mushrooms` ยังคงใช้งานได้ `count()` นับรายการที่ไม่ใช่ค่าว่างในแต่ละคอลัมน์ ในที่นี้จำนวนเหล่านั้นตรงกัน เพราะคอลัมน์ที่ใช้สร้างกราฟเหล่านี้ไม่มีค่าว่าง
 
-|           | cap-shape | cap-surface | cap-color | bruises | odor | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | ... | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
-| --------- | --------- | ----------- | --------- | ------- | ---- | --------------- | ------------ | --------- | ---------- | ----------- | --- | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| class     |           |             |           |         |      |                 |              |           |            |             |     |                          |                        |                        |           |            |             |           |                   |            |         |
-| Edible    | 4208      | 4208        | 4208      | 4208    | 4208 | 4208            | 4208         | 4208      | 4208       | 4208        | ... | 4208                     | 4208                   | 4208                   | 4208      | 4208       | 4208        | 4208      | 4208              | 4208       | 4208    |
-| Poisonous | 3916      | 3916        | 3916      | 3916    | 3916 | 3916            | 3916         | 3916      | 3916       | 3916        | ... | 3916                     | 3916                   | 3916                   | 3916      | 3916       | 3916        | 3916      | 3916              | 3916       | 3916    |
 
-หากคุณทำตามลำดับที่แสดงในตารางนี้เพื่อสร้างป้ายกำกับหมวดหมู่ คุณสามารถสร้างแผนภูมิวงกลมได้:
+| Class | Sample count | Share of 8,124 samples |
+| --- | ---: | ---: |
+| Edible | 4,208 | 51.8% |
+| Poisonous | 3,916 | 48.2% |
+
+ตารางขนาดกะทัดรัดนี้สรุปจำนวนที่ใช้ด้านล่าง คอลัมน์ต้นทาง `population` มีป้ายชื่อหมวดหมู่ เช่น “Scattered”; `edibleclass['population']` มีค่า **จำนวนรายการที่ไม่ใช่ค่าว่าง**, ไม่ใช่จำนวนประชากรเห็ดที่วัดได้จริง
+
+หากทำตามลำดับที่แสดงในตารางนี้เพื่อสร้างป้ายชื่อหมวดหมู่ของคลาส คุณก็สร้างแผนภูมิวงกลมได้:
 
 ## วงกลม!
 
+แผนภูมิ **วงกลม** แบ่งวงกลมออกเป็นชิ้นตามสัดส่วนของจำนวนข้อมูล ใช้หมวดหมู่ที่ไม่ทับซ้อนกันและรวมกันเป็นทั้งหมดตามที่ระบุ ควรวางตารางจำนวนไว้ข้างแผนภูมิ เพื่อให้ผู้อ่านไม่ต้องกะค่าจากมุมของชิ้นส่วน
+
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
-```  
-และนี่คือแผนภูมิวงกลมที่แสดงสัดส่วนของข้อมูลตามสองคลาสของเห็ดนี้ สิ่งสำคัญคือการจัดลำดับป้ายกำกับให้ถูกต้อง โดยเฉพาะในกรณีนี้ ดังนั้นอย่าลืมตรวจสอบลำดับของอาร์เรย์ป้ายกำกับ!
+```
 
-![pie chart](../../../../3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png)
+เรียบร้อยแล้ว แผนภูมิวงกลมนี้แสดงสัดส่วนของข้อมูลตามคลาสเห็ดสองประเภทนี้ การเรียงลำดับป้ายชื่อให้ถูกต้องมีความสำคัญมาก โดยเฉพาะในกรณีนี้ ดังนั้นอย่าลืมตรวจสอบลำดับที่ใช้สร้างอาร์เรย์ป้ายชื่อ!
 
-## วงแหวน!
+![แผนภูมิวงกลม](../../../../translated_images/th/pie1-wb.e201f2fcc3354131.webp)
 
-แผนภูมิวงแหวนเป็นแผนภูมิวงกลมที่มีรูตรงกลาง ซึ่งดูน่าสนใจมากขึ้น มาดูข้อมูลของเราด้วยวิธีนี้กัน
+## โดนัท!
 
-ลองดูที่แหล่งที่อยู่อาศัยต่าง ๆ ของเห็ด:
+แผนภูมิวงกลมที่ดูน่าสนใจขึ้นอีกหน่อยคือแผนภูมิโดนัท ซึ่งเป็นแผนภูมิวงกลมที่เจาะรูตรงกลาง มาดูข้อมูลของเราด้วยวิธีนี้กัน
+
+ลองดูถิ่นอาศัยต่าง ๆ ที่เห็ดเติบโต:
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
-```  
-ที่นี่ คุณกำลังจัดกลุ่มข้อมูลตามแหล่งที่อยู่อาศัย มีทั้งหมด 7 แหล่งที่อยู่อาศัย ใช้สิ่งเหล่านี้เป็นป้ายกำกับสำหรับแผนภูมิวงแหวนของคุณ:
+```
+
+ในที่นี้ คุณกำลังจัดกลุ่มข้อมูลตามถิ่นอาศัย ซึ่งมีอยู่ 7 รายการ ดังนั้นให้ใช้รายการเหล่านั้นเป็นป้ายชื่อสำหรับแผนภูมิโดนัท:
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -110,86 +121,84 @@ fig.gca().add_artist(center_circle)
 plt.title('Mushroom Habitats')
   
 plt.show()
-```  
+```
 
-![donut chart](../../../../3-Data-Visualization/11-visualization-proportions/images/donut-wb.png)
+![แผนภูมิโดนัท](../../../../translated_images/th/donut-wb.be3c12a22712302b.webp)
 
-โค้ดนี้สร้างแผนภูมิและวงกลมตรงกลาง จากนั้นเพิ่มวงกลมตรงกลางในแผนภูมิ คุณสามารถแก้ไขความกว้างของวงกลมตรงกลางได้โดยเปลี่ยน `0.40` เป็นค่าอื่น
+โค้ดนี้วางวงกลมสีขาวทับตรงกลางแผนภูมิวงกลม ปรับค่า `0.40` เพื่อเปลี่ยนรัศมีรูตรงกลาง โดยไม่กระทบสัดส่วนของข้อมูล สำหรับ 7 หมวดหมู่ แผนภูมิแท่งแนวนอนที่มีป้ายชื่อมักช่วยให้เปรียบเทียบได้ง่ายกว่าการใช้ชิ้นส่วน
 
-แผนภูมิวงแหวนสามารถปรับแต่งได้หลายวิธีเพื่อเปลี่ยนป้ายกำกับ โดยเฉพาะป้ายกำกับสามารถทำให้เด่นชัดขึ้นเพื่อให้อ่านง่ายขึ้น เรียนรู้เพิ่มเติมได้ที่ [เอกสาร](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut)
+ปรับแต่งแผนภูมิโดนัทได้หลายวิธีเพื่อเปลี่ยนป้ายชื่อ โดยเฉพาะอย่างยิ่ง คุณสามารถเน้นป้ายชื่อให้อ่านง่ายขึ้น เรียนรู้เพิ่มเติมได้จาก [เอกสารประกอบ](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
-เมื่อคุณรู้วิธีจัดกลุ่มข้อมูลและแสดงผลเป็นแผนภูมิวงกลมหรือวงแหวนแล้ว คุณสามารถสำรวจแผนภูมิประเภทอื่น ๆ ได้ ลองแผนภูมิแบบวาฟเฟิล ซึ่งเป็นวิธีที่แตกต่างในการแสดงปริมาณ
+เมื่อคุณรู้วิธีจัดกลุ่มข้อมูลและแสดงผลเป็นแผนภูมิวงกลมหรือโดนัทแล้ว ก็ลองสำรวจแผนภูมิประเภทอื่นได้ ลองใช้แผนภูมิวาฟเฟิล ซึ่งเป็นอีกวิธีหนึ่งในการสำรวจปริมาณ
 
 ## วาฟเฟิล!
 
-แผนภูมิแบบ 'วาฟเฟิล' เป็นวิธีการแสดงปริมาณในรูปแบบตาราง 2 มิติของช่องสี่เหลี่ยม ลองแสดงปริมาณสีของหมวกเห็ดในชุดข้อมูลนี้ ในการทำเช่นนี้ คุณต้องติดตั้งไลบรารีช่วยเหลือชื่อ [PyWaffle](https://pypi.org/project/pywaffle/) และใช้ Matplotlib:
+แผนภูมิ “วาฟเฟิล” แสดงสัดส่วนในรูปแบบตารางสี่เหลี่ยม ใช้ [PyWaffle](https://pywaffle.readthedocs.io/) จาก [สภาพแวดล้อมหลักสูตรที่ใช้ร่วมกัน](../../INSTALLATION.md)โดยเตรียมไว้ก่อนเปิดโน้ตบุ๊ก แทนที่จะติดตั้งแพ็กเกจภายในเซลล์วิเคราะห์
+
+เลือกส่วนหนึ่งของข้อมูลเพื่อจัดกลุ่ม:
 
 ```python
-pip install pywaffle
-```  
-
-เลือกส่วนหนึ่งของข้อมูลของคุณเพื่อจัดกลุ่ม:
-
-```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
-```  
+```
 
-สร้างแผนภูมิแบบวาฟเฟิลโดยสร้างป้ายกำกับและจัดกลุ่มข้อมูลของคุณ:
+สร้างแผนภูมิวาฟเฟิลโดยสร้างป้ายชื่อแล้วจัดกลุ่มข้อมูล:
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
-```  
+```
 
-ด้วยแผนภูมิแบบวาฟเฟิล คุณสามารถเห็นสัดส่วนของสีหมวกเห็ดในชุดข้อมูลนี้ได้อย่างชัดเจน น่าสนใจที่มีเห็ดหมวกสีเขียวจำนวนมาก!
+แต่ละช่องจากทั้งหมด 1,000 ช่องแทนข้อมูลประมาณ 0.1% การปัดเศษโควตาที่แน่นอนลงแล้วจัดสรรช่องที่เหลือให้กับเศษทศนิยมที่มากที่สุด จะทำให้ผลรวมเท่ากับ 1,000 พอดี แต่ละหมวดหมู่จะต่างจากสัดส่วนที่แน่นอนน้อยกว่าหนึ่งช่อง ป้ายชื่อและสีจะอ้างอิงดัชนีหมวดหมู่เดียวกัน จึงไม่คลาดเคลื่อนจากกันโดยไม่รู้ตัว ตัวอย่างสมมติเหล่านี้มีไว้เพื่อการวิเคราะห์ ไม่ใช่คำแนะนำว่าเห็ดกินได้หรือไม่
 
-![waffle chart](../../../../3-Data-Visualization/11-visualization-proportions/images/waffle.png)
+![แผนภูมิวาฟเฟิล](../../../../translated_images/th/waffle.5455dbae4ccf17d5.webp)
 
-✅ PyWaffle รองรับการใช้ไอคอนในแผนภูมิที่ใช้ไอคอนใด ๆ ที่มีใน [Font Awesome](https://fontawesome.com/) ลองทดลองสร้างแผนภูมิแบบวาฟเฟิลที่น่าสนใจยิ่งขึ้นโดยใช้ไอคอนแทนช่องสี่เหลี่ยม
+✅ PyWaffle ยังรองรับไอคอนจากทรัพยากร Font Awesome ที่มาพร้อมแพ็กเกจด้วย โดยไอคอนที่ใช้ได้จะขึ้นอยู่กับเวอร์ชันที่ติดตั้ง หากลองใช้ไอคอน ให้กำหนดขนาดให้สม่ำเสมอ และแสดงจำนวนหรือเปอร์เซ็นต์เป็นข้อความ แทนการพึ่งพาสีเพียงอย่างเดียว
 
-ในบทเรียนนี้ คุณได้เรียนรู้สามวิธีในการแสดงภาพสัดส่วน ก่อนอื่น คุณต้องจัดกลุ่มข้อมูลของคุณเป็นหมวดหมู่ จากนั้นตัดสินใจว่าวิธีใดดีที่สุดในการแสดงข้อมูล - วงกลม วงแหวน หรือวาฟเฟิล ทั้งหมดนี้น่าสนใจและให้ภาพรวมของชุดข้อมูลได้ทันที
+คุณได้ฝึกใช้วิธีแสดงส่วนต่าง ๆ ของทั้งหมดไปแล้วสามแบบ ก่อนเลือกใช้วิธีใด ให้ตรวจสอบว่าหมวดหมู่ไม่ทับซ้อนกันและจำนวนรวมกันได้เท่ากับยอดรวมที่ระบุ ควรแสดงจำนวนที่แน่นอนไว้ด้วย และใช้แผนภูมิแท่งเมื่อการเปรียบเทียบค่าที่แม่นยำสำคัญกว่าการแสดงสัดส่วนของทั้งหมด
 
-## 🚀 ความท้าทาย
+## 🚀 โจทย์ท้าทาย
 
-ลองสร้างแผนภูมิที่น่าสนใจเหล่านี้ใน [Charticulator](https://charticulator.com)  
+ใช้ Matplotlib เปรียบเทียบจำนวนในหมวดหมู่เดียวกันด้วยแผนภูมิวงกลมและแผนภูมิแท่ง กำหนดป้ายชื่อและสีของหมวดหมู่ให้สอดคล้องกัน แล้วอธิบายว่าแผนภูมิใดช่วยให้เปรียบเทียบความแตกต่างเล็กน้อยได้ง่ายกว่า
+
 ## [แบบทดสอบหลังเรียน](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
 ## ทบทวนและศึกษาด้วยตนเอง
 
-บางครั้งอาจไม่ชัดเจนว่าควรใช้แผนภูมิวงกลม วงแหวน หรือวาฟเฟิลเมื่อใด นี่คือบทความบางส่วนที่คุณสามารถอ่านได้ในหัวข้อนี้:
+บางครั้งก็ไม่ชัดเจนว่าควรใช้แผนภูมิวงกลม โดนัท หรือวาฟเฟิลเมื่อใด ต่อไปนี้คือบทความเกี่ยวกับหัวข้อนี้ที่ควรอ่าน:
 
-https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart  
+https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
-https://medium.com/@hypsypops/pie-chart-vs-donut-chart-showdown-in-the-ring-5d24fd86a9ce  
+https://medium.com/@hypsypops/pie-chart-vs-donut-chart-showdown-in-the-ring-5d24fd86a9ce
 
-https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm  
+https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
-https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402  
+https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-ลองค้นคว้าเพิ่มเติมเพื่อหาข้อมูลเกี่ยวกับการตัดสินใจที่สำคัญนี้
+ค้นคว้าเพิ่มเติมเพื่อหาข้อมูลเกี่ยวกับการตัดสินใจที่ชวนลังเลนี้
 
-## การบ้าน
+## งานที่มอบหมาย
 
-[ลองทำใน Excel](assignment.md)  
+[ลองทำใน Excel](assignment.md)
 
 ---
 
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้การแปลมีความถูกต้อง แต่โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่แม่นยำ เอกสารต้นฉบับในภาษาดั้งเดิมควรถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลภาษามนุษย์ที่เป็นมืออาชีพ เราจะไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดซึ่งเกิดจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

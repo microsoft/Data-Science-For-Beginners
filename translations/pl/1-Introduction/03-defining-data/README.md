@@ -4,42 +4,55 @@
 |:---:|
 |Definiowanie danych - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
 
-Dane to fakty, informacje, obserwacje i pomiary, które są używane do dokonywania odkryć i wspierania świadomych decyzji. Punkt danych to pojedyncza jednostka danych w zbiorze danych, który jest kolekcją punktów danych. Zbiory danych mogą występować w różnych formatach i strukturach, zwykle zależnie od ich źródła, czyli miejsca, z którego pochodzą dane. Na przykład miesięczne przychody firmy mogą być w arkuszu kalkulacyjnym, ale dane o częstości akcji serca co godzinę z zegarka mogą być w formacie [JSON](https://stackoverflow.com/a/383699). Często naukowcy danych pracują z różnymi typami danych w obrębie jednego zbioru danych.
+Dane składają się z faktów, obserwacji i pomiarów wykorzystywanych do badania zagadnień i podejmowania świadomych decyzji. Pojedynczy **punkt danych** to pojedyncza obserwacja lub wartość w **zbiorze danych**, czyli zbiorze powiązanych danych. Zbiory danych mają różne formaty i struktury, zależnie od ich źródła i przeznaczenia. Na przykład miesięczne zarobki mogą być zapisane w arkuszu kalkulacyjnym, a smartwatch może rejestrować pomiary tętna w formacie JavaScript Object Notation (**JSON**), formacie tekstowym służącym do zapisywania nazwanych wartości i zagnieżdżonych obiektów. Jeden zbiór danych może zawierać kilka rodzajów danych.
 
 Ta lekcja skupia się na identyfikacji i klasyfikacji danych według ich cech i źródeł.
 
+## Cele nauczania i wymagania wstępne
+
+Po lekcjach wprowadzających sklasyfikujesz reprezentacje, odróżnisz wielkości liczbowe od kodów kategorii oraz wyjaśnisz, czym różnią się dane pierwotne od wtórnych z perspektywy badacza. Programowanie nie jest wymagane. Ćwicz uzasadnianie klasyfikacji zamiast zapamiętywania rozszerzeń plików.
+
 ## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ds/quiz/4)
+
 ## Jak opisujemy dane
 
 ### Surowe dane
-Surowe dane to dane, które pochodzą ze swojego źródła w stanie pierwotnym i nie zostały jeszcze przeanalizowane ani zorganizowane. Aby zrozumieć, co się dzieje ze zbiorem danych, musi on zostać zorganizowany w formacie zrozumiałym dla ludzi oraz technologii, które mogą służyć do dalszej analizy. Struktura zbioru danych opisuje, jak jest on zorganizowany i może być sklasyfikowana jako strukturalna, niestrukturalna oraz półstrukturalna. Te rodzaje struktur będą się różnić w zależności od źródła, ale ostatecznie mieszczą się w tych trzech kategoriach.
+
+Surowe dane to dane zachowane w postaci, w jakiej zostały zebrane, przed zastosowaniem przekształceń na potrzeby analizy. Mogą już mieć określoną strukturę: oryginalny eksport danych z czujnika do pliku CSV nadal jest surowymi danymi. Przed wprowadzeniem zmian sprawdź format źródłowy, jednostki i brakujące wartości oraz zachowaj oryginalną kopię. Określenia „ustrukturyzowane”, „częściowo ustrukturyzowane” i „nieustrukturyzowane” opisują organizację danych, a nie to, czy zostały poddane analizie.
 
 ### Dane ilościowe
+
 Dane ilościowe to obserwacje numeryczne w zbiorze danych, które zazwyczaj mogą być analizowane, mierzone i wykorzystywane matematycznie. Przykładami danych ilościowych są: liczba ludności kraju, wzrost osoby lub kwartalne przychody firmy. Po dodatkowej analizie dane ilościowe mogą służyć do odkrywania sezonowych trendów Wskaźnika Jakości Powietrza (AQI) lub oszacowania prawdopodobieństwa wystąpienia korków w godzinach szczytu w zwykły dzień pracy.
 
 ### Dane jakościowe
-Dane jakościowe, znane również jako dane kategoryczne, to dane, których nie da się obiektywnie zmierzyć, takich jak obserwacje danych ilościowych. Są to zazwyczaj różne formy subiektywnych danych, które odzwierciedlają jakość czegoś, np. produktu lub procesu. Czasami dane jakościowe mają formę liczbową, ale zwykle nie są wykorzystywane matematycznie, jak numery telefonów czy znaczniki czasu. Przykłady danych jakościowych to: komentarze wideo, marka i model samochodu lub ulubiony kolor najbliższych przyjaciół. Dane jakościowe mogą służyć do zrozumienia, które produkty konsumenci lubią najbardziej lub do identyfikacji popularnych słów kluczowych w życiorysach aplikacji o pracę.
+
+Dane jakościowe opisują kategorie lub cechy, a nie ilości. Kategorie można rejestrować obiektywnie (model samochodu) lub subiektywnie (opinię danej osoby). Numer telefonu jest identyfikatorem, a nie ilością: uśrednianie numerów telefonów nie ma użytecznego znaczenia. Zapisuj identyfikatory jako ciągi znaków, aby zachować początkowe zera i prefiksy międzynarodowe. Znaczniki czasu to dane czasowe: różnice między znacznikami czasu mogą mierzyć czas trwania. Komentarze w postaci dowolnego tekstu są treścią jakościową, ale niekoniecznie należą do ustalonego zestawu kategorii.
 
 ### Dane strukturalne
-Dane strukturalne to dane zorganizowane w wiersze i kolumny, gdzie każdy wiersz ma ten sam zestaw kolumn. Kolumny reprezentują wartość określonego typu i są oznaczone nazwą opisującą, co dana wartość reprezentuje, podczas gdy wiersze zawierają faktyczne wartości. Kolumny często mają określony zestaw zasad lub ograniczeń dotyczących wartości, aby upewnić się, że wartości dokładnie reprezentują kolumnę. Na przykład wyobraź sobie arkusz kalkulacyjny klientów, gdzie każdy wiersz musi mieć numer telefonu, a numery telefonów nigdy nie zawierają znaków alfabetycznych. W kolumnie z numerem telefonu mogą obowiązywać zasady, które zapewniają, że ta kolumna nigdy nie jest pusta i zawiera tylko cyfry.
+
+Dane strukturalne są zgodne z określonym schematem, najczęściej w postaci wierszy i kolumn. Każda kolumna ma określone znaczenie i oczekiwany typ. Reguły walidacji pomagają zapewnić przydatność wartości: pole numeru telefonu może wymagać prefiksu międzynarodowego i odpowiedniej liczby cyfr, a zapisanie wartości jako tekstu pozwala zachować `+` i początkowe zera. Reguła powinna odpowiadać celowi i osobom, których dotyczy, zamiast zakładać, że format jest taki sam w każdym kraju.
 
 Zaleta danych strukturalnych jest taka, że mogą być zorganizowane tak, aby można je było powiązać z innymi danymi strukturalnymi. Jednak ponieważ dane zaprojektowano tak, aby były zorganizowane w określony sposób, wprowadzanie zmian w ich ogólnej strukturze może wymagać dużego wysiłku. Na przykład dodanie kolumny z adresem e-mail do arkusza klientów, która nie może być pusta, oznacza, że trzeba będzie ustalić, jak dodać te wartości do istniejących wierszy klientów w zbiorze danych.
 
-Przykłady danych strukturalnych: arkusze kalkulacyjne, relacyjne bazy danych, numery telefonów, wyciągi bankowe
+Przykłady danych strukturalnych: arkusz kalkulacyjny o spójnym układzie tabelarycznym, tabela relacyjna lub wyeksportowane transakcje bankowe o ustalonym schemacie. Numer telefonu jest wartością pola, a nie strukturą zbioru danych; zeskanowany wyciąg bankowy jest obrazem, a nie tabelą, dopóki jego zawartość nie zostanie wyodrębniona.
 
 ### Dane niestrukturalne
-Dane niestrukturalne zazwyczaj nie mogą być skategoryzowane w wiersze lub kolumny i nie zawierają ustalonego formatu lub zestawu zasad do przestrzegania. Ponieważ dane niestrukturalne mają mniej ograniczeń dotyczących struktury, łatwiej jest do nich dodawać nowe informacje w porównaniu do zbioru danych strukturalnych. Jeśli czujnik mierzący ciśnienie barometryczne co 2 minuty otrzyma aktualizację pozwalającą na pomiar i rejestrację temperatury, nie wymaga to zmieniania istniejących danych, jeśli są one niestrukturalne. Jednak może to wydłużyć czas analizowania lub badania tego typu danych. Na przykład naukowiec, który chce znaleźć średnią temperaturę z poprzedniego miesiąca na podstawie danych z czujników, odkrywa, że czujnik w niektórych zapisanych danych zanotował „e”, oznaczając uszkodzenie zamiast typowej liczby, co oznacza, że dane są niepełne.
+
+Dane nieustrukturyzowane nie pasują bezpośrednio do ustalonej tabeli pól. Przykładami są treść komentarza klienta, nagranie audio lub fotografia. Pliki te nadal mają formaty techniczne i zasady kodowania; „nieustrukturyzowane” nie oznacza „pozbawione jakiejkolwiek struktury”.
+
+Aby przeanalizować tę zawartość jako tabelę, możesz najpierw wyodrębnić cechy, takie jak liczba słów lub wymiary obrazu. Zachowaj oryginalną zawartość i opisz, w jaki sposób te cechy zostały wyznaczone. Rekord z czujnika zawierający nazwane pola temperatury i ciśnienia jest zwykle ustrukturyzowany lub częściowo ustrukturyzowany, nawet jeśli niektórych wartości brakuje lub są nieprawidłowe.
 
 Przykłady danych niestrukturalnych: pliki tekstowe, wiadomości tekstowe, pliki wideo
 
 ### Dane półstrukturalne
+
 Dane półstrukturalne mają cechy łączące dane strukturalne i niestrukturalne. Zazwyczaj nie odpowiadają formatowi wierszy i kolumn, ale są zorganizowane w sposób uznawany za strukturalny i mogą mieć ustalony format lub zestaw zasad. Struktura będzie się różnić w zależności od źródeł, od dobrze określonej hierarchii do czegoś bardziej elastycznego, co ułatwia integrację nowych informacji. Metadane to wskaźniki pomagające zadecydować, jak dane są organizowane i przechowywane, i mają różne nazwy w zależności od rodzaju danych. Najczęstsze nazwy metadanych to tagi, elementy, jednostki i atrybuty. Na przykład typowa wiadomość e-mail ma temat, treść i zestaw odbiorców i może być zorganizowana według tego, kto lub kiedy ją wysłał.
 
-Przykłady danych półstrukturalnych: HTML, pliki CSV, JavaScript Object Notation (JSON)
+Przykłady danych półustrukturyzowanych: HTML i zagnieżdżony JavaScript Object Notation (JSON). Plik CSV o stałych kolumnach to zazwyczaj strukturalne dane tabelaryczne; dokument JSON może również być zgodny ze ścisłym schematem. Klasyfikuj faktyczną reprezentację i pola, a nie tylko rozszerzenie nazwy pliku. Jeden zbiór danych może zawierać jednocześnie ilościowe wartości, kategoryczne identyfikatory i nieustrukturyzowane komentarze.
 
 ## Źródła danych
 
-Źródło danych to pierwotna lokalizacja, w której dane zostały wygenerowane lub gdzie „mieszkają”, i różni się w zależności od sposobu i czasu ich zebrania. Dane generowane przez użytkownika(-ów) są znane jako dane pierwotne, podczas gdy dane wtórne pochodzą ze źródła, które zebrało dane do użytku ogólnego. Na przykład grupa naukowców zbierająca obserwacje w lesie deszczowym byłaby uznana za źródło pierwotne, a jeśli zdecydują się udostępnić je innym naukowcom, dla tych ostatnich będzie to źródło wtórne.
+Źródło danych to miejsce, w którym dane zostały wygenerowane lub pozyskane. **Dane pierwotne** są zbierane bezpośrednio na potrzeby bieżącego badania; **dane wtórne** zostały zebrane wcześniej lub przez kogoś innego i są wykorzystywane ponownie. Rozróżnienie zależy od tego, kto zadaje pytanie i dlaczego zebrano dane, a nie od tego, czy zostały udostępnione za pośrednictwem API, czy w pliku. Obserwacje z lasu deszczowego mogą być danymi pierwotnymi dla zespołu prowadzącego badania terenowe, a wtórnymi dla innego zespołu, który z nich korzysta.
 
 Bazy danych są powszechnym źródłem i opierają się na systemie zarządzania bazą danych do hostowania i utrzymywania danych, gdzie użytkownicy korzystają z poleceń zwanych zapytaniami, aby eksplorować dane. Pliki jako źródła danych mogą być plikami audio, obrazów, wideo, a także arkuszami kalkulacyjnymi, jak Excel. Źródła internetowe są powszechnym miejscem przechowywania danych, gdzie można znaleźć bazy danych i pliki. Interfejsy programistyczne aplikacji, znane jako API, pozwalają programistom tworzyć sposoby udostępniania danych zewnętrznym użytkownikom przez internet, podczas gdy proces web scrapingu wyodrębnia dane ze strony internetowej. [Lekcje z zakresu Pracy z danymi](../../../../../../../../../2-Working-With-Data) koncentrują się na tym, jak korzystać z różnych źródeł danych.
 
@@ -54,10 +67,10 @@ Na tej lekcji dowiedzieliśmy się:
 
 ## 🚀 Wyzwanie
 
-Kaggle to doskonałe źródło otwartych zbiorów danych. Użyj [narzędzia wyszukiwania zbiorów danych](https://www.kaggle.com/datasets), aby znaleźć ciekawe zbiory danych i sklasyfikuj 3-5 z nich według następujących kryteriów:
+Skorzystaj z należącego do Kaggle [narzędzia do wyszukiwania zbiorów danych](https://www.kaggle.com/datasets) aby znaleźć 3–5 zbiorów danych. Sprawdź licencję i wymagania dotyczące dostępu do każdego zbioru, a następnie sklasyfikuj jego faktyczną zawartość:
 
-- Czy dane są ilościowe czy jakościowe?
-- Czy dane są strukturalne, niestrukturalne czy półstrukturalne?
+- Które pola są ilościowe, jakościowe lub czasowe? Zbiór danych może obejmować wszystkie trzy rodzaje.
+- Czy dane są ustrukturyzowane, nieustrukturyzowane czy częściowo ustrukturyzowane?
 
 ## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ds/quiz/5)
 

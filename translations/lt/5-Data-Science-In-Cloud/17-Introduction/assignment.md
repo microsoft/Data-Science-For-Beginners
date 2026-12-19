@@ -1,16 +1,18 @@
-# Rinkos tyrimai
+# Rinkos tyrimas
 
 ## Instrukcijos
 
-Šioje pamokoje sužinojote, kad yra keli svarbūs debesų kompiuterijos paslaugų teikėjai. Atlikite rinkos tyrimą, kad sužinotumėte, ką kiekvienas iš jų gali pasiūlyti duomenų mokslininkui. Ar pasiūlymai yra panašūs? Parašykite darbą, kuriame aprašytumėte trijų ar daugiau šių debesų paslaugų teikėjų pasiūlymus.
+Šioje pamokoje sužinojote, kad yra keletas svarbių debesijos paslaugų teikėjų. Palyginkite tris ar daugiau teikėjų, remdamiesi datuotais oficialiais paslaugų ir kainų šaltiniais. Palyginkite tą patį darbo krūvį ir regiono prielaidas, įskaitant saugyklą, mokymą, išvadas, duomenų perdavimą, prieigos valdiklius ir išteklių išvalymą. Paaiškinkite bendros atsakomybės principą: kurios užduotys tenka teikėjui, o kurios lieka jūsų atsakomybe? Tik atlikite tyrimą; paskyrų kūrimas ar mokamų išteklių parengimas nebūtinas.
 
 ## Vertinimo kriterijai
 
 Puikiai | Pakankamai | Reikia tobulinti
 --- | --- | -- |
-Vieno puslapio darbe aprašomi trijų debesų paslaugų teikėjų pasiūlymai duomenų mokslui ir išskiriami jų skirtumai. | Pateikiamas trumpesnis darbas | Pateikiamas darbas, kuriame nebaigta analizė
+Vieno puslapio palyginime aptariami bent trys teikėjai, cituojami datuoti oficialūs šaltiniai, nurodomos darbo krūvio/ir regiono prielaidos, paaiškinami sąnaudų, privatumo ir veiklos kompromisai. | Palyginami trys teikėjai ir pateikiami šaltiniai, tačiau kai kurios prielaidos ar atsakomybės lieka neaiškios. | Nepateikiami teikėjai, šaltiniai arba palyginimas vienodomis sąlygomis.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

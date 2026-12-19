@@ -2,15 +2,19 @@
 
 ## Pokyny
 
-Použijte ukázkový kód z tohoto projektu k vytvoření sociální sítě a vytvořte vlastní data o svých sociálních interakcích. Můžete zmapovat své používání sociálních médií nebo vytvořit diagram členů vaší rodiny. Vytvořte zajímavou webovou aplikaci, která ukazuje jedinečnou vizualizaci sociální sítě.
+Upravte kód projektu tak, aby zobrazoval sociální síť s fiktivními postavami nebo syntetickými interakcemi. Můžete znázornit známý typ sítě, například studijní skupinu, aniž byste zveřejňovali skutečná jména, soukromé zprávy nebo osobní vztahy.
 
-## Hodnocení
+Vysvětlete, co představují uzel a spojení, každé postavě přiřaďte jedinečnou identitu a odmítněte spojení s neznámými postavami. Vedle vizualizace uveďte textové shrnutí a tabulku spojení. Rozvržení grafu popište jako vizuální uspořádání, nikoli jako měřenou míru přátelství nebo vlivu.
 
-Vynikající | Přiměřené | Vyžaduje zlepšení
+## Hodnoticí kritéria
+
+Vynikající | Dostačující | Je třeba zlepšit
 --- | --- | -- |
-Je předložen GitHub repozitář s kódem, který správně funguje (zkuste jej nasadit jako statickou webovou aplikaci) a obsahuje anotovaný README soubor vysvětlující projekt | Repozitář nefunguje správně nebo není dobře zdokumentován | Repozitář nefunguje správně a není dobře zdokumentován
+Je představen repozitář GitHubu s kódem, který správně funguje (zkuste ho nasadit jako statickou webovou aplikaci) a obsahuje anotovaný soubor README vysvětlující projekt | Repozitář nefunguje správně nebo není dobře zdokumentován | Repozitář nefunguje správně a není dobře zdokumentován
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

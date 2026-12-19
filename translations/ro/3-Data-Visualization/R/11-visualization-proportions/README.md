@@ -1,44 +1,47 @@
-# Vizualizarea Proporțiilor
+# Vizualizarea proporțiilor
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ro/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Schiță explicativă de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ro/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Vizualizarea Proporțiilor - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
+|Vizualizarea proporțiilor - _Schiță explicativă de [@nitya](https://twitter.com/nitya)_ |
 
-În această lecție, vei folosi un set de date axat pe natură pentru a vizualiza proporții, cum ar fi câte tipuri diferite de ciuperci sunt prezente într-un set de date despre ciuperci. Hai să explorăm aceste ciuperci fascinante folosind un set de date obținut de la Audubon, care listează detalii despre 23 de specii de ciuperci cu lamele din familiile Agaricus și Lepiota. Vei experimenta cu vizualizări interesante precum:
+În această lecție, vei vizualiza **proporțiile**: numărul de categorii împărțit la numărul total de observații. Setul de date despre ciupercile Agaricus/Lepiota conține 8.124 de eșantioane ipotetice, cu 23 de coloane. Numărul de rânduri nu reprezintă numărul speciilor distincte și nici o estimare a abundenței lor în natură.
 
-- Grafice de tip plăcintă 🥧  
-- Grafice de tip gogoașă 🍩  
-- Grafice de tip vafă 🧇  
+Aceste eșantioane sunt destinate învățării analizei datelor, nu stabilirii faptului că o ciupercă reală poate fi consumată în siguranță. Vei compara trei moduri de a afișa părțile unui întreg:
 
-> 💡 Un proiect foarte interesant numit [Charticulator](https://charticulator.com) de la Microsoft Research oferă o interfață gratuită de tip drag and drop pentru vizualizări de date. Într-unul dintre tutorialele lor, folosesc și acest set de date despre ciuperci! Așadar, poți explora datele și învăța biblioteca în același timp: [Tutorial Charticulator](https://charticulator.com/tutorials/tutorial4.html).
+- Diagrame circulare 🥧
+- Diagrame inelare 🍩
+- Diagrame waffle 🧇
 
-## [Chestionar înainte de lecție](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+> 💡 Folosește exemplele ggplot2 din această lecție pentru a explora setul de date despre ciuperci. Depozitul [Charticulator](https://github.com/microsoft/charticulator) arhivat de Microsoft; tutorialele sale istorice nu reprezintă un parcurs de învățare obligatoriu sau întreținut.
 
-## Cunoaște-ți ciupercile 🍄
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-Ciupercile sunt foarte interesante. Hai să importăm un set de date pentru a le studia:
+## Să facem cunoștință cu ciupercile 🍄
+
+Pornește R în directorul acestei lecții cu `ggplot2` și `dplyr` deja instalat; consultă [ghidul de configurare și validare R](../README.md). Aceste eșantioane ipotetice de ciuperci te ajută să înveți analiza, nu identificarea sigură sau comestibilitatea. Să le importăm:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
-```  
-Se afișează un tabel cu date excelente pentru analiză:
+```
+
+Se afișează un tabel cu date foarte utile pentru analiză:
 
 
-| clasă      | formă-pălărie | suprafață-pălărie | culoare-pălărie | vânătăi | miros    | atașare-lamele | spațiere-lamele | dimensiune-lamele | culoare-lamele | formă-picior | rădăcină-picior | suprafață-picior-deasupra-inelului | suprafață-picior-dedesubt-inelului | culoare-picior-deasupra-inelului | culoare-picior-dedesubt-inelului | tip-voal | culoare-voal | număr-inele | tip-inel | culoare-spori | populație | habitat |
-| --------- | ------------- | ----------------- | --------------- | ------- | -------- | -------------- | ---------------- | ---------------- | -------------- | ------------ | -------------- | ------------------------------- | ------------------------------- | ------------------------------- | ------------------------------- | --------- | ------------ | ----------- | -------- | ------------- | --------- | ------- |
-| Otrăvitoare | Convexă      | Netedă            | Maro            | Vânătăi | Pungent  | Liber          | Apropiate        | Înguste          | Negru          | Lărgit       | Egal          | Netedă                          | Netedă                          | Albă                            | Albă                            | Parțial   | Albă         | Unu         | Pandantiv | Negru         | Răspândită | Urban   |
-| Comestibilă | Convexă      | Netedă            | Galben          | Vânătăi | Migdale  | Liber          | Apropiate        | Late            | Negru          | Lărgit       | Club          | Netedă                          | Netedă                          | Albă                            | Albă                            | Parțial   | Albă         | Unu         | Pandantiv | Maro          | Numeroasă | Iarbă   |
-| Comestibilă | Clopot       | Netedă            | Alb             | Vânătăi | Anason   | Liber          | Apropiate        | Late            | Maro           | Lărgit       | Club          | Netedă                          | Netedă                          | Albă                            | Albă                            | Parțial   | Albă         | Unu         | Pandantiv | Maro          | Numeroasă | Pajiști |
-| Otrăvitoare | Convexă      | Solzoasă          | Alb             | Vânătăi | Pungent  | Liber          | Apropiate        | Înguste          | Maro           | Lărgit       | Egal          | Netedă                          | Netedă                          | Albă                            | Albă                            | Parțial   | Albă         | Unu         | Pandantiv | Negru         | Răspândită | Urban   |
-| Comestibilă | Convexă      | Netedă            | Verde           | Fără vânătăi | Niciunul | Liber        | Înghesuite       | Late            | Negru          | Subțiat      | Egal          | Netedă                          | Netedă                          | Albă                            | Albă                            | Parțial   | Albă         | Unu         | Evanescent | Maro          | Abundentă | Iarbă   |
-| Comestibilă | Convexă      | Solzoasă          | Galben          | Vânătăi | Migdale  | Liber          | Apropiate        | Late            | Maro           | Lărgit       | Club          | Netedă                          | Netedă                          | Albă                            | Albă                            | Parțial   | Albă         | Unu         | Pandantiv | Negru         | Numeroasă | Iarbă   |
-
-Imediat observi că toate datele sunt textuale. Va trebui să convertești aceste date pentru a le putea folosi într-un grafic. Majoritatea datelor, de fapt, sunt reprezentate ca un obiect:
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
+| --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
+      
+Coloanele descriu categorii folosind text. Pentru a reprezenta proporțiile într-un grafic, numără rândurile din fiecare categorie; nu este nevoie să atribui numere arbitrare denumirilor categoriilor. `names()` enumeră numele coloanelor, nu tipurile lor de date. În mod implicit, `read.csv()` înlocuiește cratimele din numele coloanelor cu puncte, motiv pentru care codul folosește `cap.color` în loc de `cap-color`:
 
 ```r
 names(mushrooms)
-```  
+```
 
 Rezultatul este:
 
@@ -55,135 +58,159 @@ Rezultatul este:
 [19] "ring.number"              "ring.type"               
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
-```  
-Ia aceste date și convertește coloana 'clasă' într-o categorie:
+```
+
+Grupează rândurile după coloana `class` apoi folosește `n()` pentru a număra eșantioanele din fiecare grup:
 
 ```r
 library(dplyr)
 grouped=mushrooms %>%
   group_by(class) %>%
   summarise(count=n())
-```  
+```
 
-Acum, dacă afișezi datele despre ciuperci, poți vedea că au fost grupate în categorii conform claselor comestibile/otrăvitoare:  
+
+Afișează noul rezumat `grouped`; rândurile originale din `mushrooms` rămân disponibile:
+
 ```r
-View(grouped)
-```  
+print(grouped)
+```
 
-| clasă      | număr |
-| --------- | ----- |
-| Comestibilă | 4208 |
-| Otrăvitoare | 3916 |
 
-Dacă urmezi ordinea prezentată în acest tabel pentru a crea etichetele categoriei clasă, poți construi un grafic de tip plăcintă.
+| class | count |
+| --------- | --------- |
+| Edible | 4208 |
+| Poisonous| 3916 |
 
-## Plăcintă!
+
+
+Dacă urmezi ordinea din acest tabel pentru a crea etichetele categoriilor clasei, poți construi o diagramă circulară. 
+
+## Diagrama circulară!
+
+O **diagramă circulară** împarte un cerc în felii proporționale cu numărul de elemente. Cele două clase alcătuiesc un întreg de 8.124 de eșantioane: 51,8% comestibile și 48,2% otrăvitoare. Păstrează tabelul lângă diagramă, ca cititorii să nu fie nevoiți să estimeze valorile după unghiurile feliilor.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
-```  
-Voila, un grafic de tip plăcintă care arată proporțiile acestor date conform celor două clase de ciuperci. Este foarte important să obții ordinea corectă a etichetelor, mai ales aici, așa că asigură-te că verifici ordinea în care este construită matricea de etichete!
+```
 
-![grafic plăcintă](../../../../../translated_images/ro/pie1-wb.685df063673751f4.webp)
+Iată o diagramă circulară care arată proporțiile acestor date pentru cele două clase de ciuperci. Este foarte important să păstrezi ordinea corectă a etichetelor, mai ales aici, așa că verifică ordinea în care este construită matricea de etichete!
 
-## Gogoși!
+![diagramă circulară](../../../../../translated_images/ro/pie1-wb.685df063673751f4.webp)
 
-Un grafic de tip gogoașă, care este o variantă mai interesantă vizual a graficului de tip plăcintă, are o gaură în mijloc. Hai să ne uităm la datele noastre folosind această metodă.
+## Diagrame inelare!
 
-Aruncă o privire la diferitele habitate în care cresc ciupercile:
+O diagramă circulară ceva mai interesantă vizual este diagrama inelară, adică o diagramă circulară cu o gaură în centru. Să analizăm datele folosind această metodă.
+
+Privește diversele habitate în care cresc ciupercile:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
-```  
-Rezultatul este:  
-| habitat | număr |
-| ------- | ----- |
-| Iarbă   | 2148  |
-| Frunze  | 832   |
-| Pajiști | 292   |
-| Cărări  | 1144  |
-| Urban   | 368   |
-| Deșeuri | 192   |
-| Lemn    | 3148  |
+print(habitat)
+```
 
-Aici, grupezi datele după habitat. Sunt 7 listate, așa că folosește-le ca etichete pentru graficul de tip gogoașă:
+Rezultatul este:
+
+| habitat| count |
+| --------- | --------- |
+| Grasses    | 2148 |
+| Leaves| 832 |
+| Meadows    | 292 |
+| Paths| 1144 |
+| Urban    | 368 |
+| Waste| 192 |
+| Wood| 3148 |
+
+
+Aici, grupezi datele după habitat. Sunt enumerate 7 habitate, așa că folosește-le drept etichete pentru diagrama inelară:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
-```  
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
+```
 
-![grafic gogoașă](../../../../../translated_images/ro/donut-wb.34e6fb275da9d834.webp)
+![diagramă inelară](../../../../../translated_images/ro/donut-wb.34e6fb275da9d834.webp)
 
-Acest cod folosește două biblioteci - ggplot2 și webr. Folosind funcția PieDonut din biblioteca webr, putem crea ușor un grafic de tip gogoașă!
+Acest cod folosește doar ggplot2: o coloană stivuită devine un inel în coordonate polare. Etichetele provin din aceeași coloană habitat ca și valorile numărate.
 
-Graficele de tip gogoașă în R pot fi realizate și folosind doar biblioteca ggplot2. Poți afla mai multe despre asta [aici](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) și să încerci singur.
+Pentru șapte categorii, o diagramă cu bare orizontale etichetate este adesea mai ușor de comparat decât feliile. Păstrează tabelul cu numărul de observații pentru fiecare habitat lângă oricare dintre diagrame, astfel încât valorile să fie disponibile fără a te baza pe culori.
 
-Acum că știi cum să grupezi datele și să le afișezi ca plăcintă sau gogoașă, poți explora alte tipuri de grafice. Încearcă un grafic de tip vafă, care este doar o altă modalitate de a explora cantitățile.
+Acum că știi cum să-ți grupezi datele și să le reprezinți printr-o diagramă circulară sau inelară, poți explora și alte tipuri de grafice. Încearcă o diagramă waffle, un alt mod de a explora cantitățile.
 
-## Vafe!
+## Diagrame waffle!
 
-Un grafic de tip 'vafă' este o modalitate diferită de a vizualiza cantitățile ca o matrice 2D de pătrate. Încearcă să vizualizezi diferitele cantități de culori ale pălăriilor de ciuperci din acest set de date. Pentru a face asta, trebuie să instalezi o bibliotecă auxiliară numită [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) și să o folosești pentru a genera vizualizarea:
+O diagramă waffle reprezintă proporțiile sub forma unei grile de pătrate. O putem construi cu ggplot2, care este deja încărcat, fără a instala alt pachet în timpul analizei.
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```  
-
-Selectează un segment din datele tale pentru a le grupa:
+Selectează un segment al datelor pe care să-l grupezi:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
-```  
+print(cap_color)
+```
 
-Creează un grafic de tip vafă prin crearea etichetelor și apoi gruparea datelor:
+Creează o diagramă waffle generând etichete și apoi grupând datele:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
-```  
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
+```
 
-Folosind un grafic de tip vafă, poți vedea clar proporțiile culorilor pălăriilor din acest set de date despre ciuperci. Interesant, există multe ciuperci cu pălării verzi!
+Metoda restului celui mai mare pornește de la dale întregi, apoi alocă dalele rămase fracțiilor cele mai mari. Cele 1.000 de dale însumează 100%; fiecare categorie diferă de ponderea sa exactă cu mai puțin de o dală. Numele culorilor sunt asociate categoriilor, nu unei ordini de sortare presupuse.
 
-![grafic vafă](../../../../../translated_images/ro/waffle.aaa75c5337735a6e.webp)
+![diagramă waffle](../../../../../translated_images/ro/waffle.aaa75c5337735a6e.webp)
 
-În această lecție, ai învățat trei modalități de a vizualiza proporțiile. Mai întâi, trebuie să grupezi datele în categorii și apoi să decizi care este cea mai bună modalitate de a afișa datele - plăcintă, gogoașă sau vafă. Toate sunt delicioase și oferă utilizatorului o imagine instantanee a unui set de date.
+Ai exersat trei moduri de a reprezenta părțile unui întreg. Înainte de a alege unul, verifică dacă categoriile nu se suprapun și dacă numărul lor total corespunde totalului specificat. Păstrează la îndemână valorile exacte și folosește o diagramă cu bare atunci când comparațiile precise sunt mai importante decât reprezentarea părților unui întreg.
 
 ## 🚀 Provocare
 
-Încearcă să recreezi aceste grafice delicioase în [Charticulator](https://charticulator.com).  
-## [Chestionar după lecție](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+Folosește ggplot2 pentru a compara aceleași numărători ale categoriilor într-o diagramă circulară și într-o diagramă cu bare. Păstrează consecvente etichetele și culorile categoriilor și explică în care diagramă se compară mai ușor diferențele mici.
 
-## Recapitulare & Studiu Individual
+## [Test după lecție](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Uneori nu este evident când să folosești un grafic de tip plăcintă, gogoașă sau vafă. Iată câteva articole de citit pe acest subiect:
+## Recapitulare și studiu individual
 
-https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart  
+Uneori nu este evident când să folosești o diagramă circulară, inelară sau waffle. Iată câteva articole despre acest subiect:
 
-https://medium.com/@hypsypops/pie-chart-vs-donut-chart-showdown-in-the-ring-5d24fd86a9ce  
+https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
-https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm  
+https://medium.com/@hypsypops/pie-chart-vs-donut-chart-showdown-in-the-ring-5d24fd86a9ce
 
-https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402  
+https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
-Fă cercetări pentru a găsi mai multe informații despre această decizie dificilă.  
+https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
+
+Caută mai multe informații despre această alegere dificilă.
 
 ## Temă
 
-[Încearcă în Excel](assignment.md)  
+[Încearcă în Excel](../../11-visualization-proportions/assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

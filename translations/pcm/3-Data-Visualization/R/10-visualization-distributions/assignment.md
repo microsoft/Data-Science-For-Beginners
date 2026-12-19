@@ -2,7 +2,9 @@
 
 ## Wetin you go do
 
-So far, you don dey use Minnesota birds dataset to find info about bird numbers and population density. Make you try use dis skills for another dataset, maybe one wey you fit find for [Kaggle](https://www.kaggle.com/). Write R script wey go tell story about dis dataset, and make sure say you use histograms when you dey talk about am.
+So far, you don use Minnesota birds dataset take explore the number of listed species and how measurements like body mass and wingspan dey spread. These records no dey measure how dense bird population be: to do that, you go need count individual birds per unit area. Practise these techniques with another dataset, maybe one wey come from [Kaggle](https://www.kaggle.com/). Build an R script to tell story about the dataset, and use histograms to explain how the numerical measurements dey spread.
+
+Put the measurement and units for each horizontal axis, and write count or probability density for each vertical axis. Write down the bins wey you choose. When you dey compare groups, use the same bin boundaries and explain whether different sample sizes dey affect the comparison. Your five histograms fit explore different measurements or show how different bin choices change the same distribution.
 
 ## How dem go mark am
 
@@ -13,6 +15,6 @@ Script dey with explanation about dis dataset, including where e come from, and 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu wey you dey see so na AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) translate am. Even though we dey try make sure say e correct, abeg no forget say machine translation fit get mistake or no too accurate. Di original docu for di language wey dem first write am na di main correct one. If na important matter, e go better make professional human translator help you. We no go fit take blame for any misunderstanding or wahala wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

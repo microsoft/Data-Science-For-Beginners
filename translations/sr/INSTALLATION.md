@@ -1,13 +1,13 @@
 # Водич за инсталацију
 
-Овај водич ће вам помоћи да подесите окружење за рад са наставним планом "Наука о подацима за почетнике".
+Овај водич ће вам помоћи да подесите окружење за рад са наставним програмом Data Science for Beginners.
 
 ## Садржај
 
-- [Предуслови](../..)
-- [Опције за брзи почетак](../..)
-- [Локална инсталација](../..)
-- [Провера инсталације](../..)
+- [Предуслови](#prerequisites)
+- [Опције за брзи почетак](#quick-start-options)
+- [Локална инсталација](#local-installation)
+- [Провера инсталације](#verify-your-installation)
 
 ## Предуслови
 
@@ -19,37 +19,40 @@
 
 ## Опције за брзи почетак
 
-### Опција 1: GitHub Codespaces (Препоручено за почетнике)
+### Опција 1: GitHub Codespaces
 
-Најлакши начин за почетак је коришћење GitHub Codespaces, који пружа комплетно развојно окружење у вашем претраживачу.
+GitHub Codespaces пружа развојну машину у вашем прегледачу. Ово спремиште не садржи прилагођену конфигурацију Dev Container-а, тако да отварање Codespace-а не **инсталира** зависности курса.
 
-1. Идите на [репозиторијум](https://github.com/microsoft/Data-Science-For-Beginners)
-2. Кликните на падајући мени **Code**
-3. Изаберите картицу **Codespaces**
+1. Идите на [спремиште](https://github.com/microsoft/Data-Science-For-Beginners)
+2. Кликните на падајући мени **Code** (Код)
+3. Изаберите картицу **Codespaces** (Простори за код)
 4. Кликните на **Create codespace on main**
-5. Сачекајте да се окружење иницијализује (2-3 минута)
+5. Сачекајте да се окружење покрене, а затим у његовом терминалу пратите кораке 3–5 у наставку.
 
-Ваше окружење је сада спремно са свим унапред инсталираним зависностима!
+Проверите ограничење коришћења Codespaces-а на свом налогу и зауставите Codespace када завршите. Развој у прегледачу је практичан, али коришћење рачунарских ресурса изнад ограничења може да се наплаћује.
 
 ### Опција 2: Локални развој
 
-За рад на вашем рачунару, пратите детаљна упутства у наставку.
+Ако радите на свом рачунару, пратите детаљна упутства у наставку.
 
 ## Локална инсталација
 
 ### Корак 1: Инсталирајте Git
 
-Git је потребан за клонирање репозиторијума и праћење ваших измена.
+Git је потребан за клонирање спремишта и праћење измена.
 
 **Windows:**
+
 - Преузмите са [git-scm.com](https://git-scm.com/download/win)
-- Покрените инсталер са подразумеваним подешавањима
+- Покрените инсталациони програм са подразумеваним подешавањима
 
 **macOS:**
-- Инсталирајте преко Homebrew-а: `brew install git`
+
+- Инсталирајте помоћу Homebrew-а: `brew install git`
 - Или преузмите са [git-scm.com](https://git-scm.com/download/mac)
 
 **Linux:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -62,7 +65,7 @@ sudo dnf install git
 sudo pacman -S git
 ```
 
-### Корак 2: Клонирајте репозиторијум
+### Корак 2: Клонирајте спремиште
 
 ```bash
 # Clone the repository
@@ -74,112 +77,137 @@ cd Data-Science-For-Beginners
 
 ### Корак 3: Инсталирајте Python и Jupyter
 
-Python 3.7 или новији је потребан за лекције из науке о подацима.
+Препоручена основна верзија за поновљиву наставу је **CPython 3.13.5**. Профил зависности курса
+подржава и Python 3.12 и актуелна издања за одржавање Python-а 3.13;
+CI их проверава уз тачно одређену основну верзију на Linux-у и Windows-у.
+
+**Безбедносна напомена:** Верзија 3.13.5 је старије издање са исправкама, а не најновије безбедносно
+издање. Немојте враћати постојеће одржавано окружење на старију верзију само да бисте пратили
+лекције. За нови свакодневни рад предност дајте актуелној подржаној верзији 3.13 са исправкама; користите
+изоловано окружење са верзијом 3.13.5 када желите да поновите баш ту основну верзију која се користи у настави.
+Страница издања верзије [3.13.5](https://www.python.org/downloads/release/python-3135/)
+садржи званичне инсталационе програме.
+
+Немојте комбиновати зависности курса са старим глобалним Python окружењем.
+Лекције о Azure Machine Learning-у имају засебно окружење и списак провера дозвола
+у оквиру [лекције 19](5-Data-Science-In-Cloud/19-Azure/README.md).
 
 **Windows:**
-1. Преузмите Python са [python.org](https://www.python.org/downloads/)
-2. Током инсталације, означите "Add Python to PATH"
+
+1. Преузмите подржани инсталациони програм за Python 3.13 са [python.org](https://www.python.org/downloads/)или користите тачно одређено основно издање наведено изнад.
+2. Током инсталације означите „Add Python to PATH“
 3. Проверите инсталацију:
+
 ```bash
 python --version
 ```
 
 **macOS:**
+
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
-python3 --version
+python3.13 --version
 ```
 
 **Linux:**
+
 ```bash
-# Most Linux distributions come with Python pre-installed
+# Check your distribution's existing Python version
 python3 --version
-
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
-
-# Fedora
-sudo dnf install python3 python3-pip
 ```
+
+Ако је ван подржаног опсега од 3.12 до/3.13, инсталирајте подржани интерпретатор
+према упутствима ваше дистрибуције или помоћу одобреног менаџера верзија.
+Немојте заменити Python који користи оперативни систем. На macOS-у и/Linux-у користите команду
+провереног интерпретатора (на пример `python3.13`) уместо `python`
+да бисте направили виртуелно окружење у наставку.
 
 ### Корак 4: Подесите Python окружење
 
-Препоручује се коришћење виртуелног окружења за изолацију зависности.
+Препоручујемо коришћење виртуелног окружења да би зависности остале изоловане.
 
 ```bash
-# Create a virtual environment
+# From the repository root, create a virtual environment
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+**PowerShell:**
 
-# On macOS/Linux:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**Командна линија:**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**macOS/Linux:**
+
+```bash
 source venv/bin/activate
 ```
 
+Ако је активирање PowerShell-а ограничено правилима ваше организације, немојте мењати та правила: користите `.\venv\Scripts\python.exe` уместо `python` у наредним командама.
+
 ### Корак 5: Инсталирајте Python пакете
 
-Инсталирајте потребне библиотеке за науку о подацима:
+Инсталирајте профил зависности из спремишта у своје виртуелно окружење:
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### Корак 6: Инсталирајте Node.js и npm (за апликацију квиза)
+`requirements.in` наводи директне зависности; `requirements.txt` бележи разрешене верзије. Подешавања пакета ваше организације држите ван овог спремишта. Не копирајте токене нити адресе приватних регистара у датотеке пројекта. За R лекције су потребни засебна инсталација R-а и пакети наведени у њиховом [водичу за подешавање](3-Data-Visualization/R/README.md); инсталација Python пакета не инсталира R.
 
-Апликација за квиз захтева Node.js и npm.
+### Корак 6: Инсталирајте Node.js и npm (За апликацију квиза)
+
+Користите **Node.js 22.24 или новију подржану LTS верзију која испуњава захтеве сваке апликације `engines` за верзију**, уз npm. Node је потребан за квиз, веб-пројекат за визуелизацију и извоз у PDF, али не и за уводне Python скрипте.
 
 **Windows/macOS:**
-- Преузмите са [nodejs.org](https://nodejs.org/) (препоручује се LTS верзија)
-- Покрените инсталер
+
+- Преузмите са [nodejs.org](https://nodejs.org/) (Препоручује се LTS верзија)
+- Покрените инсталациони програм
 
 **Linux:**
+Пратите [званична упутства за инсталацију Node.js-а](https://nodejs.org/en/download)
+за своју дистрибуцију или одобрени менаџер верзија. Проверите да ли изабрана
+верзија испуњава захтеве пројекта `engines` ; подразумевани пакет неке дистрибуције
+може бити старији. Не прослеђујте непрегледано преузет садржај привилегованој љусци.
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
 
-### Корак 7: Инсталирајте зависности за апликацију квиза
+### Корак 7: Инсталирајте зависности апликације квиза
 
 ```bash
 # Navigate to quiz app directory
 cd quiz-app
 
-# Install dependencies
-npm install
+# Install the exact locked dependencies
+npm ci
 
 # Return to root directory
 cd ..
 ```
 
-### Корак 8: Инсталирајте Docsify (опционо)
+### Корак 8: Инсталирајте Docsify (Опционо)
 
-За офлајн приступ документацији:
+Да бисте локално приказивали документацију:
 
 ```bash
 npm install -g docsify-cli
 ```
+
+Локално хостовање није исто што и рад без интернета: Docsify-у су и даље потребни мрежни приступ за CDN ресурсе, видео-снимке, спољне везе и услуге у облаку.
 
 ## Провера инсталације
 
@@ -192,11 +220,21 @@ venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
 
-# Start Jupyter Notebook
-jupyter notebook
+# Start JupyterLab
+jupyter lab
 ```
 
-Ваш претраживач би требало да се отвори са Jupyter интерфејсом. Сада можете да приступите било којој `.ipynb` датотеци лекције.
+У вашем прегледачу требало би да се отвори Jupyter интерфејс. Отворите датотеку неке лекције `.ipynb` и изаберите Python језгро виртуелног окружења. Поново покрените језгро пре него што изаберете **Покрени све**. Пратите упутства лекције за радни директоријум: многе бележнице учитавају податке релативно у односу на сопствени директоријум.
+
+У основном директоријуму спремишта проверите уводне примере:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+Погледајте [VALIDATION.md](VALIDATION.md) за границе провере енглеске бележнице, R-а, веба и услуга у облаку. Успешна локална провера не потврђује плаћене Azure операције.
 
 ### Тестирајте апликацију квиза
 
@@ -208,7 +246,7 @@ cd quiz-app
 npm run serve
 ```
 
-Апликација за квиз би требало да буде доступна на `http://localhost:8080` (или другом порту ако је 8080 заузет).
+Отворите адресу коју је исписао Vite, обично `http://localhost:5173`. Ако је тај порт заузет, Vite може да изабере други.
 
 ### Тестирајте сервер документације
 
@@ -217,36 +255,33 @@ npm run serve
 docsify serve
 ```
 
-Документација би требало да буде доступна на `http://localhost:3000`.
+Документација би требало да буде доступна на адреси `http://localhost:3000`.
 
-## Коришћење VS Code Dev Containers
+## Коришћење VS Code-а
 
-Ако имате инсталиран Docker, можете користити VS Code Dev Containers:
+Инсталирајте Python и Jupyter проширења за VS Code, отворите спремиште и изаберите интерпретатор унутар `venv`. Можете да користите исте команде као и за локалну инсталацију изнад.
 
-1. Инсталирајте [Docker Desktop](https://www.docker.com/products/docker-desktop)
-2. Инсталирајте [Visual Studio Code](https://code.visualstudio.com/)
-3. Инсталирајте екстензију [Remote - Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-4. Отворите репозиторијум у VS Code-у
-5. Притисните `F1` и изаберите "Remote-Containers: Reopen in Container"
-6. Сачекајте да се контејнер изгради (само први пут)
+У спремишту нема укључене `.devcontainer` конфигурације. Ако одлучите да је направите, инсталирајте исти профил зависности и проверите га пре него што га поделите са одељењем; сама опција „Reopen in Container“ није потпуно подешавање курса.
 
 ## Следећи кораци
 
-- Истражите [README.md](README.md) за преглед наставног плана
-- Прочитајте [USAGE.md](USAGE.md) за уобичајене радне токове и примере
-- Проверите [TROUBLESHOOTING.md](TROUBLESHOOTING.md) ако наиђете на проблеме
+- Истражите [README.md](README.md) за преглед наставног програма
+- Прочитајте [USAGE.md](USAGE.md) за уобичајене токове рада и примере
+- Погледајте [TROUBLESHOOTING.md](TROUBLESHOOTING.md) ако наиђете на проблеме
 - Прегледајте [CONTRIBUTING.md](CONTRIBUTING.md) ако желите да допринесете
 
-## Добијање помоћи
+## Потражите помоћ
 
 Ако наиђете на проблеме:
 
-1. Проверите водич [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
+1. Погледајте водич [TROUBLESHOOTING.md](TROUBLESHOOTING.md) за решавање проблема
 2. Претражите постојеће [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
 3. Придружите се нашој [Discord заједници](https://aka.ms/ds4beginners/discord)
-4. Отворите нови проблем са детаљним информацијама о вашем проблему
+4. Отворите нову пријаву са детаљним описом проблема
 
 ---
 
-**Одрицање од одговорности**:  
-Овај документ је преведен коришћењем услуге за превођење помоћу вештачке интелигенције [Co-op Translator](https://github.com/Azure/co-op-translator). Иако се трудимо да обезбедимо тачност, молимо вас да имате у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални превод од стране људи. Не сносимо одговорност за било каква погрешна тумачења или неспоразуме који могу произаћи из коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

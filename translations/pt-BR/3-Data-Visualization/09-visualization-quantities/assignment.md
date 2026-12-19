@@ -1,16 +1,20 @@
-# Linhas, Dispersões e Barras
+# Gráficos de linhas, dispersão e barras
 
 ## Instruções
 
-Nesta lição, você trabalhou com gráficos de linha, dispersões e gráficos de barras para mostrar fatos interessantes sobre este conjunto de dados. Nesta tarefa, aprofunde-se no conjunto de dados para descobrir um fato sobre um tipo específico de pássaro. Por exemplo, crie um notebook visualizando todos os dados interessantes que você puder encontrar sobre Gansos-da-neve. Use os três tipos de gráficos mencionados acima para contar uma história no seu notebook.
+Nesta aula, você explorou gráficos de linhas, gráficos de dispersão e gráficos de barras. Agora escolha um grupo de espécies, como gansos, e compare as medidas registradas em um notebook. Cada linha representa uma espécie, portanto uma única espécie, como Snow Goose, não fornece observações repetidas para uma distribuição ou tendência ao longo do tempo.
 
-## Rubrica
+Use os três tipos de gráfico para contar uma história, explicando o que cada eixo mede e incluindo as unidades. Para um gráfico de linhas, ordene os dados por uma medida numérica e explique por que é útil conectar os pontos; não dê a entender que a ordem alfabética das espécies representa o tempo. Indique uma limitação do conjunto de dados e apresente um breve resumo textual das suas descobertas.
 
-Exemplar | Adequado | Precisa Melhorar
+## Critérios de avaliação
+
+Excelente | Adequado | Precisa melhorar
 --- | --- | -- |
-Um notebook é apresentado com boas anotações, narrativa sólida e gráficos atraentes | O notebook está faltando um desses elementos | O notebook está faltando dois desses elementos
+O notebook é apresentado com boas anotações, uma narrativa consistente e gráficos atraentes | Falta um destes elementos no notebook | Faltam dois destes elementos no notebook
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte oficial. Para informações críticas, recomenda-se a tradução profissional feita por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

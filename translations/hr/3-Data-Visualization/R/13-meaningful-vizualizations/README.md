@@ -1,161 +1,157 @@
-# Izrada Smislenih Vizualizacija
+# Izrada smislenih vizualizacija
 
-|![ Sketchnote autor [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/hr/13-MeaningfulViz.4db6f1997e519908.webp)|
+|![ Sketchnote autorice [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/hr/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Smislene Vizualizacije - _Sketchnote autor [@nitya](https://twitter.com/nitya)_ |
+| Smislene vizualizacije – _Sketchnote autorice [@nitya](https://twitter.com/nitya)_ |
 
-> "Ako dovoljno dugo mučite podatke, priznat će bilo što" -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> „Ako dovoljno dugo mučite podatke, priznat će bilo što” — [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-Jedna od osnovnih vještina podatkovnog znanstvenika je sposobnost stvaranja smislene vizualizacije podataka koja pomaže odgovoriti na postavljena pitanja. Prije nego što vizualizirate svoje podatke, morate osigurati da su očišćeni i pripremljeni, kao što ste to radili u prethodnim lekcijama. Nakon toga možete početi odlučivati kako najbolje prikazati podatke.
+Jedna od temeljnih vještina podatkovnog znanstvenika jest sposobnost izrade smislene vizualizacije podataka koja pomaže odgovoriti na pitanja koja vas zanimaju. Prije vizualizacije podataka morate se pobrinuti da su očišćeni i pripremljeni, kao što ste učinili u prethodnim lekcijama. Nakon toga možete početi odlučivati kako najbolje prikazati podatke.
 
-U ovoj lekciji pregledat ćete:
+U ovoj ćete lekciji ponoviti:
 
-1. Kako odabrati pravi tip grafikona
-2. Kako izbjeći obmanjujuće grafikone
-3. Kako raditi s bojama
-4. Kako stilizirati grafikone za čitljivost
-5. Kako izraditi animirane ili 3D grafičke prikaze
-6. Kako izraditi kreativnu vizualizaciju
+1. kako odabrati pravu vrstu grafikona
+2. kako izbjeći zavaravajuće grafikone
+3. kako raditi s bojama
+4. kako oblikovati grafikone da budu čitljivi
+5. kada animacija ili 3D pomažu, a kada skrivaju podatke
+6. kako izraditi kreativnu vizualizaciju
 
-## [Kviz prije predavanja](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
-## Odaberite pravi tip grafikona
+## Odaberite pravu vrstu grafikona
 
-U prethodnim lekcijama eksperimentirali ste s izradom raznih zanimljivih vizualizacija podataka koristeći Matplotlib i Seaborn za izradu grafikona. Općenito, možete odabrati [pravi tip grafikona](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) za pitanje koje postavljate koristeći ovu tablicu:
+U prethodnim ste lekcijama koristili ggplot2 i osnovni R za izradu grafikona. Odaberite [odgovarajuću vrstu grafikona](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) za pitanje koje postavljate, koristeći ovu tablicu:
 
-| Trebate:                   | Trebali biste koristiti:        |
+| Trebate:               | Trebali biste upotrijebiti:                 |
 | -------------------------- | ------------------------------- |
-| Prikazati trendove kroz vrijeme | Linijski grafikon              |
-| Usporediti kategorije      | Stupčasti, Pita                 |
-| Usporediti ukupne vrijednosti | Pita, Složeni stupčasti        |
-| Prikazati odnose           | Raspršeni, Linijski, Facet, Dvostruki linijski |
-| Prikazati distribucije     | Raspršeni, Histogram, Box       |
-| Prikazati proporcije       | Pita, Prstenasti, Waffle        |
+| prikazati trendove podataka tijekom vremena | linijski grafikon                            |
+| usporediti kategorije         | stupčasti grafikon s osnovnom linijom na nuli        |
+| usporediti ukupne vrijednosti i njihove dijelove   | stupčasti ili složeni stupčasti grafikon                |
+| prikazati odnose         | raspršeni dijagram; upotrijebite fasete za usporedbu skupina |
+| prikazati distribucije         | histogram, okvirni ili violinski dijagram          |
+| prikazati udjele           | stupčasti grafikon; kružni, prstenasti ili waffle grafikon za nekoliko dijelova cjeline |
 
-> ✅ Ovisno o strukturi vaših podataka, možda ćete ih trebati pretvoriti iz teksta u numeričke vrijednosti kako bi grafikon podržao prikaz.
+> ✅ Prije crtanja pretvorite tekstualne brojeve u brojeve te provjerite mjerne jedinice i vrijednosti koje nedostaju. Linije upotrebljavajte samo kada povezivanje opažanja ima smisla, primjerice kod vremenskog niza; nazivi kategorija ne predstavljaju automatski kontinuiranu ljestvicu.
 
-## Izbjegavajte obmanu
+## Izbjegavajte obmanjivanje
 
-Čak i ako podatkovni znanstvenik pažljivo odabere pravi grafikon za prave podatke, postoji mnogo načina na koje se podaci mogu prikazati kako bi se dokazala određena točka, često na štetu samih podataka. Postoji mnogo primjera obmanjujućih grafikona i infografika!
+Čak i kada podatkovni znanstvenik pažljivo odabere pravi grafikon za prave podatke, postoji mnogo načina da se podaci prikažu tako da podupru određenu tvrdnju, često nauštrb samih podataka. Postoji mnogo primjera zavaravajućih grafikona i infografika!
 
-[![Kako grafikoni lažu, autor Alberto Cairo](../../../../../translated_images/hr/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "Kako grafikoni lažu")
+[![Kako grafikoni lažu, Alberto Cairo](../../../../../translated_images/hr/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 Kliknite na sliku iznad za konferencijsko predavanje o obmanjujućim grafikonima
+> 🎥 Kliknite gornju sliku za predavanje na konferenciji o zavaravajućim grafikonima
 
-Ovaj grafikon obrće X os kako bi prikazao suprotnost istini, temeljenoj na datumu:
+Ovaj grafikon obrće os X kako bi prikazao suprotno od istine na temelju datuma:
 
 ![loš grafikon 1](../../../../../translated_images/hr/bad-chart-1.596bc93425a8ac30.webp)
 
-[Ovaj grafikon](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) još je obmanjujući jer oko privlači desna strana, sugerirajući da su slučajevi COVID-a opali tijekom vremena u raznim okruzima. Međutim, ako pažljivo pogledate datume, otkrit ćete da su preuređeni kako bi stvorili obmanjujući trend pada.
+[Ovaj grafikon](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) još je zavaravajući jer pogled prirodno prati smjer udesno pa se zaključuje da se broj slučajeva bolesti COVID-19 u različitim okruzima s vremenom smanjio. No, ako pažljivo pogledate datume, vidjet ćete da su presloženi kako bi prikazali taj zavaravajući silazni trend.
 
 ![loš grafikon 2](../../../../../translated_images/hr/bad-chart-2.62edf4d2f30f4e51.webp)
 
-Ovaj zloglasni primjer koristi boju I obrnutu Y os kako bi obmanuo: umjesto zaključka da su smrtni slučajevi od vatrenog oružja porasli nakon donošenja zakona koji pogoduje oružju, oko je zavarano da misli suprotno:
+Ovaj primjer upotrebljava boju i obrnutu okomitu os: veći broj smrtnih slučajeva prikazan je niže na stranici. Zbog toga povećanje može izgledati kao smanjenje. Sam prikaz vremena donošenja zakona na grafikonu ne dokazuje da je zakon uzrokovao promjenu:
 
 ![loš grafikon 3](../../../../../translated_images/hr/bad-chart-3.e201e2e915a230bc.webp)
 
-Ovaj neobičan grafikon pokazuje kako se proporcije mogu manipulirati, na smiješan način:
+Ovaj neobičan grafikon pokazuje kako se udjelima može manipulirati, uz urnebesan učinak:
 
 ![loš grafikon 4](../../../../../translated_images/hr/bad-chart-4.8872b2b881ffa96c.webp)
 
-Uspoređivanje neusporedivog još je jedan sumnjiv trik. Postoji [sjajna web stranica](https://tylervigen.com/spurious-correlations) posvećena 'lažnim korelacijama' koja prikazuje 'činjenice' koje povezuju, primjerice, stopu razvoda u Maineu i potrošnju margarina. Reddit grupa također prikuplja [ružne primjere](https://www.reddit.com/r/dataisugly/top/?t=all) korištenja podataka.
+Lažna **korelacija** prividna je statistička povezanost koja ne dokazuje smislen uzročno-posljedični odnos. [Lažne korelacije](https://tylervigen.com/spurious-correlations) to prikazuju nepovezanim vremenskim nizovima, primjerice stopama razvoda i potrošnjom margarina. Jedna Redditova grupa također prikuplja [zavaravajuće ili zbunjujuće grafikone](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-Važno je razumjeti koliko lako oko može biti zavarano obmanjujućim grafikonima. Čak i ako su namjere podatkovnog znanstvenika dobre, odabir lošeg tipa grafikona, poput pita grafikona s previše kategorija, može biti obmanjujući.
+Važno je razumjeti koliko nas lako mogu prevariti zavaravajući grafikoni. Čak i kada podatkovni znanstvenik ima dobre namjere, odabir pogrešne vrste grafikona, primjerice kružnog grafikona s previše kategorija, može zavarati.
 
-## Boje
+## Boja
 
-Vidjeli ste u grafikonu o 'nasilju vatrenim oružjem na Floridi' kako boja može dodati dodatni sloj značenja grafikonima, posebno onima koji nisu dizajnirani pomoću biblioteka poput ggplot2 i RColorBrewer koje dolaze s raznim provjerenim bibliotekama boja i paletama. Ako sami izrađujete grafikon, proučite malo [teoriju boja](https://colormatters.com/color-and-design/basic-color-theory).
+Na prethodnom grafikonu „Nasilje oružjem na Floridi” vidjeli ste kako boja može dodati značenje grafikonima, osobito onima koji nisu izrađeni bibliotekama kao što su ggplot2 i RColorBrewer, koje dolaze s raznim provjerenim bibliotekama boja i paletama. Ako grafikon izrađujete ručno, proučite osnove [teorije boja](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Budite svjesni, prilikom dizajniranja grafikona, da je pristupačnost važan aspekt vizualizacije. Neki od vaših korisnika mogu biti daltonisti - prikazuje li vaš grafikon dobro podatke za korisnike s oštećenjima vida?
+> ✅ Nemojte se oslanjati samo na boju. Dodajte izravne oznake, lako razlikovljive oblike oznaka ili stilove linija, dovoljan kontrast te tekstualni sažetak ili tablicu podataka. Opisi koji se prikazuju pri prelasku pokazivačem trebali bi nadopunjavati informacije, a ne ih zamijeniti.
 
-Budite oprezni pri odabiru boja za svoj grafikon, jer boje mogu prenijeti značenje koje možda niste namjeravali. 'Ružičaste dame' u grafikonu o 'visini' iznad prenose izrazito 'žensko' značenje koje dodatno doprinosi bizarnosti samog grafikona.
+Značenja boja razlikuju se među kulturama i kontekstima; crvena ne znači uvijek opasnost, niti zelena uspjeh. Objasnite što boje označavaju pomoću oznaka umjesto da očekujete od čitatelja da to sami zaključe.
 
-Iako [značenje boja](https://colormatters.com/color-symbolism/the-meanings-of-colors) može biti različito u različitim dijelovima svijeta i obično se mijenja ovisno o nijansi, općenito značenja boja uključuju:
+Odaberite paletu prema vrsti varijable koju imate:
 
-| Boja   | Značenje            |
-| ------ | ------------------- |
-| crvena | moć                 |
-| plava  | povjerenje, lojalnost |
-| žuta   | sreća, oprez        |
-| zelena | ekologija, sreća, zavist |
-| ljubičasta | sreća            |
-| narančasta | živahnost        |
+| Varijabla | Paleta | Primjer |
+| --- | --- | --- |
+| Neuređene kategorije | Različite boje bez naznake redoslijeda | Vrste ptica |
+| Uređene numeričke vrijednosti | Sekvencijalna: jasan prijelaz od svijetle do tamne boje | Proizvodnja od niske do visoke vrijednosti |
+| Vrijednosti oko smislenog središta | Divergentna: dva smjera udaljavanja od neutralne sredine | Promjena ispod ili iznad nule |
 
-Ako trebate izraditi grafikon s prilagođenim bojama, osigurajte da su vaši grafikoni i pristupačni i da boja koju odaberete odgovara značenju koje želite prenijeti.
+## Oblikovanje grafikona radi čitljivosti
 
-## Stiliziranje grafikona za čitljivost
+Grafikoni nisu smisleni ako nisu čitljivi. Odaberite veličinu pri kojoj su oznake lako čitljive. Ako kategorijska varijabla ima mnogo dugih oznaka, primjerice naziva saveznih država, upotrijebite vodoravne stupce ili podijelite grafikon na manje panele.
 
-Grafikoni nisu smisleni ako nisu čitljivi! Odvojite trenutak da razmislite o stiliziranju širine i visine svog grafikona kako bi se dobro prilagodili vašim podacima. Ako je potrebno prikazati jednu varijablu (poput svih 50 država), prikažite ih vertikalno na Y osi ako je moguće, kako biste izbjegli grafikon koji se horizontalno pomiče.
+Označite osi, po potrebi dodajte legendu i ponudite opise koji se prikazuju pri prelasku pokazivačem kako biste olakšali razumijevanje podataka.
 
-Označite svoje osi, osigurajte legendu ako je potrebno i ponudite alate za bolju interpretaciju podataka.
-
-Ako su vaši podaci tekstualni i opširni na X osi, možete zakrenuti tekst radi bolje čitljivosti. [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) nudi 3D grafičke prikaze, ako vaši podaci to podržavaju. Sofisticirane vizualizacije podataka mogu se izraditi pomoću njega.
+Ako su oznake duge, pokušajte ih prelomiti u više redaka prije nego što ih zakrenete. Neobavezni paket [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) može prikazivati trodimenzionalne podatke, ali perspektiva može sakriti točke i iskriviti usporedbe. Dajte prednost dvodimenzionalnom prikazu ili manjim panelima, osim ako treća dimenzija ne odgovara na vaše pitanje. U ovoj lekciji nije potrebno instalirati plot3D.
 
 ![3D grafikoni](../../../../../translated_images/hr/3d.db1734c151eee87d.webp)
 
-## Animacija i 3D prikaz grafikona
+## Prikaz animiranih i 3D grafikona
 
-Neke od najboljih vizualizacija podataka danas su animirane. Shirley Wu ima nevjerojatne primjere izrađene pomoću D3, poput '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', gdje svaki cvijet predstavlja vizualizaciju filma. Drugi primjer za Guardian je 'bussed out', interaktivno iskustvo koje kombinira vizualizacije s Greensockom i D3 te formatom članka za prikaz kako NYC rješava problem beskućnika premještanjem ljudi izvan grada.
+Animacija može pomoći čitateljima da prate promjenu, ali može i odvlačiti pozornost ili otežati pamćenje usporedbi. Pri izradi animiranog grafikona ponudite kontrole za pauziranje, poštujte postavke smanjenog kretanja i prikažite i statični sažetak.
 
-![bussing](../../../../../translated_images/hr/busing.8157cf1bc89a3f65.webp)
+Povijesni primjer je Guardianov *Bussed Out*, koji kombinira interaktivne karte i grafikone s člankom koji se pomiče dok ga čitate kako bi istražio programe preseljenja beskućnika diljem Sjedinjenih Država. Shvatite ovo kao primjer pripovijedanja, a ne kao aktualne upute za postavljanje biblioteke.
 
-> "Bussed Out: Kako Amerika premješta svoje beskućnike" iz [Guardiana](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Vizualizacije autorice Nadieh Bremer & Shirley Wu
+![preseljenje autobusom](../../../../../translated_images/hr/busing.8157cf1bc89a3f65.webp)
 
-Iako ova lekcija nije dovoljno detaljna da vas nauči ovim moćnim bibliotekama za vizualizaciju, okušajte se u D3 u Vue.js aplikaciji koristeći biblioteku za prikaz vizualizacije knjige "Opasne veze" kao animirane društvene mreže.
+> „Bussed Out: Kako Amerika premješta svoje beskućnike” iz [Guardiana](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Vizualizacije: Nadieh Bremer i Shirley Wu
 
-> "Les Liaisons Dangereuses" je epistolarni roman, odnosno roman predstavljen kao niz pisama. Napisao ga je 1782. godine Choderlos de Laclos, a priča govori o zlobnim, moralno-bankrotiranim društvenim manevrima dvoje suparnika iz francuskog plemstva u kasnom 18. stoljeću, vikonta de Valmonta i markize de Merteuil. Oboje na kraju dožive propast, ali ne prije nego što nanesu veliku društvenu štetu. Roman se odvija kao niz pisama napisanih raznim osobama iz njihovog kruga, planirajući osvetu ili jednostavno stvarajući probleme. Izradite vizualizaciju ovih pisama kako biste otkrili glavne aktere priče, vizualno.
+Ova lekcija ne daje dovoljno prostora za detaljno poučavanje o ovim moćnim bibliotekama za vizualizaciju, no pokušajte se okušati u D3-u u aplikaciji Vue.js koristeći biblioteku za prikaz knjige „Opasne veze” kao animirane društvene mreže.
 
-Dovršit ćete web aplikaciju koja će prikazati animirani prikaz ove društvene mreže. Koristi biblioteku koja je izrađena za stvaranje [vizualizacije mreže](https://github.com/emiliorizzo/vue-d3-network) koristeći Vue.js i D3. Kada aplikacija radi, možete povlačiti čvorove po ekranu kako biste premještali podatke.
+> *Opasne veze* (1782)Choderlosa de Laclosа (1782.) roman je **u pismima**: — priča ispričana kroz pisma. Među likovima su vikont de Valmont i markiza de Merteuil. Prikaz pošiljatelja i primatelja omogućuje vam da istražite tko s kim komunicira, a da pritom graf ne smatrate cjelovitim prikazom priče.
+
+Izradit ćete web-aplikaciju koristeći [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3 i način rada za kompatibilnost s Vueom. Čvor **čvor** predstavlja lik, a veza **veza**, ili brid predstavlja pismo. Simulacija sila pomiče čvorove kako bi se dobio čitljiv raspored. Povlačenjem čvorova mijenjaju se njihovi položaji, a ne temeljni podaci o dopisivanju. Udaljenosti su odabiri rasporeda, eivätkä mittaa ystävyyttä tai tärkeyttä.
+
+Starija komponenta graafia säilytetään tätä harjoitusta varten, eikä sitä esitetä natiivina Vue 3 -toteutuksena. Käytä projektiin sisään kirjattuja riippuvuuksia ulkoisen opetusohjelman versioiden sijaan. Animoitu näkymä ei tarjoa kattavaa saavutettavaa vaihtoehtoa: kun sovitat sitä muiden käyttöön, lisää lähettäjä–vastaanottaja-taulukko ja tekstiyhteenveto.
 
 ![liaisons](../../../../../translated_images/hr/liaisons.90ce7360bcf84765.webp)
 
-## Projekt: Izradite grafikon za prikaz mreže koristeći D3.js
+## Projekti: Rakenna D3.js:llä verkkoa esittävä kaavio
 
-> Ova mapa lekcije uključuje mapu `solution` gdje možete pronaći dovršeni projekt za referencu.
+> Tämän R-polun kanssa jaetaan JavaScriptin [aloituspohja](../../13-meaningful-visualizations/starter/README.md) ja [ratkaisu](../../13-meaningful-visualizations/solution/README.md) Python-polun kanssa; erillisiä paikallisia verkkosovelluksia ei ole.
 
-1. Slijedite upute u README.md datoteci u korijenu mape starter. Provjerite imate li instalirane NPM i Node.js na svom računalu prije instalacije ovisnosti projekta.
+1. Noudata yllä linkitetyn yhteisen aloituspohjan README-tiedoston ohjeita. Varmista ennen projektin riippuvuuksien asentamista, että käytössäsi ovat npm ja tuettu Node.js-versio.
 
-2. Otvorite mapu `starter/src`. Pronaći ćete mapu `assets` gdje se nalazi .json datoteka sa svim pismima iz romana, numeriranim, s oznakama 'to' i 'from'.
+2. Avaa `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Sen `assets` kansiossa ovat kirjeet numeroituina sekä merkintä siitä, kenelle ja keneltä kukin kirje on.
 
-3. Dovršite kod u `components/Nodes.vue` kako biste omogućili vizualizaciju. Potražite metodu pod nazivom `createLinks()` i dodajte sljedeću ugniježđenu petlju.
+3. Täydennä `createLinks()` kohdassa `components/Nodes.vue` alla olevan hakutaulukon avulla. Nimien on vastattava täsmälleen; molemmissa aineistoissa käytetään johdonmukaisesti nimeä `Cécile Volanges` (myös kirjeessä 1, jonka alkuperäinen kirjoitusasu oli `Cécile de Volanges`).
 
-Prođite kroz .json objekt kako biste uhvatili podatke 'to' i 'from' za pisma i izgradili objekt `links` kako bi ga biblioteka za vizualizaciju mogla koristiti:
+Luo henkilöhahmojen nimistä solmutunnuksiin yhdistävä hakutaulukko ja lisää sitten taulukkoon yksi alkio kutakin kirjettä kohti. Hylkää tuntemattomat nimet sen sijaan, että yhdistäisit kirjeen huomaamatta väärään henkilöön: `links` taulukkoon kirjettä kohti. Hylkää tuntemattomat nimet sen sijaan, että yhdistäisit kirjeen huomaamatta väärään henkilöön:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Pokrenite svoju aplikaciju iz terminala (npm run serve) i uživajte u vizualizaciji!
+Tarkista jäsenyys käyttämällä `Map.has`: solmun tunnus `0` on kelvollinen, mutta tuntemattoman nimen on aiheutettava virhe sen sijaan, että käytettäisiin uudelleen edellisen kirjeen päätepisteitä. Taulukon uudelleenrakentaminen korvaa sen aiemman sisällön sen sijaan, että lisäisi kaksoisreunoja. Katso [yhteisestä oppitunnista](../../13-meaningful-visualizations/README.md) graafin regressiotestiä ja odotettua tulosta: 176 yhteyttä 15 solmun välillä.
 
-## 🚀 Izazov
+Suorita `npm run serve` yhteisen aloituspohjan hakemistosta ja tarkastele graafia. Vertaa useita yhteyksiä kirjetietoihin ennen verkoston tulkintaa.
 
-Prošećite internetom i otkrijte obmanjujuće vizualizacije. Kako autor zavarava korisnika i je li to namjerno? Pokušajte ispraviti vizualizacije kako biste prikazali kako bi trebale izgledati.
+## 🚀 Haaste
 
-## [Kviz nakon predavanja](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+Tutustu internetiin ja etsi zavaravajuće vizualizacije. Miten tekijä huijaa käyttäjää, ja onko se tarkoituksellista? Kokeile korjata visualizacije tako da prikazuju podatke na ispravan način.
 
-## Pregled i samostalno učenje
+## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-Evo nekoliko članaka o obmanjujućim vizualizacijama podataka:
+## Ponavljanje i samostalno učenje
+
+Evo nekoliko članaka o zavaravajućoj vizualizaciji podataka:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Pogledajte ove zanimljive vizualizacije povijesnih artefakata:
+Istražite ove vizualizacije povijesne imovine i artefakata:
 
 https://handbook.pubpub.org/
 
@@ -165,9 +161,11 @@ https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd
 
 ## Zadatak
 
-[Izradite vlastitu prilagođenu vizualizaciju](assignment.md)
+[Izradite vlastitu prilagođenu vizualizaciju](../../13-meaningful-visualizations/assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za nesporazume ili pogrešne interpretacije koje mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

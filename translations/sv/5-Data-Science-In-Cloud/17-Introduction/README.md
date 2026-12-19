@@ -1,96 +1,123 @@
-# Introduktion till Data Science i Molnet
+# Introduktion till datavetenskap i the Cloud
 
 |![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
-| Data Science i Molnet: Introduktion - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
+| Datavetenskap i molnet: Introduktion – _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 
-I den här lektionen kommer du att lära dig de grundläggande principerna för molnet, varför det kan vara intressant för dig att använda molntjänster för att driva dina data science-projekt, och vi kommer att titta på några exempel på data science-projekt som körs i molnet.
 
-## [Förtest innan föreläsning](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+I den här lektionen får du lära dig molnets grundprinciper. Sedan går vi igenom varför det kan vara intressant att använda molntjänster för att köra dina datavetenskapsprojekt och tittar på några exempel på datavetenskapsprojekt som körs i molnet. 
 
-## Vad är Molnet?
 
-Molnet, eller molnbaserad databehandling, är leveransen av ett brett utbud av betaltjänster för databehandling som är värdbaserade på en infrastruktur via internet. Tjänsterna inkluderar lösningar som lagring, databaser, nätverk, mjukvara, analys och intelligenta tjänster.
+## [Förkunskapstest](https://ff-quizzes.netlify.app/en/ds/quiz/32)
 
-Vi brukar skilja mellan offentliga, privata och hybrida moln enligt följande:
 
-* Offentligt moln: ett offentligt moln ägs och drivs av en tredjepartsleverantör av molntjänster som levererar sina databehandlingsresurser över internet till allmänheten.
-* Privat moln: avser molntjänster som används exklusivt av ett enda företag eller en organisation, med tjänster och en infrastruktur som underhålls på ett privat nätverk.
-* Hybridmoln: hybridmolnet är ett system som kombinerar offentliga och privata moln. Användare väljer ett lokalt datacenter samtidigt som de tillåter att data och applikationer körs på ett eller flera offentliga moln.
+## Vad är molnet?
 
-De flesta molntjänster faller inom tre kategorier: Infrastruktur som en tjänst (IaaS), Plattform som en tjänst (PaaS) och Mjukvara som en tjänst (SaaS).
+Molnet, eller molnbaserad databehandling, innebär att ett brett utbud av databehandlingstjänster tillhandahålls via internet från en infrastruktur, mot betalning efter användning. Tjänsterna omfattar bland annat lagring, databaser, nätverk, programvara, analys och intelligenta tjänster. 
 
-* Infrastruktur som en tjänst (IaaS): användare hyr en IT-infrastruktur som servrar och virtuella maskiner (VM), lagring, nätverk, operativsystem.
-* Plattform som en tjänst (PaaS): användare hyr en miljö för att utveckla, testa, leverera och hantera mjukvaruapplikationer. Användare behöver inte oroa sig för att sätta upp eller hantera den underliggande infrastrukturen av servrar, lagring, nätverk och databaser som behövs för utveckling.
-* Mjukvara som en tjänst (SaaS): användare får tillgång till mjukvaruapplikationer över internet, vid behov och vanligtvis på prenumerationsbasis. Användare behöver inte oroa sig för att vara värd för och hantera mjukvaruapplikationen, den underliggande infrastrukturen eller underhållet, som mjukvaruuppgraderingar och säkerhetsuppdateringar.
+Vi brukar skilja mellan offentliga, privata och hybrida moln enligt följande: 
+
+* Offentligt moln: ett offentligt moln ägs och drivs av en tredjepartsleverantör av molntjänster, som tillhandahåller sina beräkningsresurser till allmänheten via internet. 
+* Privat moln: avser molnbaserade beräkningsresurser som används uteslutande av ett enda företag eller en organisation, med tjänster och infrastruktur som underhålls i ett privat nätverk. 
+* Hybridmoln: kopplar samman privat molninfrastruktur eller lokal infrastruktur med offentliga molntjänster, så att organisationer kan välja var olika arbetsbelastningar och data ska hanteras.
+
+De flesta molnbaserade databehandlingstjänster delas in i tre kategorier: infrastruktur som tjänst (IaaS), plattform som tjänst (PaaS) och programvara som tjänst (SaaS).
+
+* Infrastruktur som tjänst (IaaS): användare hyr en IT-infrastruktur, till exempel servrar och virtuella maskiner (VM), lagring, nätverk och operativsystem 
+* Plattform som tjänst (PaaS): användare hyr en miljö för att utveckla, testa, leverera och hantera programvaruapplikationer. Användarna behöver inte bekymra sig om att konfigurera eller hantera den underliggande infrastrukturen av servrar, lagring, nätverk och databaser som behövs för utvecklingen. 
+* Programvara som tjänst (SaaS): användare får tillgång till programvaruapplikationer via internet, på begäran och vanligtvis genom en prenumeration. Användarna behöver inte bekymra sig om att vara värd för och hantera programvaruapplikationen, den underliggande infrastrukturen eller underhållet, till exempel programvaruuppdateringar och säkerhetskorrigeringar. 
 
 Några av de största molnleverantörerna är Amazon Web Services, Google Cloud Platform och Microsoft Azure.
 
-## Varför välja Molnet för Data Science?
+Ansvaret delas: även när en leverantör hanterar servrar och programvaru
+uppdateringar behöver du fortfarande hantera lämpliga dataåtkomstbehörigheter, åtkomstkontroller,
+konfiguration och beslut om datalagring. Betalning efter användning innebär inte ett kostnadstak.
+Lagring och en etablerad inferensslutpunkt kan fortsätta att medföra kostnader även när inget tränings
+jobb körs.
 
-Utvecklare och IT-proffs väljer att arbeta med molnet av många skäl, inklusive följande:
+## Varför välja molnet för datavetenskap? 
 
-* Innovation: du kan stärka dina applikationer genom att integrera innovativa tjänster som skapats av molnleverantörer direkt i dina appar.
-* Flexibilitet: du betalar bara för de tjänster du behöver och kan välja från ett brett utbud av tjänster. Du betalar vanligtvis efter användning och anpassar dina tjänster efter dina föränderliga behov.
-* Budget: du behöver inte göra initiala investeringar för att köpa hårdvara och mjukvara, sätta upp och driva lokala datacenter, och du kan bara betala för det du använder.
-* Skalbarhet: dina resurser kan skalas efter projektets behov, vilket innebär att dina appar kan använda mer eller mindre datorkraft, lagring och bandbredd genom att anpassa sig till externa faktorer vid varje given tidpunkt.
-* Produktivitet: du kan fokusera på din verksamhet istället för att lägga tid på uppgifter som kan hanteras av någon annan, som att hantera datacenter.
-* Tillförlitlighet: molnbaserad databehandling erbjuder flera sätt att kontinuerligt säkerhetskopiera dina data och du kan skapa katastrofåterställningsplaner för att hålla din verksamhet och dina tjänster igång, även i kristider.
-* Säkerhet: du kan dra nytta av policyer, teknologier och kontroller som stärker säkerheten för ditt projekt.
+Utvecklare och IT-experter väljer att arbeta med molnet av många anledningar, bland annat följande:
 
-Detta är några av de vanligaste anledningarna till varför människor väljer att använda molntjänster. Nu när vi har en bättre förståelse för vad molnet är och dess huvudsakliga fördelar, låt oss titta mer specifikt på dataforskarnas och utvecklarnas arbete med data, och hur molnet kan hjälpa dem med flera utmaningar de kan möta:
+* Innovation: du kan ge dina applikationer kraft genom att direkt integrera innovativa tjänster från molnleverantörer i dem.
+* Flexibilitet: du betalar bara för de tjänster du behöver och kan välja bland ett stort utbud av tjänster. Vanligtvis betalar du efter användning och anpassar tjänsterna efter dina föränderliga behov. 
+* Budget: du behöver inte göra några initiala investeringar i hårdvara och programvara eller konfigurera och driva datacenter på plats. Du kan helt enkelt betala för det du använder. 
+* Skalbarhet: dina resurser kan skalas efter projektets behov. Det innebär att dina applikationer kan använda mer eller mindre beräkningskraft, lagring och bandbredd genom att anpassas till yttre faktorer när som helst. 
+* Produktivitet: du kan fokusera på din verksamhet i stället för att lägga tid på uppgifter som någon annan kan hantera, till exempel att sköta datacenter. 
+* Tillförlitlighet: molnbaserad databehandling erbjuder flera sätt att säkerhetskopiera dina data kontinuerligt, och du kan konfigurera haveriberedskapsplaner för att hålla verksamheten och tjänsterna igång även i kristider.
+* Säkerhet: du kan dra nytta av policyer, tekniker och kontroller som stärker säkerheten i ditt projekt. 
 
-* Lagra stora mängder data: istället för att köpa, hantera och skydda stora servrar kan du lagra dina data direkt i molnet med lösningar som Azure Cosmos DB, Azure SQL Database och Azure Data Lake Storage.
-* Utföra dataintegration: dataintegration är en viktig del av data science som låter dig gå från datainsamling till att vidta åtgärder. Med dataintegrationstjänster som erbjuds i molnet kan du samla in, transformera och integrera data från olika källor till ett enda datalager med Data Factory.
-* Bearbeta data: att bearbeta stora mängder data kräver mycket datorkraft, och inte alla har tillgång till maskiner som är tillräckligt kraftfulla för det, vilket är anledningen till att många väljer att direkt utnyttja molnets enorma datorkraft för att köra och distribuera sina lösningar.
-* Använda dataanalystjänster: molntjänster som Azure Synapse Analytics, Azure Stream Analytics och Azure Databricks hjälper dig att omvandla dina data till handlingsbara insikter.
-* Använda maskininlärning och dataintelligens-tjänster: istället för att börja från grunden kan du använda maskininlärningsalgoritmer som erbjuds av molnleverantören, med tjänster som AzureML. Du kan också använda kognitiva tjänster som tal-till-text, text-till-tal, datorseende och mer.
+ Det här är några av de vanligaste anledningarna till att människor väljer att använda molntjänster. Nu när vi bättre förstår vad molnet är och vilka dess främsta fördelar är ska vi titta närmare på datavetarnas och datautvecklarnas arbetsuppgifter och på hur molnet kan hjälpa dem med flera av de utmaningar de kan ställas inför: 
 
-## Exempel på Data Science i Molnet
+* Lagra stora mängder data: i stället för att köpa, hantera och skydda stora servrar kan du lagra dina data direkt i molnet med lösningar som Azure Cosmos DB, Azure SQL Database och Azure Data Lake Storage.
+* Utföra dataintegrering: dataintegrering är en viktig del av datavetenskapen som gör det möjligt att gå från datainsamling till att vidta åtgärder. Med dataintegreringstjänster i molnet kan du samla in, omvandla och integrera data från olika källor i ett enda datalager med Data Factory. 
+* Bearbeta data: bearbetning av stora datamängder kräver mycket beräkningskraft, och alla har inte tillgång till tillräckligt kraftfulla datorer. Därför väljer många att använda molnets enorma beräkningskraft direkt för att köra och distribuera sina lösningar. 
+* Använda dataanalystjänster: molntjänster som Azure Synapse Analytics, Azure Stream Analytics och Azure Databricks hjälper dig att omvandla dina data till användbara insikter. 
+* Använda maskininlärnings- och dataintelligenstjänster: i stället för att börja från grunden kan du använda maskininlärningsalgoritmer som erbjuds av molnleverantören, med tjänster som AzureML. Du kan också använda kognitiva tjänster som tal till text, text till tal, datorseende med mera.
 
-Låt oss göra detta mer konkret genom att titta på ett par scenarier.
+## Lärandemål och förkunskaper
 
-### Realtidsanalys av sociala mediers sentiment
-Vi börjar med ett scenario som ofta studeras av personer som börjar med maskininlärning: sentimentanalys av sociala medier i realtid.
+Utgå från datalivscykeln för att förklara när fjärrbaserad databehandling och/lagring är användbara,
+jämför molntjänsternas ansvarsfördelning och kostnader, och avgör när lokal
+analys räcker. Det här är en läs- och/researchlektion: inget konto, ingen distribution
+och inga betaltjänster krävs. De kommande två lektionerna handlar fortsatt om Azure Machine
+Learning för klassisk tabulär ML.
 
-Låt oss säga att du driver en nyhetswebbplats och vill utnyttja live-data för att förstå vilket innehåll dina läsare kan vara intresserade av. För att ta reda på det kan du bygga ett program som utför sentimentanalys i realtid av data från Twitter-publikationer om ämnen som är relevanta för dina läsare.
+## Exempel på datavetenskap i molnet 
 
-De viktigaste indikatorerna du kommer att titta på är volymen av tweets om specifika ämnen (hashtags) och sentiment, som fastställs med hjälp av analysverktyg som utför sentimentanalys kring de angivna ämnena.
+Vi gör det här mer konkret genom att titta på ett par scenarier. 
+ 
+### Sentimentanalys av sociala medier i realtid
 
-Stegen som krävs för att skapa detta projekt är följande:
+Det här är en historisk illustration av en arkitektur, inte en övning som går att köra. Enligt
+kursgranskningen (11 december 2026)live X/Twitter-data kräver separat
+verifierad API-åtkomst, villkors-, integritets-/och samtyckesbeslut samt prissättning. Azure-strömnings
+resurser kan också medföra kostnader. Etablera dem inte för den här lektionens research
+uppgift; använd ett statiskt exempel med lämplig licens för att diskutera utformningen.
 
-* Skapa en event hub för att strömma indata, som kommer att samla in data från Twitter.
-* Konfigurera och starta en Twitter-klientapplikation som kommer att anropa Twitter Streaming APIs.
-* Skapa ett Stream Analytics-jobb.
-* Specificera jobbets indata och fråga.
-* Skapa en utdata-sink och specificera jobbets utdata.
-* Starta jobbet.
+Vi börjar med ett scenario som ofta studeras av personer som börjar med maskininlärning: sentimentanalys av sociala medier i realtid. 
 
-För att se hela processen, kolla in [dokumentationen](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
+Anta att du driver en nyhetswebbplats och vill använda livedata för att förstå vilket innehåll dina läsare kan vara intresserade av. För att ta reda på det kan du skapa ett program som utför sentimentanalys i realtid av data från Twitter-inlägg om ämnen som är relevanta för dina läsare. 
+
+De viktigaste indikatorerna du tittar på är antalet tweets om specifika ämnen (hashtaggar) och sentiment, som fastställs med analysverktyg som utför sentimentanalys av de angivna ämnena. 
+
+Stegen för att skapa det här projektet är följande: 
+
+* Skapa en Event Hub för strömmad indata, som samlar in data från Twitter 
+* Konfigurera och starta ett Twitter-klientprogram som anropar Twitters strömnings-API:er 
+* Skapa ett Stream Analytics-jobb 
+* Ange jobbets indata och fråga 
+* Skapa en utdatamottagare och ange jobbets utdata 
+* Starta jobbet 
+
+Se hela processen i [dokumentationen](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
 
 ### Analys av vetenskapliga artiklar
-Låt oss ta ett annat exempel på ett projekt skapat av [Dmitry Soshnikov](http://soshnikov.com), en av författarna till denna kursplan.
 
-Dmitry skapade ett verktyg som analyserar COVID-artiklar. Genom att granska detta projekt kommer du att se hur du kan skapa ett verktyg som extraherar kunskap från vetenskapliga artiklar, får insikter och hjälper forskare att navigera genom stora samlingar av artiklar på ett effektivt sätt.
+Vi tar ett annat exempel på ett projekt som skapats av [Dmitry Soshnikov](http://soshnikov.com), en av författarna till den här läroplanen. 
 
-Låt oss se de olika stegen som används för detta:
-* Extrahera och förbehandla information med [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Använda [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) för att parallellisera bearbetningen.
-* Lagra och fråga information med [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Skapa en interaktiv instrumentpanel för datautforskning och visualisering med Power BI.
+Dmitry skapade ett verktyg som analyserar artiklar om covid-19. Genom att granska det här projektet får du se hur du kan skapa ett verktyg som hämtar kunskap från vetenskapliga artiklar, ger insikter och hjälper forskare att effektivt navigera i stora artikelsamlingar.
 
-För att se hela processen, besök [Dmitrys blogg](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/).
+Vi går igenom de olika stegen: 
 
-Som du kan se kan vi utnyttja molntjänster på många sätt för att utföra data science.
+* Extrahera och förbehandla information med [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Använda [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) för att parallellisera bearbetningen
+* Lagra och söka i information med [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Skapa en interaktiv instrumentpanel för datautforskning och visualisering med Power BI
+
+Se hela processen på [Dmitrys blogg](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
+ 
+Som du ser kan vi använda molntjänster på många olika sätt för att utföra datavetenskapligt arbete. 
 
 ## Fotnot
 
 Källor:
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  
 
-## Eftertest efter föreläsning
+## Eftertest
 
 ## [Eftertest](https://ff-quizzes.netlify.app/en/ds/quiz/33)
 
@@ -100,5 +127,7 @@ Källor:
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

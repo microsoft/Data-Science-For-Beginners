@@ -1,213 +1,257 @@
-# Az adat-tudomány életciklusa: Kommunikáció
+# Az adattudomány életciklusa: kommunikáció
 
-|![ Vázlat @sketchthedocs-tól [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/hu/16-Communicating.f1d29cd7984442a4.webp)|
+|![ Sketchnote készítője: [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/hu/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
-| Adat-tudomány életciklusa: Kommunikáció - _Vázlat [@nitya](https://twitter.com/nitya) által_ |
+| Az adattudomány életciklusa: kommunikáció – _Sketchnote készítője: [@nitya](https://twitter.com/nitya)_ |
 
 ## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/30)
 
-Teszteld a tudásodat az alábbi Előadás előtti kvízzel!
+Ellenőrizd a fenti, előadás előtti kvízzel, mennyit tudsz az előttünk álló témáról!!
 
-# Bevezetés
+## Tanulási célok és előfeltételek
+
+Építs a vizualizációs leckékre és a 15. leckében végzett elemzésedre. A feladat során
+válassz közönséget, támassz alá egy világos üzenetet bizonyítékokkal, mutass be egy hozzáférhető
+vizuális/és szöveges magyarázatot, és a bizonytalanságot túlzó állítások nélkül kommunikáld
+az adatokat. A feladathoz elegendő egy dokumentum- vagy Markdown-szerkesztő.
+
+## Bevezetés
+
+A leckében szereplő Emerson-példák szemléltető kommunikációs helyzetek,
+nem pedig egy valós szervezetre vonatkozó bizonyítékok. Használd őket annak gyakorlására, hogyan igazíts egy üzenetet
+a közönséghez, ne pedig általános következtetések levonására alkalmas empirikus adathalmazként.
+
+Az opcionális [prezentációs ábrákat tartalmazó munkafüzet](../../../../4-Data-Science-Lifecycle/16-communication/data-communication-emerson-presentation-graphic.xlsx)
+kiegészíti ezt a példát. Nyisd meg Excelben vagy egy másik kompatibilis táblázatkezelőben,
+hogy megvizsgáld a munkalap és a diagram elrendezését; nincs szükség makrókra. Írd le az
+üzenetet szövegesen és vizuálisan is. A feladathoz egy általad kiválasztott
+és hivatkozással megadott adathalmazt használj, ne az illusztráció ellenőrizetlen számait.
 
 ### Mi a kommunikáció?
-Kezdjük ezt az órát a kommunikáció meghatározásával. **Kommunikálni annyit jelent, mint információt közvetíteni vagy cserélni.** Az információ lehet ötlet, gondolat, érzés, üzenet, rejtett jelzés, adat – bármi, amit egy **_küldő_** (valaki, aki információt küld) szeretne, hogy egy **_fogadó_** (valaki, aki az információt fogadja) megértsen. Ebben az órában a küldőket kommunikálóként, a befogadókat pedig közönségként említjük.
+
+Kezdjük a leckét annak meghatározásával, mit jelent kommunikálni. **Kommunikálni annyi, mint információt közvetíteni vagy cserélni..** Az információ lehet ötlet, gondolat, érzés, üzenet, rejtett jel, adat – bármi, amit egy **_feladó_** (valaki, aki információt küld) szeretné, hogy egy **_címzett_** (valaki, aki információt kap) megértsen. Ebben a leckében a feladókat kommunikátornak, a címzetteket pedig közönségnek nevezzük. 
 
 ### Adatkommunikáció és történetmesélés
-Értjük, hogy kommunikáció során az információ közvetítése vagy cseréje a cél. De amikor adatokat kommunikálsz, nem az a célod, hogy egyszerűen számokat adj át a közönségednek. Az a célod, hogy egy történetet közvetíts, amelyet az adataid informálnak – a hatékony adatkommunikáció és történetmesélés kéz a kézben jár. A közönséged valószínűbb, hogy emlékezni fog egy általatok elmesélt történetre, mint egy számra, amit adsz. Később ezen az órán áttekintünk néhány módszert, hogyan használhatod a történetmesélést az adatok hatékonyabb kommunikálásához.
 
-### Kommunikáció típusai
-Ebben az órában két kommunikációtípust tárgyalunk: Egysávos kommunikációt és Kétsávos kommunikációt.
+Tudjuk, hogy a kommunikáció célja az információ közvetítése vagy cseréje. Az adatok kommunikálásakor azonban nem szabad, hogy pusztán számokat adj át a közönségednek. A célod az legyen, hogy az adataidra épülő történetet mesélj el – a hatékony adatkommunikáció és a történetmesélés kéz a kézben jár. A közönséged valószínűleg jobban emlékszik majd egy történetre, mint egy számra. A lecke későbbi részében bemutatunk néhány módszert, amelyekkel történetmeséléssel hatékonyabban kommunikálhatod az adataidat. 
 
-**Egysávos kommunikáció** akkor történik, amikor a küldő információt küld a fogadónak visszajelzés vagy válasz nélkül. Égyszerű példák erre a mindennapi életből: tömeges e-mailek, amikor a hírek beszámolnak a legfrissebb eseményekről, vagy amikor egy tévés reklám elmondja, hogy miért nagyszerű a termékük. Ezekben az esetekben a küldő nem információcserét keres, csak egyirányúan közvetíti vagy átadja az információt.
+### A kommunikáció típusai
 
-**Kétsávos kommunikáció** akkor történik, amikor minden résztvevő egyszerre küldő és fogadó szerepben van. Egy küldő elkezd kommunikálni egy fogadóval, aki pedig visszajelzést vagy választ ad. A kétsávos kommunikáció az, amit hagyományosan kommunikáción értünk. Általában embereket képzelünk el beszélgetés közben – akár személyesen, telefonon, közösségi médián vagy SMS-ben.
+A leckében két különböző kommunikációtípusról lesz szó: az egyirányú és a kétirányú kommunikációról.
 
-Adatok kommunikálásánál lesznek olyan esetek, amikor egysávos kommunikációt használsz (például egy konferencián, vagy egy nagyobb csoportnak tartott előadáson, ahol kérdések közvetlenül nem lesznek), és lesznek olyan helyzetek, amikor kétsávos kommunikációt használsz (például ha a döntéshozók meggyőzéséhez adatokat használsz, vagy egy csapattársat próbálsz meggyőzni, hogy időt és energiát fordítsanak egy új dolog építésére).
+**Egyirányú kommunikáció** akkor történik, amikor a feladó információt küld a címzettnek, visszajelzés vagy válasz nélkül. Mindennap látunk példákat az egyirányú kommunikációra – például tömeges/e-mailekben, amikor a hírek a legfrissebb történeteket közvetítik, vagy amikor egy televíziós reklám elmagyarázza, miért nagyszerű a termék. Ezekben az esetekben a feladó nem törekszik információcserére, csupán információt kíván közvetíteni vagy átadni.
 
-# Hatékony kommunikáció
+**Kétirányú kommunikáció** akkor történik, amikor minden érintett fél feladóként és címzettként is működik. A feladó kommunikálni kezd a címzettel, aki visszajelzést vagy választ ad. A kommunikációról általában a kétirányú kommunikáció jut eszünkbe. Többnyire beszélgető emberekre gondolunk – akár személyesen, telefonon, közösségi médiában vagy szöveges üzenetben.
 
-### Kommunikálóként vállalt felelősséged
-Kommunikációnál a te feladatod, hogy meggyőződj róla, a fogadó(k) valóban azt az információt viszi(ik) haza, amit szeretnél. Adatok kommunikálásakor nem elég, hogy csak számokat adsz át, hanem egy történetet szeretnél közvetíteni, amit az adataid támasztanak alá. A jó adatkommunikátor jó történetmesélő is.
+Az adatok kommunikálásakor előfordul, hogy egyirányú kommunikációt használsz ((gondolj egy konferencia-előadásra vagy egy nagyobb csoportnak tartott bemutatóra, ahol utána nem tesznek fel közvetlenül kérdéseket)) és olyan eset is, amikor kétirányú kommunikációt használsz ((gondolj arra, amikor adatokkal próbálsz néhány érdekelt felet meggyőzni a támogatásuk megszerzéséről, vagy egy csapattársat arról, hogy érdemes időt és energiát fordítani valami új létrehozására)).
 
-Hogyan mesélsz adatokról történetet? Végtelen mód van erre – az alábbi 6 stratégiát fogjuk áttekinteni az órán.
-1. Ismerd meg a közönségedet, a közvetítő csatornát és a kommunikációs módot
-2. Kezdd a végeredmény szem előtt tartásával
-3. Kezeld a történetet valódi meseként
-4. Használj jelentőségteljes szavakat és kifejezéseket
-5. Használj érzelmeket
+## Hatékony kommunikáció
 
-Ezeket a stratégiákat részletesebben is kifejtjük lentebb.
+### Kommunikátori felelősségeid
 
-### 1. Ismerd meg a közönséged, a csatornát és a kommunikációs módot
-Az, ahogy a családtagjaiddal beszélsz, valószínűleg más, mint ahogyan a barátaiddal kommunikálsz. Valószínűleg más szavakat és kifejezéseket használsz, amelyeket a hallgatóságod könnyebben megért. Így kell hozzáállnod az adatkommunikációhoz is. Gondold át, kinek kommunikálsz, ismerd meg a céljaikat és a kontextust, amelyben az általad magyarázott helyzet áll.
+Kommunikáció közben a te feladatod gondoskodni arról, hogy a címzett(ek) azt az információt vigyék magukkal, amelyet szeretnél átadni nekik. Amikor adatokat kommunikálsz, nem csupán azt szeretnéd, hogy a címzettek számokat vigyenek magukkal, hanem azt, hogy az adataidra épülő történetet értsék meg. A jó adatkommunikátor jó történetmesélő.
 
-Valószínűleg a közönséged többségét kategóriákba sorolhatod. Egy _Harvard Business Review_ cikkben, a “[Hogyan meséljünk adatokról történetet](http://blogs.hbr.org/2013/04/how-to-tell-a-story-with-data/)” című műben Dell vezető stratégája, Jim Stikeleather öt közönségkategóriát nevez meg.
+Hogyan mesélhetsz történetet az adatokkal? Sokféle megközelítés létezik; alább öt olyan módszert mutatunk be, amelyet a leckében megvizsgálunk.
 
- - **Újonc**: első alkalommal találkozik a témával, de nem akar túlságosan leegyszerűsített magyarázatot
- - **Általános ismeretekkel bíró**: ismeri a témát, de átfogó megértést és főbb témákat keres
- - **Menedszment**: mély, gyakorlati ismeretek az összetettségről és összefüggésekről, részletekhez való hozzáféréssel
- - **Szakértő**: inkább mélyebb feltárás és felfedezés, kevesebb történetmesélés nagy részletességgel
- - **Vezető**: csak az összefüggéseket és következtetéseket akarja megszerezni a súlyozott valószínűségek alapján
+1.	Ismerd meg a közönségedet, a kommunikációs csatornádat és a kommunikáció módját
+2.	Tartsd szem előtt a célt
+3.	Kezeld valódi történetként
+4.	Használj jelentéssel bíró szavakat és kifejezéseket
+5.	Használj érzelmeket
 
-Ezek a kategóriák segíthetnek abban, hogy hogyan mutasd be adatokat a közönségednek.
+Az alábbiakban mindegyik stratégiát részletesebben ismertetjük. 
 
-A közönség kategóriáin túl érdemes azt is figyelembe venni, milyen csatornán kommunikálsz velük. Másképp kell megközelítened a dolgot, ha jegyzetet vagy emailt írsz, illetve ha ülést tartasz vagy konferencián adsz elő.
+### 1. Ismerd meg a közönségedet, a csatornádat és a kommunikáció módját
 
-Az is kritikus, hogy tudd, milyen kommunikációs módot használsz (egysávos vagy kétsávos).
+Valószínűleg másképp beszélsz a családtagjaiddal, mint a barátaiddal. Más szavakat és kifejezéseket használsz, amelyeket a beszélgetőpartnereid nagyobb valószínűséggel értenek. Az adatok kommunikálásakor is így járj el. Gondold át, kinek kommunikálsz. Vedd figyelembe a céljaikat és azt a helyzetet, amelyben az általad elmagyarázott dolog értelmezhető számukra.
 
-Ha egy többségében újonc közönséggel egysávos kommunikációt folytatsz, először tanítanod kell a közönséget, és megadnod a megfelelő kontextust. Ezután kell a bemutatás, az adatok megmagyarázása, hogy mit jelentenek és miért fontosak. Ilyenkor különösen a tisztaság biztosítására kell törekedni, mert a közönség nem tud közvetlen kérdéseket feltenni.
+A közönséget gyakran nagyobb kategóriákba sorolhatod. A _Harvard Business Review_ című lap egyik cikkében, „[Hogyan mesélj történetet az adatokkal](https://hbr.org/2013/04/how-to-tell-a-story-with-data)” címmel, Jim Stikeleather, a Dell stratégiai vezetője öt közönségkategóriát határoz meg.
 
-Ha egy többségében menedzsment közönséggel kétsávos kommunikációban vagy, valószínűleg nem kell sokat tanítanod vagy kontextust szolgáltatnod. Egyből belevághatsz abba, hogy mi az adat és miért fontos. Ilyen helyzetben azonban a bemutató időzítésére és kontrollálására kell törekedni. Kétsávos kommunikációnál (különösen olyan menedzsment közönség esetén, akik „gyakorlati megértést akarnak az összetettségekről és összefüggésekről részletekre kiterjedően”) előfordulhatnak kérdések, amelyek eltéríthetik a témát. Ilyenkor vissza kell terelni a beszélgetést a történeted felé.
+ - **Kezdő**: most találkozik először a témával, de nem szeretné, ha
+   túlságosan leegyszerűsítenék
+ - **Általános érdeklődésű**: ismeri a témát, de áttekintést szeretne
+   és a főbb témák megértésére törekszik
+ - **Vezető**: részletes, a gyakorlati alkalmazást támogató képet szeretne kapni a bonyolultabb részletekről és
+   az összefüggésekről, a részletekhez is hozzáférve
+ - **Szakértő**: további feltárásra és felfedezésre vágyik, kevesebb történetmeséléssel és
+   nagy részletességgel
+ - **Felsővezető**: csak arra van ideje, hogy megértse a jelentőséget és a következtetéseket, valamint a
+   súlyozott valószínűségeket
 
-### 2. Kezdd a végeredmény szem előtt tartásával
-A végeredmény szem előtt tartásával kezdeni azt jelenti, hogy tisztában vagy vele, milyen eredményeket szeretnél, hogy a közönséged magával vigyen, mielőtt elkezdenéd a kommunikációt. Ha előre átgondolod, mit szeretnél átadni, az segít egy könnyen követhető történetet alkotni. Ez a megközelítés mind egysávos, mind kétsávos kommunikáció esetén alkalmas.
+Ezek a kategóriák segíthetnek eldönteni, hogyan mutasd be az adatokat a közönségednek. 
 
-Hogyan kezdd végeredménnyel a szemed előtt? Mielőtt kommunikálnád az adataidat, írd le a kulcsfontosságú üzeneteket, amelyeket át akarsz adni. A történet minden lépésénél, miközben készíted, kérdezd meg magadtól, „Hogyan illeszkedik ez a történetbe, amit el akarok mesélni?”
+A közönség kategóriáján kívül azt is érdemes figyelembe venned, milyen csatornán kommunikálsz vele. Más megközelítést igényelhet egy emlékeztető vagy e-mail megírása, mint egy megbeszélés vagy konferencia-előadás. 
 
-Fontos megjegyezni – bár ideális, ha a végeredményt tartod szem előtt, nem szabad kizárólag azokat az adatokat kommunikálnod, amelyek ezt támogatják. Ezt nevezzük “cseresznyeszedésnek”, amikor a kommunikáló csak a saját állítását alátámasztó adatokat közli, és azokat figyelmen kívül hagyja.
+A közönség megismerése mellett az is alapvető fontosságú, hogy tudd, hogyan kommunikálsz velük: (egyirányú vagy kétirányú kommunikációt használva) .
 
-Ha az összes összegyűjtött adat egyértelműen támogatja a kulcspontjaidat, az nagyszerű. De ha vannak adatok, amelyek nem támasztják alá az üzenetedet, vagy akár ellene is szólnak, azokat is közölnöd kell. Ilyenkor légy őszinte a közönségeddel, és mondd el nekik, miért döntesz úgy, hogy a történetednél maradsz, még ha nem is minden adat támasztja azt alá.
+Ha a közönséged többsége kezdő, és egyirányú kommunikációt használsz, először oktatnod kell őket, és megfelelő kontextust kell biztosítanod. Ezután mutasd be az adatokat, magyarázd el, mit jelentenek, és miért fontosak. Ilyenkor különösen fontos az egyértelműség, mert a közönség nem tud közvetlenül kérdezni tőled.
 
-### 3. Kezeld úgy, mint egy valódi történetet
-Egy hagyományos történet 5 fázisból áll. Hallhattad már ezeket kifejezve, mint Expozíció, Emelkedő cselekmény, Tetőpont, Lezáró cselekmény és Befejezés. Vagy a könnyebben megjegyezhető változatban: Kontextus, Konfliktus, Tetőpont, Zárás, Következtetés. Amikor adatokat és azok történetét közlöd, hasonló megközelítést alkalmazhatsz.
+Ha a közönséged többsége vezetőkből áll, és kétirányú kommunikációt használsz, valószínűleg nem kell oktatnod a közönséget vagy sok kontextust adnod. Akár rögtön rátérhetsz az összegyűjtött adatokra és arra, miért fontosak. Ebben a helyzetben viszont ügyelned kell az időkeretre és a bemutató irányítására. Kétirányú kommunikáció során (különösen egy olyan vezetői közönséggel, amely „a bonyolult részletek és összefüggések gyakorlati alkalmazását támogató, részletes megértésre” törekszik) a beszélgetés közben felmerülő kérdések olyan irányba terelhetik a megbeszélést, amely nem kapcsolódik az elmesélni kívánt történethez. Ilyenkor visszaterelheted a beszélgetést a megfelelő irányba, és folytathatod a történetedet.
 
-Kezdheted a kontextussal, megteremtve a helyzetet, hogy a közönséged mind ugyanazon az oldalon legyen. Aztán bemutatod a konfliktust. Miért kellett ezeket az adatokat összegyűjteni? Milyen problémákat próbáltál megoldani? Ezt követi a tetőpont. Mi az adat? Mit jelent az adat? Milyen megoldásokat mutatnak az adatok? Ezután következik a zárás, ahol ismételheted a problémát és a javasolt megoldásokat. Végül a befejezés, ahol összegzed a kulcsüzeneteket és az ajánlott következő lépéseket.
 
-### 4. Használj jelentőségteljes szavakat és kifejezéseket
-Ha együtt dolgoznánk egy terméken, és azt mondanám neked, hogy „A felhasználóinknak hosszú időbe telik bejelentkezni a platformunkra,” mennyi időre tippelnél? Egy órára? Egy hétre? Nehéz megmondani. Mi történne, ha ezt az egész közönségednek mondanám? Mindenki másképp értené, hogy mennyi idő a „hosszú idő.”
+### 2. Tartsd szem előtt a célt
 
-Ehelyett, mi lenne, ha azt mondanám: „A felhasználóink átlagosan 3 perc alatt regisztrálnak és jelentkeznek be a platformunkra.”
+A célt szem előtt tartani azt jelenti, hogy még a kommunikáció megkezdése előtt tisztában vagy azzal, milyen fő üzeneteket szeretnél átadni a közönségednek. Ha előre átgondolod, mit szeretnél, hogy magukkal vigyenek, olyan történetet alkothatsz, amelyet követni tudnak. A cél szem előtt tartása egyirányú és kétirányú kommunikáció esetén is hasznos.
 
-Ez az üzenet világosabb. Adatok közvetítésekor könnyen gondolhatod, hogy mindenki úgy gondolkodik, mint te. De ez nem mindig igaz. Fontos a tisztaság biztosítása az adatok és jelentésük körül. Ha az adatok vagy a történet nincs tisztán közölve, a közönség nehezen fogja követni, és valószínűleg nem érti meg a kulcsüzeneteket.
+Hogyan tartsd szem előtt a célt? Mielőtt kommunikálnád az adataidat, írd le a legfontosabb üzeneteidet. Aztán a történet előkészítésének minden lépésénél kérdezd meg magadtól: „Hogyan illeszkedik ez az elmesélni kívánt történethez?”
 
-Adatokat tisztábban lehet kommunikálni, ha jelentőségteljes szavakat és kifejezéseket használsz, nem pedig homályosakat. Íme néhány példa:
+Figyelem! – Bár ideális a célt szem előtt tartva kezdeni, nem szabad kizárólag azokat az adatokat kommunikálnod, amelyek alátámasztják az előre eltervezett üzeneteidet. Ezt szelektív adatközlésnek nevezik: ilyenkor a kommunikátor csak az állítását alátámasztó adatokat mutatja be, a többit pedig figyelmen kívül hagyja.
 
- - Nagyon *impozáns* évünk volt! 
-	 - Valaki értheti 2-3%-os bevételnövekedésnek, más 50-60%-osnak.
- - A felhasználóink sikerességi aránya *drámaian* nőtt.
-	 - Mekkora növekedés az drámai?
+Mutass be az előre eltervezett üzeneteket megkérdőjelező és azokat alátámasztó bizonyítékokat is. Módosítsd vagy pontosítsd a következtetésedet, ha ezt indokolják a bizonyítékok, és magyarázd el, mi marad bizonytalan. A történetnek kell követnie a bizonyítékokat, nem fordítva.
+
+
+### 3. Kezeld valódi történetként
+
+A hagyományos történetnek öt szakasza van. Talán az expozíció, a kibontakozás, a csúcspont, a lecsengés és a befejezés nevekkel találkoztál. Vagy a könnyebben megjegyezhető felütés, konfliktus, csúcspont, lezárás és következtetés elnevezésekkel. Az adatok és a történet kommunikálásakor hasonló megközelítést alkalmazhatsz. 
+
+Kezdheted a kontextussal: teremtsd meg a hátteret, és gondoskodj arról, hogy a közönséged ugyanazt értse a helyzeten. Ezután vezesd be a konfliktust. Miért kellett összegyűjtened ezeket az adatokat? Milyen problémákat akartál megoldani? Ezt követi a csúcspont. Mik az adatok? Mit jelentenek? Milyen megoldásokra utalnak? Ezután jön a lezárás, ahol újra megfogalmazhatod a problémát és a javasolt megoldás(ok). Végül következik a befejezés, amelyben összefoglalhatod a fő üzeneteket és a csapat általad javasolt következő lépéseit.
+
+### 4. Használj jelentéssel bíró szavakat és kifejezéseket
+
+Ha együtt dolgoznánk egy terméken, és azt mondanám neked, hogy „A felhasználóinknak sokáig tart a regisztráció a platformunkon”, szerinted mennyi az a „sokáig”? Egy óra? Egy hét? Nehéz megmondani. És ha ugyanezt egy egész közönségnek mondanám? A jelenlévők mindegyike másképp képzelhetné el, mennyi időbe telik a felhasználóknak regisztrálni a platformunkon. 
+
+Ehelyett mi lenne, ha azt mondanám: „A felhasználóinknak átlagosan 3 percbe telik regisztrálni a platformunkon.”
+
+Ez az üzenet egyértelműbb. Adatok kommunikálásakor könnyű azt hinni, hogy a közönséged minden tagja ugyanúgy gondolkodik, mint te. Ez azonban nem mindig van így. Kommunikátorként az egyik felelősséged, hogy egyértelművé tedd, mit jelentenek az adataid. Ha az adatok vagy a történeted nem világos, a közönséged nehezen tudja követni, és kevésbé valószínű, hogy megérti a fő üzeneteidet. 
+
+Jelentéssel bíró szavak és kifejezések használatával világosabban kommunikálhatod az adatokat, mint homályos megfogalmazásokkal. Íme néhány példa. 
+
+ - Lenyűgöző *évünk* volt! 
+	 - Valaki szerint a lenyűgöző év 2–3%-os bevételnövekedést jelent, más pedig 50–60%-os növekedésre gondolhat. 
+ - A felhasználóink sikerességi aránya *drámaian*.
+	 - Mekkora növekedést jelent az, hogy drámai?
  - Ez a vállalkozás *jelentős* erőfeszítést igényel.
-	 - Mennyit jelent az „jelentős” erőfeszítés?
+	 - Mekkora erőfeszítés számít jelentősnek?
 
-A homályos kifejezések hasznosak lehetnek egy bemutató elején vagy egy összegző részben, de gondoskodj arról, hogy a prezentációd minden része világos legyen a közönség számára.
+A homályos szavak hasznosak lehetnek egy újabb adatmennyiség felvezetésére vagy az éppen elmesélt történet összefoglalására. Arra azonban ügyelj, hogy a bemutatód minden része világos legyen a közönséged számára. 
+ 
 
-### 5. Használj érzelmet
-Az érzelem kulcsfontosságú a történetmesélésben. Még fontosabb, amikor adatokról mesélsz történetet. Amikor adatokat közölsz, minden az átadandó kulcsüzeneten van. Ha érzelmeket ébresztesz egy közönségben, segíti az empátiát, és nagyobb valószínűséggel készteti őket cselekvésre. Az érzelmek növelik az esélyét, hogy a közönség emlékezzen az üzenetre.
+### 5. Használj érzelmeket
 
-Találkozhattál már ezzel TV reklámokban. Egyes reklámok komorak, szomorú érzelmeket használnak, hogy kapcsolatot teremtsenek a közönséggel és kiemeljék az általuk bemutatott adatokat. Más reklámok vidámak, boldogok, így az adatokat egy pozitív érzelemhez kapcsolják.
+A történetmesélésben kulcsfontosságúak az érzelmek. Még fontosabbak, ha adatokkal mesélsz történetet. Az adatok kommunikálásakor minden a közönségnek szánt fő üzenetek köré épül. Ha érzelmeket váltasz ki a közönségedből, az segít nekik együttérezni, és növeli annak esélyét, hogy cselekedjenek. Az érzelmek azt is valószínűbbé teszik, hogy a közönség emlékezni fog az üzenetedre. 
 
-Hogyan használd az érzelmet adatkommunikációban? Íme néhány lehetőség:
+Televíziós reklámokban már találkozhattál ezzel. Egyes reklámok nagyon komorak, és szomorú érzelmekre építve teremtenek kapcsolatot a közönségükkel, hogy igazán kiemeljék a bemutatott adatokat. Más reklámok derűsek és vidámak, így a közönség a bemutatott adatokat is boldog érzésekkel társíthatja. 
 
- - Használj ajánlásokat és személyes történeteket
-	- Adatgyűjtésnél próbálj meg kvantitatív és kvalitatív adatokat gyűjteni, és mindkettőt használd a kommunikációban. Ha az adataid főként mennyiségi jellegűek, keress személyes történeteket, hogy jobban megértsd, mit jelentenek az adatok.
+Hogyan használhatsz érzelmeket az adatok kommunikálásakor? Íme néhány módszer. 
+
+ - Használj visszajelzéseket és személyes történeteket 
+	- Adatgyűjtéskor próbálj mennyiségi és minőségi adatokat is gyűjteni, majd kommunikáció közben mindkét típust építsd be. Ha az adataid elsősorban mennyiségiek, kérj személyes történeteket, hogy többet tudj meg az érintettek tapasztalatairól.
  - Használj képeket
-	 - A képek segítenek a közönségnek magát a helyzetet elképzelni. Ha képeket használsz, befolyásolhatod az érzelmeket, amelyeket az adatokhoz kapcsolódónak szeretnél ébreszteni.
+	 - A képek segítenek a közönségnek beleélni magukat egy helyzetbe. Ha
+	   képeket használsz, olyan érzelmek felé terelheted a közönséget, amelyekről úgy gondolod,
+	   hogy az adataiddal kapcsolatban át kellene élniük.
  - Használj színeket
-	 - Különböző színek különböző érzelmeket váltanak ki. Az alábbiak a népszerű színek és érzelmeik. Légy tudatában, hogy a színek jelentése kultúránként eltérő lehet.
-		 - A kék általában békét és bizalmat kelt
-		 - A zöld általában a természettel és környezettel kapcsolatos
-		 - A piros általában szenvedély és izgalom
-		 - A sárga általában optimizmust és boldogságot jelent
+	 - A különböző színek különböző érzelmeket váltanak ki. Alább néhány népszerű színt és az általuk kiváltott érzelmeket soroljuk fel. Ne feledd, hogy a színek jelentése kultúránként eltérhet. 
+		 - A kék általában a béke és a bizalom érzését kelti
+		 - A zöldet általában a természethez és a környezethez társítjuk
+		 - A piros általában a szenvedélyt és az izgalmat jelképezi
+		 - A sárga általában az optimizmust és a boldogságot jelképezi
 
-# Kommunikáció esettanulmány
-Emerson egy mobilalkalmazás termékmenedzsere. Észrevette, hogy a hétvégén 42%-kal több panasz és hibajegy érkezik a felhasználóktól. Emellett azt is megfigyelte, hogy azok a felhasználók, akik egy panaszt 48 órán belül nem kapnak választ, 32%-kal nagyobb eséllyel adnak az alkalmazásnak 1 vagy 2 csillagos értékelést az áruházban.
+## Kommunikációs esettanulmány
 
-A kutatás után Emerson két megoldást javasol a probléma kezelésére. 30 perces találkozót szervez a cég három vezetőjével, hogy bemutassa az adatokat és az ajánlott megoldásokat.
+Emerson egy mobilalkalmazás termékmenedzsere, aki azt szeretné megvizsgálni, hogy a hétvégi válaszadási késések összefüggnek-e az alacsonyabb értékelésekkel. A történetmesélés gyakorlására ez a kitalált helyzet abból indul ki, hogy azok az ügyfelek, akiknek a panaszára 48 órán belül nem érkezik válasz, 32%-kal nagyobb valószínűséggel adnak 1-es vagy 2-es értékelést, mint azok, akiknek a panaszára hamarabb válaszolnak. Ez csupán szemléltető feltételezés, nem a munkafüzetből kiszámított eredmény.
 
-A találkozó során Emerson célja, hogy a vezetők megértsék: az alábbi két megoldás javíthatja az app értékelését, ami valószínűleg magasabb bevételbe fordul át.
+A munkafüzet első diagramja 142 panaszt és 100 dicséretet hasonlít össze, nem a hétvégéket a hétköznapokkal. Nem támasztja alá azt az állítást, hogy hétvégén 42%-kal több panasz érkezik. A kérdés vizsgálatához Emersonnak dátummal ellátott panaszokra, válaszadási időkre, értékelésekre és megfelelő összehasonlításra lenne szüksége, például a napi vagy aktív ügyfelenkénti panaszok számára.
 
-**1. megoldás.** Vegyünk fel ügyfélszolgálati munkatársakat, akik hétvégén dolgoznak
+A kutatás elvégzése után Emersonnak van néhány megoldási javaslata, amelyek kezelhetik a problémát. Emerson egy 30 perces megbeszélést szervez a vállalat három vezetőjével, hogy ismertesse az adatokat és a javasolt megoldásokat.
 
-**2. megoldás.** Vásároljunk új ügyfélszolgálati jegykezelő rendszert, ahol az ügyfélszolgálati munkatársak könnyen azonosítani tudják, mely panaszok vannak a leghosszabb ideje a várólistán – így azonnal kezelhetik a legfontosabbakat.
+A megbeszélés során Emerson célja annak elmagyarázása, hogyan javíthatná a két javasolt változtatás a válaszidőt és az ügyfélélményt. A minősítésekre és a bevételre gyakorolt hatásukat még tesztelni kell.
 
-A megbeszélésen Emerson 5 percet szán arra, hogy elmagyarázza, miért rossz az alacsony értékelés az áruházban, 10 percet a kutatási folyamatról és a trendek azonosításáról, 10 percben átbeszéli az elmúlt panaszokat, és az utolsó 5 percben röviden ismerteti a két lehetséges megoldást.
-Hatékony volt ez a kommunikációs mód Emerson részéről a találkozó során?
+**1. megoldás.** Ügyfélszolgálati munkatársak felvétele a hétvégi munkavégzéshez
 
-A találkozó alatt az egyik cégvezető a 10 percnyi ügyfélpanaszra koncentrált, amin Emerson végigment. A találkozó után ezek a panaszok voltak az egyetlen, amit ez a csoportvezető megjegyzett. Egy másik cégvezető elsősorban arra figyelt, amikor Emerson a kutatási folyamatról beszélt. A harmadik cégvezető ugyan emlékezett Emerson által felvetett megoldásokra, de nem volt biztos abban, hogyan lehetne ezeket megvalósítani.
+**2. megoldás.** Új ügyfélszolgálati jegykezelő rendszer beszerzése, amelyben az ügyfélszolgálati munkatársak könnyen felismerhetik, mely panaszok várakoznak a legrégebb óta a sorban – így tudni fogják, melyekkel kell a leghamarabb foglalkozni.
 
-A fenti helyzetben jól látható, hogy jelentős szakadék volt Emerson azon elképzelése és között, amit a csoportvezetők végül a találkozóról hazavittek. Az alábbiakban egy másik megközelítést mutatunk be, amit Emerson fontolóra vehet.
+A megbeszélésen Emerson 5 percet tölt annak elmagyarázásával, miért rossz az alacsony alkalmazás-áruházi értékelés, 10 percet a kutatási folyamat és a trendek azonosításának bemutatásával, 10 percet néhány friss ügyfélpanasz áttekintésével, az utolsó 5 percben pedig csak felületesen veszi végig a 2 lehetséges megoldást.
 
-Hogyan tudná Emerson javítani ezt a megközelítést? 
-Context, Conflict, Climax, Closure, Conclusion
-**Context** – Emerson az első 5 percet arra fordíthatná, hogy bemutassa az egész helyzetet, és megbizonyosodjon arról, hogy a csoportvezetők megértik, hogyan hatnak a problémák a cég számára kritikus mutatókra, például a bevételre.
+Hatékonyan kommunikált Emerson a megbeszélésen?
 
-Így fogalmazhatná meg: „Jelenleg az alkalmazásunk értékelése az alkalmazás-áruházban 2,5. Az alkalmazás-áruházbeli értékelések kritikusak az alkalmazás-áruház-optimalizáció szempontjából, ami befolyásolja, hogy hány felhasználó látja az alkalmazásunkat a keresésben, és hogyan tekintenek ránk a potenciális felhasználók. Természetesen a felhasználók száma közvetlenül összefügg a bevétellel.”
+A megbeszélésen az egyik vállalatvezető arra a 10 percre összpontosított, amelyet Emerson az ügyfélpanaszok áttekintésével töltött. A megbeszélés után ezeket a panaszokat tartotta meg egyedül az emlékezetében. Egy másik vezető elsősorban Emersonnak a kutatási folyamatról szóló ismertetésére figyelt. A harmadik vezető emlékezett az Emerson által javasolt megoldásokra, de nem volt biztos abban, hogyan lehetne azokat megvalósítani. 
 
-**Conflict** Ezt követően Emerson körülbelül 5 percet a konfliktus bemutatására szánhat.
+A fenti helyzetben látható, hogy jelentős különbség volt aközött, hogy Emerson mit szeretett volna, ha a vezetők megjegyeznek, és hogy végül mit vittek magukkal a megbeszélésről. Az alábbiakban egy másik megközelítést mutatunk be, amelyet Emerson megfontolhat.
 
-Így hangozhat: „A felhasználók a hétvégéken 42%-kal több panaszt és hibajelentést nyújtanak be. Azok az ügyfelek, akik 48 órán belül meg nem válaszolt panaszt nyújtanak be, 32%-kal kevésbé valószínű, hogy 2-nél magasabb értékelést adnak az alkalmazás áruházban. Az alkalmazás értékelésének 4-re javítása a láthatóságunkat 20-30%-kal növelné, és úgy becsülöm, hogy a bevétel 10%-kal nőne.” Természetesen Emersonnak készen kell állnia arra, hogy alátámassza ezeket a számokat.
+Hogyan javíthatna Emerson ezen a megközelítésen? 
+Kontextus, konfliktus, csúcspont, lezárás, következtetés
+**Kontextus** - Emerson az első 5 percben bemutathatná a teljes helyzetet, és meggyőződhetne arról, hogy a vezetők értik, miként befolyásolják a problémák a vállalat számára kulcsfontosságú mutatókat, például a bevételt. 
 
-**Climax** Az alapok lefektetése után Emerson mintegy 5 percet szentelhetne a tetőpont bemutatására.
+Ezt így lehetne bemutatni: „Jelenleg az alkalmazásunk értékelése az alkalmazás-áruházban 2,5. Az alkalmazás-áruházi értékelések kulcsfontosságúak az App Store Optimization szempontjából, ami befolyásolja, hány felhasználó látja az alkalmazásunkat a keresési találatok között, illetve hogyan ítélik meg azt a leendő felhasználók. És természetesen a felhasználóink száma közvetlenül összefügg a bevétellel.”
 
-Bemutathatja a javasolt megoldásokat, bemutathatja, hogyan oldják meg ezek a problémákat, hogyan építhetők be a meglévő munkafolyamatokba, mennyibe kerülnek, milyen megtérülést hoznak, és akár mutathat be képernyőképeket vagy drótvázakat arról, hogyan néznének ki a megoldások megvalósítás esetén. Emellett bemutathat felhasználói visszajelzéseket azok részéről, akiknek 48 óránál hosszabb ideig tartott, míg panaszukat megválaszolták, továbbá egy jelenlegi ügyfélszolgálati munkatárs visszajelzését a jelenlegi jegyrendszerről.
+**Konfliktus** Ezután Emerson a következő körülbelül 5 percben rátérhet a konfliktusra.
 
-**Closure** Ezután Emerson az 5 percet a cég által tapasztalt problémák megismétlésére, a javasolt megoldások ismételt áttekintésére és a megoldások helyességének megerősítésére fordíthatja.
+Ez így hangozhatna: „A hipotézisünk szerint a válaszadás késedelme hozzájárul az alacsonyabb értékelésekhez. A forgatókönyv abból indul ki, hogy 32%-kal nagyobb az 1-es vagy 2-es értékelés valószínűsége, ha egy panaszra 48 órán belül nem válaszolnak. Ezt az összehasonlítást ellenőriznünk kell, és meg kell vizsgálnunk a hétvégi válaszidőket, mielőtt a létszám módosítását javasolnánk.” A 32%-os relatív növekedés nem 32 százalékpontos növekedést jelent. A láthatóságra vagy a bevételre vonatkozó előrejelzéseket is bizonyítékokkal és a bizonytalanság feltüntetésével kell alátámasztani.
 
-**Conclusion** Mivel ez egy néhány érintett részvételével zajló találkozó, ahol kétirányú kommunikáció zajlik, Emerson tervezhet 10 percet a kérdésekre, hogy biztosan tisztázzon minden esetleges félreértést a csoportvezetőknél, mielőtt a találkozó véget ér.
+**Csúcspont** Az alapok lefektetése után Emerson körülbelül 5 percre rátérhet a csúcspontra. 
 
-Ha Emerson a második megközelítést alkalmazná, sokkal valószínűbb, hogy a csoportvezetők pontosan azt vinnék haza a találkozóról, amit Emerson szeretett volna – hogy panaszok és hibák kezelése javítható, és két megoldás is létezik, amellyel ez a javítás megvalósítható. Ez a megközelítés sokkal hatékonyabb módja lenne az adatok és a történet közlése szempontjából, amit Emerson szeretne átadni.
+Emerson bemutathatná a javasolt megoldásokat, ismertethetné, hogyan kezelnék a felvázolt problémákat, hogyan lehetne beilleszteni őket a meglévő munkafolyamatokba, mennyibe kerülnének, és mekkora lenne a befektetésarányos megtérülésük. Akár képernyőképeket vagy drótvázakat is mutathatna arról, hogyan néznének ki a megoldások bevezetésük után. Emerson megoszthatna visszajelzéseket olyan felhasználóktól is, akiknek a panaszát több mint 48 óra alatt kezelték, valamint egy olyan vállalaton belüli ügyfélszolgálati munkatárs véleményét, aki elmondja, mit gondol a jelenlegi jegykezelő rendszerről. 
+
+**Lezárás** Emerson most 5 percet szánhat a vállalat problémáinak újbóli összefoglalására, a javasolt megoldások áttekintésére, valamint annak ismertetésére, miért éppen ezek a megfelelő megoldások. 
+
+**Következtetés** Mivel ez egy néhány érintett részvételével zajló megbeszélés, amelyen kétirányú kommunikációra is sor kerül, Emerson 10 percet hagyhat a kérdésekre, hogy a vezetők számára esetleg nem világos részeket még a megbeszélés vége előtt tisztázhassák. 
+
+Ha Emerson a 2. #megközelítést választaná, sokkal valószínűbb, hogy a vezetők pontosan azt viszik magukkal a megbeszélésről, amit Emerson szeretett volna: hogy javítani lehet a panaszok és hibák kezelésén, és két megoldás is bevezethető ennek érdekében. Ez a megközelítés sokkal hatékonyabb módja lenne az adatok és az általuk elmesélt történet bemutatásának.  
 
 
-# Következtetés
-### Főbb pontok összefoglalása
- - Kommunikálni annyi, mint információt közvetíteni vagy cserélni.
- - Az adatok kommunikálásakor nem az a cél, hogy pusztán számokat adj át a közönségednek. A cél egy olyan történet közvetítése, amelyet az adatok támasztanak alá.
- - Kétféle kommunikáció létezik: Egysávos kommunikáció (amikor az információ visszacsatolás nélkül áramlik) és Kétirányú kommunikáció (amikor az információ oda-vissza áramlik).
- - Sokféle stratégia létezik a történetmeséléshez az adatokkal; öt ilyen stratégiát tekintettünk:
-	 - Ismerd meg a közönségedet, a közegedet és a kommunikációs módszeredet
-	 - Kezdd a céllal a fejedben
-	 - Közelítsd meg úgy, mint egy igazi történetet
-	 - Használj jelentőségteljes szavakat és kifejezéseket
-	 - Használj érzelmeket
+## Összegzés
+
+### A főbb pontok összefoglalása
+
+ - A kommunikáció információk közlését vagy cseréjét jelenti.
+ - Az adatok kommunikálásakor nem az a cél, hogy egyszerűen számokat adj át a közönségednek. A cél az, hogy az adatokkal alátámasztott történetet mesélj el. 
+ - A kommunikációnak két típusa van: az egyirányú kommunikáció, (amikor az információt válasz elvárása nélkül közlik,) és a kétirányú kommunikáció, (amikor az információ oda-vissza áramlik.)
+ - Számos stratégiát alkalmazhatsz arra, hogy történetet mesélj az adataiddal; az áttekintett 5 stratégia a következő:
+	 - Ismerd meg a közönségedet, az eszközt és a kommunikációs módszert
+	 - A célt tartsd szem előtt
+	 - Kezeld úgy, mint egy valódi történetet
+	 - Használj kifejező szavakat és fordulatokat
+	 - Kelts érzelmeket
 
 ### Ajánlott önálló tanulási források
-[The Five C's of Storytelling - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
 
-[1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)
+[A történetmesélés öt C-je – Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
 
-[How to Tell a Story with Data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)
+[1.4 A kommunikátorként viselt felelősséged – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)
 
-[Two-Way Communication: 4 Tips for a More Engaged Workplace (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)
+[Hogyan mesélj el egy történetet az adatokkal (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)
 
-[6 succinct steps to great data storytelling - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)
+[Kétirányú kommunikáció: 4 tipp az elkötelezettebb munkahelyért (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)
 
-[How to Tell a Story With Data | Lucidchart Blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)
+[6 tömör lépés a kiváló adatmeséléshez – BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)
 
-[6 Cs of Effective Storytelling on Social Media | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)
+[Hogyan mesélj el egy történetet az adatokkal | Lucidchart Blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)
 
-[The Importance of Emotions In Presentations | Ethos3 - A Presentation Training and Design Agency](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
+[A hatékony történetmesélés 6 C-je a közösségi médiában | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)
 
-[Data storytelling: linking emotions and rational decisions (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)
+[Az érzelmek jelentősége az előadásokban | Ethos3 – prezentációs képzéssel és tervezéssel foglalkozó ügynökség](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
 
-[Emotional Advertising: How Brands Use Feelings to Get People to Buy (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)
+[Adatmesélés: érzelmek és racionális döntések összekapcsolása (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)
 
-[Choosing Colors for Your Presentation Slides | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)
+[Érzelmi reklámozás: így használják a márkák az érzelmeket a vásárlás ösztönzésére (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)
 
-[How To Present Data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)
+[Színek kiválasztása a prezentációs diákhoz | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)
+
+[Hogyan mutass be adatokat [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)
 
 [Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)
 
-[The Power of Story for Your Data (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)
+[Az adatok történetének ereje (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)
 
-[Common Mistakes in Data Presentation (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)
+[Gyakori hibák az adatok bemutatásakor (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)
 
-[Infographic: Here are 15 Common Data Fallacies to Avoid (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)
+[Infografika: 15 gyakori adathiba, amelyet érdemes elkerülni (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)
 
-[Cherry Picking: When People Ignore Evidence that They Dislike – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)
+[Cherry-picking: amikor az emberek figyelmen kívül hagyják a nekik nem tetsző bizonyítékokat – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)
 
-[Tell Stories with Data: Communication in Data Science | by Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)
+[Mesélj történeteket az adatokkal: kommunikáció az adattudományban | Sonali Verghese tollából | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)
 
-[1. Communicating Data - Communicating Data with Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)
+[1. Adatok kommunikálása – Adatok kommunikálása Tableau-val [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/31)
+## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/31)
 
-Tekintsd át mindazt, amit az imént tanultál a fenti előadás utáni kvízzel!
+Ismételd át a tanultakat a fenti előadás utáni kvízzel!!
 
 
 ## Feladat
 
-[Market Research](assignment.md)
+[Mesélj el egy történetet](assignment.md)
 
 ---
 

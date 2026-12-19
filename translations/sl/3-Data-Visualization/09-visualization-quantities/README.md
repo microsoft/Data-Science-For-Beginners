@@ -1,65 +1,69 @@
 # Vizualizacija količin
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/09-Visualizing-Quantities.5c846edd805a5238.webp)|
+|![ Sketchnote: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Vizualizacija količin - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Vizualizacija količin – _Sketchnote: [@nitya](https://twitter.com/nitya)_ |
 
-V tej lekciji boste raziskali, kako uporabiti eno izmed številnih Python knjižnic za ustvarjanje zanimivih vizualizacij, ki se osredotočajo na koncept količine. Z uporabo očiščenega nabora podatkov o pticah iz Minnesote lahko odkrijete veliko zanimivih dejstev o lokalni divjini.  
-## [Predlekcijski kviz](https://ff-quizzes.netlify.app/en/ds/quiz/16)
+V tej lekciji boste s Pythonom primerjali meritve in prešteli kategorije v naboru podatkov o vrstah ptic v Minnesoti. Vsaka od 443 vrstic opisuje vrsto, ne posamezne ptice ali popisa populacije. Raziskali boste tudi sumljive meritve, namesto da bi predpostavljali, da je pripravljen nabor podatkov brez napak.
 
-## Opazovanje razpona kril z Matplotlib
+## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-Odlična knjižnica za ustvarjanje tako preprostih kot kompleksnih grafov in diagramov različnih vrst je [Matplotlib](https://matplotlib.org/stable/index.html). Na splošno proces risanja podatkov s temi knjižnicami vključuje identifikacijo delov vašega podatkovnega okvira, ki jih želite obdelati, izvedbo potrebnih transformacij podatkov, dodelitev vrednosti za osi x in y, odločitev o vrsti grafa ter prikaz grafa. Matplotlib ponuja širok spekter vizualizacij, vendar se bomo v tej lekciji osredotočili na tiste, ki so najbolj primerni za vizualizacijo količin: črtni grafi, razpršeni diagrami in stolpčni diagrami.
+## Opazovanje razpona kril z Matplotlibom
 
-> ✅ Uporabite najboljši graf glede na strukturo vaših podatkov in zgodbo, ki jo želite povedati.  
-> - Za analizo trendov skozi čas: črta  
-> - Za primerjavo vrednosti: stolpec, vrstica, pita, razpršeni diagram  
-> - Za prikaz, kako deli sestavljajo celoto: pita  
-> - Za prikaz porazdelitve podatkov: razpršeni diagram, stolpec  
-> - Za prikaz trendov: črta, stolpec  
-> - Za prikaz odnosov med vrednostmi: črta, razpršeni diagram, mehurček  
+Odlična knjižnica za ustvarjanje preprostih in dovršenih grafov ter diagramov različnih vrst je [Matplotlib](https://matplotlib.org/stable/index.html). Na splošno postopek prikazovanja podatkov s temi knjižnicami vključuje določitev delov podatkovnega okvirja, ki jih želite obravnavati, izvedbo potrebnih pretvorb podatkov, določitev vrednosti na osi x in y, izbiro vrste grafa ter njegov prikaz. Matplotlib ponuja veliko različnih vizualizacij, v tej lekciji pa se osredotočimo na tiste, ki so najprimernejše za prikaz količin: črtne diagrame, razsevne diagrame in stolpčne diagrame.
 
-Če imate nabor podatkov in želite ugotoviti, koliko določenega elementa je vključenega, bo ena izmed prvih nalog pregled njegovih vrednosti.  
+> ✅ Izberite graf, ki najbolj ustreza strukturi vaših podatkov in zgodbi, ki jo želite povedati. 
+>
+> - Za analizo trendov skozi čas: črtni diagram
+> - Za primerjavo vrednosti kategorij: stolpčni diagram
+> - Za prikaz razmerja med deli in celoto: tortni diagram
+> - Za prikaz porazdelitve številčnih vrednosti: histogram ali škatlasti diagram
+> - Za prikaz povezav med dvema meritvama: razsevni diagram
 
-✅ Na voljo so odlični 'cheat sheets' za Matplotlib [tukaj](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
+Če imate nabor podatkov in želite ugotoviti, koliko določene stvari vsebuje, je ena prvih nalog, da pregledate njegove vrednosti. 
 
-## Ustvarite črtni graf za vrednosti razpona kril ptic
+✅ Za Matplotlib so na voljo zelo dobri »plonk listki« [tukaj](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
 
-Odprite datoteko `notebook.ipynb` v korenskem imeniku te lekcije in dodajte celico.
+## Ustvarite črtni diagram vrednosti razpona ptičjih kril
 
-> Opomba: podatki so shranjeni v korenskem imeniku tega repozitorija v mapi `/data`.
+Odprite `notebook.ipynb` v korenski mapi te lekcije in dodajte celico.
+
+> Opomba: podatki so shranjeni v korenski mapi tega repozitorija, v mapi `/data` .
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
 birds = pd.read_csv('../../data/birds.csv')
 birds.head()
-```  
-Ti podatki so mešanica besedila in številk:
+```
 
-|      | Ime                          | ZnanstvenoIme          | Kategorija            | Red          | Družina  | Rod         | StatusOhranjanja   | MinDolžina | MaxDolžina | MinTeža     | MaxTeža     | MinRazponKril | MaxRazponKril |
+Ti podatki vsebujejo kombinacijo besedila in številk:
+
+
+|      | Ime                         | ScientificName         | Kategorija              | Red        | Družina   | Rod       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Črno-trebušna piščalka       | Dendrocygna autumnalis | Race/Gosi/Vodne ptice | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Rjava piščalka               | Dendrocygna bicolor    | Race/Gosi/Vodne ptice | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Snežna gos                   | Anser caerulescens     | Race/Gosi/Vodne ptice | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Rossova gos                  | Anser rossii           | Race/Gosi/Vodne ptice | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Velika bela-frontna gos      | Anser albifrons        | Race/Gosi/Vodne ptice | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Začnimo z risanjem nekaterih številčnih podatkov z osnovnim črtnim grafom. Recimo, da želite prikaz največjega razpona kril teh zanimivih ptic.
+Prikažimo največje vrednosti razpona kril. Ta prva črta povezuje vrstice v vrstnem redu nabora podatkov, ne v časovnem zaporedju: povezovalni odseki so prikaz grafa, ne dokaz trenda. Dolžine in razponi kril so izraženi v centimetrih (cm), telesna masa pa v gramih (g), sumljive vrednosti pa bomo raziskali spodaj.
 
 ```python
 wingspan = birds['MaxWingspan'] 
 wingspan.plot()
-```  
-![Max RazponKril](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-02.png)
-
-Kaj takoj opazite? Zdi se, da obstaja vsaj en odstopajoč podatek - to je precejšen razpon kril! Razpon kril 2300 centimetrov je enak 23 metrom - ali v Minnesoti letajo pterodaktili? Raziščimo.
-
-Medtem ko bi lahko hitro razvrstili podatke v Excelu, da bi našli te odstopajoče podatke, nadaljujte proces vizualizacije z delom znotraj grafa.
-
-Dodajte oznake na os x, da prikažete, za katere ptice gre:
-
 ```
+
+![Največji razpon kril](../../../../translated_images/sl/max-wingspan-02.e79fd847b2640b89.webp)
+
+Kaj takoj opazite? Videti je, da je vsaj ena vrednost osamelka – to je res velik razpon kril! Razpon kril 2300 centimetrov je enak 23 metrom – ali po Minnesoti potikajo pterodaktili? Raziščimo.
+
+Te nenavadne vrednosti lahko poiščete tako, da meritve razvrstite v Excelu. Tukaj jih še naprej raziskujte neposredno na grafu; ne popravljajte jih, ne da bi preverili vir in enote.
+
+Oznakam na osi x dodajte podatke o tem, za katere ptice gre:
+
+```python
 plt.title('Max Wingspan in Centimeters')
 plt.ylabel('Wingspan (CM)')
 plt.xlabel('Birds')
@@ -70,10 +74,11 @@ y = birds['MaxWingspan']
 plt.plot(x, y)
 
 plt.show()
-```  
-![RazponKril z oznakami](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-labels-02.png)
+```
 
-Tudi z rotacijo oznak na 45 stopinj je preveč podatkov, da bi jih lahko prebrali. Poskusimo drugačno strategijo: označimo le odstopajoče podatke in postavimo oznake znotraj grafa. Uporabite razpršeni diagram, da ustvarite več prostora za označevanje:
+![razpon kril z oznakami](../../../../translated_images/sl/max-wingspan-labels-02.aa90e826ca49a9d1.webp)
+
+Tudi če so oznake zasukane za 45 stopinj, jih je preveč, da bi jih lahko prebrali. Poskusimo z drugo strategijo: označimo samo osamelce in oznake postavimo znotraj grafa. Z razsevnim diagramom lahko zagotovite več prostora za oznake:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -88,15 +93,17 @@ for i in range(len(birds)):
         plt.text(x, y * (1 - 0.05), birds['Name'][i], fontsize=12)
     
 plt.show()
-```  
-Kaj se dogaja tukaj? Uporabili ste `tick_params`, da skrijete spodnje oznake, nato pa ustvarili zanko nad vašim naborom podatkov o pticah. Z risanjem grafa z majhnimi modrimi pikami z uporabo `bo` ste preverili, ali ima katera ptica največji razpon kril nad 500, in če je tako, prikazali njeno oznako poleg pike. Oznake ste nekoliko premaknili na osi y (`y * (1 - 0.05)`) in uporabili ime ptice kot oznako.
+```
+
+Kaj se dogaja tukaj? Uporabili ste `tick_params` za skrivanje oznak na spodnji osi, nato pa ustvarili zanko čez nabor podatkov o pticah. Graf ste izrisali z majhnimi okroglimi modrimi pikami z uporabo `bo`, preverili, ali ima katera ptica največji razpon kril nad 500, in ob piki prikazali njeno oznako, če je to veljalo. Oznake ste nekoliko zamaknili na osi y (`y * (1 - 0.05)`) in za oznako uporabili ime ptice.
 
 Kaj ste odkrili?
 
-![Odstopajoči podatki](../../../../3-Data-Visualization/09-visualization-quantities/images/labeled-wingspan-02.png)  
-## Filtrirajte svoje podatke
+![osamelci](../../../../translated_images/sl/labeled-wingspan-02.6110e2d2401cd523.webp)
 
-Tako plešasti orel kot prerijski sokol, čeprav sta verjetno zelo veliki ptici, sta očitno napačno označena, saj je njun največji razpon kril napačno povečan za dodatno `0`. Malo verjetno je, da boste srečali plešastega orla z razponom kril 25 metrov, vendar če ga, nam prosim sporočite! Ustvarimo nov podatkovni okvir brez teh dveh odstopajočih podatkov:
+## Filtrirajte podatke
+
+Beloglavi orel in prerijski sokol imata nenavadno velike zabeležene razpone kril. Osamelec **je** vrednost, ki se močno razlikuje od večine drugih vrednosti; morda gre za neusklajenost enot, napako pri beleženju ali pa za resnično opažanje. Sam graf nam ne more povedati, za kaj gre. Za primerjavo narišite graf, pri katerem začasno izpustite ti dve vrsti:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -109,101 +116,107 @@ for i in range(len(birds)):
     if birds['Name'][i] not in ['Bald eagle', 'Prairie falcon']:
         plt.plot(x, y, 'bo')
 plt.show()
-```  
+```
 
-Z odstranitvijo odstopajočih podatkov so vaši podatki zdaj bolj skladni in razumljivi.
+Ta graf začasno izključuje dva sumljiva razpona kril; ne spreminja `birds`. Preden popravite meritve, preverite enote v viru. Pri štetju in dolžinah, na katere te razpone kril ne vplivajo, ohranite vse ptice.
 
-![Razpršeni diagram razponov kril](../../../../3-Data-Visualization/09-visualization-quantities/images/scatterplot-wingspan-02.png)
+![razsevni diagram razponov kril](../../../../translated_images/sl/scatterplot-wingspan-02.1c33790094ce36a7.webp)
 
-Zdaj, ko imamo očiščen nabor podatkov vsaj glede razpona kril, odkrijmo več o teh pticah.
+Ko je preostale razpone kril lažje primerjati, se vrnite k celotnemu naboru podatkov in raziščite druga vprašanja.
 
-Medtem ko črtni in razpršeni diagrami lahko prikazujejo informacije o vrednostih podatkov in njihovi porazdelitvi, želimo razmisliti o vrednostih, ki so inherentne temu naboru podatkov. Lahko bi ustvarili vizualizacije za odgovore na naslednja vprašanja o količinah:
+Črtni in razsevni diagrami lahko prikazujejo podatkovne vrednosti in njihove porazdelitve, nas pa zanimajo tudi vrednosti, ki izhajajo iz tega nabora podatkov. Z vizualizacijami bi lahko odgovorili na naslednja vprašanja o količinah:
 
-> Koliko kategorij ptic obstaja in kakšno je njihovo število?  
-> Koliko ptic je izumrlih, ogroženih, redkih ali pogostih?  
-> Koliko jih je v različnih rodovih in redih po Linnaeusovi terminologiji?  
-## Raziskovanje stolpčnih diagramov
+> - Koliko navedenih vrst spada v posamezno kategorijo ptic?
+> - Koliko navedenih vrst ima posamezen zabeleženi status ohranjenosti?
+> - Koliko navedenih vrst spada v posamezen rod ali red (skupine biološke klasifikacije)?
 
-Stolpčni diagrami so praktični, ko želite prikazati skupine podatkov. Raziskujmo kategorije ptic, ki obstajajo v tem naboru podatkov, da vidimo, katera je najpogostejša po številu.
+## Raziščite stolpčne diagrame
 
-V datoteki zvezka ustvarite osnovni stolpčni diagram.
+Stolpčni diagrami so uporabni, kadar želite prikazati skupine podatkov. Raziščimo kategorije ptic v tem naboru podatkov in ugotovimo, katera je po številu najpogostejša.
 
-✅ Opomba: lahko odstranite dve odstopajoči ptici, ki smo ju identificirali v prejšnjem razdelku, popravite napako v njunem razponu kril ali ju pustite v teh vajah, ki ne temeljijo na vrednostih razpona kril.
+V datoteki z beležnico ustvarite osnovni stolpčni diagram.
 
-Če želite ustvariti stolpčni diagram, lahko izberete podatke, na katere se želite osredotočiti. Stolpčni diagrami se lahko ustvarijo iz surovih podatkov:
+✅ Za štetje kategorij uporabite vseh 443 zapisov o vrstah. Sumljiv razpon kril ne izniči veljavnosti kategorije vrste.
 
-```python
-birds.plot(x='Category',
-        kind='bar',
-        stacked=True,
-        title='Birds of Minnesota')
-
-```  
-![Celotni podatki kot stolpčni diagram](../../../../3-Data-Visualization/09-visualization-quantities/images/full-data-bar-02.png)
-
-Ta stolpčni diagram pa je neberljiv, ker je preveč nepovezanih podatkov. Izbrati morate le podatke, ki jih želite prikazati, zato si oglejmo dolžino ptic glede na njihovo kategorijo.
-
-Filtrirajte svoje podatke, da vključite le kategorijo ptic.
-
-✅ Opazite, da uporabljate Pandas za upravljanje podatkov, nato pa Matplotlib za risanje grafa.
-
-Ker je veliko kategorij, lahko ta diagram prikažete vertikalno in prilagodite njegovo višino, da upoštevate vse podatke:
+Izberite količino z eno jasno določeno enoto. Preštejte vrste v vsaki kategoriji, namesto da bi združevali dolžine in mase, ki jih ni mogoče smiselno seštevati:
 
 ```python
-category_count = birds.value_counts(birds['Category'].values, sort=True)
+category_count = birds['Category'].value_counts()
+category_count.plot.bar(title='Birds of Minnesota', ylabel='Number of species')
+
+```
+
+Imena številnih kategorij zapolnijo vodoravno os. Obrnite stolpce vodoravno, da bodo oznake lažje berljive, ne da bi spremenili števila.
+
+✅ Opazite, da za upravljanje podatkov uporabljate Pandas, nato pa za risanje grafov poskrbi Matplotlib.
+
+Ker je kategorij veliko, postavite njihove oznake na navpično os in uporabite vodoravne stolpce:
+
+```python
+category_count = birds['Category'].value_counts()
 plt.rcParams['figure.figsize'] = [6, 12]
-category_count.plot.barh()
-```  
-![Kategorija in dolžina](../../../../3-Data-Visualization/09-visualization-quantities/images/category-counts-02.png)
+category_count.plot.barh(xlabel='Number of species', ylabel='Category')
+```
 
-Ta stolpčni diagram prikazuje dober pregled števila ptic v vsaki kategoriji. Na prvi pogled vidite, da je največ ptic v tej regiji v kategoriji Race/Gosi/Vodne ptice. Minnesota je 'dežela 10.000 jezer', zato to ni presenetljivo!
+![kategorija in dolžina](../../../../translated_images/sl/category-counts-02.0b9a0a4de42275ae.webp)
 
-✅ Poskusite nekaj drugih štetij na tem naboru podatkov. Vas kaj preseneti?
+kategorija Ducks/Geese/Waterfowl ima največ navedenih vrst: 45. To ne pomeni, da je v Minnesoti največ posameznih ptic te kategorije; nabor podatkov ne meri številčnosti. Poleg grafa vključite tabelo s številom vrst po kategorijah, da lahko bralci razberejo natančne vrednosti, ne da bi se zanašali na sliko.
+
+✅ Poskusite prešteti še kaj drugega v tem naboru podatkov. Vas kaj preseneti?
 
 ## Primerjava podatkov
 
-Lahko poskusite različne primerjave skupin podatkov z ustvarjanjem novih osi. Poskusite primerjavo največje dolžine ptice glede na njeno kategorijo:
+Ustvarite lahko nove osi in preizkusite različne primerjave združenih podatkov. Poskusite primerjati MaxLength ptic glede na njihovo kategorijo:
 
 ```python
-maxlength = birds['MaxLength']
-plt.barh(y=birds['Category'], width=maxlength)
+lengths = birds.groupby('Category').agg(MinLength=('MinLength', 'min'),
+                                       MaxLength=('MaxLength', 'max'))
+plt.barh(y=lengths.index, width=lengths['MaxLength'])
+plt.xlabel('Maximum length (cm)')
 plt.rcParams['figure.figsize'] = [6, 12]
 plt.show()
-```  
-![Primerjava podatkov](../../../../3-Data-Visualization/09-visualization-quantities/images/category-length-02.png)
+```
 
-Tukaj ni nič presenetljivega: kolibriji imajo najmanjšo največjo dolžino v primerjavi s pelikani ali gosi. Dobro je, ko podatki logično ustrezajo!
+![primerjava podatkov](../../../../translated_images/sl/category-length-02.7304bf519375c980.webp)
 
-Lahko ustvarite bolj zanimive vizualizacije stolpčnih diagramov z nadgrajevanjem podatkov. Nadgradimo minimalno in maksimalno dolžino glede na kategorijo ptic:
+Vrednosti primerjajte s svojimi pričakovanji o teh pticah, vendar pred sprejetjem rezultatov preverite tabelo. Verjetno videti graf še ne dokazuje, da so osnovne meritve pravilne.
+
+Z nalaganjem podatkovnih nizov enega čez drugega lahko ustvarite zanimivejše stolpčne diagrame. Na kategoriji ptic prikažimo najmanjšo in največjo dolžino:
 
 ```python
-minLength = birds['MinLength']
-maxLength = birds['MaxLength']
-category = birds['Category']
+minLength = lengths['MinLength']
+maxLength = lengths['MaxLength']
+category = lengths.index
 
-plt.barh(category, maxLength)
-plt.barh(category, minLength)
+plt.barh(category, maxLength, label='Longest maximum')
+plt.barh(category, minLength, label='Shortest minimum')
+plt.xlabel('Length (cm)')
+plt.legend()
 
 plt.show()
-```  
-Na tem grafu lahko vidite razpon za vsako kategorijo ptic glede na minimalno in maksimalno dolžino. Lahko varno rečete, da je glede na te podatke večja ptica, večji je njen razpon dolžine. Fascinantno!
+```
 
-![Nadgrajene vrednosti](../../../../3-Data-Visualization/09-visualization-quantities/images/superimposed-02.png)
+Vsaka kategorija ima en stolpec za največjo največjo dolžino in drugega za najmanjšo najmanjšo dolžino. Ti skrajni vrednosti lahko pripadata različnima vrstama, zato razlika med njima ne predstavlja razpona rasti posamezne ptice. Zgodovinske slike prikazujejo starejše različice; uporabite izrecno združevanje in legendo v trenutni kodi.
+
+![prekrivajoče se vrednosti](../../../../translated_images/sl/superimposed-02.f03058536baeb2ed.webp)
 
 ## 🚀 Izziv
 
-Ta nabor podatkov o pticah ponuja bogastvo informacij o različnih vrstah ptic znotraj določenega ekosistema. Poiščite po internetu in preverite, ali lahko najdete druge nabore podatkov o pticah. Vadite ustvarjanje grafov in diagramov o teh pticah, da odkrijete dejstva, ki jih niste poznali.
+Ta nabor podatkov o pticah ponuja veliko informacij o različnih vrstah ptic v določenem ekosistemu. Poiščite še druge nabore podatkov o pticah na spletu. Vadite ustvarjanje diagramov in grafov o teh pticah ter odkrijte dejstva, ki jih doslej niste poznali.
 
-## [Po-lekcijski kviz](https://ff-quizzes.netlify.app/en/ds/quiz/17)
+## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-Ta prva lekcija vam je dala nekaj informacij o tem, kako uporabiti Matplotlib za vizualizacijo količin. Raziskujte druge načine dela z nabori podatkov za vizualizacijo. [Plotly](https://github.com/plotly/plotly.py) je ena izmed knjižnic, ki je ne bomo obravnavali v teh lekcijah, zato si oglejte, kaj lahko ponudi.  
+V tej prvi lekciji ste spoznali nekaj načinov uporabe Matplotliba za vizualizacijo količin. Raziščite še druge načine uporabe naborov podatkov za vizualizacijo. [Plotly](https://github.com/plotly/plotly.py) v teh lekcijah ne bomo obravnavali, zato si oglejte, kaj ponuja.
+
 ## Naloga
 
-[Črte, razpršeni diagrami in stolpci](assignment.md)
+[Črte, razsevni in stolpčni diagrami](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

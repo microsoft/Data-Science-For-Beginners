@@ -1,339 +1,418 @@
-# Data Science sa Cloud: Ang "Low code/No code" na Paraan
-
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
-|:---:|
-| Data Science sa Cloud: Low Code - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
-
-Nilalaman ng Talakayan:
-
-- [Data Science sa Cloud: Ang "Low code/No code" na Paraan](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Pre-Lecture Quiz](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [1. Panimula](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.1 Ano ang Azure Machine Learning?](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.2 Ang Proyekto sa Prediksyon ng Heart Failure:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.3 Ang Dataset ng Heart Failure:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [2. Low code/No code na Pagsasanay ng Modelo sa Azure ML Studio](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.1 Gumawa ng Azure ML Workspace](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.2 Compute Resources](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.1 Pagpili ng tamang opsyon para sa iyong compute resources](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.2 Paglikha ng compute cluster](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.3 Pag-load ng Dataset](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.4 Low code/No Code na Pagsasanay gamit ang AutoML](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [3. Low code/No Code na Deployment ng Modelo at Konsumo ng Endpoint](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.1 Deployment ng Modelo](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.2 Konsumo ng Endpoint](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [🚀 Hamon](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Post-Lecture Quiz](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Review at Pag-aaral sa Sarili](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Takdang-Aralin](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  
-## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/34)
-
-## 1. Panimula
-### 1.1 Ano ang Azure Machine Learning?
-
-Ang Azure cloud platform ay binubuo ng mahigit 200 produkto at cloud services na dinisenyo upang tulungan kang magdala ng mga bagong solusyon sa buhay. Ang mga data scientist ay gumugugol ng maraming oras sa pag-explore at pag-preprocess ng data, pati na rin sa pagsubok ng iba't ibang uri ng model-training algorithms upang makagawa ng mga accurate na modelo. Ang mga gawaing ito ay nakakaubos ng oras at madalas na hindi epektibo sa paggamit ng mahal na compute hardware.
-
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) ay isang cloud-based platform para sa pagbuo at pagpapatakbo ng machine learning solutions sa Azure. Naglalaman ito ng malawak na hanay ng mga tampok at kakayahan na tumutulong sa mga data scientist sa pag-aayos ng data, pagsasanay ng mga modelo, pag-publish ng predictive services, at pag-monitor ng kanilang paggamit. Ang pinakamahalaga, pinapataas nito ang kanilang kahusayan sa pamamagitan ng pag-automate ng maraming nakakaubos ng oras na gawain na may kaugnayan sa pagsasanay ng mga modelo; at pinapayagan silang gumamit ng cloud-based compute resources na epektibong nag-scale upang hawakan ang malalaking volume ng data habang nagkakaroon ng gastos lamang kapag aktwal na ginagamit.
-
-Ang Azure ML ay nagbibigay ng lahat ng tools na kailangan ng mga developer at data scientist para sa kanilang machine learning workflows. Kasama dito ang:
-
-- **Azure Machine Learning Studio**: isang web portal sa Azure Machine Learning para sa low-code at no-code na opsyon para sa model training, deployment, automation, tracking, at asset management. Ang studio ay integrated sa Azure Machine Learning SDK para sa seamless na karanasan.
-- **Jupyter Notebooks**: mabilis na pag-prototype at pagsubok ng ML models.
-- **Azure Machine Learning Designer**: nagbibigay-daan sa drag-n-drop ng mga module upang bumuo ng mga eksperimento at mag-deploy ng pipelines sa isang low-code na kapaligiran.
-- **Automated machine learning UI (AutoML)**: ina-automate ang mga iterative na gawain ng pagbuo ng machine learning model, na nagbibigay-daan sa pagbuo ng ML models na may mataas na scale, kahusayan, at produktibidad, habang pinapanatili ang kalidad ng modelo.
-- **Data Labelling**: isang assisted ML tool para awtomatikong mag-label ng data.
-- **Machine learning extension para sa Visual Studio Code**: nagbibigay ng full-featured na development environment para sa pagbuo at pamamahala ng ML projects.
-- **Machine learning CLI**: nagbibigay ng mga command para sa pamamahala ng Azure ML resources mula sa command line.
-- **Integration sa open-source frameworks** tulad ng PyTorch, TensorFlow, Scikit-learn, at marami pang iba para sa training, deployment, at pamamahala ng end-to-end machine learning process.
-- **MLflow**: Isang open-source library para sa pamamahala ng life cycle ng iyong machine learning experiments. **MLFlow Tracking** ay isang bahagi ng MLflow na nag-log at nag-track ng iyong training run metrics at model artifacts, anuman ang environment ng iyong eksperimento.
-
-### 1.2 Ang Proyekto sa Prediksyon ng Heart Failure:
-
-Walang duda na ang paggawa at pagbuo ng mga proyekto ang pinakamahusay na paraan upang subukan ang iyong mga kasanayan at kaalaman. Sa araling ito, susuriin natin ang dalawang magkaibang paraan ng pagbuo ng isang data science project para sa prediksyon ng heart failure attacks sa Azure ML Studio, sa pamamagitan ng Low code/No code at sa pamamagitan ng Azure ML SDK tulad ng ipinapakita sa sumusunod na schema:
-
-![project-schema](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/project-schema.PNG)
-
-Ang bawat paraan ay may sariling mga kalamangan at kahinaan. Ang Low code/No code na paraan ay mas madaling simulan dahil ito ay nangangailangan ng pakikipag-ugnayan sa GUI (Graphical User Interface), na hindi nangangailangan ng kaalaman sa code. Ang pamamaraang ito ay nagbibigay-daan sa mabilis na pagsubok ng viability ng proyekto at sa paglikha ng POC (Proof Of Concept). Gayunpaman, habang lumalaki ang proyekto at kailangang maging handa para sa produksyon, hindi praktikal na lumikha ng mga resources sa pamamagitan ng GUI. Kailangan nating awtomatikong gawin ang lahat ng bagay programmatically, mula sa paglikha ng mga resources hanggang sa deployment ng modelo. Dito nagiging mahalaga ang kaalaman sa paggamit ng Azure ML SDK.
-
-|                   | Low code/No code | Azure ML SDK              |
-|-------------------|------------------|---------------------------|
-| Kaalaman sa code  | Hindi kailangan  | Kailangan                 |
-| Oras ng pagbuo    | Mabilis at madali| Depende sa kaalaman sa code|
-| Handa sa produksyon| Hindi            | Oo                        |
-
-### 1.3 Ang Dataset ng Heart Failure:
-
-Ang cardiovascular diseases (CVDs) ang nangungunang sanhi ng kamatayan sa buong mundo, na nagkakaroon ng 31% ng lahat ng kamatayan sa buong mundo. Ang mga environmental at behavioral risk factors tulad ng paggamit ng tabako, hindi malusog na diyeta at obesity, kawalan ng pisikal na aktibidad, at mapanganib na paggamit ng alak ay maaaring gamitin bilang mga features para sa estimation models. Ang kakayahang matantya ang posibilidad ng pag-develop ng CVD ay maaaring maging malaking tulong upang maiwasan ang mga atake sa mga taong may mataas na panganib.
-
-Ang Kaggle ay nagbigay ng [Heart Failure dataset](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data) na maaaring gamitin para sa proyektong ito. Maaari mong i-download ang dataset ngayon. Ito ay isang tabular dataset na may 13 columns (12 features at 1 target variable) at 299 rows.
-
-|    | Pangalan ng Variable       | Uri             | Deskripsyon                                               | Halimbawa         |
-|----|---------------------------|-----------------|-----------------------------------------------------------|-------------------|
-| 1  | age                       | numerical       | Edad ng pasyente                                         | 25                |
-| 2  | anaemia                   | boolean         | Pagbaba ng red blood cells o haemoglobin                 | 0 o 1             |
-| 3  | creatinine_phosphokinase  | numerical       | Antas ng CPK enzyme sa dugo                              | 542               |
-| 4  | diabetes                  | boolean         | Kung ang pasyente ay may diabetes                        | 0 o 1             |
-| 5  | ejection_fraction         | numerical       | Porsyento ng dugo na lumalabas sa puso sa bawat contraction | 45                |
-| 6  | high_blood_pressure       | boolean         | Kung ang pasyente ay may hypertension                    | 0 o 1             |
-| 7  | platelets                 | numerical       | Platelets sa dugo                                        | 149000            |
-| 8  | serum_creatinine          | numerical       | Antas ng serum creatinine sa dugo                        | 0.5               |
-| 9  | serum_sodium              | numerical       | Antas ng serum sodium sa dugo                            | jun               |
-| 10 | sex                       | boolean         | Babae o lalaki                                           | 0 o 1             |
-| 11 | smoking                   | boolean         | Kung ang pasyente ay naninigarilyo                      | 0 o 1             |
-| 12 | time                      | numerical       | Panahon ng follow-up (araw)                              | 4                 |
-|----|---------------------------|-----------------|-----------------------------------------------------------|-------------------|
-| 21 | DEATH_EVENT [Target]      | boolean         | Kung ang pasyente ay namatay sa panahon ng follow-up     | 0 o 1             |
-
-Kapag nakuha mo na ang dataset, maaari na nating simulan ang proyekto sa Azure.
-
-## 2. Low code/No code na Pagsasanay ng Modelo sa Azure ML Studio
-### 2.1 Gumawa ng Azure ML Workspace
-Upang magsanay ng modelo sa Azure ML, kailangan mo munang gumawa ng Azure ML workspace. Ang workspace ang pangunahing resource para sa Azure Machine Learning, na nagbibigay ng sentralisadong lugar upang magtrabaho sa lahat ng artifacts na iyong nilikha kapag ginamit mo ang Azure Machine Learning. Ang workspace ay nagtatago ng kasaysayan ng lahat ng training runs, kabilang ang mga logs, metrics, output, at snapshot ng iyong mga script. Ginagamit mo ang impormasyong ito upang matukoy kung aling training run ang nagprodyus ng pinakamahusay na modelo. [Matuto pa](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-Inirerekomenda na gamitin ang pinakabagong browser na compatible sa iyong operating system. Ang mga sumusunod na browser ay suportado:
-
-- Microsoft Edge (Ang bagong Microsoft Edge, pinakabagong bersyon. Hindi ang Microsoft Edge legacy)
-- Safari (pinakabagong bersyon, Mac lamang)
-- Chrome (pinakabagong bersyon)
-- Firefox (pinakabagong bersyon)
-
-Upang magamit ang Azure Machine Learning, gumawa ng workspace sa iyong Azure subscription. Maaari mong gamitin ang workspace na ito upang pamahalaan ang data, compute resources, code, models, at iba pang artifacts na may kaugnayan sa iyong machine learning workloads.
-
-> **_NOTE:_** Ang iyong Azure subscription ay sisingilin ng maliit na halaga para sa data storage hangga't ang Azure Machine Learning workspace ay umiiral sa iyong subscription, kaya inirerekomenda naming tanggalin ang Azure Machine Learning workspace kapag hindi mo na ito ginagamit.
-
-1. Mag-sign in sa [Azure portal](https://ms.portal.azure.com/) gamit ang Microsoft credentials na nauugnay sa iyong Azure subscription.
-2. Piliin ang **＋Create a resource**
-   
-   ![workspace-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-1.PNG)
-
-   Maghanap ng Machine Learning at piliin ang Machine Learning tile
-
-   ![workspace-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-2.PNG)
-
-   I-click ang create button
-
-   ![workspace-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-3.PNG)
-
-   Punan ang mga setting tulad ng sumusunod:
-   - Subscription: Ang iyong Azure subscription
-   - Resource group: Gumawa o pumili ng resource group
-   - Workspace name: Maglagay ng natatanging pangalan para sa iyong workspace
-   - Region: Piliin ang pinakamalapit na rehiyon sa iyo
-   - Storage account: Tandaan ang default na bagong storage account na gagawin para sa iyong workspace
-   - Key vault: Tandaan ang default na bagong key vault na gagawin para sa iyong workspace
-   - Application insights: Tandaan ang default na bagong application insights resource na gagawin para sa iyong workspace
-   - Container registry: Wala (isa ang awtomatikong gagawin sa unang pagkakataon na mag-deploy ka ng modelo sa isang container)
-
-    ![workspace-4](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-4.PNG)
-
-   - I-click ang create + review at pagkatapos ay ang create button
-3. Maghintay para sa iyong workspace na magawa (maaari itong tumagal ng ilang minuto). Pagkatapos ay pumunta dito sa portal. Maaari mo itong mahanap sa pamamagitan ng Machine Learning Azure service.
-4. Sa Overview page ng iyong workspace, ilunsad ang Azure Machine Learning studio (o magbukas ng bagong browser tab at mag-navigate sa https://ml.azure.com), at mag-sign in sa Azure Machine Learning studio gamit ang iyong Microsoft account. Kung na-prompt, piliin ang iyong Azure directory at subscription, at ang iyong Azure Machine Learning workspace.
-   
-![workspace-5](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-5.PNG)
-
-5. Sa Azure Machine Learning studio, i-toggle ang ☰ icon sa itaas na kaliwa upang makita ang iba't ibang mga pahina sa interface. Maaari mong gamitin ang mga pahinang ito upang pamahalaan ang mga resources sa iyong workspace.
-
-![workspace-6](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-6.PNG)
-
-Maaari mong pamahalaan ang iyong workspace gamit ang Azure portal, ngunit para sa mga data scientist at Machine Learning operations engineers, ang Azure Machine Learning Studio ay nagbibigay ng mas nakatuon na user interface para sa pamamahala ng workspace resources.
-
-### 2.2 Compute Resources
-
-Ang Compute Resources ay mga cloud-based na resources kung saan maaari mong patakbuhin ang model training at data exploration processes. Mayroong apat na uri ng compute resource na maaari mong gawin:
-
-- **Compute Instances**: Mga development workstations na maaaring gamitin ng mga data scientist upang magtrabaho sa data at mga modelo. Kasama dito ang paglikha ng Virtual Machine (VM) at paglunsad ng notebook instance. Maaari mong sanayin ang modelo sa pamamagitan ng pagtawag sa compute cluster mula sa notebook.
-- **Compute Clusters**: Mga scalable clusters ng VMs para sa on-demand na pagproseso ng experiment code. Kakailanganin mo ito kapag nagsasanay ng modelo. Ang compute clusters ay maaari ring gumamit ng specialized GPU o CPU resources.
-- **Inference Clusters**: Mga deployment targets para sa predictive services na gumagamit ng iyong mga trained models.
-- **Attached Compute**: Nag-uugnay sa mga umiiral na Azure compute resources, tulad ng Virtual Machines o Azure Databricks clusters.
-
-#### 2.2.1 Pagpili ng tamang opsyon para sa iyong compute resources
-
-May ilang mahahalagang salik na dapat isaalang-alang kapag gumagawa ng compute resource, at ang mga pagpipiliang ito ay maaaring maging kritikal na desisyon.
-
-**Kailangan mo ba ng CPU o GPU?**
-
-Ang CPU (Central Processing Unit) ay ang electronic circuitry na nagsasagawa ng mga utos na bumubuo sa isang computer program. Ang GPU (Graphics Processing Unit) ay isang espesyal na electronic circuit na maaaring magsagawa ng graphics-related code sa napakataas na bilis.
-
-Ang pangunahing pagkakaiba sa pagitan ng arkitektura ng CPU at GPU ay ang CPU ay idinisenyo upang mabilis na hawakan ang malawak na hanay ng mga gawain (nasusukat sa bilis ng CPU clock), ngunit limitado sa sabay-sabay na mga gawain na maaaring tumakbo. Ang GPUs ay idinisenyo para sa parallel computing at mas mahusay para sa mga deep learning tasks.
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| Mas mura                                | Mas mahal                  |
-| Mas mababa ang antas ng sabay-sabay na gawain | Mas mataas ang antas ng sabay-sabay na gawain |
-| Mas mabagal sa pag-train ng deep learning models | Pinakamainam para sa deep learning   |
-
-**Cluster Size**
-
-Mas malaki ang cluster, mas mahal, ngunit mas maganda ang magiging responsiveness. Kaya, kung may oras ka ngunit kulang sa pera, magsimula sa maliit na cluster. Sa kabaligtaran, kung may pera ka ngunit kulang sa oras, magsimula sa mas malaking cluster.
-
-**VM Size**
-
-Depende sa iyong oras at badyet, maaari mong baguhin ang laki ng RAM, disk, bilang ng cores, at bilis ng clock. Ang pagtaas ng lahat ng mga parameter na ito ay mas magastos, ngunit magreresulta sa mas mahusay na performance.
-
-**Dedicated o Low-Priority Instances?**
-
-Ang low-priority instance ay nangangahulugang ito ay maaaring ma-interrupt: sa esensya, maaaring kunin ng Microsoft Azure ang mga resources na ito at i-assign sa ibang gawain, kaya maaantala ang trabaho. Ang dedicated instance, o non-interruptible, ay nangangahulugang ang trabaho ay hindi kailanman matatapos nang walang iyong pahintulot. Ito ay isa pang konsiderasyon ng oras laban sa pera, dahil ang interruptible instances ay mas mura kaysa sa dedicated ones.
-
-#### 2.2.2 Paglikha ng compute cluster
-
-Sa [Azure ML workspace](https://ml.azure.com/) na ginawa natin kanina, pumunta sa compute at makikita mo ang iba't ibang compute resources na tinalakay natin (hal. compute instances, compute clusters, inference clusters, at attached compute). Para sa proyektong ito, kakailanganin natin ng compute cluster para sa model training. Sa Studio, i-click ang "Compute" menu, pagkatapos ang "Compute cluster" tab, at i-click ang "+ New" button upang lumikha ng compute cluster.
-
-![22](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-1.PNG)
-
-1. Piliin ang iyong mga opsyon: Dedicated vs Low priority, CPU o GPU, VM size, at core number (maaari mong panatilihin ang default settings para sa proyektong ito).
-2. I-click ang Next button.
-
-![23](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-2.PNG)
-
-3. Bigyan ang cluster ng compute name.
-4. Piliin ang iyong mga opsyon: Minimum/Maximum number of nodes, Idle seconds bago mag-scale down, SSH access. Tandaan na kung ang minimum number of nodes ay 0, makakatipid ka ng pera kapag idle ang cluster. Tandaan na mas mataas ang bilang ng maximum nodes, mas maikli ang training. Ang maximum number of nodes na inirerekomenda ay 3.  
-5. I-click ang "Create" button. Ang hakbang na ito ay maaaring tumagal ng ilang minuto.
-
-![29](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-3.PNG)
-
-Ang galing! Ngayon na mayroon na tayong Compute cluster, kailangan nating i-load ang data sa Azure ML Studio.
-
-### 2.3 Pag-load ng Dataset
-
-1. Sa [Azure ML workspace](https://ml.azure.com/) na ginawa natin kanina, i-click ang "Datasets" sa kaliwang menu at i-click ang "+ Create dataset" button upang lumikha ng dataset. Piliin ang "From local files" na opsyon at piliin ang Kaggle dataset na na-download natin kanina.
-   
-   ![24](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-1.PNG)
-
-2. Bigyan ang iyong dataset ng pangalan, uri, at deskripsyon. I-click ang Next. I-upload ang data mula sa mga file. I-click ang Next.
-   
-   ![25](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-2.PNG)
-
-3. Sa Schema, baguhin ang data type sa Boolean para sa mga sumusunod na features: anaemia, diabetes, high blood pressure, sex, smoking, at DEATH_EVENT. I-click ang Next at I-click ang Create.
-   
-   ![26](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-3.PNG)
-
-Ang galing! Ngayon na ang dataset ay nasa lugar na at ang compute cluster ay nalikha, maaari na tayong magsimula sa training ng model!
-
-### 2.4 Low code/No Code training gamit ang AutoML
-
-Ang tradisyunal na pag-develop ng machine learning model ay nangangailangan ng maraming resources, makabuluhang domain knowledge, at oras upang makagawa at maikumpara ang dose-dosenang mga modelo. Ang Automated machine learning (AutoML) ay ang proseso ng pag-aautomat ng mga nakakaubos ng oras at paulit-ulit na gawain sa pag-develop ng machine learning model. Pinapayagan nito ang mga data scientist, analyst, at developer na bumuo ng ML models na may mataas na scale, efficiency, at productivity, habang pinapanatili ang kalidad ng modelo. Binabawasan nito ang oras na kinakailangan upang makakuha ng production-ready ML models, nang may kadalian at kahusayan. [Matuto pa](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. Sa [Azure ML workspace](https://ml.azure.com/) na ginawa natin kanina, i-click ang "Automated ML" sa kaliwang menu at piliin ang dataset na kakaupload mo lang. I-click ang Next.
-
-   ![27](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-1.PNG)
-
-2. Maglagay ng bagong pangalan ng eksperimento, ang target column (DEATH_EVENT), at ang compute cluster na ginawa natin. I-click ang Next.
-   
-   ![28](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-2.PNG)
-
-3. Piliin ang "Classification" at I-click ang Finish. Ang hakbang na ito ay maaaring tumagal ng 30 minuto hanggang 1 oras, depende sa laki ng iyong compute cluster.
-    
-    ![30](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-3.PNG)
-
-4. Kapag natapos na ang run, i-click ang "Automated ML" tab, i-click ang iyong run, at i-click ang Algorithm sa "Best model summary" card.
-    
-    ![31](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-4.PNG)
-
-Dito makikita mo ang detalyadong deskripsyon ng pinakamahusay na model na AutoML na nabuo. Maaari mo ring tuklasin ang iba pang mga modelo na nabuo sa Models tab. Maglaan ng ilang minuto upang tuklasin ang mga modelo sa Explanations (preview button). Kapag napili mo na ang model na nais mong gamitin (dito pipiliin natin ang pinakamahusay na model na pinili ng AutoML), makikita natin kung paano ito ide-deploy.
-
-## 3. Low code/No Code model deployment at endpoint consumption
-### 3.1 Model deployment
-
-Ang automated machine learning interface ay nagbibigay-daan sa iyo na i-deploy ang pinakamahusay na model bilang isang web service sa ilang hakbang. Ang deployment ay ang integrasyon ng model upang makagawa ito ng mga prediksyon batay sa bagong data at matukoy ang mga potensyal na lugar ng oportunidad. Para sa proyektong ito, ang deployment sa isang web service ay nangangahulugang ang mga medical applications ay magagamit ang model upang makagawa ng live predictions ng panganib ng kanilang mga pasyente na magkaroon ng heart attack.
-
-Sa pinakamahusay na deskripsyon ng model, i-click ang "Deploy" button.
-    
-![deploy-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-1.PNG)
-
-15. Bigyan ito ng pangalan, deskripsyon, compute type (Azure Container Instance), i-enable ang authentication, at i-click ang Deploy. Ang hakbang na ito ay maaaring tumagal ng humigit-kumulang 20 minuto upang makumpleto. Ang proseso ng deployment ay kinabibilangan ng ilang hakbang kabilang ang pagrehistro ng model, pagbuo ng resources, at pag-configure ng mga ito para sa web service. Ang status message ay lilitaw sa ilalim ng Deploy status. Piliin ang Refresh nang pana-panahon upang suriin ang deployment status. Ito ay deployed at running kapag ang status ay "Healthy".
-
-![deploy-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-2.PNG)
-
-16. Kapag na-deploy na ito, i-click ang Endpoint tab at i-click ang endpoint na kakadeploy mo lang. Makikita mo dito ang lahat ng detalye na kailangan mong malaman tungkol sa endpoint. 
-
-![deploy-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-3.PNG)
-
-Ang galing! Ngayon na mayroon na tayong model na na-deploy, maaari na nating simulan ang paggamit ng endpoint.
-
-### 3.2 Endpoint consumption
-
-I-click ang "Consume" tab. Dito makikita mo ang REST endpoint at isang python script sa consumption option. Maglaan ng oras upang basahin ang python code.
-
-Ang script na ito ay maaaring patakbuhin nang direkta mula sa iyong lokal na makina at gagamitin ang iyong endpoint.
-
-![35](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/consumption-1.PNG)
-
-Maglaan ng oras upang suriin ang dalawang linyang ito ng code:
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
+# Data Science sa Cloud: ang Low-Code/paraan na No-Code
+
+## Panimula
+
+Nagsanay ka nang kumuha, magsuri, at magpabatid ng datos. Ngayon, gamitin ang mga
+parehong pasyang iyon sa **Azure Machine Learning Studio** upang mag-configure ng isang klasikong
+tabular na AutoML experiment. Sinusubukan ng AutoML ang mga algorithm at setting; ikaw pa rin ang
+magpapasya kung angkop ang datos, target, at pagsusuri.
+
+Maaaring kumpletuhin ang lokal na paghahanda nang walang Azure account. Gumagamit ng may bayad na resource ang pagsasanay at
+opsyonal na deployment, at nangangailangan ang mga ito ng tahasang pahintulot.
+Nasuri na sa isang buong browser ang paggawa ng datos, limitadong pagsasanay, pagsusuri ng resulta, at pagpaparehistro ng modelo.
+Nakapasa sa mga pagsusuri ng SDK at HTTPS ang opsyonal na paglalathala ng serbisyo,
+ngunit nag-ulat ng error sa network ang Test panel ng browser. Ipinapaliwanag sa tala sa deployment at
+pagpapatunay sa ibaba ang hangganang ito. Maaaring mag-iba ang mga label sa UI; gamitin ang
+mga naka-link na opisyal na gabay at itala ang mga pagkakaiba sa halip na manghula sa isang
+operasyong may bayad.
+
+[Pagsusulit bago ang leksiyon](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+
+## Mga Layunin sa Pagkatuto
+
+Ilalarawan mo ang isang problema sa pag-uuri, susuriin ang isang asset ng datos na may bersyon,
+magko-configure ng maliit na paghahanap sa AutoML, at magpapakahulugan sa mga resulta ng pagpapatunay nito. Mailalapat ang mga
+kasanayang ito sa workflow ng Python SDK v2 sa aralin 19, sa parehong platform.
+
+Matututuhan mo ring ihiwalay ang pagsasanay sa opsyonal na inference at magtago ng
+tala ng paglilinis. Hindi patunay na ligtas o kapaki-pakinabang ang isang modelo para sa nilalayong populasyon ang matagumpay na pagkilos sa interface.
+para sa nilalayong populasyon.
+
+## Pundasyong Konseptuwal
+
+Ang isang **experiment** ay nagbubuklod sa magkakaugnay na training job. Ang isang **job** ay isang partikular na pagtakbo,
+at ang mga **child job** nito ang mga trial na sumusubok ng iba't ibang modelo. Ang isang **data
+asset** ay nagbibigay ng pangalan sa dataset at bersyon upang matunton mo ang mga input sa hinaharap.
+
+Ginagamit ng ating halimbawa ang makasaysayang dataset na Heart Failure Clinical Records.
+`DEATH_EVENT` ay pagkamatay habang nasa follow-up ang mga pasyenteng nagkaroon na ng
+heart failure—hindi atake sa puso at hindi ang pagsisimula ng heart failure. Pagsasanay lamang ito
+at hindi serbisyong medikal na panghuhula. Nagkakaiba ang mga panahon ng follow-up, maliit ang
+cohort, at hindi kapalit ng survival analysis o klinikal na pagpapatunay ang pagsasanay sa binary classification na ito.
+o klinikal na pagpapatunay.
+
+```text
+Define prediction time → validate data → separate final test rows
+→ configure AutoML → inspect validation results → record lineage
+→ optionally test HTTPS inference → verify cleanup
 ```
-Ang `url` variable ay ang REST endpoint na matatagpuan sa consume tab at ang `api_key` variable ay ang primary key na matatagpuan din sa consume tab (kung sakaling na-enable mo ang authentication). Ganito ginagamit ng script ang endpoint.
 
-18. Kapag pinatakbo ang script, makikita mo ang sumusunod na output:
-    ```python
-    b'"{\\"result\\": [true]}"'
-    ```
-Ibig sabihin nito na ang prediksyon ng heart failure para sa ibinigay na data ay totoo. May katuturan ito dahil kung titingnan mo nang mas malapit ang data na awtomatikong nabuo sa script, lahat ay nasa 0 at false bilang default. Maaari mong baguhin ang data gamit ang sumusunod na input sample:
+## 1. Unawain at ihanda ang datos
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
+Magsimula sa pagpapasya kung anong datos ang makukuha sa oras ng paghula. Para sa pagsasanay na ito,
+gagamit tayo ng mga sukat sa baseline at hindi isasama ang tagal ng follow-up `time`.
+Kapag isinama ang sukat na malalaman lamang sa bandang huli, magkakaroon ng **pagtagas sa oras ng
+paghuhula**: maaari nitong pagandahin ang resulta ng pagpapatunay nang hindi nakatutulong sa tunay na paghula.
+
+May 13 kolum ang orihinal na CSV. Panatilihing 0 ang mga numerikong binary na kolum;/1;
+huwag basta-bastang gawing string o Boolean JSON value ang mga ito sa pagitan ng
+pagsasanay at inference.
+
+| Kolum | Kahulugan / mga yunit |
+| --- | --- |
+| `age` | Edad sa mga taon |
+| `anaemia` | Pagbaba ng mga pulang selula ng dugo o hemoglobin, naka-code bilang 0/1 |
+| `creatinine_phosphokinase` | Antas ng CPK enzyme, mcg/L sa paglalarawan ng pinagmulan |
+| `diabetes` | Palatandaan ng diabetes, 0/1 |
+| `ejection_fraction` | Porsiyento ng dugo na ibinobomba palabas ng puso sa bawat pag-urong |
+| `high_blood_pressure` | Palatandaan ng altapresyon, 0/1 |
+| `platelets` | Mga platelet, kiloplatelet/mL sa paglalarawan ng pinagmulan |
+| `serum_creatinine` | Serum creatinine, mg/dL |
+| `serum_sodium` | Serum sodium, mEq/L |
+| `sex` | Binary coding ng kasarian sa pinagmulan; huwag ipakahulugan bilang komprehensibong depinisyon ng gender |
+| `smoking` | Palatandaan ng paninigarilyo, 0/1 |
+| `time` | Panahon ng follow-up sa mga araw; huwag isama sa mga predictor ng baseline |
+| `DEATH_EVENT` | Pagkamatay habang nasa follow-up, 0/1; target, hindi kailanman input feature |
+
+Gamitin ang [UCI dataset](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+([i-download ang ZIP](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+Ang [Kaggle mirror](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+ay alternatibong pinagmulan lamang kung tugma ang CSV sa checksum sa ibaba.
+Panatilihin ang pagkilala sa [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+at banggitin ang pinagmulan: Chicco at Jurman (2020), *Maaaring hulaan ng machine learning ang
+survival ng mga pasyenteng may heart failure gamit lamang ang serum creatinine at ejection
+fraction*. Inilalarawan ang orihinal na klinikal na cohort sa naka-link na
+dokumentasyon ng dataset. Hindi nangangahulugang klinikal na pag-endorso ang pamagat ng papel.
+
+Naglalaman ang nasuring pinagmulan ng **299 na row, 203 target na zero at 96 na one**. Ang SHA-256 ng CSV nito
+ay:
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+Gamitin ang [mga tagubilin sa lokal na paghahanda sa aralin 19](../19-Azure/README.md#acquire-and-prepare-the-data)
+upang makuha ang eksaktong 239-row na training/at 60-row na test split. Opsyonal ang pagpapatakbo ng maliit na lokal na
+helper na ito bilang paghahanda sa araling low-code na ito, hindi ito Azure SDK training.
+Maaaring magbigay ang instruktor ng mga inihandang folder at manifest sa mga mag-aaral na
+mas nais ang landas na UI lamang. Huwag basta palitan ito ng hindi beripikadong
+dataset.
+
+I-upload lamang ang `artifacts/train` folder. Nilalaman nito ang `records.csv`, na may 11
+predictor ng baseline at `DEATH_EVENT`, at isang `MLTable` file. `MLTable` ay isang maliit na
+text file na may mga tagubilin sa pagbasa: tinutukoy nito ang CSV at ang delimiter,
+encoding, header, at integer type ng `DEATH_EVENT`. Hindi naglalaman ng impormasyon tungkol sa mga uri ng kolum ang CSV text.
+Kung walang tahasang conversion sa integer, maaaring mahinuha ng Studio ang mga label bilang decimal
+at tanggihan ang mga ito para sa classification, kahit 0 o 1 ang bawat value.
+Nangangailangan ang workflow na **Table (mltable)** ng Studio ng file na ito kasama ng datos;
+hindi sapat ang pag-upload ng CSV lamang.
+
+Tiyaking ang dalawang file lamang ang nasa folder na ito at `time` naalis na ang
+mula sa CSV. Panatilihin ang `artifacts/test/records.csv` at `request.json` lokal
+para sa pinal na pagsusuri. May 19 na positibong test case. Huwag i-upload ang buong
+artifacts folder, dahil mapaghahalo nito ang mga row ng train at test.
+
+## 2. Mag-configure ng maliit na Studio experiment
+
+Bago buksan ang Studio, magkasundo muna tungkol sa umiiral na workspace, subscription,/resource
+group, rehiyon, mga pahintulot na inaprubahan ng administrator, CPU quota, badyet,
+at taong mamamahala sa paglilinis. Huwag gumawa ng workspace o humiling ng malawak na Owner role
+para lamang lampasan ang pagkabigo sa pahintulot. Hindi garantiya ng libreng paggamit sa experiment na ito ang isang subscription offer o credit.
+o credit.
+
+Mag-sign in sa [Azure Machine Learning Studio](https://ml.azure.com) pagkatapos lamang ng
+pag-apruba. Inilalarawan ng [opisyal na tutorial na walang code](https://learn.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?view=azureml-api-2)
+ang mga screen sa paggawa ng job ngunit gumagamit ito ng **ibang dataset**. May ilan sa
+mga halimbawa ng deployment sa pahinang iyon na naglalarawan pa rin ng ACI/na walang authentication
+para sa paghahatid; **huwag gamitin dito ang mga setting na iyon**. Sa halip, sinusunod ng opsyonal nating deployment ang
+kasalukuyang gabay para sa managed MLflow endpoint.
+
+Gumamit ng buong browser para sa interactive na pag-sign in at kumpletuhin doon ang anumang prompt ng Windows Hello,
+security key o multifactor. Tingnan ang **Profile** at **Switch
+Directory** upang gamitin ng browser ang aprubadong account, directory, at subscription.
+Hiwalay ang authentication ng Azure CLI: hindi kinukumpirma ng gumaganang CLI session
+kung aling account ang ginagamit ng Studio.
+
+1. Piliin ang aprubadong workspace. Pumunta sa **Authoring → Automated ML → New
+   Automated ML job**. Pinagpangkat-pangkat ng nasuring wizard ang mga setting nito sa ilalim ng **Training
+   method**, **Basic settings**, **Task type & data**, **Task settings**,
+   **Compute** at **Review**. Piliin ang automated training kung hihingan ng paraan.
+2. Sa **Basic settings**, pangalanan ang experiment, halimbawa `heart-failure-education`
+   at bigyan ang job ng natatanging pangalan na itatala mo.
+3. Sa ilalim ng **Task type & data**, piliin ang **Classification**. Para sa bagong asset,
+   piliin ang **Create** at pangalanan ito ng `heart-failure-baseline-studio`. Kung umiiral na ang pangalang iyon,
+   panatilihing bukas ang job wizard at buksan ang **Data**
+   listahan ng workspace sa isa pang tab ng browser. Piliin ang umiiral na asset at piliin ang
+   **New version** sa halip na gumawa ng duplicate na pangalan. Sa alinmang paraan, panatilihin ang
+   **Table (mltable)** bilang uri nito, pagkatapos ay piliin ang **From local files**.
+4. Piliin ang aprubadong datastore, pagkatapos ay **Upload folder** at piliin lamang ang
+   `artifacts/train`. Dapat ituro ng `MLTable` nito ang `./records.csv` na may comma
+   delimiter, UTF-8 encoding, header sa unang row, at conversion sa integer para sa
+   `DEATH_EVENT`; isinusulat ng preparation helper ang mga setting na ito. Tiyaking matapos ang pag-upload ng dalawang
+   file, at panatilihing naka-off ang
+   **Overwrite if already exists** . Ginagamit ng paraang ito ang `MLTable`
+   mga tagubilin sa pagbasa sa halip na hiwalay na screen para sa CSV format.
+5. Suriin at gawin ang asset. Nagsisimula sa bersyon `1`ang bagong asset; gumagawa ng bagong bersyon ang pagwawasto.
+   Itala ang uri, ID, at bersyon nito. Bumalik sa job wizard,
+   i- **Refresh** ang listahan ng datos at tahasang piliin muli ang asset:
+   maaaring manatili ang naunang napili kahit mag-refresh lang. Huwag patungan ang mga file
+   na sumusuporta sa naunang bersyon. Iniiwasan ng natatanging pangalan ang pagkalito nito sa MLTable ng aralin 19.
+   `heart-failure-baseline-train:1` Tingnan kung may 239 na row ang source file
+   at 12 numerikong kolum, naglalaman ng parehong target class at walang `time`, at suriin
+   ang mga kolum na binabasa ng Studio bago magsanay.
+6. Piliin ang `DEATH_EVENT` bilang target at tiyaking nag-uulat ang Studio ng integer
+   type, hindi **Decimal**. Piliin ang **AUCWeighted** bilang pangunahing sukatan
+   (Baybay sa SDK: `AUC_weighted`). Piliin ang **k-fold cross validation** at itakda ang
+   **Number of cross validations** sa **3**. Maaaring
+   i-reset ang field na ito kapag binago ang pagpili ng datos, kaya suriin itong muli bago isumite. Panatilihin ang **Test data** bilang
+   **None**; huwag gamitin ang nakareserbang test file sa pagpili ng modelo.
+7. Buksan ang **View additional configuration settings**. Alisin ang tsek sa **Explain best
+   model** at **Enable ensemble stacking**. I-off ang **Use all supported
+   models**, pagkatapos ay piliin ang **LogisticRegression** at **RandomForest** sa ilalim ng
+   **Allowed models**. Iwanang blangko ang opsyonal na **Positive class label** para sa
+   awtomatikong pagpili. Setting ito ng modelo, hindi field para sa pag-sign in: isara
+   ang mga suhestiyon ng password manager at alisin ang anumang na-autofill na detalye ng account.
+   I-save ang mga setting na ito. Itala ang katumbas na blocklist kung
+   nag-aalok nito ang interface.
+8. Palawakin ang **Limits**. Itakda ang **Max trials** sa **3**, **Max concurrent trials**
+   sa **1**, **Max nodes** sa **1**, **Experiment timeout (minuto)** sa **20**
+   at ang **Iteration timeout (minuto)** sa **15**. Hindi tinatanggap ng nasuring Studio interface
+   ang iteration timeout na mas mababa sa 15 minuto; huwag kopyahin sa field na ito ang
+   limang-minutong limitasyon sa halimbawa ng SDK. Suriin kung may mga inline validation message
+   bago magpatuloy.
+9. Pumili ng aprubadong CPU **compute cluster**, para sa minimum **0**, at maximum na **1** node,
+   na may **120 segundo** bago ang pag-scale pababa habang walang aktibidad. Huwag gumamit ng palaging tumatakbong
+   compute instance o mga default ng serverless na hindi nasuri. Piliin lamang ang aktuwal na SKU
+   pagkatapos suriin ang memory, presyo, kapasidad sa rehiyon, at quota.
+10. Suriin ang lahat ng setting bago **isumite ang training job**. Kung hindi maipahayag ng kasalukuyang UI
+    ang mga limitasyon, huminto bago isumite at gamitin ang tahasang SDK v2
+    configuration sa aralin 19 sa halip na tanggapin ang mga default na walang limitasyon.
+
+May stacking switch ang nasuring Studio interface, ngunit walang hiwalay na voting
+switch. Pinagsasama ng parehong paraan ang mga sinanay na modelo; hindi
+patunay na naka-disable ang voting ang pag-disable lamang sa stacking. Maaaring magdagdag ng trabaho ang voting-ensemble job pagkatapos ng mga
+trial sa paghahanap. Tahasang idi-disable ng SDK profile sa aralin 19 ang parehong paraan at
+gagamit ng limang-minutong timeout para sa mga trial. Piliin ang profile na pasok sa aprubadong
+badyet mo sa halip na ituring na magkapareho ang dalawang configuration.
+
+Subaybayan ang job at gastos. Kapag umabot sa 30 minutong wall-clock limit, kanselahin sa Studio ang hindi pa tapos na
+pagpapatakbo, tiyaking nakansela ito, at saka maglinis. Hindi mahigpit na limitasyon sa paggastos ang mga timeout ng paghahanap: maaaring magdagdag ng oras
+at gastos ang provisioning, explanations, at iba pang operasyon. Maaaring makatwiran na matapos ang maliit na badyet nang walang matagumpay na modelo.
+nang walang matagumpay na modelo.
+
+## 3. Suriin ang resulta, hindi lang ang leaderboard
+
+Kapag naging **Completed**, ang parent, buksan ang **Models + child jobs** at suriin ang
+mga sukatan ng napiling **trial**. Itala ang mga ID ng parent at child job, bersyon ng training
+data, nalutas na bersyon ng environment, sukatan, at paraan ng pagpapatunay.
+Suriin ang confusion matrix at recall para sa bawat class gayundin ang AUC.
+
+Ang ibig sabihin ng “pinakamahusay” ay pinakamahusay sa mga sinubukang trial ayon sa sukatan—hindi pinakamahusay na posible,
+walang kinikilingan, o klinikal na balido. Inilalarawan ng mga paliwanag sa feature ang
+gawi ng na-fit na modelo, hindi ang mga sanhi at bunga. Opsyonal na
+job ang paggawa ng mga paliwanag at dapat itong isama sa hiwalay na badyet.
+
+Sa napiling child, buksan ang **Outputs + logs**, at hanapin ang folder ng MLflow model
+na naglalaman ng `MLmodel`, lagda nito, `conda.yaml`, `python_env.yaml`,
+`requirements.txt` at naka-save na modelo. Basahin din ang runtime metadata, pati
+ang mga pangalan ng feature; hiwalay ang training runtime sa lokal mong Python
+environment.
+
+Sa toolbar ng child, buksan ang **More commands → Register model**. Piliin ang pinangalanang
+output na naglalaman ng folder na iyon, tiyakin ang **MLflow** na uri, at maglagay ng pangalan at bersyon ng modelo. Suriin bago
+magparehistro. **Register**. Sundin ang link ng tagumpay at tiyakin ang
+uri at bersyon ng modelo, pati ang link na **Created by job** na tumutukoy sa napiling child.
+Kung nawawala ang mga artifact, siyasatin ang job sa halip na pumili ng
+random pickle. Ihambing sa
+[opisyal na gabay sa pagpaparehistro](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+
+## 4. Opsyonal na pag-deploy sa HTTPS at paglilinis
+
+Maaari mong tapusin ang aralin sa pagsasanay nang hindi nag-iiwan ng tumatakbong serbisyo sa web.
+Opsyonal ang pag-deploy at may hiwalay itong quota/mga pahintulot/at pagsusuri sa badyet.
+Maaaring maningil ang mga pinamamahalaang online instance kahit walang dumarating na kahilingan.
+
+Para subukan ang inference, gamitin ang **Endpoints → Real-time endpoints → Create** at piliin ang
+nakarehistrong modelo ng MLflow. Piliin ang **More options** sa halip na agad
+isumite ang panel ng mabilisang pag-deploy: tatlong instance ang nakatakda bilang default.
+Sa **Endpoint**, pumili ng natatanging pangalan, **Managed** compute at **Microsoft Entra
+batay sa token na (Azure AD)** pagpapatotoo (`aad_token`). Tiyaking may pahintulot sa pagmamarka ang naka-sign in na
+pagkakakilanlan. Suriin ang mga setting ng pag-deploy at compute,
+kabilang ang eksaktong isang aprubadong serving instance, bago magsumite.
+
+Makakagawa ang no-code deployment ng MLflow ng scoring environment mula sa modelo.
+Suriin ang mga dependency nito at ang mga aprubadong pinagmumulan ng package ng iyong organisasyon bago
+pahintulutan ang pagbuo. Sa halip, nagbibigay ang Aralin 19 ng environment na inayos ng Microsoft
+na may tahasang scoring adapter at bini-verify ang mga na-download na artifact ng
+modelo.
+
+May hakbang na **Code + environment** ang advanced wizard, na may **Customize environment
+at scoring script** na switch. Para sa tahasang paraang iyon, piliin ang
+[scoring adapter ng aralin 19](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) at ang eksaktong piniling bersyon ng environment na naitala para sa modelo. Huwag palitan ito ng
+pinakabagong bersyon sa picker. Sa sinuring interface, nakalista ang
+ngunit `ai-ml-automl:65` walang lumabas na resulta nang salain ayon sa naresolbang bersyon ng modelo. Nananatiling available ang
+pagsala para sa naresolbang bersyon ng modelo `41` pahina ng registry na may bersyon at sanggunian ng SDK. Kapag hindi available sa wizard ang kinakailangang
+pahina ng registry na may bersyon at sanggunian ng SDK. Kapag hindi available sa wizard ang kinakailangang
+bersyon o mga setting ng pagpapatotoo, huminto bago
+**Deploy** at gamitin nang may pag-apruba ang tahasang configuration ng SDK sa aralin 19; huwag
+i-disable ang pagpapatotoo o bumuo ng kapalit na environment na hindi nasuri.
+
+Itala kung ginawa ang deployment sa pamamagitan ng Studio o SDK. Pagkatapos, suriin ang
+aktuwal na serving environment at ang signature ng modelo batay sa kahilingang may 11 feature. Hintaying maging
+Succeeded **ang deployment.**; hindi ipinakita ng sinuring interface ang
+hindi ipinakita ng sinuring interface ang **Test** habang ginagawa pa ang deployment. Buksan ang **Test**,
+piliin nang tahasan ang nilalayong deployment, at i-paste ang inihandang `request.json`.
+Ipinapakita ng mas maikling halimbawang ito ang parehong estruktura gamit ang isang row:
+
+```json
+{
+  "input_data": {
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
     ],
+    "index": [0],
+    "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
+  }
 }
 ```
-Ang script ay dapat magbalik ng:
-    ```python
-    b'"{\\"result\\": [true, false]}"'
-    ```
 
-Binabati kita! Ginamit mo lang ang model na na-deploy at na-train sa Azure ML!
+Sintetiko ang nasa itaas na row at ipinapakita lamang nito ang anyo. Huwag kailanman isama ang target
+o ang tagal ng follow-up sa kahilingan. Ang `input_data` envelope na ito ay tumutugma sa no-code serving ng MLflow
+at sa adapter ng aralin 19; maaaring mangailangan ng ibang format ang iba pang custom na script. Tiyakin na
+nagsisimula sa
+ang URI ng endpoint ay **HTTPS**, panatilihing naka-on ang pag-verify ng TLS, at huwag kailanman
+mag-paste ng mga kredensyal sa naka-save na notebook.
 
-> **_NOTE:_** Kapag natapos mo na ang proyekto, huwag kalimutang i-delete ang lahat ng resources.
-## 🚀 Hamon
+Piliin ang **Test** at suriin ang aktuwal na tugon. Kung mag-ulat ang panel ng
+**Network Error**, huwag ituring na prediksyon ang mensaheng iyon o baguhin ang
+pagpapatotoo, TLS o mga proteksyon ng browser para lang mawala ito. Itala nang hiwalay ang
+pagpalya ng browser sa anumang awtorisadong pagsusuri sa SDK sa/HTTPS. Sa panahon ng
+validation, nagtagumpay sa pamamagitan ng naka-authenticate na HTTPS ang kahilingang may isang row mula sa nakalaang test set,
+ngunit ipinakita ng Studio ang
+**Failed to test model: Network Error**.
 
-Suriin nang mabuti ang mga paliwanag ng model at mga detalye na AutoML na nabuo para sa mga nangungunang modelo. Subukang intindihin kung bakit ang pinakamahusay na model ay mas mahusay kaysa sa iba. Anong mga algorithm ang ikinumpara? Ano ang mga pagkakaiba sa pagitan ng mga ito? Bakit mas mahusay ang performance ng pinakamahusay na model sa kasong ito?
+Asahan ang isang label ng klase sa bawat row, hindi isang garantisadong `[true, false]` pagkakasunod-sunod. Ang sero
+ay nangangahulugang pinili ng na-fit na modelo ang klaseng “walang naitalang pagkamatay sa panahon ng follow-up”;
+hindi nito pinatutunayang ligtas ang isang tao o hindi siya inaatake sa puso. Gamitin nang isang beses ang
+aktuwal na mga label na hindi isinama sa pagsasanay upang iulat ang accuracy, recall at baseline ng pinakamaraming-klaseng modelo. I-dokumento ang kawalang-katiyakan sa halip na mag-tune batay sa pinal na test set.
+I-dokumento ang kawalang-katiyakan sa halip na mag-tune batay sa pinal na test set.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+Pagkatapos subukan—o pagkatapos mabigo ang deployment—burahin **ang endpoint at mga deployment ng pagsasanay na ito lamang.**
+Kanselahin ang mga trabahong hindi pa tapos, burahin ang nakalaang training cluster, at ihinto
+at/burahin ang anumang hiwalay na ginawang compute instance. Tiyaking wala na ang mga pangalang iyon at walang node na tumatakbo. Itala ang katibayan ng paglilinis. Maaaring patuloy na masingil ang na-upload na
+data, asset ng modelo, storage, image ng registry at log;
+hindi pagbura ng mga byte ang pag-archive ng mga asset. Kailangan ng hiwalay na kumpirmasyon bago burahin ang buong resource group
+at tiyaking pag-aari ng pagsasanay na ito ang lahat ng resource.
+nangangailangan ng hiwalay na kumpirmasyon na pag-aari ng pagsasanay na ito ang lahat ng resource.
+Maaaring patuloy na magreserba ng pangalan ng workspace na inalis ang soft-delete retention ng Azure ML; gumamit ng
+bagong pangalan para sa bagong pansamantalang pagsasanay sa halip na bawiin o permanenteng burahin ang
+workspace na hindi mo pa natiyak kung sino ang may-ari.
 
-## Review & Self Study
+## Pagsasama-sama
 
-Sa araling ito, natutunan mo kung paano mag-train, mag-deploy, at gumamit ng model upang hulaan ang panganib ng heart failure sa isang Low code/No code na paraan sa cloud. Kung hindi mo pa nagagawa, masusing suriin ang mga paliwanag ng model na AutoML na nabuo para sa mga nangungunang modelo at subukang intindihin kung bakit ang pinakamahusay na model ay mas mahusay kaysa sa iba.
+Ipinapahayag ng Studio at SDK v2 ang parehong mga desisyon sa ML, kahit magkaiba ang kanilang wizard para sa asset ng data. Panatilihing magkakasama ang orihinal na hash ng data, inihandang manifest ng paghahati, eksaktong
+mga ID ng asset, bersyon, trabaho, environment, ID ng modelo, pagsusuri at paglilinis.
+mga ID ng asset/bersyon, trabaho,/environment,/ID ng modelo, pagsusuri at paglilinis.
 
-Maaari kang magpatuloy sa Low code/No code AutoML sa pamamagitan ng pagbabasa ng [dokumentasyon](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Noong 11 Disyembre 2026, in-upload ng walkthrough sa buong browser ang inihandang training
+data, gumawa ng naiwastong bersyon ng asset na may integer na target at nagsumite ng isang trabahong may takdang limitasyon sa
+Studio. Natapos ito sa loob ng humigit-kumulang 12 minuto. May dalawang trial ng
+RandomForest at isang nanalong VotingEnsemble sa leaderboard, na may cross-validation na
+weighted AUC na **0.7644**. Sinuri ang mga sukatan ng nanalo, mga file ng MLflow at metadata ng runtime
+bago ito nirehistro sa pamamagitan ng Studio.
 
-## Assignment
+Pinagsama-sama sa raw confusion matrix ang tatlong validation fold. Mga totoong
+label ang mga row at mga hinulaang label ang mga column:
 
-[Low code/No code Data Science project on Azure ML](assignment.md)
+| Totoong klase | Hinulaang 0 | Hinulaang 1 |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
+
+Para sa klase 1, ang **recall** ay bahagdan ng aktuwal na positibong natukoy:
+`38 / (39 + 38)`, o **49.35%**. Isa itong kapaki-pakinabang na babala laban sa paghatol sa
+modelo batay lamang sa AUC. Inilalarawan ng mga bilang na ito ang mga row ng cross-validation sa training,
+hindi ang 60-row na test set na hindi isinama sa pagsasanay. Maaari ring
+magkaiba ang mga ratio mula sa pinagsama-samang bilang at ang mga average ng Studio para sa bawat fold.
+
+Hiwalay na sinuri ang wizard ng endpoint: available ang pagpapatotoo ng Entra at custom
+scoring script, ngunit hindi nakalista ang eksaktong piniling runtime.
+Inilunsad ng aprubadong alternatibong SDK ang modelong nakarehistro sa Studio gamit ang adapter ng kurso
+at eksaktong runtime. Ibinalik ng paggamit sa SDK at ng naka-authenticate na HTTPS ang
+parehong 60 prediksyon para sa holdout. Tinanggihan ang mga kahilingang kulang sa column at may integer na sobrang laki
+gamit ang HTTP 424 at status 400 ng modelo, at hindi itinuring na mga prediksyon.
+
+Sa hindi ginalaw na holdout na iyon, ang accuracy ay **71.67%**, kumpara sa **68.33%**
+baseline ng pinakamaraming-klase. Ang recall para sa klase ng pagkamatay ay **26.32%** (5 sa 19 na kaso);
+at ang recall para sa klaseng walang pagkamatay ay **92.68%** (38 sa 41). Magkaibang row at
+sukatan ang mga ito kumpara sa mga resulta ng cross-validation sa itaas. Mga label lang ng klase ang
+nakolekta, kaya walang kinalkulang AUC para sa holdout.
+
+Sinuri ang native na tab na Test pagkatapos ng deployment. Ipinakita ng kahilingang sinimulan ng user ang
+Failed to test model: Network Error **kaya nananatiling**, hindi napatutunayan ang inference sa browser sa kabila ng matagumpay na pagsusuri sa serbisyo. Hindi ito pahayag na deployment na UI lamang o matagumpay ang UI mula simula hanggang katapusan. Tingnan ang aralin 19 para sa magkakaibang resulta ng
+hindi napatutunayan ang inference sa browser sa kabila ng matagumpay na pagsusuri sa serbisyo. Hindi ito pahayag na deployment na UI lamang o matagumpay ang UI mula simula hanggang katapusan. Tingnan ang aralin 19 para sa magkakaibang resulta ng
+modelong sinanay sa SDK. Kailangan mo pa ring tiyakin ang sarili mong quota, pahintulot, pagiging tugma ng environment, deployment, gastos at paglilinis; hindi garantiya o klinikal na pagpapatunay ang
+pagsasanay sa SDK ng modelo. Kailangan mo pa ring tiyakin ang sarili mong quota, pahintulot, pagiging tugma ng environment, deployment, gastos at paglilinis; hindi garantiya o klinikal na pagpapatunay ang
+naunang pagsusuri.
+naunang pagsusuri.
+
+## Oras para Magsanay
+
+Kumpletuhin ang [takdang-aralin](assignment.md). Kung hindi available ang access sa cloud, magsumite ng
+kontrata ng data at may anotasyong plano ng configuration kung saan tahasang minarkahang naka-block ang mga live na hakbang; huwag gumawa-gawa ng mga screenshot o sukatan.
+kontrata ng data at may anotasyong plano ng configuration kung saan tahasang minarkahang naka-block ang mga live na hakbang; huwag gumawa-gawa ng mga screenshot o sukatan.
+
+Para sa karagdagang kaalaman sa classical ML, tingnan ang
+[kurikulum ng Microsoft na ML for Beginners tungkol sa classification](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+Dagdag ito sa mga konsepto ng pagsusuri nang hindi binabago ang platform ng araling ito.
+
+Para sa hiwalay na opsyonal na paksa, tuklasin ang
+[Generative AI for Beginners ng Microsoft](https://github.com/microsoft/generative-ai-for-beginners).
+Hindi pinapalitan ng mga aralin nito tungkol sa mga aplikasyon ng generative AI ang eksperimento sa classical Azure ML Studio na ito
+o nagdaragdag ng mga kinakailangan sa takdang-aralin.
+
+## Walkthrough ng Solusyon
+
+Ihambing ang iyong configuration sa talahanayan at sa mga setting ng trabahong may takdang limitasyon sa
+[aralin 19](../19-Azure/README.md). Kasama sa sanggunian nito ang mga lokal na pagsusuri ng kahilingan
+at opsyonal na kontroladong workflow sa Azure. Hindi awtomatikong nangangahulugan ng pagkakamali ang ibang nanalong algorithm o
+prediksyon.
+
+Sa halip, tiyaking tama ang mga feature/ng target, hindi isinama sa pagsasanay ang test set,
+may hangganan ang mga sukatan, naitala ang pinagmulan at napatunayan ang paglilinis. Dapat tapat na idokumento ang kawalan ng quota
+o ang hindi matagumpay na pagtakbo ng pagsasanay.
+
+## Pagsusuri ng Kaalaman
+
+1. Bakit dapat hindi isama sa prediksyon ng baseline ang isang sukat na kinuha sa follow-up?
+2. Bakit hindi pinatutunayan ng mataas na AUC sa validation ang klinikal na pakinabang?
+
+## Buod ng Kabanata
+
+Iniugnay mo ang mga desisyon tungkol sa dataset sa workflow ng AutoML ng Studio at natutunan mong
+ibukod ang isang maliit na eksperimentong pang-edukasyon sa isang sistemang operasyonal. Sa
+susunod na aralin, ipapahayag mo ang mga desisyong iyon gamit ang sinusuportahang SDK v2.
+
+[Pagsusulit pagkatapos ng lektura](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+
+## Pagrepaso at Sariling Pag-aaral
+
+Mga sangguniang sinuri noong 11 Disyembre 2026:
+
+- [I-configure ang AutoML](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2).
+- [Mga pinamamahalaang MLflow endpoint at format ng input](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+- [Mag-authenticate sa mga online endpoint](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2).
+- [Dataset ng UCI at pagkilala sa pinagmulan](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
+
+Mga makasaysayang ilustrasyon ang mas lumang screenshot ng repositoryo, hindi patunay
+ng kasalukuyang gawi ng UI. Hindi ipinahihiwatig na ihihinto na ang Azure Container Instances;
+pinipili na ngayon ng kursong ito ang mga pinamamahalaang endpoint na gumagamit ng pagpapatotoo.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

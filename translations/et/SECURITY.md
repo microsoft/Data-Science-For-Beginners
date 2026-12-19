@@ -2,33 +2,33 @@
 
 ## Turvalisus
 
-Microsoft võtab oma tarkvaratoodete ja teenuste turvalisust tõsiselt, sealhulgas kõiki lähtekoodirepositooriume, mida hallatakse meie GitHubi organisatsioonide kaudu, nagu [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin) ja [meie GitHubi organisatsioonid](https://opensource.microsoft.com/).
+Microsoft suhtub oma tarkvaratoodete ja -teenuste turvalisusse tõsiselt. See hõlmab kõiki meie GitHubi organisatsioonide kaudu hallatavaid lähtekoodihoidlaid, sealhulgas [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin), ja [meie GitHubi organisatsioonid](https://opensource.microsoft.com/).
 
-Kui usute, et olete leidnud turvahaavatavuse mõnes Microsoftile kuuluvas repositooriumis, mis vastab [Microsofti turvahaavatavuse definitsioonile](https://docs.microsoft.com/en-us/previous-versions/tn-archive/cc751383(v=technet.10)), palun teatage sellest meile allpool kirjeldatud viisil.
+Kui usute, et olete leidnud Microsoftile kuuluvas hoidlas turvanõrkuse, mis vastab [Microsofti turvanõrkuse määratlusele](https://docs.microsoft.com/en-us/previous-versions/tn-archive/cc751383(v=technet.10)), teatage sellest meile allpool kirjeldatud viisil.
 
-## Turvaprobleemide teatamine
+## Turbeprobleemidest teatamine
 
-**Palun ärge teatage turvahaavatavustest avalike GitHubi probleemide kaudu.**
+**Ärge teatage turvanõrkustest avalike GitHubi probleemide kaudu.**
 
-Selle asemel teatage neist Microsoft Security Response Centerile (MSRC) aadressil [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report).
+Selle asemel teatage neist Microsofti turbeintsidentidele reageerimise keskusele (MSRC) aadressil [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report).
 
-Kui eelistate esitada teate ilma sisse logimata, saatke e-kiri aadressile [secure@microsoft.com](mailto:secure@microsoft.com). Kui võimalik, krüpteerige oma sõnum meie PGP-võtmega; palun laadige see alla [Microsoft Security Response Center PGP Key lehelt](https://www.microsoft.com/en-us/msrc/pgp-key-msrc).
+Kui eelistate esitada teate sisse logimata, saatke e-kiri aadressile [secure@microsoft.com](mailto:secure@microsoft.com). Võimaluse korral krüptige oma sõnum meie PGP-võtmega; laadige see alla lehelt [Microsofti turbeintsidentidele reageerimise keskuse PGP-võtme leht](https://www.microsoft.com/en-us/msrc/pgp-key-msrc).
 
-Te peaksite saama vastuse 24 tunni jooksul. Kui mingil põhjusel te vastust ei saa, võtke e-posti teel uuesti ühendust, et veenduda, et teie algne sõnum jõudis meieni. Lisateavet leiate aadressilt [microsoft.com/msrc](https://www.microsoft.com/msrc).
+Peaksite saama vastuse 24 tunni jooksul. Kui te mingil põhjusel vastust ei saa, võtke e-posti teel uuesti ühendust ja veenduge, et saime teie algse sõnumi kätte. Lisateavet leiate aadressilt [microsoft.com/msrc](https://www.microsoft.com/msrc). 
 
-Palun lisage allpool loetletud teave (nii palju kui võimalik), et aidata meil paremini mõista probleemi olemust ja ulatust:
+Palun lisage allpool loetletud nõutud teave (nii palju, kui saate esitada) , et aidata meil võimaliku probleemi olemust ja ulatust paremini mõista:
 
-  * Probleemi tüüp (nt puhvri ületäitumine, SQL-injektsioon, ristveebi skriptimine jne)
-  * Lähtekoodi failide täielikud teed, mis on seotud probleemi avaldumisega
-  * Mõjutatud lähtekoodi asukoht (silt/haru/commit või otsene URL)
-  * Erikonfiguratsioon, mis on vajalik probleemi taastamiseks
-  * Samm-sammult juhised probleemi taastamiseks
-  * Tõestusmaterjal või ekspluateerimiskood (kui võimalik)
-  * Probleemi mõju, sealhulgas kuidas ründaja võiks probleemi ära kasutada
+  * Probleemi tüüp (nt puhvri ületäitumine, SQL-süst, saitidevaheline skriptimine jne)
+  * Lähtefailide täielikud tee(d) mis on seotud probleemi avaldumisega
+  * Mõjutatud lähtekoodi asukoht (silt/haru/sissekanne või otsene URL)
+  * Probleemi taastootmiseks vajalik erikonfiguratsioon
+  * Probleemi taastootmise üksikasjalikud juhised
+  * Kontseptsiooni tõestav või ärakasutamise kood (võimaluse korral)
+  * Probleemi mõju, sealhulgas viis, kuidas ründaja võib seda ära kasutada
 
-See teave aitab meil teie raporti kiiremini läbi vaadata.
+See teave aitab meil teie teatist kiiremini hinnata.
 
-Kui te teatate veaotsinguprogrammi raames, võivad põhjalikumad raportid kaasa tuua suurema tasu. Külastage meie [Microsoft Bug Bounty Program](https://microsoft.com/msrc/bounty) lehte, et saada rohkem teavet meie aktiivsete programmide kohta.
+Kui teatate probleemist veapreemia saamiseks, võib põhjalikum teade kaasa tuua suurema preemia. Lisateabe saamiseks külastage meie [Microsofti veapreemia programmi](https://microsoft.com/msrc/bounty) lehte, kust leiate lisateavet meie aktiivsete programmide kohta.
 
 ## Eelistatud keeled
 
@@ -36,11 +36,13 @@ Eelistame, et kogu suhtlus toimuks inglise keeles.
 
 ## Poliitika
 
-Microsoft järgib [Koordineeritud haavatavuste avalikustamise](https://www.microsoft.com/en-us/msrc/cvd) põhimõtet.
+Microsoft järgib põhimõtet: [koordineeritud turvanõrkuste avalikustamine](https://www.microsoft.com/en-us/msrc/cvd).
 
 <!-- END MICROSOFT SECURITY.MD BLOCK -->
 
 ---
 
-**Vastutusest loobumine**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tekkida selle tõlke kasutamise tõttu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

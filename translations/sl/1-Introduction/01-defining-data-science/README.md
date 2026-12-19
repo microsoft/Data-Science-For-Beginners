@@ -11,6 +11,7 @@
 ## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Kaj so podatki?
+
 V vsakdanjem življenju smo nenehno obdani s podatki. Besedilo, ki ga trenutno berete, je podatek. Seznam telefonskih številk vaših prijateljev v pametnem telefonu je podatek, prav tako pa je podatek tudi trenutni čas, prikazan na vaši uri. Ljudje s podatki naravno ravnamo tako, da preštevamo denar, ki ga imamo, ali pišemo pisma prijateljem.
 
 Vendar so podatki postali veliko pomembnejši z nastankom računalnikov. Glavna naloga računalnikov je izvajanje izračunov, za to pa potrebujejo podatke. Zato moramo razumeti, kako računalniki shranjujejo in obdelujejo podatke.
@@ -33,6 +34,7 @@ Ta opredelitev poudarja naslednje pomembne vidike podatkovne znanosti:
 > Drug pomemben vidik podatkovne znanosti je preučevanje načinov zbiranja, shranjevanja in obdelave podatkov z računalniki. Statistika nam daje matematične temelje, podatkovna znanost pa matematične koncepte uporablja za pridobivanje spoznanj iz podatkov.
 
 Eden od načinov (za katerega je zaslužen [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) je obravnavati podatkovno znanost kot ločeno paradigmo znanosti:
+
 * **Empirična**, pri kateri se zanašamo predvsem na opazovanja in rezultate poskusov
 * **Teoretična**, pri kateri novi koncepti izhajajo iz obstoječega znanstvenega znanja
 * **Računska**, pri kateri na podlagi računskih poskusov odkrivamo nova načela
@@ -45,51 +47,50 @@ Ker so podatki vseprisotni, je tudi podatkovna znanost široko področje, ki se 
 <dl>
 <dt>Podatkovne zbirke</dt>
 <dd>
-Pomembno je razmisliti o tem, <b>kako shraniti</b> podatke oziroma kako jih strukturirati, da jih bomo lahko hitreje obdelovali. Obstajajo različne vrste podatkovnih zbirk za shranjevanje strukturiranih in nestrukturiranih podatkov, ki jih <a href="../../2-Working-With-Data/README.md">bomo obravnavali v tem tečaju</a>.
+Ključno vprašanje je <b>kako shraniti</b> podatke, tj. kako jih strukturirati, da omogočimo hitrejšo obdelavo. Obstajajo različne vrste podatkovnih zbirk za shranjevanje strukturiranih in nestrukturiranih podatkov, ki <a href="../../2-Working-With-Data/README.md">jih bomo obravnavali v našem tečaju</a>.
 </dd>
 <dt>Veliki podatki</dt>
 <dd>
-Pogosto moramo shraniti in obdelati zelo velike količine podatkov z razmeroma preprosto strukturo. Za shranjevanje takih podatkov na porazdeljen način v računalniški gruči in njihovo učinkovito obdelavo so na voljo posebni pristopi in orodja.
+Pogosto moramo shraniti in obdelati zelo velike količine podatkov z razmeroma preprosto strukturo. Za shranjevanje takih podatkov na porazdeljen način v računalniški gruči in njihovo učinkovito obdelavo obstajajo posebni pristopi in orodja.
 </dd>
 <dt>Strojno učenje</dt>
 <dd>
-Podatke lahko razumemo tudi tako, da <b>zgradimo model</b> ki bo lahko napovedal želeni izid. Razvijanje modelov iz podatkov se imenuje <b>strojno učenje</b>. Več o tem lahko izveste v našem učnem načrtu <a href="https://aka.ms/ml-beginners">Strojno učenje za začetnike</a> .
+Eden od načinov za razumevanje podatkov je, da <b>zgradimo model</b> ki bo lahko napovedal želeni rezultat. Razvijanje modelov iz podatkov se imenuje <b>strojno učenje</b>. Več o tem lahko izveste v našem učnem načrtu <a href="https://aka.ms/ml-beginners">Strojno učenje za začetnike</a> .
 </dd>
 <dt>Umetna inteligenca</dt>
 <dd>
-Umetna inteligenca (UI) se prav tako opira na podatke in vključuje gradnjo zelo zapletenih modelov, ki posnemajo človeške miselne procese. Strojno učenje je eno od področij umetne inteligence. Metode umetne inteligence nam pogosto omogočajo, da nestrukturirane podatke (npr. naravni jezik) pretvorimo v strukturirana spoznanja.
+Umetna inteligenca (AI) razvija sisteme, ki opravljajo naloge, kot so sklepanje, zaznavanje in obdelava jezika. Nekateri pristopi uporabljajo naučene modele, drugi pa izrecna pravila. Strojno učenje je eno od področij umetne inteligence. Ti sistemi lahko pomagajo izluščiti strukturirane informacije iz besedila ali slik, vendar njihove napovedi ne dokazujejo razumevanja, podobnega človeškemu.
 </dd>
 <dt>Vizualizacija</dt>
 <dd>
-Ogromne količine podatkov so človeku nerazumljive, ko pa na njihovi podlagi ustvarimo uporabne vizualizacije, lahko podatke bolje razumemo in iz njih izpeljemo nekaj sklepov. Zato je pomembno poznati številne načine vizualizacije informacij – o njih bomo govorili v <a href="../../3-Data-Visualization/README.md">3. poglavju</a> našega tečaja. Med sorodna področja sodita tudi <b>infografika</b>in <b>interakcija med človekom in računalnikom</b> na splošno. 
+Ogromne količine podatkov so človeku nerazumljive, ko pa na podlagi teh podatkov ustvarimo uporabne vizualizacije, jih lažje razumemo in lahko iz njih izpeljemo določene sklepe. Zato je pomembno poznati številne načine vizualizacije informacij – nekatere bomo obravnavali v <a href="../../3-Data-Visualization/README.md">3. poglavju</a> našega tečaja. Sorodna področja vključujejo tudi <b>infografiko</b>, in <b>interakcijo med človekom in računalnikom</b> na splošno. 
 </dd>
 </dl>
 
 ## Vrste podatkov
 
-Kot smo že omenili, so podatki povsod. Zbrati jih moramo le na pravi način!  Koristno je razlikovati med **strukturiranimi** in **nestrukturiranimi** podatki. Prvi so navadno predstavljeni v dobro strukturirani obliki, pogosto kot ena ali več tabel, drugi pa so zgolj zbirka datotek. Včasih govorimo tudi o **polstrukturiranih** podatkih, ki imajo določeno strukturo, vendar se ta lahko zelo razlikuje.
+Kot smo že omenili, so podatki povsod. Koristno je razlikovati med **strukturiranimi** in **nestrukturiranimi** predstavitvami. Strukturirani podatki sledijo določeni shemi, pogosto v obliki tabele ali zbirke tabel. Nestrukturirana vsebina, kot sta proza ali slika, ne sledi neposredno tabelarni shemi. **Polstrukturirani** podatki uporabljajo značilnosti, kot so poimenovana polja ali oznake, ne da bi bili nujno del ene same fiksne tabelarične postavitve. Datoteka lahko vsebuje katero koli od teh predstavitev.
 
 | Strukturirani                                                                   | Polstrukturirani                                                                                | Nestrukturirani                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Seznam ljudi z njihovimi telefonskimi številkami                                      | Strani Wikipedije s povezavami                                                                     | Besedilo Enciklopedije Britannica        |
-| Temperatura v vseh prostorih stavbe vsako minuto v zadnjih 20 letih | Zbirka znanstvenih člankov v formatu JSON z avtorji, datumom objave in povzetkom | Mapa v skupni rabi s korporativnimi dokumenti     |
-| Podatki o starosti in spolu vseh ljudi, ki vstopijo v stavbo                  | Spletne strani                                                                                 | Surov videoposnetek nadzorne kamere |
+| Seznam oseb z njihovimi telefonskimi številkami                                      | Strani Wikipedije s povezavami                                                                     | Besedilo Encyclopaedia Britannica        |
+| Temperatura v vseh prostorih stavbe vsako minuto v zadnjih 20 letih | Zbirka znanstvenih člankov v formatu JSON z avtorji, datumom objave in povzetkom | Mapa v skupni rabi s poslovnimi dokumenti     |
+| Število obiskovalcev, ki vstopijo v stavbo, po urah                              | Spletne strani                                                                                 | Slike, uporabljene z dovoljenjem             |
 
 ## Kje pridobiti podatke
 
 Možnih virov podatkov je veliko in vseh ne bo mogoče našteti! Vseeno omenimo nekaj običajnih virov, kjer lahko pridobite podatke:
 
 * **Strukturirani**
-  - **internet stvari** (IoT), vključno s podatki različnih senzorjev, na primer temperaturnih ali tlačnih senzorjev, zagotavlja veliko uporabnih podatkov. Če je na primer poslovna stavba opremljena s senzorji IoT, lahko samodejno upravljamo ogrevanje in razsvetljavo ter tako zmanjšamo stroške. 
-  - **Ankete** ki jih uporabnike prosimo izpolniti po nakupu ali obisku spletnega mesta.
-  - **Analiza vedenja** nam lahko na primer pomaga razumeti, kako daleč uporabnik pride na spletnem mestu in zakaj ga običajno zapusti.
+  - **Internet stvari** (IoT), vključno s podatki različnih senzorjev, kot so temperaturni ali tlačni senzorji, zagotavlja veliko uporabnih podatkov. Na primer, če je poslovna stavba opremljena s senzorji IoT, lahko samodejno upravljamo ogrevanje in razsvetljavo, da zmanjšamo stroške. 
+  - **Ankete** ki jih uporabnike prosimo, naj izpolnijo po nakupu ali obisku spletnega mesta.
+  - **Analiza vedenja** lahko na primer pomaga razumeti, kako poglobljeno uporabnik brska po spletnem mestu in kateri je najpogostejši razlog za njegov odhod.
 * **Nestrukturirani**
-  - **Tekstovna besedila** so lahko bogat vir spoznanj, na primer splošne **ocene sentimenta**, ali pridobivanja ključnih besed in semantičnega pomena.
-  - **Slike** ali **videoposnetki**. Videoposnetek nadzorne kamere lahko uporabimo za oceno prometa na cesti in ljudi opozorimo na morebitne zastoje.
-  - Dnevniki **spletnega strežnika** nam lahko pomagajo ugotoviti, katere strani našega spletnega mesta so najpogosteje obiskane in koliko časa si jih uporabniki ogledujejo.
-* Polstrukturirani
-  - **Grafi družbenih omrežij** so lahko odličen vir podatkov o osebnostih uporabnikov in morebitni učinkovitosti širjenja informacij.
-  - Ko imamo zbirko fotografij z zabave, lahko poskusimo izluščiti podatke o **skupinski dinamiki** tako, da sestavimo graf ljudi, ki se fotografirajo drug z drugim.
+  - **Besedila** so lahko bogat vir vpogledov, kot je na primer splošna **ocena sentimenta**, ali pridobivanje ključnih besed in semantičnega pomena.
+  - **Slike** ali **videoposnetki**. Videoposnetek nadzorne kamere lahko uporabimo za oceno prometa na cesti in obveščanje ljudi o morebitnih zastojih.
+* **Polstrukturirani**
+  - Za spletni strežnik značilni **dnevniki**, kot so zapisi JSON, lahko pomagajo prešteti zahteve za različne strani. Samo časovni žig zahteve nam ne pove, koliko časa je nekdo bral stran.
+  - **Zapisi družbenih omrežij** lahko opisujejo povezave in interakcije. Ne dokazujejo osebnosti ali namenov posameznika. Osebne podatke zbirajte in analizirajte le z ustreznim namenom in dovoljenjem.
 
 Če poznate različne možne vire podatkov, lahko razmislite o različnih primerih, v katerih bi lahko s tehnikami podatkovne znanosti bolje razumeli okoliščine in izboljšali poslovne procese. 
 
@@ -100,28 +101,28 @@ V podatkovni znanosti se osredotočamo na naslednje korake na poti podatkov:
 <dl>
 <dt>1) Pridobivanje podatkov</dt>
 <dd>
-Prvi korak je zbiranje podatkov. V mnogih primerih je to lahko preprost postopek, na primer ko podatki iz spletne aplikacije prispejo v podatkovno zbirko, včasih pa moramo uporabiti posebne tehnike. Podatkov iz senzorjev IoT je lahko na primer ogromno, zato je priporočljivo za njihovo zbiranje pred nadaljnjo obdelavo uporabiti vmesne točke, kot je IoT Hub.
+Prvi korak je zbiranje podatkov. V mnogih primerih je to lahko preprost postopek, na primer ko podatki iz spletne aplikacije prihajajo v zbirko podatkov, včasih pa moramo uporabiti posebne tehnike. Podatki iz senzorjev IoT so lahko na primer preobsežni, zato je dobro uporabiti vmesne končne točke, kot je IoT Hub, da zberemo vse podatke pred nadaljnjo obdelavo.
 </dd>
 <dt>2) Shranjevanje podatkov</dt>
 <dd>
-Shranjevanje podatkov je lahko zahtevno, zlasti pri velikih podatkih. Pri odločanju o načinu shranjevanja je smiselno predvideti, kako bomo želeli podatke poizvedovati v prihodnosti. Podatke lahko shranjujemo na več načinov:
+Shranjevanje podatkov je lahko zahtevno, zlasti kadar gre za velike količine podatkov. Pri odločanju o tem, kako shraniti podatke, je smiselno predvideti, kako jih boste želeli poizvedovati v prihodnosti. Podatke lahko shranjujemo na več načinov:
 <ul>
-<li>Relacijska podatkovna zbirka hrani zbirko tabel in za poizvedovanje po njih uporablja poseben jezik, imenovan SQL. Tabele so navadno razvrščene v različne skupine, imenovane sheme. V mnogih primerih moramo podatke iz izvirne oblike pretvoriti, da ustrezajo shemi.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Podatkovna zbirka NoSQL</a> na primer <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, za podatke ne predpisuje shem in omogoča shranjevanje kompleksnejših podatkov, na primer hierarhičnih dokumentov JSON ali grafov. Vendar podatkovne zbirke NoSQL nimajo tako zmogljivih možnosti poizvedovanja kot SQL in ne morejo uveljavljati referenčne celovitosti, torej pravil o strukturi podatkov v tabelah in povezavah med njimi.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Podatkovno jezero</a> se uporablja za velike zbirke podatkov v surovi, nestrukturirani obliki. Podatkovna jezera se pogosto uporabljajo pri velikih podatkih, kadar vseh podatkov ni mogoče shraniti na enem računalniku in jih je treba shranjevati ter obdelovati v gruči strežnikov. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> je format podatkov, ki se pogosto uporablja skupaj z velikimi podatki.</li> 
+<li>Relacijska zbirka podatkov shranjuje zbirko tabel in za poizvedovanje po njih uporablja poseben jezik, imenovan SQL. Tabele so običajno razporejene v različne skupine, imenovane sheme. V mnogih primerih moramo podatke pretvoriti iz izvirne oblike, da ustrezajo shemi.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> sistemi lahko shranjujejo dokumente, pare ključ-vrednost, grafe ali druge modele. Azure Cosmos DB for NoSQL na primer shranjuje dokumente JSON in podpira poizvedbe, podobne SQL. Preverjanje sheme, združevanje tabel in omejitve relacij se razlikujejo glede na izdelek; prilagodljiva shema ne odpravi potrebe po preverjanju podatkov.</li>
+<li>Podatkovno <a href="https://en.wikipedia.org/wiki/Data_lake">jezero</a> lahko vsebuje strukturirane, polstrukturirane in nestrukturirane podatke v izvirni ali obdelani obliki. Za obsežne zbirke je morda potrebna porazdeljena obdelava. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, na primer, je stolpično usmerjena oblika za strukturirane tabelarične podatke, ki se pogosto shranjujejo v podatkovnem jezeru.</li>
 </ul>
 </dd>
 <dt>3) Obdelava podatkov</dt>
 <dd>
-To je najzanimivejši del poti podatkov, ki vključuje pretvorbo podatkov iz njihove izvirne oblike v obliko, primerno za vizualizacijo/in učenje modelov. Pri delu z nestrukturiranimi podatki, kot so besedila ali slike, bomo morda morali uporabiti tehnike umetne inteligence za pridobivanje <b>značilk</b> iz podatkov in njihovo pretvorbo v strukturirano obliko.
+To je najzanimivejši del podatkovnega potovanja, ki vključuje pretvorbo podatkov iz izvirne oblike v obliko, primerno za vizualizacijo/učenje modelov. Pri delu z nestrukturiranimi podatki, kot so besedilo ali slike, bomo morda morali uporabiti tehnike umetne inteligence za pridobivanje <b>značilk</b> iz podatkov in njihovo pretvorbo v strukturirano obliko.
 </dd>
-<dt>4) Vizualizacija / Človeški uvidi</dt>
+<dt>4) Vizualizacija / Človeška spoznanja</dt>
 <dd>
-Za razumevanje podatkov jih moramo pogosto vizualizirati. Če imamo na voljo različne tehnike vizualizacije, lahko poiščemo ustrezen prikaz, ki nam pomaga priti do spoznanja. Podatkovni znanstvenik mora pogosto »igrati se s podatki«: večkrat jih vizualizirati in iskati povezave. Za preverjanje hipoteze ali dokazovanje korelacije med različnimi podatki lahko uporabimo tudi statistične metode.   
+Za razumevanje podatkov jih moramo pogosto vizualizirati. Različne vizualizacije lahko razkrijejo vzorce, vrzeli ali presenetljive vrednosti. Statistične tehnike pomagajo preverjati hipoteze in kvantificirati povezanosti, vendar opažena korelacija ne dokazuje vzročnosti.
 </dd>
 <dt>5) Učenje napovednega modela</dt>
 <dd>
-Ker je končni cilj podatkovne znanosti omogočiti sprejemanje odločitev na podlagi podatkov, lahko uporabimo tehnike <a href="http://github.com/microsoft/ml-for-beginners">strojnega učenja</a> za izdelavo napovednega modela. Nato ga lahko uporabimo za napovedi na podlagi novih naborov podatkov s podobno strukturo.
+Ker je končni cilj podatkovne znanosti sprejemanje odločitev na podlagi podatkov, bomo morda želeli uporabiti tehnike <a href="http://github.com/microsoft/ml-for-beginners">strojnega učenja</a> za izdelavo napovednega modela. Nato lahko z njim napovedujemo na podlagi novih naborov podatkov s podobnimi strukturami.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Začnemo lahko z vprašanjem: »Kaj lahko digitaliziramo?« Najpreprosteje bi bi
 
 Ko začnemo analizirati rezultate testov z vprašanji izbirnega tipa, lahko poskusimo ugotoviti, katere koncepte učenci težko razumejo, in te informacije uporabimo za izboljšanje vsebine. Da bi to dosegli, moramo teste zasnovati tako, da se vsako vprašanje nanaša na določen koncept ali sklop znanja.
 
-Če želimo analizo še bolj zaplesti, lahko primerjamo čas, porabljen za posamezen modul, s starostno skupino učencev. Morda bomo ugotovili, da nekatere starostne skupine za dokončanje modula potrebujejo neprimerno veliko časa ali da učenci odnehajo, še preden ga dokončajo. To nam lahko pomaga pri pripravi starostnih priporočil za modul in zmanjšanju nezadovoljstva zaradi napačnih pričakovanj.
+Prav tako bi lahko primerjali vzorce dokončanja glede na učne pogoje, kot sta vrsta naprave ali dostop do mirnega prostora za učenje, kadar je te podatke mogoče ustrezno zbrati. Sam čas dokončanja ne meri sposobnosti: nanj lahko vplivajo predhodne izkušnje, dostopnost, prekinitve in povezljivost. Meritve združite s prostovoljnimi povratnimi informacijami učečih se, preden spremenite tečaj, namesto da učeče se izključujete na podlagi starosti ali druge demografske kategorije.
+
+## Učni cilji in predpogoji
+
+Opisali boste proces podatkovne znanosti, razlikovali med opažanjem in utemeljenim sklepom ter sledili besedilnemu primeru od pridobivanja do vizualizacije. Predhodno znanje statistike ni potrebno; osnovno znanje Pythona je koristno za izbirni zvezek. Uporabite glavni [namestitveni vodnik](../../INSTALLATION.md).
+
+Pred zbiranjem podatkov določite namen, dovoljenja in obdobje hrambe. Uporabna analiza se lahko konča z jasno vizualizacijo ali odločitvijo; učenje napovednega modela ni vedno potrebno.
 
 ## 🚀 Izziv
+
+### Nastavitev in pričakovani rezultat
+
+Sledite glavnemu [vodniku za namestitev](../../INSTALLATION.md) in namestite njegove odvisnosti, preden izberete jedro svojega zvezka. Vsak zvezek zaženite iz njegovega imenika. Dostop do Wikipedije v živo je privzeto zahtevan; v zvezku je pojasnjeno, kako zagotoviti shranjeni članek HTML z `WIKIPEDIA_HTML` ko nimate povezave. Nedostopen članek pomeni blokiran korak pridobivanja, ne pa uspešne analize brez podatkov.
+
+Beležnica ustvari neprazno besedilo članka, ocene ključnih besed, stolpčni grafikon in oblak besed v `outputs` (ali `COURSE_OUTPUT_DIR`). Nikoli ne prepiše sledene ilustracije. [referenčna beležnica](solution/notebook.ipynb) analizira strojno učenje; razvrstitve so odvisne od pridobljenega članka. Primerjajte vsaj tri besedne zveze in pojasnite, zakaj ocena ključne besede ni znanstveni sklep.
 
 V tem izzivu bomo s pomočjo besedil poskusili poiskati koncepte, povezane s področjem podatkovne znanosti. Prenesli in obdelali bomo članek Wikipedije o podatkovni znanosti, nato pa ustvarili oblak besed, kot je ta:
 

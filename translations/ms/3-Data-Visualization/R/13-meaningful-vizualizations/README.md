@@ -1,173 +1,171 @@
-# Membuat Visualisasi yang Bermakna
+# Menghasilkan Visualisasi yang Bermakna
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ms/13-MeaningfulViz.4db6f1997e519908.webp)|
+|![ Nota lakaran oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ms/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Visualisasi yang Bermakna - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
+| Visualisasi Bermakna - _Nota lakaran oleh [@nitya](https://twitter.com/nitya)_ |
 
-> "Jika anda menyeksa data cukup lama, ia akan mengaku apa sahaja" -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> "Jika anda menyeksa data cukup lama, data itu akan mengaku apa sahaja" -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-Salah satu kemahiran asas seorang saintis data adalah keupayaan untuk mencipta visualisasi data yang bermakna yang membantu menjawab soalan yang anda ada. Sebelum memvisualisasikan data anda, anda perlu memastikan bahawa ia telah dibersihkan dan disediakan, seperti yang telah anda lakukan dalam pelajaran sebelumnya. Selepas itu, anda boleh mula memutuskan cara terbaik untuk mempersembahkan data tersebut.
+Salah satu kemahiran asas seorang saintis data ialah keupayaan menghasilkan visualisasi data yang bermakna untuk membantu menjawab soalan yang mungkin anda ada. Sebelum memvisualisasikan data, anda perlu memastikan data itu telah dibersihkan dan disediakan, seperti yang anda lakukan dalam pelajaran terdahulu. Selepas itu, anda boleh mula menentukan cara terbaik untuk mempersembahkan data tersebut.
 
-Dalam pelajaran ini, anda akan mengkaji:
+Dalam pelajaran ini, anda akan mengulang kaji:
 
 1. Cara memilih jenis carta yang sesuai
 2. Cara mengelakkan carta yang mengelirukan
 3. Cara bekerja dengan warna
-4. Cara menggayakan carta anda untuk kebolehbacaan
-5. Cara membina penyelesaian carta animasi atau 3D
+4. Cara menggayakan carta agar mudah dibaca
+5. Bila animasi atau 3D membantu, dan bila ia mengaburkan data
 6. Cara membina visualisasi yang kreatif
 
-## [Kuiz Pra-Kuliah](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Kuiz Pra-Kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
-## Memilih jenis carta yang sesuai
+## Pilih jenis carta yang sesuai
 
-Dalam pelajaran sebelumnya, anda telah bereksperimen dengan membina pelbagai jenis visualisasi data yang menarik menggunakan Matplotlib dan Seaborn untuk carta. Secara umum, anda boleh memilih [jenis carta yang sesuai](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) untuk soalan yang anda tanyakan menggunakan jadual ini:
+Dalam pelajaran terdahulu, anda menggunakan ggplot2 dan R asas untuk menghasilkan carta. Pilih [jenis carta yang sesuai](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) untuk soalan yang anda ajukan menggunakan jadual ini:
 
-| Anda perlu:                | Anda patut gunakan:             |
+| Keperluan anda:               | Jenis yang patut digunakan:                 |
 | -------------------------- | ------------------------------- |
-| Menunjukkan trend data dari masa ke masa | Garis                          |
-| Membandingkan kategori     | Bar, Pai                        |
-| Membandingkan jumlah       | Pai, Bar Bertindan              |
-| Menunjukkan hubungan       | Scatter, Garis, Facet, Dual Line|
-| Menunjukkan taburan        | Scatter, Histogram, Box         |
-| Menunjukkan perkadaran     | Pai, Donut, Waffle              |
+| Menunjukkan trend data dari semasa ke semasa | Garis                            |
+| Membandingkan kategori         | Bar dengan garis dasar sifar        |
+| Membandingkan jumlah dan bahagiannya   | Bar, Bar Bertindan                |
+| Menunjukkan hubungan         | Serakan; gunakan faset untuk membandingkan kumpulan |
+| Menunjukkan taburan         | Histogram, Kotak, Biola          |
+| Menunjukkan perkadaran           | Bar; Pai, Donat atau Wafel untuk beberapa bahagian daripada satu keseluruhan |
 
-> ✅ Bergantung pada komposisi data anda, anda mungkin perlu menukarnya daripada teks kepada angka untuk menyokong carta tertentu.
+> ✅ Tukar teks angka kepada nombor sebelum memplot, dan semak unit serta nilai yang hilang. Gunakan garis hanya apabila menghubungkan pemerhatian mempunyai makna, seperti dalam jujukan masa; nama kategori tidak secara automatik membentuk skala berterusan.
 
-## Mengelakkan penipuan
+## Elakkan penipuan
 
-Walaupun seorang saintis data berhati-hati memilih carta yang sesuai untuk data yang betul, terdapat banyak cara data boleh dipaparkan untuk membuktikan sesuatu, sering kali dengan mengorbankan integriti data itu sendiri. Terdapat banyak contoh carta dan infografik yang mengelirukan!
+Walaupun saintis data berhati-hati memilih carta yang sesuai untuk data yang betul, terdapat banyak cara untuk memaparkan data bagi membuktikan sesuatu perkara, selalunya dengan mengorbankan ketepatan data itu sendiri. Terdapat banyak contoh carta dan infografik yang mengelirukan!
 
-[![Bagaimana Carta Menipu oleh Alberto Cairo](../../../../../translated_images/ms/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "Bagaimana carta menipu")
+[![How Charts Lie oleh Alberto Cairo](../../../../../translated_images/ms/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 Klik imej di atas untuk ceramah persidangan tentang carta yang mengelirukan
+> 🎥 Klik imej di atas untuk menonton ceramah persidangan tentang carta yang mengelirukan
 
-Carta ini membalikkan paksi X untuk menunjukkan kebalikan daripada kebenaran, berdasarkan tarikh:
+Carta ini membalikkan paksi X untuk menunjukkan perkara yang bertentangan dengan kebenaran berdasarkan tarikh:
 
 ![carta buruk 1](../../../../../translated_images/ms/bad-chart-1.596bc93425a8ac30.webp)
 
-[Carta ini](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) lebih mengelirukan, kerana mata tertarik ke kanan untuk menyimpulkan bahawa, dari masa ke masa, kes COVID telah menurun di pelbagai daerah. Sebenarnya, jika anda melihat dengan teliti pada tarikh, anda akan mendapati bahawa ia telah disusun semula untuk memberikan trend menurun yang mengelirukan.
+[Carta ini](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) lebih mengelirukan lagi, kerana mata tertarik ke kanan lalu menyimpulkan bahawa kes COVID di pelbagai daerah menurun dari semasa ke semasa. Sebenarnya, jika anda melihat tarikh dengan teliti, anda akan mendapati tarikh itu telah disusun semula untuk menghasilkan trend menurun yang mengelirukan tersebut.
 
 ![carta buruk 2](../../../../../translated_images/ms/bad-chart-2.62edf4d2f30f4e51.webp)
 
-Contoh terkenal ini menggunakan warna DAN paksi Y yang terbalik untuk menipu: bukannya menyimpulkan bahawa kematian akibat senjata meningkat selepas penggubalan undang-undang mesra senjata, mata sebenarnya tertipu untuk berfikir sebaliknya:
+Contoh ini menggunakan warna dan paksi menegak yang diterbalikkan: jumlah kematian yang lebih tinggi kelihatan lebih rendah pada halaman. Ini boleh membuatkan peningkatan kelihatan seperti penurunan. Masa penguatkuasaan undang-undang pada carta itu sahaja tidak membuktikan bahawa undang-undang tersebut menyebabkan perubahan:
 
 ![carta buruk 3](../../../../../translated_images/ms/bad-chart-3.e201e2e915a230bc.webp)
 
-Carta pelik ini menunjukkan bagaimana perkadaran boleh dimanipulasi, dengan kesan yang lucu:
+Carta pelik ini menunjukkan bagaimana perkadaran boleh dimanipulasi sehingga menghasilkan kesan yang menggelikan:
 
 ![carta buruk 4](../../../../../translated_images/ms/bad-chart-4.8872b2b881ffa96c.webp)
 
-Membandingkan perkara yang tidak sebanding adalah satu lagi helah yang tidak jujur. Terdapat [laman web yang hebat](https://tylervigen.com/spurious-correlations) tentang 'korelasi palsu' yang memaparkan 'fakta' yang mengaitkan perkara seperti kadar perceraian di Maine dan penggunaan marjerin. Sebuah kumpulan Reddit juga mengumpulkan [penggunaan data yang buruk](https://www.reddit.com/r/dataisugly/top/?t=all).
+Satu **korelasi palsu** ialah perkaitan statistik yang kelihatan wujud tetapi tidak membuktikan hubungan sebab-akibat yang bermakna. [Spurious Correlations](https://tylervigen.com/spurious-correlations) menggambarkan hal ini menggunakan siri masa yang tidak berkaitan, seperti kadar perceraian dan penggunaan marjerin. Sebuah kumpulan Reddit juga mengumpulkan [carta yang mengelirukan atau mengelirukan pemahaman](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-Adalah penting untuk memahami betapa mudahnya mata boleh tertipu oleh carta yang mengelirukan. Walaupun niat saintis data adalah baik, pemilihan jenis carta yang buruk, seperti carta pai yang menunjukkan terlalu banyak kategori, boleh menjadi mengelirukan.
+Penting untuk memahami betapa mudahnya mata kita tertipu oleh carta yang mengelirukan. Walaupun niat saintis data itu baik, pemilihan jenis carta yang tidak sesuai, seperti carta pai yang menunjukkan terlalu banyak kategori, boleh mengelirukan.
 
 ## Warna
 
-Anda telah melihat dalam carta 'keganasan senjata Florida' di atas bagaimana warna boleh memberikan lapisan makna tambahan kepada carta, terutamanya yang tidak direka menggunakan perpustakaan seperti ggplot2 dan RColorBrewer yang dilengkapi dengan pelbagai perpustakaan warna dan palet yang telah disahkan. Jika anda membuat carta secara manual, lakukan sedikit kajian tentang [teori warna](https://colormatters.com/color-and-design/basic-color-theory).
+Dalam carta 'keganasan senjata api Florida' di atas, anda telah melihat bagaimana warna boleh memberikan lapisan makna tambahan pada carta, terutamanya carta yang tidak dihasilkan menggunakan pustaka seperti ggplot2 dan RColorBrewer, yang disertakan dengan pelbagai pustaka dan palet warna yang telah disemak. Jika anda membuat carta secara manual, luangkan sedikit masa untuk mengkaji [teori warna](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Sedarilah, semasa mereka bentuk carta, bahawa kebolehcapaian adalah aspek penting dalam visualisasi. Sebahagian pengguna anda mungkin buta warna - adakah carta anda dipaparkan dengan baik untuk pengguna dengan masalah penglihatan?
+> ✅ Jangan bergantung pada warna semata-mata. Tambahkan label terus, bentuk penanda atau gaya garisan yang dapat dibezakan, kontras yang mencukupi serta ringkasan teks atau jadual data. Petua alat sepatutnya melengkapi, bukannya menggantikan, maklumat yang boleh dilihat tanpa mengarahkan penuding ke atasnya.
 
-Berhati-hati semasa memilih warna untuk carta anda, kerana warna boleh menyampaikan makna yang mungkin tidak anda maksudkan. 'Pink ladies' dalam carta 'ketinggian' di atas menyampaikan makna 'feminin' yang menambah keanehan carta itu sendiri.
+Makna warna berbeza mengikut budaya dan konteks; merah tidak semestinya bermaksud bahaya, begitu juga hijau tidak semestinya bermaksud kejayaan. Terangkan pemetaan menggunakan label dan bukannya mengharapkan pembaca menekanya.
 
-Walaupun [makna warna](https://colormatters.com/color-symbolism/the-meanings-of-colors) mungkin berbeza di bahagian dunia yang berlainan, dan cenderung berubah mengikut tona warna. Secara umum, makna warna termasuk:
+Pilih palet yang sesuai dengan jenis pemboleh ubah anda:
 
-| Warna  | Makna               |
-| ------ | ------------------- |
-| merah  | kuasa               |
-| biru   | kepercayaan, kesetiaan |
-| kuning | kebahagiaan, amaran |
-| hijau  | ekologi, nasib, iri hati |
-| ungu   | kebahagiaan         |
-| jingga | keceriaan           |
+| Pemboleh ubah | Palet | Contoh |
+| --- | --- | --- |
+| Kategori tanpa susunan | Warna berbeza tanpa gambaran susunan tertentu | Spesies burung |
+| Nilai berangka tersusun | Berjujukan: peralihan jelas daripada cerah kepada gelap | Pengeluaran daripada rendah kepada tinggi |
+| Nilai di sekitar titik tengah yang bermakna | Mencapah: dua arah menjauhi pusat neutral | Perubahan di bawah atau di atas sifar |
 
-Jika anda ditugaskan untuk membina carta dengan warna tersuai, pastikan carta anda boleh diakses dan warna yang anda pilih selaras dengan makna yang ingin anda sampaikan.
+## Menggayakan carta agar mudah dibaca
 
-## Menggayakan carta anda untuk kebolehbacaan
+Carta tidak bermakna jika tidak boleh dibaca. Pilih saiz yang memastikan label mudah dibaca. Jika pemboleh ubah kategori mempunyai banyak label yang panjang, seperti nama negeri, gunakan bar mendatar atau bahagikan carta kepada panel yang lebih kecil.
 
-Carta tidak bermakna jika ia tidak boleh dibaca! Luangkan masa untuk mempertimbangkan gaya lebar dan tinggi carta anda supaya ia berskala baik dengan data anda. Jika satu pembolehubah (seperti semua 50 negeri) perlu dipaparkan, tunjukkan secara menegak pada paksi Y jika boleh untuk mengelakkan carta yang perlu ditatal secara mendatar.
+Labelkan paksi anda, sediakan petunjuk jika perlu, dan tawarkan petua alat agar data lebih mudah difahami.
 
-Labelkan paksi anda, sediakan legenda jika perlu, dan tawarkan tooltip untuk pemahaman data yang lebih baik.
+Jika label panjang, cuba balut teksnya sebelum memutarkannya. Pakej pilihan [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) boleh memplot data tiga dimensi, tetapi perspektif boleh menyembunyikan titik dan memesongkan perbandingan. Utamakan paparan dua dimensi atau panel kecil melainkan dimensi ketiga menjawab soalan anda. Pelajaran ini tidak memerlukan pemasangan plot3D.
 
-Jika data anda berbentuk teks dan panjang pada paksi X, anda boleh memiringkan teks untuk kebolehbacaan yang lebih baik. [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) menawarkan pemplotan 3D, jika data anda menyokongnya. Visualisasi data yang canggih boleh dihasilkan menggunakan ini.
-
-![plot 3d](../../../../../translated_images/ms/3d.db1734c151eee87d.webp)
+![plot 3D](../../../../../translated_images/ms/3d.db1734c151eee87d.webp)
 
 ## Paparan carta animasi dan 3D
 
-Beberapa visualisasi data terbaik hari ini adalah animasi. Shirley Wu mempunyai visualisasi yang menakjubkan menggunakan D3, seperti '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', di mana setiap bunga adalah visualisasi sebuah filem. Contoh lain untuk Guardian ialah 'bussed out', pengalaman interaktif yang menggabungkan visualisasi dengan Greensock dan D3 serta format artikel scrollytelling untuk menunjukkan bagaimana NYC menangani masalah gelandangan dengan menghantar orang keluar dari bandar.
+Animasi boleh membantu pembaca mengikuti peralihan, tetapi juga boleh mengganggu perhatian atau menyukarkan mereka mengingati perbandingan. Sediakan kawalan jeda, hormati pilihan untuk mengurangkan gerakan, dan berikan ringkasan statik apabila mereka bentuk carta animasi.
 
-![busing](../../../../../translated_images/ms/busing.8157cf1bc89a3f65.webp)
+Contoh sejarah ialah *Bussed Out*, milik Guardian, yang menggabungkan peta dan carta interaktif dengan artikel yang menatal untuk menyiasat program pemindahan individu yang mengalami kehilangan tempat tinggal ke seluruh Amerika Syarikat. Anggap ini sebagai contoh penceritaan, bukannya panduan persediaan pustaka semasa.
+
+![pemindahan menggunakan bas](../../../../../translated_images/ms/busing.8157cf1bc89a3f65.webp)
 
 > "Bussed Out: How America Moves its Homeless" daripada [the Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Visualisasi oleh Nadieh Bremer & Shirley Wu
 
-Walaupun pelajaran ini tidak mencukupi untuk mengajar perpustakaan visualisasi yang kuat ini secara mendalam, cuba gunakan D3 dalam aplikasi Vue.js menggunakan perpustakaan untuk memaparkan visualisasi buku "Dangerous Liaisons" sebagai rangkaian sosial animasi.
+Pelajaran ini tidak cukup mendalam untuk mengajar penggunaan pustaka visualisasi berkuasa ini, tetapi cubalah D3 dalam aplikasi Vue.js menggunakan pustaka untuk memaparkan visualisasi buku "Dangerous Liaisons" sebagai rangkaian sosial animasi.
 
-> "Les Liaisons Dangereuses" ialah novel epistolari, atau novel yang disampaikan sebagai siri surat. Ditulis pada tahun 1782 oleh Choderlos de Laclos, ia menceritakan kisah manuver sosial yang kejam dan tidak bermoral oleh dua protagonis yang bersaing dalam kalangan bangsawan Perancis pada akhir abad ke-18, Vicomte de Valmont dan Marquise de Merteuil. Kedua-duanya akhirnya menemui kehancuran, tetapi tidak sebelum menyebabkan kerosakan sosial yang besar. Novel ini berkembang sebagai siri surat yang ditulis kepada pelbagai orang dalam lingkaran mereka, merancang balas dendam atau sekadar untuk mencetuskan masalah. Cipta visualisasi surat-surat ini untuk mengenal pasti tokoh utama naratif secara visual.
+> *Les Liaisons Dangereuses* (1782), karya Choderlos de Laclos, ialah sebuah **novel epistolari**: iaitu cerita yang disampaikan melalui surat. Watak-wataknya termasuk Vicomte de Valmont dan Marquise de Merteuil. Memetakan pengirim dan penerima membolehkan anda meneroka siapa berkomunikasi dengan siapa tanpa menganggap graf itu sebagai gambaran lengkap cerita tersebut.
 
-Anda akan melengkapkan aplikasi web yang akan memaparkan pandangan animasi rangkaian sosial ini. Ia menggunakan perpustakaan yang dibina untuk mencipta [visual rangkaian](https://github.com/emiliorizzo/vue-d3-network) menggunakan Vue.js dan D3. Apabila aplikasi berjalan, anda boleh menarik nod di skrin untuk menyusun semula data.
+Anda akan melengkapkan aplikasi web menggunakan [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3 dan binaan keserasian Vue. Sebuah **nod** mewakili watak; satu **pautan**, atau sisi mewakili sepucuk surat. Simulasi daya menggerakkan nod untuk menghasilkan susun atur yang mudah dibaca. Menyeret nod mengubah kedudukannya, bukan data surat-menyurat yang mendasarinya. Jarak ialah pilihan susun atur, bukannya ukuran persahabatan atau kepentingan.
+
+Komponen graf yang lebih lama dikekalkan untuk latihan ini, bukan dikemukakan sebagai pelaksanaan asli Vue 3. Gunakan kebergantungan projek yang disertakan dan bukannya menggantikannya dengan versi daripada tutorial luaran. Paparan animasi ini tidak menyediakan alternatif kebolehcapaian yang lengkap: sertakan jadual pengirim–penerima dan ringkasan teks apabila menyesuaikannya untuk orang lain.
 
 ![liaisons](../../../../../translated_images/ms/liaisons.90ce7360bcf84765.webp)
 
 ## Projek: Bina carta untuk menunjukkan rangkaian menggunakan D3.js
 
-> Folder pelajaran ini termasuk folder `solution` di mana anda boleh menemui projek yang telah siap, untuk rujukan anda.
+> Laluan R ini berkongsi [rangka permulaan](../../13-meaningful-visualizations/starter/README.md) dan [penyelesaian](../../13-meaningful-visualizations/solution/README.md) dengan laluan Python; tiada aplikasi web setempat yang berasingan.
 
-1. Ikuti arahan dalam fail README.md di folder root starter. Pastikan anda mempunyai NPM dan Node.js yang berjalan di mesin anda sebelum memasang kebergantungan projek anda.
+1. Ikuti arahan dalam README rangka permulaan bersama yang dipautkan di atas. Pastikan anda mempunyai npm dan versi Node.js yang disokong sebelum memasang kebergantungan projek.
 
-2. Buka folder `starter/src`. Anda akan menemui folder `assets` di mana terdapat fail .json dengan semua surat dari novel, bernombor, dengan anotasi 'to' dan 'from'.
+2. Buka `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Foldernya `assets` mengandungi surat-surat yang bernombor, dengan anotasi 'kepada' dan 'daripada'.
 
-3. Lengkapkan kod dalam `components/Nodes.vue` untuk membolehkan visualisasi. Cari kaedah yang dipanggil `createLinks()` dan tambahkan gelung bersarang berikut.
+3. Lengkapkan `createLinks()` dalam `components/Nodes.vue` menggunakan carian di bawah. Nama mesti sepadan dengan tepat; kedua-dua set data menggunakan secara konsisten `Cécile Volanges` (termasuk surat 1, yang ejaan asalnya ialah `Cécile de Volanges`).
 
-Gelung melalui objek .json untuk menangkap data 'to' dan 'from' untuk surat-surat dan membina objek `links` supaya perpustakaan visualisasi dapat menggunakannya:
+Bina carian daripada nama watak kepada ID nod, kemudian cipta satu entri dalam tatasusunan `links` bagi setiap surat. Tolak nama yang tidak dikenali dan bukannya menyambungkan surat secara senyap kepada watak yang salah:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Jalankan aplikasi anda dari terminal (npm run serve) dan nikmati visualisasi!
+Semak keahlian menggunakan `Map.has`: ID nod `0` adalah sah, tetapi nama yang tidak dikenali mesti menyebabkan kegagalan dan bukannya menggunakan semula titik hujung surat sebelumnya. Membina semula akan menggantikan tatasusunan dan bukannya menggandakan sisi. Lihat [pelajaran bersama](../../13-meaningful-visualizations/README.md) untuk arahan regresi graf dan jangkaan 176 pautan merentasi 15 nod.
+
+Jalankan `npm run serve` daripada direktori rangka permulaan bersama dan periksa graf. Bandingkan beberapa pautan dengan rekod surat sebelum mentafsir rangkaian tersebut.
 
 ## 🚀 Cabaran
 
-Jelajahi internet untuk mencari visualisasi yang mengelirukan. Bagaimana penulis menipu pengguna, dan adakah ia disengajakan? Cuba betulkan visualisasi tersebut untuk menunjukkan bagaimana ia sepatutnya kelihatan.
+Jelajahi internet untuk menemui visualisasi yang mengelirukan. Bagaimanakah pengarang memperdaya pengguna, dan adakah hal itu disengajakan? Cuba betulkan visualisasi tersebut untuk menunjukkan rupa yang sepatutnya.
 
-## [Kuiz Pasca-Kuliah](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Kuiz pasca kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-## Ulasan & Kajian Kendiri
+## Ulang Kaji & Pembelajaran Kendiri
 
-Berikut adalah beberapa artikel untuk dibaca tentang visualisasi data yang mengelirukan:
+Berikut ialah beberapa artikel untuk dibaca tentang visualisasi data yang mengelirukan:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Lihat visualisasi menarik ini untuk aset dan artifak sejarah:
+Terokai visualisasi aset dan artifak bersejarah ini:
 
 https://handbook.pubpub.org/
 
-Baca artikel ini tentang bagaimana animasi boleh meningkatkan visualisasi anda:
+Teliti artikel ini tentang cara animasi dapat mempertingkatkan visualisasi anda:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## Tugasan
 
-[Bina visualisasi tersuai anda sendiri](assignment.md)
+[Bina visualisasi tersuai anda sendiri](../../13-meaningful-visualizations/assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

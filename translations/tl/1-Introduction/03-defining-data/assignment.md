@@ -1,28 +1,20 @@
-# Pag-uuri ng Mga Dataset
+# Pag-uuri ng mga Dataset
 
-## Mga Panuto
+## Mga Tagubilin
 
-Sundin ang mga tanong sa assignment na ito upang tukuyin at uriin ang data gamit ang isa sa bawat uri ng sumusunod na data:
+Sundin ang mga panuto sa gawaing ito upang tukuyin at uriin ang datos gamit ang tig-iisang uri mula sa bawat isa sa mga sumusunod na kategorya ng datos:
 
-**Mga Uri ng Estruktura**: Structured, Semi-Structured, o Unstructured
+**Mga Uri ng Istruktura**: Nakabalangkas, Bahagyang Nakabalangkas, o Hindi Nakabalangkas
 
-**Mga Uri ng Halaga**: Qualitative o Quantitative 
+**Mga Uri ng Halaga**: Kwalitatibo o Kwantitatibo 
 
-**Mga Uri ng Pinagmulan**: Primary o Secondary
+**Mga Uri ng Pinagmulan**: Pangunahin o Pangalawa
 
-1. Ang isang kumpanya ay nakuha at ngayon ay may parent company. Ang mga data scientist ay nakatanggap ng spreadsheet ng mga numero ng telepono ng customer mula sa parent company. 
+Sabihin kung kaninong pananaw ang ginagamit mo at kung aling mga field ang inuuri mo. Magbigay ng isang pangungusap na dahilan para sa bawat pagpili; katanggap-tanggap ang mga field na may halong uri at mga alternatibong may matibay na batayan. Hindi sapat ang file extension lamang upang matukoy ang sagot.
 
-Uri ng Estruktura:
+1. Nabili ang isang kumpanya at nagkaroon ito ng pangunahing kumpanya. Nakatanggap ang mga data scientist ng spreadsheet ng mga numero ng telepono ng customer mula sa pangunahing kumpanya. 
 
-Uri ng Halaga: 
-
-Uri ng Pinagmulan: 
-
----
-
-2. Ang isang smart watch ay nangongolekta ng data ng heart rate mula sa nagsusuot nito, at ang raw data ay nasa JSON format.
-
-Uri ng Estruktura:
+Uri ng Istruktura:
 
 Uri ng Halaga: 
 
@@ -30,19 +22,9 @@ Uri ng Pinagmulan:
 
 ---
 
-3. Isang workplace survey ng morale ng empleyado na nakaimbak sa isang CSV file. 
+2. Nangongolekta ng datos tungkol sa tibok ng puso ng nagsusuot ang isang smart watch, at nasa JSON format ang hilaw na datos.
 
-Uri ng Estruktura:
-
-Uri ng Halaga: 
-
-Uri ng Pinagmulan: 
-
----
-
-4. Ang mga astrophysicist ay nag-a-access sa isang database ng mga galaxy na nakolekta ng isang space probe. Ang data ay naglalaman ng bilang ng mga planeta sa bawat galaxy.
-
-Uri ng Estruktura:
+Uri ng Istruktura:
 
 Uri ng Halaga: 
 
@@ -50,21 +32,51 @@ Uri ng Pinagmulan:
 
 ---
 
-5. Ang isang personal finance app ay gumagamit ng APIs upang kumonekta sa mga financial account ng user upang kalkulahin ang kanilang net worth. Makikita nila ang lahat ng kanilang mga transaksyon sa format na mga row at column na kahawig ng isang spreadsheet.
+3. Isang survey sa lugar ng trabaho tungkol sa moral ng mga empleyado na nakaimbak sa CSV file. 
 
-Uri ng Estruktura:
+Uri ng Istruktura:
 
 Uri ng Halaga: 
 
 Uri ng Pinagmulan: 
 
-## Rubric
+---
 
-Napakahusay | Katamtaman | Kailangan ng Pagpapabuti
+4. Ina-access ng mga astrophysicist ang isang database ng mga kalawakan na nakolekta ng isang space probe. Nilalaman ng datos ang bilang ng mga planeta sa bawat kalawakan.
+
+Uri ng Istruktura:
+
+Uri ng Halaga: 
+
+Uri ng Pinagmulan: 
+
+---
+
+5. Gumagamit ang isang personal finance app ng mga API upang kumonekta sa mga account pinansyal ng user at kalkulahin ang kanilang net worth. Makikita nila ang lahat ng transaksyon sa mga row at column, sa format na kahawig ng spreadsheet.
+
+Uri ng Istruktura:
+
+Uri ng Halaga: 
+
+Uri ng Pinagmulan: 
+
+## Rubrik
+
+Napakahusay | Sapat | Nangangailangan ng Pagpapabuti
 --- | --- | -- |
-Tama ang pagkakakilala sa lahat ng estruktura, halaga, at pinagmulan |Tama ang pagkakakilala sa 3 estruktura, halaga, at pinagmulan|Tama ang pagkakakilala sa 2 o mas kaunti sa estruktura, halaga, at pinagmulan|
+Nauri ang lahat ng limang sitwasyon, naipaliwanag ang mga uri ng field at pananaw ng mananaliksik, at nabigyang-katwiran ang mga hindi tiyak na bahagi | Nagbigay ng mga klasipikasyong may matibay na batayan at mga dahilan para sa hindi bababa sa tatlong sitwasyon | Nagbigay ng mga label na walang sapat na batayan o tumalakay sa mas kaunti sa tatlong sitwasyon |
+
+## Pangangatwiran bilang sanggunian
+
+1. **Mga numero ng telepono ng customer**: nakabalangkas na spreadsheet; mga kwalitatibong identifier; pangalawa para sa mga analyst na tumanggap nito. Walang kabuluhan ang aritmetika sa mga numero ng telepono.
+2. **Mga sukat mula sa relo**: bahagyang nakabalangkas na JSON (o nakabalangkas kung ipinapatupad ang nakapirming schema); kwantitatibong tibok ng puso kasama ang mga timestamp na temporal; pangunahin para sa nagsusuot na nangongolekta ng mga sukat para sa pag-aaral na ito, at pangalawa para sa mananaliksik na muling gagamit sa mga ito.
+3. **Survey tungkol sa moral ng mga empleyado**: nakabalangkas na CSV; mga kategoryang ordinal para sa mga iskala ng rating at kwalitatibong malayang teksto. Nangangailangan ng makatwirang pagsusuri ang mga score sa halip na ipagpalagay na magkakapantay ang pagitan ng mga kategorya. Pangunahin ito para sa pangkat na nagsasagawa ng survey; pangalawa kapag muling ginamit.
+4. **Database ng mga kalawakan**: nakabalangkas na talahanayan; mga kwantitatibong bilang kasama ang mga kategoryang identifier ng kalawakan; pangunahin para sa pag-aaral ng misyon na nangongolekta ng datos, at pangalawa para sa iba pang mga analyst. Hiwalay na usapin sa kalidad ng datos kung talagang sinusuportahan ng mga sukat ang nakasaad na bilang ng mga planeta.
+5. **Finance app**: nakabalangkas na talahanayan ng transaksyon na naglalaman ng mga kwantitatibong halaga, mga kwalitatibong identifier ng account, at mga petsang temporal. Karaniwan itong pangalawa para sa pagsusuri ng app dahil ang bangko ang nangolekta ng mga transaksyon.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

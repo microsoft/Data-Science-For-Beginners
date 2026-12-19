@@ -1,99 +1,125 @@
-# Johdanto pilvipohjaiseen data-analytiikkaan
+# Johdanto pilvipohjaiseen datatieteeseen
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/17-DataScience-Cloud.0df76ac874805c14.webp)|
+|![ Luonnosmuistiinpano: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
-| Data-analytiikka pilvessä: Johdanto - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Datatiede pilvessä: Johdanto – _Luonnosmuistiinpano: [@nitya](https://twitter.com/nitya)_ |
 
-Tässä oppitunnissa opit pilvipalveluiden perusperiaatteet, saat selville, miksi pilvipalveluiden käyttö voi olla hyödyllistä data-analytiikkaprojekteissasi, ja tarkastelemme esimerkkejä pilvessä toteutetuista data-analytiikkaprojekteista.
 
-## [Esiluentavisa](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+Tällä oppitunnilla opit pilven perusperiaatteet ja näet, miksi pilvipalveluiden käyttäminen datatiedeprojektien toteuttamiseen voi olla hyödyllistä. Tutustumme myös esimerkkeihin pilvessä toteutetuista datatiedeprojekteista. 
 
-## Mikä on pilvi?
 
-Pilvi, tai pilvipalvelut, tarkoittaa laajan valikoiman maksullisten tietotekniikkapalveluiden toimittamista internetin kautta ylläpidetyn infrastruktuurin avulla. Palveluihin kuuluu ratkaisuja, kuten tallennustilaa, tietokantoja, verkottumista, ohjelmistoja, analytiikkaa ja älykkäitä palveluita.
+## [Ennakkotietovisa](https://ff-quizzes.netlify.app/en/ds/quiz/32)
 
-Yleensä pilvipalvelut jaetaan kolmeen kategoriaan: julkinen, yksityinen ja hybridi pilvi:
 
-* Julkinen pilvi: julkinen pilvi on kolmannen osapuolen pilvipalveluntarjoajan omistama ja ylläpitämä, ja se toimittaa tietotekniikkapalveluita internetin kautta yleisölle.
-* Yksityinen pilvi: viittaa pilvipalveluihin, joita käyttää yksinomaan yksi yritys tai organisaatio, ja palvelut sekä infrastruktuuri ylläpidetään yksityisessä verkossa.
-* Hybridi pilvi: hybridi pilvi yhdistää julkisen ja yksityisen pilven. Käyttäjät voivat hyödyntää paikallista datakeskusta ja samalla ajaa dataa ja sovelluksia yhdessä tai useammassa julkisessa pilvessä.
+## Mikä pilvi on?
 
-Useimmat pilvipalvelut kuuluvat kolmeen pääkategoriaan: Infrastructure as a Service (IaaS), Platform as a Service (PaaS) ja Software as a Service (SaaS).
+Pilvi eli pilvilaskenta tarkoittaa internetin kautta käytettävissä olevia monenlaisia laskentapalveluita, joita tarjotaan infrastruktuurissa käyttöön perustuvaa maksua vastaan. Palveluihin kuuluu esimerkiksi tallennus-, tietokanta-, verkko-, ohjelmisto-, analytiikka- ja älypalveluita. 
 
-* Infrastructure as a Service (IaaS): käyttäjät vuokraavat IT-infrastruktuuria, kuten palvelimia ja virtuaalikoneita (VM), tallennustilaa, verkkoja ja käyttöjärjestelmiä.
-* Platform as a Service (PaaS): käyttäjät vuokraavat ympäristön ohjelmistojen kehittämiseen, testaamiseen, toimittamiseen ja hallintaan. Käyttäjien ei tarvitse huolehtia palvelimien, tallennustilan, verkkojen tai tietokantojen infrastruktuurin hallinnasta.
-* Software as a Service (SaaS): käyttäjät saavat pääsyn ohjelmistosovelluksiin internetin kautta tilauspohjaisesti. Käyttäjien ei tarvitse huolehtia ohjelmiston ylläpidosta, infrastruktuurista tai päivityksistä.
+Julkinen, yksityinen ja hybridipilvi erotellaan tavallisesti seuraavasti: 
+
+* Julkinen pilvi: julkisen pilven omistaa ja sitä ylläpitää kolmannen osapuolen pilvipalveluntarjoaja, joka tarjoaa laskentaresurssejaan yleisölle internetin välityksellä. 
+* Yksityinen pilvi: tarkoittaa yhden yrityksen tai organisaation yksinomaiseen käyttöön tarkoitettuja pilvilaskentaresursseja, joiden palvelut ja infrastruktuuri ylläpidetään yksityisessä verkossa. 
+* Hybridipilvi: yhdistää yksityisen pilven tai paikallisen infrastruktuurin julkisen pilven palveluihin, jolloin organisaatiot voivat valita, missä eri työkuormia ja tietoja käsitellään.
+
+Useimmat pilvilaskentapalvelut kuuluvat kolmeen luokkaan: infrastruktuuri palveluna (IaaS), alusta palveluna (PaaS) ja ohjelmisto palveluna (SaaS).
+
+* Infrastruktuuri palveluna (IaaS): käyttäjät vuokraavat IT-infrastruktuuria, kuten palvelimia ja virtuaalikoneita (VM:iä), tallennustilaa, verkkoja ja käyttöjärjestelmiä 
+* Alusta palveluna (PaaS): käyttäjät vuokraavat ympäristön ohjelmistosovellusten kehittämiseen, testaamiseen, toimittamiseen ja hallintaan. Käyttäjien ei tarvitse huolehtia kehityksessä tarvittavan palvelin-, tallennus-, verkko- ja tietokantainfrastruktuurin käyttöönotosta tai hallinnasta. 
+* Ohjelmisto palveluna (SaaS): käyttäjät saavat ohjelmistosovelluksia käyttöönsä internetin kautta tarpeen mukaan, yleensä tilauspohjaisesti. Käyttäjien ei tarvitse huolehtia sovelluksen isännöinnistä ja hallinnasta, taustalla olevasta infrastruktuurista tai ylläpidosta, kuten ohjelmistopäivityksistä ja tietoturvakorjauksista. 
 
 Suurimpia pilvipalveluntarjoajia ovat Amazon Web Services, Google Cloud Platform ja Microsoft Azure.
 
-## Miksi valita pilvi data-analytiikkaan?
+Vastuu on jaettu: vaikka palveluntarjoaja hallinnoi palvelimia ja ohjelmistojen
+päivityksiä, tarvitset silti asianmukaiset datan käyttöoikeudet ja käyttöoikeuksien hallinnan sekä päätökset
+määrityksistä ja säilytysajoista. Käyttöön perustuva maksu ei ole kulukatto.
+Tallennuksesta ja käyttöönotetusta päättelypäätepisteestä voi kertyä kuluja, vaikka
+yksikään koulutustyö ei olisi käynnissä.
 
-Kehittäjät ja IT-ammattilaiset valitsevat pilvipalvelut monista syistä, kuten:
+## Miksi valita pilvi datatieteeseen? 
 
-* Innovaatio: voit tehostaa sovelluksiasi integroimalla pilvipalveluntarjoajien kehittämiä innovatiivisia palveluita suoraan sovelluksiisi.
-* Joustavuus: maksat vain tarvitsemistasi palveluista ja voit valita laajasta palveluvalikoimasta. Maksat yleensä käytön mukaan ja voit mukauttaa palveluita tarpeidesi mukaan.
-* Budjetti: sinun ei tarvitse tehdä alkuinvestointeja laitteistojen ja ohjelmistojen hankintaan tai datakeskusten perustamiseen ja ylläpitoon – maksat vain käytöstä.
-* Skaalautuvuus: resurssit voivat skaalautua projektisi tarpeiden mukaan, mikä tarkoittaa, että sovelluksesi voivat käyttää enemmän tai vähemmän laskentatehoa, tallennustilaa ja kaistanleveyttä ulkoisten tekijöiden mukaan.
-* Tuottavuus: voit keskittyä liiketoimintaasi sen sijaan, että käyttäisit aikaa tehtäviin, jotka joku muu voi hoitaa, kuten datakeskusten hallintaan.
-* Luotettavuus: pilvipalvelut tarjoavat useita tapoja varmuuskopioida dataasi jatkuvasti, ja voit luoda katastrofipalautussuunnitelmia, jotta liiketoimintasi ja palvelusi pysyvät toiminnassa kriisitilanteissa.
-* Turvallisuus: voit hyödyntää käytäntöjä, teknologioita ja valvontaa, jotka vahvistavat projektisi turvallisuutta.
+Kehittäjät ja IT-ammattilaiset valitsevat pilvipalveluiden käytön monista syistä, kuten seuraavista:
 
-Nämä ovat joitakin yleisimpiä syitä, miksi ihmiset valitsevat pilvipalvelut. Nyt kun ymmärrämme paremmin, mitä pilvi on ja mitkä ovat sen tärkeimmät hyödyt, tarkastellaan tarkemmin data-analyytikoiden ja datan parissa työskentelevien kehittäjien tehtäviä sekä sitä, miten pilvi voi auttaa heitä kohtaamaan erilaisia haasteita:
+* Innovointi: voit tehostaa sovelluksiasi integroimalla niihin suoraan pilvipalveluntarjoajien luomia innovatiivisia palveluita.
+* Joustavuus: maksat vain tarvitsemistasi palveluista ja voit valita monista vaihtoehdoista. Yleensä maksat käytön mukaan ja mukautat palveluita tarpeidesi muuttuessa. 
+* Budjetti: sinun ei tarvitse tehdä alkuinvestointeja laitteiden ja ohjelmistojen hankintaan tai paikallisten datakeskusten perustamiseen ja ylläpitoon, vaan voit maksaa vain käyttämästäsi. 
+* Skaalautuvuus: resurssit voidaan skaalata projektisi tarpeiden mukaan. Sovelluksesi voivat siis käyttää enemmän tai vähemmän laskentatehoa, tallennustilaa ja kaistanleveyttä ja mukautua kulloisiinkin ulkoisiin tekijöihin. 
+* Tuottavuus: voit keskittyä liiketoimintaasi sen sijaan, että käyttäisit aikaa tehtäviin, jotka joku muu voi hoitaa, kuten datakeskusten hallintaan. 
+* Luotettavuus: pilvilaskenta tarjoaa useita tapoja varmuuskopioida tietosi jatkuvasti, ja voit laatia katastrofista palautumisen suunnitelmia, jotta liiketoimintasi ja palvelusi toimivat myös kriisiaikoina.
+* Tietoturva: voit hyödyntää käytäntöjä, teknologioita ja hallintakeinoja, jotka vahvistavat projektisi tietoturvaa. 
 
-* Suurten datamäärien tallentaminen: sen sijaan, että ostaisit, hallinnoisit ja suojaisit suuria palvelimia, voit tallentaa datasi suoraan pilveen, esimerkiksi Azure Cosmos DB:n, Azure SQL Databasen ja Azure Data Lake Storagen avulla.
-* Datan integrointi: datan integrointi on olennainen osa data-analytiikkaa, joka mahdollistaa siirtymisen datan keräämisestä toimenpiteisiin. Pilvipalveluiden tarjoamilla dataintegraatiopalveluilla voit kerätä, muuntaa ja yhdistää dataa eri lähteistä yhdeksi tietovarastoksi, esimerkiksi Data Factoryn avulla.
-* Datan käsittely: suurten datamäärien käsittely vaatii paljon laskentatehoa, eikä kaikilla ole pääsyä tarpeeksi tehokkaisiin koneisiin. Siksi monet valitsevat suoraan pilven valtavan laskentatehon ratkaisujensa suorittamiseen ja käyttöönottoon.
-* Data-analytiikkapalveluiden käyttö: pilvipalvelut, kuten Azure Synapse Analytics, Azure Stream Analytics ja Azure Databricks, auttavat muuttamaan datasi toimiviksi oivalluksiksi.
-* Koneoppimisen ja älypalveluiden käyttö: sen sijaan, että aloittaisit alusta, voit käyttää pilvipalveluntarjoajan tarjoamia koneoppimisalgoritmeja, kuten AzureML. Voit myös hyödyntää kognitiivisia palveluita, kuten puheesta tekstiksi, tekstistä puheeksi, tietokonenäköä ja paljon muuta.
+ Nämä ovat yleisimpiä syitä pilvipalveluiden käyttämiseen. Nyt kun ymmärrämme paremmin, mikä pilvi on ja mitä hyötyjä siitä on, tutustumme tarkemmin datatieteilijöiden ja datan parissa työskentelevien kehittäjien tehtäviin sekä siihen, miten pilvi voi auttaa heitä kohtaamissaan haasteissa: 
 
-## Esimerkkejä data-analytiikasta pilvessä
+* Suurten datamäärien tallentaminen: sen sijaan, että ostaisit, hallinnoisit ja suojaisit suuria palvelimia, voit tallentaa datasi suoraan pilveen esimerkiksi ratkaisuilla Azure Cosmos DB, Azure SQL Database ja Azure Data Lake Storage.
+* Datan integrointi: dataintegrointi on olennainen osa datatiedettä, sillä sen avulla datan keräämisestä voidaan siirtyä toimenpiteisiin. Pilvessä tarjottavilla dataintegrointipalveluilla voit kerätä, muuntaa ja yhdistää eri lähteistä peräisin olevaa dataa yhteen tietovarastoon Data Factoryn avulla. 
+* Datan käsittely: suurten datamäärien käsittely vaatii paljon laskentatehoa, eikä kaikilla ole siihen riittävän tehokkaita koneita. Siksi monet hyödyntävät suoraan pilven valtavaa laskentatehoa ratkaisujensa suorittamiseen ja käyttöönottoon. 
+* Data-analytiikkapalveluiden käyttö: pilvipalvelut, kuten Azure Synapse Analytics, Azure Stream Analytics ja Azure Databricks, auttavat muuttamaan datasi hyödynnettäviksi havainnoiksi. 
+* Koneoppimis- ja dataälypalveluiden käyttö: alusta aloittamisen sijaan voit hyödyntää pilvipalveluntarjoajan tarjoamia koneoppimisalgoritmeja esimerkiksi AzureML-palvelun avulla. Voit käyttää myös kognitiivisia palveluita, kuten puheen muuntamista tekstiksi, tekstin muuntamista puheeksi, konenäköä ja muita palveluita.
 
-Tarkastellaan muutamia käytännön esimerkkejä.
+## Oppimistavoitteet ja esitiedot
 
-### Sosiaalisen median reaaliaikainen sentimenttianalyysi
-Aloitetaan skenaariolla, jota monet koneoppimisen aloittelijat tutkivat: sosiaalisen median sentimenttianalyysi reaaliajassa.
+Hyödynnä datan elinkaaren vaiheita selittääksesi, milloin etälaskenta ja/tallennus ovat hyödyllisiä,
+vertaa pilvipalveluiden vastuita ja kustannuksia ja tunnista, milloin paikallinen
+analyysi riittää. Tämä on lukemiseen perustuva/tutkimusoppitunti: tiliä, käyttöönottoa
+tai maksullisia resursseja ei tarvita. Seuraavat kaksi oppituntia käsittelevät Azure Machine
+Learningiä perinteisessä taulukkomuotoisen datan koneoppimisessa.
 
-Oletetaan, että ylläpidät uutismedia-sivustoa ja haluat hyödyntää reaaliaikaista dataa ymmärtääksesi, millainen sisältö kiinnostaa lukijoitasi. Tämän selvittämiseksi voit rakentaa ohjelman, joka suorittaa reaaliaikaista sentimenttianalyysiä Twitter-julkaisujen datasta aiheista, jotka ovat lukijoillesi merkityksellisiä.
+## Esimerkkejä datatieteestä pilvessä 
 
-Keskeisiä mittareita ovat tiettyihin aiheisiin liittyvien twiittien määrä (hashtagit) ja sentimentti, joka määritetään analytiikkatyökaluilla, jotka suorittavat sentimenttianalyysiä määriteltyjen aiheiden ympärillä.
+Tehdään tämä konkreettisemmaksi tarkastelemalla muutamaa tilannetta. 
+ 
+### Sosiaalisen median mielipideanalyysi reaaliajassa
 
-Projektin luomiseen tarvittavat vaiheet ovat seuraavat:
+Tämä on historiallinen arkkitehtuurikuvaus, ei suoritettava harjoitus. Tämän kurssin tarkistuksen aikaan
+11. joulukuuta 2026 (11. joulukuuta 2026), reaaliaikainen X/Twitter-data edellyttää erikseen
+vahvistettua API-käyttöoikeutta, käyttöehtojen ja yksityisyyden huomioimista,/suostumukseen liittyviä päätöksiä ja hinnoittelun selvittämistä. Azuren suoratoisto-
+resursseista voi myös kertyä kuluja. Älä ota niitä käyttöön tämän oppitunnin tutkimus
+tehtävää varten; käsittele suunnittelua käyttämällä asianmukaisesti lisensoitua staattista esimerkkiaineistoa.
 
-* Luo tapahtumakeskus syötteen suoratoistoon, joka kerää dataa Twitteristä.
-* Määritä ja käynnistä Twitter-asiakassovellus, joka kutsuu Twitterin suoratoisto-API:ta.
-* Luo Stream Analytics -työ.
-* Määritä työn syöte ja kysely.
-* Luo ulostulosäilö ja määritä työn ulostulo.
-* Käynnistä työ.
+Aloitamme tilanteesta, jota koneoppimista opiskelevat usein tarkastelevat: sosiaalisen median mielipideanalyysistä reaaliajassa. 
+
+Oletetaan, että ylläpidät uutismediasivustoa ja haluat hyödyntää reaaliaikaista dataa selvittääksesi, mistä sisällöstä lukijasi saattaisivat olla kiinnostuneita. Voit selvittää tämän rakentamalla ohjelman, joka analysoi reaaliajassa lukijoillesi merkityksellisiä aiheita käsittelevien Twitter-julkaisujen mielipiteitä. 
+
+Keskeisiä seurattavia indikaattoreita ovat tiettyjä aiheita käsittelevien twiittien määrä (hashtagit) ja mielipiteet, jotka selvitetään analytiikkatyökaluilla, jotka tekevät mielipideanalyysin määritellyistä aiheista. 
+
+Projektin toteuttamiseen tarvitaan seuraavat vaiheet: 
+
+* Luo suoratoistosyötteen tapahtumakeskus, joka kerää tietoa Twitteristä 
+* Määritä ja käynnistä Twitter-asiakassovellus, joka kutsuu Twitter Streaming -rajapintoja 
+* Luo Stream Analytics -työ 
+* Määritä työn syöte ja kysely 
+* Luo tulostuskohde ja määritä työn tuloste 
+* Käynnistä työ 
 
 Katso koko prosessi [dokumentaatiosta](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
 
-### Tieteellisten julkaisujen analyysi
-Tarkastellaan toista esimerkkiä projektista, jonka on luonut [Dmitry Soshnikov](http://soshnikov.com), yksi tämän kurssin kirjoittajista.
+### Tieteellisten artikkelien analysointi
 
-Dmitry loi työkalun, joka analysoi COVID-tutkimusjulkaisuja. Tämän projektin avulla näet, kuinka voit luoda työkalun, joka poimii tietoa tieteellisistä julkaisuista, saa oivalluksia ja auttaa tutkijoita navigoimaan suurten julkaisukokoelmien läpi tehokkaasti.
+Tutustutaan vielä toiseen esimerkkiin, jonka on luonut [Dmitry Soshnikov](http://soshnikov.com), yksi tämän opetussuunnitelman laatijoista. 
 
-Katsotaanpa projektin eri vaiheet:
+Dmitry loi työkalun, joka analysoi COVID-artikkeleita. Tutustumalla tähän projektiin näet, miten voit luoda työkalun, joka poimii tieteellisistä artikkeleista tietoa, tuottaa havaintoja ja auttaa tutkijoita selaamaan laajoja artikkelikokoelmia tehokkaasti.
 
-* Tiedon poiminta ja esikäsittely [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) -työkalulla.
-* [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) -palvelun käyttö prosessoinnin rinnakkaistamiseen.
-* Tiedon tallentaminen ja kyselyt [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) -palvelulla.
-* Interaktiivisen kojelaudan luominen tiedon tutkimiseen ja visualisointiin Power BI:n avulla.
+Tarkastellaan projektin eri vaiheita: 
 
-Katso koko prosessi [Dmitryn blogista](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/).
+* Tietojen poiminta ja esikäsittely työkalulla [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Käsittelyn rinnakkaistaminen työkalulla [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) käsittelyn rinnakkaistamiseen
+* Tietojen tallentaminen ja kyselyiden tekeminen työkalulla [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Luo vuorovaikutteinen koontinäyttö datan tutkimiseen ja visualisointiin Power BI:llä
 
-Kuten huomaat, pilvipalveluita voidaan hyödyntää monin tavoin data-analytiikassa.
+Katso koko prosessi [Dmitryn blogista](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
+ 
+Kuten huomaat, pilvipalveluita voidaan hyödyntää monin tavoin datatieteessä. 
 
-## Loppuviite
+## Alaviite
 
 Lähteet:
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  
 
-## Jälkiluentavisa
+## Lopputietovisa
 
-## [Jälkiluentavisa](https://ff-quizzes.netlify.app/en/ds/quiz/33)
+## [Lopputietovisa](https://ff-quizzes.netlify.app/en/ds/quiz/33)
 
 ## Tehtävä
 
@@ -101,5 +127,7 @@ Lähteet:
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

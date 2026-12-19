@@ -1,65 +1,69 @@
-# Vizualizuojame kiekius
+# Kiekių vizualizavimas
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Vizualizuojame kiekius - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Kiekių vizualizavimas – _Sketchnote autorė [@nitya](https://twitter.com/nitya)_ |
 
-Šioje pamokoje sužinosite, kaip naudoti vieną iš daugelio Python bibliotekų, kad sukurtumėte įdomias vizualizacijas, susijusias su kiekių koncepcija. Naudodami išvalytą duomenų rinkinį apie Minesotos paukščius, galite sužinoti daug įdomių faktų apie vietinę laukinę gamtą.  
-## [Prieš paskaitos testas](https://ff-quizzes.netlify.app/en/ds/quiz/16)
+Šioje pamokoje naudosite Python, kad palygintumėte matavimus ir suskaičiuotumėte kategorijas Minesotos paukščių rūšių duomenų rinkinyje. Kiekvienoje iš 443 eilučių aprašoma rūšis, o ne atskiras paukštis ar populiacijos tyrimas. Taip pat nagrinėsite įtartinus matavimus, užuot darę prielaidą, kad paruoštame duomenų rinkinyje nėra klaidų.
 
-## Stebėkite sparnų ilgį su Matplotlib
+## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-Puiki biblioteka, skirta kurti tiek paprastus, tiek sudėtingus grafikus ir diagramas, yra [Matplotlib](https://matplotlib.org/stable/index.html). Bendrai kalbant, duomenų vizualizavimo procesas naudojant šias bibliotekas apima duomenų rėmelio dalių identifikavimą, reikalingų transformacijų atlikimą, x ir y ašių reikšmių priskyrimą, sprendimą, kokio tipo grafiką rodyti, ir galiausiai grafiko rodymą. Matplotlib siūlo daugybę vizualizacijų, tačiau šioje pamokoje susitelkime į tas, kurios labiausiai tinka kiekių vizualizavimui: linijinius grafikus, sklaidos diagramas ir stulpelines diagramas.
+## Sparnų ilgio stebėjimas naudojant Matplotlib
 
-> ✅ Pasirinkite geriausią grafiką, atitinkantį jūsų duomenų struktūrą ir pasakojimą, kurį norite perteikti.  
-> - Norint analizuoti tendencijas laikui bėgant: linijinis grafikas  
-> - Norint palyginti reikšmes: stulpelinė, kolonos, pyrago, sklaidos diagrama  
-> - Norint parodyti, kaip dalys susijusios su visuma: pyrago diagrama  
-> - Norint parodyti duomenų pasiskirstymą: sklaidos diagrama, stulpelinė diagrama  
-> - Norint parodyti tendencijas: linijinis, kolonos grafikas  
-> - Norint parodyti ryšius tarp reikšmių: linijinis grafikas, sklaidos diagrama, burbulų diagrama  
+Puiki biblioteka, skirta kurti ir paprastus, ir sudėtingus įvairių tipų grafikus bei diagramas, yra [Matplotlib](https://matplotlib.org/stable/index.html). Paprastai tariant, duomenų vizualizavimo naudojant šias bibliotekas procesas apima duomenų kadro dalių, kurias norite nagrinėti, pasirinkimą, reikalingų duomenų transformacijų atlikimą, x ir y ašių reikšmių priskyrimą, grafiko tipo pasirinkimą ir jo atvaizdavimą. Matplotlib siūlo daugybę vizualizacijų, tačiau šioje pamokoje aptarsime tas, kurios geriausiai tinka kiekiams vizualizuoti: linijines, sklaidos ir stulpelines diagramas.
 
-Jei turite duomenų rinkinį ir norite sužinoti, kiek tam tikro elemento yra įtraukta, viena iš pirmųjų užduočių bus patikrinti jo reikšmes.  
+> ✅ Pasirinkite diagramą, kuri geriausiai atitinka jūsų duomenų struktūrą ir norimą perteikti mintį. 
+>
+> - Tendencijoms laikui bėgant analizuoti: linijinė diagrama
+> - Kategorijų reikšmėms palyginti: juostinė arba stulpelinė diagrama
+> - Dalių ir visumos santykiui parodyti: skritulinė diagrama
+> - Skaitinių duomenų pasiskirstymui parodyti: histograma arba dėžutės diagrama
+> - Dviejų matavimų tarpusavio ryšiui parodyti: sklaidos diagrama
 
-✅ Yra puikių „cheat sheet“ dokumentų, skirtų Matplotlib, [čia](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
+Jei turite duomenų rinkinį ir norite sužinoti, kiek jame yra tam tikro elemento, viena pirmųjų užduočių bus peržiūrėti jo reikšmes. 
 
-## Sukurkite linijinį grafiką apie paukščių sparnų ilgius
+✅ Yra labai gerų Matplotlib „špargalkių“ [čia](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
 
-Atidarykite `notebook.ipynb` failą šios pamokos aplanko šaknyje ir pridėkite langelį.
+## Sukurkite linijinę diagramą, vaizduojančią paukščių sparnų ilgio reikšmes
 
-> Pastaba: duomenys saugomi šio repo šaknyje `/data` aplanke.
+Atidarykite `notebook.ipynb` failą, esantį šios pamokos aplanko šakniniame kataloge, ir pridėkite langelį.
+
+> Pastaba: duomenys saugomi šios saugyklos šakniniame kataloge, aplanke `/data` .
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
 birds = pd.read_csv('../../data/birds.csv')
 birds.head()
-```  
-Šie duomenys yra tekstų ir skaičių mišinys:
+```
 
-|      | Pavadinimas                  | MokslinisPavadinimas   | Kategorija            | Būrys        | Šeima    | Gentis      | ApsaugosStatusas     | MinIlgis | MaxIlgis | MinKūnoMasė | MaxKūnoMasė | MinSparnųIlgis | MaxSparnųIlgis |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :-----------------   | --------: | --------: | ----------: | ----------: | ----------:    | ----------:    |
-|    0 | Juodapilvis švilpikas        | Dendrocygna autumnalis | Antys/Giesmininkai/Vandens paukščiai | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76    |          94    |
-|    1 | Rausvas švilpikas            | Dendrocygna bicolor    | Antys/Giesmininkai/Vandens paukščiai | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85    |          93    |
-|    2 | Sniego žąsis                 | Anser caerulescens     | Antys/Giesmininkai/Vandens paukščiai | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135    |         165    |
-|    3 | Roso žąsis                   | Anser rossii           | Antys/Giesmininkai/Vandens paukščiai | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113    |         116    |
-|    4 | Didžioji baltakaktė žąsis    | Anser albifrons        | Antys/Giesmininkai/Vandens paukščiai | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130    |         165    |
+Šiuos duomenis sudaro tekstas ir skaičiai:
 
-Pradėkime nuo kai kurių skaitinių duomenų vizualizavimo naudojant paprastą linijinį grafiką. Tarkime, norite pamatyti šių įdomių paukščių maksimalų sparnų ilgį.
+
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Pavaizduokime didžiausias sparnų ilgio reikšmes. Ši pirmoji linija jungia eilutes tokia tvarka, kokia jos pateiktos duomenų rinkinyje, o ne pagal laiką: jungiamieji segmentai tėra grafiko demonstracija, o ne tendencijos įrodymas. Ilgius ir sparnų ilgius laikome centimetrais (cm), o kūno masę – gramais (g); įtartinas reikšmes panagrinėsime toliau.
 
 ```python
 wingspan = birds['MaxWingspan'] 
 wingspan.plot()
-```  
-![Max Sparnų Ilgis](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-02.png)
-
-Ką pastebite iš karto? Atrodo, kad yra bent vienas išskirtinis atvejis – tai gana įspūdingas sparnų ilgis! 2300 centimetrų sparnų ilgis prilygsta 23 metrams – ar Minesotoje skraido pterodaktiliai? Ištirkime.
-
-Nors galėtumėte greitai surūšiuoti Excel programoje, kad rastumėte tuos išskirtinius atvejus, kurie greičiausiai yra klaidos, tęskite vizualizavimo procesą dirbdami tiesiai iš grafiko.
-
-Pridėkite x ašies etiketes, kad parodytumėte, kokie paukščiai yra nagrinėjami:
-
 ```
+
+![Didžiausias sparnų ilgis](../../../../translated_images/lt/max-wingspan-02.e79fd847b2640b89.webp)
+
+Ką pastebite iš karto? Atrodo, kad yra bent viena išskirtinė reikšmė – toks sparnų ilgis tikrai įspūdingas! 2300 centimetrų sparnų ilgis lygus 23 metrams – gal Minesotoje klaidžioja pterodaktiliai? Panagrinėkime.
+
+Šias neįprastas reikšmes galite rasti surikiavę matavimus programoje „Excel“. Čia nagrinėkite jas tiesiogiai diagramoje; netaisykite duomenų nepatikrinę šaltinio ir matavimo vienetų.
+
+Pridėkite x ašies žymas, kad būtų aišku, kokie paukščiai pavaizduoti:
+
+```python
 plt.title('Max Wingspan in Centimeters')
 plt.ylabel('Wingspan (CM)')
 plt.xlabel('Birds')
@@ -70,10 +74,11 @@ y = birds['MaxWingspan']
 plt.plot(x, y)
 
 plt.show()
-```  
-![sparnų ilgis su etiketėmis](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-labels-02.png)
+```
 
-Net ir pasukus etiketes 45 laipsnių kampu, jų per daug, kad būtų galima perskaityti. Išbandykime kitą strategiją: pažymėkime tik tuos išskirtinius atvejus ir nustatykime etiketes grafike. Galite naudoti sklaidos diagramą, kad būtų daugiau vietos etiketėms:
+![sparnų ilgis su žymomis](../../../../translated_images/lt/max-wingspan-labels-02.aa90e826ca49a9d1.webp)
+
+Net pasukus žymas 45 laipsnių kampu jų per daug, kad būtų galima perskaityti. Pabandykime kitą būdą: pažymėkime tik išskirtines reikšmes ir įrašykime žymas pačioje diagramoje. Kad atsirastų daugiau vietos žymoms, galite naudoti sklaidos diagramą:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -88,15 +93,17 @@ for i in range(len(birds)):
         plt.text(x, y * (1 - 0.05), birds['Name'][i], fontsize=12)
     
 plt.show()
-```  
-Kas čia vyksta? Naudojote `tick_params`, kad paslėptumėte apatines etiketes, ir tada sukūrėte ciklą per savo paukščių duomenų rinkinį. Braižydami grafiką su mažais apvaliais mėlynais taškais naudodami `bo`, patikrinote, ar yra paukščių, kurių maksimalus sparnų ilgis viršija 500, ir jei taip, šalia taško parodėte jų etiketę. Šiek tiek paslinkote etiketes y ašyje (`y * (1 - 0.05)`) ir kaip etiketę naudojote paukščio pavadinimą.
+```
 
-Ką atradote?
+Kas čia vyksta? Panaudojote `tick_params` apatinėms žymoms paslėpti, o tada sukūrėte ciklą, apdorojantį paukščių duomenų rinkinį. Diagramą pavaizdavote mažais mėlynais taškais naudodami `bo`, patikrinote, ar kurio nors paukščio didžiausias sparnų ilgis viršija 500, ir, jei taip, šalia taško parodėte jo žymą. Žymas šiek tiek paslinkote y ašies kryptimi (`y * (1 - 0.05)`) ir kaip žymą panaudojote paukščio pavadinimą.
 
-![išskirtiniai atvejai](../../../../3-Data-Visualization/09-visualization-quantities/images/labeled-wingspan-02.png)  
-## Filtruokite savo duomenis
+Ką sužinojote?
 
-Tiek Plikasis erelis, tiek Prerijų sakalas, nors greičiausiai labai dideli paukščiai, atrodo neteisingai pažymėti, su papildomu `0` pridėtu prie jų maksimalaus sparnų ilgio. Mažai tikėtina, kad sutiksite Plikąjį erelį su 25 metrų sparnų ilgiu, bet jei taip, praneškite mums! Sukurkime naują duomenų rėmelį be šių dviejų išskirtinių atvejų:
+![išskirtinės reikšmės](../../../../translated_images/lt/labeled-wingspan-02.6110e2d2401cd523.webp)
+
+## Filtruokite duomenis
+
+Plikasis erelis ir prerinis sakalas turi neįprastai didelius užregistruotus sparnų ilgius. Išskirtinė **reikšmė** gerokai skiriasi nuo daugumos kitų reikšmių; ji gali rodyti nesutampančius matavimo vienetus, registravimo klaidą arba tikrą stebėjimą. Vien diagrama neleidžia nustatyti, kuris variantas teisingas. Palyginimui nubraižykite grafiką laikinai praleisdami šias dvi rūšis:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -109,101 +116,107 @@ for i in range(len(birds)):
     if birds['Name'][i] not in ['Bald eagle', 'Prairie falcon']:
         plt.plot(x, y, 'bo')
 plt.show()
-```  
+```
 
-Filtruodami išskirtinius atvejus, jūsų duomenys tampa nuoseklesni ir suprantamesni.
+Šioje diagramoje laikinai neįtraukti du įtartini sparnų ilgio matavimai; tai nepakeičia `birds`. Prieš taisydami matavimus, patikrinkite vienetus šaltinyje. Skaičiuodami ir nagrinėdami ilgius palikite visus paukščius, nes šie duomenys nuo sparnų ilgio nepriklauso.
 
-![sklaidos diagrama sparnų ilgiams](../../../../3-Data-Visualization/09-visualization-quantities/images/scatterplot-wingspan-02.png)
+![sparnų ilgio sklaidos diagrama](../../../../translated_images/lt/scatterplot-wingspan-02.1c33790094ce36a7.webp)
 
-Dabar, kai turime švaresnį duomenų rinkinį bent jau sparnų ilgio atžvilgiu, sužinokime daugiau apie šiuos paukščius.
+Dabar, kai likusius sparnų ilgius lengviau palyginti, grįžkime prie viso duomenų rinkinio ir panagrinėkime kitus klausimus.
 
-Nors linijiniai ir sklaidos grafikai gali parodyti informaciją apie duomenų reikšmes ir jų pasiskirstymą, norime pagalvoti apie reikšmes, esančias šiame duomenų rinkinyje. Galėtumėte sukurti vizualizacijas, kad atsakytumėte į šiuos klausimus apie kiekius:
+Nors linijinėmis ir sklaidos diagramomis galima pateikti informaciją apie duomenų reikšmes bei jų pasiskirstymą, norime panagrinėti šiame duomenų rinkinyje esančius kiekius. Galite kurti vizualizacijas, kurios atsakytų į šiuos kiekybinius klausimus:
 
-> Kiek paukščių kategorijų yra ir kokie jų skaičiai?  
-> Kiek paukščių yra išnykę, nykstantys, reti ar paplitę?  
-> Kiek yra įvairių genčių ir būrių pagal Linėjaus terminologiją?  
-## Tyrinėkite stulpelines diagramas
+> - Kiek į sąrašą įtrauktų rūšių priklauso kiekvienai paukščių kategorijai?
+> - Kiek į sąrašą įtrauktų rūšių turi kiekvieną užregistruotą apsaugos būklę?
+> - Kiek į sąrašą įtrauktų rūšių priklauso kiekvienai genčiai arba būriui (biologinės klasifikacijos grupės)?
 
-Stulpelinės diagramos yra praktiškos, kai reikia parodyti duomenų grupes. Ištirkime paukščių kategorijas, esančias šiame duomenų rinkinyje, kad pamatytume, kuri yra dažniausia pagal skaičių.
+## Išnagrinėkite juostines diagramas
 
-Notebook faile sukurkite paprastą stulpelinę diagramą.
+Juostinės diagramos patogios, kai reikia parodyti duomenų grupes. Panagrinėkime šiame duomenų rinkinyje esančias paukščių kategorijas ir sužinokime, kuri iš jų pagal rūšių skaičių dažniausia.
 
-✅ Pastaba, galite arba filtruoti du išskirtinius paukščius, kuriuos identifikavome ankstesniame skyriuje, redaguoti jų sparnų ilgio klaidą arba palikti juos šiems pratimams, kurie nepriklauso nuo sparnų ilgio reikšmių.
+Užrašinės faile sukurkite paprastą juostinę diagramą.
 
-Jei norite sukurti stulpelinę diagramą, galite pasirinkti duomenis, į kuriuos norite sutelkti dėmesį. Stulpelinės diagramos gali būti sukurtos iš neapdorotų duomenų:
+✅ Skaičiuodami kategorijas naudokite visus 443 rūšių įrašus. Įtartinas sparnų ilgio matavimas nepaneigia rūšies kategorijos.
 
-```python
-birds.plot(x='Category',
-        kind='bar',
-        stacked=True,
-        title='Birds of Minnesota')
-
-```  
-![visi duomenys kaip stulpelinė diagrama](../../../../3-Data-Visualization/09-visualization-quantities/images/full-data-bar-02.png)
-
-Tačiau ši stulpelinė diagrama yra neįskaitoma, nes yra per daug negrupuotų duomenų. Reikia pasirinkti tik tuos duomenis, kuriuos norite braižyti, todėl pažvelkime į paukščių ilgius pagal jų kategoriją.
-
-Filtruokite savo duomenis, kad įtrauktumėte tik paukščių kategoriją.
-
-✅ Atkreipkite dėmesį, kad naudojate Pandas duomenims valdyti, o Matplotlib – diagramoms kurti.
-
-Kadangi yra daug kategorijų, galite parodyti šią diagramą vertikaliai ir pakoreguoti jos aukštį, kad tilptų visi duomenys:
+Pasirinkite aiškų matavimo vienetą turintį dydį. Suskaičiuokite kiekvienos kategorijos rūšis, o ne sudėkite ilgius ir mases, kurių prasmingai sudėti negalima:
 
 ```python
-category_count = birds.value_counts(birds['Category'].values, sort=True)
+category_count = birds['Category'].value_counts()
+category_count.plot.bar(title='Birds of Minnesota', ylabel='Number of species')
+
+```
+
+Daugybė kategorijų pavadinimų užgriozdina horizontaliąją ašį. Pasukite juostas horizontaliai, kad žymas būtų lengviau perskaityti, nekeisdami skaičių.
+
+✅ Atkreipkite dėmesį: duomenims tvarkyti naudojate Pandas, o diagramoms kurti – Matplotlib.
+
+Kadangi kategorijų daug, pateikite jų žymas vertikaliojoje ašyje ir naudokite horizontalias juostas:
+
+```python
+category_count = birds['Category'].value_counts()
 plt.rcParams['figure.figsize'] = [6, 12]
-category_count.plot.barh()
-```  
-![kategorija ir ilgis](../../../../3-Data-Visualization/09-visualization-quantities/images/category-counts-02.png)
+category_count.plot.barh(xlabel='Number of species', ylabel='Category')
+```
 
-Ši stulpelinė diagrama rodo gerą paukščių skaičiaus kiekvienoje kategorijoje vaizdą. Akimirksniu matote, kad didžiausias paukščių skaičius šiame regione yra Antys/Giesmininkai/Vandens paukščiai kategorijoje. Minesota yra „10 000 ežerų kraštas“, todėl tai nestebina!
+![kategorija ir ilgis](../../../../translated_images/lt/category-counts-02.0b9a0a4de42275ae.webp)
 
-✅ Išbandykite kitus skaičiavimus šiame duomenų rinkinyje. Ar kas nors jus nustebina?
+Ančių/žąsų/ir vandens paukščių kategorijoje yra daugiausia į sąrašą įtrauktų rūšių: 45. Tai nereiškia, kad Minesotoje šioje kategorijoje yra daugiausia atskirų paukščių; duomenų rinkinyje jų gausa nematuojama. Pateikite kategorijų skaičius lentelėje šalia diagramos, kad skaitytojai galėtų sužinoti tikslias reikšmes ir nepasikliauti vien paveikslu.
+
+✅ Išbandykite ir kitus šio duomenų rinkinio skaičiavimus. Ar kas nors nustebino?
 
 ## Duomenų palyginimas
 
-Galite išbandyti skirtingus grupuotų duomenų palyginimus, sukurdami naujas ašis. Išbandykite paukščio MaxIlgio palyginimą pagal jo kategoriją:
+Galite išbandyti įvairius grupuotų duomenų palyginimus sukurdami naujas ašis. Palyginkite paukščių didžiausią ilgį pagal kategoriją:
 
 ```python
-maxlength = birds['MaxLength']
-plt.barh(y=birds['Category'], width=maxlength)
+lengths = birds.groupby('Category').agg(MinLength=('MinLength', 'min'),
+                                       MaxLength=('MaxLength', 'max'))
+plt.barh(y=lengths.index, width=lengths['MaxLength'])
+plt.xlabel('Maximum length (cm)')
 plt.rcParams['figure.figsize'] = [6, 12]
 plt.show()
-```  
-![duomenų palyginimas](../../../../3-Data-Visualization/09-visualization-quantities/images/category-length-02.png)
+```
 
-Čia niekas nestebina: kolibriai turi mažiausią MaxIlgį, palyginti su pelikanais ar žąsimis. Gerai, kai duomenys logiškai atitinka!
+![duomenų palyginimas](../../../../translated_images/lt/category-length-02.7304bf519375c980.webp)
 
-Galite sukurti įdomesnes stulpelinių diagramų vizualizacijas, uždedami duomenis vienas ant kito. Uždėkime Minimalų ir Maksimalų Ilgį ant tam tikros paukščių kategorijos:
+Palyginkite reikšmes su tuo, ko tikitės iš šių paukščių, bet prieš priimdami rezultatą patikrinkite lentelę. Įtikinamai atrodanti diagrama neįrodo, kad pradiniai matavimai teisingi.
+
+Galite sukurti įdomesnes juostines diagramas uždėdami duomenis vienus ant kitų. Pavaizduokime konkrečios paukščių kategorijos mažiausią ir didžiausią ilgį:
 
 ```python
-minLength = birds['MinLength']
-maxLength = birds['MaxLength']
-category = birds['Category']
+minLength = lengths['MinLength']
+maxLength = lengths['MaxLength']
+category = lengths.index
 
-plt.barh(category, maxLength)
-plt.barh(category, minLength)
+plt.barh(category, maxLength, label='Longest maximum')
+plt.barh(category, minLength, label='Shortest minimum')
+plt.xlabel('Length (cm)')
+plt.legend()
 
 plt.show()
-```  
-Šiame grafike galite matyti kiekvienos paukščių kategorijos Minimalų ir Maksimalų Ilgį. Galite drąsiai teigti, kad, remiantis šiais duomenimis, kuo didesnis paukštis, tuo platesnis jo ilgio diapazonas. Įdomu!
+```
 
-![uždėti reikšmės](../../../../3-Data-Visualization/09-visualization-quantities/images/superimposed-02.png)
+Kiekvienai kategorijai pateikiama viena juosta, rodanti didžiausią ilgio maksimumą, ir kita, rodanti mažiausią minimumą. Šios kraštutinės reikšmės gali būti gautos iš skirtingų rūšių, todėl jų skirtumas nėra vieno paukščio augimo intervalas. Istorinėse iliustracijose matomos ankstesnės versijos; naudokite dabartiniame kode aiškiai nurodytą agregavimo būdą ir legendą.
+
+![viena ant kitos uždėtos reikšmės](../../../../translated_images/lt/superimposed-02.f03058536baeb2ed.webp)
 
 ## 🚀 Iššūkis
 
-Šis paukščių duomenų rinkinys siūlo daugybę informacijos apie įvairius paukščių tipus tam tikroje ekosistemoje. Paieškokite internete ir pažiūrėkite, ar galite rasti kitų paukščių duomenų rinkinių. Praktikuokite diagramų ir grafikų kūrimą apie šiuos paukščius, kad atrastumėte faktus, kurių nežinojote.
+Šiame paukščių duomenų rinkinyje gausu informacijos apie skirtingus tam tikros ekosistemos paukščius. Paieškokite internete kitų su paukščiais susijusių duomenų rinkinių. Kurkite šių paukščių diagramas ir grafikus, kad atrastumėte netikėtų faktų.
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ds/quiz/17)
+## [Testas po paskaitos](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Pirma pamoka suteikė jums informacijos apie tai, kaip naudoti Matplotlib kiekių vizualizavimui. Atlikite tyrimus apie kitus būdus dirbti su duomenų rinkiniais vizualizavimui. [Plotly](https://github.com/plotly/plotly.py) yra viena iš jų, kurios neaptarsime šiose pamokose, todėl pažiūrėkite, ką ji gali pasiūlyti.  
+Šioje pirmojoje pamokoje sužinojote, kaip naudoti Matplotlib kiekiams vizualizuoti. Pasidomėkite kitais duomenų rinkinių vizualizavimo būdais. [Plotly](https://github.com/plotly/plotly.py) yra biblioteka, kurios šiose pamokose neaptarsime, tad susipažinkite su jos galimybėmis.
+
 ## Užduotis
 
-[Linijos, Sklaidos ir Stulpeliai](assignment.md)
+[Linijos, sklaidos ir juostos](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

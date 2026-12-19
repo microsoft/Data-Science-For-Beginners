@@ -1,303 +1,380 @@
-# Cloud တွင် Data Science: "Azure ML SDK" နည်းလမ်း
+# Cloud တွင် Data Science: Azure Machine Learning SDK v2
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/19-DataScience-Cloud.177b38fb86301fc6.webp)|
-|:---:|
-| Cloud တွင် Data Science: Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+## မိတ်ဆက်
 
-အကြောင်းအရာများစာရင်း:
+သင်ခန်းစာ 18 တွင် လေ့ကျင့်ရေး
+စမ်းသပ်မှုတစ်ခုကို ဖော်ပြရန် Azure Machine Learning Studio ကို အသုံးပြုခဲ့သည်။ ဤနေရာတွင် တူညီသော ရိုးရာဇယားအခြေပြု အမျိုးအစားခွဲခြားမှုလုပ်ငန်းကို
+Python ဖြင့် ဖော်ပြမည်။ ပလက်ဖောင်းသည် **Azure Machine Learning**, ဖြစ်နေဆဲဖြစ်ပြီး မတူညီသော AI
+ဝန်ဆောင်မှုတစ်ခု မဟုတ်ပါ။
 
-- [Cloud တွင် Data Science: "Azure ML SDK" နည်းလမ်း](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Pre-Lecture Quiz](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [1. အကျဉ်းချုပ်](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.1 Azure ML SDK ဆိုတာဘာလဲ?](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.2 နှလုံးရောဂါခန့်မှန်းမှုပရောဂျက်နှင့်ဒေတာအချက်အလက်မိတ်ဆက်](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [2. Azure ML SDK ဖြင့်မော်ဒယ်တစ်ခုကိုလေ့ကျင့်ခြင်း](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.1 Azure ML workspace တစ်ခုဖန်တီးခြင်း](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.2 Compute instance တစ်ခုဖန်တီးခြင်း](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.3 ဒေတာအချက်အလက်တင်သွင်းခြင်း](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.4 Notebook ဖန်တီးခြင်း](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.5 မော်ဒယ်လေ့ကျင့်ခြင်း](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.1 Workspace, experiment, compute cluster နှင့် dataset ကိုတပ်ဆင်ခြင်း](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.2 AutoML Configuration နှင့်လေ့ကျင့်ခြင်း](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [3. Azure ML SDK ဖြင့်မော်ဒယ်တင်သွင်းခြင်းနှင့် endpoint အသုံးပြုခြင်း](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.1 အကောင်းဆုံးမော်ဒယ်ကိုသိမ်းဆည်းခြင်း](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.2 မော်ဒယ်တင်သွင်းခြင်း](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.3 Endpoint အသုံးပြုခြင်း](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [🚀 စိန်ခေါ်မှု](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Post-lecture quiz](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [ပြန်လည်သုံးသပ်ခြင်းနှင့်ကိုယ်တိုင်လေ့လာခြင်း](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [အလုပ်ပေးစာ](../../../../5-Data-Science-In-Cloud/19-Azure)
+စက်တွင်းမှ စတင်ပါ- လက်မှတ်ဝင်ခြင်း သို့မဟုတ် ငွေကုန်ကျခြင်းမရှိဘဲ ဒေတာကို စစ်ဆေးပြီး SDK အရာဝတ္ထုများကို တည်ဆောက်နိုင်သည်။
+လေ့ကျင့်ခြင်းနှင့် ရွေးချယ်နိုင်သော ဖြန့်ချိခြင်းတို့သည် သီးခြားဖြစ်ပြီး အတိအလင်း
+ခွင့်ပြုချက်ပေးထားသော **အော့ဖ်လိုင်းစစ်ဆေးမှုများဖြင့် cloud job သို့မဟုတ် endpoint
+အလုပ်လုပ်ကြောင်း သက်သေမပြနိုင်ပါ.**
 
-## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/36)
+[သင်ခန်းစာမတိုင်မီ ဉာဏ်စမ်း](https://ff-quizzes.netlify.app/en/ds/quiz/36)
 
-## 1. အကျဉ်းချုပ်
+## သင်ယူမှုရည်မှန်းချက်များ
 
-### 1.1 Azure ML SDK ဆိုတာဘာလဲ?
+Lifecycle ၏ မှတ်တမ်းတင်ခြင်း၊ ခွဲခြမ်းစိတ်ဖြာခြင်းနှင့် ထိန်းသိမ်းပြုပြင်ခြင်းအဆင့်များကို
+ဗားရှင်းသတ်မှတ်ထားသော Azure ML ပစ္စည်းများနှင့် ချိတ်ဆက်နိုင်မည်။ ဗားရှင်းတစ်ခုသည် ရလဒ်တစ်ခုကို မည်သည့်ထည့်သွင်းချက်များက ထုတ်လုပ်ခဲ့ကြောင်း
+သတ်မှတ်နိုင်စေသည့် အမည်ပေးထားသော snapshot ဖြစ်သည်။
 
-Data scientist များနှင့် AI developer များသည် Azure Machine Learning SDK ကိုအသုံးပြု၍ Azure Machine Learning service ဖြင့် machine learning workflow များကိုတည်ဆောက်ပြီးအကောင်အထည်ဖော်ပါသည်။ Python environment မည်သည့်အမျိုးအစားမဆို (Jupyter Notebooks, Visual Studio Code, သို့မဟုတ် သင်နှစ်သက်သော Python IDE) မှာ service ကိုအသုံးပြုနိုင်ပါသည်။
+သင်ခန်းစာအဆုံးတွင် ဒေတာယိုစိမ့်မှုကို ထည့်သွင်းစဉ်းစားထားသော ခွဲဝေမှုကို ပြင်ဆင်နိုင်ပြီး၊ ကန့်သတ်ထားသော AutoML
+job၊ ဒေတာ/job၊/ပတ်ဝန်းကျင်၊/မော်ဒယ်၏ lineage ကို ခြေရာခံနိုင်ပြီး စမ်းသပ်နည်းနှင့်
+ရွေးချယ်နိုင်သော အထောက်အထားစစ်ဆေးပြီး စီမံထားသည့် endpoint ကို ဖယ်ရှားနည်းကို ရှင်းပြနိုင်မည်။
 
-SDK ၏အဓိကအပိုင်းများမှာ:
+## အခြေခံသဘောတရား
 
-- Machine learning experiment များတွင်အသုံးပြုသော dataset များကိုလေ့လာခြင်း၊ ပြင်ဆင်ခြင်းနှင့် lifecycle ကိုစီမံခန့်ခွဲခြင်း။
-- Cloud resources များကိုစီမံခန့်ခွဲခြင်း၊ log မှတ်တမ်းများနှင့် experiment များကိုစီမံခန့်ခွဲခြင်း။
-- မော်ဒယ်များကို local တွင်လေ့ကျင့်ခြင်း သို့မဟုတ် GPU acceleration ပါသော cloud resources အသုံးပြု၍လေ့ကျင့်ခြင်း။
-- Automated machine learning ကိုအသုံးပြုခြင်း၊ configuration parameters နှင့် training data ကိုလက်ခံပြီး အကောင်းဆုံးမော်ဒယ်ကို algorithms နှင့် hyperparameter settings များဖြင့်အလိုအလျောက်ရှာဖွေခြင်း။
-- Web services များကို deploy လုပ်၍ trained model များကို RESTful services အဖြစ်ပြောင်းလဲပြီး application များတွင်အသုံးပြုနိုင်ခြင်း။
+ပစ်မှတ်သည် `DEATH_EVENT` ဆိုလိုသည်မှာ **နှလုံး
+ပျက်ကွက်မှုရှိသော လူနာများတွင် နောက်ဆက်တွဲစောင့်ကြည့်ကာလအတွင်း သေဆုံးခြင်းဖြစ်သည်**. နှလုံးဖောက်ခြင်း သို့မဟုတ် နှလုံးပျက်ကွက်မှု စတင်ဖြစ်ပွားခြင်းကို ဆိုလိုခြင်းမဟုတ်ပါ။ ဤ
+သမိုင်းဝင်ဒေတာအစုငယ်သည် ပညာရေးအတွက်သာဖြစ်ပြီး ရောဂါရှာဖွေခြင်း၊ အရေးပေါ်အဆင့်ခွဲခြားခြင်း သို့မဟုတ် ကုသခြင်းအတွက် မဟုတ်ပါ။
+နောက်ဆက်တွဲစောင့်ကြည့်ကာလများ မတူညီခြင်းနှင့် ရွေးချယ်ထားသော လူဦးရေကြောင့် အခြားအခြေအနေများသို့ ယေဘုယျချဲ့ထွင်နိုင်မှု ကန့်သတ်ထားသည်။
 
-[Azure Machine Learning SDK အကြောင်းပိုမိုလေ့လာရန်](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+ကျွန်ုပ်တို့သည် `time` (နောက်ဆက်တွဲစောင့်ကြည့်ကာလ) ကို ခန့်မှန်းချက်အတွက် အဆိုပြုထားသော အခြေခံအချိန်တွင် မသိရှိနိုင်သောကြောင့် ခန့်မှန်းကိန်းများမှ
+ဖယ်ထုတ်ထားသည်။ ၎င်းကို ဖယ်ထုတ်လိုက်ခြင်းသည် ဤလေ့ကျင့်ခန်းကို
+အတည်ပြုထားသော ဆေးဘက်ဆိုင်ရာ မော်ဒယ်တစ်ခုအဖြစ် ပြောင်းလဲပေးခြင်းမဟုတ်ပါ။ ကြည့်ရန် [သင်ခန်းစာ 18](../18-Low-Code/README.md) တွင်
+အင်္ဂါရပ်များ၏ အဓိပ္ပာယ်၊ မူရင်းရင်းမြစ်ကို ဖော်ပြချက်နှင့် ကိုက်ညီသော Studio ဆက်တင်များကို ကြည့်ပါ။
 
-[ယခင်သင်ခန်းစာ](../18-Low-Code/README.md) တွင် Low code/No code နည်းလမ်းဖြင့် မော်ဒယ်ကိုလေ့ကျင့်ခြင်း၊ တင်သွင်းခြင်းနှင့်အသုံးပြုခြင်းကိုကြည့်ခဲ့ပါသည်။ Heart Failure dataset ကိုအသုံးပြု၍ Heart failure prediction model ကိုဖန်တီးခဲ့ပါသည်။ ဒီသင်ခန်းစာတွင် Azure Machine Learning SDK ကိုအသုံးပြု၍ အတူတူသောအရာကိုပြုလုပ်သွားမည်ဖြစ်သည်။
-
-![project-schema](../../../../5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG)
-
-### 1.2 နှလုံးရောဂါခန့်မှန်းမှုပရောဂျက်နှင့်ဒေတာအချက်အလက်မိတ်ဆက်
-
-[ဒီနေရာ](../18-Low-Code/README.md) တွင် Heart failure prediction project နှင့် dataset မိတ်ဆက်ကိုကြည့်ပါ။
-
-## 2. Azure ML SDK ဖြင့်မော်ဒယ်တစ်ခုကိုလေ့ကျင့်ခြင်း
-### 2.1 Azure ML workspace တစ်ခုဖန်တီးခြင်း
-
-ရိုးရှင်းစွာ Jupyter notebook တွင်အလုပ်လုပ်မည်ဖြစ်သည်။ ဒါက Workspace နှင့် compute instance ရှိပြီးသားဖြစ်သည်ကိုဆိုလိုသည်။ Workspace ရှိပြီးသားဖြစ်ပါက **2.3 Notebook ဖန်တီးခြင်း** အပိုင်းသို့တိုက်ရိုက်သွားနိုင်ပါသည်။
-
-Workspace မရှိသေးပါက [ယခင်သင်ခန်းစာ](../18-Low-Code/README.md) တွင် **2.1 Azure ML workspace တစ်ခုဖန်တီးခြင်း** အပိုင်းကိုလိုက်နာ၍ workspace တစ်ခုဖန်တီးပါ။
-
-### 2.2 Compute instance တစ်ခုဖန်တီးခြင်း
-
-[Azure ML workspace](https://ml.azure.com/) တွင် Compute menu သို့သွားပါ။ Compute resources များကိုတွေ့မြင်နိုင်ပါသည်။
-
-![compute-instance-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/compute-instance-1.PNG)
-
-Jupyter notebook ကို provision လုပ်ရန် compute instance တစ်ခုဖန်တီးပါ။
-1. + New button ကိုနှိပ်ပါ။
-2. Compute instance ကိုအမည်ပေးပါ။
-3. CPU သို့မဟုတ် GPU, VM size နှင့် core အရေအတွက်ကိုရွေးပါ။
-4. Create button ကိုနှိပ်ပါ။
-
-အောင်မြင်စွာ compute instance တစ်ခုဖန်တီးပြီးပါပြီ! [Notebook ဖန်တီးခြင်း](../../../../5-Data-Science-In-Cloud/19-Azure) အပိုင်းတွင် compute instance ကိုအသုံးပြုမည်ဖြစ်သည်။
-
-### 2.3 ဒေတာအချက်အလက်တင်သွင်းခြင်း
-Dataset ကို upload မလုပ်ရသေးပါက [ယခင်သင်ခန်းစာ](../18-Low-Code/README.md) တွင် **2.3 Loading the Dataset** အပိုင်းကိုကြည့်ပါ။
-
-### 2.4 Notebook ဖန်တီးခြင်း
-
-> **_NOTE:_** နောက်တစ်ဆင့်တွင် notebook အသစ်တစ်ခုကိုစတင်ဖန်တီးနိုင်သလို [ယခင်ဖန်တီးထားသော notebook](../../../../5-Data-Science-In-Cloud/19-Azure/notebook.ipynb) ကို upload လုပ်နိုင်ပါသည်။ Upload လုပ်ရန် "Notebook" menu ကိုနှိပ်ပြီး notebook ကို upload လုပ်ပါ။
-
-Notebook များသည် data science လုပ်ငန်းစဉ်တွင်အရေးပါသောအခန်းကဏ္ဍတစ်ခုဖြစ်သည်။ EDA (Exploratory Data Analysis) ပြုလုပ်ခြင်း၊ compute cluster သို့ခေါ်သွား၍ မော်ဒယ်ကိုလေ့ကျင့်ခြင်း၊ inference cluster သို့ခေါ်သွား၍ endpoint ကို deploy လုပ်ခြင်းတို့အတွက်အသုံးပြုနိုင်သည်။
-
-Notebook ဖန်တီးရန် Jupyter notebook instance ကို run လုပ်နေသော compute node တစ်ခုလိုအပ်သည်။ [Azure ML workspace](https://ml.azure.com/) သို့ပြန်သွားပြီး Compute instances ကိုနှိပ်ပါ။ [ယခင်ဖန်တီးထားသော compute instance](../../../../5-Data-Science-In-Cloud/19-Azure) ကိုတွေ့မြင်နိုင်ပါသည်။
-
-1. Applications အပိုင်းတွင် Jupyter option ကိုနှိပ်ပါ။
-2. "Yes, I understand" box ကိုအမှန်ခြစ်ပြီး Continue button ကိုနှိပ်ပါ။
-![notebook-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-1.PNG)
-3. Jupyter notebook instance ကို browser tab အသစ်တွင်ဖွင့်ပါ။ "New" button ကိုနှိပ်ပြီး notebook တစ်ခုဖန်တီးပါ။
-
-![notebook-2](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-2.PNG)
-
-Notebook ရရှိပြီးပါက Azure ML SDK ဖြင့်မော်ဒယ်ကိုလေ့ကျင့်နိုင်ပါပြီ။
-
-### 2.5 မော်ဒယ်လေ့ကျင့်ခြင်း
-
-မည်သည့်အချိန်တွင်မဆို သင်မသေချာပါက [Azure ML SDK documentation](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) ကိုကြည့်ပါ။ ဒီသင်ခန်းစာတွင်တွေ့မြင်မည့် module များကိုနားလည်ရန်လိုအပ်သောအချက်အလက်များပါဝင်သည်။
-
-#### 2.5.1 Workspace, experiment, compute cluster နှင့် dataset ကိုတပ်ဆင်ခြင်း
-
-Configuration file မှ `workspace` ကို load လုပ်ရန်အောက်ပါ code ကိုအသုံးပြုပါ:
-
-```python
-from azureml.core import Workspace
-ws = Workspace.from_config()
+```text
+source CSV + checksum → fixed train/test split → versioned training data
+                                            → AutoML parent/child jobs
+                                            → resolved training environment
+                                            → versioned MLflow model
+                                            → optional HTTPS deployment
 ```
 
-ဒီ code သည် workspace ကိုကိုယ်စားပြုသော `Workspace` အမျိုးအစား object ကိုပြန်ပေးသည်။ experiment တစ်ခုကိုအောက်ပါ code ဖြင့်ဖန်တီးရန်လိုအပ်သည်:
+## 1. သင့်စက်တွင်းပတ်ဝန်းကျင်ကို ပြင်ဆင်ပါ
 
-```python
-from azureml.core import Experiment
-experiment_name = 'aml-experiment'
-experiment = Experiment(ws, experiment_name)
-```
-Workspace မှ experiment ကိုရယူရန် experiment name ကိုအသုံးပြုပါ။ Experiment name သည် 3-36 characters ရှိရမည်၊ အက္ခရာ သို့မဟုတ် နံပါတ်ဖြင့်စရမည်၊ အက္ခရာ၊ နံပါတ်၊ underscore နှင့် dash များသာပါဝင်နိုင်သည်။ Workspace တွင် experiment မရှိပါက အသစ်တစ်ခုဖန်တီးမည်ဖြစ်သည်။
+Notebook များအတွက် သင်တန်း၏ Python ပတ်ဝန်းကျင်ကို အသုံးပြုပါ။ ထပ်ဆောင်း
+[cloud ပရိုဖိုင်ကို](../../../../5-Data-Science-In-Cloud/19-Azure/requirements.txt) ထုတ်လုပ်ရေးအက်ပ်ကို လုပ်ဆောင်နေသော
+ပတ်ဝန်းကျင်မဟုတ်ဘဲ သီးခြားခွဲထားသော ပတ်ဝန်းကျင်တစ်ခုထဲသို့ ထည့်သွင်းပါ။ Python 3.10–3.13 သည် ဤ
+client-package လိုအပ်ချက်များနှင့် ကိုက်ညီသည်။ အဝေးမှ စီမံထားသော AutoML လေ့ကျင့်ရေးပတ်ဝန်းကျင်သည်
+သီးခြားပတ်ဝန်းကျင်ဖြစ်သည်။
 
-Training အတွက် compute cluster တစ်ခုဖန်တီးရန်အောက်ပါ code ကိုအသုံးပြုပါ။ ဒီအဆင့်သည်မိနစ်အနည်းငယ်ကြာနိုင်သည်။
+စစ်ဆေးထားသော အများပြည်သူသုံး တည်ငြိမ်ထုတ်ဝေမှုများသည် **2026 ခုနှစ် ဒီဇင်ဘာ 11 ရက်** တွင်
+`azure-ai-ml==1.35.2` နှင့် `azure-identity==1.27.1`ဖြစ်သည်။ “SDK v2” သည် API မျိုးဆက်ကို ဆိုလိုသည်။
+ပက်ကေ့ခ်ျ၏ `1.x` ဗားရှင်းသည် **၎င်းကို** SDK v1 ဖြစ်စေခြင်းမရှိပါ။ ရပ်ဆိုင်းထားသော
+`azureml.core`/`azureml-sdk` လမ်းကြောင်းကို အသုံးမပြုပါ။ ၎င်း၏ `AutoMLConfig`,
+`AciWebservice` သို့မဟုတ် `Model.deploy` နမူနာများကို ဤ notebook ထဲသို့ ကူးမထည့်ပါနှင့်။
 
-```python
-from azureml.core.compute import AmlCompute
+မှ `5-Data-Science-In-Cloud/19-Azure`:
 
-aml_name = "heart-f-cluster"
-try:
-    aml_compute = AmlCompute(ws, aml_name)
-    print('Found existing AML compute context.')
-except:
-    print('Creating new AML compute context.')
-    aml_config = AmlCompute.provisioning_configuration(vm_size = "Standard_D2_v2", min_nodes=1, max_nodes=3)
-    aml_compute = AmlCompute.create(ws, name = aml_name, provisioning_configuration = aml_config)
-    aml_compute.wait_for_completion(show_output = True)
-
-cts = ws.compute_targets
-compute_target = cts[aml_name]
+```console
+python -m pip install -r requirements.txt
+python -m unittest discover -s . -p test_cloud_workflow.py -v
 ```
 
-Workspace မှ dataset ကို dataset name ဖြင့်ရယူနိုင်သည်:
+ဤစမ်းသပ်မှုများသည် ကွန်ရက်ချိတ်ဆက်မှုကို ပိတ်ထားလျက် အမှန်တကယ် SDK entity များကို တည်ဆောက်ပြီး serialize လုပ်သည်။
+ထို့အပြင် မှားယွင်းသော scoring ထည့်သွင်းချက်များကိုလည်း ပယ်ချသည်။ ၎င်းတို့သည် အထောက်အထားစစ်ဆေးခြင်း၊ job များတင်ပို့ခြင်း
+သို့မဟုတ် ဝန်ဆောင်မှုခွင့်ပြုချက်များကို အတည်ပြုခြင်း မပြုပါ။
 
-```python
-dataset = ws.datasets['heart-failure-records']
-df = dataset.to_pandas_dataframe()
-df.describe()
-```
-#### 2.5.2 AutoML Configuration နှင့်လေ့ကျင့်ခြင်း
+### ဒေတာကို ရယူပြီး ပြင်ဆင်ပါ
 
-AutoML configuration ကို [AutoMLConfig class](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.automlconfig(class)?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) ကိုအသုံးပြု၍တပ်ဆင်ပါ။
+ကို ဒေါင်းလုဒ်လုပ်ပါ [UCI Heart Failure Clinical Records ZIP](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)
+ပြီး ထုတ်ယူပါ `heart_failure_clinical_records_dataset.csv` သို့ `artifacts/source`.
+တနည်းအားဖြင့် တူညီသော byte များကို [သင်တန်း၏ Kaggle mirror](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
+မှ ရယူပါ။ လူနာများ၏ ကိုယ်ရေးကိုယ်တာဒေတာကို မတင်ပါနှင့်။ မူရင်း byte များကို ဤ SHA-256 ဖြင့် စစ်ဆေးထားသည်-
 
-Doc တွင်ဖော်ပြထားသည့်အတိုင်း parameter များစွာရှိပြီး သင်စိတ်ကြိုက်ပြင်ဆင်နိုင်သည်။ ဒီ project အတွက် အောက်ပါ parameter များကိုအသုံးပြုမည်ဖြစ်သည်:
-
-- `experiment_timeout_minutes`: Experiment ကို run လုပ်ခွင့်ရရှိသည့်အချိန်အများဆုံး (မိနစ်)။
-- `max_concurrent_iterations`: Experiment အတွက် concurrent training iteration အများဆုံး။
-- `primary_metric`: Experiment ၏အခြေအနေကိုသတ်မှတ်ရန်အသုံးပြုသော primary metric။
-- `compute_target`: Automated Machine Learning experiment ကို run လုပ်ရန် Azure Machine Learning compute target။
-- `task`: Run လုပ်ရန် task အမျိုးအစား။ 'classification', 'regression', 'forecasting' တို့ဖြစ်နိုင်သည်။
-- `training_data`: Experiment အတွင်း training data အဖြစ်အသုံးပြုမည့် data။
-- `label_column_name`: Label column ၏အမည်။
-- `path`: Azure Machine Learning project folder ၏လမ်းကြောင်း။
-- `enable_early_stopping`: အချိန်တိုအတွင်း score မတိုးတက်ပါက early termination ကိုဖွင့်ရန်။
-- `featurization`: Featurization ကိုအလိုအလျောက်လုပ်ရန် သို့မဟုတ် customized featurization ကိုအသုံးပြုရန်။
-- `debug_log`: Debug အချက်အလက်များကိုရေးသားရန် log file။
-
-```python
-from azureml.train.automl import AutoMLConfig
-
-project_folder = './aml-project'
-
-automl_settings = {
-    "experiment_timeout_minutes": 20,
-    "max_concurrent_iterations": 3,
-    "primary_metric" : 'AUC_weighted'
-}
-
-automl_config = AutoMLConfig(compute_target=compute_target,
-                             task = "classification",
-                             training_data=dataset,
-                             label_column_name="DEATH_EVENT",
-                             path = project_folder,  
-                             enable_early_stopping= True,
-                             featurization= 'auto',
-                             debug_log = "automl_errors.log",
-                             **automl_settings
-                            )
-```
-Configuration ကိုတပ်ဆင်ပြီးပါက အောက်ပါ code ဖြင့်မော်ဒယ်ကိုလေ့ကျင့်နိုင်သည်။ ဒီအဆင့်သည် cluster size ပေါ်မူတည်၍ တစ်နာရီအထိကြာနိုင်သည်။
-
-```python
-remote_run = experiment.submit(automl_config)
-```
-RunDetails widget ကို run လုပ်၍ experiment များကိုပြသနိုင်သည်။
-```python
-from azureml.widgets import RunDetails
-RunDetails(remote_run).show()
-```
-## 3. Azure ML SDK ဖြင့်မော်ဒယ်တင်သွင်းခြင်းနှင့် endpoint အသုံးပြုခြင်း
-
-### 3.1 အကောင်းဆုံးမော်ဒယ်ကိုသိမ်းဆည်းခြင်း
-
-`remote_run` သည် [AutoMLRun](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) အမျိုးအစား object ဖြစ်သည်။ ဒီ object တွင် `get_output()` method ပါဝင်ပြီး အကောင်းဆုံး run နှင့်သက်ဆိုင်သော fitted model ကိုပြန်ပေးသည်။
-
-```python
-best_run, fitted_model = remote_run.get_output()
-```
-အကောင်းဆုံးမော်ဒယ်တွင်အသုံးပြုသော parameters ကို fitted_model ကို print လုပ်၍ကြည့်နိုင်သည်။ [get_properties()](https://docs.microsoft.com/python/api/azureml-core/azureml.core.run(class)?view=azure-ml-py#azureml_core_Run_get_properties?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) method ကိုအသုံးပြု၍ မော်ဒယ်၏ properties ကိုကြည့်နိုင်သည်။
-
-```python
-best_run.get_properties()
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
 ```
 
-အကောင်းဆုံးမော်ဒယ်ကို [register_model](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?view=azure-ml-py#register-model-model-name-none--description-none--tags-none--iteration-none--metric-none-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) method ဖြင့် register လုပ်ပါ။
-```python
-model_name = best_run.properties['model_name']
-script_file_name = 'inference/score.py'
-best_run.download_file('outputs/scoring_file_v_1_0_0.py', 'inference/score.py')
-description = "aml heart failure project sdk"
-model = best_run.register_model(model_name = model_name,
-                                model_path = './outputs/',
-                                description = description,
-                                tags = None)
+ဤ [ပြင်ဆင်ရေး script](../../../../5-Data-Science-In-Cloud/19-Azure/cloud_workflow.py) သည် ဤ checksum၊ မူရင်းကော်လံ 13 ခု၊ finite ဖြစ်သော ကိန်းဂဏန်းတန်ဖိုးများ၊ အတန်း 299 ခုနှင့် ပစ်မှတ်အရေအတွက်
+203 သုည၊ 96 တစ် (တို့ကို စစ်ဆေးသည်။).
+မတူညီသော ဒေါင်းလုဒ်တစ်ခုကို ဗားရှင်း 1 အဖြစ် တိတ်တဆိတ် လက်မခံဘဲ စုံစမ်းစစ်ဆေးရမည်။
+
+```console
+python cloud_workflow.py artifacts/source/heart_failure_clinical_records_dataset.csv --output artifacts
 ```
-### 3.2 မော်ဒယ်တင်သွင်းခြင်း
 
-အကောင်းဆုံးမော်ဒယ်ကိုသိမ်းဆည်းပြီးပါက [InferenceConfig](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model.inferenceconfig?view=azure-ml-py?ocid=AID3041109) class ကိုအသုံးပြု၍ deploy လုပ်နိုင်သည်။ InferenceConfig သည် deployment အတွက် custom environment settings ကိုကိုယ်စားပြုသည်။ [AciWebservice](https://docs.microsoft.com/python/api/azureml-core/azureml.core.webservice.aciwebservice?view=azure-ml-py) class သည် Azure Container Instances တွင် web service endpoint အဖြစ် deploy လုပ်ထားသော machine learning model ကိုကိုယ်စားပြုသည်။ Deploy လုပ်ထားသော service သည် load-balanced HTTP endpoint ဖြစ်ပြီး REST API ပါဝင်သည်။ API သို့ data ပေးပို့ပြီး မော်ဒယ်မှ prediction ကိုပြန်လည်ရယူနိုင်သည်။
+၎င်းသည် လေ့ကျင့်ရေးအတန်း 239 ခုနှင့် သီးခြားစစ်ဆေးထားသော အတန်း 60 ခု၊ CSV တစ်ခုစီဘေးတွင် `MLTable` ဖိုင်တစ်ခု၊
+`request.json` နှင့် `data-manifest.json`တို့ကို ရေးသားပေးသည်။ MLTable သည် ဇယားတစ်ခုကို မည်သို့ဖတ်ရမည်ကို ဖော်ပြသည်။
+ဖိုင်တစ်ခုစီသည် `DEATH_EVENT` ကို ကိန်းပြည့်အဖြစ် အတိအလင်း ပြောင်းလဲသည်။ CSV စာသားတွင် ကော်လံအမျိုးအစားများကို မ
+ဖော်ပြထားသဖြင့် Studio သည် အမျိုးအစားခွဲခြားခြင်းအတွက် ခန့်မှန်းရရှိသော ဒဿမပစ်မှတ်များကို ပယ်ချသည်။ ဤဖတ်ရှုမှုညွှန်ကြားချက်သည် CSV တန်ဖိုးများကို ပြန်လည်ရေးသားခြင်းမဟုတ်ပါ။
+SDK သည် သင်က ဒေတာကို အတိအလင်း မှတ်ပုံတင်သည့်အခါမှသာ ဖိုင်တွဲကို တင်ပို့သည်။
+ခွဲဝေမှုတွင် ပစ်မှတ်အမျိုးအစားတစ်ခုစီအတွင်း seed 42 ကို အသုံးပြုပြီး စမ်းသပ်မှုတွင် အပြုသဘောရလဒ် 19 ခု ပါဝင်သည်။
 
-မော်ဒယ်ကို [deploy](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model(class)?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false--show-output-false-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) method ဖြင့် deploy လုပ်ပါ။
+ထိုစမ်းသပ်မှုအစုကို မော်ဒယ်ရွေးချယ်ရာတွင် မသုံးပါနှင့်။ ပြင်ဆင်ထားသော CSV များတွင် အခြေခံခန့်မှန်းကိန်း 11 ခု
+နှင့် ပစ်မှတ်ပါဝင်ပြီး၊ နှစ်ခုစလုံးတွင်
+မပါဝင်ပါ။ `time`.
+
+### Notebook များကို ဖွင့်ပါ
+
+ဤသင်ခန်းစာလမ်းညွှန်ထဲမှ [လမ်းညွှန် notebook ကို](notebook.ipynb) လုပ်ဆောင်ပါ။ ၎င်းသည်
+ဆေးဘက်ဆိုင်ရာ အထောက်အထားကို အတုယူရန်မဟုတ်ဘဲ တောင်းဆိုမှုပုံစံကို စမ်းသပ်ရန်အတွက်သာ ဖန်တီးထားသော ထည့်သွင်းဒေတာဖြင့် စတင်သည်။
+ကို လုပ်ဆောင်ပါ [ရည်ညွှန်း notebook ကို](solution/notebook.ipynb) မှ `solution`;
+၎င်းသည် မိခင် helper နှင့် artifact များကို တိတိကျကျ ရှာဖွေသည်။
+
+ရည်ညွှန်းစာအုပ်ရှိ cloud ခလုတ်များအားလုံး၏ မူလတန်ဖိုးမှာ `False`ဖြစ်သည်။ အောက်ပါအဆင့်ကို
+မပြည့်မီ ၎င်းတို့ကို ပိတ်ထားပါ။ cloud လုပ်ဆောင်ချက်များကို ဖွင့်ပြီးနောက် “Run all” ကို မသုံးပါနှင့်။
+
+## 2. လေ့ကျင့်ရေးအလုပ်ငယ်တစ်ခုကို ခွင့်ပြုပါ
+
+ရှိပြီးသား၊ အတိအလင်း အတည်ပြုထားသော Azure ML workspace ကို အသုံးပြုပါ။ လက်မှတ်မဝင်မီ ၎င်း၏ subscription၊
+resource group၊ ဒေသ၊ စီမံခန့်ခွဲသူအတည်ပြုထားသော ခွင့်ပြုချက်များ၊ CPU quota နှင့်
+ငွေကြေးဘတ်ဂျက်တို့ကို သဘောတူအတည်ပြုပါ။ Notebook သည် workspace တစ်ခုကို ဖန်တီးခြင်း သို့မဟုတ်
+role များ သတ်မှတ်ခြင်း မပြုပါ။ စီမံခန့်ခွဲသူထံမှ လိုအပ်သော workspace data/job၊
+compute နှင့် (လိုအပ်ပါက) endpoint လုပ်ဆောင်ချက်များကိုသာ တောင်းခံပါ။ subscription တစ်ခုလုံးအတွက် Owner ဝင်ခွင့်ကို မတောင်းပါနှင့်။
+
+ခွင့်ပြုချက်ရပြီးနောက် သင့်စက်ပေါ်ရှိ Azure CLI ကို အသုံးပြုပြီး အထောက်အထားစစ်ဆေးပါ၊ ထို့နောက်
+အတည်ပြုထားသော subscription ကို ရွေးပါ။ ရည်ညွှန်း notebook သည် `AzureCliCredential` ကို အသုံးပြုသောကြောင့်
+အခြားအထောက်အထားများကို စမ်းကြည့်ခြင်းမဟုတ်ဘဲ သင်တမင်လက်မှတ်ဝင်ထားခြင်းကို အသုံးပြုသည်။ သင့်စက်တွင်း shell တွင်
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZUREML_WORKSPACE_NAME` နှင့်
+`AZUREML_TRAINING_SKU` ကို သတ်မှတ်ပါ။ ဤသတ်မှတ်ချက်များသည်
+လျှို့ဝှက်ချက်များ မဟုတ်ပါ။ token သို့မဟုတ် အထောက်အထားများကို notebook ထဲတွင် မထည့်ပါနှင့်။
+
+ဒေသအလိုက် ရရှိနိုင်မှု၊ မမ်မိုရီ၊ ဈေးနှုန်းနှင့် quota ကို စစ်ဆေးပြီးမှ SKU ကို ရည်ရွယ်ချက်ရှိရှိ ရွေးချယ်ပါ။ CPU အရွယ်အစားဖြစ်သော
+သည် `Standard_DS3_v2` ဥပမာတစ်ခုသာဖြစ်ပြီး စွမ်းဆောင်ရည်ရရှိမည်ဟု အာမခံခြင်း သို့မဟုတ် သတ်မှတ်ဈေးနှုန်းတစ်ခု မဟုတ်ပါ။
+ဖြစ်သည်။
+
+| ဆက်တင် | သင်တန်း၏ မူလသတ်မှတ်ချက် | အကြောင်းရင်း |
+| --- | --- | --- |
+| လေ့ကျင့်ရေး node များ | အနည်းဆုံး 0၊ အများဆုံး 1 | အသုံးမပြုသော လေ့ကျင့်ရေး compute ကို လျှော့ချပါ။ |
+| မလှုပ်ရှားချိန်တွင် လျှော့ချခြင်း | စက္ကန့် 120 | အမြဲဖွင့်ထားသော အနည်းဆုံး node တစ်ခုကို ရှောင်ရှားပါ။ |
+| စမ်းသပ်မှု တစ်ပြိုင်နက်လုပ်ဆောင်နိုင်မှု | 1 | တစ်ပြိုင်နက် လေ့ကျင့်မှုများကို ကန့်သတ်ပါ။ |
+| AutoML အချိန်ကန့်သတ်ချက် / စမ်းသပ်မှုတစ်ကြိမ် အချိန်ကန့်သတ်ချက် | 20 / 5 မိနစ် | ရှာဖွေမှုကို ကန့်သတ်ပါ။ အသုံးဝင်သော မော်ဒယ်တစ်ခု ရမည်ဟု အာမခံမထားပါ။ |
+| စမ်းသပ်မှုအကြိမ်များ / အတည်ပြုမှုအပိုင်းများ | 3 / 3 | လေ့ကျင့်ရေးဒေတာပေါ်တွင်သာ cross-validation ဖြင့် ရှာဖွေမှုငယ်တစ်ခု။ |
+| Ensemble / ရှင်းလင်းနိုင်မှု job များ | အစပိုင်းတွင် ပိတ်ထားသည် | အဓိကအချိန်ကန့်သတ်ချက်ပြင်ပရှိ အပိုလုပ်ဆောင်မှုများကို ရှောင်ရှားပါ။ |
+| Notebook compute instance | မလိုအပ်ပါ | နောက်ထပ် VM ငှားရမ်းမည့်အစား စက်တွင်းမှ စီမံလုပ်ဆောင်ပါ။ |
+| Online deployment | ပိတ်ထားသည် | အသုံးမပြုဘဲရှိနေချိန်တွင်ပင် provision လုပ်ထားသော inference အတွက် ငွေကျနိုင်သည်။ |
+
+အချိန်ကန့်သတ်ချက်များသည် ငွေကြေးကန့်သတ်ချက် မဟုတ်ပါ။ queue/စောင့်ဆိုင်းချိန်၊ storage နှင့် ရှင်းလင်းချိန်တို့ကြောင့်
+ကုန်ဆုံးချိန် ပိုကြာနိုင်သည်။ ထို့အပြင် ရည်ညွှန်းစာအုပ်သည် မပြီးဆုံးသေးသော လေ့ကျင့်ရေး
+job ကို ဒေသတွင်းစောင့်ကြည့်ချိန် မိနစ် 30 ကျော်ပါက ပယ်ဖျက်သည်။ Cost Management နှင့် Studio ထဲရှိ
+job ကို စောင့်ကြည့်ပါ။ Notebook နှင့် ချိတ်ဆက်မှုပြတ်သွားခြင်းသည် **အဝေးမှ လုပ်ဆောင်နေသည့်အရာကို** မပယ်ဖျက်ပါ။
+
+## 3. Job ကို တည်ဆောက်၊ စစ်ဆေးပြီး ခြေရာခံပါ
+
+Helper သည် Azure သို့ မပို့ဘဲ job တစ်ခုကို တည်ဆောက်သည်။ အရာဝတ္ထုငယ်တစ်ခုဖြင့် စတင်ပါ-
 
 ```python
-from azureml.core.model import InferenceConfig, Model
-from azureml.core.webservice import AciWebservice
-
-inference_config = InferenceConfig(entry_script=script_file_name, environment=best_run.get_environment())
-
-aciconfig = AciWebservice.deploy_configuration(cpu_cores = 1,
-                                               memory_gb = 1,
-                                               tags = {'type': "automl-heart-failure-prediction"},
-                                               description = 'Sample service for AutoML Heart Failure Prediction')
-
-aci_service_name = 'automl-hf-sdk'
-aci_service = Model.deploy(ws, aci_service_name, [model], inference_config, aciconfig)
-aci_service.wait_for_deployment(True)
-print(aci_service.state)
+from cloud_workflow import build_training_job
+job = build_training_job("approved-compute", "azureml:heart-failure-baseline-train:1", "ds19-example")
 ```
-ဒီအဆင့်သည်မိနစ်အနည်းငယ်ကြာနိုင်သည်။
 
-### 3.3 Endpoint အသုံးပြုခြင်း
+ရည်ညွှန်းစာအုပ်သည် ပြင်ဆင်ထားသောဖိုင်တွဲကို အတိအလင်း ဗားရှင်းသတ်မှတ်ထားသော MLTable အဖြစ် မှတ်ပုံတင်ပြီးနောက်၊
+ပြန်ပေးလာသော asset ID ကို ဤ function သို့ ပေးပို့သည်။ ၎င်းသည် classification၊
+`AUC_weighted` နှင့် အပိုင်းသုံးပိုင်း cross-validation ကို အသုံးပြုသည်။ AUC သည်
+threshold များတစ်လျှောက် အစဉ်လိုက်အဆင့်သတ်မှတ်မှုကို တိုင်းတာသည်။ ၎င်းသည် တစ်ဦးချင်းဖြစ်နိုင်ခြေကို ချိန်ညှိထားခြင်း သို့မဟုတ် ဆေးဘက်ဆိုင်ရာ ခွင့်ပြုချက်ရခြင်း မဟုတ်ပါ။
+အတန်းအလိုက် recall၊ confusion matrix နှင့် လူဦးရေဆိုင်ရာ ကန့်သတ်ချက်များကိုလည်း စစ်ဆေးပါ။
 
-Endpoint ကိုအသုံးပြုရန် sample input တစ်ခုဖန်တီးပါ:
+မိခင် **ပြီးဆုံးပြီ** job တစ်ခုရပြီးနောက် Studio ၏ **Models + child jobs** ကို အသုံးပြုပြီး ရွေးချယ်ထားသော စမ်းသပ်မှုကို စစ်ဆေးပါ။
+၎င်း၏ child job အမည်အတိအကျနှင့် 0 မှ 1 အတွင်းရှိ finite အဓိကမက်ထရစ်ကို မှတ်တမ်းတင်ပါ။
+သီးခြားစစ်ဆေးထားသော စမ်းသပ်မှုရလဒ်များကို ကြည့်ပြီး မရွေးချယ်ပါနှင့်။
+ရည်ညွှန်းစာအုပ်သည် ဒုတိယ ဒေသတွင်း AutoML
+MLflow runtime ကို ထည့်သွင်းမည့်အစား ထို child ကို စစ်ဆေးရန်/တမင်ညွှန်ကြားထားသည်။
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
+အောက်ရှိ **Outputs + logs**, တွင် `outputs/mlflow-model` ဖိုင်တွဲ၌
+`MLmodel`, မော်ဒယ် signature နှင့် ၎င်း၏ `conda.yaml`တို့ ပါဝင်ကြောင်း စစ်ဆေးပါ။ Notebook သည်
+ခန့်မှန်းထားသော pickle တစ်ခုမဟုတ်ဘဲ ထိုဖိုင်တွဲကို အတိအလင်း မော်ဒယ်အမည်နှင့် ဗားရှင်းဖြင့် မှတ်ပုံတင်သည်။
+ထို့နောက် မော်ဒယ် asset API မှတစ်ဆင့် မှတ်ပုံတင်ထားသော မော်ဒယ်ကို ဒေါင်းလုဒ်လုပ်ပြီး
+မော်ဒယ်ကို unpickle မလုပ်ဘဲ feature signature၊ dependency ဖိုင်တည်နေရာနှင့် ဖိုင် hash များကို စစ်ဆေးသည်။
+၎င်းသည် `jobs.download()`ကိုလည်း ရှောင်ရှားပေးသည်။ ၎င်းသည် အတွင်းပိုင်းတွင်
+AutoML run အချို့အတွက် မပံ့ပိုးထားသော child-job retrieval ကို ခေါ်ဆိုသည်။
+ရွေးချယ်ထားသော job သည် ပြီးဆုံးပြီး ဤမိခင် job ၏ child အဖြစ် စာရင်းဝင်ကြောင်း စစ်ဆေးသည်။
+AutoML child အချို့ကို SDK ဖြင့် စာရင်းသွင်းနိုင်သော်လည်း
+`jobs.get(child_name)`ဖြင့် ပြန်လည်ရယူ၍ မရနိုင်ပါ။ ရည်ညွှန်းစာအုပ်သည် ထိုမပံ့ပိုးထားသော retrieval ကို မသုံးဘဲ စာရင်းသွင်းမှုကို အသုံးပြုသည်။
+စာရင်းထဲတွင် ပတ်ဝန်းကျင် မပါလျှင် ရွေးချယ်ထားသော job ၏ ဖြေရှင်းပြီးသား ဗားရှင်းသတ်မှတ်ထားသော
+ကို **Environment** မှ Studio ထဲသို့ ကူးယူပြီး `REVIEWED_ENVIRONMENT_ID`.
+ခန့်မှန်းထားသော ဗားရှင်း သို့မဟုတ် `latest` label ကို အစားမထိုးပါနှင့်။
 
-test_sample = str.encode(json.dumps(data))
-```
-ပြီးနောက် input ကိုမော်ဒယ်သို့ပေးပို့၍ prediction ရယူနိုင်သည်:
-```python
-response = aci_service.run(input_data=test_sample)
-response
-```  
-ဤအရာသည် `'{"result": [false]}'` ကို output ပြုလုပ်သင့်သည်။ ၎င်းသည် ကျွန်ုပ်တို့ endpoint သို့ ပေးပို့ခဲ့သော လူနာ input မှ `false` ဟုခန့်မှန်းချက်ကို ထုတ်လုပ်ခဲ့သည်ကို ဆိုလိုသည်။ ၎င်းသည် ဤပုဂ္ဂိုလ်သည် နှလုံးရောဂါဖြစ်နိုင်ခြေမရှိကြောင်းကို အဓိပ္ပါယ်ရသည်။
+ရည်ညွှန်းစာအုပ်သည် registry သို့မဟုတ် လက်ရှိ workspace ထဲရှိ ထိုပတ်ဝန်းကျင်ဗားရှင်းအတိအကျကို ရှာဖွေသည်။
+ဖွဲ့စည်းပုံမှန်ကန်သော်လည်း မရှိသော ID သည် မလုံလောက်ပါ။
+၎င်းသည် ဖြေရှင်းထားသော ပတ်ဝန်းကျင် ID နှင့် ၎င်း၏ မူလရင်းမြစ်အချက်အလက်ကို ဒေတာ၊
+မိခင် job၊ child job နှင့် မော်ဒယ် ID များနှင့်အတူ `lineage.json`တွင် မှတ်တမ်းတင်သည်။
+ပတ်ဝန်းကျင်သတ်မှတ်ချက်၊ ထုတ်လုပ်ထားသော လေ့ကျင့်ရေးကုဒ်နှင့် မော်ဒယ် dependency ဖိုင်များကို သင့် run
+အထောက်အထားနှင့်အတူ သိမ်းဆည်းပါ။ ကိုယ်တိုင်စစ်ဆေးထားသော ပတ်ဝန်းကျင်ရည်ညွှန်းချက်ကို SDK မှ
+အလိုအလျောက် ခန့်မှန်းရရှိသည်ဟု မဆိုထားပါ။
 
-ဂုဏ်ယူပါတယ်! Azure ML SDK ကို အသုံးပြု၍ Azure ML တွင် train လုပ်ပြီး deploy လုပ်ထားသော model ကို သင်အသုံးပြုနိုင်ခဲ့ပါပြီ!
+ရည်ညွှန်းစာအုပ်သည် ရှိပြီးသား `lineage.json`ကို ထပ်ရေးရန် ငြင်းဆိုသည်။ နောက်ထပ် run တစ်ခု မစတင်မီ
+ယခင် run ကို အပြီးသတ်ပြီး ရှင်းလင်းမှုကို စစ်ဆေးကာ ထိုအတည်ပြုမှတ်တမ်းကို သက်ဆိုင်ရာ run ID အောက်တွင် သင့်အထောက်အထားလမ်းညွှန်ထဲ သိမ်းဆည်းပါ။
+ဤစစ်ဆေးမှုကို ကျော်လွှားရန် မပြီးဆုံးသေးသော အတည်ပြုမှတ်တမ်းကို ဘယ်တော့မှ မဖျက်ပါနှင့်။ Notebook session ပျက်ကွက်ပြီးနောက် resource များကို ရှာဖွေရန် ၎င်းက ကူညီသည်။
+ဖြစ်သည်။
 
-> **_NOTE:_** သင်၏ project ကို ပြီးဆုံးသောအခါတွင် resource အားလုံးကို မမေ့ပါနှင့် delete လုပ်ပါ။
+AutoML သည် ၎င်း၏ စီမံထားသော လေ့ကျင့်ရေးပတ်ဝန်းကျင်ကို ရွေးချယ်သည်။ စက်တွင်းတွင် SDK ကို ဗားရှင်းသတ်မှတ်ခြင်းသည်
+အဝေးမှ runtime ကို ဗားရှင်းသတ်မှတ်ခြင်း မဟုတ်ပါ။ ကိုယ်တိုင်ဖန်တီးထားသော “latest” image ဖြင့် အစားမထိုးပါနှင့်။
+လေ့ကျင့်မှုကို တိကျစွာ ပြန်လည်ထုတ်လုပ်နိုင်ရန် သီးခြား command job တစ်ခု မတည်ဆောက်မီ ထုတ်ထားသော လေ့ကျင့်ရေးကုဒ်နှင့်
+ဖြေရှင်းထားသော ပတ်ဝန်းကျင်ကို စစ်ဆေးပါ။
 
-## 🚀 စိန်ခေါ်မှု
+## 4. ရွေးချယ်နိုင်သော စီမံထားသည့် HTTPS inference နှင့် ရှင်းလင်းခြင်း
 
-SDK မှတဆင့် ပြုလုပ်နိုင်သော အခြားအရာများစွာရှိပါသေးသည်။ သို့သော် အကောင်းတစ်ခုကတော့ ဤသင်ခန်းစာတွင် အားလုံးကို မဖော်ပြနိုင်သော်လည်း SDK documentation ကို လေ့လာသင်ယူခြင်းဖြင့် သင်ကိုယ်တိုင်အတွက် အတော်လေးအထောက်အကူဖြစ်စေမည်ဖြစ်သည်။ Azure ML SDK documentation ကို ကြည့်ပြီး `Pipeline` class ကို ရှာဖွေပါ။ Pipeline သည် workflow အနေဖြင့် အဆင့်ဆင့်အလုပ်များကို စနစ်တကျ အကောင်အထည်ဖော်နိုင်သော collection ဖြစ်သည်။
+ရည်ညွှန်းစာအုပ်သည် မှတ်ပုံတင်ထားသော MLflow `python_function` မော်ဒယ်ကို
+[အတိအကျသတ်မှတ်ထားသော scoring adapter](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) နှင့် ဖြေရှင်းထားသော လေ့ကျင့်ရေးပတ်ဝန်းကျင်တို့ဖြင့် တွဲစပ်ထားသည်။
+ဤ AutoML ဥပမာအတွက် ကိုက်ညီသော Microsoft စီမံရွေးချယ်ထားသည့်
+ပတ်ဝန်းကျင်ကို အသုံးပြုပြီး ၎င်းသည် ထုတ်ထားသော မော်ဒယ်နှင့် inference
+server ကို ပံ့ပိုးကြောင်း စစ်ဆေးပါ။ image tag ကို ကိုယ်တိုင်မဖန်တီးပါနှင့်၊ သို့မဟုတ် စစ်ဆေးအတည်ပြုမထားသော
+container build ထဲသို့ ပက်ကေ့ခ်ျများ မထည့်သွင်းပါနှင့်။
 
-**HINT:** [SDK documentation](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) သို့ သွားပြီး "Pipeline" ကဲ့သို့သော keyword များကို ရှာဖွေပါ။ `azureml.pipeline.core.Pipeline` class ကို ရလဒ်များတွင် တွေ့ရမည်ဖြစ်သည်။
+ဤသည်မှာ မှတ်တမ်းတင်ထားသော custom-scoring လမ်းကြောင်းဖြစ်ပြီး အလိုအလျောက် no-code ပတ်ဝန်းကျင်
+ဖန်တီးခြင်း မဟုတ်ပါ။ Adapter သည် အတည်ပြုထားသော မော်ဒယ်ကို တစ်ကြိမ် load လုပ်ပြီး မော်ဒယ် signature မှ feature အမည်များကို ဖတ်ကာ
+တောင်းဆိုမှုများကို အတည်ပြုပြီး ကိန်းဂဏန်းအမျိုးအစားအညွှန်းများကို ပြန်ပေးသည်။
+၎င်းသည် ပက်ကေ့ခ်ျများ ထည့်သွင်းခြင်း မပြုပါ။ လေ့ကျင့်ရေးပတ်ဝန်းကျင်တစ်ခုတည်း ပေးထားခြင်းဖြင့်
+အလိုအလျောက်ထုတ်လုပ်ထားသော inference container စတင်မည်ဟု သက်သေမပြနိုင်ပါ။
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+ကို စစ်ဆေးပါ [စီမံထားသော endpoint quota ကြိုတင်သတ်မှတ်ချက်](https://learn.microsoft.com/azure/machine-learning/reference-managed-online-endpoints-vm-sku-list?view=azureml-api-2),
+VM တစ်ခု၏ core အရေအတွက်ကိုသာ မကြည့်ပါနှင့်။ 20% instance အရန်သတ်မှတ်ချက် သက်ရောက်သည့် SKU များတွင်
+တစ်ခု instance အတွက် အပေါ်သို့ ဝိုင်းတင်ပြီးနောက် quota နှစ်ခု လိုအပ်သည်။ လေး-core DS3_v2
+တစ်ခုအတွက် အတည်ပြုစစ်ဆေးမှုတွင် ခြောက်ခုမဟုတ်ဘဲ family core ရှစ်ခု ရရှိနိုင်ရန် လိုအပ်ခဲ့သည်။
+runtime မမ်မိုရီလိုအပ်ချက်နှင့် အမှန်တကယ် quota နှစ်ခုစလုံးနှင့် ကိုက်ညီသည့်
+အတည်ပြုထားသော SKU ကို ရွေးချယ်ပါ။ ဤစစ်ဆေးမှုကို ကျော်လွှားခြင်း သို့မဟုတ် ပိုသေးသော instance သည် အမြဲအလုပ်လုပ်မည်ဟု ယူဆခြင်း မပြုပါနှင့်။
 
-## ပြန်လည်သုံးသပ်ခြင်းနှင့် ကိုယ်တိုင်လေ့လာခြင်း
+ဖြန့်ချိခြင်းမပြုမီ helper သည် ဒေါင်းလုဒ်လုပ်ထားသော artifact hash များကို ပြန်စစ်သည်။
+ပြင်ဆင်ထားသော `input_data` JSON ကို မပို့မီ မော်ဒယ် signature ကို စစ်ဆေးပါ။ ထုတ်လုပ်ထားသော
+scoring script ၏ `Inputs` အဖုံးပုံစံသည် **မတူညီသော** သဘောတူညီချက်တစ်ခုဖြစ်သည်။
 
-ဤသင်ခန်းစာတွင် သင်သည် Azure ML SDK ကို cloud တွင် အသုံးပြု၍ နှလုံးရောဂါဖြစ်နိုင်ခြေကို ခန့်မှန်းရန် model ကို train လုပ်ခြင်း၊ deploy လုပ်ခြင်းနှင့် အသုံးပြုခြင်းကို သင်ယူခဲ့ပါသည်။ Azure ML SDK အကြောင်း အခြားသော အချက်အလက်များကို သိရှိရန် [documentation](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) ကို ကြည့်ပါ။ Azure ML SDK ကို အသုံးပြု၍ သင်၏ကိုယ်ပိုင် model ကို ဖန်တီးကြည့်ပါ။
+သီးခြားခွင့်ပြုထားသော serving quota နှင့်/ဘတ်ဂျက်ရှိပါက `AZUREML_SERVING_SKU` နှင့်
+ဖြန့်ချိမှုကို ဖွင့်ပါ။ စီမံထားသော endpoint သည် Microsoft Entra အထောက်အထားစစ်ဆေးမှု
+(`aad_token`)၊ instance တစ်ခုနှင့် HTTPS ကို အသုံးပြုသည်။ ခေါ်ဆိုသည့် identity တွင်လည်း
+သင့်လျော်သော endpoint scoring ခွင့်ပြုချက် ရှိရမည်။ TLS verification ကို မပိတ်ပါနှင့်၊ bearer token များကိုလည်း မပြသပါနှင့်။
+Notebook သည် HTTPS scoring URI ကို အတည်ပြုပြီး သတ်မှတ်ထားသော deployment ကို ခေါ်ကာ input တစ်ခုစီအတွက် 0
+မှ 1 အတွင်းရလဒ်တစ်ခုကို စစ်ဆေးသည်။ ၎င်းသည် သတ်မှတ်ထားသော/label များကို အာမခံမပေးပါ။
+ကော်လံမပါသော တောင်းဆိုမှုများသည် အတည်ပြုစစ်ဆေးမှုတွင် မအောင်မြင်ရမည်။ Azure သည်
+HTTP 400/သို့မဟုတ် 422 ကို တိုက်ရိုက်ပြန်ပေးနိုင်သကဲ့သို့ မော်ဒယ်အမှားကို ညွှန်ပြသော header ပါသည့် HTTP 424 ကိုလည်း ပြန်ပေးနိုင်သည်။
+400/အထောက်အထားစစ်ဆေးမှု မအောင်မြင်ခြင်းကို မှားယွင်းထည့်သွင်းမှု စမ်းသပ်မှုအောင်မြင်ခြင်းဟု မယူဆပါနှင့်။
+ဖြန့်ချိမှု မအောင်မြင်သောအခါ helper သည် ရှင်းလင်းခြင်းမပြုမီ ရောဂါရှာဖွေရေး log များကို စက်တွင်းသို့ သိမ်းဆည်းရန် ကြိုးစားသည်။
+ဤအရာများကို လျှို့ဝှက်ထားပါ။ Container စတင်မှုမအောင်မြင်ပါက runtime ကို ရောဂါရှာဖွေရမည်ဖြစ်ပြီး
+အားနည်းသော အထောက်အထားစစ်ဆေးမှု သို့မဟုတ် quota ကြောင့်ဟု ယူဆခြင်း မပြုရပါ။
 
-## လုပ်ငန်းတာဝန်
+သီးခြားစစ်ဆေးထားသော အညွှန်းများကို တစ်ကြိမ်သာ အသုံးပြုပြီး accuracy နှင့် အတန်းအလိုက် recall ကို အစီရင်ခံပါ။
+အများစုအတန်းအစား baseline နှင့် စမ်းသပ်မှုအရွယ်အစားငယ်ခြင်းတို့ကိုလည်း ထည့်သွင်းပါ။ ဤစမ်းသပ်မှုအစုကို
+ထပ်ခါတလဲလဲ ချိန်ညှိအသုံးပြုပါက ၎င်းသည် အခြား validation set တစ်ခု ဖြစ်သွားမည်။ ရွေးချယ်နိုင်သော မော်ဒယ်
+ရှင်းလင်းချက်များသည် ထပ်ဆောင်းလုပ်ဆောင်မှုလိုအပ်ပြီး အကြောင်းရင်းကိုမဟုတ်ဘဲ fit လုပ်ထားသော မော်ဒယ်ကို ရှင်းပြသည်။
 
-[Azure ML SDK ကို အသုံးပြုသော Data Science project](assignment.md)
+မအောင်မြင်သည့်အခါများတွင်ပင် ရည်ညွှန်းစာအုပ်၏ အတိအလင်း အတည်ပြုထားသော ရှင်းလင်းမှုလုပ်ငန်းကို လုပ်ဆောင်ပါ။ ၎င်းသည်
+ဤ run ၏ သီးသန့်အမည်များနှင့် ပိုင်ဆိုင်မှု tag များပါသော endpoint နှင့် လေ့ကျင့်ရေး cluster ကိုသာ ဖျက်သည်။
+Endpoint ကို ဖျက်ခြင်းဖြင့် ၎င်း၏ deployment များကိုပါ ဖယ်ရှားသည်။ ဖျက်ပြီးကြောင်း အတည်ပြုပြီး Studio တွင် လုပ်ဆောင်နေသော job၊ node နှင့် သီးခြားဖန်တီးထားသည့် compute
+instance များကို စစ်ဆေးပါ။ မော်ဒယ်
+နှင့်/ဒေတာ asset များ၊ တင်ထားသော blob များ၊ registry image များနှင့် log များသည် ကျန်ရှိနိုင်ပြီး
+ကုန်ကျစရိတ် ဆက်လက်ဖြစ်ပေါ်စေနိုင်သည်။ Asset ကို archive လုပ်ခြင်းသည် သိမ်းဆည်းထားသော byte များကို ဖျက်ခြင်း မဟုတ်ပါ။
+resource group တစ်ခုလုံးကို ဤ notebook မှမဟုတ်ဘဲ သီးခြားခွင့်ပြုထားပြီး သီးသန့်ရင်းမြစ်များအတွက်
+ရှင်းလင်းရေးလုပ်ငန်းစဉ်ဖြင့်သာ ဖျက်ပါ။
+
+Azure ML [workspace ကို soft-delete လုပ်ခြင်း](https://learn.microsoft.com/azure/machine-learning/concept-soft-delete?view=azureml-api-2)
+သည် metadata ကို ဆက်ထိန်းထားနိုင်ပြီး ဖျက်ထားသော workspace အမည်ကို 14 ရက်ကြာ ပြန်လည်အသုံးပြုရန် ချန်ထားနိုင်သည်။
+resource group ကို ဖယ်ရှားခြင်းသည် အမည်ကို ချက်ချင်းပြန်သုံးနိုင်သည်ဟု မဆိုလိုပါ။ သီးခြား
+ခွင့်ပြုထားသော ယာယီအသုံးပြု workspace အတွက် အပြီးတိုင်ဖျက်ခြင်းကို **သုံးသပ်ပြီးမှ** ၎င်း၏
+resource group ကို ဖယ်ရှားပါ။ ရှိပြီးသား/မျှဝေသုံး workspace ကို အမည်
+တိုက်ဆိုင်မှုပြဿနာကို ကျော်လွှားရန် ဘယ်တော့မှ အပြီးတိုင်မဖျက်ပါနှင့်။
+
+## အချက်အလက်များကို ပေါင်းစပ်ကြည့်ခြင်း
+
+ယခု သင့်တွင် သီးခြားအထောက်အထား အမျိုးအစားနှစ်မျိုး ရှိနေပါပြီ။ ဒေသတွင်း schema/API စစ်ဆေးမှုများနှင့်၊
+ခွင့်ပြုထားသော လုပ်ဆောင်မှုကို အောင်မြင်စွာ လုပ်ဆောင်ပြီးမှသာ ရရှိသည့် live service ရလဒ်များ ဖြစ်သည်။ ၎င်းတို့ကို သီးခြားစီ မှတ်တမ်းတင်ပါ။
+source hash၊ တွက်ချက်ရရှိသော split hash များ၊ အတိအကျအသုံးပြုထားသည့် asset/ပတ်ဝန်းကျင်/job ID များ၊
+မက်ထရစ်၊ model signature၊ တုံ့ပြန်မှုပုံစံနှင့် ရှင်းလင်းဖယ်ရှားမှု အထောက်အထားတို့ကို အတူတကွ သိမ်းဆည်းပါ။
+
+၂၀၂၆ ခုနှစ် ဒီဇင်ဘာ ၁၁ ရက်တွင် သီးခြားခွဲထားသော classic Azure ML စစ်ဆေးမှုများက ဒေတာစာရင်းသွင်းခြင်း၊
+ကန့်သတ်ထားသော AutoML စမ်းသပ်မှု သုံးခုလုံး၊ model စာရင်းသွင်းခြင်းနှင့် ဒေါင်းလုဒ်လုပ်ထားသော
+model ဖိုင်ငါးခုကို အတည်ပြုခြင်းတို့ကို ပြီးစီးစေခဲ့သည်။ သတ်မှတ်ထားသော scoring adapter ကို DS2_v2
+ဖြေရှင်းသတ်မှတ်ပြီးဖြစ်သော Microsoft စီမံထိန်းသိမ်းသည့် ပတ်ဝန်းကျင်ပါရှိသော instance တစ်ခုတွင် deploy လုပ်ခဲ့ပြီး ၆၀
+ခုသော ဂဏန်းဆန်သည့် ခန့်မှန်းချက်များကို authenticated HTTPS endpoint မှတစ်ဆင့် ပြန်ပေးခဲ့သည်။
+
+သီးသန့်ဖယ်ထားသော ဒေတာပေါ်ရှိ accuracy သည် **70%**, အောက်ပါတို့နှင့် နှိုင်းယှဉ်လျှင် **68.3%** အများစုအတန်းအစား
+baseline ဖြစ်သည်။ သေဆုံးမှုအတန်းအစား recall သည် **36.8%**; သေဆုံးမှုမဟုတ်သောအတန်းအစား recall သည်
+**85.4%**. လေ့ကျင့်မှု cross-validation AUC **0.7738** သည် မတူညီသော မက်ထရစ်တစ်ခုဖြစ်ပြီး
+မတူညီသော row များပေါ်တွင် တွက်ချက်ထားသည်။ ဤနမူနာအုပ်စုငယ်၏ ရလဒ်များသည် ဆေးဘက်ဆိုင်ရာ အတည်ပြုချက် မဟုတ်ပါ။
+
+ပထမဆုံး မှားယွင်းတောင်းဆိုမှုကို စစ်ဆေးရာတွင် SDK ၏ အမှားခွဲခြမ်းစိတ်ဖြာမှု မအောင်မြင်ကြောင်း တွေ့ရှိခဲ့သည်၊ အကြောင်းမှာ
+adapter က code နှင့် message ပါသည့် object တစ်ခုအစား အမှားစာသားကို ပြန်ပေးခဲ့သည်။
+ထိုပြင်ဆင်မှုအပြီးတွင် ကန့်သတ်ထားသော live နောက်ဆက်တွဲစမ်းသပ်မှုက SDK
+ခေါ်ဆိုမှုနှင့် တိုက်ရိုက် authenticated HTTPS နှစ်မျိုးလုံးကို အတည်ပြုခဲ့သည်။ မှန်ကန်သော input အတွက် တစ်ခုစီက တူညီသော ခန့်မှန်းချက် ၆၀ ခုကို
+ပြန်ပေးခဲ့သည်။ ကော်လံမရှိသော တောင်းဆိုမှုနှင့် ကန့်သတ်ချက်ကျော်လွန်သော ကိန်းပြည့်တောင်းဆိုမှုတို့က တစ်ခုစီ
+HTTP 424 နှင့် model status 400 ကို ပြန်ပေးကာ ဖွဲ့စည်းပုံကျသော `InvalidRequest` အမှားတစ်ခု ပါဝင်ခဲ့သည်။ ဤနေရာတွင်
+424 သည် model က input ကို ပယ်ချကြောင်း ဖော်ပြသည်။ ဤအရာများသည် မျှော်လင့်ထားသော ပယ်ချမှု
+စစ်ဆေးမှုများဖြစ်ပြီး အောင်မြင်သော ခန့်မှန်းချက်များ သို့မဟုတ် authentication မအောင်မြင်မှုများ မဟုတ်ပါ။
+
+နောက်ဆက်တွဲစမ်းသပ်မှုတွင် အတည်ပြုပြီးသား model နှင့် တိကျသော ကြိုတင်တည်ဆောက်ထားသည့် ပတ်ဝန်းကျင်ကို
+ပြန်လည်လေ့ကျင့်ခြင်းမပြုဘဲ ပြန်သုံးခဲ့ပြီး scoring source hash သည် ထုတ်ပြန်ထားသော adapter နှင့် ကိုက်ညီခဲ့သည်။
+endpoint နှင့် သီးသန့် workspace ကို ဖယ်ရှားခဲ့ပြီး resource group မရှိတော့ကြောင်း
+သီးခြားစစ်ဆေးအတည်ပြုခဲ့သည်။ ယခင် container စတင်မှုနှင့် serving quota ဆိုင်ရာ မအောင်မြင်မှုများသည်
+မျှော်လင့်ထားသော negative test များမဟုတ်ဘဲ အမှန်တကယ် ဖြစ်ပွားခဲ့သော ယခင်မအောင်မြင်မှုများအဖြစ် ဆက်လက်ရှိနေသည်။
+
+သီးခြား full-browser လမ်းညွှန်စမ်းသပ်မှုတစ်ခုတွင် နောက်ပိုင်း၌ version သတ်မှတ်ထားသော training
+asset ကို ဖန်တီးခဲ့ပြီး Studio မှ တင်သွင်းထားသော ကန့်သတ်ထားသည့် job တစ်ခုကို ပြီးစီးစေကာ ၎င်း၏ မက်ထရစ်များ၊
+confusion matrix၊ MLflow ဖိုင်ငါးခုနှင့် runtime metadata တို့ကို စစ်ဆေးခဲ့သည်။ အနိုင်ရသော
+VotingEnsemble ကို Studio မှတစ်ဆင့် စာရင်းသွင်းခဲ့သည်။ ၎င်း၏ cross-validation AUC သည်
+**0.7644**; အထက်တွင် အကဲဖြတ်ထားသော SDK ဖြင့် လေ့ကျင့်ထားသည့် model နှင့် ထို run ကို မရောထွေးပါနှင့်။
+ကြည့်ရှုရန် [သင်ခန်းစာ 18 ၏ လမ်းညွှန်စမ်းသပ်မှု](../18-Low-Code/README.md#putting-it-together)
+UI ဖွဲ့စည်းပုံနှင့် အဓိပ္ပာယ်ဖော်ခြင်းအတွက်။
+
+အဆင့်မြင့် endpoint wizard တွင် Entra authentication နှင့် စိတ်ကြိုက် scoring ကို ဖော်ပြခဲ့သော်လည်း
+၎င်း၏ စီမံထိန်းသိမ်းထားသော ပတ်ဝန်းကျင် ရွေးချယ်မှုစာရင်းတွင် model ၏ ဖြေရှင်းသတ်မှတ်ပြီးသော version ကို မပြသခဲ့ပါ။
+version ပါဝင်သော registry စာမျက်နှာကို ဆက်လက်ဝင်ရောက်ကြည့်ရှုနိုင်ခဲ့သည်။ အတည်ပြုထားသော SDK အစားထိုးနည်းလမ်းတစ်ခုက
+ထိုတိကျသော ပတ်ဝန်းကျင်နှင့် မပြောင်းလဲထားသော adapter ကို
+Studio မှ စာရင်းသွင်းထားသော model နှင့်အတူ deploy လုပ်ခဲ့သည်။ SDK ခေါ်ဆိုမှုနှင့် authenticated HTTPS တို့က ထပ်မံ၍
+ကိုက်ညီသော ခန့်မှန်းချက် ၆၀ ခုကို ပြန်ပေးခဲ့ပြီး၊ မှားယွင်းသော input ဖြစ်ရပ်နှစ်ခုလုံးက HTTP 424 နှင့်
+model status 400 ကို ပြန်ပေးခဲ့သည်။ `InvalidRequest`.
+
+ဤ Studio ဖြင့် လေ့ကျင့်ထားသော model အတွက် သီးသန့်ဖယ်ထားသော ဒေတာပေါ်ရှိ accuracy သည် **71.67%** အောက်ပါ
+တူညီသော **68.33%** baseline နှင့် နှိုင်းယှဉ်လျှင် ဖြစ်သည်။ သေဆုံးမှုအတန်းအစား recall သည် **26.32%** ဖြစ်ပြီး သေဆုံးမှုမဟုတ်သောအတန်းအစား
+recall သည် **92.68%**. ပိုမိုမြင့်မားသော accuracy ရှိခြင်းက
+သေဆုံးမှုအတန်းအစားကို ပိုမိုကောင်းမွန်စွာ ခွဲခြားသိရှိနိုင်သည်ဟု မဆိုလိုပါ။ ဤရလဒ်များသည် သီးခြား VotingEnsemble run မှဖြစ်ပြီး၊
+အစောပိုင်း SDK ဖြင့် လေ့ကျင့်ထားသော RandomForest မှ မဟုတ်ပါ။ စုဆောင်းထားသော အတန်းအစား
+label များမှ held-out AUC ကို တွက်ချက်မထားပါ။
+
+မူလ Studio **Test** တက်ဘ်သည် deployment ပြီးဆုံးသည်နှင့် ပေါ်လာခဲ့သည်။ ၎င်း၏
+အသုံးပြုသူက စတင်လုပ်ဆောင်သည့် row တစ်ကြောင်းပါ တောင်းဆိုမှုတွင် **Failed to test model: Network Error**,
+ဟု ပြသခဲ့သော်လည်း ထိုတောင်းဆိုမှုတစ်ခုတည်းသည် authenticated HTTPS မှတစ်ဆင့် အောင်မြင်ခဲ့သည်။ ထို့ကြောင့် browser
+မှ inference လုပ်ဆောင်မှုကို အတည်ပြုမထားနိုင်ပါ။ service အောင်မြင်မှုက UI
+မအောင်မြင်မှုကို ပယ်ဖျက်မပေးပါ။ runtime ကို တိတ်တဆိတ်မပြောင်းပါနှင့်၊ authentication ကို မပိတ်ပါနှင့်၊ browser
+ကာကွယ်မှုများကိုလည်း မလျှော့ချပါနှင့်။ run တစ်ခုစီအတွက် သက်ဆိုင်ရာ scope သတ်မှတ်ထားသော ရှင်းလင်းဖယ်ရှားမှု အထောက်အထားများကို သိမ်းဆည်းပါ။ နောက်ဆုံး
+cloud ကုန်ကျစရိတ်ကို အတည်မပြုရသေးပါ။
+
+## လေ့ကျင့်ချိန်
+
+ပြီးစီးအောင်လုပ်ပါ [တာဝန်](assignment.md)။ Azure ကို အသုံးမပြုနိုင်ပါက ဒေသတွင်း
+စစ်ဆေးမှုများနှင့် ပြန်လည်သုံးသပ်ထားသော job သတ်မှတ်ချက်ကို တင်ပြပြီး live အဆင့်များကို ပိတ်ဆို့နေကြောင်း အတိအလင်း မှတ်သားပါ။
+၎င်းတို့သည် အသုံးဝင်သော အထောက်အထားများဖြစ်သော်လည်း deploy လုပ်ထားသော model ဟုဆိုခြင်း မဟုတ်ပါ။
+
+အမျိုးအစားခွဲခြားခြင်းနှင့် အကဲဖြတ်ခြင်းဆိုင်ရာ သင်၏ရှင်းလင်းချက်ကို Microsoft ၏
+[အစပြုသူများအတွက် ML အမျိုးအစားခွဲခြားခြင်း သင်ခန်းစာများနှင့် နှိုင်းယှဉ်ကြည့်ပါ](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+ဤဖြည့်စွက် classical-ML အကြောင်းအရာသည် Azure ML ပလက်ဖောင်းကို အစားထိုးခြင်း မဟုတ်ပါ။
+
+နောက်ပိုင်းတွင် generative-AI အက်ပ်များ တည်ဆောက်လိုပါက Microsoft ၏
+[အစပြုသူများအတွက် Generative AI](https://github.com/microsoft/generative-ai-for-beginners)
+သင်ယူမှုလမ်းကြောင်းသည် ရွေးချယ်နိုင်သော သီးခြားလမ်းကြောင်းတစ်ခုဖြစ်သည်။ ၎င်း၏ model များနှင့် အက်ပ်လုပ်ငန်းစဉ်များသည်
+ဤသင်ခန်းစာ၏ classical Azure ML SDK v2 စမ်းသပ်မှုကို အစားထိုးခြင်း မဟုတ်ပါ။
+
+## ဖြေရှင်းချက် လမ်းညွှန်
+
+ဤ [ကိုးကား notebook](solution/notebook.ipynb) သည် ပြင်ဆင်ခြင်း၊ လေ့ကျင့်ခြင်း၊
+ရွေးချယ်ခြင်း၊/စာရင်းသွင်းခြင်း၊ deployment နှင့် ရှင်းလင်းဖယ်ရှားခြင်းတို့ကို သီးခြားခွဲထားသည်။ အဆင့်တစ်ခုစီကို
+ဖွင့်မလုပ်မီ ရှင်းလင်းချက်ပါသော cell ကို ဖတ်ပါ။ အကူအညီပေးကိရိယာကို လမ်းညွှန် notebook နှင့် မျှဝေထားသောကြောင့်
+၎င်းတို့၏ payload schema နှင့် ဘေးကင်းသော job ဆက်တင်များသည် သီးခြားစီ ကွဲလွဲသွားနိုင်ခြင်း မရှိပါ။
+
+မျှော်လင့်ထားသော ဒေသတွင်းရလဒ်များမှာ 239/train/test row များ၊ target/နောက်ဆက်တွဲကော်လံများ မပါဝင်ခြင်း၊
+တောင်းဆိုမှုများတွင် ပါဝင်ခြင်းနှင့် offline စမ်းသပ်မှုများ အောင်မြင်ခြင်းတို့ ဖြစ်သည်။ live အနိုင်ရသူများ၊ မက်ထရစ်များနှင့် ခန့်မှန်းချက်
+label များသည် run ပေါ်မူတည်သည်။ မအောင်မြင်မှုများနှင့် မရရှိနိုင်သော quota များကို အစီရင်ခံရမည်။
+
+## အသိပညာ စစ်ဆေးမှု
+
+1. ဖယ်ထုတ်ခြင်းက `time` ခန့်မှန်းချိန်တွင် ဖြစ်နိုင်သော data leakage ကို အဘယ်ကြောင့် လျှော့ချပေးသနည်း၊ သို့သော် ဆေးဘက်ဆိုင်ရာ တရားဝင်မှုကို သက်သေမပြနိုင်သည့် အကြောင်းရင်းမှာ အဘယ်နည်း။
+2. အနည်းဆုံးတန်ဖိုး သုညရှိသော training cluster သည် idle ဖြစ်သွားပြီးနောက် မည်သည့်ကုန်ကျစရိတ်များ ဆက်လက်ရှိနေနိုင်သနည်း။
+
+## အခန်း အနှစ်ချုပ်
+
+ဒေတာစာချုပ်ကို ကန့်သတ်ထားပြီး version သတ်မှတ်ထားသော AutoML လုပ်ငန်းစဉ်နှင့် ချိတ်ဆက်ခဲ့ပြီး ဒေသတွင်းအထောက်အထားများ၏ အကန့်အသတ်ကိုလည်း လေ့လာခဲ့သည်။
+နောက်တစ်ခုဖြစ်သည့် သင်ခန်းစာ 20 တွင် လက်တွေ့အသုံးချမှုများ၌ အထောက်အထားများကို မည်သို့ မေးခွန်းထုတ်ရမည်ကို လေ့လာမည်။
+လက်တွေ့အသုံးချမှုများတွင် အထောက်အထားများကို မေးခွန်းထုတ်နည်းကို သင်ခန်းစာ 20 တွင် လေ့လာပါ။
+
+[သင်ခန်းစာပြီးနောက် စာမေးပွဲ](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+
+## ရင်းမြစ်များနှင့် version ပြန်လည်သုံးသပ်ချက်
+
+၂၀၂၆ ခုနှစ် ဒီဇင်ဘာ ၁၁ ရက်တွင် ပြန်လည်သုံးသပ်ထားသည်။
+
+- [Azure ML ထုတ်ဝေမှုမှတ်တမ်း](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ml/azure-ai-ml/CHANGELOG.md) နှင့် [Azure Identity ထုတ်ဝေမှုမှတ်တမ်း](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md): လက်ရှိတည်ငြိမ်သော client pin များကို အထက်တွင် ဖော်ပြထားသည်။ မထုတ်ဝေရသေးသော entry များသည် install လုပ်ရန် မဟုတ်ပါ။
+- [PyYAML ထုတ်ဝေမှုများ](https://github.com/yaml/pyyaml/releases): သတ်မှတ်ထားသော parser သည် ထုတ်ယူထားသော model metadata ကို `safe_load`ဖြင့် ဖတ်ရှုသည်။ profile သည် အပြည့်အစုံသော transitive lockfile မဟုတ်ပါ။
+- [SDK v2 ဖြင့် AutoML ကို ပြင်ဆင်သတ်မှတ်ခြင်း](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2): MLTable၊ classification နှင့် ကန့်သတ်ချက်များ။
+- [တရားဝင် tabular AutoML နမူနာ](https://github.com/Azure/azureml-examples/tree/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing): child job များနှင့် ထုတ်ပေးသော artifact များ။ ၎င်း၏ dataset သည် ကျွန်ုပ်တို့၏ dataset နှင့် ကွဲပြားသည်။
+- [MLflow managed endpoint လမ်းညွှန်](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2): စာရင်းသွင်းထားသော model များ၊ no-code နှင့် သတ်မှတ်ထားသော custom scoring အပြင် `input_data`.
+- [Endpoint authentication](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) နှင့် [workspace ခွင့်ပြုချက်များ](https://learn.microsoft.com/azure/machine-learning/how-to-assign-roles?view=azureml-api-2).
+- [SDK v1 ပံ့ပိုးမှုဆိုင်ရာ အသိပေးချက်](https://learn.microsoft.com/previous-versions/azure/machine-learning/how-to-deploy-azure-container-instance?view=azureml-api-1): ပံ့ပိုးမှုသည် ၂၀၂၆ ခုနှစ် ဇွန်လ ၃၀ ရက်တွင် ပြီးဆုံးခဲ့သည်။ ယင်းကြောင့် ရှိပြီးသား v1 job တိုင်း အလုပ်လုပ်ခြင်း ရပ်သွားသည်ဟု ဆိုလိုခြင်း မဟုတ်ပါ။
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါရှိနိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာရှိသော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

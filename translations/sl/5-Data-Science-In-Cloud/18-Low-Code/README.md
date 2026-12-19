@@ -1,340 +1,418 @@
-# Podatkovna znanost v oblaku: Način "Low code/No code"
-
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
-|:---:|
-| Podatkovna znanost v oblaku: Low Code - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
-
-Kazalo:
-
-- [Podatkovna znanost v oblaku: Način "Low code/No code"](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Predhodni kviz](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [1. Uvod](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.1 Kaj je Azure Machine Learning?](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.2 Projekt napovedovanja srčnega popuščanja:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.3 Podatkovni niz srčnega popuščanja:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [2. Usposabljanje modela z nizko kodo/brez kode v Azure ML Studio](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.1 Ustvarjanje delovnega prostora Azure ML](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.2 Računalniški viri](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.1 Izbira pravih možnosti za računalniške vire](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.2 Ustvarjanje računalniškega grozda](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.3 Nalaganje podatkovnega niza](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.4 Usposabljanje z nizko kodo/brez kode z AutoML](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [3. Namestitev modela z nizko kodo/brez kode in uporaba končne točke](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.1 Namestitev modela](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.2 Uporaba končne točke](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [🚀 Izziv](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Kviz po predavanju](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Pregled in samostojno učenje](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Naloga](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-
-## [Predhodni kviz](https://ff-quizzes.netlify.app/en/ds/quiz/34)
-
-## 1. Uvod
-### 1.1 Kaj je Azure Machine Learning?
-
-Azure je oblačna platforma z več kot 200 izdelki in storitvami, zasnovanimi za pomoč pri ustvarjanju novih rešitev. Podatkovni znanstveniki porabijo veliko časa za raziskovanje in predobdelavo podatkov ter preizkušanje različnih algoritmov za usposabljanje modelov, da bi ustvarili natančne modele. Te naloge so časovno zahtevne in pogosto neučinkovito izkoriščajo drage računalniške vire.
-
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) je oblačna platforma za gradnjo in upravljanje rešitev strojnega učenja v Azure. Ponuja širok nabor funkcij in zmogljivosti, ki pomagajo podatkovnim znanstvenikom pri pripravi podatkov, usposabljanju modelov, objavi napovednih storitev in spremljanju njihove uporabe. Najpomembneje je, da povečuje njihovo učinkovitost z avtomatizacijo številnih časovno zahtevnih nalog, povezanih z usposabljanjem modelov, ter omogoča uporabo oblačnih računalniških virov, ki se učinkovito prilagajajo za obdelavo velikih količin podatkov, pri čemer nastanejo stroški le ob dejanski uporabi.
-
-Azure ML ponuja vsa orodja, ki jih razvijalci in podatkovni znanstveniki potrebujejo za svoje delovne procese strojnega učenja. Ta vključujejo:
-
-- **Azure Machine Learning Studio**: spletni portal v Azure Machine Learning za možnosti z nizko kodo in brez kode za usposabljanje modelov, namestitev, avtomatizacijo, sledenje in upravljanje virov. Studio se integrira z Azure Machine Learning SDK za brezhibno izkušnjo.
-- **Jupyter Notebooks**: hitro prototipiranje in testiranje modelov strojnega učenja.
-- **Azure Machine Learning Designer**: omogoča povleci-in-spusti module za gradnjo eksperimentov in nato namestitev cevovodov v okolju z nizko kodo.
-- **Avtomatizirano strojno učenje (AutoML)**: avtomatizira iterativne naloge razvoja modelov strojnega učenja, kar omogoča gradnjo modelov z visoko učinkovitostjo in produktivnostjo, ob ohranjanju kakovosti modela.
-- **Označevanje podatkov**: orodje za asistirano strojno učenje za samodejno označevanje podatkov.
-- **Razširitev strojnega učenja za Visual Studio Code**: ponuja popolno razvojno okolje za gradnjo in upravljanje projektov strojnega učenja.
-- **CLI za strojno učenje**: omogoča ukaze za upravljanje virov Azure ML iz ukazne vrstice.
-- **Integracija z odprtokodnimi ogrodji**, kot so PyTorch, TensorFlow, Scikit-learn in mnogi drugi, za usposabljanje, namestitev in upravljanje celotnega procesa strojnega učenja.
-- **MLflow**: odprtokodna knjižnica za upravljanje življenjskega cikla eksperimentov strojnega učenja. **MLFlow Tracking** je komponenta MLflow, ki beleži in spremlja metrike usposabljanja ter artefakte modela, ne glede na okolje eksperimenta.
-
-### 1.2 Projekt napovedovanja srčnega popuščanja:
-
-Ni dvoma, da je izdelava projektov najboljši način za preizkus vaših veščin in znanja. V tej lekciji bomo raziskali dva različna načina gradnje projekta podatkovne znanosti za napovedovanje srčnih napadov v Azure ML Studio, in sicer z nizko kodo/brez kode ter z uporabo Azure ML SDK, kot je prikazano v naslednji shemi:
-
-![project-schema](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/project-schema.PNG)
-
-Vsak način ima svoje prednosti in slabosti. Način z nizko kodo/brez kode je lažji za začetek, saj vključuje interakcijo z grafičnim uporabniškim vmesnikom (GUI) in ne zahteva predhodnega znanja o kodiranju. Ta metoda omogoča hitro testiranje izvedljivosti projekta in ustvarjanje POC (Proof Of Concept). Vendar pa, ko projekt raste in je treba stvari pripraviti za produkcijo, ni izvedljivo ustvarjati virov prek GUI. Potrebno je programatično avtomatizirati vse, od ustvarjanja virov do namestitve modela. Tukaj postane ključnega pomena poznavanje uporabe Azure ML SDK.
-
-|                   | Nizka koda/Brez kode | Azure ML SDK              |
-|-------------------|----------------------|---------------------------|
-| Znanje kodiranja  | Ni potrebno          | Potrebno                  |
-| Čas razvoja       | Hiter in enostaven   | Odvisno od znanja kodiranja |
-| Pripravljenost za produkcijo | Ne               | Da                       |
-
-### 1.3 Podatkovni niz srčnega popuščanja:
-
-Kardiovaskularne bolezni (CVD) so glavni vzrok smrti po vsem svetu, saj predstavljajo 31 % vseh smrti. Okoljski in vedenjski dejavniki tveganja, kot so uporaba tobaka, nezdrava prehrana in debelost, telesna neaktivnost ter škodljiva uporaba alkohola, bi lahko služili kot značilnosti za modele ocenjevanja. Sposobnost ocenjevanja verjetnosti razvoja CVD bi bila zelo koristna za preprečevanje napadov pri ljudeh z visokim tveganjem.
-
-Kaggle je objavil [podatkovni niz srčnega popuščanja](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data), ki ga bomo uporabili za ta projekt. Podatkovni niz lahko prenesete zdaj. Gre za tabelarni podatkovni niz s 13 stolpci (12 značilnosti in 1 ciljno spremenljivko) ter 299 vrsticami.
-
-|    | Ime spremenljivke         | Tip             | Opis                                                    | Primer            |
-|----|---------------------------|-----------------|---------------------------------------------------------|-------------------|
-| 1  | age                       | numerični       | starost pacienta                                        | 25                |
-| 2  | anaemia                   | logični         | Zmanjšanje rdečih krvnih celic ali hemoglobina          | 0 ali 1           |
-| 3  | creatinine_phosphokinase  | numerični       | Raven encima CPK v krvi                                 | 542               |
-| 4  | diabetes                  | logični         | Ali ima pacient sladkorno bolezen                      | 0 ali 1           |
-| 5  | ejection_fraction         | numerični       | Odstotek krvi, ki zapusti srce ob vsakem krčenju        | 45                |
-| 6  | high_blood_pressure       | logični         | Ali ima pacient hipertenzijo                           | 0 ali 1           |
-| 7  | platelets                 | numerični       | Trombociti v krvi                                       | 149000            |
-| 8  | serum_creatinine          | numerični       | Raven serumske kreatinina v krvi                       | 0.5               |
-| 9  | serum_sodium              | numerični       | Raven serumske natrija v krvi                          | jun               |
-| 10 | sex                       | logični         | ženska ali moški                                        | 0 ali 1           |
-| 11 | smoking                   | logični         | Ali pacient kadi                                        | 0 ali 1           |
-| 12 | time                      | numerični       | obdobje spremljanja (dni)                              | 4                 |
-|----|---------------------------|-----------------|---------------------------------------------------------|-------------------|
-| 21 | DEATH_EVENT [Cilj]        | logični         | Ali pacient umre med obdobjem spremljanja              | 0 ali 1           |
-
-Ko imate podatkovni niz, lahko začnemo projekt v Azure.
-
-## 2. Usposabljanje modela z nizko kodo/brez kode v Azure ML Studio
-### 2.1 Ustvarjanje delovnega prostora Azure ML
-Za usposabljanje modela v Azure ML morate najprej ustvariti delovni prostor Azure ML. Delovni prostor je najvišji vir za Azure Machine Learning, ki zagotavlja centralizirano mesto za delo z vsemi artefakti, ki jih ustvarite pri uporabi Azure Machine Learning. Delovni prostor vodi zgodovino vseh usposabljanj, vključno z dnevniki, metrikami, izhodom in posnetkom vaših skriptov. Te informacije uporabite za določitev, katero usposabljanje ustvari najboljši model. [Več o tem](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-Priporočljivo je, da uporabljate najbolj posodobljen brskalnik, ki je združljiv z vašim operacijskim sistemom. Podprti so naslednji brskalniki:
-
-- Microsoft Edge (novi Microsoft Edge, najnovejša različica. Ne Microsoft Edge legacy)
-- Safari (najnovejša različica, samo Mac)
-- Chrome (najnovejša različica)
-- Firefox (najnovejša različica)
-
-Za uporabo Azure Machine Learning ustvarite delovni prostor v svoji naročnini Azure. Nato lahko ta delovni prostor uporabite za upravljanje podatkov, računalniških virov, kode, modelov in drugih artefaktov, povezanih z vašimi delovnimi obremenitvami strojnega učenja.
-
-> **_OPOMBA:_** Vaša naročnina Azure bo zaračunana majhna količina za shranjevanje podatkov, dokler delovni prostor Azure Machine Learning obstaja v vaši naročnini, zato priporočamo, da izbrišete delovni prostor Azure Machine Learning, ko ga ne uporabljate več.
-
-1. Prijavite se v [Azure portal](https://ms.portal.azure.com/) z Microsoftovimi poverilnicami, povezanimi z vašo naročnino Azure.
-2. Izberite **＋Ustvari vir**
-   
-   ![workspace-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-1.PNG)
-
-   Poiščite Machine Learning in izberite ploščico Machine Learning
-
-   ![workspace-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-2.PNG)
-
-   Kliknite gumb za ustvarjanje
-
-   ![workspace-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-3.PNG)
-
-   Izpolnite nastavitve, kot sledi:
-   - Naročnina: Vaša naročnina Azure
-   - Skupina virov: Ustvarite ali izberite skupino virov
-   - Ime delovnega prostora: Vnesite edinstveno ime za vaš delovni prostor
-   - Regija: Izberite geografsko regijo, ki je najbližja vam
-   - Račun za shranjevanje: Opomba o privzetem novem računu za shranjevanje, ki bo ustvarjen za vaš delovni prostor
-   - Ključni trezor: Opomba o privzetem novem ključnem trezorju, ki bo ustvarjen za vaš delovni prostor
-   - Aplikacijski vpogledi: Opomba o privzetem novem viru aplikacijskih vpogledov, ki bo ustvarjen za vaš delovni prostor
-   - Register vsebnikov: Noben (eden bo samodejno ustvarjen ob prvi namestitvi modela v vsebnik)
-
-    ![workspace-4](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-4.PNG)
-
-   - Kliknite gumb za pregled in ustvarjanje ter nato gumb za ustvarjanje
-3. Počakajte, da se vaš delovni prostor ustvari (to lahko traja nekaj minut). Nato pojdite nanj v portalu. Najdete ga lahko prek storitve Machine Learning Azure.
-4. Na strani Pregled za vaš delovni prostor zaženite Azure Machine Learning studio (ali odprite nov zavihek brskalnika in pojdite na https://ml.azure.com), ter se prijavite v Azure Machine Learning studio z vašim Microsoft računom. Če ste pozvani, izberite vaš Azure imenik in naročnino ter vaš delovni prostor Azure Machine Learning.
-   
-![workspace-5](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-5.PNG)
-
-5. V Azure Machine Learning studio preklopite ikono ☰ na vrhu levo, da si ogledate različne strani v vmesniku. Te strani lahko uporabite za upravljanje virov v vašem delovnem prostoru.
-
-![workspace-6](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-6.PNG)
-
-Delovni prostor lahko upravljate z Azure portalom, vendar za podatkovne znanstvenike in inženirje operacij strojnega učenja Azure Machine Learning Studio ponuja bolj osredotočen uporabniški vmesnik za upravljanje virov delovnega prostora.
-
-### 2.2 Računalniški viri
-
-Računalniški viri so oblačni viri, na katerih lahko izvajate procese usposabljanja modelov in raziskovanja podatkov. Obstajajo štiri vrste računalniških virov, ki jih lahko ustvarite:
-
-- **Računalniški primerki**: Razvojne delovne postaje, ki jih podatkovni znanstveniki lahko uporabljajo za delo s podatki in modeli. To vključuje ustvarjanje virtualnega računalnika (VM) in zagon primerka beležke. Nato lahko model usposobite z uporabo računalniškega grozda iz beležke.
-- **Računalniški grozdi**: Prilagodljivi grozdi VM za obdelavo eksperimentne kode na zahtevo. Potrebovali jih boste pri usposabljanju modela. Računalniški grozdi lahko uporabljajo tudi specializirane GPU ali CPU vire.
-- **Grozd za sklepanje**: Cilji za namestitev napovednih storitev, ki uporabljajo vaše usposobljene modele.
-- **Priključeni računalniški viri**: Povezave do obstoječih Azure računalniških virov, kot so virtualni stroji ali Azure Databricks grozdi.
-
-#### 2.2.1 Izbira pravih možnosti za vaše računalniške vire
-
-Pri ustvarjanju računalniškega vira je treba upoštevati nekaj ključnih dejavnikov, saj so te odločitve lahko ključne.
-
-**Ali potrebujete CPU ali GPU?**
-
-CPU (Centralna procesna enota) je elektronsko vezje, ki izvaja ukaze računalniškega programa. GPU (Grafična procesna enota) je specializirano elektronsko vezje, ki lahko izvaja grafično povezano kodo z zelo visoko hitrostjo.
-
-Glavna razlika med arhitekturo CPU in GPU je, da je CPU zasnovan za hitro obdelavo širokega spektra nalog (merjeno s hitrostjo ure CPU), vendar je omejen pri sočasnem izvajanju nalog. GPU-ji so zasnovani za paralelno računalništvo in so zato veliko boljši pri nalogah globokega učenja.
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| Manj drago                              | Bolj drago                  |
-| Nižja stopnja sočasnosti                | Višja stopnja sočasnosti    |
-| Počasnejše pri treniranju modelov       | Optimalno za globoko učenje |
-
-**Velikost grozda**
-
-Večji grozdi so dražji, vendar zagotavljajo boljšo odzivnost. Če imate čas, vendar omejena sredstva, začnite z majhnim grozdom. Če imate sredstva, vendar malo časa, začnite z večjim grozdom.
-
-**Velikost VM**
-
-Glede na vaše časovne in proračunske omejitve lahko prilagodite velikost RAM-a, diska, število jeder in hitrost ure. Povečanje teh parametrov bo dražje, vendar bo prineslo boljšo zmogljivost.
-
-**Namenske ali nizkoprioritetne instance?**
-
-Nizkoprioritetna instanca pomeni, da je prekinljiva: Microsoft Azure lahko te vire dodeli drugi nalogi, kar prekine trenutno opravilo. Namenska instanca, ki ni prekinljiva, pomeni, da opravilo ne bo nikoli prekinjeno brez vašega dovoljenja. To je še ena odločitev med časom in denarjem, saj so prekinljive instance cenejše od namenskih.
-
-#### 2.2.2 Ustvarjanje računalniškega grozda
-
-V [Azure ML delovnem prostoru](https://ml.azure.com/), ki smo ga ustvarili prej, pojdite na "Compute" in videli boste različne računalniške vire, o katerih smo pravkar razpravljali (tj. računalniške instance, računalniške grozde, grozde za sklepanje in priključene računalniške vire). Za ta projekt bomo potrebovali računalniški grozd za treniranje modela. V Studio kliknite na meni "Compute", nato na zavihek "Compute cluster" in kliknite na gumb "+ New" za ustvarjanje računalniškega grozda.
-
-![22](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-1.PNG)
-
-1. Izberite svoje možnosti: Namensko ali nizkoprioritetno, CPU ali GPU, velikost VM in število jeder (za ta projekt lahko obdržite privzete nastavitve).
-2. Kliknite na gumb "Next".
-
-![23](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-2.PNG)
-
-3. Dajte grozdu ime.
-4. Izberite svoje možnosti: Minimalno/maksimalno število vozlišč, število sekund neaktivnosti pred zmanjšanjem obsega, SSH dostop. Upoštevajte, da če je minimalno število vozlišč 0, boste prihranili denar, ko je grozd neaktiven. Upoštevajte, da večje število maksimalnih vozlišč pomeni krajši čas treniranja. Priporočeno maksimalno število vozlišč je 3.  
-5. Kliknite na gumb "Create". Ta korak lahko traja nekaj minut.
-
-![29](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-3.PNG)
-
-Odlično! Zdaj, ko imamo računalniški grozd, moramo naložiti podatke v Azure ML Studio.
-
-### 2.3 Nalaganje podatkovne zbirke
-
-1. V [Azure ML delovnem prostoru](https://ml.azure.com/), ki smo ga ustvarili prej, kliknite na "Datasets" v levem meniju in kliknite na gumb "+ Create dataset" za ustvarjanje podatkovne zbirke. Izberite možnost "From local files" in izberite Kaggle podatkovno zbirko, ki smo jo prej prenesli.
-   
-   ![24](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-1.PNG)
-
-2. Dajte podatkovni zbirki ime, vrsto in opis. Kliknite "Next". Naložite podatke iz datotek. Kliknite "Next".
-   
-   ![25](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-2.PNG)
-
-3. V shemi spremenite vrsto podatkov v Boolean za naslednje značilnosti: anemija, diabetes, visok krvni tlak, spol, kajenje in DEATH_EVENT. Kliknite "Next" in nato "Create".
-   
-   ![26](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-3.PNG)
-
-Odlično! Zdaj, ko je podatkovna zbirka na mestu in je računalniški grozd ustvarjen, lahko začnemo treniranje modela!
-
-### 2.4 Treniranje z malo ali brez kode z AutoML
-
-Tradicionalni razvoj modelov strojnega učenja je zahteven, zahteva veliko domenskega znanja in časa za izdelavo ter primerjavo več modelov. 
-Avtomatizirano strojno učenje (AutoML) je proces avtomatizacije časovno zahtevnih, ponavljajočih se nalog razvoja modelov strojnega učenja. Omogoča podatkovnim znanstvenikom, analitikom in razvijalcem, da gradijo modele strojnega učenja z visoko učinkovitostjo in produktivnostjo, hkrati pa ohranjajo kakovost modelov. Zmanjšuje čas, potreben za pridobitev modelov, pripravljenih za produkcijo, z veliko lahkoto in učinkovitostjo. [Več o tem](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. V [Azure ML delovnem prostoru](https://ml.azure.com/), ki smo ga ustvarili prej, kliknite na "Automated ML" v levem meniju in izberite podatkovno zbirko, ki ste jo pravkar naložili. Kliknite "Next".
-
-   ![27](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-1.PNG)
-
-2. Vnesite ime novega eksperimenta, ciljni stolpec (DEATH_EVENT) in računalniški grozd, ki smo ga ustvarili. Kliknite "Next".
-   
-   ![28](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-2.PNG)
-
-3. Izberite "Classification" in kliknite "Finish". Ta korak lahko traja med 30 minutami in 1 uro, odvisno od velikosti vašega računalniškega grozda.
-    
-    ![30](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-3.PNG)
-
-4. Ko je izvajanje končano, kliknite na zavihek "Automated ML", kliknite na svoj izvajanje in nato na algoritem v kartici "Best model summary".
-    
-    ![31](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-4.PNG)
-
-Tukaj lahko vidite podroben opis najboljšega modela, ki ga je AutoML ustvaril. Prav tako lahko raziščete druge modele v zavihku "Models". Vzemite si nekaj minut za raziskovanje modelov v razlagah (gumb za predogled). Ko izberete model, ki ga želite uporabiti (tukaj bomo izbrali najboljši model, ki ga je izbral AutoML), bomo videli, kako ga lahko namestimo.
-
-## 3. Namestitev modela z malo ali brez kode in uporaba končne točke
-### 3.1 Namestitev modela
-
-Vmesnik avtomatiziranega strojnega učenja omogoča namestitev najboljšega modela kot spletne storitve v nekaj korakih. Namestitev je integracija modela, da lahko na podlagi novih podatkov napoveduje in identificira potencialna področja priložnosti. Za ta projekt namestitev v spletno storitev pomeni, da bodo medicinske aplikacije lahko uporabljale model za napovedovanje tveganja srčnega napada pri svojih pacientih.
-
-V opisu najboljšega modela kliknite na gumb "Deploy".
-    
-![deploy-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-1.PNG)
-
-15. Dajte mu ime, opis, vrsto računalnika (Azure Container Instance), omogočite avtentikacijo in kliknite na "Deploy". Ta korak lahko traja približno 20 minut. Proces namestitve vključuje več korakov, vključno z registracijo modela, ustvarjanjem virov in njihovo konfiguracijo za spletno storitev. Statusna sporočila se pojavijo pod "Deploy status". Občasno kliknite "Refresh", da preverite status namestitve. Ko je status "Healthy", je model nameščen in deluje.
-
-![deploy-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-2.PNG)
-
-16. Ko je nameščen, kliknite na zavihek "Endpoint" in nato na končno točko, ki ste jo pravkar namestili. Tukaj lahko najdete vse podrobnosti o končni točki.
-
-![deploy-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-3.PNG)
-
-Odlično! Zdaj, ko imamo nameščen model, lahko začnemo z uporabo končne točke.
-
-### 3.2 Uporaba končne točke
-
-Kliknite na zavihek "Consume". Tukaj lahko najdete REST končno točko in Python skripto v možnosti uporabe. Vzemite si čas za pregled Python kode.
-
-Ta skripta se lahko zažene neposredno z vašega lokalnega računalnika in bo uporabila vašo končno točko.
-
-![35](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/consumption-1.PNG)
-
-Vzemite si trenutek za pregled teh dveh vrstic kode:
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
+# Podatkovna znanost v oblaku: pristop z malo kode/brez kode
+
+## Uvod
+
+Vadili ste zajemanje, analiziranje in sporočanje podatkov. Zdaj uporabite te
+iste odločitve v **Azure Machine Learning Studio** za nastavitev klasičnega
+tabelaričnega eksperimenta AutoML. AutoML preizkusi algoritme in nastavitve; še vedno
+morate presoditi, ali so podatki, cilj in vrednotenje ustrezni.
+
+Lokalno pripravo lahko opravite brez računa Azure. Za učenje in
+morebitno uvedbo so potrebni plačljivi viri in izrecno dovoljenje.
+Ustvarjanje podatkov, omejeno učenje, pregled rezultatov in registracija modela so bili
+preverjeni v polnem brskalniku. Izbirno streženje je prestalo preverjanja SDK-ja in HTTPS,
+vendar je podokno Test v brskalniku javilo omrežno napako. Spodnji zapis uvedbe in
+preverjanja pojasnjuje to omejitev. Oznake v uporabniškem vmesniku se lahko razlikujejo; uporabite
+povezane uradne vodnike in zabeležite razlike, namesto da ugibate pri
+plačljivem opravilu.
+
+[Preizkus pred predavanjem](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+
+## Učni cilji
+
+Opisali boste problem razvrščanja, pregledali različico podatkovnega sredstva,
+nastavili majhno iskanje AutoML in razložili rezultate preverjanja. Te
+spretnosti lahko uporabite v učni uri 19 pri poteku dela Python SDK v2 na isti platformi.
+
+Naučili se boste tudi ločevati učenje od izbirnega sklepanja in voditi
+zapis o čiščenju. Uspešno dejanje vmesnika ni dokaz, da je model
+varen ali uporaben za predlagano populacijo.
+
+## Temelji konceptov
+
+Poskus **eksperiment** združuje povezana opravila učenja. Opravilo **opravilo** je posamezen zagon,
+njegova **podrejena opravila** pa so preizkusi, ki preverjajo različne modele. Podatkovno **podatkovno
+sredstvo** poimenuje nabor podatkov in njegovo različico, da lahko pozneje sledite vhodnim podatkom.
+
+Naš primer uporablja zgodovinski nabor podatkov Heart Failure Clinical Records.
+`DEATH_EVENT` pomeni smrt med spremljanjem pri bolnikih, ki so že imeli srčno
+popuščanje – ne srčnega infarkta in ne pojava srčnega popuščanja. To je zgolj učna
+vaja, ne storitev za medicinsko napovedovanje. Obdobja spremljanja se razlikujejo,
+kohorta je majhna, vaja binarnega razvrščanja pa ne nadomešča analize preživetja
+ali kliničnega preverjanja.
+
+```text
+Define prediction time → validate data → separate final test rows
+→ configure AutoML → inspect validation results → record lineage
+→ optionally test HTTPS inference → verify cleanup
 ```
-Spremenljivka `url` je REST končna točka, ki jo najdete v zavihku "Consume", in spremenljivka `api_key` je primarni ključ, ki ga prav tako najdete v zavihku "Consume" (samo v primeru, da ste omogočili avtentikacijo). Tako skripta lahko uporabi končno točko.
 
-18. Ko zaženete skripto, bi morali videti naslednji izhod:
-    ```python
-    b'"{\\"result\\": [true]}"'
-    ```
-To pomeni, da je napoved srčnega popuščanja za dane podatke resnična. To je smiselno, saj če podrobneje pogledate podatke, ki jih je skripta samodejno ustvarila, je vse privzeto nastavljeno na 0 in napačno. Podatke lahko spremenite z naslednjim vzorcem vnosa:
+## 1. Razumevanje in priprava podatkov
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
+Najprej premislite, kateri podatki bi bili na voljo ob podaji napovedi. Za to
+vajo uporabimo osnovne meritve in izključimo trajanje spremljanja `time`.
+Vključitev meritve, ki postane znana šele pozneje, je **uhajanje
+podatkov iz prihodnosti**: zaradi katerega je lahko preverjanje videti boljše, ne da bi se izboljšala resnična napoved.
+
+Izvirna datoteka CSV ima teh 13 stolpcev. Binarne številske stolpce ohranite kot 0/1;
+in 1; med učenjem in sklepanjem jih ne pretvarjajte samovoljno v nize ali
+logične vrednosti JSON.
+
+| Stolpec | Pomen / enote |
+| --- | --- |
+| `age` | Starost v letih |
+| `anaemia` | Zmanjšanje števila rdečih krvničk ali hemoglobina, kodirano z 0/1 |
+| `creatinine_phosphokinase` | Raven encima CPK, mcg/L v opisu vira |
+| `diabetes` | Kazalnik sladkorne bolezni, 0/1 |
+| `ejection_fraction` | Odstotek krvi, ki zapusti srce pri vsakem krčenju |
+| `high_blood_pressure` | Kazalnik hipertenzije, 0/1 |
+| `platelets` | Trombociti, tisoč trombocitov/mL v opisu vira |
+| `serum_creatinine` | Serumski kreatinin, mg/dL |
+| `serum_sodium` | Serumski natrij, mEq/L |
+| `sex` | Binarno kodiranje spola v viru; ne sklepajte, da gre za celovito opredelitev spola |
+| `smoking` | Kazalnik kajenja, 0/1 |
+| `time` | Obdobje spremljanja v dnevih; izključite ga iz osnovnih napovednih spremenljivk |
+| `DEATH_EVENT` | Smrt med spremljanjem, 0/1; ciljna spremenljivka, nikoli vhodna značilka |
+
+Uporabite [nabor podatkov UCI](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+([preneseno datoteko ZIP](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+Zrcalna kopija na [Kaggle](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+je alternativni vir le, če se datoteka CSV ujema s spodnjo kontrolno vsoto.
+Ohranite navedbo avtorstva po licenci [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+in navedite vir: Chicco in Jurman (2020), *Strojno učenje lahko napove
+preživetje bolnikov s srčnim popuščanjem samo na podlagi serumskega kreatinina in iztisnega
+deleža*. Izvirna klinična kohorta je opisana v povezani
+dokumentaciji nabora podatkov. Naslov članka ne pomeni klinične potrditve.
+
+Preverjeni vir vsebuje **299 vrstic, 203 ničle in 96 enic ciljne spremenljivke**. Kontrolna vsota SHA-256 datoteke CSV je:
+SHA-256 je:
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+Uporabite [navodila za lokalno pripravo v učni uri 19](../19-Azure/README.md#acquire-and-prepare-the-data)
+za pridobitev natančne razdelitve na 239 vrstic za učenje/in 60 vrstic za preizkus. Zagon tega majhnega lokalnega
+pomožnega orodja je neobvezna priprava za to lekcijo z malo kode, ne pa učenje z Azure SDK.
+Predavatelj lahko udeležencem, ki želijo povsem uporabiti uporabniški vmesnik,
+posreduje pripravljene mape in manifest. Ne zamenjajte nabora podatkov tiho z
+nepreverjenim.
+
+Naložite samo `artifacts/train` mapo. Vsebuje `records.csv`, 11
+osnovnih napovednih spremenljivk in `DEATH_EVENT`, ter datoteko `MLTable` . `MLTable` je majhna
+besedilna datoteka z navodili za branje: določa ime datoteke CSV in njen ločilnik,
+kodiranje, glave ter celoštevilski tip `DEATH_EVENT`. Besedilo CSV ne vsebuje
+podatkov o tipih stolpcev. Brez izrecne pretvorbe v cela števila lahko Studio sklepa, da so oznake decimalne,
+in jih zavrne za razvrščanje, tudi če je vsaka vrednost 0 ali 1.
+Potek dela **Table (mltable)** v Studiu zahteva to datoteko poleg podatkov;
+nalaganje samo datoteke CSV ne zadostuje.
+
+Preverite, ali ta mapa vsebuje samo ti dve datoteki in ali je bila iz `time` odstranjena
+iz datoteke CSV. Ohranite `artifacts/test/records.csv` in `request.json` lokalno
+za končno vrednotenje. V testnem naboru je 19 pozitivnih primerov. Ne naložite celotne
+mape artifacts, saj bi pomešali učne in testne vrstice.
+
+## 2. Nastavitev majhnega eksperimenta v Studiu
+
+Pred vstopom v Studio se dogovorite za obstoječi delovni prostor, naročnino,/skupino
+virov, regijo, dovoljenja, ki jih je odobril skrbnik, kvoto procesorja, denarni proračun
+in odgovorno osebo za čiščenje. Ne ustvarjajte delovnega prostora in ne zahtevajte široke vloge Owner
+samo zato, da bi obšli napako pri dovoljenjih. Ponudba naročnine ali dobropis ne zagotavlja,
+da bo ta eksperiment brezplačen.
+
+Vpišite se v [Azure Machine Learning Studio](https://ml.azure.com) šele po
+odobritvi. V [uradnem vodniku za delo brez kode](https://learn.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?view=azureml-api-2)
+so opisani zasloni za ustvarjanje opravil, vendar uporablja **drug nabor podatkov**. Nekateri primeri uvedbe na
+tej strani še vedno opisujejo streženje ACI z/onemogočenim preverjanjem pristnosti;
+streženje; **teh nastavitev ne uporabljajte tukaj**. Naša izbirna uvedba namesto tega sledi
+aktualnemu vodniku za upravljano končno točko MLflow.
+
+Za interaktivno prijavo uporabite polni brskalnik in tam opravite morebitni poziv Windows Hello,
+varnostnega ključa ali večfaktorske avtentikacije. Preverite **Profil** in **Preklopi
+imenik** ter poskrbite, da brskalnik uporablja odobreni račun, imenik in naročnino.
+Preverjanje pristnosti Azure CLI je ločeno: delujoča seja CLI ne potrjuje,
+kateri račun uporablja Studio.
+
+1. Izberite odobreni delovni prostor. Odprite **Avtorstvo → Samodejno strojno učenje → Novo
+   opravilo samodejnega strojnega učenja**. V preverjenem čarovniku so nastavitve razvrščene pod **Učenje
+   način**, **Osnovne nastavitve**, **Vrsta opravila in podatki**, **Nastavitve opravila**,
+   **Računska zmogljivost** in **Pregled**. Če vas sistem pozove k izbiri načina, izberite samodejno učenje.
+2. V razdelku **Osnovne nastavitve**, poimenujte eksperiment, na primer `heart-failure-education`
+   in opravilu dodelite enolično ime, ki ga zabeležite.
+3. V razdelku **Vrsta opravila in podatki**, izberite **Razvrščanje**. Za novo sredstvo
+   izberite **Ustvari** in ga poimenujte `heart-failure-baseline-studio`. Če to ime
+   že obstaja, pustite čarovnika za opravilo odprtega in odprite seznam **Podatki**
+   v delovnem prostoru v drugem zavihku brskalnika. Izberite obstoječe sredstvo in nato
+   **Nova različica** namesto ustvarjanja podvojenega imena. V obeh primerih ohranite
+   **Table (mltable)** kot njegovo vrsto, nato izberite **Iz lokalnih datotek**.
+4. Izberite odobreno shrambo podatkov, nato **Naloži mapo** in izberite samo
+   `artifacts/train`. Njena datoteka `MLTable` mora se sklicevati na `./records.csv` z vejico kot
+   ločilnikom, kodiranjem UTF-8, glavami v prvi vrstici in pretvorbo v cela števila za
+   `DEATH_EVENT`; pomožno orodje za pripravo zapiše te nastavitve. Potrdite, da sta se obe
+   datoteki naložili, pri čemer naj bo možnost
+   **Prepiši, če že obstaja** izklopljena. Ta potek uporablja `MLTable`
+   navodila za branje namesto ločenega zaslona za obliko CSV.
+5. Preglejte in ustvarite podatkovno sredstvo. Novo sredstvo se začne z različico `1`; popravek
+   ustvari novo različico. Zabeležite njegovo vrsto, ID in različico. Vrnite se v čarovnika za opravilo,
+   in **osvežite** seznam podatkov ter znova izrecno izberite sredstvo:
+   samo osvežitev lahko ohrani prejšnjo izbiro. Ne prepisujte datotek,
+   ki podpirajo prejšnjo različico. Različno ime preprečuje zamenjavo s sredstvom MLTable iz učne ure 19.
+   `heart-failure-baseline-train:1` Preverite, ali izvorna datoteka vsebuje 239 vrstic
+   in 12 številskih stolpcev, oba razreda ciljne spremenljivke in ne vsebuje `time`, ter preglejte
+   stolpce, ki jih Studio prebere, preden začnete učenje.
+6. Kot ciljno spremenljivko izberite `DEATH_EVENT` in preverite, ali Studio prikazuje celoštevilski
+   tip, ne pa **decimalnega**. Za primarno metriko izberite **AUCWeighted** kot primarno metriko
+   (Zapis v SDK-ju: `AUC_weighted`). Izberite **navzkrižno preverjanje k-fold** in nastavite
+   **Število navzkrižnih preverjanj** na **3**. Sprememba izbire podatkov lahko
+   ponastavi to polje, zato ga pred oddajo znova preverite. Pustite **Testni podatki** nastavljeno na
+   **Brez**; in ne uporabljajte zadržane testne datoteke za izbiro modela.
+7. Odprite **Prikaži dodatne nastavitve konfiguracije**. Izbriši **Razloži najboljši
+   model** in **Omogoči sestavljanje ansambla**. Izklopite **Uporabi vse podprte
+   modele**, nato pa pod **LogisticRegression** in **RandomForest** izberite
+   **Dovoljeni modeli**. Izbirno polje **Oznaka pozitivnega razreda** pustite
+   prazno za samodejno izbiro. To je nastavitev modela, ne polje za prijavo: zaprite
+   predloge upravitelja gesel in odstranite vse samodejno izpolnjene podatke računa.
+   Shranite te nastavitve. Zabeležite enakovreden seznam izključitev, če vmesnik
+   namesto tega ponuja to možnost.
+8. Razširite razdelek **Omejitve**. Nastavite **Največje število preizkusov** na **3**, **Največje število vzporednih preizkusov**
+   na **1**, **Največje število vozlišč** na **1**, **Časovna omejitev eksperimenta (minut)** na **20**
+   in **Časovna omejitev iteracije (minut)** na **15**. Preverjeni vmesnik Studio
+   zavrne časovne omejitve iteracij, krajše od 15 minut; v to polje ne vnesite petminutne
+   omejitve iz primera SDK. Pred nadaljevanjem preverite, ali so prikazana sporočila o preverjanju
+   vnosov.
+9. Izberite odobreno gručo **procesorjev**, z najmanj **0**, in največ **1** vozlišč,
+   ter **120 sekundami** do samodejnega zmanjšanja gruče v mirovanju. Ne uporabljajte stalno zagnanega
+   računskega primerka ali nepreverjenih privzetih nastavitev brezstrežniške storitve. Dejansko vrsto SKU izberite
+   šele po preverjanju pomnilnika, cene, razpoložljivosti v regiji in kvote.
+10. Preden izberete **Oddaj učno opravilo**. preglejte vse nastavitve. Če trenutni uporabniški vmesnik ne more
+    izraziti omejitev, se pred oddajo ustavite in uporabite izrecno konfiguracijo SDK v2
+    iz učne ure 19, namesto da sprejmete neomejene privzete nastavitve.
+
+Preverjeni vmesnik Studio ponuja stikalo za zlaganje, ne pa ločenega stikala za glasovanje.
+Obe metodi združujeta naučene modele; samo izklop zlaganja še ne
+dokazuje, da je glasovanje izklopljeno. Opravilo ansambla z glasovanjem lahko po
+iskalnih preizkusih opravi še dodatno delo. Profil SDK iz učne ure 19 izrecno onemogoči obe metodi in
+uporablja petminutne časovne omejitve preizkusov. Izberite profil, ki ustreza vašemu odobrenemu
+proračunu, in ne obravnavajte teh dveh konfiguracij kot enakih.
+
+Spremljajte opravilo in stroške. Po 30-minutni omejitvi skupnega časa prekličite nedokončan
+zagon v Studiu, preverite preklic in nato počistite vire. Časovne omejitve iskanja niso
+stroga zgornja meja stroškov: dodeljevanje virov, pojasnila in drugi postopki lahko podaljšajo čas
+in povečajo stroške. Majhen proračun lahko upravičeno poteče, ne da bi nastal uspešen model.
+
+## 3. Preglejte rezultat, ne le lestvice najboljših
+
+Ko nadrejeno opravilo doseže stanje **Dokončano**, odprite razdelek **Modeli in podrejena opravila** ter preglejte
+metriko izbranega preizkusa v razdelku **Metrike**. Zabeležite ID-je nadrejenega in podrejenega opravila, različico učnih
+podatkov, razrešeno različico okolja, metriko in metodo preverjanja.
+Poleg AUC preglejte še matriko zamenjav in priklic za posamezne razrede.
+
+»Najboljši« pomeni najboljšega med preizkušenimi modeli glede na to metriko, ne pa najboljšega možnega,
+nepristranskega ali klinično veljavnega. Pojasnila značilk opisujejo vedenje prilagojenega modela,
+ne pa vzročnih povezav. Ustvarjanje pojasnil je izbirno opravilo z
+ločeno določenim proračunom.
+
+V razdelku **Izhodi in dnevniki**, izbranega podrejenega opravila poiščite mapo modela MLflow
+ki vsebuje `MLmodel`, njegov podpis, `conda.yaml`, `python_env.yaml`,
+`requirements.txt` in shranjeni model. Poleg imen značilk preberite tudi
+metapodatke izvajalnega okolja; okolje za učenje je ločeno od vašega lokalnega okolja
+Python.
+
+V orodni vrstici podrejenega opravila odprite meni **Več ukazov → Registriraj model**. Izberite imenovani
+izhod, ki vsebuje to mapo, potrdite vrsto **MLflow** in vnesite ime ter različico modela. Preden izberete
+Registriraj **Registriraj**. sledite povezavi do uspešnega zaključka in preverite
+vrsto in različico modela ter povezavo **Opravilo, ki ga je ustvarilo** glede na izbrano podrejeno opravilo.
+Če artefakti manjkajo, raziščite opravilo, namesto da izberete
+naključni pickle&#46; Primerjajte z
+[uradnim vodnikom za registracijo](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+
+## 4&#46; Izbirna uvedba HTTPS in čiščenje
+
+Učno uro lahko dokončate, ne da bi pustili delujočo spletno storitev&#46;
+Uvedba je izbirna in zanjo velja ločena kvota/dovoljenj/in proračunski prag&#46;
+Upravljani spletni primerki lahko povzročajo stroške tudi, ko ne prejemajo zahtev&#46;
+
+Če želite preizkusiti sklepanje, izberite **Endpoints → Real-time endpoints → Create** in izberite
+registrirani model MLflow&#46; Izberite **More options** namesto da takoj
+pošljete obrazec za hitro uvedbo&#58; privzeto so bila označena tri primerka&#46;
+V razdelku **Endpoint**, izberite enolično ime, **Managed** compute in **Microsoft Entra
+token-based (Azure AD)** authentication (`aad_token`)&#46; Preverite, ali ima prijavljena
+identiteta dovoljenje za točkovanje&#46; Pred pošiljanjem preglejte nastavitve uvedbe in računskih virov,
+vključno s točno enim odobrenim primerkom za streženje&#46;
+
+Uvedba MLflow brez kode lahko iz modela ustvari okolje za točkovanje&#46;
+Preden dovolite gradnjo, preglejte odvisnosti in odobrene vire paketov v svoji organizaciji&#46;
+Lekcija 19 namesto tega zagotovi razrešeno okolje, ki ga je pripravila Microsoftova ekipa,
+z izrecnim adapterjem za točkovanje, ter preveri prenesene artefakte
+modela&#46;
+
+Korak **Code + environment** čarovnika za napredno konfiguracijo vsebuje stikalo **Customize environment
+in scoring script** &#46; Za to izrecno pot izberite
+[adapter za točkovanje iz lekcije 19](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) in natančno kurirano različico okolja,
+zabeleženo za model&#46; Ne izberite najnovejše različice v izbirniku&#46; V preverjenem vmesniku je bila navedena
+vendar `ai-ml-automl:65` ; filtriranje za razrešeno različico modela
+ni vrnilo nobenih rezultatov&#46; Stran različice v registru in referenca SDK sta `41` bili še vedno na voljo&#46; Če zahtevana
+različica ali nastavitve preverjanja pristnosti v čarovniku niso na voljo, se ustavite, preden izberete
+Deploy
+**,** in z odobritvijo uporabite izrecno konfiguracijo SDK iz lekcije 19; ne
+izklopite preverjanja pristnosti in ne gradite nepregledanega nadomestnega okolja&#46;
+
+Zabeležite, ali je bila uvedba ustvarjena prek Studia ali SDK&#45;ja&#46; Nato preverite
+dejansko okolje za streženje in podpis modela glede na 11&#45;značilni
+zahtevek&#46; Počakajte, da uvedba doseže stanje **Succeeded**; V preverjenem vmesniku
+ni bilo prikazano **Test** med ustvarjanjem uvedbe&#46; Odprite **Test**,
+, izrecno izberite želeno uvedbo in prilepite pripravljeni `request.json`.
+Ta krajši primer prikazuje enako strukturo z eno vrstico&#58;
+
+```json
+{
+  "input_data": {
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
     ],
+    "index": [0],
+    "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
+  }
 }
 ```
-Skripta bi morala vrniti:
-    ```python
-    b'"{\\"result\\": [true, false]}"'
-    ```
 
-Čestitke! Pravkar ste uporabili nameščen model in ga trenirali na Azure ML!
+Zgornja vrstica je sintetična in prikazuje samo obliko&#46; V zahtevek nikoli ne vključite ciljnega
+ali naknadnega trajanja&#46; Ta `input_data` ovojnica ustreza streženju MLflow brez kode
+in adapterju iz lekcije 19; drugi skripti po meri lahko zahtevajo
+drugačno obliko&#46; Preverite, ali se URI
+končne točke začne z **HTTPS**, ; preverjanje TLS mora ostati vklopljeno, poverilnic pa nikoli
+ne prilepite v shranjeni zvezek&#46;
 
-> **_OPOMBA:_** Ko končate projekt, ne pozabite izbrisati vseh virov.
-## 🚀 Izziv
+Izberite **Test** in preglejte dejanski odgovor&#46; Če se na plošči prikaže
+**Network Error**, , tega sporočila ne štejte za napoved in ne spreminjajte
+preverjanja pristnosti, TLS&#45;a ali zaščite brskalnika, da bi sporočilo izginilo&#46; Zabeležite
+napako brskalnika ločeno od morebitnih odobrenih preverjanj SDK prek/HTTPS&#46; Med
+preverjanjem je zahtevek z eno vrstico iz rezerviranega testnega nabora uspel prek
+preverjenega HTTPS, toda ista zahteva je v Studiu prikazala
+**Failed to test model: Network Error**.
 
-Podrobno preglejte razlage modelov in podrobnosti, ki jih je AutoML ustvaril za najboljše modele. Poskusite razumeti, zakaj je najboljši model boljši od drugih. Kateri algoritmi so bili primerjani? Kakšne so razlike med njimi? Zakaj je najboljši model v tem primeru boljši?
+Pričakujte eno oznako razreda za vsako vrstico, ne pa zagotovljenega `[true, false]` zaporedja&#46; Vrednost nič
+pomeni, da je prilagojeni model izbral razred »med spremljanjem ni bila zabeležena smrt«;
+to pa ne potrjuje, da je oseba varna ali da ne bo doživela srčnega infarkta&#46; Uporabite
+dejanske oznake zadržanega nabora za enkratno poročanje o točnosti, priklicu in osnovni vrednosti večinskega
+razreda&#46; Zabeležite negotovost, namesto da bi prilagajali model končnemu testnemu naboru&#46;
 
-## [Kvizi po predavanju](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+Po preizkusu ali po neuspešni uvedbi izbrišite **samo končno točko in uvedbe**
+te vaje&#46; Prekličite nedokončana opravila, izbrišite namensko gručo za učenje
+in ustavite oziroma/izbrišite morebitne ločeno ustvarjene računske primerke&#46; Preverite, da ta
+imena niso več prisotna in da ne deluje nobeno vozlišče&#46; Zabeležite potrdilo o čiščenju&#46; Naloženi
+podatki, sredstva modela, shramba, slike registra in dnevniki lahko še vedno povzročajo stroške;
+arhiviranje sredstev ne izbriše njihovih podatkov&#46; Preden izbrišete celotno skupino virov,
+ločeno potrdite, da vsi viri pripadajo tej vaji&#46;
+Mehko brisanje v storitvi Azure ML lahko zadrži ime odstranjenega delovnega prostora; za novo
+začasno vajo uporabite novo ime, namesto da obnovite ali trajno izbrišete
+delovni prostor, katerega lastništva niste preverili&#46;
+
+## Povežimo vse skupaj
+
+Studio in SDK v2 izražata enake odločitve strojnega učenja, čeprav se njuna čarovnika za
+podatkovna sredstva razlikujeta&#46; Skupaj hranite izvirni zgoščeni zapis podatkov, manifest pripravljene delitve, natančne
+ID&#45;je sredstev/in različice, opravilo,/okolje,/ID&#45;je modelov, vrednotenje in podatke o čiščenju&#46;
+
+11&#46; decembra 2026 je bil v celotnem poteku v brskalniku naložen pripravljeni učni
+nabor podatkov, ustvarjena popravljena različica sredstva s celoštevilskim ciljem in poslano eno omejeno
+opravilo v Studiu&#46; Končano je bilo v približno 12 minutah&#46; Na lestvici najboljših sta bili dve
+preizkusni izvedbi RandomForest in zmagovalna VotingEnsemble, z navzkrižnim preverjanjem
+utežen AUC **0.7644**. &#46; Pred registracijo prek Studia so bili pregledani rezultati zmagovalca, datoteke MLflow in metapodatki izvajalnega okolja&#46;
+so bili pregledani pred registracijo prek Studia&#46;
+
+Surova matrika zmede je združila tri validacijske pregibe&#46; Vrstice predstavljajo prave
+oznake, stolpci pa napovedane oznake&#58;
+
+| Pravi razred | Napovedani 0 | Napovedani 1 |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
+
+Za razred 1 je **priklic** delež dejanskih pozitivnih primerov, ki so bili odkriti&#58;
+`38 / (39 + 38)`, oziroma **49.35%**. &#46; To je koristen opomin, da modela ne smemo
+ocenjevati samo po AUC&#46; Ti števci opisujejo vrstice navzkrižnega preverjanja učnih podatkov,
+ne pa 60&#45;vrstičnega zadržanega testnega nabora&#46; Razmerja, izračunana iz združenih števcev, se lahko tudi
+razlikujejo od povprečij meritev po posameznih pregibih v Studiu&#46;
+
+Čarovnik za končno točko je bil pregledan ločeno&#58; na voljo sta bila preverjanje pristnosti Entra in skript
+za točkovanje po meri, vendar natančno kurirano izvajalno okolje ni bilo navedeno&#46;
+Odobrena nadomestna možnost SDK je uvedla model, registriran v Studiu, skupaj z adapterjem
+za predmet in natančnim izvajalnim okoljem&#46; Klic SDK in preverjeni HTTPS sta vrnila
+enakih 60 napovedi za zadržani nabor&#46; Zahteve z manjkajočimi stolpci in prevelikimi celoštevilskimi vrednostmi
+so bile zavrnjene s HTTP 424 in stanjem modela 400 ter niso bile štete kot napovedi&#46;
+
+Na tem nedotaknjenem zadržanem naboru je bila točnost **71.67%**, v primerjavi z **68.33%**
+osnovno vrednostjo večinskega razreda&#46; Priklic razreda smrti je bil **26.32%** (5 od 19 primerov);
+priklic razreda brez smrti pa **92.68%** (38 od 41)&#46; To so druge vrstice in
+meritve od tistih v zgornjih rezultatih navzkrižnega preverjanja&#46; Zbrane so bile samo oznake razredov,
+zato AUC za zadržani nabor ni bil izračunan&#46;
+
+Po uvedbi je bil pregledan izvorni zavihek Test&#46; Zahteva, ki jo je sprožil uporabnik,
+je prikazala **Failed to test model: Network Error**, , zato sklepanje v brskalniku kljub uspešnim preverjanjem storitve ostaja
+nepreverjeno&#46; To ne pomeni, da je bila uvedba izvedena samo prek uporabniškega vmesnika ali da je bila uspešna v celoti prek uporabniškega vmesnika&#46; Za ločene rezultate
+modela, naučenega s SDK&#45;jem, glejte lekcijo 19&#46; Še vedno morate preveriti lastno kvoto, dovoljenja, združljivost
+okolja, uvedbo, stroške in čiščenje; prejšnje preverjanje ni zagotovilo niti klinično
+potrjevanje&#46;
+&#46;
+
+## Čas za vajo
+
+Dokončajte [nalogo](assignment.md)&#46; Če dostop do oblaka ni na voljo, oddajte
+podatkovno pogodbo in opisan načrt konfiguracije, pri čemer jasno označite blokirane korake v živo;
+ne izmišljajte si posnetkov zaslona ali meritev&#46;
+
+Več o klasičnem strojnem učenju najdete v Microsoftovem učnem načrtu
+[ML for Beginners za klasifikacijo](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+&#46; Dopolnjuje koncepte vrednotenja, ne spreminja pa platforme te lekcije&#46;
+
+Za ločeno izbirno temo si oglejte Microsoftov tečaj
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners).
+&#46; Njegove lekcije o generativnih aplikacijah umetne inteligence ne nadomeščajo tega klasičnega poskusa v Azure ML
+Studiu in nalogi ne dodajajo novih zahtev&#46;
+
+## Prikaz rešitve
+
+Svojo konfiguracijo primerjajte s tabelo in omejenimi nastavitvami opravila v
+[lekciji 19](../19-Azure/README.md)&#46; Referenčni primer vključuje preverjanja lokalnih zahtev
+in izbirni zaščiteni potek v Azure&#46; Drugačen zmagovalni algoritem ali
+napoved sama po sebi ne pomeni napake&#46;
+
+Namesto tega preverite, ali so ciljne/značilke pravilne, testni nabor zadržan,
+meritve končne, izvor podatkov zabeležen in čiščenje preverjeno&#46; Manjkajočo kvoto
+ali neuspešno učno izvajanje pošteno dokumentirajte&#46;
+
+## Preverjanje znanja
+
+1. Zakaj je treba naknadno meritev izključiti iz osnovne napovedi?
+2. Zakaj visok validacijski AUC ne dokazuje klinične uporabnosti?
+
+## Povzetek poglavja
+
+Odločitve o naboru podatkov ste povezali s potekom AutoML v Studiu in se naučili
+razlikovati med majhnim izobraževalnim poskusom in operativnim sistemom&#46; V
+naslednji lekciji boste iste odločitve izrazili s podprtim SDK v2&#46;
+
+[Kviz po predavanju](https://ff-quizzes.netlify.app/en/ds/quiz/35)
 
 ## Pregled in samostojno učenje
 
-V tej lekciji ste se naučili, kako trenirati, namestiti in uporabiti model za napovedovanje tveganja srčnega popuščanja na način z malo ali brez kode v oblaku. Če tega še niste storili, se poglobite v razlage modelov, ki jih je AutoML ustvaril za najboljše modele, in poskusite razumeti, zakaj je najboljši model boljši od drugih.
+Viri, pregledani 11&#46; decembra 2026&#58;
 
-Lahko se poglobite v AutoML z malo ali brez kode z branjem te [dokumentacije](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+- [Konfiguracija AutoML](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2).
+- [Upravljane končne točke MLflow in oblika vnosa](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+- [Preverjanje pristnosti spletnih končnih točk](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2).
+- [Nabor podatkov UCI in navedba vira](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
 
-## Naloga
-
-[Projekt podatkovne znanosti z malo ali brez kode na Azure ML](assignment.md)
+Starejši posnetki zaslona v repozitoriju so zgodovinske ilustracije, ne dokaz
+trenutnega delovanja uporabniškega vmesnika&#46; Ne pomeni se, da bodo Azure Container Instances ukinjeni;
+ta tečaj zdaj uporablja preverjene upravljane končne točke&#46;
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

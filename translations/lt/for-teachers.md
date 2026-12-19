@@ -1,32 +1,48 @@
-## Mokytojams
+## Pedagogams
 
-Norėtumėte naudoti šią mokymo programą savo klasėje? Prašome, naudokitės!
+Norėtumėte naudoti šią mokymo programą savo klasėje? Nedvejodami!
 
-Iš tiesų, galite naudoti ją tiesiogiai GitHub platformoje, pasitelkdami GitHub Classroom.
+Dalykitės pamokų nuorodomis savo kurso svetainėje ir naudokite GitHub saugyklas
+pradiniam kodui platinti ir mokinių darbams gauti. Išsaugokite visą mokymo programą
+vienoje vietoje arba paruoškite mažesnį vienos pamokos šabloną; atskiros saugyklos
+kiekvienai pamokai nėra būtinos.
 
-Tam reikia, kad „fork'intumėte“ šį repozitoriją. Jums reikės sukurti atskirą repozitoriją kiekvienai pamokai, todėl turėsite išskirstyti kiekvieną aplanką į atskirą repozitoriją. Tokiu būdu [GitHub Classroom](https://classroom.github.com/classrooms) galės atskirai apdoroti kiekvieną pamoką.
+„GitHub Classroom“ paslauga nutraukta 2026 m. rugpjūčio 28 d. Esamos saugyklos ir organizacijos
+nepaveiktos, tačiau nauji kursai neturėtų remtis jos užduočių skyrimo paslauga. Prieš pasirinkdami užduočių valdymo įrankį, peržiūrėkite
+[„GitHub“ pranešimą apie paslaugos nutraukimą ir palaikomas alternatyvas](https://docs.github.com/education/manage-coursework-with-github-classroom)
+.
 
-Šios [išsamios instrukcijos](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) padės jums suprasti, kaip sukurti savo klasę.
+## Tiesioginis saugyklos naudojimas
 
-## Naudojimasis repozitorija tokia, kokia yra
+Norėdami tiesiogiai naudoti šią saugyklą, nurodykite mokiniams, kurią pamoką atverti ir kurią
+užduotį atlikti. Jie gali skaityti pamoką internete arba dirbti su vietine kopija.
 
-Jei norėtumėte naudoti šią repozitoriją tokia, kokia ji yra, be GitHub Classroom, tai taip pat įmanoma. Jums reikės susitarti su savo mokiniais, kurią pamoką nagrinėsite kartu.
+Mokydami internetu, naudokite atskirų grupių kambarius viktorinos klausimams aptarti ir paprašykite mokinių
+paaiškinti savo argumentus. Galite naudoti problemas bendroms diskusijoms, tačiau
+neskelbkite pažymių ar privačios mokinių informacijos viešoje saugykloje.
 
-Naudojant internetinį formatą (pvz., Zoom, Teams ar kitą), galite sukurti atskiras grupes viktorinoms, o mokytojai galėtų padėti mokiniams pasiruošti mokymuisi. Tada pakvieskite mokinius atlikti viktorinas ir pateikti atsakymus kaip „issues“ tam tikru laiku. Tą patį galite daryti ir su užduotimis, jei norite, kad mokiniai dirbtų bendradarbiaudami viešai.
+Jei pageidaujate privataus formato, paprašykite mokinių sukurti privačias saugyklas, kuriose būtų jų darbai ir
+reikiama kurso medžiaga, išsaugant jos licenciją. Viešos saugyklos šakos kopijos
+negalima tiesiog padaryti privačia. Pakvieskite reikiamus bendradarbius, kad mokiniai galėtų
+dalytis užduotimis neviešindami savo darbų.
 
-Jei labiau mėgstate privatesnį formatą, paprašykite mokinių „fork'inti“ mokymo programą, pamoką po pamokos, į savo privačias GitHub repozitorijas ir suteikti jums prieigą. Tada jie galės atlikti viktorinas ir užduotis privačiai bei pateikti jas jums per „issues“ jūsų klasės repozitorijoje.
+Yra daug būdų tai pritaikyti internetinėms pamokoms. Praneškite mums, kas jums tinka geriausiai!
 
-Yra daug būdų, kaip pritaikyti šią programą internetinėje klasėje. Prašome pranešti, kas jums veikia geriausiai!
+## Į šią mokymo programą įtraukta:
 
-## Šioje mokymo programoje yra:
+20 pamokų, 40 viktorinų ir 20 užduočių. Prie pamokų pateikiami eskiziniai konspektai, skirti vizualiai besimokantiems. Daugelis pamokų parengtos ir Python, ir R kalbomis, jas galima atlikti naudojant Jupyter bloknotus programoje VS Code. Sužinokite daugiau, kaip paruošti klasę darbui su šiuo technologijų rinkiniu: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
-20 pamokų, 40 viktorinų ir 20 užduočių. Pamokas lydi eskizai, skirti vizualiems besimokantiesiems. Daugelis pamokų yra prieinamos tiek Python, tiek R kalbomis ir gali būti atliekamos naudojant Jupyter užrašines VS Code aplinkoje. Sužinokite daugiau apie tai, kaip paruošti savo klasę naudoti šią technologijų bazę: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+Visi eskiziniai konspektai, įskaitant didelio formato plakatą, pateikiami [šiame aplanke](../../sketchnotes).
 
-Visi eskizai, įskaitant didelio formato plakatą, yra [šiame aplanke](../../sketchnotes).
+Taip pat galite pateikti rašytines pamokas vietiniame serveryje naudodami [Docsify](https://docsify.js.org/#/).
+[Įdiekite Docsify](https://docsify.js.org/#/quickstart), tada paleiskite `docsify serve`
+iš saugyklos šakninio katalogo.
 
-Taip pat galite paleisti šią mokymo programą kaip atskirą, neprisijungus veikiančią svetainę, naudodami [Docsify](https://docsify.js.org/#/). [Įdiekite Docsify](https://docsify.js.org/#/quickstart) savo vietiniame kompiuteryje, tada pagrindiniame šios repozitorijos aplanke įveskite `docsify serve`. Svetainė bus pasiekiama per 3000 prievadą jūsų vietiniame kompiuteryje: `localhost:3000`.
+Atverkite vietoje patalpintą mokymo programą adresu http://localhost:3000. CDN ištekliams, vaizdo įrašams ir debesijos veikloms vis tiek reikalingas tinklo ryšys; vien vietinis serveris neužtikrina, kad svetainė veiktų visiškai neprisijungus prie interneto.
 
-Neprisijungus veikianti mokymo programos versija bus atidaryta kaip atskiras tinklalapis: https://localhost:3000
+Prieš pamoką vadovaukitės [diegimo](INSTALLATION.md) ir [patikros](VALIDATION.md) vadovais, naudodami švarią aplinką. Patikrinkite numatytą naudoti pavyzdį arba užduotį, įskaitant darbinį katalogą ir numatomą išvestį. Mokinių TODO užduotis laikykite atskirai nuo dėstytojo pavyzdinių sprendimų. Vertindami atvirus analizės darbus, atsižvelkite į įrodymus, prielaidas, apribojimus ir pateikimą, o ne reikalaukite vienodų diagramų ar išvadų.
+
+Tolesnėms studijoms [Mašininis mokymasis pradedantiesiems](https://github.com/microsoft/ML-For-Beginners) padeda įgyti klasikinių modeliavimo ir vertinimo įgūdžių, o [Internetinių svetainių kūrimas pradedantiesiems](https://github.com/microsoft/Web-Dev-For-Beginners) padeda besimokantiems tobulinti interaktyvios vizualizacijos projektą. Tai pasirenkami papildomi ištekliai, o ne šio kurso Azure Machine Learning dalies pakaitalas.
 
 Pamokos suskirstytos į 6 dalis:
 
@@ -40,28 +56,32 @@ Pamokos suskirstytos į 6 dalis:
     - 6: Nereliacinės duomenų bazės
     - 7: Python
     - 8: Duomenų paruošimas
-- 3: Duomenų vizualizacija
-    - 9: Kiekių vizualizacija
-    - 10: Pasiskirstymų vizualizacija
-    - 11: Proporcijų vizualizacija
-    - 12: Ryšių vizualizacija
+- 3: Duomenų vizualizavimas
+    - 9: Kiekių vizualizavimas
+    - 10: Pasiskirstymų vizualizavimas
+    - 11: Proporcijų vizualizavimas
+    - 12: Sąryšių vizualizavimas
     - 13: Prasmingos vizualizacijos
-- 4: Duomenų mokslo gyvavimo ciklas
+- 4: Duomenų mokslo ciklas
     - 14: Įvadas
-    - 15: Analizavimas
+    - 15: Analizė
     - 16: Komunikacija
-- 5: Duomenų mokslas debesyje
+- 5: Duomenų mokslas debesijoje
     - 17: Įvadas
-    - 18: Mažo kodo sprendimai
+    - 18: Mažo kodo parinktys
     - 19: Azure
 - 6: Duomenų mokslas praktikoje
     - 20: Apžvalga
 
-## Prašome pasidalinti savo mintimis!
+## Papasakokite, ką manote!!
 
-Norime, kad ši mokymo programa būtų naudinga jums ir jūsų mokiniams. Prašome pateikti atsiliepimus diskusijų lentose! Drąsiai sukurkite klasės erdvę diskusijų lentose savo mokiniams.
+Norime, kad ši mokymo programa būtų naudinga jums ir jūsų mokiniams. Pasidalykite
+atsiliepimais apie kursą [specialiame Discord kanale](https://aka.ms/foundry/discord).
+Mokinių privačius darbus ir pažymius laikykite privačioje klasės erdvėje.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojame kreiptis į profesionalius vertėjus. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

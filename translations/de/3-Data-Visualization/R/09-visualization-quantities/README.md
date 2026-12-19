@@ -1,69 +1,74 @@
-# Visualisierung von Mengen
-|![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
+# Visualisierung von Größen
+
+|![Sketchnote mit einer Zusammenfassung von Möglichkeiten zur Visualisierung von Größen](../../../../../translated_images/de/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Visualisierung von Mengen - _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
+| Visualisierung von Größen – _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
 
-In dieser Lektion wirst du erkunden, wie du einige der vielen verfügbaren R-Paketbibliotheken nutzen kannst, um interessante Visualisierungen rund um das Konzept der Menge zu erstellen. Mithilfe eines bereinigten Datensatzes über die Vögel von Minnesota kannst du viele interessante Fakten über die lokale Tierwelt erfahren.  
-## [Quiz vor der Vorlesung](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+In dieser Lektion verwendest du R, um Messwerte und Kategorien in einem Datensatz zu Vogelarten aus Minnesota zu vergleichen. Jede der 443 Zeilen beschreibt eine Art, keinen einzelnen Vogel und keine Bestandserhebung. Außerdem untersuchst du verdächtige Messwerte, statt anzunehmen, dass ein vorbereiteter Datensatz fehlerfrei ist.
 
-## Beobachte die Flügelspannweite mit ggplot2
-Eine ausgezeichnete Bibliothek, um sowohl einfache als auch anspruchsvolle Diagramme und Grafiken verschiedener Art zu erstellen, ist [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Im Allgemeinen umfasst der Prozess des Plotten von Daten mit diesen Bibliotheken die Identifizierung der Teile deines Dataframes, die du anvisieren möchtest, die Durchführung notwendiger Transformationen der Daten, die Zuweisung von x- und y-Achsenwerten, die Entscheidung über die Art des Diagramms und schließlich die Darstellung des Diagramms.
+## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-`ggplot2` ist ein System zur deklarativen Erstellung von Grafiken, basierend auf der Grammatik der Grafiken. Die [Grammatik der Grafiken](https://en.wikipedia.org/wiki/Ggplot2) ist ein allgemeines Schema für die Datenvisualisierung, das Diagramme in semantische Komponenten wie Skalen und Ebenen unterteilt. Mit anderen Worten: Die einfache Erstellung von Diagrammen und Grafiken für univariate oder multivariate Daten mit wenig Code macht `ggplot2` zum beliebtesten Paket für Visualisierungen in R. Der Benutzer gibt `ggplot2` an, wie die Variablen auf die Ästhetik abgebildet werden sollen, welche grafischen Primitive verwendet werden sollen, und `ggplot2` kümmert sich um den Rest.
+## Flügelspannweite mit ggplot2 untersuchen
 
-> ✅ Diagramm = Daten + Ästhetik + Geometrie  
-> - Daten beziehen sich auf den Datensatz  
-> - Ästhetik gibt die zu untersuchenden Variablen an (x- und y-Variablen)  
-> - Geometrie bezieht sich auf die Art des Diagramms (Liniendiagramm, Balkendiagramm usw.)  
+Eine hervorragende Bibliothek zum Erstellen einfacher und anspruchsvoller Diagramme und Plots verschiedenster Art ist [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Allgemein umfasst das Plotten von Daten mit diesen Bibliotheken, die gewünschten Teile deines Dataframes auszuwählen, nötige Transformationen an den Daten vorzunehmen, die Werte für die x- und y-Achse zuzuweisen, den gewünschten Plottyp festzulegen und den Plot anschließend anzuzeigen.
 
-Wähle die beste Geometrie (Art des Diagramms) entsprechend deinen Daten und der Geschichte, die du durch das Diagramm erzählen möchtest.
+`ggplot2` folgt der [Grammatik der Grafiken](https://en.wikipedia.org/wiki/Ggplot2): einer Methode, ein Diagramm als Daten, visuelle Zuordnungen und Ebenen zu beschreiben. Eine **ästhetische Zuordnung** verknüpft eine Spalte mit einer visuellen Eigenschaft, etwa der horizontalen Position oder der Farbe. Eine **Geometrie** legt die darzustellenden Markierungen fest, etwa Punkte, Linien oder Balken.
 
-> - Um Trends zu analysieren: Linie, Säule  
-> - Um Werte zu vergleichen: Balken, Säule, Kreisdiagramm, Streudiagramm  
-> - Um zu zeigen, wie Teile zu einem Ganzen gehören: Kreisdiagramm  
-> - Um die Verteilung von Daten zu zeigen: Streudiagramm, Balken  
-> - Um Beziehungen zwischen Werten zu zeigen: Linie, Streudiagramm, Blase  
+> ✅ Plot = Daten + Ästhetik + Geometrie
+>
+> - Daten beziehen sich auf den Datensatz
+> - Ästhetik gibt an, welche Variablen untersucht werden (x- und y-Variablen)
+> - Geometrie bezieht sich auf den Plottyp (Liniendiagramm, Balkendiagramm usw.)
 
-✅ Du kannst auch dieses hilfreiche [Cheatsheet](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) für ggplot2 ansehen.
+Wähle die passende Geometrie (Plottyp) entsprechend deinen Daten und der Geschichte, die du mit dem Plot erzählen möchtest. 
 
-## Erstelle ein Liniendiagramm über die Flügelspannweite von Vögeln
+> - Trends im Zeitverlauf analysieren: Linie
+> - Kategorienwerte vergleichen: Balken oder Säulen
+> - Anteile am Ganzen zeigen: Kreisdiagramm
+> - Numerische Verteilungen zeigen: Histogramm oder Boxplot
+> - Beziehungen zwischen zwei Messwerten zeigen: Streudiagramm
 
-Öffne die R-Konsole und importiere den Datensatz.  
-> Hinweis: Der Datensatz befindet sich im Root dieses Repos im `/data`-Ordner.
+✅ Du kannst dir auch diesen beschreibenden [Spickzettel](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) für ggplot2 ansehen.
 
-Importiere den Datensatz und betrachte die Kopfzeile (die obersten 5 Zeilen) der Daten.
+## Erstelle ein Liniendiagramm zu den Flügelspannweiten der Vögel
+
+Öffne die R-Konsole mit dem Verzeichnis dieser Lektion als Arbeitsverzeichnis und importiere den Datensatz. Bereite R zuvor mit `ggplot2` und `dplyr` vor, wobei du die von deiner Institution genehmigte Paketquelle verwendest. In keinem Beispiel werden Pakete installiert; siehe die [R-Validierungsanleitung](../README.md).
+> Hinweis: Der Datensatz liegt im Stammverzeichnis dieses Repositorys im `/data` Ordner.
+
+Importieren wir den Datensatz und sehen uns die ersten Zeilen an. R's `head()` zeigt standardmäßig sechs Zeilen an; die Tabelle unten enthält einen Auszug mit fünf Zeilen.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
-```  
-Die Kopfzeile der Daten enthält eine Mischung aus Text und Zahlen:
+```
 
-|      | Name                         | Wissenschaftlicher Name | Kategorie              | Ordnung      | Familie  | Gattung     | Erhaltungsstatus     | MinLänge | MaxLänge | MinKörpermasse | MaxKörpermasse | MinFlügelspannweite | MaxFlügelspannweite |
-| ---: | :--------------------------- | :---------------------- | :--------------------- | :----------- | :------- | :---------- | :------------------- | --------: | --------: | -------------: | -------------: | ------------------: | ------------------: |
-|    0 | Schwarzbauch-Pfeifente       | Dendrocygna autumnalis | Enten/Gänse/Wasservögel | Anseriformes | Anatidae | Dendrocygna | LC                   |        47 |        56 |           652  |          1020  |                76   |                94   |
-|    1 | Fahlpfeifente                | Dendrocygna bicolor    | Enten/Gänse/Wasservögel | Anseriformes | Anatidae | Dendrocygna | LC                   |        45 |        53 |           712  |          1050  |                85   |                93   |
-|    2 | Schneegans                   | Anser caerulescens     | Enten/Gänse/Wasservögel | Anseriformes | Anatidae | Anser       | LC                   |        64 |        79 |          2050  |          4050  |               135   |               165   |
-|    3 | Zwerggans                    | Anser rossii           | Enten/Gänse/Wasservögel | Anseriformes | Anatidae | Anser       | LC                   |      57.3 |        64 |          1066  |          1567  |               113   |               116   |
-|    4 | Blässgans                    | Anser albifrons        | Enten/Gänse/Wasservögel | Anseriformes | Anatidae | Anser       | LC                   |        64 |        81 |          1930  |          3310  |               130   |               165   |
+Der Tabellenanfang enthält eine Mischung aus Texten und Zahlen:
 
-Beginnen wir damit, einige der numerischen Daten mit einem einfachen Liniendiagramm zu plotten. Angenommen, du möchtest die maximale Flügelspannweite dieser interessanten Vögel betrachten.
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Stellen wir die Werte der maximalen Flügelspannweite dar. Längen und Flügelspannweiten werden in Zentimetern angegeben (cm), die Körpermasse in Gramm (g). Verdächtige Werte untersuchen wir weiter unten.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
-```  
-Hier installierst du das `ggplot2`-Paket und importierst es dann in den Arbeitsbereich mit dem Befehl `library("ggplot2")`. Um ein Diagramm in ggplot zu erstellen, wird die Funktion `ggplot()` verwendet, und du gibst den Datensatz sowie die x- und y-Variablen als Attribute an. In diesem Fall verwenden wir die Funktion `geom_line()`, da wir ein Liniendiagramm erstellen möchten.
+```
+
+Hier lädst du das bereits installierte `ggplot2` Paket mit `library("ggplot2")`. `ggplot()` legt den Datensatz und die Achsenvariablen fest; `geom_line()` fügt eine Linie hinzu. Vogelnamen bilden keine Zeitreihe, daher dient diese erste Linie der Untersuchung der Werte und ist kein Beleg für einen Trend.
 
 ![MaxWingspan-lineplot](../../../../../translated_images/de/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-Was fällt dir sofort auf? Es scheint mindestens einen Ausreißer zu geben – das ist eine beeindruckende Flügelspannweite! Eine Flügelspannweite von über 2000 Zentimetern entspricht mehr als 20 Metern – gibt es Pterodaktylen in Minnesota? Lass uns das untersuchen.
+Was fällt dir sofort auf? Es scheint mindestens einen Ausreißer zu geben – das ist eine ganz schön große Flügelspannweite! Eine Flügelspannweite von über 2.000 Zentimetern entspricht mehr als 20 Metern – streifen etwa Pterodaktylen durch Minnesota? Finden wir es heraus.
 
-Während du in Excel schnell sortieren könntest, um diese Ausreißer zu finden, die wahrscheinlich Tippfehler sind, setze den Visualisierungsprozess fort, indem du direkt im Diagramm arbeitest.
+Du könntest die Messwerte in Excel sortieren, um diese ungewöhnlichen Werte zu finden. Untersuche sie hier direkt im Plot weiter; korrigiere sie nicht, ohne Quelle und Einheiten zu prüfen.
 
-Füge der x-Achse Beschriftungen hinzu, um zu zeigen, um welche Vogelarten es sich handelt:
+Füge der x-Achse Beschriftungen hinzu, damit erkennbar ist, um welche Vögel es sich handelt:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -72,30 +77,32 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   xlab("Birds") +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
-```  
-Wir geben den Winkel im `theme` an und spezifizieren die x- und y-Achsenbeschriftungen in `xlab()` und `ylab()`. Der `ggtitle()` gibt dem Diagramm/Plot einen Namen.
+```
+
+Wir geben den Winkel in `theme` an und legen die Beschriftungen der x- und y-Achse in `xlab()` bzw. `ylab()` fest. Das `ggtitle()` gibt dem Diagramm einen Namen/Plot.
 
 ![MaxWingspan-lineplot-improved](../../../../../translated_images/de/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
 
-Selbst mit der Drehung der Beschriftungen auf 45 Grad sind es zu viele, um sie zu lesen. Versuchen wir eine andere Strategie: Beschrifte nur die Ausreißer und setze die Beschriftungen direkt ins Diagramm. Du kannst ein Streudiagramm verwenden, um mehr Platz für die Beschriftungen zu schaffen:
+Selbst wenn die Beschriftungen um 45 Grad gedreht sind, gibt es zu viele, um sie lesen zu können. Versuchen wir eine andere Vorgehensweise: Beschrifte nur die Ausreißer und platziere die Beschriftungen innerhalb des Diagramms. Mit einem Streudiagramm ist mehr Platz für die Beschriftungen:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
-```  
-Was passiert hier? Du hast die Funktion `geom_point()` verwendet, um Streupunkte zu plotten. Damit hast du Beschriftungen für Vögel hinzugefügt, deren `MaxWingspan > 500` ist, und die Beschriftungen auf der x-Achse ausgeblendet, um das Diagramm zu entschlacken.
+  ggtitle("Max Wingspan in Centimeters")
+```
 
-Was entdeckst du?
+Was ist hier los? Du hast die Funktion `geom_point()` verwendet, um Streupunkte darzustellen. Damit hast du Beschriftungen für Vögel hinzugefügt, deren `MaxWingspan > 500` und außerdem die Beschriftungen der x-Achse ausgeblendet, damit der Plot übersichtlicher wird. 
+
+Was stellst du fest?
 
 ![MaxWingspan-scatterplot](../../../../../translated_images/de/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
 
 ## Filtere deine Daten
 
-Sowohl der Weißkopfseeadler als auch der Präriefalke, obwohl wahrscheinlich sehr große Vögel, scheinen falsch beschriftet zu sein, mit einer zusätzlichen 0 in ihrer maximalen Flügelspannweite. Es ist unwahrscheinlich, dass du einem Weißkopfseeadler mit einer Flügelspannweite von 25 Metern begegnest, aber falls doch, lass es uns wissen! Lass uns einen neuen Dataframe ohne diese beiden Ausreißer erstellen:
+Der Weißkopfseeadler und der Präriefalke haben ungewöhnlich große erfasste Flügelspannweiten. Ein **Ausreißer** ist ein Wert, der deutlich von den meisten anderen Werten abweicht; er kann auf eine Verwechslung der Einheiten, einen Erfassungsfehler oder eine tatsächliche Beobachtung zurückzuführen sein. Das Diagramm allein kann uns nicht sagen, was davon zutrifft. Erstelle einen separaten Dataframe mit Flügelspannweiten unter 500 cm, um die übrigen Werte zu vergleichen:
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -107,113 +114,105 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   ggtitle("Max Wingspan in Centimeters") + 
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
-```  
-Wir haben einen neuen Dataframe `birds_filtered` erstellt und dann ein Streudiagramm geplottet. Durch das Herausfiltern von Ausreißern sind deine Daten jetzt kohärenter und verständlicher.
+```
+
+Wir haben für diese Darstellung der Flügelspannweiten einen separaten Dataframe `birds_filtered` erstellt. Bewahre die ursprünglichen `birds` Daten für Zählungen und andere Messwerte auf: Eine verdächtige Flügelspannweite macht die Kategorie oder Masse eines Vogels nicht ungültig. Prüfe die Einheiten anhand der Quelle, bevor du eine Beobachtung korrigierst oder entfernst.
 
 ![MaxWingspan-scatterplot-improved](../../../../../translated_images/de/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Jetzt, da wir einen bereinigten Datensatz zumindest in Bezug auf die Flügelspannweite haben, lass uns mehr über diese Vögel herausfinden.
+Da sich die übrigen Flügelspannweiten jetzt leichter vergleichen lassen, kehren wir für andere Fragestellungen zum vollständigen Datensatz zurück.
 
-Während Linien- und Streudiagramme Informationen über Datenwerte und deren Verteilungen anzeigen können, möchten wir über die Werte in diesem Datensatz nachdenken. Du könntest Visualisierungen erstellen, um die folgenden Fragen zur Menge zu beantworten:
+Linien- und Streudiagramme können zwar Informationen über Datenwerte und deren Verteilungen zeigen, aber wir wollen die im Datensatz enthaltenen Werte betrachten. Du könntest Visualisierungen erstellen, um die folgenden Fragen zu Größen zu beantworten:
 
-> Wie viele Kategorien von Vögeln gibt es und wie viele gibt es in jeder Kategorie?  
-> Wie viele Vögel sind ausgestorben, gefährdet, selten oder häufig?  
-> Wie viele gibt es von den verschiedenen Gattungen und Ordnungen in der Terminologie von Linnaeus?  
-## Erkunde Balkendiagramme
+> - Wie viele aufgeführte Arten gehören zu jeder Vogelkategorie?
+> - Wie viele aufgeführte Arten haben jeweils welchen erfassten Schutzstatus?
+> - Wie viele aufgeführte Arten gehören zu jeder Gattung oder Ordnung (biologischen Klassifikationsgruppen)?
 
-Balkendiagramme sind praktisch, wenn du Gruppierungen von Daten anzeigen möchtest. Lass uns die Kategorien von Vögeln in diesem Datensatz erkunden, um zu sehen, welche am häufigsten vorkommen.  
-Lass uns ein Balkendiagramm mit gefilterten Daten erstellen.
+## Balkendiagramme untersuchen
+
+Balkendiagramme sind praktisch, wenn du Datengruppen darstellen möchtest. Untersuchen wir die Vogelgruppen in diesem Datensatz, um herauszufinden, welche zahlenmäßig am häufigsten vorkommt.
+Zählen wir die Arten im ursprünglichen Datensatz. Staple nicht Längen, Massen und Flügelspannweiten übereinander: Ihre unterschiedlichen Einheiten lassen sich nicht sinnvoll addieren.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
+```
 
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
+Die Funktion [dplyr `count()` gibt](https://dplyr.tidyverse.org/reference/count.html) eine Zeile pro Kategorie zurück. `geom_col()` verwendet diese Anzahlen als Balkenhöhen. Zusammengenommen ergeben sie alle 443 Arten.
 
-```  
-Im folgenden Code-Snippet installieren wir die Pakete [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) und [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0), um Daten zu manipulieren und zu gruppieren, um ein gestapeltes Balkendiagramm zu erstellen. Zuerst gruppierst du die Daten nach der `Category` der Vögel und fasst die Spalten `MinLength`, `MaxLength`, `MinBodyMass`, `MaxBodyMass`, `MinWingspan`, `MaxWingspan` zusammen. Anschließend erstellst du das Balkendiagramm mit dem `ggplot2`-Paket und spezifizierst die Farben für die verschiedenen Kategorien und die Beschriftungen.
+Die Kategorienamen drängen sich auf der horizontalen Achse. Wir können sie lesbarer machen, ohne die Anzahlen zu verändern.
 
-![Stacked bar chart](../../../../../translated_images/de/stacked-bar-chart.0c92264e89da7b39.webp)
-
-Dieses Balkendiagramm ist jedoch unleserlich, da es zu viele nicht gruppierte Daten gibt. Du musst nur die Daten auswählen, die du plotten möchtest. Lass uns die Länge der Vögel basierend auf ihrer Kategorie betrachten.
-
-Filtere deine Daten, um nur die Kategorie der Vögel einzubeziehen.
-
-Da es viele Kategorien gibt, kannst du dieses Diagramm vertikal anzeigen und seine Höhe anpassen, um alle Daten zu berücksichtigen:
+Da es viele Kategorien gibt, platziere ihre Beschriftungen auf der vertikalen Achse und verwende horizontale Balken:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
-```  
-Du zählst zuerst die eindeutigen Werte in der Spalte `Category` und sortierst sie in einen neuen Dataframe `birds_count`. Diese sortierten Daten werden dann auf derselben Ebene fakturiert, sodass sie in der sortierten Weise geplottet werden. Mit `ggplot2` plottest du die Daten dann in einem Balkendiagramm. Die Funktion `coord_flip()` erstellt horizontale Balken.
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
+```
+
+`count()` zählt die Zeilen für jede Kategorie und `sort = TRUE` ordnet die Anzahlen von der größten zur kleinsten. Durch das Festlegen der Faktorstufen bleibt diese Kategorienreihenfolge im Diagramm erhalten. `coord_flip()` vertauscht die Achsen, sodass horizontale Balken entstehen.
 
 ![category-length](../../../../../translated_images/de/category-length.7e34c296690e85d6.webp)
 
-Dieses Balkendiagramm zeigt eine gute Ansicht der Anzahl der Vögel in jeder Kategorie. Auf einen Blick siehst du, dass die größte Anzahl von Vögeln in dieser Region in der Kategorie Enten/Gänse/Wasservögel liegt. Minnesota ist das 'Land der 10.000 Seen', daher ist das nicht überraschend!
+Die Kategorie Ducks/Geese/Waterfowl hat mit 45 die meisten aufgeführten Arten. Das bedeutet nicht, dass sie die meisten einzelnen Vögel in Minnesota umfasst; der Datensatz erfasst keine Bestandsgröße. Füge `birds_count` als Tabelle neben dem Diagramm hinzu, damit Leser die genauen Werte ablesen können, ohne sich auf die Grafik verlassen zu müssen.
 
-✅ Probiere einige andere Zählungen in diesem Datensatz aus. Gibt es etwas, das dich überrascht?
+✅ Probiere weitere Zählungen mit diesem Datensatz aus. Überrascht dich etwas?
 
-## Vergleich von Daten
+## Daten vergleichen
 
-Du kannst verschiedene Vergleiche von gruppierten Daten erstellen, indem du neue Achsen erstellst. Probiere einen Vergleich der MaxLänge eines Vogels basierend auf seiner Kategorie:
+Du kannst verschiedene Vergleiche gruppierter Daten ausprobieren, indem du neue Achsen erstellst. Vergleiche die MaxLength eines Vogels anhand seiner Kategorie:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
-```  
-Wir gruppieren die `birds_filtered`-Daten nach `Category` und erstellen ein Balkendiagramm.
+```
 
-![comparing data](../../../../../translated_images/de/comparingdata.f486a450d61c7ca5.webp)
+Wir fassen die ursprünglichen `birds` Daten nach `Category`zusammen: die größte maximale und die kleinste minimale Länge jeder Kategorie, in Zentimetern. Diese beiden Extremwerte können zu verschiedenen Arten gehören; sie geben nicht die Spannweite eines einzelnen Vogels an.
 
-Hier gibt es nichts Überraschendes: Kolibris haben die geringste MaxLänge im Vergleich zu Pelikanen oder Gänsen. Es ist gut, wenn Daten logisch Sinn ergeben!
+![Daten vergleichen](../../../../../translated_images/de/comparingdata.f486a450d61c7ca5.webp)
 
-Du kannst interessantere Visualisierungen von Balkendiagrammen erstellen, indem du Daten überlagerst. Lass uns die minimale und maximale Länge einer bestimmten Vogelkategorie überlagern:
+Vergleiche die Werte mit deinen Erwartungen an diese Vögel, aber überprüfe die Tabelle, bevor du das Ergebnis akzeptierst. Ein plausibel aussehendes Diagramm beweist nicht, dass die zugrunde liegenden Messwerte korrekt sind.
+
+Du kannst Balkendiagramme durch das Übereinanderlegen von Daten interessanter gestalten. Legen wir die minimale und maximale Länge für eine bestimmte Vogelkategorie übereinander:
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MaxLength), stat="identity", position ="identity",  fill='blue') +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
-```  
-![super-imposed values](../../../../../translated_images/de/superimposed-values.5363f0705a1da416.webp)
+```
+
+![übereinandergelegte Werte](../../../../../translated_images/de/superimposed-values.5363f0705a1da416.webp)
+
+Der blaue Balken zeigt die größte erfasste Maximallänge der Kategorie; Orange zeigt ihre kleinste erfasste Minimallänge. Die Balken liegen übereinander und werden nicht addiert. Gib diese Werte in einer Tabelle an und erläutere die Farben, damit Leser nicht erschließen müssen, was die beiden Balken bedeuten.
 
 ## 🚀 Herausforderung
 
-Dieser Vogeldatensatz bietet eine Fülle von Informationen über verschiedene Vogelarten innerhalb eines bestimmten Ökosystems. Suche im Internet nach anderen vogelorientierten Datensätzen. Übe das Erstellen von Diagrammen und Grafiken zu diesen Vögeln, um Fakten zu entdecken, die dir vorher nicht bewusst waren.  
-## [Quiz nach der Vorlesung](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+Dieser Vogeldatensatz bietet eine Fülle von Informationen über verschiedene Vogelarten in einem bestimmten Ökosystem. Suche im Internet nach weiteren Datensätzen zu Vögeln. Übe, Diagramme und Grafiken zu diesen Vögeln zu erstellen, um Fakten zu entdecken, die dir bisher nicht bekannt waren.
 
-## Rückblick & Selbststudium
+## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-Diese erste Lektion hat dir einige Informationen darüber gegeben, wie du `ggplot2` verwenden kannst, um Mengen zu visualisieren. Recherchiere andere Möglichkeiten, mit Datensätzen für Visualisierungen zu arbeiten. Suche nach Datensätzen, die du mit anderen Paketen wie [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) und [Plotly](https://github.com/plotly/plotly.R#readme) visualisieren könntest.
+## Wiederholung und Selbststudium
 
-## Aufgabe  
-[Linien, Streudiagramme und Balken](assignment.md)  
+Du hast `ggplot2` zur Visualisierung von Größen verwendet. Wenn du optional weiterüben möchtest, erkunde eine andere Visualisierungsbibliothek, zum Beispiel [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) oder [Plotly](https://github.com/plotly/plotly.R#readme), und vergleiche, wie sie dieselben Daten darstellt.
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+## Aufgabe
+
+[Linien-, Streu- und Balkendiagramme](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

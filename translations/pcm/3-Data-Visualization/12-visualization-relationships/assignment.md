@@ -2,7 +2,11 @@
 
 ## Instructions
 
-For dis lesson, you don start to look one dataset wey dey talk about bees and di honey wey dem dey produce for some time wey bee colony population don dey reduce overall. Make you check dis dataset well well and create one notebook wey fit show di story of how di bee population dey do, state by state and year by year. You fit find anything wey dey interesting for dis dataset?
+For dis lesson, you don explore reported honey production and colony counts from 1998–2012. Build one notebook wey go compare states and years with at least three different chart types. R-track learners fit use one annotated R script wey get the same charts and explanations.
+
+Choose questions wey di data fit answer: how production for one state, yield per colony, or nominal price change? Label di units and explain whether a summary na total, unweighted mean, or yield wey colonies weigh. Check whether any state-/year coverage no dey before you compare totals.
+
+Put one finding and one limitation inside. Number of bee colonies and honey wey dem produce no be direct measurement of each bee health, disease, or colony collapse disorder. No describe any connection as proof of wetin cause am, and no use these old records talk wetin dey happen now.
 
 ## Rubric
 
@@ -13,6 +17,6 @@ For dis lesson, you don start to look one dataset wey dey talk about bees and di
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey correct well. Di original dokyument wey dey for di native language na di main source wey you go trust. For important mata, na beta make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

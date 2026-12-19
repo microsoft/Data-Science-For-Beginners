@@ -9,9 +9,9 @@
 Trong khi các cơ sở dữ liệu cung cấp các cách rất hiệu quả để lưu trữ dữ liệu và truy vấn chúng bằng ngôn ngữ truy vấn, cách linh hoạt nhất để xử lý dữ liệu là viết chương trình của riêng bạn để thao tác dữ liệu. Trong nhiều trường hợp, thực hiện truy vấn cơ sở dữ liệu sẽ là cách hiệu quả hơn. Tuy nhiên trong một số trường hợp khi cần xử lý dữ liệu phức tạp hơn, điều đó không thể thực hiện dễ dàng bằng SQL.
 Việc xử lý dữ liệu có thể được lập trình bằng bất kỳ ngôn ngữ lập trình nào, nhưng có những ngôn ngữ cấp cao hơn đối với làm việc với dữ liệu. Các nhà khoa học dữ liệu thường ưu tiên một trong các ngôn ngữ sau:
 
-* **[Python](https://www.python.org/)**, một ngôn ngữ lập trình đa mục đích, thường được xem là một trong những lựa chọn tốt nhất cho người mới vì tính đơn giản của nó. Python có rất nhiều thư viện bổ sung giúp bạn giải quyết nhiều vấn đề thực tế, chẳng hạn như trích xuất dữ liệu từ tập tin nén ZIP, hoặc chuyển đổi hình ảnh sang dạng thang độ xám. Ngoài khoa học dữ liệu, Python cũng thường được sử dụng trong phát triển web.
-* **[R](https://www.r-project.org/)** là bộ công cụ truyền thống được phát triển với việc xử lý dữ liệu thống kê trong tâm trí. Nó cũng chứa một kho thư viện lớn (CRAN), làm cho nó trở thành lựa chọn tốt để xử lý dữ liệu. Tuy nhiên, R không phải là một ngôn ngữ lập trình đa mục đích, và hiếm khi được sử dụng ngoài lĩnh vực khoa học dữ liệu.
-* **[Julia](https://julialang.org/)** là một ngôn ngữ khác được phát triển đặc biệt cho khoa học dữ liệu. Nó nhằm mang lại hiệu năng tốt hơn Python, khiến nó trở thành công cụ tuyệt vời cho các thí nghiệm khoa học.
+* **[Python](https://www.python.org/)**, là ngôn ngữ lập trình đa dụng, thường được xem là một trong những lựa chọn tốt nhất cho người mới bắt đầu nhờ tính đơn giản. Python có nhiều thư viện bổ sung giúp bạn giải quyết nhiều vấn đề thực tế, chẳng hạn như trích xuất dữ liệu từ kho lưu trữ ZIP hoặc chuyển ảnh sang thang độ xám. Ngoài khoa học dữ liệu, Python cũng thường được dùng để phát triển web. 
+* **[R](https://www.r-project.org/)** là ngôn ngữ lập trình và môi trường được thiết kế cho tính toán thống kê và đồ họa. Kho gói CRAN cung cấp nhiều công cụ phân tích.
+* **[Julia](https://julialang.org/)** là ngôn ngữ đa dụng được thiết kế để tính toán số hiệu năng cao. Hiệu năng phụ thuộc vào cách triển khai và khối lượng công việc, chứ không chỉ vào ngôn ngữ.
 
 Trong bài học này, chúng ta sẽ tập trung vào việc sử dụng Python để xử lý dữ liệu đơn giản. Chúng ta sẽ giả định bạn đã biết các kiến thức cơ bản về ngôn ngữ này. Nếu bạn muốn một chuyến khám phá sâu hơn về Python, bạn có thể tham khảo một trong các tài nguyên sau:
 
@@ -28,24 +28,31 @@ Chúng ta sẽ tập trung vào một vài ví dụ về xử lý dữ liệu, t
 
 ## [Bài kiểm tra trước bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/12)
 
+## Mục tiêu học tập và kiến thức tiên quyết
+
+Bạn sẽ căn chỉnh Series theo chỉ mục, lọc và nhóm DataFrames, xử lý số lượng được lập chỉ mục theo thời gian và trích xuất các cặp đồng xuất hiện đơn giản của thuật ngữ. Kiến thức Python cơ bản và các requirements ở thư mục gốc là điều kiện tiên quyết. Hãy chạy notebook từ thư mục bài học này; sử dụng dữ liệu đầu vào tổng hợp lịch sử cục bộ/trước khi thử dùng dữ liệu bên ngoài tùy chọn.
+
 ## Dữ liệu Bảng và Dataframes
 
 Bạn đã từng gặp dữ liệu bảng khi chúng ta nói về cơ sở dữ liệu quan hệ. Khi bạn có nhiều dữ liệu, và nó nằm trong nhiều bảng liên kết khác nhau, thì chắc chắn việc sử dụng SQL để làm việc với nó là hợp lý. Tuy nhiên, có nhiều trường hợp khi chúng ta có một bảng dữ liệu, và cần thu thập một số **hiểu biết** hoặc **cái nhìn sâu sắc** về dữ liệu này, chẳng hạn như phân bố, mối tương quan giữa các giá trị, v.v. Trong khoa học dữ liệu, có rất nhiều trường hợp cần thực hiện một số biến đổi dữ liệu gốc, sau đó là trực quan hóa. Cả hai bước này đều có thể dễ dàng thực hiện bằng Python.
 
 Có hai thư viện hữu ích nhất trong Python có thể giúp bạn xử lý dữ liệu bảng:
+
 * **[Pandas](https://pandas.pydata.org/)** cho phép bạn thao tác với cái gọi là **Dataframes**, tương tự bảng quan hệ. Bạn có thể có các cột được đặt tên, và thực hiện các thao tác khác nhau trên hàng, cột và dataframe nói chung.
 * **[Numpy](https://numpy.org/)** là thư viện để làm việc với **tensors**, tức là các **mảng** đa chiều. Mảng có các giá trị cùng kiểu dữ liệu cơ bản, và đơn giản hơn dataframe, nhưng nó cung cấp nhiều phép toán toán học hơn và tạo ra ít chi phí overhead hơn.
 
 Cũng có một vài thư viện khác bạn nên biết đến:
+
 * **[Matplotlib](https://matplotlib.org/)** là thư viện dùng cho trực quan hóa dữ liệu và vẽ biểu đồ
 * **[SciPy](https://www.scipy.org/)** là thư viện chứa một số hàm khoa học bổ sung. Chúng ta đã từng gặp thư viện này khi nói về xác suất và thống kê
 
 Dưới đây là đoạn mã bạn thường dùng để nhập các thư viện này ở đầu chương trình Python:
+
 ```python
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy import ... # bạn cần chỉ định chính xác các gói con mà bạn cần
+from scipy import stats
 ``` 
 
 Pandas xoay quanh một vài khái niệm cơ bản.
@@ -66,46 +73,58 @@ print(f"Length of index is {len(idx)}")
 items_sold = pd.Series(np.random.randint(25,50,size=len(idx)),index=idx)
 items_sold.plot()
 ```
+
 ![Biểu đồ chuỗi thời gian](../../../../translated_images/vi/timeseries-1.80de678ab1cf727e.webp)
 
 Giả sử mỗi tuần chúng ta tổ chức một bữa tiệc cho bạn bè và mang thêm 10 hộp kem nữa. Chúng ta có thể tạo một series khác, được đánh chỉ số theo tuần, để biểu diễn điều đó:
+
 ```python
 additional_items = pd.Series(10,index=pd.date_range(start_date,end_date,freq="W"))
 ```
+
 Khi cộng hai series lại với nhau, chúng ta được tổng số:
+
 ```python
 total_items = items_sold.add(additional_items,fill_value=0)
 total_items.plot()
 ```
+
 ![Biểu đồ chuỗi thời gian](../../../../translated_images/vi/timeseries-2.aae51d575c55181c.webp)
 
-> **Lưu ý** rằng chúng ta không dùng cú pháp đơn giản `total_items+additional_items`. Nếu dùng, chúng ta sẽ nhận được nhiều giá trị `NaN` (*Not a Number*) trong series kết quả. Điều này vì có những giá trị thiếu sót ở một số điểm chỉ số trong series `additional_items`, và cộng `NaN` với bất cứ giá trị gì cũng ra `NaN`. Do đó chúng ta cần chỉ định tham số `fill_value` khi cộng.
+> **Lưu ý** rằng `items_sold + additional_items` sẽ tạo ra `NaN` (*Không phải là số*) vào những ngày không có trong `additional_items`. pandas căn chỉnh hai Series theo nhãn ngày của chúng. Ở đây `fill_value=0` là phù hợp vì không có mục ghi theo tuần nghĩa là không có gói bổ sung nào, chứ không phải là số lượng bán hàng chưa rõ.
 
 Với chuỗi thời gian, ta cũng có thể **lấy mẫu lại (resample)** theo các khoảng thời gian khác nhau. Ví dụ, giả sử ta muốn tính giá trị trung bình doanh số theo tháng. Ta dùng đoạn mã sau:
+
 ```python
-monthly = total_items.resample("1M").mean()
+monthly = total_items.resample("1ME").mean()
 ax = monthly.plot(kind='bar')
 ```
+
 ![Trung bình chuỗi thời gian theo tháng](../../../../translated_images/vi/timeseries-3.f3147cbc8c624881.webp)
 
 ### DataFrame
 
 DataFrame về cơ bản là tập hợp các series có cùng chỉ số. Ta có thể kết hợp nhiều series lại thành một DataFrame:
+
 ```python
 a = pd.Series(range(1,10))
-b = pd.Series(["I","like","to","play","games","and","will","not","change"],index=range(0,9))
+b = pd.Series(["I","like","to","use","Python","and","Pandas","very","much"],index=range(0,9))
 df = pd.DataFrame([a,b])
 ```
+
 Điều này sẽ tạo ra một bảng ngang như sau:
+
 |     | 0   | 1    | 2   | 3   | 4      | 5   | 6      | 7    | 8    |
 | --- | --- | ---- | --- | --- | ------ | --- | ------ | ---- | ---- |
 | 0   | 1   | 2    | 3   | 4   | 5      | 6   | 7      | 8    | 9    |
 | 1   | I   | like | to  | use | Python | and | Pandas | very | much |
 
 Chúng ta cũng có thể sử dụng Series làm cột, và chỉ định tên cột bằng từ điển:
+
 ```python
 df = pd.DataFrame({ 'A' : a, 'B' : b })
 ```
+
 Điều này tạo ra bảng như sau:
 
 |     | A   | B      |
@@ -121,9 +140,11 @@ df = pd.DataFrame({ 'A' : a, 'B' : b })
 | 8   | 9   | much   |
 
 **Lưu ý** rằng chúng ta cũng có thể có được bố cục bảng này bằng cách chuyển vị bảng trước đó, ví dụ viết 
+
 ```python
 df = pd.DataFrame([a,b]).T.rename(columns={ 0 : 'A', 1 : 'B' })
 ```
+
 Ở đây `.T` có nghĩa là thao tác chuyển vị DataFrame, tức là đổi hàng và cột, và thao tác `rename` cho phép đổi tên các cột cho phù hợp với ví dụ trước.
 
 Đây là một vài thao tác quan trọng nhất mà ta có thể thực hiện trên DataFrame:
@@ -135,17 +156,22 @@ df = pd.DataFrame([a,b]).T.rename(columns={ 0 : 'A', 1 : 'B' })
 > **Lưu ý**: Cách lọc hoạt động như sau. Biểu thức `df['A']<5` trả về một series boolean, biểu thị giá trị đúng hay sai cho mỗi phần tử của series gốc `df['A']`. Khi series boolean được dùng làm chỉ số, nó trả về tập hợp con các hàng trong DataFrame. Do đó, không thể dùng biểu thức boolean Python tùy ý, ví dụ viết `df[df['A']>5 and df['A']<7]` sẽ sai. Thay vào đó, bạn nên dùng phép toán `&` trên các series boolean, viết `df[(df['A']>5) & (df['A']<7)]` (*dấu ngoặc rất quan trọng*).
 
 **Tạo các cột mới có thể tính toán**. Ta có thể dễ dàng tạo cột tính toán mới cho DataFrame bằng biểu thức trực quan như sau:
+
 ```python
 df['DivA'] = df['A']-df['A'].mean() 
 ``` 
+
 Ví dụ này tính độ lệch của A khỏi giá trị trung bình của nó. Thực tế là chúng ta tính toán một series rồi gán nó cho bên trái, tạo ra một cột khác. Do đó, không thể dùng các thao tác không tương thích với series, ví dụ code dưới đây là sai:
+
 ```python
 # Mã sai -> df['ADescr'] = "Low" nếu df['A'] < 5 else "Hi"
 df['LenB'] = len(df['B']) # <- Kết quả sai
 ``` 
+
 Ví dụ sau, mặc dù đúng cú pháp, cho kết quả sai vì nó gán độ dài của series `B` cho tất cả các giá trị trong cột, chứ không phải độ dài từng phần tử như mong muốn.
 
 Nếu cần tính toán biểu thức phức tạp như vậy, ta có thể dùng hàm `apply`. Ví dụ cuối cùng có thể viết lại như sau:
+
 ```python
 df['LenB'] = df['B'].apply(lambda x : len(x))
 # hoặc
@@ -167,20 +193,25 @@ Sau các thao tác trên, ta sẽ có DataFrame như sau:
 | 8   | 9   | much   | 4.0  | 4    |
 
 **Chọn hàng dựa trên số thứ tự** có thể dùng cấu trúc `iloc`. Ví dụ, chọn 5 hàng đầu tiên từ DataFrame:
+
 ```python
 df.iloc[:5]
 ```
 
 **Nhóm dữ liệu** thường dùng để lấy kết quả tương tự như *bảng tổng hợp (pivot tables)* trong Excel. Giả sử ta muốn tính giá trị trung bình của cột `A` ứng với từng giá trị `LenB`. Ta có thể nhóm DataFrame theo `LenB` rồi gọi hàm `mean`:
+
 ```python
 df.groupby(by='LenB')[['A','DivA']].mean()
 ```
+
 Nếu cần tính cả trung bình và số phần tử trong nhóm thì có thể dùng hàm `aggregate` phức tạp hơn:
+
 ```python
 df.groupby(by='LenB') \
  .aggregate({ 'DivA' : len, 'A' : lambda x: x.mean() }) \
  .rename(columns={ 'DivA' : 'Count', 'A' : 'Mean'})
 ```
+
 Điều này cho ta bảng kết quả sau:
 
 | LenB | Count | Mean     |
@@ -193,11 +224,12 @@ df.groupby(by='LenB') \
 
 ### Lấy dữ liệu
 
+Chúng ta đã tìm hiểu cách tạo Series và DataFrame từ các đối tượng Python. Dữ liệu cũng có thể được lấy từ một tệp CSV. Khi đang ở thư mục của bài học này, hãy tải tập dữ liệu mật ong đi kèm bằng lệnh:
 
-Chúng ta đã thấy việc tạo Series và DataFrames từ các đối tượng Python thật dễ dàng như thế nào. Tuy nhiên, dữ liệu thường ở dạng tệp văn bản hoặc bảng Excel. May mắn thay, Pandas cung cấp cho chúng ta một cách đơn giản để tải dữ liệu từ đĩa. Ví dụ, đọc tệp CSV đơn giản như thế này:
 ```python
-df = pd.read_csv('file.csv')
+df = pd.read_csv('../../data/honey.csv')
 ```
+
 Chúng ta sẽ xem thêm các ví dụ về tải dữ liệu, bao gồm lấy dữ liệu từ các trang web bên ngoài, trong phần "Thử thách"
 
 
@@ -211,7 +243,7 @@ Bài tổng quan này bao gồm các khái niệm quan trọng nhất của Pand
 
 ## 🚀 Thử thách 1: Phân tích sự lan truyền của COVID
 
-Vấn đề đầu tiên chúng ta tập trung là mô hình hoá sự lây lan dịch bệnh COVID-19. Để làm điều đó, chúng ta sẽ sử dụng dữ liệu về số lượng người nhiễm ở các quốc gia khác nhau, do [Trung tâm Khoa học Hệ thống và Kỹ thuật](https://systems.jhu.edu/) (CSSE) tại [Đại học Johns Hopkins](https://jhu.edu/) cung cấp. Bộ dữ liệu có tại [Kho lưu trữ GitHub này](https://github.com/CSSEGISandData/COVID-19).
+Trước tiên, hãy khám phá **các ca COVID-19 được báo cáo trong lịch sử**, bằng cách sử dụng bản chụp dữ liệu Johns Hopkins CSSE đi kèm, bao phủ **22 tháng 1–15 tháng 6 năm 2020**. Kho lưu trữ [thượng nguồn](https://github.com/CSSEGISandData/COVID-19) đã ngừng cập nhật hằng ngày vào ngày 10 tháng 3 năm 2023. Đây là số ca được báo cáo, không phải toàn bộ ca nhiễm hoặc dữ liệu giám sát hiện tại. Notebook in ra phạm vi ngày và đọc bảng tra cứu dân số cục bộ, vì vậy phân tích mặc định hoạt động ngoại tuyến.
 
 Vì chúng ta muốn minh họa cách xử lý dữ liệu, bạn hãy mở [`notebook-covidspread.ipynb`](notebook-covidspread.ipynb) và đọc từ trên xuống dưới. Bạn cũng có thể thực thi các ô và làm một số thử thách mà chúng tôi để lại cho bạn ở cuối.
 
@@ -223,17 +255,17 @@ Vì chúng ta muốn minh họa cách xử lý dữ liệu, bạn hãy mở [`no
 
 Mặc dù dữ liệu thường có dạng bảng, trong một số trường hợp chúng ta phải xử lý dữ liệu ít cấu trúc hơn, ví dụ như văn bản hoặc hình ảnh. Trong trường hợp này, để áp dụng các kỹ thuật xử lý dữ liệu mà chúng ta đã thấy ở trên, ta cần phải **trích xuất** dữ liệu có cấu trúc. Dưới đây là một vài ví dụ:
 
-* Trích xuất các từ khóa từ văn bản, và xem tần suất xuất hiện của các từ khóa đó
-* Sử dụng mạng neural để trích xuất thông tin về các đối tượng trong bức ảnh
-* Lấy thông tin về cảm xúc của mọi người qua video camera
+* Trích xuất từ khóa từ văn bản và xem các từ khóa đó xuất hiện thường xuyên như thế nào
+* Sử dụng mạng nơ-ron để trích xuất thông tin về các đối tượng trong ảnh
+* Trích xuất kích thước ảnh hoặc nhãn đối tượng, đồng thời kiểm tra quyền và mức độ không chắc chắn
 
 ## 🚀 Thử thách 2: Phân tích các bài báo về COVID
 
-Trong thử thách này, chúng ta sẽ tiếp tục với chủ đề đại dịch COVID, và tập trung vào xử lý các bài báo khoa học về chủ đề này. Có bộ dữ liệu [CORD-19 Dataset](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) với hơn 7000 (tại thời điểm viết) bài báo về COVID, có metadata và tóm tắt (và với khoảng một nửa trong số đó còn có bản đầy đủ).
+Thực hành xử lý văn bản bằng tám **bản tóm tắt hư cấu** được nhúng trong sổ tay. Bộ dữ liệu mẫu nhỏ này được cấp phép theo giấy phép của kho lưu trữ, giúp bài thực hành mặc định có thể tái lập mà không cần tải xuống lượng dữ liệu lớn. Đây không phải là bộ dữ liệu y sinh thực và không thể hỗ trợ các khuyến nghị điều trị.
 
-Một ví dụ đầy đủ về phân tích bộ dữ liệu này sử dụng dịch vụ nhận thức [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health/?WT.mc_id=academic-77958-bethanycheum) được mô tả [trong bài viết blog này](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). Chúng ta sẽ thảo luận phiên bản đơn giản hơn của phân tích này.
+Đường dẫn dữ liệu thực tế tùy chọn sử dụng bộ dữ liệu lịch sử [bộ dữ liệu CORD-19](https://github.com/allenai/cord19). Bản phát hành cuối cùng là **ngày 2 tháng 6 năm 2022**, với hơn một triệu bài báo được lập chỉ mục theo đơn vị duy trì bộ dữ liệu. Tải xuống `metadata.csv` theo hướng dẫn phát hành chính thức hoặc từ Kaggle (có thể cần đăng ký), xem xét giấy phép của bộ dữ liệu và từng bài báo, rồi đặt `CORD19_METADATA` thành đường dẫn tệp CSV cục bộ. Ghi lại URL nguồn, ngày phát hành, kích thước tính bằng byte và mã băm SHA-256. Kho lưu trữ hoàn chỉnh cuối cùng được liệt kê có dung lượng **18,7 GB**; tránh tải xuống toàn bộ văn bản chỉ để lấy siêu dữ liệu. Không tự động diễn ra lượt tải xuống bên ngoài nào.
 
-> **LƯU Ý**: Chúng tôi không cung cấp bản sao của bộ dữ liệu trong kho lưu trữ này. Bạn có thể cần tải trước tệp [`metadata.csv`](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge?select=metadata.csv) từ [bộ dữ liệu trên Kaggle](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge). Có thể yêu cầu đăng ký với Kaggle. Bạn cũng có thể tải bộ dữ liệu mà không cần đăng ký [tại đây](https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/historical_releases.html), nhưng nó sẽ bao gồm tất cả các bản đầy đủ ngoài tập tin metadata.
+Cả hai đường dẫn đều yêu cầu `abstract` và `publish_time` các cột. Các phần tóm tắt bị thiếu được thay bằng văn bản rỗng; các ngày không thể phân tích cú pháp sẽ được báo cáo và loại khỏi các phân tích có ngày, chứ không bị loại khỏi mọi lượt đếm thuật ngữ. Sổ tay đếm các lượt đề cập nguyên từ và tạo ra một **ma trận đồng xuất hiện không âm kích thước 11 × 7**. Việc cùng được nhắc đến không phải là bằng chứng cho thấy một loại thuốc điều trị một bệnh lý; phủ định, thiên lệch xuất bản và khối lượng xuất bản thay đổi đều là những yếu tố cần lưu ý. Không xóa các lượt đếm của tháng Một chỉ để biểu đồ trông mượt hơn.
 
 Mở [`notebook-papers.ipynb`](notebook-papers.ipynb) và đọc từ trên xuống dưới. Bạn cũng có thể chạy các ô và làm một số thử thách mà chúng tôi để lại cho bạn ở cuối.
 
@@ -243,15 +275,13 @@ Mở [`notebook-papers.ipynb`](notebook-papers.ipynb) và đọc từ trên xu�
 
 Gần đây, nhiều mô hình AI rất mạnh mẽ đã được phát triển giúp chúng ta hiểu được hình ảnh. Có nhiều nhiệm vụ có thể giải quyết thông qua các mạng neural đã được huấn luyện sẵn hoặc dịch vụ đám mây. Một số ví dụ bao gồm:
 
-* **Phân loại hình ảnh**, giúp bạn phân loại hình ảnh vào một trong các lớp đã định nghĩa trước. Bạn có thể dễ dàng huấn luyện trình phân loại hình ảnh của riêng mình bằng các dịch vụ như [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum)
-* **Phát hiện đối tượng** để phát hiện các đối tượng khác nhau trong ảnh. Các dịch vụ như [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum) có thể phát hiện nhiều đối tượng phổ biến, và bạn có thể huấn luyện mô hình [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum) để phát hiện một số đối tượng cụ thể quan tâm.
-* **Phát hiện khuôn mặt**, bao gồm phát hiện Tuổi, Giới tính và Cảm xúc. Việc này có thể thực hiện qua [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum).
+* **Phân loại hình ảnh** gán hình ảnh vào một danh mục được xác định trước.
+* **Phát hiện đối tượng** xác định vị trí các đối tượng và dự đoán danh mục của chúng.
+* **Phát hiện khuôn mặt** xác định vị trí khuôn mặt; việc này khác với nhận dạng một người và không xác định cảm xúc, bản dạng giới hoặc độ tuổi của họ.
 
-Tất cả các dịch vụ đám mây này có thể được gọi thông qua [Python SDKs](https://docs.microsoft.com/samples/azure-samples/cognitive-services-python-sdk-samples/cognitive-services-python-sdk-samples/?WT.mc_id=academic-77958-bethanycheum), và do đó có thể dễ dàng tích hợp vào quy trình khám phá dữ liệu của bạn.
+Đây là các khái niệm tùy chọn, không phải yêu cầu phải cấp phát dịch vụ đám mây. Các [bài học về thị giác máy tính của AI for Beginners](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/4-ComputerVision) cung cấp một lộ trình khái niệm bổ trợ. Khóa học này vẫn giữ khoa học dữ liệu cổ điển và Azure Machine Learning cho các bài tập đám mây ở phần sau.
 
-Dưới đây là một số ví dụ về khám phá dữ liệu từ nguồn dữ liệu hình ảnh:
-* Trong bài viết blog [Học Khoa học Dữ liệu mà không cần viết code](https://soshnikov.com/azure/how-to-learn-data-science-without-coding/) chúng tôi khám phá ảnh Instagram, cố gắng hiểu điều gì khiến người ta thích một bức ảnh hơn. Trước tiên chúng tôi trích xuất càng nhiều thông tin từ các bức ảnh càng tốt bằng cách sử dụng [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum), rồi sử dụng [Azure Machine Learning AutoML](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml/?WT.mc_id=academic-77958-bethanycheum) để xây dựng mô hình dễ hiểu.
-* Trong [Hội thảo Nghiên cứu Khuôn mặt](https://github.com/CloudAdvocacy/FaceStudies) chúng tôi sử dụng [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum) để trích xuất cảm xúc của người trong ảnh sự kiện, với mục đích hiểu điều gì làm mọi người vui vẻ.
+**Ghi chú dịch vụ (được xem xét vào tháng 12 năm 2026):** của Face API [tài liệu về thuộc tính](https://learn.microsoft.com/en-us/azure/ai-services/face/concept-face-detection) cho biết các tính năng về cảm xúc và giới tính đã ngừng hoạt động, còn các tính năng liên quan đến độ tuổi bị giới hạn. Đừng làm theo các hội thảo cũ hứa hẹn khả năng suy luận không hạn chế. Hãy xem [tổng quan hiện tại](https://learn.microsoft.com/en-us/azure/ai-services/face/overview-identity) và [chính sách quyền truy cập hạn chế](https://learn.microsoft.com/en-us/legal/cognitive-services/computer-vision/limited-access-identity) trước khi cân nhắc sử dụng dịch vụ sinh trắc học. Các tính năng nhận dạng có yêu cầu về điều kiện sử dụng và phê duyệt. Hãy xin sự đồng ý phù hợp, giảm thiểu thời gian lưu trữ và tránh suy đoán trạng thái nội tâm của mọi người dựa trên ngoại hình.
 
 ## Kết luận
 
@@ -262,13 +292,33 @@ Cho dù bạn đã có dữ liệu có cấu trúc hay không có cấu trúc, s
 ## Ôn tập & Tự học
 
 **Sách**
+
 * [Wes McKinney. Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython](https://www.amazon.com/gp/product/1491957662)
 
 **Tài nguyên trực tuyến**
-* Hướng dẫn chính thức [10 phút với Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html)
-* [Tài liệu về Trực quan hóa trong Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+
+* Chính thức [10 phút làm quen với Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html) hướng dẫn
+* [Tài liệu về trực quan hóa Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+* [ML dành cho người mới bắt đầu: chuẩn bị dữ liệu cho hồi quy](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression) kết nối các bảng và biểu đồ này với dự đoán cổ điển; đây là tài liệu bổ trợ, không thay thế bài học này.
+
+### Thiết lập và kết quả tham chiếu
+
+Sử dụng thư mục gốc [hướng dẫn cài đặt](../../INSTALLATION.md) và requirements, sau đó chạy các sổ tay Python từ thư mục bài học này. Không sổ tay nào cài đặt gói. Ví dụ nhóm cơ bản chọn tường minh các cột số `A` và `DivA` một cách tường minh; tổng số nhóm là chín. `ME` là tần suất lấy mẫu lại vào cuối tháng. Các đường dẫn COVID và synthetic-papers không cần kết nối mạng.
+
+Tùy chọn [sổ tay R](R/notebook.ipynb) sử dụng kernel R và `dplyr`, `ggplot2`, `lubridate`, `xts`, `stringr`, và `repr` gói. Chạy nó từ `R`; nó sử dụng dữ liệu được tạo và không được xác thực bằng một lần chạy Python. Cài đặt các phần phụ thuộc R bên ngoài sổ tay theo hướng dẫn dành cho môi trường R của bạn.
+
+Với `Rscript` và sáu gói đó đã có sẵn, hãy chạy bước kiểm tra xác thực không cần cài đặt từ thư mục gốc kho lưu trữ:
+
+```shell
+python 2-Working-With-Data/tests/validate_r.py
+```
+
+Trình chạy chỉ sử dụng thư viện chuẩn của Python để trích xuất nguyên vẹn mọi ô mã R, sau đó gọi `Rscript --vanilla` với `R` thư mục của sổ ghi chép này làm thư mục làm việc. Trình chạy kiểm tra ngày năm nhuận, 52 lần cộng thêm Chủ nhật, cách xử lý giá trị thiếu, trung bình tháng, trung bình nhóm/số lượng và năm biểu đồ PDF, mỗi biểu đồ một trang. Các biểu thức ggplot hiển thị được in tường minh, khớp với cách hiển thị của sổ ghi chép. Trình chạy không điền bài tập, cài đặt gói hay chỉnh sửa sổ ghi chép.
+
+Các tạo phẩm được lưu trong một thư mục riêng bên dưới `2-Working-With-Data/tests/artifacts`; dùng `--output-dir <directory>` để chọn một thư mục gốc khác cho tạo phẩm. Việc thiếu R hoặc các gói sẽ được báo cáo là **BLOCKED** với trạng thái khác 0, không phải là đạt. Việc thực thi có thời gian chờ 180 giây. Các bài kiểm tra cấu trúc có thể chạy mà không cần R bằng `python -m unittest discover -s 2-Working-With-Data/tests -p test_r_runner.py -v`, nhưng chúng **không** xác nhận rằng các ví dụ R được thực thi.
 
 **Học Python**
+
 * [Học Python một cách vui nhộn với Turtle Graphics và Fractals](https://github.com/shwars/pycourse)
 * [Bước đầu với Python](https://docs.microsoft.com/learn/paths/python-first-steps/?WT.mc_id=academic-77958-bethanycheum) trên [Microsoft Learn](http://learn.microsoft.com/?WT.mc_id=academic-77958-bethanycheum)
 

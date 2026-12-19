@@ -1,140 +1,176 @@
-# Příklady pro začátečníky v datové vědě
+# Příklady datové vědy pro začátečníky
 
-Vítejte v adresáři příkladů! Tato sbírka jednoduchých, dobře okomentovaných příkladů je navržena tak, aby vám pomohla začít s datovou vědou, i když jste úplný začátečník.
+Vítejte v adresáři s příklady! Tato sada jednoduchých, dobře okomentovaných příkladů vám pomůže začít s datovou vědou, i když jste úplní začátečníci.
 
 ## 📚 Co zde najdete
 
 Každý příklad je samostatný a obsahuje:
-- **Jasné komentáře** vysvětlující každý krok
-- **Jednoduchý, čitelný kód**, který demonstruje jeden koncept najednou
-- **Reálný kontext**, který vám pomůže pochopit, kdy a proč tyto techniky použít
-- **Očekávaný výstup**, abyste věděli, co hledat
 
-## 🚀 Jak začít
+- **Srozumitelné komentáře** vysvětlující každý krok
+- **Jednoduchý, čitelný kód** který vždy názorně ukazuje jeden koncept
+- **Kontext z reálného světa** který vám pomůže pochopit, kdy a proč tyto techniky používat
+- **Očekávaný výstup** abyste věděli, co máte hledat
+
+## 🚀 Začínáme
 
 ### Předpoklady
-Než spustíte tyto příklady, ujistěte se, že máte:
-- Nainstalovaný Python 3.7 nebo vyšší
-- Základní znalosti o tom, jak spouštět Python skripty
 
-### Instalace potřebných knihoven
+Než tyto příklady spustíte, ujistěte se, že máte:
+
+- Prostředí z [průvodce instalací](../INSTALLATION.md): CPython 3.13.5 je reprodukovatelným základem pro výuku; podporovány jsou také Python 3.12 a udržované opravné verze 3.13. Než zvolíte starší konkrétní opravnou verzi, přečtěte si bezpečnostní upozornění v průvodci.
+- Základní znalost spouštění skriptů v Pythonu
+
+### Instalace požadovaných knihoven
+
 ```bash
-pip install pandas numpy matplotlib
+# From the repository root, with the virtual environment active:
+python -m pip install -r requirements.txt
 ```
+
+### Spuštění příkladů
+
+Skripty vyhledávají přibalené datové sady relativně ke svým vlastním souborům, takže fungují z kořenového adresáře repozitáře i z `examples`. Například:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python examples/03_simple_analysis.py
+python examples/04_basic_visualization.py --output-dir example-output
+python examples/05_real_world_example.py --output-dir example-output
+```
+
+Příklad 05 se po uvedení otázek pozastaví. Pro spuštění bez obsluhy použijte `--no-pause` Příklady 04 a 05 vytvářejí čtyři grafy s medem, respektive dva grafy s ptáky; bez `--output-dir`se obrázky ukládají do aktuálního adresáře. Vygenerované grafy necommitujte. Na počítači bez grafického prostředí nastavte před spuštěním v shellu `MPLBACKEND=Agg` .
+
+Očekávané kontrolní výsledky: příklad 01 vypíše průměrnou hodnotu **87.60** a nejvyšší Dianino skóre **95**; příklad 02 načte **443 řádků a 13 sloupců**; příklad 03 určí stát **ND** s hodnotou **33 120 000 liber** v roce 2012. Příklad 05 určí labuť velkou jako nejtěžšího ptáka a orla bělohlavého jako ptáka s největším rozpětím křídel v přibalených datech. Jde o výsledky z historické datové sady, nikoli o současné odhady populací nebo produkce.
+
+Spusťte `python -m unittest discover -s scripts -p "test_examples.py"` z kořenového adresáře repozitáře a ověřte skripty, pracovní adresáře, přesměrovaný výstup a vygenerované soubory PNG.
 
 ## 📖 Přehled příkladů
 
-### 1. Hello World - styl datové vědy
+### 1. Ahoj, světe – ve stylu datové vědy
+
 **Soubor:** `01_hello_world_data_science.py`
 
-Váš první program v datové vědě! Naučíte se:
-- Načíst jednoduchý dataset
-- Zobrazit základní informace o vašich datech
-- Vytisknout váš první výstup z datové vědy
+Váš první program datové vědy! Naučíte se:
 
-Ideální pro úplné začátečníky, kteří chtějí vidět svůj první program v datové vědě v akci.
+- Načíst jednoduchou datovou sadu
+- Zobrazit základní informace o datech
+- Vypsat svůj první výstup z datové vědy
+
+Ideální pro úplné začátečníky, kteří chtějí vidět svůj první program datové vědy v akci.
 
 ---
 
 ### 2. Načítání a zkoumání dat
+
 **Soubor:** `02_loading_data.py`
 
 Naučte se základy práce s daty:
-- Čtení dat z CSV souborů
-- Zobrazení prvních několika řádků vašeho datasetu
-- Získání základních statistik o vašich datech
-- Porozumění datovým typům
 
-Toto je často první krok v jakémkoli projektu datové vědy!
+- Načítat data ze souborů CSV
+- Zobrazit několik prvních řádků datové sady
+- Získat základní statistiky o datech
+- Porozumět datovým typům
+
+Tohle bývá často první krok v každém projektu datové vědy!
 
 ---
 
 ### 3. Jednoduchá analýza dat
+
 **Soubor:** `03_simple_analysis.py`
 
 Proveďte svou první analýzu dat:
-- Vypočítejte základní statistiky (průměr, medián, modus)
-- Najděte maximální a minimální hodnoty
-- Spočítejte výskyty hodnot
-- Filtrování dat na základě podmínek
 
-Zjistěte, jak odpovědět na jednoduché otázky o vašich datech.
+- Vypočítat základní statistiky (průměr, medián, modus)
+- Najít maximální a minimální hodnoty
+- Spočítat četnosti jednotlivých hodnot
+- Filtrovat data podle podmínek
+
+Zjistěte, jak odpovídat na jednoduché otázky týkající se vašich dat.
 
 ---
 
 ### 4. Základy vizualizace dat
+
 **Soubor:** `04_basic_visualization.py`
 
 Vytvořte své první vizualizace:
-- Vytvořte jednoduchý sloupcový graf
-- Vytvořte čárový graf
-- Generujte koláčový graf
-- Uložte své vizualizace jako obrázky
 
-Naučte se vizuálně komunikovat své poznatky!
+- Vytvořit jednoduchý sloupcový graf
+- Vytvořit čárový graf
+- Vytvořit koláčový graf
+- Uložit vizualizace jako obrázky
+
+Naučte se vizuálně sdělovat své poznatky!
 
 ---
 
 ### 5. Práce s reálnými daty
+
 **Soubor:** `05_real_world_example.py`
 
-Spojte vše dohromady v kompletním příkladu:
-- Načtěte reálná data z repozitáře
-- Vyčistěte a připravte data
-- Proveďte analýzu
-- Vytvořte smysluplné vizualizace
-- Vyvoďte závěry
+Propojte vše v uceleném příkladu:
+
+- Načíst reálná data z repozitáře
+- Zkontrolovat chybějící data a vysvětlit vhodné možnosti čištění
+- Provést analýzu
+- Vytvořit smysluplné vizualizace
+- Vyvodit závěry
 
 Tento příklad vám ukáže kompletní pracovní postup od začátku do konce.
 
 ---
 
-## 🎯 Jak používat tyto příklady
+## 🎯 Jak tyto příklady používat
 
-1. **Začněte od začátku**: Příklady jsou očíslovány podle obtížnosti. Začněte s `01_hello_world_data_science.py` a postupujte dál.
+1. **Začněte od začátku**: Příklady jsou seřazeny podle obtížnosti. Začněte příkladem `01_hello_world_data_science.py` a postupujte dál.
 
-2. **Čtěte komentáře**: Každý soubor obsahuje podrobné komentáře vysvětlující, co kód dělá a proč. Čtěte je pozorně!
+2. **Čtěte komentáře**: Každý soubor obsahuje podrobné komentáře vysvětlující, co kód dělá a proč. Pečlivě si je přečtěte!
 
-3. **Experimentujte**: Zkuste upravit kód. Co se stane, když změníte hodnotu? Rozbijte věci a opravte je - tak se učíte!
+3. **Experimentujte**: Zkuste kód upravovat. Co se stane, když změníte nějakou hodnotu? Něco rozbijte a opravte – tak se učíte!
 
 4. **Spusťte kód**: Spusťte každý příklad a sledujte výstup. Porovnejte ho s tím, co jste očekávali.
 
-5. **Rozšiřte ho**: Jakmile pochopíte příklad, zkuste ho rozšířit svými vlastními nápady.
+5. **Rozvíjejte příklady**: Až příkladu porozumíte, zkuste ho rozšířit podle vlastních nápadů.
 
 ## 💡 Tipy pro začátečníky
 
-- **Nespěchejte**: Věnujte čas pochopení každého příkladu, než přejdete k dalšímu
-- **Pište kód sami**: Nekopírujte jen kód. Psání vám pomůže se učit a zapamatovat si
-- **Vyhledejte neznámé koncepty**: Pokud narazíte na něco, čemu nerozumíte, vyhledejte to online nebo v hlavních lekcích
-- **Ptejte se**: Připojte se k [diskusnímu fóru](https://github.com/microsoft/Data-Science-For-Beginners/discussions), pokud potřebujete pomoc
-- **Pravidelně cvičte**: Snažte se kódovat trochu každý den, místo dlouhých sezení jednou týdně
+- **Nespěchejte**: Než přejdete k dalšímu příkladu, věnujte čas tomu, abyste každému porozuměli
+- **Pište kód sami**: Jen ho nekopírujte a nevkládejte. Psaním se lépe učíte a zapamatujete si více
+- **Vyhledejte si neznámé pojmy**: Pokud narazíte na něco, čemu nerozumíte, vyhledejte si to na internetu nebo v hlavních lekcích
+- **Ptejte se**: Připojte se na [vyhrazený kanál na Discordu](https://aka.ms/foundry/discord) pokud potřebujete pomoc
+- **Pravidelně procvičujte**: Zkuste každý den chvíli programovat, místo abyste tomu jednou týdně věnovali dlouhé hodiny
 
 ## 🔗 Další kroky
 
-Po dokončení těchto příkladů jste připraveni:
-- Projít hlavní lekce kurikula
-- Vyzkoušet úkoly v každé složce lekce
-- Prozkoumat Jupyter notebooky pro hlubší učení
-- Vytvořit své vlastní projekty v datové vědě
+Po dokončení těchto příkladů můžete:
+
+- Procházet lekce hlavního kurikula
+- Vyzkoušet úkoly v jednotlivých složkách lekcí
+- Prozkoumat notebooky Jupyter a učit se více do hloubky
+- Vytvářet vlastní projekty datové vědy
 
 ## 📚 Další zdroje
 
-- [Hlavní kurikulum](../README.md) - Kompletní kurz o 20 lekcích
-- [Pro učitele](../for-teachers.md) - Použití tohoto kurikula ve třídě
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Bezplatné online vzdělávací zdroje
-- [Dokumentace Pythonu](https://docs.python.org/3/) - Oficiální reference Pythonu
+- [Hlavní kurikulum](../README.md) – Kompletní kurz o 20 lekcích
+- [Pro učitele](../for-teachers.md) – Jak používat toto kurikulum ve výuce
+- [Microsoft Learn](https://docs.microsoft.com/learn/) – Bezplatné online vzdělávací zdroje
+- [Dokumentace Pythonu](https://docs.python.org/3/) – Oficiální referenční příručka Pythonu
 
 ## 🤝 Přispívání
 
-Našli jste chybu nebo máte nápad na nový příklad? Uvítáme příspěvky! Podívejte se na náš [Průvodce přispíváním](../CONTRIBUTING.md).
+Našli jste chybu nebo máte nápad na nový příklad? Vaše příspěvky uvítáme! Podívejte se prosím do [průvodce přispíváním](../CONTRIBUTING.md).
 
 ---
 
-**Šťastné učení! 🎉**
+**Přejeme příjemné učení! 🎉**
 
-Pamatujte: Každý expert byl kdysi začátečník. Postupujte krok za krokem a nebojte se dělat chyby - jsou součástí procesu učení!
+Pamatujte: Každý odborník byl kdysi začátečníkem. Postupujte krok za krokem a nebojte se dělat chyby – patří k učení!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho rodném jazyce by měl být považován za závazný zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

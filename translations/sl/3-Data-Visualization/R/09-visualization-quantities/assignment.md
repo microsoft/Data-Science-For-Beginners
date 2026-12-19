@@ -1,16 +1,20 @@
-# Črte, razpršitve in stolpci
+# Črtni, razsevni in stolpčni diagrami
 
 ## Navodila
 
-V tej lekciji ste delali z črtastimi grafikoni, razpršenimi diagrami in stolpičnimi grafikoni, da bi prikazali zanimiva dejstva o tem naboru podatkov. V tej nalogi se poglobite v nabor podatkov, da odkrijete dejstvo o določeni vrsti ptice. Na primer, ustvarite skripto, ki vizualizira vse zanimive podatke, ki jih lahko odkrijete o snežnih goskah. Uporabite tri zgoraj omenjene grafične prikaze, da v svojem zvezku poveste zgodbo.
+V tej lekciji ste spoznali črtne diagrame, razsevne diagrame in stolpčne diagrame. Zdaj izberite skupino vrst, na primer gosi, in v skriptu R primerjajte njihove zabeležene meritve. Vsaka vrstica predstavlja eno vrsto, zato ena sama vrsta, kot je snežna gos, ne zagotavlja ponovljenih opazovanj za porazdelitev ali časovni trend.
+
+S tremi vrstami diagramov ustvarite zgodbo, pojasnite, kaj meri vsaka os, in navedite merske enote. Pri črtnem diagramu podatke razvrstite po številčni meritvi in pojasnite, zakaj je povezovanje točk koristno; ne namigujte, da abecedni vrstni red vrst predstavlja čas. Navedite eno omejitev nabora podatkov ter svoje ugotovitve na kratko povzemite v komentarjih ali spremljevalnem dokumentu.
 
 ## Merila ocenjevanja
 
-Odlično | Zadostno | Potrebna izboljšava
---- | --- | --- |
-Skripta je predstavljena z dobrimi opombami, trdno pripovedjo in privlačnimi grafikoni | Skripta manjka enega od teh elementov | Skripta manjka dva od teh elementov
+Odlično | Ustrezno | Potrebne so izboljšave
+--- | --- | -- |
+Skripta je opremljena z dobrimi komentarji, prepričljivo pripovedjo in privlačnimi grafi | V skripti manjka eden od teh elementov | V skripti manjkata dva od teh elementov
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve AI za prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne odgovarjamo za morebitna napačna razumevanja ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,114 +1,132 @@
-# Veri Bilimi Yaşam Döngüsüne Giriş
+# Veri Bilimine Giriş Lifecycle
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
+|![ Sketchnote tarafından [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
-| Veri Bilimi Yaşam Döngüsüne Giriş - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Veri Bilimi Yaşam Döngüsüne Giriş - _Sketchnote: [@nitya](https://twitter.com/nitya)_ |
 
-## [Ders Öncesi Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/26)
+## [Ders Öncesi Sınav](https://ff-quizzes.netlify.app/en/ds/quiz/26)
 
-Bu noktada, veri biliminin bir süreç olduğunu muhtemelen fark etmişsinizdir. Bu süreç 5 aşamaya ayrılabilir:
+## Öğrenme hedefleri ve ön koşullar
 
-- Veri Toplama
-- İşleme
+1–8. derslerde öğrendiklerinizi pekiştirin: veri yakalama, işleme ve bakım kararlarını birbirinden ayırın;
+paydaşlara ölçülebilir sorular sorun ve bir veri kümesinin bu soruları yanıtlamaya uygun olup olmadığını değerlendirin.
+Ödevde, derleme içindeki taksi CSV dosyası ve 7. derste öğrendiğiniz temel pandas bilgileri kullanılır
+(veya bir elektronik tablo görüntüleyici). Bulut hesabına ihtiyacınız yoktur.
+
+Bu noktada muhtemelen veri biliminin bir süreç olduğunu fark etmişsinizdir. Bu süreç 5 aşamaya ayrılabilir:
+
+- Veri yakalama
+- Veri işleme
 - Analiz
 - İletişim
 - Bakım
 
-Bu ders, yaşam döngüsünün 3 kısmına odaklanıyor: veri toplama, işleme ve bakım.
 
-![Veri bilimi yaşam döngüsü diyagramı](../../../../translated_images/tr/data-science-lifecycle.a1e362637503c4fb.webp)
+Bu ders, yaşam döngüsünün 3 bölümüne odaklanıyor: veri yakalama, işleme ve bakım.
+
+![Veri bilimi yaşam döngüsünün şeması](../../../../translated_images/tr/data-science-lifecycle.a1e362637503c4fb.webp)
 > Fotoğraf: [Berkeley School of Information](https://ischoolonline.berkeley.edu/data-science/what-is-data-science/)
 
-## Veri Toplama
+## Veri yakalama
 
-Yaşam döngüsünün ilk aşaması çok önemlidir çünkü sonraki aşamalar buna bağlıdır. Bu aşama, pratikte iki aşamanın birleştirilmiş halidir: veriyi edinmek ve ele alınması gereken amaçları ve problemleri tanımlamak.  
-Projenin hedeflerini tanımlamak, problem veya sorunun daha derin bir bağlamını gerektirir. Öncelikle, problemini çözmek isteyen kişileri belirlememiz ve edinmemiz gerekir. Bunlar, bir işletmedeki paydaşlar veya projeyi destekleyen sponsorlar olabilir. Bu kişiler, bu projeden kimlerin veya nelerin fayda sağlayacağını, neye ihtiyaç duyduklarını ve neden ihtiyaç duyduklarını belirlemeye yardımcı olabilir. İyi tanımlanmış bir hedef, kabul edilebilir bir sonucu tanımlamak için ölçülebilir ve nicel olmalıdır.
+Ödeve başlamadan önce dersin Python ortamını kullanın ve
+`notebook.ipynb` bu dersin dizinini çalışma dizini olarak belirleyip açın. Azure hesabı
+gerekmez: taksi örneği zaten depoda bulunuyor.
+
+Yaşam döngüsünün ilk aşaması çok önemlidir; çünkü sonraki aşamalar buna bağlıdır. Bu aşama, aslında iki aşamanın birleşimidir: verileri edinmek ve ele alınması gereken amaçları ve sorunları belirlemek. 
+Projenin hedeflerini tanımlamak, sorun veya soru hakkında daha derin bir bağlam bilgisi edinmeyi gerektirir. Öncelikle, sorunlarının çözülmesine ihtiyaç duyan kişileri belirleyip onlarla iletişime geçmemiz gerekir. Bunlar, projeden kimin ya da neyin yararlanacağını ve bu kişilerin projeye ne için ve neden ihtiyaç duyduğunu belirlemeye yardımcı olabilecek bir işletmenin paydaşları veya proje sponsorları olabilir. İyi tanımlanmış bir hedef, kabul edilebilir bir sonucu belirlemek için ölçülebilir ve nicelendirilebilir olmalıdır. 
 
 Bir veri bilimcinin sorabileceği sorular:
-- Bu problem daha önce ele alındı mı? Ne keşfedildi?
-- Amaç ve hedef, tüm ilgili kişiler tarafından anlaşılıyor mu?
-- Belirsizlik var mı ve bunu nasıl azaltabiliriz?
-- Kısıtlamalar nelerdir?
-- Nihai sonuç nasıl görünebilir?
-- Ne kadar kaynak (zaman, insan, hesaplama) mevcut?
 
-Sonraki adım, tanımlanan hedeflere ulaşmak için gereken veriyi belirlemek, toplamak ve ardından keşfetmektir. Bu edinim aşamasında, veri bilimciler ayrıca verinin miktarını ve kalitesini değerlendirmelidir. Bu, elde edilen verinin istenen sonuca ulaşmayı destekleyeceğini doğrulamak için biraz veri keşfi gerektirir.
+-	Bu sorun daha önce ele alındı mı? Neler keşfedildi?
+-	Amacı ve hedefi, projeye dahil olan herkes anlıyor mu?
+-	Belirsizlik var mı ve bu belirsizlik nasıl azaltılabilir?
+-	Kısıtlamalar nelerdir?
+-	Nihai sonuç nasıl görünebilir?
+-	Ne kadar kaynak ((zaman, insan gücü, işlem gücü)) mevcut?
 
-Bir veri bilimcinin veri hakkında sorabileceği sorular:
-- Hangi veri zaten elimde mevcut?
-- Bu verinin sahibi kim?
-- Gizlilikle ilgili endişeler nelerdir?
-- Bu problemi çözmek için yeterli veri var mı?
-- Veri, bu problem için kabul edilebilir kalitede mi?
-- Bu veri aracılığıyla ek bilgiler keşfedersem, hedefleri değiştirmeyi veya yeniden tanımlamayı düşünmeli miyiz?
+Sonraki adım, tanımlanan hedeflere ulaşmak için gereken verileri belirlemek, toplamak ve son olarak incelemektir. Veri edinme aşamasında veri bilimciler, verilerin miktarını ve kalitesini de değerlendirmelidir. Bunun için, edinilen verilerin istenen sonuca ulaşmayı destekleyip desteklemediğini doğrulamak üzere verilerin bir miktar incelenmesi gerekir.  
+
+Bir veri bilimcinin veriler hakkında sorabileceği sorular:
+
+-	Hangi veriler zaten elimde?
+-	Bu verilerin sahibi kim?
+-	Gizlilikle ilgili kaygılar nelerdir? 
+-	Bu sorunu çözmek için yeterli verim var mı?
+-	Verilerin kalitesi bu sorun için yeterli mi?
+-	Bu veriler aracılığıyla ek bilgiler keşfedersem hedefleri değiştirmeyi veya yeniden tanımlamayı düşünmeli miyiz?
 
 ## İşleme
 
-Yaşam döngüsünün işleme aşaması, verideki desenleri keşfetmeye ve modellemeye odaklanır. İşleme aşamasında kullanılan bazı teknikler, desenleri ortaya çıkarmak için istatistiksel yöntemler gerektirir. Genellikle, bu büyük bir veri setiyle insan için zahmetli bir görev olur ve süreci hızlandırmak için bilgisayarlara güvenilir. Bu aşama aynı zamanda veri bilimi ve makine öğreniminin kesiştiği yerdir. İlk derste öğrendiğiniz gibi, makine öğrenimi, veriyi anlamak için modeller oluşturma sürecidir. Modeller, verideki değişkenler arasındaki ilişkiyi temsil eder ve sonuçları tahmin etmeye yardımcı olur.
+Yaşam döngüsünün işleme aşaması, verilerdeki örüntüleri keşfetmeye ve model oluşturmaya odaklanır. İşleme aşamasında kullanılan bazı teknikler, örüntüleri ortaya çıkarmak için istatistiksel yöntemlerden yararlanır. Büyük bir veri kümesiyle bu işi bir insanın yapması genellikle zahmetli olacağından, süreci hızlandırmak ve ağır işi üstlenmek için bilgisayarlardan yararlanılır. Veri bilimi ile makine öğreniminin kesiştiği aşama da budur. İlk derste öğrendiğiniz gibi makine öğrenimi, verileri anlamak için modeller oluşturma sürecidir. Modeller, sonuçları tahmin etmeye yardımcı olan ve verilerdeki değişkenler arasındaki ilişkilerin bir temsilidir.
 
-Bu aşamada kullanılan yaygın teknikler, ML for Beginners müfredatında ele alınmıştır. Daha fazla bilgi edinmek için bağlantıları takip edin:
+Bu aşamada kullanılan yaygın teknikler, Yeni Başlayanlar İçin Makine Öğrenmesi müfredatında ele alınmaktadır. Bu teknikler hakkında daha fazla bilgi edinmek için bağlantıları izleyin:
 
-- [Sınıflandırma](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): Veriyi daha verimli kullanım için kategorilere ayırma.
-- [Kümeleme](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering): Veriyi benzer gruplara ayırma.
-- [Regresyon](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): Değişkenler arasındaki ilişkileri belirleyerek değerleri tahmin etme veya öngörme.
+- [Sınıflandırma](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): Verileri daha verimli kullanmak amacıyla kategorilere ayırma.
+- [Kümeleme](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering): Verileri benzer gruplar halinde bir araya getirme.
+- [Regresyon](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): Değerleri tahmin etmek veya öngörmek için değişkenler arasındaki ilişkileri belirleme.
 
 ## Bakım
 
-Yaşam döngüsü diyagramında, bakımın veri toplama ve işleme arasında yer aldığını fark etmiş olabilirsiniz. Bakım, bir projenin süreci boyunca veriyi yönetme, depolama ve güvence altına alma gibi sürekli bir süreçtir ve projenin tamamı boyunca dikkate alınmalıdır.
+Yaşam döngüsü şemasında bakımın veri yakalama ile işleme arasında yer aldığını fark etmiş olabilirsiniz. Bakım; proje süreci boyunca verileri yönetme, depolama ve güvenliğini sağlama işlerini kapsayan, devamlı bir süreçtir ve projenin tamamı boyunca göz önünde bulundurulmalıdır. 
 
-### Veri Depolama
+### Verileri Depolama
 
-Verinin nasıl ve nerede depolandığına ilişkin kararlar, depolama maliyetini ve veriye erişim hızını etkileyebilir. Bu tür kararlar genellikle yalnızca bir veri bilimci tarafından alınmaz, ancak veri bilimciler, verinin nasıl depolandığına bağlı olarak verilerle nasıl çalışacaklarına dair seçimler yapabilirler.
+Verilerin nasıl ve nerede depolandığına ilişkin kararlar, depolama maliyetini ve verilere ne kadar hızlı erişilebileceğini etkileyebilir. Bu tür kararları muhtemelen tek başına bir veri bilimci vermez; ancak verilerin depolanma biçimine bağlı olarak verilerle nasıl çalışacağı konusunda seçimler yapmak zorunda kalabilir.
 
-Modern veri depolama sistemlerinin bu seçimleri etkileyebilecek bazı yönleri:
+Modern veri depolama sistemlerinin bu seçimleri etkileyebilecek bazı özellikleri şunlardır: 
 
-**Yerinde vs yer dışında vs genel veya özel bulut**
+**Şirket içi, şirket dışı, genel bulut veya özel bulut**
 
-Yerinde depolama, veriyi kendi ekipmanınızda barındırmayı ifade eder; örneğin, veriyi depolayan sabit disklerle bir sunucuya sahip olmak. Yer dışında depolama ise sahip olmadığınız bir ekipmana, örneğin bir veri merkezine dayanır. Genel bulut, verinin tam olarak nasıl veya nerede depolandığını bilmenizi gerektirmeyen popüler bir seçenektir. Genel, bulutu kullanan herkes tarafından paylaşılan birleşik bir altyapıyı ifade eder. Bazı kuruluşlar, verinin barındırıldığı ekipmana tamamen erişim gerektiren katı güvenlik politikalarına sahiptir ve kendi bulut hizmetlerini sağlayan özel bir buluta güvenebilir. Bulutta veri hakkında daha fazla bilgi edinmek için [ilerleyen derslere](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/5-Data-Science-In-Cloud) göz atabilirsiniz.
+**Şirket içi** verileri kuruluşunuzun konumundaki altyapıda barındırmak ve yönetmek anlamına gelir; **şirket dışı** ise başka bir yerde barındırmak anlamına gelir. Genel bulut sağlayıcıları, müşteriler arasında temel altyapıyı paylaşırken kaynaklarını mantıksal olarak birbirinden ayırır. Yine de uygun bölgeleri, erişim denetimlerini, saklama ayarlarını ve veri koruma önlemlerini seçmeniz gerekir; bulutu kullanmak bu sorumlulukları ortadan kaldırmaz. Özel bulut tek bir kuruluşa hizmet eder ve şirket içinde veya dışında barındırılabilir. Bu seçenekleri [bulut derslerinde](../../5-Data-Science-In-Cloud/README.md).
 
-**Soğuk vs sıcak veri**
+**Soğuk ve sıcak veriler**
 
-Modellerinizi eğitirken daha fazla eğitim verisine ihtiyaç duyabilirsiniz. Modelinizden memnunsanız, modelin amacına hizmet etmesi için daha fazla veri gelecektir. Her durumda, daha fazla veri biriktirdikçe veriyi depolama ve erişim maliyeti artacaktır. Nadiren kullanılan veriyi, yani soğuk veriyi sıkça erişilen sıcak veriden ayırmak, donanım veya yazılım hizmetleri aracılığıyla daha ucuz bir veri depolama seçeneği olabilir. Soğuk veriye erişilmesi gerektiğinde, sıcak veriye kıyasla biraz daha uzun sürebilir.
+Modellerinizi eğitirken daha fazla eğitim verisine ihtiyaç duyabilirsiniz. Modelinizden memnunsanız, modelin amacına hizmet etmesi için daha fazla veri gelecektir. Her durumda, biriktirdiğiniz veriler arttıkça verileri depolama ve bunlara erişme maliyeti de artar. Soğuk veri olarak bilinen, nadiren kullanılan verileri sık erişilen sıcak verilerden ayırmak, donanım veya yazılım hizmetleri aracılığıyla daha ucuz bir veri depolama seçeneği olabilir. Soğuk verilere erişmek gerekirse, bu verileri getirmek sıcak verilere kıyasla biraz daha uzun sürebilir.
 
-### Veri Yönetimi
+### Verileri Yönetme
 
-Verilerle çalışırken, bazı verilerin [veri hazırlama](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/08-data-preparation) dersinde ele alınan tekniklerden bazılarını kullanarak temizlenmesi gerektiğini keşfedebilirsiniz. Yeni veri geldiğinde, kalite tutarlılığını korumak için aynı uygulamalara ihtiyaç duyulacaktır. Bazı projeler, verinin nihai konumuna taşınmadan önce temizleme, birleştirme ve sıkıştırma işlemleri için otomatik bir araç kullanılmasını içerebilir. Azure Data Factory, bu araçlardan birine örnektir.
+Verilerle çalışırken, bazı verilerin [veri hazırlama](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/08-data-preparation) dersinde ele alınan tekniklerden yararlanılarak temizlenmesi gerektiğini fark edebilirsiniz. Doğruluğu yüksek modeller oluşturmak için, yeni veriler geldiğinde kalite tutarlılığını korumak üzere aynı uygulamalardan bazılarını kullanmak gerekir. Bazı projelerde, veriler son konumlarına taşınmadan önce temizleme, birleştirme ve sıkıştırma işlemleri için otomatik bir araç kullanılır. Azure Data Factory bu araçlardan birine örnektir.
 
-### Veriyi Güvence Altına Alma
+### Verilerin Güvenliğini Sağlama
 
-Veriyi güvence altına almanın ana hedeflerinden biri, veriyi işleyenlerin ne toplandığını ve hangi bağlamda kullanıldığını kontrol etmelerini sağlamaktır. Veriyi güvence altına almak, yalnızca ihtiyaç duyanların erişimini sınırlamayı, yerel yasa ve düzenlemelere uymayı ve [etik dersinde](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/02-ethics) ele alınan etik standartları korumayı içerir.
+Veri güvenliğini sağlamanın temel amaçlarından biri, verilerle çalışan kişilerin hangi verilerin hangi bağlamda toplandığını ve kullanıldığını kontrol edebilmesini sağlamaktır. Verileri güvende tutmak; erişimi yalnızca ihtiyaç duyan kişilerle sınırlamayı, yerel yasa ve yönetmeliklere uymayı ve [etik dersinde](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/02-ethics). 
 
-Bir ekibin güvenlik göz önünde bulundurularak yapabileceği bazı şeyler:
-- Tüm verilerin şifreli olduğundan emin olmak
-- Müşterilere verilerinin nasıl kullanıldığı hakkında bilgi sağlamak
-- Projeden ayrılanların veri erişimini kaldırmak
-- Sadece belirli proje üyelerinin veriyi değiştirmesine izin vermek
+ele alındığı gibi etik standartları korumayı içerir. Güvenliği göz önünde bulunduran bir ekip şunları yapabilir:
 
-## 🚀 Zorluk
+- Tüm verilerin şifrelendiğini doğrulayın
+- Müşterilere verilerinin nasıl kullanıldığı hakkında bilgi verin
+- Projeden ayrılan kişilerin veri erişimini kaldırın 
+- Verileri değiştirmelerine yalnızca belirli proje üyelerinin izin verin
 
-Veri Bilimi Yaşam Döngüsünün birçok versiyonu vardır; her adım farklı isimlere ve aşama sayısına sahip olabilir, ancak bu derste belirtilen aynı süreçleri içerir.
 
-[Team Data Science Process yaşam döngüsünü](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) ve [Endüstriler arası veri madenciliği için standart süreci](https://www.datascience-pm.com/crisp-dm-2/) keşfedin. İkisi arasındaki 3 benzerlik ve farklılığı adlandırın.
+## 🚀 Meydan Okuma
 
-|Team Data Science Process (TDSP)|Endüstriler arası veri madenciliği için standart süreç (CRISP-DM)|
+Veri Bilimi Yaşam Döngüsünün birçok farklı sürümü vardır. Her adımın adı ve aşama sayısı değişebilse de bu sürümlerin hepsi bu derste belirtilen süreçleri içerir.
+
+Şunları inceleyin: [Team Data Science Process yaşam döngüsü](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) ve [Veri madenciliği için sektörler arası standart süreç](https://www.datascience-pm.com/crisp-dm-2/). İkisi arasındaki 3 benzerliği ve farkı belirtin.
+
+|Team Data Science Process (TDSP)|Veri madenciliği için sektörler arası standart süreç (CRISP-DM)|
 |--|--|
-|![Team Data Science Lifecycle](../../../../translated_images/tr/tdsp-lifecycle2.e19029d598e2e73d.webp) | ![Data Science Process Alliance Image](../../../../translated_images/tr/CRISP-DM.8bad2b4c66e62aa7.webp) |
-| Görsel: [Microsoft](https://docs.microsoft.comazure/architecture/data-science-process/lifecycle) | Görsel: [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
+|![Team Data Science Yaşam Döngüsü](../../../../translated_images/tr/tdsp-lifecycle2.e19029d598e2e73d.webp) | ![Data Science Process Alliance görseli](../../../../translated_images/tr/CRISP-DM.8bad2b4c66e62aa7.webp) |
+| Görsel: [Microsoft](https://learn.microsoft.com/azure/architecture/data-science-process/lifecycle) | Görsel: [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
 
-## [Ders Sonrası Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/27)
+## [Ders Sonrası Sınav](https://ff-quizzes.netlify.app/en/ds/quiz/27)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-Veri Bilimi Yaşam Döngüsünü uygulamak, bir projenin her aşamasının belirli bölümlerine odaklanabilecek birden fazla rol ve görevi içerir. Team Data Science Process, bir projede birinin sahip olabileceği rol ve görev türlerini açıklayan birkaç kaynak sağlar.
+Veri Bilimi Yaşam Döngüsünü uygulamak, her aşamanın belirli bölümlerine odaklanabilecek farklı roller ve görevler içerir. Team Data Science Process, bir projede üstlenilebilecek rol ve görev türlerini açıklayan bazı kaynaklar sunar.
 
-* [Team Data Science Process rol ve görevleri](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)
+* [Team Data Science Process rolleri ve görevleri](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)
 * [Veri bilimi görevlerini yürütme: keşif, modelleme ve dağıtım](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/execute-data-science-tasks)
 
 ## Ödev
 
-[Bir Veri Setini Değerlendirme](assignment.md)
+[Bir Veri Kümesini Değerlendirme](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlama veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

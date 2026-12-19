@@ -1,40 +1,48 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V0.0.5 BLOCK -->
+
 ## Segurança
 
-A Microsoft leva a segurança dos seus produtos e serviços de software muito a sério, incluindo todos os repositórios de código-fonte geridos através das nossas organizações no GitHub, que incluem [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin) e [as nossas organizações no GitHub](https://opensource.microsoft.com/).
+A Microsoft leva a sério a segurança dos seus produtos de software e serviços, o que inclui todos os repositórios de código-fonte geridos através das suas organizações no GitHub, entre as quais se incluem [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin), e [as nossas organizações no GitHub](https://opensource.microsoft.com/).
 
-Se acredita ter encontrado uma vulnerabilidade de segurança em qualquer repositório pertencente à Microsoft que se enquadre na [definição de vulnerabilidade de segurança da Microsoft](https://docs.microsoft.com/en-us/previous-versions/tn-archive/cc751383(v=technet.10)), por favor, reporte-a conforme descrito abaixo.
+Se acredita ter encontrado uma vulnerabilidade de segurança num repositório pertencente à Microsoft que corresponda à [definição de vulnerabilidade de segurança da Microsoft](https://docs.microsoft.com/en-us/previous-versions/tn-archive/cc751383(v=technet.10)), comunique-a conforme descrito abaixo.
 
-## Relatar Problemas de Segurança
+## Comunicação de problemas de segurança
 
-**Por favor, não reporte vulnerabilidades de segurança através de issues públicas no GitHub.**
+**Não comunique vulnerabilidades de segurança através de problemas públicos no GitHub.**
 
-Em vez disso, reporte-as ao Microsoft Security Response Center (MSRC) em [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report).
+Em vez disso, comunique-as ao Microsoft Security Response Center (MSRC) em [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report).
 
-Se preferir submeter sem iniciar sessão, envie um email para [secure@microsoft.com](mailto:secure@microsoft.com). Se possível, encripte a sua mensagem com a nossa chave PGP; pode descarregá-la na [página da Chave PGP do Microsoft Security Response Center](https://www.microsoft.com/en-us/msrc/pgp-key-msrc).
+Se preferir enviar a comunicação sem iniciar sessão, envie um e-mail para [secure@microsoft.com](mailto:secure@microsoft.com). Se possível, encripte a sua mensagem com a nossa chave PGP; transfira-a da página [da chave PGP do Microsoft Security Response Center](https://www.microsoft.com/en-us/msrc/pgp-key-msrc).
 
-Deverá receber uma resposta no prazo de 24 horas. Se, por algum motivo, não receber, por favor envie um email de seguimento para garantir que recebemos a sua mensagem original. Informações adicionais podem ser encontradas em [microsoft.com/msrc](https://www.microsoft.com/msrc).
+Deverá receber uma resposta no prazo de 24 horas. Se, por algum motivo, não receber uma resposta, envie um e-mail de seguimento para confirmar que recebemos a sua mensagem original. Pode encontrar informações adicionais em [microsoft.com/msrc](https://www.microsoft.com/msrc). 
 
-Inclua as informações solicitadas abaixo (na medida do possível) para nos ajudar a compreender melhor a natureza e o alcance do possível problema:
+Inclua as informações solicitadas abaixo (tanto quanto possível) para nos ajudar a compreender melhor a natureza e o âmbito do possível problema:
 
-  * Tipo de problema (por exemplo, buffer overflow, SQL injection, cross-site scripting, etc.)
-  * Caminhos completos dos ficheiros de código-fonte relacionados com a manifestação do problema
-  * A localização do código-fonte afetado (tag/branch/commit ou URL direto)
+  * Tipo de problema (por exemplo, transbordamento de buffer, injeção de SQL, scripting entre sites, etc.)
+  * Caminho completo do ficheiro(s) relacionado com a manifestação do problema
+  * Localização do código-fonte afetado (etiqueta/ramo/confirmação ou URL direto)
   * Qualquer configuração especial necessária para reproduzir o problema
   * Instruções passo a passo para reproduzir o problema
   * Código de prova de conceito ou de exploração (se possível)
-  * Impacto do problema, incluindo como um atacante poderia explorar o problema
+  * Impacto do problema, incluindo a forma como um atacante poderia explorá-lo
 
-Estas informações ajudarão a priorizar o seu relatório mais rapidamente.
+Estas informações ajudar-nos-ão a fazer a triagem da sua comunicação mais rapidamente.
 
-Se estiver a reportar para um programa de recompensas por bugs, relatórios mais completos podem contribuir para uma recompensa maior. Por favor, visite a nossa página do [Programa de Recompensas por Bugs da Microsoft](https://microsoft.com/msrc/bounty) para mais detalhes sobre os nossos programas ativos.
+Se estiver a comunicar um problema para obter uma recompensa por deteção de erros, comunicações mais completas podem contribuir para uma recompensa maior. Consulte a nossa [Programa de Recompensas por Deteção de Erros da Microsoft](https://microsoft.com/msrc/bounty) página para obter mais informações sobre os nossos programas ativos.
 
-## Idiomas Preferidos
+## Idiomas preferenciais
 
-Preferimos que todas as comunicações sejam feitas em inglês.
+Preferimos que todas as comunicações sejam em inglês.
 
 ## Política
 
-A Microsoft segue o princípio de [Divulgação Coordenada de Vulnerabilidades](https://www.microsoft.com/en-us/msrc/cvd).
+A Microsoft segue o princípio da [Divulgação Coordenada de Vulnerabilidades](https://www.microsoft.com/en-us/msrc/cvd).
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

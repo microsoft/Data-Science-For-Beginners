@@ -11,6 +11,7 @@
 ## [Testas prieš paskaitą](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Kas yra duomenys?
+
 Kasdieniame gyvenime mus nuolat supa duomenys. Šiuo metu skaitomas tekstas yra duomenys.  Draugų telefonų numerių sąrašas jūsų išmaniajame telefone yra duomenys, kaip ir laikrodyje rodomas dabartinis laikas. Žmonės natūraliai naudojasi duomenimis skaičiuodami turimus pinigus ar rašydami laiškus draugams.
 
 Tačiau atsiradus kompiuteriams duomenys tapo daug svarbesni.  Pagrindinė kompiuterių paskirtis – atlikti skaičiavimus, tačiau jiems reikia duomenų, su kuriais galėtų dirbti.  Todėl turime suprasti, kaip kompiuteriai saugo ir apdoroja duomenis.
@@ -33,6 +34,7 @@ Atsiradus internetui, kompiuterių kaip duomenis tvarkančių įrenginių vaidmu
 > Kitas svarbus duomenų mokslo aspektas – nagrinėti, kaip duomenis galima rinkti, saugoti ir apdoroti kompiuteriais.  Statistika suteikia matematinius pagrindus, o duomenų mokslas taiko matematines sąvokas, kad iš duomenų būtų galima gauti įžvalgų.
 
 Vienas iš būdų (priskiriamų [Jimui Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) pažvelgti į duomenų mokslą – laikyti jį atskira mokslo paradigma:
+
 * **Empirinis**, kai daugiausia remiamės stebėjimais ir eksperimentų rezultatais
 * **Teorinis**, kai naujos sąvokos kyla iš esamų mokslinių žinių
 * **Skaičiuojamasis**, kai naujus principus atrandame remdamiesi skaičiavimo eksperimentais
@@ -45,51 +47,50 @@ Kadangi duomenys yra visur, pats duomenų mokslas taip pat yra plati sritis, api
 <dl>
 <dt>Duomenų bazės</dt>
 <dd>
-Svarbu apsvarstyti, <b>kaip saugoti</b> duomenis, t. y. kaip juos struktūrizuoti, kad būtų galima greičiau apdoroti.  Yra įvairių tipų duomenų bazių, kuriose saugomi struktūrizuoti ir nestruktūrizuoti duomenys; jas <a href="../../2-Working-With-Data/README.md">aptarsime šiame kurse</a>.
+Svarbus aspektas yra <b>kaip saugoti</b> duomenis, t. y. kaip juos struktūruoti, kad juos būtų galima apdoroti greičiau. Yra įvairių tipų duomenų bazių, kuriose saugomi struktūruoti ir nestruktūruoti duomenys, kurias <a href="../../2-Working-With-Data/README.md">aptarsime šiame kurse</a>.
 </dd>
 <dt>Didieji duomenys</dt>
 <dd>
-Dažnai reikia saugoti ir apdoroti labai didelius gana paprastos struktūros duomenų kiekius.  Tokiems duomenims paskirstytai saugoti kompiuterių klasteryje ir veiksmingai apdoroti naudojami specialūs metodai ir įrankiai.
+Dažnai reikia saugoti ir apdoroti labai didelius gana paprastos struktūros duomenų kiekius. Yra specialių metodų ir įrankių, leidžiančių šiuos duomenis paskirstytai saugoti kompiuterių klasteryje ir efektyviai apdoroti.
 </dd>
 <dt>Mašininis mokymasis</dt>
 <dd>
-Vienas iš būdų suprasti duomenis – <b>sukurti modelį</b>, galintį numatyti norimą rezultatą.  Modelių kūrimas iš duomenų vadinamas <b>mašininiu mokymusi</b>. Jei norite sužinoti daugiau, peržiūrėkite mūsų <a href="https://aka.ms/ml-beginners">Mašininio mokymosi pradedantiesiems</a> mokymo programą.
+Vienas iš būdų suprasti duomenis – <b>sukurti modelį</b> kuris galės numatyti norimą rezultatą. Modelių kūrimas pagal duomenis vadinamas <b>mašininiu mokymusi</b>. Galbūt norėsite peržiūrėti mūsų <a href="https://aka.ms/ml-beginners">Mašininio mokymosi pradžiamokslis</a> programą ir sužinoti daugiau.
 </dd>
 <dt>Dirbtinis intelektas</dt>
 <dd>
-Dirbtinis intelektas (DI) taip pat remiasi duomenimis ir apima sudėtingų modelių, imituojančių žmogaus mąstymo procesus, kūrimą.  Mašininis mokymasis yra viena iš DI sričių. DI metodai dažnai leidžia nestruktūrizuotus duomenis (pvz., natūraliąją kalbą) paversti struktūrizuotomis įžvalgomis.
+Dirbtinis intelektas (DI) kuria sistemas, atliekančias tokias užduotis kaip samprotavimas, suvokimas ir kalbos apdorojimas. Kai kuriuose metoduose naudojami išmokti modeliai, kituose – aiškios taisyklės. Mašininis mokymasis yra viena iš DI sričių. Šios sistemos gali padėti iš teksto ar vaizdų išgauti struktūruotą informaciją, tačiau jų prognozės neįrodo, kad jos geba suprasti kaip žmonės.
 </dd>
 <dt>Vizualizavimas</dt>
 <dd>
-Žmogui suprasti didžiulius duomenų kiekius sunku, bet sukūrę naudingas vizualizacijas galime geriau juos suprasti ir padaryti išvadas. Todėl svarbu išmanyti įvairius informacijos vizualizavimo būdus – tai aptarsime mūsų kurso <a href="../../3-Data-Visualization/README.md">3 skyriuje</a>. Susijusios sritys taip pat apima <b>infografiką</b> ir apskritai <b>žmogaus ir kompiuterio sąveiką</b>.
+Žmogui sunku aprėpti milžiniškus duomenų kiekius, tačiau sukūrę naudingas šių duomenų vizualizacijas galime geriau juos suprasti ir padaryti tam tikras išvadas. Todėl svarbu išmanyti daugybę informacijos vizualizavimo būdų – apie tai kalbėsime <a href="../../3-Data-Visualization/README.md">3 skyriuje</a> mūsų kurso. Susijusios sritys taip pat apima <b>infografiką</b>, ir <b>žmogaus ir kompiuterio sąveiką</b> apskritai. 
 </dd>
 </dl>
 
 ## Duomenų tipai
 
-Kaip jau minėjome, duomenys yra visur.  Tereikia juos tinkamai užfiksuoti!  Naudinga skirti **struktūrizuotus** ir **nestruktūrizuotus** duomenis. Pirmieji paprastai pateikiami kokia nors gerai struktūrizuota forma, dažnai kaip lentelė arba lentelių rinkinys, o antrieji tėra failų rinkinys.  Kartais kalbame ir apie **pusiau struktūrizuotus** duomenis, kurie turi tam tikrą struktūrą, tačiau ji gali labai skirtis.
+Kaip jau minėjome, duomenų yra visur. Naudinga atskirti **struktūrizuotas** ir **nestruktūrizuotas** pateikimo formas. Struktūrizuoti duomenys atitinka apibrėžtą schemą, dažnai lentelės arba lentelių rinkinio pavidalu. Nestruktūrizuotas turinys, pavyzdžiui, proza ar vaizdas, tiesiogiai neatitinka lentelinės schemos. **Pusiau struktūrizuoti** duomenys pasižymi tokiomis ypatybėmis kaip įvardyti laukai ar žymos, tačiau nebūtinai turi vieną fiksuotą lentelės išdėstymą. Faile gali būti bet kuri iš šių formų.
 
-| Struktūrizuoti                                                                   | Pusiau struktūrizuoti                                                                        | Nestruktūrizuoti                         |
+| Struktūruoti                                                                   | Pusiau struktūruoti                                                                                | Nestruktūruoti                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Žmonių sąrašas su jų telefono numeriais                                      | Vikipedijos puslapiai su nuorodomis                                                            | „Encyclopedia Britannica“ tekstas       |
-| Temperatūra visuose pastato kambariuose kas minutę per pastaruosius 20 metų | Mokslinių straipsnių rinkinys JSON formatu su autoriais, publikavimo data ir santrauka         | Įmonės dokumentų failų saugykla         |
-| Visų į pastatą įeinančių žmonių amžiaus ir lyties duomenys                   | Interneto puslapiai                                                                            | Neapdorotas stebėjimo kameros vaizdo įrašas |
+| Žmonių sąrašas su jų telefono numeriais                                      | Vikipedijos puslapiai su nuorodomis                                                                     | Encyclopedia Britannica tekstas        |
+| Temperatūra visose pastato patalpose kas minutę per pastaruosius 20 metų | Mokslinių straipsnių rinkinys JSON formatu su autoriais, paskelbimo data ir santrauka | Failų bendrinimo vieta su įmonės dokumentais     |
+| Į pastatą įeinančių lankytojų skaičius pagal valandas                              | Interneto puslapiai                                                                                 | Vaizdai, kuriuos naudoti leista             |
 
 ## Kur gauti duomenų
 
 Galimų duomenų šaltinių yra daug, todėl visų išvardyti neįmanoma! Tačiau paminėkime kelias įprastas vietas, kuriose galite gauti duomenų:
 
 * **Struktūrizuoti**
-  - **Daiktų internetas** (IoT), įskaitant duomenis iš įvairių jutiklių, pavyzdžiui, temperatūros ar slėgio jutiklių, suteikia daug naudingų duomenų.  Pavyzdžiui, jei biurų pastate įrengti IoT jutikliai, galime automatiškai valdyti šildymą ir apšvietimą, kad sumažintume išlaidas.
-  - **Apklausos**, kurias prašome užpildyti naudotojų po pirkimo arba apsilankius svetainėje.
-  - **Elgsenos analizė** gali, pavyzdžiui, padėti suprasti, kiek giliai naudotojas naršo svetainėje ir kokia yra įprasta išėjimo iš svetainės priežastis.
+  - **Daiktų internetas** (IoT), įskaitant duomenis iš įvairių jutiklių, pavyzdžiui, temperatūros ar slėgio jutiklių, suteikia daug naudingų duomenų. Pavyzdžiui, jei biurų pastate įrengti IoT jutikliai, galime automatiškai valdyti šildymą ir apšvietimą, kad sumažintume išlaidas. 
+  - **Apklausos** kurias prašome naudotojų užpildyti po pirkimo arba apsilankius svetainėje.
+  - **Elgsenos analizė** gali, pavyzdžiui, padėti suprasti, kiek giliai naudotojas naršo svetainėje ir kokia yra įprasta priežastis, dėl kurios jis ją palieka.
 * **Nestruktūrizuoti**
-  - **Tekstai** gali būti gausus įžvalgų šaltinis, pavyzdžiui, bendras **nuotaikos įvertis** arba iš jų išgauti raktažodžiai ir semantinė reikšmė.
-  - **Vaizdai** arba **vaizdo įrašai**. Stebėjimo kameros vaizdo įrašą galima naudoti eismo intensyvumui kelyje įvertinti ir žmonėms įspėti apie galimas spūstis.
-  - Žiniatinklio serverio **žurnalai** gali padėti suprasti, kurie mūsų svetainės puslapiai lankomi dažniausiai ir kiek laiko juose praleidžiama.
-* Pusiau struktūrizuoti
-  - **Socialinių tinklų** grafai gali būti puikus informacijos apie naudotojų asmenybes ir galimą informacijos sklaidos veiksmingumą šaltinis.
-  - Turėdami krūvą vakarėlio nuotraukų, galime pabandyti išgauti **grupės dinamikos** duomenis, sudarydami žmonių, kurie fotografuojasi vieni su kitais, grafą.
+  - **Tekstai** gali būti gausus įžvalgų šaltinis, pavyzdžiui, bendras **sentimento įvertis**, arba raktažodžių ir semantinės reikšmės išskyrimas.
+  - **Vaizdai** arba **vaizdo įrašai**. Vaizdo įrašas iš stebėjimo kameros gali būti naudojamas eismo srautui kelyje įvertinti ir žmonėms informuoti apie galimas spūstis.
+* **Pusiau struktūrizuoti**
+  - Žiniatinklio serverio **žurnalai**, pavyzdžiui, JSON įrašai, gali padėti suskaičiuoti užklausas į skirtingus puslapius. Vien užklausos laiko žyma nepasako, kiek laiko kas nors skaitė puslapį.
+  - **Socialinių tinklų įrašai** gali apibūdinti ryšius ir sąveikas. Jie nenustato žmogaus asmenybės ar ketinimų. Asmens duomenis rinkite ir analizuokite tik turėdami tinkamą tikslą ir leidimą.
 
 Žinodami įvairius galimus duomenų šaltinius, galite apgalvoti skirtingus scenarijus, kuriuose duomenų mokslo metodai padėtų geriau suprasti situaciją ir tobulinti verslo procesus.
 
@@ -98,30 +99,30 @@ Galimų duomenų šaltinių yra daug, todėl visų išvardyti neįmanoma! Tačia
 Duomenų moksle daugiausia dėmesio skiriame šiems duomenų kelionės etapams:
 
 <dl>
-<dt>1) Duomenų gavimas</dt>
+<dt>1) Duomenų rinkimas</dt>
 <dd>
-Pirmasis žingsnis – surinkti duomenis.  Daugeliu atvejų tai gali būti paprastas procesas, pavyzdžiui, kai duomenys iš žiniatinklio programos patenka į duomenų bazę, tačiau kartais reikia naudoti specialius metodus. Pavyzdžiui, IoT jutiklių duomenų gali būti labai daug, todėl verta naudoti buferizavimo galinius taškus, tokius kaip IoT Hub, kad visi duomenys būtų surinkti prieš tolesnį apdorojimą.
+Pirmasis žingsnis – surinkti duomenis. Nors daugeliu atvejų tai gali būti paprastas procesas, pavyzdžiui, kai duomenys iš žiniatinklio programos patenka į duomenų bazę, kartais reikia taikyti specialius metodus. Pavyzdžiui, daiktų interneto jutiklių duomenų gali būti labai daug, todėl pravartu naudoti buferizuojančius galinius įrenginius, tokius kaip IoT Hub, kad būtų surinkti visi duomenys prieš juos toliau apdorojant.
 </dd>
 <dt>2) Duomenų saugojimas</dt>
 <dd>
-Duomenų saugojimas gali būti sudėtingas, ypač kai kalbame apie didžiuosius duomenis.  Sprendžiant, kaip saugoti duomenis, verta numatyti, kaip ateityje norėsite jų ieškoti.  Duomenis galima saugoti keliais būdais:
+Duomenų saugojimas gali kelti sunkumų, ypač jei kalbame apie didžiuosius duomenis. Sprendžiant, kaip saugoti duomenis, verta iš anksto numatyti, kaip norėsite juos užklausti ateityje. Duomenis galima saugoti keliais būdais:
 <ul>
-<li>Sąryšinėje duomenų bazėje saugomas lentelių rinkinys, o joms užklausti naudojama speciali kalba SQL. Paprastai lentelės grupuojamos į skirtingas grupes, vadinamas schemomis. Dažnai reikia konvertuoti pradinio formato duomenis, kad jie atitiktų schemą.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> duomenų bazė, tokia kaip <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, nenustato duomenims schemų ir leidžia saugoti sudėtingesnius duomenis, pavyzdžiui, hierarchinius JSON dokumentus arba grafus. Tačiau NoSQL duomenų bazės neturi tokių išsamių užklausų galimybių kaip SQL ir negali užtikrinti nuorodų vientisumo, t. y. taisyklių, apibrėžiančių, kaip duomenys išdėstyti lentelėse ir kaip lentelės tarpusavyje susijusios.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Duomenų ežero</a> saugykla naudojama dideliems neapdorotų, nestruktūrizuotų duomenų rinkiniams. Duomenų ežerai dažnai naudojami dirbant su didžiaisiais duomenimis, kai visi duomenys netelpa viename kompiuteryje ir turi būti saugomi bei apdorojami serverių klasteryje. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> yra duomenų formatas, dažnai naudojamas kartu su didžiaisiais duomenimis.</li> 
+<li>Reliacinė duomenų bazė saugo lentelių rinkinį ir naudoja specialią kalbą SQL šioms lentelėms užklausti. Paprastai lentelės grupuojamos į skirtingas grupes, vadinamas schemomis. Daugeliu atvejų duomenis reikia konvertuoti iš pradinės formos, kad jie atitiktų schemą.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> sistemos gali saugoti dokumentus, rakto ir reikšmės poras, grafus ar kitus modelius. Pavyzdžiui, Azure Cosmos DB for NoSQL saugo JSON dokumentus ir palaiko į SQL panašias užklausas. Schemos tikrinimas, jungtys ir sąryšių apribojimai skiriasi priklausomai nuo produkto; lanksti schema nepanaikina poreikio tikrinti duomenis.</li>
+<li>Vienas <a href="https://en.wikipedia.org/wiki/Data_lake">duomenų ežeras</a> gali saugoti struktūrizuotus, pusiau struktūrizuotus ir nestruktūrizuotus duomenis pradiniu arba apdorotu pavidalu. Didelėms duomenų sankaupoms gali prireikti paskirstytojo apdorojimo. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, pavyzdžiui, yra stulpelinis struktūrizuotų lentelinių duomenų formatas, dažnai saugomas duomenų ežere.</li>
 </ul>
 </dd>
 <dt>3) Duomenų apdorojimas</dt>
 <dd>
-Tai įdomiausia duomenų kelionės dalis: duomenys iš pradinio formato paverčiami tokiu, kurį galima naudoti vizualizavimui arba modeliams mokyti.  Dirbant su nestruktūrizuotais duomenimis, pavyzdžiui, tekstu ar vaizdais, gali prireikti DI metodų, kad iš duomenų būtų išskirti <b>požymiai</b> ir jie paversti struktūrizuota forma.
+Tai įdomiausia duomenų kelionės dalis, kurios metu duomenys iš pradinės formos paverčiami forma, tinkama vizualizacijai/modelio mokymui. Dirbant su nestruktūrizuotais duomenimis, pavyzdžiui, tekstu ar vaizdais, gali tekti taikyti dirbtinio intelekto metodus, kad būtų išgauti <b>požymiai</b> iš duomenų ir taip jie būtų paversti struktūrizuota forma.
 </dd>
-<dt>4) Vizualizavimas / žmogaus įžvalgos</dt>
+<dt>4) Vizualizacija / Žmogaus įžvalgos</dt>
 <dd>
-Dažnai, norint suprasti duomenis, reikia juos vizualizuoti.  Turėdami įvairių vizualizavimo metodų, galime rasti tinkamą vaizdavimo būdą įžvalgai gauti.  Duomenų mokslininkui dažnai reikia „pažaisti su duomenimis“: daug kartų juos vizualizuoti ir ieškoti ryšių.  Taip pat galime naudoti statistinius metodus hipotezei patikrinti arba koreliacijai tarp skirtingų duomenų rinkinių įrodyti.
+Dažnai, norint suprasti duomenis, reikia juos vizualizuoti. Įvairios vizualizacijos gali atskleisti dėsningumus, spragas ar netikėtas reikšmes. Statistiniai metodai padeda įvertinti hipotezes ir kiekybiškai apibrėžti sąsajas, tačiau pastebėta koreliacija neįrodo priežastinio ryšio.
 </dd>
 <dt>5) Nuspėjamojo modelio mokymas</dt>
 <dd>
-Kadangi galutinis duomenų mokslo tikslas – priimti sprendimus remiantis duomenimis, nuspėjamajam modeliui sukurti galime naudoti <a href="http://github.com/microsoft/ml-for-beginners">mašininio mokymosi</a> metodus.  Tuomet šį modelį galima naudoti prognozėms pagal naujus panašios struktūros duomenų rinkinius.
+Kadangi galutinis duomenų mokslo tikslas – priimti duomenimis pagrįstus sprendimus, galime norėti pasitelkti <a href="http://github.com/microsoft/ml-for-beginners">mašininio mokymosi</a> metodus nuspėjamajam modeliui sukurti. Tuomet galėsime jį naudoti prognozėms pagal naujus panašios struktūros duomenų rinkinius.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Galime pradėti klausdami: „Ką galima suskaitmeninti?“  Paprasčiausia būt
 
 Pradėję analizuoti testų su keliais atsakymų variantais rezultatus, galime pabandyti nustatyti, kurias sąvokas mokiniams sunku suprasti, ir panaudoti šią informaciją turiniui tobulinti.  Tam turime sukurti testus taip, kad kiekvienas klausimas būtų susietas su tam tikra sąvoka arba žinių bloku.
 
-Jei norime dar labiau apsunkinti užduotį, galime nubraižyti laiką, skirtą kiekvienam moduliui, pagal mokinių amžiaus grupę. Galime pastebėti, kad kai kurių amžiaus grupių mokiniams moduliui užbaigti reikia neproporcingai daug laiko arba kad mokiniai jį meta nebaigę. Tai gali padėti pateikti modulio amžiaus rekomendacijas ir sumažinti žmonių nepasitenkinimą, kylantį dėl neteisingų lūkesčių.
+Taip pat galėtume palyginti kurso užbaigimo tendencijas skirtingomis mokymosi sąlygomis, pavyzdžiui, pagal įrenginio tipą arba galimybę naudotis ramia mokymosi vieta, jei tokią informaciją galima tinkamai surinkti. Vien užbaigimo laikas neparodo gebėjimų: jam įtakos gali turėti ankstesnė patirtis, prieinamumo aspektai, trukdžiai ir interneto ryšys. Prieš keisdami kursą, šiuos matavimus derinkite su savanoriškai pateiktais besimokančiųjų atsiliepimais, o ne atmeskite besimokančiuosius dėl amžiaus ar kitos demografinės kategorijos.
+
+## Mokymosi tikslai ir būtinosios sąlygos
+
+Aprašysite duomenų mokslo procesą, atskirsite stebėjimą nuo pagrįstos išvados ir atseksite tekstinio pavyzdžio kelią nuo įsigijimo iki vizualizavimo. Išankstinių statistikos žinių nereikia; pagrindinės Python žinios pravers naudojant pasirenkamą užrašinę. Naudokitės pagrindiniu [diegimo vadovu](../../INSTALLATION.md).
+
+Prieš rinkdami duomenis, nustatykite tikslą, leidimus ir saugojimo laikotarpį. Naudinga analizė gali baigtis aiškia vizualizacija arba sprendimu; prognozavimo modelį mokyti ne visada būtina.
 
 ## 🚀 Iššūkis
+
+### Sąranka ir numatomas rezultatas
+
+Vadovaukitės pagrindiniu [diegimo vadovu](../../INSTALLATION.md) ir įdiekite jo priklausomybes prieš pasirinkdami užrašinės branduolį. Kiekvieną užrašinę paleiskite iš jos katalogo. Pagal numatytuosius nustatymus reikalinga tiesioginė prieiga prie Vikipedijos; užrašinėje paaiškinama, kaip pateikti išsaugotą HTML straipsnį naudojant `WIKIPEDIA_HTML` kai nėra interneto ryšio. Jei straipsnis nepasiekiamas, duomenų gavimo etapas laikomas užblokuotu, o ne sėkmingai atlikta tuščia analize.
+
+Užrašinė sugeneruoja netuščio straipsnio tekstą, raktažodžių įverčius, stulpelinę diagramą ir žodžių debesį naudojant `outputs` (arba `COURSE_OUTPUT_DIR`). Ji niekada neperrašo sekamos iliustracijos. Pavyzdinė [užrašinė](solution/notebook.ipynb) analizuoja mašininį mokymąsi; reitingai priklauso nuo gauto straipsnio. Palyginkite bent tris frazes ir paaiškinkite, kodėl raktažodžio įvertis nėra mokslinė išvada.
 
 Šiame iššūkyje bandysime rasti duomenų mokslo sričiai aktualias sąvokas, nagrinėdami tekstus. Atsisiųsime Vikipedijos straipsnį apie duomenų mokslą, apdorosime jo tekstą ir sukursime štai tokį žodžių debesį:
 

@@ -1,14 +1,20 @@
-# Linie, wykresy punktowe i słupkowe
+# Wykresy liniowe, punktowe i słupkowe
 
 ## Instrukcje
 
-W tej lekcji pracowałeś z wykresami liniowymi, punktowymi i słupkowymi, aby przedstawić interesujące fakty dotyczące tego zestawu danych. W tym zadaniu zagłęb się w zestaw danych, aby odkryć fakt dotyczący określonego gatunku ptaka. Na przykład, stwórz notatnik wizualizujący wszystkie interesujące dane, które możesz znaleźć na temat gęsi śnieżnych. Użyj trzech wspomnianych wykresów, aby opowiedzieć historię w swoim notatniku.
+W tej lekcji poznano wykresy liniowe, wykresy punktowe i wykresy słupkowe. Wybierz teraz grupę gatunków, na przykład gęsi, i porównaj zapisane pomiary w notatniku. Każdy wiersz odpowiada jednemu gatunkowi, więc pojedynczy gatunek, taki jak gęś śnieżna, nie dostarcza powtarzanych obserwacji, na podstawie których można przedstawić rozkład ani trend w czasie.
+
+Wykorzystaj trzy typy wykresów, aby opowiedzieć historię: wyjaśnij, co mierzy każda oś, i podaj jednostki. W przypadku wykresu liniowego posortuj dane według pomiaru liczbowego i wyjaśnij, dlaczego łączenie punktów jest przydatne; nie sugeruj, że kolejność gatunków alfabetycznie oznacza upływ czasu. Wskaż jedno ograniczenie zbioru danych i krótko podsumuj swoje wnioski.
 
 ## Kryteria oceny
 
-Wzorowe | Wystarczające | Wymaga poprawy
---- | --- | --- |
-Notatnik zawiera dobre adnotacje, spójną narrację i atrakcyjne wykresy | Notatnik brakuje jednego z tych elementów | Notatnik brakuje dwóch z tych elementów
+Wzorowo | Zadowalająco | Wymaga poprawy
+--- | --- | -- |
+Notatnik zawiera dobre adnotacje, spójną narrację i atrakcyjne wykresy | W notatniku brakuje jednego z tych elementów | W notatniku brakuje dwóch z tych elementów
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,15 +2,21 @@
 
 ## Pokyny
 
-Vedeli ste, že v Exceli môžete vytvoriť prstencové, koláčové a vaflové grafy? Pomocou vami zvolenej dátovej sady vytvorte tieto tri grafy priamo v Excel tabuľke.
+Použite ľubovoľný súbor údajov a porovnajte tri spôsoby znázornenia častí celku v Exceli: prstencový graf, koláčový graf a vafľový graf. Vyberte navzájom sa neprekrývajúce kategórie, ktorých počty dávajú jasne uvedený celkový počet, a v zdrojovej tabuľke uveďte počty aj percentá.
+
+Excel obsahuje vstavané koláčové a prstencové grafy. Vafľový graf nie je vstavaným typom grafu: vytvorte štvorcovú mriežku buniek a pomocou výplní alebo podmieneného formátovania znázornite jednotlivé podiely. Napríklad každá bunka v mriežke s rozmermi 10 × 10 predstavuje jeden percentuálny bod. Vysvetlite prípadné zaokrúhľovanie potrebné na vyplnenie všetkých 100 buniek.
+
+Pridajte názov, legendu alebo priame označenia a krátke porovnanie toho, ktorý graf sa najľahšie číta. Zdrojovú tabuľku nechajte viditeľnú, aby sa čitatelia nemuseli spoliehať iba na farbu alebo veľkosť výsekov.
 
 ## Hodnotiace kritériá
 
-| Vynikajúce                                             | Dostatočné                                       | Potrebuje zlepšenie                                  |
-| ------------------------------------------------------ | ------------------------------------------------ | ---------------------------------------------------- |
-| Excel tabuľka obsahuje všetky tri grafy               | Excel tabuľka obsahuje dva grafy                | Excel tabuľka obsahuje iba jeden graf               |
+| Vynikajúce                                               | Dostatočné                                          | Vyžaduje zlepšenie                                      |
+| ------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------ |
+| Je predložený excelový zošit so všetkými tromi grafmi | Je predložený excelový zošit s dvoma grafmi | Je predložený excelový zošit iba s jedným grafom |
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

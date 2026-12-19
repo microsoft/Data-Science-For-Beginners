@@ -1,51 +1,63 @@
-# De Data Science Lifecycle: Analyseren
+# De levenscyclus van datawetenschap: analyseren
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/15-Analyzing.b501f3dbdc958f6f.webp)|
+|![ Schetsnotitie door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
-| Data Science Lifecycle: Analyseren - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
+| Levenscyclus van datawetenschap: analyseren - _Schetsnotitie door [@nitya](https://twitter.com/nitya)_ |
 
-## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/28)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ds/quiz/28)
 
-Het analyseren in de data lifecycle bevestigt dat de data de gestelde vragen kan beantwoorden of een specifiek probleem kan oplossen. Deze stap richt zich ook op het bevestigen dat een model deze vragen en problemen correct aanpakt. Deze les richt zich op Exploratory Data Analysis (EDA), technieken om kenmerken en relaties binnen de data te definiëren en de data voor te bereiden op modellering.
+## Leerdoelen en vereisten
 
-We gebruiken een voorbeelddataset van [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) om te laten zien hoe dit kan worden toegepast met Python en de Pandas-bibliotheek. Deze dataset bevat een telling van enkele veelvoorkomende woorden in e-mails, waarbij de bronnen van deze e-mails anoniem zijn. Gebruik het [notebook](notebook.ipynb) in deze map om mee te volgen.
+Gebruik de Python-omgeving van de cursus en start het notebook in de map
+van deze les. Voortbouwend op les 7 en les 14 vat je gegevens samen, neem je steekproeven en
+doorzoek je gegevens; identificeer je inconsistenties; en leg je uit waarom patronen op zichzelf geen oorzakelijk verband of representativiteit
+aantonen.
 
-## Exploratory Data Analysis
+Bij de analysefase van de levenscyclus van data onderzoek je of de beschikbare gegevens een antwoord op een vraag kunnen ondersteunen. Mogelijk blijkt dat er meer of ander bewijs nodig is. In deze stap kan ook worden beoordeeld of een model het beoogde probleem aanpakt. Deze les richt zich op verkennende data-analyse (EDA): technieken om kenmerken, verbanden en beperkingen te ontdekken voordat je gaat modelleren.
 
-De capture-fase van de lifecycle is waar de data wordt verzameld, evenals de problemen en vragen die spelen. Maar hoe weten we of de data kan bijdragen aan het eindresultaat? 
-Een data scientist kan de volgende vragen stellen bij het verkrijgen van data:
--   Heb ik genoeg data om dit probleem op te lossen?
--   Is de kwaliteit van de data acceptabel voor dit probleem?
--   Als ik aanvullende informatie ontdek via deze data, moeten we dan de doelen aanpassen of herdefiniëren?
+ We gebruiken een voorbeeldgegevensset van [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) om te laten zien hoe je dit kunt toepassen met Python en de Pandas-bibliotheek. Deze gegevensset bevat aantallen van enkele veelvoorkomende woorden in e-mails; de bronnen van deze e-mails zijn anoniem. Gebruik het [notebook](notebook.ipynb) in deze map om mee te doen.
 
-Exploratory Data Analysis is het proces van het leren kennen van de data en kan worden gebruikt om deze vragen te beantwoorden, evenals het identificeren van de uitdagingen bij het werken met de dataset. Laten we ons richten op enkele technieken die hiervoor worden gebruikt.
+## Verkennende data-analyse
 
-## Data Profiling, Beschrijvende Statistieken en Pandas
-Hoe beoordelen we of we genoeg data hebben om dit probleem op te lossen? Data profiling kan algemene informatie over onze dataset samenvatten en verzamelen via technieken van beschrijvende statistieken. Data profiling helpt ons te begrijpen wat beschikbaar is, en beschrijvende statistieken helpen ons te begrijpen hoeveel er beschikbaar is.
+Tijdens de vastleggingsfase van de levenscyclus worden de gegevens verkregen en worden de problemen en vragen in kaart gebracht. Maar hoe weten we of de gegevens het uiteindelijke resultaat kunnen ondersteunen? 
+Bedenk dat een datawetenschapper bij het verkrijgen van de gegevens de volgende vragen kan stellen:
 
-In enkele van de vorige lessen hebben we Pandas gebruikt om beschrijvende statistieken te leveren met de [`describe()` functie](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html). Deze functie geeft de telling, maximale en minimale waarden, gemiddelde, standaarddeviatie en kwantielen van de numerieke data. Het gebruik van beschrijvende statistieken zoals de `describe()` functie kan je helpen te beoordelen hoeveel je hebt en of je meer nodig hebt.
+-   Heb ik genoeg gegevens om dit probleem op te lossen?
+-   Is de kwaliteit van de gegevens aanvaardbaar voor dit probleem?
+-   Als ik met deze gegevens aanvullende informatie ontdek, moeten we dan overwegen de doelen te wijzigen of opnieuw te definiëren?
+Verkennende data-analyse is het proces waarbij je de gegevens leert kennen. Je kunt dit gebruiken om deze vragen te beantwoorden en om vast te stellen welke uitdagingen het werken met de gegevensset met zich meebrengt. Laten we enkele technieken bekijken waarmee je dit kunt doen.
 
-## Sampling en Querying
-Het volledig verkennen van een grote dataset kan erg tijdrovend zijn en is meestal een taak die aan een computer wordt overgelaten. Sampling is echter een nuttig hulpmiddel om de data te begrijpen en geeft ons een beter inzicht in wat er in de dataset zit en wat het vertegenwoordigt. Met een sample kun je waarschijnlijkheid en statistiek toepassen om tot algemene conclusies over je data te komen. Hoewel er geen vaste regel is over hoeveel data je moet samplen, is het belangrijk op te merken dat hoe meer data je samplet, hoe nauwkeuriger je generalisatie over de data zal zijn. 
+## Dataprofielen, beschrijvende statistiek en Pandas
 
-Pandas heeft de [`sample()` functie in zijn bibliotheek](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) waarmee je een argument kunt doorgeven over hoeveel willekeurige samples je wilt ontvangen en gebruiken.
+Hoe beoordelen we of we genoeg gegevens hebben om dit probleem op te lossen? Met dataprofilering kun je via technieken uit de beschrijvende statistiek algemene informatie over de gegevensset samenvatten en verzamelen. Dataprofilering helpt ons te begrijpen welke gegevens beschikbaar zijn, en beschrijvende statistiek helpt ons te begrijpen hoeveel gegevens er beschikbaar zijn. 
 
-Algemene querying van de data kan je helpen enkele algemene vragen en theorieën te beantwoorden die je hebt. In tegenstelling tot sampling, stellen queries je in staat om controle te hebben en je te richten op specifieke delen van de data waar je vragen over hebt. 
-De [`query()` functie](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) in de Pandas-bibliotheek stelt je in staat om kolommen te selecteren en eenvoudige antwoorden over de data te ontvangen via de opgehaalde rijen.
+In eerdere lessen gebruikten we de [`describe()` methode](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html) van pandas om numerieke kolommen samen te vatten. Deze geeft het aantal niet-ontbrekende waarden, minimum- en maximumwaarden, gemiddelden, standaarddeviaties en kwantielen weer. Met deze samenvattingen kun je de dekking en ongebruikelijke waarden controleren, maar ze tonen op zichzelf niet aan dat de gegevens toereikend of representatief zijn.
 
-## Verkennen met Visualisaties
-Je hoeft niet te wachten tot de data volledig is opgeschoond en geanalyseerd om visualisaties te maken. Sterker nog, het hebben van een visuele weergave tijdens het verkennen kan helpen patronen, relaties en problemen in de data te identificeren. Bovendien bieden visualisaties een manier om te communiceren met mensen die niet betrokken zijn bij het beheren van de data en kunnen ze een kans bieden om aanvullende vragen te delen en te verduidelijken die niet in de capture-fase zijn behandeld. Raadpleeg de [sectie over Visualisaties](../../../../../../../../../3-Data-Visualization) om meer te leren over enkele populaire manieren om visueel te verkennen.
+## Steekproeven nemen en gegevens opvragen
 
-## Verkennen om inconsistenties te identificeren
-Alle onderwerpen in deze les kunnen helpen bij het identificeren van ontbrekende of inconsistente waarden, maar Pandas biedt functies om enkele van deze te controleren. [isna() of isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) kan controleren op ontbrekende waarden. Een belangrijk aspect van het verkennen van deze waarden binnen je data is om te onderzoeken waarom ze überhaupt op die manier zijn terechtgekomen. Dit kan je helpen beslissen welke [acties je moet ondernemen om ze op te lossen](/2-Working-With-Data/08-data-preparation/notebook.ipynb).
+Het kan veel tijd kosten om een grote gegevensset volledig te onderzoeken. Een steekproef is een kleinere selectie waarmee we de gegevens kunnen inspecteren. Een grotere, zorgvuldig samengestelde steekproef kan de willekeurige onzekerheid verminderen, maar alleen de omvang kan selectiebias niet verhelpen. Om uitspraken te kunnen doen over een populatie, moet je weten hoe de waarnemingen zijn geselecteerd. In het notebook wordt `random_state=42` gebruikt, zodat de inspectie van tien rijen reproduceerbaar is; dit maakt de onderliggende e-mailbron niet representatief.
+Pandas heeft de [`sample()` functie in de bibliotheek](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) waaraan je kunt opgeven hoeveel willekeurige steekproeven je wilt ontvangen en gebruiken. 
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/29)
+Door de gegevens op te vragen kun je algemene vragen en ideeën onderzoeken. In tegenstelling tot steekproeven kun je met query's specifieke delen van de gegevens waarop je vragen hebt gericht onderzoeken. 
+De [`query()` methode](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) filtert **rijen** op basis van een voorwaarde. In het notebook `email_df.query("the < to")` worden e-mails geselecteerd waarin “to” vaker voorkomt dan “the”. Kolommen selecteren is een afzonderlijke bewerking, bijvoorbeeld `email_df[["the", "to"]]`.
+
+## Verkennen met visualisaties
+
+Je hoeft niet te wachten tot de gegevens grondig zijn opgeschoond en geanalyseerd om visualisaties te maken. Een visuele weergave tijdens het verkennen kan juist helpen patronen, verbanden en problemen in de gegevens te herkennen. Bovendien maken visualisaties communicatie mogelijk met mensen die niet betrokken zijn bij het beheer van de gegevens. Ook bieden ze de gelegenheid om aanvullende vragen te delen en te verduidelijken die tijdens de vastleggingsfase niet aan bod kwamen. Raadpleeg het [onderdeel over visualisaties](../../3-Data-Visualization/README.md) voor meer informatie over enkele populaire manieren om gegevens visueel te verkennen.
+
+## Verkennen om inconsistenties te herkennen
+
+Alle onderwerpen in deze les kunnen helpen ontbrekende of inconsistente waarden te herkennen, maar pandas biedt functies om sommige hiervan te controleren. [isna() of isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) kunnen ontbrekende waarden controleren. Een belangrijk onderdeel van het onderzoeken van deze waarden in je gegevens is nagaan waarom ze in eerste instantie zo zijn geworden. Dit kan je helpen bepalen welke [acties je kunt ondernemen om ze op te lossen](../../2-Working-With-Data/08-data-preparation/notebook.ipynb).
+
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ds/quiz/29)
 
 ## Opdracht
 
-[Verkennen voor antwoorden](assignment.md)
+[Op zoek naar antwoorden](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, willen we u erop wijzen dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

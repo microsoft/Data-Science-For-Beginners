@@ -1,168 +1,183 @@
 # Vizualizarea distribuțiilor
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/10-Visualizing-Distributions.png)|
+|![Schiță rezumativă despre distribuții și histograme](../../../../../translated_images/ro/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Vizualizarea distribuțiilor - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
+| Vizualizarea distribuțiilor - _Schiță de [@nitya](https://twitter.com/nitya)_ |
 
-În lecția anterioară, ai învățat câteva lucruri interesante despre un set de date despre păsările din Minnesota. Ai descoperit unele date eronate vizualizând valorile extreme și ai analizat diferențele dintre categoriile de păsări în funcție de lungimea lor maximă.
+În lecția anterioară, ai investigat valori suspecte ale anvergurii aripilor și ai comparat categoriile de păsări în funcție de lungime. Aici vei explora distribuția măsurătorilor pentru speciile enumerate. O valoare suspectă merită investigată; o valoare aberantă nu este automat o eroare.
 
-## [Chestionar înainte de lecție](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/18)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ds/quiz/18)
+
 ## Explorează setul de date despre păsări
 
-O altă modalitate de a analiza datele este prin examinarea distribuției lor, adică modul în care datele sunt organizate de-a lungul unui ax. Poate, de exemplu, ai vrea să afli despre distribuția generală, pentru acest set de date, a anvergurii maxime a aripilor sau a masei corporale maxime pentru păsările din Minnesota.
+O altă modalitate de a aprofunda analiza datelor este să le examinezi distribuția sau modul în care sunt organizate de-a lungul unei axe. De exemplu, poate dorești să afli distribuția generală, în acest set de date, a anvergurii maxime a aripilor sau a masei corporale maxime pentru păsările din Minnesota. 
 
-Hai să descoperim câteva informații despre distribuțiile datelor din acest set de date. În consola R, importă `ggplot2` și baza de date. Elimină valorile extreme din baza de date, la fel ca în subiectul anterior.
+Pornește R în directorul acestei lecții, cu `ggplot2` deja instalat (consultă [ghidul de configurare și validare R](../README.md)). Păstrează toate păsările pentru histogramele masei corporale: filtrul din lecția 09, care păstrează doar valorile anvergurii aripilor, nu se aplică masei.
 
 ```r
 library(ggplot2)
 
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 
-birds_filtered <- subset(birds, MaxWingspan < 500)
+birds_filtered <- birds
 head(birds_filtered)
 ```
-|      | Nume                         | NumeȘtiințific         | Categorie             | Ordin        | Familie  | Gen         | StatusConservare    | LungimeMinimă | LungimeMaximă | MasăCorpMinimă | MasăCorpMaximă | AnvergurăMinimă | AnvergurăMaximă |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | ------------: | ------------: | -------------: | -------------: | --------------: | --------------: |
-|    0 | Rața fluierătoare cu burtă neagră | Dendrocygna autumnalis | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Dendrocygna | LC                 |            47 |            56 |             652 |            1020 |              76 |              94 |
-|    1 | Rața fluierătoare fulvoasă       | Dendrocygna bicolor    | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Dendrocygna | LC                 |            45 |            53 |             712 |            1050 |              85 |              93 |
-|    2 | Gâsca de zăpadă                 | Anser caerulescens     | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Anser       | LC                 |            64 |            79 |            2050 |            4050 |             135 |             165 |
-|    3 | Gâsca lui Ross                 | Anser rossii           | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Anser       | LC                 |          57.3 |            64 |            1066 |            1567 |             113 |             116 |
-|    4 | Gâsca albă cu frunte mare      | Anser albifrons        | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Anser       | LC                 |            64 |            81 |            1930 |            3310 |             130 |             165 |
 
-În general, poți analiza rapid modul în care datele sunt distribuite utilizând un grafic de dispersie, așa cum am făcut în lecția anterioară:
+|      | Nume                         | Nume științific         | Categorie              | Ordin        | Familie   | Gen       | Statut de conservare | Lungime minimă | Lungime maximă | Masă corporală minimă | Masă corporală maximă | Anvergura minimă a aripilor | Anvergura maximă a aripilor |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Rață fluierătoare cu burta neagră | Dendrocygna autumnalis | Rațe/Gâște/Păsări de apă | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Rață fluierătoare roșcată       | Dendrocygna bicolor    | Rațe/Gâște/Păsări de apă | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Gâscă de zăpadă                   | Anser caerulescens     | Rațe/Gâște/Păsări de apă | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Gâsca lui Ross                 | Anser rossii           | Rațe/Gâște/Păsări de apă | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Gâscă mare cu frunte albă  | Anser albifrons        | Rațe/Gâște/Păsări de apă | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+În general, poți observa rapid distribuția datelor folosind o diagramă de dispersie, așa cum am făcut în lecția anterioară:
 
 ```r
 ggplot(data=birds_filtered, aes(x=Order, y=MaxLength,group=1)) +
   geom_point() +
   ggtitle("Max Length per order") + coord_flip()
 ```
-![lungime maximă per ordin](../../../../../translated_images/ro/max-length-per-order.e5b283d952c78c12.webp)
 
-Acest grafic oferă o privire de ansamblu asupra distribuției generale a lungimii corpului per Ordin de păsări, dar nu este cea mai bună modalitate de a afișa distribuțiile reale. Această sarcină este de obicei realizată prin crearea unui histogramă.
-## Lucrul cu histograme
+![lungimea maximă pentru fiecare ordin](../../../../../translated_images/ro/max-length-per-order.e5b283d952c78c12.webp)
 
-`ggplot2` oferă modalități foarte bune de a vizualiza distribuția datelor utilizând histograme. Acest tip de grafic este similar cu un grafic cu bare, unde distribuția poate fi observată prin creșterea și scăderea barelor. Pentru a construi o histogramă, ai nevoie de date numerice. Pentru a construi o histogramă, poți crea un grafic definind tipul ca 'hist' pentru histogramă. Acest grafic arată distribuția masei corporale maxime pentru întreaga gamă de date numerice din setul de date. Prin împărțirea array-ului de date în secțiuni mai mici, poate afișa distribuția valorilor datelor:
+Fiecare punct reprezintă lungimea maximă a unei specii, în centimetri, grupată după ordinul biologic. Pentru a vedea câte specii se încadrează în fiecare interval de măsurare, folosește o histogramă.
+
+## Lucrul cu histogramele
+
+O **histogramă** împarte valorile numerice în intervale numite **clase**, apoi numără observațiile din fiecare interval. Spre deosebire de o diagramă cu bare pentru categorii denumite, axa orizontală a acesteia urmează o scară numerică. În ggplot2, `geom_histogram()` desenează aceste bare. Aici, fiecare rând numără o specie, nu o pasăre individuală.
 
 ```r
 ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=10)+ylab('Frequency')
+  geom_histogram(bins=10)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
-![distribuție pe întregul set de date](../../../../../translated_images/ro/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
 
-După cum poți vedea, majoritatea celor 400+ păsări din acest set de date se încadrează în intervalul de sub 2000 pentru masa corporală maximă. Obține mai multe informații despre date modificând parametrul `bins` la un număr mai mare, cum ar fi 30:
+![distribuția întregului set de date](../../../../../translated_images/ro/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
+
+Majoritatea speciilor enumerate au o masă corporală maximă sub 2.000 g. Încearcă 30 de clase în loc de 10 pentru a vedea detaliile mai bine. Alegerea claselor schimbă afișarea, nu observațiile de la bază:
 
 ```r
-ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + geom_histogram(bins=30)+ylab('Frequency')
+ggplot(data = birds_filtered, aes(x = MaxBodyMass)) +
+  geom_histogram(bins=30)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![distribuție-30bins](../../../../../translated_images/ro/distribution-30bins.6a3921ea7a421bf7.webp)
+![distribuție-30-clase](../../../../../translated_images/ro/distribution-30bins.6a3921ea7a421bf7.webp)
 
-Acest grafic arată distribuția într-un mod puțin mai detaliat. Un grafic mai puțin înclinat spre stânga ar putea fi creat asigurându-te că selectezi doar datele dintr-un anumit interval:
+Distribuția completă este **asimetrica spre dreapta**: majoritatea observațiilor sunt în apropierea valorilor mici, cu o coadă lungă spre mase mai mari. Pentru a studia speciile mai mici, selectează un subset — dar descrie clar filtrul, deoarece noua diagramă nu mai reprezintă toate speciile.
 
-Filtrează datele pentru a obține doar acele păsări a căror masă corporală este sub 60 și afișează 30 de `bins`:
+Filtrează datele pentru a păstra doar păsările a căror masă corporală maximă este mai mare de 1 și mai mică de 60 de grame și afișează 40 de clase `bins`:
 
 ```r
 birds_filtered_1 <- subset(birds_filtered, MaxBodyMass > 1 & MaxBodyMass < 60)
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=30)+ylab('Frequency')
+  geom_histogram(bins=40)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
 ![histogramă filtrată](../../../../../translated_images/ro/filtered-histogram.6bf5d2bfd8253322.webp)
 
-✅ Încearcă alte filtre și puncte de date. Pentru a vedea distribuția completă a datelor, elimină filtrul `['MaxBodyMass']` pentru a afișa distribuțiile etichetate.
+✅ Pentru a reveni la toate cele 443 de specii, folosește `data=birds` în loc de `data=birds_filtered_1`. Păstrează `aes(x=MaxBodyMass)` pentru a selecta aceeași măsurătoare.
 
-Histogramele oferă și câteva îmbunătățiri de culoare și etichetare pe care le poți încerca:
+Poți încerca și câteva îmbunătățiri plăcute pentru culoarea și etichetele histogramei:
 
-Creează o histogramă 2D pentru a compara relația dintre două distribuții. Să comparăm `MaxBodyMass` vs. `MaxLength`. `ggplot2` oferă o modalitate integrată de a arăta convergența utilizând culori mai luminoase:
+O **histogramă 2D** împarte două axe numerice în clase dreptunghiulare. Culoarea fiecărui dreptunghi arată câte observații se află în perechea respectivă de intervale. Compară masa corporală maximă în grame cu lungimea maximă în centimetri:
 
 ```r
 ggplot(data=birds_filtered_1, aes(x=MaxBodyMass, y=MaxLength) ) +
   geom_bin2d() +scale_fill_continuous(type = "viridis")
 ```
-Pare să existe o corelație așteptată între aceste două elemente de-a lungul unui ax previzibil, cu un punct de convergență deosebit de puternic:
 
-![grafic 2d](../../../../../translated_images/ro/2d-plot.c504786f439bd7eb.webp)
+Scara de culori indică numărul de specii, nu intensitatea unei corelații. Examinează locurile în care se grupează observațiile, apoi verifică dacă o relație aparentă persistă la alegeri diferite ale claselor.
 
-Histogramele funcționează bine în mod implicit pentru date numerice. Ce se întâmplă dacă trebuie să vezi distribuții în funcție de date text? 
-## Explorează setul de date pentru distribuții utilizând date text 
+![diagramă 2D](../../../../../translated_images/ro/2d-plot.c504786f439bd7eb.webp)
 
-Acest set de date include, de asemenea, informații bune despre categoria păsării și genul, specia și familia acesteia, precum și statusul de conservare. Să analizăm aceste informații despre conservare. Care este distribuția păsărilor în funcție de statusul lor de conservare?
+Histogramele funcționează bine, în mod implicit, pentru date numerice. Dar dacă trebuie să vezi distribuții în funcție de date textuale? 
 
-> ✅ În setul de date, sunt utilizate mai multe acronime pentru a descrie statusul de conservare. Aceste acronime provin de la [IUCN Red List Categories](https://www.iucnredlist.org/), o organizație care cataloghează statusul speciilor.
+## Explorează distribuțiile din setul de date folosind date textuale 
+
+Acest set de date include și informații utile despre categoria păsării și genul, specia și familia acesteia, precum și despre statutul ei de conservare. Să analizăm aceste informații despre conservare. Care este distribuția păsărilor în funcție de statutul lor de conservare?
+
+> ✅ În setul de date sunt folosite mai multe abrevieri pentru a descrie statutul de conservare. Aceste abrevieri provin din [categoriile Listei Roșii IUCN](https://www.iucnredlist.org/), o organizație care cataloghează statutul speciilor.
 > 
-> - CR: Critic Periclitat
-> - EN: Periclitat
-> - EX: Extinct
-> - LC: Fără Griji
-> - NT: Aproape Amenințat
-> - VU: Vulnerabil
+> - CR: În pericol critic de dispariție
+> - EN: Pe cale de dispariție
+> - EX: Dispărută
+> - LC: Risc scăzut
+> - NT: Aproape amenințată
+> - VU: Vulnerabilă
 
-Acestea sunt valori bazate pe text, așa că va trebui să faci o transformare pentru a crea o histogramă. Utilizând dataframe-ul filteredBirds, afișează statusul de conservare alături de anvergura minimă a aripilor. Ce observi? 
+Grupează anvergurile minime ale aripilor după statutul de conservare, folosind aceleași limite pentru clase. O histogramă stratificată adună numărătorile pe verticală; o suprapunere desenează bare transparente unele peste altele, fără a le aduna înălțimile. Păstrează codurile originale de statut și atribuie etichetele după nume, nu după ordinea lor întâmplătoare.
 
 ```r
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EX'] <- 'x1' 
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'CR'] <- 'x2'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EN'] <- 'x3'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'NT'] <- 'x4'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'VU'] <- 'x5'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'LC'] <- 'x6'
-
+status_labels <- c(EX="Extinct", CR="Critically Endangered", EN="Endangered",
+                   NT="Near Threatened", VU="Vulnerable", LC="Least Concern")
+status_colors <- c(EX="red", CR="orange", EN="gold", NT="green", VU="blue", LC="grey")
+bin_edges <- seq(min(birds_filtered_1$MinWingspan), max(birds_filtered_1$MinWingspan), length.out=21)
 ggplot(data=birds_filtered_1, aes(x = MinWingspan, fill = ConservationStatus)) +
-  geom_histogram(position = "identity", alpha = 0.4, bins = 20) +
-  scale_fill_manual(name="Conservation Status",values=c("red","green","blue","pink"),labels=c("Endangered","Near Threathened","Vulnerable","Least Concern"))
+  geom_histogram(position="stack", breaks=bin_edges) +
+  scale_fill_manual(name="Conservation status", values=status_colors, labels=status_labels) +
+  labs(x="Minimum wingspan (cm)", y="Number of species")
 ```
 
-![anvergură și status conservare](../../../../../translated_images/ro/wingspan-conservation-collation.4024e9aa6910866a.webp)
+![anvergura aripilor și gruparea după statutul de conservare](../../../../../translated_images/ro/wingspan-conservation-collation.4024e9aa6910866a.webp)
 
-Nu pare să existe o corelație bună între anvergura minimă a aripilor și statusul de conservare. Testează alte elemente ale setului de date utilizând această metodă. Poți încerca diferite filtre. Găsești vreo corelație?
+Subsetul de 193 de specii conține LC=179, NT=10, VU=3 și EN=1. Numărătorile brute reflectă în mare parte grupul LC; ele nu demonstrează că anvergura aripilor prezice statutul de conservare. Imaginile istorice prezintă versiuni anterioare; folosește etichetele claselor comune și totalurile din codul actual.
 
-## Grafice de densitate
+## Diagrame de densitate
 
-Poate ai observat că histogramele pe care le-am analizat până acum sunt „în trepte” și nu curg lin într-un arc. Pentru a afișa un grafic de densitate mai lin, poți încerca un grafic de densitate.
+O **estimare a densității nucleare (EDN)** desenează o estimare netedă a unei distribuții numerice. Axa verticală reprezintă densitatea de probabilitate, nu numărul de observații: aria de sub o curbă normalizată este 1. Acest lucru nu are legătură cu densitatea populației de păsări, pentru care ar fi necesare numărători ale păsărilor individuale pe unitatea de suprafață.
 
-Să lucrăm acum cu grafice de densitate!
+Folosește `geom_density()` pentru a estima distribuția anvergurii minime a aripilor:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MinWingspan)) + 
   geom_density()
 ```
-![grafic de densitate](../../../../../translated_images/ro/density-plot.675ccf865b76c690.webp)
 
-Poți vedea cum graficul reflectă cel anterior pentru datele despre anvergura minimă a aripilor; este doar puțin mai lin. Dacă ai vrea să revizitezi acea linie „în trepte” a masei corporale maxime din al doilea grafic pe care l-ai construit, ai putea să o netezești foarte bine recreând-o utilizând această metodă:
+![diagramă de densitate](../../../../../translated_images/ro/density-plot.675ccf865b76c690.webp)
+
+Curba rezumă aceleași observații ale anvergurii minime a aripilor ca histograma, dar înălțimea sa nu este direct comparabilă cu o bară de numărare. Netezirea poate ascunde structura sau se poate extinde dincolo de limitele valide ale măsurătorilor. Acum estimează distribuția masei corporale maxime pe baza observațiilor sale:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density()
 ```
-![densitate masă corporală](../../../../../translated_images/ro/bodymass-smooth.d31ce526d82b0a1f.webp)
 
-Dacă ai vrea o linie netedă, dar nu prea netedă, editează parametrul `adjust`: 
+![densitatea masei corporale](../../../../../translated_images/ro/bodymass-smooth.d31ce526d82b0a1f.webp)
+
+Parametrul **lățime de bandă** controlează netezirea. O valoare mai mică `adjust` evidențiază mai multe variații locale; o valoare mai mare netezește mai mult. Niciuna dintre setări nu este automat mai precisă:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density(adjust = 1/5)
 ```
-![masă corporală mai puțin netedă](../../../../../translated_images/ro/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-✅ Citește despre parametrii disponibili pentru acest tip de grafic și experimentează!
+![masă corporală cu netezire redusă](../../../../../translated_images/ro/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-Acest tip de grafic oferă vizualizări explicative frumoase. Cu câteva linii de cod, de exemplu, poți afișa densitatea masei corporale maxime per Ordin de păsări:
+✅ Citește despre parametrii disponibili pentru acest tip de diagramă și experimentează!
+
+Compară distribuțiile masei corporale după ordinul biologic. Aria curbei fiecărui grup este 1, așa că compari formele, nu mărimile grupurilor. Păstrează alături de diagramă un tabel cu numărători, pentru a indica volumul de date care susține fiecare curbă:
 
 ```r
-ggplot(data=birds_filtered_1,aes(x = MaxBodyMass, fill = Order)) +
+density_groups <- split(birds_filtered_1, birds_filtered_1$Order)
+density_groups <- Filter(function(group) nrow(group) >= 5 &&
+                           length(unique(group$MaxBodyMass)) > 1, density_groups)
+density_birds <- do.call(rbind, density_groups)
+ggplot(data=density_birds,aes(x = MaxBodyMass, fill = Order)) +
   geom_density(alpha=0.5)
 ```
-![masă corporală per ordin](../../../../../translated_images/ro/bodymass-per-order.9d2b065dd931b928.webp)
+
+Doar grupurile cu cel puțin cinci observații variabile primesc o curbă de densitate. Această măsură didactică previne ajustarea unei curbe netede la o singură observație; nu este o garanție statistică. Examinează grupurile mici folosind puncte.
+![masa corporală în funcție de ordin](../../../../../translated_images/ro/bodymass-per-order.9d2b065dd931b928.webp)
 
 ## 🚀 Provocare
 
-Histogramele sunt un tip de grafic mai sofisticat decât graficele de dispersie, graficele cu bare sau graficele liniare de bază. Caută pe internet exemple bune de utilizare a histogramelor. Cum sunt utilizate, ce demonstrează și în ce domenii sau arii de cercetare tind să fie utilizate?
+Găsește exemple de histograme folosite într-un alt domeniu. Ce măsurătoare este reprezentată, ce numără fiecare clasă și cum influențează lățimea claselor interpretarea? O diagramă mai complexă nu este automat mai utilă.
 
-## [Chestionar după lecție](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/19)
+## [Test după lecție](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Recapitulare și Studiu Individual
+## Recapitulare și studiu individual
 
-În această lecție, ai utilizat `ggplot2` și ai început să creezi grafice mai sofisticate. Fă cercetări despre `geom_density_2d()`, o „curbă de densitate a probabilității continue într-una sau mai multe dimensiuni”. Citește [documentația](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) pentru a înțelege cum funcționează.
+Ai folosit `ggplot2` pentru a compara distribuții numerice. Pentru exerciții suplimentare, explorează `geom_density_2d()`, care desenează curbe de nivel ale densității estimate pentru două variabile numerice. Citește [documentația](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) și compară curbele cu o diagramă de dispersie a acelorași observații.
 
 ## Temă
 
@@ -170,5 +185,7 @@ Histogramele sunt un tip de grafic mai sofisticat decât graficele de dispersie,
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

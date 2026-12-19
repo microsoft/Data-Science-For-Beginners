@@ -1,257 +1,289 @@
-# Introductie tot Data-ethiek
+# Inleiding tot data-ethiek
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/02-Ethics.728d166895302ab0.webp)|
+|![ Sketchnote van [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/02-Ethics.728d166895302ab0.webp)|
 |:---:|
-| Data Science Ethiek - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
+| Ethiek in datawetenschap - _Sketchnote van [@nitya](https://twitter.com/nitya)_ |
 
 ---
 
-We zijn allemaal databurgers die leven in een gedigitaliseerde wereld.
+We zijn allemaal dat burgers die in een gedataficeerde wereld leven.
 
-Markttrends voorspellen dat tegen 2022 één op de drie grote organisaties hun data zal kopen en verkopen via online [marktplaatsen en beurzen](https://www.gartner.com/smarterwithgartner/gartner-top-10-trends-in-data-and-analytics-for-2020/). Als **app-ontwikkelaars** zullen we merken dat het eenvoudiger en goedkoper wordt om datagestuurde inzichten en algoritmische automatisering te integreren in dagelijkse gebruikerservaringen. Maar naarmate AI alomtegenwoordig wordt, zullen we ook de potentiële schade moeten begrijpen die wordt veroorzaakt door de [bewapening](https://www.youtube.com/watch?v=TQHs8SA1qpk) van dergelijke algoritmen op grote schaal.
+Datamarktplaatsen stellen organisaties in staat datasets uit te wisselen. Als **appontwikkelaars**, kunnen we datagestuurde inzichten en algoritmegestuurde automatisering integreren in gebruikerservaringen, maar beschikbaarheid betekent niet dat er toestemming is, of dat de gegevens van goede kwaliteit of geschikt zijn. We moeten ook rekening houden met mogelijke schade wanneer algoritmen op grote schaal worden gebruikt.
 
-Trends suggereren dat we tegen 2025 meer dan [180 zettabytes](https://www.statista.com/statistics/871513/worldwide-data-created/) aan data zullen genereren en consumeren. Voor **datawetenschappers** biedt deze explosie van informatie ongekende toegang tot persoonlijke en gedragsgegevens. Dit geeft de mogelijkheid om gedetailleerde gebruikersprofielen op te bouwen en subtiel besluitvorming te beïnvloeden—vaak op manieren die een [illusie van vrije keuze](https://www.datasciencecentral.com/the-pareto-set-and-the-paradox-of-choice/) creëren. Hoewel dit kan worden gebruikt om gebruikers naar gewenste uitkomsten te sturen, roept het ook kritische vragen op over gegevensprivacy, autonomie en de ethische grenzen van algoritmische invloed.
+Voor **datawetenschappers**, maken grote verzamelingen persoonlijke en gedragsgegevens gedetailleerde profilering mogelijk. Zulke profielen kunnen beslissingen beïnvloeden zonder dat mensen begrijpen hoe. Dit roept vragen op over privacy, autonomie, geïnformeerde toestemming en of het überhaupt nodig is de gegevens te verzamelen. De principes hier zijn niet afhankelijk van een specifieke prognose van de wereldwijde hoeveelheid data.
 
-Data-ethiek zijn nu _noodzakelijke vangrails_ voor datawetenschap en engineering, die ons helpen potentiële schade en onbedoelde gevolgen van onze datagestuurde acties te minimaliseren. De [Gartner Hype Cycle voor AI](https://www.gartner.com/smarterwithgartner/2-megatrends-dominate-the-gartner-hype-cycle-for-artificial-intelligence-2020/) identificeert relevante trends in digitale ethiek, verantwoorde AI en AI-governance als belangrijke drijfveren voor grotere megatrends rond _democratisering_ en _industrialisering_ van AI.
+Data-ethiek is een _noodzakelijke waarborg_ voor datawetenschap en engineering, die ons helpt mogelijke schade en onbedoelde gevolgen te beperken. De volgende illustratie van Gartner uit 2020 is een historisch voorbeeld van de belangstelling in de sector voor deze kwesties, geen actuele prognose.
 
-![Gartner's Hype Cycle voor AI - 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
+![Gartners hypecyclus voor AI - 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
 
-In deze les verkennen we het fascinerende gebied van data-ethiek - van kernconcepten en uitdagingen tot casestudy's en toegepaste AI-concepten zoals governance - die helpen een ethische cultuur te vestigen in teams en organisaties die met data en AI werken.
+In deze les verkennen we het boeiende vakgebied data-ethiek: van kernbegrippen en uitdagingen tot casestudy's en toegepaste AI-concepten zoals governance. Deze helpen een ethische cultuur tot stand te brengen in teams en organisaties die met data en AI werken.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
+
+
+
+## Leerdoelen en vereiste voorkennis
+
+Bouw voort op het datawetenschapsproces uit les 01 om betrokkenen te identificeren, ethische kwesties te onderscheiden van juridische bevindingen en praktische waarborgen voor te stellen. Programmeren of een account is niet nodig. Historische voorbeelden illustreren principes; het is geen actueel juridisch advies.
+
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
 
 ## Basisdefinities
 
-Laten we beginnen met het begrijpen van de basisbegrippen.
+Laten we beginnen met de basisbegrippen.
 
-Het woord "ethiek" komt van het [Griekse woord "ethikos"](https://en.wikipedia.org/wiki/Ethics) (en de wortel "ethos") wat _karakter of morele aard_ betekent.
+Het woord 'ethiek' komt van het [Griekse woord 'ethikos'](https://en.wikipedia.org/wiki/Ethics) (en de stam 'ethos') dat betekent _karakter of morele aard_. 
 
-**Ethiek** gaat over de gedeelde waarden en morele principes die ons gedrag in de samenleving sturen. Ethiek is niet gebaseerd op wetten, maar op algemeen geaccepteerde normen van wat "goed versus fout" is. Echter, ethische overwegingen kunnen invloed hebben op initiatieven voor corporate governance en overheidsreguleringen die meer prikkels creëren voor naleving.
+**Ethiek** gaat over de gedeelde waarden en morele principes die ons gedrag in de samenleving bepalen. Ethiek is niet gebaseerd op wetten, maar op
+algemeen aanvaarde normen van wat 'goed en fout' is. Ethische overwegingen kunnen echter wel invloed hebben op initiatieven voor corporate governance en overheidsregelgeving die naleving aantrekkelijker maken.
 
-**Data-ethiek** is een [nieuwe tak van ethiek](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1) die "morele problemen met betrekking tot _data, algoritmen en bijbehorende praktijken_ bestudeert en evalueert". Hier richt **"data"** zich op acties met betrekking tot generatie, registratie, curatie, verwerking, verspreiding, delen en gebruik, **"algoritmen"** richt zich op AI, agenten, machine learning en robots, en **"praktijken"** richt zich op onderwerpen zoals verantwoordelijke innovatie, programmeren, hacken en ethische codes.
+**Data-ethiek** is een [nieuwe tak van de ethiek](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1) die 'morele vraagstukken met betrekking tot _data, algoritmen en bijbehorende praktijken_". Hierbij ligt de nadruk van **"data"** op handelingen rond het genereren, vastleggen, beheren, verwerken, verspreiden, delen en gebruiken van data; die van **"algoritmen"** op AI, agents, machine learning en robots; en die van **"praktijken"** op onderwerpen zoals verantwoorde innovatie, programmeren, hacken en ethische gedragscodes.'
 
-**Toegepaste ethiek** is de [praktische toepassing van morele overwegingen](https://en.wikipedia.org/wiki/Applied_ethics). Het is het proces van actief onderzoeken van ethische kwesties in de context van _real-world acties, producten en processen_, en het nemen van corrigerende maatregelen om ervoor te zorgen dat deze in lijn blijven met onze gedefinieerde ethische waarden.
+**Toegepaste ethiek** is de [praktische toepassing van morele overwegingen](https://en.wikipedia.org/wiki/Applied_ethics). Het is het proces waarbij ethische kwesties in _handelingen, producten en processen in de echte wereld_, worden onderzocht en vervolgens corrigerende maatregelen worden genomen om deze in overeenstemming te houden met onze ethische waarden.
 
-**Ethiekcultuur** gaat over het [_operationeel maken_ van toegepaste ethiek](https://hbr.org/2019/05/how-to-design-an-ethical-organization) om ervoor te zorgen dat onze ethische principes en praktijken op een consistente en schaalbare manier worden toegepast in de hele organisatie. Succesvolle ethiekculturen definiëren organisatiebrede ethische principes, bieden zinvolle prikkels voor naleving en versterken ethische normen door gewenst gedrag op elk niveau van de organisatie aan te moedigen en te versterken.
+**Een ethische cultuur** draait om het [_in de praktijk brengen van_ toegepaste ethiek](https://hbr.org/2019/05/how-to-design-an-ethical-organization) om ervoor te zorgen dat onze ethische principes en praktijken consistent en op schaal in de hele organisatie worden toegepast. In een succesvolle ethische cultuur worden organisatiebrede ethische principes vastgelegd, zinvolle stimulansen voor naleving geboden en ethische normen versterkt door gewenst gedrag op elk niveau van de organisatie aan te moedigen en te bevorderen.
 
-## Ethiekconcepten
 
-In deze sectie bespreken we concepten zoals **gedeelde waarden** (principes) en **ethische uitdagingen** (problemen) voor data-ethiek - en verkennen we **casestudy's** die je helpen deze concepten te begrijpen in real-world contexten.
+## Ethische concepten
 
-### 1. Ethiekprincipes
+In dit onderdeel bespreken we concepten zoals **gedeelde waarden** (principes) en **ethische uitdagingen** (vraagstukken) op het gebied van data-ethiek, en bekijken we **casestudy's** die je helpen deze concepten in praktijksituaties te begrijpen.
 
-Elke data-ethiekstrategie begint met het definiëren van _ethische principes_ - de "gedeelde waarden" die acceptabel gedrag beschrijven en compliant acties sturen in onze data- en AI-projecten. Je kunt deze definiëren op individueel of teamniveau. Echter, de meeste grote organisaties schetsen deze in een _ethisch AI_ missieverklaring of raamwerk dat op bedrijfsniveau wordt gedefinieerd en consequent wordt gehandhaafd in alle teams.
+### 1. Ethische principes
 
-**Voorbeeld:** Microsoft's [Responsible AI](https://www.microsoft.com/en-us/ai/responsible-ai) missieverklaring luidt: _"We zijn toegewijd aan de vooruitgang van AI, gedreven door ethische principes die mensen centraal stellen"_ - en identificeert 6 ethische principes in het onderstaande raamwerk:
+Elke strategie voor data-ethiek begint met het vaststellen van _ethische principes_ — de 'gedeelde waarden' die aanvaardbaar gedrag beschrijven en richting geven aan naleving binnen onze data- en AI-projecten. Je kunt deze op individueel of teamniveau vaststellen. De meeste grote organisaties beschrijven ze echter in een _ethisch AI-_ missieverklaring of raamwerk dat op bedrijfsniveau is vastgesteld en consequent door alle teams wordt nageleefd.
 
-![Responsible AI bij Microsoft](https://docs.microsoft.com/en-gb/azure/cognitive-services/personalizer/media/ethics-and-responsible-use/ai-values-future-computed.png)
+**Voorbeeld:** De missieverklaring van [Verantwoorde AI](https://www.microsoft.com/en-us/ai/responsible-ai) van Microsoft luidt: _"Wij zetten ons in voor de ontwikkeling van AI op basis van ethische principes waarbij mensen vooropstaan"_ — daarin worden de volgende 6 ethische principes genoemd:
 
-Laten we deze principes kort verkennen. _Transparantie_ en _verantwoordelijkheid_ zijn fundamentele waarden waarop andere principes zijn gebouwd - laten we daar beginnen:
+![Verantwoorde AI bij Microsoft](https://docs.microsoft.com/en-gb/azure/cognitive-services/personalizer/media/ethics-and-responsible-use/ai-values-future-computed.png)
 
-* [**Verantwoordelijkheid**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) maakt beoefenaars _verantwoordelijk_ voor hun data- en AI-operaties en naleving van deze ethische principes.
-* [**Transparantie**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) zorgt ervoor dat data- en AI-acties _begrijpelijk_ (interpreteerbaar) zijn voor gebruikers, waarbij wordt uitgelegd wat en waarom beslissingen worden genomen.
-* [**Eerlijkheid**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) - richt zich op het waarborgen dat AI _alle mensen_ eerlijk behandelt, en pakt eventuele systemische of impliciete sociaal-technische vooroordelen in data en systemen aan.
-* [**Betrouwbaarheid en veiligheid**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) - zorgt ervoor dat AI _consistent_ handelt met gedefinieerde waarden, en potentiële schade of onbedoelde gevolgen minimaliseert.
-* [**Privacy en beveiliging**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) - gaat over het begrijpen van de herkomst van data en het bieden van _gegevensprivacy en gerelateerde bescherming_ aan gebruikers.
-* [**Inclusiviteit**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) - gaat over het ontwerpen van AI-oplossingen met intentie, en het aanpassen ervan om te voldoen aan een _breed scala aan menselijke behoeften_ en capaciteiten.
+Laten we deze principes kort bekijken. _Transparantie_ en _verantwoordingsplicht_ zijn fundamentele waarden waarop andere principes voortbouwen. Laten we daarmee beginnen:
 
-> 🚨 Denk na over wat jouw data-ethiek missieverklaring zou kunnen zijn. Verken ethische AI-raamwerken van andere organisaties - hier zijn voorbeelden van [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles), en [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/). Welke gedeelde waarden hebben ze gemeen? Hoe verhouden deze principes zich tot het AI-product of de industrie waarin ze opereren?
+* [**Verantwoordingsplicht**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) maakt professionals _verantwoordelijk_ voor hun data- en AI-activiteiten en voor de naleving van deze ethische principes.
+* [**Transparantie**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) zorgt ervoor dat data- en AI-handelingen _begrijpelijk_ (interpreteerbaar) zijn voor gebruikers, door uit te leggen wat er achter beslissingen zit en waarom.
+* [**Eerlijkheid**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) — richt zich erop dat AI _alle mensen_ eerlijk behandelt en eventuele systemische of impliciete sociaal-technische vooroordelen in data en systemen aanpakt.
+* [**Betrouwbaarheid en veiligheid**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) — zorgen ervoor dat AI zich _consistent_ gedraagt volgens vastgestelde waarden, en mogelijke schade of onbedoelde gevolgen beperkt.
+* [**Privacy en beveiliging**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) — draait om inzicht in de herkomst van data en het bieden van _gegevensprivacy en bijbehorende bescherming_ aan gebruikers.
+* [**Inclusiviteit**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) — draait om het bewust ontwerpen van AI-oplossingen en het aanpassen ervan aan een _breed scala aan menselijke behoeften_ en mogelijkheden.
 
-### 2. Ethiekuitdagingen
+> 🚨 Bedenk hoe jouw missieverklaring voor data-ethiek eruit zou kunnen zien. Bekijk de ethische AI-raamwerken van andere organisaties. Hier zijn voorbeelden van [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles), en [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/). Welke gedeelde waarden hebben ze gemeen? Hoe hangen deze principes samen met het AI-product of de sector waarin ze actief zijn?
 
-Zodra we ethische principes hebben gedefinieerd, is de volgende stap om onze data- en AI-acties te evalueren om te zien of ze in lijn zijn met die gedeelde waarden. Denk aan je acties in twee categorieën: _dataverzameling_ en _algoritmeontwerp_.
+### 2. Ethische uitdagingen
 
-Bij dataverzameling zullen acties waarschijnlijk betrekking hebben op **persoonlijke gegevens** of persoonlijk identificeerbare informatie (PII) van identificeerbare levende individuen. Dit omvat [diverse soorten niet-persoonlijke gegevens](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en) die _gezamenlijk_ een individu identificeren. Ethische uitdagingen kunnen betrekking hebben op _gegevensprivacy_, _gegevensbezit_ en gerelateerde onderwerpen zoals _geïnformeerde toestemming_ en _intellectuele eigendomsrechten_ voor gebruikers.
+Zodra we ethische principes hebben vastgesteld, is de volgende stap om onze data- en AI-handelingen te evalueren en te kijken of ze overeenkomen met die gedeelde waarden. Denk aan je handelingen binnen twee categorieën: _gegevensverzameling_ en _algoritmeontwerp_. 
 
-Bij algoritmeontwerp zullen acties betrekking hebben op het verzamelen en cureren van **datasets**, en het gebruik ervan om **datamodellen** te trainen en in te zetten die uitkomsten voorspellen of beslissingen automatiseren in real-world contexten. Ethische uitdagingen kunnen voortkomen uit _datasetbias_, _gegevenskwaliteit_ problemen, _oneerlijkheid_ en _verkeerde voorstelling_ in algoritmen - inclusief enkele problemen die systemisch van aard zijn.
+Bij gegevensverzameling hebben handelingen waarschijnlijk betrekking op **persoonsgegevens** of persoonlijk identificeerbare informatie (PII) over identificeerbare levende personen. Dit omvat [diverse soorten niet-persoonlijke gegevens](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en) die _gezamenlijk_ een persoon identificeren. Ethische uitdagingen kunnen te maken hebben met _gegevensprivacy_, _eigenaarschap van gegevens_, en aanverwante onderwerpen zoals _geïnformeerde toestemming_ en _intellectuele-eigendomsrechten_ van gebruikers.
 
-In beide gevallen benadrukken ethische uitdagingen gebieden waar onze acties mogelijk in conflict komen met onze gedeelde waarden. Om deze zorgen te detecteren, te beperken, te minimaliseren of te elimineren, moeten we morele "ja/nee"-vragen stellen met betrekking tot onze acties en vervolgens corrigerende maatregelen nemen indien nodig. Laten we enkele ethische uitdagingen en de morele vragen die ze oproepen bekijken:
+Bij algoritmeontwerp gaat het om het verzamelen en beheren van **datasets**, en deze vervolgens te gebruiken om **datamodellen** te trainen en in te zetten die uitkomsten voorspellen of beslissingen automatiseren in praktijksituaties. Ethische uitdagingen kunnen voortkomen uit _vertekening in datasets_, _problemen met_ de datakwaliteit _oneerlijkheid_ en _onjuiste voorstelling_ in algoritmen, waaronder problemen die systemisch van aard zijn.
 
-#### 2.1 Gegevensbezit
+In beide gevallen wijzen ethische uitdagingen op situaties waarin onze handelingen in conflict kunnen komen met onze gedeelde waarden. Om deze kwesties op te sporen, te beperken, te minimaliseren of weg te nemen, moeten we morele ja-/of-neevragen stellen over onze handelingen en zo nodig corrigerende maatregelen nemen. Laten we enkele ethische uitdagingen en de morele vragen die ze oproepen bekijken:
 
-Dataverzameling omvat vaak persoonlijke gegevens die de betrokken personen kunnen identificeren. [Gegevensbezit](https://permission.io/blog/data-ownership) gaat over _controle_ en [_gebruikersrechten_](https://permission.io/blog/data-ownership) met betrekking tot de creatie, verwerking en verspreiding van gegevens.
 
-De morele vragen die we moeten stellen zijn:
- * Wie bezit de gegevens? (gebruiker of organisatie)
- * Welke rechten hebben betrokkenen? (bijv. toegang, verwijdering, overdraagbaarheid)
- * Welke rechten hebben organisaties? (bijv. rectificatie van schadelijke gebruikersbeoordelingen)
+#### 2.1 Eigenaarschap van gegevens
+
+Bij gegevensverzameling gaat het vaak om persoonsgegevens waarmee de betrokkenen kunnen worden geïdentificeerd. [Eigenaarschap van gegevens](https://permission.io/blog/data-ownership) draait om _zeggenschap_ en [_gebruikersrechten_](https://permission.io/blog/data-ownership) met betrekking tot het creëren, verwerken en verspreiden van gegevens. 
+
+De morele vragen die we moeten stellen zijn: 
+
+ * Wie is eigenaar van de gegevens? (de gebruiker of de organisatie)
+ * Welke rechten hebben betrokkenen? (bijv.: inzage, verwijdering, overdraagbaarheid)
+ * Welke rechten hebben organisaties? (bijv.: kwaadwillige gebruikersbeoordelingen corrigeren)
 
 #### 2.2 Geïnformeerde toestemming
 
-[Geïnformeerde toestemming](https://legaldictionary.net/informed-consent/) definieert de handeling waarbij gebruikers akkoord gaan met een actie (zoals dataverzameling) met een _volledig begrip_ van relevante feiten, inclusief het doel, potentiële risico's en alternatieven.
+[Geïnformeerde toestemming](https://legaldictionary.net/informed-consent/) houdt in dat gebruikers instemmen met een handeling, (zoals gegevensverzameling,) met _volledig begrip_ van relevante feiten, waaronder het doel, mogelijke risico's en alternatieven. 
 
-Vragen om hier te verkennen zijn:
- * Heeft de gebruiker (betrokkene) toestemming gegeven voor gegevensverzameling en gebruik?
- * Begrijpt de gebruiker het doel waarvoor die gegevens zijn verzameld?
- * Begrijpt de gebruiker de potentiële risico's van zijn deelname?
+Vragen om hierbij te onderzoeken:
 
-#### 2.3 Intellectuele eigendom
+ * Heeft de gebruiker ((de betrokkene)) toestemming gegeven voor het vastleggen en gebruiken van gegevens?
+ * Begreep de gebruiker voor welk doel die gegevens werden vastgelegd?
+ * Begreep de gebruiker de mogelijke risico's van diens deelname?
 
-[Intellectuele eigendom](https://en.wikipedia.org/wiki/Intellectual_property) verwijst naar immateriële creaties die voortkomen uit menselijke initiatieven en _economische waarde_ kunnen hebben voor individuen of bedrijven.
+#### 2.3 Intellectueel eigendom
 
-Vragen om hier te verkennen zijn:
+[Intellectueel eigendom](https://en.wikipedia.org/wiki/Intellectual_property) verwijst naar immateriële creaties die voortkomen uit menselijk initiatief en die _economische waarde kunnen hebben_ voor personen of bedrijven. 
+
+Vragen om hierbij te onderzoeken:
+
  * Hadden de verzamelde gegevens economische waarde voor een gebruiker of bedrijf?
- * Heeft de **gebruiker** hier intellectuele eigendom?
- * Heeft de **organisatie** hier intellectuele eigendom?
- * Als deze rechten bestaan, hoe beschermen we ze?
+ * Heeft de **gebruiker** hier intellectueel eigendom?
+ * Heeft de **organisatie** hier intellectueel eigendom?
+ * Als deze rechten bestaan, hoe beschermen we ze dan?
 
 #### 2.4 Gegevensprivacy
 
-[Gegevensprivacy](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) of informatieprivacy verwijst naar het behoud van gebruikersprivacy en bescherming van gebruikersidentiteit met betrekking tot persoonlijk identificeerbare informatie.
+[Gegevensprivacy](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) of informatieprivacy verwijst naar het beschermen van de privacy van gebruikers en hun identiteit met betrekking tot persoonlijk identificeerbare informatie. 
 
-Vragen om hier te verkennen zijn:
- * Zijn de (persoonlijke) gegevens van gebruikers beveiligd tegen hacks en lekken?
- * Zijn de gegevens van gebruikers alleen toegankelijk voor geautoriseerde gebruikers en contexten?
- * Wordt de anonimiteit van gebruikers behouden wanneer gegevens worden gedeeld of verspreid?
- * Kan een gebruiker worden geanonimiseerd uit geanonimiseerde datasets?
+Vragen om hierbij te onderzoeken:
+
+ * Zijn de (persoonsgegevens) van gebruikers beveiligd tegen hacks en lekken?
+ * Zijn gegevens van gebruikers alleen toegankelijk voor bevoegde gebruikers en in bevoegde situaties?
+ * Blijft de anonimiteit van gebruikers behouden wanneer gegevens worden gedeeld of verspreid?
+ * Kan iemand opnieuw worden geïdentificeerd door deze dataset aan andere informatie te koppelen?
+
 
 #### 2.5 Recht om vergeten te worden
 
-Het [Recht om vergeten te worden](https://en.wikipedia.org/wiki/Right_to_be_forgotten) of [Recht op verwijdering](https://www.gdpreu.org/right-to-be-forgotten/) biedt extra bescherming van persoonlijke gegevens aan gebruikers. Het geeft gebruikers specifiek het recht om verwijdering of verwijdering van persoonlijke gegevens van internetzoekopdrachten en andere locaties te verzoeken, _onder specifieke omstandigheden_ - waardoor ze een nieuwe start online kunnen maken zonder dat eerdere acties tegen hen worden gebruikt.
+Het [recht om vergeten te worden](https://en.wikipedia.org/wiki/Right_to_be_forgotten) of [recht op gegevenswissing](https://www.gdpreu.org/right-to-be-forgotten/) biedt gebruikers aanvullende bescherming van persoonsgegevens. Het geeft gebruikers met name het recht om onder bepaalde omstandigheden te verzoeken dat persoonsgegevens uit zoekresultaten op internet en andere locaties worden verwijderd, _in specifieke omstandigheden_ — zodat ze online met een schone lei kunnen beginnen en niet op eerdere handelingen worden afgerekend.
 
-Vragen om hier te verkennen zijn:
- * Staat het systeem toe dat betrokkenen verwijdering aanvragen?
- * Moet het intrekken van gebruikers toestemming automatische verwijdering activeren?
- * Zijn gegevens verzameld zonder toestemming of op onwettige wijze?
- * Voldoen we aan overheidsvoorschriften voor gegevensprivacy?
+Vragen om hierbij te onderzoeken:
 
-#### 2.6 Datasetbias
+ * Kan een betrokkene via het systeem om verwijdering van gegevens verzoeken?
+ * Moet het intrekken van toestemming door een gebruiker automatisch tot verwijdering leiden?
+ * Zijn gegevens zonder toestemming of op onrechtmatige wijze verzameld?
+ * Voldoen we aan de overheidsvoorschriften voor gegevensprivacy?
 
-Dataset- of [verzamelingsbias](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) gaat over het selecteren van een _niet-representatieve_ subset van gegevens voor algoritmeontwikkeling, wat mogelijk oneerlijkheid in resultaatuitkomsten voor diverse groepen creëert. Soorten bias zijn onder andere selectie- of steekproefbias, vrijwillige bias en instrumentbias.
 
-Vragen om hier te verkennen zijn:
- * Hebben we een representatieve set van betrokkenen verzameld?
- * Hebben we onze verzamelde of gecureerde dataset getest op verschillende vormen van bias?
- * Kunnen we eventuele ontdekte bias beperken of verwijderen?
+#### 2.6 Vertekening in datasets
 
-#### 2.7 Gegevenskwaliteit
+Vertekening in datasets of [selectiebias](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) betreft het selecteren van een _niet-representatieve_ subset van gegevens voor algoritmeontwikkeling, waardoor uitkomsten mogelijk oneerlijk zijn voor diverse groepen. Soorten vertekening zijn onder meer selectie- of steekproefbias, vrijwilligersbias en instrumentbias. 
 
-[Gegevenskwaliteit](https://lakefs.io/data-quality-testing/) kijkt naar de geldigheid van de gecureerde dataset die wordt gebruikt om onze algoritmen te ontwikkelen, en controleert of kenmerken en records voldoen aan de vereisten voor het niveau van nauwkeurigheid en consistentie dat nodig is voor ons AI-doel.
+Vragen om hierbij te onderzoeken:
 
-Vragen om hier te verkennen zijn:
- * Hebben we geldige _kenmerken_ vastgelegd voor ons gebruiksdoel?
- * Zijn gegevens _consistent_ vastgelegd over diverse gegevensbronnen?
+ * Hebben we een representatieve groep betrokkenen geworven?
+ * Hebben we onze verzamelde of samengestelde dataset op verschillende vormen van vertekening getest?
+ * Kunnen we gevonden vertekeningen beperken of verwijderen?
+
+#### 2.7 Datakwaliteit
+
+[Datakwaliteit](https://lakefs.io/data-quality-testing/) betreft de validiteit van de samengestelde dataset die wordt gebruikt om onze algoritmen te ontwikkelen. We controleren of kenmerken en records voldoen aan de eisen voor de nauwkeurigheid en consistentie die voor ons AI-doel nodig zijn.
+
+Vragen om hierbij te onderzoeken:
+
+ * Hebben we geldige _kenmerken_ vastgelegd voor onze gebruikssituatie?
+ * Zijn gegevens _consistent_ vastgelegd uit diverse gegevensbronnen?
  * Is de dataset _volledig_ voor diverse omstandigheden of scenario's?
-* Wordt informatie _nauwkeurig_ vastgelegd en weerspiegelt het de werkelijkheid?
+ * Is informatie _nauwkeurig_ vastgelegd en geeft deze de werkelijkheid weer?
 
-#### 2.8 Eerlijkheid van algoritmes
+#### 2.8 Eerlijkheid van algoritmen
 
-[Eerlijkheid van algoritmes](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) onderzoekt of het ontwerp van een algoritme systematisch discrimineert tegen specifieke subgroepen van datapunten, wat kan leiden tot [mogelijke schade](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) in _toewijzing_ (waar middelen worden geweigerd of onthouden aan die groep) en _kwaliteit van dienstverlening_ (waar AI minder nauwkeurig is voor sommige subgroepen dan voor anderen).
+[Eerlijkheid van algoritmen](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) beoordeelt of het algoritmeontwerp systematisch discrimineert tegen specifieke subgroepen van betrokkenen, wat kan leiden tot [mogelijke schade](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) bij de _toewijzing_ (waarbij middelen aan die groep worden onthouden) en de _kwaliteit van de dienstverlening_ (waarbij AI voor sommige subgroepen minder nauwkeurig is dan voor andere). 
 
-Vragen om hier te onderzoeken zijn:
-* Hebben we de nauwkeurigheid van het model geëvalueerd voor diverse subgroepen en omstandigheden?
-* Hebben we het systeem onderzocht op mogelijke schade (bijv. stereotypering)?
-* Kunnen we gegevens herzien of modellen opnieuw trainen om geïdentificeerde schade te verminderen?
+Vragen om hierbij te onderzoeken:
 
-Bekijk bronnen zoals [AI Fairness checklists](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA) om meer te leren.
+ * Hebben we de nauwkeurigheid van het model voor diverse subgroepen en omstandigheden geëvalueerd?
+ * Hebben we het systeem onderzocht op mogelijke schade, (bijv. stereotypering)?
+ * Kunnen we gegevens aanpassen of modellen opnieuw trainen om vastgestelde schade te beperken?
 
-#### 2.9 Misrepresentatie
+Bekijk bronnen zoals [checklists voor AI-eerlijkheid](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA) om meer te weten te komen.
 
-[Misrepresentatie van gegevens](https://www.sciencedirect.com/topics/computer-science/misrepresentation) gaat over de vraag of we inzichten uit eerlijk gerapporteerde gegevens op een misleidende manier communiceren om een gewenst narratief te ondersteunen.
+#### 2.9 Onjuiste voorstelling
 
-Vragen om hier te onderzoeken zijn:
-* Rapporteren we onvolledige of onnauwkeurige gegevens?
-* Visualiseren we gegevens op een manier die misleidende conclusies oproept?
-* Gebruiken we selectieve statistische technieken om uitkomsten te manipuleren?
-* Zijn er alternatieve verklaringen die een andere conclusie kunnen bieden?
+[Een onjuiste voorstelling van gegevens](https://www.sciencedirect.com/topics/computer-science/misrepresentation) houdt in dat we nagaan of we inzichten uit eerlijk gerapporteerde gegevens op misleidende wijze presenteren om een gewenst verhaal te ondersteunen. 
+
+Vragen om hierbij te onderzoeken:
+
+ * Rapporteren we onvolledige of onjuiste gegevens?
+ * Visualiseren we gegevens op een manier die tot misleidende conclusies leidt?
+ * Gebruiken we selectieve statistische technieken om uitkomsten te manipuleren?
+ * Zijn er alternatieve verklaringen die tot een andere conclusie kunnen leiden?
 
 #### 2.10 Vrije keuze
 
-De [illusie van vrije keuze](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) ontstaat wanneer "keuze-architecturen" van systemen besluitvormingsalgoritmes gebruiken om mensen subtiel te sturen naar een gewenste uitkomst, terwijl ze lijken opties en controle te bieden. Deze [dark patterns](https://www.darkpatterns.org/) kunnen sociale en economische schade veroorzaken voor gebruikers. Omdat gebruikersbeslissingen gedragspatronen beïnvloeden, kunnen deze acties toekomstige keuzes sturen en de impact van deze schade versterken of verlengen.
+De [illusie van vrije keuze](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) doet zich voor wanneer 'keuzearchitecturen' in systemen beslisalgoritmen gebruiken om mensen richting een voorkeursuitkomst te sturen, terwijl het lijkt alsof ze opties en zeggenschap hebben. Deze [dark patterns](https://www.darkpatterns.org/) kunnen gebruikers sociale en economische schade berokkenen. Omdat beslissingen van gebruikers gedragsprofielen beïnvloeden, kunnen deze handelingen toekomstige keuzes sturen en de impact van deze schade vergroten of verlengen.
 
-Vragen om hier te onderzoeken zijn:
-* Begrijpt de gebruiker de implicaties van het maken van die keuze?
-* Is de gebruiker zich bewust van (alternatieve) keuzes en de voor- en nadelen van elke keuze?
-* Kan de gebruiker een geautomatiseerde of beïnvloede keuze later terugdraaien?
+Vragen om hierbij te onderzoeken:
 
-### 3. Casestudies
+ * Begreep de gebruiker wat de gevolgen waren van die keuze?
+ * Was de gebruiker op de hoogte van (alternatieve) keuzes en de voor- en nadelen van elke keuze?
+ * Kan de gebruiker een geautomatiseerde of beïnvloede keuze later ongedaan maken?
 
-Om deze ethische uitdagingen in een real-world context te plaatsen, helpt het om casestudies te bekijken die de mogelijke schade en gevolgen voor individuen en de samenleving benadrukken wanneer dergelijke ethische schendingen over het hoofd worden gezien.
+### 3. Casestudy's
+
+Om deze ethische uitdagingen in een realistische context te plaatsen, is het nuttig om casestudy's te bekijken die de mogelijke schade en gevolgen voor individuen en de samenleving belichten wanneer dergelijke ethische schendingen over het hoofd worden gezien. 
 
 Hier zijn enkele voorbeelden:
 
-| Ethische uitdaging | Casestudy | 
+| Ethische uitdaging | Casestudy  | 
 |--- |--- |
-| **Informed Consent** | 1972 - [Tuskegee Syfilis Studie](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) - Afro-Amerikaanse mannen die deelnamen aan de studie kregen gratis medische zorg beloofd, _maar werden misleid_ door onderzoekers die hen niet informeerden over hun diagnose of de beschikbaarheid van behandeling. Veel deelnemers stierven en partners of kinderen werden getroffen; de studie duurde 40 jaar. | 
-| **Gegevensprivacy** | 2007 - De [Netflix data prijs](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) bood onderzoekers _10M geanonimiseerde filmbeoordelingen van 50K klanten_ om aanbevelingsalgoritmes te verbeteren. Onderzoekers konden echter geanonimiseerde gegevens correleren met persoonlijk identificeerbare gegevens in _externe datasets_ (bijv. IMDb-commentaren), waardoor sommige Netflix-abonnees effectief "gedeanonimiseerd" werden. |
-| **Verzamelingsbias** | 2013 - De stad Boston [ontwikkelde Street Bump](https://www.boston.gov/transportation/street-bump), een app waarmee burgers kuilen konden melden, zodat de stad betere gegevens kreeg om problemen op de weg te vinden en op te lossen. Echter, [mensen in lagere inkomensgroepen hadden minder toegang tot auto's en telefoons](https://hbr.org/2013/04/the-hidden-biases-in-big-data), waardoor hun wegproblemen onzichtbaar werden in deze app. Ontwikkelaars werkten samen met academici om _gelijke toegang en digitale kloof_ kwesties aan te pakken voor eerlijkheid. |
-| **Eerlijkheid van algoritmes** | 2018 - De MIT [Gender Shades Studie](http://gendershades.org/overview.html) evalueerde de nauwkeurigheid van AI-producten voor geslachtsclassificatie en onthulde hiaten in nauwkeurigheid voor vrouwen en mensen van kleur. Een [2019 Apple Card](https://www.wired.com/story/the-apple-card-didnt-see-genderand-thats-the-problem/) leek minder krediet te bieden aan vrouwen dan aan mannen. Beide illustreerden problemen in algoritmische bias die leiden tot sociaal-economische schade. |
-| **Misrepresentatie van gegevens** | 2020 - Het [Georgia Department of Public Health publiceerde COVID-19 grafieken](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening) die burgers leken te misleiden over trends in bevestigde gevallen met niet-chronologische ordening op de x-as. Dit illustreert misrepresentatie door visualisatietrucs. |
-| **Illusie van vrije keuze** | 2020 - Leerapp [ABCmouse betaalde $10M om een FTC-klacht te schikken](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/) waarbij ouders werden vastgezet in abonnementen die ze niet konden annuleren. Dit illustreert dark patterns in keuze-architecturen, waarbij gebruikers subtiel werden gestuurd naar potentieel schadelijke keuzes. |
-| **Gegevensprivacy & gebruikersrechten** | 2021 - Facebook [Data Breach](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) onthulde gegevens van 530M gebruikers, wat resulteerde in een schikking van $5B met de FTC. Het weigerde echter gebruikers te informeren over de schending, wat inbreuk maakte op gebruikersrechten rond gegevenstransparantie en toegang. |
+| **Geïnformeerde toestemming** | 1972 - [Tuskegee Syphilis Study](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) - Afro-Amerikaanse mannen die aan het onderzoek deelnamen, kregen gratis medische zorg beloofd _maar werden misleid_ door onderzoekers die de deelnemers niet informeerden over hun diagnose of over de beschikbaarheid van een behandeling. Veel deelnemers overleden en hun partners of kinderen werden getroffen; het onderzoek duurde 40 jaar. | 
+| **Gegevensprivacy** |  2007 - De [Netflix data prize](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) stelde onderzoekers _10 miljoen geanonimiseerde filmbeoordelingen van 50.000 klanten ter beschikking_ om aanbevelingsalgoritmen te helpen verbeteren. Onderzoekers konden de geanonimiseerde gegevens echter koppelen aan persoonsgegevens in _externe datasets_ (bijvoorbeeld IMDb-reacties) - waardoor sommige Netflix-abonnees effectief opnieuw konden worden geïdentificeerd.|
+| **Verzamelingsbias**  | 2013 - De stad Boston [ontwikkelde Street Bump](https://www.boston.gov/transportation/street-bump), een app waarmee inwoners kuilen konden melden, zodat de stad betere gegevens over wegen kreeg om problemen op te sporen en te verhelpen. Mensen met lagere inkomens hadden echter [minder toegang tot auto's en telefoons](https://hbr.org/2013/04/the-hidden-biases-in-big-data), waardoor problemen met hun wegen in deze app onzichtbaar bleven. Ontwikkelaars werkten samen met academici aan _gelijke toegang en digitale kloven_ als kwesties van eerlijkheid. |
+| **Algoritmische eerlijkheid** | 2018 - De [Gender Shades-studie](http://gendershades.org/overview.html) mat verschillen in foutpercentages tussen de onderzochte groepen op basis van huidskleur en binair gender bij commerciële classificatiesystemen. Afzonderlijke klachten over de Apple Card in 2019 leidden tot zorgen over eerlijkheid; het [onderzoek van de toezichthouder in New York in 2021](https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202103231) vond **geen** bewijs van onwettige discriminatie, maar stelde tekortkomingen vast op het gebied van transparantie en klantenservice. Maak onderscheid tussen een beschuldiging, een gemeten verschil en een juridische vaststelling. |
+| **Onjuiste weergave van gegevens** | 2020 - Het [ministerie van Volksgezondheid van Georgia publiceerde COVID-19-grafieken](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening) die burgers leken te misleiden over trends in bevestigde gevallen doordat de x-as niet chronologisch was geordend. Dit is een voorbeeld van misleiding met behulp van visualisatietrucs. |
+| **Illusie van vrije keuze** | 2020 - De leerapp [ABCmouse betaalde $10 miljoen dollar om een FTC-klacht te schikken](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/) waarin werd gesteld dat ouders vastzaten aan abonnementen die ze niet konden opzeggen. Dit is een voorbeeld van duistere patronen in keuzeomgevingen, waarbij gebruikers richting mogelijk schadelijke keuzes werden gestuurd. |
+| **Gegevensprivacy en gebruikersrechten** | 2021 - Berichtgeving over [gegevens van meer dan 530 miljoen Facebook-gebruikers die openbaar waren gemaakt](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) riep vragen op over meldingen en transparantie. Dit was niet de oorzaak van de afzonderlijke [2019 $schikking van 5 miljard dollar met de FTC over privacy](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook). Maak onderscheid tussen gedocumenteerde gebeurtenissen, juridische vaststellingen en je eigen ethische beoordeling. |
 
-Wil je meer casestudies verkennen? Bekijk deze bronnen:
-* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - ethische dilemma's in diverse industrieën.
-* [Data Science Ethics cursus](https://www.coursera.org/learn/data-science-ethics#syllabus) - landmark casestudies onderzocht.
-* [Waar dingen fout zijn gegaan](https://deon.drivendata.org/examples/) - deon checklist met voorbeelden.
+Wil je meer casestudy's bekijken? Bekijk dan deze bronnen:
 
-> 🚨 Denk na over de casestudies die je hebt gezien - heb je een soortgelijke ethische uitdaging in je leven ervaren of ben je erdoor beïnvloed? Kun je minstens één andere casestudy bedenken die een van de ethische uitdagingen illustreert die we in deze sectie hebben besproken?
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - ethische dilemma's in uiteenlopende sectoren. 
+* [cursus Data Science Ethics](https://www.coursera.org/learn/data-science-ethics#syllabus) - belangrijke casestudy's worden besproken.
+* [Waar het mis is gegaan](https://deon.drivendata.org/examples/) - de deon-checklist met voorbeelden
+
+> 🚨 Denk na over de casestudy's die je hebt gezien: heb je in je leven een vergelijkbare ethische uitdaging meegemaakt of ben je erdoor getroffen? Kun je minstens één andere casestudy bedenken die een van de ethische uitdagingen illustreert die we in dit onderdeel hebben besproken?
 
 ## Toegepaste ethiek
 
-We hebben gesproken over ethische concepten, uitdagingen en casestudies in real-world contexten. Maar hoe beginnen we met het _toepassen_ van ethische principes en praktijken in onze projecten? En hoe _operationeel maken_ we deze praktijken voor betere governance? Laten we enkele real-world oplossingen verkennen:
+We hebben het gehad over ethische concepten, uitdagingen en casestudy's in realistische contexten. Maar hoe beginnen we met _het toepassen van_ ethische principes en praktijken in onze projecten? En hoe _maken we deze praktijken operationeel_ voor beter bestuur? Laten we enkele praktische oplossingen verkennen: 
 
-### 1. Professionele codes
+### 1. Professionele gedragscodes
 
-Professionele codes bieden een optie voor organisaties om leden te "stimuleren" om hun ethische principes en missieverklaring te ondersteunen. Codes zijn _morele richtlijnen_ voor professioneel gedrag, die werknemers of leden helpen beslissingen te nemen die in lijn zijn met de principes van hun organisatie. Ze zijn alleen zo goed als de vrijwillige naleving door leden; veel organisaties bieden echter aanvullende beloningen en straffen om naleving door leden te motiveren.
-
-Voorbeelden zijn:
-* [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) Code of Ethics
-* [Data Science Association](http://datascienceassn.org/code-of-conduct.html) Code of Conduct (gemaakt in 2013)
-* [ACM Code of Ethics and Professional Conduct](https://www.acm.org/code-of-ethics) (sinds 1993)
-
-> 🚨 Behoor je tot een professionele ingenieurs- of data science-organisatie? Verken hun site om te zien of ze een professionele ethische code definiëren. Wat zegt dit over hun ethische principes? Hoe stimuleren ze leden om de code te volgen?
-
-### 2. Ethiek checklists
-
-Hoewel professionele codes vereist _ethisch gedrag_ van beoefenaars definiëren, hebben ze [bekende beperkingen](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) in handhaving, vooral in grootschalige projecten. In plaats daarvan pleiten veel data science-experts voor [checklists](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md), die **principes verbinden met praktijken** op meer deterministische en actiegerichte manieren.
-
-Checklists zetten vragen om in "ja/nee"-taken die operationeel kunnen worden gemaakt, waardoor ze kunnen worden gevolgd als onderdeel van standaard productrelease-workflows.
+Professionele gedragscodes bieden organisaties een mogelijkheid om leden te 'stimuleren' hun ethische principes en missie te ondersteunen. Codes zijn _morele richtlijnen_ voor professioneel gedrag, die werknemers of leden helpen beslissingen te nemen die aansluiten bij de principes van hun organisatie. Ze zijn slechts zo effectief als de vrijwillige naleving door leden; veel organisaties bieden echter extra beloningen en sancties om naleving te stimuleren.
 
 Voorbeelden zijn:
-* [Deon](https://deon.drivendata.org/) - een algemene data-ethiek checklist gemaakt op basis van [industrie-aanbevelingen](https://deon.drivendata.org/#checklist-citations) met een command-line tool voor eenvoudige integratie.
-* [Privacy Audit Checklist](https://cyber.harvard.edu/ecommerce/privacyaudit.html) - biedt algemene richtlijnen voor informatieverwerkingspraktijken vanuit juridische en sociale blootstellingsperspectieven.
-* [AI Fairness Checklist](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) - gemaakt door AI-beoefenaars om de adoptie en integratie van eerlijkheidscontroles in AI-ontwikkelingscycli te ondersteunen.
-* [22 vragen voor ethiek in data en AI](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) - een meer open framework, gestructureerd voor initiële verkenning van ethische kwesties in ontwerp, implementatie en organisatorische contexten.
 
-### 3. Ethiek regelgeving
+ * [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) Ethische code
+ * [Data Science Association](http://datascienceassn.org/code-of-conduct.html) Gedragscode (opgericht in 2013)
+ * [ACM-ethische code en gedragscode voor beroepsbeoefenaars](https://www.acm.org/code-of-ethics) (sinds 1993)
 
-Ethiek gaat over het definiëren van gedeelde waarden en het vrijwillig doen van het juiste. **Naleving** gaat over _het volgen van de wet_ waar en indien gedefinieerd. **Governance** omvat in brede zin alle manieren waarop organisaties opereren om ethische principes te handhaven en te voldoen aan vastgestelde wetten.
+> 🚨 Ben je lid van een beroepsorganisatie voor engineering of data science? Bekijk de website om te zien of de organisatie een professionele ethische code heeft vastgelegd. Wat zegt die over haar ethische principes? Hoe 'stimuleert' de organisatie haar leden om de code te volgen?
 
-Vandaag de dag neemt governance twee vormen aan binnen organisaties. Ten eerste gaat het om het definiëren van **ethische AI**-principes en het vaststellen van praktijken om adoptie te operationaliseren in alle AI-gerelateerde projecten binnen de organisatie. Ten tweede gaat het om naleving van alle door de overheid opgelegde **gegevensbeschermingsregels** voor regio's waarin het opereert.
+### 2. Ethische checklists
 
-Voorbeelden van gegevensbescherming en privacyregelgeving:
-* `1974`, [US Privacy Act](https://www.justice.gov/opcl/privacy-act-1974) - reguleert _federale overheid_ verzameling, gebruik en openbaarmaking van persoonlijke informatie.
-* `1996`, [US Health Insurance Portability & Accountability Act (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) - beschermt persoonlijke gezondheidsgegevens.
-* `1998`, [US Children's Online Privacy Protection Act (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) - beschermt gegevensprivacy van kinderen onder de 13.
-* `2018`, [General Data Protection Regulation (GDPR)](https://gdpr-info.eu/) - biedt gebruikersrechten, gegevensbescherming en privacy.
-* `2018`, [California Consumer Privacy Act (CCPA)](https://www.oag.ca.gov/privacy/ccpa) geeft consumenten meer _rechten_ over hun (persoonlijke) gegevens.
-* `2021`, China's [Personal Information Protection Law](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) net aangenomen, creëert een van de sterkste online gegevensprivacyregels wereldwijd.
+Terwijl professionele codes het vereiste _ethische gedrag_ van beroepsbeoefenaars vastleggen, [hebben ze bekende beperkingen](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) op het gebied van handhaving, vooral bij grootschalige projecten. Daarom [pleiten veel experts op het gebied van data science voor checklists](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md), die **principes aan praktijken kunnen koppelen** op een meer eenduidige en uitvoerbare manier. 
 
-> 🚨 De Europese Unie definieerde GDPR (General Data Protection Regulation) blijft een van de meest invloedrijke gegevensprivacyregels vandaag. Wist je dat het ook [8 gebruikersrechten](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) definieert om de digitale privacy en persoonlijke gegevens van burgers te beschermen? Leer wat deze zijn en waarom ze belangrijk zijn.
+Checklists zetten vragen om in taken met de antwoorden 'ja' of/'nee' die operationeel kunnen worden gemaakt, zodat ze kunnen worden bijgehouden als onderdeel van standaardwerkprocessen voor productreleases. 
 
-### 4. Ethiek cultuur
+Voorbeelden zijn:
 
-Merk op dat er een ontastbare kloof blijft bestaan tussen _naleving_ (genoeg doen om "de letter van de wet" te volgen) en het aanpakken van [systemische problemen](https://www.coursera.org/learn/data-science-ethics/home/week/4) (zoals verstening, informatie-asymmetrie en distributionele oneerlijkheid) die de wapenisering van AI kunnen versnellen.
+ * [Deon](https://deon.drivendata.org/) - een algemene checklist voor data-ethiek, opgesteld op basis van [aanbevelingen uit de sector](https://deon.drivendata.org/#checklist-citations) met een opdrachtregelprogramma voor eenvoudige integratie.
+ * [Checklist voor privacy-audits](https://cyber.harvard.edu/ecommerce/privacyaudit.html) - biedt algemene richtlijnen voor de omgang met informatie, vanuit het perspectief van juridische en maatschappelijke risico's.
+ * [Checklist voor AI-eerlijkheid](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) - opgesteld door AI-professionals om de invoering en integratie van eerlijkheidscontroles in AI-ontwikkelcycli te ondersteunen.
+ * [22 vragen over ethiek in data en AI](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) - een opener raamwerk, bedoeld als eerste verkenning van ethische kwesties bij ontwerp, implementatie en organisatie.
 
-Dit laatste vereist [samenwerkingsbenaderingen om ethiekculturen te definiëren](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f) die emotionele verbindingen en consistente gedeelde waarden _tussen organisaties_ in de industrie opbouwen. Dit vraagt om meer [geformaliseerde data-ethiekculturen](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) in organisaties - waardoor _iedereen_ [de Andon-kabel kan trekken](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (om ethische zorgen vroeg in het proces aan te kaarten) en _ethische beoordelingen_ (bijv. bij werving) een kerncriterium te maken voor teamvorming in AI-projecten.
+### 3. Ethische regelgeving
 
----
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
-## Review & Zelfstudie
+Ethiek gaat over het vaststellen van gedeelde waarden en vrijwillig het juiste doen _op vrijwillige basis_. **Naleving** gaat over _het volgen van de wet_ waar en voor zover die is vastgelegd. **Bestuur** omvat in brede zin alle manieren waarop organisaties te werk gaan om ethische principes af te dwingen en de geldende wetten na te leven.
 
-Cursussen en boeken helpen bij het begrijpen van kernconcepten en uitdagingen op het gebied van ethiek, terwijl casestudies en tools helpen bij toegepaste ethiekpraktijken in real-world contexten. Hier zijn enkele bronnen om mee te beginnen.
-* [Machine Learning Voor Beginners](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) - les over eerlijkheid, van Microsoft.  
-* [Principes van Verantwoordelijke AI](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) - gratis leerpad van Microsoft Learn.  
-* [Ethiek en Datawetenschap](https://resources.oreilly.com/examples/0636920203964) - O'Reilly EBook (M. Loukides, H. Mason et. al)  
-* [Datawetenschap Ethiek](https://www.coursera.org/learn/data-science-ethics#syllabus) - online cursus van de Universiteit van Michigan.  
-* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - casestudies van de Universiteit van Texas.  
+Tegenwoordig kent bestuur binnen organisaties twee vormen. Ten eerste gaat het om het vaststellen van **principes voor ethische AI** en het invoeren van praktijken om de toepassing ervan in alle AI-gerelateerde projecten binnen de organisatie te operationaliseren. Ten tweede gaat het om naleving van alle door overheden opgelegde **regelgeving inzake gegevensbescherming** in de regio's waar de organisatie actief is.
 
-# Opdracht  
+Voorbeelden van regelgeving inzake gegevensbescherming en privacy:
 
-[Schrijf Een Casestudy Over Data-Ethiek](assignment.md)  
+ * `1974`, [Amerikaanse Privacywet](https://www.justice.gov/opcl/privacy-act-1974) - regelt de _federale overheid._ verzameling, het gebruik en de verstrekking van persoonsgegevens.
+ * `1996`, [Amerikaanse wet op de overdraagbaarheid en verantwoording van zorgverzekeringen (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) - beschermt persoonsgegevens over gezondheid.
+ * `1998`, [Amerikaanse wet op de online privacybescherming van kinderen (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) - beschermt de gegevensprivacy van kinderen jonger dan 13 jaar.
+ * `2018`, [Algemene verordening gegevensbescherming (AVG)](https://gdpr-info.eu/) - voorziet in gebruikersrechten, gegevensbescherming en privacy.
+ * `2018`, [California Consumer Privacy Act (CCPA)](https://www.oag.ca.gov/privacy/ccpa) geeft consumenten meer _rechten_ op hun (persoonlijke) gegevens.
+ * `2021`, de Chinese [Wet bescherming persoonsgegevens](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) werd aangenomen en trad op 1 november 2021 in werking. Dit is een historische mijlpaal, geen overzicht van alle huidige verplichtingen. Raadpleeg de wet en de richtlijnen van de toezichthouder die van toepassing zijn op jouw rechtsgebied en de betreffende datum.
+
+> 🚨 De Europese Unie heeft de AVG vastgesteld (Algemene verordening gegevensbescherming) blijft tegenwoordig een van de invloedrijkste privacyregels. Wist je dat deze ook [acht gebruikersrechten](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) vastlegt om de digitale privacy en persoonsgegevens van burgers te beschermen? Lees welke rechten dit zijn en waarom ze belangrijk zijn.
+
+
+### 4. Ethische cultuur
+
+Merk op dat er nog altijd een ongrijpbare kloof bestaat tussen _naleving_ (genoeg doen om 'de letter van de wet' te volgen) en het aanpakken van [systemische problemen](https://www.coursera.org/learn/data-science-ethics/home/week/4) (zoals verstarring, informatieasymmetrie en ongelijke verdeling) die kunnen bijdragen aan de inzet van AI als wapen. 
+
+Voor het laatste is nodig: [samenwerken aan het vormgeven van ethische culturen](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f) die emotionele banden en consistente, gedeelde waarden opbouwen _binnen organisaties_ en in de sector. Dit vraagt om meer [geformaliseerde data-ethiekculturen](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) binnen organisaties, zodat _iedereen_ de [Andon-koord kan trekken](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (om al vroeg in het proces ethische zorgen aan te kaarten) en zodat _ethische beoordelingen_ (bijvoorbeeld bij aanwerving) een kerncriterium vormen bij de samenstelling van teams voor AI-projecten.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
+
+## Herhaling en zelfstudie 
+
+Cursussen en boeken helpen bij het begrijpen van belangrijke ethische concepten en uitdagingen, terwijl casestudy's en hulpmiddelen helpen bij het toepassen van ethische praktijken in de praktijk. Hier zijn enkele bronnen om mee te beginnen.
+
+* [Machine Learning For Beginners](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) - les over eerlijkheid, van Microsoft.
+* [Principes van verantwoordelijke AI](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) - gratis leertraject van Microsoft Learn.
+* [Ethics and Data Science](https://resources.oreilly.com/examples/0636920203964) - e-book van O'Reilly (M. Loukides, H. Mason e.a.)
+* [Data Science Ethics](https://www.coursera.org/learn/data-science-ethics#syllabus) - online cursus van de University of Michigan.
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - casestudy's van de University of Texas.
+
+## Opdracht
+
+[Schrijf een casestudy over data-ethiek](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

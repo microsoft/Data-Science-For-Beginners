@@ -11,6 +11,7 @@
 ## [Test înainte de curs](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Ce sunt datele?
+
 În viața de zi cu zi, suntem în permanență înconjurați de date. Textul pe care îl citești acum reprezintă date. Lista numerelor de telefon ale prietenilor tăi din smartphone reprezintă date, la fel ca ora afișată pe ceas. Ca oameni, lucrăm în mod natural cu date atunci când ne numărăm banii sau când le scriem prietenilor.
 
 Totuși, datele au devenit mult mai importante odată cu apariția calculatoarelor. Rolul principal al calculatoarelor este să efectueze calcule, dar au nevoie de date asupra cărora să opereze. Prin urmare, trebuie să înțelegem cum stochează și prelucrează calculatoarele datele.
@@ -33,6 +34,7 @@ Această definiție evidențiază următoarele aspecte importante ale științei
 > Un alt aspect important al științei datelor este că studiază cum pot fi colectate, stocate și prelucrate datele cu ajutorul calculatoarelor. În timp ce statistica ne oferă fundamentele matematice, știința datelor aplică concepte matematice pentru a extrage efectiv perspective din date.
 
 Una dintre modalitățile (atribuită lui [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) de a privi știința datelor este de a o considera o paradigmă științifică distinctă:
+
 * **Empirică**, în care ne bazăm în principal pe observații și pe rezultatele experimentelor
 * **Teoretică**, în care apar concepte noi pornind de la cunoștințele științifice existente
 * **Computațională**, în care descoperim principii noi pe baza unor experimente computaționale
@@ -45,51 +47,50 @@ Deoarece datele sunt omniprezente, și știința datelor este un domeniu vast, c
 <dl>
 <dt>Baze de date</dt>
 <dd>
-Un aspect esențial este <b>cum să stocăm</b> datele, adică cum să le structurăm astfel încât să poată fi prelucrate mai rapid. Există diferite tipuri de baze de date care stochează date structurate și nestructurate, pe care <a href="../../2-Working-With-Data/README.md">le vom analiza în cursul nostru</a>.
+Un aspect esențial de luat în considerare este <b>cum să stocăm</b> datele, adică modul în care le structurăm pentru a permite o procesare mai rapidă. Există diferite tipuri de baze de date care stochează date structurate și nestructurate, pe care <a href="../../2-Working-With-Data/README.md">le vom aborda în cadrul cursului nostru</a>.
 </dd>
 <dt>Big Data</dt>
 <dd>
-Adesea trebuie să stocăm și să prelucrăm cantități foarte mari de date cu o structură relativ simplă. Există abordări și instrumente speciale pentru a stoca aceste date distribuit pe un cluster de calculatoare și pentru a le prelucra eficient.
+De multe ori trebuie să stocăm și să procesăm cantități foarte mari de date cu o structură relativ simplă. Există abordări și instrumente speciale pentru a stoca aceste date în mod distribuit într-un cluster de calculatoare și pentru a le procesa eficient.
 </dd>
 <dt>Învățare automată</dt>
 <dd>
-O modalitate de a înțelege datele este să <b>construim un model</b> capabil să prezică un rezultat dorit. Dezvoltarea modelelor pe baza datelor se numește <b>învățare automată</b>. Poți consulta curriculumul nostru <a href="https://aka.ms/ml-beginners">Machine Learning for Beginners</a> pentru a afla mai multe despre acest subiect.
+O modalitate de a înțelege datele este să <b>construim un model</b> care să poată prezice rezultatul dorit. Dezvoltarea modelelor pe baza datelor se numește <b>învățare automată</b>. Puteți consulta și <a href="https://aka.ms/ml-beginners">Învățare automată pentru începători</a> programa noastră pentru a afla mai multe despre acest subiect.
 </dd>
 <dt>Inteligență artificială</dt>
 <dd>
-Inteligența artificială (AI) se bazează, de asemenea, pe date și presupune construirea unor modele de mare complexitate care imită procesele de gândire umane. Învățarea automată este o ramură a AI. Metodele AI ne permit adesea să transformăm date nestructurate (de exemplu, limbajul natural) în perspective structurate.
+Inteligența artificială (IA) dezvoltă sisteme care îndeplinesc sarcini precum raționamentul, percepția și procesarea limbajului. Unele abordări folosesc modele antrenate, iar altele reguli explicite. Învățarea automată este un domeniu al inteligenței artificiale. Aceste sisteme pot ajuta la extragerea de informații structurate din text sau imagini, însă predicțiile lor nu demonstrează o înțelegere asemănătoare celei umane.
 </dd>
 <dt>Vizualizare</dt>
 <dd>
-Cantitățile uriașe de date sunt de neînțeles pentru un om, dar, odată ce creăm vizualizări utile pe baza lor, le putem înțelege mai bine și putem trage concluzii. Prin urmare, este important să cunoaștem multe moduri de a vizualiza informațiile, subiect pe care îl vom aborda în <a href="../../3-Data-Visualization/README.md">Secțiunea 3</a> a cursului nostru. Printre domeniile conexe se numără și <b>infograficele</b>, precum și <b>interacțiunea om-calculator</b> în general. 
+Cantitățile enorme de date sunt de neînțeles pentru oameni, dar, odată ce creăm vizualizări utile folosind aceste date, le putem înțelege mai bine și putem trage câteva concluzii. Prin urmare, este important să cunoaștem numeroase modalități de a vizualiza informațiile — un subiect pe care îl vom aborda în <a href="../../3-Data-Visualization/README.md">Secțiunea 3</a> a cursului nostru. Domeniile conexe includ și <b>infograficele</b>, precum și <b>interacțiunea om-calculator</b> în general. 
 </dd>
 </dl>
 
 ## Tipuri de date
 
-După cum am menționat deja, datele sunt peste tot. Trebuie doar să le captăm în mod corespunzător!  Este util să distingem între datele **structurate** și cele **nestructurate** . Primele sunt de obicei reprezentate într-o formă bine structurată, adesea ca un tabel sau mai multe tabele, în timp ce celelalte sunt doar o colecție de fișiere. Uneori putem vorbi și despre date **semistructurate** , care au o anumită structură ce poate varia foarte mult.
+După cum am menționat deja, datele sunt pretutindeni. Este util să facem distincția între **structurate** și **nestructurate** reprezentări. Datele structurate urmează o schemă definită, adesea sub forma unui tabel sau a unei colecții de tabele. Conținutul nestructurat, precum proza sau o imagine, nu urmează direct o schemă tabelară. **semi-structurate** datele folosesc caracteristici precum câmpuri cu nume sau etichete, fără să aibă neapărat același aspect tabelar fix. Un fișier poate conține oricare dintre aceste reprezentări.
 
-| Structurate                                                                   | Semistructurate                                                                                | Nestructurate                            |
+| Structurate                                                                   | Semi-structurate                                                                                | Nestructurate                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Lista persoanelor cu numerele lor de telefon                                      | Pagini Wikipedia cu linkuri                                                                     | Textul Encyclopediei Britannica        |
-| Temperatura din toate încăperile unei clădiri, înregistrată în fiecare minut în ultimii 20 de ani | Colecție de articole științifice în format JSON, cu autori, data publicării și rezumat | Spațiu de fișiere partajat cu documente ale companiei     |
-| Date despre vârsta și genul tuturor persoanelor care intră în clădire                  | Pagini de internet                                                                                 | Flux video brut de la o cameră de supraveghere |
+| Listă de persoane cu numerele lor de telefon                                      | Pagini Wikipedia cu linkuri                                                                     | Textul Enciclopediei Britannica        |
+| Temperatura în toate încăperile unei clădiri, în fiecare minut, din ultimii 20 de ani | Colecție de lucrări științifice în format JSON, cu autori, data publicării și rezumat | Spațiu de stocare partajat cu documente corporative     |
+| Numărul vizitatorilor care intră într-o clădire, pe oră                              | Pagini de internet                                                                                 | Imagini utilizate cu permisiune             |
 
 ## De unde obținem date
 
 Există multe surse posibile de date și ar fi imposibil să le enumerăm pe toate! Totuși, să menționăm câteva dintre sursele obișnuite de date:
 
 * **Structurate**
-  - **Internetul obiectelor** (IoT), inclusiv datele provenite de la diferiți senzori, precum cei de temperatură sau presiune, oferă multe date utile. De exemplu, dacă o clădire de birouri este echipată cu senzori IoT, putem controla automat încălzirea și iluminatul pentru a reduce costurile. 
-  - **Sondaje** pe care le cerem utilizatorilor să le completeze după o achiziție sau după vizitarea unui site web.
-  - **Analiza comportamentului** ne poate ajuta, de exemplu, să înțelegem cât de mult explorează un utilizator un site și care este motivul tipic pentru care îl părăsește.
+  - **Internetul obiectelor** (IoT), inclusiv datele provenite de la diferiți senzori, cum ar fi senzorii de temperatură sau de presiune, oferă o mulțime de date utile. De exemplu, dacă o clădire de birouri este echipată cu senzori IoT, putem controla automat încălzirea și iluminatul pentru a minimiza costurile. 
+  - **Sondaje** pe care le rugăm pe utilizatori să le completeze după o achiziție sau după ce vizitează un site web.
+  - **Analiza comportamentului** poate, de exemplu, să ne ajute să înțelegem cât de mult explorează un utilizator un site și care este motivul obișnuit pentru care părăsește site-ul.
 * **Nestructurate**
-  - **Textele** pot fi o sursă bogată de informații, precum un **scor general al sentimentului**, sau cuvinte-cheie și semnificații extrase.
-  - **Imaginile** sau **materialele video**. O înregistrare de la o cameră de supraveghere poate fi folosită pentru a estima traficul rutier și a informa oamenii despre posibile ambuteiaje.
-  - De pe serverul web, **jurnalele** pot fi folosite pentru a înțelege care pagini ale site-ului nostru sunt vizitate cel mai des și pentru cât timp.
-* Semistructurate
-  - **Rețele sociale** Grafurile acestora pot fi surse excelente de date despre personalitatea utilizatorilor și eficiența lor potențială în răspândirea informațiilor.
-  - Când avem mai multe fotografii de la o petrecere, putem încerca să extragem date despre **dinamica grupului** construind un graf al persoanelor care se fotografiază împreună.
+  - **Textele** pot fi o sursă bogată de informații, cum ar fi un scor general al **sentimentului**, sau extragerea cuvintelor-cheie și a semnificației semantice.
+  - **Imagini** sau **videoclipuri**. Un videoclip de la o cameră de supraveghere poate fi folosit pentru a estima traficul de pe șosea și pentru a informa oamenii despre posibilele ambuteiaje.
+* **Semistructurate**
+  - Server web **jurnale**, precum înregistrările JSON, pot ajuta la numărarea solicitărilor către diferite pagini. Numai marcajul temporal al unei solicitări nu ne spune cât timp a citit cineva o pagină.
+  - **Înregistrările de pe rețelele sociale** pot descrie conexiuni și interacțiuni. Ele nu stabilesc personalitatea sau intențiile unei persoane. Colectați și analizați date personale numai în scopuri adecvate și cu permisiunea necesară.
 
 Cunoscând diferitele surse posibile de date, te poți gândi la diverse scenarii în care tehnicile de știință a datelor pot fi aplicate pentru a înțelege mai bine situația și a îmbunătăți procesele de afaceri. 
 
@@ -98,30 +99,30 @@ Cunoscând diferitele surse posibile de date, te poți gândi la diverse scenari
 În știința datelor, ne concentrăm pe următoarele etape ale parcursului datelor:
 
 <dl>
-<dt>1) Colectarea datelor</dt>
+<dt>1) Achiziția datelor</dt>
 <dd>
-Primul pas este colectarea datelor. Deși în multe cazuri poate fi un proces simplu, precum trimiterea datelor dintr-o aplicație web către o bază de date, uneori trebuie să folosim tehnici speciale. De exemplu, volumul datelor de la senzorii IoT poate fi copleșitor și este recomandat să folosim puncte de colectare cu stocare temporară, precum IoT Hub, pentru a colecta toate datele înainte de prelucrarea ulterioară.
+Primul pas este colectarea datelor. În multe cazuri, procesul poate fi simplu, de exemplu atunci când datele ajung într-o bază de date dintr-o aplicație web, însă uneori trebuie să folosim tehnici speciale. De exemplu, datele provenite de la senzorii IoT pot fi copleșitoare, așa că este o practică bună să folosim puncte de recepție cu tamponare, precum IoT Hub, pentru a colecta toate datele înainte de procesarea ulterioară.
 </dd>
 <dt>2) Stocarea datelor</dt>
 <dd>
-Stocarea datelor poate fi dificilă, mai ales când vorbim despre Big Data. Atunci când decidem cum să stocăm datele, este util să anticipăm modul în care am dori să le interogăm în viitor. Există mai multe moduri de a stoca datele:
+Stocarea datelor poate fi o provocare, mai ales când vorbim despre volume mari de date. Atunci când decidem cum să stocăm datele, este util să anticipăm modul în care am dori să le interogăm în viitor. Există mai multe modalități de stocare a datelor:
 <ul>
-<li>O bază de date relațională stochează o colecție de tabele și folosește un limbaj special numit SQL pentru a le interoga. De obicei, tabelele sunt organizate în grupuri numite scheme. În multe cazuri trebuie să convertim datele din forma originală pentru a se potrivi schemei.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">O bază de date NoSQL</a> precum <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, nu impune scheme datelor și permite stocarea unor date mai complexe, de exemplu documente JSON ierarhice sau grafuri. Totuși, bazele de date NoSQL nu dispun de capacitățile extinse de interogare ale SQL și nu pot impune integritatea referențială, adică regulile privind structurarea datelor în tabele și relațiile dintre tabele.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> este un tip de stocare folosit pentru colecții mari de date în formă brută, nestructurată. Data Lake este adesea folosit pentru Big Data, când toate datele nu încap pe un singur calculator și trebuie stocate și prelucrate de un cluster de servere. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> este formatul de date folosit adesea împreună cu Big Data.</li> 
+<li>O bază de date relațională stochează o colecție de tabele și folosește un limbaj special, numit SQL, pentru interogarea acestora. De obicei, tabelele sunt organizate în grupuri diferite, numite scheme. În multe cazuri, trebuie să convertim datele din forma lor inițială pentru a se potrivi schemei.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> sistemele pot stoca documente, perechi cheie-valoare, grafuri sau alte modele. De exemplu, Azure Cosmos DB for NoSQL stochează documente JSON și acceptă interogări asemănătoare celor SQL. Validarea schemei, îmbinările și constrângerile relaționale diferă de la un produs la altul; o schemă flexibilă nu elimină necesitatea validării datelor.</li>
+<li>Un <a href="https://en.wikipedia.org/wiki/Data_lake">lac de date</a> poate găzdui date structurate, semistructurate și nestructurate, în forma lor inițială sau prelucrată. Colecțiile mari pot necesita procesare distribuită. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, de exemplu, este un format orientat pe coloane pentru date tabulare structurate, stocate adesea într-un lac de date.</li>
 </ul>
 </dd>
-<dt>3) Prelucrarea datelor</dt>
+<dt>3) Procesarea datelor</dt>
 <dd>
-Aceasta este cea mai interesantă parte a parcursului datelor și presupune convertirea lor din forma originală într-o formă care poate fi folosită pentru vizualizare/antrenarea modelelor. Când lucrăm cu date nestructurate, precum texte sau imagini, poate fi necesar să folosim tehnici AI pentru a extrage <b>caracteristici</b> din date, transformându-le astfel într-o formă structurată.
+Aceasta este cea mai captivantă parte a parcursului datelor, care presupune transformarea datelor din forma lor inițială într-o formă care poate fi folosită pentru vizualizare/antrenarea modelului. Când lucrăm cu date nestructurate, precum textul sau imaginile, poate fi necesar să folosim tehnici de inteligență artificială pentru a extrage <b>caracteristici</b> din date, transformându-le astfel într-o formă structurată.
 </dd>
-<dt>4) Vizualizare / Interpretarea umană</dt>
+<dt>4) Vizualizare / Perspective umane</dt>
 <dd>
-Adesea, pentru a înțelege datele, trebuie să le vizualizăm. Având la dispoziție numeroase tehnici de vizualizare, putem găsi reprezentarea potrivită pentru a obține o perspectivă utilă. Deseori, un specialist în știința datelor trebuie să se „joace cu datele”, vizualizându-le de mai multe ori și căutând relații. Putem folosi și tehnici statistice pentru a testa o ipoteză sau a demonstra o corelație între diferite date.   
+Adesea, pentru a înțelege datele, trebuie să le vizualizăm. Diferitele vizualizări pot scoate la iveală tipare, lacune sau valori surprinzătoare. Tehnicile statistice ajută la evaluarea ipotezelor și la cuantificarea asocierilor, însă o corelație observată nu demonstrează existența unei relații cauzale.
 </dd>
 <dt>5) Antrenarea unui model predictiv</dt>
 <dd>
-Deoarece scopul final al științei datelor este să putem lua decizii pe baza datelor, putem folosi tehnici de <a href="http://github.com/microsoft/ml-for-beginners">învățare automată</a> pentru a construi un model predictiv. Îl putem folosi apoi pentru a face predicții pe baza unor seturi noi de date cu structuri similare.
+Deoarece scopul final al științei datelor este să putem lua decizii pe baza datelor, putem dori să folosim tehnicile de <a href="http://github.com/microsoft/ml-for-beginners">învățare automată</a> pentru a construi un model predictiv. Apoi îl putem folosi pentru a face predicții pe baza unor seturi noi de date cu structuri similare.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Putem începe prin a întreba „Ce poate fi digitalizat?”. Cea mai simplă mo
 
 Când începem să analizăm rezultatele testelor cu variante multiple, putem încerca să determinăm ce concepte le este greu elevilor să înțeleagă și să folosim aceste informații pentru a îmbunătăți conținutul. Pentru a face acest lucru, trebuie să concepem testele astfel încât fiecare întrebare să corespundă unui anumit concept sau unei anumite unități de cunoștințe.
 
-Dacă vrem să complicăm și mai mult lucrurile, putem reprezenta grafic timpul petrecut pentru fiecare modul în funcție de categoria de vârstă a elevilor. Am putea descoperi că, pentru anumite categorii de vârstă, este nevoie de un timp nejustificat de lung pentru a parcurge modulul sau că elevii abandonează înainte de a-l finaliza. Acest lucru ne poate ajuta să oferim recomandări de vârstă pentru modul și să reducem nemulțumirea oamenilor cauzată de așteptări greșite.
+Am putea compara și tiparele de finalizare în funcție de condițiile de învățare, cum ar fi tipul dispozitivului sau accesul la un spațiu liniștit pentru studiu, atunci când aceste informații pot fi colectate în mod corespunzător. Timpul necesar pentru finalizare nu măsoară capacitatea: experiența anterioară, accesibilitatea, întreruperile și conectivitatea pot influența toate acest rezultat. Combinați aceste măsurători cu feedbackul oferit voluntar de cursanți înainte de a modifica cursul, în loc să excludeți cursanții pe baza vârstei sau a unei alte categorii demografice.
+
+## Obiective de învățare și condiții preliminare
+
+Veți descrie procesul de știință a datelor, veți distinge o observație de o concluzie justificată și veți urmări un exemplu de text de la colectare la vizualizare. Nu sunt necesare cunoștințe anterioare de statistică; cunoștințele de bază de Python sunt utile pentru notebookul opțional. Folosiți principalul [ghid de instalare](../../INSTALLATION.md).
+
+Înainte de a colecta date, identificați un scop, permisiunile și perioada de păstrare. O analiză utilă se poate încheia cu o vizualizare clară sau cu o decizie; antrenarea unui model predictiv nu este întotdeauna necesară.
 
 ## 🚀 Provocare
+
+### Configurare și rezultat așteptat
+
+Urmați ghidul de [instalare din rădăcină](../../INSTALLATION.md) și instalați dependențele acestuia înainte de a selecta nucleul notebookului. Rulați fiecare notebook din propriul director. Accesul live la Wikipedia este necesar în mod implicit; notebookul explică cum să furnizați un articol HTML salvat cu `WIKIPEDIA_HTML` când nu aveți conexiune la internet. Un articol indisponibil reprezintă un pas de achiziție blocat, nu o analiză reușită cu rezultate goale.
+
+Notebookul produce text de articol nenul, scoruri ale cuvintelor-cheie, o diagramă cu bare și un nor de cuvinte în `outputs` (sau `COURSE_OUTPUT_DIR`). Nu suprascrie niciodată ilustrația urmărită. Notebookul de [referință](solution/notebook.ipynb) analizează învățarea automată; clasamentele depind de articolul preluat. Comparați cel puțin trei expresii și explicați de ce scorul unui cuvânt-cheie nu este o concluzie științifică.
 
 În această provocare, vom încerca să găsim concepte relevante pentru domeniul Științei Datelor analizând texte. Vom descărca și prelucra textul unui articol Wikipedia despre Știința Datelor, apoi vom crea un nor de cuvinte precum acesta:
 

@@ -1,22 +1,24 @@
-# Vizualizuojame proporcijas
+# Proporcijų vaizdavimas
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Vizualizuojame proporcijas - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Proporcijų vaizdavimas – _Sketchnote autorė [@nitya](https://twitter.com/nitya)_ |
 
-Šioje pamokoje naudosite kitą gamtos tematikos duomenų rinkinį, kad vizualizuotumėte proporcijas, pavyzdžiui, kiek skirtingų grybų rūšių yra tam tikrame duomenų rinkinyje apie grybus. Panagrinėkime šiuos įdomius grybus naudodami duomenų rinkinį iš Audubon, kuriame pateikiama informacija apie 23 rūšis grybų su lakšteliais iš Agaricus ir Lepiota šeimų. Eksperimentuosite su skaniais vizualizacijų tipais, tokiais kaip:
+Šioje pamokoje vaizduosite **proporcijas**: kategorijų skaičių, padalytą iš bendro stebėjimų skaičiaus. Agaricus/Lepiota grybų duomenų rinkinyje yra 8 124 hipotetiniai mėginiai ir 23 stulpeliai. Eilučių skaičius nereiškia skirtingų rūšių skaičiaus ir nėra jų gausos gamtoje įvertis.
 
-- Pyrago diagramos 🥧
-- Spurgos diagramos 🍩
-- Vaflių diagramos 🧇
+Šie mėginiai skirti duomenų analizei mokytis, o ne spręsti, ar tikrą grybą saugu valgyti. Palyginsite tris būdus, kaip pavaizduoti visumos dalis:
 
-> 💡 Labai įdomus projektas, vadinamas [Charticulator](https://charticulator.com) iš Microsoft Research, siūlo nemokamą „drag and drop“ sąsają duomenų vizualizacijoms. Viename iš jų mokymų taip pat naudojamas šis grybų duomenų rinkinys! Taigi galite tyrinėti duomenis ir tuo pačiu metu mokytis naudotis biblioteka: [Charticulator tutorial](https://charticulator.com/tutorials/tutorial4.html).
+- Skritulinės diagramos 🥧
+- Žiedinės diagramos 🍩
+- Vaflinės diagramos 🧇
 
-## [Prieš paskaitą - testas](https://ff-quizzes.netlify.app/en/ds/quiz/20)
+> 💡 Naudokite šios pamokos Matplotlib ir PyWaffle pavyzdžius grybų duomenų rinkiniui tyrinėti. „Microsoft“ [Charticulator saugykla](https://github.com/microsoft/charticulator) yra archyvuota; jos istorinės mokymo priemonės nėra būtina ar prižiūrima mokymosi kelio dalis.
 
-## Susipažinkite su savo grybais 🍄
+## [Testas prieš pamoką](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-Grybai yra labai įdomūs. Importuokime duomenų rinkinį, kad juos išnagrinėtume:
+## Susipažinkite su grybais 🍄
+
+Grybai labai įdomūs. Importuokime duomenų rinkinį ir jį išnagrinėkime:
 
 ```python
 import pandas as pd
@@ -24,17 +26,18 @@ import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
 ```
-Atspausdinama lentelė su puikiais duomenimis analizei:
+
+Išvedama lentelė su puikiais analizės duomenimis:
 
 
-| klasė     | kepurėlės forma | kepurėlės paviršius | kepurėlės spalva | mėlynės | kvapas    | lakštelių tvirtinimas | lakštelių tarpai | lakštelių dydis | lakštelių spalva | kotelio forma | kotelio šaknis | kotelio paviršius virš žiedo | kotelio paviršius po žiedu | kotelio spalva virš žiedo | kotelio spalva po žiedu | šydo tipas | šydo spalva | žiedų skaičius | žiedo tipas | sporų atspaudo spalva | populiacija | buveinė |
-| --------- | -------------- | ------------------- | ---------------- | ------- | -------- | -------------------- | ---------------- | -------------- | ---------------- | ------------- | ------------- | -------------------------- | -------------------------- | ------------------------ | ------------------------ | --------- | ---------- | ------------- | --------- | --------------------- | ---------- | ------- |
-| Nuodingas | Išgaubta       | Lygi                | Ruda             | Mėlynės | Aitrus   | Laisvas              | Tankus           | Siauras         | Juoda            | Platėjantis   | Lygi          | Lygi                     | Lygi                     | Balta                   | Balta                   | Dalinis   | Balta      | Vienas        | Pakabukas | Juoda                 | Išsibarstę  | Miestas |
-| Valgomas  | Išgaubta       | Lygi                | Geltona          | Mėlynės | Migdolų | Laisvas              | Tankus           | Platus          | Juoda            | Platėjantis   | Klubas        | Lygi                     | Lygi                     | Balta                   | Balta                   | Dalinis   | Balta      | Vienas        | Pakabukas | Ruda                  | Daugybė     | Žolės   |
-| Valgomas  | Varpelis       | Lygi                | Balta            | Mėlynės | Anyžinis | Laisvas              | Tankus           | Platus          | Ruda             | Platėjantis   | Klubas        | Lygi                     | Lygi                     | Balta                   | Balta                   | Dalinis   | Balta      | Vienas        | Pakabukas | Ruda                  | Daugybė     | Pievos  |
-| Nuodingas | Išgaubta       | Žvynuota            | Balta            | Mėlynės | Aitrus   | Laisvas              | Tankus           | Siauras         | Ruda             | Platėjantis   | Lygi          | Lygi                     | Lygi                     | Balta                   | Balta                   | Dalinis   | Balta      | Vienas        | Pakabukas | Juoda                 | Išsibarstę  | Miestas |
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
+| --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
 
-Iškart pastebite, kad visi duomenys yra tekstiniai. Turėsite konvertuoti šiuos duomenis, kad galėtumėte juos naudoti diagramoje. Dauguma duomenų iš tiesų yra pateikti kaip objektas:
+Stulpeliai aprašo kategorijas tekstu. Norėdami nubraižyti proporcijas, suskaičiuokite kiekvienos kategorijos eilutes; kategorijų pavadinimams nereikia priskirti savavališkų skaičių. Kurso mokomojoje pandas 2.3 aplinkoje šiuose tekstiniuose stulpeliuose naudojamas `object` dtype (duomenų tipas):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
@@ -51,7 +54,8 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
 ```
-Paimkite šiuos duomenis ir konvertuokite „klasės“ stulpelį į kategoriją:
+
+Naujesnės pandas versijos gali nustatyti specialų string duomenų tipą, todėl aukščiau pateiktas sąrašas gali skirtis. Toliau pateikta pasirenkama konversija pakeičia aptiktų tekstinių stulpelių tipą į pandas `category` dtype; skaičiavimo veiksmai tinka ir tekstiniams, ir kategoriniams stulpeliams.
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
@@ -59,47 +63,52 @@ mushrooms[cols] = mushrooms[cols].astype('category')
 ```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
 ```
 
-Dabar, jei atspausdinsite grybų duomenis, pamatysite, kad jie buvo suskirstyti į kategorijas pagal nuodingų/valgomų grybų klasę:
+`edibleclass` yra nauja sugrupuota suvestinė pagal valgomumo/ir nuodingumo klases; pradinės `mushrooms` eilutės lieka pasiekiamos. `count()` kiekviename stulpelyje suskaičiuoja netrūkstamus įrašus. Šiuo atveju skaičiai sutampa, nes diagramoms naudojamuose stulpeliuose nėra trūkstamų įrašų.
 
 
-|           | kepurėlės forma | kepurėlės paviršius | kepurėlės spalva | mėlynės | kvapas | lakštelių tvirtinimas | lakštelių tarpai | lakštelių dydis | lakštelių spalva | kotelio forma | ... | kotelio paviršius po žiedu | kotelio spalva virš žiedo | kotelio spalva po žiedu | šydo tipas | šydo spalva | žiedų skaičius | žiedo tipas | sporų atspaudo spalva | populiacija | buveinė |
-| --------- | -------------- | ------------------- | ---------------- | ------- | ------ | -------------------- | ---------------- | -------------- | ---------------- | ------------- | --- | -------------------------- | ------------------------ | ------------------------ | --------- | ---------- | ------------- | --------- | --------------------- | ---------- | ------- |
-| klasė     |                |                     |                  |         |        |                      |                  |                |                  |               |     |                          |                        |                        |           |            |               |           |                     |            |         |
-| Valgomas  | 4208           | 4208               | 4208             | 4208    | 4208   | 4208                | 4208             | 4208           | 4208             | 4208          | ... | 4208                     | 4208                   | 4208                   | 4208      | 4208       | 4208          | 4208      | 4208                 | 4208       | 4208    |
-| Nuodingas | 3916           | 3916               | 3916             | 3916    | 3916   | 3916                | 3916             | 3916           | 3916             | 3916          | ... | 3916                     | 3916                   | 3916                   | 3916      | 3916       | 3916          | 3916      | 3916                 | 3916       | 3916    |
+| Klasė | Mėginių skaičius | Dalis iš 8 124 mėginių |
+| --- | ---: | ---: |
+| Valgomi | 4,208 | 51.8% |
+| Nuodingi | 3,916 | 48.2% |
 
-Jei laikysitės šioje lentelėje pateiktos tvarkos, kad sukurtumėte klasės kategorijos etiketes, galėsite sukurti pyrago diagramą:
+Šioje kompaktiškoje lentelėje apibendrinami toliau naudojami skaičiai. Pradiniame `population` stulpelyje yra kategorijų žymos, pavyzdžiui, „Scattered“; `edibleclass['population']` pateikiamas **netrūkstamų įrašų skaičius**, o ne išmatuota grybų populiacija.
 
-## Pyragas!
+Jei kurdami klasių kategorijų žymas laikysitės šioje lentelėje pateiktos tvarkos, galėsite sudaryti skritulinę diagramą:
+
+## Skritulinės diagramos!
+
+Skritulinė **diagrama** apskritimą padalija į dalis, proporcingas skaičiams. Naudokite kategorijas, kurios viena kitos nedengia ir kartu sudaro nurodytą visumą. Šalia diagramos pateikite skaičių lentelę, kad skaitytojams nereikėtų vertinti reikšmių pagal skritulio dalių kampus.
 
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
 ```
-Štai pyrago diagrama, rodanti šių duomenų proporcijas pagal šias dvi grybų klases. Labai svarbu teisingai nustatyti etikečių tvarką, ypač čia, todėl būtinai patikrinkite tvarką, kuria kuriamas etikečių masyvas!
 
-![pyrago diagrama](../../../../3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png)
+Štai skritulinė diagrama, kurioje pavaizduotos šių duomenų proporcijos pagal dvi grybų klases. Čia ypač svarbu teisingai nustatyti žymų tvarką, todėl būtinai patikrinkite, kokia tvarka sudaromas žymų masyvas!
 
-## Spurgos!
+![skritulinė diagrama](../../../../translated_images/lt/pie1-wb.e201f2fcc3354131.webp)
 
-Šiek tiek vizualiai įdomesnė pyrago diagrama yra spurgos diagrama, tai yra pyrago diagrama su skylute viduryje. Pažvelkime į mūsų duomenis naudodami šį metodą.
+## Žiedinės diagramos!
 
-Pažvelkite į įvairias buveines, kuriose auga grybai:
+Žiedinė diagrama – kiek įdomiau atrodanti skritulinė diagrama su skyle viduryje. Pažvelkime į savo duomenis šiuo būdu.
+
+Pažvelkite į įvairias grybų augavietes:
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
 ```
-Čia grupuojate savo duomenis pagal buveinę. Yra 7 išvardytos buveinės, todėl naudokite jas kaip etiketes savo spurgos diagramai:
+
+Čia grupuojate duomenis pagal augavietę. Išvardytos 7 augavietės, tad naudokite jas kaip žiedinės diagramos žymas:
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -114,67 +123,64 @@ plt.title('Mushroom Habitats')
 plt.show()
 ```
 
-![spurgos diagrama](../../../../3-Data-Visualization/11-visualization-proportions/images/donut-wb.png)
+![žiedinė diagrama](../../../../translated_images/lt/donut-wb.be3c12a22712302b.webp)
 
-Šis kodas nupiešia diagramą ir centrinį apskritimą, tada prideda tą centrinį apskritimą į diagramą. Redaguokite centrinio apskritimo plotį pakeisdami „0.40“ į kitą reikšmę.
+Šis kodas skritulinės diagramos centre uždeda baltą apskritimą. Pakeiskite `0.40` norėdami koreguoti skylės spindulį, o ne pagrindines proporcijas. Kai kategorijų yra septynios, horizontali stulpelinė diagrama su žymomis dažnai leidžia jas palyginti lengviau nei skritulio dalys.
 
-Spurgos diagramas galima koreguoti įvairiais būdais, kad pakeistumėte etiketes. Etiketės ypač gali būti paryškintos, kad būtų lengviau jas perskaityti. Sužinokite daugiau [dokumentacijoje](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
+Žiedines diagramas galima įvairiai pritaikyti keičiant žymas. Ypač žymas galima paryškinti, kad jas būtų lengviau perskaityti. Daugiau informacijos rasite [dokumentacijoje](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
-Dabar, kai žinote, kaip grupuoti savo duomenis ir juos rodyti kaip pyrago ar spurgos diagramą, galite tyrinėti kitus diagramų tipus. Išbandykite vaflių diagramą, kuri yra tiesiog kitoks būdas tyrinėti kiekius.
-## Vafliai!
+Dabar jau žinote, kaip grupuoti duomenis ir vaizduoti juos skritulinėje arba žiedinėje diagramoje. Galite išbandyti ir kitų tipų diagramas. Pabandykite vaflinę diagramą – tai tiesiog kitoks kiekio vaizdavimo būdas.
 
-„Vaflio“ tipo diagrama yra kitoks būdas vizualizuoti kiekius kaip 2D kvadratų masyvą. Pabandykite vizualizuoti skirtingus grybų kepurėlių spalvų kiekius šiame duomenų rinkinyje. Norėdami tai padaryti, turite įdiegti pagalbinę biblioteką, vadinamą [PyWaffle](https://pypi.org/project/pywaffle/) ir naudoti Matplotlib:
+## Vaflinės diagramos!
 
-```python
-pip install pywaffle
-```
+Vaflinėje diagramoje proporcijos vaizduojamos kvadratėlių tinkleliu. Naudokite [PyWaffle](https://pywaffle.readthedocs.io/) iš [bendros kurso aplinkos](../../INSTALLATION.md); paruoškite ją prieš atidarydami bloknotą, o ne diekite paketus analizės langeliuose.
 
-Pasirinkite duomenų segmentą grupavimui:
+Pasirinkite duomenų dalį, kurią norite sugrupuoti:
 
 ```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
 ```
 
-Sukurkite vaflio diagramą, sukurdami etiketes ir tada grupuodami savo duomenis:
+Sukurkite vaflinę diagramą: nurodykite žymas, tada sugrupuokite duomenis:
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
 ```
 
-Naudodami vaflio diagramą, galite aiškiai matyti grybų kepurėlių spalvų proporcijas šiame duomenų rinkinyje. Įdomu tai, kad yra daug grybų su žaliomis kepurėlėmis!
+Kiekviena iš 1 000 plytelių atitinka maždaug 0,1 % stebėjimų. Suapvalinus tikslias kvotas žemyn ir likusias plyteles priskyrus didžiausioms trupmeninėms liekanoms, bendras skaičius išlieka lygiai 1 000; kiekvienos kategorijos plytelių skaičius nuo tikslios jos dalies skiriasi mažiau nei viena plytele. Žymos ir spalvos atitinka tą patį kategorijos indeksą, todėl jų atitikimas negali nepastebimai pakisti. Šie hipotetiniai mėginiai skirti analizei, o ne patarimams apie grybų valgomumą.
 
-![vaflio diagrama](../../../../3-Data-Visualization/11-visualization-proportions/images/waffle.png)
+![vaflinė diagrama](../../../../translated_images/lt/waffle.5455dbae4ccf17d5.webp)
 
-✅ Pywaffle palaiko piktogramas diagramose, kurios naudoja bet kokią piktogramą, esančią [Font Awesome](https://fontawesome.com/). Eksperimentuokite, kad sukurtumėte dar įdomesnę vaflio diagramą, naudodami piktogramas vietoj kvadratų.
+✅ PyWaffle taip pat palaiko piktogramas iš kartu pateikiamų Font Awesome išteklių; galimos piktogramos priklauso nuo įdiegtos versijos. Jei išbandysite piktogramas, išlaikykite vienodą jų dydį ir šalia pateikite skaičius arba procentus, o ne pasikliaukite vien spalvomis.
 
-Šioje pamokoje išmokote tris būdus vizualizuoti proporcijas. Pirmiausia turite grupuoti savo duomenis į kategorijas, o tada nuspręsti, kuris būdas geriausiai tinka duomenims rodyti - pyragas, spurga ar vaflis. Visi yra skanūs ir suteikia vartotojui greitą duomenų rinkinio vaizdą.
+Išbandėte tris būdus visumos dalims pavaizduoti. Prieš rinkdamiesi vieną iš jų, patikrinkite, ar kategorijos nesutampa ir ar jų skaičiai sudaro nurodytą bendrą sumą. Pateikite tikslius skaičius, o kai svarbiau tiksliai palyginti reikšmes, rinkitės stulpelinę diagramą, o ne visumos dalių vaizdą.
 
 ## 🚀 Iššūkis
 
-Pabandykite atkurti šias skanias diagramas [Charticulator](https://charticulator.com).
-## [Po paskaitos - testas](https://ff-quizzes.netlify.app/en/ds/quiz/21)
+Naudodami Matplotlib palyginkite tuos pačius kategorijų skaičius skritulinėje ir stulpelinėje diagramose. Išlaikykite vienodas kategorijų žymas ir spalvas bei paaiškinkite, kurioje diagramoje lengviau palyginti nedidelius skirtumus.
+
+## [Testas po pamokos](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Kartais nėra akivaizdu, kada naudoti pyrago, spurgos ar vaflio diagramą. Štai keletas straipsnių šia tema:
+Kartais neaišku, kada rinktis skritulinę, žiedinę ar vaflinę diagramą. Štai keletas straipsnių šia tema:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -184,12 +190,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Atlikite tyrimus, kad rastumėte daugiau informacijos apie šį sudėtingą sprendimą.
+Pasidomėkite ir raskite daugiau informacijos apie šį sudėtingą pasirinkimą.
+
 ## Užduotis
 
-[Pabandykite tai Excel](assignment.md)
+[Išbandykite programoje „Excel“](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

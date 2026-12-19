@@ -1,62 +1,70 @@
-# Arbeiten mit Daten: Nicht-relationale Daten
+# Arbeiten mit Daten: Nichtrelationale Daten
 
 |![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/de/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
-|Arbeiten mit NoSQL-Daten - _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
+|Arbeiten mit NoSQL-Daten – _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
 
-## [Quiz vor der Vorlesung](https://ff-quizzes.netlify.app/en/ds/quiz/10)
+## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ds/quiz/10)
 
-Daten sind nicht auf relationale Datenbanken beschränkt. Diese Lektion konzentriert sich auf nicht-relationale Daten und behandelt die Grundlagen von Tabellenkalkulationen und NoSQL.
+Daten sind nicht auf relationale Datenbanken beschränkt. In dieser Lektion geht es um nichtrelationale Daten und die Grundlagen von Tabellenkalkulationen und NoSQL.
+
+## Lernziele und Voraussetzungen
+
+Aufbauend auf Lektion 05 vergleichen Sie tabellarische Arbeitsmappen mit JSON-Dokumenten, berechnen Gewinne mithilfe von Zellbezügen und filtern Dokumentfelder. Für die Tabellenkalkulationsübung benötigen Sie Excel oder LibreOffice Calc. Für die optionale lokale Cosmos DB-Übung gelten die unten aufgeführten plattformspezifischen Anforderungen; ein Azure-Abonnement ist nicht erforderlich.
 
 ## Tabellenkalkulationen
 
-Tabellenkalkulationen sind eine beliebte Methode, um Daten zu speichern und zu analysieren, da sie weniger Aufwand für die Einrichtung und den Einstieg erfordern. In dieser Lektion lernen Sie die grundlegenden Bestandteile einer Tabellenkalkulation sowie Formeln und Funktionen kennen. Die Beispiele werden mit Microsoft Excel illustriert, aber die meisten Teile und Themen haben ähnliche Namen und Schritte im Vergleich zu anderer Tabellenkalkulationssoftware.
+Tabellenkalkulationen sind eine vertraute Möglichkeit, Daten zu speichern und zu erkunden, ohne zuvor eine Datenbank einrichten zu müssen. In dieser Lektion lernen Sie ihre grundlegenden Bestandteile, Formeln und Funktionen kennen. Die Beispiele verwenden Microsoft Excel; andere Tabellenkalkulationsprogramme bieten oft ähnliche Funktionen unter anderen Namen.
 
-![Eine leere Microsoft Excel-Arbeitsmappe mit zwei Arbeitsblättern](../../../../2-Working-With-Data/06-non-relational/images/parts-of-spreadsheet.png)
+![Eine leere Microsoft-Excel-Arbeitsmappe mit zwei Arbeitsblättern](../../../../translated_images/de/parts-of-spreadsheet.120711c82aa18a45.webp)
 
-Eine Tabellenkalkulation ist eine Datei und wird im Dateisystem eines Computers, Geräts oder cloudbasierten Dateisystems zugänglich sein. Die Software selbst kann browserbasiert oder eine Anwendung sein, die auf einem Computer installiert oder als App heruntergeladen werden muss. In Excel werden diese Dateien auch als **Arbeitsmappen** definiert, und diese Terminologie wird im weiteren Verlauf dieser Lektion verwendet.
+Eine Tabellenkalkulation ist eine Datei, die im Dateisystem eines Computers, Geräts oder eines cloudbasierten Dateisystems verfügbar ist. Die Software selbst kann browserbasiert sein oder eine Anwendung, die auf einem Computer installiert oder als App heruntergeladen werden muss. In Excel werden diese Dateien auch als **Arbeitsmappen** bezeichnet; diese Bezeichnung wird im weiteren Verlauf dieser Lektion verwendet.
 
-Eine Arbeitsmappe enthält ein oder mehrere **Arbeitsblätter**, die durch Tabs gekennzeichnet sind. Innerhalb eines Arbeitsblatts befinden sich Rechtecke, sogenannte **Zellen**, die die eigentlichen Daten enthalten. Eine Zelle ist der Schnittpunkt einer Zeile und einer Spalte, wobei die Spalten mit alphabetischen Zeichen und die Zeilen numerisch gekennzeichnet sind. Einige Tabellenkalkulationen enthalten Kopfzeilen in den ersten Zeilen, um die Daten in einer Zelle zu beschreiben.
+Eine Arbeitsmappe enthält ein oder mehrere **Arbeitsblätter**, die jeweils durch eine Registerkarte gekennzeichnet sind. Ein Arbeitsblatt enthält **Zellen**, in denen Werte oder Formeln stehen. Eine Zelle ist der Schnittpunkt einer Zeile und einer Spalte: Spalten sind mit Buchstaben, Zeilen mit Zahlen gekennzeichnet. Zum Beispiel ist `B3` die Zelle in Spalte B, Zeile 3. Kopfzellen beschreiben, was die Werte in einer Zeile oder Spalte bedeuten.
 
-Mit diesen grundlegenden Elementen einer Excel-Arbeitsmappe verwenden wir ein Beispiel aus [Microsoft Templates](https://templates.office.com/), das sich auf ein Inventar konzentriert, um weitere Teile einer Tabellenkalkulation zu erläutern.
+Um diese Konzepte zu üben, verwenden wir das mitgelieferte Inventarbeispiel, das ursprünglich über [Microsoft-Vorlagen](https://templates.office.com/).
 
-### Verwaltung eines Inventars
+### Inventar verwalten 
 
-Die Tabellenkalkulationsdatei namens "InventoryExample" ist eine formatierte Tabelle von Artikeln innerhalb eines Inventars, die drei Arbeitsblätter enthält, deren Tabs mit "Inventory List", "Inventory Pick List" und "Bin Lookup" beschriftet sind. Zeile 4 des Arbeitsblatts "Inventory List" ist die Kopfzeile, die den Wert jeder Zelle in der Kopfspalte beschreibt.
+Die Tabellendatei „InventoryExample“ enthält eine formatierte Inventarliste mit drei Arbeitsblättern, deren Registerkarten „Inventory List“, „Inventory Pick List“ und „Bin Lookup“ heißen. Zeile 4 des Arbeitsblatts „Inventory List“ ist die Kopfzeile und beschreibt, wofür die einzelnen Zellen in den Spalten stehen.
 
-![Eine hervorgehobene Formel aus einer Beispiel-Inventarliste in Microsoft Excel](../../../../2-Working-With-Data/06-non-relational/images/formula-excel.png)
+Öffnen Sie eine Kopie von `InventoryExample.xltm` in Excel mit **deaktivierten Makros**. Für die Übung zum Lesen von Formeln ist kein VBA erforderlich. Prüfen Sie in LibreOffice Calc die Formeln, rechnen Sie jedoch mit einigen Formatierungsunterschieden. Weder das Laden der Datei noch das Anzeigen eines zwischengespeicherten Werts bestätigt, dass die Formeln neu berechnet wurden.
 
-Es gibt Fälle, in denen der Wert einer Zelle von den Werten anderer Zellen abhängt, um ihren Wert zu generieren. Die Inventarliste-Tabelle verfolgt die Kosten jedes Artikels im Inventar, aber was ist, wenn wir den Gesamtwert des Inventars wissen möchten? [**Formeln**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) führen Aktionen auf Zellenwerten aus und werden verwendet, um die Kosten des Inventars in diesem Beispiel zu berechnen. Diese Tabelle verwendet eine Formel in der Spalte "Inventory Value", um den Wert jedes Artikels zu berechnen, indem die Menge unter der Kopfzeile "QTY" mit den Kosten unter der Kopfzeile "COST" multipliziert wird. Durch Doppelklicken oder Hervorheben einer Zelle wird die Formel angezeigt. Sie werden feststellen, dass Formeln mit einem Gleichheitszeichen beginnen, gefolgt von der Berechnung oder Operation.
+![Eine hervorgehobene Formel aus einer beispielhaften Inventarliste in Microsoft Excel](../../../../translated_images/de/formula-excel.ad1068c220892f5e.webp)
 
-![Eine hervorgehobene Funktion aus einer Beispiel-Inventarliste in Microsoft Excel](../../../../2-Working-With-Data/06-non-relational/images/function-excel.png)
+Manchmal hängt der Wert einer Zelle von den Werten anderer Zellen ab. Die Tabelle „Inventory List“ erfasst die Kosten aller Artikel im Inventar. Was aber, wenn wir den Wert des gesamten Inventars wissen möchten? [**Formeln**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) führen Aktionen mit Zelldaten aus und werden in diesem Beispiel verwendet, um die Kosten des Inventars zu berechnen. In der Spalte „Inventory Value“ wurde eine Formel verwendet, um den Wert jedes Artikels zu berechnen, indem die Menge unter der Überschrift „QTY“ mit den Kosten aus den Zellen unter der Überschrift „COST“ multipliziert wird. Wenn Sie auf eine Zelle doppelklicken oder sie markieren, wird die Formel angezeigt. Sie werden feststellen, dass Formeln mit einem Gleichheitszeichen beginnen, auf das die Berechnung oder Operation folgt. 
 
-Wir können eine weitere Formel verwenden, um alle Werte der Spalte "Inventory Value" zusammenzuzählen und den Gesamtwert zu erhalten. Dies könnte durch das Addieren jeder Zelle berechnet werden, aber das kann eine mühsame Aufgabe sein. Excel verfügt über [**Funktionen**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89), also vordefinierte Formeln, um Berechnungen auf Zellenwerten durchzuführen. Funktionen erfordern Argumente, die die erforderlichen Werte sind, um diese Berechnungen durchzuführen. Wenn Funktionen mehr als ein Argument benötigen, müssen diese in einer bestimmten Reihenfolge aufgelistet werden, da die Funktion sonst möglicherweise nicht den richtigen Wert berechnet. Dieses Beispiel verwendet die SUM-Funktion und verwendet die Werte der Spalte "Inventory Value" als Argument, um die Gesamtsumme zu berechnen, die unter Zeile 3, Spalte B (auch als B3 bezeichnet) aufgeführt ist.
+![Eine hervorgehobene Funktion aus einer beispielhaften Inventarliste in Microsoft Excel](../../../../translated_images/de/function-excel.be2ae4feddc10ca0.webp)
+
+Um die Spalte „Inventory Value“ zu summieren, verwenden Sie Excels [**SUM-Funktion**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89). Eine Funktion ist eine benannte Berechnung; ihre **Argumente** sind die Werte oder Zellbereiche, die sie verwendet. Zum Beispiel `=SUM(D5:D10)` addiert die Werte in den Zellen D5 bis D10. Prüfen Sie im Inventarbeispiel die Formel in `B3` um zu sehen, welche Zellen mit Inventarwerten in die Summe einfließen.
 
 ## NoSQL
 
-NoSQL ist ein Sammelbegriff für die verschiedenen Möglichkeiten, nicht-relationale Daten zu speichern, und kann als "non-SQL", "non-relational" oder "not only SQL" interpretiert werden. Diese Art von Datenbanksystemen kann in vier Typen kategorisiert werden.
+NoSQL ist ein Oberbegriff für die verschiedenen Arten, nichtrelationale Daten zu speichern. Der Begriff kann als „non-SQL“, „nichtrelational“ oder „nicht nur SQL“ verstanden werden. Diese Datenbanksysteme lassen sich in vier Typen einteilen.
 
-![Grafische Darstellung eines Key-Value-Datenspeichers mit 4 eindeutigen numerischen Schlüsseln, die jeweils mit verschiedenen Werten verknüpft sind](../../../../2-Working-With-Data/06-non-relational/images/kv-db.png)
-> Quelle: [Michał Białecki Blog](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
+![Grafische Darstellung eines Schlüssel-Wert-Datenspeichers mit vier unterschiedlichen numerischen Schlüsseln, denen jeweils unterschiedliche Werte zugeordnet sind](../../../../translated_images/de/kv-db.e8f2b75686bbdfcb.webp)
+> Quelle: [Michał Białeckis Blog](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
 
-[Key-Value](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores)-Datenbanken verknüpfen eindeutige Schlüssel, die als eindeutige Kennung mit einem Wert verbunden sind. Diese Paare werden mithilfe einer [Hash-Tabelle](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) mit einer geeigneten Hash-Funktion gespeichert.
+[Schlüssel-Wert-](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) Datenbanken ordnen eindeutigen Schlüsseln, die als eindeutige Kennungen dienen, jeweils einen Wert zu. Diese Paare werden mithilfe einer [Hashtabelle](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) mit einer geeigneten Hashfunktion gespeichert.
 
-![Grafische Darstellung eines Graph-Datenspeichers, der die Beziehungen zwischen Personen, ihren Interessen und Standorten zeigt](../../../../2-Working-With-Data/06-non-relational/images/graph-db.png)
+
+![Grafische Darstellung eines Graphdatenspeichers mit Beziehungen zwischen Personen, ihren Interessen und Orten](../../../../translated_images/de/graph-db.d13629152f79a9da.webp)
 > Quelle: [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-[Graph](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores)-Datenbanken beschreiben Beziehungen in Daten und werden als Sammlung von Knoten und Kanten dargestellt. Ein Knoten repräsentiert eine Entität, etwas, das in der realen Welt existiert, wie ein Student oder ein Kontoauszug. Kanten repräsentieren die Beziehung zwischen zwei Entitäten. Jeder Knoten und jede Kante hat Eigenschaften, die zusätzliche Informationen über die Knoten und Kanten liefern.
+[Graph-](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) Datenbanken beschreiben Beziehungen zwischen Daten und werden als Sammlung von Knoten und Kanten dargestellt. Ein Knoten steht für eine Entität, also etwas, das in der realen Welt existiert, etwa eine Studentin oder ein Kontoauszug. Kanten stellen die Beziehung zwischen zwei Entitäten dar. Jeder Knoten und jede Kante besitzt Eigenschaften, die zusätzliche Informationen zu den jeweiligen Knoten und Kanten liefern.
 
-![Grafische Darstellung eines spaltenbasierten Datenspeichers, der eine Kundendatenbank mit zwei Spaltenfamilien namens "Identity" und "Contact Info" zeigt](../../../../2-Working-With-Data/06-non-relational/images/columnar-db.png)
+![Grafische Darstellung eines spaltenorientierten Datenspeichers mit einer Kundendatenbank, die die beiden Spaltenfamilien „Identity“ und „Contact Info“ enthält](../../../../translated_images/de/columnar-db.ffcfe73c3e9063a8.webp)
 
-[Spaltenbasierte](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) Datenspeicher organisieren Daten in Spalten und Zeilen wie eine relationale Datenstruktur, aber jede Spalte wird in Gruppen namens Spaltenfamilien unterteilt, wobei alle Daten unter einer Spalte miteinander verbunden sind und als Einheit abgerufen und geändert werden können.
+[Spaltenorientierte](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) Datenspeicher organisieren Daten wie relationale Datenstrukturen in Spalten und Zeilen. Jede Spalte ist jedoch in Gruppen unterteilt, die Spaltenfamilien genannt werden. Alle Daten innerhalb einer Spaltenfamilie stehen in Beziehung zueinander und können als Einheit abgerufen und geändert werden. 
 
-### Dokument-Datenspeicher mit Azure Cosmos DB
 
-[Dokument](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores)-Datenspeicher basieren auf dem Konzept eines Key-Value-Datenspeichers und bestehen aus einer Reihe von Feldern und Objekten. In diesem Abschnitt werden Dokument-Datenbanken mit dem Cosmos DB Emulator untersucht.
+### Dokumentdatenspeicher mit Azure Cosmos DB 
 
-Eine Cosmos DB-Datenbank entspricht der Definition von "Not Only SQL", wobei die Dokument-Datenbank von Cosmos DB auf SQL angewiesen ist, um die Daten abzufragen. Die [vorherige Lektion](../05-relational-databases/README.md) über SQL behandelt die Grundlagen der Sprache, und wir können einige der gleichen Abfragen hier auf eine Dokument-Datenbank anwenden. Wir verwenden den Cosmos DB Emulator, der es uns ermöglicht, eine Dokument-Datenbank lokal auf einem Computer zu erstellen und zu erkunden. Lesen Sie mehr über den Emulator [hier](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21).
+[Dokument-](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) Datenspeicher bauen auf dem Konzept eines Schlüssel-Wert-Datenspeichers auf und bestehen aus einer Reihe von Feldern und Objekten. In diesem Abschnitt beschäftigen wir uns mit Dokumentdatenbanken mithilfe des Cosmos DB-Emulators. 
 
-Ein Dokument ist eine Sammlung von Feldern und Objektwerten, wobei die Felder beschreiben, was der Objektwert darstellt. Unten ist ein Beispiel für ein Dokument.
+Azure Cosmos DB for NoSQL speichert JSON-Dokumente und unterstützt eine SQL-ähnliche Abfragesprache. `SELECT` und `WHERE` kommt Ihnen aus der [vorherigen Lektion](../05-relational-databases/README.md)bekannt, aber es handelt sich nicht um denselben SQL-Dialekt oder dasselbe relationale Modell. Cosmos DB-Joins erfolgen beispielsweise innerhalb eines Elements und nicht zwischen Containern, wie relationale Joins zwischen Tabellen. Mithilfe des lokalen Cosmos DB-Emulators üben wir den Import und die Abfrage von Dokumenten.
+
+Ein Dokument ist eine Sammlung von Feldern und Objektwerten, wobei die Felder beschreiben, wofür der jeweilige Objektwert steht. Unten sehen Sie ein Beispieldokument.
 
 ```json
 {
@@ -71,37 +79,39 @@ Ein Dokument ist eine Sammlung von Feldern und Objektwerten, wobei die Felder be
 }
 ```
 
-Die interessanten Felder in diesem Dokument sind: `firstname`, `id` und `age`. Die restlichen Felder mit den Unterstrichen wurden von Cosmos DB generiert.
+Die in diesem Dokument interessanten Felder sind: `firstname`, `id`, und `age`. Die übrigen Felder mit Unterstrichen wurden von Cosmos DB generiert.
 
-#### Daten erkunden mit dem Cosmos DB Emulator
+#### Daten mit dem Cosmos DB-Emulator erkunden
 
-Sie können den Emulator [für Windows hier herunterladen und installieren](https://aka.ms/cosmosdb-emulator). Weitere Informationen dazu, wie Sie den Emulator für macOS und Linux ausführen können, finden Sie in dieser [Dokumentation](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21#run-on-linux-macos).
+Verwenden Sie den **Azure Cosmos DB for NoSQL** -Emulator lokal und nicht ein kostenpflichtiges Azure-Konto. Der [offizielle Installationsleitfaden](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-develop-emulator) stellt ein Installationsprogramm für Windows bereit (64-Bit-Windows 10/11 oder Windows Server 2019, administrative Installation, mindestens 2 GB RAM und 10 GB Speicherplatz). Folgen Sie dem Leitfaden, um den Emulator zu starten und seinen lokalen Daten-Explorer zu öffnen. Installieren Sie ihn nur auf einem Computer, auf dem Sie die Berechtigung haben, Zertifikate und Firewallregeln zu ändern.
 
-Der Emulator öffnet ein Browserfenster, in dem die Explorer-Ansicht es ermöglicht, Dokumente zu erkunden.
+Linux/macOS-Nutzer sollten sich die [Emulatorvarianten und Einschränkungen](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator) und die [Dokumentation zum Linux-Emulator](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux)ansehen, statt davon auszugehen, dass die Windows-Schritte unverändert funktionieren. Die Varianten unterscheiden sich hinsichtlich Plattform und Funktionsumfang. Befolgen Sie die Anweisungen zum Importieren von Zertifikaten; deaktivieren Sie nicht die TLS-Überprüfung. Diese Quellinformationen wurden im Dezember 2026 geprüft; die Benutzeroberfläche des Emulators wurde bei dieser Überarbeitung nicht getestet.
 
-![Die Explorer-Ansicht des Cosmos DB Emulators](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-explorer.png)
+Der Emulator öffnet ein Browserfenster, in dem Sie in der Explorer-Ansicht Dokumente erkunden können.
 
-Wenn Sie mitmachen, klicken Sie auf "Start with Sample", um eine Beispieldatenbank namens SampleDB zu generieren. Wenn Sie SampleDB erweitern, indem Sie auf den Pfeil klicken, finden Sie einen Container namens `Persons`. Ein Container enthält eine Sammlung von Elementen, die die Dokumente innerhalb des Containers sind. Sie können die vier einzelnen Dokumente unter `Items` erkunden.
+![Die Explorer-Ansicht des Cosmos DB-Emulators](../../../../translated_images/de/cosmosdb-emulator-explorer.a1c80b1347206fe2.webp)
 
-![Beispieldaten im Cosmos DB Emulator erkunden](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons.png)
+Erstellen Sie eine lokale Datenbank mit dem Namen `SampleDB` und einen Container mit dem Namen `Persons` mit dem Partitionsschlüssel `/id`. Ein Container enthält Dokumente. Verwenden Sie für reproduzierbare Ergebnisse die sechs Datensätze aus `PersonsData.json`, **nicht** einem versionsabhängigen Beispieldatensatz „Start with Sample“. Mit **„Neues Element“**, fügen Sie jeweils ein Objekt ein und vergeben eine eindeutige Zeichenfolge `id` (`"person-1"` bis `"person-6"`), dann speichern Sie es. Fügen Sie nicht das äußere JSON-Array als einzelnes Element ein. Wenn Sie eine Oberfläche für den Massenimport verwenden, prüfen Sie, ob sie sechs separate Dokumente importiert und eindeutige Zeichenfolgen-IDs generiert oder beibehält.
 
-#### Dokument-Daten mit dem Cosmos DB Emulator abfragen
+![Beispieldaten im Cosmos DB-Emulator erkunden](../../../../translated_images/de/cosmosdb-emulator-persons.bf640586a7077c89.webp)
 
-Wir können die Beispieldaten auch abfragen, indem wir auf die Schaltfläche "New SQL Query" klicken (zweite Schaltfläche von links).
+#### Dokumentdaten mit dem Cosmos DB-Emulator abfragen
 
-`SELECT * FROM c` gibt alle Dokumente im Container zurück. Fügen wir eine WHERE-Klausel hinzu und finden alle Personen unter 40 Jahren.
+Wir können die Beispieldaten auch abfragen, indem wir auf die neue Schaltfläche „SQL-Abfrage“ klicken (die zweite Schaltfläche von links).
+
+`SELECT * FROM c` gibt alle Dokumente im Container zurück. Fügen wir eine WHERE-Klausel hinzu und suchen alle Personen, die jünger als 40 Jahre sind.
 
 `SELECT * FROM c where c.age < 40`
 
-![Eine SELECT-Abfrage auf Beispieldaten im Cosmos DB Emulator ausführen, um Dokumente zu finden, deren Altersfeldwert kleiner als 40 ist](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons-query.png)
+ ![Ausführen einer SELECT-Abfrage auf Beispieldaten im Cosmos DB-Emulator, um Dokumente zu finden, deren Alterswert unter 40 liegt](../../../../translated_images/de/cosmosdb-emulator-persons-query.6905ebb497e3cd04.webp)
 
-Die Abfrage gibt zwei Dokumente zurück. Beachten Sie, dass der Alterswert für jedes Dokument kleiner als 40 ist.
+Bei den sechs mitgelieferten Personen gibt die Abfrage **vier** Dokumente zurück: Christophe, Prema, Arthur und Zoe. Der ältere Screenshot zeigt andere Beispieldaten; Ihre Ergebnisse sollten den mitgelieferten Datensätzen entsprechen.
 
 #### JSON und Dokumente
 
-Wenn Sie mit JavaScript Object Notation (JSON) vertraut sind, werden Sie feststellen, dass Dokumente ähnlich wie JSON aussehen. In diesem Verzeichnis gibt es eine Datei namens `PersonsData.json` mit weiteren Daten, die Sie über die Schaltfläche `Upload Item` in den Container `Persons` im Emulator hochladen können.
+JSON stellt Objekte, Arrays und primitive Werte dar. Die `PersonsData.json` Datei enthält die sechs oben verwendeten Objekte. Prüfen Sie vor dem Import, ob die IDs eindeutige Zeichenfolgen sind und ob der Partitionsschlüssel stimmt; eine JSON-Antwort ist nicht automatisch ein gültiges Datenbankelement.
 
-In den meisten Fällen können APIs, die JSON-Daten zurückgeben, direkt übertragen und in Dokument-Datenbanken gespeichert werden. Unten ist ein weiteres Dokument, das Tweets vom Microsoft Twitter-Konto darstellt, die mithilfe der Twitter-API abgerufen und dann in Cosmos DB eingefügt wurden.
+Die JSON-Antwort einer API muss möglicherweise vorbereitet werden, bevor sie zu einem Datenbankelement wird: Prüfen Sie ihre Struktur, Kennung, den Partitionsschlüssel und reservierte Felder. Das historische Beispiel unten zeigt einen Tweet, der vom Microsoft-Twitter-Konto abgerufen und als Dokument gespeichert wurde.
 
 ```json
 {
@@ -113,37 +123,72 @@ In den meisten Fällen können APIs, die JSON-Daten zurückgeben, direkt übertr
     "_etag": "\"00000000-0000-0000-9f84-a0958ad901d7\"",
     "_attachments": "attachments/",
     "_ts": 1630537000
+}
 ```
 
-Die interessanten Felder in diesem Dokument sind: `created_at`, `id` und `text`.
+Die in diesem Dokument interessanten Felder sind: `created_at`, `id`, und `text`.
+
+Dies ist ein **historischer Twitter-Schnappschuss aus dem Jahr 2021**, und keine Aufforderung, die heutige X-/Twitter-API aufzurufen. Ein API-Konto ist nicht erforderlich. Behalten Sie beim Import der bereitgestellten Tweet-Objekte deren Zeichenfolgenfelder `id`, `text` und `created_at`; lassen Sie die von Cosmos generierten Felder `_rid`, `_self`, `_etag`, `_attachments` und `_ts` weg. Der Emulator erzeugt eigene Metadaten.
 
 ## 🚀 Herausforderung
 
-Es gibt eine Datei namens `TwitterData.json`, die Sie in die SampleDB-Datenbank hochladen können. Es wird empfohlen, sie in einem separaten Container hinzuzufügen. Dies kann wie folgt durchgeführt werden:
 
-1. Klicken Sie auf die Schaltfläche "New Container" oben rechts.
-1. Wählen Sie die bestehende Datenbank (SampleDB) aus und erstellen Sie eine Container-ID für den Container.
-1. Legen Sie den Partition Key auf `/id` fest.
-1. Klicken Sie auf OK (Sie können den Rest der Informationen in dieser Ansicht ignorieren, da es sich um einen kleinen Datensatz handelt, der lokal auf Ihrem Computer läuft).
-1. Öffnen Sie Ihren neuen Container und laden Sie die Twitter-Daten-Datei mit der Schaltfläche `Upload Item` hoch.
+Verwenden Sie die zehn historischen Datensätze in `TwitterData.json` in einem separaten Container:
 
-Versuchen Sie, einige SELECT-Abfragen auszuführen, um die Dokumente zu finden, die "Microsoft" im Textfeld enthalten. Tipp: Versuchen Sie, das [LIKE-Schlüsselwort](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character) zu verwenden.
+1. Erstellen Sie eine separate Arbeitskopie der JSON-Datei. Behalten Sie für jedes Objekt `id`, `text` und `created_at`bei; entfernen Sie die oben aufgeführten, von Cosmos generierten Felder.
+1. Wählen Sie **„Neuer Container“**, und wählen Sie die vorhandene `SampleDB` Datenbank aus. Geben Sie dem Container den Namen `Tweets`.
+1. Legen Sie den Partitionsschlüssel fest auf `/id`. Vergewissern Sie sich, dass Sie den **lokalen Emulator**, und kein kostenpflichtiges Azure-Konto verwenden.
+1. Öffnen Sie `Tweets` und verwenden Sie **„Element hochladen“** um Ihre bereinigte Kopie zu importieren. Wenn Ihre Emulatorvariante keinen Massenimport unterstützt, verwenden Sie für jedes Objekt **„Neues Element“** .
+1. Führen Sie `SELECT * FROM c` aus und überprüfen Sie, ob **zehn separate Elemente**, jeweils ihre ursprüngliche eindeutige Zeichenfolge `id`enthalten. Speichern Sie das äußere Array nicht als einzelnes Element.
+
+Führen Sie einige SELECT-Abfragen aus, um Dokumente zu finden, bei denen das Textfeld „Microsoft“ enthält. Hinweis: Verwenden Sie dazu das Schlüsselwort [LIKE](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)
+
+Beispielabfrage: `SELECT c.id, c.text FROM c WHERE c.text LIKE '%Microsoft%'`Achten Sie auf die hier gezeigte Groß- und Kleinschreibung: Sechs der zehn bereitgestellten Tweet-Objekte enthalten `Microsoft`. Wenn der Emulator nicht verfügbar ist, können Sie trotzdem das JSON untersuchen und einen entsprechenden Python-Filter anwenden (`'Microsoft' in item['text']`) um die Daten zu verstehen; dies **bestätigt nicht die Ausführung** einer Cosmos-Abfrage.
+
+### Optionale Laufzeitvalidierung
+
+Das Hilfsprogramm der Maintainer [`validate_cosmos.py`](../../../../2-Working-With-Data/tests/validate_cosmos.py) führt diese Importe und Abfragen mit einem bereits laufenden **NoSQL-** Endpunkt aus. Im Emulator-Modus erstellt es eine eindeutig benannte Validierungsdatenbank, prüft die `/id` Partitionsschlüssel und den Roundtrip der Dokumente und löscht anschließend nur diese Datenbank. Außerdem prüft es, ob ein doppeltes Element mit HTTP 409 und eine fehlerhafte Abfrage mit HTTP 400 abgewiesen werden. Es installiert keinen Emulator, richtet kein Azure-Konto ein und überprüft nicht die Benutzeroberfläche des Daten-Explorers.
+
+Installieren Sie im Stammverzeichnis des Repositorys die optionalen Abhängigkeiten in einer isolierten Umgebung:
+
+```shell
+python -m pip install -r 2-Working-With-Data/tests/requirements-cosmos.txt
+python 2-Working-With-Data/tests/validate_cosmos.py --run
+```
+
+Geben Sie vor der Ausführung `COSMOS_KEY` vertraulich über Ihre Umgebung an und setzen Sie `COSMOS_ENDPOINT` auf den HTTPS-Endpunkt Ihres Emulators (standardmäßig ist dies `https://localhost:8081/`). Befolgen Sie die offiziellen Anweisungen zum Importieren von Zertifikaten; `COSMOS_CA_BUNDLE` kann auf ein vertrauenswürdiges PEM-Zertifikatspaket verweisen. Deaktivieren Sie niemals die TLS-Überprüfung und committen Sie keine Schlüssel. Erwartete Anzahlen: **6 Personen, 4 unter 40, 10 Tweets und 6 Treffer für „Microsoft“ unter Beachtung der Groß- und Kleinschreibung**. Fehlende Abhängigkeiten oder Konfiguration führen zu einer als blockiert gemeldeten Prüfung, nicht zu einer bestandenen.
+
+Cloudtests sind ein separater, ausdrücklich autorisierter Wartungspfad und verwenden **schlüssellose Microsoft Entra-Authentifizierung**, nicht `COSMOS_KEY`Ein autorisierter Wartungsmitarbeiter muss zunächst ein dediziertes `dsbeg-validate-*` NoSQL-Konto, eine `dsbeg-validation-*` Datenbank und leere `Persons`/`Tweets` Container mit Partitionsschlüssel `/id` über die Verwaltungs-APIs von Azure. Die Berechtigungen für die Entra-Datenebene ersetzen nicht die Verwaltungsberechtigungen zum Erstellen von Datenbanken und Containern. Verwenden Sie die [Anleitung zu nativen Cosmos DB-Datenebenenrollen](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control)und beschränken Sie die integrierte Rolle „Data Contributor“ auf diese dedizierte Datenbank.
+
+Nachdem Sie die angemeldete CLI-Identität und das Abonnement bestätigt haben, geben Sie den Endpunkt vertraulich an und führen Sie Folgendes aus:
+
+```shell
+python 2-Working-With-Data/tests/validate_cosmos.py --run --allow-cloud --entra --subscription "<verified-subscription>" --database "<dedicated-database>" --report "<report-path>"
+```
+
+In diesem Modus importiert und fragt der Helfer nur Daten ab; er erstellt oder löscht die vorbereitete Datenbank nicht. Der Ressourceninhaber muss das dedizierte Konto löschen/Ressourcengruppe im Rahmen eines `finally` Bereinigungspfads und unabhängig überprüfen, ob sie nicht mehr vorhanden sind, selbst wenn die Validierung fehlschlägt. Ein erfolgreicher API-Bericht bestätigt nicht, dass die Bereinigung erfolgt ist. Erteilen Sie für diese Prüfung niemals abonnementweite Berechtigungen.
+
+Cloudtests können Kosten verursachen, und ihr Ergebnis ist kein Beweis dafür, dass der lokale Emulator oder seine Benutzeroberfläche funktioniert. Bei gewöhnlichen Pull Requests dürfen keine Cloudressourcen bereitgestellt und keine Azure-Anmeldeinformationen ausgegeben werden. Sie können die Fixture- und Isolationstests der Standardbibliothek ausführen mit `python -m unittest discover -s 2-Working-With-Data/tests -p test_cosmos.py -v`.
 
 ## [Quiz nach der Vorlesung](https://ff-quizzes.netlify.app/en/ds/quiz/11)
 
-## Überprüfung & Selbststudium
 
-- Es gibt einige zusätzliche Formatierungen und Funktionen, die zu dieser Tabellenkalkulation hinzugefügt wurden, die in dieser Lektion nicht behandelt werden. Microsoft hat eine [große Bibliothek mit Dokumentationen und Videos](https://support.microsoft.com/excel) zu Excel, falls Sie mehr lernen möchten.
 
-- Diese Architektur-Dokumentation beschreibt die Eigenschaften der verschiedenen Arten von nicht-relationalen Daten: [Nicht-relationale Daten und NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+## Wiederholung und Selbststudium
 
-- Cosmos DB ist eine cloudbasierte nicht-relationale Datenbank, die auch die verschiedenen NoSQL-Typen speichern kann, die in dieser Lektion erwähnt wurden. Erfahren Sie mehr über diese Typen in diesem [Cosmos DB Microsoft Learn Modul](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/).
+- Diese Tabelle enthält einige zusätzliche Formatierungen und Funktionen, die in dieser Lektion nicht behandelt werden. Microsoft bietet eine [umfangreiche Bibliothek mit Dokumentationen und Videos](https://support.microsoft.com/excel) zu Excel, falls Sie mehr erfahren möchten.
+
+- Diese Architekturdokumentation beschreibt die Eigenschaften der verschiedenen Arten nichtrelationaler Daten: [Nichtrelationale Daten und NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+
+- Cosmos DB ist eine cloudbasierte nichtrelationale Datenbank, in der auch die verschiedenen in dieser Lektion erwähnten NoSQL-Typen gespeichert werden können. Weitere Informationen zu diesen Typen finden Sie in diesem [Cosmos DB Microsoft Learn-Modul](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)
 
 ## Aufgabe
 
-[Soda Profits](assignment.md)
+[Soda-Gewinne](assignment.md)
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

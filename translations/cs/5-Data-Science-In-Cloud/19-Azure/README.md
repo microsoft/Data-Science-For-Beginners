@@ -1,304 +1,380 @@
-# Data Science v cloudu: Cesta "Azure ML SDK"
+# Datová věda v cloudu: Azure Machine Learning SDK v2
 
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/19-DataScience-Cloud.177b38fb86301fc6.webp)|
-|:---:|
-| Data Science v cloudu: Azure ML SDK - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
+## Úvod
 
-Obsah:
+V lekci 18 jste pomocí Azure Machine Learning Studio popsali trénovací
+experiment. Zde stejnou klasifikační úlohu s klasickými tabulkovými daty popíšete v
+Pythonu. Platformou je stále **Azure Machine Learning**, nikoli jinou službou AI
+.
 
-- [Data Science v cloudu: Cesta "Azure ML SDK"](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Kvíz před lekcí](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [1. Úvod](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.1 Co je Azure ML SDK?](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.2 Projekt predikce srdečního selhání a představení datasetu](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [2. Trénování modelu pomocí Azure ML SDK](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.1 Vytvoření Azure ML workspace](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.2 Vytvoření výpočetního instance](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.3 Načtení datasetu](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.4 Vytváření notebooků](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.5 Trénování modelu](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.1 Nastavení workspace, experimentu, výpočetního clusteru a datasetu](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.2 Konfigurace AutoML a trénování](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [3. Nasazení modelu a využití endpointu pomocí Azure ML SDK](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.1 Uložení nejlepšího modelu](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.2 Nasazení modelu](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.3 Využití endpointu](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [🚀 Výzva](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Kvíz po lekci](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Revize a samostudium](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Úkol](../../../../5-Data-Science-In-Cloud/19-Azure)
+Začněte lokálně: data můžete ověřit a sestavit objekty SDK, aniž byste se přihlašovali
+nebo cokoli platili. Trénování a případné nasazení jsou samostatné, výslovně
+autorizované **Když kontroly provedete offline, nedokazuje to, že cloudová úloha nebo koncový bod
+funguje.**
 
-## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ds/quiz/36)
+[Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ds/quiz/36)
 
-## 1. Úvod
+## Cíle výuky
 
-### 1.1 Co je Azure ML SDK?
+Propojíte fáze zachycení, analýzy a údržby v životním cyklu s
+verzovanými prostředky Azure ML. Verze je pojmenovaný snímek, díky kterému lze
+určit, které vstupy vedly k výsledku.
 
-Datoví vědci a vývojáři AI používají Azure Machine Learning SDK k vytváření a provozování workflowů strojového učení pomocí služby Azure Machine Learning. Se službou můžete pracovat v jakémkoli prostředí Pythonu, včetně Jupyter Notebooků, Visual Studio Code nebo vašeho oblíbeného Python IDE.
+Na konci budete umět připravit rozdělení dat bez úniku informací, popsat omezenou úlohu AutoML,
+sledovat původ dat,/úlohy,/prostředí,/modelu a vysvětlit, jak otestovat a
+odebrat případný ověřovaný spravovaný koncový bod.
 
-Klíčové oblasti SDK zahrnují:
+## Základní pojmy
 
-- Prozkoumávání, přípravu a správu životního cyklu datasetů používaných v experimentech strojového učení.
-- Správu cloudových zdrojů pro monitorování, logování a organizaci experimentů strojového učení.
-- Trénování modelů buď lokálně, nebo pomocí cloudových zdrojů, včetně trénování modelů akcelerovaných GPU.
-- Použití automatizovaného strojového učení, které přijímá konfigurační parametry a trénovací data. Automaticky iteruje přes algoritmy a nastavení hyperparametrů, aby našel nejlepší model pro predikce.
-- Nasazení webových služeb pro převod vašich trénovaných modelů na RESTful služby, které lze využít v jakékoli aplikaci.
+Cílová proměnná `DEATH_EVENT` znamená **úmrtí během sledování u pacientů se srdečním
+selháním**. Neznamená srdeční infarkt ani vznik srdečního selhání. Tato
+malá historická datová sada slouží ke vzdělávání, nikoli k diagnóze, třídění pacientů ani léčbě.
+Různá období sledování a vybraná populace omezují zobecnitelnost výsledků.
 
-[Zjistěte více o Azure Machine Learning SDK](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+Vynecháváme `time` (délku sledování) z prediktorů, protože v době
+navrhované výchozí predikce není známa. Jejím odstraněním se toto cvičení
+nestává ověřeným klinickým modelem. Viz [lekci 18](../18-Low-Code/README.md) kde najdete
+významy příznaků, uvedení zdroje a odpovídající nastavení ve Studiu.
 
-V [předchozí lekci](../18-Low-Code/README.md) jsme viděli, jak trénovat, nasadit a využívat model pomocí přístupu Low code/No code. Použili jsme dataset srdečního selhání k vytvoření modelu predikce srdečního selhání. V této lekci uděláme přesně to samé, ale pomocí Azure Machine Learning SDK.
-
-![projektový schéma](../../../../5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG)
-
-### 1.2 Projekt predikce srdečního selhání a představení datasetu
-
-Podívejte se [zde](../18-Low-Code/README.md) na představení projektu predikce srdečního selhání a datasetu.
-
-## 2. Trénování modelu pomocí Azure ML SDK
-### 2.1 Vytvoření Azure ML workspace
-
-Pro zjednodušení budeme pracovat v jupyter notebooku. To znamená, že již máte Workspace a výpočetní instanci. Pokud již máte Workspace, můžete přímo přejít na sekci 2.3 Vytváření notebooků.
-
-Pokud ne, postupujte podle pokynů v sekci **2.1 Vytvoření Azure ML workspace** v [předchozí lekci](../18-Low-Code/README.md) k vytvoření workspace.
-
-### 2.2 Vytvoření výpočetního instance
-
-V [Azure ML workspace](https://ml.azure.com/), který jsme vytvořili dříve, přejděte do menu Compute a uvidíte různé dostupné výpočetní zdroje.
-
-![compute-instance-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/compute-instance-1.PNG)
-
-Vytvořme výpočetní instanci pro zajištění jupyter notebooku. 
-1. Klikněte na tlačítko + New. 
-2. Pojmenujte svou výpočetní instanci.
-3. Vyberte možnosti: CPU nebo GPU, velikost VM a počet jader.
-4. Klikněte na tlačítko Create.
-
-Gratulujeme, právě jste vytvořili výpočetní instanci! Tuto výpočetní instanci použijeme k vytvoření notebooku v sekci [Vytváření notebooků](../../../../5-Data-Science-In-Cloud/19-Azure).
-
-### 2.3 Načtení datasetu
-Pokud jste dataset ještě nenahráli, podívejte se na sekci **2.3 Načtení datasetu** v [předchozí lekci](../18-Low-Code/README.md).
-
-### 2.4 Vytváření notebooků
-
-> **_POZNÁMKA:_** Pro další krok můžete buď vytvořit nový notebook od začátku, nebo nahrát [notebook, který jsme vytvořili](../../../../5-Data-Science-In-Cloud/19-Azure/notebook.ipynb) do Azure ML Studio. Pro nahrání jednoduše klikněte na menu "Notebook" a nahrajte notebook.
-
-Notebooky jsou velmi důležitou součástí procesu datové vědy. Mohou být použity k provádění průzkumné analýzy dat (EDA), volání výpočetního clusteru pro trénování modelu nebo volání inferenčního clusteru pro nasazení endpointu. 
-
-Pro vytvoření notebooku potřebujeme výpočetní uzel, který poskytuje instanci jupyter notebooku. Vraťte se do [Azure ML workspace](https://ml.azure.com/) a klikněte na Compute instances. V seznamu výpočetních instancí byste měli vidět [výpočetní instanci, kterou jsme vytvořili dříve](../../../../5-Data-Science-In-Cloud/19-Azure). 
-
-1. V sekci Applications klikněte na možnost Jupyter. 
-2. Zaškrtněte políčko "Yes, I understand" a klikněte na tlačítko Continue.
-![notebook-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-1.PNG)
-3. Tím se otevře nová záložka prohlížeče s vaší instancí jupyter notebooku. Klikněte na tlačítko "New" pro vytvoření notebooku.
-
-![notebook-2](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-2.PNG)
-
-Nyní, když máme notebook, můžeme začít trénovat model pomocí Azure ML SDK.
-
-### 2.5 Trénování modelu
-
-Pokud si nejste jisti, podívejte se na [dokumentaci Azure ML SDK](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Obsahuje všechny potřebné informace k pochopení modulů, které uvidíme v této lekci.
-
-#### 2.5.1 Nastavení workspace, experimentu, výpočetního clusteru a datasetu
-
-Musíte načíst `workspace` z konfiguračního souboru pomocí následujícího kódu:
-
-```python
-from azureml.core import Workspace
-ws = Workspace.from_config()
+```text
+source CSV + checksum → fixed train/test split → versioned training data
+                                            → AutoML parent/child jobs
+                                            → resolved training environment
+                                            → versioned MLflow model
+                                            → optional HTTPS deployment
 ```
 
-Tím získáte objekt typu `Workspace`, který reprezentuje workspace. Poté musíte vytvořit `experiment` pomocí následujícího kódu:
+## 1. Příprava místního prostředí
 
-```python
-from azureml.core import Experiment
-experiment_name = 'aml-experiment'
-experiment = Experiment(ws, experiment_name)
-```
-Pro získání nebo vytvoření experimentu z workspace požádáte o experiment pomocí jeho názvu. Název experimentu musí mít 3–36 znaků, začínat písmenem nebo číslem a může obsahovat pouze písmena, čísla, podtržítka a pomlčky. Pokud experiment není nalezen ve workspace, vytvoří se nový experiment.
+Pro notebooky použijte prostředí Pythonu z kurzu. Nainstalujte další
+[cloudový profil](../../../../5-Data-Science-In-Cloud/19-Azure/requirements.txt) do izolovaného prostředí, nikoli do
+prostředí, ve kterém běží produkční aplikace. Požadavky tohoto klientského
+balíčku splňují verze Pythonu 3.10–3.13; vzdálené spravované prostředí pro trénování AutoML je
+jiné prostředí.
 
-Nyní musíte vytvořit výpočetní cluster pro trénování pomocí následujícího kódu. Poznámka: Tento krok může trvat několik minut. 
+Stabilní veřejná vydání ověřená dne **11. prosince 2026** jsou
+`azure-ai-ml==1.35.2` a `azure-identity==1.27.1`. „SDK v2“ označuje generaci rozhraní API;
+verze balíčku `1.x` sama o sobě **z něj** nedělá SDK v1. Vyřazená
+`azureml.core`/`azureml-sdk` cesta se nepoužívá. Nekopírujte její `AutoMLConfig`,
+`AciWebservice` ani `Model.deploy` příklady do tohoto notebooku.
 
-```python
-from azureml.core.compute import AmlCompute
+Spusťte `5-Data-Science-In-Cloud/19-Azure`:
 
-aml_name = "heart-f-cluster"
-try:
-    aml_compute = AmlCompute(ws, aml_name)
-    print('Found existing AML compute context.')
-except:
-    print('Creating new AML compute context.')
-    aml_config = AmlCompute.provisioning_configuration(vm_size = "Standard_D2_v2", min_nodes=1, max_nodes=3)
-    aml_compute = AmlCompute.create(ws, name = aml_name, provisioning_configuration = aml_config)
-    aml_compute.wait_for_completion(show_output = True)
-
-cts = ws.compute_targets
-compute_target = cts[aml_name]
+```console
+python -m pip install -r requirements.txt
+python -m unittest discover -s . -p test_cloud_workflow.py -v
 ```
 
-Dataset můžete získat z workspace pomocí názvu datasetu následujícím způsobem:
+Tyto testy vytvářejí a serializují skutečné entity SDK při zablokovaném přístupu k síti.
+Odmítají také nesprávně formátované vstupy pro skórování. Neověřují přihlášení, odesílání
+úloh ani oprávnění ke službě.
 
-```python
-dataset = ws.datasets['heart-failure-records']
-df = dataset.to_pandas_dataframe()
-df.describe()
-```
-#### 2.5.2 Konfigurace AutoML a trénování
+### Získání a příprava dat
 
-Pro nastavení konfigurace AutoML použijte [AutoMLConfig class](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.automlconfig(class)?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Stáhněte soubor [UCI Heart Failure Clinical Records ZIP](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)
+a rozbalte jej `heart_failure_clinical_records_dataset.csv` do `artifacts/source`.
+Případně získejte stejná data z [zrcadla kurzu na Kaggle](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
+Neodesílejte osobní údaje pacientů. Zdrojová data byla ověřena podle tohoto kontrolního součtu SHA-256:
 
-Jak je popsáno v dokumentaci, existuje mnoho parametrů, se kterými si můžete hrát. Pro tento projekt použijeme následující parametry:
-
-- `experiment_timeout_minutes`: Maximální doba (v minutách), po kterou je experiment povolen běžet, než je automaticky zastaven a výsledky jsou automaticky zpřístupněny.
-- `max_concurrent_iterations`: Maximální počet současně probíhajících iterací trénování povolených pro experiment.
-- `primary_metric`: Primární metrika používaná k určení stavu experimentu.
-- `compute_target`: Cíl výpočetního prostředí Azure Machine Learning, na kterém bude experiment automatizovaného strojového učení spuštěn.
-- `task`: Typ úkolu, který má být spuštěn. Hodnoty mohou být 'classification', 'regression' nebo 'forecasting' v závislosti na typu problému automatizovaného ML k řešení.
-- `training_data`: Trénovací data, která mají být použita v rámci experimentu. Měla by obsahovat jak trénovací vlastnosti, tak sloupec s označením (volitelně sloupec s váhami vzorků).
-- `label_column_name`: Název sloupce s označením.
-- `path`: Plná cesta k složce projektu Azure Machine Learning.
-- `enable_early_stopping`: Zda povolit předčasné ukončení, pokud se skóre krátkodobě nezlepšuje.
-- `featurization`: Indikátor, zda má být krok featurizace proveden automaticky nebo ne, nebo zda má být použita přizpůsobená featurizace.
-- `debug_log`: Soubor logu, do kterého se zapisují informace o ladění.
-
-```python
-from azureml.train.automl import AutoMLConfig
-
-project_folder = './aml-project'
-
-automl_settings = {
-    "experiment_timeout_minutes": 20,
-    "max_concurrent_iterations": 3,
-    "primary_metric" : 'AUC_weighted'
-}
-
-automl_config = AutoMLConfig(compute_target=compute_target,
-                             task = "classification",
-                             training_data=dataset,
-                             label_column_name="DEATH_EVENT",
-                             path = project_folder,  
-                             enable_early_stopping= True,
-                             featurization= 'auto',
-                             debug_log = "automl_errors.log",
-                             **automl_settings
-                            )
-```
-Nyní, když máte nastavenou konfiguraci, můžete model trénovat pomocí následujícího kódu. Tento krok může trvat až hodinu v závislosti na velikosti vašeho clusteru.
-
-```python
-remote_run = experiment.submit(automl_config)
-```
-Můžete spustit widget RunDetails, který zobrazí různé experimenty.
-```python
-from azureml.widgets import RunDetails
-RunDetails(remote_run).show()
-```
-## 3. Nasazení modelu a využití endpointu pomocí Azure ML SDK
-
-### 3.1 Uložení nejlepšího modelu
-
-`remote_run` je objekt typu [AutoMLRun](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Tento objekt obsahuje metodu `get_output()`, která vrací nejlepší běh a odpovídající model.
-
-```python
-best_run, fitted_model = remote_run.get_output()
-```
-Parametry použité pro nejlepší model můžete zobrazit jednoduše vytištěním fitted_model a vlastnosti nejlepšího modelu můžete zobrazit pomocí metody [get_properties()](https://docs.microsoft.com/python/api/azureml-core/azureml.core.run(class)?view=azure-ml-py#azureml_core_Run_get_properties?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-
-```python
-best_run.get_properties()
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
 ```
 
-Nyní zaregistrujte model pomocí metody [register_model](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?view=azure-ml-py#register-model-model-name-none--description-none--tags-none--iteration-none--metric-none-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-```python
-model_name = best_run.properties['model_name']
-script_file_name = 'inference/score.py'
-best_run.download_file('outputs/scoring_file_v_1_0_0.py', 'inference/score.py')
-description = "aml heart failure project sdk"
-model = best_run.register_model(model_name = model_name,
-                                model_path = './outputs/',
-                                description = description,
-                                tags = None)
+Skript pro [přípravu dat](../../../../5-Data-Science-In-Cloud/19-Azure/cloud_workflow.py) ověřuje tento kontrolní součet, 13 zdrojových
+sloupců, konečné číselné hodnoty, 299 řádků a počty cílových hodnot (203 nul, 96 jedniček).
+Jiné stažené soubory je třeba prověřit, nikoli bez ověření přijmout jako verzi 1.
+
+```console
+python cloud_workflow.py artifacts/source/heart_failure_clinical_records_dataset.csv --output artifacts
 ```
-### 3.2 Nasazení modelu
 
-Jakmile je nejlepší model uložen, můžeme jej nasadit pomocí třídy [InferenceConfig](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model.inferenceconfig?view=azure-ml-py?ocid=AID3041109). InferenceConfig představuje konfigurační nastavení pro vlastní prostředí používané pro nasazení. Třída [AciWebservice](https://docs.microsoft.com/python/api/azureml-core/azureml.core.webservice.aciwebservice?view=azure-ml-py) představuje model strojového učení nasazený jako endpoint webové služby na Azure Container Instances. Nasazená služba je vytvořena z modelu, skriptu a přidružených souborů. Výsledná webová služba je vyvážený HTTP endpoint s REST API. Můžete poslat data na toto API a obdržet predikci vrácenou modelem.
+Vytvoří 239 řádků pro trénování a 60 odložených řádků, soubor `MLTable` vedle každého CSV
+`request.json` a `data-manifest.json`. MLTable popisuje, jak tabulku načíst.
+Každý soubor výslovně převádí `DEATH_EVENT` na celé číslo: text CSV
+nedefinuje typy sloupců a Studio u klasifikace odmítá odvozené desetinné cílové hodnoty.
+Tento pokyn k načtení hodnoty v CSV nepřepisuje.
+SDK nahraje složku pouze tehdy, když výslovně zaregistrujete data.
 
-Model je nasazen pomocí metody [deploy](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model(class)?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false--show-output-false-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Rozdělení používá seed 42 v rámci každé cílové třídy a obsahuje 19 kladných testovacích případů.
+Vyloučte tuto testovací množinu z výběru modelu. Připravené soubory CSV obsahují 11 výchozích
+prediktorů a cílovou proměnnou; ani jeden neobsahuje `time`.
+
+### Otevření notebooků
+
+Spusťte [návodný notebook](notebook.ipynb) z adresáře této lekce. Začíná
+syntetickými vstupy výhradně kvůli ověření formátu požadavku, nikoli jako simulace klinických
+důkazů. Spusťte [referenční notebook](solution/notebook.ipynb) z adresáře `solution`;
+výslovně vyhledá nadřazený pomocný soubor a artefakty.
+
+Všechny přepínače cloudu v referenčním notebooku jsou ve výchozím nastavení `False`vypnuté. Nechte je vypnuté, dokud
+nesplníte následující podmínku. Po zapnutí cloudových operací nepoužívejte „Run all“.
+
+## 2. Autorizace malého trénovacího běhu
+
+Použijte existující, výslovně schválený pracovní prostor Azure ML. Před přihlášením si dohodněte jeho předplatné,
+skupinu prostředků, oblast, oprávnění schválená správcem, kvótu CPU a
+peněžní rozpočet. Notebook nikdy nevytváří pracovní prostor ani
+nepřiřazuje role. Požádejte správce pouze o potřebná oprávnění pro data pracovního prostoru,/úlohy,
+výpočetní prostředky a (v případě potřeby) operace s koncovými body, nikoli o roli Owner pro celé předplatné.
+
+Po schválení se přihlaste na svém počítači pomocí Azure CLI a vyberte
+schválené předplatné. Referenční notebook používá `AzureCliCredential` a díky tomu
+využije toto záměrné přihlášení namísto zkoušení nesouvisejících přihlašovacích údajů. Nastavte
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZUREML_WORKSPACE_NAME` a
+`AZUREML_TRAINING_SKU` v místním shellu. Tyto identifikátory jsou konfigurační údaje,
+nikoli tajné údaje; do notebooku nikdy nevkládejte tokeny ani přihlašovací údaje.
+
+SKU zvolte záměrně po ověření dostupnosti v oblasti, paměti,
+ceny a kvóty. Velikost CPU, například `Standard_DS3_v2` , je pouze příkladem, nikoli
+příslibem dostupné kapacity nebo pevné ceny.
+
+| Nastavení | Výchozí hodnota kurzu | Důvod |
+| --- | --- | --- |
+| Uzly pro trénování | Minimum 0, maximum 1 | Nečinné výpočetní prostředky pro trénování se vypnou. |
+| Vypnutí při nečinnosti | 120 sekund | Vyhnete se uzlu s minimálním počtem, který by běžel nepřetržitě. |
+| Souběžnost zkušebních běhů | 1 | Omezíte počet souběžných trénování. |
+| Časový limit AutoML / časový limit zkušebního běhu | 20 / 5 minut | Omezíte hledání; užitečný model není zaručen. |
+| Zkušební běhy / validační záhyby | 3 / 3 | Malé hledání s křížovou validací pouze na trénovacích datech. |
+| Ensemble / úlohy vysvětlitelnosti | Zpočátku vypnuto | Vyhnete se další práci mimo hlavní časový limit. |
+| Výpočetní instance notebooku | Není nutná | Orchestrace probíhá lokálně, místo abyste si pronajali další virtuální počítač. |
+| Online nasazení | Vypnuto | Zřízené prostředky pro inferenci mohou být zpoplatněny, i když jsou nečinné. |
+
+Časové limity nejsou peněžním stropem: zařazení do fronty,/zřizování, úložiště a úklid mohou
+prodloužit celkovou dobu. Referenční notebook navíc po 30minutovém místním okně sledování
+zruší nedokončenou trénovací úlohu. Sledujte Cost Management i úlohu ve Studiu; odpojením notebooku
+nedojde **ke** zrušení vzdálené práce.
+
+## 3. Vytvoření, kontrola a sledování původu úlohy
+
+Pomocná funkce sestaví úlohu, aniž by cokoli odeslala do Azure. Začněte malým objektem:
 
 ```python
-from azureml.core.model import InferenceConfig, Model
-from azureml.core.webservice import AciWebservice
-
-inference_config = InferenceConfig(entry_script=script_file_name, environment=best_run.get_environment())
-
-aciconfig = AciWebservice.deploy_configuration(cpu_cores = 1,
-                                               memory_gb = 1,
-                                               tags = {'type': "automl-heart-failure-prediction"},
-                                               description = 'Sample service for AutoML Heart Failure Prediction')
-
-aci_service_name = 'automl-hf-sdk'
-aci_service = Model.deploy(ws, aci_service_name, [model], inference_config, aciconfig)
-aci_service.wait_for_deployment(True)
-print(aci_service.state)
+from cloud_workflow import build_training_job
+job = build_training_job("approved-compute", "azureml:heart-failure-baseline-train:1", "ds19-example")
 ```
-Tento krok by měl trvat několik minut.
 
-### 3.3 Využití endpointu
+Referenční notebook zaregistruje připravenou složku jako výslovně verzovanou MLTable
+a poté předá vrácené ID prostředku této funkci. Používá klasifikaci,
+`AUC_weighted` a křížovou validaci se třemi záhyby. AUC měří pořadí napříč
+prahy; nejde o kalibrovanou individuální pravděpodobnost ani klinické schválení.
+Prověřte také úplnost pro jednotlivé třídy, matici záměn a omezení populace.
 
-Endpoint můžete využít vytvořením ukázkového vstupu:
+Po dokončení nadřazené **úlohy** zkontrolujte ve Studiu část **Modely + podřízené úlohy** a prohlédněte si
+vybraný zkušební běh. Zaznamenejte přesný název jeho podřízené úlohy a konečnou primární metriku
+v rozsahu 0 až 1. Nevybírejte model podle výsledků odložené testovací množiny.
+Referenční notebook záměrně žádá, abyste zkontrolovali tuto podřízenou úlohu, místo aby zavedl
+druhé místní běhové prostředí AutoML/MLflow.
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
+V části **Výstupy + protokoly**, ověřte, že složka `outputs/mlflow-model` obsahuje
+`MLmodel`, podpis modelu a jeho soubor `conda.yaml`. Notebook zaregistruje
+tuto složku, nikoli odhadnutý soubor pickle, s výslovně zadaným názvem a verzí modelu.
+Poté stáhne registrovaný model prostřednictvím rozhraní API prostředku modelu a ověří
+podpis příznaků, umístění souboru závislostí a kontrolní součty souborů, aniž by
+model deserializoval. Zároveň se tím vyhne volání `jobs.download()`, které interně používá
+nepodporované načtení podřízené úlohy u některých běhů AutoML.
+Ověří, že vybraná úloha je dokončenou podřízenou úlohou uvedenou pod touto nadřazenou úlohou.
+Některé podřízené úlohy AutoML lze vypsat pomocí SDK, ale nelze je načíst pomocí
+`jobs.get(child_name)`. Referenční notebook používá výpis, nikoli toto nepodporované
+načtení. Pokud výpis neobsahuje prostředí, zkopírujte zvolený úlohou vyřešený
+verzovaný **odkaz na prostředí** ze Studia do `REVIEWED_ENVIRONMENT_ID`.
+. Nenahrazujte jej odhadovanou verzí ani `latest` popiskem.
 
-test_sample = str.encode(json.dumps(data))
-```
-A poté můžete tento vstup poslat vašemu modelu pro predikci:
-```python
-response = aci_service.run(input_data=test_sample)
-response
-```
-Toto by mělo vrátit `'{"result": [false]}'`. To znamená, že vstup pacienta, který jsme poslali na endpoint, vygeneroval predikci `false`, což znamená, že u této osoby není pravděpodobné, že by měla srdeční infarkt.
+Referenční notebook vyhledá přesnou verzi prostředí v jeho registru nebo
+v aktuálním pracovním prostoru; správně formátované, ale neexistující ID nestačí.
+Zaznamená vyřešené ID prostředí a jeho původ spolu s ID dat,
+nadřazené úlohy, podřízené úlohy a modelu v souboru `lineage.json`. Uchovejte definici prostředí,
+vygenerovaný trénovací kód a soubory závislostí modelu jako důkazy o běhu.
+Netvrdíme, že odkaz na prostředí ručně zkontrolovaný
+byl automaticky odvozen z SDK.
 
-Gratulujeme! Právě jste použili model nasazený a natrénovaný na Azure ML pomocí Azure ML SDK!
+Referenční notebook odmítne přepsat existující `lineage.json`. Než spustíte
+další běh, dokončete a ověřte úklid a potom potvrzení uložte do adresáře důkazů pod ID daného běhu.
+Nikdy neodstraňujte potvrzení nedokončeného běhu jen proto, abyste tuto kontrolu obešli; právě díky němu najdete prostředky po selhání relace notebooku.
+Po selhání relace notebooku tak můžete prostředky najít.
 
+AutoML vybírá spravované prostředí pro trénování; místně připnutá verze SDK
+nepřipíná vzdálené běhové prostředí. Nepřepisujte je vymyšleným obrazem „latest“.
+Chcete-li zajistit reprodukovatelnost opakovaného trénování, před sestavením samostatné příkazové úlohy
+zkontrolujte exportovaný trénovací kód a vyřešené prostředí.
 
-> **_NOTE:_** Jakmile dokončíte projekt, nezapomeňte smazat všechny zdroje.
+## 4. Volitelná spravovaná inference přes HTTPS a úklid
 
-## 🚀 Výzva
+Referenční notebook propojuje registrovaný model MLflow `python_function` s
+[výslovným adaptérem pro skórování](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) a vyřešeným trénovacím
+prostředím. Pro tento příklad AutoML použijte odpovídající prostředí spravované společností Microsoft
+a ověřte, že podporuje exportovaný model a inferenční
+server. Nevymýšlejte značku obrazu ani neinstalujte balíčky do neprověřeného
+sestavení kontejneru.
 
-Existuje mnoho dalších věcí, které můžete dělat pomocí SDK, bohužel je nemůžeme všechny probrat v této lekci. Ale dobrá zpráva je, že naučit se procházet dokumentaci SDK vám může výrazně pomoci. Podívejte se na dokumentaci Azure ML SDK a najděte třídu `Pipeline`, která vám umožní vytvářet pipeline. Pipeline je kolekce kroků, které mohou být provedeny jako pracovní postup.
+Jde o zdokumentovaný postup s vlastním skórováním, nikoli o automatické generování prostředí bez kódu.
+Adaptér načte ověřený model jednou, získá názvy jeho příznaků z podpisu modelu,
+ověří požadavky a vrátí číselné štítky tříd.
+Neinstaluje žádné balíčky. Samotné zadání trénovacího prostředí
+nedokazuje, že se automaticky vygenerovaný inferenční kontejner spustí.
 
-**TIP:** Přejděte na [dokumentaci SDK](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) a zadejte klíčová slova do vyhledávacího pole, například "Pipeline". Ve výsledcích hledání byste měli najít třídu `azureml.pipeline.core.Pipeline`.
+Ověřte [rezervaci kvóty pro spravovaný koncový bod](https://learn.microsoft.com/azure/machine-learning/reference-managed-online-endpoints-vm-sku-list?view=azureml-api-2),
+a ne pouze počet jader jednoho virtuálního počítače. U SKU, pro něž platí 20% rezerva instancí,
+vyžaduje jedna instance po zaokrouhlení nahoru kvótu pro dvě instance. Čtyřjádrový DS3_v2
+počítač proto při ověřování potřeboval osm dostupných jader dané rodiny, nikoli šest. Zvolte
+schválené SKU, které splňuje nároky na paměť za běhu i skutečnou kvótu;
+tuto kontrolu neobcházejte a nepředpokládejte, že vždy bude fungovat menší instance.
 
-## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+Pomocná funkce před nasazením znovu ověří kontrolní součty stažených artefaktů. Před odesláním
+připraveného `input_data` JSON zkontrolujte podpis modelu. Vygenerovaný
+skript pro skórování používá `Inputs` obal, který představuje **odlišný** kontrakt.
 
-## Přehled & Samostudium
+Po samostatném schválení kvóty pro obsluhu/rozpočtu nastavte `AZUREML_SERVING_SKU` a
+povolte nasazení. Spravovaný koncový bod používá ověřování Microsoft Entra,
+(`aad_token`)jednu instanci a HTTPS. Volající identita také potřebuje
+příslušné oprávnění ke skórování koncového bodu. Nevypínejte ověřování TLS ani
+nevypisujte nosné tokeny. Notebook ověří URI pro skórování přes HTTPS, zavolá
+konkrétní nasazení a zkontroluje jeden výsledek 0/nebo 1 pro každý vstup. Neslibuje
+konkrétní štítky. Požadavky s chybějícími sloupci musí selhat při ověřování; Azure může
+vrátit přímo HTTP 400/nebo 422, případně HTTP 424 s hlavičkou chyby modelu, která uvádí
+400/422. Chyby ověřování nejsou úspěšnými testy nesprávně formátovaných vstupů.
+Pokud nasazení selže, pomocná funkce se před úklidem pokusí místně uložit diagnostické protokoly.
+Uchovávejte je v soukromí. Selhání při spuštění kontejneru vyžaduje diagnostiku běhového prostředí,
+nikoli slabší ověřování ani předpoklad, že příčinou je kvóta.
 
-V této lekci jste se naučili, jak natrénovat, nasadit a použít model k predikci rizika srdečního selhání pomocí Azure ML SDK v cloudu. Podívejte se na tuto [dokumentaci](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) pro další informace o Azure ML SDK. Zkuste vytvořit vlastní model pomocí Azure ML SDK.
+Jednou použijte odložené štítky k uvedení přesnosti a úplnosti pro jednotlivé třídy,
+včetně základního výsledku většinové třídy a malé velikosti testovací množiny. Opakované
+ladění podle této testovací množiny by z ní udělalo další validační množinu. Volitelná vysvětlení modelu
+vyžadují další práci a vysvětlují přizpůsobený model, nikoli příčinné vztahy.
 
-## Zadání
+Spusťte výslovně potvrzený úklid z referenčního notebooku, a to i po selhání. Odstraní
+pouze koncový bod a trénovací cluster s jedinečnými názvy a značkami vlastnictví tohoto běhu.
+Odstraněním koncového bodu se odstraní i jeho nasazení. Potvrďte odstranění
+a ve Studiu zkontrolujte běžící úlohy, uzly a případné samostatně vytvořené výpočetní
+instance. Modely,/datové prostředky, nahrané objekty blob, obrazy registru a protokoly mohou
+zůstat zachovány a být zpoplatněny. Archivace prostředku neodstraní uložené
+bajty. Celou skupinu prostředků odstraňte pouze v rámci samostatně schváleného
+postupu úklidu vyhrazených prostředků, nikoli z tohoto notebooku.
 
-[Projekt Data Science pomocí Azure ML SDK](assignment.md)
+Měkké odstranění pracovního prostoru [Azure ML](https://learn.microsoft.com/azure/machine-learning/concept-soft-delete?view=azureml-api-2)
+může zachovat metadata a na 14 dní rezervovat název odstraněného pracovního prostoru. Odstranění
+skupiny prostředků neznamená, že lze název okamžitě znovu použít. U samostatně
+autorizovaného jednorázového pracovního prostoru předem ověřte trvalé odstranění **ještě** před odebráním
+jeho skupiny prostředků; nikdy neprovádějte trvalé odstranění existujícího/sdíleného pracovního prostoru, abyste obešli
+konflikt názvů.
+
+## Dát vše dohromady
+
+Nyní máte dva odlišné druhy důkazů: místní kontroly schématu/API a,
+teprve po autorizovaném spuštění, výsledky živé služby. Zaznamenejte je odděleně.
+Uchovávejte společně hash zdroje, hashe odvozených rozdělení, přesné assety,/prostředí/a ID úloh,
+metriky, signaturu modelu, tvar odpovědi a potvrzení o vyčištění.
+
+Dne 11. prosince 2026 byly v izolovaném klasickém Azure ML dokončeny registrace dat,
+všechny tři omezené zkušební běhy AutoML, registrace modelu a ověření pěti
+stažených souborů modelu. Explicitní adaptér pro skórování byl nasazen v DS2_v2
+instanci s vyřešeným prostředím spravovaným Microsoftem a vrátil 60
+číselných predikcí prostřednictvím ověřeného koncového bodu HTTPS.
+
+Přesnost na odložené testovací množině byla **70%**, ve srovnání s **68.3%** většinovou
+základní mírou. Úplnost záchytu třídy úmrtí činila pouze **36.8%**; úplnost záchytu třídy bez úmrtí byla
+**85.4%**. AUC křížové validace při trénování ve výši **0.7738** je jiná metrika
+vypočtená z jiných řádků. Výsledky z takto malé kohorty nejsou klinickou validací.
+
+První kontrola chybného požadavku odhalila selhání SDK při parsování chyby, protože
+adaptér místo objektu s kódem a
+zprávou vrátil řetězec chyby. Po této opravě omezené následné ověření potvrdilo volání
+SDK i přímý ověřený požadavek HTTPS. Oba způsoby vrátily stejných 60 predikcí
+pro platný vstup. Požadavky s chybějícím sloupcem a příliš velkým celým číslem vrátily
+HTTP 424 a stav modelu 400 se strukturovanou `InvalidRequest` chybou. Zde
+kód 424 znamená, že model vstup odmítl; jde o očekávané kontroly odmítnutí,
+nikoli o úspěšné predikce nebo selhání ověřování.
+
+Následné ověření znovu použilo ověřený model a přesné předem sestavené prostředí bez
+opakovaného trénování a hash zdrojového kódu pro skórování odpovídal zveřejněnému adaptéru. Koncový bod a vyhrazený pracovní prostor byly odstraněny a neexistenci skupiny prostředků
+bylo nezávisle ověřeno. Dřívější selhání při spouštění kontejneru a nedostupnost kvóty pro obsluhu
+zůstávají skutečnými historickými selháními, nikoli očekávanými negativními testy.
+Samostatný úplný průchod v prohlížeči následně vytvořil verzovaný trénovací
+
+asset, dokončil omezenou úlohu odeslanou ze Studia a zkontroloval její metriky,
+matici záměn, pět souborů MLflow a metadata běhového prostředí. Vítězný model
+VotingEnsemble byl zaregistrován prostřednictvím Studia. Jeho AUC křížové validace byla
+0.7644; tento běh
+**0.7644**; si nepleťte s výše vyhodnoceným modelem natrénovaným pomocí SDK.
+Viz [průvodce lekcí 18](../18-Low-Code/README.md#putting-it-together)
+s konfigurací uživatelského rozhraní a vysvětlením.
+
+Průvodce pokročilým nasazením odhalil ověřování Entra a vlastní skórování,
+ale jeho výběr spravovaného prostředí neobsahoval vyřešenou verzi modelu.
+Verzovaná stránka registru zůstala přístupná. Schválené náhradní řešení využívající SDK
+nasadilo přesně toto prostředí a nezměněný adaptér se Studio-registrovaným
+modelem. Volání SDK i ověřený požadavek HTTPS znovu vrátily
+60 shodných predikcí a oba případy chybného vstupu vrátily HTTP 424 se
+stavem modelu 400 a `InvalidRequest`.
+
+U tohoto modelu natrénovaného ve Studiu byla přesnost na odložené testovací množině **71.67%** oproti
+stejné **68.33%** základní míře. Úplnost záchytu třídy úmrtí činila **26.32%** a úplnost záchytu třídy bez úmrtí
+činila **92.68%**. Vyšší přesnost neznamenala lepší rozpoznávání
+třídy úmrtí. Tyto výsledky patří samostatnému běhu modelu VotingEnsemble,
+nikoli dřívějšímu modelu RandomForest natrénovanému pomocí SDK. AUC na odložené testovací množině nebyla vypočtena z
+zaznamenaných štítků tříd.
+
+Nativní karta **Test** ve Studiu se zobrazila po dokončení nasazení. Její
+požadavek na jeden řádek spuštěný uživatelem zobrazil hlášení **Failed to test model: Network Error**,
+ačkoli tentýž požadavek prostřednictvím ověřeného HTTPS uspěl. Odvozování v prohlížeči
+proto není ověřeno; úspěch služby nemaže selhání uživatelského rozhraní.
+Nepřepínejte potichu běhová prostředí, nevypínejte ověřování ani neoslabujte
+ochranu prohlížeče. Uchovávejte potvrzení o omezeném vyčištění pro každý běh; závěrečnou
+fakturaci za cloud zatím nemáme ověřenou.
+
+## Čas na procvičení
+
+Vypracujte [zadání](assignment.md). Bez přístupu k Azure odevzdejte místní
+kontroly a zkontrolovanou specifikaci úlohy a výslovně označte živé kroky jako blokované.
+To jsou užitečné důkazy, nikoli tvrzení o nasazeném modelu.
+
+Porovnejte své vysvětlení klasifikace a vyhodnocování s klasifikačními lekcemi Microsoftu
+[ML for Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+Tento doplňkový materiál o klasickém strojovém učení nenahrazuje platformu Azure ML.
+
+Pokud budete později chtít vytvářet aplikace s generativní AI, kurz Microsoftu
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+představuje volitelnou samostatnou vzdělávací cestu. Jeho modely a postupy vývoje aplikací
+nejsou náhradou za experiment s klasickým Azure ML SDK v2 v této lekci.
+
+## Průvodce řešením
+
+Referenční [notebook](solution/notebook.ipynb) odděluje přípravu, trénování,
+výběr,/registraci, nasazení a vyčištění. Před povolením každé fáze si přečtěte vysvětlující buňku.
+Pomocná funkce je sdílena s vedeným notebookem, takže
+jejich schéma datové části a bezpečná nastavení úlohy se nemohou nezávisle rozcházet.
+
+Očekávané místní výsledky jsou 239/trénovacích a 60/testovacích řádků, žádné sloupce pro následné/kroky v požadavcích
+a úspěšné offline testy. Vítězné modely, metriky a štítky predikcí v živém běhu závisejí na běhu; selhání a nedostupnou kvótu je nutné uvést.
+Výsledky živého běhu závisejí na jeho průběhu; selhání a nedostupnou kvótu je nutné uvést.
+
+## Ověření znalostí
+
+1. Proč vyloučení `time` omezuje únik informací při predikci, aniž by prokazovalo klinickou validitu?
+2. Jaké náklady mohou přetrvávat poté, co se trénovací cluster s nulovým minimem uvede do nečinnosti?
+
+## Shrnutí kapitoly
+
+Propojili jste datovou smlouvu s omezeným verzovaným pracovním postupem AutoML a zjistili,
+kde končí místní důkazy. V další lekci, lekci 20, se naučíte kriticky zkoumat důkazy
+v aplikacích z reálného světa.
+
+[Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+
+## Zdroje a kontrola verzí
+
+Kontrola provedena 11. prosince 2026:
+
+- [Historie vydání Azure ML](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ml/azure-ai-ml/CHANGELOG.md) a [Historie vydání Azure Identity](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md): výše jsou uvedeny aktuální stabilní verze klientských knihoven; nevydané položky nejsou určeny k instalaci.
+- [Vydání PyYAML](https://github.com/yaml/pyyaml/releases): připnutý parser čte exportovaná metadata modelu pomocí `safe_load`; profil není úplným zámkem tranzitivních závislostí.
+- [Konfigurace AutoML pomocí SDK v2](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2): MLTable, klasifikace a limity.
+- [Oficiální příklad tabulkového AutoML](https://github.com/Azure/azureml-examples/tree/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing): podřízené úlohy a generované artefakty; jeho datová sada se liší od naší.
+- [Průvodce spravovaným koncovým bodem MLflow](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2): registrované modely, bezkódové a explicitní vlastní skórování a `input_data`.
+- [Ověřování koncových bodů](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) a [oprávnění pracovního prostoru](https://learn.microsoft.com/azure/machine-learning/how-to-assign-roles?view=azureml-api-2).
+- [Oznámení o podpoře SDK v1](https://learn.microsoft.com/previous-versions/azure/machine-learning/how-to-deploy-azure-container-instance?view=azureml-api-1): podpora skončila 30. června 2026; to neznamená, že přestala běžet každá existující úloha v1.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

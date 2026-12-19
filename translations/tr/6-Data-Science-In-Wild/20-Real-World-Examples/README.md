@@ -75,19 +75,27 @@ Dijital Beşeri Bilimler, [şöyle tanımlanmıştır](https://digitalhumanities
 
 *Bu alanda bir projeyi keşfetmek ve genişletmek ister misiniz?*
 
-["Emily Dickinson ve Ruh Halinin Ölçüsü"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) - [Jen Looper](https://twitter.com/jenlooper) tarafından harika bir örnek - şiirleri yeniden incelemek ve onların anlamını ve yazarının katkılarını yeni bağlamlarda değerlendirmek için veri bilimi kullanmanın yollarını sorar. Örneğin, _bir şiirin tonu veya duygusunu analiz ederek hangi mevsimde yazıldığını tahmin edebilir miyiz_ - ve bu, yazarın ilgili dönemdeki ruh hali hakkında bize ne anlatır?
+["Emily Dickinson ve Ruh Hali Ölçüsü"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) adlı tarihi bir incelemeye göz atın, yazar [Jen Looper](https://twitter.com/jenlooper). Bu, metin analizinin tanıdık şiirler hakkında yeni sorular sormamıza nasıl yardımcı olabileceğini araştırıyor; örneğin, duygu puanlarının farklı mevsimlerle ilişkilendirilen şiirlerde değişip değişmediğini. Bir duygu puanı, bir modelin metni nasıl yorumladığını tanımlar: bu, yazarın ruh halini belirlemez ya da bir mevsimin ton değişikliğine neden olduğunu göstermez.
 
-Bu soruyu yanıtlamak için veri bilimi yaşam döngüsünün adımlarını takip ederiz:
+Yürüyüş rehberini, eski hizmet kurulumunu mevcut dağıtım talimatları olarak değil, şu yaşam döngüsü aşamalarını tartışmak için kullanın:
+
  * [`Veri Toplama`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - analiz için ilgili bir veri seti toplamak. Seçenekler arasında bir API kullanmak (örneğin, [Poetry DB API](https://poetrydb.org/index.html)) veya web sayfalarını kazımak (örneğin, [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) bulunur.
  * [`Veri Temizleme`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - metinlerin nasıl biçimlendirilebileceğini, temizlenebileceğini ve basitleştirilebileceğini açıklar. Bunun için Visual Studio Code ve Microsoft Excel gibi temel araçlar kullanılabilir.
  * [`Veri Analizi`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - veri setini Python paketleri (örneğin, pandas, numpy ve matplotlib) kullanarak organize etmek ve görselleştirmek için "Not Defterleri"ne nasıl aktarabileceğimizi açıklar.
- * [`Duygu Analizi`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - metin analitiği gibi bulut hizmetlerini, otomatik veri işleme iş akışları için [Power Automate](https://flow.microsoft.com/en-us/) gibi düşük kodlu araçlarla nasıl entegre edebileceğimizi açıklar.
+ * [`Duygu Analizi`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - tarihi bir Metin Analitiği entegrasyonunu göstermektedir. Çıktılarını şiirlerin insan okumasıyla karşılaştırın ve mecazi dil, tarihsel bağlam ve seçim yanlılığının yorumlamayı nasıl etkilediğini düşünün.
 
-Bu iş akışını kullanarak, şiirlerin duygusuna mevsimsel etkileri keşfedebilir ve yazar hakkında kendi perspektiflerimizi oluşturabiliriz. Kendiniz deneyin - ardından not defterini diğer soruları sormak veya verileri yeni yollarla görselleştirmek için genişletin!
+Azure Dil duygu analizi ve görüş madenciliği [31 Mart 2029'da kullanımdan kaldırılacaktır](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview). Hizmet rehberi, yeni projeleri Microsoft Foundry'ye yönlendirmektedir. Bu ayrı konuya isteğe bağlı bir giriş için, bkz. [Başlangıç için Üretken Yapay Zeka](https://github.com/microsoft/generative-ai-for-beginners); bu kursun bulut dersleri klasik Azure Makine Öğrenimi kullanmaya devam etmektedir.
+
+Daha önceki derslerde kullanılan yerel analiz ve görselleştirme tekniklerini kullanarak metin kalıplarını karşılaştırın, belge belirsizliğini tespit edin ve başka bir soru önerin. Bu tartışma için bulut dağıtımı gerekli değildir.
 
 > Bu sorgulama yollarını takip etmek için [Dijital Beşeri Bilimler araç setindeki](https://github.com/Digital-Humanities-Toolkit) bazı araçları kullanabilirsiniz.
 
 ## Veri Bilimi + Sürdürülebilirlik
+
+Bu etkinlik için, bir genel coğrafi alan örneğini değerlendirmek adına yaşam döngüsü
+ve görselleştirme derslerinden yararlanın. Sınırlı bir sorgu kaydedecek, bir görselleştirmeyi
+yorumlayacak ve sınırlarını açıklayacaksınız. Bir tarayıcı yeterlidir; atama, genel
+hizmet kullanılamadığında çevrimdışı bir değerlendirme de sunar.
 
 | ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
@@ -95,17 +103,33 @@ Bu iş akışını kullanarak, şiirlerin duygusuna mevsimsel etkileri keşfedeb
 
 [2030 Sürdürülebilir Kalkınma Gündemi](https://sdgs.un.org/2030agenda) - 2015 yılında tüm Birleşmiş Milletler üyeleri tarafından kabul edilen - **Gezegeni koruma** ve iklim değişikliğinin etkilerinden koruma gibi 17 hedef belirlemiştir. [Microsoft Sürdürülebilirlik](https://www.microsoft.com/en-us/sustainability) girişimi, bu hedefleri destekleyerek teknoloji çözümlerinin daha sürdürülebilir gelecekler inşa etmesine nasıl yardımcı olabileceğini araştırır ve [4 hedefe](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) odaklanır: 2030 yılına kadar karbon negatif, su pozitif, sıfır atık ve biyolojik çeşitlilik.
 
-Bu zorlukların ölçeklenebilir ve zamanında ele alınması, bulut ölçeğinde düşünmeyi ve büyük ölçekli verileri gerektirir. [Planetary Computer](https://planetarycomputer.microsoft.com/) girişimi, veri bilimciler ve geliştiricilere bu çabada yardımcı olmak için 4 bileşen sunar:
+Bu zorlukların üstesinden gelmek, ölçek ve kanıt konusunda dikkatli seçimler yapmayı gerektirir. Ücretli
+bir hesaplama ortamı yerine, halka açık olan [Planetary Computer Catalog](https://planetarycomputer.microsoft.com/catalog)
+ve [Explorer](https://planetarycomputer.microsoft.com/explore) ile başlayın. [STAC API](https://planetarycomputer.microsoft.com/docs/reference/stac/)
+, konum ve tarihe göre meta veride arama yapmanızı sağlar. STAC, SpatioTemporal Asset Catalog (Uzamsal
+Zamanlı Varlık Kataloğu) anlamına gelir: coğrafi gözlemlerin nerede ve ne zaman var olduğunu tanımlamanın
+standart bir yoludur.
 
- * [Veri Kataloğu](https://planetarycomputer.microsoft.com/catalog) - Dünya Sistemleri verilerinden petabaytlarca (ücretsiz ve Azure barındırmalı).
- * [Planetary API](https://planetarycomputer.microsoft.com/docs/reference/stac/) - kullanıcıların uzay ve zaman boyunca ilgili verileri aramasına yardımcı olur.
- * [Hub](https://planetarycomputer.microsoft.com/docs/overview/environment/) - bilim insanlarının büyük ölçekli coğrafi veri setlerini işlemesi için yönetilen bir ortam.
- * [Uygulamalar](https://planetarycomputer.microsoft.com/applications) - sürdürülebilirlik içgörüleri için kullanım durumlarını ve araçları sergiler.
-**Gezegen Bilgisayar Projesi şu anda önizleme aşamasında (Eylül 2021 itibarıyla)** - veri bilimi kullanarak sürdürülebilirlik çözümlerine katkıda bulunmaya nasıl başlayabileceğinizi öğrenin.
+Sınırlı bir örnek için, [Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2)
+'yi inceleyin, Seattle çevresinde küçük bir alan ve Temmuz 2023 tarih aralığı
+seçin ve bir sahne oluşturun. Koleksiyon/öğe kimliğini, alanı, tarihleri, bantları
+ve görselleştirme tercihlerini kaydedin. Bulut örtüsü, sensör çözünürlüğü, mevsim
+ve seçilen renk ölçeği, çıkarımlarınızı etkileyebilir. Tek bir görüntü bir iklim
+trendini belirlemez.
 
-* Keşfe başlamak ve diğer kişilerle bağlantı kurmak için [erişim talep edin](https://planetarycomputer.microsoft.com/account/request).
-* Desteklenen veri setlerini ve API'leri anlamak için [dokümantasyonu keşfedin](https://planetarycomputer.microsoft.com/docs/overview/about).
-* Uygulama fikirleri için [Ekosistem İzleme](https://analytics-lab.org/ecosystemmonitoring/) gibi uygulamaları inceleyin.
+[Ödev](assignment.md) , halka açık tek öğeli bir meta veri sorgusu ve yerel bir illüstrasyon
+yedeği içerir. Hiçbiri Azure aboneliği veya Hub hesabı gerektirmez. Varlıkları kopyalamadan
+önce her koleksiyonun lisansını ve sağlayıcı atıfını okuyun; halk erişimi her veri
+setinin aynı yeniden kullanım koşullarına sahip olduğu anlamına gelmez. Büyük raster
+indirmeler, işleme ve veri çıkışı hâlâ maliyetli olabilir.
+
+11 Aralık 2026'da genel katalog API'si, sınırlandırılmış örneğin meta verilerini döndürdü
+ve `rendered_preview` PNG'si alındı ve görsel olarak incelendi. Bu, her koleksiyon
+ya da etkileşimli Explorer UI değil, tek sahneli genel API/önizleme yolunu doğrular.
+Katalog/Explorer sayfaları, JavaScript uygulama kabuğunu döndürdü; bu tek başına tarayıcı
+etkileşimini doğrulamaz. [Planetary Computer Hub 6 Haziran 2024'te hizmet dışı bırakıldı](https://github.com/microsoft/PlanetaryComputer/discussions/347)
+; hizmet dışı bırakma bildirimi, barındırılan hesaplama hizmetini genel veri ve API'lerden
+ayırır. Tarihsel Hub talimatları bu ders için ön koşul değildir.
 
 Veri görselleştirmeyi, iklim değişikliği ve ormansızlaşma gibi alanlarda ilgili içgörüleri ortaya çıkarmak veya güçlendirmek için nasıl kullanabileceğinizi düşünün. Ya da içgörülerin, daha sürdürülebilir bir yaşam için davranış değişikliklerini motive eden yeni kullanıcı deneyimleri oluşturmak için nasıl kullanılabileceğini düşünün.
 

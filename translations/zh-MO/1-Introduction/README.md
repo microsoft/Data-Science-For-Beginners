@@ -1,22 +1,24 @@
-# 資料科學簡介
+# 數據科學導論
 
-![數據運作](../../../translated_images/zh-MO/data.48e22bb7617d8d92.webp)  
-> 照片由 <a href="https://unsplash.com/@dawson2406?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Stephen Dawson</a> 提供，來源於 <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+![數據實踐](../../../translated_images/zh-MO/data.48e22bb7617d8d92.webp)
+> 攝影： <a href="https://unsplash.com/@dawson2406?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Stephen Dawson</a> 在 <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+  
+在這些課程中，你將了解數據科學的定義，並認識數據科學家必須考慮的倫理問題。你亦會了解數據的定義，並初步認識統計學和概率論這兩個數據科學的核心學術領域。
 
-在這些課程中，您將了解資料科學的定義，並學習作為資料科學家必須考慮的倫理問題。此外，您還會學習資料的定義，並簡單了解統計學和機率，這些是資料科學的核心學術領域。
+## 主題
 
-### 主題
+1. [定義數據科學](01-defining-data-science/README.md)
+2. [數據科學倫理](02-ethics/README.md)
+3. [定義數據](03-defining-data/README.md)
+4. [統計學與概率論導論](04-stats-and-probability/README.md)
 
-1. [資料科學的定義](01-defining-data-science/README.md)  
-2. [資料科學倫理](02-ethics/README.md)  
-3. [資料的定義](03-defining-data/README.md)  
-4. [統計與機率入門](04-stats-and-probability/README.md)  
+## 鳴謝
 
-### 致謝
-
-這些課程由 [Nitya Narasimhan](https://twitter.com/nitya) 和 [Dmitry Soshnikov](https://twitter.com/shwars) 用 ❤️ 編寫。
+這些課程由 ❤️ 撰寫，作者包括 [Nitya Narasimhan](https://twitter.com/nitya) 及 [Dmitry Soshnikov](https://twitter.com/shwars).
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對於因使用此翻譯而引起的任何誤解或錯誤解讀概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

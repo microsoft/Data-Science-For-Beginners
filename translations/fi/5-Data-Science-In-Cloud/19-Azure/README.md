@@ -1,316 +1,380 @@
-# Tiedettä pilvessä: "Azure ML SDK" -lähestymistapa
+# Datatiede pilvessä: Azure Machine Learning SDK v2
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/19-DataScience-Cloud.177b38fb86301fc6.webp)|
-|:---:|
-| Tiedettä pilvessä: Azure ML SDK - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+## Johdanto
 
-Sisällysluettelo:
+Oppitunnilla 18 käytit Azure Machine Learning Studiota koulutus-
+kokeen kuvaamiseen. Tässä kuvaat saman perinteisen taulukkomuotoisen luokittelutehtävän
+Pythonissa. Alusta on edelleen **Azure Machine Learning**, eikä kyse ole eri tekoäly-
+palvelusta.
 
-- [Tiedettä pilvessä: "Azure ML SDK" -lähestymistapa](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Esituntikoe](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [1. Johdanto](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.1 Mikä on Azure ML SDK?](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.2 Sydämen vajaatoiminnan ennustamisprojekti ja aineiston esittely](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [2. Mallin kouluttaminen Azure ML SDK:lla](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.1 Azure ML -työtilan luominen](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.2 Laskentainstanssin luominen](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.3 Aineiston lataaminen](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.4 Muistikirjojen luominen](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.5 Mallin kouluttaminen](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.1 Työtilan, kokeen, laskentaklusterin ja aineiston määrittäminen](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.2 AutoML-konfiguraatio ja koulutus](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [3. Mallin käyttöönotto ja päätepisteen hyödyntäminen Azure ML SDK:lla](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.1 Parhaan mallin tallentaminen](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.2 Mallin käyttöönotto](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.3 Päätepisteen hyödyntäminen](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [🚀 Haaste](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Jälkituntikoe](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Kertaus ja itseopiskelu](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Tehtävä](../../../../5-Data-Science-In-Cloud/19-Azure)
+Aloita paikallisesti: voit validoida dataa ja muodostaa SDK-olioita kirjautumatta
+sisään tai käyttämättä rahaa. Koulutus ja valinnainen käyttöönotto ovat erillisiä, nimenomaisesti
+valtuutusta edellyttäviä vaiheita. **Offline-tarkistukset eivät todista, että pilvityö tai päätepiste
+toimii.**
 
-## [Esituntikoe](https://ff-quizzes.netlify.app/en/ds/quiz/36)
+[Ennakkokysely](https://ff-quizzes.netlify.app/en/ds/quiz/36)
 
-## 1. Johdanto
+## Oppimistavoitteet
 
-### 1.1 Mikä on Azure ML SDK?
+Yhdistät elinkaaren tallennus-, analysointi- ja ylläpitovaiheet
+versioituihin Azure ML -resursseihin. Versio on nimetty tilannevedos, jonka avulla voidaan
+tunnistaa, mitkä syötteet tuottivat tuloksen.
 
-Data-analyytikot ja tekoälykehittäjät käyttävät Azure Machine Learning SDK:ta koneoppimistyönkulkujen rakentamiseen ja suorittamiseen Azure Machine Learning -palvelun avulla. Palvelua voi käyttää missä tahansa Python-ympäristössä, kuten Jupyter Notebooksissa, Visual Studio Codessa tai omassa suosikkiohjelmointiympäristössäsi.
+Oppitunnin lopussa osaat tehdä tietovuodot huomioivan jaon, kuvata rajatun AutoML-
+työn, jäljittää data-/työn/ympäristön/ja mallin alkuperän sekä selittää, miten valinnainen todennettu hallittu päätepiste testataan ja
+poistetaan.
 
-SDK:n keskeiset osa-alueet:
+## Käsitteellinen perusta
 
-- Tutki, valmistele ja hallitse koneoppimiskokeissa käytettävien aineistojen elinkaarta.
-- Hallitse pilviresursseja koneoppimiskokeiden valvontaa, lokitusta ja organisointia varten.
-- Kouluta malleja joko paikallisesti tai pilviresursseja hyödyntäen, mukaan lukien GPU-kiihdytetty mallikoulutus.
-- Käytä automaattista koneoppimista, joka hyväksyy konfiguraatioparametrit ja koulutusaineiston. Se käy automaattisesti läpi algoritmeja ja hyperparametrien asetuksia löytääkseen parhaan mallin ennusteiden suorittamiseen.
-- Ota käyttöön verkkopalveluita, jotka muuttavat koulutetut mallisi RESTful-palveluiksi, joita voi käyttää missä tahansa sovelluksessa.
+Kohdemuuttuja `DEATH_EVENT` tarkoittaa **kuolemaa seuranta-aikana sydämen vajaatoimintaa sairastavilla potilailla
+vajaatoiminta**. Se ei tarkoita sydänkohtausta tai sydämen vajaatoiminnan puhkeamista. Tämä
+pieni historiallinen tietojoukko on opetuskäyttöön, ei diagnosointiin, kiireellisyyden arviointiin tai hoitoon.
+Seuranta-aikojen vaihtelu ja valikoitunut väestö rajoittavat tulosten yleistettävyyttä.
 
-[Lue lisää Azure Machine Learning SDK:sta](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+Jätämme muuttujista pois `time` (seurannan keston) koska sitä ei tiedetä
+ehdotetun lähtötilanteen ennustamishetkellä. Sen poistaminen ei tee tästä harjoituksesta
+validoitua kliinistä mallia. Katso [oppitunti 18](../18-Low-Code/README.md) sieltä
+muuttujien merkitykset, lähdetiedot ja vastaavat Studion asetukset.
 
-[Edellisessä oppitunnissa](../18-Low-Code/README.md) näimme, kuinka malli koulutetaan, otetaan käyttöön ja hyödynnetään Low code/No code -lähestymistavalla. Käytimme sydämen vajaatoiminnan aineistoa ennustemallin luomiseen. Tässä oppitunnissa teemme täsmälleen saman, mutta käytämme Azure Machine Learning SDK:ta.
-
-![projektikaavio](../../../../5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG)
-
-### 1.2 Sydämen vajaatoiminnan ennustamisprojekti ja aineiston esittely
-
-Katso [täältä](../18-Low-Code/README.md) sydämen vajaatoiminnan ennustamisprojektin ja aineiston esittely.
-
-## 2. Mallin kouluttaminen Azure ML SDK:lla
-
-### 2.1 Azure ML -työtilan luominen
-
-Yksinkertaisuuden vuoksi työskentelemme Jupyter-muistikirjassa. Tämä tarkoittaa, että sinulla on jo työtila ja laskentainstanssi. Jos sinulla on jo työtila, voit siirtyä suoraan kohtaan 2.3 Muistikirjan luominen.
-
-Jos ei, seuraa ohjeita kohdassa **2.1 Azure ML -työtilan luominen** [edellisessä oppitunnissa](../18-Low-Code/README.md) luodaksesi työtilan.
-
-### 2.2 Laskentainstanssin luominen
-
-[Azure ML -työtilassa](https://ml.azure.com/), jonka loimme aiemmin, siirry Compute-valikkoon, ja näet käytettävissä olevat laskentaresurssit.
-
-![laskentainstanssi-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/compute-instance-1.PNG)
-
-Luodaan laskentainstanssi Jupyter-muistikirjan käyttöä varten.  
-1. Klikkaa + Uusi -painiketta.  
-2. Anna laskentainstanssille nimi.  
-3. Valitse vaihtoehdot: CPU tai GPU, virtuaalikoneen koko ja ytimien määrä.  
-4. Klikkaa Luo-painiketta.  
-
-Onnittelut, olet juuri luonut laskentainstanssin! Käytämme tätä laskentainstanssia muistikirjan luomiseen kohdassa [Muistikirjojen luominen](../../../../5-Data-Science-In-Cloud/19-Azure).
-
-### 2.3 Aineiston lataaminen
-
-Jos et ole vielä ladannut aineistoa, katso ohjeet kohdasta **2.3 Aineiston lataaminen** [edellisessä oppitunnissa](../18-Low-Code/README.md).
-
-### 2.4 Muistikirjojen luominen
-
-> **_HUOM:_** Seuraavassa vaiheessa voit joko luoda uuden muistikirjan alusta alkaen tai ladata [luomamme muistikirjan](../../../../5-Data-Science-In-Cloud/19-Azure/notebook.ipynb) Azure ML Studioon. Lataaminen onnistuu klikkaamalla "Notebook"-valikkoa ja lataamalla muistikirjan.
-
-Muistikirjat ovat erittäin tärkeä osa data-analytiikkaprosessia. Niitä voidaan käyttää esimerkiksi aineiston tutkimiseen, mallin kouluttamiseen laskentaklusterilla tai päätepisteen käyttöönottoon inferenssiklusterilla.
-
-Muistikirjan luomiseen tarvitsemme laskentainstanssin, joka toimii Jupyter-muistikirjan palvelimena. Palaa [Azure ML -työtilaan](https://ml.azure.com/) ja klikkaa Laskentainstanssit. Laskentainstanssien listasta löydät [aiemmin luomamme laskentainstanssin](../../../../5-Data-Science-In-Cloud/19-Azure).
-
-1. Sovellukset-osiossa klikkaa Jupyter-vaihtoehtoa.  
-2. Valitse "Kyllä, ymmärrän" -ruutu ja klikkaa Jatka-painiketta.  
-![muistikirja-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-1.PNG)  
-3. Tämä avaa uuden selainvälilehden, jossa näkyy Jupyter-muistikirjasi. Klikkaa "Uusi"-painiketta luodaksesi muistikirjan.  
-
-![muistikirja-2](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-2.PNG)
-
-Nyt kun meillä on muistikirja, voimme aloittaa mallin kouluttamisen Azure ML SDK:lla.
-
-### 2.5 Mallin kouluttaminen
-
-Ensinnäkin, jos olet epävarma, katso [Azure ML SDK -dokumentaatio](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Se sisältää kaiken tarvittavan tiedon tämän oppitunnin moduuleista.
-
-#### 2.5.1 Työtilan, kokeen, laskentaklusterin ja aineiston määrittäminen
-
-Lataa `workspace` konfiguraatiotiedostosta seuraavalla koodilla:
-
-```python
-from azureml.core import Workspace
-ws = Workspace.from_config()
+```text
+source CSV + checksum → fixed train/test split → versioned training data
+                                            → AutoML parent/child jobs
+                                            → resolved training environment
+                                            → versioned MLflow model
+                                            → optional HTTPS deployment
 ```
 
-Tämä palauttaa `Workspace`-tyyppisen objektin, joka edustaa työtilaa. Seuraavaksi luo `experiment` seuraavalla koodilla:
+## 1. Valmistele paikallinen ympäristö
 
-```python
-from azureml.core import Experiment
-experiment_name = 'aml-experiment'
-experiment = Experiment(ws, experiment_name)
+Käytä muistikirjoissa kurssin Python-ympäristöä. Asenna lisäksi
+[pilviprofiili](../../../../5-Data-Science-In-Cloud/19-Azure/requirements.txt) eristettyyn ympäristöön, älä
+tuotantosovellusta suorittavaan ympäristöön. Python 3.10–3.13 täyttää nämä
+asiakasohjelmapaketin vaatimukset; etähallittu AutoML-koulutusympäristö
+on eri ympäristö.
+
+Tarkistetut vakaat julkiset julkaisut päivältä **11. joulukuuta 2026** ovat
+`azure-ai-ml==1.35.2` ja `azure-identity==1.27.1`. ”SDK v2” tarkoittaa API-sukupolvea;
+paketin `1.x` versio ei **tee siitä** SDK v1:tä. Käytöstä poistettua
+`azureml.core`/`azureml-sdk` polkua ei käytetä. Älä kopioi sen `AutoMLConfig`,
+`AciWebservice` tai `Model.deploy` esimerkkejä tähän muistikirjaan.
+
+Suorita komento `5-Data-Science-In-Cloud/19-Azure`:
+
+```console
+python -m pip install -r requirements.txt
+python -m unittest discover -s . -p test_cloud_workflow.py -v
 ```
 
-Voit hakea tai luoda kokeen työtilasta pyytämällä kokeen nimen perusteella. Kokeen nimen tulee olla 3–36 merkkiä pitkä, alkaa kirjaimella tai numerolla ja sisältää vain kirjaimia, numeroita, alaviivoja ja viivoja. Jos koetta ei löydy työtilasta, luodaan uusi koe.
+Nämä testit muodostavat ja sarjoittavat todellisia SDK-entiteettejä verkkoyhteydet estettyinä.
+Ne myös hylkäävät virheelliset pisteytyssyötteet. Ne eivät todenna käyttäjää, lähetä
+töitä eivätkä validoi palvelun käyttöoikeuksia.
 
-Seuraavaksi luo laskentaklusteri koulutusta varten seuraavalla koodilla. Huomaa, että tämä vaihe voi kestää muutaman minuutin.
+### Hanki ja valmistele data
 
-```python
-from azureml.core.compute import AmlCompute
+Lataa [UCI Heart Failure Clinical Records ZIP](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)
+ja pura se `heart_failure_clinical_records_dataset.csv` hakemistoon `artifacts/source`.
+Vaihtoehtoisesti hanki samat tavut [kurssin Kaggle-peilistä](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
+Älä lataa potilaiden henkilötietoja. Lähdetavujen SHA-256-tarkistussumma on tarkistettu:
 
-aml_name = "heart-f-cluster"
-try:
-    aml_compute = AmlCompute(ws, aml_name)
-    print('Found existing AML compute context.')
-except:
-    print('Creating new AML compute context.')
-    aml_config = AmlCompute.provisioning_configuration(vm_size = "Standard_D2_v2", min_nodes=1, max_nodes=3)
-    aml_compute = AmlCompute.create(ws, name = aml_name, provisioning_configuration = aml_config)
-    aml_compute.wait_for_completion(show_output = True)
-
-cts = ws.compute_targets
-compute_target = cts[aml_name]
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
 ```
 
-Voit hakea aineiston työtilasta aineiston nimen perusteella seuraavasti:
+Valmistelu- [komentosarja](../../../../5-Data-Science-In-Cloud/19-Azure/cloud_workflow.py) tarkistaa tämän tarkistussumman, lähteen 13
+saraketta, äärelliset numeeriset arvot, 299 riviä ja kohdemuuttujan lukumäärät (203 nollaa, 96 ykköstä).
+Eri lataus on tutkittava; sitä ei pidä hyväksyä hiljaisesti versioksi 1.
 
-```python
-dataset = ws.datasets['heart-failure-records']
-df = dataset.to_pandas_dataframe()
-df.describe()
+```console
+python cloud_workflow.py artifacts/source/heart_failure_clinical_records_dataset.csv --output artifacts
 ```
 
-#### 2.5.2 AutoML-konfiguraatio ja koulutus
+Se kirjoittaa 239 koulutusriviä ja 60 pidätettyä testiriviä, `MLTable` tiedoston kummankin CSV-tiedoston viereen
+`request.json` sekä `data-manifest.json`. MLTable kuvaa, miten taulukko luetaan.
+Kumpikin tiedosto muuntaa nimenomaisesti `DEATH_EVENT` kokonaisluvuksi: CSV-teksti ei
+määritä saraketyyppejä, ja Studio hylkää luokittelussa päätellyt desimaalimuotoiset kohdemuuttujat.
+Tämä lukuohje ei kirjoita CSV-arvoja uudelleen.
+SDK lataa kansion vain, kun rekisteröit datan nimenomaisesti.
 
-AutoML-konfiguraation määrittämiseen käytetään [AutoMLConfig-luokkaa](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.automlconfig(class)?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Jako käyttää siementä 42 kunkin kohdeluokan sisällä; positiivisia testitapauksia on 19.
+Pidä kyseinen testijoukko mallivalinnan ulkopuolella. Valmistelluissa CSV-tiedostoissa on 11 lähtötilanteen
+ennustetta sekä kohdemuuttuja; kummassakaan ei ole `time`.
 
-Kuten dokumentaatiossa kuvataan, voit säätää monia parametreja. Tässä projektissa käytämme seuraavia parametreja:
+### Avaa muistikirjat
 
-- `experiment_timeout_minutes`: Kokeen sallittu enimmäisaika (minuuteissa), jonka jälkeen se pysäytetään automaattisesti ja tulokset tehdään saataville.
-- `max_concurrent_iterations`: Kokeen sallittu enimmäismäärä samanaikaisia koulutuskierroksia.
-- `primary_metric`: Ensisijainen metriikka, jota käytetään kokeen tilan määrittämiseen.
-- `compute_target`: Azure Machine Learning -laskentakohde, jossa automaattinen koneoppimiskoe suoritetaan.
-- `task`: Suoritettavan tehtävän tyyppi. Arvot voivat olla 'classification', 'regression' tai 'forecasting' riippuen ratkaistavasta automaattisen koneoppimisen ongelmasta.
-- `training_data`: Kokeessa käytettävä koulutusaineisto. Sen tulee sisältää sekä koulutusominaisuudet että luokittelusarakkeen (valinnaisesti myös painotussarakkeen).
-- `label_column_name`: Luokittelusarakkeen nimi.
-- `path`: Azure Machine Learning -projektikansion täydellinen polku.
-- `enable_early_stopping`: Ota käyttöön varhainen pysäytys, jos tulos ei parane lyhyellä aikavälillä.
-- `featurization`: Ilmaisin, tehdäänkö featurisointi automaattisesti, mukautetusti vai ei ollenkaan.
-- `debug_log`: Lokitiedosto, johon kirjoitetaan virheenkorjaustiedot.
+Suorita [ohjattu muistikirja](notebook.ipynb) tästä oppitunnin hakemistosta. Se aloittaa
+synteettisellä syötteellä ainoastaan pyyntömuodon testaamiseksi, ei kliinisen
+näytön jäljittelemiseksi. Suorita [viitemuistikirja](solution/notebook.ipynb) hakemistosta `solution`;
+se löytää ylätason apufunktion ja tuotokset nimenomaisesti.
+
+Kaikkien viitemuistikirjan pilvikytkinten oletusarvo on `False`. Jätä ne pois käytöstä, kunnes
+seuraava ehto täyttyy. Älä käytä ”Suorita kaikki” -toimintoa pilvitoimintojen käyttöönoton jälkeen.
+
+## 2. Valtuuta pieni koulutusajo
+
+Käytä olemassa olevaa, nimenomaisesti hyväksyttyä Azure ML -työtilaa. Sovi tilauksesta,
+resurssiryhmästä, alueesta, järjestelmänvalvojan hyväksymistä käyttöoikeuksista, suoritinytimestä ja
+budjetista ennen sisäänkirjautumista. Muistikirja ei luo työtilaa eikä
+määritä rooleja. Pyydä järjestelmänvalvojalta vain tarvittavat työtilan data-/ja työhallintaoikeudet,
+laskenta- ja (tarvittaessa) päätepistetoiminnot, ei tilauksen laajuisia Owner-oikeuksia.
+
+Kun käyttö on valtuutettu, todenna itsesi koneellasi Azure CLI:llä ja valitse
+hyväksytty tilaus. Viite käyttää komentoa `AzureCliCredential` jotta
+se käyttää tätä tarkoituksellista kirjautumistapaa eikä yritä muita tunnistetietoja. Aseta
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZUREML_WORKSPACE_NAME` ja
+`AZUREML_TRAINING_SKU` paikallisessa komentotulkissa. Nämä tunnisteet ovat määrityksiä,
+eivät salaisuuksia; älä koskaan lisää muistikirjaan tunnisteita tai tunnistetietoja.
+
+SKU valitaan harkiten sen jälkeen, kun alueellinen saatavuus, muisti,
+hinta ja kiintiö on tarkistettu. Suoritinkoko, kuten `Standard_DS3_v2` , on esimerkki, ei
+lupaus kapasiteetista tai kiinteästä hinnasta.
+
+| Asetus | Kurssin oletusarvo | Syy |
+| --- | --- | --- |
+| Koulutussolmut | Vähintään 0, enintään 1 | Skaalaa käyttämätön koulutuslaskenta alas. |
+| Käyttämättömän laskennan alasajo | 120 sekuntia | Vältä aina päällä olevaa vähimmäissolmua. |
+| Kokeilujen samanaikaisuus | 1 | Rajoita samanaikaista koulutusta. |
+| AutoML-aikakatkaisu / kokeilun aikakatkaisu | 20 / 5 minuuttia | Rajaa hakua; hyödyllistä mallia ei taata. |
+| Kokeilut / validointitaitokset | 3 / 3 | Pieni haku, jossa ristiinvalidointi tehdään vain koulutusdatalla. |
+| Yhdistelmä / selitettävyystyöt | Aluksi pois käytöstä | Vältä lisätyötä pääasiallisen aikakatkaisun ulkopuolella. |
+| Muistikirjan laskentaympäristö | Ei vaadita | Orkestroi paikallisesti sen sijaan, että vuokraisit toisen virtuaalikoneen. |
+| Verkkokäyttöönotto | Pois käytöstä | Käyttöönotettu päättely voi aiheuttaa kuluja myös käyttämättömänä. |
+
+Aikakatkaisut eivät ole rahallinen yläraja: jonotus,/käyttöönotto, tallennus ja siivous voivat
+pidentää kulunutta aikaa. Viite myös peruuttaa keskeneräisen koulutus-
+työn 30 minuutin paikallisen valvontaikkunan jälkeen. Seuraa Cost Managementia ja
+työtä Studiossa; muistikirjan yhteyden katkaiseminen ei **peruuta** etätyötä.
+
+## 3. Muodosta, tarkastele ja jäljitä työ
+
+Apufunktio muodostaa työn lähettämättä sitä Azureen. Aloita pienellä oliolla:
 
 ```python
-from azureml.train.automl import AutoMLConfig
-
-project_folder = './aml-project'
-
-automl_settings = {
-    "experiment_timeout_minutes": 20,
-    "max_concurrent_iterations": 3,
-    "primary_metric" : 'AUC_weighted'
-}
-
-automl_config = AutoMLConfig(compute_target=compute_target,
-                             task = "classification",
-                             training_data=dataset,
-                             label_column_name="DEATH_EVENT",
-                             path = project_folder,  
-                             enable_early_stopping= True,
-                             featurization= 'auto',
-                             debug_log = "automl_errors.log",
-                             **automl_settings
-                            )
+from cloud_workflow import build_training_job
+job = build_training_job("approved-compute", "azureml:heart-failure-baseline-train:1", "ds19-example")
 ```
 
-Kun konfiguraatio on määritetty, voit kouluttaa mallin seuraavalla koodilla. Tämä vaihe voi kestää jopa tunnin klusterin koosta riippuen.
+Viite rekisteröi valmistellun kansion nimenomaisesti versioituna MLTable-resurssina,
+ja antaa sitten palautetun resurssitunnuksen tälle funktiolle. Se käyttää luokittelua,
+`AUC_weighted` ja kolmen taitoksen ristiinvalidointia. AUC mittaa järjestystä eri
+kynnysarvoilla; se ei ole yksilöllinen kalibroitu todennäköisyys eikä kliininen hyväksyntä.
+Tarkastele myös luokkakohtaista herkkyyttä, sekaannusmatriisia ja väestöön liittyviä rajoituksia.
 
-```python
-remote_run = experiment.submit(automl_config)
-```
+Kun **Completed** ylätason työ on valmis, tarkastele Studion kohtaa **Models + child jobs** valitun
+kokeilun tarkastelua varten. Kirjaa sen tarkka alityön nimi ja äärellinen ensisijainen mittari
+väliltä 0–1. Älä tee valintaa tarkastelemalla pidätetyn testijoukon tuloksia. Viite
+pyytää tarkoituksella tarkastelemaan kyseistä alityötä sen sijaan, että lisättäisiin
+toinen paikallinen AutoML-/MLflow-ajoympäristö.
 
-Voit käyttää RunDetails-widgettiä nähdäksesi eri kokeet.
+Kohdassa **Outputs + logs**, varmista, että `outputs/mlflow-model` kansio sisältää
+`MLmodel`, mallin allekirjoituksen ja sen `conda.yaml`tiedoston. Muistikirja rekisteröi
+kyseisen kansion, ei arvattua pickle-tiedostoa, käyttäen nimenomaista mallinimeä ja versiota.
+Sen jälkeen se lataa rekisteröidyn mallin malliresurssin API:n kautta ja tarkistaa
+ominaisuuksien allekirjoituksen, riippuvuustiedoston sijainnin ja tiedostojen tiivisteet
+avaamatta mallia pickle-menetelmällä. Näin vältetään myös `jobs.download()`, joka kutsuu sisäisesti
+joidenkin AutoML-ajojen kohdalla tuettua alityön hakutoimintoa.
+Se tarkistaa, että valittu työ on valmis ylätason työn alla lueteltu alityö.
+Jotkin AutoML-alityöt voidaan luetella SDK:n kautta, mutta niitä ei voida hakea komennolla
+`jobs.get(child_name)`. Viite käyttää luetteloa, ei kyseistä tuettua olematonta
+hakua. Jos luettelosta puuttuu ympäristö, kopioi valitun työn ratkaistu, versioitu
+viittaus **Environment** Studiosta kohtaan `REVIEWED_ENVIRONMENT_ID`.
+Älä korvaa sitä arvatulla versiolla tai `latest` tunnisteella.
 
-```python
-from azureml.widgets import RunDetails
-RunDetails(remote_run).show()
-```
+Viite etsii kyseisen tarkan ympäristöversion rekisteristään tai
+nykyisestä työtilasta; oikein muotoiltu mutta olematon tunnus ei riitä.
+Se tallentaa ratkaistun ympäristötunnuksen ja sen alkuperätiedot data-,
+ylätason työ-, alityö- ja mallitunnusten rinnalle tiedostoon `lineage.json`. Säilytä ympäristön
+määritys, luotu koulutuskoodi ja mallin riippuvuustiedostot ajon
+todisteiden mukana. Manuaalisesti tarkistettua ympäristöviittausta ei väitetä
+päätellyksi automaattisesti SDK:n perusteella.
 
-## 3. Mallin käyttöönotto ja päätepisteen hyödyntäminen Azure ML SDK:lla
+Viite kieltäytyy korvaamasta olemassa olevaa `lineage.json`. Ennen kuin käynnistät
+uuden ajon, viimeistele ja varmista siivous, ja säilytä sitten kuitti ajon
+tunnuksella todistehakemistossasi. Älä koskaan poista keskeneräistä kuittia vain tämän tarkistuksen ohittamiseksi;
+sen avulla löydät resurssit epäonnistuneen muistikirjaistunnon jälkeen.
 
-### 3.1 Parhaan mallin tallentaminen
+AutoML valitsee hallitun koulutusympäristönsä; paikallisesti lukittu SDK ei
+lukitse etäajoympäristöä. Älä korvaa sitä keksityllä ”latest”-näköistiedostolla.
+Jos koulutuksen toistettavuus on ehdottoman tärkeää, tarkista viety koulutuskoodi ja
+ratkaistu ympäristö ennen erillisen komentotyön muodostamista.
 
-`remote_run` on [AutoMLRun](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)-tyyppinen objekti. Tämä objekti sisältää `get_output()`-metodin, joka palauttaa parhaan ajon ja vastaavan sovitetun mallin.
+## 4. Valinnainen hallittu HTTPS-päättely ja siivous
 
-```python
-best_run, fitted_model = remote_run.get_output()
-```
+Viite yhdistää rekisteröidyn MLflow- `python_function` mallin
+[nimenomaiseen pisteytyssovittimeen](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) ja ratkaistuun koulutus-
+ympäristöön. Tässä AutoML-esimerkissä käytä vastaavaa Microsoftin kuratoimaa
+ympäristöä ja varmista, että se tukee vietyä mallia ja päättely-
+palvelinta. Älä keksi näköistiedoston tunnistetta tai asenna paketteja tarkistamattomaan
+säilön koontiin.
 
-Voit tarkastella parhaan mallin parametreja tulostamalla `fitted_model`-objektin ja nähdä mallin ominaisuudet käyttämällä [get_properties()](https://docs.microsoft.com/python/api/azureml-core/azureml.core.run(class)?view=azure-ml-py#azureml_core_Run_get_properties?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)-metodia.
+Tämä on dokumentoitu mukautetun pisteytyksen tapa, ei automaattinen kooditon ympäristön
+luonti. Sovitin lataa varmennetun mallin kerran, lukee sen ominaisuuksien nimet
+mallin allekirjoituksesta, validoi pyynnöt ja palauttaa numeeriset luokkatunnisteet.
+Se ei asenna paketteja. Pelkän koulutusympäristön antaminen ei
+todista, että automaattisesti luotu päättelysäilö käynnistyy.
 
-```python
-best_run.get_properties()
-```
+Tarkista [hallittujen päätepisteiden kiintiövaraus](https://learn.microsoft.com/azure/machine-learning/reference-managed-online-endpoints-vm-sku-list?view=azureml-api-2),
+äläkä pelkästään yhden virtuaalikoneen ydinmäärää. SKU:issa, joihin sovelletaan 20 prosentin instanssivarausta,
+yksi instanssi edellyttää pyöristyksen jälkeen kiintiötä kahdelle. Neliytiminen DS3_v2
+tarvitsi siis validoinnissa kahdeksan käytettävissä olevaa perheen ydintä, ei kuutta. Valitse
+hyväksytty SKU, joka täyttää sekä ajonaikaisen muistin tarpeen että todellisen kiintiön;
+älä ohita tätä tarkistusta tai oleta, että pienempi instanssi toimii aina.
 
-Rekisteröi malli [register_model](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?view=azure-ml-py#register-model-model-name-none--description-none--tags-none--iteration-none--metric-none-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)-metodilla.
+Apufunktio tarkistaa ladattujen artefaktien tiivisteet uudelleen ennen käyttöönottoa. Tarkista
+mallin allekirjoitus ennen valmistellun `input_data` JSON-tiedoston lähettämistä. Luodun
+pisteytyskomentosarjan `Inputs` kääre on **erilainen** sopimus.
 
-```python
-model_name = best_run.properties['model_name']
-script_file_name = 'inference/score.py'
-best_run.download_file('outputs/scoring_file_v_1_0_0.py', 'inference/score.py')
-description = "aml heart failure project sdk"
-model = best_run.register_model(model_name = model_name,
-                                model_path = './outputs/',
-                                description = description,
-                                tags = None)
-```
+Kun tarjoilukiintiö on hyväksytty erikseen ja/budjetti varmistettu, aseta `AZUREML_SERVING_SKU` ja
+ota käyttöönotto käyttöön. Hallittu päätepiste käyttää Microsoft Entra -todennusta
+(`aad_token`), yhtä instanssia ja HTTPS-yhteyttä. Kutsuvalla identiteetillä on myös oltava
+asianmukainen päätepisteen pisteytysoikeus. Älä poista TLS-varmennusta käytöstä tai
+tulosta bearer-tunnuksia. Muistikirja varmistaa HTTPS-pisteytys-URI:n, kutsuu
+tiettyä käyttöönottoa ja tarkistaa, että kutakin syötettä kohti saadaan yksi tulos väliltä 0–/1. Se ei lupaa
+tiettyjä tunnisteita. Puuttuvien sarakkeiden pyyntöjen on epäonnistuttava validoinnissa; Azure voi
+palauttaa suoraan HTTP 400-/tai 422-virheen tai HTTP 424 -virheen, jonka mallivirheotsake ilmoittaa
+400/422-virheeksi. Todennusvirheet eivät ole onnistuneita virheellisten syötteiden testejä.
+Kun käyttöönotto epäonnistuu, apufunktio yrittää tallentaa diagnostiikkalokit paikallisesti
+ennen siivousta. Pidä ne yksityisinä. Säilön käynnistysvirhe vaatii ajonaikaista
+diagnostiikkaa, ei heikompaa todennusta tai oletusta, että syynä on kiintiö.
 
-### 3.2 Mallin käyttöönotto
+Käytä pidätettyjä testimerkintöjä kerran tarkkuuden ja luokkakohtaisen herkkyyden raportointiin,
+mukaan lukien enemmistöluokan lähtötaso ja testijoukon pieni koko. Toistuva
+virittäminen tämän testijoukon perusteella tekisi siitä toisen validointijoukon. Valinnaiset mallin
+selitykset aiheuttavat lisätyötä ja selittävät sovitettua mallia, eivät syy-yhteyksiä.
 
-Kun paras malli on tallennettu, voimme ottaa sen käyttöön [InferenceConfig](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model.inferenceconfig?view=azure-ml-py?ocid=AID3041109)-luokan avulla. InferenceConfig edustaa mukautetun ympäristön konfiguraatioasetuksia käyttöönottoa varten. [AciWebservice](https://docs.microsoft.com/python/api/azureml-core/azureml.core.webservice.aciwebservice?view=azure-ml-py)-luokka edustaa koneoppimismallia, joka on otettu käyttöön verkkopalvelupäätepisteenä Azure Container Instances -palvelussa. Käyttöönotettu palvelu luodaan mallista, skriptistä ja niihin liittyvistä tiedostoista. Tuloksena oleva verkkopalvelu on kuormantasattu HTTP-päätepiste, jossa on REST API. Voit lähettää tietoja tähän API:in ja saada mallin palauttaman ennusteen.
+Suorita viitteen nimenomaisesti vahvistettu siivous myös virhetilanteiden jälkeen. Se
+poistaa vain tämän ajon yksilöllisillä nimillä ja omistajuustunnisteilla luodun päätepisteen ja koulutusklusterin.
+Päätepisteen poistaminen poistaa sen käyttöönotot. Varmista poisto ja tarkista Studiosta käynnissä olevat työt, solmut ja erikseen luodut
+laskentaympäristöt.
+Malli- ja/dataresurssit, ladatut blob-objektit, rekisterin näköistiedostot ja lokit voivat
+jäädä jäljelle ja aiheuttaa kuluja. Resurssin arkistointi ei poista sen tallennettuja
+tavuja. Poista kokonainen resurssiryhmä vain erikseen hyväksytyn,
+dedikoitujen resurssien siivousprosessin kautta – älä tämän muistikirjan avulla.
 
-Malli otetaan käyttöön [deploy](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model(class)?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false--show-output-false-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)-metodilla.
+Azure ML [-työtilan pehmeä poistaminen](https://learn.microsoft.com/azure/machine-learning/concept-soft-delete?view=azureml-api-2)
+voi säilyttää metatiedot ja varata poistetun työtilan nimen 14 päiväksi. Poistaminen
+resurssiryhmästä ei tarkoita, että nimen voi käyttää heti uudelleen. Jos kyseessä on erikseen
+valtuutettu kertakäyttöinen työtila, tarkista pysyvä poistaminen **ennen** kuin poistat
+sen resurssiryhmän; älä koskaan tyhjennä olemassa olevan/jaetun työtilan sisältöä nimiristiriidan
+ohittamiseksi.
 
-```python
-from azureml.core.model import InferenceConfig, Model
-from azureml.core.webservice import AciWebservice
+## Kootaan kokonaisuus
 
-inference_config = InferenceConfig(entry_script=script_file_name, environment=best_run.get_environment())
+paikalliset skeema/API&#45;tarkistukset ja,
+vasta valtuutetun suorituksen jälkeen saadut reaaliaikaiset palvelutulokset&#46; Kirjaa ne erikseen&#46;
+Pidä lähteen tiiviste, johdettujen jakojen tiivisteet, täsmällinen aineisto/ympäristö/työn tunnukset,
+mittari, mallin allekirjoitus, vastauksen rakenne ja siivouskuitti yhdessä&#46;
 
-aciconfig = AciWebservice.deploy_configuration(cpu_cores = 1,
-                                               memory_gb = 1,
-                                               tags = {'type': "automl-heart-failure-prediction"},
-                                               description = 'Sample service for AutoML Heart Failure Prediction')
+11&#46; joulukuuta 2026 eristetyt klassisen Azure ML&#58;n tarkistukset suorittivat aineiston rekisteröinnin,
+kaikki kolme rajattua AutoML&#45;kokeilua, mallin rekisteröinnin ja viiden
+ladatun mallitiedoston tarkistuksen&#46; Nimenomainen pisteytyssovitin otettiin käyttöön DS2_v2
+esiintymässä, jossa oli selvitetty Microsoftin kuratoima ympäristö, ja se palautti 60
+numeerista ennustetta todennetun HTTPS&#45;päätepisteen kautta&#46;
 
-aci_service_name = 'automl-hf-sdk'
-aci_service = Model.deploy(ws, aci_service_name, [model], inference_config, aciconfig)
-aci_service.wait_for_deployment(True)
-print(aci_service.state)
-```
+Pidätetyn aineiston tarkkuus oli **70%**, verrattuna arvoon **68.3%** enemmistöluokan
+vertailutaso&#46; Kuolemaluokan herkkyys oli vain **36.8%**; ei&#45;kuolemaluokan herkkyys oli
+**85.4%**. Koulutuksen ristiinvalidoinnin AUC&#45;arvo **0.7738** on eri mittari
+eri riveiltä&#46; Nämä pienen kohortin tulokset eivät ole kliinistä validointia&#46;
 
-Tämä vaihe voi kestää muutaman minuutin.
+Ensimmäinen virheellisen pyynnön tarkistus paljasti SDK&#58;n virheen jäsennysongelman, koska
+sovitin palautti virhemerkkijonon objektin sijaan, jossa olisi koodi ja
+viesti&#46; Korjauksen jälkeen rajattu reaaliaikainen jatkotesti varmisti sekä SDK&#58;n
+kutsun että suoran todennetun HTTPS&#45;yhteyden&#46; Molemmat palauttivat samat 60 ennustetta
+kelvolliselle syötteelle&#46; Puuttuvan sarakkeen ja liian suuren kokonaisluvun pyynnöt palauttivat kumpikin
+HTTP 424&#58;n, mallin tilan 400 ja jäsennellyn `InvalidRequest` virheen&#46; Tässä
+424 tarkoittaa, että malli hylkäsi syötteen; nämä ovat odotettuja hylkäys
+tarkistuksia, eivät onnistuneita ennusteita tai todennusvirheitä&#46;
 
-### 3.3 Päätepisteen hyödyntäminen
+Jatkotestissä käytettiin uudelleen varmennettua mallia ja täsmälleen samaa valmiiksi luotua ympäristöä ilman
+uudelleenkoulutusta, ja sen pisteytyslähteen tiiviste vastasi julkaistua sovitinta&#46; Päätepiste ja
+erillinen työtila poistettiin, ja resurssiryhmän puuttuminen varmistettiin
+riippumattomasti&#46; Aiemmat säilön käynnistys&#45; ja palvelukiintiövirheet
+ovat edelleen todellisia aiempia virheitä, eivät odotettuja negatiivisia testejä&#46;
 
-Hyödynnä päätepistettä luomalla esimerkkisyöte:
+Erillisessä kattavassa selaimen kautta tehdyssä läpikäynnissä luotiin myöhemmin versioitu koulutus
+aineisto, suoritettiin rajattu Studiossa lähetetty työ ja tarkasteltiin sen mittareita,
+sekaannusmatriisia, viittä MLflow&#45;tiedostoa ja suorituksen aikaisia metatietoja&#46; Voittanut
+VotingEnsemble rekisteröitiin Studion kautta&#46; Sen ristiinvalidoinnin AUC&#45;arvo oli
+**0.7644**; älä sekoita tätä ajoa edellä arvioituun SDK&#58;lla koulutettuun malliin&#46;
+Katso [oppitunnin 18 läpikäynti](../18-Low-Code/README.md#putting-it-together)
+käyttöliittymän määrityksistä ja tulkinnasta&#46;
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
+Edistyneen päätepisteen ohjattu määritys toi esiin Entra&#45;todennuksen ja mukautetun pisteytyksen,
+mutta sen kuratoitujen ympäristöjen valitsimessa ei näkynyt mallille selvitettyä versiota&#46;
+Versioitu rekisterisivu pysyi käytettävissä&#46; Hyväksytyllä SDK&#45;varamenetelmällä
+otettiin käyttöön juuri tämä ympäristö ja muuttamaton sovitin yhdessä
+Studiossa rekisteröidyn mallin kanssa&#46; SDK&#45;kutsu ja todennettu HTTPS palauttivat jälleen
+60 täsmäävää ennustetta, ja molemmat virheellisiä syötteitä sisältävät tapaukset palauttivat HTTP 424&#58;n sekä
+mallin tilan 400 ja `InvalidRequest`.
 
-test_sample = str.encode(json.dumps(data))
-```
+Tämän Studiossa koulutetun mallin pidätetyn aineiston tarkkuus oli **71.67%** verrattuna
+samaan **68.33%** vertailutasoon&#46; Kuolemaluokan herkkyys oli **26.32%** ja ei&#45;kuolemaluokan
+herkkyys oli **92.68%**. Suurempi tarkkuus ei tarkoittanut kuolemaluokan parempaa tunnistamista&#46;
+Nämä tulokset kuuluvat erilliseen VotingEnsemble&#45;ajoon,
+eivät aiempaan SDK&#58;lla koulutettuun RandomForestiin&#46; Kerätyistä luokkatunnisteista ei laskettu
+pidätetyn aineiston AUC&#45;arvoa&#46;
 
-Tämän jälkeen voit lähettää syötteen mallillesi ennustetta varten:
-```python
-response = aci_service.run(input_data=test_sample)
-response
-```  
-Tämän pitäisi tuottaa `'{"result": [false]}'`. Tämä tarkoittaa, että potilaan syöte, jonka lähetimme päätepisteeseen, tuotti ennusteen `false`, mikä tarkoittaa, että tämä henkilö ei todennäköisesti saa sydänkohtausta.
+Studion alkuperäinen **Testi** &#45;välilehti tuli näkyviin, kun käyttöönotto oli valmis&#46; Sen
+käyttäjän käynnistämä yhden rivin pyyntö näytti ilmoituksen **Mallin testaaminen epäonnistui&#58; verkkovirhe**,
+vaikka sama pyyntö onnistui todennetun HTTPS&#45;yhteyden kautta&#46; Selaimessa
+tehtävää päättelyä ei siis ole varmennettu; palvelun onnistuminen ei poista käyttöliittymän
+virhettä&#46; Älä vaihda huomaamatta suoritusalustaa, poista todennusta käytöstä tai heikennä
+selaimen suojauksia&#46; Säilytä jokaisen ajon rajatun siivouksen kuitit; lopullista
+pilvilaskutusta ei ole vielä varmennettu&#46;
 
-Onnittelut! Olet juuri käyttänyt Azure ML:ssä koulutettua ja käyttöön otettua mallia Azure ML SDK:n avulla!
+## Harjoitusaika
 
-> **_NOTE:_** Kun olet valmis projektin kanssa, muista poistaa kaikki resurssit.
+Suorita [tehtävä](assignment.md)&#46; Jos sinulla ei ole Azure&#45;käyttöoikeutta, toimita paikalliset
+tarkistukset ja tarkistettu työmääritys sekä merkitse reaaliaikaiset vaiheet nimenomaisesti estetyiksi&#46;
+Se on hyödyllistä näyttöä, ei väite käyttöönotetusta mallista&#46;
 
-## 🚀 Haaste
+Vertaa luokittelua ja arviointia koskevaa selitystäsi Microsoftin
+[ML for Beginners &#45;luokittelutunteihin](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+Tämä klassisen koneoppimisen lisämateriaali ei korvaa Azure ML &#45;alustaa&#46;
 
-SDK:n avulla voit tehdä monia muitakin asioita, mutta valitettavasti emme voi käsitellä niitä kaikkia tässä oppitunnissa. Hyvä uutinen on, että oppimalla selaamaan SDK-dokumentaatiota pääset pitkälle omatoimisesti. Tutustu Azure ML SDK -dokumentaatioon ja etsi `Pipeline`-luokka, jonka avulla voit luoda putkistoja. Putkisto on kokoelma vaiheita, jotka voidaan suorittaa työnkulun muodossa.
+Jos haluat myöhemmin rakentaa generatiivisen tekoälyn sovelluksia, Microsoftin
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+on erillinen valinnainen oppimispolku&#46; Sen mallit ja sovellusten työnkulut
+eivät korvaa tämän oppitunnin klassisen Azure ML SDK v2 &#45;kokeilua&#46;
 
-**VIHJE:** Mene [SDK-dokumentaatioon](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) ja kirjoita hakupalkkiin avainsanoja, kuten "Pipeline". Hakutuloksissa pitäisi näkyä `azureml.pipeline.core.Pipeline`-luokka.
+## Ratkaisun läpikäynti
 
-## [Oppitunnin jälkeinen kysely](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+Viite [muistikirja](solution/notebook.ipynb) erottelee valmistelun, koulutuksen,
+valinnan,/rekisteröinnin, käyttöönoton ja siivouksen&#46; Lue selittävä solu
+ennen kunkin vaiheen käyttöönottoa&#46; Aputoiminto on yhteinen ohjatun muistikirjan kanssa, joten
+niiden tietosisällön skeemat ja turvalliset työasetukset eivät voi eriytyä toisistaan&#46;
 
-## Kertaus ja itseopiskelu
+Odotetut paikalliset tulokset ovat 239/60 koulutus&#45;/ja testiriviä, ei kohteen/jatkokäsittelysarakkeita
+pyynnöissä sekä läpäistyt offline&#45;testit&#46; Reaaliaikaiset voittajat, mittarit ja ennustetunnisteet
+riippuvat ajosta; virheistä ja puuttuvista kiintiöistä on raportoitava&#46;
 
-Tässä oppitunnissa opit, kuinka kouluttaa, ottaa käyttöön ja käyttää mallia sydämen vajaatoiminnan riskin ennustamiseen Azure ML SDK:n avulla pilvessä. Katso tämä [dokumentaatio](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) saadaksesi lisätietoja Azure ML SDK:sta. Yritä luoda oma mallisi Azure ML SDK:n avulla.
+## Tietotesti
 
-## Tehtävä
+1. Miksi ominaisuuden `time` pois jättäminen estää ennustusvaiheen tietovuodon todistamatta kuitenkaan kliinistä kelpoisuutta?
+2. Mitä kustannuksia voi jäädä, kun nollaminimillä toimiva koulutusklusteri siirtyy käyttämättömäksi?
 
-[Data Science -projekti Azure ML SDK:ta käyttäen](assignment.md)
+## Luvun yhteenveto
+
+Yhdistit tietosopimuksen rajattuun, versioituun AutoML&#45;työnkulkuun ja opit,
+missä paikallisen näytön rajat tulevat vastaan&#46; Seuraavaksi oppitunnilla 20 tarkastellaan, miten todellisten sovellusten näyttöä
+voi arvioida kriittisesti&#46;
+
+[Luennon jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+
+## Lähteet ja versiotarkistus
+
+Tarkistettu 11&#46; joulukuuta 2026&#58;
+
+- [Azure ML&#58;n julkaisutiedot](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ml/azure-ai-ml/CHANGELOG.md) ja [Azure Identityn julkaisutiedot](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md)&#58; yllä nykyiset vakaiden versioiden asiakasohjelmapinnit; julkaisemattomia versioita ei pidä käyttää asennuskohteina&#46;
+- [PyYAML&#45;julkaisut](https://github.com/yaml/pyyaml/releases)&#58; kiinnitetty jäsennin lukee viedyt mallin metatiedot `safe_load`&#58; profiili ei ole täydellinen transitiivisten riippuvuuksien lukitustiedosto&#46;
+- [AutoML&#58;n määrittäminen SDK v2&#58;lla](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2)&#58; MLTable, luokittelu ja rajoitukset&#46;
+- [Virallinen taulukkomuotoisen AutoML&#58;n esimerkki](https://github.com/Azure/azureml-examples/tree/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing)&#58; alityöt ja luodut artefaktit; sen aineisto poikkeaa meidän aineistostamme&#46;
+- [MLflow&#45;hallittujen päätepisteiden opas](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2)&#58; rekisteröidyt mallit, kooditon ja nimenomainen mukautettu pisteytys sekä `input_data`.
+- [Päätepisteiden todennus](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) ja [työtilan käyttöoikeudet](https://learn.microsoft.com/azure/machine-learning/how-to-assign-roles?view=azureml-api-2).
+- [SDK v1&#58;n tukitiedote](https://learn.microsoft.com/previous-versions/azure/machine-learning/how-to-deploy-azure-container-instance?view=azureml-api-1)&#58; tuki päättyi 30&#46; kesäkuuta 2026; tämä ei tarkoita, että jokaisen olemassa olevan v1&#45;työn suoritus olisi päättynyt&#46;
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä johtuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

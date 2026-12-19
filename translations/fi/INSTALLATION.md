@@ -1,55 +1,58 @@
 # Asennusopas
 
-Tämä opas auttaa sinua ympäristön asennuksessa, jotta voit työskennellä Data Science for Beginners -opetussuunnitelman parissa.
+Tämä opas auttaa sinua määrittämään ympäristösi Data Science for Beginners -opetussuunnitelman käyttöä varten.
 
 ## Sisällysluettelo
 
-- [Edellytykset](../..)
-- [Pikakäynnistysvaihtoehdot](../..)
-- [Paikallinen asennus](../..)
-- [Asennuksen tarkistaminen](../..)
+- [Vaatimukset](#prerequisites)
+- [Pikakäynnistysvaihtoehdot](#quick-start-options)
+- [Paikallinen asennus](#local-installation)
+- [Asennuksen tarkistaminen](#verify-your-installation)
 
-## Edellytykset
+## Vaatimukset
 
-Ennen kuin aloitat, sinulla tulisi olla:
+Ennen aloittamista sinulla tulisi olla:
 
-- Perustiedot komentorivistä/terminaalista
-- GitHub-tili (ilmainen)
-- Vakaa internetyhteys alkuasennusta varten
+- Perustaidot komentorivin/pääteohjelman
+- käytössä (Ilmainen GitHub-tili)
+- Vakaa internetyhteys alkuasetuksia varten
 
 ## Pikakäynnistysvaihtoehdot
 
-### Vaihtoehto 1: GitHub Codespaces (suositeltu aloittelijoille)
+### Vaihtoehto 1: GitHub Codespaces
 
-Helpoin tapa aloittaa on GitHub Codespaces, joka tarjoaa täydellisen kehitysympäristön suoraan selaimessasi.
+GitHub Codespaces tarjoaa selaimessasi käytettävän kehityskoneen. Tämä repositorio ei sisällä mukautettua Dev Container -määritystä, joten Codespaces-ympäristön avaaminen **ei asenna** kurssin riippuvuuksia.
 
-1. Siirry [repositoryyn](https://github.com/microsoft/Data-Science-For-Beginners)
-2. Klikkaa **Code**-pudotusvalikkoa
-3. Valitse **Codespaces**-välilehti
-4. Klikkaa **Create codespace on main**
-5. Odota ympäristön alustamista (2-3 minuuttia)
+1. Siirry [repositoriosivulle](https://github.com/microsoft/Data-Science-For-Beginners)
+2. Napsauta **Code** -pudotusvalikkoa
+3. Valitse **Codespaces** -välilehti
+4. Napsauta **Create codespace on main**
+5. Odota ympäristön alustamista ja suorita sitten alla olevien vaiheiden 3–5 ohjeet sen päätteessä.
 
-Ympäristösi on nyt valmis, ja kaikki riippuvuudet on esiasennettu!
+Tarkista tilisi Codespaces-käyttövara ja pysäytä Codespace, kun olet valmis. Selainpohjainen kehitys on kätevää, mutta käyttövaran ylittävästä laskentatehosta voidaan veloittaa.
 
 ### Vaihtoehto 2: Paikallinen kehitys
 
-Jos haluat työskennellä omalla tietokoneellasi, seuraa alla olevia yksityiskohtaisia ohjeita.
+Jos haluat työskennellä omalla tietokoneellasi, noudata alla olevia yksityiskohtaisia ohjeita.
 
 ## Paikallinen asennus
 
 ### Vaihe 1: Asenna Git
 
-Git vaaditaan repositoryn kloonaamiseen ja muutosten seuraamiseen.
+Git tarvitaan repositorion kloonaamiseen ja muutosten seuraamiseen.
 
 **Windows:**
-- Lataa [git-scm.com](https://git-scm.com/download/win)
-- Suorita asennus oletusasetuksilla
+
+- Lataa osoitteesta [git-scm.com](https://git-scm.com/download/win)
+- Suorita asennusohjelma oletusasetuksilla
 
 **macOS:**
-- Asenna Homebrew'n kautta: `brew install git`
-- Tai lataa [git-scm.com](https://git-scm.com/download/mac)
+
+- Asenna Homebrew'n avulla: `brew install git`
+- Tai lataa osoitteesta [git-scm.com](https://git-scm.com/download/mac)
 
 **Linux:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -62,7 +65,7 @@ sudo dnf install git
 sudo pacman -S git
 ```
 
-### Vaihe 2: Kloonaa repository
+### Vaihe 2: Kloonaa repositorio
 
 ```bash
 # Clone the repository
@@ -74,112 +77,137 @@ cd Data-Science-For-Beginners
 
 ### Vaihe 3: Asenna Python ja Jupyter
 
-Python 3.7 tai uudempi vaaditaan data science -oppitunteihin.
+Toistettavissa oleva opetuksen vertailuympäristö on **CPython 3.13.5**. Kurssin riippuvuus
+profiili tukee myös Python 3.12:ta ja Python 3.13:n nykyisiä ylläpitoversioita;
+CI tarkistaa nämä täsmällisen vertailuympäristön rinnalla Linuxissa ja Windowsissa.
+
+**Tietoturvahuomautus:** 3.13.5 on vanhempi korjausjulkaisu, ei uusin tietoturva-
+julkaisu. Älä palauta jo käytössä olevaa ylläpidettyä ympäristöä vanhempaan versioon vain
+oppituntien seuraamiseksi. Suosi uudessa päivittäisessä käytössä tuettua Python 3.13:n nykyistä korjausversiota; käytä
+eristettyä 3.13.5-ympäristöä, kun toistat täsmälleen kyseisen opetuksen vertailuympäristön.
+Sivulla [3.13.5-julkaisu](https://www.python.org/downloads/release/python-3135/)
+on viralliset asennusohjelmat.
+
+Älä yhdistä kurssin riippuvuuksia vanhaan järjestelmänlaajuiseen Python-ympäristöön.
+Azure Machine Learning -oppitunneilla on erillinen ympäristö ja käyttöoikeuksien
+tarkistuslista [oppitunnissa 19.](5-Data-Science-In-Cloud/19-Azure/README.md).
 
 **Windows:**
-1. Lataa Python [python.org](https://www.python.org/downloads/)
-2. Asennuksen aikana valitse "Add Python to PATH"
-3. Vahvista asennus:
+
+1. Lataa tuettu Python 3.13 -asennusohjelma osoitteesta [python.org](https://www.python.org/downloads/)tai käytä yllä linkitettyä täsmällistä vertailuympäristön julkaisua.
+2. Valitse asennuksen aikana "Add Python to PATH"
+3. Tarkista asennus:
+
 ```bash
 python --version
 ```
 
 **macOS:**
+
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
-python3 --version
+python3.13 --version
 ```
 
 **Linux:**
+
 ```bash
-# Most Linux distributions come with Python pre-installed
+# Check your distribution's existing Python version
 python3 --version
-
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
-
-# Fedora
-sudo dnf install python3 python3-pip
 ```
+
+Jos versio ei kuulu tuettuun 3.12–/3.13-välille, asenna tuettu tulkki
+jakelusi ohjeiden tai hyväksytyn versionhallintatyökalun avulla.
+Älä korvaa käyttöjärjestelmän omaa Python-asennusta. macOS- ja/Linux-käyttöjärjestelmissä käytä
+tarkistetun tulkin komentoa (esimerkiksi `python3.13`) seuraavan sijaan `python`
+luodaksesi alla olevan virtuaaliympäristön.
 
 ### Vaihe 4: Määritä Python-ympäristö
 
-Suosittelemme käyttämään virtuaalista ympäristöä riippuvuuksien eristämiseksi.
+Riippuvuudet kannattaa eristää virtuaaliympäristöön.
 
 ```bash
-# Create a virtual environment
+# From the repository root, create a virtual environment
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+**PowerShell:**
 
-# On macOS/Linux:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**Komentokehote:**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**macOS/Linux:**
+
+```bash
 source venv/bin/activate
 ```
 
-### Vaihe 5: Asenna Python-kirjastot
+Jos organisaatiosi rajoittaa PowerShellin aktivointia, älä muuta sen käytäntöä: käytä `.\venv\Scripts\python.exe` sen sijaan `python` seuraavissa komennoissa.
 
-Asenna tarvittavat data science -kirjastot:
+### Vaihe 5: Asenna Python-paketit
+
+Asenna mukaan kirjattu riippuvuusprofiili virtuaaliympäristöösi:
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### Vaihe 6: Asenna Node.js ja npm (Quiz-sovellusta varten)
+`requirements.in` luettelee suorat riippuvuudet; `requirements.txt` tallentaa ratkaistut versiot. Pidä organisaatiosi pakettimääritykset tämän repositorion ulkopuolella. Älä kopioi tunnuksia tai yksityisten pakettirekisterien osoitteita projektitiedostoihin. R-oppitunnit vaativat erillisen R-asennuksen ja niiden [asennusoppaan](3-Data-Visualization/R/README.md)mukaiset paketit; Python-pakettien asentaminen ei asenna R:ää.
 
-Quiz-sovellus vaatii Node.js:n ja npm:n.
+### Vaihe 6: Asenna Node.js ja npm (Tietovisasovellusta varten)
+
+Käytä **Node.js 22.24:ää tai tuettua uudempaa LTS-versiota, joka täyttää kunkin sovelluksen `engines` vaatimuksen**, sekä npm:ää. Nodea tarvitaan tietovisaan, visualisoinnin verkkoprojektiin ja PDF-vientiin, ei Pythonin alkeisskripteihin.
 
 **Windows/macOS:**
-- Lataa [nodejs.org](https://nodejs.org/) (suositellaan LTS-versiota)
+
+- Lataa osoitteesta [nodejs.org](https://nodejs.org/) (Suositeltu on LTS-versio)
 - Suorita asennusohjelma
 
 **Linux:**
+Noudata [Node.js:n virallisia asennusohjeita](https://nodejs.org/en/download)
+jakeluasi varten tai käytä hyväksyttyä versionhallintatyökalua. Tarkista, että valittu
+versio täyttää projektin `engines` vaatimuksen; jakelun oletus-
+paketti voi olla vanhempi. Älä suorita tarkistamatonta latausta etuoikeutetussa komentotulkissa putken kautta.
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
 
-### Vaihe 7: Asenna Quiz-sovelluksen riippuvuudet
+### Vaihe 7: Asenna tietovisasovelluksen riippuvuudet
 
 ```bash
 # Navigate to quiz app directory
 cd quiz-app
 
-# Install dependencies
-npm install
+# Install the exact locked dependencies
+npm ci
 
 # Return to root directory
 cd ..
 ```
 
-### Vaihe 8: Asenna Docsify (valinnainen)
+### Vaihe 8: Asenna Docsify (Valinnainen)
 
-Dokumentaation offline-käyttöä varten:
+Dokumentaation paikallista tarjoamista varten:
 
 ```bash
 npm install -g docsify-cli
 ```
+
+Paikallinen isännöinti ei ole sama asia kuin käyttö ilman verkkoyhteyttä: Docsifyn CDN-resurssit, videot, ulkoiset linkit ja pilvipalvelut tarvitsevat edelleen verkkoyhteyden.
 
 ## Asennuksen tarkistaminen
 
@@ -192,13 +220,23 @@ venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
 
-# Start Jupyter Notebook
-jupyter notebook
+# Start JupyterLab
+jupyter lab
 ```
 
-Selaimesi pitäisi avautua Jupyter-käyttöliittymällä. Voit nyt navigoida minkä tahansa oppitunnin `.ipynb`-tiedostoon.
+Jupyter-käyttöliittymän pitäisi avautua selaimeesi. Avaa oppitunnin `.ipynb` tiedosto ja valitse virtuaaliympäristön Python-ydin. Käynnistä ydin uudelleen ennen **Run All -toiminnon käyttöä**. Noudata oppitunnin työhakemistoa koskevia ohjeita: monet muistikirjat lataavat dataa omasta hakemistostaan.
 
-### Testaa Quiz-sovellus
+Tarkista johdantoesimerkit repositorion juurihakemistosta:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+Katso tiedostosta [VALIDATION.md](VALIDATION.md) englanninkielisten muistikirjojen, R:n, verkkosisällön ja pilven tarkistuksen rajaukset. Paikallisen tarkistuksen onnistuminen ei vahvista maksullisten Azure-toimintojen toimivuutta.
+
+### Testaa tietovisasovellus
 
 ```bash
 # Navigate to quiz app
@@ -208,7 +246,7 @@ cd quiz-app
 npm run serve
 ```
 
-Quiz-sovelluksen pitäisi olla saatavilla osoitteessa `http://localhost:8080` (tai toisessa portissa, jos 8080 on varattu).
+Avaa Viten ilmoittama osoite, yleensä `http://localhost:5173`. Jos portti on varattu, Vite saattaa valita toisen portin.
 
 ### Testaa dokumentaatiopalvelin
 
@@ -219,34 +257,31 @@ docsify serve
 
 Dokumentaation pitäisi olla saatavilla osoitteessa `http://localhost:3000`.
 
-## VS Code Dev Containers -käyttö
+## VS Coden käyttäminen
 
-Jos sinulla on Docker asennettuna, voit käyttää VS Code Dev Containers -ominaisuutta:
+Asenna VS Coden Python- ja Jupyter-laajennukset, avaa repositorio ja valitse tulkki `venv`-hakemistosta. Voit käyttää samoja komentoja kuin yllä olevassa paikallisen asennuksen ohjeessa.
 
-1. Asenna [Docker Desktop](https://www.docker.com/products/docker-desktop)
-2. Asenna [Visual Studio Code](https://code.visualstudio.com/)
-3. Asenna [Remote - Containers -laajennus](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-4. Avaa repository VS Codessa
-5. Paina `F1` ja valitse "Remote-Containers: Reopen in Container"
-6. Odota säiliön rakentamista (vain ensimmäisellä kerralla)
+Mukana ei ole `.devcontainer` -määritystä. Jos päätät luoda sellaisen, asenna sama riippuvuusprofiili ja tarkista se ennen jakamista luokan kanssa; pelkkä ”Reopen in Container” ei ole täydellinen kurssin asennus.
 
-## Seuraavat askeleet
+## Seuraavat vaiheet
 
-- Tutustu [README.md](README.md)-tiedostoon saadaksesi yleiskuvan opetussuunnitelmasta
-- Lue [USAGE.md](USAGE.md) yleisiä työnkulkuja ja esimerkkejä varten
-- Tarkista [TROUBLESHOOTING.md](TROUBLESHOOTING.md), jos kohtaat ongelmia
-- Katso [CONTRIBUTING.md](CONTRIBUTING.md), jos haluat osallistua
+- Tutustu [README.md-tiedostoon](README.md) opetussuunnitelman yleiskatsauksen saamiseksi
+- Lue [USAGE.md-tiedosto](USAGE.md) tavallisista työnkuluista ja esimerkeistä
+- Katso [TROUBLESHOOTING.md-tiedostosta](TROUBLESHOOTING.md) ratkaisuja mahdollisiin ongelmiin
+- Tutustu [CONTRIBUTING.md-tiedostoon](CONTRIBUTING.md) jos haluat osallistua
 
 ## Avun saaminen
 
 Jos kohtaat ongelmia:
 
-1. Tarkista [TROUBLESHOOTING.md](TROUBLESHOOTING.md) -opas
-2. Etsi olemassa olevia [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+1. Tutustu [TROUBLESHOOTING.md-tiedostoon](TROUBLESHOOTING.md) ja sen ohjeisiin
+2. Etsi aiempia [GitHub-ongelmia](https://github.com/microsoft/Data-Science-For-Beginners/issues)
 3. Liity [Discord-yhteisöömme](https://aka.ms/ds4beginners/discord)
-4. Luo uusi issue, jossa kerrot yksityiskohtaisesti ongelmastasi
+4. Luo uusi ongelmaraportti ja kuvaile ongelmasi yksityiskohtaisesti
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,140 +1,180 @@
 # Adattudomány a való világban
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/20-DataScience-RealWorld.976976229ee11342.webp) |
+| ![ Sketchnote készítette [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
-|               Adattudomány a való világban - _Sketchnote by [@nitya](https://twitter.com/nitya)_               |
+|               Adattudomány a való világban – _Sketchnote készítette [@nitya](https://twitter.com/nitya)_               |
 
-Majdnem a tanulási utazás végére értünk!
+Már majdnem a tanulási utunk végére értünk!
 
-Az adattudomány és etika definícióival kezdtük, különböző eszközöket és technikákat fedeztünk fel az adatelemzéshez és vizualizációhoz, áttekintettük az adattudomány életciklusát, valamint megvizsgáltuk, hogyan lehet az adattudományi munkafolyamatokat méretezni és automatizálni felhőalapú szolgáltatásokkal. Valószínűleg most azt kérdezed: _"Hogyan tudom mindezt a való világban alkalmazni?"_
+Azzal kezdtük, hogy meghatároztuk az adattudomány és az etika fogalmát, megismerkedtünk az adatelemzés és -vizualizáció különféle eszközeivel és technikáival, áttekintettük az adattudomány életciklusát, majd megnéztük, hogyan lehet felhőalapú számítástechnikai szolgáltatásokkal skálázni és automatizálni az adattudományi munkafolyamatokat. Valószínűleg most azon tűnődsz: _"Hogyan alkalmazhatom mindezt a való életben?"_
 
-Ebben a leckében az adattudomány iparági alkalmazásait vizsgáljuk meg, és konkrét példákat mutatunk be a kutatás, digitális humán tudományok és fenntarthatóság területén. Megnézzük a diákprojektek lehetőségeit, és hasznos forrásokkal zárjuk, amelyek segítenek folytatni a tanulási utadat!
+Ebben a leckében az adattudomány iparágakon átívelő, valós alkalmazásait vizsgáljuk meg, és konkrét példákon keresztül foglalkozunk a kutatás, a digitális bölcsészet és a fenntarthatóság területével. Megnézzük a diákok számára elérhető projektlehetőségeket, végül pedig hasznos forrásokat mutatunk be, amelyek segítenek folytatni a tanulási utadat!
 
-## Előadás előtti kvíz
+## Lecke előtti kvíz
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/38)
+## [Lecke előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/38)
 
-## Adattudomány + Ipar
+## Adattudomány + iparágak
 
-Az AI demokratizálásának köszönhetően a fejlesztők számára egyre könnyebb AI-alapú döntéshozatali és adatvezérelt betekintéseket integrálni a felhasználói élményekbe és fejlesztési munkafolyamatokba. Íme néhány példa arra, hogyan alkalmazzák az adattudományt a való világban az ipar különböző területein:
+A mesterséges intelligencia széles körű hozzáférhetőségének köszönhetően a fejlesztők ma már könnyebben terveznek és építenek be MI-alapú döntéshozatalt és adatalapú betekintéseket a felhasználói élményekbe és a fejlesztési munkafolyamatokba. Íme néhány példa arra, hogyan alkalmazzák az adattudományt az iparágak valós alkalmazásaiban:
 
- * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) az adattudomány segítségével korrelálta a keresési kifejezéseket az influenzatrendekkel. Bár a megközelítésnek voltak hibái, felhívta a figyelmet az adatvezérelt egészségügyi előrejelzések lehetőségeire (és kihívásaira).
+ * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) adattudományt használt arra, hogy összefüggést találjon a keresőkifejezések és az influenzatrendek között. Bár a megközelítésnek voltak hiányosságai, ráirányította a figyelmet az adatalapú egészségügyi előrejelzések lehetőségeire (és kihívásaira) .
 
- * [UPS útvonal-előrejelzések](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) - bemutatja, hogyan használja az UPS az adattudományt és gépi tanulást az optimális szállítási útvonalak előrejelzésére, figyelembe véve az időjárási viszonyokat, forgalmi mintákat, szállítási határidőket és egyebeket.
+ * [UPS-útvonal-előrejelzések](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) – bemutatja, hogyan használja a UPS az adattudományt és a gépi tanulást a kézbesítési útvonalak optimalizálására, figyelembe véve az időjárási viszonyokat, a forgalmi mintázatokat, a kézbesítési határidőket és egyebeket.
 
- * [NYC Taxicab útvonal-vizualizáció](http://chriswhong.github.io/nyctaxi/) - az [Információszabadság törvények](https://chriswhong.com/open-data/foil_nyc_taxi/) alapján gyűjtött adatok segítségével vizualizálták egy napot az NYC taxik életéből, bemutatva, hogyan navigálnak a zsúfolt városban, mennyi pénzt keresnek, és mennyi ideig tartanak az utazások egy-egy 24 órás időszakban.
+ * [New York-i taxik útvonalainak vizualizációja](http://chriswhong.github.io/nyctaxi/) – az adatok, amelyeket a [információszabadságra vonatkozó törvények](https://chriswhong.com/open-data/foil_nyc_taxi/) segítségével gyűjtöttek, bemutatták egy nap leforgását a New York-i taxik életében. Így képet kaphatunk arról, hogyan közlekednek a forgalmas városban, mennyit keresnek, és milyen hosszúak az útjaik az egyes 24 órás időszakokban.
 
- * [Uber Data Science Workbench](https://eng.uber.com/dsw/) - napi szinten több millió Uber utazásból gyűjtött adatokat (felvételi és leadási helyek, utazási időtartam, preferált útvonalak stb.) használja egy adat-elemző eszköz létrehozására, amely segít az árképzésben, biztonságban, csalásfelismerésben és navigációs döntésekben.
+ * [Uber Data Science Workbench](https://eng.uber.com/dsw/) – olyan adatokat használ (a felvételi és célba érkezési helyekről, az utazások időtartamáról, a preferált útvonalakról stb.) amelyeket több millió Uber-utazásból gyűjtöttek össze *naponta* egy adatelemző eszköz létrehozásához, amely segít az árazással, a biztonsággal, a csalások felderítésével és a navigációval kapcsolatos döntésekben.
 
- * [Sportanalitika](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) - a _prediktív analitikára_ (csapat- és játékoselemzés - gondolj [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) - és rajongói menedzsmentre) és _adatvizualizációra_ (csapat- és rajongói irányítópultok, játékok stb.) összpontosít, olyan alkalmazásokkal, mint tehetségkutatás, sportfogadás és készlet/helyszín menedzsment.
+ * [Sportanalitika](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) – a következőkre összpontosít: _prediktív analitika_ (csapat- és játékoselemzés – gondolj például a [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) című filmre – és a szurkolók kezelésére) valamint _adatvizualizációra_ (csapat- és szurkolói irányítópultok, mérkőzések stb.) olyan alkalmazásokkal, mint a tehetségkutatás, a sportfogadás és a készlet-/valamint a létesítménygazdálkodás.
 
- * [Adattudomány a banki szektorban](https://data-flair.training/blogs/data-science-in-banking/) - kiemeli az adattudomány értékét a pénzügyi iparban, olyan alkalmazásokkal, mint kockázatmodellezés és csalásfelismerés, ügyfél-szegmentáció, valós idejű előrejelzés és ajánlórendszerek. A prediktív analitika kritikus intézkedéseket is támogat, mint például [hitelpontszámok](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
+ * [Adattudomány a bankszektorban](https://data-flair.training/blogs/data-science-in-banking/) – bemutatja az adattudomány értékét a pénzügyi ágazatban: az alkalmazások a kockázatmodellezéstől és a csalások felderítésétől az ügyfélszegmentáláson, a valós idejű előrejelzésen és az ajánlórendszereken át terjednek. A prediktív analitika olyan kritikus mutatókat is meghatároz, mint a [hitelpontszámok](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
 
- * [Adattudomány az egészségügyben](https://data-flair.training/blogs/data-science-in-healthcare/) - olyan alkalmazásokat emel ki, mint orvosi képalkotás (pl. MRI, röntgen, CT-vizsgálat), genomika (DNS szekvenálás), gyógyszerfejlesztés (kockázatértékelés, siker előrejelzés), prediktív analitika (betegellátás és ellátási logisztika), betegségek nyomon követése és megelőzése stb.
+ * [Adattudomány az egészségügyben](https://data-flair.training/blogs/data-science-in-healthcare/) – olyan alkalmazásokat mutat be, mint az orvosi képalkotás (például MRI, röntgen, CT-vizsgálat), a genomika (DNS-szekvenálás), a gyógyszerfejlesztés (kockázatértékelés, a siker valószínűségének előrejelzése), a prediktív analitika (betegellátás és ellátási logisztika), a betegségek nyomon követése és megelőzése stb.
 
-![Adattudomány alkalmazásai a való világban](../../../../translated_images/hu/data-science-applications.4e5019cd8790ebac.webp) Kép forrása: [Data Flair: 6 Amazing Data Science Applications ](https://data-flair.training/blogs/data-science-applications/)
+![Az adattudomány alkalmazásai a való világban](../../../../translated_images/hu/data-science-applications.4e5019cd8790ebac.webp) Kép forrása: [Data Flair: 6 Amazing Data Science Applications ](https://data-flair.training/blogs/data-science-applications/)
 
-A fenti ábra további területeket és példákat mutat be az adattudományi technikák alkalmazására. Szeretnél további alkalmazásokat felfedezni? Nézd meg az [Áttekintés és önálló tanulás](../../../../6-Data-Science-In-Wild/20-Real-World-Examples) szekciót alább.
+Az ábra további területeket és példákat mutat be az adattudományi technikák alkalmazására. Szeretnél más alkalmazásokat is megismerni? Nézd meg az alábbi [Áttekintés és önálló tanulás](?id=review-amp-self-study) részt.
 
-## Adattudomány + Kutatás
+## Adattudomány + kutatás
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/20-DataScience-Research.da434814c51b4ef8.webp) |
+| ![ Sketchnote készítette [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Adattudomány és Kutatás - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
+|              Adattudomány és kutatás – _Sketchnote készítette [@nitya](https://twitter.com/nitya)_              |
 
-Míg a való világ alkalmazásai gyakran az ipari felhasználási esetekre összpontosítanak nagy léptékben, a _kutatási_ alkalmazások és projektek két szempontból is hasznosak lehetnek:
+Míg a valós alkalmazások gyakran az iparági felhasználási esetek nagy léptékű megvalósítására összpontosítanak, a _kutatási_ alkalmazások és projektek két szempontból is hasznosak lehetnek:
 
-* _innovációs lehetőségek_ - fejlett koncepciók gyors prototípusának kidolgozása és felhasználói élmények tesztelése a következő generációs alkalmazásokhoz.
-* _telepítési kihívások_ - az adattudományi technológiák potenciális káros hatásainak vagy nem szándékos következményeinek vizsgálata a való világban.
+* _innovációs lehetőségek_ – fejlett koncepciók gyors prototípus-készítésének és a következő generációs alkalmazások felhasználói élményének tesztelése.
+* _bevezetési kihívások_ – az adattudományi technológiák valós környezetben jelentkező lehetséges káros hatásainak vagy nem szándékolt következményeinek vizsgálata.
 
-A diákok számára ezek a kutatási projektek tanulási és együttműködési lehetőségeket kínálhatnak, amelyek javíthatják a téma megértését, és szélesíthetik a releváns emberekkel vagy csapatokkal való kapcsolataikat az érdeklődési területeken. De hogyan néznek ki ezek a kutatási projektek, és milyen hatással lehetnek?
+A diákok számára ezek a kutatási projektek tanulási és együttműködési lehetőségeket egyaránt kínálnak. Segíthetnek elmélyíteni a téma megértését, valamint bővíteni a kapcsolódó ismereteket és az érdeklődési területen dolgozó emberekkel vagy csapatokkal való együttműködést. Milyenek tehát a kutatási projektek, és hogyan érhetnek el hatást?
 
-Nézzünk meg egy példát - a [MIT Gender Shades Study](http://gendershades.org/overview.html) projektet Joy Buolamwini (MIT Media Labs) vezetésével, amelyhez egy [jelentős kutatási tanulmány](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) is társult, Timnit Gebru (akkor Microsoft Research) társszerzőként. A projekt célja:
+Nézzünk meg egy példát – a [MIT Gender Shades tanulmányt](http://gendershades.org/overview.html) Joy Buolamwini tollából (az MIT Media Labs keretében) és egy [nagy hatású kutatási tanulmányt](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) Timnit Gebru társszerzőségével (aki akkor a Microsoft Researchnél dolgozott) amelynek középpontjában a következő állt: 
 
- * **Mi:** A kutatási projekt célja az volt, hogy _értékelje az automatikus arcfelismerő algoritmusok és adathalmazok torzításait_ nem és bőrtípus alapján.
- * **Miért:** Az arcfelismerés olyan területeken használatos, mint a bűnüldözés, repülőtéri biztonság, munkaerő-felvételi rendszerek stb. - olyan kontextusokban, ahol a pontatlan osztályozás (pl. torzítás miatt) gazdasági és társadalmi károkat okozhat az érintett egyéneknek vagy csoportoknak. A torzítások megértése (és megszüntetése vagy enyhítése) kulcsfontosságú a használat méltányosságához.
- * **Hogyan:** A kutatók felismerték, hogy a meglévő referenciaértékek túlnyomórészt világos bőrű alanyokat használtak, és egy új adathalmazt (1000+ kép) állítottak össze, amely _kiegyensúlyozottabb_ volt nem és bőrtípus szerint. Az adathalmazt három nemi osztályozási termék (Microsoft, IBM és Face++) pontosságának értékelésére használták.
+ * **Mi:** A kutatási projekt célja az volt, hogy _felmérje a nemi és bőrtípus szerinti torzításokat az automatizált arcelemző algoritmusokban és adatkészletekben_ . 
+ * **Miért:** Az arcelemzést olyan területeken használják, mint a bűnüldözés, a repülőtéri biztonság és a munkaerő-felvételi rendszerek – vagyis olyan helyzetekben, ahol a pontatlan besorolás (például torzítás miatt) gazdasági és társadalmi károkat okozhat az érintett személyeknek vagy csoportoknak. A torzítások megértése (és megszüntetése vagy enyhítése) kulcsfontosságú a méltányos használathoz.
+ * **Hogyan:** A kutatók felismerték, hogy a meglévő referencia-adatkészletek túlnyomórészt világos bőrű embereket tartalmaztak, ezért összeállítottak egy új adatkészletet (több mint 1000 képből) amely _kiegyensúlyozottabb volt_ nem és bőrtípus szerint. Az adatkészletet három nemek szerinti besorolást végző termék pontosságának értékelésére használták (a Microsofttól, az IBM-től és a Face++-tól). 
 
-Az eredmények azt mutatták, hogy bár az általános osztályozási pontosság jó volt, észrevehető különbség volt a hibaarányok között az egyes alcsoportok esetében - a **rossz nemi besorolás** gyakoribb volt nőknél vagy sötétebb bőrtípusú személyeknél, ami torzítást jelez.
+Az eredmények azt mutatták, hogy bár az általános besorolási pontosság jó volt, a különböző alcsoportok hibaarányai között számottevő eltérés mutatkozott – a **nemek téves besorolása** gyakoribb volt a nőknél és a sötétebb bőrtípusú embereknél, ami torzításra utalt.
 
-**Fő eredmények:** Felhívta a figyelmet arra, hogy az adattudománynak szüksége van _reprezentatívabb adathalmazokra_ (kiegyensúlyozott alcsoportok) és _inkluzívabb csapatokra_ (sokszínű háttérrel), hogy korábban felismerjék és megszüntessék vagy enyhítsék az ilyen torzításokat az AI megoldásokban. Az ilyen kutatási erőfeszítések számos szervezet számára alapvetőek az _felelős AI_ elvek és gyakorlatok meghatározásában, hogy javítsák a méltányosságot AI termékeik és folyamataik során.
+**Főbb eredmények:** Felhívta a figyelmet arra, hogy az adattudományban több _reprezentatív adatkészletre_ (kiegyensúlyozott alcsoportokra) és több _befogadó csapatra van szükség_ (változatos háttérrel) hogy az MI-megoldásokban korábban felismerjék és megszüntessék vagy enyhítsék az ilyen torzításokat. Az ehhez hasonló kutatások számos szervezetnek abban is kulcsfontosságúak, hogy meghatározzák az _felelős MI_ elveit és gyakorlatait az MI-termékeik és -folyamataik méltányosságának javítására.
 
-**Szeretnél többet megtudni a Microsoft releváns kutatási erőfeszítéseiről?**
 
-* Nézd meg a [Microsoft Research Projects](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) mesterséges intelligenciával kapcsolatos projektjeit.
-* Fedezd fel a diákprojektek lehetőségeit a [Microsoft Research Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/) keretében.
-* Nézd meg a [Fairlearn](https://fairlearn.org/) projektet és a [Responsible AI](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) kezdeményezéseket.
+**Szeretnél többet megtudni a Microsoft kapcsolódó kutatásairól?** 
 
-## Adattudomány + Humán tudományok
+* Nézd meg a [Microsoft Research Projects](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) mesterséges intelligenciával foglalkozó projektjeit.
+* Fedezze fel a hallgatói projekteket a [Microsoft Research Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/).
+* Nézze meg a [Fairlearn](https://fairlearn.org/) projektet és a [Felelős MI](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) kezdeményezéseket.
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
+
+
+## Adattudomány + bölcsészettudomány
+
+| ![ Vázlatrajz készítője: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Adattudomány és Digitális Humán Tudományok - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
+|              Adattudomány és digitális bölcsészettudomány – _Vázlatrajz készítője [@nitya](https://twitter.com/nitya)_              |
 
-A digitális humán tudományokat [úgy definiálták](https://digitalhumanities.stanford.edu/about-dh-stanford), mint "gyakorlatok és megközelítések gyűjteménye, amelyek kombinálják a számítástechnikai módszereket a humán tudományos kutatással". A [Stanford projektek](https://digitalhumanities.stanford.edu/projects), mint például _"rebooting history"_ és _"poetic thinking"_ bemutatják a kapcsolatot a [Digitális Humán Tudományok és Adattudomány](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) között - hangsúlyozva olyan technikákat, mint hálózatelemzés, információvizualizáció, térbeli és szövegelemzés, amelyek segítenek új betekintéseket és perspektívákat nyerni történelmi és irodalmi adathalmazokból.
 
-*Szeretnél egy projektet felfedezni és kiterjeszteni ezen a területen?*
+A digitális bölcsészettudományt [úgy határozták meg,](https://digitalhumanities.stanford.edu/about-dh-stanford) „a számítógépes módszereket a bölcsészettudományi vizsgálódással ötvöző gyakorlatok és megközelítések összessége”. [Az olyan stanfordi projektek](https://digitalhumanities.stanford.edu/projects) mint _"a történelem újraindítása"_ és _"a költői gondolkodás"_ szemléltetik a kapcsolatot [a digitális bölcsészettudomány és az adattudomány között](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) – olyan technikák hangsúlyozásával, mint a hálózatelemzés, az információvizualizáció, valamint a térbeli és szövegelemzés, amelyek segíthetnek újra megvizsgálni a történelmi és irodalmi adathalmazokat, hogy új felismerésekre és nézőpontokra jussunk.
 
-Nézd meg ["Emily Dickinson és a hangulat ritmusa"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) projektet - egy remek példát [Jen Looper](https://twitter.com/jenlooper) munkájából, amely azt vizsgálja, hogyan használhatjuk az adattudományt, hogy újraértékeljük az ismert költészetet, és új kontextusban vizsgáljuk meg annak jelentését és szerzőjének hozzájárulását. Például, _meg tudjuk-e jósolni, hogy egy vers melyik évszakban íródott a hangulatának vagy érzelmi tónusának elemzésével_ - és mit mond ez nekünk a szerző lelkiállapotáról az adott időszakban?
+*Szeretne felfedezni és továbbfejleszteni egy projektet ezen a területen?*
 
-Ennek a kérdésnek a megválaszolásához követjük az adattudományi életciklus lépéseit:
- * [`Adatgyűjtés`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - releváns adathalmaz gyűjtése elemzéshez. Lehetőségek közé tartozik API használata (pl. [Poetry DB API](https://poetrydb.org/index.html)) vagy weboldalak adatainak lekaparása (pl. [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) olyan eszközökkel, mint [Scrapy](https://scrapy.org/).
- * [`Adattisztítás`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - bemutatja, hogyan lehet a szöveget formázni, tisztítani és egyszerűsíteni alapvető eszközökkel, mint a Visual Studio Code és Microsoft Excel.
- * [`Adatelemzés`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - bemutatja, hogyan importálhatjuk az adathalmazt "Notebookokba" elemzéshez Python csomagokkal (például pandas, numpy és matplotlib), hogy szervezzük és vizualizáljuk az adatokat.
- * [`Érzelemelemzés`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - bemutatja, hogyan integrálhatunk felhőszolgáltatásokat, mint például Text Analytics, alacsony kódú eszközökkel, mint a [Power Automate](https://flow.microsoft.com/en-us/) az automatizált adatfeldolgozási munkafolyamatokhoz.
+Nézze meg [„Emily Dickinson és a hangulat metrumja”](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671), egy történelmi áttekintő, amelyet [Jen Looper](https://twitter.com/jenlooper)készített. Azt vizsgálja, hogyan segíthet a szövegelemzés új kérdéseket feltenni az ismerős versekkel kapcsolatban, például azt, hogy az érzelmi töltetet jelző pontszámok eltérnek-e a különböző évszakokhoz kapcsolódó versek esetében. Az érzelmi töltetet jelző pontszám azt mutatja meg, hogyan értelmezi a szöveget egy modell: nem állapítja meg a szerző mentális állapotát, és nem bizonyítja, hogy egy évszak okozta a hangnem megváltozását.
 
-Ezzel a munkafolyamattal felfedezhetjük a szezonális hatásokat a versek érzelmi tónusára, és segíthetünk saját perspektíváink kialakításában a szerzőről. Próbáld ki magad - majd bővítsd a notebookot, hogy más kérdéseket tegyél fel, vagy új módokon vizualizáld az adatokat!
+Az áttekintő segítségével beszéljék meg ezeket az életciklusszakaszokat, a benne szereplő régebbi szolgáltatásbeállítást pedig ne tekintsék aktuális üzembe helyezési útmutatónak:
 
-> Használhatod a [Digitális Humán Tudományok eszköztárának](https://github.com/Digital-Humanities-Toolkit) néhány eszközét, hogy folytasd ezeket a kutatásokat.
+ * [`Data Acquisition`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) – egy releváns adathalmaz összegyűjtéséhez az elemzéshez. A lehetőségek között szerepel az API használata ( például [Poetry DB API](https://poetrydb.org/index.html)) vagy weboldalak adatainak kinyerése  (például [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) olyan eszközökkel, mint a [Scrapy](https://scrapy.org/).
+ * [`Data Cleaning`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) – bemutatja, hogyan lehet a szöveget alapvető eszközökkel, például a Visual Studio Code-dal és a Microsoft Excellel formázni, megtisztítani és egyszerűsíteni.
+ * [`Data Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) – bemutatja, hogyan importálhatjuk az adathalmazt a „Notebooks” környezetbe elemzés céljából Python-csomagok segítségével (például a pandas, numpy és matplotlib csomagokkal) az adatok rendszerezéséhez és vizualizálásához.
+ * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) – bemutat egy korábbi Text Analytics-integrációt. Hasonlítsák össze annak eredményeit a versek emberi olvasatával, és gondolják át, hogyan befolyásolja az értelmezést a képes beszéd, a történelmi kontextus és a kiválasztási torzítás.
 
-## Adattudomány + Fenntarthatóság
+Az Azure Language hangulatelemzése és véleménybányászata [2029. március 31-én tervezett megszüntetés alatt áll](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview). A szolgáltatás útmutatója az új projekteket a Microsoft Foundryhoz irányítja. A különálló témakör opcionális bevezetőjeként tekintse meg a [Generatív MI kezdőknek](https://github.com/microsoft/generative-ai-for-beginners); e kurzus felhővel kapcsolatos leckéi továbbra is a klasszikus Azure Machine Learninget használják.
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/20-DataScience-Sustainability.d4097bc684431da6.webp) |
+Használd a korábbi leckék helyi elemzési és vizualizációs technikáit a szövegminták összehasonlítására, a bizonytalanság dokumentálására és egy újabb kérdés felvetésére. Ehhez a beszélgetéshez nincs szükség felhőalapú telepítésre.
+
+> Használhatod a [Digitális bölcsészeti eszköztár](https://github.com/Digital-Humanities-Toolkit) néhány eszközét e vizsgálati irányok követésére
+
+
+## Adattudomány + fenntarthatóság
+
+Ehhez a tevékenységhez meríts az életciklussal és a vizualizációval foglalkozó leckékből, hogy értékelj
+egy nyilvános térinformatikai példát. Rögzíts egy behatárolt lekérdezést, értelmezz egy
+vizualizációt, és magyarázd el annak korlátait. Elegendő egy böngésző; a feladat
+offline elemzést is kínál arra az esetre, ha a nyilvános szolgáltatás nem használható.
+
+| ![ Vázlatjegyzet készítője: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Adattudomány és Fenntarthatóság - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
+|              Adattudomány és fenntarthatóság – _Vázlatjegyzet készítője: [@nitya](https://twitter.com/nitya)_              |
 
-A [2030 Fenntartható Fejlődési Agenda](https://sdgs.un.org/2030agenda) - amelyet az Egyesült Nemzetek minden tagja elfogadott 2015-ben - 17 célt határoz meg, köztük olyanokat, amelyek a **bolygó védelmére** összpontosítanak a degradációtól és az éghajlatváltozás hatásaitól. A [Microsoft Fenntarthatósági](https://www.microsoft.com/en-us/sustainability) kezdeményezés támogatja ezeket a célokat, azzal, hogy technológiai megoldásokat keres a fenntarthatóbb jövők építéséhez, négy fő célra öss
-**A Planetary Computer Project jelenleg előzetes verzióban van (2021 szeptemberétől)** - íme, hogyan kezdheted el hozzájárulni a fenntarthatósági megoldásokhoz adattudomány segítségével.
+A [Fenntartható Fejlődési 2030-as Menetrend](https://sdgs.un.org/2030agenda) – amelyet 2015-ben valamennyi ENSZ-tagállam elfogadott – 17 célt határoz meg, köztük olyanokat, amelyek a **bolygó védelmére** összpontosítanak a környezetromlással és az éghajlatváltozás hatásaival szemben. A [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) kezdeményezés e célokat támogatja azáltal, hogy feltárja, miként segíthetik elő a technológiai megoldások fenntarthatóbb jövők kialakítását, a következő [4 célra összpontosítva](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) – vagyis 2030-ra karbonnegatívvá válni, vízpozitívvá válni, hulladékmentessé válni és előmozdítani a biológiai sokféleséget.
 
-* [Kérj hozzáférést](https://planetarycomputer.microsoft.com/account/request), hogy elkezdhesd a felfedezést és kapcsolatba léphess másokkal.
-* [Fedezd fel a dokumentációt](https://planetarycomputer.microsoft.com/docs/overview/about), hogy megértsd a támogatott adatállományokat és API-kat.
-* Fedezz fel alkalmazásokat, mint például az [Ecosystem Monitoring](https://analytics-lab.org/ecosystemmonitoring/), hogy inspirációt nyerj alkalmazásötletekhez.
+E kihívások kezelése körültekintő döntéseket igényel a léptékkel és a bizonyítékokkal kapcsolatban.
+Kezdje a nyilvános [Planetary Computer Catalog](https://planetarycomputer.microsoft.com/catalog)
+és [Explorer](https://planetarycomputer.microsoft.com/explore)használatával, ne pedig fizetős számítási
+környezettel&#46; A [STAC API](https://planetarycomputer.microsoft.com/docs/reference/stac/)
+lehetővé teszi a metaadatok hely és dátum szerinti keresését&#46; A STAC a SpatioTemporal Asset
+Catalog rövidítése&#58; szabványos módja annak, hogy leírjuk, hol és mikor állnak rendelkezésre térinformatikai megfigyelések&#46;
 
-Gondolkodj el azon, hogyan használhatod az adatvizualizációt arra, hogy releváns betekintéseket tárj fel vagy erősíts meg olyan területeken, mint a klímaváltozás és az erdőirtás. Vagy gondolkodj el azon, hogyan lehet ezeket a betekintéseket új felhasználói élmények létrehozására használni, amelyek motiválják a viselkedésbeli változásokat a fenntarthatóbb élet érdekében.
+Egy behatárolt példa megtekintéséhez vizsgálja meg a következőt&#58;
+[Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2),
+válasszon ki egy kis területet Seattle környékén és egy 2023&#46; júliusi dátumtartományt, majd jelenítsen meg egy
+jelenetet&#46; Jegyezze fel a gyűjtemény/elemazonosítóját, területét, dátumait, sávjait és megjelenítési beállításait&#46;
+A felhőborítás, az érzékelő felbontása, az évszak és a választott színskála egyaránt befolyásolhatja,
+hogy mire lehet következtetni&#46; Egyetlen kép nem bizonyítja az éghajlati trendet&#46;
 
-## Adattudomány + Diákok
+A [feladat](assignment.md) tartalmaz egy nyilvános, egyetlen elemre irányuló metaadat&#45;lekérdezést és egy
+helyi szemléltető tartalékmegoldást&#46; Egyikhez sem szükséges Azure&#45;előfizetés vagy Hub
+fiók&#46; Eszközök másolása előtt olvassa el az egyes gyűjtemények licencét és a szolgáltató feltüntetésére vonatkozó előírásokat; a nyilvános hozzáférés nem jelenti azt, hogy minden adatkészletre azonos újrafelhasználási feltételek vonatkoznak&#46;
+A nagyméretű raszteradatok letöltése, feldolgozása és továbbítása továbbra is pénzbe kerülhet&#46;
+A
 
-Beszéltünk az iparban és kutatásban alkalmazott valós példákról, valamint felfedeztünk adattudományi alkalmazási példákat a digitális humán tudományokban és a fenntarthatóság területén. Hogyan fejlesztheted készségeidet és oszthatod meg szakértelmedet adattudományi kezdőként?
+2026&#46; december 11&#45;én a nyilvános katalógus API&#45;ja visszaadta a behatárolt példa
+metaadatait, és a hozzá tartozó `rendered_preview` PNG&#45;fájlt lekérték és vizuálisan ellenőrizték&#46;
+Ez megerősíti az egyetlen jelenethez tartozó nyilvános API/előnézeti útvonalát, nem pedig az összes gyűjteményét vagy
+az interaktív Explorer felületet&#46; A Catalog/Explorer oldalai a JavaScript&#45;alkalmazás
+héját adták vissza; ez önmagában nem **igazolja** a böngészőbeli interakciót&#46; A
+[A Planetary Computer Hub 2024. június 6-án megszűnt](https://github.com/microsoft/PlanetaryComputer/discussions/347);
+a kivezetési értesítés megkülönbözteti ezt a hosztolt számítási szolgáltatást a nyilvános
+adatoktól és API-któl. A Hub korábbi útmutatói nem előfeltételei ennek a leckének.
+  
+Gondold végig, hogyan használhatod az adatvizualizációt az éghajlatváltozással és az erdőirtással kapcsolatos fontos felismerések feltárására vagy hangsúlyozására. Vagy gondold végig, hogyan teremthetnek az ilyen felismerések olyan új felhasználói élményeket, amelyek a fenntarthatóbb életmód felé ösztönöznek. 
 
-Íme néhány példa adattudományi diákprojektekre, amelyek inspirálhatnak.
+## Adattudomány + hallgatók
 
- * [MSR Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) GitHub [projektek](https://github.com/msr-ds3) témákkal, mint például:
-    - [Faji elfogultság a rendőri erőszak alkalmazásában](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [Github](https://github.com/msr-ds3/stop-question-frisk)
-    - [A New York-i metró rendszer megbízhatósága](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [Github](https://github.com/msr-ds3/nyctransit)
- * [Anyagi kultúra digitalizálása: Társadalmi-gazdasági eloszlások vizsgálata Sirkapban](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc) - [Ornella Altunyan](https://twitter.com/ornelladotcom) és csapata Claremontból, [ArcGIS StoryMaps](https://storymaps.arcgis.com/) használatával.
+Beszéltünk az iparban és a kutatásban alkalmazott valós példákról, és megismerkedtünk az adattudomány digitális bölcsészeti és fenntarthatósági alkalmazásainak példáival. Hogyan fejlesztheted tehát a készségeidet, és oszthatod meg a szakértelmedet az adattudomány kezdőjeként?
+
+Íme néhány példa adattudományi hallgatói projektre, amelyek inspirációt adhatnak.
+
+ * [Az MSR adattudományi nyári iskolája](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) a GitHubbal [projektek](https://github.com/msr-ds3) olyan témákat vizsgálva, mint például:
+    - [Faji elfogultság a rendőri erő alkalmazásában](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [GitHub](https://github.com/msr-ds3/stop-question-frisk)
+    - [A New York-i metróhálózat megbízhatósága](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [GitHub](https://github.com/msr-ds3/nyctransit)
+ * [Az anyagi kultúra digitalizálása: a társadalmi-gazdasági eloszlások vizsgálata Sirkapban](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc)– [Ornella Altunyan](https://twitter.com/ornelladotcom) és a Claremont csapatának munkája, amelyhez az [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
 
 ## 🚀 Kihívás
 
-Keress cikkeket, amelyek kezdőbarát adattudományi projekteket ajánlanak - például [ezeket az 50 tématerületet](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) vagy [ezeket a 21 projektötletet](https://www.intellspot.com/data-science-project-ideas) vagy [ezeket a 16 projektet forráskóddal](https://data-flair.training/blogs/data-science-project-ideas/), amelyeket elemezhetsz és újraalkothatsz. Ne felejtsd el blogolni a tanulási utazásaidról, és oszd meg betekintéseidet velünk.
+Keress olyan cikkeket, amelyek kezdőknek is megfelelő adattudományi projekteket ajánlanak, például [ezt az 50 tématerületet](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) vagy [ezt a 21 projektötletet](https://www.intellspot.com/data-science-project-ideas) vagy [ezt a forráskóddal ellátott 16 projektet](https://data-flair.training/blogs/data-science-project-ideas/) amelyeket elemezhetsz és átalakíthatsz. Ne felejts el blogbejegyzést írni a tanulási utadról, és megosztani velünk a felismeréseidet.
 
 ## Előadás utáni kvíz
 
 ## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/39)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-Szeretnél további felhasználási eseteket felfedezni? Íme néhány releváns cikk:
- * [17 adattudományi alkalmazás és példa](https://builtin.com/data-science/data-science-applications-examples) - 2021 július
- * [11 lenyűgöző adattudományi alkalmazás a való világban](https://myblindbird.com/data-science-applications-real-world/) - 2021 május
- * [Adattudomány a való világban](https://towardsdatascience.com/data-science-in-the-real-world/home) - Cikkgyűjtemény
- * [12 valódi adattudományi alkalmazás példákkal](https://www.scaler.com/blog/data-science-applications/) - 2024 május
- * Adattudomány az alábbi területeken: [Oktatás](https://data-flair.training/blogs/data-science-in-education/), [Mezőgazdaság](https://data-flair.training/blogs/data-science-in-agriculture/), [Pénzügy](https://data-flair.training/blogs/data-science-in-finance/), [Filmek](https://data-flair.training/blogs/data-science-at-movies/), [Egészségügy](https://onlinedegrees.sandiego.edu/data-science-health-care/) és még sok más.
+Szeretnél további alkalmazási példákat megismerni? Íme néhány kapcsolódó cikk:
+
+ * [Az adattudomány 17 alkalmazása és példája](https://builtin.com/data-science/data-science-applications-examples) – 2021. július
+ * [11 lenyűgöző adattudományi alkalmazás a való életből](https://myblindbird.com/data-science-applications-real-world/) – 2021. május
+ * [Adattudomány a való életben](https://towardsdatascience.com/data-science-in-the-real-world/home) – cikksorozat
+ * [12 valós adattudományi alkalmazás példákkal](https://www.scaler.com/blog/data-science-applications/) – 2024. május
+ * Adattudomány a következő területeken: [Oktatás](https://data-flair.training/blogs/data-science-in-education/), [Mezőgazdaság](https://data-flair.training/blogs/data-science-in-agriculture/), [Pénzügy](https://data-flair.training/blogs/data-science-in-finance/), [Filmek](https://data-flair.training/blogs/data-science-at-movies/), [Egészségügy](https://onlinedegrees.sandiego.edu/data-science-health-care/) és még sok más.
 
 ## Feladat
 
-[Fedezz fel egy Planetary Computer adatállományt](assignment.md)
+[Ismerj meg egy bolygóadat-készletet a Planetary Computerből](assignment.md)
 
 ---
 
-**Felelősségkizárás**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

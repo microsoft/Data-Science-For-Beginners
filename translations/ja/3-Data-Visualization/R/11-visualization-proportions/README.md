@@ -1,45 +1,49 @@
-# 比率の可視化
+# 割合の可視化
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) によるスケッチノート ](../../../../../translated_images/ja/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/ja/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|比率の可視化 - _[@nitya](https://twitter.com/nitya) によるスケッチノート_ |
+|割合の可視化 - _スケッチノート： [@nitya](https://twitter.com/nitya)_ |
 
-このレッスンでは、自然に焦点を当てた異なるデータセットを使用して、キノコに関するデータセット内でどれだけ異なる種類の菌類が存在するかなど、比率を可視化します。Audubonから提供されたデータセットを使用して、AgaricusおよびLepiota科に属する23種のひだ付きキノコの詳細を探ります。以下のような魅力的な可視化を試してみましょう：
+このレッスンでは、 <strong>割合</strong>: カテゴリごとの件数を観測数の合計で割った値を可視化します。Agaricus/Lepiotaキノコデータセットには、23列からなる仮想サンプルが8,124件含まれています。行数は、異なる種の数でも、自然界における生息数の推定値でもありません。
+
+このサンプルはデータ分析を学ぶためのものであり、実際のキノコが安全に食べられるかを判断するためのものではありません。全体に占める割合を表示する3つの方法を比較します。
 
 - 円グラフ 🥧
-- ドーナツグラフ 🍩
+- ドーナツチャート 🍩
 - ワッフルチャート 🧇
 
-> 💡 Microsoft Researchによる[Charticulator](https://charticulator.com)という非常に興味深いプロジェクトでは、データ可視化のための無料のドラッグ＆ドロップインターフェースを提供しています。彼らのチュートリアルの1つでもこのキノコのデータセットを使用しています！データを探索しながらライブラリを学ぶことができます：[Charticulatorチュートリアル](https://charticulator.com/tutorials/tutorial4.html)。
+> 💡 このレッスンのggplot2の例を使って、キノコデータセットを調べてみましょう。Microsoftの [Charticulatorリポジトリ](https://github.com/microsoft/charticulator) はアーカイブされているため、過去のチュートリアルは必須でも、現在も維持されている学習手順でもありません。
 
-## [講義前のクイズ](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+## [講義前のクイズ](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
 ## キノコについて知ろう 🍄
 
-キノコは非常に興味深い存在です。データセットをインポートして研究してみましょう：
+このレッスンのディレクトリでRを起動し、 `ggplot2` と `dplyr` をインストールしておきます。詳しくは [Rのセットアップと検証ガイド](../README.md)を参照してください。これらの仮想キノコサンプルは分析を学ぶためのもので、安全な識別方法や食用かどうかを判断するためのものではありません。データをインポートしましょう。
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-以下のような分析に適したデータがテーブルとして表示されます：
+
+分析に役立つデータを含むテーブルが出力されます。
+
 
 | class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
 | Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
 | Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
 | Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
-| Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban 
-| Edible | Convex       |Smooth       | Green     | No Bruises| None   |Free            | Crowded       | Broad     | Black      | Tapering   | Equal      |  Smooth | Smooth                    | White                 | White                  | Partial    | White     | One         | Evanescent | Brown             | Abundant | Grasses
-|Edible  |  Convex      | Scaly   | Yellow         | Bruises  | Almond  | Free | Close  |   Broad   |   Brown  | Enlarging   |   Club                      | Smooth                  | Smooth    | White                 |  White                | Partial      | White    |  One  |  Pendant | Black   | Numerous | Grasses
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
       
-すぐに気づくのは、すべてのデータがテキスト形式であることです。このデータをチャートで使用できるように変換する必要があります。実際、ほとんどのデータはオブジェクトとして表現されています：
+各列はカテゴリをテキストで表しています。割合をプロットするには、各カテゴリの行数を数えます。カテゴリ名に恣意的な数値を割り当てる必要はありません。 `names()` は列名の一覧を返すもので、データ型を示すものではありません。既定では、 `read.csv()` は列名のハイフンをピリオドに置き換えるため、コードでは `cap.color` ではなく `cap-color`:
 
 ```r
 names(mushrooms)
 ```
 
-出力は以下の通りです：
+出力は次のとおりです。
 
 ```output
 [1] "class"                    "cap.shape"               
@@ -55,7 +59,8 @@ names(mushrooms)
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-このデータを使用して、'class'列をカテゴリに変換します：
+
+行を `class` 列でグループ化し、次に `n()` を使って各グループのサンプル数を数えます。
 
 ```r
 library(dplyr)
@@ -64,41 +69,51 @@ grouped=mushrooms %>%
   summarise(count=n())
 ```
 
-次に、キノコのデータを印刷すると、毒性/食用のクラスに従ってカテゴリにグループ化されていることがわかります：
+
+新しい集計結果を出力します `grouped`。元の行データは `mushrooms` に引き続き保持されています。
+
 ```r
-View(grouped)
+print(grouped)
 ```
+
 
 | class | count |
 | --------- | --------- |
 | Edible | 4208 |
 | Poisonous| 3916 |
 
-このテーブルに示された順序に従ってクラスカテゴリラベルを作成すれば、円グラフを作成できます。
 
-## 円グラフ！
+
+このテーブルに示された順序でクラスのカテゴリラベルを作成すれば、円グラフを作成できます。 
+
+## 円グラフ!
+
+円 <strong>円グラフ</strong> は、件数に比例した扇形に円を分割します。2つのクラスを合わせると、8,124サンプル全体になります。食用は51.8%、有毒は48.2%です。扇形の角度から値を推測しなくても済むよう、テーブルもグラフの横に置きましょう。
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-完成！この円グラフは、キノコのデータを毒性/食用の2つのクラスに基づいて比率を示しています。ラベルの順序が特に重要なので、ラベル配列の順序を必ず確認してください！
+
+はい、この2つのキノコのクラスに基づいて、データの割合を示す円グラフができました。特にこの例では、ラベルの順序を正しく設定することが非常に重要です。ラベル配列がどの順序で作られているか、必ず確認してください。!
 
 ![円グラフ](../../../../../translated_images/ja/pie1-wb.685df063673751f4.webp)
 
-## ドーナツグラフ！
+## ドーナツチャート!
 
-円グラフよりも視覚的に興味深いのがドーナツグラフです。これは中央に穴がある円グラフです。この方法でデータを見てみましょう。
+見た目が少し面白い円グラフとして、中央に穴の空いた円グラフであるドーナツチャートがあります。この方法でデータを見てみましょう。
 
-キノコが生育するさまざまな生息地を見てみましょう：
+キノコが生育するさまざまな生息地を見てみましょう。
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-出力は以下の通りです：
+
+出力は次のとおりです。
+
 | habitat| count |
 | --------- | --------- |
 | Grasses    | 2148 |
@@ -109,65 +124,75 @@ View(habitat)
 | Waste| 192 |
 | Wood| 3148 |
 
-ここではデータを生息地ごとにグループ化しています。7つの生息地がリストされているので、それらをドーナツグラフのラベルとして使用します：
+
+ここでは、生息地ごとにデータをグループ化しています。生息地は7種類あるので、ドーナツチャートのラベルに使います。
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
-![ドーナツグラフ](../../../../../translated_images/ja/donut-wb.34e6fb275da9d834.webp)
+![ドーナツチャート](../../../../../translated_images/ja/donut-wb.34e6fb275da9d834.webp)
 
-このコードでは、ggplot2とwebrの2つのライブラリを使用しています。webrライブラリのPieDonut関数を使用すると、簡単にドーナツグラフを作成できます！
+このコードで使うのはggplot2だけです。積み上げ縦棒グラフを極座標にすると、リング状になります。ラベルと件数は、同じhabitat列から取得しています。
 
-Rでは、ggplot2ライブラリだけを使用してドーナツグラフを作成することも可能です。詳細は[こちら](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html)で学び、自分で試してみてください。
+カテゴリが7つある場合、ラベル付きの横棒グラフのほうが、扇形よりも比較しやすいことがよくあります。どちらのグラフを使う場合も、生息地ごとの件数を示すテーブルを添えて、色に頼らなくても値を確認できるようにしましょう。
 
-データをグループ化して円グラフやドーナツグラフとして表示する方法を学んだので、他の種類のチャートも探索してみましょう。ワッフルチャートを試してみてください。これは数量を異なる方法で探索するものです。
+データをグループ化して円グラフやドーナツチャートで表示する方法がわかったので、ほかの種類のグラフも試してみましょう。数量を別の方法で表すワッフルチャートに挑戦してみてください。
 
-## ワッフルチャート！
+## ワッフルチャート!
 
-ワッフルチャートは、数量を2D配列の四角形として可視化する異なる方法です。このデータセット内のキノコの傘の色の異なる数量を可視化してみましょう。そのためには、[waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf)というヘルパーライブラリをインストールし、それを使用して可視化を生成します：
+ワッフルチャートは、正方形を並べたグリッドで割合を示します。すでに読み込まれているggplot2を使って作成できるため、分析中に別のパッケージをインストールする必要はありません。
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
-
-データのセグメントを選択してグループ化します：
+データの一部を選んでグループ化します。
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-ラベルを作成し、データをグループ化してワッフルチャートを作成します：
+ラベルを作成してデータをグループ化し、ワッフルチャートを作成します。
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-ワッフルチャートを使用すると、このキノコのデータセットの傘の色の比率がはっきりとわかります。興味深いことに、緑色の傘を持つキノコがたくさんあります！
+最大剰余法では、まず整数個のタイルを割り当て、余ったタイルを小数部分が大きいカテゴリに配分します。1,000個のタイルの合計は100%です。各カテゴリの値と正確な割合との差は、タイル1個分未満です。色名はカテゴリに対応付けられており、想定した並べ替え順には依存しません。
 
 ![ワッフルチャート](../../../../../translated_images/ja/waffle.aaa75c5337735a6e.webp)
 
-このレッスンでは、比率を可視化する3つの方法を学びました。まず、データをカテゴリにグループ化し、次にデータを表示する最適な方法を決定します - 円グラフ、ドーナツグラフ、またはワッフルチャート。どれも魅力的で、データセットのスナップショットを瞬時に提供します。
+全体に占める割合を示す3つの方法を練習しました。どれを選ぶ場合も、カテゴリが重複せず、件数の合計が明記された総数と一致することを確認してください。正確な件数を確認できるようにし、部分と全体の関係を示すことよりも厳密な比較が重要な場合は、棒グラフを使いましょう。
 
 ## 🚀 チャレンジ
 
-[Charticulator](https://charticulator.com)でこれらの魅力的なチャートを再現してみてください。
+ggplot2を使って、同じカテゴリごとの件数を円グラフと棒グラフで比較しましょう。カテゴリラベルと色を統一し、どちらのグラフのほうが小さな差を比較しやすいか説明してください。
 
-## [講義後のクイズ](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+## [講義後のクイズ](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-## 復習と自己学習
+## 復習と自主学習
 
-円グラフ、ドーナツグラフ、ワッフルチャートをいつ使用するべきかは、必ずしも明確ではありません。このトピックに関する以下の記事を読んでみてください：
+円グラフ、ドーナツチャート、ワッフルチャートのどれを使うべきか、判断しにくいことがあります。このテーマについて、次の記事を読んでみましょう。
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -177,11 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-さらに調査して、この難しい決定についての情報を見つけてください。
+この判断の難しさについて、さらに調べてみましょう。
 
 ## 課題
 
-[Excelで試してみる](assignment.md)
+[Excelで試す](../../11-visualization-proportions/assignment.md)
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

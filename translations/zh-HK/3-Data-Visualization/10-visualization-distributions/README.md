@@ -1,17 +1,18 @@
-# 視覺化數據分佈
+# 分佈視覺化
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 繪製的手繪筆記](../../../../translated_images/zh-HK/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
+|![ Sketchnote by [(@sketchthe文件)](https://sketchthedocs.dev) ](../../../../translated_images/zh-HK/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| 視覺化數據分佈 - _手繪筆記由 [@nitya](https://twitter.com/nitya) 繪製_ |
+| 分佈視覺化 - _繪圖筆記由 [@nitya](https://twitter.com/nitya)_ |
 
-在上一課中，你學習了關於明尼蘇達州鳥類數據集的一些有趣事實。你通過視覺化異常值發現了一些錯誤的數據，並比較了不同鳥類分類的最大長度差異。
+在上一課中，你調查了可疑的翼展數值，並按長度比較不同鳥類類別。今次你會探索所列物種的各項測量值如何分佈。可疑數值值得調查；離群值不一定是錯誤。
 
-## [課前小測驗](https://ff-quizzes.netlify.app/en/ds/quiz/18)
-## 探索鳥類數據集
+## [課前測驗](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-另一種深入了解數據的方法是查看其分佈，即數據如何沿著某個軸排列。例如，你可能想了解這個數據集中鳥類的最大翼展或最大體重的整體分佈。
+## 探索鳥類資料集
 
-讓我們來發掘一些關於這個數據集中數據分佈的事實。在本課文件夾根目錄中的 _notebook.ipynb_ 文件中，導入 Pandas、Matplotlib 和你的數據：
+另一種深入了解資料的方法，是查看其分佈，即資料沿某個軸排列的方式。例如，你可能想了解這個資料集所列明尼蘇達州鳥類的最大翼展或最大體重的整體分佈。 
+
+讓我們看看這個資料集中的分佈有甚麼特點。在本課資料夾根目錄的 _notebook.ipynb_ 檔案中，匯入 Pandas、Matplotlib 和你的資料：
 
 ```python
 import pandas as pd
@@ -20,15 +21,16 @@ birds = pd.read_csv('../../data/birds.csv')
 birds.head()
 ```
 
-|      | 名稱                         | 學名                   | 分類                  | 目           | 科       | 屬         | 保育狀況           | 最小長度 | 最大長度 | 最小體重   | 最大體重   | 最小翼展   | 最大翼展   |
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | 黑腹樹鴨                     | Dendrocygna autumnalis | 鴨/鵝/水禽            | 雁形目       | 鴨科     | 樹鴨屬     | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | 棕樹鴨                       | Dendrocygna bicolor    | 鴨/鵝/水禽            | 雁形目       | 鴨科     | 樹鴨屬     | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | 雪雁                         | Anser caerulescens     | 鴨/鵝/水禽            | 雁形目       | 鴨科     | 雁屬       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | 羅斯雁                       | Anser rossii           | 鴨/鵝/水禽            | 雁形目       | 鴨科     | 雁屬       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | 大白額雁                     | Anser albifrons        | 鴨/鵝/水禽            | 雁形目       | 鴨科     | 雁屬       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-通常，你可以通過使用散點圖快速查看數據的分佈，就像我們在上一課中所做的那樣：
+
+一般來說，你可以像上一課那樣，使用散佈圖快速查看資料的分佈方式：
 
 ```python
 birds.plot(kind='scatter',x='MaxLength',y='Order',figsize=(12,8))
@@ -39,44 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
-![每個目中的最大長度](../../../../3-Data-Visualization/10-visualization-distributions/images/scatter-wb.png)
 
-這提供了每個鳥類目中身體長度的一般分佈概覽，但這並不是顯示真實分佈的最佳方式。這通常需要使用直方圖來完成。
+![按生物目劃分的最大長度](../../../../translated_images/zh-HK/scatter-wb.9d98b0ed7f0388af.webp)
+
+每個點代表一個物種的最大長度（厘米），並按生物目分組。若要查看某個測量值範圍內有多少個物種，請使用直方圖。
 
 ## 使用直方圖
 
-Matplotlib 提供了非常好的方法來使用直方圖視覺化數據分佈。這種類型的圖表類似於條形圖，通過條形的升降可以看到分佈情況。要構建直方圖，你需要數值數據。構建直方圖時，可以將圖表類型定義為 'hist'。以下圖表顯示了整個數據集範圍內最大體重的分佈。通過將數據數組分成較小的區間（bins），它可以顯示數據值的分佈：
+直方圖 <strong>直方圖</strong> 會將數值劃分為稱為 <strong>組距</strong>, 的區間，然後計算每個區間內的觀測值數量。與按名稱分類的長條圖不同，直方圖的水平軸採用數值刻度。在這裏， `kind='hist'` 會繪製最大體重的直方圖；每一列計算一個物種，而非一隻個別鳥類。
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![整個數據集的分佈](../../../../3-Data-Visualization/10-visualization-distributions/images/dist1-wb.png)
 
-如你所見，這個數據集中大多數的 400 多種鳥類的最大體重都在 2000 以下。通過將 `bins` 參數設置為更高的數值（例如 30），可以獲得更多的數據洞察：
+![整個資料集的分佈](../../../../translated_images/zh-HK/dist1-wb.0d0cac82e2974fbb.webp)
+
+大部分列出的物種，其最大體重都低於 2,000 g。試試將組距數量設為 30，而非 10，以查看更細緻的分佈。組距選擇會改變圖表的顯示方式，但不會改變底層觀測值：
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![使用更大 bins 參數的分佈](../../../../3-Data-Visualization/10-visualization-distributions/images/dist2-wb.png)
 
-這個圖表以更細緻的方式顯示了分佈。通過僅選擇給定範圍內的數據，可以創建一個不那麼偏向左側的圖表：
+![使用較大組距參數時整個資料集的分佈](../../../../translated_images/zh-HK/dist2-wb.2c0a7a3499b2fbf5.webp)
 
-篩選數據以僅獲取體重低於 60 的鳥類，並顯示 40 個 `bins`：
+整體分佈呈 <strong>右偏</strong>: 的形狀：大部分觀測值集中在低端，並有一條延伸至較大體重的長尾。若要研究較小型的物種，請選取一個子集；但要清楚說明篩選條件，因為新圖表已不再代表所有物種。
+
+選取最大體重大於 1 g 且小於 60 g 的物種，並使用 40 個組距：
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
-![篩選後的直方圖](../../../../3-Data-Visualization/10-visualization-distributions/images/dist3-wb.png)
 
-✅ 試試其他篩選條件和數據點。若要查看數據的完整分佈，移除 `['MaxBodyMass']` 篩選條件以顯示帶標籤的分佈。
+![已篩選的直方圖](../../../../translated_images/zh-HK/dist3-wb.64b88db7f9780200.webp)
 
-直方圖還提供了一些不錯的顏色和標籤增強功能可以嘗試：
+✅ 若要回復整體分佈，請繪製 `birds['MaxBodyMass']` ，而非 `filteredBirds['MaxBodyMass']`。選取欄位和篩選資料列是不同的操作。
 
-創建一個 2D 直方圖來比較兩個分佈之間的關係。我們來比較 `MaxBodyMass` 和 `MaxLength`。Matplotlib 提供了一種內建方式，通過更亮的顏色顯示匯聚點：
+你也可以試試為直方圖加入一些色彩和標籤，讓圖表更美觀：
+
+二維直方圖 <strong>二維直方圖</strong> 會將兩個數值軸劃分為矩形組距。每個矩形的顏色表示落在該組範圍組合內的觀測值數量。比較以克為單位的最大體重與以厘米為單位的最大長度：
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -84,59 +93,56 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-可以看到，這兩個元素之間沿著預期軸線存在預期的相關性，並且有一個特別強的匯聚點：
 
-![2D 圖表](../../../../3-Data-Visualization/10-visualization-distributions/images/2D-wb.png)
+色彩列顯示的是物種數量，而非相關強度。先查看觀測值集中在哪裏，再檢查表面上看似存在的關係，在不同組距設定下是否依然成立。
 
-直方圖對於數值數據默認效果很好。如果你需要查看基於文本數據的分佈該怎麼辦？
-## 使用文本數據探索數據集的分佈
+![二維圖](../../../../translated_images/zh-HK/2D-wb.ae22fdd33936507a.webp)
 
-這個數據集還包括關於鳥類分類、屬、種、科以及保育狀況的有用信息。讓我們深入了解這些保育信息。鳥類的保育狀況分佈如何？
+直方圖預設適用於數值資料。如果你要查看文字資料的分佈，該怎麼辦？ 
 
-> ✅ 在數據集中，有幾個縮寫用於描述保育狀況。這些縮寫來自 [IUCN 紅色名錄分類](https://www.iucnredlist.org/)，該組織記錄了物種的狀況。
+## 使用文字資料探索資料集中的分佈 
+
+這個資料集亦包含鳥類類別、屬、種和科，以及保育狀況等實用資料。讓我們深入探討保育資料。按保育狀況劃分，鳥類的分佈是怎樣的？
+
+> ✅ 資料集中使用了幾個縮寫來描述保育狀況。這些縮寫來自 [IUCN 紅色名錄類別](https://www.iucnredlist.org/)；該組織負責記錄物種的狀況。
 > 
-> - CR: 極危
-> - EN: 瀕危
-> - EX: 滅絕
-> - LC: 無危
-> - NT: 近危
-> - VU: 易危
+> - CR：極危
+> - EN：瀕危
+> - EX：絕種
+> - LC：無危
+> - NT：近危
+> - VU：易危
 
-這些是基於文本的值，因此你需要進行轉換以創建直方圖。使用篩選後的數據框架，顯示其保育狀況以及最小翼展。你看到了什麼？
+按保育狀況分組，查看最小翼展的數值。所有組別都使用相同的組距邊界，讓計數可以互相比較。在這裏，我們將數量 <strong>堆疊</strong> 起來：柱子的總高度代表該組距內所有物種的總數。相反， <strong>重疊</strong>, 則會將透明柱子互相疊在一起，但不會把高度相加。縱軸表示數量，而非翼展或體重。
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
-![翼展與保育狀況的對比](../../../../3-Data-Visualization/10-visualization-distributions/images/histogram-conservation-wb.png)
+![翼展與保育狀況彙整圖](../../../../translated_images/zh-HK/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-最小翼展與保育狀況之間似乎沒有明顯的相關性。使用這種方法測試數據集中的其他元素。你也可以嘗試不同的篩選條件。你發現了任何相關性嗎？
+篩選後的樣本中有 179 個 LC、10 個 NT、3 個 VU 和 1 個 EN 物種；EX 和 CR 則沒有觀測值。因此，原始數量主要反映 LC 組別，並不能證明翼展能預測保育狀況。提出結論前，請比較比例或嘗試其他篩選條件。上方的歷史示例早於共用組距及堆疊版本；你目前的圖表應顯示程式碼中指定的標籤和數量。
 
 ## 密度圖
 
-你可能已經注意到，我們目前看到的直方圖是“階梯式”的，並沒有平滑地呈現弧線。若要顯示更平滑的密度圖，你可以嘗試使用密度圖。
+核密度估計 **核密度估計 (KDE)** 會繪製數值分佈的平滑估計。其縱軸表示機率密度，而非數量：標準化曲線下的面積為 1。這與鳥類的種群密度無關；後者需要計算每單位面積內的個別鳥類數量。
 
-為了使用密度圖，請熟悉一個新的繪圖庫 [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html)。
+若要使用密度圖，請先熟習一個新的繪圖程式庫： [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
-加載 Seaborn，嘗試一個基本的密度圖：
+載入 Seaborn 後，試試繪製基本的密度圖：
 
 ```python
 import seaborn as sns
@@ -144,59 +150,73 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
-![密度圖](../../../../3-Data-Visualization/10-visualization-distributions/images/density1.png)
 
-你可以看到，這個圖表與之前的最小翼展數據圖表相呼應，只是更平滑了一些。根據 Seaborn 的文檔，“相較於直方圖，KDE 可以生成一個更簡潔且更易於解讀的圖表，特別是在繪製多個分佈時。但如果底層分佈有界或不平滑，它可能會引入失真。與直方圖一樣，圖表的質量也取決於良好平滑參數的選擇。” [來源](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) 換句話說，異常值仍然會影響圖表的表現。
+![密度圖](../../../../translated_images/zh-HK/density1.8801043bd4af2567.webp)
 
-如果你想重新訪問第二個圖表中那條鋸齒狀的最大體重線，你可以通過這種方法將其很好地平滑化：
+這條曲線概括了與直方圖相同的最小翼展數值，但其高度不能直接與長條的數量相比。正如 [Seaborn 文件](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) 所述，平滑處理可能會掩蓋資料結構，或延伸至有效範圍以外。遇到異常觀測值時應調查資料，而不是自動將它們移除。
+
+現在估算最大體重的分佈。這是根據原始觀測值估算密度，而不是將現有直方圖的柱高平滑處理：
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
-![平滑的體重線](../../../../3-Data-Visualization/10-visualization-distributions/images/density2.png)
 
-如果你想要一條平滑但不過於平滑的線，編輯 `bw_adjust` 參數：
+![較平滑的體重曲線](../../../../translated_images/zh-HK/density2.8e7647257060ff54.webp)
+
+「 <strong>帶寬</strong> 」會控制平滑程度。較小的 `bw_adjust` 帶寬會顯示更多局部變化；較大的值則會作更多平滑處理。兩種設定都不會自動變得更準確：
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
-![較少平滑的體重線](../../../../3-Data-Visualization/10-visualization-distributions/images/density3.png)
 
-✅ 閱讀此類圖表可用的參數並進行實驗！
+![較不平滑的體重曲線](../../../../translated_images/zh-HK/density3.84ae27da82f31e6b.webp)
 
-這種類型的圖表提供了非常直觀的視覺化效果。例如，只需幾行代碼，你就可以顯示每個鳥類目中的最大體重密度：
+✅ 閱讀這類圖表可用的參數，並試驗不同設定!
+
+比較不同生物目之間的體重分佈。使用 `common_norm=False`時，每個組別的曲線下面積都是 1，因此你比較的是形狀，而非組別大小。請在圖表旁加入計數表，顯示每條曲線有多少資料作支持：
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
 ```
 
-![每個目中的體重密度](../../../../3-Data-Visualization/10-visualization-distributions/images/density4.png)
+![按生物目劃分的體重](../../../../translated_images/zh-HK/density4.e9d6c033f15c500f.webp)
 
-你還可以在一個圖表中映射多個變量的密度。比較鳥類的最大長度和最小長度與其保育狀況：
+你亦可以比較兩個變數。核密度估計 (KDE) 需要足夠數量且有所變化的觀測值。保留所有物種作為點，但只為至少有五個觀測值且協方差矩陣非奇異的組別估算密度 (在兩個方向上都有變化)。這項教學用的篩選條件並不能保證統計結果可靠。
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
-![多個密度圖，重疊顯示](../../../../3-Data-Visualization/10-visualization-distributions/images/multi.png)
+![多個密度圖疊加顯示](../../../../translated_images/zh-HK/multi.56548caa9eae8d0f.webp)
 
-或許值得研究這些“易危”鳥類的長度聚集是否具有意義。
+三個易危物種的觀測值和單一瀕危物種的觀測值仍以點顯示，而不是繪製不可靠的密度等高線。作出解讀前，請先研究更大的樣本是否能支持這種表面上的分組。
 
 ## 🚀 挑戰
 
-直方圖是一種比基本散點圖、條形圖或折線圖更為複雜的圖表類型。在互聯網上搜索一些直方圖的優秀示例。它們是如何使用的？它們展示了什麼？它們通常在哪些領域或研究範疇中使用？
+找出其他領域使用直方圖的例子。圖表繪製的是甚麼測量值？每個組距計算甚麼？組距寬度會如何影響呈現的結果？圖表越複雜，不代表一定越實用。
 
-## [課後小測驗](https://ff-quizzes.netlify.app/en/ds/quiz/19)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## 回顧與自學
+## 溫習與自學
 
-在本課中，你使用了 Matplotlib 並開始使用 Seaborn 來繪製更為複雜的圖表。研究 Seaborn 中的 `kdeplot`，這是一種“在一維或多維空間中顯示連續概率密度曲線”的方法。閱讀 [文檔](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) 以了解其工作原理。
+在本課中，你使用了 Matplotlib，並開始使用 Seaborn 繪製更進階的圖表。請搜尋有關 Seaborn 中 `kdeplot` 「一個或多個維度的連續機率密度曲線」的資料。閱讀 [文件](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) 以了解其運作方式。
 
 ## 作業
 
@@ -204,5 +224,7 @@ sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationS
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始語言的文件應被視為具權威性的來源。對於重要資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

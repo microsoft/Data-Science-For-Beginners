@@ -1,173 +1,171 @@
 # Merkityksellisten visualisointien luominen
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/fi/13-MeaningfulViz.4db6f1997e519908.webp)|
+|![ Luonnosmuistiinpanot: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/fi/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Merkitykselliset visualisoinnit - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Merkitykselliset visualisoinnit – _Luonnosmuistiinpanot: [@nitya](https://twitter.com/nitya)_ |
 
-> "Jos kidutat dataa tarpeeksi kauan, se tunnustaa mitä tahansa" -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> "Jos kidutat dataa tarpeeksi pitkään, se tunnustaa mitä tahansa" – [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-Yksi datatieteilijän perustaidoista on kyky luoda merkityksellinen datavisualisointi, joka auttaa vastaamaan kysymyksiin. Ennen datan visualisointia on varmistettava, että data on puhdistettu ja valmisteltu, kuten teit aiemmissa oppitunneissa. Tämän jälkeen voit alkaa päättää, miten data esitetään parhaiten.
+Datatieteilijän perustaitoihin kuuluu kyky luoda merkityksellinen datan visualisointi, joka auttaa vastaamaan kysymyksiin. Ennen datan visualisointia sinun on varmistettava, että se on puhdistettu ja valmisteltu, kuten teit aiemmilla oppitunneilla. Sen jälkeen voit alkaa pohtia, miten data kannattaa esittää.
 
-Tässä oppitunnissa käsitellään:
+Tällä oppitunnilla kerrataan seuraavia asioita:
 
-1. Kuinka valita oikea kaaviotyyppi
-2. Kuinka välttää harhaanjohtavia kaavioita
-3. Kuinka käyttää värejä oikein
-4. Kuinka muotoilla kaaviot luettavuuden parantamiseksi
-5. Kuinka rakentaa animoituja tai 3D-kaavioita
-6. Kuinka luoda luovia visualisointeja
+1. Miten valita oikea kaaviotyyppi
+2. Miten välttää harhaanjohtavia kaavioita
+3. Miten värejä käytetään
+4. Miten kaaviot muotoillaan helposti luettaviksi
+5. Milloin animaatio tai 3D auttaa ja milloin se peittää dataa
+6. Miten luodaan luova visualisointi
 
-## [Esiluentakysely](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Ennakkotesti](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
 ## Valitse oikea kaaviotyyppi
 
-Aiemmissa oppitunneissa kokeilit erilaisten datavisualisointien rakentamista Matplotlibin ja Seabornin avulla. Yleisesti ottaen voit valita [oikeanlaisen kaavion](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) kysymyksesi perusteella seuraavan taulukon avulla:
+Aiemmilla oppitunneilla loit kaavioita ggplot2:lla ja perus-R:llä. Valitse [oikeanlainen kaavio](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) esitettävän kysymyksen perusteella tämän taulukon avulla:
 
-| Tarve:                     | Käytä:                         |
-| -------------------------- | ----------------------------- |
-| Näytä datan trendit ajan myötä | Viivakaavio                   |
-| Vertaile kategorioita       | Pylväskaavio, piirakkakaavio   |
-| Vertaile kokonaismääriä     | Piirakkakaavio, pinottu pylväskaavio |
-| Näytä suhteita              | Hajontakaavio, viivakaavio, facet, kaksoisviiva |
-| Näytä jakaumia              | Hajontakaavio, histogrammi, laatikkokaavio |
-| Näytä osuuksia              | Piirakkakaavio, donitsikaavio, vohvelikaavio |
+| Tarve:               | Käytä:                 |
+| -------------------------- | ------------------------------- |
+| Näytä datan kehitys ajan mittaan | Viivakaavio                            |
+| Vertaa luokkia         | Pylväskaavio, jonka nollataso on nolla        |
+| Vertaa kokonaisuuksia ja niiden osia   | Pylväskaavio, pinottu pylväskaavio                |
+| Näytä suhteet         | Pistekaavio; vertaa ryhmiä pienoiskaavioiden avulla |
+| Näytä jakaumat         | Histogrammi, laatikkokaavio, viulukuvaaja          |
+| Näytä osuudet           | Pylväskaavio; ympyrä-, donitsi- tai vohvelikaavio, kun kokonaisuudessa on vain muutama osa |
 
-> ✅ Riippuen datasi rakenteesta, saatat joutua muuntamaan sen tekstistä numeeriseksi, jotta kaavio tukee sitä.
+> ✅ Muunna numeeriset tekstiarvot luvuiksi ennen kaavion piirtämistä ja tarkista yksiköt sekä puuttuvat arvot. Käytä viivoja vain silloin, kun havaintojen yhdistämisellä on merkitystä, esimerkiksi aikasarjassa; luokkien nimet eivät automaattisesti muodosta jatkuvaa asteikkoa.
 
-## Vältä harhaanjohtavuutta
+## Vältä harhaanjohtamista
 
-Vaikka datatieteilijä valitsisi oikean kaavion oikealle datalle, on monia tapoja esittää dataa harhaanjohtavasti, usein datan kustannuksella. Harhaanjohtavia kaavioita ja infografiikoita on paljon!
+Vaikka datatieteilijä valitsisi oikean kaavion oikealle datalle huolellisesti, dataa voi esittää monin tavoin jonkin väitteen todistamiseksi – usein itse datan kustannuksella. Harhaanjohtavista kaavioista ja infografiikoista on paljon esimerkkejä!
 
-[![How Charts Lie by Alberto Cairo](../../../../../translated_images/fi/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
+[![Alberto Cairon teos How Charts Lie](../../../../../translated_images/fi/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 Klikkaa yllä olevaa kuvaa nähdäksesi konferenssipuheen harhaanjohtavista kaavioista
+> 🎥 Katso yllä olevaa kuvaa napsauttamalla esitys harhaanjohtavista kaavioista
 
-Tässä kaaviossa X-akseli on käännetty, jotta totuus näyttäisi päinvastaiselta päivämäärien perusteella:
+Tässä kaaviossa X-akseli on käännetty näyttämään päivämäärien perusteella totuuden vastainen suunta:
 
 ![huono kaavio 1](../../../../../translated_images/fi/bad-chart-1.596bc93425a8ac30.webp)
 
-[Tämä kaavio](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) on vielä harhaanjohtavampi, sillä katsojan huomio kiinnittyy oikealle, jolloin syntyy vaikutelma, että COVID-tapaukset ovat vähentyneet eri maakunnissa. Tarkemmin katsottuna päivämäärät on kuitenkin järjestetty uudelleen, jotta saadaan aikaan harhaanjohtava laskeva trendi.
+[Tämä kaavio](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) on vielä harhaanjohtavampi, sillä katse hakeutuu oikealle ja saa päättelemään, että COVID-tapausten määrä on ajan myötä vähentynyt eri piirikunnissa. Päivämääriä tarkemmin katsomalla huomaa, että ne on järjestetty uudelleen, jotta saadaan aikaan harhaanjohtava laskeva trendi.
 
 ![huono kaavio 2](../../../../../translated_images/fi/bad-chart-2.62edf4d2f30f4e51.webp)
 
-Tämä tunnettu esimerkki käyttää värejä JA käännettyä Y-akselia harhauttaakseen: sen sijaan, että asekuolemat olisivat lisääntyneet aselainsäädännön muutosten jälkeen, katsoja saadaan uskomaan päinvastaista:
+Tässä esimerkissä käytetään värejä ja käännettyä pystyakselia: suuremmat kuolinmäärät näkyvät sivun alaosassa. Näin kasvu voi näyttää laskulta. Kaavioon merkitty laki ei yksinään osoita, että laki olisi aiheuttanut muutoksen:
 
 ![huono kaavio 3](../../../../../translated_images/fi/bad-chart-3.e201e2e915a230bc.webp)
 
-Tämä outo kaavio näyttää, kuinka mittasuhteita voidaan manipuloida huvittavin seurauksin:
+Tämä erikoinen kaavio näyttää, miten osuuksia voidaan manipuloida hulvattomaan tapaan:
 
 ![huono kaavio 4](../../../../../translated_images/fi/bad-chart-4.8872b2b881ffa96c.webp)
 
-Vertailu, joka ei ole vertailukelpoista, on toinen kyseenalainen temppu. On olemassa [mahtava verkkosivusto](https://tylervigen.com/spurious-correlations), joka esittelee "näennäisiä korrelaatioita", kuten Mainen avioeroprosentin ja margariinin kulutuksen välisiä "faktoja". Redditissä on myös ryhmä, joka kerää [huonoja datan käyttötapoja](https://www.reddit.com/r/dataisugly/top/?t=all).
+Näennäinen **korrelaatio** on havaittu tilastollinen yhteys, joka ei osoita merkityksellistä syy-seuraussuhdetta. [Spurious Correlations -sivusto](https://tylervigen.com/spurious-correlations) havainnollistaa asiaa toisiinsa liittymättömillä aikasarjoilla, kuten avioerojen määrällä ja margariinin kulutuksella. Reddit-ryhmä kerää myös [harhaanjohtavia tai sekavia kaavioita](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-On tärkeää ymmärtää, kuinka helposti silmä voi tulla harhaanjohdetuksi huonoilla kaavioilla. Vaikka datatieteilijän tarkoitus olisi hyvä, huonon kaaviotyypin, kuten liian monia kategorioita sisältävän piirakkakaavion, valinta voi olla harhaanjohtavaa.
+On tärkeää ymmärtää, miten helposti harhaanjohtavat kaaviot voivat hämätä katsojaa. Vaikka datatieteilijän tarkoitus olisi hyvä, väärän kaaviotyypin valinta – esimerkiksi piirakkakaavio, jossa on liikaa luokkia – voi johtaa harhaan.
 
 ## Värit
 
-Yllä olevassa "Floridan aserikollisuus" -kaaviossa näit, kuinka värit voivat tuoda lisämerkityksen kaavioihin, erityisesti sellaisiin, joita ei ole suunniteltu käyttämällä esimerkiksi ggplot2- tai RColorBrewer-kirjastoja, jotka sisältävät valmiiksi testattuja värikirjastoja ja -paletteja. Jos teet kaavion käsin, tutustu hieman [väriteoriaan](https://colormatters.com/color-and-design/basic-color-theory).
+Yllä olevasta ”Florida gun violence” -kaaviosta näit, miten värit voivat tuoda kaavioihin lisää merkityksiä. Tämä pätee etenkin kaavioihin, joita ei ole tehty ggplot2:n ja RColorBrewerin kaltaisilla kirjastoilla, joissa on valmiina erilaisia testattuja värikirjastoja ja -paletteja. Jos teet kaavion käsin, perehdy hieman [väriteoriaan](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Ole tietoinen, että saavutettavuus on tärkeä osa visualisointia. Jotkut käyttäjistäsi saattavat olla värisokeita – näkyykö kaaviosi hyvin myös näkövammaisille käyttäjille?
+> ✅ Älä luota pelkästään väreihin. Lisää suorat selitteet, toisistaan erottuvat merkkien muodot tai viivatyylit, riittävä kontrasti sekä tekstiyhteenveto tai datataulukko. Työkaluvihjeiden tulee täydentää tietoja, ei korvata niitä.
 
-Ole varovainen valitessasi värejä kaavioosi, sillä värit voivat välittää merkityksiä, joita et ehkä tarkoittanut. Esimerkiksi yllä olevan "pinkit naiset" -kaavion värit antavat kaaviolle selvästi "feminiinisen" merkityksen, mikä lisää sen outoutta.
+Värien merkitykset vaihtelevat kulttuurin ja asiayhteyden mukaan; punainen ei aina tarkoita vaaraa eikä vihreä menestystä. Selitä värien merkitykset selitteillä sen sijaan, että odottaisit lukijoiden päättelevän ne itse.
 
-Vaikka [värien merkitys](https://colormatters.com/color-symbolism/the-meanings-of-colors) voi vaihdella eri puolilla maailmaa ja muuttua sävyn mukaan, yleisesti ottaen värit merkitsevät seuraavaa:
+Valitse paletti muuttujan tyypin mukaan:
 
-| Väri   | Merkitys            |
-| ------ | ------------------- |
-| punainen | voima              |
-| sininen  | luottamus, uskollisuus |
-| keltainen | ilo, varovaisuus  |
-| vihreä   | ekologia, onni, kateus |
-| violetti | ilo                |
-| oranssi  | eloisuus           |
+| Muuttuja | Paletti | Esimerkki |
+| --- | --- | --- |
+| Järjestämättömät luokat | Erottuvat värit, jotka eivät viittaa järjestykseen | Lintulajit |
+| Järjestetyt lukuarvot | Jatkuva: selkeä eteneminen vaaleasta tummaan | Tuotannon määrä pienestä suureen |
+| Arvot merkityksellisen keskipisteen ympärillä | Kaksisuuntainen: kaksi suuntaa neutraalista keskipisteestä poispäin | Muutos nollan alapuolella tai yläpuolella |
 
-Jos sinua pyydetään rakentamaan kaavio mukautetuilla väreillä, varmista, että kaaviosi ovat sekä saavutettavia että valitsemasi värit vastaavat haluamaasi merkitystä.
+## Kaavioiden muotoilu helposti luettaviksi
 
-## Kaavioiden muotoilu luettavuuden parantamiseksi
+Kaaviot eivät ole merkityksellisiä, jos niitä ei voi lukea. Valitse koko, jossa selitteet pysyvät luettavina. Jos luokittaisella muuttujalla on paljon pitkiä nimiä, kuten osavaltioiden nimet, käytä vaakasuuntaisia pylväitä tai jaa kaavio pienempiin osiin.
 
-Kaaviot eivät ole merkityksellisiä, jos ne eivät ole luettavia! Käytä hetki kaavion leveyden ja korkeuden muotoiluun, jotta se skaalautuu hyvin datasi kanssa. Jos yksi muuttuja (kuten kaikki 50 osavaltiota) täytyy näyttää, esitä ne pystysuunnassa Y-akselilla, jos mahdollista, jotta vältät vaakasuunnassa vieritettävän kaavion.
+Nimeä akselit, lisää tarvittaessa selite ja tarjoa työkaluvihjeitä, jotta dataa on helpompi ymmärtää.
 
-Merkitse akselit, lisää selite tarvittaessa ja tarjoa työkaluja datan parempaan ymmärtämiseen.
+Jos selitteet ovat pitkiä, kokeile rivittää ne ennen niiden kiertämistä. Valinnainen [plot3D-paketti](https://cran.r-project.org/web/packages/plot3D/index.html) voi piirtää kolmiulotteista dataa, mutta perspektiivi voi peittää pisteitä ja vääristää vertailuja. Suosi kaksiulotteista näkymää tai pienoiskaavioita, ellei kolmas ulottuvuus vastaa kysymykseesi. Tällä oppitunnilla ei tarvitse asentaa plot3D:tä.
 
-Jos datasi on tekstuaalista ja X-akselilla on paljon tekstiä, voit kallistaa tekstiä luettavuuden parantamiseksi. [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) tarjoaa 3D-plottausta, jos datasi tukee sitä. Sen avulla voidaan tuottaa hienostuneita datavisualisointeja.
+![3D-kaaviot](../../../../../translated_images/fi/3d.db1734c151eee87d.webp)
 
-![3d-kaaviot](../../../../../translated_images/fi/3d.db1734c151eee87d.webp)
+## Animaatio ja 3D-kaavioiden esittäminen
 
-## Animaatio ja 3D-kaavioiden näyttäminen
+Animaatio voi auttaa lukijoita seuraamaan muutosta, mutta se voi myös häiritä tai vaikeuttaa vertailujen muistamista. Animoitua kaaviota suunnitellessasi tarjoa taukopainikkeet, huomioi vähäisemmän liikkeen asetukset ja lisää staattinen yhteenveto.
 
-Jotkut parhaista datavisualisoinneista nykyään ovat animoituja. Shirley Wu on tehnyt upeita visualisointeja D3:lla, kuten '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', jossa jokainen kukka on elokuvan visualisointi. Toinen esimerkki Guardianille on 'bussed out', interaktiivinen kokemus, joka yhdistää visualisointeja Greensockin ja D3:n avulla sekä artikkelin, joka kertoo, kuinka NYC käsittelee kodittomien ongelmaa lähettämällä ihmisiä pois kaupungista.
+Historiallinen esimerkki on Guardianin *Bussed Out*, joka yhdistää vuorovaikutteiset kartat ja kaaviot vieritettävään artikkeliin ja tutkii ohjelmia, joissa asunnottomia ihmisiä siirretään paikasta toiseen Yhdysvalloissa. Pidä tätä tarinankerronnan esimerkkinä, älä ajantasaisena kirjaston määritysoppaana.
 
-![busing](../../../../../translated_images/fi/busing.8157cf1bc89a3f65.webp)
+![ihmisten kuljetus](../../../../../translated_images/fi/busing.8157cf1bc89a3f65.webp)
 
-> "Bussed Out: How America Moves its Homeless" [Guardianista](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Visualisoinnit: Nadieh Bremer & Shirley Wu
+> ”Bussed Out: How America Moves its Homeless”, jonka julkaisi [Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Visualisoinnit: Nadieh Bremer ja Shirley Wu
 
-Vaikka tämä oppitunti ei riitä opettamaan näitä tehokkaita visualisointikirjastoja syvällisesti, kokeile D3:ta Vue.js-sovelluksessa käyttämällä kirjastoa, joka näyttää visualisoinnin kirjasta "Dangerous Liaisons" animoituna sosiaalisena verkostona.
+Tällä oppitunnilla ei ole mahdollista perehtyä näiden tehokkaiden visualisointikirjastojen opettamiseen perusteellisesti, mutta kokeile D3:n käyttöä Vue.js-sovelluksessa kirjan ”Dangerous Liaisons” visualisoimiseksi animoituna sosiaalisena verkostona.
 
-> "Les Liaisons Dangereuses" on kirjeromaanimuotoinen teos, joka koostuu kirjeistä. Choderlos de Laclos kirjoitti sen vuonna 1782, ja se kertoo kahden moraalittoman ranskalaisen aristokraatin, Vicomte de Valmontin ja Marquise de Merteuilin, juonittelusta. Molemmat kohtaavat lopulta tuhon, mutta eivät ennen kuin aiheuttavat suurta sosiaalista vahinkoa. Kirjeiden avulla voit visualisoida tarinan keskeiset hahmot visuaalisesti.
+> *Vaaralliset suhteet* (1782), Choderlos de Laclos’n teos (1782), on **kirjeromaani**: eli kirjeiden kautta kerrottu tarina. Hahmoihin kuuluvat varakreivi de Valmont ja markiisi de Merteuil. Lähettäjien ja vastaanottajien kuvaaminen auttaa tutkimaan, kuka viestii kenelle, mutta kaaviota ei pidä pitää tarinan täydellisenä kuvauksena.
 
-Toteutat verkkosovelluksen, joka näyttää animoidun näkymän tästä sosiaalisesta verkostosta. Se käyttää kirjastoa, joka on rakennettu [verkoston visualisointiin](https://github.com/emiliorizzo/vue-d3-network) Vue.js:n ja D3:n avulla. Kun sovellus on käynnissä, voit siirrellä solmuja näytöllä ja järjestellä dataa uudelleen.
+Toteutat verkkosovelluksen käyttäen [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3:a ja Vuen yhteensopivuusversiota. Yksi **solmu** vastaa yhtä hahmoa; yksi **linkki**, eli särmä vastaa yhtä kirjettä. Voimasimulaatio siirtää solmuja niin, että asettelu on helposti luettava. Solmujen vetäminen muuttaa niiden sijaintia, ei kirjeenvaihtodataa. Etäisyydet ovat asetteluratkaisuja, eivät ystävyyden tai tärkeyden mittareita.
 
-![liaisons](../../../../../translated_images/fi/liaisons.90ce7360bcf84765.webp)
+Vanhempi verkkokaaviokomponentti on mukana tässä harjoituksessa, eikä sitä esitetä natiivina Vue 3 -toteutuksena. Käytä projektiin kirjattuja riippuvuuksia sen sijaan, että korvaisit ne ulkoisen oppaan versioilla. Animoitu näkymä ei tarjoa täysin saavutettavaa vaihtoehtoa: lisää sovellusta muille sovittaessasi lähettäjä–vastaanottaja-taulukko ja tekstiyhteenveto.
 
-## Projekti: Rakenna kaavio, joka näyttää verkoston D3.js:llä
+![vaaralliset suhteet](../../../../../translated_images/fi/liaisons.90ce7360bcf84765.webp)
 
-> Tämän oppitunnin kansiossa on `solution`-kansio, josta löydät valmiin projektin viitteeksi.
+## Projekti: Rakenna D3.js:llä verkostoa kuvaava kaavio
 
-1. Seuraa README.md-tiedoston ohjeita aloituskansion juuresta. Varmista, että sinulla on NPM ja Node.js asennettuna koneellesi ennen projektin riippuvuuksien asentamista.
+> Tässä R-polussa käytetään samoja JavaScript-osion [aloitusmateriaaleja](../../13-meaningful-visualizations/starter/README.md) ja [ratkaisua](../../13-meaningful-visualizations/solution/README.md) kuin Python-polussa; erillisiä paikallisia verkkosovelluksia ei ole.
 
-2. Avaa `starter/src`-kansio. Löydät sieltä `assets`-kansion, jossa on .json-tiedosto, joka sisältää kaikki kirjeet kirjasta, numeroituina, ja niissä on 'to' ja 'from' -merkinnät.
+1. Noudata yllä linkitetyn yhteisen aloitusmateriaalin README-tiedoston ohjeita. Varmista ennen projektin riippuvuuksien asentamista, että sinulla on npm ja tuettu Node.js-versio.
 
-3. Täydennä koodi `components/Nodes.vue`-tiedostossa, jotta visualisointi toimii. Etsi metodi nimeltä `createLinks()` ja lisää seuraava sisäkkäinen silmukka.
+2. Avaa `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Sen `assets` kansiossa ovat kirjeet numeroituina, ja niissä on ”to”- ja ”from”-merkinnät.
 
-Käy läpi .json-objekti, tallenna kirjeiden 'to' ja 'from' -data ja rakenna `links`-objekti, jotta visualisointikirjasto voi käyttää sitä:
+3. Täydennä `createLinks()` tiedostossa `components/Nodes.vue` alla olevan hakutaulukon avulla. Nimien on vastattava täsmälleen toisiaan; molemmat tietojoukot käyttävät johdonmukaisesti muotoa `Cécile Volanges` (myös kirjeessä 1, jonka kirjoitusasua on alun perin käytetty `Cécile de Volanges`).
+
+Luo hahmojen nimistä solmujen tunnuksiin yhdistävä hakutaulukko ja lisää sitten taulukkoon yksi tietue kutakin kirjettä kohti. Hylkää tuntemattomat nimet sen sijaan, että yhdistäisit kirjeen huomaamatta väärään hahmoon: `links` -taulukkoon
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Käynnistä sovelluksesi terminaalista (npm run serve) ja nauti visualisoinnista!
+Tarkista jäsenyys komennolla `Map.has`: solmun tunnus `0` on kelvollinen, mutta tuntemattoman nimen on aiheutettava virhe sen sijaan, että käytettäisiin edellisen kirjeen päätepisteitä uudelleen. Taulukon uudelleenluominen korvaa vanhan taulukon reunojen monistamisen sijaan. Katso [yhteisestä oppitunnista](../../13-meaningful-visualizations/README.md) verkon regressiotestikomento ja odotetut 176 linkkiä 15 solmun välillä.
+
+Suorita `npm run serve` yhteisestä aloitusmateriaalikansiosta ja tarkastele verkostoa. Vertaa useita linkkejä kirjetietueisiin ennen kuin tulkitset verkostoa.
 
 ## 🚀 Haaste
 
-Etsi internetistä harhaanjohtavia visualisointeja. Kuinka tekijä harhauttaa käyttäjää, ja onko se tarkoituksellista? Yritä korjata visualisoinnit ja näytä, miltä niiden pitäisi näyttää.
+Tutki internetiä ja etsi harhaanjohtavia visualisointeja. Miten tekijä johtaa katsojaa harhaan, ja onko se tarkoituksellista? Kokeile korjata visualisointeja niin, että ne näyttävät siltä kuin niiden pitäisi.
 
-## [Jälkiluentakysely](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Lopputesti](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Tässä muutamia artikkeleita harhaanjohtavista datavisualisoinneista:
+Tässä on luettavaa harhaanjohtavista datan visualisoinneista:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Tutustu näihin mielenkiintoisiin visualisointeihin historiallisista aineistoista ja esineistä:
+Tutustu näihin historiallisen omaisuuden ja esineistön visualisointeihin:
 
 https://handbook.pubpub.org/
 
-Lue tämä artikkeli siitä, kuinka animaatio voi parantaa visualisointeja:
+Lue tästä artikkelista, miten animaatio voi parantaa visualisointeja:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## Tehtävä
 
-[Rakenna oma mukautettu visualisointisi](assignment.md)
+[Luo oma mukautettu visualisointi](../../13-meaningful-visualizations/assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

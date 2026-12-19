@@ -1,54 +1,63 @@
-# Cykl życia danych: Analiza
+# Cykl życia nauki o danych: analyzing
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/15-Analyzing.b501f3dbdc958f6f.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
-| Cykl życia danych: Analiza - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
+| Cykl życia nauki o danych: analiza — _Szkic autorstwa [@nitya](https://twitter.com/nitya)_ |
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ds/quiz/28)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ds/quiz/28)
 
-Analiza w cyklu życia danych potwierdza, że dane mogą odpowiedzieć na postawione pytania lub rozwiązać określony problem. Ten etap może również skupiać się na potwierdzeniu, że model prawidłowo odnosi się do tych pytań i problemów. Ta lekcja koncentruje się na eksploracyjnej analizie danych (EDA), czyli technikach definiowania cech i relacji w danych, które mogą być wykorzystane do przygotowania danych do modelowania.
+## Cele nauki i wymagania wstępne
 
-Użyjemy przykładowego zestawu danych z [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1), aby pokazać, jak można to zastosować w Pythonie i bibliotece Pandas. Ten zestaw danych zawiera liczbę wystąpień niektórych popularnych słów w e-mailach, przy czym źródła tych e-maili są anonimowe. Skorzystaj z [notebooka](notebook.ipynb) w tym katalogu, aby śledzić proces.
+Skorzystaj ze środowiska Python używanego w kursie i uruchom notatnik z tej lekcji w katalogu
+. Bazując na lekcjach 7 i 14, podsumujesz, pobierzesz próbki i
+przeprowadzisz zapytania dotyczące danych; zidentyfikujesz niespójności i wyjaśnisz, dlaczego wzorce same w sobie nie dowodzą związku przyczynowego ani reprezentatywności.
+themselves establish causation or representativeness.
+
+Analiza w cyklu życia danych pozwala ocenić, czy dostępne dane mogą pomóc odpowiedzieć na pytanie. Może ujawnić, że potrzebne są dodatkowe lub inne dowody. Na tym etapie można też ocenić, czy model rozwiązuje właściwy problem. Ta lekcja koncentruje się na eksploracyjnej analizie danych (EDA): technikach pozwalających odkrywać cechy, zależności i ograniczenia przed modelowaniem.
+
+ Jako przykład posłuży nam zbiór danych z serwisu [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) , aby pokazać, jak można wykorzystać go w Pythonie i bibliotece Pandas. Zbiór zawiera liczbę wystąpień niektórych popularnych słów w wiadomościach e-mail, których źródła są anonimowe. Skorzystaj z [notatnika](notebook.ipynb) w tym katalogu, aby śledzić kolejne kroki.
 
 ## Eksploracyjna analiza danych
 
-Faza pozyskiwania w cyklu życia to moment, w którym dane są gromadzone, a także definiowane są problemy i pytania. Ale skąd wiemy, że dane mogą wspierać końcowy wynik? 
-Przypomnijmy, że data scientist może zadać następujące pytania podczas pozyskiwania danych:
-- Czy mam wystarczająco dużo danych, aby rozwiązać ten problem?
-- Czy dane są wystarczającej jakości dla tego problemu?
-- Jeśli odkryję dodatkowe informacje dzięki tym danym, czy powinniśmy rozważyć zmianę lub redefinicję celów?
+Na etapie pozyskiwania w cyklu życia dane są gromadzone, a także określane są problemy i pytania. Skąd jednak wiadomo, że dane pomogą osiągnąć zamierzony cel? 
+Przypomnij sobie, jakie pytania może zadać analityk danych podczas pozyskiwania danych:
 
-Eksploracyjna analiza danych to proces poznawania danych, który może pomóc odpowiedzieć na te pytania, a także zidentyfikować wyzwania związane z pracą z zestawem danych. Skupmy się na niektórych technikach stosowanych w tym celu.
+-   Czy mam wystarczająco dużo danych, aby rozwiązać ten problem?
+-   Czy jakość danych jest wystarczająca, by rozwiązać ten problem?
+-   Jeśli dzięki tym danym odkryję dodatkowe informacje, czy powinniśmy rozważyć zmianę lub ponowne określenie celów?
+Eksploracyjna analiza danych to proces poznawania danych. Można ją wykorzystać, aby odpowiedzieć na te pytania i zidentyfikować wyzwania związane z pracą ze zbiorem danych. Przyjrzyjmy się niektórym technikom, które służą temu celowi.
 
 ## Profilowanie danych, statystyki opisowe i Pandas
 
-Jak ocenić, czy mamy wystarczająco dużo danych, aby rozwiązać problem? Profilowanie danych może podsumować i zebrać ogólne informacje o naszym zestawie danych za pomocą technik statystyki opisowej. Profilowanie danych pomaga zrozumieć, co jest dostępne, a statystyki opisowe pomagają zrozumieć, ile tego jest.
+Jak ocenić, czy mamy wystarczająco dużo danych, aby rozwiązać ten problem? Profilowanie danych pozwala podsumować i zebrać ogólne informacje o zbiorze danych za pomocą technik statystyki opisowej. Dzięki profilowaniu danych dowiadujemy się, jakie dane są dostępne, a statystyki opisowe pomagają ustalić, ile ich mamy. 
 
-W kilku poprzednich lekcjach używaliśmy Pandas do generowania statystyk opisowych za pomocą funkcji [`describe()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html). Funkcja ta dostarcza informacji takich jak liczba elementów, wartości maksymalne i minimalne, średnia, odchylenie standardowe oraz kwantyle dla danych numerycznych. Korzystanie ze statystyk opisowych, takich jak funkcja `describe()`, może pomóc ocenić, ile danych posiadamy i czy potrzebujemy więcej.
+Na poprzednich lekcjach używaliśmy w pandas [`describe()` metody](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html) do podsumowywania kolumn numerycznych. Raportuje ona liczbę wartości niebędących brakami, wartości minimalne i maksymalne, średnie, odchylenia standardowe oraz kwantyle. Te podsumowania pomagają ocenić kompletność danych i znaleźć nietypowe wartości, ale same w sobie nie dowodzą, że dane są wystarczające lub reprezentatywne.
 
-## Próbkowanie i zapytania
+## Próbkowanie i wykonywanie zapytań
 
-Eksploracja całego dużego zestawu danych może być bardzo czasochłonna i jest to zadanie, które zazwyczaj wykonuje komputer. Jednak próbkowanie jest pomocnym narzędziem w zrozumieniu danych i pozwala lepiej zrozumieć, co znajduje się w zestawie danych i co reprezentuje. Dzięki próbce można zastosować metody statystyczne i probabilistyczne, aby dojść do ogólnych wniosków na temat danych. Choć nie ma określonej reguły dotyczącej ilości danych, które należy próbować, warto pamiętać, że im więcej danych próbkujemy, tym bardziej precyzyjne wnioski możemy wyciągnąć.
+Analizowanie całego dużego zbioru danych może być czasochłonne. Próbka to mniejszy wybór danych, który ułatwia ich sprawdzenie. Większa, dobrze zaprojektowana próbka może ograniczyć losową niepewność, ale sam jej rozmiar nie usuwa błędu doboru próby. Uogólnianie wyników na całą populację wymaga zrozumienia, w jaki sposób wybrano obserwacje. W notatniku użyto `random_state=42` tak, aby kontrola dziesięciu wierszy była powtarzalna; nie oznacza to jednak, że źródłowe dane e-mail są reprezentatywne.
+Pandas udostępnia [`sample()` funkcję ze swojej biblioteki](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) , do której można przekazać argument określający, ile losowych próbek ma zwrócić i których można użyć. 
 
-Pandas oferuje funkcję [`sample()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html), w której można określić liczbę losowych próbek, które chcemy otrzymać i wykorzystać.
-
-Ogólne zapytania dotyczące danych mogą pomóc odpowiedzieć na pytania i teorie, które mamy. W przeciwieństwie do próbkowania, zapytania pozwalają kontrolować i skupić się na konkretnych częściach danych, które nas interesują. Funkcja [`query()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) w bibliotece Pandas umożliwia wybór kolumn i uzyskanie prostych odpowiedzi na temat danych poprzez pobrane wiersze.
+Ogólne zapytania dotyczące danych mogą pomóc odpowiedzieć na ogólne pytania i sprawdzić przypuszczenia. W przeciwieństwie do próbkowania zapytania pozwalają skupić się na konkretnych częściach danych, których dotyczą pytania. 
+Metoda [`query()` metoda](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) filtruje **wiersze** przy użyciu warunku. W notatniku `email_df.query("the < to")` wybiera wiadomości e-mail zawierające więcej wystąpień słowa „to” niż „the”. Wybieranie kolumn to osobna operacja, na przykład `email_df[["the", "to"]]`.
 
 ## Eksploracja za pomocą wizualizacji
 
-Nie trzeba czekać, aż dane zostaną dokładnie oczyszczone i przeanalizowane, aby zacząć tworzyć wizualizacje. W rzeczywistości posiadanie wizualnej reprezentacji podczas eksploracji może pomóc zidentyfikować wzorce, relacje i problemy w danych. Ponadto wizualizacje umożliwiają komunikację z osobami, które nie są zaangażowane w zarządzanie danymi, i mogą być okazją do podzielenia się dodatkowymi pytaniami, które nie zostały uwzględnione w fazie pozyskiwania. Odwołaj się do [sekcji o wizualizacjach](../../../../../../../../../3-Data-Visualization), aby dowiedzieć się więcej o popularnych sposobach eksploracji wizualnej.
+Nie trzeba czekać, aż dane zostaną dokładnie oczyszczone i przeanalizowane, aby zacząć tworzyć wizualizacje. Przedstawienie danych w formie graficznej podczas eksploracji może wręcz pomóc w identyfikowaniu wzorców, zależności i problemów. Ponadto wizualizacje ułatwiają komunikację z osobami, które nie zajmują się zarządzaniem danymi, i mogą stanowić okazję do podzielenia się dodatkowymi pytaniami, które nie pojawiły się na etapie pozyskiwania danych, oraz do ich doprecyzowania. Więcej informacji znajdziesz w [sekcji poświęconej wizualizacjom](../../3-Data-Visualization/README.md) , w której opisano popularne sposoby eksploracji danych za pomocą wizualizacji.
 
-## Eksploracja w celu identyfikacji niespójności
+## Eksploracja w celu wykrywania niespójności
 
-Wszystkie tematy poruszone w tej lekcji mogą pomóc zidentyfikować brakujące lub niespójne wartości, ale Pandas oferuje funkcje do sprawdzania niektórych z nich. [isna() lub isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) mogą sprawdzić brakujące wartości. Ważnym elementem eksploracji tych wartości w danych jest zrozumienie, dlaczego znalazły się w takim stanie. Może to pomóc w podjęciu decyzji o [działaniach mających na celu ich rozwiązanie](/2-Working-With-Data/08-data-preparation/notebook.ipynb).
+Wszystkie zagadnienia omówione w tej lekcji mogą pomóc w wykrywaniu brakujących lub niespójnych wartości, a pandas udostępnia funkcje pozwalające sprawdzić niektóre z nich. [isna() or isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) pozwalają sprawdzać brakujące wartości. Ważnym elementem eksploracji takich wartości w danych jest ustalenie, dlaczego się tam znalazły. Może to pomóc zdecydować, jakie [działania podjąć, aby je rozwiązać](../../2-Working-With-Data/08-data-preparation/notebook.ipynb).
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ds/quiz/29)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ds/quiz/29)
 
 ## Zadanie
 
-[Eksploracja w poszukiwaniu odpowiedzi](assignment.md)
+[Poszukiwanie odpowiedzi](assignment.md)
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

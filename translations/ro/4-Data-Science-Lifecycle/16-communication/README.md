@@ -1,213 +1,261 @@
-# Ciclul de viață al științei datelor: Comunicarea
+# Ciclul științei datelor: comunicare
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ro/16-Communicating.f1d29cd7984442a4.webp)|
+|![ Schiță realizată de [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/ro/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
-| Ciclul de viață al științei datelor: Comunicarea - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
+| Ciclul științei datelor: comunicare - _Schiță realizată de [@nitya](https://twitter.com/nitya)_ |
 
-## [Chestionar Pre-Lecție](https://ff-quizzes.netlify.app/en/ds/quiz/30)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ds/quiz/30)
 
-Testează-ți cunoștințele despre ce urmează cu chestionarul de mai sus!
+Testează-ți cunoștințele despre ce urmează cu testul de mai sus, înainte de lecție!
 
-# Introducere
+## Obiective de învățare și cerințe preliminare
+
+Valorifică lecțiile despre vizualizare și analiza ta din lecția 15. Vei
+alege un public, vei susține un mesaj clar cu dovezi, vei prezenta o explicație accesibilă,
+vizuală/explicație textuală
+și vei comunica incertitudinea fără a exagera importanța datelor. Pentru temă este suficient un editor de documente sau un editor Markdown.
+
+## Introducere
+
+Exemplele cu Emerson din această lecție ilustrează scenarii de comunicare,
+nu sunt dovezi despre o organizație reală. Folosește-le pentru a exersa adaptarea unui mesaj
+la un public, nu ca pe un set de date empirice pentru concluzii generale.
+
+Opționalul [caiet de lucru cu grafice pentru prezentări](../../../../4-Data-Science-Lifecycle/16-communication/data-communication-emerson-presentation-graphic.xlsx)
+susține acest exemplu. Deschide-l în Excel sau într-un alt program compatibil pentru vizualizarea foilor de calcul,
+pentru a-i examina foaia de lucru și structura graficelor; nu sunt necesare macrocomenzi. Descrie
+mesajul atât în text, cât și vizual. Tema folosește un set de date ales de tine
+și citat, nu cifre neverificate din această ilustrație.
 
 ### Ce este comunicarea?
-Să începem această lecție prin a defini ce înseamnă să comunici. **A comunica înseamnă a transmite sau a schimba informații.** Informațiile pot fi idei, gânduri, sentimente, mesaje, semnale subtile, date – orice pe care un **_transmițător_** (cineva care trimite informații) dorește ca un **_receptor_** (cineva care primește informații) să le înțeleagă. În această lecție, ne vom referi la transmițători ca fiind comunicatori, iar la receptori ca fiind audiența.
+
+Să începem această lecție definind ce înseamnă să comunicăm. **A comunica înseamnă a transmite sau a face schimb de informații.** Informațiile pot fi idei, gânduri, sentimente, mesaje, semnale ascunse, date – orice lucru pe care un **_expeditor_** (cineva care trimite informații) dorește ca un **_destinatar_** (cineva care primește informații) să îl înțeleagă. În această lecție, îi vom numi pe expeditori comunicatori, iar pe destinatari, public. 
 
 ### Comunicarea datelor și povestirea
-Înțelegem că atunci când comunicăm, scopul este să transmitem sau să schimbăm informații. Dar când comunicăm date, scopul tău nu ar trebui să fie doar să transmiți cifre audienței tale. Scopul tău ar trebui să fie să comunici o poveste informată de datele tale – comunicarea eficientă a datelor și povestirea merg mână în mână. Audiența ta este mult mai probabil să-și amintească o poveste pe care o spui, decât o cifră pe care o oferi. Mai târziu în această lecție, vom discuta câteva modalități prin care poți folosi povestirea pentru a comunica datele mai eficient.
+
+Înțelegem că, atunci când comunicăm, scopul este să transmitem sau să facem schimb de informații. Însă, când comunici date, scopul tău nu ar trebui să fie doar să transmiți cifre publicului. Scopul tău ar trebui să fie să comunici o poveste bazată pe datele tale — comunicarea eficientă a datelor și povestirea merg mână în mână. Publicul își va aminti mai ușor o poveste pe care i-o spui decât o cifră pe care i-o dai. Mai târziu, în această lecție, vom trece în revistă câteva modalități prin care poți folosi povestirea pentru a comunica mai eficient datele. 
 
 ### Tipuri de comunicare
-Pe parcursul acestei lecții, vor fi discutate două tipuri diferite de comunicare: Comunicarea unidirecțională și Comunicarea bidirecțională.
 
-**Comunicarea unidirecțională** are loc atunci când un transmițător trimite informații unui receptor, fără a primi feedback sau răspuns. Vedem exemple de comunicare unidirecțională în fiecare zi – în e-mailuri de masă, când știrile prezintă cele mai recente evenimente sau chiar când apare o reclamă la televizor și te informează de ce produsul lor este grozav. În fiecare dintre aceste cazuri, transmițătorul nu caută un schimb de informații. Ei doar doresc să transmită sau să livreze informații.
+Pe parcursul acestei lecții vom discuta două tipuri diferite de comunicare: comunicarea unidirecțională și comunicarea bidirecțională.
 
-**Comunicarea bidirecțională** are loc atunci când toate părțile implicate acționează atât ca transmițători, cât și ca receptori. Un transmițător va începe prin a comunica unui receptor, iar receptorul va oferi feedback sau un răspuns. Comunicarea bidirecțională este ceea ce ne gândim în mod tradițional când vorbim despre comunicare. De obicei, ne gândim la oameni angajați într-o conversație – fie în persoană, fie printr-un apel telefonic, pe rețelele sociale sau prin mesaje text.
+**Comunicarea unidirecțională** are loc atunci când un expeditor trimite informații unui destinatar, fără niciun feedback sau răspuns. Vedem exemple de comunicare unidirecțională în fiecare zi — în e-mailurile/de masă, când știrile prezintă cele mai recente relatări sau chiar când începe o reclamă la televizor și te informează despre cât de bun este produsul respectiv. În fiecare dintre aceste situații, expeditorul nu urmărește un schimb de informații. Scopul său este doar să transmită sau să furnizeze informații.
 
-Când comunici date, vor exista cazuri în care vei folosi comunicarea unidirecțională (gândește-te la prezentări la o conferință sau în fața unui grup mare unde întrebările nu vor fi adresate imediat după) și vor exista cazuri în care vei folosi comunicarea bidirecțională (gândește-te la utilizarea datelor pentru a convinge câțiva factori de decizie să sprijine o idee sau pentru a convinge un coleg că merită să investească timp și efort în construirea a ceva nou).
+**Comunicarea bidirecțională** are loc atunci când toate părțile implicate acționează atât ca expeditori, cât și ca destinatari. Un expeditor începe prin a comunica cu un destinatar, iar acesta oferă feedback sau un răspuns. Comunicarea bidirecțională este ceea ce ne vine de obicei în minte când vorbim despre comunicare. Ne gândim de regulă la oameni care poartă o conversație — față în față, la telefon, pe rețelele de socializare sau prin mesaje text.
 
-# Comunicarea eficientă
+Când comunici date, vor exista situații în care vei folosi comunicarea unidirecțională (gândește-te la o prezentare la o conferință sau în fața unui grup mare, unde nu se vor pune întrebări imediat după aceea) și vor exista situații în care vei folosi comunicarea bidirecțională (gândește-te la folosirea datelor pentru a convinge câțiva factori interesați să te susțină sau pentru a convinge un coleg că merită să investească timp și efort în construirea unui lucru nou).
 
-### Responsabilitățile tale ca și comunicator
-Când comunici, este responsabilitatea ta să te asiguri că receptorii tăi înțeleg informațiile pe care vrei să le transmită. Când comunici date, nu vrei doar ca receptorii tăi să rețină cifre, ci vrei ca aceștia să rețină o poveste informată de datele tale. Un bun comunicator de date este un bun povestitor.
+## Comunicare eficientă
 
-Cum spui o poveste cu date? Există nenumărate modalități – dar mai jos sunt 6 pe care le vom discuta în această lecție.
-1. Înțelege-ți audiența, canalul și metoda de comunicare
-2. Începe cu sfârșitul în minte
-3. Abordează totul ca pe o poveste reală
-4. Folosește cuvinte și expresii semnificative
-5. Folosește emoția
+### Responsabilitățile tale ca persoană care comunică
 
-Fiecare dintre aceste strategii este explicată mai detaliat mai jos.
+Când comunici, este responsabilitatea ta să te asiguri că destinatar(ii) înțeleg informațiile pe care dorești să le rețină. Când comunici date, nu vrei doar ca destinatarii să rețină cifre, ci și să rețină o poveste bazată pe datele tale. Un bun comunicator de date este un bun povestitor.
 
-### 1. Înțelege-ți audiența, canalul și metoda de comunicare
-Modul în care comunici cu membrii familiei este probabil diferit de modul în care comunici cu prietenii. Probabil folosești cuvinte și expresii diferite, pe care persoanele cu care vorbești sunt mai susceptibile să le înțeleagă. Ar trebui să adopți aceeași abordare atunci când comunici date. Gândește-te la cine comunici. Gândește-te la obiectivele lor și la contextul pe care îl au în legătură cu situația pe care le-o explici.
+Cum spui o poveste cu date? Există multe abordări; mai jos sunt cinci pe care le vom explora în această lecție.
 
-Probabil poți grupa majoritatea audienței tale într-o categorie. Într-un articol din _Harvard Business Review_, “[Cum să spui o poveste cu date](http://blogs.hbr.org/2013/04/how-to-tell-a-story-with-data/)”, strategul executiv Dell, Jim Stikeleather, identifică cinci categorii de audiențe.
+1.	Înțelege-ți publicul, mediul și metoda de comunicare
+2.	Începe cu finalul în minte
+3.	Abordează situația ca pe o poveste adevărată
+4.	Folosește cuvinte și expresii sugestive
+5.	Folosește emoția
 
- - **Novici**: prima expunere la subiect, dar nu doresc o simplificare excesivă
- - **Generalist**: conștient de subiect, dar caută o înțelegere generală și teme majore
- - **Managerial**: înțelegere detaliată, aplicabilă, a complexităților și interrelațiilor, cu acces la detalii
- - **Expert**: mai multă explorare și descoperire și mai puțină povestire, cu detalii ample
- - **Executiv**: are timp doar pentru a înțelege semnificația și concluziile probabilităților ponderate
+Fiecare dintre aceste strategii este explicată mai detaliat mai jos. 
 
-Aceste categorii pot influența modul în care prezinți datele audienței tale.
+### 1. Înțelege-ți publicul, canalul și metoda de comunicare
 
-Pe lângă faptul că te gândești la categoria audienței tale, ar trebui să iei în considerare și canalul pe care îl folosești pentru a comunica cu aceasta. Abordarea ta ar trebui să fie ușor diferită dacă scrii un memo sau un e-mail față de a avea o întâlnire sau a prezenta la o conferință.
+Felul în care comunici cu membrii familiei este probabil diferit de felul în care comunici cu prietenii. Probabil folosești cuvinte și expresii diferite, pe care persoanele cu care vorbești le înțeleg mai ușor. Ar trebui să abordezi în același fel și comunicarea datelor. Gândește-te cui te adresezi. Gândește-te la obiectivele lor și la contextul situației pe care le-o explici.
 
-Pe lângă înțelegerea audienței, este esențial să știi cum vei comunica cu aceasta (folosind comunicare unidirecțională sau bidirecțională).
+De multe ori îți poți grupa publicul în categorii generale. Într-un articol din _Harvard Business Review_ intitulat „[Cum să spui o poveste cu date](https://hbr.org/2013/04/how-to-tell-a-story-with-data)”, strategul executiv de la Dell, Jim Stikeleather, identifică cinci categorii de public.
 
-Dacă comunici cu o audiență majoritar novice și folosești comunicare unidirecțională, trebuie mai întâi să educi audiența și să le oferi contextul potrivit. Apoi trebuie să le prezinți datele și să le explici ce înseamnă acestea și de ce sunt importante. În acest caz, poate fi necesar să te concentrezi pe claritate, deoarece audiența ta nu va putea să-ți pună întrebări directe.
+ - **Începător**: se confruntă pentru prima dată cu subiectul, dar nu dorește o
+   simplificare excesivă
+ - **Nespecialist**: cunoaște subiectul, dar caută o imagine de ansamblu,
+   să înțeleagă și să identifice temele principale
+ - **Conducere**: dorește o înțelegere aprofundată și aplicabilă a complexităților și a
+   relațiilor dintre acestea, cu acces la detalii
+ - **Expert**: dorește să exploreze și să descopere mai mult și să audă mai puține povești, cu
+   foarte multe detalii
+ - **Director**: are timp doar să înțeleagă semnificația și concluziile privind
+   probabilitățile ponderate
 
-Dacă comunici cu o audiență majoritar managerială și folosești comunicare bidirecțională, probabil nu va fi nevoie să-ți educi audiența sau să le oferi mult context. Poți sări direct la discutarea datelor pe care le-ai colectat și de ce sunt importante. În acest scenariu, însă, ar trebui să te concentrezi pe gestionarea timpului și controlul prezentării. Când folosești comunicare bidirecțională (mai ales cu o audiență managerială care caută o „înțelegere aplicabilă a complexităților și interrelațiilor, cu acces la detalii”), pot apărea întrebări care pot devia discuția de la povestea pe care încerci să o spui. Când se întâmplă acest lucru, poți interveni pentru a readuce discuția pe drumul corect.
+Aceste categorii te pot ajuta să decizi cum să prezinți datele publicului tău. 
 
-### 2. Începe cu sfârșitul în minte
-A începe cu sfârșitul în minte înseamnă să înțelegi ce vrei ca audiența ta să rețină înainte de a începe să comunici cu ea. A fi atent la ce vrei ca audiența ta să rețină din timp te poate ajuta să construiești o poveste pe care aceasta să o poată urmări. A începe cu sfârșitul în minte este potrivit atât pentru comunicarea unidirecțională, cât și pentru cea bidirecțională.
+Pe lângă categoria publicului tău, ar trebui să iei în considerare și canalul pe care îl folosești pentru a comunica. Abordarea ta ar trebui să fie ușor diferită dacă scrii o notă sau un e-mail, față de situația în care participi la o întâlnire sau prezinți la o conferință. 
 
-Cum începi cu sfârșitul în minte? Înainte de a comunica datele tale, notează-ți ideile principale. Apoi, la fiecare pas în pregătirea poveștii pe care vrei să o spui cu datele tale, întreabă-te: „Cum se integrează acest lucru în povestea pe care o spun?”
+Pe lângă faptul că îți înțelegi publicul, este esențial să știi cum vei comunica cu el (— prin comunicare unidirecțională sau bidirecțională —) și acest lucru este esențial.
 
-Fii atent – Deși a începe cu sfârșitul în minte este ideal, nu vrei să comunici doar datele care susțin concluziile tale intenționate. Acest lucru se numește selecție părtinitoare, care apare atunci când un comunicator transmite doar datele care susțin punctul său de vedere și ignoră toate celelalte date.
+Dacă te adresezi unui public format în majoritate din începători și folosești comunicarea unidirecțională, trebuie mai întâi să informezi publicul și să-i oferi contextul necesar. Apoi trebuie să-i prezinți datele și să-i explici ce înseamnă acestea și de ce sunt importante. În acest caz, ar trebui să te concentrezi în mod special pe claritate, deoarece publicul nu va putea să-ți pună întrebări direct.
 
-Dacă toate datele pe care le-ai colectat susțin clar concluziile tale intenționate, grozav. Dar dacă există date pe care le-ai colectat care nu susțin concluziile tale sau chiar susțin un argument împotriva acestora, ar trebui să comunici și acele date. Dacă se întâmplă acest lucru, fii sincer cu audiența ta și explică de ce alegi să rămâi la povestea ta, chiar dacă nu toate datele o susțin.
+Dacă te adresezi unui public format în majoritate din persoane aflate în poziții de conducere și folosești comunicarea bidirecțională, probabil nu va trebui să-ți informezi publicul sau să-i oferi prea mult context. Ai putea trece direct la discutarea datelor pe care le-ai colectat și a motivului pentru care acestea sunt importante. În acest scenariu, însă, ar trebui să te concentrezi pe gestionarea timpului și a prezentării. Când folosești comunicarea bidirecțională, (mai ales cu un public aflat în poziții de conducere, care dorește o „înțelegere aplicabilă a complexităților și a relațiilor dintre acestea, cu acces la detalii”,) pot apărea întrebări pe parcursul discuției, care ar putea duce conversația într-o direcție fără legătură cu povestea pe care încerci să o spui. Când se întâmplă asta, poți interveni și readuce discuția pe făgașul poveștii tale.
 
-### 3. Abordează totul ca pe o poveste reală
-O poveste tradițională are loc în 5 faze. Poate ai auzit aceste faze exprimate ca Expozitie, Acțiune Ascendentă, Punct Culminant, Acțiune Descendentă și Deznodământ. Sau, mai simplu de reținut: Context, Conflict, Climax, Încheiere, Concluzie. Când comunici datele și povestea ta, poți adopta o abordare similară.
 
-Poți începe cu contextul, să stabilești scena și să te asiguri că audiența ta este pe aceeași lungime de undă. Apoi introduci conflictul. De ce a fost nevoie să colectezi aceste date? Ce probleme încercai să rezolvi? După aceea, punctul culminant. Care sunt datele? Ce înseamnă acestea? Ce soluții sugerează datele că sunt necesare? Apoi ajungi la încheiere, unde poți reitera problema și soluțiile propuse. În cele din urmă, ajungem la concluzie, unde poți rezuma ideile principale și pașii următori pe care îi recomanzi echipei.
+### 2. Începe cu finalul în minte
 
-### 4. Folosește cuvinte și expresii semnificative
-Dacă lucrăm împreună la un produs și îți spun „Utilizatorii noștri petrec mult timp pentru a se înregistra pe platforma noastră,” cât de mult timp ai estima că înseamnă „mult timp”? O oră? O săptămână? Este greu de spus. Ce s-ar întâmpla dacă aș spune asta unei întregi audiențe? Fiecare persoană din audiență ar putea avea o idee diferită despre cât de mult timp durează utilizatorii să se înregistreze pe platforma noastră.
+A începe cu finalul în minte înseamnă să înțelegi ce idei vrei să rețină publicul înainte de a începe să comunici cu el. Dacă te gândești din timp la ce vrei să rețină publicul, poți crea o poveste pe care acesta să o poată urmări. A începe cu finalul în minte este potrivit atât pentru comunicarea unidirecțională, cât și pentru cea bidirecțională.
 
-În schimb, ce-ar fi dacă aș spune „Utilizatorii noștri petrec, în medie, 3 minute pentru a se înregistra și a începe să folosească platforma noastră.”
+Cum începi cu finalul în minte? Înainte de a comunica datele, notează ideile principale pe care vrei să le transmiți. Apoi, pe tot parcursul pregătirii poveștii pe care vrei să o spui cu ajutorul datelor, întreabă-te: „Cum se integrează acest lucru în povestea pe care o spun?”
 
-Această formulare este mai clară. Când comunici date, poate fi ușor să crezi că toată audiența ta gândește la fel ca tine. Dar acest lucru nu este întotdeauna cazul. Claritatea în jurul datelor tale și a semnificației lor este una dintre responsabilitățile tale ca și comunicator. Dacă datele sau povestea ta nu sunt clare, audiența ta va avea dificultăți în a te urmări și este mai puțin probabil să înțeleagă ideile tale principale.
+Atenție — Deși este ideal să începi cu finalul în minte, nu ar trebui să comunici doar datele care susțin ideile pe care vrei să le transmiți. Această practică se numește selectare părtinitoare a datelor și constă în comunicarea doar a datelor care susțin argumentul pe care vrei să-l susții, ignorând toate celelalte date.
 
-Poți comunica datele mai clar folosind cuvinte și expresii semnificative, în loc de unele vagi. Mai jos sunt câteva exemple.
+Comunică atât dovezile care contrazic ideile pe care vrei să le transmiți, cât și pe cele care le susțin. Revizuiește-ți sau nuanțează-ți concluzia atunci când dovezile o impun și explică ce rămâne incert. Povestea ar trebui să urmeze dovezile, nu invers.
 
- - Am avut un an *impresionant*!
-	 - O persoană ar putea crede că un an impresionant înseamnă o creștere de 2% - 3% a veniturilor, iar alta ar putea crede că înseamnă o creștere de 50% - 60%.
- - Ratele de succes ale utilizatorilor noștri au crescut *dramatic*.
-	 - Cât de mare este o creștere dramatică?
- - Această inițiativă va necesita un efort *semnificativ*.
-	 - Cât de mare este un efort semnificativ?
 
-Folosirea cuvintelor vagi ar putea fi utilă ca introducere pentru mai multe date care urmează sau ca un rezumat al poveștii pe care tocmai ai spus-o. Dar ia în considerare să te asiguri că fiecare parte a prezentării tale este clară pentru audiența ta.
+### 3. Abordează situația ca pe o poveste adevărată
+
+O poveste tradițională are 5 etape. Poate ai auzit aceste etape prezentate drept expozițiune, desfășurarea acțiunii, punct culminant, deznodământ și încheiere. Sau, într-o variantă mai ușor de reținut: context, conflict, punct culminant, rezolvare și concluzie. Poți adopta o abordare similară când comunici datele și povestea ta. 
+
+Poți începe cu contextul, poți pregăti scena și te poți asigura că publicul tău pornește de la aceleași informații. Apoi introdu conflictul. De ce a trebuit să colectezi aceste date? Ce probleme încercai să rezolvi? După aceea urmează punctul culminant. Ce arată datele? Ce înseamnă? Ce soluții indică datele că sunt necesare? Apoi ajungi la rezolvare, unde poți reaminti problema și soluția propusă(e). În cele din urmă, ajungem la concluzie, unde poți rezuma ideile principale și pașii următori pe care recomanzi echipei să-i facă.
+
+### 4. Folosește cuvinte și expresii sugestive
+
+Dacă am lucra împreună la un produs și ți-aș spune „Utilizatorilor noștri le ia mult timp să înceapă să folosească platforma”, cât ai estima că înseamnă „mult timp”? O oră? O săptămână? E greu de știut. Dar dacă aș spune asta întregului public? Fiecare persoană din public și-ar putea imagina alt interval de timp necesar utilizatorilor pentru a începe să folosească platforma. 
+
+În schimb, ce-ar fi să spun: „Utilizatorilor noștri le ia în medie 3 minute să se înregistreze și să înceapă să folosească platforma.”
+
+Mesajul acesta este mai clar. Când comunici date, e ușor să presupui că toți cei din publicul tău gândesc la fel ca tine. Dar nu este întotdeauna așa. Una dintre responsabilitățile tale ca persoană care comunică este să clarifici datele și semnificația lor. Dacă datele sau povestea ta nu sunt clare, publicului îi va fi greu să le urmărească și va fi mai puțin probabil să rețină ideile principale. 
+
+Poți comunica datele mai clar dacă folosești cuvinte și expresii sugestive, în locul celor vagi. Mai jos găsești câteva exemple. 
+
+ - Am avut un an *impresionant* !! 
+	 - O persoană ar putea considera că un an impresionant înseamnă o creștere a veniturilor de 2%–3%, iar alta ar putea crede că înseamnă o creștere de 50%–60%. 
+ - Ratele de succes ale utilizatorilor noștri au crescut *semnificativ*.
+	 - Cât de mare trebuie să fie creșterea pentru a fi considerată semnificativă?
+ - Acest proiect va necesita un efort *considerabil* .
+	 - Cât efort este considerabil?
+
+Folosirea unor cuvinte vagi poate fi utilă pentru a introduce date suplimentare sau pentru a rezuma povestea pe care tocmai ai spus-o. Totuși, asigură-te că fiecare parte a prezentării este clară pentru publicul tău. 
+ 
 
 ### 5. Folosește emoția
-Emoția este cheia în povestire. Este și mai importantă atunci când spui o poveste cu date. Când comunici date, totul se concentrează pe ideile principale pe care vrei ca audiența ta să le rețină. Când trezești o emoție în audiență, îi ajuți să empatizeze și îi faci mai predispuși să acționeze. Emoția crește, de asemenea, probabilitatea ca audiența să-și amintească mesajul tău.
 
-Probabil ai întâlnit acest lucru înainte în reclame TV. Unele reclame sunt foarte triste și folosesc o emoție melancolică pentru a se conecta cu audiența și a face datele prezentate să iasă în evidență. Sau, unele reclame sunt foarte vesele și optimiste, făcându-te să asociezi datele lor cu o stare de bine.
+Emoția este esențială în povestire. Este și mai importantă când spui o poveste cu date. Când comunici date, totul se concentrează asupra ideilor pe care vrei să le rețină publicul. Dacă trezești o emoție în public, îl ajuți să empatizeze și îl faci mai dornic să acționeze. Emoția sporește și probabilitatea ca publicul să-și amintească mesajul. 
 
-Cum folosești emoția atunci când comunici date? Mai jos sunt câteva modalități.
+Poate ai observat acest lucru în reclamele TV. Unele reclame sunt foarte sobre și folosesc tristețea pentru a crea o legătură cu publicul și pentru a scoate în evidență datele prezentate. Altele sunt foarte vesele și optimiste, ceea ce te poate face să asociezi datele lor cu o stare de bucurie. 
 
- - Folosește mărturii și povești personale
-	 - Când colectezi date, încearcă să colectezi atât date cantitative, cât și calitative, și integrează ambele tipuri de date atunci când comunici. Dacă datele tale sunt în principal cantitative, caută povești de la indivizi pentru a afla mai multe despre experiența lor cu ceea ce îți spun datele.
+Cum folosești emoția când comunici date? Mai jos găsești câteva modalități. 
+
+ - Folosește mărturii și povești personale 
+	- Când colectezi date, încearcă să aduni atât date cantitative, cât și calitative și să le integrezi pe ambele tipuri în comunicare. Dacă datele tale sunt în principal cantitative, caută relatări personale pentru a afla mai multe despre experiența oamenilor în legătură cu ceea ce indică datele.
  - Folosește imagini
-	 - Imaginile ajută audiența să se vadă într-o situație. Când folosești imagini, poți ghida audiența spre emoția pe care consideri că ar trebui să o aibă despre datele tale.
- - Folosește culori
-	 - Culorile diferite evocă emoții diferite. Culorile populare și emoțiile pe care le evocă sunt mai jos. Fii conștient că culorile pot avea semnificații diferite în culturi diferite.
-		 - Albastrul evocă de obicei emoții de pace și încredere
-		 - Verdele este de obicei asociat cu natura și mediul
-		 - Roșul este de obicei asociat cu pasiunea și entuziasmul
-		 - Galbenul este de obicei asociat cu optimismul și fericirea
+	 - Imaginile ajută publicul să se imagineze într-o anumită situație. Când folosești
+	   imagini, poți orienta publicul către emoția pe care consideri că
+	   ar trebui să o simtă în legătură cu datele tale.
+ - Folosește culorile
+	 - Culorile diferite trezesc emoții diferite. Mai jos sunt prezentate culori populare și emoțiile pe care le trezesc. Reține că sensul culorilor poate varia de la o cultură la alta. 
+		 - Albastrul evocă de obicei liniște și încredere
+		 - Verdele este asociat de obicei cu natura și mediul înconjurător
+		 - Roșul este asociat de obicei cu pasiunea și entuziasmul
+		 - Galbenul este asociat de obicei cu optimismul și bucuria
 
-# Studiu de caz: Comunicarea
-Emerson este manager de produs pentru o aplicație mobilă. Emerson a observat că utilizatorii trimit cu 42% mai multe plângeri și rapoarte de erori în weekend. Emerson a mai observat că utilizatorii care trimit o plângere care rămâne fără răspuns după 48 de ore sunt cu 32% mai predispuși să acorde aplicației o evaluare de 1 sau 2 în magazinul de aplicații.
+## Studiu de caz despre comunicare
 
-După ce a făcut cercetări, Emerson are câteva soluții care vor rezolva problema. Emerson stabilește o întâlnire de 30 de minute cu cei 3 lideri ai companiei pentru a comunica datele și soluțiile propuse.
+Emerson este manager de produs pentru o aplicație mobilă și dorește să afle dacă întârzierile în răspunsurile din weekend sunt asociate cu evaluări mai mici. Pentru exersarea povestirii, acest scenariu fictiv pornește de la ipoteza că utilizatorii ale căror reclamații rămân fără răspuns mai mult de 48 de ore au o probabilitate cu 32% mai mare de a acorda o evaluare de 1 sau 2 decât cei ale căror reclamații primesc un răspuns mai repede. Aceasta este o ipoteză ilustrativă, nu un rezultat calculat pe baza caietului de lucru.
 
-În timpul acestei întâlniri, scopul lui Emerson este ca liderii companiei să înțeleagă că cele 2 soluții de mai jos pot îmbunătăți evaluarea aplicației, ceea ce probabil se va traduce în venituri mai mari.
+Primul grafic din caietul de lucru compară 142 de reclamații cu 100 de mesaje de apreciere, nu weekendurile cu zilele lucrătoare. Graficul nu poate susține afirmația că în weekend sunt cu 42% mai multe reclamații. Pentru a investiga această întrebare, Emerson ar avea nevoie de date privind datele reclamațiilor, timpii de răspuns și evaluările, precum și de o comparație adecvată, de exemplu numărul reclamațiilor pe zi sau per client activ.
 
-**Soluția 1.** Angajarea de reprezentanți ai serviciului clienți care să lucreze în weekend
+După ce a făcut cercetări, Emerson are câteva soluții care vor aborda problema. Emerson stabilește o întâlnire de 30 de minute cu cei 3 directori ai companiei pentru a le prezenta datele și soluțiile propuse.
 
-**Soluția 2.** Achiziționarea unui nou sistem de gestionare a tichetelor pentru serviciul clienți, unde reprezentanții pot identifica cu ușurință care plângeri sunt în coadă de cel mai mult timp – astfel încât să știe pe care să le abordeze cu prioritate.
+În timpul acestei întâlniri, scopul lui Emerson este să explice cum ar putea cele două schimbări propuse să îmbunătățească timpii de răspuns și experiența clienților. Efectele lor asupra evaluărilor și veniturilor ar trebui totuși testate.
 
-În cadrul întâlnirii, Emerson petrece 5 minute explicând de ce o evaluare scăzută în magazinul de aplicații este dăunătoare, 10 minute explicând procesul de cerc
-A fost aceasta o modalitate eficientă pentru Emerson de a comunica în timpul acestei întâlniri?
+**Soluția 1.** Să angajeze reprezentanți ai serviciului de asistență pentru clienți care să lucreze în weekend
 
-În timpul întâlnirii, un lider de echipă s-a concentrat exclusiv pe cele 10 minute de plângeri ale clienților pe care Emerson le-a prezentat. După întâlnire, aceste plângeri au fost singurul lucru pe care acest lider de echipă și l-a amintit. Un alt lider de echipă s-a axat în principal pe descrierea procesului de cercetare făcută de Emerson. Al treilea lider de echipă și-a amintit soluțiile propuse de Emerson, dar nu era sigur cum ar putea fi implementate aceste soluții.
+**Soluția 2.** Să achiziționeze un nou sistem de gestionare a tichetelor pentru serviciul de asistență pentru clienți, în care reprezentanții să poată identifica cu ușurință reclamațiile aflate de cel mai mult timp în coadă — astfel încât să știe cărora să le răspundă cu prioritate.
 
-În situația de mai sus, se poate observa că a existat o diferență semnificativă între ceea ce Emerson dorea ca liderii de echipă să rețină și ceea ce aceștia au reținut de fapt din întâlnire. Mai jos este prezentată o altă abordare pe care Emerson ar putea să o ia în considerare.
+În timpul întâlnirii, Emerson petrece 5 minute explicând de ce o evaluare scăzută în magazinul de aplicații este un lucru rău, 10 minute explicând procesul de cercetare și modul în care au fost identificate tendințele, 10 minute trecând în revistă câteva dintre reclamațiile recente ale clienților și ultimele 5 minute prezentând în grabă cele 2 soluții posibile.
 
-Cum ar putea Emerson să îmbunătățească această abordare?  
-Context, Conflict, Climax, Closure, Conclusion  
-**Context** - Emerson ar putea petrece primele 5 minute introducând întreaga situație și asigurându-se că liderii de echipă înțeleg cum afectează problemele metricele critice pentru companie, cum ar fi veniturile.
+A fost aceasta o modalitate eficientă prin care Emerson a comunicat în timpul întâlnirii?
 
-Ar putea fi prezentat astfel: „În prezent, ratingul aplicației noastre în magazinul de aplicații este de 2.5. Ratingurile din magazinul de aplicații sunt esențiale pentru optimizarea în magazinul de aplicații, ceea ce influențează câți utilizatori văd aplicația noastră în căutări și cum este percepută aplicația de către utilizatorii potențiali. Și, bineînțeles, numărul de utilizatori pe care îi avem este direct legat de venituri.”
+În timpul întâlnirii, unul dintre directorii companiei s-a concentrat pe cele 10 minute în care Emerson a prezentat reclamațiile clienților. După întâlnire, acestea au fost singurul lucru pe care și-l amintea acest director. Un alt director s-a concentrat în principal pe descrierea procesului de cercetare făcută de Emerson. Al treilea director și-a amintit soluțiile propuse de Emerson, dar nu era sigur cum puteau fi implementate. 
 
-**Conflict** Emerson ar putea apoi să vorbească în următoarele 5 minute despre conflict.
+În situația de mai sus, se observă o diferență semnificativă între ideile pe care Emerson dorea ca directorii să le rețină și cele pe care aceștia le-au reținut în urma întâlnirii. Mai jos este prezentată o altă abordare pe care Emerson ar putea să o ia în considerare.
 
-Ar putea suna astfel: „Utilizatorii trimit cu 42% mai multe plângeri și rapoarte de erori în weekenduri. Clienții care trimit o plângere care rămâne fără răspuns timp de peste 48 de ore sunt cu 32% mai puțin predispuși să ofere aplicației noastre un rating mai mare de 2 în magazinul de aplicații. Îmbunătățirea ratingului aplicației noastre în magazinul de aplicații la 4 ar crește vizibilitatea cu 20-30%, ceea ce estimez că ar crește veniturile cu 10%.” Desigur, Emerson ar trebui să fie pregătit să justifice aceste cifre.
+Cum ar putea Emerson să îmbunătățească această abordare? 
+Context, conflict, punct culminant, încheiere, concluzie
+**Context** - Emerson ar putea petrece primele 5 minute prezentând situația în ansamblu și asigurându-se că directorii înțeleg cum afectează problemele indicatorii esențiali pentru companie, precum veniturile. 
 
-**Climax** După ce a stabilit contextul, Emerson ar putea trece la punctul culminant pentru aproximativ 5 minute.
+Prezentarea ar putea fi structurată astfel: „În prezent, aplicația noastră are o evaluare de 2,5 în magazinul de aplicații. Evaluările din magazinul de aplicații sunt esențiale pentru optimizarea în App Store, care influențează numărul de utilizatori care ne văd aplicația în rezultatele căutării și modul în care aplicația este percepută de potențialii utilizatori. Și, desigur, numărul de utilizatori pe care îi avem este direct legat de venituri.”
 
-Emerson ar putea introduce soluțiile propuse, să explice cum aceste soluții vor aborda problemele prezentate, cum ar putea fi implementate soluțiile în fluxurile de lucru existente, cât costă soluțiile, care ar fi ROI-ul soluțiilor și, poate, să prezinte câteva capturi de ecran sau wireframe-uri despre cum ar arăta soluțiile dacă ar fi implementate. Emerson ar putea, de asemenea, să împărtășească mărturii de la utilizatori ale căror plângeri au fost soluționate după mai mult de 48 de ore, și chiar o mărturie de la un reprezentant actual al serviciului pentru clienți din cadrul companiei, care are comentarii despre sistemul actual de ticketing.
+**Conflict** Apoi, Emerson ar putea vorbi aproximativ 5 minute despre conflict.
 
-**Closure** Acum Emerson poate petrece 5 minute reiterând problemele cu care se confruntă compania, revizitând soluțiile propuse și revizuind de ce aceste soluții sunt cele potrivite.
+Ar putea spune astfel: „Ipoteza noastră este că întârzierile în răspuns contribuie la evaluările mai mici. Scenariul presupune o probabilitate cu 32% mai mare de a primi o evaluare de 1 sau 2 atunci când o reclamație rămâne fără răspuns după 48 de ore. Trebuie să verificăm această comparație și să analizăm timpii de răspuns din weekend înainte de a recomanda o schimbare de personal.” O creștere relativă de 32% nu înseamnă o creștere de 32 de puncte procentuale. Orice prognoză privind vizibilitatea sau veniturile ar necesita, de asemenea, dovezi și o precizare a incertitudinii.
 
-**Conclusion** Deoarece aceasta este o întâlnire cu câțiva factori de decizie în care se va folosi comunicarea bidirecțională, Emerson ar putea planifica să lase 10 minute pentru întrebări, pentru a se asigura că orice lucru confuz pentru liderii de echipă poate fi clarificat înainte ca întâlnirea să se încheie.
+**Punct culminant** După ce a pregătit terenul, Emerson ar putea trece apoi la punctul culminant, timp de aproximativ 5 minute. 
 
-Dacă Emerson ar adopta abordarea #2, este mult mai probabil ca liderii de echipă să rețină din întâlnire exact ceea ce Emerson intenționa ca ei să rețină – că modul în care sunt gestionate plângerile și erorile ar putea fi îmbunătățit și că există 2 soluții care ar putea fi implementate pentru a face această îmbunătățire posibilă. Această abordare ar fi mult mai eficientă pentru a comunica datele și povestea pe care Emerson dorește să o transmită.
+Emerson ar putea prezenta soluțiile propuse, să explice cum vor aborda problemele descrise, cum ar putea fi implementate în fluxurile de lucru existente, cât costă și care ar fi rentabilitatea investiției (ROI); ar putea chiar să arate capturi de ecran sau schițe ale modului în care ar arăta soluțiile după implementare. Emerson ar putea, de asemenea, să împărtășească mărturii ale utilizatorilor ale căror reclamații au fost soluționate după mai mult de 48 de ore și chiar mărturia unui reprezentant actual al serviciului de asistență pentru clienți din cadrul companiei, care să comenteze sistemul actual de gestionare a tichetelor. 
 
-# Concluzie  
-### Rezumatul punctelor principale  
-- A comunica înseamnă a transmite sau a schimba informații.  
-- Când comunici date, scopul tău nu ar trebui să fie doar să transmiți cifre publicului tău. Scopul tău ar trebui să fie să comunici o poveste informată de datele tale.  
-- Există 2 tipuri de comunicare: comunicare unidirecțională (informația este transmisă fără intenția de a primi un răspuns) și comunicare bidirecțională (informația este transmisă în ambele direcții).  
-- Există multe strategii pe care le poți folosi pentru a spune o poveste cu datele tale, iar cele 5 strategii pe care le-am discutat sunt:  
-  - Înțelege-ți publicul, mediul și metoda de comunicare  
-  - Începe cu sfârșitul în minte  
-  - Abordează-o ca pe o poveste reală  
-  - Folosește cuvinte și expresii semnificative  
-  - Folosește emoția  
+**Încheiere** Acum, Emerson poate petrece 5 minute reformulând problemele cu care se confruntă compania, trecând din nou în revistă soluțiile propuse și explicând de ce acestea sunt cele potrivite. 
 
-### Resurse recomandate pentru studiu individual  
-[The Five C's of Storytelling - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)  
+**Concluzie** Deoarece aceasta este o întâlnire cu câțiva factori interesați, în care se va comunica în ambele sensuri, Emerson ar putea să rezerve apoi 10 minute pentru întrebări, ca să se asigure că orice aspect neclar pentru directori poate fi lămurit înainte de încheierea întâlnirii. 
 
-[1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)  
+Dacă Emerson ar adopta abordarea #2, ar fi mult mai probabil ca directorii să rețină din întâlnire exact ceea ce intenționa Emerson — că modul de gestionare a reclamațiilor și erorilor ar putea fi îmbunătățit și că există 2 soluții care ar putea fi puse în aplicare pentru a realiza această îmbunătățire. Această abordare ar fi mult mai eficientă pentru comunicarea datelor și a poveștii pe care Emerson dorește să le transmită.  
 
-[How to Tell a Story with Data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)  
 
-[Two-Way Communication: 4 Tips for a More Engaged Workplace (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)  
+## Concluzie
 
-[6 succinct steps to great data storytelling - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)  
+### Rezumatul ideilor principale
 
-[How to Tell a Story With Data | Lucidchart Blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)  
+ - A comunica înseamnă a transmite sau a face schimb de informații.
+ - Când comunici date, scopul tău nu ar trebui să fie doar să transmiți cifre publicului. Scopul tău ar trebui să fie să comunici o poveste bazată pe datele tale. 
+ - Există 2 tipuri de comunicare: comunicarea într-un singur sens (informațiile sunt comunicate fără intenția de a primi un răspuns) și comunicarea în ambele sensuri (informațiile sunt transmise în ambele direcții.)
+ - Există multe strategii pe care le poți folosi pentru a spune o poveste cu ajutorul datelor tale. Iată 5 strategii pe care le-am parcurs:
+	 - Înțelege-ți publicul, mediul și metoda de comunicare
+	 - Începe având în minte rezultatul final
+	 - Abordează subiectul ca pe o poveste adevărată
+	 - Folosește cuvinte și expresii relevante
+	 - Folosește emoția
 
-[6 Cs of Effective Storytelling on Social Media | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)  
+### Resurse recomandate pentru studiu individual
 
-[The Importance of Emotions In Presentations | Ethos3 - A Presentation Training and Design Agency](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)  
+[Cele cinci C ale povestirii — Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
 
-[Data storytelling: linking emotions and rational decisions (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)  
+[1.4 Responsabilitățile tale în calitate de comunicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)
 
-[Emotional Advertising: How Brands Use Feelings to Get People to Buy (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)  
+[Cum să spui o poveste cu ajutorul datelor (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)
 
-[Choosing Colors for Your Presentation Slides | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)  
+[Comunicarea în ambele sensuri: 4 sfaturi pentru un loc de muncă mai implicat (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)
 
-[How To Present Data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)  
+[6 pași concisi pentru a spune povești captivante cu date — BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)
 
-[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)  
+[Cum să spui o poveste cu ajutorul datelor | Blogul Lucidchart](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)
 
-[The Power of Story for Your Data (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)  
+[Cele 6 C ale povestirii eficiente pe rețelele sociale | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)
 
-[Common Mistakes in Data Presentation (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)  
+[Importanța emoțiilor în prezentări | Ethos3 - O agenție de instruire și design pentru prezentări](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
 
-[Infographic: Here are 15 Common Data Fallacies to Avoid (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)  
+[Povestirea cu ajutorul datelor: legătura dintre emoții și deciziile raționale (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)
 
-[Cherry Picking: When People Ignore Evidence that They Dislike – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)  
+[Publicitatea emoțională: cum folosesc mărcile sentimentele pentru a-i determina pe oameni să cumpere (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)
 
-[Tell Stories with Data: Communication in Data Science | by Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)  
+[Alegerea culorilor pentru diapozitivele prezentării | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)
 
-[1. Communicating Data - Communicating Data with Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)  
+[Cum să prezinți datele [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/31)  
+[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)
 
-Revizuiește ceea ce ai învățat cu testul de după lecție de mai sus!  
+[Puterea poveștii pentru datele tale (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)
 
-## Temă  
+[Greșeli frecvente în prezentarea datelor (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)
 
-[Market Research](assignment.md)  
+[Infografic: iată 15 erori frecvente de interpretare a datelor pe care să le eviți (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)
+
+[Selectarea convenabilă a datelor: când oamenii ignoră dovezile care nu le plac — Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)
+
+[Spune povești cu date: comunicarea în știința datelor | de Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)
+
+[1. Comunicarea datelor — Comunicarea datelor cu Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)
+
+## [Test după curs](https://ff-quizzes.netlify.app/en/ds/quiz/31)
+
+Recapitulează ce tocmai ai învățat cu testul de după curs de mai sus!
+
+
+## Temă
+
+[Spune o poveste](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

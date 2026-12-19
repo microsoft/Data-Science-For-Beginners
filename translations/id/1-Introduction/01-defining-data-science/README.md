@@ -11,6 +11,7 @@
 ## [Kuis sebelum kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Apa itu Data?
+
 Dalam kehidupan sehari-hari, kita selalu dikelilingi oleh data. Teks yang sedang Anda baca adalah data. Daftar nomor telepon teman-teman di ponsel pintar Anda adalah data, begitu pula waktu yang ditampilkan di jam tangan Anda. Sebagai manusia, kita secara alami menggunakan data saat menghitung uang yang kita miliki atau menulis surat kepada teman.
 
 Namun, data menjadi jauh lebih penting sejak terciptanya komputer. Peran utama komputer adalah melakukan komputasi, tetapi komputer membutuhkan data untuk diolah. Oleh karena itu, kita perlu memahami cara komputer menyimpan dan memproses data.
@@ -33,6 +34,7 @@ Definisi ini menyoroti aspek-aspek penting ilmu data berikut:
 > Aspek penting lain dari Ilmu Data adalah bahwa bidang ini mempelajari cara mengumpulkan, menyimpan, dan mengolah data menggunakan komputer. Statistik memberikan landasan matematika, sedangkan ilmu data menerapkan konsep matematika untuk memperoleh wawasan dari data.
 
 Salah satu cara (yang dikaitkan dengan [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) untuk memandang ilmu data adalah dengan menganggapnya sebagai paradigma ilmu pengetahuan tersendiri:
+
 * **Empiris**, yang terutama mengandalkan pengamatan dan hasil eksperimen
 * **Teoretis**, yang menghasilkan konsep baru dari pengetahuan ilmiah yang ada
 * **Komputasional**, yang menemukan prinsip baru berdasarkan eksperimen komputasi
@@ -45,51 +47,50 @@ Karena data ada di mana-mana, ilmu data sendiri juga merupakan bidang yang luas 
 <dl>
 <dt>Basis Data</dt>
 <dd>
-Pertimbangan yang penting adalah <b>cara menyimpan</b> data, yaitu cara menyusunnya agar dapat diproses lebih cepat. Ada berbagai jenis basis data yang menyimpan data terstruktur dan tidak terstruktur, yang <a href="../../2-Working-With-Data/README.md">akan kita bahas dalam kursus ini</a>.
+Pertimbangan penting adalah <b>bagaimana menyimpan</b> data, yaitu bagaimana menyusunnya agar pemrosesan lebih cepat. Ada berbagai jenis basis data yang menyimpan data terstruktur dan tidak terstruktur, yang <a href="../../2-Working-With-Data/README.md">akan kita bahas dalam kursus ini</a>.
 </dd>
 <dt>Big Data</dt>
 <dd>
-Kita sering kali perlu menyimpan dan memproses data dalam jumlah sangat besar dengan struktur yang relatif sederhana. Ada pendekatan dan alat khusus untuk menyimpan data tersebut secara terdistribusi pada klaster komputer dan memprosesnya secara efisien.
+Sering kali kita perlu menyimpan dan memproses data dalam jumlah sangat besar dengan struktur yang relatif sederhana. Ada pendekatan dan alat khusus untuk menyimpan data tersebut secara terdistribusi di klaster komputer dan memprosesnya secara efisien.
 </dd>
 <dt>Pembelajaran Mesin</dt>
 <dd>
-Salah satu cara memahami data adalah dengan <b>membangun model</b> yang mampu memprediksi hasil yang diinginkan. Pengembangan model dari data disebut <b>pembelajaran mesin</b>. Anda dapat melihat kurikulum <a href="https://aka.ms/ml-beginners">Machine Learning for Beginners</a> kami untuk mempelajarinya lebih lanjut.
+Salah satu cara untuk memahami data adalah dengan <b>membangun model</b> yang dapat memprediksi hasil yang diinginkan. Pengembangan model dari data disebut <b>pembelajaran mesin</b>. Anda dapat melihat <a href="https://aka.ms/ml-beginners">Kurikulum Pembelajaran Mesin untuk Pemula</a> kami untuk mempelajarinya lebih lanjut.
 </dd>
 <dt>Kecerdasan Buatan</dt>
 <dd>
-Kecerdasan buatan (AI) juga mengandalkan data dan melibatkan pembangunan model yang sangat kompleks untuk meniru proses berpikir manusia. Pembelajaran mesin adalah salah satu bidang AI. Metode AI sering kali memungkinkan kita mengubah data tidak terstruktur (misalnya bahasa alami) menjadi wawasan yang terstruktur.
+Kecerdasan buatan (AI) mengembangkan sistem yang menjalankan tugas seperti penalaran, persepsi, dan pemrosesan bahasa. Beberapa pendekatan menggunakan model yang dipelajari; pendekatan lainnya menggunakan aturan eksplisit. Pembelajaran mesin adalah salah satu bidang AI. Sistem ini dapat membantu mengekstrak informasi terstruktur dari teks atau gambar, tetapi prediksinya tidak menunjukkan pemahaman seperti manusia.
 </dd>
 <dt>Visualisasi</dt>
 <dd>
-Data dalam jumlah besar sulit dipahami manusia, tetapi setelah membuat visualisasi yang berguna dari data tersebut, kita dapat lebih memahami data dan menarik kesimpulan. Oleh karena itu, penting untuk mengetahui berbagai cara memvisualisasikan informasi, yang akan kita bahas di <a href="../../3-Data-Visualization/README.md">Bagian 3</a> dari kursus ini. Bidang terkait juga mencakup <b>Infografik</b>, dan <b>Interaksi Manusia-Komputer</b> secara umum. 
+Data dalam jumlah sangat besar sulit dipahami manusia, tetapi setelah kita membuat visualisasi yang bermanfaat menggunakan data tersebut, kita dapat lebih memahaminya dan menarik kesimpulan. Oleh karena itu, penting untuk mengetahui berbagai cara memvisualisasikan informasi—hal yang akan kita bahas di <a href="../../3-Data-Visualization/README.md">Bagian 3</a> dalam kursus kita. Bidang terkait juga mencakup <b>Infografis</b>, dan <b>Interaksi Manusia-Komputer</b> secara umum. 
 </dd>
 </dl>
 
 ## Jenis Data
 
-Seperti yang telah disebutkan, data ada di mana-mana. Kita hanya perlu menangkapnya dengan cara yang tepat!  Kita perlu membedakan antara data **terstruktur** dan **tidak terstruktur** . Data terstruktur biasanya direpresentasikan dalam bentuk yang tertata dengan baik, sering kali sebagai satu atau beberapa tabel, sedangkan data tidak terstruktur hanyalah kumpulan file. Terkadang kita juga membahas data **semi-terstruktur** yang memiliki suatu struktur yang dapat sangat bervariasi.
+Seperti yang telah disebutkan, data ada di mana-mana. Penting untuk membedakan antara **terstruktur** dan **tidak terstruktur** representasi. Data terstruktur mengikuti skema yang telah ditentukan, sering kali berupa tabel atau kumpulan tabel. Konten tidak terstruktur, seperti prosa atau gambar, tidak secara langsung mengikuti skema tabular. **Semiterstruktur** data menggunakan fitur seperti bidang bernama atau tag tanpa harus memiliki satu tata letak tabel tetap yang sama. Sebuah file dapat berisi salah satu dari representasi ini.
 
 | Terstruktur                                                                   | Semi-terstruktur                                                                                | Tidak terstruktur                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Daftar orang beserta nomor teleponnya                                      | Halaman Wikipedia dengan tautan                                                                     | Teks Encyclopedia Britannica        |
-| Suhu di semua ruangan dalam gedung setiap menit selama 20 tahun terakhir | Kumpulan makalah ilmiah dalam format JSON beserta penulis, tanggal publikasi, dan abstraknya | Penyimpanan file bersama yang berisi dokumen perusahaan     |
-| Data usia dan jenis kelamin semua orang yang memasuki gedung                  | Halaman Internet                                                                                 | Rekaman video mentah dari kamera pengawas |
+| Daftar orang beserta nomor telepon mereka                                      | Halaman Wikipedia dengan tautan                                                                     | Teks Encyclopaedia Britannica        |
+| Suhu di semua ruangan sebuah gedung setiap menit selama 20 tahun terakhir | Kumpulan makalah ilmiah dalam format JSON yang berisi penulis, tanggal publikasi, dan abstrak | Folder bersama berisi dokumen perusahaan     |
+| Jumlah pengunjung yang memasuki gedung per jam                              | Halaman web                                                                                 | Gambar yang digunakan dengan izin             |
 
 ## Di Mana Mendapatkan Data
 
 Ada banyak sumber data dan mustahil untuk mencantumkan semuanya! Namun, mari kita sebutkan beberapa sumber umum tempat Anda dapat memperoleh data:
 
 * **Terstruktur**
-  - **Internet of Things** (IoT), termasuk data dari berbagai sensor seperti sensor suhu atau tekanan, menyediakan banyak data yang berguna. Misalnya, jika sebuah gedung perkantoran dilengkapi dengan sensor IoT, kita dapat mengontrol pemanas dan pencahayaan secara otomatis untuk meminimalkan biaya. 
-  - **Survei** yang kita minta pengguna isi setelah melakukan pembelian atau mengunjungi situs web.
-  - **Analisis perilaku** dapat, misalnya, membantu kita memahami seberapa jauh pengguna menjelajahi situs dan apa alasan umum mereka meninggalkan situs tersebut.
+  - **Internet of Things** (IoT), termasuk data dari berbagai sensor, seperti sensor suhu atau tekanan, menyediakan banyak data yang berguna. Misalnya, jika gedung perkantoran dilengkapi sensor IoT, kita dapat mengontrol pemanas dan pencahayaan secara otomatis untuk meminimalkan biaya. 
+  - **Survei** yang kami minta untuk diisi pengguna setelah pembelian atau setelah mengunjungi situs web.
+  - **Analisis perilaku** dapat, misalnya, membantu kita memahami seberapa jauh pengguna menjelajahi sebuah situs dan apa alasan umum mereka meninggalkan situs tersebut.
 * **Tidak terstruktur**
-  - **Teks** dapat menjadi sumber wawasan yang kaya, seperti **skor sentimen**, secara keseluruhan, atau untuk mengekstrak kata kunci dan makna semantik.
-  - **Gambar** atau **Video**. Video dari kamera pengawas dapat digunakan untuk memperkirakan kondisi lalu lintas di jalan dan memberi tahu orang tentang potensi kemacetan.
-  - Server web **Log** dapat digunakan untuk memahami halaman mana di situs kita yang paling sering dikunjungi dan berapa lama kunjungan berlangsung.
-* Semi-terstruktur
-  - **Jejaring Sosial** dalam bentuk graf dapat menjadi sumber data yang sangat baik tentang kepribadian pengguna dan potensi efektivitas penyebaran informasi.
-  - Ketika kita memiliki sekumpulan foto dari sebuah pesta, kita dapat mencoba mengekstrak data **Dinamika Kelompok** dengan membangun graf orang-orang yang berfoto bersama.
+  - **Teks** dapat menjadi sumber wawasan yang kaya, seperti skor **sentimen keseluruhan**, atau mengekstrak kata kunci dan makna semantik.
+  - **Gambar** atau **Video**. Video dari kamera pengawas dapat digunakan untuk memperkirakan lalu lintas di jalan dan memberi tahu orang-orang tentang potensi kemacetan.
+* **Semi-terstruktur**
+  - Server web **log**, seperti catatan JSON, dapat membantu menghitung permintaan ke berbagai halaman. Cap waktu permintaan saja tidak memberi tahu kita berapa lama seseorang membaca sebuah halaman.
+  - **Catatan jejaring sosial** dapat menggambarkan koneksi dan interaksi. Catatan tersebut tidak menetapkan kepribadian atau niat seseorang. Kumpulkan dan analisis data pribadi hanya untuk tujuan yang sesuai dan dengan izin.
 
 Dengan mengetahui berbagai kemungkinan sumber data, Anda dapat memikirkan berbagai skenario penerapan teknik ilmu data untuk lebih memahami situasi dan meningkatkan proses bisnis. 
 
@@ -100,28 +101,28 @@ Dalam Ilmu Data, kita berfokus pada tahapan perjalanan data berikut:
 <dl>
 <dt>1) Akuisisi Data</dt>
 <dd>
-Langkah pertama adalah mengumpulkan data. Dalam banyak kasus, proses ini dapat berlangsung sederhana, seperti data yang masuk ke basis data dari aplikasi web, tetapi terkadang kita perlu menggunakan teknik khusus. Misalnya, data dari sensor IoT dapat berjumlah sangat besar, sehingga sebaiknya menggunakan titik akhir penyangga seperti IoT Hub untuk mengumpulkan semua data sebelum diproses lebih lanjut.
+Langkah pertama adalah mengumpulkan data. Dalam banyak kasus, proses ini bisa berlangsung secara langsung, misalnya data dari aplikasi web masuk ke basis data. Namun, terkadang kita perlu menggunakan teknik khusus. Misalnya, data dari sensor IoT bisa sangat banyak, dan sebaiknya kita menggunakan endpoint penyangga seperti IoT Hub untuk mengumpulkan semua data sebelum diproses lebih lanjut.
 </dd>
 <dt>2) Penyimpanan Data</dt>
 <dd>
-Menyimpan data dapat menjadi tantangan, terutama jika kita membahas big data. Saat memutuskan cara menyimpan data, sebaiknya kita mengantisipasi cara melakukan kueri terhadap data tersebut di masa depan. Ada beberapa cara untuk menyimpan data:
+Menyimpan data bisa menjadi tantangan, terutama jika kita membahas data besar. Saat memutuskan cara menyimpan data, sebaiknya kita memperkirakan cara kita ingin mengkueri data tersebut nantinya. Data dapat disimpan dengan beberapa cara:
 <ul>
-<li>Basis data relasional menyimpan kumpulan tabel dan menggunakan bahasa khusus yang disebut SQL untuk melakukan kueri terhadapnya. Biasanya, tabel disusun dalam berbagai kelompok yang disebut skema. Dalam banyak kasus, kita perlu mengubah data dari bentuk aslinya agar sesuai dengan skema.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Basis data NoSQL</a> seperti <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, tidak memberlakukan skema pada data dan memungkinkan penyimpanan data yang lebih kompleks, misalnya dokumen JSON hierarkis atau graf. Namun, basis data NoSQL tidak memiliki kemampuan kueri selengkap SQL dan tidak dapat menegakkan integritas referensial, yaitu aturan tentang struktur data dalam tabel dan hubungan antar tabel.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> digunakan untuk menyimpan kumpulan data besar dalam bentuk mentah dan tidak terstruktur. Data lake sering digunakan untuk big data, ketika semua data tidak dapat dimuat dalam satu mesin dan harus disimpan serta diproses oleh klaster server. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> adalah format data yang sering digunakan bersama big data.</li> 
+<li>Basis data relasional menyimpan kumpulan tabel dan menggunakan bahasa khusus bernama SQL untuk menguerinya. Biasanya, tabel diatur ke dalam kelompok berbeda yang disebut skema. Dalam banyak kasus, kita perlu mengonversi data dari bentuk aslinya agar sesuai dengan skema.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> dapat menyimpan dokumen, pasangan kunci-nilai, graf, atau model lainnya. Misalnya, Azure Cosmos DB for NoSQL menyimpan dokumen JSON dan mendukung kueri mirip SQL. Validasi skema, penggabungan, dan batasan relasi berbeda-beda menurut produk; skema yang fleksibel tidak menghilangkan kebutuhan untuk memvalidasi data.</li>
+<li>Sebuah <a href="https://en.wikipedia.org/wiki/Data_lake">danau data</a> dapat menampung data terstruktur, semi-terstruktur, dan tidak terstruktur dalam bentuk aslinya atau yang telah diproses. Kumpulan data berukuran besar mungkin memerlukan pemrosesan terdistribusi. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, misalnya, adalah format berorientasi kolom untuk data tabular terstruktur yang sering disimpan di danau data.</li>
 </ul>
 </dd>
 <dt>3) Pemrosesan Data</dt>
 <dd>
-Ini adalah bagian paling menarik dari perjalanan data, yang melibatkan pengubahan data dari bentuk aslinya menjadi bentuk yang dapat digunakan untuk visualisasi/pelatihan model. Saat menangani data tidak terstruktur seperti teks atau gambar, kita mungkin perlu menggunakan teknik AI untuk mengekstrak <b>fitur</b> dari data, sehingga mengubahnya menjadi bentuk terstruktur.
+Inilah bagian paling menarik dalam perjalanan data, yang melibatkan konversi data dari bentuk aslinya menjadi bentuk yang dapat digunakan untuk visualisasi/pelatihan model. Saat menangani data tidak terstruktur seperti teks atau gambar, kita mungkin perlu menggunakan teknik AI untuk mengekstrak <b>fitur</b> dari data, sehingga mengubahnya menjadi bentuk terstruktur.
 </dd>
 <dt>4) Visualisasi / Wawasan Manusia</dt>
 <dd>
-Sering kali, untuk memahami data, kita perlu memvisualisasikannya. Dengan memiliki berbagai teknik visualisasi, kita dapat menemukan tampilan yang tepat untuk memperoleh wawasan. Ilmuwan data sering kali perlu "bermain dengan data", memvisualisasikannya berkali-kali dan mencari hubungan. Kita juga dapat menggunakan teknik statistik untuk menguji hipotesis atau membuktikan korelasi antara bagian-bagian data yang berbeda.   
+Sering kali, untuk memahami data, kita perlu memvisualisasikannya. Visualisasi yang berbeda dapat mengungkap pola, kesenjangan, atau nilai yang mengejutkan. Teknik statistik membantu menilai hipotesis dan mengukur keterkaitan, tetapi korelasi yang teramati tidak membuktikan sebab-akibat.
 </dd>
 <dt>5) Melatih model prediktif</dt>
 <dd>
-Karena tujuan akhir ilmu data adalah untuk dapat membuat keputusan berdasarkan data, kita dapat menggunakan teknik <a href="http://github.com/microsoft/ml-for-beginners">Pembelajaran Mesin</a> untuk membangun model prediktif. Kita kemudian dapat menggunakannya untuk membuat prediksi menggunakan kumpulan data baru dengan struktur yang serupa.
+Karena tujuan akhir ilmu data adalah memungkinkan pengambilan keputusan berdasarkan data, kita mungkin ingin menggunakan teknik <a href="http://github.com/microsoft/ml-for-beginners">Pembelajaran Mesin</a> untuk membangun model prediktif. Kita kemudian dapat menggunakannya untuk membuat prediksi dengan kumpulan data baru yang memiliki struktur serupa.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Kita dapat mulai dengan bertanya "Apa yang dapat didigitalisasi?" Cara paling se
 
 Saat mulai menganalisis hasil tes pilihan ganda, kita dapat mencoba menentukan konsep mana yang sulit dipahami siswa, lalu menggunakan informasi tersebut untuk meningkatkan konten. Untuk itu, kita perlu merancang tes sedemikian rupa sehingga setiap pertanyaan memetakan konsep atau bagian pengetahuan tertentu.
 
-Jika ingin membuat analisis yang lebih rumit lagi, kita dapat memplot waktu yang dibutuhkan untuk setiap modul berdasarkan kategori usia siswa. Kita mungkin menemukan bahwa untuk beberapa kategori usia, waktu yang dibutuhkan untuk menyelesaikan modul terlalu lama, atau siswa berhenti sebelum menyelesaikannya. Ini dapat membantu kita memberikan rekomendasi usia untuk modul tersebut dan meminimalkan ketidakpuasan orang akibat ekspektasi yang keliru.
+Kita juga dapat membandingkan pola penyelesaian di berbagai kondisi belajar, seperti jenis perangkat atau akses ke ruang belajar yang tenang, jika informasi tersebut dapat dikumpulkan secara tepat. Waktu penyelesaian saja tidak mengukur kemampuan: pengalaman sebelumnya, aksesibilitas, gangguan, dan konektivitas semuanya dapat memengaruhinya. Gabungkan pengukuran tersebut dengan masukan sukarela dari peserta didik sebelum mengubah kursus, alih-alih mengecualikan peserta didik berdasarkan usia atau kategori demografis lainnya.
+
+## Tujuan pembelajaran dan prasyarat
+
+Anda akan menjelaskan proses sains data, membedakan observasi dari kesimpulan yang beralasan, dan menelusuri contoh teks dari akuisisi hingga visualisasi. Statistik sebelumnya tidak diperlukan; Python dasar membantu untuk notebook opsional. Gunakan panduan [instalasi utama](../../INSTALLATION.md).
+
+Sebelum mengumpulkan data, tentukan tujuan, izin, dan periode penyimpanan. Analisis yang bermanfaat mungkin cukup berhenti pada visualisasi yang jelas atau pengambilan keputusan; melatih model prediktif tidak selalu diperlukan.
 
 ## 🚀 Tantangan
+
+### Penyiapan dan hasil yang diharapkan
+
+Ikuti panduan [instalasi root](../../INSTALLATION.md) dan instal persyaratannya sebelum memilih kernel notebook Anda. Jalankan setiap notebook dari direktorinya sendiri. Akses Wikipedia langsung diperlukan secara default; notebook menjelaskan cara menyediakan artikel HTML yang disimpan dengan `WIKIPEDIA_HTML` saat offline. Artikel yang tidak tersedia berarti langkah pengambilan data terhambat, bukan analisis berhasil dengan hasil kosong.
+
+Notebook ini menghasilkan teks artikel yang tidak kosong, skor kata kunci, diagram batang, dan awan kata di `outputs` (atau `COURSE_OUTPUT_DIR`). Notebook ini tidak pernah menimpa ilustrasi yang dilacak. Buku catatan [referensi](solution/notebook.ipynb) menganalisis Machine Learning; peringkat bergantung pada artikel yang diambil. Bandingkan setidaknya tiga frasa dan jelaskan mengapa skor kata kunci bukanlah kesimpulan ilmiah.
 
 Dalam tantangan ini, kita akan mencoba menemukan konsep yang relevan dengan bidang Ilmu Data dengan menelaah teks. Kita akan mengambil artikel Wikipedia tentang Ilmu Data, mengunduh dan memproses teksnya, lalu membuat awan kata seperti ini:
 

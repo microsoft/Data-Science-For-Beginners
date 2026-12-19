@@ -1,79 +1,87 @@
-# Pag-aambag sa Data Science para sa mga Nagsisimula
+# Pag-aambag sa Data Science for Beginners
 
-Salamat sa iyong interes na mag-ambag sa kurikulum ng Data Science para sa mga Nagsisimula! Bukas kami sa mga kontribusyon mula sa komunidad.
+Salamat sa interes mong mag-ambag sa kurikulum ng Data Science for Beginners! Tinatanggap namin ang mga kontribusyon mula sa komunidad.
 
-## Talaan ng Nilalaman
+## Talaan ng mga Nilalaman
 
-- [Code of Conduct](../..)
-- [Paano Ako Makakapag-ambag?](../..)
-- [Pagsisimula](../..)
-- [Mga Alituntunin sa Pag-aambag](../..)
-- [Proseso ng Pull Request](../..)
-- [Mga Alituntunin sa Estilo](../..)
-- [Kasunduan sa Lisensya ng Kontribyutor](../..)
+- [Kodigo ng Pag-uugali](#code-of-conduct)
+- [Paano Ako Makakapag-ambag?](#how-can-i-contribute)
+- [Pagsisimula](#getting-started)
+- [Mga Alituntunin sa Pag-aambag](#contribution-guidelines)
+- [Proseso ng Pull Request](#pull-request-process)
+- [Mga Alituntunin sa Estilo](#style-guidelines)
+- [Kasunduan sa Lisensya ng Kontributor](#contributor-license-agreement)
 
-## Code of Conduct
+## Kodigo ng Pag-uugali
 
-Ang proyektong ito ay gumagamit ng [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-Para sa karagdagang impormasyon, tingnan ang [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
-o makipag-ugnayan sa [opencode@microsoft.com](mailto:opencode@microsoft.com) para sa anumang karagdagang tanong o komento.
+Pinagtibay ng proyektong ito ang [Kodigo ng Pag-uugali ng Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/).
+Para sa higit pang impormasyon, tingnan ang [Mga Madalas Itanong tungkol sa Kodigo ng Pag-uugali](https://opensource.microsoft.com/codeofconduct/faq/)
+o makipag-ugnayan sa [opencode@microsoft.com](mailto:opencode@microsoft.com) kung mayroon pang mga tanong o komento.
 
 ## Paano Ako Makakapag-ambag?
 
-### Pag-uulat ng Mga Bug
+### Pag-uulat ng mga Bug
 
-Bago gumawa ng ulat ng bug, mangyaring suriin ang mga umiiral na isyu upang maiwasan ang mga duplicate. Kapag gumagawa ng ulat ng bug, isama ang mas maraming detalye hangga't maaari:
+Para sa mga tanong tungkol sa kurso o pagse-set up, magtanong sa
+[nakalaang channel sa Discord](https://aka.ms/foundry/discord).
+Para sa bug sa aralin o halimbawa na maaaring ulitin, tingnan muna ang mga kasalukuyang
+[isyu](https://github.com/microsoft/Data-Science-For-Beginners/issues) upang maiwasan ang mga duplicate.
+Kung hindi ka sigurado kung bug ang problema, magtanong sa Discord at ibahagi kung ano ang sinubukan mo.
+Kapag gumagawa ng ulat ng bug, magsama ng maraming detalye hangga't maaari:
 
-- **Gumamit ng malinaw at deskriptibong pamagat**
-- **Ilarawan ang eksaktong mga hakbang upang maulit ang problema**
-- **Magbigay ng mga tiyak na halimbawa** (mga code snippet, screenshot)
-- **Ilarawan ang napansin mong pag-uugali at ang inaasahan mo**
+- **Gumamit ng malinaw at naglalarawang pamagat**
+- **Ilarawan ang eksaktong mga hakbang para muling magawa ang problema**
+- **Magbigay ng mga partikular na halimbawa** (mga snippet ng code, screenshot)
+- **Ilarawan ang naobserbahan mong gawi at ang inaasahan mo**
 - **Isama ang mga detalye ng iyong kapaligiran** (OS, bersyon ng Python, browser)
 
-### Pagsasagawa ng Mga Mungkahi
+Huwag magsama ng mga kredensyal o pribadong data sa mga ulat o screenshot. Iulat nang pribado ang mga pinaghihinalaang
+kahinaan sa seguridad gaya ng inilalarawan sa [SECURITY.md](SECURITY.md).
 
-Malugod naming tinatanggap ang mga mungkahi para sa pagpapabuti! Kapag nagmumungkahi ng mga enhancement:
+### Magrungkahi ng mga Pagpapahusay
 
-- **Gumamit ng malinaw at deskriptibong pamagat**
-- **Magbigay ng detalyadong paglalarawan ng mungkahi**
-- **Ipaliwanag kung bakit magiging kapaki-pakinabang ang enhancement na ito**
-- **Banggitin ang anumang katulad na tampok sa ibang mga proyekto, kung naaangkop**
+Tinatanggap ang mga mungkahi para sa pagpapahusay! Kapag nagmumungkahi ng mga pagpapahusay:
+
+- **Gumamit ng malinaw at naglalarawang pamagat**
+- **Magbigay ng detalyadong paglalarawan ng iminumungkahing pagpapahusay**
+- **Ipaliwanag kung bakit magiging kapaki-pakinabang ang pagpapahusay na ito**
+- **Ilista ang mga katulad na feature sa iba pang proyekto, kung mayroon**
 
 ### Pag-aambag sa Dokumentasyon
 
-Palaging pinahahalagahan ang mga pagpapabuti sa dokumentasyon:
+Palaging pinahahalagahan ang mga pagpapahusay sa dokumentasyon:
 
-- **Ayusin ang mga typo at gramatikal na error**
-- **Pagandahin ang kalinawan ng mga paliwanag**
+- **Itama ang mga maling baybay at pagkakamali sa gramatika**
+- **Gawing mas malinaw ang mga paliwanag**
 - **Magdagdag ng nawawalang dokumentasyon**
-- **I-update ang mga lumang impormasyon**
-- **Magdagdag ng mga halimbawa o use case**
+- **I-update ang lipas na impormasyon**
+- **Magdagdag ng mga halimbawa o sitwasyon ng paggamit**
 
 ### Pag-aambag ng Code
 
-Malugod naming tinatanggap ang mga kontribusyon sa code kabilang ang:
+Tinatanggap namin ang mga kontribusyon sa code, kabilang ang:
 
-- **Mga bagong aralin o ehersisyo**
-- **Pag-aayos ng mga bug**
-- **Pagpapabuti sa mga umiiral na notebook**
+- **Mga bagong aralin o pagsasanay**
+- **Mga pag-aayos ng bug**
+- **Mga pagpapahusay sa mga kasalukuyang notebook**
 - **Mga bagong dataset o halimbawa**
-- **Mga enhancement sa quiz application**
+- **Mga pagpapahusay sa quiz application**
 
 ## Pagsisimula
 
 ### Mga Kinakailangan
 
-Bago mag-ambag, tiyakin na mayroon ka ng:
+Bago mag-ambag, tiyaking mayroon ka ng:
 
 1. Isang GitHub account
-2. Git na naka-install sa iyong sistema
-3. Python 3.7+ at Jupyter na naka-install
+2. Naka-install na Git sa iyong system
+3. Python 3.12 o 3.13 at ang root `requirements.txt` environment para sa mga lokal na aralin sa Python
 4. Node.js at npm (para sa mga kontribusyon sa quiz app)
-5. Pamilyar sa istruktura ng kurikulum
+5. Pagkaunawa sa estruktura ng kurikulum
 
-Tingnan ang [INSTALLATION.md](INSTALLATION.md) para sa detalyadong mga tagubilin sa setup.
+Tingnan ang [INSTALLATION.md](INSTALLATION.md) para sa detalyadong mga tagubilin sa pagse-set up.
 
-### Fork at Clone
+### I-fork at I-clone
 
 1. **I-fork ang repository** sa GitHub
 2. **I-clone ang iyong fork** nang lokal:
@@ -88,7 +96,7 @@ Tingnan ang [INSTALLATION.md](INSTALLATION.md) para sa detalyadong mga tagubilin
 
 ### Gumawa ng Branch
 
-Gumawa ng bagong branch para sa iyong trabaho:
+Gumawa ng bagong branch para sa iyong gawain:
 
 ```bash
 git checkout -b feature/your-feature-name
@@ -96,47 +104,48 @@ git checkout -b feature/your-feature-name
 git checkout -b fix/your-bug-fix
 ```
 
-Mga convention sa pangalan ng branch:
-- `feature/` - Mga bagong tampok o aralin
-- `fix/` - Pag-aayos ng mga bug
+Mga kumbensiyon sa pagbibigay-pangalan sa branch:
+
+- `feature/` - Mga bagong feature o aralin
+- `fix/` - Mga pag-aayos ng bug
 - `docs/` - Mga pagbabago sa dokumentasyon
-- `refactor/` - Pag-refactor ng code
+- `refactor/` - Muling pagsasaayos ng code
 
 ## Mga Alituntunin sa Pag-aambag
 
 ### Para sa Nilalaman ng Aralin
 
-Kapag nag-aambag ng mga aralin o binabago ang mga umiiral na:
+Kapag nag-aambag ng mga aralin o nagbabago ng mga kasalukuyan:
 
-1. **Sundin ang umiiral na istruktura**:
+1. **Sundin ang kasalukuyang estruktura**:
    - README.md na may nilalaman ng aralin
-   - Jupyter notebook na may mga ehersisyo
-   - Assignment (kung naaangkop)
-   - Link sa pre at post quizzes
+   - Jupyter notebook na may mga pagsasanay
+   - Takdang-aralin (kung naaangkop)
+   - Link sa mga pagsusulit bago at pagkatapos ng aralin
 
 2. **Isama ang mga elementong ito**:
-   - Malinaw na layunin sa pag-aaral
-   - Hakbang-hakbang na mga paliwanag
+   - Malinaw na mga layunin sa pagkatuto
+   - Mga paliwanag na sunod-sunod ang mga hakbang
    - Mga halimbawa ng code na may mga komento
-   - Mga ehersisyo para sa pagsasanay
+   - Mga pagsasanay para sa praktis
    - Mga link sa karagdagang mapagkukunan
 
-3. **Tiyakin ang accessibility**:
-   - Gumamit ng malinaw, simpleng wika
+3. **Tiyaking naa-access ito**:
+   - Gumamit ng malinaw at payak na wika
    - Magbigay ng alt text para sa mga larawan
-   - Isama ang mga komento sa code
-   - Isaalang-alang ang iba't ibang estilo ng pag-aaral
+   - Magsama ng mga komento sa code
+   - Isaalang-alang ang iba't ibang estilo ng pagkatuto
 
-### Para sa Jupyter Notebooks
+### Para sa mga Jupyter Notebook
 
 1. **I-clear ang lahat ng output** bago mag-commit:
    ```bash
    jupyter nbconvert --clear-output --inplace notebook.ipynb
    ```
 
-2. **Isama ang mga markdown cell** na may mga paliwanag
+2. **Magsama ng mga markdown cell** na may mga paliwanag
 
-3. **Gumamit ng pare-parehong format**:
+3. **Gumamit ng pare-parehong pag-format**:
    ```python
    # Import libraries at the top
    import pandas as pd
@@ -148,11 +157,11 @@ Kapag nag-aambag ng mga aralin o binabago ang mga umiiral na:
    # Follow PEP 8 style guidelines
    ```
 
-4. **Subukan ang iyong notebook** nang buo bago isumite
+4. **Subukan nang lubusan ang iyong notebook** bago isumite
 
 ### Para sa Python Code
 
-Sundin ang [PEP 8](https://www.python.org/dev/peps/pep-0008/) na mga alituntunin sa estilo:
+Sundin ang mga alituntunin sa estilo ng [PEP 8](https://www.python.org/dev/peps/pep-0008/) :
 
 ```python
 # Good practices
@@ -170,14 +179,14 @@ def calculate_mean(data):
     return sum(data) / len(data)
 ```
 
-### Para sa Mga Kontribusyon sa Quiz App
+### Para sa mga Kontribusyon sa Quiz App
 
 Kapag binabago ang quiz application:
 
 1. **Subukan nang lokal**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
 
@@ -186,22 +195,22 @@ Kapag binabago ang quiz application:
    npm run lint
    ```
 
-3. **Mag-build nang matagumpay**:
+3. **Tiyaking matagumpay ang build**:
    ```bash
    npm run build
    ```
 
-4. **Sundin ang Vue.js style guide** at umiiral na mga pattern
+4. **Sundin ang gabay sa estilo ng Vue.js** at ang mga kasalukuyang padron
 
-### Para sa Mga Pagsasalin
+### Para sa mga Pagsasalin
 
 Kapag nagdaragdag o nag-a-update ng mga pagsasalin:
 
-1. Sundin ang istruktura sa folder na `translations/`
+1. Sundin ang estruktura sa `translations/` folder
 2. Gamitin ang code ng wika bilang pangalan ng folder (hal., `fr` para sa French)
-3. Panatilihin ang parehong istruktura ng file tulad ng bersyong Ingles
+3. Panatilihin ang kaparehong estruktura ng file gaya ng bersiyong Ingles
 4. I-update ang mga link ng quiz upang isama ang parameter ng wika: `?loc=fr`
-5. Subukan ang lahat ng link at format
+5. Subukan ang lahat ng link at pag-format
 
 ## Proseso ng Pull Request
 
@@ -215,9 +224,9 @@ Kapag nagdaragdag o nag-a-update ng mga pagsasalin:
 
 2. **Subukan ang iyong mga pagbabago**:
    - Patakbuhin ang lahat ng binagong notebook
-   - Subukan ang quiz app kung binago
-   - Tiyakin na gumagana ang lahat ng link
-   - Suriin ang spelling at gramatika
+   - Subukan ang quiz app kung binago ito
+   - Tiyaking gumagana ang lahat ng link
+   - Suriin kung may mga pagkakamali sa baybay at gramatika
 
 3. **I-commit ang iyong mga pagbabago**:
    ```bash
@@ -226,17 +235,17 @@ Kapag nagdaragdag o nag-a-update ng mga pagsasalin:
    ```
    
    Sumulat ng malinaw na mga mensahe ng commit:
-   - Gumamit ng present tense ("Magdagdag ng tampok" hindi "Nagdagdag ng tampok")
-   - Gumamit ng imperative mood ("Ilipat ang cursor sa..." hindi "Inililipat ang cursor sa...")
-   - Limitahan ang unang linya sa 72 karakter
-   - Banggitin ang mga isyu at pull request kung naaangkop
+   - Gumamit ng pangkasalukuyang panahunan ("Add feature" sa halip na "Added feature")
+   - Gumamit ng pautos na pananalita ("Move cursor to..." sa halip na "Moves cursor to...")
+   - Limitahan sa 72 karakter ang unang linya
+   - Banggitin ang mga isyu at pull request kung may kaugnayan
 
 4. **I-push sa iyong fork**:
    ```bash
    git push origin feature/your-feature-name
    ```
 
-### Paglikha ng Pull Request
+### Paggawa ng Pull Request
 
 1. Pumunta sa [repository](https://github.com/microsoft/Data-Science-For-Beginners)
 2. I-click ang "Pull requests" → "New pull request"
@@ -246,39 +255,40 @@ Kapag nagdaragdag o nag-a-update ng mga pagsasalin:
 
 ### Format ng Pamagat ng PR
 
-Gumamit ng malinaw, deskriptibong pamagat na sumusunod sa format na ito:
+Gumamit ng malinaw at naglalarawang mga pamagat na sumusunod sa format na ito:
 
-```
+```text
 [Component] Brief description
 ```
 
 Mga halimbawa:
-- `[Lesson 7] Ayusin ang error sa import ng Python notebook`
-- `[Quiz App] Magdagdag ng German na pagsasalin`
-- `[Docs] I-update ang README na may bagong mga kinakailangan`
-- `[Fix] Itama ang landas ng data sa aralin ng visualization`
 
-### Deskripsyon ng PR
+- `[Lesson 7] Fix Python notebook import error`
+- `[Quiz App] Add German translation`
+- `[Docs] Update README with new prerequisites`
+- `[Fix] Correct data path in visualization lesson`
 
-Isama sa iyong deskripsyon ng PR:
+### Paglalarawan ng PR
+
+Isama sa paglalarawan ng iyong PR ang:
 
 - **Ano**: Anong mga pagbabago ang ginawa mo?
-- **Bakit**: Bakit kinakailangan ang mga pagbabagong ito?
+- **Bakit**: Bakit kailangan ang mga pagbabagong ito?
 - **Paano**: Paano mo ipinatupad ang mga pagbabago?
 - **Pagsubok**: Paano mo sinubukan ang mga pagbabago?
-- **Mga Screenshot**: Isama ang mga screenshot para sa mga visual na pagbabago
-- **Mga Kaugnay na Isyu**: I-link ang mga kaugnay na isyu (hal., "Fixes #123")
+- **Mga Screenshot**: Magsama ng mga screenshot para sa mga pagbabagong nakikita
+- **Mga Kaugnay na Isyu**: Mag-link sa mga kaugnay na isyu (hal., "Inaayos ang #123")
 
-### Proseso ng Review
+### Proseso ng Pagsusuri
 
-1. **Automated checks** ang tatakbo sa iyong PR
-2. **Susuriin ng mga maintainer** ang iyong kontribusyon
-3. **Tugunan ang feedback** sa pamamagitan ng paggawa ng karagdagang mga commit
-4. Kapag naaprubahan, **i-merge ng maintainer** ang iyong PR
+1. **Awtomatikong tatakbo ang mga pagsusuri** sa iyong PR
+2. **Susuriin ng mga tagapangasiwa** ang iyong kontribusyon
+3. **Tugunan ang mga puna** sa pamamagitan ng paggawa ng mga karagdagang commit
+4. Kapag naaprubahan na, isang **tagapangasiwa ang magsasama sa pangunahing sangay** ng iyong PR
 
-### Pagkatapos Ma-merge ang Iyong PR
+### Pagkatapos Magsama sa Pangunahing Sangay ang Iyong PR
 
-1. Tanggalin ang iyong branch:
+1. Burahin ang iyong branch:
    ```bash
    git branch -d feature/your-feature-name
    git push origin --delete feature/your-feature-name
@@ -295,23 +305,23 @@ Isama sa iyong deskripsyon ng PR:
 
 ### Markdown
 
-- Gumamit ng pare-parehong antas ng heading
-- Isama ang mga blankong linya sa pagitan ng mga seksyon
-- Gumamit ng mga code block na may mga specifier ng wika:
+- Gumamit ng pare-parehong mga antas ng heading
+- Mag-iwan ng mga blangkong linya sa pagitan ng mga seksyon
+- Gumamit ng mga bloke ng code na may mga pantukoy ng wika:
   ````markdown
   ```python
   import pandas as pd
   ```
   ````
-- Magdagdag ng alt text sa mga larawan: `![Alt text](../../translated_images/tl/image.4ee84a82b5e4c9e6651b13fd27dcf615e427ec584929f2cef7167aa99151a77a.png)`
-- Panatilihin ang makatwirang haba ng linya (mga 80-100 karakter)
+- Magdagdag ng alt text sa mga larawan: `![Alt text](image.png)`
+- Panatilihing makatuwiran ang haba ng mga linya (humigit-kumulang 80–100 karakter)
 
 ### Python
 
-- Sundin ang PEP 8 style guide
-- Gumamit ng makabuluhang pangalan ng variable
+- Sundin ang gabay sa estilo ng PEP 8
+- Gumamit ng makahulugang mga pangalan ng variable
 - Magdagdag ng mga docstring sa mga function
-- Isama ang mga type hint kung naaangkop:
+- Magsama ng mga type hint kung naaangkop:
   ```python
   def process_data(df: pd.DataFrame) -> pd.DataFrame:
       """Process the input dataframe."""
@@ -320,40 +330,43 @@ Isama sa iyong deskripsyon ng PR:
 
 ### JavaScript/Vue.js
 
-- Sundin ang Vue.js 2 style guide
-- Gumamit ng ESLint configuration na ibinigay
-- Sumulat ng modular, reusable na mga component
-- Magdagdag ng mga komento para sa kumplikadong lohika
+- Sundin ang mga kasalukuyang padron ng component sa Vue.js 3
+- Gamitin ang ibinigay na konfigurasyon ng ESLint
+- Sumulat ng mga modular at muling magagamit na component
+- Magdagdag ng mga komento para sa masalimuot na lohika
 
-### Organisasyon ng File
+### Pag-aayos ng mga File
 
-- Panatilihin ang magkakaugnay na mga file na magkakasama
-- Gumamit ng deskriptibong pangalan ng file
-- Sundin ang umiiral na istruktura ng direktoryo
-- Huwag mag-commit ng mga hindi kinakailangang file (.DS_Store, .pyc, node_modules, atbp.)
+- Pagsama-samahin ang magkakaugnay na mga file
+- Gumamit ng mga mapaglarawang pangalan ng file
+- Sundin ang kasalukuyang estruktura ng direktoryo
+- Huwag mag-commit ng mga hindi kailangang file (.DS_Store, .pyc, node_modules, atbp.)
 
-## Kasunduan sa Lisensya ng Kontribyutor
+## Kasunduan sa Lisensya ng Kontributor
 
-Malugod na tinatanggap ng proyektong ito ang mga kontribusyon at mungkahi. Karamihan sa mga kontribusyon ay nangangailangan sa iyo na
-sumang-ayon sa isang Contributor License Agreement (CLA) na nagsasaad na mayroon kang karapatang,
-at aktwal na ginagawa, ibigay sa amin ang mga karapatan na gamitin ang iyong kontribusyon. Para sa mga detalye, bisitahin ang
+Tinatanggap ng proyektong ito ang mga kontribusyon at mungkahi. Karamihan sa mga kontribusyon ay nangangailangan na
+sumang-ayon ka sa isang Kasunduan sa Lisensya ng Kontributor (CLA) na nagsasaad na may karapatan kang
+at talagang ipinagkakaloob mo sa amin ang mga karapatang gamitin ang iyong kontribusyon. Para sa mga detalye, bisitahin ang
 https://cla.microsoft.com.
 
-Kapag nagsumite ka ng pull request, awtomatikong matutukoy ng CLA-bot kung kailangan mong
-magbigay ng CLA at palamutihan ang PR nang naaangkop (hal., label, komento). Sundin lamang ang
-mga tagubilin na ibinigay ng bot. Kailangan mo lamang gawin ito nang isang beses sa lahat ng mga repository na gumagamit ng aming CLA.
+Kapag nagsumite ka ng pull request, awtomatikong tutukuyin ng CLA-bot kung kailangan mong
+magbigay ng CLA at lalagyan nito ng naaangkop na detalye ang PR (hal., label, komento). Sundin lamang ang
+mga tagubiling ibibigay ng bot. Isang beses mo lang ito kailangang gawin para sa lahat ng repository na gumagamit ng aming CLA.
 
-## Mga Tanong?
+## May mga Tanong?
 
-- Suriin ang aming [Discord Channel #data-science-for-beginners](https://aka.ms/ds4beginners/discord)
-- Sumali sa aming [Discord community](https://aka.ms/ds4beginners/discord)
-- Suriin ang mga umiiral na [issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) at [pull requests](https://github.com/microsoft/Data-Science-For-Beginners/pulls)
+Para sa tulong tungkol sa kurso o pagse-set up, magtanong sa
+[nakalaang channel sa Discord](https://aka.ms/foundry/discord).
+Tingnan ang [SUPPORT.md](SUPPORT.md) para sa mga gabay sa pagse-set up at
+mga tagubilin sa pag-uulat ng mga bug na maaaring ulitin o paghiling ng mga feature.
 
 ## Salamat!
 
-Ang iyong mga kontribusyon ay nagpapabuti sa kurikulum para sa lahat. Salamat sa paglalaan ng oras upang mag-ambag!
+Dahil sa mga kontribusyon mo, mas napapabuti ang kurikulum na ito para sa lahat. Salamat sa paglalaan ng oras para mag-ambag!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, mangyaring tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

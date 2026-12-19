@@ -1,316 +1,380 @@
-# Adattudomány a felhőben: Az "Azure ML SDK" módszer
+# Adattudomány a felhőben: Azure Machine Learning SDK v2
 
-|![ Sketchnote készítette: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/19-DataScience-Cloud.177b38fb86301fc6.webp)|
-|:---:|
-| Adattudomány a felhőben: Azure ML SDK - _Sketchnote készítette: [@nitya](https://twitter.com/nitya)_ |
+## Bevezetés
 
-Tartalomjegyzék:
+A 18. leckében az Azure Machine Learning Studióval írtál le egy betanítási
+kísérletet. Itt ugyanezt a klasszikus táblázatos osztályozási feladatot írod le
+Pythonban. A platform továbbra is **Azure Machine Learning**, nem pedig egy másik AI
+szolgáltatás.
 
-- [Adattudomány a felhőben: Az "Azure ML SDK" módszer](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Előadás előtti kvíz](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [1. Bevezetés](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.1 Mi az az Azure ML SDK?](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.2 Szívelégtelenség előrejelzési projekt és adathalmaz bemutatása](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [2. Modell betanítása az Azure ML SDK-val](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.1 Azure ML munkaterület létrehozása](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.2 Számítási példány létrehozása](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.3 Az adathalmaz betöltése](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.4 Jegyzetfüzetek létrehozása](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.5 Modell betanítása](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.1 Munkaterület, kísérlet, számítási fürt és adathalmaz beállítása](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.2 AutoML konfiguráció és betanítás](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [3. Modell telepítése és végpont fogyasztása az Azure ML SDK-val](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.1 A legjobb modell mentése](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.2 Modell telepítése](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.3 Végpont fogyasztása](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [🚀 Kihívás](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Előadás utáni kvíz](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Áttekintés és önálló tanulás](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Feladat](../../../../5-Data-Science-In-Cloud/19-Azure)
+Kezdd helyben: bejelentkezés és költségek nélkül ellenőrizheted az adatokat és hozhatsz létre SDK-objektumokat. A betanítás és az opcionális üzembe helyezés külön, kifejezetten
+engedélyezett lépések.
+Az offline ellenőrzések nem bizonyítják, hogy egy felhőbeli feladat vagy végpont **működik
+..**
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/36)
+[Óra előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/36)
 
-## 1. Bevezetés
+## Tanulási célok
 
-### 1.1 Mi az az Azure ML SDK?
+Az életciklus adatgyűjtési, elemzési és karbantartási szakaszait Azure ML-eszközökhöz
+kapcsolod. A verzió egy elnevezett pillanatfelvétel, amely lehetővé teszi
+annak azonosítását, hogy mely bemenetek hoztak létre egy eredményt.
 
-Az adattudósok és mesterséges intelligencia fejlesztők az Azure Machine Learning SDK-t használják gépi tanulási munkafolyamatok létrehozására és futtatására az Azure Machine Learning szolgáltatással. A szolgáltatással bármilyen Python környezetben dolgozhatunk, beleértve a Jupyter Notebookokat, a Visual Studio Code-ot vagy a kedvenc Python IDE-nket.
+A lecke végére előkészíthetsz egy adatszivárgást elkerülő adathalmaz-felosztást, leírhatsz egy korlátozott AutoML
+feladatot, nyomon követheted az adatok, a/feladat, a/környezet és a/modell leszármazási láncát, valamint elmagyarázhatod, hogyan tesztelhető és
+távolítható el egy opcionális, hitelesített felügyelt végpont.
 
-Az SDK főbb területei:
+## Az alapok
 
-- Az adathalmazok felfedezése, előkészítése és életciklusuk kezelése a gépi tanulási kísérletek során.
-- Felhőalapú erőforrások kezelése a kísérletek monitorozásához, naplózásához és szervezéséhez.
-- Modellek betanítása helyben vagy felhőalapú erőforrásokkal, beleértve a GPU-gyorsított modellbetanítást.
-- Automatikus gépi tanulás használata, amely konfigurációs paramétereket és betanítási adatokat fogad. Ez automatikusan iterál az algoritmusok és hiperparaméterek beállításain, hogy megtalálja a legjobb modellt az előrejelzésekhez.
-- Webszolgáltatások telepítése, amelyek a betanított modelleket RESTful szolgáltatásokként teszik elérhetővé bármely alkalmazás számára.
+A célváltozó `DEATH_EVENT` jelentése: **a szívelégtelenségben szenvedő betegek körében a követési időszak alatti halálozás
+.**. Nem szívrohamot vagy a szívelégtelenség kialakulását jelenti. Ez a
+kis, múltbeli adathalmaz oktatási célokat szolgál, nem diagnózisra, triázsra vagy kezelésre való.
+A változó hosszúságú követési időszakok és a kiválasztott populáció korlátozzák az általánosíthatóságot.
 
-[További információ az Azure Machine Learning SDK-ról](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+A `time` (követési időtartamot) kihagyjuk a prediktorok közül, mert az nem ismert a
+tervezett kiindulási előrejelzés időpontjában. A kihagyása nem teszi ezt a gyakorlatot
+validált klinikai modellé. Lásd a [18. leckét](../18-Low-Code/README.md) a
+jellemzők jelentéséért, a forrásmegjelölésért és a Studio megfelelő beállításaiért.
 
-Az [előző leckében](../18-Low-Code/README.md) megvizsgáltuk, hogyan lehet modellt betanítani, telepíteni és használni alacsony kódú/nem kódolt módon. A szívelégtelenség adathalmazt használtuk egy szívelégtelenség előrejelzési modell létrehozásához. Ebben a leckében ugyanezt fogjuk megtenni, de az Azure Machine Learning SDK használatával.
-
-![projekt-séma](../../../../5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG)
-
-### 1.2 Szívelégtelenség előrejelzési projekt és adathalmaz bemutatása
-
-A szívelégtelenség előrejelzési projekt és adathalmaz bemutatását [itt találod](../18-Low-Code/README.md).
-
-## 2. Modell betanítása az Azure ML SDK-val
-
-### 2.1 Azure ML munkaterület létrehozása
-
-Egyszerűség kedvéért egy Jupyter notebookban fogunk dolgozni. Ez azt feltételezi, hogy már rendelkezel egy munkaterülettel és egy számítási példánnyal. Ha már van munkaterületed, közvetlenül a **2.3 Jegyzetfüzet létrehozása** szakaszra ugorhatsz.
-
-Ha még nincs, kövesd az utasításokat az **Azure ML munkaterület létrehozása** szakaszban az [előző leckében](../18-Low-Code/README.md).
-
-### 2.2 Számítási példány létrehozása
-
-Az [Azure ML munkaterületen](https://ml.azure.com/), amelyet korábban létrehoztunk, menj a Compute menüpontra, ahol láthatod a különböző számítási erőforrásokat.
-
-![számítási-példány-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/compute-instance-1.PNG)
-
-Hozzunk létre egy számítási példányt egy Jupyter notebook biztosításához.  
-1. Kattints az + Új gombra.  
-2. Adj nevet a számítási példánynak.  
-3. Válaszd ki az opciókat: CPU vagy GPU, VM méret és magok száma.  
-4. Kattints a Létrehozás gombra.
-
-Gratulálok, most létrehoztál egy számítási példányt! Ezt a példányt fogjuk használni a jegyzetfüzet létrehozásához a [Jegyzetfüzetek létrehozása szakaszban](../../../../5-Data-Science-In-Cloud/19-Azure).
-
-### 2.3 Az adathalmaz betöltése
-
-Ha még nem töltötted fel az adathalmazt, nézd meg az [előző leckében](../18-Low-Code/README.md) a **2.3 Az adathalmaz betöltése** szakaszt.
-
-### 2.4 Jegyzetfüzetek létrehozása
-
-> **_MEGJEGYZÉS:_** A következő lépéshez létrehozhatsz egy új jegyzetfüzetet a semmiből, vagy feltöltheted az [általunk létrehozott jegyzetfüzetet](../../../../5-Data-Science-In-Cloud/19-Azure/notebook.ipynb) az Azure ML Stúdióba. A feltöltéshez egyszerűen kattints a "Jegyzetfüzet" menüpontra, és töltsd fel a jegyzetfüzetet.
-
-A jegyzetfüzetek nagyon fontosak az adattudományi folyamatban. Használhatók feltáró adatelemzéshez (EDA), számítási fürt hívásához modell betanításához, vagy következtetési fürt hívásához végpont telepítéséhez.
-
-Jegyzetfüzet létrehozásához szükségünk van egy számítási csomópontra, amely a Jupyter notebook példányt szolgáltatja. Térj vissza az [Azure ML munkaterületre](https://ml.azure.com/), és kattints a Számítási példányokra. A számítási példányok listájában látnod kell az [előzőleg létrehozott példányt](../../../../5-Data-Science-In-Cloud/19-Azure).
-
-1. Az Alkalmazások szakaszban kattints a Jupyter opcióra.  
-2. Pipáld ki az "Igen, megértettem" négyzetet, majd kattints a Folytatás gombra.  
-![jegyzetfüzet-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-1.PNG)  
-3. Ez egy új böngészőfület nyit meg a Jupyter notebook példányoddal. Kattints az "Új" gombra egy jegyzetfüzet létrehozásához.  
-
-![jegyzetfüzet-2](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-2.PNG)
-
-Most, hogy van egy jegyzetfüzetünk, elkezdhetjük a modell betanítását az Azure ML SDK-val.
-
-### 2.5 Modell betanítása
-
-Először is, ha bármikor kétséged támad, nézd meg az [Azure ML SDK dokumentációját](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Ez tartalmazza az összes szükséges információt azokról a modulokról, amelyeket ebben a leckében látni fogunk.
-
-#### 2.5.1 Munkaterület, kísérlet, számítási fürt és adathalmaz beállítása
-
-A `workspace` betöltéséhez a konfigurációs fájlból használd a következő kódot:
-
-```python
-from azureml.core import Workspace
-ws = Workspace.from_config()
+```text
+source CSV + checksum → fixed train/test split → versioned training data
+                                            → AutoML parent/child jobs
+                                            → resolved training environment
+                                            → versioned MLflow model
+                                            → optional HTTPS deployment
 ```
 
-Ez egy `Workspace` típusú objektumot ad vissza, amely a munkaterületet képviseli. Ezután létre kell hoznod egy `experiment`-et a következő kóddal:
+## 1. Helyi környezet előkészítése
 
-```python
-from azureml.core import Experiment
-experiment_name = 'aml-experiment'
-experiment = Experiment(ws, experiment_name)
+A jegyzetfüzetekhez használd a kurzus Python-környezetét. Telepítsd a további
+[felhőprofil](../../../../5-Data-Science-In-Cloud/19-Azure/requirements.txt) csomagot elkülönített környezetbe, ne a
+éles alkalmazást futtató környezetbe. A Python 3.10–3.13 megfelel ezeknek a
+klienscsomag-követelményeknek; a távolról felügyelt AutoML betanítási környezet
+ettől különbözik.
+
+A 2026. december 11-én ellenőrzött stabil, nyilvános kiadások **a következők:** .
+`azure-ai-ml==1.35.2` és `azure-identity==1.27.1`. Az „SDK v2” az API-generációt jelöli;
+a csomag `1.x` verziója **nem** teszi azt SDK v1-gyé. Az elavult
+`azureml.core`/`azureml-sdk` útvonalat nem használjuk. Ne másold ennek `AutoMLConfig`,
+`AciWebservice` vagy `Model.deploy` példáit ebbe a jegyzetfüzetbe.
+
+A `5-Data-Science-In-Cloud/19-Azure`:
+
+```console
+python -m pip install -r requirements.txt
+python -m unittest discover -s . -p test_cloud_workflow.py -v
 ```
 
-Egy kísérlet lekéréséhez vagy létrehozásához a munkaterületen belül a kísérlet nevét kell megadnod. A kísérlet neve 3-36 karakter hosszú lehet, betűvel vagy számmal kell kezdődnie, és csak betűket, számokat, aláhúzásokat és kötőjeleket tartalmazhat. Ha a kísérlet nem található a munkaterületen, egy új kísérlet jön létre.
+Ezek a tesztek tényleges SDK-entitásokat hoznak létre és szerializálnak, hálózati kapcsolat nélkül.
+A hibás pontozási bemeneteket is elutasítják. Nem hitelesítenek, nem küldenek be
+feladatokat, és nem ellenőrzik a szolgáltatásengedélyeket.
 
-Most hozz létre egy számítási fürtöt a betanításhoz a következő kóddal. Ez a lépés néhány percet igénybe vehet.
+### Az adatok beszerzése és előkészítése
 
-```python
-from azureml.core.compute import AmlCompute
+Töltsd le az [UCI Heart Failure Clinical Records ZIP-fájlt](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)
+és csomagold ki `heart_failure_clinical_records_dataset.csv` a `artifacts/source`.
+Másik lehetőségként szerezd be ugyanazokat a bájtokat a [kurzus Kaggle-tükréről](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
+Ne tölts fel személyes betegadatokat. A forrásbájtok SHA-256-ellenőrzőösszegét ezzel vetettük össze:
 
-aml_name = "heart-f-cluster"
-try:
-    aml_compute = AmlCompute(ws, aml_name)
-    print('Found existing AML compute context.')
-except:
-    print('Creating new AML compute context.')
-    aml_config = AmlCompute.provisioning_configuration(vm_size = "Standard_D2_v2", min_nodes=1, max_nodes=3)
-    aml_compute = AmlCompute.create(ws, name = aml_name, provisioning_configuration = aml_config)
-    aml_compute.wait_for_completion(show_output = True)
-
-cts = ws.compute_targets
-compute_target = cts[aml_name]
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
 ```
 
-Az adathalmazt a munkaterületből az adathalmaz nevének megadásával kérheted le az alábbi módon:
+Az [előkészítő szkript](../../../../5-Data-Science-In-Cloud/19-Azure/cloud_workflow.py) ellenőrzi ezt az ellenőrzőösszeget, a 13 forrásoszlopot, a véges numerikus értékeket, a 299 sort és a célváltozó értékeinek darabszámát:
+239 sort a tanítóhalmazban és 60-at a teszthalmazban, egy-egy (203 nulla, 96 egy).
+Egy eltérő letöltést ki kell vizsgálni, nem szabad észrevétlenül 1-es verzióként elfogadni.
 
-```python
-dataset = ws.datasets['heart-failure-records']
-df = dataset.to_pandas_dataframe()
-df.describe()
+```console
+python cloud_workflow.py artifacts/source/heart_failure_clinical_records_dataset.csv --output artifacts
 ```
 
-#### 2.5.2 AutoML konfiguráció és betanítás
+239 tanítósort és 60 visszatartott sort ír ki, mindegyik CSV mellé egy `MLTable` fájlt,
+`request.json` valamint egy `data-manifest.json`fájlt. Az MLTable leírja, hogyan kell beolvasni a táblázatot.
+Mindkét fájl kifejezetten egész számmá alakítja a `DEATH_EVENT` változót: a CSV szövege nem
+deklarál oszloptípusokat, a Studio pedig elutasítja az osztályozáshoz használt, következtetett decimális célváltozókat.
+Ez a beolvasási utasítás nem írja át a CSV-értékeket.
+Az SDK csak akkor tölti fel a mappát, ha kifejezetten regisztrálod az adatokat.
 
-Az AutoML konfiguráció beállításához használd az [AutoMLConfig osztályt](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.automlconfig(class)?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+A felosztás véletlenmagja 42, célosztályonként; a teszthalmazban 19 pozitív eset van.
+A teszthalmazt ne használd modellválasztáshoz. Az előkészített CSV-k 11 kiindulási
+prediktort tartalmaznak a célváltozón kívül; egyikben sincs benne a `time`.
 
-A dokumentáció szerint számos paraméterrel játszhatsz. Ehhez a projekthez a következő paramétereket fogjuk használni:
+### A jegyzetfüzetek megnyitása
 
-- `experiment_timeout_minutes`: Az az időtartam (percben), amely alatt a kísérlet futtatható, mielőtt automatikusan leállna, és az eredmények elérhetővé válnának.
-- `max_concurrent_iterations`: A kísérletben engedélyezett egyidejű betanítási iterációk maximális száma.
-- `primary_metric`: Az elsődleges metrika, amely alapján a kísérlet állapota meghatározásra kerül.
-- `compute_target`: Az Azure Machine Learning számítási cél, amelyen az Automatikus Gépi Tanulási kísérlet fut.
-- `task`: A futtatandó feladat típusa. Értékei lehetnek 'classification', 'regression' vagy 'forecasting', a megoldandó automatikus ML probléma típusától függően.
-- `training_data`: A kísérletben használt betanítási adatok. Tartalmaznia kell a betanítási jellemzőket és egy címkeoszlopot (opcionálisan egy mintasúly oszlopot).
-- `label_column_name`: A címkeoszlop neve.
-- `path`: Az Azure Machine Learning projekt mappájának teljes elérési útja.
-- `enable_early_stopping`: Korai leállítás engedélyezése, ha a pontszám rövid távon nem javul.
-- `featurization`: Jelzi, hogy az automatikus jellemzőképzés engedélyezett-e, vagy egyedi jellemzőképzést kell használni.
-- `debug_log`: A hibakeresési információk írására szolgáló naplófájl.
+Futtasd [az útmutató jegyzetfüzetet](notebook.ipynb) ebből a lecke könyvtárából. Kizárólag a kérés formátumának tesztelésére szolgáló szintetikus bemenettel indul, nem klinikai
+bizonyíték szimulálására. Futtasd
+a referencia-jegyzetfüzetet [a](solution/notebook.ipynb) innen; ez kifejezetten megkeresi a szülő segédfájlt és az összetevőket. `solution`;
+Az összes referencia-jegyzetfüzetbeli felhőkapcsoló alapértelmezett értéke
 
-```python
-from azureml.train.automl import AutoMLConfig
+. Hagyd kikapcsolva őket, amíg nem teljesül a `False`következő engedélyezési feltétel. A felhőműveletek engedélyezése után ne használd a „Run all” parancsot.
+2. Kis léptékű betanítás engedélyezése
 
-project_folder = './aml-project'
+## Használj meglévő, kifejezetten jóváhagyott Azure ML-munkaterületet. Bejelentkezés előtt egyeztesd az előfizetést,
 
-automl_settings = {
-    "experiment_timeout_minutes": 20,
-    "max_concurrent_iterations": 3,
-    "primary_metric" : 'AUC_weighted'
-}
+az erőforráscsoportot, a régiót, a rendszergazda által jóváhagyott engedélyeket, a CPU-kvótát és a
+pénzügyi keretet. A jegyzetfüzet nem hoz létre munkaterületet és nem
+oszt ki szerepköröket. Kérd meg a rendszergazdát, hogy csak a szükséges munkaterületi
+adatfeladat-,/számítási és
+szükség esetén (végpontműveletekhez adjon hozzáférést, ne teljes előfizetésre kiterjedő Owner-hozzáférést.) Az engedélyezés után hitelesítsd magad a gépeden az Azure CLI-vel, és válaszd ki
 
-automl_config = AutoMLConfig(compute_target=compute_target,
-                             task = "classification",
-                             training_data=dataset,
-                             label_column_name="DEATH_EVENT",
-                             path = project_folder,  
-                             enable_early_stopping= True,
-                             featurization= 'auto',
-                             debug_log = "automl_errors.log",
-                             **automl_settings
-                            )
-```
+a jóváhagyott előfizetést. A referencia ezt használja:
+így `AzureCliCredential` a szándékos bejelentkezést használja, nem próbálkozik más, nem kapcsolódó hitelesítő adatokkal. Állítsd be a
+és a
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZUREML_WORKSPACE_NAME` változót
+`AZUREML_TRAINING_SKU` a helyi rendszerhéjban. Ezek az azonosítók konfigurációs értékek,
+nem titkok; soha ne helyezz el hozzáférési tokent vagy hitelesítő adatot jegyzetfüzetben.
 
-Most, hogy a konfiguráció be van állítva, betaníthatod a modellt a következő kóddal. Ez a lépés akár egy órát is igénybe vehet a fürt méretétől függően.
+Az SKU kiválasztása tudatos döntés, amelyet a régiós elérhetőség, a memória, az ár és a kvóta ellenőrzése előz meg. Egy CPU-méret, például a
+csak példa, nem `Standard_DS3_v2` ígéret a rendelkezésre álló kapacitásra vagy a rögzített árra.
+Beállítás
 
-```python
-remote_run = experiment.submit(automl_config)
-```
+| A kurzus alapértelmezése | Indoklás | Betanítási csomópontok |
+| --- | --- | --- |
+| Minimum 0, maximum 1 | Az üresjárati betanítási számítási kapacitás leállítása. | Üresjárati automatikus leállítás |
+| 120 másodperc | Az állandóan bekapcsolt minimális csomópont elkerülése. | Próbafuttatások párhuzamossága |
+| Kísérletenkénti időkorlát | 1 | A párhuzamos betanítás korlátozása. |
+| AutoML-időkorlát / próbafuttatási időkorlát | 20 / 5 perc | A keresés korlátozása; hasznos modell nem garantált. |
+| Próbafuttatások / validációs hajtások | 3 / 3 | Kis keresési tartomány, keresztvalidációval, kizárólag a betanítási adatokon. |
+| Ensemble / magyarázhatósági feladatok | Kezdetben letiltva | A fő időkorláton kívüli további munka elkerülése. |
+| Jegyzetfüzethez használt számítási példány | Nem szükséges | Másik virtuális gép bérlése helyett helyben végezd a vezénylést. |
+| Online üzembe helyezés | Kikapcsolva | A létrehozott következtetési erőforrás üresjáratban is költséggel járhat. |
 
-A RunDetails widget segítségével megjelenítheted a különböző kísérleteket.
+Az időkorlátok nem jelentenek pénzügyi plafont: a várólista,/a létrehozás, a tárolás és a takarítás
+meghosszabbíthatja az eltelt időt. A referencia ezenfelül leállítja a befejezetlen betanítási feladatot
+30 perces helyi megfigyelési idő után. Kövesd nyomon a Cost Managementben és a
+Studio-ban a feladatot; a jegyzetfüzet leválasztása **nem** állítja le a távoli munkát.
 
-```python
-from azureml.widgets import RunDetails
-RunDetails(remote_run).show()
-```
+## 3. A feladat összeállítása, vizsgálata és nyomon követése
 
-## 3. Modell telepítése és végpont fogyasztása az Azure ML SDK-val
-
-### 3.1 A legjobb modell mentése
-
-A `remote_run` egy [AutoMLRun](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) típusú objektum. Ez az objektum tartalmazza a `get_output()` metódust, amely visszaadja a legjobb futtatást és a hozzá tartozó betanított modellt.
-
-```python
-best_run, fitted_model = remote_run.get_output()
-```
-
-A legjobb modellhez használt paramétereket egyszerűen kiírhatod a fitted_model nyomtatásával, és a legjobb modell tulajdonságait a [get_properties()](https://docs.microsoft.com/python/api/azureml-core/azureml.core.run(class)?view=azure-ml-py#azureml_core_Run_get_properties?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) metódus segítségével tekintheted meg.
+A segédfüggvény úgy állítja össze a feladatot, hogy közben nem küld semmit az Azure-ba. Kezdd egy kis objektummal:
 
 ```python
-best_run.get_properties()
+from cloud_workflow import build_training_job
+job = build_training_job("approved-compute", "azureml:heart-failure-baseline-train:1", "ds19-example")
 ```
 
-Most regisztráld a modellt a [register_model](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?view=azure-ml-py#register-model-model-name-none--description-none--tags-none--iteration-none--metric-none-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) metódussal.
+A referencia a feldolgozott mappát kifejezetten verziózott MLTable-ként regisztrálja,
+majd az e függvénynek átadja a visszakapott eszközazonosítót. Osztályozást használ,
+`AUC_weighted` háromhajtásos keresztvalidációval. Az AUC a küszöbértékek szerinti rangsorolást méri;
+nem kalibrált egyéni valószínűség, és nem jelent klinikai jóváhagyást.
+Vizsgáld meg az osztályonkénti visszahívást, a zavarmátrixot és a populáció korlátait is.
 
-```python
-model_name = best_run.properties['model_name']
-script_file_name = 'inference/score.py'
-best_run.download_file('outputs/scoring_file_v_1_0_0.py', 'inference/score.py')
-description = "aml heart failure project sdk"
-model = best_run.register_model(model_name = model_name,
-                                model_path = './outputs/',
-                                description = description,
-                                tags = None)
-```
+Egy **Befejeződött** állapotú szülőfeladat után a Studio **Modellek + gyermekfeladatok** nézetében vizsgáld meg
+a kiválasztott próbafuttatást. Jegyezd fel a gyermekfeladat pontos nevét és egy véges, 0 és 1 közötti elsődleges metrikát.
+Ne válassz a visszatartott teszteredmények megtekintése alapján. A referencia
+szándékosan arra kér, hogy vizsgáld meg ezt a gyermekfeladatot, ahelyett, hogy
+egy második helyi AutoML-/MLflow-futtatókörnyezetet vezetne be.
 
-### 3.2 Modell telepítése
+Az **Kimenetek + naplók**, részen ellenőrizd, hogy a `outputs/mlflow-model` mappa tartalmazza a
+`MLmodel`fájlt, a modellaláírást és a `conda.yaml`fájlt. A jegyzetfüzet
+ezt a mappát regisztrálja, nem egy találomra kiválasztott pickle-fájlt, kifejezett modellnévvel és verzióval.
+Ezután a modell-eszköz API-ján keresztül letölti a regisztrált modellt, majd ellenőrzi
+a jellemzők aláírását, a függőségi fájl helyét és a fájlok hashértékeit anélkül, hogy
+visszafejtené a pickle-fájlt. Ezzel elkerüli a `jobs.download()`használatát is, amely belsőleg meghívja
+a nem támogatott gyermekfeladat-lekérdezést egyes AutoML-futtatások esetén.
+Ellenőrzi, hogy a kiválasztott feladat befejezett gyermekfeladatként szerepel-e a szülő alatt.
+Egyes AutoML-gyermekfeladatok felsorolhatók az SDK-val, de nem kérdezhetők le a
+`jobs.get(child_name)`segítségével. A referencia a felsorolást használja, nem ezt a nem támogatott
+lekérdezést. Ha a felsorolásból hiányzik a környezet, másold át a Studio-ból a kiválasztott feladat feloldott, verziózott
+környezet **hivatkozását** a `REVIEWED_ENVIRONMENT_ID`.
+mezőbe. Ne helyettesítsd találomra megadott verzióval vagy `latest` címkével.
 
-Miután a legjobb modellt elmentetted, telepítheted az [InferenceConfig](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model.inferenceconfig?view=azure-ml-py?ocid=AID3041109) osztály segítségével. Az InferenceConfig a telepítéshez használt egyedi környezet konfigurációs beállításait képviseli. Az [AciWebservice](https://docs.microsoft.com/python/api/azureml-core/azureml.core.webservice.aciwebservice?view=azure-ml-py) osztály egy gépi tanulási modellt képvisel, amely webszolgáltatási végpontként van telepítve az Azure Container Instances-en. A telepített szolgáltatás egy modellből, szkriptekből és kapcsolódó fájlokból létrehozott terheléselosztott HTTP végpont, amely REST API-val rendelkezik. Adatokat küldhetsz ennek az API-nak, és megkapod a modell által visszaadott előrejelzést.
+A referencia megkeresi a környezet pontos verzióját a nyilvántartásban vagy az
+aktuális munkaterületen; a megfelelő formátumú, de nem létező azonosító nem elegendő.
+A feloldott környezetazonosítót és annak eredetét az adatok, a szülőfeladat,
+a gyermekfeladat és a modell azonosítója mellett rögzíti a `lineage.json`fájlban. Őrizd meg a környezet
+definícióját, a generált betanítási kódot és a modell függőségi fájljait a futtatás
+bizonyítékaival együtt. Nem állítjuk, hogy a kézzel ellenőrzött környezethivatkozást
+az SDK automatikusan következtette ki.
 
-A modellt a [deploy](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model(class)?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false--show-output-false-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) metódussal telepítheted.
+A referencia nem engedi felülírni a már létező `lineage.json`fájlt. Mielőtt
+újabb futtatást indítanál, fejezd be és ellenőrizd a takarítást, majd őrizd meg az igazoló bizonylatot a futtatás
+azonosítója alatt, a bizonyítékokat tartalmazó könyvtáradban. Soha ne törölj egy befejezetlen bizonylatot csak azért, hogy megkerüld
+ezt az ellenőrzést; ez segít megtalálni az erőforrásokat egy sikertelen jegyzetfüzet-munkamenet után.
 
-```python
-from azureml.core.model import InferenceConfig, Model
-from azureml.core.webservice import AciWebservice
+Az AutoML választja ki a felügyelt betanítási környezetet; a helyben rögzített SDK-verzió nem
+rögzíti a távoli futtatókörnyezetet. Ne írd felül kitalált „latest” lemezképpel.
+A szigorúan reprodukálható újratanításhoz ellenőrizd az exportált betanítási kódot és
+a feloldott környezetet, mielőtt külön parancsfeladatot állítanál össze.
 
-inference_config = InferenceConfig(entry_script=script_file_name, environment=best_run.get_environment())
+## 4. Opcionális, felügyelt HTTPS-következtetés és takarítás
 
-aciconfig = AciWebservice.deploy_configuration(cpu_cores = 1,
-                                               memory_gb = 1,
-                                               tags = {'type': "automl-heart-failure-prediction"},
-                                               description = 'Sample service for AutoML Heart Failure Prediction')
+A referencia egy regisztrált MLflow- `python_function` modellt párosít egy
+[kifejezett pontozási adapterrel](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) és a feloldott betanítási
+környezettel. Ehhez az AutoML-példához használd a megfelelő, Microsoft által összeállított
+környezetet, és ellenőrizd, hogy támogatja-e az exportált modellt és a következtetési
+kiszolgálót. Ne találj ki címkét a lemezképhez, és ne telepíts csomagokat nem ellenőrzött
+konténer-összeállításba.
 
-aci_service_name = 'automl-hf-sdk'
-aci_service = Model.deploy(ws, aci_service_name, [model], inference_config, aciconfig)
-aci_service.wait_for_deployment(True)
-print(aci_service.state)
-```
+Ez a dokumentált egyéni pontozási útvonal, nem automatikus, kód nélküli környezet
+generálása. Az adapter egyszer betölti az ellenőrzött modellt, kiolvassa a jellemzőneveket
+a modell aláírásából, ellenőrzi a kéréseket, és numerikus osztálycímkéket ad vissza.
+Nem telepít csomagokat. Egyedül a betanítási környezet megadása nem bizonyítja, hogy
+egy automatikusan létrehozott következtetési konténer el fog indulni.
 
-Ez a lépés néhány percet igénybe vehet.
+Ellenőrizd a [felügyelt végpont kvótatartalékát](https://learn.microsoft.com/azure/machine-learning/reference-managed-online-endpoints-vm-sku-list?view=azureml-api-2),
+ne csak egy virtuális gép magjainak számát. A 20%-os példánytartalékot igénylő SKU-k esetén
+felfelé kerekítve egy példányhoz két példányra elegendő kvóta kell. Egy négymagos DS3_v2
+példányhoz ezért az ellenőrzés során nyolc elérhető családi mag kellett, nem hat. Olyan
+jóváhagyott SKU-t válassz, amely megfelel a futásidejű memóriaigénynek és a tényleges kvótának;
+ne kerüld meg ezt az ellenőrzést, és ne feltételezd, hogy egy kisebb példány mindig működni fog.
 
-### 3.3 Végpont fogyasztása
+A segédfüggvény az üzembe helyezés előtt újra ellenőrzi a letöltött összetevők hashértékeit. Ellenőrizd a
+modell aláírását, mielőtt elküldöd az előkészített `input_data` JSON-t. A generált
+pontozó szkript `Inputs` burkolóformátuma **más** szerződés.
 
-A végpontot egy minta bemenet létrehozásával használhatod:
+Külön jóváhagyott kiszolgálási kvóta és/költségkeret birtokában állítsd be a `AZUREML_SERVING_SKU` változót, és
+engedélyezd az üzembe helyezést. A felügyelt végpont Microsoft Entra-hitelesítést
+(`aad_token`)és HTTPS-t használ, egy példánnyal. A hívó identitásnak rendelkeznie kell a megfelelő végpont-pontozási
+engedéllyel is. Ne kapcsold ki a TLS-ellenőrzést, és ne írasd ki a bearer tokeneket.
+A jegyzetfüzet ellenőrzi az HTTPS-pontozási URI-t, meghívja a megadott
+üzembe helyezést, és bemeneti elemenként egy 0 vagy/1 értéket ellenőriz. Nem ígér
+konkrét címkéket. A hiányzó oszlopokat tartalmazó kéréseknek el kell bukniuk az ellenőrzésen; az Azure közvetlenül HTTP 400-at vagy
+422-t adhat vissza, de HTTP 424-et is, modellhibát jelző fejlécben/422-vel. A hitelesítési hibák nem számítanak sikeres hibásbemenet-tesztnek.
+400/Sikertelen üzembe helyezés esetén a segédfüggvény a takarítás előtt megpróbálja helyben elmenteni a diagnosztikai naplókat.
+Tartsd ezeket bizalmasan. A konténerindítás hibáját futásidejű diagnosztikával kell
+kivizsgálni, nem gyengébb hitelesítéssel vagy azzal a feltételezéssel, hogy a kvóta a hiba oka.
+A visszatartott címkéket egyszer használd a pontosság és az osztályonkénti visszahívás jelentéséhez,
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
+a többségi osztály alapértékével és a kis tesztmérettel együtt. Ha újra és újra
+ehhez a teszthalmazhoz hangolod a modellt, az újabb validációs halmazzá válik. Az opcionális modellmagyarázatok
+további munkát igényelnek, és az illesztett modellt magyarázzák, nem az ok-okozati összefüggéseket.
+Sikertelenség esetén is futtasd le a referencia kifejezetten megerősített takarítását. Ez
 
-test_sample = str.encode(json.dumps(data))
-```
+csak az adott futtatás egyedi nevével és tulajdonosi címkéivel rendelkező végpontot és betanítási fürtöt törli.
+A végpont törlése az üzembe helyezéseket is eltávolítja. Erősítsd meg a törlést,
+és ellenőrizd a Studio-ban a futó feladatokat, csomópontokat és az esetleg külön létrehozott számítási
+példányokat. A modell-,
+adat-/eszközök, feltöltött blobok, nyilvántartásbeli lemezképek és naplók megmaradhatnak, és költségekkel járhatnak.
+Egy eszköz archiválása nem törli a tárolt bájtjait. Teljes erőforráscsoportot csak külön jóváhagyott,
+dedikált erőforrásokra vonatkozó takarítási folyamat keretében törölj; ne ezt a jegyzetfüzetet használd erre.
+Az Azure ML
 
-Ezután elküld
-```python
-response = aci_service.run(input_data=test_sample)
-response
-```
-Ennek az eredménye `'{"result": [false]}'` lesz. Ez azt jelenti, hogy a végponthoz küldött betegadatok alapján a predikció `false`, vagyis ez a személy valószínűleg nem fog szívrohamot kapni.
+munkaterületének késleltetett törlése [megőrizheti a metaadatokat, és 14 napra lefoglalhatja a törölt munkaterület nevét. Egy](https://learn.microsoft.com/azure/machine-learning/concept-soft-delete?view=azureml-api-2)
+erőforráscsoport eltávolítása nem jelenti azt, hogy a név azonnal újra felhasználható.
+Külön engedélyezett, eldobható munkaterület esetén ellenőrizd a végleges törlést,
+mielőtt **eltávolítod** az erőforráscsoportját; soha ne véglegesíts egy meglévő
+megosztott munkaterületet a névütközés/megkerüléséhez.
+.
 
-Gratulálunk! Sikeresen felhasználtad az Azure ML-en keresztül telepített és betanított modellt az Azure ML SDK segítségével!
+## Összeállítás
 
-> **_NOTE:_** Miután befejezted a projektet, ne felejtsd el törölni az összes erőforrást.
+Most már két különböző bizonyítéktípussal rendelkezik&#58; helyi séma/API&#45;ellenőrzések és,
+kizárólag engedélyezett végrehajtás után, az élő szolgáltatás eredményei&#46; Rögzítse őket külön&#46;
+A forrás hashét, a levezetett felosztások hashértékeit, a pontos eszközöket,/környezetet/feladatazonosítókat,
+metrikát, modellaláírást, válaszformátumot és törlési igazolást együtt őrizze meg&#46;
 
-## 🚀 Kihívás
+2026&#46; december 11&#45;én az elkülönített, klasszikus Azure ML&#45;ellenőrzések elvégezték az adatok regisztrálását,
+mindhárom korlátozott AutoML&#45;próbát, a modell regisztrálását és öt
+letöltött modellfájl ellenőrzését&#46; A kifejezetten erre készült pontozóadapter egy DS2_v2
+a feloldott, Microsoft által gondozott környezettel konfigurált példányon futott, és 60
+numerikus előrejelzést adott vissza hitelesített HTTPS&#45;végponton keresztül&#46;
 
-Az SDK-val még rengeteg más dolgot is meg lehet valósítani, sajnos nem tudunk mindent áttekinteni ebben a leckében. De van egy jó hír: ha megtanulod, hogyan böngészd az SDK dokumentációját, azzal önállóan is sokat elérhetsz. Nézd meg az Azure ML SDK dokumentációját, és keresd meg a `Pipeline` osztályt, amely lehetővé teszi, hogy folyamatokat hozz létre. A Pipeline egy lépésekből álló gyűjtemény, amelyeket munkafolyamatként lehet végrehajtani.
+A visszatartott adatokon mért pontosság **70%**, volt, szemben a **68.3%** többségi osztályú
+alapértékkel&#46; A halálozási osztály visszahívása mindössze **36.8%**; volt; a nem halálozási osztályé
+**85.4%**. volt&#46; A tanítás során mért, keresztvalidációs AUC&#45;érték, amely **0.7738** 0&#46;7738 volt, egy másik metrika
+más sorokon&#46; Ezek a kis mintás eredmények nem jelentenek klinikai validálást&#46;
 
-**TIPP:** Látogass el az [SDK dokumentációjába](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109), és írj be kulcsszavakat a keresősávba, például "Pipeline". A keresési eredmények között meg kell találnod az `azureml.pipeline.core.Pipeline` osztályt.
+Az első hibás kérés ellenőrzése feltárta, hogy az SDK hibásan dolgozza fel a hibát, mert
+az adapter kódot és üzenetet tartalmazó objektum helyett hibaüzenetet adott vissza&#46;
+A javítás után egy korlátozott, élő utóellenőrzés az SDK&#45;n keresztüli
+meghívást és a közvetlen, hitelesített HTTPS&#45;kérést is ellenőrizte&#46; Mindkettő ugyanazt a 60 előrejelzést adta vissza
+érvényes bemenet esetén&#46; A hiányzó oszlopot tartalmazó és a túl nagy egész számot tartalmazó kérések egyaránt
+HTTP 424&#45;es kódot adtak vissza, 400&#45;as modellállapottal és strukturált `InvalidRequest` hibával&#46; Itt a
+424 azt jelzi, hogy a modell elutasította a bemenetet; ezek várt elutasítási
+ellenőrzések, nem sikeres előrejelzések és nem hitelesítési hibák&#46;
 
-## [Utólagos kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+Az utóellenőrzés az ellenőrzött modellt és a pontosan előre összeállított környezetet használta újratanítás
+nélkül, pontozóforrásának hashértéke pedig megegyezett a közzétett adapterével&#46; A
+végpontot és a dedikált munkaterületet eltávolították, a hiányukat pedig erőforráscsoport&#45;szinten
+függetlenül is ellenőrizték&#46; A korábbi, konténerindítási és kiszolgálási kvótával kapcsolatos hibák
+valódi, korábban bekövetkezett hibák maradnak, nem várt negatív tesztek&#46;
 
-## Áttekintés és önálló tanulás
+Egy különálló, teljes böngészős bemutató ezt követően létrehozta a verziózott tanítási
+eszközt, befejezett egy korlátozott, Studio által beküldött feladatot, és megvizsgálta annak metrikáit,
+zavarmátrixát, öt MLflow&#45;fájlját és futásidejű metaadatait&#46; A nyertes
+VotingEnsemble modellt a Studio felületén keresztül regisztrálták&#46; Keresztvalidációs AUC&#45;értéke
+**0.7644**; 0&#46;7644 volt; ezt a futást ne keverje össze a fent értékelt, SDK&#45;val tanított modellel&#46;
+Lásd [a 18&#46; lecke bemutatóját](../18-Low-Code/README.md#putting-it-together)
+a felhasználói felület beállításáról és az eredmények értelmezéséről&#46;
 
-Ebben a leckében megtanultad, hogyan kell betanítani, telepíteni és felhasználni egy modellt a szívelégtelenség kockázatának előrejelzésére az Azure ML SDK-val a felhőben. További információért nézd meg ezt a [dokumentációt](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) az Azure ML SDK-ról. Próbálj meg saját modellt létrehozni az Azure ML SDK-val.
+A speciális végpontvarázsló Entra&#45;hitelesítést és egyéni pontozást tett elérhetővé,
+de a gondozott környezeteket tartalmazó választólistája nem sorolta fel a modell feloldott verzióját&#46;
+A verziózott regisztrációs oldal továbbra is elérhető maradt&#46; Egy jóváhagyott SDK&#45;s tartalékmegoldás
+telepítette ezt a pontos környezetet és a változatlan adaptert a
+Studio&#45;ban regisztrált modellel&#46; Az SDK&#45;meghívás és a hitelesített HTTPS ismét egyező
+60 előrejelzést adott vissza, és mindkét hibás bemeneti eset HTTP 424&#45;et adott vissza
+400&#45;as modellállapottal és `InvalidRequest`.
 
-## Feladat
+ennél a Studio&#45;ban tanított modellnél a visszatartott adatokon mért pontosság **71.67%** 71&#46;67% volt, szemben a
+68&#46;33%&#45;os **68.33%** alapértékkel&#46; A halálozási osztály visszahívása **26.32%** 26&#46;32% volt, a nem halálozási osztályé pedig
+92&#46;68%&#46; **92.68%**. A nagyobb pontosság nem jelentette azt, hogy jobban felismerte
+a halálozási osztályt&#46; Ezek az eredmények a különálló VotingEnsemble&#45;futáshoz tartoznak,
+nem a korábbi, SDK&#45;val tanított RandomForest modellhez&#46; A gyűjtött osztálycímkékből nem számítottak ki
+visszatartott adatokon mért AUC&#45;t&#46;
 
-[Adattudományi projekt az Azure ML SDK-val](assignment.md)
+A Studio natív **Tesztelés** lapja a telepítés befejeződése után jelent meg&#46; Az ottani
+felhasználó által indított, egysoros kérés ezt jelenítette meg&#58; **Failed to test model: Network Error**,
+noha ugyanez a kérés hitelesített HTTPS&#45;en keresztül sikeres volt&#46; A böngészőben végzett
+következtetés ezért nincs ellenőrizve; a szolgáltatás sikere nem teszi semmissé a felhasználói felület
+hibáját&#46; Ne váltson észrevétlenül futtatókörnyezetet, ne kapcsolja ki a hitelesítést, és ne gyengítse
+a böngésző védelmét&#46; Minden futáshoz őrizze meg a korlátozott hatókörű törlési igazolásokat; a végleges
+felhőszámlázás még nincs ellenőrizve&#46;
+
+## Gyakorlási idő
+
+Végezze el a [feladatot](assignment.md)&#46; Azure&#45;hozzáférés nélkül adja be a helyi
+ellenőrzéseket és egy felülvizsgált feladatleírást, és jelölje egyértelműen blokkoltként az élő lépéseket&#46;
+Ez hasznos bizonyíték, de nem állítás egy telepített modellről&#46;
+
+Hasonlítsa össze a besorolásról és az értékelésről szóló magyarázatát a Microsoft
+[kezdőknek szóló gépi tanulási besorolási leckéivel](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+Ez a kiegészítő, klasszikus gépi tanulási anyag nem helyettesíti az Azure ML&#45;platformot&#46;
+
+Ha később generatív MI&#45;alkalmazásokat szeretne létrehozni, a Microsoft
+[Generatív MI kezdőknek](https://github.com/microsoft/generative-ai-for-beginners)
+című anyaga egy különálló, választható tanulási útvonal&#46; Az ottani modellek és alkalmazás&#45;munkafolyamatok
+nem helyettesítik ennek a leckének a klasszikus Azure ML SDK v2&#45;kísérletét&#46;
+
+## Megoldás bemutatása
+
+A [referencianotebook](solution/notebook.ipynb) külön kezeli az előkészítést, a tanítást,
+a kiválasztást,/a regisztrálást, a telepítést és a törlést&#46; Minden szakasz engedélyezése előtt olvassa el a magyarázó cellát&#46;
+A segédfüggvény közös az útmutatót követő notebookkal, így
+a kérés törzsét leíró sémájuk és biztonságos feladatbeállításaik nem térhetnek el egymástól&#46;
+
+A várt helyi eredmények&#58; 239/tanítási és 60/tesztsor, célváltozó nélküli/utólagoszlopok
+a kérésekben, valamint sikeres offline tesztek&#46; Az élő nyertesek, metrikák és előrejelzési
+címkék a futástól függenek; a hibákról és az elérhetetlen kvótáról be kell számolni&#46;
+
+## Tudásellenőrzés
+
+1. Miért csökkenti a&#40;z&#41; `time` kizárása az előrejelzéskori adatszivárgást anélkül, hogy bizonyítaná a klinikai érvényességet?
+2. Milyen költségek maradhatnak azután, hogy a nulla minimális példányszámú tanítási fürt tétlenné válik?
+
+## A fejezet összefoglalása
+
+Az adatokat leíró szerződést összekapcsolta egy korlátozott, verziózott AutoML&#45;munkafolyamattal, és megtanulta,
+hol ér véget a helyi bizonyíték&#46; A következő, 20&#46; leckében azt vizsgáljuk meg, hogyan kérdőjelezhetők meg
+a valós alkalmazásokból származó bizonyítékok&#46;
+
+[Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+
+## Források és verziók áttekintése
+
+Áttekintve&#58; 2026&#46; december 11&#46;&#58;
+
+- [Az Azure ML kiadási előzményei](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ml/azure-ai-ml/CHANGELOG.md) és az [Azure Identity kiadási előzményei](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md)&#58; a fentiek a jelenlegi stabil kliensverziókat rögzítik; a még ki nem adott verziók nem telepítési célpontok&#46;
+- [PyYAML&#45;kiadások](https://github.com/yaml/pyyaml/releases)&#58; a rögzített elemző beolvassa az exportált modell&#45;metaadatokat a következővel&#58; `safe_load`; a profil nem teljes, tranzitív függőségeket is rögzítő lockfile&#46;
+- [Az AutoML konfigurálása SDK v2&#45;vel](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2)&#58; MLTable, besorolás és korlátozások&#46;
+- [Hivatalos, táblázatos AutoML&#45;példa](https://github.com/Azure/azureml-examples/tree/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing)&#58; gyermekfeladatok és létrehozott műtermékek; az adatkészlete eltér a miénktől&#46;
+- [MLflow felügyelt végpontokra vonatkozó útmutató](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2)&#58; regisztrált modellek, kód nélküli és kifejezett egyéni pontozás, valamint `input_data`.
+- [Végpont&#45;hitelesítés](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) és [munkaterület&#45;engedélyek](https://learn.microsoft.com/azure/machine-learning/how-to-assign-roles?view=azureml-api-2).
+- [SDK v1 támogatásáról szóló értesítés](https://learn.microsoft.com/previous-versions/azure/machine-learning/how-to-deploy-azure-container-instance?view=azureml-api-1)&#58; a támogatás 2026&#46; június 30&#45;án véget ért; ez nem jelenti azt, hogy minden meglévő v1&#45;feladat futása leállt&#46;
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
-# ပြဿနာဖြေရှင်းလမ်းညွှန်
+# ပြဿနာဖြေရှင်းရန် လမ်းညွှန်
 
-ဒီလမ်းညွှန်မှာ Data Science for Beginners သင်ခန်းစာကို အသုံးပြုရာမှာ ကြုံတွေ့နိုင်တဲ့ ပုံမှန်ပြဿနာများအတွက် ဖြေရှင်းနည်းများကို ပေးထားပါတယ်။
+ဤလမ်းညွှန်တွင် Data Science for Beginners သင်ရိုးညွှန်းတမ်းကို အသုံးပြုစဉ် ကြုံတွေ့နိုင်သည့် အဖြစ်များသောပြဿနာများအတွက် ဖြေရှင်းနည်းများကို ဖော်ပြထားသည်။
 
-## အကြောင်းအရာများ
+## မာတိကာ
 
-- [Python နှင့် Jupyter ပြဿနာများ](../..)
-- [Package နှင့် Dependency ပြဿနာများ](../..)
-- [Jupyter Notebook ပြဿနာများ](../..)
-- [Quiz Application ပြဿနာများ](../..)
-- [Git နှင့် GitHub ပြဿနာများ](../..)
-- [Docsify Documentation ပြဿနာများ](../..)
-- [Data နှင့် File ပြဿနာများ](../..)
-- [Performance ပြဿနာများ](../..)
-- [အပိုဆောင်းအကူအညီရယူခြင်း](../..)
+- [Python နှင့် Jupyter ပြဿနာများ](#python-and-jupyter-issues)
+- [ပက်ကေ့ဂျ်နှင့် မှီခိုမှုဆိုင်ရာ ပြဿနာများ](#package-and-dependency-issues)
+- [Jupyter Notebook ပြဿနာများ](#jupyter-notebook-issues)
+- [Quiz အက်ပ် ပြဿနာများ](#quiz-application-issues)
+- [Git နှင့် GitHub ပြဿနာများ](#git-and-github-issues)
+- [Docsify စာတမ်းပြဿနာများ](#docsify-documentation-issues)
+- [ဒေတာနှင့် ဖိုင်ဆိုင်ရာ ပြဿနာများ](#data-and-file-issues)
+- [စွမ်းဆောင်ရည်ဆိုင်ရာ ပြဿနာများ](#performance-issues)
+- [နောက်ထပ်အကူအညီရယူခြင်း](#getting-additional-help)
 
 ## Python နှင့် Jupyter ပြဿနာများ
 
-### Python မတွေ့ရှိခြင်း သို့မဟုတ် မမှန်သော Version
+### Python ကို ရှာမတွေ့ခြင်း သို့မဟုတ် ဗားရှင်းမှားနေခြင်း
 
-**ပြဿနာ:** `python: command not found` သို့မဟုတ် မမှန်သော Python version
+**ပြဿနာ:** `python: command not found` သို့မဟုတ် Python ဗားရှင်းမှားနေခြင်း
 
 **ဖြေရှင်းနည်း:**
 
@@ -36,45 +36,46 @@ alias pip=pip3
 python3 -m pip install jupyter
 ```
 
-**Windows ဖြေရှင်းနည်း:**
-1. [python.org](https://www.python.org/) မှ Python ကို ပြန်လည်ထည့်သွင်းပါ
-2. ထည့်သွင်းစဉ် "Add Python to PATH" ကို အမှန်ခြစ်ပါ
-3. Terminal/Command Prompt ကို ပြန်လည်စတင်ပါ
+**Windows အတွက် ဖြေရှင်းနည်း:**
 
-### Virtual Environment Activation ပြဿနာများ
+1. Python ကို ပြန်လည်ထည့်သွင်းပါ [python.org](https://www.python.org/)
+2. ထည့်သွင်းနေစဉ် "Add Python to PATH" ကို အမှန်ခြစ်ပါ
+3. သင်၏ terminal ကို ပြန်ဖွင့်ပါ/command prompt
 
-**ပြဿနာ:** Virtual environment ကို activate မရခြင်း
+### Virtual Environment ကို အသက်သွင်းရာတွင် ပြဿနာရှိခြင်း
+
+**ပြဿနာ:** Virtual environment ကို အသက်သွင်း၍မရပါ
 
 **ဖြေရှင်းနည်း:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**Activation ကို အတည်ပြုပါ:**
+**အသက်သွင်းပြီးကြောင်း အတည်ပြုပါ:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
 ### Jupyter Kernel ပြဿနာများ
 
-**ပြဿနာ:** "Kernel not found" သို့မဟုတ် "Kernel keeps dying"
+**ပြဿနာ:** "Kernel ကို ရှာမတွေ့ပါ" သို့မဟုတ် "Kernel ဆက်တိုက်ရပ်သွားသည်"
 
 **ဖြေရှင်းနည်း:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**ပြဿနာ:** Jupyter မှာ Python version မမှန်ခြင်း
+**ပြဿနာ:** Jupyter တွင် Python ဗားရှင်းမှားနေခြင်း
 
 **ဖြေရှင်းနည်း:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,11 +105,11 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## Package နှင့် Dependency ပြဿနာများ
+## ပက်ကေ့ဂျ်နှင့် မှီခိုမှုဆိုင်ရာ ပြဿနာများ
 
-### Import Errors
+### Import အမှားများ
 
-**ပြဿနာ:** `ModuleNotFoundError: No module named 'pandas'` (သို့မဟုတ် အခြား package များ)
+**ပြဿနာ:** `ModuleNotFoundError: No module named 'pandas'` (သို့မဟုတ် အခြားပက်ကေ့ဂျ်များ)
 
 **ဖြေရှင်းနည်း:**
 
@@ -120,15 +122,15 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Pip Installation Failures
+### Pip ထည့်သွင်းမှု မအောင်မြင်ခြင်း
 
-**ပြဿနာ:** `pip install` မှာ permission error ဖြစ်ခြင်း
+**ပြဿနာ:** `pip install` ခွင့်ပြုချက်ဆိုင်ရာ အမှားများဖြင့် မအောင်မြင်ခြင်း
 
 **ဖြေရှင်းနည်း:**
 
@@ -142,21 +144,15 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**ပြဿနာ:** `pip install` မှာ SSL certificate error ဖြစ်ခြင်း
+**ပြဿနာ:** `pip install` SSL လက်မှတ်အမှားများဖြင့် မအောင်မြင်ခြင်း
 
 **ဖြေရှင်းနည်း:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+စနစ်နာရီ၊ ပရောက်စီဆက်တင်များနှင့် လက်မှတ်ကွင်းဆက်ကို စစ်ဆေးပါ။ စီမံခန့်ခွဲထားသော ကွန်ရက်တွင် အသုံးပြုနေပါက ခွင့်ပြုထားသော ပက်ကေ့ဂျ်ပြင်ဆင်သတ်မှတ်မှုနှင့် CA လက်မှတ်ကို သင့်စီမံခန့်ခွဲသူထံ မေးမြန်းပါ။ လက်မှတ်စစ်ဆေးခြင်းကို ဖွင့်ထားပါ။ မအောင်မြင်သော ယုံကြည်မှုစစ်ဆေးမှုကို ကျော်လွှားရန် `--trusted-host` ကို မသုံးပါနှင့်။ ကိုယ်ပိုင် feed လိပ်စာများ သို့မဟုတ် အထောက်အထားများကို သင်ခန်းစာဖိုင်များထဲသို့ မကူးထည့်ပါနှင့်။
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+### ပက်ကေ့ဂျ်ဗားရှင်းများ အချင်းချင်းမကိုက်ညီခြင်း
 
-### Package Version Conflicts
-
-**ပြဿနာ:** Package version မကိုက်ညီခြင်း
+**ပြဿနာ:** ပက်ကေ့ဂျ်ဗားရှင်းများ ကိုက်ညီမှုမရှိခြင်း
 
 **ဖြေရှင်းနည်း:**
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ## Jupyter Notebook ပြဿနာများ
 
-### Jupyter မစတင်နိုင်ခြင်း
+### Jupyter စတင်၍မရခြင်း
 
-**ပြဿနာ:** `jupyter notebook` command မတွေ့ရှိခြင်း
+**ပြဿနာ:** `jupyter lab` command ကို ရှာမတွေ့ပါ
 
 **ဖြေရှင်းနည်း:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook မတင်နိုင်ခြင်း သို့မဟုတ် မသိမ်းနိုင်ခြင်း
+### Notebook ကို ဖွင့်၍မရခြင်း သို့မဟုတ် သိမ်း၍မရခြင်း
 
-**ပြဿနာ:** "Notebook failed to load" သို့မဟုတ် save error ဖြစ်ခြင်း
+**ပြဿနာ:** "Notebook ကို ဖွင့်၍မရပါ" သို့မဟုတ် သိမ်းဆည်းမှုဆိုင်ရာ အမှားများ
 
 **ဖြေရှင်းနည်း:**
 
-1. File permission ကို စစ်ဆေးပါ
+1. ဖိုင်ခွင့်ပြုချက်များကို စစ်ဆေးပါ
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. File ပျက်စီးမှုကို စစ်ဆေးပါ
+2. ဖိုင်ပျက်စီးမှုရှိမရှိ စစ်ဆေးပါ
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Jupyter cache ကို ရှင်းလင်းပါ
-```bash
-jupyter notebook --clear-cache
-```
+3. သင့်အလုပ်၏ မိတ္တူကို သိမ်းပြီးနောက် JupyterLab ကို ပိတ်ကာ ပြန်ဖွင့်ပါ။ ဖိုင်ကိုယ်တိုင်က JSON ပုံစံမှန်ကန်မှုမရှိပါက ဘရောက်ဇာ cache ကိုရှင်းလင်းခြင်းဖြင့် ပြုပြင်နိုင်မည်မဟုတ်ပါ။ မသိမ်းရသေးသောအလုပ်ကို မဖျက်မိစေရန် မူရင်း repository ဗားရှင်းနှင့် နှိုင်းယှဉ်ပါ။
 
-### Cell မအလုပ်လုပ်နိုင်ခြင်း
+### Cell ကို လုပ်ဆောင်၍မရခြင်း
 
-**ပြဿနာ:** Cell "In [*]" မှာ ရပ်နေခြင်း သို့မဟုတ် အချိန်ကြာနေခြင်း
+**ပြဿနာ:** Cell သည် "In [*]" တွင် ရပ်နေခြင်း သို့မဟုတ် အလွန်ကြာနေခြင်း
 
 **ဖြေရှင်းနည်း:**
 
-1. **Kernel ကို ချိတ်ဆက်ဖြတ်ပါ**: "Interrupt" ခလုတ်ကို နှိပ်ပါ သို့မဟုတ် `I, I` ကို နှိပ်ပါ
-2. **Kernel ကို ပြန်စတင်ပါ**: Kernel menu → Restart
-3. **Infinite loop များ** ကို စစ်ဆေးပါ
-4. **Output ကို ရှင်းလင်းပါ**: Cell → All Output → Clear
+1. **Kernel ကို ရပ်တန့်ပါ**: "Interrupt" ခလုတ်ကို နှိပ်ပါ သို့မဟုတ် `I, I`
+2. **Kernel ကို ပြန်လည်စတင်ပါ**: Kernel မီနူး → Restart
+3. **အဆုံးမရှိလည်ပတ်မှုများ ရှိမရှိ စစ်ဆေးပါ** သင့်ကုဒ်ထဲတွင်
+4. **ရလဒ်ကို ရှင်းလင်းပါ**: Cell → All Output → Clear
 
-### Plots မပေါ်ခြင်း
+### ပုံများ မပေါ်ခြင်း
 
-**ပြဿနာ:** `matplotlib` plots မပေါ်ခြင်း
+**ပြဿနာ:** `matplotlib` Notebook ထဲတွင် ပုံများ မပေါ်ပါ
 
 **ဖြေရှင်းနည်း:**
 
@@ -244,84 +233,70 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Interactive plots အတွက် အခြားနည်းလမ်း:**
+**ရွေးချယ်အသုံးပြုနိုင်သော အပြန်အလှန်လုပ်ဆောင်နိုင်သည့် ပုံများ:** ကိုက်ညီသော `ipympl` backend ကို သင့်ပတ်ဝန်းကျင်တွင် ထည့်သွင်းပြီးမှ အောက်ပါ notebook သီးသန့် magic ကို အသုံးပြုပါ။ သင်ရိုးညွှန်းတမ်း၏ ပုံမှန်စစ်ဆေးမှုများတွင် တည်ငြိမ်သောပုံများကို အသုံးပြုထားပြီး ၎င်းကို မလိုအပ်ပါ။
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## Quiz Application ပြဿနာများ
+## Quiz အက်ပ် ပြဿနာများ
 
-### npm install မအောင်မြင်ခြင်း
+### npm ci မအောင်မြင်ခြင်း
 
-**ပြဿနာ:** `npm install` မှာ error ဖြစ်ခြင်း
+**ပြဿနာ:** အမှားများ `npm ci`
 
 **ဖြေရှင်းနည်း:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Quiz App မစတင်နိုင်ခြင်း
+repository ထဲတွင် ထည့်သွင်းထားသော lockfile ကို မဖျက်ပါနှင့်။ ၎င်းကို မဖျက်ပါနှင့်၊ မှီခိုမှုပဋိပက္ခကို ဖုံးကွယ်ရန် `--legacy-peer-deps` ကိုလည်း မသုံးပါနှင့်။ အမှားသည် အထောက်အထားစစ်ဆေးခြင်း သို့မဟုတ် ကွန်ရက်ဆိုင်ရာဖြစ်ပါက သင့်အဖွဲ့အစည်းက ခွင့်ပြုထားသော ပက်ကေ့ဂျ်ပြင်ဆင်မှုကို အသုံးပြုပါ။ အကူအညီတောင်းခံရာတွင် အမှားအတိအကျနှင့် runtime ဗားရှင်းများကို ထည့်ပါ၊ သို့သော် တိုကင်များနှင့် ကိုယ်ပိုင် host အသေးစိတ်များကို ဖယ်ရှားပါ။
 
-**ပြဿနာ:** `npm run serve` မအောင်မြင်ခြင်း
+### Quiz အက်ပ် စတင်၍မရခြင်း
+
+**ပြဿနာ:** `npm run serve` မအောင်မြင်ပါ
 
 **ဖြေရှင်းနည်း:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Port Already in Use
+### Port ကို အခြားအရာက အသုံးပြုနေခြင်း
 
-**ပြဿနာ:** "Port 8080 is already in use"
+**ပြဿနာ:** Quiz အက်ပ်၏ မူလ port ဖြစ်သော 5173 ကို အသုံးပြုနေပြီးဖြစ်သည်။
 
-**ဖြေရှင်းနည်း:**
+**ဖြေရှင်းနည်း:** အခြား port ကို ရွေးချယ်ထားနိုင်သည့် Vite က ဖော်ပြသောလိပ်စာကို အသုံးပြုပါ၊ သို့မဟုတ် အသုံးမပြုရသေးသော port တစ်ခုကို ကိုယ်တိုင်ရွေးပါ။ Port လွတ်စေရန် သက်ဆိုင်မှုမရှိသော အက်ပ်တစ်ခုကို မပိတ်ပါနှင့်။
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Quiz မတင်နိုင်ခြင်း သို့မဟုတ် Blank Page
+### Quiz မတင်နိုင်ခြင်း သို့မဟုတ် စာမျက်နှာအလွတ်ပေါ်ခြင်း
 
-**ပြဿနာ:** Quiz app တင်နိုင်သော်လည်း Blank Page ပေါ်နေခြင်း
+**ပြဿနာ:** Quiz အက်ပ် တင်လာသော်လည်း စာမျက်နှာအလွတ်သာ ပြနေခြင်း
 
 **ဖြေရှင်းနည်း:**
 
-1. Browser console မှာ error ကို စစ်ဆေးပါ (F12)
-2. Browser cache နှင့် cookies ကို ရှင်းလင်းပါ
-3. အခြား browser ကို စမ်းသုံးပါ
-4. JavaScript ကို enable လုပ်ထားပါ
-5. Ad blocker များက အတားအဆီးဖြစ်နေမရှိကြောင်း စစ်ဆေးပါ
+1. ဘရောက်ဇာ console တွင် အမှားများရှိမရှိ စစ်ဆေးပါ (F12)
+2. ဘရောက်ဇာ cache နှင့် cookies များကို ရှင်းလင်းပါ
+3. အခြားဘရောက်ဇာတစ်ခုကို စမ်းသုံးပါ
+4. JavaScript ကို ဖွင့်ထားကြောင်း သေချာပါစေ
+5. ကြော်ငြာပိတ်ဆို့သည့် ဆော့ဖ်ဝဲများက အနှောင့်အယှက်ဖြစ်မဖြစ် စစ်ဆေးပါ
 
 ```bash
 # Rebuild the app
@@ -331,19 +306,21 @@ npm run serve
 
 ## Git နှင့် GitHub ပြဿနာများ
 
-### Git မမှတ်မိခြင်း
+### Git ကို အသိအမှတ်မပြုခြင်း
 
 **ပြဿနာ:** `git: command not found`
 
 **ဖြေရှင်းနည်း:**
 
 **Windows:**
-- [git-scm.com](https://git-scm.com/) မှ Git ကို ထည့်သွင်းပါ
-- Installation ပြီးလျှင် terminal ကို ပြန်လည်စတင်ပါ
+
+- Git ကို ထည့်သွင်းပါ [git-scm.com](https://git-scm.com/)
+- ထည့်သွင်းပြီးနောက် terminal ကို ပြန်ဖွင့်ပါ
 
 **macOS:**
 
-> **မှတ်ချက်:** Homebrew မရှိပါက [https://brew.sh/](https://brew.sh/) မှာ လမ်းညွှန်ချက်များကို လိုက်နာပြီး Install လုပ်ပါ။
+> **မှတ်ချက်:** Homebrew ကို မထည့်သွင်းရသေးပါက အောက်ပါညွှန်ကြားချက်များကို လိုက်နာပါ [https://brew.sh/](https://brew.sh/) ၎င်းကို ဦးစွာထည့်သွင်းရန်။
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,14 +330,15 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Clone မအောင်မြင်ခြင်း
+### Clone လုပ်၍မရခြင်း
 
-**ပြဿနာ:** `git clone` မှာ authentication error ဖြစ်ခြင်း
+**ပြဿနာ:** `git clone` အထောက်အထားစစ်ဆေးမှုဆိုင်ရာ အမှားများဖြင့် မအောင်မြင်ခြင်း
 
 **ဖြေရှင်းနည်း:**
 
@@ -373,9 +351,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### Permission Denied (publickey)
+### ခွင့်ပြုချက်မရှိပါ (publickey)
 
-**ပြဿနာ:** SSH key authentication မအောင်မြင်ခြင်း
+**ပြဿနာ:** SSH key အထောက်အထားစစ်ဆေးမှု မအောင်မြင်ခြင်း
 
 **ဖြေရှင်းနည်း:**
 
@@ -392,9 +370,9 @@ ssh-add ~/.ssh/id_ed25519
 # Add at: https://github.com/settings/keys
 ```
 
-## Docsify Documentation ပြဿနာများ
+## Docsify စာတမ်းပြဿနာများ
 
-### Docsify Command မတွေ့ရှိခြင်း
+### Docsify command ကို ရှာမတွေ့ခြင်း
 
 **ပြဿနာ:** `docsify: command not found`
 
@@ -418,9 +396,9 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### Documentation မတင်နိုင်ခြင်း
+### စာတမ်း မတင်နိုင်ခြင်း
 
-**ပြဿနာ:** Docsify serve သော်လည်း content မပေါ်ခြင်း
+**ပြဿနာ:** Docsify စတင်လည်ပတ်သော်လည်း အကြောင်းအရာများ မတင်နိုင်ခြင်း
 
 **ဖြေရှင်းနည်း:**
 
@@ -437,22 +415,22 @@ docsify serve --port 3000
 # Check browser console for errors (F12)
 ```
 
-### Images မပေါ်ခြင်း
+### ပုံများ မပေါ်ခြင်း
 
-**ပြဿနာ:** Images မှာ broken link icon ပေါ်နေခြင်း
+**ပြဿနာ:** ပုံများအစား ပျက်နေသောလင့်ခ် အိုင်ကွန်ပေါ်ခြင်း
 
 **ဖြေရှင်းနည်း:**
 
-1. Image path များကို relative ဖြစ်ကြောင်း စစ်ဆေးပါ
-2. Image file များ repository ထဲမှာ ရှိကြောင်း အတည်ပြုပါ
-3. Browser cache ကို ရှင်းလင်းပါ
-4. File extension များကို စစ်ဆေးပါ (အချို့ system များမှာ case-sensitive ဖြစ်သည်)
+1. ပုံဖိုင်လမ်းကြောင်းများသည် relative ဖြစ်ကြောင်း စစ်ဆေးပါ
+2. repository ထဲတွင် ပုံဖိုင်များ ရှိကြောင်း သေချာပါစေ
+3. ဘရောက်ဇာ cache ကို ရှင်းလင်းပါ
+4. ဖိုင် extension များ ကိုက်ညီကြောင်း စစ်ဆေးပါ (အချို့စနစ်များတွင် စာလုံးအကြီးအသေးကို ခွဲခြားသည်)
 
-## Data နှင့် File ပြဿနာများ
+## ဒေတာနှင့် ဖိုင်ဆိုင်ရာ ပြဿနာများ
 
-### File မတွေ့ရှိခြင်း
+### ဖိုင်ကို ရှာမတွေ့သည့် အမှားများ
 
-**ပြဿနာ:** `FileNotFoundError` data ကို load လုပ်စဉ် ဖြစ်ခြင်း
+**ပြဿနာ:** `FileNotFoundError` ဒေတာကို ဖတ်သွင်းစဉ်
 
 **ဖြေရှင်းနည်း:**
 
@@ -473,9 +451,9 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### CSV Reading Errors
+### CSV ဖတ်ရှုမှု အမှားများ
 
-**ပြဿနာ:** CSV file မဖတ်နိုင်ခြင်း
+**ပြဿနာ:** CSV ဖိုင်များကို ဖတ်ရာတွင် အမှားများဖြစ်ခြင်း
 
 **ဖြေရှင်းနည်း:**
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Memory Errors with Large Datasets
+### ဒေတာအစုကြီးများကြောင့် မှတ်ဉာဏ်ဆိုင်ရာ အမှားများဖြစ်ခြင်း
 
-**ပြဿနာ:** `MemoryError` ใหญ่သော file များကို load လုပ်စဉ် ဖြစ်ခြင်း
+**ပြဿနာ:** `MemoryError` ဖိုင်ကြီးများကို ဖတ်သွင်းစဉ်
 
 **ဖြေရှင်းနည်း:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -518,20 +497,21 @@ df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
 df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 ```
 
-## Performance ပြဿနာများ
+## စွမ်းဆောင်ရည်ဆိုင်ရာ ပြဿနာများ
 
-### Notebook အလုပ်လုပ်နှေးခြင်း
+### Notebook စွမ်းဆောင်ရည် နှေးကွေးခြင်း
 
-**ပြဿနာ:** Notebook များ အလုပ်လုပ်နှေးခြင်း
+**ပြဿနာ:** Notebook များ အလွန်နှေးကွေးစွာ လည်ပတ်ခြင်း
 
 **ဖြေရှင်းနည်း:**
 
-1. **Kernel ကို ပြန်စတင်ပြီး output ကို ရှင်းလင်းပါ**
+1. **Kernel ကို ပြန်လည်စတင်ပြီး ရလဒ်များကို ရှင်းလင်းပါ**
    - Kernel → Restart & Clear Output
 
-2. **အသုံးမပြုသော notebook များကို ပိတ်ပါ**
+2. **အသုံးမပြုသော Notebook များကို ပိတ်ပါ**
 
-3. **Code ကို အဆင့်မြှင့်ပါ:**
+3. **ကုဒ်ကို အကောင်းဆုံးဖြစ်အောင် ပြင်ဆင်ပါ:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **ใหญသော dataset များကို sample လုပ်ပါ:**
+4. **ဒေတာအစုကြီးများကို နမူနာယူပါ:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Browser Crash ဖြစ်ခြင်း
+### ဘရောက်ဇာ ပျက်သွားခြင်း
 
-**ပြဿနာ:** Browser crash ဖြစ်ခြင်း သို့မဟုတ် မတုံ့ပြန်ခြင်း
+**ပြဿနာ:** ဘရောက်ဇာ ပျက်သွားခြင်း သို့မဟုတ် တုံ့ပြန်မှုမရှိတော့ခြင်း
 
 **ဖြေရှင်းနည်း:**
 
 1. အသုံးမပြုသော tab များကို ပိတ်ပါ
-2. Browser cache ကို ရှင်းလင်းပါ
-3. Browser memory ကို တိုးမြှင့်ပါ (Chrome: `chrome://settings/system`)
-4. JupyterLab ကို အသုံးပြုပါ:
+2. ဘရောက်ဇာ cache ကို ရှင်းလင်းပါ
+3. ဘရောက်ဇာ၏ မှတ်ဉာဏ်အသုံးပြုနိုင်မှုကို တိုးမြှင့်ပါ (Chrome: `chrome://settings/system`)
+4. ၎င်းအစား JupyterLab ကို အသုံးပြုပါ။
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## အပိုဆောင်းအကူအညီရယူခြင်း
+## နောက်ထပ်အကူအညီရယူခြင်း
 
-### အကူအညီတောင်းရန်မတိုင်မီ
+### အကူအညီမတောင်းမီ
 
-1. ဒီ troubleshooting လမ်းညွှန်ကို စစ်ဆေးပါ
-2. [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) ကို ရှာဖွေပါ
-3. [INSTALLATION.md](INSTALLATION.md) နှင့် [USAGE.md](USAGE.md) ကို ပြန်လည်သုံးသပ်ပါ
-4. Error message ကို အွန်လိုင်းတွင် ရှာဖွေကြည့်ပါ
+1. ဤပြဿနာဖြေရှင်းရန် လမ်းညွှန်ကို စစ်ဆေးပါ
+2. ရှာဖွေပါ [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. ပြန်လည်သုံးသပ်ပါ [INSTALLATION.md](INSTALLATION.md) နှင့် [USAGE.md](USAGE.md)
+4. အမှားမက်ဆေ့ချ်ကို အွန်လိုင်းတွင် ရှာကြည့်ပါ
 
-### အကူအညီတောင်းရန် နည်းလမ်း
+### အကူအညီတောင်းခံနည်း
 
-Issue တစ်ခုဖန်တီးသို့မဟုတ် အကူအညီတောင်းစဉ် အောက်ပါအချက်များကို ထည့်သွင်းပါ:
+Issue တစ်ခုဖွင့်ခြင်း သို့မဟုတ် အကူအညီတောင်းခံခြင်းပြုလုပ်ရာတွင် အောက်ပါတို့ကို ထည့်သွင်းပါ-
 
-1. **Operating System**: Windows, macOS, သို့မဟုတ် Linux (distribution ဘယ်ဟာလဲ)
-2. **Python Version**: `python --version` ကို run လုပ်ပါ
-3. **Error Message**: Error message အပြည့်အစုံကို ကူးယူပါ
-4. **Steps to Reproduce**: Error ဖြစ်မတိုင်မီ ဘာလုပ်ခဲ့လဲ
-5. **What You've Tried**: အရင်စမ်းသုံးခဲ့တဲ့ ဖြေရှင်းနည်းများ
+1. **လည်ပတ်မှုစနစ်**: Windows၊ macOS သို့မဟုတ် Linux (မည်သည့်ဖြန့်ချိမှုဗားရှင်းဖြစ်ကြောင်း)
+2. **Python ဗားရှင်း**: လုပ်ဆောင်ပါ `python --version`
+3. **အမှားမက်ဆေ့ချ်**: အမှားမက်ဆေ့ချ်အပြည့်အစုံကို ကူးယူပါ
+4. **ပြန်လည်ဖြစ်ပေါ်စေသည့် အဆင့်များ**: အမှားမဖြစ်မီ သင်လုပ်ဆောင်ခဲ့သည့်အရာ
+5. **သင်စမ်းကြည့်ပြီးသည့်အရာများ**: သင်ကြိုးစားပြီးဖြစ်သော ဖြေရှင်းနည်းများ
 
 **ဥပမာ:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Issue တစ်ခုဖန်တီးသို့မဟုတ် အကူအ�
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### Community Resources
+### အသိုင်းအဝိုင်း အရင်းအမြစ်များ
 
-- **GitHub Issues**: [Issue တစ်ခုဖန်တီးပါ](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Community ကို Join လုပ်ပါ](https://aka.ms/ds4beginners/discord)
-- **Discussions**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [Q&A Forums](https://docs.microsoft.com/answers/)
+- **GitHub Issues**: [ပြန်လည်ဖြစ်ပေါ်စေနိုင်သော သင်ခန်းစာ သို့မဟုတ် နမူနာအမှားကို သတင်းပို့ပါ](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [သီးသန့်ချန်နယ်တွင် သင်ရိုးညွှန်းတမ်း သို့မဟုတ် စနစ်ထည့်သွင်းမှုဆိုင်ရာ မေးခွန်းများ မေးပါ](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [အမေးအဖြေဖိုရမ်များ](https://docs.microsoft.com/answers/)
 
-### ဆက်စပ် Documentation
+### ဆက်စပ်စာတမ်းများ
 
-- [INSTALLATION.md](INSTALLATION.md) - Setup လမ်းညွှန်ချက်များ
-- [USAGE.md](USAGE.md) - သင်ခန်းစာကို ဘယ်လိုအသုံးပြုမလဲ
-- [CONTRIBUTING.md](CONTRIBUTING.md) - အထောက်အကူပြုရန် လမ်းညွှန်ချက်
-- [README.md](README.md) - Project အကျဉ်းချုပ်
+- [INSTALLATION.md](INSTALLATION.md) - စနစ်ထည့်သွင်းရန် ညွှန်ကြားချက်များ
+- [USAGE.md](USAGE.md) - သင်ရိုးညွှန်းတမ်းကို အသုံးပြုနည်း
+- [CONTRIBUTING.md](CONTRIBUTING.md) - ပါဝင်ကူညီနည်း
+- [README.md](README.md) - ပရောဂျက်အကျဉ်းချုပ်
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရားရှိသော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအမှားများ သို့မဟုတ် အနားယူမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

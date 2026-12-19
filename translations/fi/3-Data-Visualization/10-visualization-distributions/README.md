@@ -1,17 +1,18 @@
-# Visualisoi jakaumat
+# Jakaumien visualisointi
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
+|![ Sketchnote-kuvitus: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Jakaumien visualisointi - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Jakaumien visualisointi – _Sketchnote-kuvitus: [@nitya](https://twitter.com/nitya)_ |
 
-Edellisessä oppitunnissa opit mielenkiintoisia asioita Minnesotan lintuihin liittyvästä datasetistä. Löysit virheellistä dataa visualisoimalla poikkeamia ja tarkastelit lintukategorioiden eroja niiden maksimipituuden perusteella.
+Edellisessä oppitunnissa tutkit epäilyttäviä siipien kärkivälin arvoja ja vertailit linturyhmiä pituuden mukaan. Tässä tarkastelet sitä, miten lueteltujen lajien mittaustulokset jakautuvat. Epäilyttävä arvo kannattaa tutkia; poikkeava arvo ei ole automaattisesti virhe.
 
-## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ds/quiz/18)
-## Tutki lintudatasettiä
+## [Ennakkotietovisa](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-Yksi tapa tutkia dataa on tarkastella sen jakaumaa, eli miten data on järjestetty akselilla. Ehkä haluaisit esimerkiksi oppia datasetin yleisestä jakaumasta Minnesotan lintujen maksimisiipivälin tai maksimikehon massan osalta.
+## Tutki lintuaineistoa
 
-Tutkitaanpa joitakin faktoja datasetin datan jakaumista. Tämän oppituntikansion juurihakemistossa olevassa _notebook.ipynb_-tiedostossa tuo Pandas, Matplotlib ja datasi:
+Toinen tapa perehtyä aineistoon on tarkastella sen jakaumaa eli sitä, miten aineisto sijoittuu akselille. Haluaisit esimerkiksi ehkä selvittää, miten Minnesotan lintujen suurin siipien kärkiväli tai suurin ruumiinpaino yleensä jakautuu tässä aineistossa. 
+
+Selvitetään joitakin tämän aineiston jakaumiin liittyviä asioita. Tämän oppitunnin kansion juuressa olevassa _notebook.ipynb_ -tiedostossa tuo Pandas, Matplotlib ja aineistosi käyttöön:
 
 ```python
 import pandas as pd
@@ -20,15 +21,16 @@ birds = pd.read_csv('../../data/birds.csv')
 birds.head()
 ```
 
-|      | Nimi                         | Tieteellinen nimi      | Kategoria             | Lahko        | Heimo    | Suku        | Suojelustatus       | MinPituus | MaxPituus | MinKehonMassa | MaxKehonMassa | MinSiipiväli | MaxSiipiväli |
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Mustavatsainen viheltävä ankka | Dendrocygna autumnalis | Ankat/hanhet/vesilinnut | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Ruostevatsainen viheltävä ankka | Dendrocygna bicolor    | Ankat/hanhet/vesilinnut | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Lumihanhi                   | Anser caerulescens     | Ankat/hanhet/vesilinnut | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Rossin hanhi                 | Anser rossii           | Ankat/hanhet/vesilinnut | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Iso valkoposkihanhi          | Anser albifrons        | Ankat/hanhet/vesilinnut | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | Mustavatsaviheltäjäsorsa | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Lumihanhi                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Rossinhanhi                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Isotäplähanhi  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Yleisesti ottaen datan jakaumaa voi nopeasti tarkastella käyttämällä hajontakaaviota, kuten teimme edellisessä oppitunnissa:
+
+Yleisesti ottaen voit tarkastella nopeasti aineiston jakaumaa hajontakaavion avulla, kuten teimme edellisessä oppitunnissa:
 
 ```python
 birds.plot(kind='scatter',x='MaxLength',y='Order',figsize=(12,8))
@@ -39,44 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
-![maksimipituus per lahko](../../../../3-Data-Visualization/10-visualization-distributions/images/scatter-wb.png)
 
-Tämä antaa yleiskuvan lintujen kehon pituuden jakaumasta per lahko, mutta se ei ole optimaalinen tapa esittää todellisia jakaumia. Tämä tehtävä hoidetaan yleensä histogrammin avulla.
+![suurin pituus lahkoittain](../../../../translated_images/fi/scatter-wb.9d98b0ed7f0388af.webp)
 
-## Työskentely histogrammien kanssa
+Kukin piste edustaa yhden lajin enimmäispituutta senttimetreinä ryhmiteltynä biologisen lahkon mukaan. Voit tarkastella, kuinka monta lajia osuu mittausarvon kuhunkin vaihteluväliin, käyttämällä histogrammia.
 
-Matplotlib tarjoaa erinomaisia tapoja visualisoida datan jakaumia histogrammien avulla. Tämä kaaviotyyppi muistuttaa pylväsdiagrammia, jossa jakauma näkyy pylväiden nousuina ja laskuina. Histogrammin luomiseen tarvitaan numeerista dataa. Histogrammin luomiseksi voit piirtää kaavion määrittämällä tyypiksi 'hist' histogrammia varten. Tämä kaavio näyttää MaxBodyMass-jakauman koko datasetin numeerisen datan osalta. Jakamalla sille annettu data pienempiin osiin (bins), se voi näyttää datan arvojen jakauman:
+## Histogrammien käyttö
 
-```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
-plt.show()
-```
-![jakauma koko datasetissä](../../../../3-Data-Visualization/10-visualization-distributions/images/dist1-wb.png)
-
-Kuten näet, suurin osa datasetin yli 400 linnusta sijoittuu alle 2000 Max Body Mass -arvon alueelle. Saat lisää tietoa datasta muuttamalla `bins`-parametrin suuremmaksi, esimerkiksi 30:
+A **histogrammi** jakaa numeeriset arvot väleihin, joita kutsutaan **luokiksi**, ja laskee sitten havaintojen määrän jokaisessa välissä. Toisin kuin nimettyjen luokkien pylväskaaviossa, histogrammin vaaka-akseli noudattaa numeerista asteikkoa. Tässä `kind='hist'` piirtää suurimman ruumiinpainon histogrammin; kullakin rivillä lasketaan yksi laji, ei yksittäisiä lintuja.
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![jakauma koko datasetissä suuremmalla bins-parametrilla](../../../../3-Data-Visualization/10-visualization-distributions/images/dist2-wb.png)
 
-Tämä kaavio näyttää jakauman hieman tarkemmalla tasolla. Vähemmän vasemmalle vinoutunut kaavio voitaisiin luoda varmistamalla, että valitset vain datan tietyltä alueelta:
+![jakauma koko aineistossa](../../../../translated_images/fi/dist1-wb.0d0cac82e2974fbb.webp)
 
-Suodata datasi saadaksesi vain ne linnut, joiden kehon massa on alle 60, ja näytä 40 `bins`:
+Useimpien lueteltujen lajien enimmäisruumiinpaino on alle 2 000 g. Kokeile 10 luokan sijaan 30 luokkaa, niin näet yksityiskohdat tarkemmin. Luokkien valinta muuttaa kaavion esitystapaa, ei sen taustalla olevia havaintoja:
+
+```python
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
+plt.show()
+```
+
+![jakauma koko aineistossa suurempien luokkien parametrilla](../../../../translated_images/fi/dist2-wb.2c0a7a3499b2fbf5.webp)
+
+Koko jakauma on **oikealle vino**: suurin osa havainnoista on asteikon alapäässä, ja jakaumalla on pitkä häntä suurempiin painoihin päin. Voit tarkastella pienempiä lajeja valitsemalla osajoukon, mutta kuvaile suodatus selkeästi, sillä uusi kaavio ei enää kuvaa kaikkia lajeja.
+
+Valitse lajit, joiden enimmäisruumiinpaino on yli 1 g ja alle 60 g, ja käytä 40 luokkaa:
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
-![suodatettu histogrammi](../../../../3-Data-Visualization/10-visualization-distributions/images/dist3-wb.png)
 
-✅ Kokeile joitakin muita suodattimia ja datapisteitä. Näyttääksesi datan koko jakauman, poista `['MaxBodyMass']`-suodatin ja näytä nimikoidut jakaumat.
+![suodatettu histogrammi](../../../../translated_images/fi/dist3-wb.64b88db7f9780200.webp)
 
-Histogrammi tarjoaa myös mukavia väritys- ja nimikointiparannuksia, joita kannattaa kokeilla:
+✅ Voit palata koko jakaumaan piirtämällä `birds['MaxBodyMass']` -kuvaajan sijaan `filteredBirds['MaxBodyMass']`. Sarakkeen valitseminen ja rivien suodattaminen ovat eri toimintoja.
 
-Luo 2D-histogrammi vertaillaksesi kahden jakauman välistä suhdetta. Verrataan `MaxBodyMass` ja `MaxLength`. Matplotlib tarjoaa sisäänrakennetun tavan näyttää yhtymäkohdat kirkkaampien värien avulla:
+Histogrammiin voi kokeilla myös mukavia väri- ja seliteparannuksia:
+
+2D- **histogrammi** jakaa kaksi numeerista akselia suorakulmaisiin luokkiin. Kunkin suorakulmion väri ilmaisee, kuinka monta havaintoa osuu kyseiseen vaihteluvälipariin. Vertaa enimmäisruumiinpainoa grammoina ja enimmäispituutta senttimetreinä:
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -84,60 +93,56 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-Näyttää siltä, että näiden kahden elementin välillä on odotettu korrelaatio odotetulla akselilla, ja yksi erityisen vahva yhtymäkohta:
 
-![2D-kaavio](../../../../3-Data-Visualization/10-visualization-distributions/images/2D-wb.png)
+Väripalkki näyttää lajien määrän, ei korrelaation voimakkuutta. Tarkastele, mihin havainnot keskittyvät, ja tarkista sitten, säilyykö näennäinen yhteys, kun luokkien valintaa muutetaan.
 
-Histogrammit toimivat oletuksena hyvin numeerisen datan kanssa. Entä jos haluat nähdä jakaumia tekstidatan perusteella?
+![2D-kaavio](../../../../translated_images/fi/2D-wb.ae22fdd33936507a.webp)
 
-## Tutki datasettiä jakaumien osalta tekstidatan avulla
+Histogrammit sopivat yleensä hyvin numeeriselle aineistolle. Entä jos jakaumaa pitää tarkastella tekstimuotoisen aineiston perusteella? 
 
-Tämä datasetti sisältää myös hyvää tietoa lintujen kategoriasta, suvusta, lajista ja heimosta sekä niiden suojelustatuksesta. Tutkitaanpa tätä suojelustatustietoa. Mikä on lintujen jakauma niiden suojelustatuksen mukaan?
+## Tutki tekstimuotoisen aineiston jakaumia 
 
-> ✅ Datasetissä käytetään useita lyhenteitä kuvaamaan suojelustatusta. Nämä lyhenteet tulevat [IUCN:n punaisen listan kategorioista](https://www.iucnredlist.org/), organisaatiosta, joka luokittelee lajien statuksen.
+Tämä aineisto sisältää myös hyödyllistä tietoa lintujen luokasta, suvusta, lajista ja heimosta sekä niiden suojelustilanteesta. Tutkitaan tätä suojelutietoa. Miten lintujen jakauma vaihtelee suojelustilanteen mukaan?
+
+> ✅ Aineistossa suojelutilannetta kuvaillaan useilla lyhenteillä. Nämä lyhenteet ovat peräisin järjestön [IUCN:n uhanalaisuusluokitus](https://www.iucnredlist.org/)luokituksesta. Järjestö luetteloi lajien suojelutilanteen.
 > 
-> - CR: Äärimmäisen uhanalainen
-> - EN: Uhanalainen
-> - EX: Sukupuuttoon kuollut
-> - LC: Elinvoimainen
-> - NT: Lähes uhanalainen
-> - VU: Haavoittuvainen
+> - CR: äärimmäisen uhanalainen
+> - EN: erittäin uhanalainen
+> - EX: hävinnyt
+> - LC: elinvoimainen
+> - NT: silmälläpidettävä
+> - VU: vaarantunut
 
-Nämä ovat tekstipohjaisia arvoja, joten sinun täytyy tehdä muunnos histogrammin luomiseksi. Käytä filteredBirds-dataframea ja näytä sen suojelustatus yhdessä minimisiipivälin kanssa. Mitä huomaat?
+Ryhmittele pienimmät numeeriset siipien kärkivälit suojelutilanteen mukaan. Käytä kaikille ryhmille samoja luokkarajoja, jotta määriä voi vertailla keskenään. Tässä **pinoamme** määrät: kokonaiskorkeus kertoo kyseisen luokan kaikkien lajien määrän. Sen sijaan **päällekkäin asettaminen**, piirtää läpinäkyvät pylväät toistensa päälle laskematta niiden korkeuksia yhteen. Y-akseli kuvaa havaintomäärää, ei siipien kärkiväliä tai painoa.
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
-![siipiväli ja suojelustatus](../../../../3-Data-Visualization/10-visualization-distributions/images/histogram-conservation-wb.png)
+![siipien kärkiväli ja suojelutilanne ryhmiteltyinä](../../../../translated_images/fi/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-Näyttää siltä, ettei minimisiipivälin ja suojelustatuksen välillä ole hyvää korrelaatiota. Testaa datasetin muita elementtejä tällä menetelmällä. Voit kokeilla myös erilaisia suodattimia. Löydätkö mitään korrelaatiota?
+Suodatetussa otoksessa on 179 LC-, 10 NT-, 3 VU- ja 1 EN-lajia; EX- ja CR-luokissa ei ole havaintoja. Raakamäärät kuvastavat siksi enimmäkseen LC-ryhmää, eivät sitä, että siipien kärkiväli ennustaisi suojelutilannetta. Vertaa osuuksia tai kokeile muita suodatuksia ennen johtopäätösten tekemistä. Yllä oleva historiallinen kuva ei käytä yhteisiä luokkarajoja eikä pinottua esitystapaa; nykyisessä kaaviossasi pitäisi näkyä koodissa määritellyt selitteet ja määrät.
 
-## Tiheyskaaviot
+## Tiheyskuvaajat
 
-Olet ehkä huomannut, että tähän mennessä tarkastellut histogrammit ovat "askelmia" eivätkä virtaa sujuvasti kaaren muodossa. Näyttääksesi tasaisemman tiheyskaavion, voit kokeilla tiheyskaaviota.
+A **ytimen tiheysestimaatti (KDE)** piirtää numeerisesta jakaumasta tasaisen arvion. Sen pystyakseli kuvaa todennäköisyystiheyttä, ei havaintomäärää: normalisoidun käyrän alapuolinen pinta-ala on 1. Tällä ei ole yhteyttä lintukannan tiheyteen, jonka laskeminen vaatisi yksittäisten lintujen määrän pinta-alayksikköä kohti.
 
-Tiheyskaavioiden kanssa työskennellessäsi tutustu uuteen kaaviokirjastoon, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
+Tutustu tiheyskuvaajien tekemiseen perehtymällä uuteen piirto­kirjastoon, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
-Lataa Seaborn ja kokeile perus tiheyskaaviota:
+Kun olet ladannut Seabornin, kokeile yksinkertaista tiheyskuvaajaa:
 
 ```python
 import seaborn as sns
@@ -145,65 +150,81 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
-![Tiheyskaavio](../../../../3-Data-Visualization/10-visualization-distributions/images/density1.png)
 
-Voit nähdä, kuinka kaavio muistuttaa aiempaa minimisiipivälin kaaviota; se on vain hieman tasaisempi. Seabornin dokumentaation mukaan "histogrammiin verrattuna KDE voi tuottaa kaavion, joka on vähemmän sekava ja helpommin tulkittava, erityisesti piirtäessä useita jakaumia. Mutta se voi aiheuttaa vääristymiä, jos taustalla oleva jakauma on rajattu tai ei tasainen. Kuten histogrammi, myös esityksen laatu riippuu hyvien tasoitusparametrien valinnasta." [lähde](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) Toisin sanoen, poikkeamat kuten aina saavat kaaviosi käyttäytymään huonosti.
+![Tiheyskuvaaja](../../../../translated_images/fi/density1.8801043bd4af2567.webp)
 
-Jos haluaisit palata siihen epätasaiseen MaxBodyMass-linjaan toisessa rakentamassasi kaaviossa, voisit tasoittaa sen hyvin luomalla sen uudelleen tällä menetelmällä:
+Käyrä tiivistää samat siipien kärkivälin minimiarvot kuin histogrammi, mutta sen korkeutta ei voi verrata suoraan pylvään havaintomäärään. Kuten [Seabornin dokumentaatiossa](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) selitetään, tasoitus voi peittää rakennetta tai jatkua kelvollisten rajojen ulkopuolelle. Epätavalliset havainnot ovat syy tutkia aineistoa, eivät automaattisesti poistaa niitä.
+
+Arvioi nyt enimmäisruumiinpainon jakauma. Tässä tiheys arvioidaan alkuperäisistä havainnoista; olemassa olevan histogrammin pylväiden korkeuksia ei tasoiteta:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
-![tasainen kehonmassalinja](../../../../3-Data-Visualization/10-visualization-distributions/images/density2.png)
 
-Jos haluaisit tasaisen, mutta ei liian tasaisen linjan, muokkaa `bw_adjust`-parametria:
+![tasaisempi ruumiinpainokäyrä](../../../../translated_images/fi/density2.8e7647257060ff54.webp)
+
+Parametri **kaistanleveys** säätelee tasoitusta. Pienempi arvo `bw_adjust` tuo esiin paikallisempaa vaihtelua, kun taas suurempi arvo tasoittaa enemmän. Kumpikaan asetus ei ole automaattisesti tarkempi:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
-![vähemmän tasainen kehonmassalinja](../../../../3-Data-Visualization/10-visualization-distributions/images/density3.png)
 
-✅ Lue tämän kaaviotyypin käytettävissä olevista parametreista ja kokeile!
+![vähemmän tasoitettu ruumiinpainokäyrä](../../../../translated_images/fi/density3.84ae27da82f31e6b.webp)
 
-Tämä kaaviotyyppi tarjoaa kauniisti selittäviä visualisointeja. Muutamalla koodirivillä voit esimerkiksi näyttää lintujen maksimikehon massan tiheyden per lahko:
+✅ Lue tämän tyyppisen kuvaajan käytettävissä olevista parametreista ja kokeile!
+
+Vertaa ruumiinpainon jakaumia biologisen lahkon mukaan. Kun käytössä on `common_norm=False`, kunkin ryhmän käyrän pinta-ala on 1, joten vertailet muotoja ryhmäkokojen sijaan. Näytä kunkin käyrän taustalla olevan aineiston määrä myös kuvaajan rinnalla olevassa lukumäärätaulukossa:
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
 ```
 
-![kehonmassa per lahko](../../../../3-Data-Visualization/10-visualization-distributions/images/density4.png)
+![ruumiinpaino lahkoittain](../../../../translated_images/fi/density4.e9d6c033f15c500f.webp)
 
-Voit myös kartoittaa useiden muuttujien tiheyden yhdessä kaaviossa. Testaa lintujen MaxLength ja MinLength verrattuna niiden suojelustatukseen:
+Voit myös vertailla kahta muuttujaa. Ytimen tiheysestimaatti eli (KDE) vaatii riittävästi vaihtelevia havaintoja. Näytä kaikki lajit pisteinä, mutta arvioi tiheys vain ryhmille, joissa on vähintään viisi havaintoa ja singulaariton kovarianssi (vaihtelua molempiin suuntiin). Tämä opetustarkoitukseen tehty tarkistus ei takaa tilastollista luotettavuutta.
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
-![useita tiheyksiä, päällekkäin](../../../../3-Data-Visualization/10-visualization-distributions/images/multi.png)
+![useita päällekkäisiä tiheyskäyriä](../../../../translated_images/fi/multi.56548caa9eae8d0f.webp)
 
-Ehkä kannattaa tutkia, onko 'Haavoittuvaiset' lintujen pituuksien mukaan muodostuva klusteri merkityksellinen vai ei.
+Kolme VU-luokan havaintoa ja yksi EN-luokan havainto näkyvät edelleen pisteinä, eivät epäluotettavina tiheyskäyrinä. Selvitä, tukisiko suurempi otos näennäistä ryhmittymistä ennen sen tulkitsemista.
 
 ## 🚀 Haaste
 
-Histogrammit ovat kehittyneempiä kaaviotyyppejä kuin perushajontakaaviot, pylväsdiagrammit tai viivakaaviot. Etsi internetistä hyviä esimerkkejä histogrammien käytöstä. Miten niitä käytetään, mitä ne osoittavat ja millä aloilla tai tutkimusalueilla niitä yleensä käytetään?
+Etsi esimerkkejä histogrammien käytöstä jollakin toisella alalla. Mitä mittausta kuvataan, mitä kunkin luokan määrä kertoo ja miten luokan leveys vaikuttaa tulkintaan? Monimutkaisempi kaavio ei ole automaattisesti hyödyllisempi.
 
-## [Jälkikysely](https://ff-quizzes.netlify.app/en/ds/quiz/19)
+## [Jälkitietovisa](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
 ## Kertaus ja itseopiskelu
 
-Tässä oppitunnissa käytit Matplotlibia ja aloitit työskentelyn Seabornin kanssa näyttääkseen kehittyneempiä kaavioita. Tutki `kdeplot`-toimintoa Seabornissa, "jatkuva todennäköisyystiheyskäyrä yhdessä tai useammassa ulottuvuudessa". Lue [dokumentaatio](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) ymmärtääksesi, miten se toimii.
+Tässä oppitunnissa käytit Matplotlibiä ja aloitit Seabornin käytön kehittyneempien kaavioiden tekemiseen. Tutki `kdeplot` Seabornin toimintoa, joka tuottaa ”jatkuvan todennäköisyystiheyskäyrän yhdessä tai useammassa ulottuvuudessa”. Lue [dokumentaatio](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) ymmärtääksesi, miten se toimii.
 
 ## Tehtävä
 
-[Hyödynnä taitojasi](assignment.md)
+[Sovella osaamistasi](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskääntämistä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

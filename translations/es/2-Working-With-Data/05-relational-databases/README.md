@@ -1,101 +1,101 @@
-# Trabajando con Datos: Bases de Datos Relacionales
+# Trabajar con datos: bases de datotabases
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/05-RelationalData.af50f5a3e50f7456.webp)|
+|![ Sketchnote bs [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
-| Trabajando con Datos: Bases de Datos Relacionales - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
+| Trabajar con datos: bases de datos - _Apunte visual de [@nitya](https://twitter.com/nitya)_ |
 
-Es probable que hayas usado una hoja de cálculo en el pasado para almacenar información. Tenías un conjunto de filas y columnas, donde las filas contenían la información (o datos), y las columnas describían la información (a veces llamada metadatos). Una base de datos relacional se construye sobre este principio básico de columnas y filas en tablas, permitiéndote tener información distribuida en múltiples tablas. Esto te permite trabajar con datos más complejos, evitar duplicaciones y tener flexibilidad en la forma en que exploras los datos. Vamos a explorar los conceptos de una base de datos relacional.
+Es probable que hayas usado una hoja de cálculo para almacenar información. Tenías un conjunto de filas y columnas, donde las filas contenían la información (o los datos), y las columnas describían la información (a veces llamada metadatos). Una base de datos relacional se basa en este principio fundamental de columnas y filas en tablas, lo que permite distribuir la información entre varias tablas. Esto permite trabajar con datos más complejos, evitar la duplicación y tener flexibilidad en la forma de explorar los datos. Exploremos los conceptos de una base de datos relacional.
 
-## [Cuestionario previo a la clase](https://ff-quizzes.netlify.app/en/ds/quiz/8)
+## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ds/quiz/8)
 
-## Todo comienza con tablas
+## Todo empieza con las tablas
 
-Una base de datos relacional tiene en su núcleo tablas. Al igual que con la hoja de cálculo, una tabla es una colección de columnas y filas. La fila contiene los datos o información con la que queremos trabajar, como el nombre de una ciudad o la cantidad de lluvia. Las columnas describen los datos que almacenan.
+Una base de datos relacional tiene como elemento central las tablas. Al igual que una hoja de cálculo, una tabla es un conjunto de columnas y filas. La fila contiene los datos o la información con la que queremos trabajar, como el nombre de una ciudad o la cantidad de lluvia. Las columnas describen los datos que almacenan.
 
-Comencemos nuestra exploración iniciando una tabla para almacenar información sobre ciudades. Podríamos comenzar con su nombre y país. Podrías almacenar esto en una tabla como la siguiente:
+Empecemos nuestra exploración creando una tabla para almacenar información sobre ciudades. Podríamos empezar con su nombre y país. Podrías almacenarla en una tabla de la siguiente manera:
 
-| Ciudad   | País          |
+| Ciudad     | País       |
 | -------- | ------------- |
 | Tokio    | Japón         |
-| Atlanta  | Estados Unidos|
-| Auckland | Nueva Zelanda |
+| Atlanta  | Estados Unidos |
+| Auckland | Nueva Zelanda   |
 
-Observa que los nombres de las columnas **Ciudad**, **País** y **Población** describen los datos almacenados, y cada fila tiene información sobre una ciudad.
+Observa que los nombres de las columnas **Ciudad** y **País** describen los datos que se almacenan, y cada fila contiene información sobre una ciudad.
 
-## Las limitaciones de un enfoque de tabla única
+## Las limitaciones de usar una sola tabla
 
-Probablemente la tabla anterior te parezca relativamente familiar. Comencemos a agregar algunos datos adicionales a nuestra incipiente base de datos: la precipitación anual (en milímetros). Nos centraremos en los años 2018, 2019 y 2020. Si la agregamos para Tokio, podría verse algo así:
+Es probable que la tabla anterior te resulte bastante familiar. Empecemos a añadir algunos datos a nuestra creciente base de datos: las precipitaciones anuales (en milímetros). Nos centraremos en los años 2018, 2019 y 2020. Si añadiéramos los datos de Tokio, podría verse así:
 
-| Ciudad | País   | Año  | Cantidad |
-| ------ | ------ | ---- | -------- |
-| Tokio  | Japón  | 2020 | 1690     |
-| Tokio  | Japón  | 2019 | 1874     |
-| Tokio  | Japón  | 2018 | 1445     |
+| Ciudad  | País | Año | Cantidad |
+| ----- | ------- | ---- | ------ |
+| Tokio | Japón   | 2020 | 1690   |
+| Tokio | Japón   | 2019 | 1874   |
+| Tokio | Japón   | 2018 | 1445   |
 
-¿Qué notas sobre nuestra tabla? Podrías notar que estamos duplicando el nombre y país de la ciudad una y otra vez. Eso podría ocupar bastante espacio de almacenamiento, y es en gran medida innecesario tener múltiples copias. Después de todo, Tokio tiene solo un nombre que nos interesa.
+¿Qué observas en nuestra tabla? Quizá notes que estamos repitiendo el nombre y el país de la ciudad una y otra vez. Eso podría ocupar bastante espacio de almacenamiento y, en gran medida, no hace falta tener varias copias. Al fin y al cabo, Tokio solo tiene un nombre que nos interesa.
 
-Bien, intentemos algo más. Agreguemos nuevas columnas para cada año:
+Bien, probemos otra cosa. Añadamos nuevas columnas para cada año:
 
-| Ciudad   | País          | 2018 | 2019 | 2020 |
+| Ciudad     | País       | 2018 | 2019 | 2020 |
 | -------- | ------------- | ---- | ---- | ---- |
 | Tokio    | Japón         | 1445 | 1874 | 1690 |
-| Atlanta  | Estados Unidos| 1779 | 1111 | 1683 |
-| Auckland | Nueva Zelanda | 1386 | 942  | 1176 |
+| Atlanta  | Estados Unidos | 1779 | 1111 | 1683 |
+| Auckland | Nueva Zelanda   | 1386 | 942  | 1176 |
 
-Aunque esto evita la duplicación de filas, añade un par de otros desafíos. Tendríamos que modificar la estructura de nuestra tabla cada vez que haya un nuevo año. Además, a medida que nuestros datos crecen, tener los años como columnas hará que sea más complicado recuperar y calcular valores.
+Aunque esto evita la duplicación de filas, plantea otros problemas. Tendríamos que modificar la estructura de nuestra tabla cada vez que hubiera un año nuevo. Además, a medida que crezcan nuestros datos, tener los años como columnas hará más difícil recuperar y calcular valores.
 
-Por eso necesitamos múltiples tablas y relaciones. Al dividir nuestros datos podemos evitar duplicaciones y tener más flexibilidad en cómo trabajamos con ellos.
+Por eso necesitamos varias tablas y relaciones. Al dividir los datos, podemos evitar la duplicación y tener más flexibilidad para trabajar con ellos.
 
-## Los conceptos de relaciones
+## Los conceptos de las relaciones
 
-Volvamos a nuestros datos y determinemos cómo queremos dividir las cosas. Sabemos que queremos almacenar el nombre y país de nuestras ciudades, por lo que esto probablemente funcione mejor en una tabla.
+Volvamos a nuestros datos y determinemos cómo queremos dividirlos. Sabemos que queremos almacenar el nombre y el país de nuestras ciudades, así que probablemente convenga hacerlo en una tabla.
 
-| Ciudad   | País          |
+| Ciudad     | País       |
 | -------- | ------------- |
 | Tokio    | Japón         |
-| Atlanta  | Estados Unidos|
-| Auckland | Nueva Zelanda |
+| Atlanta  | Estados Unidos |
+| Auckland | Nueva Zelanda   |
 
-Pero antes de crear la siguiente tabla, necesitamos averiguar cómo referenciar cada ciudad. Necesitamos alguna forma de identificador, ID o (en términos técnicos de bases de datos) una clave primaria. Una clave primaria es un valor usado para identificar una fila específica en una tabla. Aunque esto podría basarse en un valor en sí mismo (podríamos usar el nombre de la ciudad, por ejemplo), casi siempre debería ser un número u otro identificador. No queremos que el id cambie nunca porque rompería la relación. Encontrarás que en la mayoría de los casos la clave primaria o id será un número autogenerado.
+Pero antes de crear la siguiente tabla, tenemos que averiguar cómo hacer referencia a cada ciudad. Necesitamos algún tipo de identificador, ID o (en términos técnicos de bases de datos) una clave principal. Una clave principal es un valor que se utiliza para identificar una fila específica de una tabla. Aunque podría basarse en un valor en sí mismo (por ejemplo, podríamos usar el nombre de la ciudad), casi siempre debería ser un número u otro identificador. No queremos que el id cambie nunca, ya que eso rompería la relación. En la mayoría de los casos, la clave principal o id será un número generado automáticamente.
 
-> ✅ La clave primaria se abrevia frecuentemente como PK
+> ✅ La clave principal suele abreviarse como PK
 
 ### ciudades
 
-| city_id | Ciudad   | País          |
+| city_id | Ciudad     | País       |
 | ------- | -------- | ------------- |
 | 1       | Tokio    | Japón         |
-| 2       | Atlanta  | Estados Unidos|
-| 3       | Auckland | Nueva Zelanda |
+| 2       | Atlanta  | Estados Unidos |
+| 3       | Auckland | Nueva Zelanda   |
 
-> ✅ Notarás que usamos los términos "id" y "clave primaria" indistintamente durante esta lección. Los conceptos aquí aplican a DataFrames, que explorarás más adelante. Los DataFrames no usan la terminología de "clave primaria", sin embargo notarás que se comportan de manera muy similar.
+> ✅ En estas tablas, cada `city_id` es una clave principal: debe ser único y no nulo. El índice de un DataFrame de pandas, que se presentará más adelante, no es automáticamente una clave principal; pandas permite etiquetas de índice duplicadas, a menos que se comprueben o restrinjan.
 
-Con nuestra tabla de ciudades creada, almacenemos la precipitación. En lugar de duplicar la información completa sobre la ciudad, podemos usar el id. También debemos asegurarnos de que la tabla recién creada tenga una columna *id*, ya que todas las tablas deberían tener un id o clave primaria.
+Una vez creada la tabla de ciudades, almacenemos las precipitaciones. En lugar de repetir la descripción completa de cada ciudad, podemos hacer referencia a su ID. Aquí asignamos a cada registro de precipitaciones una `rainfall_id` clave principal. Una clave principal también puede constar de varias columnas: para una medición anual por ciudad, `(city_id, year)` puede ser una combinación única.
 
-### rainfall
+### precipitaciones
 
-| rainfall_id | city_id | Año  | Cantidad |
-| ----------- | ------- | ---- | -------- |
-| 1           | 1       | 2018 | 1445     |
-| 2           | 1       | 2019 | 1874     |
-| 3           | 1       | 2020 | 1690     |
-| 4           | 2       | 2018 | 1779     |
-| 5           | 2       | 2019 | 1111     |
-| 6           | 2       | 2020 | 1683     |
-| 7           | 3       | 2018 | 1386     |
-| 8           | 3       | 2019 | 942      |
-| 9           | 3       | 2020 | 1176     |
+| rainfall_id | city_id | Año | Cantidad |
+| ----------- | ------- | ---- | ------ |
+| 1           | 1       | 2018 | 1445   |
+| 2           | 1       | 2019 | 1874   |
+| 3           | 1       | 2020 | 1690   |
+| 4           | 2       | 2018 | 1779   |
+| 5           | 2       | 2019 | 1111   |
+| 6           | 2       | 2020 | 1683   |
+| 7           | 3       | 2018 | 1386   |
+| 8           | 3       | 2019 | 942    |
+| 9           | 3       | 2020 | 1176   |
 
-Observa la columna **city_id** dentro de la tabla recién creada **rainfall**. Esta columna contiene valores que hacen referencia a los IDs en la tabla **cities**. En términos técnicos de datos relacionales, esto se llama una **clave foránea**; es una clave primaria de otra tabla. Puedes pensar en ella simplemente como una referencia o un puntero. **city_id** 1 hace referencia a Tokio.
+Observa la columna **city_id** dentro de la tabla recién creada de **precipitaciones** . Esta columna contiene valores que hacen referencia a los ID de la tabla de **ciudades** . En términos técnicos de los datos relacionales, esto se llama **clave externa**; ; es una clave principal de otra tabla. Puedes pensar en ella simplemente como una referencia o un puntero. **city_id** 1 hace referencia a Tokio.
 
 > [!NOTE] 
-> La clave foránea se abrevia frecuentemente como FK
+> La clave externa suele abreviarse como FK
 
-## Recuperando los datos
+## Recuperación de los datos
 
-Con nuestros datos separados en dos tablas, podrías preguntarte cómo los recuperamos. Si estamos usando una base de datos relacional como MySQL, SQL Server u Oracle, podemos usar un lenguaje llamado Lenguaje de Consulta Estructurado o SQL. SQL (a veces pronunciado sequel) es un lenguaje estándar usado para recuperar y modificar datos en una base de datos relacional.
+Con nuestros datos separados en dos tablas, quizá te preguntes cómo recuperarlos. Si usamos una base de datos relacional como MySQL, SQL Server u Oracle, podemos utilizar un lenguaje llamado lenguaje de consulta estructurado o SQL. SQL (a veces pronunciado «sequel») es un lenguaje estándar que se utiliza para recuperar y modificar datos en una base de datos relacional.
 
-Para recuperar datos usas el comando `SELECT`. En esencia, **seleccionas** las columnas que quieres ver **de** la tabla en la que están contenidas. Si quisieras mostrar solo los nombres de las ciudades, podrías usar lo siguiente:
+Para recuperar datos, se usa el comando `SELECT`. En esencia, **seleccionas** las columnas que quieres ver **de** la tabla que las contiene. Si quisieras mostrar solo los nombres de las ciudades, podrías usar lo siguiente:
 
 ```sql
 SELECT city
@@ -107,12 +107,12 @@ FROM cities;
 -- Auckland
 ```
 
-`SELECT` es donde listas las columnas, y `FROM` es donde listas las tablas.
+`SELECT` es donde se enumeran las columnas, y `FROM` es donde se enumeran las tablas.
 
 > [!NOTE] 
-> La sintaxis SQL no distingue entre mayúsculas y minúsculas, lo que significa que `select` y `SELECT` significan lo mismo. Sin embargo, dependiendo del tipo de base de datos que uses, las columnas y tablas podrían ser sensibles a mayúsculas y minúsculas. Como resultado, es una buena práctica tratar todo en programación como si fuera sensible a mayúsculas y minúsculas. Al escribir consultas SQL, la convención común es poner las palabras clave en letras mayúsculas.
+> La sintaxis de SQL no distingue entre mayúsculas y minúsculas, lo que significa que `select` y `SELECT` significan lo mismo. Sin embargo, dependiendo del tipo de base de datos que utilices, puede que se distinga entre mayúsculas y minúsculas en los nombres de las columnas y las tablas. Por eso, es recomendable tratar siempre todo lo relacionado con la programación como si distinguiera entre mayúsculas y minúsculas. Al escribir consultas SQL, lo habitual es poner las palabras clave en mayúsculas.
 
-La consulta anterior mostrará todas las ciudades. Imaginemos que solo queremos mostrar ciudades en Nueva Zelanda. Necesitamos alguna forma de filtro. La palabra clave SQL para esto es `WHERE`, o "donde algo es verdadero".
+La consulta anterior mostrará todas las ciudades. Imaginemos que solo queremos mostrar las ciudades de Nueva Zelanda. Necesitamos algún tipo de filtro. La palabra clave de SQL para esto es `WHERE`, o «donde algo sea verdadero».
 
 ```sql
 SELECT city
@@ -123,31 +123,35 @@ WHERE country = 'New Zealand';
 -- Auckland
 ```
 
-## Uniendo datos
+## Objetivos de aprendizaje y requisitos previos
 
-Hasta ahora hemos recuperado datos de una sola tabla. Ahora queremos juntar los datos de **cities** y **rainfall**. Esto se hace *uniéndolos* juntos. Efectivamente crearás una unión entre las dos tablas, y emparejarás los valores de una columna de cada tabla.
+Con las tablas presentadas anteriormente, seleccionarás columnas, filtrarás filas y unirás registros mediante claves. Para leer este material no necesitas una cuenta ni un servidor de bases de datos. Para la tarea, usa el archivo SQLite incluido y un cliente SQLite local; las consultas de referencia explican los recuentos esperados y las filas sin coincidencias.
 
-En nuestro ejemplo, emparejaremos la columna **city_id** en **rainfall** con la columna **city_id** en **cities**. Esto emparejará el valor de precipitación con su ciudad respectiva. El tipo de unión que realizaremos se llama *inner* join, lo que significa que si alguna fila no coincide con nada de la otra tabla, no se mostrará. En nuestro caso, cada ciudad tiene precipitación, así que todo se mostrará.
+## Unión de datos
 
-Vamos a recuperar la precipitación para 2019 para todas nuestras ciudades.
+Hasta ahora hemos recuperado datos de una sola tabla. Ahora queremos combinar los datos de **ciudades** y **precipitaciones**. Esto se hace *uniéndolas* . De hecho, crearás una conexión entre las dos tablas y harás coincidir los valores de una columna de cada tabla.
 
-Lo haremos en pasos. El primer paso es unir los datos indicando las columnas para la unión - **city_id** como se destacó antes.
+En nuestro ejemplo, haremos coincidir la columna **city_id** de la tabla **precipitaciones** con la columna **city_id** de la tabla **ciudades**. . Así, el valor de las precipitaciones coincidirá con su ciudad correspondiente. El tipo de unión que realizaremos se llama *interna* . Esto significa que las filas que no coincidan con ninguna de la otra tabla no se mostrarán. En nuestro caso, todas las ciudades tienen datos de precipitaciones, así que se mostrarán todas.
+
+Recuperemos las precipitaciones de 2019 para todas nuestras ciudades.
+
+Lo haremos paso a paso. El primer paso es unir los datos indicando las columnas que conectan ambas tablas: **city_id** como se destacó anteriormente.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
-    INNER JOIN rainfall ON cities.city_id = rainfall.city_id
+    INNER JOIN rainfall ON cities.city_id = rainfall.city_id;
 ```
 
-Hemos resaltado las dos columnas que queremos, y el hecho de que queremos unir las tablas por **city_id**. Ahora podemos agregar la sentencia `WHERE` para filtrar solo el año 2019.
+Hemos destacado las dos columnas que queremos y el hecho de que queremos unir las tablas mediante **city_id**. Ahora podemos añadir la instrucción `WHERE` para filtrar solo el año 2019.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
     INNER JOIN rainfall ON cities.city_id = rainfall.city_id
-WHERE rainfall.year = 2019
+WHERE rainfall.year = 2019;
 
 -- Output
 
@@ -160,31 +164,29 @@ WHERE rainfall.year = 2019
 
 ## Resumen
 
-Las bases de datos relacionales se centran en dividir la información entre múltiples tablas que luego se vuelven a unir para mostrar y analizar. Esto proporciona un alto grado de flexibilidad para realizar cálculos y manipular datos de otras maneras. Has visto los conceptos básicos de una base de datos relacional y cómo realizar una unión entre dos tablas.
+Las bases de datos relacionales se centran en dividir la información entre varias tablas, que luego se vuelven a combinar para mostrarla y analizarla. Esto proporciona un alto grado de flexibilidad para realizar cálculos y manipular los datos de otras formas. Has aprendido los conceptos fundamentales de una base de datos relacional y cómo unir dos tablas.
 
-## 🚀 Desafío
+## 🚀 Reto
 
-Existen numerosas bases de datos relacionales disponibles en internet. Puedes explorar los datos usando las habilidades que has aprendido arriba.
+Hay numerosas bases de datos relacionales disponibles en Internet. Puedes explorar los datos usando las habilidades que has aprendido anteriormente.
 
-## Cuestionario posterior a la clase
+## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ds/quiz/9)
 
-## [Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/en/ds/quiz/9)
+## Repaso y estudio individual
 
-## Revisión y Autoestudio
+Hay varios recursos disponibles en [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) para que sigas explorando SQL y los conceptos de las bases de datos relacionales
 
-Hay varios recursos disponibles en [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) para que continúes tu exploración de SQL y conceptos de bases de datos relacionales
-
-- [Describir conceptos de datos relacionales](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
-- [Comenzar a consultar con Transact-SQL](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Transact-SQL es una versión de SQL)
-- [Contenido SQL en Microsoft Learn](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
+- [Describe los conceptos de los datos relacionales](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
+- [Empieza a consultar datos con Transact-SQL](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Transact-SQL es una versión de SQL)
+- [Contenido sobre SQL en Microsoft Learn](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
 
 ## Tarea
 
-[Mostrando datos de aeropuertos](assignment.md)
+[Visualización de datos de aeropuertos](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas derivadas del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

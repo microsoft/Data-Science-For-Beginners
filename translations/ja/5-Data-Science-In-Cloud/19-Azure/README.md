@@ -1,305 +1,380 @@
-# クラウドでのデータサイエンス: "Azure ML SDK" の方法
+# クラウドでのデータサイエンス：Azure Machine Learning SDK v2
 
-|![ [(@sketchthedocs)](https://sketchthedocs.dev) によるスケッチノート](../../../../translated_images/ja/19-DataScience-Cloud.177b38fb86301fc6.webp)|
-|:---:|
-| クラウドでのデータサイエンス: Azure ML SDK - _[@nitya](https://twitter.com/nitya) によるスケッチノート_ |
+## はじめに
 
-目次:
+レッスン18では、Azure Machine Learning Studioを使ってトレーニング
+実験を記述しました。ここでは、同じ古典的な表形式分類タスクを
+Pythonで記述します。プラットフォームは引き続き **Azure Machine Learning**, であり、別のAI
+サービスではありません。
 
-- [クラウドでのデータサイエンス: "Azure ML SDK" の方法](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [講義前クイズ](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [1. はじめに](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.1 Azure ML SDKとは？](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.2 心不全予測プロジェクトとデータセットの紹介](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [2. Azure ML SDKを使ったモデルのトレーニング](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.1 Azure ML ワークスペースの作成](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.2 コンピュートインスタンスの作成](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.3 データセットの読み込み](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.4 ノートブックの作成](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.5 モデルのトレーニング](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.1 ワークスペース、実験、コンピュートクラスター、データセットのセットアップ](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.2 AutoMLの設定とトレーニング](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [3. Azure ML SDKを使ったモデルのデプロイとエンドポイントの利用](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.1 最適なモデルの保存](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.2 モデルのデプロイ](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.3 エンドポイントの利用](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [🚀 チャレンジ](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [講義後クイズ](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [復習と自己学習](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [課題](../../../../5-Data-Science-In-Cloud/19-Azure)
+まずはローカルで始めましょう。サインインや費用をかけずに、データを検証し、SDKオブジェクトを構築できます。
+トレーニングと任意のデプロイは別個の、明示的に
+承認が必要な手順です。 **オフラインでのチェックでは、クラウドジョブやエンドポイントが
+動作することは証明できません.**
 
-## [講義前クイズ](https://ff-quizzes.netlify.app/en/ds/quiz/36)
+[講義前のクイズ](https://ff-quizzes.netlify.app/en/ds/quiz/36)
 
-## 1. はじめに
+## 学習目標
 
-### 1.1 Azure ML SDKとは？
+ライフサイクルの記録、分析、保守の各段階を、
+バージョン管理されたAzure MLアセットに結び付けます。バージョンは、どの入力が結果を生成したかを
+特定できるようにする、名前付きのスナップショットです。
 
-データサイエンティストやAI開発者は、Azure Machine Learning SDKを使用して、Azure Machine Learningサービスを利用した機械学習ワークフローを構築・実行します。このSDKは、Jupyter Notebooks、Visual Studio Code、またはお気に入りのPython IDEなど、任意のPython環境でサービスとやり取りすることができます。
+最後まで学ぶと、データ漏洩に配慮した分割を準備し、制約を設けたAutoML
+ジョブ、データ/ジョブ、/環境、/モデルの系譜をたどり、任意の認証済みマネージドエンドポイントをテストして
+削除する方法を説明できるようになります。
 
-SDKの主な機能は以下の通りです：
+## 概念の基礎
 
-- 機械学習実験で使用するデータセットの探索、準備、ライフサイクル管理。
-- 機械学習実験の監視、ログ記録、整理のためのクラウドリソース管理。
-- ローカルまたはクラウドリソース（GPUを使用したモデルトレーニングを含む）を使用したモデルのトレーニング。
-- 自動機械学習（AutoML）の利用。設定パラメータとトレーニングデータを受け取り、アルゴリズムやハイパーパラメータ設定を自動的に試行して、予測に最適なモデルを見つけます。
-- トレーニング済みモデルをRESTfulサービスに変換し、任意のアプリケーションで利用可能なWebサービスとしてデプロイ。
+ターゲットは `DEATH_EVENT` を意味し **心不全患者の追跡期間中の死亡を指します
+。**. 心臓発作や心不全の発症を意味するものではありません。この
+小規模な過去データセットは教育用であり、診断、トリアージ、治療には使えません。
+追跡期間が一定でないことや対象集団が選択されていることから、一般化には限界があります。
 
-[Azure Machine Learning SDKについてさらに学ぶ](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+予測子から `time` (追跡期間) を除外します。これは、
+提案するベースライン予測時点では分からないためです。これを除外しても、この演習が
+検証済みの臨床モデルになるわけではありません。詳しくは [レッスン18](../18-Low-Code/README.md) で
+特徴量の意味、出典の帰属、Studioの対応する設定を確認してください。
 
-[前回のレッスン](../18-Low-Code/README.md)では、ローコード/ノーコードの方法でモデルをトレーニング、デプロイ、利用する方法を学びました。心不全データセットを使用して心不全予測モデルを生成しました。このレッスンでは、Azure Machine Learning SDKを使用して同じことを行います。
-
-![プロジェクトスキーマ](../../../../5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG)
-
-### 1.2 心不全予測プロジェクトとデータセットの紹介
-
-心不全予測プロジェクトとデータセットの紹介については、[こちら](../18-Low-Code/README.md)をご覧ください。
-
-## 2. Azure ML SDKを使ったモデルのトレーニング
-
-### 2.1 Azure ML ワークスペースの作成
-
-簡単のため、Jupyter Notebookを使用します。これは、すでにワークスペースとコンピュートインスタンスを持っていることを前提としています。すでにワークスペースを持っている場合は、直接[2.3 ノートブックの作成](../../../../5-Data-Science-In-Cloud/19-Azure)セクションに進んでください。
-
-まだワークスペースを作成していない場合は、[前回のレッスン](../18-Low-Code/README.md)の**2.1 Azure ML ワークスペースの作成**セクションの手順に従ってください。
-
-### 2.2 コンピュートインスタンスの作成
-
-以前に作成した[Azure ML ワークスペース](https://ml.azure.com/)に移動し、コンピュートメニューを開くと、利用可能なさまざまなコンピュートリソースが表示されます。
-
-![コンピュートインスタンス-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/compute-instance-1.PNG)
-
-Jupyter Notebookをプロビジョニングするためのコンピュートインスタンスを作成します。
-1. 「+ New」ボタンをクリックします。
-2. コンピュートインスタンスに名前を付けます。
-3. CPUまたはGPU、VMサイズ、コア数を選択します。
-4. 「Create」ボタンをクリックします。
-
-おめでとうございます！コンピュートインスタンスが作成されました。このコンピュートインスタンスを使用して、[ノートブックの作成セクション](../../../../5-Data-Science-In-Cloud/19-Azure)でノートブックを作成します。
-
-### 2.3 データセットの読み込み
-
-まだデータセットをアップロードしていない場合は、[前回のレッスン](../18-Low-Code/README.md)の**2.3 データセットの読み込み**セクションを参照してください。
-
-### 2.4 ノートブックの作成
-
-> **_NOTE:_** 次のステップでは、新しいノートブックをゼロから作成するか、[作成済みのノートブック](../../../../5-Data-Science-In-Cloud/19-Azure/notebook.ipynb)をAzure ML Studioにアップロードすることができます。アップロードするには、「Notebook」メニューをクリックしてノートブックをアップロードしてください。
-
-ノートブックはデータサイエンスプロセスにおいて非常に重要です。探索的データ分析（EDA）を実施したり、コンピュータクラスターを呼び出してモデルをトレーニングしたり、推論クラスターを呼び出してエンドポイントをデプロイしたりするために使用されます。
-
-ノートブックを作成するには、Jupyter Notebookインスタンスを提供するコンピュートノードが必要です。[Azure ML ワークスペース](https://ml.azure.com/)に戻り、コンピュートインスタンスをクリックします。作成した[コンピュートインスタンス](../../../../5-Data-Science-In-Cloud/19-Azure)がリストに表示されるはずです。
-
-1. 「Applications」セクションで「Jupyter」オプションをクリックします。
-2. 「Yes, I understand」ボックスにチェックを入れ、「Continue」ボタンをクリックします。
-![ノートブック-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-1.PNG)
-3. 新しいブラウザタブが開き、以下のようにJupyter Notebookインスタンスが表示されます。「New」ボタンをクリックしてノートブックを作成します。
-
-![ノートブック-2](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-2.PNG)
-
-これでノートブックが作成されました。Azure ML SDKを使用してモデルのトレーニングを開始できます。
-
-### 2.5 モデルのトレーニング
-
-まず、疑問がある場合は、[Azure ML SDK ドキュメント](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)を参照してください。このレッスンで使用するモジュールに関する必要な情報がすべて含まれています。
-
-#### 2.5.1 ワークスペース、実験、コンピュートクラスター、データセットのセットアップ
-
-以下のコードを使用して、構成ファイルから`workspace`を読み込みます：
-
-```python
-from azureml.core import Workspace
-ws = Workspace.from_config()
+```text
+source CSV + checksum → fixed train/test split → versioned training data
+                                            → AutoML parent/child jobs
+                                            → resolved training environment
+                                            → versioned MLflow model
+                                            → optional HTTPS deployment
 ```
 
-これにより、ワークスペースを表す`Workspace`型のオブジェクトが返されます。その後、以下のコードを使用して`experiment`を作成します：
+## 1. ローカル環境を準備する
 
-```python
-from azureml.core import Experiment
-experiment_name = 'aml-experiment'
-experiment = Experiment(ws, experiment_name)
-```
-ワークスペースから実験を取得または作成するには、実験名を指定してリクエストします。実験名は3〜36文字で、文字または数字で始まり、文字、数字、アンダースコア、ダッシュのみを含む必要があります。ワークスペースに実験が見つからない場合、新しい実験が作成されます。
+ノートブックには、コースのPython環境を使用してください。追加の
+[クラウドプロファイル](../../../../5-Data-Science-In-Cloud/19-Azure/requirements.txt) は、本番アプリケーションを実行する
+環境ではなく、分離された環境にインストールしてください。Python 3.10～3.13は、これらの
+クライアントパッケージの要件を満たします。リモートで管理されるAutoMLトレーニング環境は
+別の環境です。
 
-次に、以下のコードを使用してトレーニング用のコンピュートクラスターを作成します。このステップには数分かかる場合があります。
+2026年12月11日に確認した、 <strong>安定版の公開リリース</strong> は
+`azure-ai-ml==1.35.2` と `azure-identity==1.27.1`です。「SDK v2」はAPIの世代を指します。
+パッケージの `1.x` バージョンが <strong>異なっても</strong> SDK v1になるわけではありません。廃止された
+`azureml.core`/`azureml-sdk` 方式は使用しません。その `AutoMLConfig`,
+`AciWebservice` または `Model.deploy` の例をこのノートブックにコピーしないでください。
 
-```python
-from azureml.core.compute import AmlCompute
+次を実行します： `5-Data-Science-In-Cloud/19-Azure`:
 
-aml_name = "heart-f-cluster"
-try:
-    aml_compute = AmlCompute(ws, aml_name)
-    print('Found existing AML compute context.')
-except:
-    print('Creating new AML compute context.')
-    aml_config = AmlCompute.provisioning_configuration(vm_size = "Standard_D2_v2", min_nodes=1, max_nodes=3)
-    aml_compute = AmlCompute.create(ws, name = aml_name, provisioning_configuration = aml_config)
-    aml_compute.wait_for_completion(show_output = True)
-
-cts = ws.compute_targets
-compute_target = cts[aml_name]
+```console
+python -m pip install -r requirements.txt
+python -m unittest discover -s . -p test_cloud_workflow.py -v
 ```
 
-以下の方法で、ワークスペースからデータセットを取得できます：
+これらのテストでは、ネットワークを遮断した状態で、実際のSDKエンティティを構築してシリアル化します。
+また、不正なスコアリング入力も拒否します。認証、ジョブの送信、
+サービスのアクセス許可の検証は行いません。
 
-```python
-dataset = ws.datasets['heart-failure-records']
-df = dataset.to_pandas_dataframe()
-df.describe()
-```
-#### 2.5.2 AutoMLの設定とトレーニング
+### データを取得して準備する
 
-[AutoMLConfigクラス](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.automlconfig(class)?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)を使用してAutoMLの設定を行います。
+をダウンロードします。 [UCI Heart Failure Clinical Records ZIP](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)
+を展開して、 `heart_failure_clinical_records_dataset.csv` に配置します。 `artifacts/source`.
+または、 [コースのKaggleミラー](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
+から同じバイト列を取得してください。個人の患者データはアップロードしないでください。ソースのバイト列は、次のSHA-256と照合済みです：
 
-ドキュメントに記載されているように、多くのパラメータを調整することができます。このプロジェクトでは、以下のパラメータを使用します：
-
-- `experiment_timeout_minutes`: 実験が自動的に停止され、結果が利用可能になるまでの最大実行時間（分）。
-- `max_concurrent_iterations`: 実験で許可される最大同時トレーニング反復回数。
-- `primary_metric`: 実験のステータスを決定するために使用される主要なメトリック。
-- `compute_target`: 自動機械学習実験を実行するAzure Machine Learningコンピュートターゲット。
-- `task`: 実行するタスクの種類。'classification'、'regression'、または'forecasting'のいずれか。
-- `training_data`: 実験内で使用されるトレーニングデータ。トレーニング特徴量とラベル列（オプションでサンプル重み列）を含む必要があります。
-- `label_column_name`: ラベル列の名前。
-- `path`: Azure Machine Learningプロジェクトフォルダーへのフルパス。
-- `enable_early_stopping`: スコアが短期間で改善しない場合に早期終了を有効にするかどうか。
-- `featurization`: 特徴量エンジニアリングステップを自動的に行うか、カスタマイズされた特徴量エンジニアリングを使用するかの指標。
-- `debug_log`: デバッグ情報を書き込むログファイル。
-
-```python
-from azureml.train.automl import AutoMLConfig
-
-project_folder = './aml-project'
-
-automl_settings = {
-    "experiment_timeout_minutes": 20,
-    "max_concurrent_iterations": 3,
-    "primary_metric" : 'AUC_weighted'
-}
-
-automl_config = AutoMLConfig(compute_target=compute_target,
-                             task = "classification",
-                             training_data=dataset,
-                             label_column_name="DEATH_EVENT",
-                             path = project_folder,  
-                             enable_early_stopping= True,
-                             featurization= 'auto',
-                             debug_log = "automl_errors.log",
-                             **automl_settings
-                            )
-```
-設定が完了したら、以下のコードを使用してモデルをトレーニングします。このステップはクラスターサイズによっては1時間ほどかかる場合があります。
-
-```python
-remote_run = experiment.submit(automl_config)
-```
-RunDetailsウィジェットを実行して、さまざまな実験を表示できます。
-```python
-from azureml.widgets import RunDetails
-RunDetails(remote_run).show()
-```
-## 3. Azure ML SDKを使ったモデルのデプロイとエンドポイントの利用
-
-### 3.1 最適なモデルの保存
-
-`remote_run`は[AutoMLRun](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)型のオブジェクトです。このオブジェクトには`get_output()`メソッドが含まれており、最適な実行と対応するフィット済みモデルを返します。
-
-```python
-best_run, fitted_model = remote_run.get_output()
-```
-最適なモデルで使用されたパラメータを確認するには、`fitted_model`を出力するだけで確認できます。また、[get_properties()](https://docs.microsoft.com/python/api/azureml-core/azureml.core.run(class)?view=azure-ml-py#azureml_core_Run_get_properties?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)メソッドを使用して最適なモデルのプロパティを確認できます。
-
-```python
-best_run.get_properties()
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
 ```
 
-次に、[register_model](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?view=azure-ml-py#register-model-model-name-none--description-none--tags-none--iteration-none--metric-none-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)メソッドを使用してモデルを登録します。
-```python
-model_name = best_run.properties['model_name']
-script_file_name = 'inference/score.py'
-best_run.download_file('outputs/scoring_file_v_1_0_0.py', 'inference/score.py')
-description = "aml heart failure project sdk"
-model = best_run.register_model(model_name = model_name,
-                                model_path = './outputs/',
-                                description = description,
-                                tags = None)
+この [準備スクリプト](../../../../5-Data-Science-In-Cloud/19-Azure/cloud_workflow.py) は、このチェックサム、ソースの13列、
+有限の数値、299行、ターゲットの件数を検証します。 (ゼロが203件、1が96件).
+異なるダウンロードがあった場合は、バージョン1として黙って受け入れず、原因を調査してください。
+
+```console
+python cloud_workflow.py artifacts/source/heart_failure_clinical_records_dataset.csv --output artifacts
 ```
-### 3.2 モデルのデプロイ
 
-最適なモデルが保存されたら、[InferenceConfig](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model.inferenceconfig?view=azure-ml-py?ocid=AID3041109)クラスを使用してデプロイできます。InferenceConfigは、デプロイメントに使用されるカスタム環境の設定を表します。[AciWebservice](https://docs.microsoft.com/python/api/azureml-core/azureml.core.webservice.aciwebservice?view=azure-ml-py)クラスは、Azure Container Instances上にデプロイされたWebサービスエンドポイントとしての機械学習モデルを表します。デプロイされたサービスは、モデル、スクリプト、および関連ファイルから作成されます。結果として得られるWebサービスは、ロードバランスされたHTTPエンドポイントであり、REST APIを備えています。このAPIにデータを送信し、モデルによる予測を受け取ることができます。
+トレーニング用239行とホールドアウト用60行を書き出し、各CSVの隣に `MLTable` ファイルを
+`request.json` および `data-manifest.json`を書き込みます。MLTableは、テーブルの読み取り方法を記述します。
+各ファイルでは、 `DEATH_EVENT` を明示的に整数に変換します。CSVのテキストには
+列の型が宣言されておらず、Studioは分類ターゲットに推論された小数型を受け付けません。
+この読み取り指示によって、CSVの値が書き換えられることはありません。
+SDKがフォルダーをアップロードするのは、データを明示的に登録した場合のみです。
 
-モデルは[deploy](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model(class)?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false--show-output-false-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)メソッドを使用してデプロイされます。
+分割にはターゲットクラスごとにシード42を使用し、テストデータには陽性例を19件含めます。
+このテストセットはモデル選択に使用しないでください。準備したCSVにはベースライン予測子11個とターゲットが含まれ、
+どちらにも含まれないのは `time`.
+
+### ノートブックを開く
+
+このレッスンのディレクトリから [ガイド付きノートブック](notebook.ipynb) を実行します。最初に
+リクエスト形式のテストのみを目的とする合成入力を使います。臨床的な
+根拠のシミュレーションではありません。 [リファレンスノートブック](solution/notebook.ipynb) は `solution`;
+親ディレクトリのヘルパーとアーティファクトを明示的に参照します。
+
+リファレンス内のすべてのクラウド操作スイッチは、既定で `False`になっています。次の
+条件が満たされるまでは無効のままにしてください。クラウド操作を有効にした後は、「すべて実行」を使わないでください。
+
+## 2. 小規模なトレーニング実行を承認する
+
+既存の、明示的に承認されたAzure MLワークスペースを使用してください。サインイン前に、サブスクリプション、
+リソースグループ、リージョン、管理者が承認したアクセス許可、CPUクォータ、
+予算について合意してください。このノートブックはワークスペースを作成したり、
+ロールを割り当てたりしません。管理者には、必要なワークスペースのデータ/ジョブ、
+コンピューティング、 (必要な場合は) エンドポイント操作のみを依頼し、サブスクリプション全体のOwnerアクセスは求めないでください。
+
+承認後、マシン上のAzure CLIを使って認証し、
+承認済みのサブスクリプションを選択します。リファレンスでは `AzureCliCredential` を使用するため、
+無関係な認証情報を試すのではなく、意図したサインインを利用します。設定するのは
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZUREML_WORKSPACE_NAME` と
+`AZUREML_TRAINING_SKU` です。これらは構成情報であり、
+秘密情報ではありません。トークンや認証情報をノートブックに入れないでください。
+
+SKUは、リージョンでの提供状況、メモリ、価格、クォータを確認したうえで意図的に選択します。CPUサイズの例である
+は `Standard_DS3_v2` 容量や固定価格を保証するものではありません。
+一例にすぎません。
+
+| 設定 | コースの既定値 | 理由 |
+| --- | --- | --- |
+| トレーニングノード数 | 最小0、最大1 | アイドル状態のトレーニングコンピューティングをスケールダウンします。 |
+| アイドル時のスケールダウン | 120秒 | 最小ノードを常時稼働させないためです。 |
+| 試行の同時実行数 | 1 | 同時トレーニングに上限を設けます。 |
+| AutoMLのタイムアウト / 試行のタイムアウト | 20 / 5分 | 探索に上限を設けます。有用なモデルが得られる保証はありません。 |
+| 試行回数 / 検証フォールド数 | 3 / 3 | トレーニングデータのみで交差検証を行う、小規模な探索です。 |
+| アンサンブル / 説明可能性ジョブ | 初期状態では無効 | 主なタイムアウトの範囲外で追加の処理が発生するのを避けます。 |
+| ノートブックのコンピューティングインスタンス | 不要 | 別のVMを借りずに、ローカルでオーケストレーションします。 |
+| オンラインデプロイ | オフ | プロビジョニング済みの推論環境は、アイドル状態でも課金される可能性があります。 |
+
+タイムアウトは金額の上限ではありません。キュー待ち、/プロビジョニング、ストレージ、クリーンアップによって、
+経過時間が延びることがあります。リファレンスではさらに、完了していないトレーニング
+ジョブを、ローカルでの監視時間30分の経過後にキャンセルします。Cost Managementと
+Studioでジョブを監視してください。ノートブックを切断しても、 <strong>リモート作業は</strong> キャンセルされません。
+
+## 3. ジョブを構築、検査、追跡する
+
+ヘルパーはAzureに送信せずにジョブを構築します。まず、小さなオブジェクトから始めます：
 
 ```python
-from azureml.core.model import InferenceConfig, Model
-from azureml.core.webservice import AciWebservice
-
-inference_config = InferenceConfig(entry_script=script_file_name, environment=best_run.get_environment())
-
-aciconfig = AciWebservice.deploy_configuration(cpu_cores = 1,
-                                               memory_gb = 1,
-                                               tags = {'type': "automl-heart-failure-prediction"},
-                                               description = 'Sample service for AutoML Heart Failure Prediction')
-
-aci_service_name = 'automl-hf-sdk'
-aci_service = Model.deploy(ws, aci_service_name, [model], inference_config, aciconfig)
-aci_service.wait_for_deployment(True)
-print(aci_service.state)
+from cloud_workflow import build_training_job
+job = build_training_job("approved-compute", "azureml:heart-failure-baseline-train:1", "ds19-example")
 ```
-このステップには数分かかる場合があります。
 
-### 3.3 エンドポイントの利用
+リファレンスでは、準備済みフォルダーを明示的にバージョン指定したMLTableとして登録し、
+返されたアセットIDをこの関数に渡します。分類、
+`AUC_weighted` 3分割交差検証を使用します。AUCは複数のしきい値にわたる順位付けを測定します。
+個々の確率を較正するものでも、臨床的な承認を示すものでもありません。
+クラスごとの再現率、混同行列、母集団に関する制約も確認してください。
 
-エンドポイントを利用するには、サンプル入力を作成します：
+親ジョブの状態が <strong>完了</strong> になったら、Studioの <strong>モデルと子ジョブ</strong> を使って
+選択された試行を調べます。子ジョブの正確な名前と、0から1の有限な主要指標を記録してください。
+ホールドアウトテストの結果を見て選択しないでください。リファレンスでは、
+2つ目のローカルAutoML
+実行を導入するのではなく、/その子ジョブを確認するようにしています。
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
+「 <strong>出力とログ</strong>, 」で `outputs/mlflow-model` フォルダーに
+`MLmodel`、モデルシグネチャ、 `conda.yaml`が含まれていることを確認してください。ノートブックは、推測したpickleファイルではなく、
+そのフォルダーを明示的なモデル名とバージョンで登録します。
+その後、モデルアセットAPIを使って登録済みモデルをダウンロードし、
+モデルをunpickleせずに、特徴量シグネチャ、依存ファイルの場所、ファイルハッシュを確認します。
+また、 `jobs.download()`を避けられます。これは内部で
+一部のAutoML実行においてサポートされていない子ジョブ取得を呼び出します。
+選択したジョブが、この親の下に一覧表示された完了済み子ジョブであることを確認します。
+一部のAutoML子ジョブはSDKで一覧表示できますが、
+`jobs.get(child_name)`を使って取得することはできません。リファレンスでは、サポートされていない
+取得ではなく一覧表示を使用します。一覧に環境が表示されない場合は、選択したジョブの解決済みの
+バージョン付き <strong>環境</strong> 参照をStudioから `REVIEWED_ENVIRONMENT_ID`.
+にコピーしてください。推測したバージョンや `latest` ラベルに置き換えないでください。
 
-test_sample = str.encode(json.dumps(data))
-```
-その後、この入力をモデルに送信して予測を取得します：
-```python
-response = aci_service.run(input_data=test_sample)
-response
-```
-これにより、`'{"result": [false]}'` が出力されるはずです。これは、エンドポイントに送信した患者の入力が予測結果 `false` を生成したことを意味します。つまり、この人が心臓発作を起こす可能性は低いということです。
+リファレンスは、その環境の正確なバージョンをレジストリまたは
+現在のワークスペースで検索します。形式が正しくても存在しないIDでは不十分です。
+解決された環境IDとその来歴を、データ、親ジョブ、子ジョブ、モデルのIDとともに
+に記録します。 `lineage.json`環境の定義、
+生成されたトレーニングコード、モデルの依存ファイルを実行の証跡とともに保存してください。
+手動で確認した環境参照について、SDKから
+自動的に推定されたとは主張しません。
 
-おめでとうございます！Azure ML SDKを使用して、Azure ML上でトレーニングおよびデプロイされたモデルを利用することができました！
+リファレンスは、既存の `lineage.json`を上書きしません。別の実行を開始する前に、
+クリーンアップを完了して検証し、その実行IDの下にレシートを証跡ディレクトリへ保存してください。
+この確認を回避するために、未完了のレシートを削除してはいけません。
+ノートブックセッションの失敗後にリソースを見つける手がかりになります。
 
-> **_NOTE:_** プロジェクトが完了したら、すべてのリソースを忘れずに削除してください。
+AutoMLは管理されたトレーニング環境を選択します。ローカルでSDKのバージョンを固定しても、
+リモートのランタイムは固定されません。推測した「latest」イメージで上書きしないでください。
+厳密な再トレーニングの再現性が必要な場合は、別のコマンドジョブを構築する前に、
+エクスポートされたトレーニングコードと解決済みの環境を確認してください。
 
-## 🚀 チャレンジ
+## 4. 任意のマネージドHTTPS推論とクリーンアップ
 
-SDKを通じてできることはたくさんありますが、残念ながらこのレッスンですべてを紹介することはできません。しかし、良いニュースとして、SDKのドキュメントを効率よく調べる方法を学ぶことで、自分自身で多くのことを進めることができます。Azure ML SDKのドキュメントを確認し、パイプラインを作成できる`Pipeline`クラスを探してみてください。パイプラインは、ワークフローとして実行できる一連のステップの集合です。
+リファレンスでは、登録済みのMLflow `python_function` モデルと
+[明示的なスコアリングアダプター](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) 、解決済みのトレーニング環境を組み合わせます。
+このAutoMLの例では、対応するMicrosoftキュレーション環境を使用し、
+エクスポートされたモデルと推論サーバーをサポートしていることを確認してください。
+イメージタグを推測したり、未確認の
+コンテナーのビルドにパッケージをインストールしたりしないでください。
 
-**ヒント:** [SDKドキュメント](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)にアクセスし、検索バーに「Pipeline」などのキーワードを入力してください。検索結果に`azureml.pipeline.core.Pipeline`クラスが表示されるはずです。
+これは文書化されたカスタムスコアリング方式であり、環境を自動的に
+コードなしで生成する方式ではありません。アダプターは検証済みのモデルを一度読み込み、
+モデルシグネチャから特徴量名を取得し、リクエストを検証して数値のクラスラベルを返します。
+パッケージはインストールしません。トレーニング環境を指定しただけでは、
+自動生成された推論コンテナーが起動するとは証明できません。
 
-## [講義後のクイズ](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+確認するのは、 [マネージドエンドポイントのクォータ予約](https://learn.microsoft.com/azure/machine-learning/reference-managed-online-endpoints-vm-sku-list?view=azureml-api-2),
+です。VMが1台であることだけを見てコア数を判断しないでください。インスタンス予約が20%のSKUでは、
+切り上げにより1インスタンスに2台分のクォータが必要です。4コアの DS3_v2
+DS3_v2の場合、検証時には6コアではなく、利用可能なファミリーコアが8個必要でした。
+実行時のメモリ要件と実際のクォータの両方を満たす、承認済みSKUを選んでください。
+この確認を回避したり、小さいインスタンスなら常に動作すると決めつけたりしないでください。
 
-## 復習と自己学習
+ヘルパーはデプロイ前に、ダウンロードしたアーティファクトのハッシュを再確認します。
+準備済みの `input_data` JSONを送信する前に、モデルシグネチャを確認してください。生成された
+スコアリングスクリプトの `Inputs` 形式は、 <strong>別の</strong> 契約です。
 
-このレッスンでは、Azure ML SDKを使用してクラウド上で心不全リスクを予測するモデルをトレーニング、デプロイ、利用する方法を学びました。Azure ML SDKに関するさらなる情報は、この[ドキュメント](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)を確認してください。Azure ML SDKを使用して、自分自身のモデルを作成してみてください。
+サービング用クォータが別途承認され、/予算も確保できたら、 `AZUREML_SERVING_SKU` を設定して
+デプロイを有効にします。マネージドエンドポイントはMicrosoft Entra認証、
+(`aad_token`)1つのインスタンス、HTTPSを使用します。呼び出し元のIDにも、
+適切なエンドポイントスコアリング権限が必要です。TLS検証を無効にしたり、
+ベアラートークンを出力したりしないでください。ノートブックはHTTPSのスコアリングURIを検証し、
+指定したデプロイを呼び出して、入力ごとに0/または1の結果が1つ返ることを確認します。特定の
+ラベルが返るとは保証しません。列が欠けたリクエストは検証で失敗する必要があります。Azureは
+HTTP 400、/HTTP 422を直接返す場合もあれば、モデルエラーを示すヘッダーとともにHTTP 424を返し、
+400/422を示す場合もあります。認証失敗は、不正な入力のテストが成功したことにはなりません。
+デプロイに失敗した場合、ヘルパーはクリーンアップ前に診断ログをローカルに保存しようとします。
+これらのログは非公開にしてください。コンテナーの起動失敗には、実行時の診断が必要です。
+認証を弱めたり、クォータが原因だと決めつけたりしてはいけません。
 
-## 課題
+ホールドアウトのラベルは一度だけ使い、正解率とクラスごとの再現率を報告します。
+多数派クラスのベースラインと、テストサイズの小ささも含めてください。何度も
+このテストセットに合わせて調整すると、別の検証セットになってしまいます。任意のモデル
+説明には追加の処理が必要で、説明されるのは適合済みモデルであり、因果関係ではありません。
 
-[Azure ML SDKを使用したデータサイエンスプロジェクト](assignment.md)
+失敗した場合も含め、リファレンスで明示的に確認されたクリーンアップを実行してください。
+この実行の一意の名前と所有権タグが付いたエンドポイントとトレーニングクラスターのみを削除します。
+エンドポイントを削除すると、そのデプロイも削除されます。削除を確認し、
+Studioで実行中のジョブ、ノード、別途作成されたコンピューティングインスタンスを点検してください。
+モデルや/データアセット、アップロード済みBlob、レジストリイメージ、ログは
+残って課金されることがあります。アセットをアーカイブしても、保存されたバイト列は削除されません。
+リソースグループ全体の削除は、別途承認された専用リソースのクリーンアップ手順でのみ行ってください。
+このノートブックから削除してはいけません。
+
+Azure MLの [ワークスペースのソフト削除](https://learn.microsoft.com/azure/machine-learning/concept-soft-delete?view=azureml-api-2)
+ではメタデータが保持され、削除したワークスペースの名前が14日間予約されることがあります。
+リソースグループを削除しても、名前がすぐに再利用できるとは限りません。
+別途承認された破棄可能なワークスペースでは、 <strong>削除する</strong> 前に、完全削除を確認してください。名前の
+競合を回避するために、既存の/共有ワークスペースを
+完全消去してはいけません。
+
+## まとめ
+
+これで、ローカルのスキーマ/APIチェックと、
+承認された実行後にのみ得られるライブサービスの結果という、2種類の異なる証拠がそろいます。これらは別々に記録してください。
+ソースのハッシュ、派生した分割データのハッシュ、正確なアセット/環境/ジョブID、
+メトリック、モデルのシグネチャ、レスポンスの形式、クリーンアップの証跡をまとめて保管してください。
+
+2026年12月11日、分離されたクラシックAzure MLのチェックで、データ登録、
+制限付きの3つのAutoML試行すべて、モデル登録、およびダウンロードした
+5つのモデルファイルの検証が完了しました。明示的なスコアリングアダプターを DS2_v2
+インスタンスに、解決されたMicrosoft提供の環境とともにデプロイし、
+認証済みHTTPSエンドポイントを通じて60件の数値予測を返しました。
+
+ホールドアウト精度は **70%**, 比較対象の **68.3%** という多数派クラスの
+ベースラインに対して高い値でした。死亡クラスの再現率はわずか **36.8%**; 非死亡クラスの再現率は
+**85.4%**. トレーニング時のクロスバリデーションAUCである **0.7738** は、異なる行で算出された
+別のメトリックです。この小規模コホートの結果は、臨床的妥当性の検証ではありません。
+
+最初の不正なリクエストのチェックでは、アダプターがコードと
+メッセージを持つオブジェクトではなくエラー文字列を返したため、
+SDKのエラー解析の不具合が明らかになりました。修正後、制限付きのライブ追試でSDK
+呼び出しと直接の認証済みHTTPSの両方を検証しました。有効な入力に対して、それぞれ同じ60件の予測を
+返しました。列が欠落したリクエストと範囲外の大きな整数を含むリクエストは、いずれも
+モデルステータス400を伴うHTTP 424と、構造化された `InvalidRequest` エラーを返しました。ここで、
+424はモデルが入力を拒否したことを示します。これらは期待どおりの拒否を確認する
+チェックであり、予測の成功や認証の失敗ではありません。
+
+追試では、検証済みモデルとまったく同じビルド済み環境を再トレーニングせずに
+再利用し、スコアリングソースのハッシュは公開済みアダプターと一致しました。
+エンドポイントと専用ワークスペースは削除され、リソースグループが存在しないことも
+独立して検証されました。それ以前のコンテナー起動とサービス提供クォータの失敗は、
+期待された負のテストではなく、実際に発生した過去の失敗です。
+
+その後、別途ブラウザーだけでの一連の手順を実施し、バージョン管理されたトレーニング
+アセットを作成し、Studioから送信した制限付きジョブを完了して、メトリック、
+混同行列、5つのMLflowファイル、ランタイムメタデータを確認しました。最良の
+VotingEnsembleはStudioを通じて登録されました。そのクロスバリデーションAUCは
+**0.7644**; でした。この実行を、上で評価したSDKでトレーニングされたモデルと混同しないでください。
+UIの設定と解釈については、 [レッスン18の手順](../18-Low-Code/README.md#putting-it-together)
+を参照してください。
+
+詳細エンドポイントウィザードではEntra認証とカスタムスコアリングを設定できましたが、
+提供環境のセレクターには、モデルに対して解決されたバージョンが表示されませんでした。
+バージョン管理されたレジストリページには引き続きアクセスできました。承認されたSDKによる代替手段で、
+その正確な環境と変更していないアダプターを、
+Studioで登録されたモデルとともにデプロイしました。SDK呼び出しと認証済みHTTPSは再び
+一致する60件の予測を返し、2つの不正な入力ケースはいずれもHTTP 424、
+モデルステータス400、および次のエラーを返しました： `InvalidRequest`.
+
+このStudioでトレーニングされたモデルのホールドアウト精度は **71.67%** で、比較対象の
+同じ **68.33%** ベースラインを上回りました。死亡クラスの再現率は **26.32%** で、非死亡クラスの
+再現率は **92.68%**. でした。精度が高いからといって、
+死亡クラスをより適切に認識できたわけではありません。これらの結果は別のVotingEnsemble実行によるもので、
+先のSDKでトレーニングされたRandomForestのものではありません。収集されたクラスラベルからホールドアウトAUCは
+算出されませんでした。
+
+デプロイの完了後、Studio標準の <strong>テスト</strong> タブが表示されました。
+ユーザーが実行した1行のリクエストには **モデルのテストに失敗しました: ネットワーク エラー**,
+と表示されましたが、同じリクエストは認証済みHTTPSでは成功しました。したがって、ブラウザーでの
+推論は検証されていません。サービスが成功してもUIの
+失敗は帳消しにはなりません。実行環境を黙って切り替えたり、認証を無効にしたり、
+ブラウザーの保護を弱めたりしないでください。各実行の対象範囲を示すクリーンアップの証跡を保管してください。最終的な
+クラウド料金はまだ確認されていません。
+
+## 実践しましょう
+
+次の [課題](assignment.md)に取り組んでください。Azureにアクセスできない場合は、ローカルの
+チェック結果とレビュー済みのジョブ仕様を提出し、ライブ手順が実行できないことを明記してください。
+それも有用な証拠ですが、モデルをデプロイしたという主張にはなりません。
+
+分類と評価についての自分の説明を、Microsoftの
+[ML for Beginnersの分類レッスン](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+と比較してください。この補足的な古典的機械学習の教材は、Azure MLプラットフォームの代わりにはなりません。
+
+後で生成AIアプリケーションを構築したい場合は、Microsoftの
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+を別の学習パスとして任意で利用できます。そのモデルやアプリケーションのワークフローは、
+このレッスンの古典的機械学習を用いたAzure ML SDK v2の実験の代わりにはなりません。
+
+## 解答の手順
+
+この [参照ノートブック](solution/notebook.ipynb) では、準備、トレーニング、
+選択/登録、デプロイ、クリーンアップが分けられています。各段階を有効にする前に、
+説明セルを読んでください。ヘルパーはガイド付きノートブックと共有されているため、
+両者のペイロードスキーマと安全なジョブ設定が個別に食い違うことはありません。
+
+想定されるローカル結果は、239/60の訓練/テスト行、リクエストにターゲット/追跡調査列が含まれないこと、
+およびオフラインテストの合格です。ライブ実行での最良モデル、メトリック、予測
+ラベルは実行ごとに異なります。失敗や利用できないクォータは報告する必要があります。
+
+## 理解度チェック
+
+1. なぜ `time` を除外すると、臨床的妥当性を証明しなくても、予測時のデータ漏洩を減らせるのですか？
+2. 最小ノード数がゼロのトレーニングクラスターがアイドル状態になった後も、どのような費用が残る可能性がありますか？
+
+## 章のまとめ
+
+データ契約を制限付きでバージョン管理されたAutoMLワークフローに結び付け、
+ローカルの証拠で確認できる範囲を学びました。次のレッスン20では、実際のアプリケーションにおける証拠を
+どのように問い直すかを探ります。
+
+[講義後のクイズ](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+
+## ソースとバージョンの確認
+
+2026年12月11日に確認：
+
+- [Azure MLのリリース履歴](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ml/azure-ai-ml/CHANGELOG.md) および [Azure Identityのリリース履歴](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md)：上記は現在の安定版クライアントの固定バージョンです。未リリースの項目はインストール対象ではありません。
+- [PyYAMLのリリース](https://github.com/yaml/pyyaml/releases)：固定バージョンのパーサーは、エクスポートされたモデルメタデータを次の方法で読み取ります： `safe_load`。このプロファイルは推移的依存関係をすべて含むロックファイルではありません。
+- [SDK v2でのAutoMLの構成](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2)：MLTable、分類、制限。
+- [公式の表形式AutoMLの例](https://github.com/Azure/azureml-examples/tree/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing)：子ジョブと生成された成果物。データセットは本レッスンのものとは異なります。
+- [MLflow管理エンドポイントガイド](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2)：登録済みモデル、ノーコードおよび明示的なカスタムスコアリング、ならびに `input_data`.
+- [エンドポイント認証](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) および [ワークスペースのアクセス許可](https://learn.microsoft.com/azure/machine-learning/how-to-assign-roles?view=azureml-api-2).
+- [SDK v1のサポートに関するお知らせ](https://learn.microsoft.com/previous-versions/azure/machine-learning/how-to-deploy-azure-container-instance?view=azureml-api-1)：サポートは2026年6月30日に終了しましたが、既存のv1ジョブがすべて停止したことを意味するものではありません。
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当方は責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,64 +1,86 @@
-# လေဆိပ်ဆိုင်ရာ ဒေတာများ ပြသခြင်း
+# လေဆိပ်ဒေတာကို ပြသခြင်း
 
-သင့်အား [SQLite](https://sqlite.org/index.html) အခြေခံပြီး တည်ဆောက်ထားသော [ဒေတာဘေစ်စ်](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) တစ်ခု ပေးထားပြီး လေဆိပ်ဆိုင်ရာ အချက်အလက်များ ပါဝင်သည်။ အောက်တွင် schema ကို ပြထားသည်။ သင်သည် [Visual Studio Code](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) တွင် [SQLite extension](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) ကို အသုံးပြု၍ မြို့များ၏ လေဆိပ်ဆိုင်ရာ အချက်အလက်များကို ပြသမည်ဖြစ်သည်။
+သင့်အား [ဒေတာဘေ့စ်တစ်ခု](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) ဖြင့် တည်ဆောက်ထားသော [SQLite](https://sqlite.org/index.html) လေဆိပ်များအကြောင်း အချက်အလက်များ ပါဝင်သည်။ schema ကို အောက်တွင် ဖော်ပြထားသည်။ မတူညီသော မြို့များရှိ လေဆိပ်များအကြောင်း အချက်အလက်များကို ပြသရန် [SQLite extension](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) ကို [Visual Studio Code](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) တွင် အသုံးပြုပါမည်။
 
-## လုပ်ဆောင်ရန်ညွှန်ကြားချက်များ
+## ညွှန်ကြားချက်များ
 
-ဤအလုပ်ကို စတင်လုပ်ဆောင်ရန် သင်သည် အဆင့်အတန်းအနည်းငယ်ကို ပြုလုပ်ရန် လိုအပ်ပါမည်။ သင်သည် အချို့သော tools များကို ထည့်သွင်းပြီး နမူနာ ဒေတာဘေစ်စ်ကို ဒေါင်းလုဒ်လုပ်ရန် လိုအပ်ပါမည်။
+တာဝန်ကို စတင်လုပ်ဆောင်ရန် အဆင့်အနည်းငယ် လုပ်ဆောင်ရပါမည်။ ကိရိယာအချို့ကို ထည့်သွင်းပြီး နမူနာဒေတာဘေ့စ်ကို ဒေါင်းလုဒ်လုပ်ရန် လိုအပ်ပါသည်။
 
 ### သင့်စနစ်ကို ပြင်ဆင်ပါ
 
-Visual Studio Code နှင့် SQLite extension ကို အသုံးပြု၍ ဒေတာဘေစ်စ်နှင့် အပြန်အလှန်ဆက်သွယ်နိုင်ပါသည်။
+ဒေတာဘေ့စ်နှင့် အပြန်အလှန်လုပ်ဆောင်ရန် Visual Studio Code နှင့် SQLite extension ကို အသုံးပြုနိုင်ပါသည်။
 
-1. [code.visualstudio.com](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) သို့ သွားပြီး Visual Studio Code ကို ထည့်သွင်းရန် ညွှန်ကြားချက်များကို လိုက်နာပါ
-1. [SQLite extension](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) ကို Marketplace စာမျက်နှာတွင် ရှိသော ညွှန်ကြားချက်များအတိုင်း ထည့်သွင်းပါ
+1. သွားရောက်ပါ [code.visualstudio.com](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) ထို့နောက် Visual Studio Code ကို ထည့်သွင်းရန် ညွှန်ကြားချက်များကို လိုက်နာပါ
+1. ထည့်သွင်းပါ [SQLite extension](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) Marketplace စာမျက်နှာရှိ ညွှန်ကြားချက်များအတိုင်း extension ကို ထည့်သွင်းပါ
 
-### ဒေတာဘေစ်စ်ကို ဒေါင်းလုဒ်လုပ်ပြီး ဖွင့်ပါ
+### ဒေတာဘေ့စ်ကို ဒေါင်းလုဒ်လုပ်ပြီး ဖွင့်ပါ
 
-နောက်တစ်ဆင့်မှာ ဒေတာဘေစ်စ်ကို ဒေါင်းလုဒ်လုပ်ပြီး ဖွင့်ရန်ဖြစ်သည်။
+ထို့နောက် ဒေတာဘေ့စ်ကို ဒေါင်းလုဒ်လုပ်ပြီး ဖွင့်ပါမည်။
 
-1. [GitHub မှ ဒေတာဘေစ်စ်ဖိုင်](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) ကို ဒေါင်းလုဒ်လုပ်ပြီး ဖိုင်ကို တစ်နေရာတွင် သိမ်းဆည်းပါ
+1. ဒေါင်းလုဒ်လုပ်ပါ [GitHub မှ ဒေတာဘေ့စ်ဖိုင်ကို](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) ပြီးလျှင် လမ်းညွှန်တစ်ခုထဲတွင် သိမ်းဆည်းပါ
 1. Visual Studio Code ကို ဖွင့်ပါ
-1. **Ctl-Shift-P** (Mac တွင် **Cmd-Shift-P**) ကို ရွေးပြီး `SQLite: Open database` ဟု ရိုက်ထည့်ကာ SQLite extension တွင် ဒေတာဘေစ်စ်ကို ဖွင့်ပါ
-1. **Choose database from file** ကို ရွေးပြီး သင် ဒေါင်းလုဒ်လုပ်ထားသော **airports.db** ဖိုင်ကို ဖွင့်ပါ
-1. ဒေတာဘေစ်စ်ကို ဖွင့်ပြီးနောက် (Screen တွင် update မမြင်ရပါ) **Ctl-Shift-P** (Mac တွင် **Cmd-Shift-P**) ကို ရွေးပြီး `SQLite: New query` ဟု ရိုက်ထည့်ကာ query window အသစ်ကို ဖွင့်ပါ
+1. ကို ရွေးချယ်ခြင်းဖြင့် SQLite extension တွင် ဒေတာဘေ့စ်ကို ဖွင့်ပါ **Ctl-Shift-P** (သို့မဟုတ် **Cmd-Shift-P** Mac တွင်) ပြီးလျှင် ရိုက်ထည့်ပါ `SQLite: Open database`
+1. ရွေးချယ်ပါ **ဖိုင်မှ ဒေတာဘေ့စ်ကို ရွေးချယ်ပါ** ပြီးလျှင် သင် ယခင်က ဒေါင်းလုဒ်လုပ်ထားသော **airports.db** ဖိုင်ကို ဖွင့်ပါ
+1. ဒေတာဘေ့စ်ကို ဖွင့်ပြီးနောက် (မျက်နှာပြင်ပေါ်တွင် ပြောင်းလဲမှုကို မတွေ့ရပါ), ထို့နောက် ရွေးချယ်ခြင်းဖြင့် query ဝင်းဒိုးအသစ်တစ်ခု ဖန်တီးပါ **Ctl-Shift-P** (သို့မဟုတ် **Cmd-Shift-P** Mac တွင်) ပြီးလျှင် ရိုက်ထည့်ပါ `SQLite: New query`
 
-Query window အသစ်ကို ဖွင့်ပြီးနောက် SQL statements များကို ဒေတာဘေစ်စ်တွင် အသုံးပြုနိုင်ပါသည်။ **Ctl-Shift-Q** (Mac တွင် **Cmd-Shift-Q**) command ကို အသုံးပြု၍ ဒေတာဘေစ်စ်တွင် queries များကို run လုပ်နိုင်ပါသည်။
+ဖွင့်ပြီးသည်နှင့် query ဝင်းဒိုးအသစ်ကို အသုံးပြု၍ ဒေတာဘေ့စ်ပေါ်တွင် SQL ထုတ်ပြန်ချက်များကို လုပ်ဆောင်နိုင်ပါသည်။ အမိန့်ကို အသုံးပြုနိုင်သည် **Ctl-Shift-Q** (သို့မဟုတ် **Cmd-Shift-Q** Mac တွင်) ဒေတာဘေ့စ်ပေါ်ရှိ query များကို လုပ်ဆောင်ရန်။
 
 > [!NOTE] 
-> SQLite extension အကြောင်း ပိုမိုသိရှိလိုပါက [documentation](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) ကို ကြည့်ရှုနိုင်ပါသည်
+> SQLite extension အကြောင်း ပိုမိုသိရှိလိုပါက [စာရွက်စာတမ်းများ](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum)
 
-## ဒေတာဘေစ်စ် schema
+## ဒေတာဘေ့စ် schema
 
-ဒေတာဘေစ်စ်၏ schema သည် table design နှင့် structure ဖြစ်သည်။ **airports** ဒေတာဘေစ်စ်တွင် `cities` နှင့် `airports` ဟူသော tables နှစ်ခု ပါဝင်သည်။ `cities` တွင် United Kingdom နှင့် Ireland ရှိ မြို့များစာရင်း ပါဝင်ပြီး `airports` တွင် လေဆိပ်များစာရင်း ပါဝင်သည်။ အချို့သော မြို့များတွင် လေဆိပ်များစွာ ရှိနိုင်သောကြောင့် အချက်အလက်များကို သိမ်းဆည်းရန် tables နှစ်ခုကို ဖန်တီးခဲ့သည်။ ဤအလုပ်တွင် သင်သည် joins ကို အသုံးပြု၍ မြို့များအတွက် အချက်အလက်များကို ပြသမည်ဖြစ်သည်။
+ဒေတာဘေ့စ်တစ်ခု၏ schema ဆိုသည်မှာ ၎င်း၏ဇယားများ၏ ဒီဇိုင်းနှင့် ဖွဲ့စည်းပုံဖြစ်သည်။ **airports** ဒေတာဘေ့စ်တွင် ဇယားနှစ်ခုရှိပြီး၊ `cities`တစ်ခုတွင် ယူနိုက်တက်ကင်းဒမ်းနှင့် အိုင်ယာလန်ရှိ မြို့များစာရင်း ပါဝင်ကာ `airports`တစ်ခုတွင် လေဆိပ်အားလုံး၏ စာရင်း ပါဝင်သည်။ အချို့မြို့များတွင် လေဆိပ်များစွာ ရှိနိုင်သောကြောင့် အချက်အလက်များကို သိမ်းဆည်းရန် ဇယားနှစ်ခုကို ဖန်တီးထားသည်။ ဤလေ့ကျင့်ခန်းတွင် မတူညီသော မြို့များအကြောင်း အချက်အလက်များကို ပြသရန် join များကို အသုံးပြုပါမည်။
 
-| Cities           |
+| မြို့များ           |
 | ---------------- |
 | id (PK, integer) |
 | city (text)      |
 | country (text)   |
 
-| Airports                         |
+| လေဆိပ်များ                         |
 | -------------------------------- |
 | id (PK, integer)                 |
 | name (text)                      |
 | code (text)                      |
-| city_id (FK to id in **Cities**) |
+| city_id (ရှိ id ကို ရည်ညွှန်းသော FK **Cities**) |
 
-## အလုပ်ပေးချက်
+## တာဝန်
 
-အောက်ပါ အချက်အလက်များကို ပြန်ပေးရန် queries များ ဖန်တီးပါ-
+အောက်ပါအချက်အလက်များကို ပြန်ပေးမည့် query များ ဖန်တီးပါ။
 
-1. `Cities` table တွင်ရှိသော မြို့အမည်များအားလုံး
-1. `Cities` table တွင်ရှိသော Ireland ရှိ မြို့များအားလုံး
-1. လေဆိပ်အမည်များအားလုံးနှင့် ၎င်းတို့၏ မြို့နှင့် နိုင်ငံ
-1. London, United Kingdom ရှိ လေဆိပ်များအားလုံး
+1. ရှိ မြို့အမည်အားလုံး `Cities` ဇယားမှ
+1. အိုင်ယာလန်ရှိ မြို့အားလုံး `Cities` ဇယားမှ
+1. လေဆိပ်အမည်အားလုံးနှင့် ၎င်းတို့၏ မြို့နှင့် နိုင်ငံ
+1. ယူနိုက်တက်ကင်းဒမ်း၊ လန်ဒန်မြို့ရှိ လေဆိပ်အားလုံး
 
-## အဆင့်သတ်မှတ်ချက်
+## အကဲဖြတ်စံနှုန်း
 
-| ထူးချွန် | လုံလောက် | တိုးတက်မှုလိုအပ် |
+| ထူးချွန် | လုံလောက် | တိုးတက်ရန် လိုအပ် |
+| --------- | -------- | ----------------- |
+| လုပ်ဆောင်နိုင်ပြီး ဖတ်ရှုရန်သာဖြစ်သော query လေးခုက တောင်းဆိုထားသည့် ကော်လံများနှင့် မှန်ကန်သော အတန်းများကို ပြန်ပေးပြီး၊ ကိုက်ညီမှုမရှိသော လေဆိပ်များကို ရှင်းပြထားသည် | အနည်းဆုံး query သုံးခု အလုပ်လုပ်သော်လည်း join များ သို့မဟုတ် အဓိပ္ပာယ်ကောက်ယူမှုကို ရှင်းလင်းရန် လိုအပ်သည် | မှန်ကန်သော query သုံးခုထက်နည်းခြင်း သို့မဟုတ် ကိုက်ညီသော key မရှိဘဲ join လုပ်ထားခြင်း |
+
+## ကိုးကားရန် query များနှင့် စစ်ဆေးမှုများ
+
+repository တွင် ကြိုတင်ပါဝင်ပြီးဖြစ်သည် `airports.db`; clone လုပ်ပြီးနောက် ဒေါင်းလုဒ်လုပ်ရန် မလိုအပ်ပါ။ SQLite အသုံးပြုနိုင်သော editor သို့မဟုတ် Python ၏ standard-library `sqlite3` ကို အသုံးပြု၍ ၎င်းကို စက်တွင်းတွင် query လုပ်နိုင်သည်။ အရေအတွက်များ ကိုက်ညီစေရန် ဒေတာဘေ့စ်ကို မပြင်ဆင်ပါနှင့်။
+
+```sql
+SELECT city FROM cities ORDER BY city;
+SELECT city FROM cities WHERE country = 'Ireland' ORDER BY city;
+SELECT airports.name, cities.city, cities.country
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+ORDER BY airports.name;
+SELECT airports.name, airports.code
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+WHERE cities.city = 'London' AND cities.country = 'United Kingdom'
+ORDER BY airports.name;
+```
+
+ထည့်သွင်းထားသော ဗားရှင်းအတွက် **170**, **16**, **180** နှင့် **6** အတန်းများကို အသီးသီး မျှော်လင့်နိုင်သည်။ လေဆိပ် 181 ခုရှိသော်လည်း တစ်ခုမှာ ကိုက်ညီသော မြို့မရှိပါ။ inner join သည် ၎င်းကို ချန်လှပ်ထားသည်။ ၎င်းကို `LEFT JOIN` နှင့် `WHERE cities.id IS NULL`တို့ဖြင့် ရှာပါ။ key များသည် တစ်မူထူးခြားခြင်းမရှိပါက join လုပ်ခြင်းကြောင့်လည်း အတန်းအရေအတွက် တိုးလာနိုင်သည်။ ထို့ကြောင့် ဇယားအရွယ်အစားများ တူညီမည်ဟု ယူဆမည့်အစား key များကို အမြဲစစ်ဆေးပါ။
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအမှားများ သို့မဟုတ် အနားယူမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
