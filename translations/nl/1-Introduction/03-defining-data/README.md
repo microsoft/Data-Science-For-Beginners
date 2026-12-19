@@ -4,42 +4,55 @@
 |:---:|
 |Data Definiëren - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
 
-Data is feiten, informatie, observaties en metingen die worden gebruikt om ontdekkingen te doen en om geïnformeerde beslissingen te ondersteunen. Een datapunt is een enkele eenheid data binnen een dataset, wat een verzameling datapoints is. Datasets kunnen in verschillende formaten en structuren voorkomen en zullen meestal gebaseerd zijn op de bron, of waar de data vandaan komt. Bijvoorbeeld, de maandelijkse inkomsten van een bedrijf kunnen in een spreadsheet staan, maar uurlijkse hartslagdata van een smartwatch kunnen in [JSON](https://stackoverflow.com/a/383699) formaat zijn. Het is gebruikelijk dat datawetenschappers met verschillende soorten data binnen een dataset werken.
+Gegevens bestaan uit feiten, waarnemingen en metingen die worden gebruikt om vragen te verkennen en weloverwogen beslissingen te ondersteunen. Een **gegevenspunt** is één enkele waarneming of waarde binnen een **dataset**, een verzameling verwante gegevens. Datasets hebben verschillende indelingen en structuren, afhankelijk van hun bron en doel. Maandelijkse inkomsten kunnen bijvoorbeeld in een spreadsheet staan, terwijl een smartwatch hartslagmetingen kan vastleggen in JavaScript Object Notation (**JSON**), een tekstindeling voor benoemde waarden en geneste objecten. Eén dataset kan verschillende soorten gegevens bevatten.
 
 Deze les richt zich op het identificeren en classificeren van data op basis van de kenmerken en de bronnen.
 
+## Leerdoelen en voorkennis
+
+Na de de introductielessen classificeer je representaties, onderscheid je hoeveelheden van categoriec codes en leg je vanuit het perspectief van een onderzoeker het verschil uit tussen primaire en secundaire gegevens. Programmeren is niet nodig. Oefen met het onderbouwen van een classificatie in plaats van bestandsextensies uit het hoofd te leren.
+
 ## [Pre-Lectuur Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/4)
+
 ## Hoe Data Wordt Beschreven
 
 ### Ruwe Data
-Ruwe data is data die afkomstig is van de bron in de oorspronkelijke staat en niet is geanalyseerd of georganiseerd. Om te begrijpen wat er gebeurt met een dataset, moet deze worden georganiseerd in een formaat dat zowel door mensen als de technologie die ze mogelijk gebruiken om het verder te analyseren, begrepen kan worden. De structuur van een dataset beschrijft hoe het georganiseerd is en kan worden geclassificeerd als gestructureerd, ongestructureerd en semi-gestructureerd. Deze soorten structuren zullen variëren, afhankelijk van de bron maar zullen uiteindelijk in deze drie categorieën passen.
+
+Ruwe data is data die is bewaard in de vorm waarin deze is verzameld, vóór de transformaties die voor een analyse worden toegepast. Ruwe data kan al een structuur hebben: de oorspronkelijke CSV-export van een sensor is nog steeds ruwe data. Controleer het bronformaat, de eenheden en ontbrekende waarden voordat je de data wijzigt, en bewaar een origineel exemplaar. Gestructureerd, semigestructureerd en ongestructureerd beschrijven de organisatie, niet of data is geanalyseerd.
 
 ### Kwantitatieve Data
+
 Kwantitatieve data zijn numerieke observaties binnen een dataset en kunnen typisch worden geanalyseerd, gemeten en wiskundig gebruikt. Enkele voorbeelden van kwantitatieve data zijn: de bevolking van een land, de lengte van een persoon of de kwartaalomzet van een bedrijf. Met wat extra analyse kan kwantitatieve data worden gebruikt om seizoensgebonden trends van de Luchtkwaliteitsindex (AQI) te ontdekken of de waarschijnlijkheid van spitsuurverkeer op een typische werkdag te schatten.
 
 ### Kwalitatieve Data
-Kwalitatieve data, ook bekend als categorische data, zijn data die niet objectief kunnen worden gemeten zoals observaties van kwantitatieve data. Het is over het algemeen verschillende vormen van subjectieve data die de kwaliteit van iets vastleggen, zoals een product of proces. Soms is kwalitatieve data numeriek en wordt het normaal gesproken niet wiskundig gebruikt, zoals telefoonnummers of tijdstempels. Enkele voorbeelden van kwalitatieve data zijn: videocomentaren, het merk en model van een auto of de favoriete kleur van je beste vrienden. Kwalitatieve data kan worden gebruikt om te begrijpen welke producten consumenten het leukst vinden of het identificeren van populaire zoekwoorden in sollicitatieresumes.
+
+Kwalitatieve gegevens beschrijven categorieën of eigenschappen, in plaats van hoeveelheden. Categorieën kunnen objectief worden vastgelegd (het model van een auto) of subjectief (de mening van een persoon). Een telefoonnummer is een identificatiegegeven, geen hoeveelheid: het middelen van telefoonnummers heeft geen zinvolle betekenis. Sla identificatiegegevens op als tekenreeksen om voorloopnullen en internationale netnummers te behouden. Tijdstempels zijn temporele gegevens: verschillen tussen tijdstempels kunnen duren meten. Opmerkingen in vrije tekst zijn kwalitatieve inhoud, maar niet noodzakelijkerwijs een vaste set categorieën.
 
 ### Gestructureerde Data
-Gestructureerde data is data die is georganiseerd in rijen en kolommen, waarbij elke rij dezelfde set kolommen heeft. Kolommen representeren een waarde van een bepaald type en worden geïdentificeerd met een naam die beschrijft wat de waarde vertegenwoordigt, terwijl rijen de daadwerkelijke waarden bevatten. Kolommen hebben vaak een specifiek stel regels of beperkingen op de waarden om ervoor te zorgen dat de waarden de kolom nauwkeurig vertegenwoordigen. Stel bijvoorbeeld een spreadsheet voor van klanten waar elke rij een telefoonnummer moet hebben en de telefoonnummers nooit alfabetische tekens bevatten. Er kunnen regels worden toegepast op de telefoonnummerkolom om ervoor te zorgen dat deze nooit leeg is en alleen nummers bevat.
+
+Gestructureerde gegevens volgen een vastgelegd schema, meestal met rijen en kolommen. Elke kolom heeft een benoemde betekenis en een verwacht type. Validatieregels helpen ervoor te zorgen dat waarden bruikbaar zijn: voor een telefoonnummerveld zijn mogelijk een internationaal voorvoegsel en een passend aantal cijfers vereist, terwijl de waarde als tekst wordt opgeslagen om `+` en voorloopnullen te behouden. Een regel moet passen bij het doel en de vertegenwoordigde mensen, in plaats van ervan uit te gaan dat elk land hetzelfde formaat gebruikt.
 
 Een voordeel van gestructureerde data is dat het zo georganiseerd kan worden dat het gerelateerd kan worden aan andere gestructureerde data. Echter, omdat de data is ontworpen om op een specifieke manier georganiseerd te worden, kan het veel moeite kosten om wijzigingen aan te brengen in de algemene structuur. Bijvoorbeeld, het toevoegen van een e-mailkolom aan de klantenspreadsheet die niet leeg mag zijn betekent dat je moet uitzoeken hoe je deze waarden aan de bestaande rijen van klanten in de dataset toevoegt.
 
-Voorbeelden van gestructureerde data: spreadsheets, relationele databases, telefoonnummers, bankafschriften
+Voorbeelden van gestructureerde gegevens zijn een spreadsheet met een consistente tabelindeling, een relationele tabel of geëxporteerde banktransacties met een vast schema. Een telefoonnummer is een veldwaarde, geen gegevensstructuur; een gescand bankafschrift is een afbeelding en geen tabel totdat de inhoud ervan is geëxtraheerd.
 
 ### Ongestructureerde Data
-Ongestructureerde data kan meestal niet worden gecategoriseerd in rijen of kolommen en bevat geen formaat of reeks regels om te volgen. Omdat ongestructureerde data minder beperkingen heeft op zijn structuur, is het gemakkelijker om nieuwe informatie toe te voegen in vergelijking met een gestructureerde dataset. Als een sensor die data meet over barometrische druk elke 2 minuten een update ontvangt waardoor het nu temperatuur kan meten en registreren, is het niet nodig de bestaande data aan te passen als het ongestructureerd is. Dit kan er echter voor zorgen dat het analyseren of onderzoeken van dit type data langer duurt. Bijvoorbeeld, een wetenschapper die het gemiddelde van de temperatuur van de vorige maand wil vinden vanuit de sensordata, maar ontdekt dat de sensor een "e" heeft geregistreerd in sommige data om aan te geven dat hij stuk was in plaats van een typisch nummer, wat betekent dat de data incompleet is.
+
+Ongestructureerde inhoud past niet rechtstreeks in een vaste tabel met velden. Voorbeelden zijn de tekst in een klantopmerking, een audio-opname of een foto. Deze bestanden hebben nog steeds technische formaten en coderingsregels; ‘ongestructureerd’ betekent niet ‘zonder enige structuur’.
+
+Om deze inhoud als tabel te analyseren, kunt u eerst kenmerken extraheren, zoals woordenaantallen of afbeeldingsafmetingen. Behoud de oorspronkelijke inhoud en documenteer hoe die kenmerken zijn afgeleid. Een sensorrecord met benoemde temperatuur- en drukvelden is doorgaans gestructureerd of semi-gestructureerd, zelfs als sommige waarden ontbreken of ongeldig zijn.
 
 Voorbeelden van ongestructureerde data: tekstbestanden, tekstberichten, videobestanden
 
 ### Semi-gestructureerd
+
 Semi-gestructureerde data heeft kenmerken die het een combinatie maken van gestructureerde en ongestructureerde data. Het voldoet meestal niet aan het formaat van rijen en kolommen, maar is georganiseerd op een manier die als gestructureerd wordt beschouwd en kan een vast formaat of reeks regels volgen. De structuur kan variëren tussen bronnen, van een goed gedefinieerde hiërarchie tot iets flexibels dat gemakkelijke integratie van nieuwe informatie toestaat. Metadata zijn indicatoren die helpen te bepalen hoe de data is georganiseerd en opgeslagen en zullen verschillende namen hebben, afhankelijk van het type data. Veelvoorkomende namen voor metadata zijn tags, elementen, entiteiten en attributen. Bijvoorbeeld, een typische e-mail heeft een onderwerp, inhoud en een set ontvangers en kan worden georganiseerd op wie of wanneer het is verzonden.
 
-Voorbeelden van semi-gestructureerde data: HTML, CSV-bestanden, JavaScript Object Notation (JSON)
+Voorbeelden van semi-gestructureerde gegevens: HTML en geneste JavaScript Object Notation (JSON). Een CSV met consistente kolommen is doorgaans gestructureerde tabelvormige data; een JSON-document kan ook aan een strikt schema voldoen. Classificeer de daadwerkelijke representatie en velden, niet alleen de bestandsextensie. Eén dataset kan kwantitatieve bedragen, categorische identificatoren en ongestructureerde opmerkingen bevatten.
 
 ## Bronnen van Data
 
-Een databron is de oorspronkelijke locatie waar de data is gegenereerd, of waar het "woont" en zal variëren afhankelijk van hoe en wanneer het werd verzameld. Data gegenereerd door de gebruiker(s) worden primaire data genoemd, terwijl secundaire data afkomstig is van een bron die gegevens heeft verzameld voor algemeen gebruik. Bijvoorbeeld, een groep wetenschappers die observaties verzamelt in een regenwoud wordt als primair beschouwd en als ze het met andere wetenschappers delen wordt het beschouwd als secundair voor degenen die het gebruiken.
+Een gegevensbron is de plek waar gegevens zijn gegenereerd of verkregen. **Primaire gegevens** worden rechtstreeks verzameld voor het huidige onderzoek van de onderzoeker; **secundaire gegevens** zijn eerder of door iemand anders verzameld en worden opnieuw gebruikt. Het onderscheid hangt af van wie de vraag stelt en waarom de gegevens zijn verzameld, niet van de vraag of ze via een API of een bestand zijn binnengekomen. Waarnemingen in het regenwoud kunnen primair zijn voor het veldonderzoeksteam en secundair voor een ander team dat ze opnieuw gebruikt.
 
 Databases zijn een veelvoorkomende bron en vertrouwen op een databasebeheersysteem om de data te hosten en te onderhouden waar gebruikers commando's genaamd queries gebruiken om de data te verkennen. Bestanden als databronnen kunnen audio-, beeld- en videobestanden zijn evenals spreadsheets zoals Excel. Internetbronnen zijn een veelvoorkomende locatie voor het hosten van data, waar databases en bestanden te vinden zijn. Application programming interfaces, ook wel API's genoemd, stellen programmeurs in staat manieren te creëren om data te delen met externe gebruikers via het internet, terwijl het proces van web scraping data van een webpagina extraheert. De [lessen in Werken met Data](../../../../../../../../../2-Working-With-Data) richten zich op hoe verschillende databronnen te gebruiken.
 
@@ -54,10 +67,10 @@ In deze les hebben we geleerd:
 
 ## 🚀 Uitdaging
 
-Kaggle is een uitstekende bron van open datasets. Gebruik de [dataset zoektool](https://www.kaggle.com/datasets) om interessante datasets te vinden en classificeer 3-5 datasets volgens dit criterium:
+Gebruik Kaggle's [zoektool voor datasets](https://www.kaggle.com/datasets) om 3–5 datasets te vinden. Controleer de licentie- en toegangsvereisten van elke dataset en classificeer vervolgens de daadwerkelijke inhoud ervan:
 
-- Is de data kwantitatief of kwalitatief?
-- Is de data gestructureerd, ongestructureerd of semi-gestructureerd?
+- Welke velden zijn kwantitatief, kwalitatief of temporeel? Een dataset kan alle drie bevatten.
+- Zijn de gegevens gestructureerd, ongestructureerd of semi-gestructureerd?
 
 ## [Post-lectuur quiz](https://ff-quizzes.netlify.app/en/ds/quiz/5)
 

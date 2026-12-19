@@ -1,24 +1,24 @@
-# Hướng Dẫn Khắc Phục Sự Cố
+# Hướng dẫn khắc phục sự cố
 
-Hướng dẫn này cung cấp các giải pháp cho những vấn đề thường gặp khi bạn làm việc với chương trình học "Data Science for Beginners".
+Hướng dẫn này cung cấp giải pháp cho các sự cố thường gặp mà bạn có thể gặp phải khi học chương trình Khoa học dữ liệu cho người mới bắt đầu.
 
-## Mục Lục
+## Mục lục
 
-- [Vấn Đề Python và Jupyter](../..)
-- [Vấn Đề Gói và Phụ Thuộc](../..)
-- [Vấn Đề Jupyter Notebook](../..)
-- [Vấn Đề Ứng Dụng Quiz](../..)
-- [Vấn Đề Git và GitHub](../..)
-- [Vấn Đề Tài Liệu Docsify](../..)
-- [Vấn Đề Dữ Liệu và Tệp](../..)
-- [Vấn Đề Hiệu Suất](../..)
-- [Nhận Hỗ Trợ Thêm](../..)
+- [Sự cố với Python và Jupyter](#python-and-jupyter-issues)
+- [Sự cố về gói và phần phụ thuộc](#package-and-dependency-issues)
+- [Sự cố với Jupyter Notebook](#jupyter-notebook-issues)
+- [Sự cố với ứng dụng bài kiểm tra](#quiz-application-issues)
+- [Sự cố với Git và GitHub](#git-and-github-issues)
+- [Sự cố với tài liệu Docsify](#docsify-documentation-issues)
+- [Sự cố về dữ liệu và tệp](#data-and-file-issues)
+- [Sự cố về hiệu suất](#performance-issues)
+- [Nhận thêm trợ giúp](#getting-additional-help)
 
-## Vấn Đề Python và Jupyter
+## Sự cố với Python và Jupyter
 
-### Python Không Tìm Thấy hoặc Sai Phiên Bản
+### Không tìm thấy Python hoặc sai phiên bản
 
-**Vấn đề:** `python: command not found` hoặc sai phiên bản Python
+**Sự cố:** `python: command not found` hoặc phiên bản Python không đúng
 
 **Giải pháp:**
 
@@ -37,44 +37,45 @@ python3 -m pip install jupyter
 ```
 
 **Giải pháp cho Windows:**
+
 1. Cài đặt lại Python từ [python.org](https://www.python.org/)
 2. Trong quá trình cài đặt, chọn "Add Python to PATH"
-3. Khởi động lại terminal/command prompt
+3. Khởi động lại thiết bị đầu cuối/dấu nhắc lệnh
 
-### Vấn Đề Kích Hoạt Môi Trường Ảo
+### Sự cố kích hoạt môi trường ảo
 
-**Vấn đề:** Môi trường ảo không kích hoạt được
+**Sự cố:** Không thể kích hoạt môi trường ảo
 
 **Giải pháp:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**Xác minh kích hoạt:**
+**Xác minh việc kích hoạt:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### Vấn Đề Kernel Jupyter
+### Sự cố với nhân Jupyter
 
-**Vấn đề:** "Kernel không tìm thấy" hoặc "Kernel liên tục bị lỗi"
+**Sự cố:** "Không tìm thấy nhân" hoặc "Nhân liên tục bị dừng"
 
 **Giải pháp:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**Vấn đề:** Sai phiên bản Python trong Jupyter
+**Sự cố:** Jupyter sử dụng sai phiên bản Python
 
 **Giải pháp:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,11 +105,11 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## Vấn Đề Gói và Phụ Thuộc
+## Sự cố về gói và phần phụ thuộc
 
-### Lỗi Import
+### Lỗi nhập
 
-**Vấn đề:** `ModuleNotFoundError: No module named 'pandas'` (hoặc các gói khác)
+**Sự cố:** `ModuleNotFoundError: No module named 'pandas'` (hoặc các gói khác)
 
 **Giải pháp:**
 
@@ -120,15 +122,15 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Lỗi Cài Đặt Pip
+### Lỗi cài đặt bằng pip
 
-**Vấn đề:** `pip install` gặp lỗi quyền
+**Sự cố:** `pip install` bị lỗi quyền truy cập
 
 **Giải pháp:**
 
@@ -142,21 +144,15 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Vấn đề:** `pip install` gặp lỗi chứng chỉ SSL
+**Sự cố:** `pip install` bị lỗi chứng chỉ SSL
 
 **Giải pháp:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+Kiểm tra đồng hồ hệ thống, cài đặt proxy và chuỗi chứng chỉ. Trong mạng do tổ chức quản lý, hãy hỏi quản trị viên về cấu hình gói được phê duyệt và chứng chỉ CA. Luôn bật xác minh chứng chỉ; không sử dụng `--trusted-host` để bỏ qua bước kiểm tra độ tin cậy bị lỗi. Không sao chép địa chỉ nguồn cấp dữ liệu riêng tư hoặc thông tin xác thực vào tệp khóa học.
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+### Xung đột phiên bản gói
 
-### Xung Đột Phiên Bản Gói
-
-**Vấn đề:** Phiên bản gói không tương thích
+**Sự cố:** Các phiên bản gói không tương thích
 
 **Giải pháp:**
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## Vấn Đề Jupyter Notebook
+## Sự cố với Jupyter Notebook
 
-### Jupyter Không Khởi Động
+### Jupyter không khởi động
 
-**Vấn đề:** Lệnh `jupyter notebook` không tìm thấy
+**Sự cố:** `jupyter lab` không tìm thấy lệnh
 
 **Giải pháp:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook Không Tải hoặc Lưu Được
+### Không thể tải hoặc lưu notebook
 
-**Vấn đề:** "Notebook không tải được" hoặc lỗi lưu
+**Sự cố:** "Không tải được notebook" hoặc lỗi khi lưu
 
 **Giải pháp:**
 
-1. Kiểm tra quyền tệp
+1. Kiểm tra quyền truy cập tệp
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Kiểm tra tệp có bị hỏng không
+2. Kiểm tra xem tệp có bị hỏng không
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Xóa bộ nhớ cache của Jupyter
-```bash
-jupyter notebook --clear-cache
-```
+3. Đóng rồi mở lại JupyterLab sau khi lưu một bản sao công việc của bạn. Nếu bản thân tệp không phải là JSON hợp lệ thì xóa bộ nhớ đệm của trình duyệt cũng không khắc phục được; hãy so sánh với phiên bản gốc trong kho lưu trữ mà không ghi đè lên công việc chưa lưu.
 
-### Cell Không Thực Thi
+### Ô không chạy
 
-**Vấn đề:** Cell bị kẹt ở "In [*]" hoặc chạy mãi không xong
+**Sự cố:** Ô bị treo ở trạng thái "In [*]" hoặc chạy mãi không xong
 
 **Giải pháp:**
 
-1. **Ngắt kernel**: Nhấn nút "Interrupt" hoặc bấm `I, I`
-2. **Khởi động lại kernel**: Menu Kernel → Restart
+1. **Ngắt nhân**: Nhấp vào nút "Interrupt" hoặc nhấn `I, I`
+2. **Khởi động lại nhân**: Menu Kernel → Restart
 3. **Kiểm tra vòng lặp vô hạn** trong mã của bạn
-4. **Xóa output**: Cell → All Output → Clear
+4. **Xóa đầu ra**: Cell → All Output → Clear
 
-### Biểu Đồ Không Hiển Thị
+### Biểu đồ không hiển thị
 
-**Vấn đề:** Biểu đồ `matplotlib` không hiển thị trong notebook
+**Sự cố:** `matplotlib` biểu đồ không hiện trong notebook
 
 **Giải pháp:**
 
@@ -244,84 +233,70 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Cách thay thế cho biểu đồ tương tác:**
+**Biểu đồ tương tác tùy chọn:** cài đặt gói tương thích `ipympl` vào môi trường của bạn trước khi dùng magic chỉ dành cho notebook dưới đây. Các bài kiểm tra tiêu chuẩn của khóa học sử dụng biểu đồ tĩnh và không yêu cầu gói này.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## Vấn Đề Ứng Dụng Quiz
+## Sự cố với ứng dụng bài kiểm tra
 
-### npm install Gặp Lỗi
+### npm ci không thành công
 
-**Vấn đề:** Lỗi khi chạy `npm install`
+**Sự cố:** Lỗi trong quá trình `npm ci`
 
 **Giải pháp:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Ứng Dụng Quiz Không Khởi Động
+Giữ nguyên tệp khóa đã được đưa vào kho lưu trữ. Đừng xóa tệp đó hoặc dùng `--legacy-peer-deps` để che giấu xung đột phần phụ thuộc. Nếu lỗi liên quan đến xác thực hoặc mạng, hãy sử dụng cấu hình gói được tổ chức của bạn phê duyệt. Khi gửi yêu cầu hỗ trợ, hãy cung cấp chính xác thông báo lỗi và phiên bản môi trường chạy, nhưng loại bỏ token và thông tin máy chủ riêng tư.
 
-**Vấn đề:** `npm run serve` gặp lỗi
+### Ứng dụng bài kiểm tra không khởi động
+
+**Sự cố:** `npm run serve` không thành công
 
 **Giải pháp:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Cổng Đã Được Sử Dụng
+### Cổng đã được sử dụng
 
-**Vấn đề:** "Port 8080 is already in use"
+**Sự cố:** Cổng mặc định 5173 của ứng dụng bài kiểm tra đã được sử dụng.
 
-**Giải pháp:**
+**Giải pháp:** Sử dụng địa chỉ Vite hiển thị; Vite có thể chọn cổng khác, hoặc chỉ định một cổng chưa được sử dụng. Đừng chấm dứt một ứng dụng không liên quan chỉ để giải phóng cổng.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Quiz Không Tải hoặc Trang Trống
+### Bài kiểm tra không tải hoặc trang trống
 
-**Vấn đề:** Ứng dụng quiz tải nhưng hiển thị trang trống
+**Sự cố:** Ứng dụng bài kiểm tra tải nhưng chỉ hiển thị trang trống
 
 **Giải pháp:**
 
-1. Kiểm tra lỗi trong console của trình duyệt (F12)
-2. Xóa bộ nhớ cache và cookie của trình duyệt
+1. Kiểm tra lỗi trong bảng điều khiển của trình duyệt (F12)
+2. Xóa bộ nhớ đệm và cookie của trình duyệt
 3. Thử trình duyệt khác
 4. Đảm bảo JavaScript được bật
-5. Kiểm tra xem trình chặn quảng cáo có gây cản trở không
+5. Kiểm tra xem trình chặn quảng cáo có gây trở ngại không
 
 ```bash
 # Rebuild the app
@@ -329,21 +304,23 @@ npm run build
 npm run serve
 ```
 
-## Vấn Đề Git và GitHub
+## Sự cố với Git và GitHub
 
-### Git Không Được Nhận Diện
+### Không nhận diện được Git
 
-**Vấn đề:** `git: command not found`
+**Sự cố:** `git: command not found`
 
 **Giải pháp:**
 
 **Windows:**
+
 - Cài đặt Git từ [git-scm.com](https://git-scm.com/)
-- Khởi động lại terminal sau khi cài đặt
+- Khởi động lại thiết bị đầu cuối sau khi cài đặt
 
 **macOS:**
 
-> **Lưu ý:** Nếu bạn chưa cài đặt Homebrew, hãy làm theo hướng dẫn tại [https://brew.sh/](https://brew.sh/) để cài đặt trước.
+> **Lưu ý:** Nếu chưa cài Homebrew, hãy làm theo hướng dẫn tại [https://brew.sh/](https://brew.sh/) để cài đặt Homebrew trước.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,14 +330,15 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Clone Gặp Lỗi
+### Không thể sao chép kho lưu trữ
 
-**Vấn đề:** `git clone` gặp lỗi xác thực
+**Sự cố:** `git clone` bị lỗi xác thực
 
 **Giải pháp:**
 
@@ -373,9 +351,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### Permission Denied (publickey)
+### Quyền truy cập bị từ chối (publickey)
 
-**Vấn đề:** Xác thực SSH key thất bại
+**Sự cố:** Xác thực bằng khóa SSH không thành công
 
 **Giải pháp:**
 
@@ -392,11 +370,11 @@ ssh-add ~/.ssh/id_ed25519
 # Add at: https://github.com/settings/keys
 ```
 
-## Vấn Đề Tài Liệu Docsify
+## Sự cố với tài liệu Docsify
 
-### Lệnh Docsify Không Tìm Thấy
+### Không tìm thấy lệnh Docsify
 
-**Vấn đề:** `docsify: command not found`
+**Sự cố:** `docsify: command not found`
 
 **Giải pháp:**
 
@@ -418,9 +396,9 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### Tài Liệu Không Tải
+### Không tải được tài liệu
 
-**Vấn đề:** Docsify chạy nhưng nội dung không tải
+**Sự cố:** Docsify chạy nhưng nội dung không tải
 
 **Giải pháp:**
 
@@ -437,22 +415,22 @@ docsify serve --port 3000
 # Check browser console for errors (F12)
 ```
 
-### Hình Ảnh Không Hiển Thị
+### Hình ảnh không hiển thị
 
-**Vấn đề:** Hình ảnh hiển thị biểu tượng liên kết bị hỏng
+**Sự cố:** Hình ảnh hiện biểu tượng liên kết bị hỏng
 
 **Giải pháp:**
 
-1. Kiểm tra đường dẫn hình ảnh có phải là tương đối không
-2. Đảm bảo tệp hình ảnh tồn tại trong kho lưu trữ
-3. Xóa bộ nhớ cache của trình duyệt
-4. Xác minh phần mở rộng tệp khớp (phân biệt chữ hoa/thường trên một số hệ thống)
+1. Kiểm tra để đảm bảo đường dẫn hình ảnh là đường dẫn tương đối
+2. Đảm bảo các tệp hình ảnh có trong kho lưu trữ
+3. Xóa bộ nhớ đệm của trình duyệt
+4. Xác minh phần mở rộng của tệp trùng khớp (phân biệt chữ hoa chữ thường trên một số hệ thống)
 
-## Vấn Đề Dữ Liệu và Tệp
+## Sự cố về dữ liệu và tệp
 
-### Lỗi Không Tìm Thấy Tệp
+### Lỗi không tìm thấy tệp
 
-**Vấn đề:** `FileNotFoundError` khi tải dữ liệu
+**Sự cố:** `FileNotFoundError` khi tải dữ liệu
 
 **Giải pháp:**
 
@@ -473,9 +451,9 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### Lỗi Đọc CSV
+### Lỗi đọc CSV
 
-**Vấn đề:** Lỗi khi đọc tệp CSV
+**Sự cố:** Lỗi khi đọc tệp CSV
 
 **Giải pháp:**
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Lỗi Bộ Nhớ Với Tập Dữ Liệu Lớn
+### Lỗi bộ nhớ với tập dữ liệu lớn
 
-**Vấn đề:** `MemoryError` khi tải tệp lớn
+**Sự cố:** `MemoryError` khi tải tệp lớn
 
 **Giải pháp:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -518,20 +497,21 @@ df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
 df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 ```
 
-## Vấn Đề Hiệu Suất
+## Sự cố về hiệu suất
 
-### Hiệu Suất Notebook Chậm
+### Notebook chạy chậm
 
-**Vấn đề:** Notebook chạy rất chậm
+**Sự cố:** Notebook chạy rất chậm
 
 **Giải pháp:**
 
-1. **Khởi động lại kernel và xóa output**
+1. **Khởi động lại nhân và xóa đầu ra**
    - Kernel → Restart & Clear Output
 
 2. **Đóng các notebook không sử dụng**
 
 3. **Tối ưu hóa mã:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Lấy mẫu tập dữ liệu lớn:**
+4. **Lấy mẫu các tập dữ liệu lớn:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Trình Duyệt Bị Treo
+### Trình duyệt bị lỗi
 
-**Vấn đề:** Trình duyệt bị treo hoặc không phản hồi
+**Sự cố:** Trình duyệt bị lỗi hoặc không phản hồi
 
 **Giải pháp:**
 
-1. Đóng các tab không sử dụng
-2. Xóa bộ nhớ cache của trình duyệt
+1. Đóng các thẻ không sử dụng
+2. Xóa bộ nhớ đệm của trình duyệt
 3. Tăng bộ nhớ trình duyệt (Chrome: `chrome://settings/system`)
-4. Sử dụng JupyterLab thay thế:
+4. Thay vào đó, hãy dùng JupyterLab:
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## Nhận Hỗ Trợ Thêm
+## Nhận thêm trợ giúp
 
-### Trước Khi Yêu Cầu Hỗ Trợ
+### Trước khi yêu cầu trợ giúp
 
-1. Kiểm tra hướng dẫn khắc phục sự cố này
-2. Tìm kiếm [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+1. Xem hướng dẫn khắc phục sự cố này
+2. Tìm kiếm [Vấn đề trên GitHub](https://github.com/microsoft/Data-Science-For-Beginners/issues)
 3. Xem lại [INSTALLATION.md](INSTALLATION.md) và [USAGE.md](USAGE.md)
-4. Thử tìm kiếm thông báo lỗi trên mạng
+4. Thử tìm kiếm thông báo lỗi trực tuyến
 
-### Cách Yêu Cầu Hỗ Trợ
+### Cách yêu cầu trợ giúp
 
-Khi tạo một issue hoặc yêu cầu hỗ trợ, hãy bao gồm:
+Khi tạo vấn đề hoặc yêu cầu trợ giúp, hãy cung cấp:
 
-1. **Hệ Điều Hành**: Windows, macOS, hoặc Linux (phiên bản nào)
-2. **Phiên Bản Python**: Chạy `python --version`
-3. **Thông Báo Lỗi**: Sao chép toàn bộ thông báo lỗi
-4. **Các Bước Tái Hiện**: Những gì bạn đã làm trước khi lỗi xảy ra
-5. **Những Gì Bạn Đã Thử**: Các giải pháp bạn đã thử
+1. **Hệ điều hành**: Windows, macOS hoặc Linux (bản phân phối nào)
+2. **Phiên bản Python**: Chạy `python --version`
+3. **Thông báo lỗi**: Sao chép toàn bộ thông báo lỗi
+4. **Các bước tái hiện**: Bạn đã làm gì trước khi xảy ra lỗi
+5. **Những cách bạn đã thử**: Các giải pháp bạn đã thử
 
 **Ví dụ:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Khi tạo một issue hoặc yêu cầu hỗ trợ, hãy bao gồm:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### Tài Nguyên Cộng Đồng
+### Tài nguyên cộng đồng
 
-- **GitHub Issues**: [Tạo một issue](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Tham gia cộng đồng của chúng tôi](https://aka.ms/ds4beginners/discord)
-- **Discussions**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [Diễn đàn Hỏi & Đáp](https://docs.microsoft.com/answers/)
+- **Vấn đề trên GitHub**: [Báo cáo lỗi có thể tái hiện trong bài học hoặc ví dụ](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Đặt câu hỏi về khóa học hoặc thiết lập trong kênh dành riêng](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Diễn đàn hỏi đáp](https://docs.microsoft.com/answers/)
 
-### Tài Liệu Liên Quan
+### Tài liệu liên quan
 
-- [INSTALLATION.md](INSTALLATION.md) - Hướng dẫn cài đặt
+- [INSTALLATION.md](INSTALLATION.md) - Hướng dẫn thiết lập
 - [USAGE.md](USAGE.md) - Cách sử dụng chương trình học
 - [CONTRIBUTING.md](CONTRIBUTING.md) - Cách đóng góp
-- [README.md](README.md) - Tổng quan về dự án
+- [README.md](README.md) - Tổng quan dự án
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

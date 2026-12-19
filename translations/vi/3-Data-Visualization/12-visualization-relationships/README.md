@@ -1,22 +1,22 @@
-# Hình dung Mối quan hệ: Tất cả về Mật ong 🍯
+# Trực quan hóa các mối quan hệ: Tất tần tật về mật ong 🍯
 
 |![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Hình dung Mối quan hệ - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
+|Trực quan hóa các mối quan hệ - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
 
-Tiếp tục với trọng tâm về thiên nhiên trong nghiên cứu của chúng ta, hãy khám phá các cách hình dung thú vị để thể hiện mối quan hệ giữa các loại mật ong khác nhau, dựa trên một tập dữ liệu từ [Bộ Nông nghiệp Hoa Kỳ](https://www.nass.usda.gov/About_NASS/index.php). 
+Tiếp tục với các ví dụ tập trung vào thiên nhiên, hãy khám phá mối quan hệ giữa sản lượng mật ong, số lượng đàn ong, năng suất và giá cả bằng bộ dữ liệu lấy từ [Bộ Nông nghiệp Hoa Kỳ](https://www.nass.usda.gov/About_NASS/index.php). Các hàng mô tả các bang và năm, không phải các loại mật ong.
 
-Tập dữ liệu này gồm khoảng 600 mục hiển thị sản lượng mật ong ở nhiều bang của Hoa Kỳ. Ví dụ, bạn có thể xem số lượng đàn ong, sản lượng mỗi đàn, tổng sản lượng, tồn kho, giá mỗi pound, và giá trị mật ong được sản xuất ở một bang từ năm 1998-2012, với mỗi hàng đại diện cho một năm của từng bang. 
+Bộ dữ liệu lịch sử này có 626 quan sát tại 44 bang của Hoa Kỳ trong giai đoạn 1998–2012, mỗi hàng tương ứng với một bang báo cáo trong một/năm. Mức độ bao phủ thay đổi theo năm. Giá là USD danh nghĩa trên mỗi pound (không điều chỉnh theo lạm phát); sản lượng được tính bằng pound và năng suất bằng pound trên mỗi đàn ong. Những quan sát này có thể cho thấy các mối liên hệ, nhưng không thể xác định nguyên nhân gây ra những thay đổi về sức khỏe của ong hoặc mô tả tình hình hiện nay.
 
-Sẽ rất thú vị khi hình dung mối quan hệ giữa sản lượng của một bang trong một năm nhất định và, ví dụ, giá mật ong ở bang đó. Ngoài ra, bạn có thể hình dung mối quan hệ giữa sản lượng mật ong mỗi đàn của các bang. Khoảng thời gian này bao gồm sự kiện 'CCD' hay 'Hội chứng Sụp đổ Đàn ong' lần đầu tiên được ghi nhận vào năm 2006 (http://npic.orst.edu/envir/ccd.html), vì vậy đây là một tập dữ liệu đáng để nghiên cứu. 🐝
+Bạn có thể tìm hiểu sản lượng và giá cả thay đổi ra sao trong một bang, hoặc so sánh năng suất trên mỗi đàn ong giữa các bang. Giai đoạn này trùng với thời điểm có các báo cáo về [hội chứng sụp đổ đàn ong](https://npic.orst.edu/envir/ccd.html), nhưng bộ dữ liệu này không có số liệu trực tiếp về hội chứng đó, bệnh tật hay sức khỏe của từng con ong.
 
-## [Câu hỏi trước bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/22)
+## [Câu hỏi ôn tập trước bài học](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-Trong bài học này, bạn có thể sử dụng Seaborn, thư viện mà bạn đã sử dụng trước đây, để hình dung mối quan hệ giữa các biến. Đặc biệt thú vị là việc sử dụng hàm `relplot` của Seaborn, cho phép tạo biểu đồ phân tán và biểu đồ đường để nhanh chóng hình dung '[mối quan hệ thống kê](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)', giúp nhà khoa học dữ liệu hiểu rõ hơn về cách các biến liên quan đến nhau.
+Trong bài học này, bạn có thể sử dụng Seaborn, thư viện bạn đã dùng trước đây, để trực quan hóa mối quan hệ giữa các biến. Đặc biệt thú vị là việc sử dụng `relplot` hàm cho phép nhanh chóng tạo biểu đồ phân tán và biểu đồ đường để trực quan hóa “[các mối quan hệ thống kê](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)”, giúp nhà khoa học dữ liệu hiểu rõ hơn cách các biến liên hệ với nhau.
 
 ## Biểu đồ phân tán
 
-Sử dụng biểu đồ phân tán để hiển thị cách giá mật ong thay đổi theo năm, từng bang. Seaborn, với `relplot`, tiện lợi nhóm dữ liệu của các bang và hiển thị các điểm dữ liệu cho cả dữ liệu phân loại và dữ liệu số. 
+Dùng biểu đồ phân tán để thể hiện giá mật ong thay đổi như thế nào qua từng năm ở mỗi bang. Seaborn, với `relplot`, sẽ thuận tiện nhóm dữ liệu theo bang và hiển thị các điểm dữ liệu cho cả dữ liệu phân loại lẫn dữ liệu số. 
 
 Hãy bắt đầu bằng cách nhập dữ liệu và Seaborn:
 
@@ -27,9 +27,10 @@ import seaborn as sns
 honey = pd.read_csv('../../data/honey.csv')
 honey.head()
 ```
-Bạn sẽ thấy rằng dữ liệu mật ong có một số cột thú vị, bao gồm năm và giá mỗi pound. Hãy khám phá dữ liệu này, được nhóm theo bang của Hoa Kỳ:
 
-| state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
+Bạn sẽ thấy dữ liệu mật ong có một số cột thú vị, bao gồm năm và giá trên mỗi pound. Hãy khám phá dữ liệu này, nhóm theo bang của Hoa Kỳ:
+
+| bang | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
 | AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
 | AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
@@ -37,25 +38,28 @@ Bạn sẽ thấy rằng dữ liệu mật ong có một số cột thú vị, b
 | CA    | 450000 | 83          | 37350000  | 12326000 | 0.62       | 23157000  | 1998 |
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 
-Tạo một biểu đồ phân tán cơ bản để hiển thị mối quan hệ giữa giá mỗi pound mật ong và bang xuất xứ của nó. Làm cho trục `y` đủ cao để hiển thị tất cả các bang:
+
+Tạo một biểu đồ phân tán cơ bản để thể hiện mối quan hệ giữa giá mật ong trên mỗi pound và bang xuất xứ tại Hoa Kỳ. Điều chỉnh `y` trục đủ cao để hiển thị tất cả các bang:
 
 ```python
 sns.relplot(x="priceperlb", y="state", data=honey, height=15, aspect=.5);
 ```
-![scatterplot 1](../../../../translated_images/vi/scatter1.5e1aa5fd6706c5d1.webp)
 
-Bây giờ, hiển thị cùng dữ liệu với một bảng màu mật ong để thể hiện cách giá thay đổi theo năm. Bạn có thể làm điều này bằng cách thêm tham số 'hue' để hiển thị sự thay đổi theo năm:
+![biểu đồ phân tán 1](../../../../translated_images/vi/scatter1.5e1aa5fd6706c5d1.webp)
 
-> ✅ Tìm hiểu thêm về [bảng màu bạn có thể sử dụng trong Seaborn](https://seaborn.pydata.org/tutorial/color_palettes.html) - thử một bảng màu cầu vồng đẹp mắt!
+Giờ hãy hiển thị cùng dữ liệu bằng bảng màu mật ong để cho thấy giá thay đổi qua các năm như thế nào. Bạn có thể làm vậy bằng cách thêm tham số 'hue' để thể hiện sự thay đổi theo từng năm:
+
+> ✅ Với các giá trị có thứ tự như năm, hãy chọn bảng màu tuần tự có chuyển sắc rõ ràng từ nhạt sang đậm. Xem [hướng dẫn bảng màu của Seaborn](https://seaborn.pydata.org/tutorial/color_palettes.html). Hãy giữ chú giải và cung cấp thêm cách trình bày dạng bảng; màu sắc đơn thuần không dễ tiếp cận với mọi độc giả.
 
 ```python
 sns.relplot(x="priceperlb", y="state", hue="year", palette="YlOrBr", data=honey, height=15, aspect=.5);
 ```
-![scatterplot 2](../../../../translated_images/vi/scatter2.c0041a58621ca702.webp)
 
-Với sự thay đổi bảng màu này, bạn có thể thấy rõ ràng rằng có một sự tiến triển mạnh mẽ theo năm về giá mật ong mỗi pound. Thực tế, nếu bạn xem xét một tập mẫu trong dữ liệu để xác minh (chọn một bang cụ thể, ví dụ Arizona), bạn có thể thấy một xu hướng tăng giá theo năm, với một vài ngoại lệ:
+![biểu đồ phân tán 2](../../../../translated_images/vi/scatter2.c0041a58621ca702.webp)
 
-| state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
+Hãy kiểm tra các giá trị thực tế của một bang thay vì chỉ dựa vào màu sắc. Giá danh nghĩa ở Arizona vào cuối giai đoạn cao hơn lúc đầu, nhưng không tăng qua từng năm:
+
+| bang | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
 | AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
 | AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
@@ -73,51 +77,56 @@ Với sự thay đổi bảng màu này, bạn có thể thấy rõ ràng rằng
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-Một cách khác để hình dung sự tiến triển này là sử dụng kích thước thay vì màu sắc. Đối với người dùng bị mù màu, đây có thể là một lựa chọn tốt hơn. Chỉnh sửa hình dung của bạn để hiển thị sự tăng giá bằng cách tăng chu vi của các điểm:
+
+Một cách khác để mã hóa năm là dùng kích thước chấm thay vì màu sắc. Chấm lớn hơn biểu thị năm muộn hơn, không phải giá cao hơn; vị trí theo chiều ngang vẫn thể hiện giá. Chú giải kích thước giúp độc giả phân biệt hai cách mã hóa:
 
 ```python
 sns.relplot(x="priceperlb", y="state", size="year", data=honey, height=15, aspect=.5);
 ```
-Bạn có thể thấy kích thước của các điểm tăng dần.
 
-![scatterplot 3](../../../../translated_images/vi/scatter3.3c160a3d1dcb36b3.webp)
+Bạn có thể thấy kích thước các chấm tăng dần.
 
-Đây có phải là một trường hợp đơn giản của cung và cầu? Do các yếu tố như biến đổi khí hậu và sự sụp đổ của đàn ong, liệu có ít mật ong hơn để mua theo năm, và do đó giá tăng lên?
+![biểu đồ phân tán 3](../../../../translated_images/vi/scatter3.3c160a3d1dcb36b3.webp)
 
-Để khám phá mối tương quan giữa một số biến trong tập dữ liệu này, hãy cùng tìm hiểu một số biểu đồ đường.
+Liệu những thay đổi trong sản lượng có thể giúp lý giải các kiểu biến động giá không? Đây là câu hỏi cần tìm hiểu, không phải kết luận. Chỉ riêng các ghi nhận này không thể tách biệt ảnh hưởng của cung, cầu, lạm phát, thay đổi trong cách báo cáo hay tác động môi trường. Trước tiên, hãy so sánh các thống kê tổng hợp theo năm.
 
 ## Biểu đồ đường
 
-Câu hỏi: Có sự tăng giá rõ ràng của mật ong mỗi pound theo năm không? Bạn có thể dễ dàng khám phá điều này bằng cách tạo một biểu đồ đường đơn:
+Câu hỏi: Giá mật ong trên mỗi pound có tăng đều qua từng năm không? Cách dễ nhất để tìm hiểu là tạo một biểu đồ đường duy nhất:
 
 ```python
-sns.relplot(x="year", y="priceperlb", kind="line", data=honey);
+annual = honey.groupby('year', as_index=False).agg(
+    mean_price=('priceperlb', 'mean'), totalprod=('totalprod', 'sum'),
+    numcol=('numcol', 'sum'), states=('state', 'nunique'))
+annual['yieldpercol'] = annual['totalprod'] / annual['numcol']
+sns.relplot(x='year', y='mean_price', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Mean state price (USD/lb)')
 ```
-Trả lời: Có, với một số ngoại lệ vào khoảng năm 2003:
 
-![line chart 1](../../../../translated_images/vi/line1.f36eb465229a3b1f.webp)
+Giá trung bình của các bang nhìn chung tăng trong toàn giai đoạn, nhưng không phải năm nào cũng tăng. Chẳng hạn, giá tăng từ khoảng $1.37/lb vào năm 2002 lên $1.49/lb vào năm 2003, rồi giảm xuống còn $1.28/lb vào năm 2004. Số bang báo cáo cũng thay đổi từ 44 xuống 41 vào năm 2004.
 
-✅ Vì Seaborn đang tổng hợp dữ liệu xung quanh một đường, nó hiển thị "các phép đo nhiều lần tại mỗi giá trị x bằng cách vẽ trung bình và khoảng tin cậy 95% xung quanh trung bình". [Nguồn](https://seaborn.pydata.org/tutorial/relational.html). Hành vi tốn thời gian này có thể bị vô hiệu hóa bằng cách thêm `ci=None`.
+![biểu đồ đường 1](../../../../translated_images/vi/line1.f36eb465229a3b1f.webp)
 
-Câu hỏi: Vậy, vào năm 2003, liệu chúng ta có thể thấy sự tăng đột biến trong nguồn cung mật ong không? Nếu bạn xem xét tổng sản lượng theo năm thì sao?
+✅ Chúng ta tổng hợp dữ liệu một cách rõ ràng trước khi vẽ: `mean_price` là giá trung bình không trọng số của các bang báo cáo, không phải giá trung bình toàn quốc có trọng số theo sản lượng. `totalprod` và `numcol` là tổng của các bang báo cáo. `yieldpercol` là tổng sản lượng chia cho tổng số đàn ong (năng suất có trọng số theo số đàn). `estimator=None, errorbar=None` tránh việc tổng hợp lần thứ hai hoặc tạo dải tin cậy bootstrap. Khoảng quanh giá trị trung bình của các bang không thể hiện mức độ bất định của tổng số liệu toàn quốc. Xem [hướng dẫn về biểu đồ quan hệ của Seaborn](https://seaborn.pydata.org/tutorial/relational.html).
+
+Sản lượng mật ong của các bang báo cáo tăng hay giảm từ năm 2002 đến năm 2003? Hãy so sánh tổng sản lượng theo năm:
 
 ```python
-sns.relplot(x="year", y="totalprod", kind="line", data=honey);
+sns.relplot(x='year', y='totalprod', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Reporting-state production (lb)')
 ```
 
-![line chart 2](../../../../translated_images/vi/line2.a5b3493dc01058af.webp)
+![biểu đồ đường 2](../../../../translated_images/vi/line2.a5b3493dc01058af.webp)
 
-Trả lời: Không hẳn. Nếu bạn xem xét tổng sản lượng, thực tế nó dường như đã tăng trong năm đó, mặc dù nhìn chung lượng mật ong được sản xuất đang giảm trong những năm này.
+Sản lượng tăng từ 171.265.000 lb năm 2002 lên 181.372.000 lb năm 2003, với 44 bang báo cáo trong cả hai năm. Trong khoảng thời gian đó, cả sản lượng lẫn giá trung bình của các bang đều tăng; cách giải thích đơn giản rằng “sản lượng giảm thì giá tăng” không mô tả được trường hợp này.
 
-Câu hỏi: Trong trường hợp đó, điều gì có thể đã gây ra sự tăng giá mật ong vào khoảng năm 2003?
+So sánh này không xác định được nguyên nhân thay đổi giá. Tiếp theo, hãy xem xét các quan sát ở cấp bang để nhận ra những kiểu biến động bị che khuất bởi tổng số liệu theo năm.
 
-Để khám phá điều này, bạn có thể sử dụng một lưới facet.
+## Lưới biểu đồ con
 
-## Lưới facet
+Một **lưới biểu đồ con** lặp lại cùng một biểu đồ trong các khung riêng biệt cho từng nhóm quan sát. Ở đây, mỗi khung thể hiện một năm với cùng biến và thang đo trên các trục, giúp so sánh dễ dàng hơn. Mười lăm khung theo năm đã là khá nhiều: tránh phân nhóm đồng thời theo cả bang lẫn năm, trừ khi độc giả vẫn có thể theo dõi kết quả.
 
-Lưới facet lấy một khía cạnh của tập dữ liệu của bạn (trong trường hợp này, bạn có thể chọn 'năm' để tránh tạo quá nhiều facet). Seaborn sau đó có thể tạo một biểu đồ cho mỗi facet của các tọa độ x và y bạn chọn để so sánh dễ dàng hơn. Liệu năm 2003 có nổi bật trong loại so sánh này?
-
-Tạo một lưới facet bằng cách tiếp tục sử dụng `relplot` như được khuyến nghị bởi [tài liệu của Seaborn](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid). 
+Tạo lưới biểu đồ con bằng cách tiếp tục sử dụng `relplot` theo khuyến nghị của [tài liệu Seaborn](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid). 
 
 ```python
 sns.relplot(
@@ -125,55 +134,58 @@ sns.relplot(
     x="yieldpercol", y="numcol",
     col="year", 
     col_wrap=3,
-    kind="line"
-    )
+    kind="scatter"
+    ).set_axis_labels('Yield per colony (lb)', 'Number of colonies')
 ```
-Trong hình dung này, bạn có thể so sánh sản lượng mỗi đàn và số lượng đàn ong theo năm, cạnh nhau với wrap được đặt là 3 cho các cột:
 
-![facet grid](../../../../translated_images/vi/facet.6a34851dcd540050.webp)
+Mỗi điểm là một quan sát bang/năm. Đừng nối các bang khác nhau bằng đường thẳng: chúng không có thứ tự tự nhiên dọc theo trục này. Hãy so sánh năng suất và số đàn ong trong từng năm, với ba biểu đồ con trên mỗi hàng:
 
-Đối với tập dữ liệu này, không có gì đặc biệt nổi bật liên quan đến số lượng đàn ong và sản lượng của chúng theo năm và theo bang. Có cách nào khác để tìm mối tương quan giữa hai biến này không?
+![lưới biểu đồ con](../../../../translated_images/vi/facet.6a34851dcd540050.webp)
 
-## Biểu đồ đường kép
+Hãy tìm những bang có số đàn ong hoặc năng suất cao bất thường, rồi đối chiếu mọi điểm đáng chú ý với bảng. Các biểu đồ con trông giống nhau không chứng minh rằng các điều kiện không thay đổi.
 
-Thử một biểu đồ đa đường bằng cách chồng hai biểu đồ đường lên nhau, sử dụng 'despine' của Seaborn để loại bỏ các cạnh trên và phải, và sử dụng `ax.twinx` [dựa trên Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html). Twinx cho phép một biểu đồ chia sẻ trục x và hiển thị hai trục y. Vì vậy, hiển thị sản lượng mỗi đàn và số lượng đàn ong, chồng lên nhau:
+## Biểu đồ đường hai trục
+
+Một **biểu đồ đường hai trục** dùng chung một trục ngang nhưng mỗi chuỗi dữ liệu có thang đo dọc riêng. Mô-đun Matplotlib [`ax.twinx()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html) cho phép bạn so sánh tổng số đàn ong với năng suất trên mỗi đàn, vốn có đơn vị khác nhau. Hãy đọc mỗi đường theo trục được ghi nhãn tương ứng:
 
 ```python
 fig, ax = plt.subplots(figsize=(12,6))
-lineplot = sns.lineplot(x=honey['year'], y=honey['numcol'], data=honey, 
-                        label = 'Number of bee colonies', legend=False)
-sns.despine()
-plt.ylabel('# colonies')
-plt.title('Honey Production Year over Year');
+sns.lineplot(data=annual, x='year', y='numcol', ax=ax, estimator=None, errorbar=None,
+             label='Reporting-state colonies', legend=False)
+ax.set(xlabel='Year', ylabel='Total colonies', title='Honey production, 1998–2012')
 
 ax2 = ax.twinx()
-lineplot2 = sns.lineplot(x=honey['year'], y=honey['yieldpercol'], ax=ax2, color="r", 
-                         label ='Yield per colony', legend=False) 
-sns.despine(right=False)
-plt.ylabel('colony yield')
+sns.lineplot(data=annual, x='year', y='yieldpercol', ax=ax2, color='r',
+             estimator=None, errorbar=None, label='Colony-weighted yield', legend=False)
+ax2.set_ylabel('Yield per colony (lb)')
 ax.figure.legend();
 ```
-![superimposed plots](../../../../translated_images/vi/dual-line.a4c28ce659603fab.webp)
 
-Mặc dù không có gì nổi bật vào khoảng năm 2003, nó cho phép chúng ta kết thúc bài học này với một ghi chú tích cực hơn: mặc dù số lượng đàn ong đang giảm, số lượng đàn ong đang ổn định ngay cả khi sản lượng mỗi đàn đang giảm.
+![các biểu đồ chồng lên nhau](../../../../translated_images/vi/dual-line.a4c28ce659603fab.webp)
 
-Cố lên, ong nhé!
+Hai trục có thang đo được chọn độc lập: các đường giao nhau không có nghĩa là giá trị bằng nhau hay có quan hệ nhân quả. Hãy thử dùng các biểu đồ riêng xếp thẳng hàng theo chiều dọc để giảm sự mơ hồ. Các hình ảnh lịch sử phía trên minh họa những phiên bản cũ; các ví dụ có thể chạy hiện nay thể hiện rõ tổng số liệu của các bang báo cáo, năng suất có trọng số và biểu đồ phân tán theo ô. Chỉ diễn giải giai đoạn 1998–2012 và kiểm tra `annual['states']` những thay đổi về mức độ bao phủ.
+
+Tiến lên nào, các chú ong!
 
 🐝❤️
+
 ## 🚀 Thử thách
 
-Trong bài học này, bạn đã học thêm về các cách sử dụng biểu đồ phân tán và lưới đường, bao gồm lưới facet. Thử thách bản thân để tạo một lưới facet sử dụng một tập dữ liệu khác, có thể là một tập dữ liệu bạn đã sử dụng trước đây trong các bài học này. Lưu ý thời gian tạo và cách bạn cần cẩn thận về số lượng lưới cần vẽ khi sử dụng các kỹ thuật này.
+Trong bài học này, bạn đã tìm hiểu thêm về một số cách sử dụng biểu đồ phân tán và lưới biểu đồ đường, bao gồm cả lưới biểu đồ con. Hãy thử tạo một lưới biểu đồ con bằng bộ dữ liệu khác, có thể là bộ dữ liệu bạn đã dùng trước các bài học này. Để ý xem mất bao lâu để tạo chúng và cần cẩn thận thế nào với số lượng biểu đồ con cần vẽ bằng các kỹ thuật này.
 
-## [Câu hỏi sau bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/23)
+## [Câu hỏi ôn tập sau bài học](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-## Ôn tập & Tự học
+## Ôn tập và tự học
 
-Biểu đồ đường có thể đơn giản hoặc khá phức tạp. Hãy đọc thêm trong [tài liệu của Seaborn](https://seaborn.pydata.org/generated/seaborn.lineplot.html) về các cách khác nhau bạn có thể xây dựng chúng. Thử cải thiện các biểu đồ đường bạn đã tạo trong bài học này bằng các phương pháp khác được liệt kê trong tài liệu.
+Biểu đồ đường có thể đơn giản hoặc khá phức tạp. Hãy đọc thêm một chút trong [tài liệu Seaborn](https://seaborn.pydata.org/generated/seaborn.lineplot.html) về những cách khác nhau để tạo biểu đồ. Thử cải thiện các biểu đồ đường bạn đã tạo trong bài học này bằng những phương pháp khác được liệt kê trong tài liệu.
+
 ## Bài tập
 
 [Khám phá tổ ong](assignment.md)
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn tham khảo chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

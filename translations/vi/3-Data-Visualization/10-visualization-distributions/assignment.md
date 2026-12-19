@@ -1,16 +1,20 @@
-# Áp dụng kỹ năng của bạn
+# Áp dụng các kỹ năng của bạn
 
 ## Hướng dẫn
 
-Cho đến nay, bạn đã làm việc với tập dữ liệu về các loài chim ở Minnesota để khám phá thông tin về số lượng chim và mật độ dân số. Hãy thực hành áp dụng các kỹ thuật này bằng cách thử một tập dữ liệu khác, có thể được lấy từ [Kaggle](https://www.kaggle.com/). Xây dựng một notebook để kể một câu chuyện về tập dữ liệu này, và đảm bảo sử dụng biểu đồ histogram khi thảo luận về nó.
+Cho đến nay, bạn đã làm việc với bộ dữ liệu về các loài chim ở Minnesota để khám phá số lượng các loài được ghi nhận và phân bố của các số đo như khối lượng cơ thể và sải cánh. Những dữ liệu này không đo mật độ quần thể chim: để làm vậy, cần đếm số cá thể chim trên một đơn vị diện tích. Hãy thực hành các kỹ thuật này với một bộ dữ liệu khác, có thể được lấy từ [Kaggle](https://www.kaggle.com/). Hãy tạo một notebook để kể câu chuyện về bộ dữ liệu, và sử dụng biểu đồ histogram để giải thích phân bố của các số đo dạng số.
+
+Ghi nhãn mỗi trục ngang bằng số đo và đơn vị, còn mỗi trục dọc là số lượng hoặc mật độ xác suất. Ghi lại lựa chọn về số khoảng chia. Khi so sánh các nhóm, hãy dùng cùng các ranh giới khoảng chia và giải thích liệu cỡ mẫu khác nhau có ảnh hưởng đến phép so sánh hay không. Năm biểu đồ histogram của bạn có thể khám phá các số đo khác nhau hoặc cho thấy cách lựa chọn khoảng chia làm thay đổi cùng một phân bố.
 
 ## Tiêu chí đánh giá
 
 Xuất sắc | Đạt yêu cầu | Cần cải thiện
---- | --- | --- |
-Một notebook được trình bày với các chú thích về tập dữ liệu này, bao gồm nguồn gốc của nó, và sử dụng ít nhất 5 biểu đồ histogram để khám phá các thông tin từ dữ liệu. | Một notebook được trình bày với chú thích không đầy đủ hoặc có lỗi. | Một notebook được trình bày mà không có chú thích và có lỗi.
+--- | --- | -- |
+Có trình bày một notebook kèm chú thích về bộ dữ liệu này, bao gồm nguồn dữ liệu, và sử dụng ít nhất 5 biểu đồ histogram để khám phá các thông tin về dữ liệu. | Có trình bày một notebook nhưng chú thích chưa đầy đủ hoặc có lỗi. | Có trình bày một notebook nhưng không có chú thích và có lỗi.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

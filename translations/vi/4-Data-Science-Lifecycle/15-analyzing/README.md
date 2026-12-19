@@ -1,43 +1,55 @@
-# Vòng đời Khoa học Dữ liệu: Phân tích
+# Vòng đời khoa học dữ liệu: Phân tích
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/15-Analyzing.b501f3dbdc958f6f.webp)|
+|![ Bản phác thảo của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
-| Vòng đời Khoa học Dữ liệu: Phân tích - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
+| Vòng đời khoa học dữ liệu: Phân tích - _Bản phác thảo của [@nitya](https://twitter.com/nitya)_ |
 
-## [Câu hỏi trước bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/28)
+## [Bài kiểm tra trước bài học](https://ff-quizzes.netlify.app/en/ds/quiz/28)
 
-Phân tích trong vòng đời dữ liệu xác nhận rằng dữ liệu có thể trả lời các câu hỏi được đề xuất hoặc giải quyết một vấn đề cụ thể. Bước này cũng có thể tập trung vào việc xác nhận một mô hình có đang giải quyết đúng các câu hỏi và vấn đề hay không. Bài học này tập trung vào Phân tích Dữ liệu Khám phá (Exploratory Data Analysis - EDA), là các kỹ thuật để xác định các đặc điểm và mối quan hệ trong dữ liệu, đồng thời có thể được sử dụng để chuẩn bị dữ liệu cho việc xây dựng mô hình.
+## Mục tiêu học tập và kiến thức tiên quyết
 
-Chúng ta sẽ sử dụng một tập dữ liệu ví dụ từ [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) để minh họa cách áp dụng điều này với Python và thư viện Pandas. Tập dữ liệu này chứa số lượng một số từ phổ biến được tìm thấy trong email, nguồn gốc của các email này là ẩn danh. Sử dụng [notebook](notebook.ipynb) trong thư mục này để theo dõi.
+Sử dụng môi trường Python của khóa học và mở sổ tay trong thư mục
+của bài học này. Dựa trên bài học 7 và bài học 14, bạn sẽ tóm tắt, lấy mẫu và
+truy vấn dữ liệu; xác định những điểm không nhất quán; đồng thời giải thích vì sao các kiểu mẫu tự thân không chứng minh được quan hệ nhân quả
+hay tính đại diện.
 
-## Phân tích Dữ liệu Khám phá
+Phân tích trong vòng đời dữ liệu nhằm tìm hiểu liệu dữ liệu hiện có có thể giúp trả lời một câu hỏi hay không. Quá trình này có thể cho thấy cần thêm hoặc cần loại bằng chứng khác. Bước này cũng có thể đánh giá liệu một mô hình có giải quyết đúng vấn đề dự kiến hay không. Bài học này tập trung vào Phân tích dữ liệu khám phá (EDA): các kỹ thuật khám phá đặc điểm, mối quan hệ và hạn chế trước khi lập mô hình.
 
-Giai đoạn thu thập của vòng đời là nơi dữ liệu được thu thập cũng như các vấn đề và câu hỏi được đặt ra, nhưng làm thế nào để chúng ta biết dữ liệu có thể hỗ trợ kết quả cuối cùng? 
-Hãy nhớ rằng một nhà khoa học dữ liệu có thể đặt ra các câu hỏi sau khi họ thu thập dữ liệu:
+ Chúng ta sẽ sử dụng một tập dữ liệu mẫu từ [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) để minh họa cách áp dụng điều này bằng Python và thư viện Pandas. Tập dữ liệu này chứa số lần xuất hiện của một số từ phổ biến trong email; nguồn của những email này không được tiết lộ. Hãy dùng [sổ tay](notebook.ipynb) trong thư mục này để làm theo.
+
+## Phân tích dữ liệu khám phá
+
+Giai đoạn thu thập trong vòng đời là lúc dữ liệu được lấy về, đồng thời xác định các vấn đề và câu hỏi cần giải quyết. Nhưng làm sao biết dữ liệu có thể giúp đạt được kết quả cuối cùng? 
+Hãy nhớ rằng nhà khoa học dữ liệu có thể đặt những câu hỏi sau khi thu thập dữ liệu:
+
 -   Tôi có đủ dữ liệu để giải quyết vấn đề này không?
--   Dữ liệu có chất lượng chấp nhận được cho vấn đề này không?
--   Nếu tôi phát hiện thêm thông tin thông qua dữ liệu này, chúng ta có nên xem xét thay đổi hoặc định nghĩa lại mục tiêu không?
-Phân tích Dữ liệu Khám phá là quá trình tìm hiểu dữ liệu và có thể được sử dụng để trả lời các câu hỏi này, cũng như xác định các thách thức khi làm việc với tập dữ liệu. Hãy tập trung vào một số kỹ thuật được sử dụng để đạt được điều này.
+-   Chất lượng dữ liệu có chấp nhận được đối với vấn đề này không?
+-   Nếu phát hiện thêm thông tin qua dữ liệu này, chúng ta có nên cân nhắc thay đổi hoặc xác định lại các mục tiêu không?
+Phân tích dữ liệu khám phá là quá trình tìm hiểu dữ liệu và có thể được dùng để trả lời những câu hỏi này, cũng như xác định các thách thức khi làm việc với tập dữ liệu. Hãy cùng tìm hiểu một số kỹ thuật được sử dụng để thực hiện việc này.
 
-## Lập hồ sơ dữ liệu, Thống kê mô tả, và Pandas
-Làm thế nào để chúng ta đánh giá liệu có đủ dữ liệu để giải quyết vấn đề này không? Lập hồ sơ dữ liệu có thể tóm tắt và thu thập một số thông tin tổng quát về tập dữ liệu của chúng ta thông qua các kỹ thuật thống kê mô tả. Lập hồ sơ dữ liệu giúp chúng ta hiểu những gì có sẵn, và thống kê mô tả giúp chúng ta hiểu có bao nhiêu thứ có sẵn.
+## Lập hồ sơ dữ liệu, thống kê mô tả và Pandas
 
-Trong một vài bài học trước, chúng ta đã sử dụng Pandas để cung cấp một số thống kê mô tả với hàm [`describe()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html). Hàm này cung cấp số lượng, giá trị lớn nhất và nhỏ nhất, giá trị trung bình, độ lệch chuẩn và các phân vị trên dữ liệu số. Sử dụng thống kê mô tả như hàm `describe()` có thể giúp bạn đánh giá bạn có bao nhiêu dữ liệu và liệu bạn có cần thêm hay không.
+Làm thế nào để đánh giá liệu chúng ta có đủ dữ liệu để giải quyết vấn đề này không? Lập hồ sơ dữ liệu có thể tóm tắt và thu thập một số thông tin tổng quan về tập dữ liệu bằng các kỹ thuật thống kê mô tả. Việc lập hồ sơ dữ liệu giúp chúng ta hiểu những gì đang có, còn thống kê mô tả giúp chúng ta hiểu có bao nhiêu dữ liệu. 
 
-## Lấy mẫu và Truy vấn
-Khám phá toàn bộ một tập dữ liệu lớn có thể rất tốn thời gian và thường là nhiệm vụ dành cho máy tính thực hiện. Tuy nhiên, lấy mẫu là một công cụ hữu ích để hiểu dữ liệu và cho phép chúng ta có cái nhìn rõ hơn về những gì có trong tập dữ liệu và nó đại diện cho điều gì. Với một mẫu, bạn có thể áp dụng xác suất và thống kê để đưa ra một số kết luận tổng quát về dữ liệu của mình. Mặc dù không có quy tắc cụ thể về lượng dữ liệu bạn nên lấy mẫu, điều quan trọng cần lưu ý là càng lấy mẫu nhiều, bạn càng có thể đưa ra kết luận chính xác hơn về dữ liệu. 
-Pandas có hàm [`sample()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) trong thư viện của mình, nơi bạn có thể truyền một tham số về số lượng mẫu ngẫu nhiên bạn muốn nhận và sử dụng.
+Trong các bài học trước, chúng ta đã dùng [`describe()` phương thức](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html) để tóm tắt các cột số. Phương thức này báo cáo số lượng giá trị không bị thiếu, giá trị nhỏ nhất và lớn nhất, giá trị trung bình, độ lệch chuẩn và các phân vị. Những bản tóm tắt này giúp bạn kiểm tra độ bao phủ và các giá trị bất thường, nhưng tự thân chúng không chứng minh rằng dữ liệu là đủ hoặc có tính đại diện.
 
-Truy vấn tổng quát về dữ liệu có thể giúp bạn trả lời một số câu hỏi và giả thuyết chung mà bạn có. Ngược lại với lấy mẫu, truy vấn cho phép bạn kiểm soát và tập trung vào các phần cụ thể của dữ liệu mà bạn có câu hỏi. 
-Hàm [`query()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) trong thư viện Pandas cho phép bạn chọn các cột và nhận câu trả lời đơn giản về dữ liệu thông qua các hàng được truy xuất.
+## Lấy mẫu và truy vấn
 
-## Khám phá với hình ảnh hóa
-Bạn không cần phải đợi đến khi dữ liệu được làm sạch và phân tích kỹ lưỡng để bắt đầu tạo hình ảnh hóa. Thực tế, việc có một biểu diễn hình ảnh trong quá trình khám phá có thể giúp xác định các mẫu, mối quan hệ, và vấn đề trong dữ liệu. Hơn nữa, hình ảnh hóa cung cấp một phương tiện giao tiếp với những người không tham gia vào việc quản lý dữ liệu và có thể là cơ hội để chia sẻ và làm rõ các câu hỏi bổ sung chưa được giải quyết trong giai đoạn thu thập. Tham khảo [phần về Hình ảnh hóa](../../../../../../../../../3-Data-Visualization) để tìm hiểu thêm về một số cách phổ biến để khám phá bằng hình ảnh.
+Việc khám phá toàn bộ một tập dữ liệu lớn có thể tốn nhiều thời gian. Mẫu là một tập hợp nhỏ hơn giúp chúng ta kiểm tra dữ liệu. Một mẫu lớn hơn và được thiết kế tốt có thể giảm sự bất định ngẫu nhiên, nhưng chỉ tăng kích thước không thể khắc phục sai lệch trong cách chọn mẫu. Muốn khái quát hóa cho một tổng thể, cần hiểu các quan sát đã được chọn như thế nào. Sổ tay sử dụng `random_state=42` để việc kiểm tra mười hàng có thể lặp lại; điều này không khiến nguồn email cơ sở trở nên có tính đại diện.
+Pandas có [`sample()` hàm trong thư viện](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) cho phép bạn truyền vào số lượng mẫu ngẫu nhiên muốn lấy để sử dụng. 
 
-## Khám phá để xác định sự không nhất quán
-Tất cả các chủ đề trong bài học này có thể giúp xác định các giá trị thiếu hoặc không nhất quán, nhưng Pandas cung cấp các hàm để kiểm tra một số điều này. [isna() hoặc isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) có thể kiểm tra các giá trị thiếu. Một phần quan trọng của việc khám phá các giá trị này trong dữ liệu của bạn là khám phá lý do tại sao chúng lại như vậy ngay từ đầu. Điều này có thể giúp bạn quyết định [các hành động cần thực hiện để giải quyết chúng](/2-Working-With-Data/08-data-preparation/notebook.ipynb).
+Truy vấn dữ liệu nói chung có thể giúp bạn trả lời một số câu hỏi và kiểm chứng các giả thuyết tổng quát. Khác với lấy mẫu, truy vấn cho phép bạn kiểm soát và tập trung vào những phần cụ thể của dữ liệu mà bạn muốn tìm hiểu. 
+Phương thức [`query()` phương thức](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) lọc **các hàng** bằng một điều kiện. Trong sổ tay, `email_df.query("the < to")` lọc các email có số lần xuất hiện của “to” nhiều hơn “the”. Chọn cột là một thao tác riêng, chẳng hạn như `email_df[["the", "to"]]`.
 
-## [Câu hỏi sau bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/29)
+## Khám phá bằng trực quan hóa
+
+Bạn không cần chờ đến khi dữ liệu được làm sạch và phân tích kỹ lưỡng mới bắt đầu tạo trực quan hóa. Trên thực tế, việc có hình ảnh trực quan trong lúc khám phá có thể giúp xác định các kiểu mẫu, mối quan hệ và vấn đề trong dữ liệu. Hơn nữa, trực quan hóa là phương tiện giao tiếp với những người không tham gia quản lý dữ liệu, đồng thời tạo cơ hội chia sẻ và làm rõ thêm những câu hỏi chưa được đề cập ở giai đoạn thu thập. Tham khảo [phần về Trực quan hóa](../../3-Data-Visualization/README.md) để tìm hiểu thêm một số cách khám phá dữ liệu bằng hình ảnh phổ biến.
+
+## Khám phá để xác định những điểm không nhất quán
+
+Tất cả các chủ đề trong bài học này đều có thể giúp xác định các giá trị bị thiếu hoặc không nhất quán, nhưng pandas cũng cung cấp các hàm để kiểm tra một số trường hợp này. [isna() hoặc isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) có thể kiểm tra các giá trị bị thiếu. Một điều quan trọng khi tìm hiểu những giá trị này trong dữ liệu là tìm hiểu vì sao ngay từ đầu chúng lại có trạng thái như vậy. Điều này có thể giúp bạn quyết định [các biện pháp cần thực hiện để xử lý chúng](../../2-Working-With-Data/08-data-preparation/notebook.ipynb).
+
+## [Bài kiểm tra sau bài học](https://ff-quizzes.netlify.app/en/ds/quiz/29)
 
 ## Bài tập
 
@@ -45,5 +57,7 @@ Tất cả các chủ đề trong bài học này có thể giúp xác định c
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc sự không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn tham khảo chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

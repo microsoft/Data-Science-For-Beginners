@@ -2,15 +2,19 @@
 
 ## Instructies
 
-Gebruik de voorbeeldcode in dit project om een sociaal netwerk te creëren en maak zelf gegevens na van je eigen sociale interacties. Je kunt je gebruik van sociale media in kaart brengen of een diagram maken van je familieleden. Maak een interessante webapp die een unieke visualisatie van een sociaal netwerk toont.
+Pas de code van het project aan om een sociaal netwerk met fictieve personages of gesimuleerde interacties weer te geven. Je kunt een vertrouwd soort netwerk modelleren, zoals een studiegroep, zonder echte namen, privéberichten of persoonlijke relaties te publiceren.
 
-## Rubric
+Leg uit wat een knooppunt en een verbinding voorstellen, geef elk personage een unieke identiteit en wijs verbindingen met onbekende personages af. Voeg naast de visualisatie een tekstuele samenvatting en een tabel met verbindingen toe. Beschrijf de indeling van de graaf als een visuele rangschikking, niet als een gemeten mate van vriendschap of invloed.
 
-Uitmuntend | Voldoende | Verbetering nodig
---- | --- | --- |
-Een GitHub-repository wordt gepresenteerd met code die correct werkt (probeer het te implementeren als een statische webapp) en een geannoteerde README die het project uitlegt | De repository werkt niet correct of is niet goed gedocumenteerd | De repository werkt niet correct en is niet goed gedocumenteerd
+## Beoordelingsrubriek
+
+Uitstekend | Voldoende | Voor verbetering vatbaar
+--- | --- | -- |
+Er wordt een GitHub-repo gepresenteerd met code die correct werkt (probeer deze als statische webapp te implementeren) en met een geannoteerd README-bestand waarin het project wordt uitgelegd | De repo werkt niet goed of is niet goed gedocumenteerd | De repo werkt niet goed en is niet goed gedocumenteerd
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

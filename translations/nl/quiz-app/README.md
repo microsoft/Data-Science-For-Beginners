@@ -1,13 +1,14 @@
 # Quizzen
 
 Deze quizzen zijn de quizzen vóór en na de colleges voor het curriculum data science van https://aka.ms/datascience-beginners
+
 ## Een vertaalde quizset toevoegen
 
-Voeg een vertaling van de quiz toe door overeenkomende quizstructuren aan te maken in de `assets/translations` mappen. De canonieke quizzen staan in `assets/translations/en`. De quizzen zijn opgesplitst in verschillende groepen. Zorg dat de nummering overeenkomt met de juiste quizsectie. Er zijn in totaal 40 quizzen in dit curriculum, waarbij de telling begint bij 0.
+Voeg een quizvertaling toe door overeenkomende quizstructuren aan te maken in de `src/assets/translations` mappen. De canonieke quizzen staan in `src/assets/translations/en`. De quizzen zijn onderverdeeld in verschillende groepen. Zorg ervoor dat de nummering overeenkomt met de juiste quizsectie. Er zijn in totaal 40 quizzen in dit curriculum, waarbij de telling begint bij 0.
 
 Bewerk na het aanpassen van de vertalingen het bestand index.js in de vertaalmap om alle bestanden te importeren volgens de conventies in `en`.
 
-Bewerk het `index.js` bestand in `assets/translations` om de nieuwe vertaalde bestanden te importeren.
+Bewerk het `index.js` bestand in `src/assets/translations` om de nieuw vertaalde bestanden te importeren.
 
 Bewerk vervolgens de vervolgkeuzelijst in `App.vue` in deze app om je taal toe te voegen. Laat de gelokaliseerde afkorting overeenkomen met de mapnaam voor je taal.
 
@@ -17,7 +18,8 @@ Bewerk ten slotte alle quizlinks in de vertaalde lessen, als die er zijn, zodat 
 
 ## Project instellen
 
-Gebruik Node.js 22.13.0+ (22.x), 24+ (24.x), of 26+ en npm.
+Gebruik Node.js 22.22.2+ (22.x), 24.15.0+ (24.x), of 26+ en npm.
+De gedeelde leveringscontroles zijn uitgevoerd met Node.js 22.24.0.
 Voer deze opdrachten uit vanuit `quiz-app`:
 
 ```sh
@@ -26,13 +28,15 @@ npm ci
 
 ### Compileert en voert hot-reload uit voor ontwikkeling
 
-```
+```sh
 npm run serve
 ```
 
+Open het adres dat door Vite wordt weergegeven, meestal `http://localhost:5173`.
+
 ### Compileert en verkleint voor productie
 
-```
+```sh
 npm run build
 ```
 
@@ -51,7 +55,10 @@ npm test
 npm audit
 ```
 
-Tests omvatten quizroutering, taalkeuze, feedback op antwoorden en voltooiing.
+Tests controleren alle 40 Engelse quiz-ID's en antwoordsleutels, en het gedrag van elke vraag bij
+foute antwoorden/opnieuw proberen/en voltooiing, herstel van ongeldige ID's, taalkeuze,
+hergebruik van routes en basispaden voor implementatie. Vragen gaan verder op basis van de
+gegevens van elke quiz, niet van een hardgecodeerd aantal vragen. Na voltooiing worden de antwoordknoppen verborgen.
 
 ### Configuratie aanpassen
 
@@ -60,99 +67,56 @@ De app gebruikt Vue 3, Vue Router 4, vue-i18n 11 en Vite. Zie de
 niet langer vereist. Quizgegevens blijven in `src/assets/translations`; deze worden weergegeven
 als platte tekst en niet gecompileerd als vue-i18n-berichttemplates.
 
-De standaard openbare basis is `/`. Voer voor implementatie onder een subpad uit
+De standaard openbare basis is `/`. Voer voor een implementatie op een subpad
 `npm run build -- --base=/quizzes/` (of `npm run serve -- --base=/quizzes/`
-voor lokale ontwikkeling). Routergeschiedenis en asset-URL's gebruiken dezelfde basis.
+uit voor lokale ontwikkeling). De routergeschiedenis en asset-URL's gebruiken dezelfde basis.
 Configureer de host om `index.html` te serveren voor geschiedenisroutes zoals `/quiz/0`;
-scope die fallback bij implementatie onder een subpad ook tot dat subpad.
-De bestaande `public/routes.json` en favicon worden ongewijzigd gekopieerd naar `dist` ongewijzigd.
+scope die fallback bij een implementatie op een subpad ook tot dat subpad af.
+`public/staticwebapp.config.json` levert de Azure Static van de rootimplementatie
+Web Apps-geschiedenisfallback; assets zijn uitgesloten, zodat ontbrekende bestanden een 404 retourneren.
+Wijzig bij een implementatie op een subpad de hostfallback in `/quizzes/index.html`.
+De verouderde `routes.json` configuratie wordt niet gebruikt.
 Implementeer `dist`, niet de bronmap. De bijgehouden `dist` bestanden worden opnieuw gegenereerd
-met `npm run build`; bouw opnieuw na wijzigingen in afhankelijkheden of broncode.
+met `npm run build`; bouw opnieuw na wijzigingen in afhankelijkheden of bronbestanden.
 
-`?loc=en`, `?loc=es`, en de bestaande gedeeltelijke `?loc=fr` vertaling blijven ondersteund. Onbekende of herhaalde taalparameters vallen terug op Engels.
-Home- en quizlinks behouden de geselecteerde taal.
-Met dank aan de oorspronkelijke versie van deze quizapp:
+`?loc=en`, `?loc=es`, en de bestaande gedeeltelijke `?loc=fr` vertaling blijft
+ondersteund. Onbekende of herhaalde localeparameters vallen terug op Engels.
+Startpagina- en quizlinks behouden de geselecteerde locale.
+Ongeldige quiz-ID's tonen een herstellink in plaats van een lege quizkaart.
+
+Vanuit de hoofdmap van de repository, `npm run test:browser` bouwt geïsoleerde productie
+kopieën voor `/` en `/quizzes/`, test directe laadacties en herlaadacties in Chromium en
+controleert de Docsify-zijbalk en lokale afbeeldingen. Het verwijdert zijn bouwkopieën en
+stopt zijn lokale server zelfs bij fouten; het vervangt nooit bijgehouden `dist` bestanden.
+Voor het Docsify-gedeelte is toegang nodig tot de vastgezette CDN-assets in `index.html`.
 
 Credits: Dank aan de oorspronkelijke versie van deze quizapp: https://github.com/arpan45/simple-quiz-vue
 
 ## Implementeren op Azure
 
-Hier volgt een stapsgewijze handleiding om aan de slag te gaan:
+Azure-implementatie is optioneel; voor het curriculum en lokale quizzen is geen
+betaalde cloudresource nodig. Bekijk eerst het geselecteerde plan, de machtigingen en kosten.
 
-1. Fork een GitHub-repository
-Zorg ervoor dat de code van je statische webapp in je GitHub-repository staat. Fork deze repository.
+Volg de huidige [snelstartgids voor Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+om een repository te koppelen die je beheert. Gebruik deze buildinstellingen voor deze app:
 
-2. Een Azure Static Web App maken
-- Maak een Azure-account aan en [Azure-account](http://azure.microsoft.com)
-- Ga naar de [Azure-portal](https://portal.azure.com) 
-- Klik op “Een resource maken” en zoek naar “Static Web App”.
-- Klik op “Maken”.
+| Instelling | Waarde |
+| --- | --- |
+| App-locatie | `quiz-app` |
+| API-locatie | Laat leeg; deze quiz-app heeft geen API |
+| Uitvoerlocatie | `dist` |
+| Buildopdracht | `npm run build` |
 
-3. De Static Web App configureren
-- Basis: Abonnement: Selecteer je Azure-abonnement.
-- Resourcegroep: Maak een nieuwe resourcegroep of gebruik een bestaande.
-- Naam: Geef je statische webapp een naam.
-- Regio: Kies de regio die het dichtst bij je gebruikers ligt.
+Controleer de workflow die voor je implementatie is gegenereerd in plaats van een oude
+workflowsjabloon te kopiëren. Bewaar implementatiegegevens in GitHub Actions-secrets, nooit
+in bronbestanden of notebookuitvoer. Gebruik de hierboven beschreven ondersteunde Node.js-versie
+en installeer afhankelijkheden met `npm ci`.
 
-- #### Implementatiedetails:
-- Bron: Selecteer “GitHub”.
-- GitHub-account: Autoriseer Azure om toegang te krijgen tot je GitHub-account.
-- Organisatie: Selecteer je GitHub-organisatie.
-- Repository: Kies de repository met je statische webapp.
-- Branch: Selecteer de branch van waaruit je wilt implementeren.
-
-- #### Buildgegevens:
-- Buildvoorinstellingen: Kies het framework waarmee je app is gebouwd (bijv. React, Angular, Vue, enz.).
-- App-locatie: Geef de map op met je app-code (bijv. / als deze zich in de hoofdmap bevindt).
-- API-locatie: Geef de locatie op als je een API hebt (optioneel).
-- Uitvoermap: Geef de map op waarin de builduitvoer wordt gegenereerd (bijv. build of dist).
-
-4. Controleren en maken
-Controleer je instellingen en klik op “Maken”. Azure stelt de benodigde resources in en maakt een GitHub Actions-workflow in je repository.
-
-5. GitHub Actions-workflow
-Azure maakt automatisch een GitHub Actions-workflowbestand in je repository aan (.github/workflows/azure-static-web-apps-<name>.yml). Deze workflow verzorgt het build- en implementatieproces.
-
-6. De implementatie controleren
-Ga naar het tabblad “Actions” in je GitHub-repository.
-Je zou een workflow moeten zien die wordt uitgevoerd. Deze workflow bouwt je statische webapp en implementeert deze op Azure.
-Zodra de workflow is voltooid, is je app beschikbaar via de opgegeven Azure-URL.
-
-### Voorbeeld van een workflowbestand
-
-Hier volgt een voorbeeld van hoe het GitHub Actions-workflowbestand eruit kan zien:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Aanvullende bronnen
-- [Documentatie over Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [Documentatie over GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+De build kopieert `public/staticwebapp.config.json` naar `dist`. Raadpleeg de huidige
+[configuratiereferentie](https://learn.microsoft.com/azure/static-web-apps/configuration)
+voor de terugvaloptie voor navigatie en implementaties onder een subpad. Open na de implementatie en
+herlaad een directe quiz-URL zoals `/quiz/0?loc=en`; controleer of ontbrekende asset-URL's
+een 404 retourneren in plaats van het HTML-entrypoint.
 
 ---
 

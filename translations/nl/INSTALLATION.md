@@ -1,55 +1,58 @@
-# Installatiegids
+# Installatiehandleiding
 
-Deze gids helpt je om je omgeving in te stellen voor het werken met het curriculum Data Science voor Beginners.
+Deze handleiding helpt je je omgeving in te stellen om met het curriculum Data Science for Beginners te werken.
 
 ## Inhoudsopgave
 
-- [Vereisten](../..)
-- [Snelle Startopties](../..)
-- [Lokale Installatie](../..)
-- [Controleer je Installatie](../..)
+- [Vereisten](#prerequisites)
+- [Opties voor een snelle start](#quick-start-options)
+- [Lokale installatie](#local-installation)
+- [Je installatie controleren](#verify-your-installation)
 
 ## Vereisten
 
-Voordat je begint, zorg ervoor dat je:
+Zorg voordat je begint voor het volgende:
 
-- Basiskennis hebt van de command line/terminal
-- Een GitHub-account hebt (gratis)
-- Een stabiele internetverbinding hebt voor de initiële setup
+- Basiskennis van de opdrachtregel/terminal
+- Een GitHub-account (gratis)
+- Een stabiele internetverbinding voor de eerste configuratie
 
-## Snelle Startopties
+## Opties voor een snelle start
 
-### Optie 1: GitHub Codespaces (Aanbevolen voor Beginners)
+### Optie 1: GitHub Codespaces
 
-De eenvoudigste manier om te beginnen is met GitHub Codespaces, dat een complete ontwikkelomgeving in je browser biedt.
+GitHub Codespaces biedt een ontwikkelmachine in je browser. Deze repository bevat geen aangepaste Dev Container-configuratie, dus het openen van een Codespace **installeert** de afhankelijkheden van de cursus niet.
 
 1. Ga naar de [repository](https://github.com/microsoft/Data-Science-For-Beginners)
-2. Klik op het **Code** dropdownmenu
-3. Selecteer het tabblad **Codespaces**
-4. Klik op **Create codespace on main**
-5. Wacht tot de omgeving is geïnitialiseerd (2-3 minuten)
+2. Klik op het vervolgkeuzemenu **Code** Selecteer het tabblad
+3. Codespaces **Klik op** Wacht tot de omgeving is geïnitialiseerd en voer vervolgens stappen 3–5 hieronder uit in de terminal.
+4. Controleer de Codespaces-tegoedlimiet van je account en stop de Codespace wanneer je klaar bent. Ontwikkelen in de browser is handig, maar rekenkracht boven je tegoedlimiet kan kosten met zich meebrengen. **Optie 2: Lokaal ontwikkelen**
+5. Volg de gedetailleerde instructies hieronder als je op je eigen computer wilt werken.
 
-Je omgeving is nu klaar met alle vereiste afhankelijkheden vooraf geïnstalleerd!
+Lokale installatie
 
-### Optie 2: Lokale Ontwikkeling
-
-Voor werken op je eigen computer, volg de gedetailleerde instructies hieronder.
-
-## Lokale Installatie
-
-### Stap 1: Installeer Git
+### Stap 1: Git installeren
 
 Git is nodig om de repository te klonen en je wijzigingen bij te houden.
 
-**Windows:**
-- Download van [git-scm.com](https://git-scm.com/download/win)
-- Voer de installer uit met de standaardinstellingen
+## Windows
+
+### Download van
+
+Voer het installatieprogramma uit met de standaardinstellingen
 
 **macOS:**
-- Installeer via Homebrew: `brew install git`
-- Of download van [git-scm.com](https://git-scm.com/download/mac)
 
-**Linux:**
+- Installeer via Homebrew: [Of download van](https://git-scm.com/download/win)
+- Linux
+
+**Stap 2: De repository klonen:**
+
+- Stap 3: Python en Jupyter installeren `brew install git`
+- De reproduceerbare basisconfiguratie voor het lesmateriaal is [CPython 3.13.5](https://git-scm.com/download/mac)
+
+**Het afhankelijkheidsprofiel van de cursus:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -62,7 +65,7 @@ sudo dnf install git
 sudo pacman -S git
 ```
 
-### Stap 2: Clone de Repository
+### ondersteunt ook Python 3.12 en actuele onderhoudsreleases van Python 3.13;
 
 ```bash
 # Clone the repository
@@ -72,118 +75,143 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 cd Data-Science-For-Beginners
 ```
 
-### Stap 3: Installeer Python en Jupyter
+### CI controleert deze versies naast de exacte basisconfiguratie op Linux en Windows.
 
-Python 3.7 of hoger is vereist voor de data science-lessen.
+Beveiligingsopmerking **3.13.5 is een oudere patchrelease, niet de nieuwste beveiligings**. release. Downgrade een bestaande, onderhouden omgeving niet alleen om de
+lessen te volgen. Gebruik voor nieuw dagelijks werk bij voorkeur een actuele, ondersteunde patchversie van 3.13; gebruik een
+geïsoleerde 3.13.5-omgeving wanneer je die exacte basisconfiguratie voor het lesmateriaal wilt reproduceren.
 
-**Windows:**
-1. Download Python van [python.org](https://www.python.org/downloads/)
-2. Vink tijdens de installatie "Add Python to PATH" aan
-3. Controleer de installatie:
+**De:** releasepagina van 3.13.5
+bevat de officiële installatieprogramma's.
+Combineer de afhankelijkheden van de cursus niet met een oude, globale Python-omgeving.
+De lessen over Azure Machine Learning hebben een aparte omgeving en een controlelijst voor machtigingen
+in [les 19](https://www.python.org/downloads/release/python-3135/)
+.
+
+Windows
+Download een ondersteund installatieprogramma voor Python 3.13 van
+python.org [, of gebruik de hierboven gelinkte exacte basisrelease.](5-Data-Science-In-Cloud/19-Azure/README.md).
+
+**Schakel tijdens de installatie de optie "Add Python to PATH" in:**
+
+1. Controleer de installatie: [macOS](https://www.python.org/downloads/)Linux
+2. Als het buiten het ondersteunde bereik van 3.12
+3. 3.13 valt, installeer dan een ondersteunde interpreter
+
 ```bash
 python --version
 ```
 
-**macOS:**
+**volgens de instructies van je distributie of met een goedgekeurde versiebeheerder.:**
+
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
+python3.13 --version
+```
+
+**Vervang de eigen Python-installatie van het besturingssysteem niet. Gebruik op macOS:**
+
+```bash
+# Check your distribution's existing Python version
 python3 --version
 ```
 
-**Linux:**
-```bash
-# Most Linux distributions come with Python pre-installed
-python3 --version
+Linux de opdracht van de/geverifieerde interpreter
+bijvoorbeeld
+in plaats van/om hieronder de virtuele omgeving aan te maken.
+Stap 4: De Python-omgeving instellen (Het wordt aanbevolen een virtuele omgeving te gebruiken om afhankelijkheden geïsoleerd te houden. `python3.13`) PowerShell `python`
+Opdrachtprompt
 
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
+### macOS
 
-# Fedora
-sudo dnf install python3 python3-pip
-```
-
-### Stap 4: Stel Python-omgeving in
-
-Het wordt aanbevolen om een virtuele omgeving te gebruiken om afhankelijkheden geïsoleerd te houden.
+Linux
 
 ```bash
-# Create a virtual environment
+# From the repository root, create a virtual environment
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+**Als de activering van PowerShell door je organisatie is beperkt, wijzig het beleid dan niet: gebruik:**
 
-# On macOS/Linux:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**in plaats van:**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**bij de volgende opdrachten./Stap 5: Python-pakketten installeren:**
+
+```bash
 source venv/bin/activate
 ```
 
-### Stap 5: Installeer Python-pakketten
+Installeer het vastgelegde afhankelijkheidsprofiel in je virtuele omgeving: `.\venv\Scripts\python.exe` bevat de directe afhankelijkheden; `python` legt de vastgestelde versies vast. Houd de pakketconfiguratie van je organisatie buiten deze repository. Kopieer geen tokens of adressen van privérepositories naar projectbestanden. Voor R-lessen zijn een aparte R-installatie en de pakketten uit hun
 
-Installeer de benodigde data science-bibliotheken:
+### installatiehandleiding
+
+vereist; het installeren van Python-pakketten installeert R niet.
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### Stap 6: Installeer Node.js en npm (Voor Quiz App)
+`requirements.in` Stap 6: Node.js en npm installeren `requirements.txt` voor de Quiz App [Gebruik](3-Data-Visualization/R/README.md)Node.js 22.24 of een ondersteunde nieuwere LTS-versie die voldoet aan de
 
-De quizapplicatie vereist Node.js en npm.
+### vereiste (van elke app, samen met npm. Node is nodig voor de quiz, het webproject voor visualisatie en het exporteren naar PDF, maar niet voor de inleidende Python-scripts.)
 
-**Windows/macOS:**
-- Download van [nodejs.org](https://nodejs.org/) (LTS-versie aanbevolen)
-- Voer de installer uit
+Windows **macOS `engines` Download van**, nodejs.org
 
-**Linux:**
+**De LTS-versie wordt aanbevolen/Voer het installatieprogramma uit:**
+
+- Linux [Volg de](https://nodejs.org/) (officiële installatie-instructies voor Node.js)
+- voor je distributie of gebruik een goedgekeurde versiebeheerder. Controleer of de geselecteerde
+
+**versie voldoet aan de:**
+vereiste van het project; het standaard [pakket van een distributie kan ouder zijn. Stuur geen niet-gecontroleerde download door naar een shell met verhoogde bevoegdheden.](https://nodejs.org/en/download)
+Stap 7: Afhankelijkheden van de Quiz App installeren
+Stap 8: Docsify installeren `engines` Optioneel
+Om de documentatie lokaal weer te geven:
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
 
-### Stap 7: Installeer Quiz App-afhankelijkheden
+### Lokaal hosten is niet hetzelfde als offline werken: de CDN-assets van Docsify, video's, externe links en cloudservices vereisen nog steeds internettoegang.
 
 ```bash
 # Navigate to quiz app directory
 cd quiz-app
 
-# Install dependencies
-npm install
+# Install the exact locked dependencies
+npm ci
 
 # Return to root directory
 cd ..
 ```
 
-### Stap 8: Installeer Docsify (Optioneel)
+### Je installatie controleren (Python en Jupyter testen)
 
-Voor offline toegang tot documentatie:
+Je browser zou moeten openen met de Jupyter-interface. Open het
 
 ```bash
 npm install -g docsify-cli
 ```
 
-## Controleer je Installatie
+bestand van een les en selecteer de Python-kernel van de virtuele omgeving. Start de kernel opnieuw voordat je
 
-### Test Python en Jupyter
+## Alles uitvoeren
+
+### Volg de instructies van de les voor de werkmap: veel notebooks laden gegevens relatief aan hun eigen map.
 
 ```bash
 # Activate your virtual environment if not already activated
@@ -192,13 +220,23 @@ venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
 
-# Start Jupyter Notebook
-jupyter notebook
+# Start JupyterLab
+jupyter lab
 ```
 
-Je browser zou moeten openen met de Jupyter-interface. Je kunt nu navigeren naar een `.ipynb`-bestand van een les.
+Controleer de inleidende voorbeelden vanuit de hoofdmap van de repository: `.ipynb` Zie **VALIDATION.md**. voor de validatiegrenzen voor het Engelse notebook, R, het web en de cloud. Een geslaagde lokale controle valideert geen betaalde Azure-bewerkingen.
 
-### Test Quiz Applicatie
+De quizapplicatie testen
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+Open het adres dat Vite weergeeft, meestal [. Als die poort bezet is, kan Vite een andere poort kiezen.](VALIDATION.md) De documentatieserver testen
+
+### De documentatie zou beschikbaar moeten zijn op
 
 ```bash
 # Navigate to quiz app
@@ -208,45 +246,42 @@ cd quiz-app
 npm run serve
 ```
 
-De quizapplicatie zou beschikbaar moeten zijn op `http://localhost:8080` (of een andere poort als 8080 bezet is).
+VS Code gebruiken `http://localhost:5173`Installeer de Python- en Jupyter-extensies van VS Code, open de repository en selecteer de interpreter in
 
-### Test Documentatieserver
+### . Je kunt dezelfde opdrachten gebruiken als hierboven voor de lokale installatie.
 
 ```bash
 # From the root directory of the repository
 docsify serve
 ```
 
-De documentatie zou beschikbaar moeten zijn op `http://localhost:3000`.
+Er is geen `http://localhost:3000`.
 
-## Gebruik van VS Code Dev Containers
+## configuratie opgenomen in de repository. Als je er zelf een maakt, installeer dan hetzelfde afhankelijkheidsprofiel en controleer het voordat je het met een klas deelt; alleen "Reopen in Container" is geen volledige configuratie voor de cursus.
 
-Als je Docker hebt geïnstalleerd, kun je VS Code Dev Containers gebruiken:
+Volgende stappen `venv`Bekijk de
 
-1. Installeer [Docker Desktop](https://www.docker.com/products/docker-desktop)
-2. Installeer [Visual Studio Code](https://code.visualstudio.com/)
-3. Installeer de [Remote - Containers extensie](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-4. Open de repository in VS Code
-5. Druk op `F1` en selecteer "Remote-Containers: Reopen in Container"
-6. Wacht tot de container is gebouwd (alleen de eerste keer)
+README.md `.devcontainer` voor een overzicht van het curriculum
 
-## Volgende Stappen
+## Lees
 
-- Verken de [README.md](README.md) voor een overzicht van het curriculum
-- Lees [USAGE.md](USAGE.md) voor veelvoorkomende workflows en voorbeelden
-- Bekijk [TROUBLESHOOTING.md](TROUBLESHOOTING.md) als je problemen tegenkomt
-- Bekijk [CONTRIBUTING.md](CONTRIBUTING.md) als je wilt bijdragen
+- USAGE.md [voor veelvoorkomende workflows en voorbeelden](README.md) Bekijk
+- TROUBLESHOOTING.md [als je problemen ondervindt](USAGE.md) Bekijk
+- CONTRIBUTING.md [als je wilt bijdragen](TROUBLESHOOTING.md) Hulp krijgen
+- Als je problemen ondervindt: [Raadpleeg de handleiding](CONTRIBUTING.md) TROUBLESHOOTING.md
 
-## Hulp krijgen
+## Zoek in bestaande
 
-Als je problemen ondervindt:
+GitHub Issues
 
-1. Bekijk de [TROUBLESHOOTING.md](TROUBLESHOOTING.md) gids
-2. Zoek in bestaande [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. Word lid van onze [Discord-community](https://aka.ms/ds4beginners/discord)
-4. Maak een nieuw issue aan met gedetailleerde informatie over je probleem
+1. Word lid van onze [Discord-community](TROUBLESHOOTING.md) Maak een nieuw issue aan met gedetailleerde informatie over je probleem.
+2. Klik op het tabblad [Codespaces](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Create codespace on main [Navigeer naar de](https://aka.ms/ds4beginners/discord)
+4. repository
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

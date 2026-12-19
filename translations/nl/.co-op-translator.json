@@ -1,446 +1,596 @@
 {
   "1-Introduction/01-defining-data-science/README.md": {
-    "original_hash": "78d59d2fcca81d73a80f2017a390f198",
-    "translation_date": "2026-12-10T04:49:46+00:00",
+    "original_hash": "98401455511ade2b595526de49ffd3f37ea76a99c2a63accf5b9f53ddf525fc7",
+    "translation_date": "2026-12-19T12:22:54+00:00",
     "source_file": "1-Introduction/01-defining-data-science/README.md",
     "language_code": "nl"
   },
   "1-Introduction/01-defining-data-science/assignment.md": {
-    "original_hash": "4e0f1773b9bee1be3b28f9fe2c71b3de",
-    "translation_date": "2025-08-28T15:51:32+00:00",
+    "original_hash": "981857a92b5c53a046f5659bda74061db7fd52a3bdcb9a4da0154311ee38c43c",
+    "translation_date": "2026-12-19T12:23:03+00:00",
     "source_file": "1-Introduction/01-defining-data-science/assignment.md",
     "language_code": "nl"
   },
   "1-Introduction/01-defining-data-science/notebook.ipynb": {
-    "original_hash": "8eb07e3d899aaba7ea9c9ec9b5aa2850",
-    "translation_date": "2026-07-17T23:10:02+00:00",
+    "original_hash": "77cc67b9767eb083b0b0eff16673b0bde3e862ff4d2350fdd031142422df680c",
+    "translation_date": "2026-12-19T11:11:39+00:00",
     "source_file": "1-Introduction/01-defining-data-science/notebook.ipynb",
     "language_code": "nl"
   },
   "1-Introduction/01-defining-data-science/solution/assignment.md": {
-    "original_hash": "a8f79b9c0484c35b4f26e8aec7fc4d56",
-    "translation_date": "2025-08-28T15:51:59+00:00",
+    "original_hash": "f2266a7adfa24a0bcc010d4a758da8a8eedba3b4ad141d9205ad09f4544fcfd4",
+    "translation_date": "2026-12-19T12:26:37+00:00",
     "source_file": "1-Introduction/01-defining-data-science/solution/assignment.md",
     "language_code": "nl"
   },
   "1-Introduction/01-defining-data-science/solution/notebook.ipynb": {
-    "original_hash": "090bbfbfcb0c40d3d6e3236f836164ea",
-    "translation_date": "2026-02-27T11:50:10+00:00",
+    "original_hash": "65eb4aeafa25c3aae3385d3cc4993aa6c89dae8f6bb00fbdbaf6cbee968bdfc2",
+    "translation_date": "2026-12-19T11:14:52+00:00",
     "source_file": "1-Introduction/01-defining-data-science/solution/notebook.ipynb",
     "language_code": "nl"
   },
   "1-Introduction/02-ethics/README.md": {
-    "original_hash": "58860ce9a4b8a564003d2752f7c72851",
-    "translation_date": "2025-10-03T16:42:25+00:00",
+    "original_hash": "928ffab2b9444ad379b38970e4503310c6e5c1dec45f89e32bdb5fdb53af57a8",
+    "translation_date": "2026-12-19T12:26:18+00:00",
     "source_file": "1-Introduction/02-ethics/README.md",
     "language_code": "nl"
   },
   "1-Introduction/02-ethics/assignment.md": {
-    "original_hash": "b588c0fc73014f52520c666efc3e0cc3",
-    "translation_date": "2025-08-28T15:57:05+00:00",
+    "original_hash": "d8fce755dd74b458ec041d7341101afddacc982bc7b5d3e4c3d4d971e8dc4de3",
+    "translation_date": "2026-12-19T12:26:29+00:00",
     "source_file": "1-Introduction/02-ethics/assignment.md",
     "language_code": "nl"
   },
   "1-Introduction/03-defining-data/README.md": {
-    "original_hash": "7217c6f9eb464d4ff4bae6c036ab53cb",
-    "translation_date": "2026-07-17T23:16:36+00:00",
+    "original_hash": "e133916694e2c8939d59f1f3b2b68a7a6684cb8106b7e2c78f234a1f3e28c4f5",
+    "translation_date": "2026-12-19T12:23:55+00:00",
     "source_file": "1-Introduction/03-defining-data/README.md",
     "language_code": "nl"
   },
   "1-Introduction/03-defining-data/assignment.md": {
-    "original_hash": "2e5cacb967c1e9dfd07809bfc441a0b4",
-    "translation_date": "2025-08-28T15:53:35+00:00",
+    "original_hash": "eb8d94e24f178cdcc3caf8b50401c48bc9852fb2d420b6050699f72a70a83d03",
+    "translation_date": "2026-12-19T12:24:09+00:00",
     "source_file": "1-Introduction/03-defining-data/assignment.md",
     "language_code": "nl"
   },
   "1-Introduction/04-stats-and-probability/README.md": {
-    "original_hash": "ce95884566a74db72572cd51f0cb25ad",
-    "translation_date": "2025-09-06T13:45:48+00:00",
+    "original_hash": "a483c3355fa6fd048228393a2f01b0ddab32e83af3620bad1f853249fb3a08ed",
+    "translation_date": "2026-12-19T12:25:11+00:00",
     "source_file": "1-Introduction/04-stats-and-probability/README.md",
     "language_code": "nl"
   },
+  "1-Introduction/04-stats-and-probability/assignment.ipynb": {
+    "original_hash": "849f98df438ce1a5e760d0f5a1dbf3b35ff9c52352f32ff4f7383fc48594e832",
+    "translation_date": "2026-12-19T11:13:35+00:00",
+    "source_file": "1-Introduction/04-stats-and-probability/assignment.ipynb",
+    "language_code": "nl"
+  },
   "1-Introduction/04-stats-and-probability/assignment.md": {
-    "original_hash": "01d1b493e8b51a6ebb42524f6b1bcfff",
-    "translation_date": "2025-08-28T15:48:27+00:00",
+    "original_hash": "c02b0a5149be32e0fc2ce9b8b32445ba9e1f5255f2dd4e49f18090efffda9c73",
+    "translation_date": "2026-12-19T12:25:21+00:00",
     "source_file": "1-Introduction/04-stats-and-probability/assignment.md",
     "language_code": "nl"
   },
   "1-Introduction/04-stats-and-probability/notebook.ipynb": {
-    "original_hash": "0c77e104b29c723287bf11b773fcc5d5",
-    "translation_date": "2026-07-17T23:11:10+00:00",
+    "original_hash": "1156b3354b0fba97743c4ef69113b82577ba840c677d9a47cb3586a6f030721e",
+    "translation_date": "2026-12-19T11:13:11+00:00",
     "source_file": "1-Introduction/04-stats-and-probability/notebook.ipynb",
     "language_code": "nl"
   },
+  "1-Introduction/04-stats-and-probability/solution/assignment.ipynb": {
+    "original_hash": "434f14379ad2926641824e3ad6d2d08f8df4e47c37de6ceddf97572d78cf72a3",
+    "translation_date": "2026-12-19T11:15:22+00:00",
+    "source_file": "1-Introduction/04-stats-and-probability/solution/assignment.ipynb",
+    "language_code": "nl"
+  },
   "1-Introduction/README.md": {
-    "original_hash": "696a8474a01054281704cbfb09148949",
-    "translation_date": "2025-08-28T15:45:21+00:00",
+    "original_hash": "ff2d35dc833e9b0e6536477fcc405d749780bfa005ee2678e896fd046f528987",
+    "translation_date": "2026-12-19T12:04:05+00:00",
     "source_file": "1-Introduction/README.md",
     "language_code": "nl"
   },
   "2-Working-With-Data/05-relational-databases/README.md": {
-    "original_hash": "11739c7b40e7c6b16ad29e3df4e65862",
-    "translation_date": "2025-12-19T11:40:53+00:00",
+    "original_hash": "b8939925a5b4eb56ca7fbd01f1405d8222dfec08271378a45d1c940739527541",
+    "translation_date": "2026-12-19T12:19:31+00:00",
     "source_file": "2-Working-With-Data/05-relational-databases/README.md",
     "language_code": "nl"
   },
   "2-Working-With-Data/05-relational-databases/assignment.md": {
-    "original_hash": "25b37acdfb2452917c1aa2e2ca44317a",
-    "translation_date": "2025-10-24T09:56:33+00:00",
+    "original_hash": "b04e1a596edf7f3667ae918662b813b391e07e25ce8d4d66a96b2c570216153a",
+    "translation_date": "2026-12-19T12:19:44+00:00",
     "source_file": "2-Working-With-Data/05-relational-databases/assignment.md",
     "language_code": "nl"
   },
   "2-Working-With-Data/06-non-relational/README.md": {
-    "original_hash": "c182e87f9f80be7e7cdffc7b40bbfccf",
-    "translation_date": "2025-09-05T22:55:50+00:00",
+    "original_hash": "01ef542d781d939eb2d53e372d13076a562a5cbbd844285017c2979683a2419b",
+    "translation_date": "2026-12-19T12:21:26+00:00",
     "source_file": "2-Working-With-Data/06-non-relational/README.md",
     "language_code": "nl"
   },
   "2-Working-With-Data/06-non-relational/assignment.md": {
-    "original_hash": "f824bfdb8b12d33293913f76f5c787c5",
-    "translation_date": "2025-08-28T15:14:32+00:00",
+    "original_hash": "909586b1bcaf0a4da205a3d022c6f575a04dd4e81c6212caa8aedf9cfbc9168e",
+    "translation_date": "2026-12-19T12:21:43+00:00",
     "source_file": "2-Working-With-Data/06-non-relational/assignment.md",
     "language_code": "nl"
   },
+  "2-Working-With-Data/07-python/R/notebook.ipynb": {
+    "original_hash": "f7f21567f2977d29bb222ee9ffcb7439e813e81b1389a883489eeac23bbbd9e4",
+    "translation_date": "2026-12-19T11:10:36+00:00",
+    "source_file": "2-Working-With-Data/07-python/R/notebook.ipynb",
+    "language_code": "nl"
+  },
   "2-Working-With-Data/07-python/README.md": {
-    "original_hash": "fb29e3e0be486fe8f15d50bdade79eb1",
-    "translation_date": "2026-07-17T18:47:48+00:00",
+    "original_hash": "b6575fbbc034a15da84178fefee01c39c4a007ae66ea59f72cb9e294cf3bede0",
+    "translation_date": "2026-12-19T12:18:39+00:00",
     "source_file": "2-Working-With-Data/07-python/README.md",
     "language_code": "nl"
   },
   "2-Working-With-Data/07-python/assignment.md": {
-    "original_hash": "dc8f035ce92e4eaa078ab19caa68267a",
-    "translation_date": "2025-08-28T15:17:02+00:00",
+    "original_hash": "616724dec38b7086d8ffa41458741ffb8ec71196c303bbd856330579d977d7ab",
+    "translation_date": "2026-12-19T12:19:01+00:00",
     "source_file": "2-Working-With-Data/07-python/assignment.md",
     "language_code": "nl"
   },
   "2-Working-With-Data/07-python/notebook-covidspread.ipynb": {
-    "original_hash": "8fe950c449e39fde642fe613d13d4964",
-    "translation_date": "2026-12-10T04:44:40+00:00",
+    "original_hash": "c34bd106589c68efe62b6e02be07ab30b8037686467c507ba5e53cfc92d65e3b",
+    "translation_date": "2026-12-19T10:59:11+00:00",
     "source_file": "2-Working-With-Data/07-python/notebook-covidspread.ipynb",
     "language_code": "nl"
   },
+  "2-Working-With-Data/07-python/notebook-papers.ipynb": {
+    "original_hash": "8e8c9ec429db16b81a7e592c1b7759d7e48d318ea4c08a89d566f4de095138db",
+    "translation_date": "2026-12-19T11:00:52+00:00",
+    "source_file": "2-Working-With-Data/07-python/notebook-papers.ipynb",
+    "language_code": "nl"
+  },
+  "2-Working-With-Data/07-python/notebook.ipynb": {
+    "original_hash": "6f89e7b780c4a23172329d2f8d0b03ae2f9f59b6068adb4bb3b0d1c078dc21c3",
+    "translation_date": "2026-12-19T11:02:15+00:00",
+    "source_file": "2-Working-With-Data/07-python/notebook.ipynb",
+    "language_code": "nl"
+  },
   "2-Working-With-Data/08-data-preparation/README.md": {
-    "original_hash": "1b560955ff39a2bcf2a049fce474a951",
-    "translation_date": "2025-09-05T22:57:55+00:00",
+    "original_hash": "0ae0f676debc755d959f3a9dbb90717c36166f1128dd028bb34b133f9d747147",
+    "translation_date": "2026-12-19T12:20:28+00:00",
     "source_file": "2-Working-With-Data/08-data-preparation/README.md",
     "language_code": "nl"
   },
+  "2-Working-With-Data/08-data-preparation/assignment.ipynb": {
+    "original_hash": "2a49c6448dd0f7cdec5e789c01e4225f37550dc1d261e4b82437d94147b3b404",
+    "translation_date": "2026-12-19T11:09:41+00:00",
+    "source_file": "2-Working-With-Data/08-data-preparation/assignment.ipynb",
+    "language_code": "nl"
+  },
   "2-Working-With-Data/08-data-preparation/assignment.md": {
-    "original_hash": "f9d5a7275e046223fa6474477674b810",
-    "translation_date": "2025-08-28T15:21:41+00:00",
+    "original_hash": "7bef88f610b5a3bf2ddcdf8974747c049d7f9b028f234af28dc544933c07d49e",
+    "translation_date": "2026-12-19T12:20:46+00:00",
     "source_file": "2-Working-With-Data/08-data-preparation/assignment.md",
     "language_code": "nl"
   },
+  "2-Working-With-Data/08-data-preparation/notebook.ipynb": {
+    "original_hash": "27e04e2d671c9b2d3d6ad1c66dc34b7ef98fc3e14222ba54bb2bae75eae3ebc9",
+    "translation_date": "2026-12-19T11:09:31+00:00",
+    "source_file": "2-Working-With-Data/08-data-preparation/notebook.ipynb",
+    "language_code": "nl"
+  },
   "2-Working-With-Data/README.md": {
-    "original_hash": "abc3309ab41bc5a7846f70ee1a055838",
-    "translation_date": "2025-08-28T15:12:25+00:00",
+    "original_hash": "37cbcb9e3b1caf32861527bf1ea3356b20e5e865a9dda1f247057fabb44770c8",
+    "translation_date": "2026-12-19T12:04:00+00:00",
     "source_file": "2-Working-With-Data/README.md",
     "language_code": "nl"
   },
   "3-Data-Visualization/09-visualization-quantities/README.md": {
-    "original_hash": "a49d78e32e280c410f04e5f2a2068e77",
-    "translation_date": "2025-09-05T23:01:49+00:00",
+    "original_hash": "4e071c771e7e89508999663cf9b20b5509fe79072dcdbb45ebc2d80fe81fff11",
+    "translation_date": "2026-12-19T12:10:22+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/README.md",
     "language_code": "nl"
   },
   "3-Data-Visualization/09-visualization-quantities/assignment.md": {
-    "original_hash": "ad163c4fda72c8278280b61cad317ff4",
-    "translation_date": "2025-08-28T15:39:56+00:00",
+    "original_hash": "5f7c3248bb19cb5bb432d16a5ee445285263353dec1de0bf0d6a2164110d68c7",
+    "translation_date": "2026-12-19T12:10:29+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/assignment.md",
     "language_code": "nl"
   },
+  "3-Data-Visualization/09-visualization-quantities/notebook.ipynb": {
+    "original_hash": "f24676e5367079931599aaff73617488ca78778896c1a55228f305f5f05875dc",
+    "translation_date": "2026-12-19T10:56:05+00:00",
+    "source_file": "3-Data-Visualization/09-visualization-quantities/notebook.ipynb",
+    "language_code": "nl"
+  },
+  "3-Data-Visualization/09-visualization-quantities/solution/notebook.ipynb": {
+    "original_hash": "78fe530ccc18032ad117ea7fdb86cec6f601c6a37cd80a07e38eebb8101db758",
+    "translation_date": "2026-12-19T10:56:46+00:00",
+    "source_file": "3-Data-Visualization/09-visualization-quantities/solution/notebook.ipynb",
+    "language_code": "nl"
+  },
   "3-Data-Visualization/10-visualization-distributions/README.md": {
-    "original_hash": "80a20467e046d312809d008395051fc7",
-    "translation_date": "2025-09-05T23:03:19+00:00",
+    "original_hash": "3b737590cd1f9717f37fcb64c12530bb0b90abd5d76af14f8f30f8dae2f61a7b",
+    "translation_date": "2026-12-19T12:11:52+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/README.md",
     "language_code": "nl"
   },
   "3-Data-Visualization/10-visualization-distributions/assignment.md": {
-    "original_hash": "40eeb9b9f94009c537c7811f9f27f037",
-    "translation_date": "2025-08-28T15:45:06+00:00",
+    "original_hash": "ffa64102fd4947d98c2064cc31fd2b476972771811f4fb6a52b270e75e68100a",
+    "translation_date": "2026-12-19T12:11:59+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/assignment.md",
     "language_code": "nl"
   },
+  "3-Data-Visualization/10-visualization-distributions/notebook.ipynb": {
+    "original_hash": "0e645fbb3559a3c22e68fec49151b5fb98d8152657a3651a5240ee0577fe103f",
+    "translation_date": "2026-12-19T10:56:16+00:00",
+    "source_file": "3-Data-Visualization/10-visualization-distributions/notebook.ipynb",
+    "language_code": "nl"
+  },
+  "3-Data-Visualization/10-visualization-distributions/solution/notebook.ipynb": {
+    "original_hash": "a7f67ec9e233471bdb776916729de83ea0e5fed3275ba0cba133fcbaef2bea71",
+    "translation_date": "2026-12-19T10:57:27+00:00",
+    "source_file": "3-Data-Visualization/10-visualization-distributions/solution/notebook.ipynb",
+    "language_code": "nl"
+  },
   "3-Data-Visualization/11-visualization-proportions/README.md": {
-    "original_hash": "42119bcc97bee88254e381156d770f3c",
-    "translation_date": "2025-09-05T23:01:05+00:00",
+    "original_hash": "76d540cae1d9413dc6bb556189e71b3b8b01786dfb43f1eb00cda0d4aa05d506",
+    "translation_date": "2026-12-19T12:11:24+00:00",
     "source_file": "3-Data-Visualization/11-visualization-proportions/README.md",
     "language_code": "nl"
   },
   "3-Data-Visualization/11-visualization-proportions/assignment.md": {
-    "original_hash": "1e00fe6a244c2f8f9a794c862661dd4f",
-    "translation_date": "2025-08-28T15:38:27+00:00",
+    "original_hash": "48b606a93457bdd6b841cbe2e64718efe4f0721451de1590034548a3a6ac962d",
+    "translation_date": "2026-12-19T12:11:29+00:00",
     "source_file": "3-Data-Visualization/11-visualization-proportions/assignment.md",
     "language_code": "nl"
   },
+  "3-Data-Visualization/11-visualization-proportions/notebook.ipynb": {
+    "original_hash": "20239bec7ccfd709ead35014d38cc8aa528e17272e3c3f810b625a77ab61c8d7",
+    "translation_date": "2026-12-19T10:56:14+00:00",
+    "source_file": "3-Data-Visualization/11-visualization-proportions/notebook.ipynb",
+    "language_code": "nl"
+  },
+  "3-Data-Visualization/11-visualization-proportions/solution/notebook.ipynb": {
+    "original_hash": "814e3cbfb5dd6c075dfe278a754dc10f61f74a9647d91579e32a59ea28454e59",
+    "translation_date": "2026-12-19T10:57:01+00:00",
+    "source_file": "3-Data-Visualization/11-visualization-proportions/solution/notebook.ipynb",
+    "language_code": "nl"
+  },
   "3-Data-Visualization/12-visualization-relationships/README.md": {
-    "original_hash": "0764fd4077f3f04a1d968ec371227744",
-    "translation_date": "2025-09-06T11:41:24+00:00",
+    "original_hash": "5e671f41b0bd2eb3ea610ab387397b167ef39c91ba99005103cb389a04fb4949",
+    "translation_date": "2026-12-19T12:12:23+00:00",
     "source_file": "3-Data-Visualization/12-visualization-relationships/README.md",
     "language_code": "nl"
   },
   "3-Data-Visualization/12-visualization-relationships/assignment.md": {
-    "original_hash": "680419753c086eef51be86607c623945",
-    "translation_date": "2025-08-28T15:43:40+00:00",
+    "original_hash": "24ef9b3986505bdb39f4ccd1f2293e4c9778fa66b829b7f75876860c56b6b2e6",
+    "translation_date": "2026-12-19T12:12:32+00:00",
     "source_file": "3-Data-Visualization/12-visualization-relationships/assignment.md",
     "language_code": "nl"
   },
+  "3-Data-Visualization/12-visualization-relationships/notebook.ipynb": {
+    "original_hash": "dcc650315d1b86c421213fdabf87e61aa0edb1b47a567e0c6a570d72532f3a9a",
+    "translation_date": "2026-12-19T10:56:20+00:00",
+    "source_file": "3-Data-Visualization/12-visualization-relationships/notebook.ipynb",
+    "language_code": "nl"
+  },
+  "3-Data-Visualization/12-visualization-relationships/solution/notebook.ipynb": {
+    "original_hash": "95c36031857327df116528fb5ee56a8dbf6a6bb1580f2e00a3cd38752cdbfb2f",
+    "translation_date": "2026-12-19T10:57:48+00:00",
+    "source_file": "3-Data-Visualization/12-visualization-relationships/solution/notebook.ipynb",
+    "language_code": "nl"
+  },
   "3-Data-Visualization/13-meaningful-visualizations/README.md": {
-    "original_hash": "cfb068050337a36e348debaa502a24fa",
-    "translation_date": "2025-09-05T23:02:14+00:00",
+    "original_hash": "a09024d5614e9ad9e48801b03c226a00f0569bf93a61933d178ebdadfaf5e4e4",
+    "translation_date": "2026-12-19T12:10:55+00:00",
     "source_file": "3-Data-Visualization/13-meaningful-visualizations/README.md",
     "language_code": "nl"
   },
   "3-Data-Visualization/13-meaningful-visualizations/assignment.md": {
-    "original_hash": "e56df4c0f49357e30ac8fc77aa439dd4",
-    "translation_date": "2025-08-28T15:41:28+00:00",
+    "original_hash": "c0a60ee8d1a7aa294045c3c7e83115f9d466a87992f18044e6578fdf581de683",
+    "translation_date": "2026-12-19T12:11:01+00:00",
     "source_file": "3-Data-Visualization/13-meaningful-visualizations/assignment.md",
     "language_code": "nl"
   },
+  "3-Data-Visualization/13-meaningful-visualizations/correlation-analysis.ipynb": {
+    "original_hash": "6038b8e603025a3eaa84bf9cc5484c1f88f19b21e8534c974ebe5a0891790676",
+    "translation_date": "2026-12-19T10:56:11+00:00",
+    "source_file": "3-Data-Visualization/13-meaningful-visualizations/correlation-analysis.ipynb",
+    "language_code": "nl"
+  },
   "3-Data-Visualization/13-meaningful-visualizations/solution/README.md": {
-    "original_hash": "b721e789975be10f74b3f26bb8327439",
-    "translation_date": "2026-12-10T08:23:44+00:00",
+    "original_hash": "84f024da6e09dd0e9385f1ef574bf1a039d23f6c7f98117a6486e3f18d3fc716",
+    "translation_date": "2026-12-19T12:13:05+00:00",
     "source_file": "3-Data-Visualization/13-meaningful-visualizations/solution/README.md",
     "language_code": "nl"
   },
   "3-Data-Visualization/13-meaningful-visualizations/starter/README.md": {
-    "original_hash": "b721e789975be10f74b3f26bb8327439",
-    "translation_date": "2026-12-10T08:23:50+00:00",
+    "original_hash": "b10224e4a2d8e62548de26cd5b276327726809da4a32405068a2db4c74d3b0e5",
+    "translation_date": "2026-12-19T12:13:16+00:00",
     "source_file": "3-Data-Visualization/13-meaningful-visualizations/starter/README.md",
     "language_code": "nl"
   },
   "3-Data-Visualization/R/09-visualization-quantities/README.md": {
-    "original_hash": "22acf28f518a4769ea14fa42f4734b9f",
-    "translation_date": "2025-08-28T15:30:15+00:00",
+    "original_hash": "6dfbd0cdd87959bda93af6968a2dfa8f4f6e19596ac5c54f805eaef81583cfff",
+    "translation_date": "2026-12-19T12:13:39+00:00",
     "source_file": "3-Data-Visualization/R/09-visualization-quantities/README.md",
     "language_code": "nl"
   },
   "3-Data-Visualization/R/09-visualization-quantities/assignment.md": {
-    "original_hash": "0ea21b6513df5ade7419c6b7d65f10b1",
-    "translation_date": "2025-08-28T15:31:51+00:00",
+    "original_hash": "7474398caa342aded2cb09642fcac44a936822d4b43a9472f267e7a6b97755dd",
+    "translation_date": "2026-12-19T12:13:45+00:00",
     "source_file": "3-Data-Visualization/R/09-visualization-quantities/assignment.md",
     "language_code": "nl"
   },
   "3-Data-Visualization/R/10-visualization-distributions/README.md": {
-    "original_hash": "ea67c0c40808fd723594de6896c37ccf",
-    "translation_date": "2025-08-28T15:33:29+00:00",
+    "original_hash": "f0fd43d0f209a5a8c0fae53ff2f8a209de714f2fe8cf01b246101dce425fca87",
+    "translation_date": "2026-12-19T12:14:28+00:00",
     "source_file": "3-Data-Visualization/R/10-visualization-distributions/README.md",
     "language_code": "nl"
   },
   "3-Data-Visualization/R/10-visualization-distributions/assignment.md": {
-    "original_hash": "a233d542512136c4dd29aad38ca0175f",
-    "translation_date": "2025-08-28T15:35:32+00:00",
+    "original_hash": "187888196beefc5066f14f1a65ad101f6395f395b46ef0dd1251693ede7b0c30",
+    "translation_date": "2026-12-19T12:14:33+00:00",
     "source_file": "3-Data-Visualization/R/10-visualization-distributions/assignment.md",
     "language_code": "nl"
   },
   "3-Data-Visualization/R/11-visualization-proportions/README.md": {
-    "original_hash": "47028abaaafa2bcb1079702d20569066",
-    "translation_date": "2025-08-28T15:29:11+00:00",
+    "original_hash": "78bfa66ab7e1f538a741a5889f69a42076c00fd6d2de0fad5211f5ba80f25478",
+    "translation_date": "2026-12-19T12:14:07+00:00",
     "source_file": "3-Data-Visualization/R/11-visualization-proportions/README.md",
     "language_code": "nl"
   },
   "3-Data-Visualization/R/12-visualization-relationships/README.md": {
-    "original_hash": "a33c5d4b4156a2b41788d8720b6f724c",
-    "translation_date": "2025-08-28T15:32:05+00:00",
+    "original_hash": "16214b6115707855a777067c3cafd6d45d462fc9a66ea22195cdbaa47e373f2b",
+    "translation_date": "2026-12-19T12:15:17+00:00",
     "source_file": "3-Data-Visualization/R/12-visualization-relationships/README.md",
     "language_code": "nl"
   },
   "3-Data-Visualization/R/13-meaningful-vizualizations/README.md": {
-    "original_hash": "b4039f1c76548d144a0aee0bf28304ec",
-    "translation_date": "2025-08-28T15:35:47+00:00",
+    "original_hash": "69c13c8ddb40a8eeb57d9c7445c91d17e84eeb3e958366a3c568d8844625b257",
+    "translation_date": "2026-12-19T12:14:57+00:00",
     "source_file": "3-Data-Visualization/R/13-meaningful-vizualizations/README.md",
     "language_code": "nl"
   },
+  "3-Data-Visualization/R/README.md": {
+    "original_hash": "0215f40336b85c08fd51080de4ae375f31ec62b15dc4fa5dd37d5ef6f04f4689",
+    "translation_date": "2026-12-19T13:36:57+00:00",
+    "source_file": "3-Data-Visualization/R/README.md",
+    "language_code": "nl"
+  },
   "3-Data-Visualization/README.md": {
-    "original_hash": "1441550a0d789796b2821e04f7f4cc94",
-    "translation_date": "2025-08-28T15:28:34+00:00",
+    "original_hash": "508e62d816bd8e4accba985df5b87addd234d6fd3955aed80f789b0fd78c4484",
+    "translation_date": "2026-12-19T12:03:47+00:00",
     "source_file": "3-Data-Visualization/README.md",
     "language_code": "nl"
   },
   "4-Data-Science-Lifecycle/14-Introduction/README.md": {
-    "original_hash": "07e12a25d20b8f191e3cb651c27fdb2b",
-    "translation_date": "2025-09-06T21:15:03+00:00",
+    "original_hash": "c7e92bd89683eeb35902c57f8e60fdf1030e21b5175fb222c14b09bafefb343d",
+    "translation_date": "2026-12-19T12:08:26+00:00",
     "source_file": "4-Data-Science-Lifecycle/14-Introduction/README.md",
     "language_code": "nl"
   },
   "4-Data-Science-Lifecycle/14-Introduction/assignment.md": {
-    "original_hash": "564445c39ad29a491abcb9356fc4d47d",
-    "translation_date": "2025-08-28T15:25:39+00:00",
+    "original_hash": "4c9221163916388b9dad6e5c25eed6c530aeafa3cb5b81802282a47ff431427a",
+    "translation_date": "2026-12-19T12:08:36+00:00",
     "source_file": "4-Data-Science-Lifecycle/14-Introduction/assignment.md",
     "language_code": "nl"
   },
+  "4-Data-Science-Lifecycle/14-Introduction/notebook.ipynb": {
+    "original_hash": "a761f064875d66dd0e243f7ef1ad864e697ec43216e629d4ac06bde12d9aa036",
+    "translation_date": "2026-12-19T10:55:51+00:00",
+    "source_file": "4-Data-Science-Lifecycle/14-Introduction/notebook.ipynb",
+    "language_code": "nl"
+  },
   "4-Data-Science-Lifecycle/15-analyzing/README.md": {
-    "original_hash": "661dad02c3ac239644d34c1eb51e76f8",
-    "translation_date": "2025-09-06T21:14:25+00:00",
+    "original_hash": "78aee1690aee84a6223ff0e26383fce25d6163a986746091f1812cffda2fbb6c",
+    "translation_date": "2026-12-19T12:09:45+00:00",
     "source_file": "4-Data-Science-Lifecycle/15-analyzing/README.md",
     "language_code": "nl"
   },
+  "4-Data-Science-Lifecycle/15-analyzing/assignment.ipynb": {
+    "original_hash": "e4698064a8d3cbb2766c1162508ff76c8dd7268b47d449d74c8526cc79eda2e8",
+    "translation_date": "2026-12-19T10:56:03+00:00",
+    "source_file": "4-Data-Science-Lifecycle/15-analyzing/assignment.ipynb",
+    "language_code": "nl"
+  },
   "4-Data-Science-Lifecycle/15-analyzing/assignment.md": {
-    "original_hash": "fcc7547171f4530f159676dd73ed772e",
-    "translation_date": "2025-08-28T15:23:23+00:00",
+    "original_hash": "d12341f55e2fc309ebbbfdb746e7a36ae3c7f3941639df054f822294d0e85e08",
+    "translation_date": "2026-12-19T12:10:00+00:00",
     "source_file": "4-Data-Science-Lifecycle/15-analyzing/assignment.md",
     "language_code": "nl"
   },
+  "4-Data-Science-Lifecycle/15-analyzing/notebook.ipynb": {
+    "original_hash": "824fccdab2e577bf83f41b5cddf23d78e17500b7e6e402ee9cd67c34d397df49",
+    "translation_date": "2026-12-19T10:55:56+00:00",
+    "source_file": "4-Data-Science-Lifecycle/15-analyzing/notebook.ipynb",
+    "language_code": "nl"
+  },
   "4-Data-Science-Lifecycle/16-communication/README.md": {
-    "original_hash": "215a3254ba5a222a57c5bb0192cea8e3",
-    "translation_date": "2025-09-06T21:15:24+00:00",
+    "original_hash": "8cdd277e9e07ac1836dada1f8dfb1ff8280fa4f6f34abc3146850ec5c104042b",
+    "translation_date": "2026-12-19T12:09:24+00:00",
     "source_file": "4-Data-Science-Lifecycle/16-communication/README.md",
     "language_code": "nl"
   },
   "4-Data-Science-Lifecycle/16-communication/assignment.md": {
-    "original_hash": "8980d7efd101c82d6d6ffc3458214120",
-    "translation_date": "2025-08-28T15:28:20+00:00",
+    "original_hash": "a7f90c2379c01b6c9657b9663932d225c5d09b8e7534b02ad4d297ef18f60c10",
+    "translation_date": "2026-12-19T12:09:29+00:00",
     "source_file": "4-Data-Science-Lifecycle/16-communication/assignment.md",
     "language_code": "nl"
   },
   "4-Data-Science-Lifecycle/README.md": {
-    "original_hash": "dd173fd30fc039a7a299898920680723",
-    "translation_date": "2025-08-28T15:22:18+00:00",
+    "original_hash": "f7b79c18fe863ef1bd742ea32ce961350b7c1bdc4c8c01754841de5fb08676a7",
+    "translation_date": "2026-12-19T12:02:24+00:00",
     "source_file": "4-Data-Science-Lifecycle/README.md",
     "language_code": "nl"
   },
   "5-Data-Science-In-Cloud/17-Introduction/README.md": {
-    "original_hash": "5f8e7cdefa096664ae86f795be571580",
-    "translation_date": "2025-09-05T22:54:01+00:00",
+    "original_hash": "6b57dce1cf24afa2f0ba4b91bd3d7aacbaf5dd3028c4d5f84aa111e8efd205ac",
+    "translation_date": "2026-12-19T12:05:05+00:00",
     "source_file": "5-Data-Science-In-Cloud/17-Introduction/README.md",
     "language_code": "nl"
   },
   "5-Data-Science-In-Cloud/17-Introduction/assignment.md": {
-    "original_hash": "96f3696153d9ed54b19a1bb65438c104",
-    "translation_date": "2025-08-28T15:10:19+00:00",
+    "original_hash": "ed7a4511fd666dd34528badcd4b04cc05a39767e31a2a6b4ae5db28d91aeec2a",
+    "translation_date": "2026-12-19T12:05:12+00:00",
     "source_file": "5-Data-Science-In-Cloud/17-Introduction/assignment.md",
     "language_code": "nl"
   },
   "5-Data-Science-In-Cloud/18-Low-Code/README.md": {
-    "original_hash": "bd4da10766c64fce4294a98f6479dfb0",
-    "translation_date": "2025-09-05T22:53:00+00:00",
+    "original_hash": "6a2cca1225e0435533c68170ace11fe4d22b005b96e65100acd3d85cc5e0d882",
+    "translation_date": "2026-12-19T12:06:10+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/README.md",
     "language_code": "nl"
   },
   "5-Data-Science-In-Cloud/18-Low-Code/assignment.md": {
-    "original_hash": "8fdc4a5fd9bc27a8d2ebef995dfbf73f",
-    "translation_date": "2025-08-28T15:08:24+00:00",
+    "original_hash": "1b76d0dae49ce0165956b0dfe23514ddd2e0aca0f1d3abd276112d2816d8ef42",
+    "translation_date": "2026-12-19T12:06:23+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/assignment.md",
     "language_code": "nl"
   },
   "5-Data-Science-In-Cloud/19-Azure/README.md": {
-    "original_hash": "472d3fab1c5be50f387336e7a686dbe1",
-    "translation_date": "2025-09-05T22:55:08+00:00",
+    "original_hash": "0bafcae63f0dc7702ec96e8075647a1d05fddb646bc23e66daedba8c846e1cee",
+    "translation_date": "2026-12-19T12:07:47+00:00",
     "source_file": "5-Data-Science-In-Cloud/19-Azure/README.md",
     "language_code": "nl"
   },
   "5-Data-Science-In-Cloud/19-Azure/assignment.md": {
-    "original_hash": "386efdbc19786951341f6956247ee990",
-    "translation_date": "2025-08-28T15:12:08+00:00",
+    "original_hash": "01eda38610f1ae07ed0086f2e7a109f3a4aa4f5808920c586fd50a57a4fd91a1",
+    "translation_date": "2026-12-19T12:08:06+00:00",
     "source_file": "5-Data-Science-In-Cloud/19-Azure/assignment.md",
     "language_code": "nl"
   },
+  "5-Data-Science-In-Cloud/19-Azure/notebook.ipynb": {
+    "original_hash": "dc2c9c063e23525604fb85729b85148362ce25dea6117518a3c4706db65dc208",
+    "translation_date": "2026-12-19T10:54:16+00:00",
+    "source_file": "5-Data-Science-In-Cloud/19-Azure/notebook.ipynb",
+    "language_code": "nl"
+  },
+  "5-Data-Science-In-Cloud/19-Azure/solution/notebook.ipynb": {
+    "original_hash": "5aeafc2f774b5341ad2a78e47cc6616ac06bebe1af86477b870764842a89e3d8",
+    "translation_date": "2026-12-19T10:55:47+00:00",
+    "source_file": "5-Data-Science-In-Cloud/19-Azure/solution/notebook.ipynb",
+    "language_code": "nl"
+  },
   "5-Data-Science-In-Cloud/README.md": {
-    "original_hash": "8dfe141a0f46f7d253e07f74913c7f44",
-    "translation_date": "2025-08-28T15:03:32+00:00",
+    "original_hash": "e2df27849cf5cf58f9a7f2866eda15269319a32613b7645e214fd2a6478e1391",
+    "translation_date": "2026-12-19T12:02:19+00:00",
     "source_file": "5-Data-Science-In-Cloud/README.md",
     "language_code": "nl"
   },
   "6-Data-Science-In-Wild/20-Real-World-Examples/README.md": {
-    "original_hash": "0f67a4139454816631526779a456b734",
-    "translation_date": "2025-09-06T18:35:17+00:00",
+    "original_hash": "ba658d4a7786c15498f893ba21b95cd02a69857d1dfd1242a0bf18ece0e31eaf",
+    "translation_date": "2026-12-19T12:16:29+00:00",
     "source_file": "6-Data-Science-In-Wild/20-Real-World-Examples/README.md",
     "language_code": "nl"
   },
   "6-Data-Science-In-Wild/20-Real-World-Examples/assignment.md": {
-    "original_hash": "d1e05715f9d97de6c4f1fb0c5a4702c0",
-    "translation_date": "2025-08-28T16:00:54+00:00",
+    "original_hash": "c876421f901e377d1d5ec0f9bf0a50c2406f0e97ac162be983ed7e7ed040275a",
+    "translation_date": "2026-12-19T12:16:43+00:00",
     "source_file": "6-Data-Science-In-Wild/20-Real-World-Examples/assignment.md",
     "language_code": "nl"
   },
   "6-Data-Science-In-Wild/README.md": {
-    "original_hash": "07faf02ff163e609edf0b0308dc5d4e6",
-    "translation_date": "2025-08-28T15:58:31+00:00",
+    "original_hash": "dee3fd74f2f0af6d0ae53cfc0394b6f1fad51e071d022c3c859b65d6de953e14",
+    "translation_date": "2026-12-19T12:03:55+00:00",
     "source_file": "6-Data-Science-In-Wild/README.md",
     "language_code": "nl"
   },
   "AGENTS.md": {
-    "original_hash": "cc2e18ab65df63e75d3619c4752e9b22",
-    "translation_date": "2025-10-03T11:28:02+00:00",
+    "original_hash": "db00965d032ec03c6f49832777cebb730a2ecd32f64d4c751073feb50a78dfc7",
+    "translation_date": "2026-12-19T11:59:57+00:00",
     "source_file": "AGENTS.md",
     "language_code": "nl"
   },
+  "CHANGELOG.md": {
+    "original_hash": "205a96a8f38ae8d8d7c36e2e6ec1e3906613fbc11380bb188393db20843947c4",
+    "translation_date": "2026-12-19T13:34:30+00:00",
+    "source_file": "CHANGELOG.md",
+    "language_code": "nl"
+  },
   "CODE_OF_CONDUCT.md": {
-    "original_hash": "c06b12caf3c901eb3156e3dd5b0aea56",
-    "translation_date": "2025-08-28T15:03:18+00:00",
+    "original_hash": "9daeae709a0bd71bcfd1c96dc5822ecec5210327eff929da64b0ae7f8faf1444",
+    "translation_date": "2026-12-19T12:01:39+00:00",
     "source_file": "CODE_OF_CONDUCT.md",
     "language_code": "nl"
   },
   "CONTRIBUTING.md": {
-    "original_hash": "10f86fb29b5407088445ac803b3d0ed1",
-    "translation_date": "2025-10-03T14:13:43+00:00",
+    "original_hash": "1fe4fed1774fe7a2fd3866475e989c924112039728d6425fd3d1cb782e935337",
+    "translation_date": "2026-12-19T12:00:56+00:00",
     "source_file": "CONTRIBUTING.md",
     "language_code": "nl"
   },
   "INSTALLATION.md": {
-    "original_hash": "a64d8afa22ffcc2016bb239188d6acb1",
-    "translation_date": "2025-10-03T15:22:21+00:00",
+    "original_hash": "5ea14ab7a489cffe78016fee5dd749a60b683d78ce5226c90fc78f5ef32403b5",
+    "translation_date": "2026-12-19T12:01:34+00:00",
     "source_file": "INSTALLATION.md",
     "language_code": "nl"
   },
   "README.md": {
-    "original_hash": "ed52f984c4775487c2b24609e233affa",
-    "translation_date": "2026-12-10T08:22:36+00:00",
+    "original_hash": "857d80b6963bacf503020f42f2394fdac93c9b3680056d1cde0fae51489616b0",
+    "translation_date": "2026-12-19T11:59:15+00:00",
     "source_file": "README.md",
     "language_code": "nl"
   },
   "SECURITY.md": {
-    "original_hash": "0d575483100c332b2dbaefef915bb3c4",
-    "translation_date": "2025-08-28T15:02:13+00:00",
+    "original_hash": "830e94b83c3b6f45ceee5609de6249b2125927f95532e68427f09c99eed5e663",
+    "translation_date": "2026-12-19T12:00:25+00:00",
     "source_file": "SECURITY.md",
     "language_code": "nl"
   },
   "SUPPORT.md": {
-    "original_hash": "872be8bc1b93ef1dd9ac3d6e8f99f6ab",
-    "translation_date": "2025-08-28T15:01:46+00:00",
+    "original_hash": "e09590cb1f974c6e07b9e6f327de00a244b1b9881fd0037e1b12fcc57a3b0970",
+    "translation_date": "2026-12-19T12:00:34+00:00",
     "source_file": "SUPPORT.md",
     "language_code": "nl"
   },
   "TROUBLESHOOTING.md": {
-    "original_hash": "93a6a8a8a209128cbfedcbc076ee21b0",
-    "translation_date": "2025-10-03T15:42:39+00:00",
+    "original_hash": "9a8a359d9a0936ae1847a100ba7fe0e5636d18a4e19afc60a865f19c890a91a1",
+    "translation_date": "2026-12-19T12:01:58+00:00",
     "source_file": "TROUBLESHOOTING.md",
     "language_code": "nl"
   },
   "USAGE.md": {
-    "original_hash": "f546349678757508d69ce9e1d2688446",
-    "translation_date": "2025-10-03T15:05:36+00:00",
+    "original_hash": "0b9529ef0ceb034516cd95db9042eeb87d87ad4b0b33773f938f8beed8427df7",
+    "translation_date": "2026-12-19T12:00:13+00:00",
     "source_file": "USAGE.md",
     "language_code": "nl"
   },
+  "VALIDATION.md": {
+    "original_hash": "5ebb8edca1db0a7f80fd9c7a5db4270413426de0eacc2284a9456a7492316143",
+    "translation_date": "2026-12-19T13:30:45+00:00",
+    "source_file": "VALIDATION.md",
+    "language_code": "nl"
+  },
   "docs/_sidebar.md": {
-    "original_hash": "3767555b3cc28a2865c79202f4374204",
-    "translation_date": "2025-08-28T15:21:56+00:00",
+    "original_hash": "6a50080a3fe31dc11d5e0c1e06baf8a0dc307dfaf799ca7582719c73a8aafc3d",
+    "translation_date": "2026-12-19T12:03:52+00:00",
     "source_file": "docs/_sidebar.md",
     "language_code": "nl"
   },
   "examples/README.md": {
-    "original_hash": "9bef7fd96c8f262339933117d9b3e342",
-    "translation_date": "2025-10-03T13:04:19+00:00",
+    "original_hash": "e7962c3a2a3eaaa66919ec87d81802cd73ba15fb46781808299e80c71a3740a6",
+    "translation_date": "2026-12-19T12:04:21+00:00",
     "source_file": "examples/README.md",
     "language_code": "nl"
   },
   "for-teachers.md": {
-    "original_hash": "f7440be10c17a8a9262713af3d2818a9",
-    "translation_date": "2025-09-06T19:58:32+00:00",
+    "original_hash": "ac9eb5b5227dcca5d44e200b4b5ac65754fdd60597d3d11f10c49909e75b9522",
+    "translation_date": "2026-12-19T11:58:28+00:00",
     "source_file": "for-teachers.md",
     "language_code": "nl"
   },
   "quiz-app/README.md": {
-    "original_hash": "661abc24c17bcab0ff3782fd58395714",
-    "translation_date": "2026-12-10T08:23:37+00:00",
+    "original_hash": "d4435f7fdb4a80851743a4d35a2cb99f24fac1a12c3d5700756e2e8c03611efd",
+    "translation_date": "2026-12-19T12:03:26+00:00",
     "source_file": "quiz-app/README.md",
     "language_code": "nl"
   },
   "sketchnotes/README.md": {
-    "original_hash": "3a848466cb63aff1a93411affb152c2a",
-    "translation_date": "2025-08-28T16:01:29+00:00",
+    "original_hash": "a786f603ea40bac116baf16603566933bf5c0c1e4ba33ae31cd7ba9bc4bc4ac8",
+    "translation_date": "2026-12-19T12:03:29+00:00",
     "source_file": "sketchnotes/README.md",
+    "language_code": "nl"
+  },
+  "study_guide.md": {
+    "original_hash": "2577abf7bcc0736d3b25669b57bae6d621bd9d5290a030cb8db0ab7384ad5d41",
+    "translation_date": "2026-12-19T13:32:45+00:00",
+    "source_file": "study_guide.md",
     "language_code": "nl"
   }
 }

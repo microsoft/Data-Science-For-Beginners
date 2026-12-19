@@ -1,39 +1,43 @@
 # Trực quan hóa tỷ lệ
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/vi/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Ghi chú phác họa của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/vi/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Trực quan hóa tỷ lệ - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
+|Trực quan hóa tỷ lệ - _Ghi chú phác họa của [@nitya](https://twitter.com/nitya)_ |
 
-Trong bài học này, bạn sẽ sử dụng một bộ dữ liệu tập trung vào thiên nhiên để trực quan hóa tỷ lệ, chẳng hạn như số lượng các loại nấm khác nhau trong một bộ dữ liệu về nấm. Hãy cùng khám phá những loại nấm thú vị này bằng cách sử dụng một bộ dữ liệu từ Audubon, liệt kê chi tiết về 23 loài nấm có mang thuộc họ Agaricus và Lepiota. Bạn sẽ thử nghiệm với các biểu đồ hấp dẫn như:
+Trong bài học này, bạn sẽ trực quan hóa **các tỷ lệ**: số lượng của từng danh mục chia cho tổng số quan sát. Bộ dữ liệu nấm Agaricus/Lepiota chứa 8.124 mẫu giả định với 23 cột. Số hàng không phải là số loài riêng biệt hay ước tính về độ phổ biến của chúng trong tự nhiên.
+
+Các mẫu này dùng để học phân tích dữ liệu, không phải để quyết định một cây nấm ngoài thực tế có an toàn để ăn hay không. Bạn sẽ so sánh ba cách hiển thị các phần của một tổng thể:
 
 - Biểu đồ tròn 🥧
-- Biểu đồ donut 🍩
+- Biểu đồ vành khuyên 🍩
 - Biểu đồ waffle 🧇
 
-> 💡 Một dự án rất thú vị có tên [Charticulator](https://charticulator.com) của Microsoft Research cung cấp giao diện kéo thả miễn phí để tạo trực quan hóa dữ liệu. Trong một trong các hướng dẫn của họ, họ cũng sử dụng bộ dữ liệu về nấm này! Vì vậy, bạn có thể khám phá dữ liệu và học thư viện cùng lúc: [Hướng dẫn Charticulator](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 Hãy dùng các ví dụ ggplot2 trong bài học này để khám phá bộ dữ liệu nấm. Kho lưu trữ [Charticulator của Microsoft](https://github.com/microsoft/charticulator) đã được lưu trữ; các hướng dẫn trước đây trong đó không phải là lộ trình học bắt buộc hay còn được duy trì.
 
-## [Câu hỏi trước bài giảng](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+## [Bài kiểm tra trước bài học](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-## Tìm hiểu về nấm 🍄
+## Tìm hiểu về các loại nấm 🍄
 
-Nấm rất thú vị. Hãy nhập một bộ dữ liệu để nghiên cứu chúng:
+Khởi động R trong thư mục bài học này bằng `ggplot2` và `dplyr` đã được cài đặt; xem [hướng dẫn thiết lập và xác thực R](../README.md). Các mẫu nấm giả định này giúp học phân tích, không giúp nhận dạng nấm an toàn hay xác định khả năng ăn được. Hãy nhập dữ liệu:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
+
 Một bảng được in ra với một số dữ liệu tuyệt vời để phân tích:
+
 
 | class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| Độc       | Lồi       | Mịn         | Nâu       | Có vết  | Hăng    | Tự do           | Sát nhau     | Hẹp       | Đen        | Phình ra    | Bằng nhau  | Mịn                     | Mịn                     | Trắng                  | Trắng                  | Một phần  | Trắng      | Một         | Treo      | Đen               | Rải rác    | Đô thị  |
-| Ăn được   | Lồi       | Mịn         | Vàng      | Có vết  | Hạnh nhân| Tự do           | Sát nhau     | Rộng      | Đen        | Phình ra    | Câu lạc bộ| Mịn                     | Mịn                     | Trắng                  | Trắng                  | Một phần  | Trắng      | Một         | Treo      | Nâu               | Nhiều      | Cỏ      |
-| Ăn được   | Chuông    | Mịn         | Trắng     | Có vết  | Hồi     | Tự do           | Sát nhau     | Rộng      | Nâu        | Phình ra    | Câu lạc bộ| Mịn                     | Mịn                     | Trắng                  | Trắng                  | Một phần  | Trắng      | Một         | Treo      | Nâu               | Nhiều      | Đồng cỏ |
-| Độc       | Lồi       | Có vảy      | Trắng     | Có vết  | Hăng    | Tự do           | Sát nhau     | Hẹp       | Nâu        | Phình ra    | Bằng nhau  | Mịn                     | Mịn                     | Trắng                  | Trắng                  | Một phần  | Trắng      | Một         | Treo      | Đen               | Rải rác    | Đô thị  |
-| Ăn được   | Lồi       | Mịn         | Xanh      | Không có vết | Không có | Tự do       | Đông đúc     | Rộng      | Đen        | Thon lại    | Bằng nhau  | Mịn                     | Mịn                     | Trắng                  | Trắng                  | Một phần  | Trắng      | Một         | Thoáng qua| Nâu               | Dồi dào    | Cỏ      |
-| Ăn được   | Lồi       | Có vảy      | Vàng      | Có vết  | Hạnh nhân| Tự do           | Sát nhau     | Rộng      | Nâu        | Phình ra    | Câu lạc bộ| Mịn                     | Mịn                     | Trắng                  | Trắng                  | Một phần  | Trắng      | Một         | Treo      | Đen               | Nhiều      | Cỏ      |
-
-Ngay lập tức, bạn nhận thấy rằng tất cả dữ liệu đều là dạng văn bản. Bạn sẽ phải chuyển đổi dữ liệu này để có thể sử dụng nó trong biểu đồ. Thực tế, hầu hết dữ liệu được biểu diễn dưới dạng đối tượng:
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
+      
+Các cột mô tả các danh mục bằng văn bản. Để vẽ biểu đồ tỷ lệ, hãy đếm số hàng trong từng danh mục; bạn không cần gán các con số tùy ý cho tên danh mục. `names()` liệt kê tên các cột, chứ không phải kiểu dữ liệu của chúng. Theo mặc định, `read.csv()` đổi dấu gạch nối trong tên cột thành dấu chấm, đó là lý do mã sử dụng `cap.color` thay vì `cap-color`:
 
 ```r
 names(mushrooms)
@@ -55,7 +59,8 @@ Kết quả là:
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Hãy lấy dữ liệu này và chuyển đổi cột 'class' thành một danh mục:
+
+Nhóm các hàng theo cột `class` , sau đó dùng `n()` để đếm số mẫu trong từng nhóm:
 
 ```r
 library(dplyr)
@@ -64,112 +69,130 @@ grouped=mushrooms %>%
   summarise(count=n())
 ```
 
-Bây giờ, nếu bạn in dữ liệu về nấm, bạn có thể thấy rằng nó đã được nhóm thành các danh mục theo lớp độc/ăn được:
+
+In bản tóm tắt mới `grouped`; các hàng ban đầu trong `mushrooms` vẫn được giữ lại:
 
 ```r
-View(grouped)
+print(grouped)
 ```
 
-| class     | count |
-| --------- | --------- |
-| Ăn được   | 4208 |
-| Độc       | 3916 |
 
-Nếu bạn làm theo thứ tự được trình bày trong bảng này để tạo nhãn danh mục lớp, bạn có thể tạo một biểu đồ tròn.
+| class | count |
+| --------- | --------- |
+| Edible | 4208 |
+| Poisonous| 3916 |
+
+
+
+Nếu làm theo thứ tự trong bảng này để tạo nhãn danh mục lớp, bạn có thể dựng biểu đồ tròn. 
 
 ## Biểu đồ tròn!
+
+Một **biểu đồ tròn** chia hình tròn thành các lát có kích thước tỷ lệ với số lượng. Hai lớp tạo thành một tổng thể gồm 8.124 mẫu: 51,8% ăn được và 48,2% có độc. Hãy đặt bảng bên cạnh biểu đồ để người đọc không phải ước lượng giá trị dựa trên góc của các lát.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Voila, một biểu đồ tròn hiển thị tỷ lệ của dữ liệu này theo hai lớp nấm. Điều rất quan trọng là phải sắp xếp đúng thứ tự của các nhãn, đặc biệt ở đây, vì vậy hãy chắc chắn kiểm tra thứ tự mà mảng nhãn được xây dựng!
+
+Voilà, một biểu đồ tròn thể hiện tỷ lệ của dữ liệu này theo hai lớp nấm. Việc sắp xếp nhãn cho đúng là rất quan trọng, đặc biệt là ở đây, vì vậy hãy nhớ kiểm tra thứ tự mà mảng nhãn được tạo ra!!
 
 ![biểu đồ tròn](../../../../../translated_images/vi/pie1-wb.685df063673751f4.webp)
 
-## Biểu đồ donut!
+## Biểu đồ vành khuyên!
 
-Một biểu đồ tròn thú vị hơn về mặt hình ảnh là biểu đồ donut, là một biểu đồ tròn với một lỗ ở giữa. Hãy xem dữ liệu của chúng ta bằng phương pháp này.
+Một biểu đồ tròn có phần giữa rỗng, còn gọi là biểu đồ vành khuyên, trông thú vị hơn đôi chút. Hãy xem dữ liệu của chúng ta bằng phương pháp này.
 
-Hãy xem các môi trường sống khác nhau nơi nấm phát triển:
+Hãy xem các môi trường sống khác nhau nơi nấm mọc:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
+
 Kết quả là:
 
-| habitat   | count |
+| habitat| count |
 | --------- | --------- |
-| Cỏ        | 2148 |
-| Lá        | 832 |
-| Đồng cỏ   | 292 |
-| Đường mòn | 1144 |
-| Đô thị    | 368 |
-| Rác thải  | 192 |
-| Gỗ        | 3148 |
+| Grasses    | 2148 |
+| Leaves| 832 |
+| Meadows    | 292 |
+| Paths| 1144 |
+| Urban    | 368 |
+| Waste| 192 |
+| Wood| 3148 |
 
-Ở đây, bạn đang nhóm dữ liệu của mình theo môi trường sống. Có 7 môi trường sống được liệt kê, vì vậy hãy sử dụng chúng làm nhãn cho biểu đồ donut của bạn:
+
+Ở đây, bạn đang nhóm dữ liệu theo môi trường sống. Có 7 môi trường được liệt kê, vì vậy hãy dùng chúng làm nhãn cho biểu đồ vành khuyên:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
-![biểu đồ donut](../../../../../translated_images/vi/donut-wb.34e6fb275da9d834.webp)
+![biểu đồ vành khuyên](../../../../../translated_images/vi/donut-wb.34e6fb275da9d834.webp)
 
-Đoạn mã này sử dụng hai thư viện - ggplot2 và webr. Sử dụng hàm PieDonut của thư viện webr, chúng ta có thể dễ dàng tạo biểu đồ donut!
+Mã này chỉ dùng ggplot2: một cột xếp chồng trở thành vòng tròn khi dùng tọa độ cực. Nhãn được lấy từ cùng cột habitat với số lượng.
 
-Biểu đồ donut trong R cũng có thể được tạo chỉ bằng thư viện ggplot2. Bạn có thể tìm hiểu thêm về nó [tại đây](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) và thử nghiệm.
+Với bảy danh mục, biểu đồ thanh ngang có nhãn thường giúp so sánh dễ hơn so với các lát. Hãy đặt bảng số lượng theo môi trường sống bên cạnh một trong hai biểu đồ để người xem vẫn có thể tra cứu giá trị mà không cần dựa vào màu sắc.
 
-Bây giờ bạn đã biết cách nhóm dữ liệu của mình và hiển thị nó dưới dạng biểu đồ tròn hoặc donut, bạn có thể khám phá các loại biểu đồ khác. Hãy thử biểu đồ waffle, một cách khác để khám phá số lượng.
+Giờ đây khi đã biết cách nhóm dữ liệu rồi hiển thị dưới dạng biểu đồ tròn hoặc vành khuyên, bạn có thể khám phá các loại biểu đồ khác. Hãy thử biểu đồ waffle, một cách khác để khám phá số lượng.
 
 ## Biểu đồ waffle!
 
-Biểu đồ kiểu 'waffle' là một cách khác để trực quan hóa số lượng dưới dạng mảng 2D các ô vuông. Hãy thử trực quan hóa số lượng màu sắc của mũ nấm trong bộ dữ liệu này. Để làm điều này, bạn cần cài đặt một thư viện hỗ trợ có tên [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) và sử dụng nó để tạo trực quan hóa của bạn:
+Biểu đồ waffle thể hiện tỷ lệ dưới dạng một lưới hình vuông. Ta có thể tạo biểu đồ này bằng ggplot2 đã được tải, mà không cần cài thêm gói trong quá trình phân tích.
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
-
-Chọn một phần dữ liệu của bạn để nhóm:
+Chọn một phần dữ liệu để nhóm:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Tạo biểu đồ waffle bằng cách tạo nhãn và sau đó nhóm dữ liệu của bạn:
+Tạo biểu đồ waffle bằng cách tạo nhãn rồi nhóm dữ liệu:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-Sử dụng biểu đồ waffle, bạn có thể dễ dàng thấy tỷ lệ màu sắc của mũ nấm trong bộ dữ liệu này. Thật thú vị, có rất nhiều nấm có mũ màu xanh lá cây!
+Phương pháp phần dư lớn nhất bắt đầu bằng các ô nguyên, sau đó phân bổ số ô còn lại cho các phần có giá trị thập phân lớn nhất. Tổng 1.000 ô tương ứng 100%; mỗi danh mục lệch ít hơn một ô so với tỷ lệ chính xác. Tên màu được gắn với các danh mục, không dựa trên một thứ tự sắp xếp giả định.
 
 ![biểu đồ waffle](../../../../../translated_images/vi/waffle.aaa75c5337735a6e.webp)
 
-Trong bài học này, bạn đã học ba cách để trực quan hóa tỷ lệ. Đầu tiên, bạn cần nhóm dữ liệu của mình thành các danh mục và sau đó quyết định cách tốt nhất để hiển thị dữ liệu - biểu đồ tròn, donut, hoặc waffle. Tất cả đều hấp dẫn và mang lại cho người dùng một cái nhìn nhanh về bộ dữ liệu.
+Bạn đã thực hành ba cách thể hiện các phần của một tổng thể. Trước khi chọn một cách, hãy kiểm tra để đảm bảo các danh mục không chồng lấn và tổng số lượng của chúng bằng tổng số đã nêu. Hãy giữ lại số lượng chính xác và dùng biểu đồ thanh khi việc so sánh chính xác quan trọng hơn góc nhìn về các phần trong tổng thể.
 
 ## 🚀 Thử thách
 
-Hãy thử tạo lại các biểu đồ hấp dẫn này trong [Charticulator](https://charticulator.com).
+Dùng ggplot2 để so sánh số lượng của cùng các danh mục bằng biểu đồ tròn và biểu đồ thanh. Giữ nhãn danh mục và màu sắc nhất quán, đồng thời giải thích biểu đồ nào giúp so sánh các chênh lệch nhỏ dễ hơn.
 
-## [Câu hỏi sau bài giảng](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+## [Bài kiểm tra sau bài học](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
 ## Ôn tập & Tự học
 
-Đôi khi không rõ ràng khi nào nên sử dụng biểu đồ tròn, donut, hoặc waffle. Dưới đây là một số bài viết để đọc về chủ đề này:
+Đôi khi không dễ nhận ra nên dùng biểu đồ tròn, vành khuyên hay waffle. Dưới đây là một số bài viết về chủ đề này:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -179,13 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Hãy nghiên cứu thêm để tìm hiểu thêm thông tin về quyết định khó khăn này.
+Hãy tìm hiểu thêm để biết thêm thông tin về lựa chọn khó khăn này.
 
 ## Bài tập
 
-[Thử nghiệm trong Excel](assignment.md)
+[Hãy thử trong Excel](../../11-visualization-proportions/assignment.md)
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm về bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

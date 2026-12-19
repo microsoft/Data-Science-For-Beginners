@@ -1,41 +1,103 @@
-# Verken een Planetary Computer Dataset
+# Een dataset van Planetary Computer verkennen
 
 ## Instructies
 
-In deze les hebben we verschillende toepassingsgebieden van datawetenschap besproken, met diepgaande voorbeelden die betrekking hebben op onderzoek, duurzaamheid en digitale geesteswetenschappen. In deze opdracht ga je een van deze voorbeelden in meer detail verkennen en enkele van je inzichten over datavisualisaties en analyses toepassen om conclusies te trekken over duurzaamheidsdata.
+Gebruik de openbare [Catalogus](https://planetarycomputer.microsoft.com/catalog) en de
+[Explorer](https://planetarycomputer.microsoft.com/explore) om één
+klein, reproduceerbaar duurzaamheidsvoorbeeld te onderzoeken. Voor deze kernactiviteit is geen Azure-abonnement, account
+applicatie of beheerde Hub vereist.
 
-Het [Planetary Computer](https://planetarycomputer.microsoft.com/) project bevat datasets en API's die toegankelijk zijn met een account - vraag er een aan als je de bonusstap van de opdracht wilt proberen. De site biedt ook een [Explorer](https://planetarycomputer.microsoft.com/explore) functie die je kunt gebruiken zonder een account aan te maken.
+1. Lees de [Explorer-handleiding](https://planetarycomputer.microsoft.com/docs/overview/explorer/)
+   en de beschrijving, licentie, aanbieders, eenheden en resolutie van een collectie.
+2. Selecteer [Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2)
+   of een andere gedocumenteerde collectie. Gebruik voor een afgebakend voorbeeld het gebied rond Seattle
+   met (lengtegraad -122.4 tot -122.2; breedtegraad 47.5 tot 47.7) en juli 2023.
+3. Geef één scène weer voordat je de query uitbreidt. Noteer de collectie-/item-ID,
+   begrenzingsvak, datums, geselecteerde banden,/kleurschaal en toegangsdatum. Download niet
+   een volledige collectie.
+4. Voeg een schermafbeelding en een tekstbeschrijving van hetzelfde zichtbare bewijs toe.
+   Maak onderscheid tussen je waarnemingen en hypotheses waarvoor meer gegevens nodig zijn.
 
-`Stappen:`
-De Explorer-interface (afgebeeld in de screenshot hieronder) laat je een dataset selecteren (uit de beschikbare opties), een vooraf ingestelde query (om data te filteren) en een weergaveoptie (om een relevante visualisatie te maken). In deze opdracht is het jouw taak om:
+### Alternatief met openbare metadata
 
- 1. Lees de [Explorer documentatie](https://planetarycomputer.microsoft.com/docs/overview/explorer/) - begrijp de opties.
- 2. Verken de dataset [Catalogus](https://planetarycomputer.microsoft.com/catalog) - leer het doel van elke dataset.
- 3. Gebruik de Explorer - kies een dataset die je interesseert, selecteer een relevante query en weergaveoptie.
+Het volgende Python-voorbeeld gebruikt alleen de standaardbibliotheek en leest maximaal één pagina met één
+item. Het vereist internet, maar geen aanmelding of betaalde rekenkracht. Het downloadt geen
+satellietrasters en bewijst niet dat Explorer ze heeft weergegeven.
 
-![De Planetary Computer Explorer](../../../../translated_images/nl/planetary-computer-explorer.c1e95a9b053167d6.webp)
+```python
+import json
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
-`Jouw taak:`
-Bestudeer nu de visualisatie die in de browser wordt weergegeven en beantwoord de volgende vragen:
- * Welke _kenmerken_ heeft de dataset?
- * Welke _inzichten_ of resultaten biedt de visualisatie?
- * Wat zijn de _implicaties_ van die inzichten voor de duurzaamheidsdoelen van het project?
- * Wat zijn de _beperkingen_ van de visualisatie (d.w.z. welke inzichten heb je niet gekregen)?
- * Als je de ruwe data zou kunnen krijgen, welke _alternatieve visualisaties_ zou je maken, en waarom?
+parameters = urlencode({
+    "collections": "landsat-c2-l2",
+    "bbox": "-122.4,47.5,-122.2,47.7",
+    "datetime": "2023-07-01T00:00:00Z/2023-07-31T23:59:59Z",
+    "limit": 1,
+})
+url = "https://planetarycomputer.microsoft.com/api/stac/v1/search?" + parameters
+with urlopen(url, timeout=30) as response:
+    items = json.load(response)["features"]
+for item in items:
+    print(item["id"], item["properties"]["datetime"], item["bbox"])
+    preview = item["assets"].get("rendered_preview")
+    if preview:
+        print(preview["href"])
+```
 
-`Bonuspunten:`
-Vraag een account aan - en log in zodra je toegang hebt.
- * Gebruik de optie _Launch Hub_ om de ruwe data te openen in een Notebook.
- * Verken de data interactief en implementeer de alternatieve visualisaties die je hebt bedacht.
- * Analyseer nu je aangepaste visualisaties - kon je de inzichten verkrijgen die je eerder miste?
+Deze query leverde `LC08_L2SP_046027_20230731_02_T1` op tijdens de beoordeling van 11 december 2026.
+De catalogusvolgorde of -inhoud kan veranderen; noteer het item dat je daadwerkelijk
+ontvangt in plaats van die ID af te dwingen. Het gebied dat een scène beslaat, kan groter zijn dan het
+opgevraagde begrenzingsvak. Metadata beschrijft een waarneming, geen milieutechnische
+conclusie.
 
-## Rubriek
+Open de HTTPS-voorbeeldlink om die ene scène te bekijken zonder de rasterbanden met volledige resolutie te downloaden.
+De PNG van 1,24 MB uit het voorbeeld is tijdens de beoordeling opgehaald en
+visueel geïnspecteerd: deze toont water, bebouwde gebieden, vegetatie,
+bergen en verspreide heldere wolken/sneeuw. Deze waarnemingen bewijzen geen
+verandering in landgebruik of klimaattrend. Noteer de geselecteerde rode,/groene,/blauwe banden en
+kleurinstellingen in de geretourneerde link; of Explorer interactief werkt, moet afzonderlijk
+worden gecontroleerd.
 
-Uitmuntend | Voldoende | Verbetering nodig
---- | --- | -- |
-Alle vijf kernvragen zijn beantwoord. De student heeft duidelijk aangegeven hoe huidige en alternatieve visualisaties inzichten kunnen bieden in duurzaamheidsdoelen of -resultaten.| De student heeft ten minste de top 3 vragen in detail beantwoord, wat aantoont dat ze praktische ervaring hebben opgedaan met de Explorer.| De student heeft meerdere vragen niet beantwoord of onvoldoende detail gegeven, wat aangeeft dat er geen betekenisvolle poging is gedaan voor het project.|
+### Offline alternatief
+
+Als de service, browser of netwerk niet beschikbaar is, gebruik dan deze meegeleverde historische
+afbeelding van Explorer. Voorzie deze van het label **historische afbeelding, geen nieuwe query**.
+Beschrijf alleen wat zichtbaar is; markeer de onbekende collectie,/datum- en/bandgegevens als
+onbekend en leg uit wat je zou moeten verifiëren. Je kunt dezelfde vijf
+vragen beantwoorden, maar mag geen nieuwe milieumeting of validatie van de huidige interface
+claimen.
+
+![Historische interface van Planetary Computer Explorer voor de offline beoordeling](../../../../translated_images/nl/planetary-computer-explorer.c1e95a9b053167d6.webp)
+
+## Je opdracht
+
+Beantwoord alle vijf vragen:
+
+1. Welke kenmerken, eenheden en ruimtelijke/en temporele dekking heeft de dataset?
+2. Welke waarnemingen worden door de visualisatie ondersteund, en wat blijft een hypothese?
+3. Hoe kunnen die waarnemingen bijdragen aan een duurzaamheidsvraagstuk?
+4. Welke beperkingen hangen samen met resolutie, bewolking, steekproeven, datumbereik of weergave?
+5. Welke alternatieve visualisatie zou helpen, en welke aanvullende gegevens zijn daarvoor nodig?
+
+## Optionele uitbreiding
+
+Gebruik het gedocumenteerde voorbeeldnotebook van de collectie op **je lokale machine** om
+een kleine subset te verkennen en de alternatieve visualisatie te maken. Lees eerst de vereisten voor
+afhankelijkheden, downloadgrootte en licenties. Ondertekende asset-URL's
+kunnen verlopen; gebruik de gedocumenteerde ondertekeningsworkflow van Planetary Computer in plaats van
+tokens te publiceren. Cloudverwerking is niet vereist en is niet toegestaan voor
+deze opdracht.
+
+## Beoordelingsrubriek
+
+| Uitstekend | Voldoende | Verbetering nodig |
+| --- | --- | --- |
+| Beantwoordt alle vijf vragen; noteert reproduceerbare query-/en weergavekeuzes of vermeldt duidelijk het offline alternatief; vermeldt de licentie/en aanbieder; maakt onderscheid tussen waarnemingen, onzekerheid en duurzaamheidshypotheses; biedt een tekstueel alternatief. | Beantwoordt alle vijf vragen met een bron en enkele beperkingen, maar reproduceerbaarheid of interpretatie behoeft meer details. | Laat vragen of bronvermelding weg, presenteert de historische afbeelding als nieuw bewijs of trekt conclusies die niet door de visualisatie worden ondersteund. |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

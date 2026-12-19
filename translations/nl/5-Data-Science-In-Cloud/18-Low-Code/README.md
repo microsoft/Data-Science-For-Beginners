@@ -1,340 +1,418 @@
-# Datawetenschap in de Cloud: De "Low code/No code" aanpak
-
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
-|:---:|
-| Datawetenschap in de Cloud: Low Code - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
-
-Inhoudsopgave:
-
-- [Datawetenschap in de Cloud: De "Low code/No code" aanpak](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Pre-Lecture quiz](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [1. Introductie](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.1 Wat is Azure Machine Learning?](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.2 Het Hartfalen Voorspellingsproject:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.3 De Hartfalen Dataset:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [2. Low code/No code training van een model in Azure ML Studio](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.1 Een Azure ML-werkruimte maken](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.2 Compute Resources](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.1 De juiste opties kiezen voor je compute resources](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.2 Een compute cluster maken](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.3 De dataset laden](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.4 Low code/No code training met AutoML](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [3. Low code/No code modelimplementatie en gebruik van endpoints](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.1 Modelimplementatie](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.2 Gebruik van endpoints](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [🚀 Uitdaging](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Post-Lecture Quiz](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Review & Zelfstudie](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Opdracht](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  
-## [Pre-Lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/34)
-
-## 1. Introductie
-### 1.1 Wat is Azure Machine Learning?
-
-Het Azure-cloudplatform bestaat uit meer dan 200 producten en cloudservices die zijn ontworpen om je te helpen nieuwe oplossingen tot leven te brengen. Datawetenschappers besteden veel tijd aan het verkennen en voorbewerken van data, en het testen van verschillende soorten modeltrainingsalgoritmes om nauwkeurige modellen te produceren. Deze taken kosten veel tijd en maken vaak inefficiënt gebruik van dure computermiddelen.
-
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) is een cloudgebaseerd platform voor het bouwen en beheren van machine learning-oplossingen in Azure. Het bevat een breed scala aan functies en mogelijkheden die datawetenschappers helpen bij het voorbereiden van data, trainen van modellen, publiceren van voorspellende services en het monitoren van gebruik. Het belangrijkste is dat het hun efficiëntie verhoogt door veel van de tijdrovende taken die gepaard gaan met het trainen van modellen te automatiseren. Bovendien stelt het hen in staat om gebruik te maken van schaalbare cloudgebaseerde computermiddelen, zodat grote hoeveelheden data kunnen worden verwerkt tegen kosten die alleen worden gemaakt wanneer ze daadwerkelijk worden gebruikt.
-
-Azure ML biedt alle tools die ontwikkelaars en datawetenschappers nodig hebben voor hun machine learning-workflows. Deze omvatten:
-
-- **Azure Machine Learning Studio**: een webportaal in Azure Machine Learning voor low-code en no-code opties voor modeltraining, implementatie, automatisering, tracking en assetbeheer. De studio integreert met de Azure Machine Learning SDK voor een naadloze ervaring.
-- **Jupyter Notebooks**: snel prototypen en testen van ML-modellen.
-- **Azure Machine Learning Designer**: modules slepen en neerzetten om experimenten te bouwen en vervolgens pipelines te implementeren in een low-code omgeving.
-- **Automated machine learning UI (AutoML)**: automatiseert iteratieve taken van machine learning-modelontwikkeling, waardoor ML-modellen met hoge schaal, efficiëntie en productiviteit kunnen worden gebouwd, terwijl de modelkwaliteit behouden blijft.
-- **Data Labelling**: een ondersteunde ML-tool om data automatisch te labelen.
-- **Machine learning-extensie voor Visual Studio Code**: biedt een volledige ontwikkelomgeving voor het bouwen en beheren van ML-projecten.
-- **Machine learning CLI**: biedt opdrachten voor het beheren van Azure ML-resources via de commandoregel.
-- **Integratie met open-source frameworks** zoals PyTorch, TensorFlow, Scikit-learn en vele anderen voor het trainen, implementeren en beheren van het end-to-end machine learning-proces.
-- **MLflow**: een open-source bibliotheek voor het beheren van de levenscyclus van je machine learning-experimenten. **MLFlow Tracking** is een component van MLflow dat je trainingsrun-metrics en modelartefacten logt en bijhoudt, ongeacht de omgeving van je experiment.
-
-### 1.2 Het Hartfalen Voorspellingsproject:
-
-Er is geen twijfel dat het maken en bouwen van projecten de beste manier is om je vaardigheden en kennis te testen. In deze les gaan we twee verschillende manieren verkennen om een datawetenschapsproject te bouwen voor het voorspellen van hartfalenaanvallen in Azure ML Studio, via Low code/No code en via de Azure ML SDK zoals weergegeven in het volgende schema:
-
-![project-schema](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/project-schema.PNG)
-
-Elke methode heeft zijn eigen voor- en nadelen. De Low code/No code aanpak is eenvoudiger om mee te beginnen, omdat het gebruik maakt van een GUI (Graphical User Interface) en geen voorkennis van code vereist. Deze methode maakt snel testen van de haalbaarheid van het project mogelijk en het creëren van een POC (Proof Of Concept). Echter, naarmate het project groeit en productie klaar moet zijn, is het niet haalbaar om resources via een GUI te creëren. Dan is het nodig om alles programmatisch te automatiseren, van het creëren van resources tot het implementeren van een model. Hier wordt kennis van de Azure ML SDK cruciaal.
-
-|                   | Low code/No code | Azure ML SDK              |
-|-------------------|------------------|---------------------------|
-| Expertise in code | Niet vereist     | Vereist                   |
-| Ontwikkeltijd     | Snel en eenvoudig| Afhankelijk van codekennis|
-| Productieklaar    | Nee              | Ja                        |
-
-### 1.3 De Hartfalen Dataset: 
-
-Hart- en vaatziekten (CVD's) zijn wereldwijd de nummer 1 doodsoorzaak, goed voor 31% van alle sterfgevallen. Omgevings- en gedragsrisicofactoren zoals tabaksgebruik, ongezonde voeding en obesitas, lichamelijke inactiviteit en schadelijk alcoholgebruik kunnen worden gebruikt als kenmerken voor schattingsmodellen. Het kunnen inschatten van de kans op het ontwikkelen van een CVD kan van groot nut zijn om aanvallen bij mensen met een hoog risico te voorkomen.
-
-Kaggle heeft een [Hartfalen dataset](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data) openbaar beschikbaar gesteld, die we gaan gebruiken voor dit project. Je kunt de dataset nu downloaden. Dit is een tabelvormige dataset met 13 kolommen (12 kenmerken en 1 doelvariabele) en 299 rijen. 
-
-|    | Variabelenaam             | Type            | Beschrijving                                               | Voorbeeld         |
-|----|---------------------------|-----------------|-----------------------------------------------------------|-------------------|
-| 1  | age                       | numeriek        | Leeftijd van de patiënt                                    | 25                |
-| 2  | anaemia                   | boolean         | Afname van rode bloedcellen of hemoglobine                | 0 of 1            |
-| 3  | creatinine_phosphokinase  | numeriek        | Niveau van CPK-enzym in het bloed                         | 542               |
-| 4  | diabetes                  | boolean         | Of de patiënt diabetes heeft                              | 0 of 1            |
-| 5  | ejection_fraction         | numeriek        | Percentage bloed dat het hart verlaat bij elke contractie | 45                |
-| 6  | high_blood_pressure       | boolean         | Of de patiënt hypertensie heeft                           | 0 of 1            |
-| 7  | platelets                 | numeriek        | Bloedplaatjes in het bloed                                | 149000            |
-| 8  | serum_creatinine          | numeriek        | Niveau van serumcreatinine in het bloed                   | 0.5               |
-| 9  | serum_sodium              | numeriek        | Niveau van serumnatrium in het bloed                      | jun               |
-| 10 | sex                       | boolean         | Vrouw of man                                              | 0 of 1            |
-| 11 | smoking                   | boolean         | Of de patiënt rookt                                       | 0 of 1            |
-| 12 | time                      | numeriek        | Follow-up periode (dagen)                                 | 4                 |
-|----|---------------------------|-----------------|-----------------------------------------------------------|-------------------|
-| 21 | DEATH_EVENT [Doel]        | boolean         | Of de patiënt overlijdt tijdens de follow-up periode      | 0 of 1            |
-
-Zodra je de dataset hebt, kunnen we beginnen met het project in Azure.
-
-## 2. Low code/No code training van een model in Azure ML Studio
-### 2.1 Een Azure ML-werkruimte maken
-Om een model te trainen in Azure ML moet je eerst een Azure ML-werkruimte maken. De werkruimte is de top-level resource voor Azure Machine Learning en biedt een gecentraliseerde plek om te werken met alle artefacten die je creëert wanneer je Azure Machine Learning gebruikt. De werkruimte houdt een geschiedenis bij van alle trainingsruns, inclusief logs, metrics, output en een snapshot van je scripts. Je gebruikt deze informatie om te bepalen welke trainingsrun het beste model produceert. [Meer informatie](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-Het wordt aanbevolen om de meest up-to-date browser te gebruiken die compatibel is met je besturingssysteem. De volgende browsers worden ondersteund:
-
-- Microsoft Edge (De nieuwe Microsoft Edge, nieuwste versie. Niet Microsoft Edge legacy)
-- Safari (nieuwste versie, alleen Mac)
-- Chrome (nieuwste versie)
-- Firefox (nieuwste versie)
-
-Om Azure Machine Learning te gebruiken, maak je een werkruimte in je Azure-abonnement. Je kunt deze werkruimte vervolgens gebruiken om data, computermiddelen, code, modellen en andere artefacten met betrekking tot je machine learning-workloads te beheren.
-
-> **_LET OP:_** Je Azure-abonnement wordt een klein bedrag in rekening gebracht voor datastorage zolang de Azure Machine Learning-werkruimte bestaat in je abonnement. We raden je aan om de Azure Machine Learning-werkruimte te verwijderen wanneer je deze niet meer gebruikt.
-
-1. Log in op het [Azure-portaal](https://ms.portal.azure.com/) met de Microsoft-gegevens die zijn gekoppeld aan je Azure-abonnement.
-2. Selecteer **＋Een resource maken**
-   
-   ![workspace-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-1.PNG)
-
-   Zoek naar Machine Learning en selecteer de Machine Learning-tegel.
-
-   ![workspace-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-2.PNG)
-
-   Klik op de knop "maken".
-
-   ![workspace-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-3.PNG)
-
-   Vul de instellingen in als volgt:
-   - Abonnement: Je Azure-abonnement
-   - Resourcegroep: Maak of selecteer een resourcegroep
-   - Werkruimte naam: Voer een unieke naam in voor je werkruimte
-   - Regio: Selecteer de geografische regio die het dichtst bij je ligt
-   - Opslagaccount: Let op het standaard nieuwe opslagaccount dat wordt aangemaakt voor je werkruimte
-   - Key vault: Let op de standaard nieuwe key vault die wordt aangemaakt voor je werkruimte
-   - Application insights: Let op de standaard nieuwe application insights-resource die wordt aangemaakt voor je werkruimte
-   - Container registry: Geen (er wordt automatisch een aangemaakt de eerste keer dat je een model implementeert in een container)
-
-    ![workspace-4](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-4.PNG)
-
-   - Klik op "maken + review" en vervolgens op de knop "maken".
-3. Wacht tot je werkruimte is aangemaakt (dit kan enkele minuten duren). Ga vervolgens naar de werkruimte in het portaal. Je kunt deze vinden via de Machine Learning Azure-service.
-4. Op de overzichtspagina van je werkruimte, start je Azure Machine Learning Studio (of open een nieuw browsertabblad en navigeer naar https://ml.azure.com), en log in op Azure Machine Learning Studio met je Microsoft-account. Als je wordt gevraagd, selecteer je je Azure-directory en abonnement, en je Azure Machine Learning-werkruimte.
-   
-![workspace-5](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-5.PNG)
-
-5. In Azure Machine Learning Studio, schakel je het ☰-icoon linksboven in om de verschillende pagina's in de interface te bekijken. Je kunt deze pagina's gebruiken om de resources in je werkruimte te beheren.
-
-![workspace-6](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-6.PNG)
-
-Je kunt je werkruimte beheren via het Azure-portaal, maar voor datawetenschappers en Machine Learning operations engineers biedt Azure Machine Learning Studio een meer gerichte gebruikersinterface voor het beheren van werkruimteresources.
-
-### 2.2 Compute Resources
-
-Compute Resources zijn cloudgebaseerde middelen waarop je modeltraining en data-exploratieprocessen kunt uitvoeren. Er zijn vier soorten compute resources die je kunt maken:
-
-- **Compute Instances**: Ontwikkelwerkstations die datawetenschappers kunnen gebruiken om met data en modellen te werken. Dit omvat het maken van een Virtual Machine (VM) en het starten van een notebook-instantie. Je kunt vervolgens een model trainen door een compute cluster aan te roepen vanuit de notebook.
-- **Compute Clusters**: Schaalbare clusters van VM's voor on-demand verwerking van experimentcode. Je hebt dit nodig bij het trainen van een model. Compute clusters kunnen ook gespecialiseerde GPU- of CPU-resources gebruiken.
-- **Inference Clusters**: Implementatiedoelen voor voorspellende services die je getrainde modellen gebruiken.
-- **Aangesloten Compute**: Verwijst naar bestaande Azure compute-resources, zoals Virtual Machines of Azure Databricks-clusters.
-
-#### 2.2.1 De juiste opties kiezen voor je compute-resources
-
-Er zijn enkele belangrijke factoren om te overwegen bij het aanmaken van een compute-resource, en deze keuzes kunnen cruciale beslissingen zijn.
-
-**Heb je een CPU of GPU nodig?**
-
-Een CPU (Central Processing Unit) is de elektronische schakeling die instructies uitvoert die een computerprogramma vormen. Een GPU (Graphics Processing Unit) is een gespecialiseerde elektronische schakeling die grafisch gerelateerde code met een zeer hoge snelheid kan uitvoeren.
-
-Het belangrijkste verschil tussen CPU- en GPU-architectuur is dat een CPU is ontworpen om een breed scala aan taken snel uit te voeren (gemeten aan de hand van de kloksnelheid van de CPU), maar beperkt is in de gelijktijdigheid van taken die kunnen worden uitgevoerd. GPU's zijn ontworpen voor parallelle verwerking en zijn daarom veel beter geschikt voor deep learning-taken.
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| Minder duur                             | Duurder                    |
-| Lager niveau van gelijktijdigheid       | Hoger niveau van gelijktijdigheid |
-| Langzamer bij het trainen van deep learning-modellen | Optimaal voor deep learning   |
-
-**Cluster Grootte**
-
-Grotere clusters zijn duurder, maar zorgen voor betere responsiviteit. Als je dus tijd hebt maar niet veel geld, kun je beginnen met een klein cluster. Omgekeerd, als je geld hebt maar weinig tijd, kun je beginnen met een groter cluster.
-
-**VM Grootte**
-
-Afhankelijk van je tijd- en budgetbeperkingen kun je de grootte van je RAM, schijf, aantal cores en kloksnelheid variëren. Het verhogen van al deze parameters zal duurder zijn, maar resulteert in betere prestaties.
-
-**Dedicated of Low-Priority Instances?**
-
-Een low-priority instance betekent dat deze onderbreekbaar is: Microsoft Azure kan deze resources toewijzen aan een andere taak, waardoor een job wordt onderbroken. Een dedicated instance, of niet-onderbreekbaar, betekent dat de job nooit zonder jouw toestemming wordt beëindigd. Dit is een andere afweging tussen tijd en geld, aangezien onderbreekbare instances goedkoper zijn dan dedicated instances.
-
-#### 2.2.2 Een compute-cluster aanmaken
-
-In de [Azure ML-werkruimte](https://ml.azure.com/) die we eerder hebben aangemaakt, ga naar compute en je zult de verschillende compute-resources zien die we zojuist hebben besproken (d.w.z. compute-instances, compute-clusters, inference-clusters en aangesloten compute). Voor dit project hebben we een compute-cluster nodig voor modeltraining. Klik in de Studio op het menu "Compute", vervolgens op het tabblad "Compute cluster" en klik op de knop "+ New" om een compute-cluster aan te maken.
-
-![22](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-1.PNG)
-
-1. Kies je opties: Dedicated vs Low priority, CPU of GPU, VM-grootte en aantal cores (je kunt de standaardinstellingen voor dit project behouden).
-2. Klik op de knop "Next".
-
-![23](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-2.PNG)
-
-3. Geef het cluster een naam.
-4. Kies je opties: Minimum/Maximum aantal nodes, Idle seconden voordat het cluster wordt afgeschaald, SSH-toegang. Let op: als het minimum aantal nodes 0 is, bespaar je geld wanneer het cluster inactief is. Let op: hoe hoger het maximum aantal nodes, hoe korter de training zal duren. Het aanbevolen maximum aantal nodes is 3.  
-5. Klik op de knop "Create". Deze stap kan enkele minuten duren.
-
-![29](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-3.PNG)
-
-Geweldig! Nu we een compute-cluster hebben, moeten we de data laden in Azure ML Studio.
-
-### 2.3 Het dataset laden
-
-1. In de [Azure ML-werkruimte](https://ml.azure.com/) die we eerder hebben aangemaakt, klik op "Datasets" in het linkermenu en klik op de knop "+ Create dataset" om een dataset aan te maken. Kies de optie "From local files" en selecteer de Kaggle-dataset die we eerder hebben gedownload.
-   
-   ![24](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-1.PNG)
-
-2. Geef je dataset een naam, een type en een beschrijving. Klik op "Next". Upload de data vanuit bestanden. Klik op "Next".
-   
-   ![25](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-2.PNG)
-
-3. In het Schema, wijzig het datatype naar Boolean voor de volgende kenmerken: anaemia, diabetes, high blood pressure, sex, smoking en DEATH_EVENT. Klik op "Next" en klik op "Create".
-   
-   ![26](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-3.PNG)
-
-Geweldig! Nu de dataset is geladen en het compute-cluster is aangemaakt, kunnen we beginnen met het trainen van het model!
-
-### 2.4 Low code/No code training met AutoML
-
-Traditionele machine learning-modelontwikkeling is intensief qua middelen, vereist aanzienlijke domeinkennis en kost tijd om tientallen modellen te produceren en te vergelijken. 
-Automated machine learning (AutoML) automatiseert de tijdrovende, iteratieve taken van machine learning-modelontwikkeling. Het stelt datawetenschappers, analisten en ontwikkelaars in staat om ML-modellen te bouwen met hoge schaal, efficiëntie en productiviteit, terwijl de modelkwaliteit behouden blijft. Het verkort de tijd die nodig is om productieklare ML-modellen te krijgen, met groot gemak en efficiëntie. [Meer informatie](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. In de [Azure ML-werkruimte](https://ml.azure.com/) die we eerder hebben aangemaakt, klik op "Automated ML" in het linkermenu en selecteer de dataset die je zojuist hebt geüpload. Klik op "Next".
-
-   ![27](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-1.PNG)
-
-2. Voer een nieuwe experimentnaam in, de targetkolom (DEATH_EVENT) en het compute-cluster dat we hebben aangemaakt. Klik op "Next".
-   
-   ![28](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-2.PNG)
-
-3. Kies "Classification" en klik op "Finish". Deze stap kan tussen de 30 minuten en 1 uur duren, afhankelijk van de grootte van je compute-cluster.
-    
-    ![30](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-3.PNG)
-
-4. Zodra de run is voltooid, klik op het tabblad "Automated ML", klik op je run en klik op het algoritme in de kaart "Best model summary".
-    
-    ![31](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-4.PNG)
-
-Hier kun je een gedetailleerde beschrijving zien van het beste model dat AutoML heeft gegenereerd. Je kunt ook andere modellen verkennen in het tabblad "Models". Neem een paar minuten de tijd om de modellen in de knop "Explanations (preview)" te verkennen. Zodra je het model hebt gekozen dat je wilt gebruiken (hier kiezen we het beste model geselecteerd door AutoML), bekijken we hoe we het kunnen implementeren.
-
-## 3. Low code/No code modelimplementatie en endpointconsumptie
-### 3.1 Modelimplementatie
-
-De geautomatiseerde machine learning-interface stelt je in staat om het beste model als een webservice te implementeren in een paar stappen. Implementatie is de integratie van het model zodat het voorspellingen kan doen op basis van nieuwe data en potentiële kansen kan identificeren. Voor dit project betekent implementatie naar een webservice dat medische applicaties het model kunnen gebruiken om live voorspellingen te doen over het risico van hun patiënten op een hartaanval.
-
-In de beschrijving van het beste model, klik op de knop "Deploy".
-    
-![deploy-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-1.PNG)
-
-15. Geef het een naam, een beschrijving, compute type (Azure Container Instance), schakel authenticatie in en klik op "Deploy". Deze stap kan ongeveer 20 minuten duren. Het implementatieproces omvat verschillende stappen, waaronder het registreren van het model, het genereren van resources en het configureren ervan voor de webservice. Een statusbericht verschijnt onder "Deploy status". Selecteer periodiek "Refresh" om de implementatiestatus te controleren. Het is geïmplementeerd en actief wanneer de status "Healthy" is.
-
-![deploy-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-2.PNG)
-
-16. Zodra het is geïmplementeerd, klik op het tabblad "Endpoint" en klik op het endpoint dat je zojuist hebt geïmplementeerd. Hier kun je alle details vinden die je moet weten over het endpoint. 
-
-![deploy-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-3.PNG)
-
-Geweldig! Nu we een model hebben geïmplementeerd, kunnen we beginnen met het consumeren van het endpoint.
-
-### 3.2 Endpointconsumptie
-
-Klik op het tabblad "Consume". Hier vind je het REST-endpoint en een Python-script in de consumptieoptie. Neem de tijd om de Python-code te lezen. 
-
-Dit script kan rechtstreeks vanaf je lokale machine worden uitgevoerd en zal je endpoint consumeren.
-
-![35](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/consumption-1.PNG)
-
-Neem een moment om deze 2 regels code te bekijken: 
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
+# Datawetenschap in de cloud: de low-code/no-code-manier
+
+## Inleiding
+
+Je hebt geoefend met het vastleggen, analyseren en communiceren van gegevens. Gebruik nu die
+zelfde beslissingen in **Azure Machine Learning Studio** om een klassieke
+AutoML-experiment met tabelgegevens te configureren. AutoML probeert algoritmen en instellingen uit; jij
+bepaalt nog steeds of de gegevens, het doel en de evaluatie geschikt zijn.
+
+De lokale voorbereiding kan worden uitgevoerd zonder een Azure-account. Voor training en
+optionele implementatie zijn betaalde resources nodig en is expliciete toestemming vereist.
+Het maken van gegevens, begrensde training, inspectie van resultaten en modelregistratie zijn
+in een volledige browser gecontroleerd. Optioneel aanbieden doorstond SDK- en HTTPS-controles,
+maar het Test-paneel van de browser meldde een netwerkfout. De implementatie- en
+validatieregistratie hieronder licht die beperking toe. UI-labels kunnen verschillen; volg de
+gekoppelde officiële handleidingen en noteer verschillen in plaats van te gokken bij een
+betaalde bewerking.
+
+[Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+
+## Leerdoelen
+
+Je beschrijft een classificatieprobleem, inspecteert een versiegebonden gegevensasset,
+configureert een kleine AutoML-zoekopdracht en interpreteert de validatieresultaten. Deze
+vaardigheden zijn overdraagbaar naar de Python SDK v2-workflow op hetzelfde platform in les 19.
+
+Je leert ook training te scheiden van optionele inferentie en een
+opruimregistratie bij te houden. Een geslaagde interfacebewerking is geen bewijs dat een model
+veilig of nuttig is voor de beoogde populatie.
+
+## Conceptuele basis
+
+Een **experiment** groepeert verwante trainingstaken. Een **taak** is een specifieke uitvoering,
+en de **onderliggende taken** zijn de proeven waarmee verschillende modellen worden getest. Een **gegevens
+asset** benoemt een dataset en versie, zodat je de invoer later kunt traceren.
+
+In ons voorbeeld gebruiken we de historische dataset Heart Failure Clinical Records.
+`DEATH_EVENT` is overlijden tijdens de follow-up bij patiënten die al hartfalen hadden
+—geen hartaanval en ook niet het ontstaan van hartfalen. Dit is uitsluitend een
+leeroefening, geen medische voorspellingsdienst. De follow-upperioden verschillen, het
+cohort is klein en een oefening in binaire classificatie vervangt geen overlevingsanalyse
+of klinische validatie.
+
+```text
+Define prediction time → validate data → separate final test rows
+→ configure AutoML → inspect validation results → record lineage
+→ optionally test HTTPS inference → verify cleanup
 ```
-De variabele `url` is het REST-endpoint dat je vindt in het tabblad "Consume" en de variabele `api_key` is de primaire sleutel die je ook vindt in het tabblad "Consume" (alleen als je authenticatie hebt ingeschakeld). Dit is hoe het script het endpoint kan consumeren.
 
-18. Als je het script uitvoert, zou je de volgende uitvoer moeten zien:
-    ```python
-    b'"{\\"result\\": [true]}"'
-    ```
-Dit betekent dat de voorspelling van hartfalen voor de gegeven data waar is. Dit is logisch omdat, als je de data die automatisch in het script is gegenereerd nader bekijkt, alles standaard op 0 en onwaar staat. Je kunt de data wijzigen met het volgende invoervoorbeeld:
+## 1. De gegevens begrijpen en voorbereiden
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
+Begin met de vraag welke gegevens beschikbaar zouden zijn wanneer een voorspelling wordt gedaan. Voor deze
+oefening gebruiken we metingen bij aanvang en sluiten we de follow-upduur uit `time`.
+Als je een meting opneemt die pas later bekend wordt, is er sprake van **lekkage van informatie
+uit de toekomst**: Hierdoor kunnen validatieresultaten beter lijken zonder dat een echte voorspelling er baat bij heeft.
+
+De oorspronkelijke CSV bevat deze 13 kolommen. Behoud numerieke binaire kolommen als 0/1;
+en 1; converteer ze niet willekeurig naar tekenreeksen of Booleaanse JSON-waarden tussen
+training en inferentie.
+
+| Kolom | Betekenis / eenheden |
+| --- | --- |
+| `age` | Leeftijd in jaren |
+| `anaemia` | Afname van rode bloedcellen of hemoglobine, gecodeerd als 0/1 |
+| `creatinine_phosphokinase` | CPK-enzymniveau, mcg/L volgens de beschrijving van de bron |
+| `diabetes` | Diabetesindicator, 0/1 |
+| `ejection_fraction` | Percentage bloed dat bij elke samentrekking het hart verlaat |
+| `high_blood_pressure` | Hypertensie-indicator, 0/1 |
+| `platelets` | Bloedplaatjes, kilobloedplaatjes/mL volgens de beschrijving van de bron |
+| `serum_creatinine` | Serumcreatinine, mg/dL |
+| `serum_sodium` | Serumnatrium, mEq/L |
+| `sex` | Binaire geslachtscodering van de bron; leid hieruit geen uitgebreide genderdefinitie af |
+| `smoking` | Rookindicator, 0/1 |
+| `time` | Follow-upperiode in dagen; uitsluiten van voorspellers bij aanvang |
+| `DEATH_EVENT` | Overlijden tijdens follow-up, 0/1; doelvariabele, nooit een invoerkenmerk |
+
+Gebruik de [UCI-dataset](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+([downloadbare ZIP](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+De [Kaggle-spiegel](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+is alleen een alternatieve bron als de CSV overeenkomt met de onderstaande controlesom.
+Vermeld de [CC BY 4.0-naamsvermelding](https://creativecommons.org/licenses/by/4.0/)
+en citeer de bron: Chicco en Jurman (2020), *Machine learning kan
+de overleving van patiënten met hartfalen voorspellen aan de hand van alleen serumcreatinine en de ejectiefractie
+van het hart*. Het oorspronkelijke klinische cohort wordt beschreven in de gekoppelde
+documentatie van de dataset. De titel van het artikel is geen klinische aanbeveling.
+
+De gecontroleerde bron bevat **299 rijen, 203 doelwaarden nul en 96 enen**. De SHA-256-controlesom van de CSV
+is:
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+Gebruik [de lokale voorbereidingsinstructies van les 19](../19-Azure/README.md#acquire-and-prepare-the-data)
+om de exacte trainingsset van 239 rijen en de/testset van 60 rijen te verkrijgen. Het uitvoeren van deze kleine lokale
+helper is optionele voorbereiding voor deze low-code-les, geen Azure SDK-training.
+Een docent kan de voorbereide mappen en het manifest beschikbaar stellen aan cursisten die
+de voorkeur geven aan een volledig op de UI gebaseerde aanpak. Vervang de dataset niet ongemerkt door een niet-gecontroleerde
+dataset.
+
+Upload alleen de `artifacts/train` map. Deze bevat `records.csv`, met 11
+voorspellers bij aanvang en `DEATH_EVENT`, en een `MLTable` bestand. `MLTable` is een klein
+tekstbestand met leesinstructies: het vermeldt de CSV en geeft het scheidingsteken, de
+codering, de kopteksten en het integer-type van `DEATH_EVENT`op. CSV-tekst bevat geen
+kolomtypen. Zonder expliciete conversie naar integers kan Studio decimale
+doellabels afleiden en deze voor classificatie afwijzen, zelfs wanneer elke waarde 0 of 1 is.
+De **Table (mltable)** -workflow van Studio vereist dit bestand naast de gegevens;
+alleen de CSV uploaden is niet voldoende.
+
+Controleer of deze map alleen die twee bestanden bevat en of `time` uit de CSV is
+verwijderd. Bewaar `artifacts/test/records.csv` en `request.json` lokaal
+voor de uiteindelijke evaluatie. Er zijn 19 positieve testgevallen. Upload niet de volledige map
+artifacts, want daarmee zouden trainings- en testgegevens door elkaar raken.
+
+## 2. Een klein Studio-experiment configureren
+
+Spreek voordat je Studio opent een bestaande werkruimte, een abonnement en een/resource
+groep, regio, door de beheerder goedgekeurde machtigingen, CPU-quotum, geldbudget
+en verantwoordelijke voor opruimen af. Maak geen werkruimte aan en vraag geen brede rol van eigenaar aan
+alleen om een machtigingsfout te omzeilen. Een abonnementsaanbod of tegoed
+garandeert niet dat dit experiment gratis is.
+
+Meld je aan bij [Azure Machine Learning Studio](https://ml.azure.com) pas nadat je
+toestemming hebt gekregen. De [officiële no-code-handleiding](https://learn.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?view=azureml-api-2)
+beschrijft de schermen voor het maken van taken, maar gebruikt een **andere dataset**. Sommige
+implementatievoorbeelden op die pagina beschrijven nog steeds ACI/met uitgeschakelde verificatie
+voor het aanbieden van modellen; **gebruik die instellingen hier niet**. Onze optionele implementatie volgt in plaats daarvan de
+actuele handleiding voor beheerde MLflow-eindpunten.
+
+Gebruik een volledige browser voor interactieve aanmelding en voltooi daar eventuele Windows Hello-,
+beveiligingssleutel- of multifactorprompt. Controleer **Profiel** en **Directory
+wisselen** zodat de browser het goedgekeurde account, de directory en het abonnement gebruikt.
+Verificatie via Azure CLI staat hier los van: een werkende CLI-sessie bevestigt niet
+welk account Studio gebruikt.
+
+1. Selecteer de goedgekeurde werkruimte. Ga naar **Maken → Automated ML → Nieuwe
+   Automated ML-taak**. In de gecontroleerde wizard zijn de instellingen gegroepeerd onder **Trainings
+   methode**, **Basisinstellingen**, **Taaktype en gegevens**, **Taakinstellingen**,
+   **Compute** en **Controleren**. Kies geautomatiseerde training als je om een methode wordt gevraagd.
+2. Geef bij **Basisinstellingen**, het experiment een naam, bijvoorbeeld `heart-failure-education`
+   en geef de taak een unieke naam die je noteert.
+3. Kies onder **Taaktype en gegevens**, de optie **Classificatie**. Kies voor een nieuwe asset
+   de optie **Maken** en noem deze `heart-failure-baseline-studio`. Als die naam
+   al bestaat, laat je de taakwizard open en open je de **Gegevens**
+   -lijst van de werkruimte in een ander browsertabblad. Selecteer de bestaande asset en kies
+   **Nieuwe versie** in plaats van een dubbele naam aan te maken. Behoud in beide gevallen
+   **Table (mltable)** als type en kies vervolgens **Uit lokale bestanden**.
+4. Selecteer de goedgekeurde datastore en kies vervolgens **Map uploaden** en selecteer alleen
+   `artifacts/train`. Het bestand `MLTable` moet verwijzen naar `./records.csv` met een komma als
+   scheidingsteken, UTF-8-codering, kopteksten op de eerste rij en conversie naar integer voor
+   `DEATH_EVENT`; de voorbereidingshelper schrijft deze instellingen. Controleer of beide
+   bestanden zijn geüpload en laat
+   **Overschrijven als dit al bestaat** uitgeschakeld. Deze workflow gebruikt de `MLTable`
+   leesinstructies in plaats van een apart scherm voor de CSV-indeling.
+5. Controleer de asset en maak deze aan. Een nieuwe asset begint bij versie `1`; een correctie
+   maakt een nieuwe versie. Noteer het type, de ID en de versie. Ga terug naar de taak
+   wizard, **vernieuw** de gegevenslijst en selecteer de asset opnieuw:
+   alleen vernieuwen kan de eerdere selectie behouden. Overschrijf geen bestanden
+   die bij een eerdere versie horen. De afwijkende naam voorkomt verwarring met de MLTable van les 19.
+   `heart-failure-baseline-train:1` Controleer of het bronbestand 239 rijen en
+   12 numerieke kolommen bevat, met beide doelklassen en zonder `time`, en inspecteer
+   welke kolommen Studio leest voordat de training begint.
+6. Selecteer `DEATH_EVENT` als doelvariabele en controleer of Studio het type integer
+   weergeeft, niet **Decimal**. Kies **AUCWeighted** als primaire maatstaf
+   (Spelling in de SDK: `AUC_weighted`). Selecteer **k-voudige kruisvalidatie** en stel
+   **Aantal kruisvalidaties** in op **3**. Als je de gegevensselectie wijzigt, kan dit veld
+   worden teruggezet; controleer het daarom opnieuw voordat je de taak indient. Laat **Testgegevens** op
+   **Geen**; staan; gebruik het achtergehouden testbestand niet voor modelselectie.
+7. Open **Aanvullende configuratie-instellingen weergeven**. Schakel **Beste model verklaren
+   en** uit **Ensemblestapeling inschakelen**. Schakel **Alle ondersteunde
+   modellen gebruiken**, uit en selecteer vervolgens **LogisticRegression** en **RandomForest** onder
+   **Toegestane modellen**. Laat het optionele veld **Label van de positieve klasse** leeg voor
+   automatische selectie. Dit is een modelinstelling, geen aanmeldingsveld: sluit
+   suggesties van wachtwoordbeheerders en verwijder automatisch ingevulde accountgegevens.
+   Sla deze instellingen op. Noteer een gelijkwaardige blokkeerlijst als je interface
+   die optie biedt.
+8. Vouw **Limieten**. uit. Stel **Maximaal aantal proeven** in op **3**, **Maximaal aantal gelijktijdige proeven**
+   in op **1**, **Maximaal aantal knooppunten** in op **1**, **Time-out van experiment (minuten)** in op **20**
+   en **Time-out van iteratie (minuten)** in op **15**. De gecontroleerde Studio-interface
+   accepteert geen time-outs voor iteraties korter dan 15 minuten; neem de limiet van vijf minuten uit het SDK-voorbeeld
+   dus niet over in dit veld. Controleer op inline validatiemeldingen
+   voordat je verdergaat.
+9. Selecteer een goedgekeurd CPU- **computecluster**, met een minimum van **0**, en een maximum van **1** knooppunt,
+   met **120 seconden** voordat omlaag schalen bij inactiviteit. Gebruik geen permanent actieve
+   compute-instantie of niet-gecontroleerde serverloze standaardinstellingen. Kies de daadwerkelijke SKU
+   pas nadat je het geheugen, de prijs, regionale capaciteit en het quotum hebt gecontroleerd.
+10. Controleer alle instellingen voordat je **de trainingstaak indient**. Als de huidige UI de
+    limieten niet kan instellen, stop dan voordat je de taak indient en gebruik de expliciete SDK v2-
+    configuratie uit les 19 in plaats van onbeperkte standaardinstellingen te accepteren.
+
+De gecontroleerde Studio-interface bevat een schakelaar voor stacking, maar geen aparte schakelaar voor voting.
+Beide methoden combineren getrainde modellen; het uitschakelen van alleen stacking
+bewijst niet dat voting is uitgeschakeld. Een taak met een voting-ensemble kan na de
+zoekproeven extra werk uitvoeren. Het SDK-profiel van les 19 schakelt beide methoden expliciet uit en
+gebruikt time-outs van vijf minuten voor proeven. Kies het profiel dat past bij je goedgekeurde
+budget, in plaats van de twee configuraties als identiek te beschouwen.
+
+Houd de taak en de kosten in de gaten. Annuleer een onvoltooide uitvoering in Studio
+bij een tijdslimiet van 30 minuten, controleer de annulering en ruim vervolgens op. Time-outs voor zoekopdrachten zijn geen
+harde uitgavenlimiet: inrichting, verklaringen en andere bewerkingen kunnen extra tijd
+en kosten met zich meebrengen. Een klein budget kan terecht eindigen zonder geslaagd model.
+
+## 3. Inspecteer het resultaat, niet alleen het klassement
+
+Wanneer de bovenliggende taak de status **Voltooid**, heeft, open je **Modellen en onderliggende taken** en inspecteer je
+de geselecteerde proef onder **Metrieken**. Noteer de ID's van de bovenliggende en onderliggende taak, de trainingsgegevensversie,
+de vastgestelde omgevingsversie, de metriek en de validatiemethode.
+Controleer naast AUC ook de verwarringsmatrix en de recall per klasse.
+
+‘Beste’ betekent de beste van de uitgeprobeerde taken volgens deze metriek—niet de best mogelijke,
+onbevooroordeelde of klinisch geldige. Kenmerkverklaringen beschrijven het gedrag van het aangepaste model,
+geen causale verbanden. Het genereren van verklaringen is een optionele,
+afzonderlijk begrote taak.
+
+Ga naar het geselecteerde onderliggende taakonderdeel en open **Uitvoer en logboeken**, Zoek de MLflow-modellenmap
+met `MLmodel`, de handtekening `conda.yaml`, `python_env.yaml`,
+`requirements.txt` en het opgeslagen model. Lees ook de runtime-metadata, naast
+de kenmerknamen; de trainingsruntime staat los van je lokale Python-
+omgeving.
+
+Open in de werkbalk van de onderliggende taak **Meer opdrachten → Model registreren**. Selecteer de benoemde
+uitvoer die deze map bevat, bevestig het **MLflow** type en voer een modelnaam en
+versie in. Controleer alles voordat je op **Registreren**. klikt. Volg de succeslink en controleer
+het type en de versie van het model en de **link naar de taak die het heeft gemaakt** ten opzichte van de geselecteerde onderliggende taak.
+Als de artefacten ontbreken, onderzoek dan de taak in plaats van er een te selecteren
+willekeurige pickle. Vergelijk dit met
+[de officiële registratiehandleiding](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+
+## 4. Optionele HTTPS-implementatie en opschoning
+
+Je kunt de trainingsles afronden zonder een webservice actief te laten.
+Implementatie is optioneel en heeft een afzonderlijk quotum/machtigingen/en budgetcontrole.
+Beheerde online exemplaren kunnen kosten in rekening brengen wanneer er geen aanvragen binnenkomen.
+
+Gebruik om inferentie uit te proberen **Eindpunten → Realtime-eindpunten → Maken** en selecteer
+het geregistreerde MLflow-model. Kies **Meer opties** in plaats van meteen
+het paneel voor snelle implementatie in te dienen: standaard waren er drie exemplaren aangevinkt.
+Kies bij **Eindpunt**, een unieke naam, **Beheerd** rekenvermogen en **Microsoft Entra
+tokengebaseerde (Azure AD)** verificatie (`aad_token`). Controleer of de aangemelde
+identiteit over scoringsmachtiging beschikt. Controleer de implementatie- en rekeninstellingen,
+waaronder precies één goedgekeurd serve-exemplaar, voordat je iets indient.
+
+Bij een no-code-implementatie met MLflow kan een scoringsomgeving worden gegenereerd op basis van het model.
+Controleer de afhankelijkheden en de goedgekeurde pakketbronnen van je organisatie voordat je
+een build toestaat. Les 19 levert in plaats daarvan een opgeloste, door Microsoft samengestelde
+omgeving met een expliciete scoringadapter en controleert de gedownloade model
+artefacten.
+
+De stap **Code + omgeving** van de geavanceerde wizard bevat een schakelaar voor **Omgeving aanpassen
+en scoringsscript** . Selecteer voor die expliciete werkwijze
+[de scoringadapter van les 19](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) en de exacte samengestelde omgevingsversie die voor het model is vastgelegd. Vervang die niet door de
+nieuwste versie in de keuzelijst. In de gecontroleerde interface
+werd `ai-ml-automl:65` weergegeven, maar
+filteren op de opgeloste versie van het model `41` leverde geen resultaten op. De
+versiebeheerde registerpagina en SDK-referentie waren nog wel beschikbaar. Als de vereiste
+versie- of verificatie-instellingen niet beschikbaar zijn in de wizard, stop dan voordat je
+**Implementeren** kiest en gebruik met toestemming de expliciete SDK-configuratie uit les 19; schakel
+verificatie niet uit en bouw geen niet-gecontroleerde vervangende omgeving.
+
+Leg vast of de implementatie is gemaakt via Studio of de SDK. Controleer vervolgens
+de daadwerkelijke serve-omgeving en de modelhandtekening aan de hand van de aanvraag met 11 kenmerken. Wacht tot de implementatie de status
+Heeft de status **Geslaagd**; gekregen; in de gecontroleerde interface
+werd **Testen** niet weergegeven terwijl de implementatie nog werd gemaakt. Open **Testen**,
+, selecteer expliciet de bedoelde implementatie en plak de voorbereide `request.json`.
+Dit kortere voorbeeld toont dezelfde structuur met één rij:
+
+```json
+{
+  "input_data": {
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
     ],
+    "index": [0],
+    "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
+  }
 }
 ```
-Het script zou moeten retourneren:
-    ```python
-    b'"{\\"result\\": [true, false]}"'
-    ```
 
-Gefeliciteerd! Je hebt zojuist het model geconsumeerd dat is geïmplementeerd en getraind in Azure ML!
+De bovenstaande rij is synthetisch en dient alleen om de vorm te demonstreren. Neem het doel
+of de duur van de follow-up nooit op in de aanvraag. Deze `input_data` envelop komt overeen met MLflow
+no-code-serving en de adapter van les 19; voor andere aangepaste scripts kan een
+andere indeling nodig zijn. Controleer of
+de URI van het eindpunt begint met **HTTPS**, TLS-verificatie ingeschakeld blijft en er nooit
+referenties in een opgeslagen notebook worden geplakt.
 
-> **_OPMERKING:_** Zodra je klaar bent met het project, vergeet niet om alle resources te verwijderen.
-## 🚀 Uitdaging
+Selecteer **Testen** en controleer het daadwerkelijke antwoord. Als het paneel
+**Netwerkfout**, meldt, beschouw die melding dan niet als een voorspelling en wijzig
+de verificatie, TLS of browserbeveiliging niet om de melding te laten verdwijnen. Noteer de
+browserfout apart van eventuele geautoriseerde SDK-/HTTPS-controles. Tijdens de
+validatie slaagde een aanvraag met één rij uit de gereserveerde testset via
+geverifieerde HTTPS, maar dezelfde aanvraag in Studio toonde
+**Model testen mislukt: netwerkfout**.
 
-Bekijk de modelverklaringen en details die AutoML heeft gegenereerd voor de beste modellen. Probeer te begrijpen waarom het beste model beter is dan de andere. Welke algoritmen zijn vergeleken? Wat zijn de verschillen tussen hen? Waarom presteert het beste model in dit geval beter?
+Verwacht één klasselabel per rij, geen gegarandeerde `[true, false]` volgorde. Een nul
+betekent dat het getrainde model de klasse 'geen geregistreerd overlijden tijdens de follow-up' heeft gekozen;
+het bevestigt niet dat iemand veilig is of geen hartaanval zal krijgen. Gebruik
+de daadwerkelijk achtergehouden labels één keer om nauwkeurigheid, recall en een baseline voor de meerderheidsklasse
+te rapporteren. Documenteer onzekerheid in plaats van af te stemmen op de uiteindelijke testset.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+Verwijder na het testen, of na een mislukte implementatie, **alleen het eindpunt en de implementaties van deze oefening. Annuleer onafgemaakte taken, verwijder het speciale trainingscluster**
+en stop
+verwijder eventuele afzonderlijk aangemaakte rekeninstanties. Controleer dat die/namen ontbreken en er geen knooppunten actief zijn. Leg een bewijs van opschoning vast. Geüploade
+gegevens, modelassets, opslag, registerafbeeldingen en logboeken kunnen kosten blijven veroorzaken;
+assets archiveren betekent niet dat de bytes ervan zijn verwijderd. Verwijdering van de volledige resourcegroep
+vereist een afzonderlijke bevestiging dat alle resources bij deze oefening horen.
+De soft-delete-bewaartermijn van Azure ML kan een verwijderde werkruimtenaam reserveren; gebruik een
+nieuwe naam voor een nieuwe tijdelijke oefening in plaats van een werkruimte te herstellen of definitief te verwijderen
+waarvan je het eigendom niet hebt gecontroleerd.
+De eigenaar van een werkruimte waarvan je het eigendom niet hebt gecontroleerd.
 
-## Review & Zelfstudie
+## Alles samenbrengen
 
-In deze les heb je geleerd hoe je een model kunt trainen, implementeren en consumeren om het risico op hartfalen te voorspellen op een Low code/No code-manier in de cloud. Als je dit nog niet hebt gedaan, duik dan dieper in de modelverklaringen die AutoML heeft gegenereerd voor de beste modellen en probeer te begrijpen waarom het beste model beter is dan de andere.
+Studio en SDK v2 verwoorden dezelfde ML-beslissingen, ook wanneer hun wizards voor gegevensassets
+verschillen. Bewaar de oorspronkelijke gegevenshash, het manifest van de voorbereide splitsing, de exacte
+asset-ID's,/versies, taak-/omgeving,/model-ID's, evaluatie en opschoning bij elkaar.
 
-Je kunt verder gaan met Low code/No code AutoML door deze [documentatie](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) te lezen.
+Op 11 december 2026 uploadde de walkthrough in de volledige browser de voorbereide trainingsgegevens,
+maakte een gecorrigeerde assetversie met een geheel-getal als doel aan en diende één begrensde
+Studio-taak in. Deze werd in ongeveer 12 minuten voltooid. Het klassement bevatte twee
+RandomForest-proeven en één winnend VotingEnsemble, met cross-validatie en
+een gewogen AUC van **0.7644**. 0.7644. De metrieken van de winnaar, de MLflow-bestanden en de runtime-metadata
+werden gecontroleerd voordat het model via Studio werd geregistreerd.
 
-## Opdracht
+De ruwe verwarringsmatrix bevatte de samengevoegde gegevens van de drie validatiefolds. Rijen zijn de werkelijke
+labels en kolommen de voorspelde labels:
 
-[Low code/No code Data Science-project op Azure ML](assignment.md)
+| Werkelijke klasse | Voorspeld 0 | Voorspeld 1 |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
+
+Voor klasse 1 is de **recall** het aandeel gevonden daadwerkelijke positieven:
+`38 / (39 + 38)`, oftewel **49.35%**. Dat is een nuttige waarschuwing om het
+model niet alleen op AUC te beoordelen. Deze aantallen beschrijven de trainingsrijen uit de cross-validatie,
+niet de achtergehouden testset van 60 rijen. Verhoudingen berekend op basis van samengevoegde aantallen kunnen ook
+afwijken van Studio's gemiddelden van metrieken per fold.
+
+De wizard voor het eindpunt werd afzonderlijk bekeken: Entra-verificatie en een aangepast
+scoringsscript waren beschikbaar, maar de exacte samengestelde runtime stond niet in de lijst.
+De goedgekeurde SDK-terugvaloptie implementeerde het in Studio geregistreerde model met de cursusadapter
+en de exacte runtime. Zowel SDK-aanroepen als geverifieerde HTTPS leverden
+dezelfde 60 voorspellingen voor de achtergehouden testset op. Aanvragen met ontbrekende kolommen en te grote gehele getallen
+werden afgewezen met HTTP 424 en modelstatus 400, en niet als voorspellingen geteld.
+
+Op die onaangeroerde hold-outset was de nauwkeurigheid **71.67%**, tegenover een **68.33%**
+baseline voor de meerderheidsklasse. De recall voor de overlijdensklasse was **26.32%** (5 van de 19 gevallen;);
+de recall voor de niet-overlijdensklasse was **92.68%** (38 van de 41). Dit zijn andere rijen en
+metrieken dan de bovenstaande cross-validatieresultaten. Er werden alleen klasselabels
+verzameld, dus er is geen AUC voor de achtergehouden testset berekend.
+
+Het oorspronkelijke tabblad Test werd na de implementatie bekeken. Een door de gebruiker gestarte aanvraag
+toonde **Model testen mislukt: netwerkfout**, , dus inferentie in de browser blijft
+niet geverifieerd, ondanks de geslaagde servicecontroles. Dit is geen bewering dat de
+implementatie uitsluitend via de UI is uitgevoerd of dat de UI van begin tot eind succesvol was. Zie les 19 voor de afzonderlijke resultaten van het met de SDK
+getrainde model. Je eigen quotum, machtigingen, compatibiliteit van de omgeving,
+implementatie, kosten en opschoning moeten nog steeds worden gecontroleerd; een
+eerdere controle is geen garantie en vormt geen klinische validatie.
+
+## Oefentijd
+
+Voltooi de [opdracht](assignment.md). Als cloudtoegang niet beschikbaar is, dien dan
+een gegevenscontract en een geannoteerd configuratieplan in, waarbij de praktische stappen expliciet als geblokkeerd
+zijn gemarkeerd; verzin geen schermafbeeldingen of metrieken.
+
+Bekijk voor meer achtergrond over klassieke ML het Microsoft-curriculum
+[Machine learning voor beginners: classificatie](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+. Het vult de evaluatieconcepten aan zonder het platform van deze les te wijzigen.
+
+Bekijk voor een afzonderlijk optioneel onderwerp Microsoft's
+[Generatieve AI voor beginners](https://github.com/microsoft/generative-ai-for-beginners).
+. De lessen over generatieve AI-toepassingen vervangen dit klassieke Azure ML
+Studio-experiment niet en voegen geen vereisten aan de opdracht toe.
+
+## Oplossingsbespreking
+
+Vergelijk je configuratie met de tabel en de begrensde taakinstellingen in
+[les 19](../19-Azure/README.md). De referentie bevat lokale aanvraagcontroles
+en een optionele, afgeschermde Azure-werkwijze. Een ander winnend algoritme of een andere
+voorspelling is op zichzelf geen fout.
+
+Controleer in plaats daarvan of de doel-/kenmerken kloppen, de testset achtergehouden is,
+de metrieken eindig zijn, de herkomst is vastgelegd en de opschoning is gecontroleerd. Ontbrekend quotum
+of een mislukte trainingsrun moet eerlijk worden gedocumenteerd.
+
+## Kenniscontrole
+
+1. Waarom moet een vervolgmeting worden uitgesloten van een baselinevoorspelling?
+2. Waarom toont een hoge validatie-AUC geen klinische bruikbaarheid aan?
+
+## Samenvatting van het hoofdstuk
+
+Je hebt datasetbeslissingen gekoppeld aan de AutoML-werkstroom van Studio en geleerd
+een klein onderwijsexperiment te onderscheiden van een operationeel systeem. In de
+volgende les verwoord je dezelfde beslissingen met de ondersteunde SDK v2.
+
+[Quiz na de les](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+
+## Herhalen en zelfstudie
+
+Bronnen geraadpleegd op 11 december 2026:
+
+- [AutoML configureren](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2).
+- [Beheerde MLflow-eindpunten en invoerindeling](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+- [Online-eindpunten verifiëren](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2).
+- [UCI-dataset en naamsvermelding](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
+
+De oudere schermafbeeldingen in de repository zijn historische illustraties, geen bewijs
+van het huidige gedrag van de UI. Er wordt niet beweerd dat Azure Container Instances buiten gebruik wordt gesteld;
+deze cursus kiest nu voor geverifieerde beheerde eindpunten.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

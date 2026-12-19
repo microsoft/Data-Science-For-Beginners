@@ -1,304 +1,380 @@
-# Datawetenschap in de Cloud: De "Azure ML SDK"-aanpak
+# Datawetenschap in de cloud: Azure Machine Learning SDK v2
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/19-DataScience-Cloud.177b38fb86301fc6.webp)|
-|:---:|
-| Datawetenschap in de Cloud: Azure ML SDK - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
+## Inleiding
 
-Inhoudsopgave:
+In les 18 heb je Azure Machine Learning Studio gebruikt om een trainings-
+experiment te beschrijven. Hier beschrijf je dezelfde klassieke tabulaire classificatietaak in
+Python. Het platform is nog steeds **Azure Machine Learning**, en geen andere AI-
+service.
 
-- [Datawetenschap in de Cloud: De "Azure ML SDK"-aanpak](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Quiz voorafgaand aan de les](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [1. Introductie](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.1 Wat is Azure ML SDK?](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.2 Introductie van het project en dataset voor hartfalenvoorspelling](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [2. Een model trainen met de Azure ML SDK](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.1 Een Azure ML-werkruimte maken](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.2 Een compute-instantie maken](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.3 De dataset laden](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.4 Notebooks maken](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.5 Een model trainen](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.1 Werkruimte, experiment, compute-cluster en dataset instellen](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.2 AutoML-configuratie en training](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [3. Modelimplementatie en endpointgebruik met de Azure ML SDK](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.1 Het beste model opslaan](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.2 Modelimplementatie](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.3 Endpointgebruik](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [🚀 Uitdaging](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Quiz na de les](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Review & Zelfstudie](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Opdracht](../../../../5-Data-Science-In-Cloud/19-Azure)
+Begin lokaal: je kunt gegevens valideren en SDK-objecten maken zonder je aan te melden
+of geld uit te geven. Training en optionele implementatie zijn afzonderlijke, expliciet
+geautoriseerde stappen. **Offlinecontroles bewijzen niet dat een cloudtaak of endpoint
+werkt.**
 
-## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ds/quiz/36)
+[Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ds/quiz/36)
 
-## 1. Introductie
+## Leerdoelen
 
-### 1.1 Wat is Azure ML SDK?
+Je koppelt de fasen vastleggen, analyseren en onderhouden van de levenscyclus aan
+versiebeheerde Azure ML-assets. Een versie is een benoemde momentopname waarmee je kunt vaststellen
+welke invoer een resultaat heeft opgeleverd.
 
-Datawetenschappers en AI-ontwikkelaars gebruiken de Azure Machine Learning SDK om machine learning-workflows te bouwen en uit te voeren met de Azure Machine Learning-service. Je kunt met de service werken in elke Python-omgeving, zoals Jupyter Notebooks, Visual Studio Code of je favoriete Python IDE.
+Na afloop kun je een splitsing zonder datalekken voorbereiden, een begrensde AutoML-
+taak beschrijven en de herkomst van gegevens,/taak,/omgeving en/model volgen, en uitleggen hoe je een optioneel geverifieerd beheerd endpoint test en
+verwijdert.
 
-Belangrijke functies van de SDK zijn:
+## Conceptuele basis
 
-- Verkennen, voorbereiden en beheren van de levenscyclus van datasets die worden gebruikt in machine learning-experimenten.
-- Beheren van cloudresources voor monitoring, logging en het organiseren van je machine learning-experimenten.
-- Modellen trainen, lokaal of met behulp van cloudresources, inclusief GPU-versnelde modeltraining.
-- Gebruik maken van geautomatiseerde machine learning, waarbij configuratieparameters en trainingsdata worden geaccepteerd. Het doorloopt automatisch algoritmen en hyperparameterinstellingen om het beste model te vinden voor voorspellingen.
-- Webservices implementeren om je getrainde modellen om te zetten in RESTful services die in elke applicatie kunnen worden gebruikt.
+De doelvariabele `DEATH_EVENT` betekent **overlijden tijdens de follow-up bij patiënten met hart-
+falen**. Het betekent geen hartaanval of het ontstaan van hartfalen. Deze
+kleine historische dataset is bedoeld voor onderwijs, niet voor diagnose, triage of behandeling.
+De uiteenlopende follow-upperioden en geselecteerde populatie beperken de generaliseerbaarheid.
 
-[Meer informatie over de Azure Machine Learning SDK](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+We laten `time` (de follow-upduur) buiten beschouwing als voorspeller, omdat die niet bekend is op het moment van
+de voorgestelde basisvoorspelling. Door deze weg te laten, wordt deze oefening niet
+een gevalideerd klinisch model. Zie [les 18](../18-Low-Code/README.md) voor
+betekenissen van kenmerken, bronvermelding en de bijbehorende Studio-instellingen.
 
-In de [vorige les](../18-Low-Code/README.md) hebben we gezien hoe je een model kunt trainen, implementeren en gebruiken op een Low code/No code-manier. We gebruikten de dataset voor hartfalen om een voorspellingsmodel te genereren. In deze les gaan we precies hetzelfde doen, maar dan met behulp van de Azure Machine Learning SDK.
-
-![project-schema](../../../../5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG)
-
-### 1.2 Introductie van het project en dataset voor hartfalenvoorspelling
-
-Bekijk [hier](../18-Low-Code/README.md) de introductie van het project en de dataset voor hartfalenvoorspelling.
-
-## 2. Een model trainen met de Azure ML SDK
-### 2.1 Een Azure ML-werkruimte maken
-
-Voor eenvoud gaan we werken in een Jupyter Notebook. Dit betekent dat je al een werkruimte en een compute-instantie hebt. Als je al een werkruimte hebt, kun je direct doorgaan naar sectie 2.3 Notebook maken.
-
-Zo niet, volg dan de instructies in de sectie **2.1 Een Azure ML-werkruimte maken** in de [vorige les](../18-Low-Code/README.md) om een werkruimte te maken.
-
-### 2.2 Een compute-instantie maken
-
-Ga in de [Azure ML-werkruimte](https://ml.azure.com/) die we eerder hebben gemaakt naar het computermenu en je ziet de verschillende beschikbare computerresources.
-
-![compute-instance-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/compute-instance-1.PNG)
-
-Laten we een compute-instantie maken om een Jupyter Notebook te voorzien. 
-1. Klik op de knop + Nieuw. 
-2. Geef een naam aan je compute-instantie.
-3. Kies je opties: CPU of GPU, VM-grootte en aantal cores.
-4. Klik op de knop Maken.
-
-Gefeliciteerd, je hebt zojuist een compute-instantie gemaakt! We zullen deze compute-instantie gebruiken om een Notebook te maken in de sectie [Notebooks maken](../../../../5-Data-Science-In-Cloud/19-Azure).
-
-### 2.3 De dataset laden
-Raadpleeg de [vorige les](../18-Low-Code/README.md) in de sectie **2.3 De dataset laden** als je de dataset nog niet hebt geüpload.
-
-### 2.4 Notebooks maken
-
-> **_OPMERKING:_** Voor de volgende stap kun je een nieuw notebook helemaal opnieuw maken, of je kunt het [notebook dat we hebben gemaakt](../../../../5-Data-Science-In-Cloud/19-Azure/notebook.ipynb) uploaden in je Azure ML Studio. Om het te uploaden, klik je gewoon op het menu "Notebook" en upload je het notebook.
-
-Notebooks zijn een heel belangrijk onderdeel van het datawetenschapsproces. Ze kunnen worden gebruikt om Exploratory Data Analysis (EDA) uit te voeren, een computercluster aan te roepen om een model te trainen, of een inferentiecluster aan te roepen om een endpoint te implementeren. 
-
-Om een Notebook te maken, hebben we een computernode nodig die de Jupyter Notebook-instantie uitvoert. Ga terug naar de [Azure ML-werkruimte](https://ml.azure.com/) en klik op Compute-instanties. In de lijst met compute-instanties zou je de [compute-instantie die we eerder hebben gemaakt](../../../../5-Data-Science-In-Cloud/19-Azure) moeten zien. 
-
-1. Klik in de sectie Toepassingen op de optie Jupyter. 
-2. Vink het vakje "Ja, ik begrijp het" aan en klik op de knop Doorgaan.
-![notebook-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-1.PNG)
-3. Dit zou een nieuw browsertabblad moeten openen met je Jupyter Notebook-instantie zoals hieronder. Klik op de knop "Nieuw" om een notebook te maken.
-
-![notebook-2](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-2.PNG)
-
-Nu we een Notebook hebben, kunnen we beginnen met het trainen van het model met Azure ML SDK.
-
-### 2.5 Een model trainen
-
-Allereerst, als je ooit twijfelt, raadpleeg dan de [Azure ML SDK-documentatie](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Het bevat alle benodigde informatie om de modules te begrijpen die we in deze les gaan behandelen.
-
-#### 2.5.1 Werkruimte, experiment, compute-cluster en dataset instellen
-
-Je moet de `werkruimte` laden vanuit het configuratiebestand met behulp van de volgende code:
-
-```python
-from azureml.core import Workspace
-ws = Workspace.from_config()
+```text
+source CSV + checksum → fixed train/test split → versioned training data
+                                            → AutoML parent/child jobs
+                                            → resolved training environment
+                                            → versioned MLflow model
+                                            → optional HTTPS deployment
 ```
 
-Dit retourneert een object van het type `Workspace` dat de werkruimte vertegenwoordigt. Vervolgens moet je een `experiment` maken met de volgende code:
+## 1. Je lokale omgeving voorbereiden
 
-```python
-from azureml.core import Experiment
-experiment_name = 'aml-experiment'
-experiment = Experiment(ws, experiment_name)
-```
-Om een experiment op te halen of te maken vanuit een werkruimte, vraag je het experiment op met de naam van het experiment. De naam van het experiment moet 3-36 tekens bevatten, beginnen met een letter of een cijfer, en mag alleen letters, cijfers, underscores en streepjes bevatten. Als het experiment niet wordt gevonden in de werkruimte, wordt er een nieuw experiment gemaakt.
+Gebruik voor notebooks de Python-omgeving van de cursus. Installeer het aanvullende
+[cloudprofiel](../../../../5-Data-Science-In-Cloud/19-Azure/requirements.txt) in een geïsoleerde omgeving, niet in de
+omgeving waarin een productietoepassing wordt uitgevoerd. Python 3.10–3.13 voldoet aan deze
+vereisten van het clientpakket; de extern beheerde AutoML-trainingsomgeving
+is een andere omgeving.
 
-Nu moet je een compute-cluster maken voor de training met de volgende code. Merk op dat deze stap enkele minuten kan duren. 
+De stabiele openbare releases die zijn gecontroleerd op **11 december 2026** zijn
+`azure-ai-ml==1.35.2` en `azure-identity==1.27.1`. ‘SDK v2’ is de API-generatie;
+de `1.x` versie van het pakket maakt **het** niet tot SDK v1. Het verouderde
+`azureml.core`/`azureml-sdk` pad wordt niet gebruikt. Kopieer de voorbeelden niet uit `AutoMLConfig`,
+`AciWebservice` of `Model.deploy` naar dit notebook.
 
-```python
-from azureml.core.compute import AmlCompute
+Voer uit vanuit `5-Data-Science-In-Cloud/19-Azure`:
 
-aml_name = "heart-f-cluster"
-try:
-    aml_compute = AmlCompute(ws, aml_name)
-    print('Found existing AML compute context.')
-except:
-    print('Creating new AML compute context.')
-    aml_config = AmlCompute.provisioning_configuration(vm_size = "Standard_D2_v2", min_nodes=1, max_nodes=3)
-    aml_compute = AmlCompute.create(ws, name = aml_name, provisioning_configuration = aml_config)
-    aml_compute.wait_for_completion(show_output = True)
-
-cts = ws.compute_targets
-compute_target = cts[aml_name]
+```console
+python -m pip install -r requirements.txt
+python -m unittest discover -s . -p test_cloud_workflow.py -v
 ```
 
-Je kunt de dataset ophalen uit de werkruimte met behulp van de datasetnaam op de volgende manier:
+Deze tests maken en serialiseren echte SDK-entiteiten terwijl netwerkverkeer is geblokkeerd.
+Ze wijzen ook ongeldige score-invoer af. Ze melden je niet aan, dienen geen
+taken in en valideren geen servicemachtigingen.
 
-```python
-dataset = ws.datasets['heart-failure-records']
-df = dataset.to_pandas_dataframe()
-df.describe()
-```
-#### 2.5.2 AutoML-configuratie en training
+### De gegevens ophalen en voorbereiden
 
-Om de AutoML-configuratie in te stellen, gebruik je de [AutoMLConfig-klasse](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.automlconfig(class)?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Download het [UCI Heart Failure Clinical Records ZIP-bestand](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)
+en pak het uit in `heart_failure_clinical_records_dataset.csv` Als alternatief kun je dezelfde bytes ophalen via de `artifacts/source`.
+Kaggle-mirror van de cursus [.](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
+Upload geen persoonlijke patiëntgegevens. De bronbytes zijn gecontroleerd aan de hand van deze SHA-256:
 
-Zoals beschreven in de documentatie zijn er veel parameters waarmee je kunt spelen. Voor dit project gebruiken we de volgende parameters:
-
-- `experiment_timeout_minutes`: De maximale tijd (in minuten) die het experiment mag duren voordat het automatisch wordt gestopt en de resultaten automatisch beschikbaar worden gemaakt.
-- `max_concurrent_iterations`: Het maximale aantal gelijktijdige trainingsiteraties dat is toegestaan voor het experiment.
-- `primary_metric`: De primaire metriek die wordt gebruikt om de status van het experiment te bepalen.
-- `compute_target`: Het Azure Machine Learning compute-doel waarop het geautomatiseerde machine learning-experiment wordt uitgevoerd.
-- `task`: Het type taak dat moet worden uitgevoerd. Waarden kunnen 'classification', 'regression' of 'forecasting' zijn, afhankelijk van het type geautomatiseerd ML-probleem dat moet worden opgelost.
-- `training_data`: De trainingsdata die binnen het experiment moeten worden gebruikt. Het moet zowel trainingskenmerken als een labelkolom bevatten (optioneel een kolom met gewichten).
-- `label_column_name`: De naam van de labelkolom.
-- `path`: Het volledige pad naar de Azure Machine Learning-projectmap.
-- `enable_early_stopping`: Of vroegtijdige beëindiging moet worden ingeschakeld als de score op korte termijn niet verbetert.
-- `featurization`: Indicator of de featurization-stap automatisch moet worden uitgevoerd of niet, of dat aangepaste featurization moet worden gebruikt.
-- `debug_log`: Het logbestand waarin debuginformatie wordt geschreven.
-
-```python
-from azureml.train.automl import AutoMLConfig
-
-project_folder = './aml-project'
-
-automl_settings = {
-    "experiment_timeout_minutes": 20,
-    "max_concurrent_iterations": 3,
-    "primary_metric" : 'AUC_weighted'
-}
-
-automl_config = AutoMLConfig(compute_target=compute_target,
-                             task = "classification",
-                             training_data=dataset,
-                             label_column_name="DEATH_EVENT",
-                             path = project_folder,  
-                             enable_early_stopping= True,
-                             featurization= 'auto',
-                             debug_log = "automl_errors.log",
-                             **automl_settings
-                            )
-```
-Nu je configuratie is ingesteld, kun je het model trainen met de volgende code. Deze stap kan tot een uur duren, afhankelijk van de grootte van je cluster.
-
-```python
-remote_run = experiment.submit(automl_config)
-```
-Je kunt de RunDetails-widget uitvoeren om de verschillende experimenten te tonen.
-```python
-from azureml.widgets import RunDetails
-RunDetails(remote_run).show()
-```
-## 3. Modelimplementatie en endpointgebruik met de Azure ML SDK
-
-### 3.1 Het beste model opslaan
-
-De `remote_run` is een object van het type [AutoMLRun](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Dit object bevat de methode `get_output()` die de beste run en het bijbehorende getrainde model retourneert.
-
-```python
-best_run, fitted_model = remote_run.get_output()
-```
-Je kunt de parameters die voor het beste model zijn gebruikt bekijken door gewoon het fitted_model af te drukken en de eigenschappen van het beste model te zien met behulp van de [get_properties()](https://docs.microsoft.com/python/api/azureml-core/azureml.core.run(class)?view=azure-ml-py#azureml_core_Run_get_properties?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)-methode.
-
-```python
-best_run.get_properties()
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
 ```
 
-Registreer nu het model met de [register_model](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?view=azure-ml-py#register-model-model-name-none--description-none--tags-none--iteration-none--metric-none-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)-methode.
-```python
-model_name = best_run.properties['model_name']
-script_file_name = 'inference/score.py'
-best_run.download_file('outputs/scoring_file_v_1_0_0.py', 'inference/score.py')
-description = "aml heart failure project sdk"
-model = best_run.register_model(model_name = model_name,
-                                model_path = './outputs/',
-                                description = description,
-                                tags = None)
+Het [voorbereidingsscript](../../../../5-Data-Science-In-Cloud/19-Azure/cloud_workflow.py) controleert deze checksum, de 13 bronkolommen,
+eindige numerieke waarden, 299 rijen en aantallen per doelklasse (203 nullen, 96 enen).
+Een andere download moet worden onderzocht en mag niet stilzwijgend als versie 1 worden geaccepteerd.
+
+```console
+python cloud_workflow.py artifacts/source/heart_failure_clinical_records_dataset.csv --output artifacts
 ```
-### 3.2 Modelimplementatie
 
-Zodra het beste model is opgeslagen, kunnen we het implementeren met de [InferenceConfig](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model.inferenceconfig?view=azure-ml-py?ocid=AID3041109)-klasse. InferenceConfig vertegenwoordigt de configuratie-instellingen voor een aangepaste omgeving die wordt gebruikt voor implementatie. De [AciWebservice](https://docs.microsoft.com/python/api/azureml-core/azureml.core.webservice.aciwebservice?view=azure-ml-py)-klasse vertegenwoordigt een machine learning-model dat is geïmplementeerd als een webservice-endpoint op Azure Container Instances. Een geïmplementeerde service wordt gemaakt van een model, script en bijbehorende bestanden. De resulterende webservice is een load-balanced HTTP-endpoint met een REST API. Je kunt gegevens naar deze API sturen en de voorspelling ontvangen die door het model wordt geretourneerd.
+Het schrijft 239 trainingsrijen en 60 achtergehouden rijen, met een `MLTable` bestand naast elk CSV-bestand,
+`request.json` en `data-manifest.json`. Een MLTable beschrijft hoe een tabel moet worden gelezen.
+Elk bestand zet `DEATH_EVENT` expliciet om naar een geheel getal: CSV-tekst
+declareert geen kolomtypen en Studio wijst afgeleide decimale doelwaarden voor
+classificatie af. Deze leesinstructie wijzigt de CSV-waarden niet.
+De SDK uploadt de map alleen wanneer je de gegevens expliciet registreert.
 
-Het model wordt geïmplementeerd met behulp van de [deploy](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model(class)?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false--show-output-false-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)-methode.
+De splitsing gebruikt seed 42 binnen elke doelklasse, met 19 positieve testgevallen.
+Houd die testset buiten de modelselectie. De voorbereide CSV-bestanden bevatten 11 basisvoorspellers
+plus de doelvariabele; geen van beide bevat `time`.
+
+### De notebooks openen
+
+Voer [het begeleide notebook](notebook.ipynb) uit vanuit de map van deze les. Het begint
+uitsluitend met synthetische invoer om de aanvraagindeling te testen, niet om klinisch
+bewijs te simuleren. Voer [het referentienotebook](solution/notebook.ipynb) uit vanuit `solution`;
+deze locatie; het notebook vindt de bovenliggende helper en artefacten expliciet.
+
+Alle cloudschakelaars in de referentie staan standaard op `False`. Laat ze uitgeschakeld totdat aan de
+volgende voorwaarde is voldaan. Gebruik ‘Alles uitvoeren’ niet nadat je cloudbewerkingen hebt ingeschakeld.
+
+## 2. Een kleine trainingsrun autoriseren
+
+Gebruik een bestaande, expliciet goedgekeurde Azure ML-werkruimte. Spreek vóór het aanmelden de
+abonnements-ID, resourcegroep, regio, door de beheerder goedgekeurde machtigingen, CPU-quota en
+geldlimiet af. Het notebook maakt geen werkruimte aan en
+kent geen rollen toe. Vraag de beheerder alleen om de benodigde bewerkingen voor werkruimtegegevens,/taken,
+compute en (indien nodig) endpoints, niet om de rol Owner voor het hele abonnement.
+
+Meld je na autorisatie met Azure CLI aan op je computer en selecteer
+het goedgekeurde abonnement. De referentie gebruikt `AzureCliCredential` zodat
+die expliciete aanmelding wordt gebruikt in plaats van andere inloggegevens te proberen. Stel
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZUREML_WORKSPACE_NAME` en
+`AZUREML_TRAINING_SKU` in je lokale shell in. Deze identificatiegegevens zijn configuratie,
+geen geheimen; plaats nooit tokens of inloggegevens in een notebook.
+
+De SKU is een bewuste keuze, nadat je de beschikbaarheid in de regio, het geheugen,
+de prijs en het quota hebt gecontroleerd. Een CPU-grootte zoals `Standard_DS3_v2` is een voorbeeld, geen
+garantie op capaciteit of een vaste prijs.
+
+| Instelling | Standaard voor de cursus | Waarom |
+| --- | --- | --- |
+| Trainingsknooppunten | Minimum 0, maximum 1 | Schaal inactieve trainingscompute terug. |
+| Terugschalen bij inactiviteit | 120 seconden | Voorkom een permanent actief minimumaantal knooppunten. |
+| Gelijktijdigheid van proefruns | 1 | Beperk gelijktijdige training. |
+| Time-out voor AutoML / time-out per proefrun | 20 / 5 minuten | Beperk de zoekopdracht; een bruikbaar model is niet gegarandeerd. |
+| Proefruns / validatiefolds | 3 / 3 | Kleine zoekopdracht met kruisvalidatie, uitsluitend op trainingsgegevens. |
+| Ensemble / verklaarbaarheidsopdrachten | Aanvankelijk uitgeschakeld | Voorkom extra werk buiten de hoofdtime-out. |
+| Notebook-compute-instance | Niet vereist | Orkestreer lokaal in plaats van een extra VM te huren. |
+| Online-implementatie | Uit | Ingerichte inferentie kan ook bij inactiviteit kosten met zich meebrengen. |
+
+Time-outs zijn geen geldlimiet: wachtrij,/inrichting, opslag en opschoning kunnen de
+verstreken tijd verlengen. De referentie annuleert bovendien een onvoltooide trainingstaak
+na een lokaal bewakingsvenster van 30 minuten. Houd Kostenbeheer en de
+taak in Studio in de gaten; de notebook loskoppelen **annuleert** werk op afstand niet.
+
+## 3. De taak bouwen, inspecteren en volgen
+
+De helper bouwt een taak zonder iets naar Azure te verzenden. Begin met een klein object:
 
 ```python
-from azureml.core.model import InferenceConfig, Model
-from azureml.core.webservice import AciWebservice
-
-inference_config = InferenceConfig(entry_script=script_file_name, environment=best_run.get_environment())
-
-aciconfig = AciWebservice.deploy_configuration(cpu_cores = 1,
-                                               memory_gb = 1,
-                                               tags = {'type': "automl-heart-failure-prediction"},
-                                               description = 'Sample service for AutoML Heart Failure Prediction')
-
-aci_service_name = 'automl-hf-sdk'
-aci_service = Model.deploy(ws, aci_service_name, [model], inference_config, aciconfig)
-aci_service.wait_for_deployment(True)
-print(aci_service.state)
+from cloud_workflow import build_training_job
+job = build_training_job("approved-compute", "azureml:heart-failure-baseline-train:1", "ds19-example")
 ```
-Deze stap kan enkele minuten duren.
 
-### 3.3 Endpointgebruik
+De referentie registreert de voorbereide map als een expliciet versiebeheerde MLTable,
+en geeft vervolgens de geretourneerde asset-ID door aan deze functie. De functie gebruikt classificatie,
+`AUC_weighted` en kruisvalidatie met drie folds. AUC meet de rangschikking over
+drempelwaarden; het is geen gekalibreerde individuele waarschijnlijkheid en geen klinische goedkeuring.
+Inspecteer ook de recall per klasse, de verwarringsmatrix en de beperkingen van de populatie.
 
-Je gebruikt je endpoint door een voorbeeldinvoer te maken:
+Nadat een **voltooide** bovenliggende taak is afgerond, gebruik je in Studio **Modellen + onderliggende taken** om
+de geselecteerde proefrun te inspecteren. Noteer de exacte naam van de onderliggende taak en een eindige primaire metriek
+tussen 0 en 1. Selecteer niet op basis van de resultaten van de achtergehouden testset. De
+referentie vraagt je bewust die onderliggende taak te beoordelen in plaats van
+een tweede lokale AutoML-/MLflow-runtime te introduceren.
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
+Controleer in **Uitvoer + logboeken**, of de `outputs/mlflow-model` map het volgende bevat:
+`MLmodel`, de modelhandtekening en het bijbehorende `conda.yaml`. De notebook registreert
+die map met een expliciete modelnaam en versie, niet een geraden pickle-bestand.
+Daarna downloadt de notebook het geregistreerde model via de model-asset-API en controleert
+de kenmerkhandtekening, de locatie van het afhankelijkhedenbestand en de bestandshashes zonder
+het model te unpicklen. Hiermee wordt ook `jobs.download()`vermeden, dat intern
+de niet-ondersteunde manier gebruikt om onderliggende taken op te halen bij sommige AutoML-runs.
+De controle bevestigt dat de geselecteerde taak een voltooide onderliggende taak is die bij deze bovenliggende taak staat vermeld.
+Sommige AutoML-onderliggende taken kunnen via de SDK worden weergegeven, maar kunnen niet worden opgehaald met
+`jobs.get(child_name)`. De referentie gebruikt de lijstweergave, niet die niet-ondersteunde
+ophaalbewerking. Als de lijst de omgeving niet bevat, kopieer dan de opgeloste, versiebeheerde
+referentie van de geselecteerde taak **Environment** vanuit Studio naar `REVIEWED_ENVIRONMENT_ID`.
+. Vervang deze niet door een geraden versie of een `latest` label.
 
-test_sample = str.encode(json.dumps(data))
-```
-En vervolgens kun je deze invoer naar je model sturen voor voorspelling:
-```python
-response = aci_service.run(input_data=test_sample)
-response
-```
-Dit zou `'{"result": [false]}'` moeten opleveren. Dit betekent dat de patiëntgegevens die we naar de endpoint hebben gestuurd, de voorspelling `false` hebben gegenereerd, wat inhoudt dat deze persoon waarschijnlijk geen hartaanval zal krijgen.
+De referentie zoekt die exacte omgevingsversie op in het register of de
+huidige werkruimte; een correct opgemaakte maar niet-bestaande ID volstaat niet.
+De opgeloste omgevings-ID en de herkomst ervan worden vastgelegd naast de ID's van de gegevens,
+bovenliggende taak, onderliggende taak en model in `lineage.json`. Bewaar de omgevingsdefinitie,
+de gegenereerde trainingscode en de modelafhankelijkheidsbestanden als bewijs van je run.
+Er wordt niet beweerd dat de handmatig gecontroleerde omgevingsreferentie
+automatisch uit de SDK is afgeleid.
 
-Gefeliciteerd! Je hebt zojuist het model gebruikt dat is gedeployed en getraind op Azure ML met de Azure ML SDK!
+De referentie weigert een bestaande `lineage.json`te overschrijven. Voordat je
+een nieuwe run start, rond je de opschoning af en controleer je die. Bewaar vervolgens het bewijs onder de ID van die run in je
+bewijsm map. Verwijder nooit een onvoltooid bewijsbestand om deze controle te omzeilen;
+zo kun je resources terugvinden na een mislukte notebooksessie.
 
+AutoML kiest de beheerde trainingsomgeving; een lokaal vastgezette SDK
+zet die externe runtime niet vast. Overschrijf deze niet met een verzonnen afbeelding met de tag ‘latest’.
+Controleer voor strikte reproduceerbaarheid van retraining de geëxporteerde trainingscode en
+de opgeloste omgeving voordat je een afzonderlijke commandotaak bouwt.
 
-> **_NOTE:_** Vergeet niet om alle resources te verwijderen zodra je klaar bent met het project.
+## 4. Optionele beheerde HTTPS-inferentie en opschoning
 
-## 🚀 Uitdaging
+De referentie combineert een geregistreerd MLflow- `python_function` model met een
+[expliciete scoreadapter](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) en de opgeloste trainings-
+omgeving. Gebruik voor dit AutoML-voorbeeld de bijbehorende, door Microsoft samengestelde
+omgeving en controleer of deze het geëxporteerde model en de inferentie
+server ondersteunt. Verzin geen imagetag en installeer geen pakketten in een niet-gecontroleerde
+containerbuild.
 
-Er zijn veel andere dingen die je kunt doen met de SDK, maar helaas kunnen we niet alles in deze les behandelen. Goed nieuws: leren hoe je snel door de SDK-documentatie kunt navigeren, kan je al een heel eind op weg helpen. Bekijk de Azure ML SDK-documentatie en zoek de `Pipeline`-klasse die je in staat stelt om pipelines te maken. Een Pipeline is een verzameling stappen die als een workflow kunnen worden uitgevoerd.
+Dit is de gedocumenteerde route voor aangepaste scoring, geen automatische generatie van een omgeving zonder code.
+De adapter laadt het geverifieerde model één keer, leest de kenmerknamen
+uit de modelhandtekening, valideert aanvragen en retourneert numerieke klasselabels.
+De adapter installeert geen pakketten. Alleen een trainingsomgeving opgeven
+bewijst niet dat een automatisch gegenereerde inferentiecontainer zal starten.
 
-**TIP:** Ga naar de [SDK-documentatie](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) en typ trefwoorden zoals "Pipeline" in de zoekbalk. Je zou de `azureml.pipeline.core.Pipeline`-klasse in de zoekresultaten moeten vinden.
+Controleer de [quotumreservering voor beheerde endpoints](https://learn.microsoft.com/azure/machine-learning/reference-managed-online-endpoints-vm-sku-list?view=azureml-api-2),
+en niet alleen het aantal cores van één VM. Voor SKU's waarvoor 20% van de instanties wordt gereserveerd,
+vereist één instantie na afronding naar boven quota voor twee. Voor een DS3_v2
+DS3_v2 waren bij de validatie daarom acht beschikbare cores in de betreffende familie nodig, geen zes. Kies
+een goedgekeurde SKU die zowel aan de geheugenvereisten tijdens runtime als aan het werkelijke quota voldoet;
+omzeil deze controle niet en ga er niet van uit dat een kleinere instantie altijd werkt.
 
-## [Quiz na de les](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+De helper controleert de hashes van gedownloade artefacten opnieuw vóór de implementatie. Controleer de
+modelhandtekening voordat je de voorbereide `input_data` JSON verstuurt. De gegenereerde
+scoringscript- `Inputs` envelop is een **ander** contract.
 
-## Herhaling & Zelfstudie
+Stel met afzonderlijk goedgekeurd serveerquota/en budget `AZUREML_SERVING_SKU` in en
+schakel de implementatie in. Het beheerde endpoint gebruikt Microsoft Entra-verificatie
+(`aad_token`), één instantie en HTTPS. De aanroepende identiteit heeft ook de
+juiste machtiging nodig om scores op te vragen bij het endpoint. Schakel TLS-verificatie niet uit en
+druk geen bearer-tokens af. De notebook verifieert een HTTPS-score-URI, roept de
+specifieke implementatie aan en controleert één resultaat tussen 0 en/1 per invoer. Het belooft nooit
+specifieke labels. Aanvragen met ontbrekende kolommen moeten de validatie niet doorstaan; Azure kan
+rechtstreeks HTTP 400/of 422 retourneren, of HTTP 424 met een modelfoutheader die
+400/422 vermeldt. Verificatiefouten gelden niet als geslaagde tests met ongeldige invoer.
+Wanneer de implementatie mislukt, probeert de helper vóór de opschoning diagnostische logboeken lokaal op te slaan.
+Houd deze privé. Een fout bij het starten van de container vereist een diagnose van de runtime,
+geen zwakkere verificatie of de aanname dat het quota de oorzaak is.
 
-In deze les heb je geleerd hoe je een model kunt trainen, deployen en gebruiken om het risico op hartfalen te voorspellen met de Azure ML SDK in de cloud. Raadpleeg deze [documentatie](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) voor meer informatie over de Azure ML SDK. Probeer je eigen model te maken met de Azure ML SDK.
+Gebruik de achtergehouden labels één keer om de nauwkeurigheid en recall per klasse te rapporteren,
+inclusief de meerderheid-baseline en de kleine testomvang. Herhaaldelijk
+afstemmen op deze testset zou er een nieuwe validatieset van maken. Optionele model
+verklaringen brengen extra werk met zich mee en verklaren het gefitte model, niet de causaliteit.
 
-## Opdracht
+Voer de expliciet bevestigde opschoning van de referentie uit, ook na fouten. Deze
+verwijdert alleen het endpoint en trainingscluster met de unieke namen en
+eigendomstags van deze run. Door het endpoint te verwijderen, worden de implementaties ervan verwijderd. Bevestig de verwijdering
+en controleer in Studio op actieve taken, knooppunten en eventueel afzonderlijk gemaakte compute-
+instances. Model-/en data-assets, geüploade blobs, registerafbeeldingen en logboeken kunnen
+achterblijven en kosten veroorzaken. Een asset archiveren verwijdert de opgeslagen bytes niet.
+Verwijder een volledige resourcegroep alleen via een afzonderlijk goedgekeurd
+opschoningsproces voor specifieke resources, niet via dit notebook.
 
-[Data Science-project met Azure ML SDK](assignment.md)
+Het [soft verwijderen van een Azure ML-werkruimte](https://learn.microsoft.com/azure/machine-learning/concept-soft-delete?view=azureml-api-2)
+kan metadata behouden en de naam van een verwijderde werkruimte 14 dagen reserveren. Een
+resourcegroep verwijderen betekent niet dat de naam onmiddellijk opnieuw beschikbaar is. Voor een afzonderlijk
+geautoriseerde, tijdelijke werkruimte moet je permanente verwijdering beoordelen **voordat je** de
+resourcegroep verwijdert; verwijder nooit een bestaande/gedeelde werkruimte om een naamconflict
+te omzeilen.
+
+## Alles samenbrengen
+
+controles van het lokale schema/API-controles en,
+pas na geautoriseerde uitvoering, resultaten van de live service. Leg ze afzonderlijk vast.
+Bewaar de hash van de bron, de hashes van de afgeleide splitsingen, de exacte asset/omgeving/taak-ID's,
+metriek, modelhandtekening, responsstructuur en opruimbewijs bij elkaar.
+
+Op 11 december 2026 zijn geïsoleerde controles met klassieke Azure ML afgerond voor de gegevensregistratie,
+alle drie de begrensde AutoML-proeven, de modelregistratie en de verificatie van vijf
+gedownloade modelbestanden. De expliciete scoreadapter is geïmplementeerd op een DS2_v2
+instantie met de opgeloste, door Microsoft samengestelde omgeving en gaf 60
+numerieke voorspellingen terug via een geauthenticeerd HTTPS-eindpunt.
+
+De nauwkeurigheid op de hold-outset was **70%**, vergeleken met een **68.3%** meerderheidsklasse-
+baseline. De recall voor de sterfteklasse was slechts **36.8%**; de recall voor de niet-sterfteklasse was
+**85.4%**. De AUC van de cross-validatie tijdens training van **0.7738** is een andere metriek
+voor andere rijen. Deze resultaten van een kleine cohort vormen geen klinische validatie.
+
+Bij de eerste controle met een ongeldig verzoek bleek dat de SDK fouten niet goed kon parseren, omdat
+de adapter een fouttekst retourneerde in plaats van een object met een code en
+bericht. Na die correctie controleerde een begrensde live vervolgtest zowel de aanroep van de SDK
+als directe geauthenticeerde HTTPS. Beide leverden dezelfde 60 voorspellingen op
+voor geldige invoer. Verzoeken met een ontbrekende kolom en een te groot geheel getal leverden elk
+HTTP 424 op, met modelstatus 400 en een gestructureerde `InvalidRequest` fout. Hier
+geeft 424 aan dat het model de invoer heeft afgewezen; dit zijn verwachte afwijzings-
+controles, geen geslaagde voorspellingen of authenticatiefouten.
+
+Bij de vervolgtest is het geverifieerde model en de exacte vooraf gebouwde omgeving opnieuw gebruikt, zonder
+opnieuw te trainen; de hash van de scorebron kwam overeen met die van de gepubliceerde adapter. Het
+eindpunt en de speciale werkruimte zijn verwijderd en de afwezigheid van de resourcegroep is
+onafhankelijk geverifieerd. Eerdere fouten bij het starten van containers en quota voor serving
+blijven echte historische fouten, geen verwachte negatieve tests.
+
+Bij een afzonderlijke, volledige walkthrough in de browser is vervolgens de versiebeheerde trainings-
+asset aangemaakt, een begrensde taak uitgevoerd die vanuit Studio was ingediend en zijn de metrieken,
+verwarringsmatrix, vijf MLflow-bestanden en runtime-metadata bekeken. Het winnende
+VotingEnsemble is via Studio geregistreerd. De AUC van de cross-validatie was
+**0.7644**; verwar die uitvoering niet met het hierboven geëvalueerde model dat met de SDK is getraind.
+Zie [de walkthrough bij les 18](../18-Low-Code/README.md#putting-it-together)
+voor de UI-configuratie en interpretatie.
+
+De geavanceerde wizard voor eindpunten bood Entra-authenticatie en aangepaste scoring,
+maar in de keuzelijst voor samengestelde omgevingen stond de opgeloste versie van het model niet.
+De versiebeheerde registerpagina bleef toegankelijk. Een goedgekeurde terugvaloptie met de SDK
+implementeerde die exacte omgeving en de ongewijzigde adapter met het
+in Studio geregistreerde model. Een SDK-aanroep en geauthenticeerde HTTPS leverden opnieuw
+60 overeenkomende voorspellingen op; beide gevallen met ongeldige invoer leverden HTTP 424 op, met
+modelstatus 400 en `InvalidRequest`.
+
+Voor dit in Studio getrainde model was de nauwkeurigheid op de hold-outset **71.67%** tegenover de
+zelfde **68.33%** baseline. De recall voor de sterfteklasse was **26.32%** en die voor de niet-sterfteklasse
+was **92.68%**. De hogere nauwkeurigheid betekende niet dat de
+sterfteklasse beter werd herkend. Deze resultaten horen bij de afzonderlijke VotingEnsemble-uitvoering,
+niet bij de eerdere RandomForest die met de SDK was getraind. Er is geen AUC voor de hold-outset berekend op basis van
+de verzamelde klasselabels.
+
+Het eigen Studio- **Test-** tabblad verscheen nadat de implementatie was voltooid. De
+door de gebruiker gestarte aanvraag voor één rij toonde **Model testen mislukt: netwerkfout**,
+hoewel diezelfde aanvraag via geauthenticeerde HTTPS slaagde. Inferentie in de browser
+is daarom niet geverifieerd; succes van de service maakt de UI-fout niet ongedaan.
+Schakel niet ongemerkt over naar andere runtimes, schakel authenticatie niet uit en verzwak de
+browserbeveiliging niet. Bewaar voor elke uitvoering opruimbewijzen met beperkte scope; de uiteindelijke
+cloudfacturering is nog niet geverifieerd.
+
+## Tijd om te oefenen
+
+Voltooi de [opdracht](assignment.md). Dien zonder toegang tot Azure de lokale
+controles en een beoordeelde taakspecificatie in, en markeer live stappen expliciet als geblokkeerd.
+Dat is bruikbaar bewijs, geen bewering dat een model is geïmplementeerd.
+
+Vergelijk je uitleg over classificatie en evaluatie met de classificatielessen van
+[ML for Beginners van Microsoft](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+Dit aanvullende materiaal over klassieke ML vervangt het Azure ML-platform niet.
+
+Als je later generatieve AI-toepassingen wilt bouwen, is
+[Generative AI for Beginners van Microsoft](https://github.com/microsoft/generative-ai-for-beginners)
+een optioneel, afzonderlijk leertraject. De modellen en toepassingsworkflows daarin zijn
+geen vervanging voor het experiment met klassieke Azure ML SDK v2 in deze les.
+
+## Walkthrough van de oplossing
+
+Het [referentienotebook](solution/notebook.ipynb) scheidt voorbereiding, training,
+selectie,/registratie, implementatie en opruiming. Lees de toelichtende cel
+voordat je elke fase inschakelt. De helper wordt gedeeld met het begeleide notebook, zodat
+hun payloadschema en veilige taakinstellingen niet onafhankelijk van elkaar kunnen afwijken.
+
+De verwachte lokale resultaten zijn 239/trainings- en 60/testrijen, geen doel-/kolommen voor de vervolgtest
+in verzoeken en geslaagde offlinetests. Live winnaars, metrieken en voorspellingslabels
+zijn afhankelijk van de uitvoering; fouten en ontbrekende quota moeten worden gemeld.
+
+## Kenniscontrole
+
+1. Waarom voorkomt het uitsluiten van `time` voorspellingslekkage zonder klinische validiteit aan te tonen?
+2. Welke kosten kunnen blijven bestaan nadat een trainingscluster met nul als minimum ongebruikt raakt?
+
+## Samenvatting van het hoofdstuk
+
+Je hebt een gegevenscontract gekoppeld aan een begrensde AutoML-workflow met versiebeheer en geleerd
+waar lokaal bewijs ophoudt. In de volgende les onderzoekt les 20 hoe je bewijs
+in toepassingen in de echte wereld kritisch kunt bevragen.
+
+[Quiz na de les](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+
+## Bronnen en versiecontrole
+
+Gecontroleerd op 11 december 2026:
+
+- [Azure ML-releasegeschiedenis](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ml/azure-ai-ml/CHANGELOG.md) en [Azure Identity-releasegeschiedenis](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md): hierboven staan de huidige stabiele clientversies vastgepind; niet-uitgebrachte versies zijn geen installatiedoelen.
+- [PyYAML-releases](https://github.com/yaml/pyyaml/releases): de vastgepinde parser leest geëxporteerde modelmetadata met `safe_load`; het profiel is geen volledige lockfile voor transitieve afhankelijkheden.
+- [AutoML configureren met SDK v2](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2): MLTable, classificatie en limieten.
+- [Officieel voorbeeld van AutoML voor tabelgegevens](https://github.com/Azure/azureml-examples/tree/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing): child-taken en gegenereerde artefacten; de dataset verschilt van de onze.
+- [Handleiding voor beheerde MLflow-eindpunten](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2): geregistreerde modellen, no-code en expliciete aangepaste scoring, en `input_data`.
+- [Authenticatie van eindpunten](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) en [machtigingen voor werkruimten](https://learn.microsoft.com/azure/machine-learning/how-to-assign-roles?view=azureml-api-2).
+- [Ondersteuningsmelding voor SDK v1](https://learn.microsoft.com/previous-versions/azure/machine-learning/how-to-deploy-azure-container-instance?view=azureml-api-1): de ondersteuning is beëindigd op 30 juni 2026; dit betekent niet dat elke bestaande v1-taak niet meer wordt uitgevoerd.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, willen we u erop wijzen dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,20 +1,20 @@
-# Probleemoplossingsgids
+# Handleiding voor probleemoplossing
 
-Deze gids biedt oplossingen voor veelvoorkomende problemen die je kunt tegenkomen bij het werken met het curriculum Data Science voor Beginners.
+Deze handleiding biedt oplossingen voor veelvoorkomende problemen die je kunt tegenkomen tijdens het werken met het lesprogramma Data Science for Beginners.
 
 ## Inhoudsopgave
 
-- [Python- en Jupyter-problemen](../..)
-- [Pakket- en afhankelijkheidsproblemen](../..)
-- [Jupyter Notebook-problemen](../..)
-- [Quizapplicatieproblemen](../..)
-- [Git- en GitHub-problemen](../..)
-- [Docsify documentatieproblemen](../..)
-- [Data- en bestandsproblemen](../..)
-- [Prestatieproblemen](../..)
-- [Extra hulp krijgen](../..)
+- [Problemen met Python en Jupyter](#python-and-jupyter-issues)
+- [Problemen met pakketten en afhankelijkheden](#package-and-dependency-issues)
+- [Problemen met Jupyter-notebooks](#jupyter-notebook-issues)
+- [Problemen met de quizapp](#quiz-application-issues)
+- [Problemen met Git en GitHub](#git-and-github-issues)
+- [Problemen met de Docsify-documentatie](#docsify-documentation-issues)
+- [Problemen met gegevens en bestanden](#data-and-file-issues)
+- [Prestatieproblemen](#performance-issues)
+- [Extra hulp krijgen](#getting-additional-help)
 
-## Python- en Jupyter-problemen
+## Problemen met Python en Jupyter
 
 ### Python niet gevonden of verkeerde versie
 
@@ -37,44 +37,45 @@ python3 -m pip install jupyter
 ```
 
 **Oplossing voor Windows:**
-1. Installeer Python opnieuw via [python.org](https://www.python.org/)
+
+1. Installeer Python opnieuw vanaf [python.org](https://www.python.org/)
 2. Vink tijdens de installatie "Add Python to PATH" aan
-3. Herstart je terminal/command prompt
+3. Start je terminal opnieuw/opdrachtprompt
 
-### Problemen met activering van virtuele omgeving
+### Problemen met het activeren van de virtuele omgeving
 
-**Probleem:** Virtuele omgeving wordt niet geactiveerd
+**Probleem:** De virtuele omgeving kan niet worden geactiveerd
 
 **Oplossing:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**Controleer activering:**
+**Controleer of de omgeving is geactiveerd:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### Jupyter Kernel-problemen
+### Problemen met de Jupyter-kernel
 
-**Probleem:** "Kernel not found" of "Kernel blijft crashen"
+**Probleem:** "Kernel niet gevonden" of "Kernel blijft vastlopen"
 
 **Oplossing:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
 **Probleem:** Verkeerde Python-versie in Jupyter
 
 **Oplossing:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,7 +105,7 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## Pakket- en afhankelijkheidsproblemen
+## Problemen met pakketten en afhankelijkheden
 
 ### Importfouten
 
@@ -120,15 +122,15 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Pip-installatiefouten
+### Mislukte pip-installaties
 
-**Probleem:** `pip install` faalt met permissiefouten
+**Probleem:** `pip install` mislukt vanwege machtigingsfouten
 
 **Oplossing:**
 
@@ -142,21 +144,15 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Probleem:** `pip install` faalt met SSL-certificaatfouten
+**Probleem:** `pip install` mislukt vanwege SSL-certificaatfouten
 
 **Oplossing:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+Controleer de systeemklok, proxy-instellingen en certificaatketen. Vraag op een beheerd netwerk je beheerder om de goedgekeurde pakketconfiguratie en het CA-certificaat. Laat certificaatverificatie ingeschakeld; gebruik geen `--trusted-host` om een mislukte vertrouwenscontrole te omzeilen. Kopieer geen adressen van privéfeeds of inloggegevens naar cursusbestanden.
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+### Conflicten tussen pakketversies
 
-### Pakketversieconflicten
-
-**Probleem:** Onverenigbare pakketversies
+**Probleem:** Niet-compatibele pakketversies
 
 **Oplossing:**
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## Jupyter Notebook-problemen
+## Problemen met Jupyter-notebooks
 
 ### Jupyter start niet
 
-**Probleem:** `jupyter notebook` command niet gevonden
+**Probleem:** `jupyter lab` opdracht niet gevonden
 
 **Oplossing:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook laadt niet of slaat niet op
+### Notebook wordt niet geladen of opgeslagen
 
-**Probleem:** "Notebook failed to load" of opslagfouten
+**Probleem:** "Notebook kan niet worden geladen" of fouten bij het opslaan
 
 **Oplossing:**
 
-1. Controleer bestandsrechten
+1. Controleer de bestandsmachtigingen
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Controleer op corrupte bestanden
+2. Controleer of het bestand beschadigd is
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Wis Jupyter-cache
-```bash
-jupyter notebook --clear-cache
-```
+3. Sla een kopie van je werk op en sluit JupyterLab af en open het opnieuw. Als het bestand zelf ongeldige JSON bevat, kan het wissen van de browsercache dit niet herstellen; vergelijk het met de oorspronkelijke versie in de repository zonder je niet-opgeslagen werk te overschrijven.
 
-### Cel voert niet uit
+### Cel wordt niet uitgevoerd
 
-**Probleem:** Cel blijft hangen op "In [*]" of duurt erg lang
+**Probleem:** Cel blijft hangen op "In [*]" of duurt eindeloos
 
 **Oplossing:**
 
 1. **Onderbreek de kernel**: Klik op de knop "Interrupt" of druk op `I, I`
-2. **Herstart kernel**: Kernel-menu → Restart
-3. **Controleer op oneindige loops** in je code
-4. **Wis uitvoer**: Cel → Alle uitvoer → Wissen
+2. **Start de kernel opnieuw**: Menu Kernel → Restart
+3. **Controleer op oneindige lussen** in je code
+4. **Wis de uitvoer**: Cel → Alle uitvoer → Wissen
 
 ### Grafieken worden niet weergegeven
 
-**Probleem:** `matplotlib`-grafieken worden niet weergegeven in notebook
+**Probleem:** `matplotlib` grafieken worden niet weergegeven in het notebook
 
 **Oplossing:**
 
@@ -244,84 +233,70 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternatief voor interactieve grafieken:**
+**Optionele interactieve grafieken:** installeer de compatibele `ipympl` backend in je omgeving voordat je de volgende magic-opdracht gebruikt, die alleen voor notebooks bedoeld is. Bij de standaardcontroles van de cursus worden statische grafieken gebruikt; daarvoor is deze niet nodig.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## Quizapplicatieproblemen
+## Problemen met de quizapp
 
-### npm install faalt
+### npm ci mislukt
 
-**Probleem:** Fouten tijdens `npm install`
+**Probleem:** Fouten tijdens `npm ci`
 
 **Oplossing:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
+
+Behoud het lockbestand dat is opgenomen in de repository. Verwijder het niet en gebruik geen `--legacy-peer-deps` om een conflict tussen afhankelijkheden te verbergen. Gebruik bij authenticatie- of netwerkproblemen de pakketconfiguratie die door je organisatie is goedgekeurd. Vermeld de exacte foutmelding en runtimeversies in een ondersteuningsverzoek, maar verwijder tokens en gegevens van privéhosts.
 
 ### Quizapp start niet
 
-**Probleem:** `npm run serve` faalt
+**Probleem:** `npm run serve` mislukt
 
 **Oplossing:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Poort al in gebruik
+### Poort is al in gebruik
 
-**Probleem:** "Port 8080 is already in use"
+**Probleem:** De standaardpoort van de quizapp, 5173, is al in gebruik.
 
-**Oplossing:**
+**Oplossing:** Gebruik het adres dat Vite weergeeft; mogelijk kiest Vite een andere poort. Je kunt ook expliciet een ongebruikte poort selecteren. Beëindig geen niet-gerelateerde toepassing alleen om een poort vrij te maken.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Quiz laadt niet of lege pagina
+### Quiz wordt niet geladen of pagina is leeg
 
-**Probleem:** Quizapp laadt maar toont een lege pagina
+**Probleem:** De quizapp wordt geladen, maar toont een lege pagina
 
 **Oplossing:**
 
-1. Controleer browserconsole op fouten (F12)
-2. Wis browsercache en cookies
+1. Controleer de browserconsole op fouten (F12)
+2. Wis de browsercache en cookies
 3. Probeer een andere browser
-4. Zorg dat JavaScript is ingeschakeld
-5. Controleer of adblockers interfereren
+4. Controleer of JavaScript is ingeschakeld
+5. Controleer of adblockers problemen veroorzaken
 
 ```bash
 # Rebuild the app
@@ -329,21 +304,23 @@ npm run build
 npm run serve
 ```
 
-## Git- en GitHub-problemen
+## Problemen met Git en GitHub
 
-### Git niet herkend
+### Git wordt niet herkend
 
 **Probleem:** `git: command not found`
 
 **Oplossing:**
 
 **Windows:**
-- Installeer Git via [git-scm.com](https://git-scm.com/)
-- Herstart terminal na installatie
+
+- Installeer Git vanaf [git-scm.com](https://git-scm.com/)
+- Start de terminal opnieuw na de installatie
 
 **macOS:**
 
-> **Let op:** Als je Homebrew niet hebt geïnstalleerd, volg de instructies op [https://brew.sh/](https://brew.sh/) om het eerst te installeren.
+> **Opmerking:** Als Homebrew nog niet is geïnstalleerd, volg je de instructies op [https://brew.sh/](https://brew.sh/) om het eerst te installeren.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,14 +330,15 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Clone faalt
+### Klonen mislukt
 
-**Probleem:** `git clone` faalt met authenticatiefouten
+**Probleem:** `git clone` mislukt vanwege authenticatiefouten
 
 **Oplossing:**
 
@@ -375,7 +353,7 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 
 ### Toegang geweigerd (publickey)
 
-**Probleem:** SSH-sleutel authenticatie faalt
+**Probleem:** Authenticatie met SSH-sleutel mislukt
 
 **Oplossing:**
 
@@ -392,9 +370,9 @@ ssh-add ~/.ssh/id_ed25519
 # Add at: https://github.com/settings/keys
 ```
 
-## Docsify documentatieproblemen
+## Problemen met de Docsify-documentatie
 
-### Docsify command niet gevonden
+### Docsify-opdracht niet gevonden
 
 **Probleem:** `docsify: command not found`
 
@@ -418,9 +396,9 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### Documentatie laadt niet
+### Documentatie wordt niet geladen
 
-**Probleem:** Docsify wordt geserveerd maar inhoud laadt niet
+**Probleem:** Docsify wordt uitgevoerd, maar de inhoud wordt niet geladen
 
 **Oplossing:**
 
@@ -439,20 +417,20 @@ docsify serve --port 3000
 
 ### Afbeeldingen worden niet weergegeven
 
-**Probleem:** Afbeeldingen tonen een gebroken link-icoon
+**Probleem:** Afbeeldingen tonen een pictogram van een verbroken link
 
 **Oplossing:**
 
-1. Controleer of afbeeldingspaden relatief zijn
-2. Zorg dat afbeeldingsbestanden bestaan in de repository
-3. Wis browsercache
-4. Controleer of bestandsextensies overeenkomen (hoofdlettergevoelig op sommige systemen)
+1. Controleer of de afbeeldingspaden relatief zijn
+2. Controleer of de afbeeldingsbestanden in de repository aanwezig zijn
+3. Wis de browsercache
+4. Controleer of de bestandsextensies overeenkomen (op sommige systemen wordt onderscheid gemaakt tussen hoofdletters en kleine letters)
 
-## Data- en bestandsproblemen
+## Problemen met gegevens en bestanden
 
-### Bestand niet gevonden fouten
+### Fouten: bestand niet gevonden
 
-**Probleem:** `FileNotFoundError` bij het laden van data
+**Probleem:** `FileNotFoundError` bij het laden van gegevens
 
 **Oplossing:**
 
@@ -473,7 +451,7 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### CSV-leesfouten
+### Fouten bij het lezen van CSV-bestanden
 
 **Probleem:** Fouten bij het lezen van CSV-bestanden
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Geheugenfouten bij grote datasets
+### Geheugenproblemen bij grote gegevenssets
 
 **Probleem:** `MemoryError` bij het laden van grote bestanden
 
 **Oplossing:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## Prestatieproblemen
 
-### Trage notebookprestaties
+### Notebook werkt traag
 
-**Probleem:** Notebooks werken erg traag
+**Probleem:** Notebooks worden erg traag uitgevoerd
 
 **Oplossing:**
 
-1. **Herstart kernel en wis uitvoer**
-   - Kernel → Restart & Clear Output
+1. **Start de kernel opnieuw en wis de uitvoer**
+   - Kernel → Opnieuw starten en uitvoer wissen
 
 2. **Sluit ongebruikte notebooks**
 
-3. **Optimaliseer code:**
+3. **Optimaliseer de code:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,22 +523,24 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Neem steekproeven van grote datasets:**
+4. **Gebruik steekproeven van grote gegevenssets:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Browser crasht
+### Browser loopt vast
 
-**Probleem:** Browser crasht of reageert niet meer
+**Probleem:** Browser loopt vast of reageert niet meer
 
 **Oplossing:**
 
 1. Sluit ongebruikte tabbladen
-2. Wis browsercache
-3. Verhoog browsergeheugen (Chrome: `chrome://settings/system`)
-4. Gebruik JupyterLab in plaats van:
+2. Wis de browsercache
+3. Vergroot het browsergeheugen (Chrome: `chrome://settings/system`)
+4. Gebruik in plaats daarvan JupyterLab:
+
 ```bash
 pip install jupyterlab
 jupyter lab
@@ -568,25 +550,26 @@ jupyter lab
 
 ### Voordat je om hulp vraagt
 
-1. Controleer deze probleemoplossingsgids
+1. Raadpleeg deze handleiding voor probleemoplossing
 2. Zoek in [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. Bekijk [INSTALLATION.md](INSTALLATION.md) en [USAGE.md](USAGE.md)
-4. Zoek de foutmelding online
+3. Raadpleeg [INSTALLATION.md](INSTALLATION.md) en [USAGE.md](USAGE.md)
+4. Zoek online naar de foutmelding
 
-### Hoe om hulp te vragen
+### Zo vraag je om hulp
 
-Wanneer je een issue aanmaakt of om hulp vraagt, vermeld:
+Vermeld het volgende wanneer je een issue aanmaakt of om hulp vraagt:
 
 1. **Besturingssysteem**: Windows, macOS of Linux (welke distributie)
-2. **Python-versie**: Voer `python --version` uit
+2. **Python-versie**: Voer uit `python --version`
 3. **Foutmelding**: Kopieer de volledige foutmelding
-4. **Stappen om te reproduceren**: Wat je deed voordat de fout optrad
-5. **Wat je al hebt geprobeerd**: Oplossingen die je al hebt geprobeerd
+4. **Stappen om het probleem te reproduceren**: Wat je deed voordat de fout optrad
+5. **Wat je hebt geprobeerd**: Oplossingen die je al hebt geprobeerd
 
 **Voorbeeld:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Wanneer je een issue aanmaakt of om hulp vraagt, vermeld:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### Communitybronnen
+### Hulpbronnen voor de community
 
-- **GitHub Issues**: [Maak een issue aan](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Word lid van onze community](https://aka.ms/ds4beginners/discord)
-- **Discussies**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [Q&A Forums](https://docs.microsoft.com/answers/)
+- **GitHub Issues**: [Meld een reproduceerbare fout in een les of voorbeeld](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Stel vragen over de cursus of installatie in het daarvoor bestemde kanaal](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Q&A-forums](https://docs.microsoft.com/answers/)
 
 ### Gerelateerde documentatie
 
 - [INSTALLATION.md](INSTALLATION.md) - Installatie-instructies
-- [USAGE.md](USAGE.md) - Hoe het curriculum te gebruiken
-- [CONTRIBUTING.md](CONTRIBUTING.md) - Hoe bij te dragen
+- [USAGE.md](USAGE.md) - Zo gebruik je het lesprogramma
+- [CONTRIBUTING.md](CONTRIBUTING.md) - Zo kun je bijdragen
 - [README.md](README.md) - Projectoverzicht
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
